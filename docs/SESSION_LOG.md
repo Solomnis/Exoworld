@@ -4,6 +4,28 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-30 — Sessie 4: build gelukt, testomgeving staat
+- De gebruiker had de editor herstart; de module was opnieuw gebouwd en alle plugins en
+  renderinstellingen waren geladen.
+- `setup_proving_ground.py` draait via het Output Log (`py "<pad>"`). De Unreal-MCP kan geen vrije
+  Python uitvoeren, maar is wel bruikbaar om de scène, materialen en meshes te inspecteren
+  en screenshots te maken (CaptureViewport). Hulpscript: `call_tool` met `toolset_name` + `tool_name`.
+- Lessen voor UE 5.8 Python / Interchange:
+  - `StaticMesh.sockets` is protected → `mesh.find_socket(naam)`.
+  - FBX gaat via Interchange: `auto_generate_collision=False` zet ALLE collision uit, ook UCX_.
+    Zet het op True: UCX_ wordt gebruikt, en alleen zonder UCX_ wordt 18DOP gegenereerd.
+  - Met een UCX-mesh telt Interchange meerdere meshes en neemt het alleen sockets mee die onder
+    een mesh hangen → de Blender-export parent `SOCKET_*` nu aan de render-mesh.
+  - Elementen van `static_materials` zijn kopieën; aanpassen doet niets → `mesh.set_material(i, m)`.
+  - `ExponentialHeightFogComponent`: `set_volumetric_fog(True)` (de eigenschap heet anders).
+  - Een geopende/net verwijderde `.umap` blijft op de schijf staan (OneDrive) → de testkaart wordt
+    nu leeggemaakt en hergebruikt in plaats van verwijderd.
+  - Shaders die nog compileren tonen tijdelijk het WorldGridMaterial (schaakbord).
+- Resultaat gecontroleerd via screenshots: raster op 1 m/10 m, kubus, deurmuur (baksteen +
+  houten latei, nu 90° gedraaid richting PlayerStart), persoon van 1,70 m. Kleuren flets → belichting.
+
+---
+
 ## 2026-10-30 — Sessie 3: testomgeving voorbereid
 - De build is nog steeds geblokkeerd: de editor van `OneDrive\...\oefenen games\ExoWorld` staat
   open met Live Coding (4 GB), en er is maar 0,4 GB RAM vrij. Die editor niet zelf gesloten
