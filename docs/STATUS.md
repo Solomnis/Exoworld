@@ -35,6 +35,7 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
+- **Motion Matching**: GASP-AnimBP op het personage (UEFN-mannequin); Alt = wandelen, Shift = sprinten.
 - **Opslaan/laden**: F5/F9 (slot 'Quick'), `ew.Save`/`ew.Load [slot]`, wereldfeiten `ew.Fact naam [waarde]`.
 - **Inventaris**: riem/buidel/rug met gewicht, overbelast > 25 kg; console `ew.Inventory`; tests `Tools/Scripts/Run-Tests.ps1`.
 - **Interactie**: E / X-knop; deur in de schaalmuur en een kistje op L_Proving_Flat (getest via screenshot).
@@ -49,10 +50,13 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- **Game Animation Sample**: in de Epic Games Launcher (Unreal Engine -> Samples) als *apart project* aanmaken
-  en het pad doorgeven. Claude migreert daarna de Motion Matching-opzet naar Exoworld.
-- LocomotionAnimPack opnieuw aan het project toevoegen (kwam onvolledig binnen).
+- Motion Matching testen op L_Proving_Flat: lopen, stoppen, omdraaien, Alt (wandelen), Shift (sprinten),
+  springen, lock-on (strafen). Melden hoe het voelt/oogt.
+- In de editor stond een melding "2 changes to source content files": op *Don't Import* klikken.
+- LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Motion Matching + voet-/kijk-IK + zitten/ladders: zodra de gebruiker het Game Animation Sample (Fab) heeft gedownload
+1. Motion Matching afstellen na de test (sluipen/hurken, hellingen, trappen)
+2. Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding (GASP heeft al voet-IK in de AnimBP)
+3. Zitten en ladders (interactietags bestaan al)
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

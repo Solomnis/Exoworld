@@ -17,7 +17,9 @@ public class ExoworldEditor : ModuleRules
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {
-			"UnrealEd"
+			"UnrealEd",
+			"Kismet",
+			"BlueprintGraph"
 		});
 	}
 }

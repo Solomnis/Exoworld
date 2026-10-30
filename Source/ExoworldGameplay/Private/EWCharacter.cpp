@@ -14,10 +14,12 @@
 #include "GameFramework/Controller.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "InputActionValue.h"
+#include "KismetAnimationLibrary.h"
+#include "TimerManager.h"
 
 AEWCharacter::AEWCharacter()
 {
-	// Tick: sprinttempo en uithoudingsvermogen
+	// Tick: looptempo, beweging en uithoudingsvermogen (vóór de CharacterMovement, zie BeginPlay)
 	PrimaryActorTick.bCanEverTick = true;
 
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.f);
@@ -29,13 +31,17 @@ AEWCharacter::AEWCharacter()
 
 	UCharacterMovementComponent* Movement = GetCharacterMovement();
 	Movement->bOrientRotationToMovement = true;
-	Movement->RotationRate = FRotator(0.f, 500.f, 0.f);
+	// negatieve draaisnelheid = direct; de Motion Matching-animaties laten het draaien zien
+	Movement->RotationRate = FRotator(0.f, -1.f, 0.f);
 	Movement->JumpZVelocity = 500.f;
 	Movement->AirControl = 0.35f;
-	Movement->MaxWalkSpeed = RunSpeed;
+	Movement->MaxWalkSpeed = RunSpeeds.X;
+	Movement->MaxAcceleration = GroundAcceleration;
 	Movement->MinAnalogWalkSpeed = 20.f;
-	Movement->BrakingDecelerationWalking = 2000.f;
+	Movement->GroundFriction = 5.f;
+	Movement->BrakingDecelerationWalking = BrakingWithoutInput;
 	Movement->BrakingDecelerationFalling = 1500.f;
+	Movement->bUseSeparateBrakingFriction = true;
 
 	// dezelfde componentnamen als het template, zodat de Blueprint zijn instellingen houdt
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -87,6 +93,7 @@ void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AEWCharacter::DoInteract);
 	Input->BindAction(QuickSaveAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickSave);
 	Input->BindAction(QuickLoadAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickLoad);
+	Input->BindAction(WalkAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleWalk);
 }
 
 void AEWCharacter::Move(const FInputActionValue& Value)
@@ -178,35 +185,89 @@ void AEWCharacter::DoQuickLoad()
 	}
 }
 
+void AEWCharacter::DoToggleWalk()
+{
+	bWantsToWalk = !bWantsToWalk;
+}
+
+bool AEWCharacter::IsStrafing() const
+{
+	return GetCharacterMovement()->bUseControllerDesiredRotation;
+}
+
+void AEWCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	// eerst dit personage (looptempo, maximale snelheid), dan de beweging, dan de animatie
+	GetCharacterMovement()->AddTickPrerequisiteActor(this);
+	GetMesh()->AddTickPrerequisiteActor(this);
+}
+
+void AEWCharacter::Landed(const FHitResult& Hit)
+{
+	Super::Landed(Hit);
+	LandVelocity = GetCharacterMovement()->Velocity;
+	bJustLanded = true;
+	GetWorldTimerManager().SetTimer(JustLandedTimer, FTimerDelegate::CreateWeakLambda(this, [this] { bJustLanded = false; }), 0.3f, false);
+}
+
 void AEWCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	UpdateSprintAndStamina(DeltaSeconds);
+	UpdateMovement(DeltaSeconds);
+	UpdateStamina(DeltaSeconds);
 }
 
-void AEWCharacter::UpdateSprintAndStamina(float DeltaSeconds)
+void AEWCharacter::UpdateMovement(float DeltaSeconds)
 {
 	UCharacterMovementComponent* Movement = GetCharacterMovement();
-	const float Stamina = Attributes->GetStamina();
+	const bool bHasInput = !Movement->GetCurrentAcceleration().IsNearlyZero();
 
-	if (bExhausted && Stamina >= SprintRecoverStamina)
+	if (bExhausted && Attributes->GetStamina() >= SprintRecoverStamina)
 	{
 		bExhausted = false;
 	}
 
-	const bool bMoving = GetVelocity().Size2D() > 10.f;
-	// in de lucht blijft de toestand gelijk, zodat een sprintsprong zijn vaart houdt
+	// in de lucht blijft het tempo gelijk, zodat een sprintsprong zijn vaart houdt
 	if (Movement->IsMovingOnGround())
 	{
-		const bool bOverburdened = Inventory->IsOverburdened();
-		bIsSprinting = bWantsToSprint && !bExhausted && !bOverburdened && bMoving;
-		const float TargetSpeed = bIsSprinting ? SprintSpeed : RunSpeed * (bOverburdened ? OverburdenedSpeedScale : 1.f);
-		Movement->MaxWalkSpeed = FMath::FInterpConstantTo(Movement->MaxWalkSpeed, TargetSpeed, DeltaSeconds, SpeedBlendRate);
+		// sprinten kan alleen ongeveer in de kijkrichting (zoals het Game Animation Sample)
+		const float TurnAngle = bHasInput ? FMath::Abs(FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Movement->GetCurrentAcceleration().Rotation().Yaw)) : 180.f;
+		const bool bCanSprint = bWantsToSprint && !bExhausted && !Inventory->IsOverburdened() && bHasInput && (!IsStrafing() || TurnAngle < 50.f);
+		Gait = bCanSprint ? EEWGait::Sprint : (bWantsToWalk ? EEWGait::Walk : EEWGait::Run);
 	}
-	CameraRig->SetSprinting(bIsSprinting);
+	CameraRig->SetSprinting(Gait == EEWGait::Sprint);
+
+	Movement->MaxAcceleration = GroundAcceleration;
+	Movement->BrakingDecelerationWalking = bHasInput ? BrakingWithInput : BrakingWithoutInput;
+	Movement->BrakingFriction = bHasInput ? 0.f : 3.f;
+	Movement->MaxWalkSpeed = CalculateMaxSpeed();
+	// in de lucht langzaam draaien, op de grond direct (de animatie toont de draai)
+	Movement->RotationRate = FRotator(0.f, Movement->IsFalling() ? 200.f : -1.f, 0.f);
+}
+
+float AEWCharacter::CalculateMaxSpeed() const
+{
+	const FVector& Speeds = Gait == EEWGait::Sprint ? SprintSpeeds : (Gait == EEWGait::Walk ? WalkSpeeds : RunSpeeds);
+	float Speed = Speeds.X;
+
+	// tijdens strafen: vooruit -> zijwaarts -> achteruit naar gelang de hoek tussen looprichting en lichaam
+	if (IsStrafing())
+	{
+		const float Angle = FMath::Abs(UKismetAnimationLibrary::CalculateDirection(GetVelocity(), GetActorRotation()));
+		Speed = Angle <= 90.f ? FMath::GetMappedRangeValueClamped(FVector2D(0.f, 90.f), FVector2D(Speeds.X, Speeds.Y), Angle)
+		                      : FMath::GetMappedRangeValueClamped(FVector2D(90.f, 180.f), FVector2D(Speeds.Y, Speeds.Z), Angle);
+	}
+	return Speed * (Inventory->IsOverburdened() ? OverburdenedSpeedScale : 1.f);
+}
+
+void AEWCharacter::UpdateStamina(float DeltaSeconds)
+{
+	const float Stamina = Attributes->GetStamina();
+	const bool bSprintingNow = Gait == EEWGait::Sprint && GetVelocity().Size2D() > 10.f;
 
 	float NewStamina = Stamina;
-	if (bIsSprinting)
+	if (bSprintingNow)
 	{
 		TimeSinceSprint = 0.f;
 		NewStamina -= SprintStaminaCost * DeltaSeconds;

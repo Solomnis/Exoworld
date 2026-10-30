@@ -15,6 +15,15 @@ class UInputAction;
 class USpringArmComponent;
 struct FInputActionValue;
 
+/** Looptempo; de waarden komen overeen met E_Gait van de Motion Matching-AnimBP (Walk/Run/Sprint). */
+UENUM(BlueprintType)
+enum class EEWGait : uint8
+{
+	Walk,
+	Run,
+	Sprint
+};
+
 /**
  * Het speelbare personage van Exoworld (derde persoon).
  * - Enhanced Input: lopen, kijken, springen, sprinten, lock-on, schouder wisselen
@@ -44,7 +53,33 @@ public:
 
 	/** True als het personage op dit moment echt sprint (knop vast, genoeg uithoudingsvermogen, in beweging). */
 	UFUNCTION(BlueprintPure, Category = "Movement")
-	bool IsSprinting() const { return bIsSprinting; }
+	bool IsSprinting() const { return Gait == EEWGait::Sprint; }
+
+	// --- Voor de AnimBP (Motion Matching) ---
+
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	EEWGait GetGait() const { return Gait; }
+
+	/** Gait als getal (0 = wandelen, 1 = rennen, 2 = sprinten), handig in Blueprint-selects. */
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	int32 GetGaitIndex() const { return static_cast<int32>(Gait); }
+
+	/** True als het personage naar de camera gericht blijft (lock-on) i.p.v. naar de looprichting. */
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	bool IsStrafing() const;
+
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	bool WantsToWalk() const { return bWantsToWalk; }
+
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	bool WantsToSprint() const { return bWantsToSprint; }
+
+	/** Kort na een landing (0,3 s) true; de AnimBP kiest dan een landingsanimatie. */
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	bool WasJustLanded() const { return bJustLanded; }
+
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	FVector GetLandVelocity() const { return LandVelocity; }
 
 	// --- Invoer, ook aan te roepen vanuit UI of Blueprints ---
 
@@ -81,10 +116,15 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoQuickLoad();
 
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	virtual void DoToggleWalk();
+
 protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	virtual void Landed(const FHitResult& Hit) override;
 
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
@@ -121,23 +161,38 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> QuickLoadAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> WalkAction;
+
 	// --- Beweging ---
 
-	/** Normaal looptempo (~3,5 m/s, rustig rennen). */
-	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, Units = "cm/s"))
-	float RunSpeed = 350.f;
+	// Snelheden per looptempo in cm/s: X = vooruit, Y = zijwaarts, Z = achteruit (zijwaarts/achteruit
+	// alleen tijdens strafen). Afgestemd op de animaties van het Game Animation Sample; andere waarden
+	// laten de voeten glijden.
 
-	/** Sprinttempo (~6,5 m/s). */
-	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, Units = "cm/s"))
-	float SprintSpeed = 650.f;
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	FVector WalkSpeeds = FVector(200.f, 180.f, 150.f);
+
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	FVector RunSpeeds = FVector(500.f, 350.f, 300.f);
+
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	FVector SprintSpeeds = FVector(700.f, 700.f, 700.f);
 
 	/** Snelheidsfactor als de inventaris te zwaar is (en dan niet sprinten). */
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, ClampMax = 1))
 	float OverburdenedSpeedScale = 0.6f;
 
-	/** Hoe snel de maximale snelheid tussen lopen en sprinten overgaat (cm/s per seconde). */
+	/** Versnelling op de grond (cm/s²). */
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0))
-	float SpeedBlendRate = 900.f;
+	float GroundAcceleration = 800.f;
+
+	/** Afremmen met / zonder stuurinvoer (cm/s²). */
+	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0))
+	float BrakingWithInput = 500.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0))
+	float BrakingWithoutInput = 2000.f;
 
 	// --- Uithoudingsvermogen ---
 
@@ -161,8 +216,15 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement")
 	bool bWantsToSprint = false;
 
+	/** Wandelen in plaats van rennen (aan/uit). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement")
+	bool bWantsToWalk = false;
+
 private:
-	void UpdateSprintAndStamina(float DeltaSeconds);
+	/** Looptempo, snelheid, remmen en draaien bijwerken; draait vóór de CharacterMovement-tick. */
+	void UpdateMovement(float DeltaSeconds);
+	void UpdateStamina(float DeltaSeconds);
+	float CalculateMaxSpeed() const;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<USpringArmComponent> CameraBoom;
@@ -186,7 +248,10 @@ private:
 	UPROPERTY()
 	TObjectPtr<UEWAttributeSet> Attributes;
 
-	bool bIsSprinting = false;
+	EEWGait Gait = EEWGait::Run;
+	bool bJustLanded = false;
+	FVector LandVelocity = FVector::ZeroVector;
+	FTimerHandle JustLandedTimer;
 	bool bExhausted = false;
 	float TimeSinceSprint = 0.f;
 };

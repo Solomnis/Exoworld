@@ -1,0 +1,35 @@
+"""Zet het spelerspersonage op de Motion Matching-AnimBP uit het Game Animation Sample (idempotent).
+
+- BP_ThirdPersonCharacter implementeert BPI_SandboxCharacter_Pawn (de AnimBP vraagt daarmee de toestand op)
+- mesh = SKM_UEFN_Mannequin (het skelet van de MM-animaties), AnimClass = SandboxCharacter_CMC_ABP
+
+Vereist: Tools/Unreal/migrate_gasp.py is gedraaid. De functie Get_PropertiesForAnimation wordt daarna via
+de MCP (graph-DSL) ingevuld; zie docs/SESSION_LOG.md.
+
+Headless:  UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script="<pad>" -nullrhi -unattended
+"""
+import unreal
+
+CHARACTER_BP = "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter"
+INTERFACE_BP = "/Game/Blueprints/BPI_SandboxCharacter_Pawn"
+MESH = "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin"
+ANIM_BP = "/Game/Blueprints/SandboxCharacter_CMC_ABP"
+
+bp = unreal.load_asset(CHARACTER_BP)
+interface = unreal.load_asset(INTERFACE_BP).generated_class()
+anim_class = unreal.load_asset(ANIM_BP).generated_class()
+
+ok = unreal.EWEditorBlueprintLibrary.add_interface_to_blueprint(bp, interface)
+unreal.log(f"[EW] interface: {ok}")
+
+cdo = unreal.get_default_object(bp.generated_class())
+mesh_comp = cdo.get_editor_property("mesh")
+mesh_comp.set_editor_property("skeletal_mesh_asset", unreal.load_asset(MESH))
+mesh_comp.set_editor_property("anim_class", anim_class)
+# zelfde plaatsing als de UE5-mannequin: voeten op de onderkant van de capsule, kijkend langs +X
+mesh_comp.set_editor_property("relative_location", unreal.Vector(0, 0, -96))
+mesh_comp.set_editor_property("relative_rotation", unreal.Rotator(0, 0, -90))
+
+unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False)
+unreal.log(f"[EW] mesh={mesh_comp.get_editor_property('skeletal_mesh_asset').get_name()} anim={mesh_comp.get_editor_property('anim_class').get_name()}")

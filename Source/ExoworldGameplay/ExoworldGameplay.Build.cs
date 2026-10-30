@@ -18,7 +18,8 @@ public class ExoworldGameplay : ModuleRules
 			"ExoworldCore",
 			"UMG",
 			"Slate",
-			"SlateCore"
+			"SlateCore",
+			"AnimGraphRuntime"
 		});
 	}
 }

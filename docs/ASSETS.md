@@ -15,4 +15,13 @@ Eigen assets die ernaar verwijzen werken pas als deze pakketten aanwezig zijn.
 | `Content/LookWindowPack01` | Uit het raam kijken (in-place en root motion) | NPC-gedrag |
 | `Content/LocomotionAnimPack` | **Onvolledig binnengekomen** (alleen de demokaart); opnieuw toevoegen | — |
 
+## Game Animation Sample (Epic, 5.8)
+
+Apart project in `oefenen games\GameAnimationSample`. De Motion Matching-AnimBP `SandboxCharacter_CMC_ABP`
+met alle afhankelijkheden (UEFN-mannequin, ~900 animaties, PoseSearch-databases, choosers, foley) wordt
+gemigreerd met `Tools/Unreal/migrate_gasp.py` naar `/Game/Blueprints`, `/Game/Characters/UEFN_Mannequin`,
+`/Game/Audio` en `/Game/Misc` (~1 GB, niet in git). Plugins daarvoor staan aan in `ExoWorld.uproject`.
+
+## Opmerking
+
 Alle pakketten gebruiken het UE5-mannequinskelet; elk heeft een eigen kopie van `SK_Mannequin`.

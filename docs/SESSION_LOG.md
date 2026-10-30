@@ -49,6 +49,20 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - De MCP kan geen AnimGraphs bewerken (graph-DSL alleen voor Blueprint-graphs), dus een Motion Matching-
   AnimBP bouwen gaat niet automatisch. Plan: Game Animation Sample als apart project laten aanmaken en de
   MM-opzet headless migreren (AssetTools.migrate_packages via -run=pythonscript).
+- GASP-project (5.8) aangemaakt door de gebruiker. Afhankelijkheden: de CMC-AnimBP hangt niet van het
+  GASP-personage of de input af, alleen van `BPI_SandboxCharacter_Pawn` (+ ~1 GB UEFN-animaties, PSD's,
+  choosers, foley). Het GASP-personage zou 3,6 GB extra meeslepen (Echo, Paragon, MetaHumans) -> niet.
+- Migratie headless in het GASP-project (`migrate_packages`, geen botsingen). Plugins erbij: Chooser,
+  DrawDebugLibrary, CurveExpression, MovieSceneAnimMixer, AnimationLocomotionLibrary, Mover.
+  Foley-/MotionMatching-tags in `Config/Tags/GameAnimationSample.ini` (anders ~2900 tag-waarschuwingen).
+- `UEWEditorBlueprintLibrary::AddInterfaceToBlueprint` (ExoworldEditor), want Python/MCP kunnen geen
+  interface aan een BP toevoegen. Interface-implementatie in BP via graph-DSL. Lessen: `select` met
+  enum-namen werkt niet op enum-pinnen -> `BytetoEnumE_X` met het volgnummer; `Pawn|GetControlRotation`
+  pakt de Controller-variant -> `Pawn|GetBaseAimRotation`.
+- AEWCharacter: Gait (Walk/Run/Sprint) met GASP-snelheden 200/500/700 (strafen per richting), versnelling
+  800, remmen 500/2000, draaisnelheid -1 op de grond (de animatie toont het draaien), Landed -> JustLanded.
+  Tick vóór CMC en mesh (AddTickPrerequisiteActor).
+- PIE: UEFN-mannequin in rusthouding, AnimBP draait. Lopen zelf nog niet getest (geen invoer mogelijk).
 
 ---
 
