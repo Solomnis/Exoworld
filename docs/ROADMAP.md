@@ -173,7 +173,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Interaction.Door/Pickup/Sit/Ladder bestaan; zitten en ladders wachten op animaties (Game Animation Sample))*
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
-- [ ] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
+- [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
+      *(2026-10-30: `UEWSaveSubsystem` + `UEWSaveGame` + `IEWSaveable` (SaveGame-velden), opgepakte actors
+      blijven weg, wereldfeiten (`ew.Fact`), F5/F9 en `ew.Save`/`ew.Load`; headless getest)*
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.

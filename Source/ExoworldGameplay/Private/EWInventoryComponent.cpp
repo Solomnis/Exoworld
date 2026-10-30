@@ -101,6 +101,12 @@ int32 UEWInventoryComponent::RemoveItem(UEWItemDefinition* Item, int32 Count)
 	return Removed;
 }
 
+void UEWInventoryComponent::SetEntries(const TArray<FEWInventoryEntry>& NewEntries)
+{
+	Entries = NewEntries;
+	OnInventoryChanged.Broadcast();
+}
+
 int32 UEWInventoryComponent::CountItem(const UEWItemDefinition* Item) const
 {
 	int32 Total = 0;

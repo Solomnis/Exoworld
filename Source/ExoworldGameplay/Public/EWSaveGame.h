@@ -1,0 +1,90 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/SaveGame.h"
+#include "GameplayTagContainer.h"
+#include "EWSaveGame.generated.h"
+
+/** Opgeslagen voorwerp in de inventaris. */
+USTRUCT()
+struct FEWSavedInventoryEntry
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	FSoftObjectPath Item;
+
+	UPROPERTY()
+	int32 Count = 0;
+
+	UPROPERTY()
+	FGameplayTag Slot;
+};
+
+/** Opgeslagen toestand van de speler. */
+USTRUCT()
+struct FEWSavedPlayer
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	FTransform Transform;
+
+	UPROPERTY()
+	FRotator ControlRotation = FRotator::ZeroRotator;
+
+	/** Basiswaarde per attribuut, op naam (bijv. "Stamina"). */
+	UPROPERTY()
+	TMap<FName, float> Attributes;
+
+	UPROPERTY()
+	TArray<FEWSavedInventoryEntry> Inventory;
+};
+
+/** Opgeslagen SaveGame-velden van één actor in het level. */
+USTRUCT()
+struct FEWSavedActor
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	TArray<uint8> Data;
+};
+
+/**
+ * Eén savebestand: speler + wereld. De wereld bestaat uit de toestand van IEWSaveable-actors
+ * (op actornaam, die is stabiel in World Partition), actors die uit het level verdwenen zijn
+ * (opgepakt, vernietigd) en wereldfeiten voor het latere causaliteitssysteem.
+ */
+UCLASS()
+class EXOWORLDGAMEPLAY_API UEWSaveGame : public USaveGame
+{
+	GENERATED_BODY()
+
+public:
+	/** Ophogen bij een formaatwijziging; oudere saves kunnen dan omgezet of geweigerd worden. */
+	static constexpr int32 CurrentVersion = 1;
+
+	UPROPERTY()
+	int32 Version = CurrentVersion;
+
+	UPROPERTY()
+	FDateTime SavedAt;
+
+	/** Pakketnaam van de kaart, zonder PIE-voorvoegsel. */
+	UPROPERTY()
+	FString MapPackage;
+
+	UPROPERTY()
+	FEWSavedPlayer Player;
+
+	UPROPERTY()
+	TMap<FName, FEWSavedActor> Actors;
+
+	UPROPERTY()
+	TSet<FName> RemovedActors;
+
+	/** Wereldfeiten, bijv. "Quest.Molen.Afgebrand" = 1. */
+	UPROPERTY()
+	TMap<FName, int32> Facts;
+};

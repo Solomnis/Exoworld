@@ -8,6 +8,7 @@
 #include "EWCameraRigComponent.h"
 #include "EWInteractorComponent.h"
 #include "EWInventoryComponent.h"
+#include "EWSaveSubsystem.h"
 #include "ExoworldCore.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -84,6 +85,8 @@ void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Input->BindAction(LockOnAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleLockOn);
 	Input->BindAction(SwapShoulderAction, ETriggerEvent::Started, this, &AEWCharacter::DoSwapShoulder);
 	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AEWCharacter::DoInteract);
+	Input->BindAction(QuickSaveAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickSave);
+	Input->BindAction(QuickLoadAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickLoad);
 }
 
 void AEWCharacter::Move(const FInputActionValue& Value)
@@ -157,6 +160,22 @@ void AEWCharacter::DoSwapShoulder()
 void AEWCharacter::DoInteract()
 {
 	Interactor->Interact();
+}
+
+void AEWCharacter::DoQuickSave()
+{
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+	{
+		Saves->SaveToSlot(UEWSaveSubsystem::QuickSlot);
+	}
+}
+
+void AEWCharacter::DoQuickLoad()
+{
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+	{
+		Saves->LoadFromSlot(UEWSaveSubsystem::QuickSlot);
+	}
 }
 
 void AEWCharacter::Tick(float DeltaSeconds)

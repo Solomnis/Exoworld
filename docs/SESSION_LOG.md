@@ -36,6 +36,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Automatische tests `Exoworld.Inventory.*` (4/4 groen) via `Tools/Scripts/Run-Tests.ps1` (headless, kan met de editor open).
   MCP set_properties: FText als string, tag-arrays als `[{"tagName":"..."}]`.
 - Let op: PowerShell `Set-Content -Encoding utf8` zet een BOM en `.Replace` faalt stil op CRLF; docs via Python bewerken.
+- Save/Load: wereldtoestand leeft in `UEWSaveSubsystem` (GameInstance). IEWSaveable-actors melden zich in
+  BeginPlay (krijgen toestand terug of worden verwijderd) en geven hem af bij EndPlay RemovedFromWorld
+  (World Partition-streaming). Laden zet de toestand klaar en opent de kaart opnieuw; de speler wordt na
+  PostLoadMapWithWorld + 1 tick hersteld (transform, attributen, inventaris). Actor-ID = actornaam.
+- Headless test: `-game -nullrhi -ExecCmds="ew.Fact ...,ew.Save Test,...,ew.Load Test,..."` met
+  `-csvCaptureFrames=400 -ExitAfterCsvProfiling` om vanzelf te stoppen: feit terug, 5 actors, speler hersteld.
+- Nog niet: actors die tijdens het spel gespawnd worden (alleen geplaatste actors), meerdere kaarten tegelijk.
 
 ---
 

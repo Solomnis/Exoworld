@@ -35,6 +35,7 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
+- **Opslaan/laden**: F5/F9 (slot 'Quick'), `ew.Save`/`ew.Load [slot]`, wereldfeiten `ew.Fact naam [waarde]`.
 - **Inventaris**: riem/buidel/rug met gewicht, overbelast > 25 kg; console `ew.Inventory`; tests `Tools/Scripts/Run-Tests.ps1`.
 - **Interactie**: E / X-knop; deur in de schaalmuur en een kistje op L_Proving_Flat (getest via screenshot).
 - **AEWCharacter** (ExoworldGameplay): speler met GAS-attributen (gezondheid, uithoudingsvermogen, honger,
@@ -51,6 +52,5 @@
 - (optioneel) Uithoudingsvermogen voelen: ~8 s sprinten tot uitgeput; in Play `showdebug abilitysystem` toont de waarden.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Save/Load-fundament
-2. Motion Matching + voet-/kijk-IK + zitten/ladders: zodra de gebruiker het Game Animation Sample (Fab) heeft gedownload
+1. Motion Matching + voet-/kijk-IK + zitten/ladders: zodra de gebruiker het Game Animation Sample (Fab) heeft gedownload
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

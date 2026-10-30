@@ -75,6 +75,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoInteract();
 
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	virtual void DoQuickSave();
+
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	virtual void DoQuickLoad();
+
 protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -108,6 +114,12 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> InteractAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> QuickSaveAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> QuickLoadAction;
 
 	// --- Beweging ---
 

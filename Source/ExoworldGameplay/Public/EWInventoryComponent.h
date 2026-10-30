@@ -87,6 +87,9 @@ public:
 
 	const TArray<FEWInventoryEntry>& GetEntries() const { return Entries; }
 
+	/** Vervangt de hele inhoud (bij laden). */
+	void SetEntries(const TArray<FEWInventoryEntry>& NewEntries);
+
 	/** Leesbare samenvatting voor debug/log. */
 	FString Describe() const;
 

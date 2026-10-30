@@ -3,6 +3,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "EWGameplayTags.h"
 #include "EWInteractableComponent.h"
+#include "EWSaveSubsystem.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
@@ -56,6 +57,26 @@ void AEWDoor::BeginPlay()
 {
 	Super::BeginPlay();
 	Interactable->OnInteracted.AddDynamic(this, &AEWDoor::HandleInteracted);
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+	{
+		Saves->RegisterSaveable(this);
+	}
+}
+
+void AEWDoor::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+	{
+		Saves->UnregisterSaveable(this, EndPlayReason);
+	}
+	Super::EndPlay(EndPlayReason);
+}
+
+void AEWDoor::OnStateLoaded()
+{
+	// meteen in de bewaarde stand, zonder animatie
+	Hinge->SetRelativeRotation(FRotator(0.f, TargetYaw, 0.f));
+	UpdatePrompt();
 }
 
 void AEWDoor::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)

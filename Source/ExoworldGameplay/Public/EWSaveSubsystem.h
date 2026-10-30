@@ -1,0 +1,69 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "EWSaveGame.h"
+#include "Subsystems/GameInstanceSubsystem.h"
+#include "EWSaveSubsystem.generated.h"
+
+/**
+ * Opslaan en laden van de spelwereld.
+ *
+ * De wereldtoestand leeft hier zolang het spel draait (ook als World Partition delen uitlaadt):
+ * - IEWSaveable-actors melden zich in BeginPlay (RegisterSaveable) en krijgen dan hun bewaarde
+ *   toestand terug, of worden verwijderd als ze eerder opgepakt/vernietigd zijn;
+ * - bij uitladen (EndPlay RemovedFromWorld) geven ze hun toestand terug (UnregisterSaveable);
+ * - wereldfeiten (SetFact/GetFact) zijn de basis voor het causaliteitssysteem.
+ * Laden opent altijd de kaart opnieuw, zodat ook teruggekeerde actors weer verschijnen.
+ */
+UCLASS()
+class EXOWORLDGAMEPLAY_API UEWSaveSubsystem : public UGameInstanceSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	static UEWSaveSubsystem* Get(const UObject* WorldContext);
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Save")
+	bool SaveToSlot(const FString& Slot);
+
+	UFUNCTION(BlueprintCallable, Category = "Save")
+	bool LoadFromSlot(const FString& Slot);
+
+	// --- Actors ---
+
+	void RegisterSaveable(AActor* Actor);
+	void UnregisterSaveable(AActor* Actor, EEndPlayReason::Type Reason);
+
+	/** Voor actors die blijvend uit de wereld gaan (opgepakt, vernietigd). */
+	void MarkActorRemoved(AActor* Actor);
+
+	// --- Wereldfeiten ---
+
+	UFUNCTION(BlueprintCallable, Category = "Save|Facts")
+	void SetFact(FName Fact, int32 Value);
+
+	UFUNCTION(BlueprintPure, Category = "Save|Facts")
+	int32 GetFact(FName Fact, int32 Default = 0) const;
+
+	static const FString QuickSlot;
+
+private:
+	static void WriteActor(AActor* Actor, FEWSavedActor& Out);
+	static void ReadActor(AActor* Actor, const FEWSavedActor& In);
+
+	void CapturePlayer(FEWSavedPlayer& Out) const;
+	void ApplyPendingPlayer();
+	void HandlePostLoadMap(UWorld* World);
+
+	TMap<FName, FEWSavedActor> ActorStates;
+	TSet<FName> RemovedActors;
+	TMap<FName, int32> Facts;
+	TArray<TWeakObjectPtr<AActor>> Saveables;
+
+	TOptional<FEWSavedPlayer> PendingPlayer;
+	int32 PlayerApplyAttempts = 0;
+	FDelegateHandle PostLoadMapHandle;
+};

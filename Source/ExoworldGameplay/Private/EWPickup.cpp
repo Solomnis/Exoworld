@@ -5,6 +5,7 @@
 #include "EWInteractableComponent.h"
 #include "EWInventoryComponent.h"
 #include "EWItemDefinition.h"
+#include "EWSaveSubsystem.h"
 #include "Engine/StaticMesh.h"
 #include "ExoworldCore.h"
 #include "UObject/ConstructorHelpers.h"
@@ -42,6 +43,19 @@ void AEWPickup::BeginPlay()
 	{
 		Interactable->ObjectName = Item->DisplayName;
 	}
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+	{
+		Saves->RegisterSaveable(this);
+	}
+}
+
+void AEWPickup::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+	{
+		Saves->UnregisterSaveable(this, EndPlayReason);
+	}
+	Super::EndPlay(EndPlayReason);
 }
 
 void AEWPickup::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
@@ -59,6 +73,10 @@ void AEWPickup::HandleInteracted(UEWInteractableComponent* InInteractable, AActo
 	if (Left == 0)
 	{
 		Interactable->bEnabled = false;
+		if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
+		{
+			Saves->MarkActorRemoved(this);
+		}
 		Destroy();
 	}
 	else

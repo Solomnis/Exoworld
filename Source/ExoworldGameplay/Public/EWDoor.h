@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "EWSaveable.h"
 #include "GameFramework/Actor.h"
 #include "EWDoor.generated.h"
 
@@ -13,7 +14,7 @@ class UStaticMeshComponent;
  * Het blad is voorlopig een geschaalde kubus; later een echte mesh via de Blender-pipeline.
  */
 UCLASS(ClassGroup = (Exoworld))
-class EXOWORLDGAMEPLAY_API AEWDoor : public AActor
+class EXOWORLDGAMEPLAY_API AEWDoor : public AActor, public IEWSaveable
 {
 	GENERATED_BODY()
 
@@ -36,7 +37,9 @@ public:
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaSeconds) override;
+	virtual void OnStateLoaded() override;
 
 private:
 	UFUNCTION()
@@ -53,5 +56,7 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Door")
 	TObjectPtr<UEWInteractableComponent> Interactable;
 
+	/** Doelstand van het scharnier; 0 = dicht. Wordt opgeslagen. */
+	UPROPERTY(SaveGame)
 	float TargetYaw = 0.f;
 };
