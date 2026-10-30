@@ -73,6 +73,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   floor ~45 graden). Trap: stilstaand staan de voeten goed (voet-IK van GASP werkt), lopend clipt het
   (capsule stapt per trede). Oplossing: onzichtbare helling `Stair_PawnRamp` (30,96 graden, door de neuzen),
   profiel InvisibleWall (blokkeert de capsule, niet Visibility). Regel toegevoegd aan CLAUDE.md.
+- Gebruiker: trap "werkt nu perfect".
+- Lichaamslaag zonder AnimGraph-werk: `UEWAnimInstance` + `FEWAnimInstanceProxy::Evaluate_WithRoot` evalueert
+  eerst de graph (`EvaluateAnimationNode_WithRoot`) en draait daarna in componentruimte (FCSPose,
+  SafeSetCSBoneTransforms) spine_02..head: kijk-yaw/pitch verdeeld over de botten, ademhaling (sinus op
+  spine_03-05), vooroverhangen bij vermoeidheid (1 - stamina). Alleen op de hoofdgraph (InRootNode == RootNode).
+  De GASP-AnimBP is herouderd via `setup_motion_matching.py` (reparent_blueprint).
+- Test in PIE: lichaam 70 graden gedraaid (RootComponent via MCP), camera vooruit -> romp/hoofd kijken vooruit.
 
 ---
 

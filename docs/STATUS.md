@@ -51,12 +51,11 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Testen op L_Proving_Flat: hurken (C / B-knop) en sluipen, de trap (10 treden van 18 cm) en de
-  hellingen van 15°, 35° en 50° (de laatste hoort te steil te zijn). Melden hoe het oogt.
+- Beoordelen: kijk-IK (hoofd/rug draaien mee met de camera), ademhaling in rust, en na lang sprinten:
+  snellere ademhaling en vooroverhangen. Waarden zijn instelbaar in de AnimBP (categorie Body Layer).
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Motion Matching afstellen na de test (sluipen/hurken, hellingen, trappen)
-2. Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding (GASP heeft al voet-IK in de AnimBP)
-3. Zitten en ladders (interactietags bestaan al)
+1. Contextuele animaties: deur, oppakken, bedienen, contact, parkour/klimmen, zitten/ladders
+   (montages + Motion Warping; GASP heeft traversal; Fab-pakketten nog compatibel maken met het UEFN-skelet)
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

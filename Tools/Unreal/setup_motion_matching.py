@@ -2,6 +2,7 @@
 
 - BP_ThirdPersonCharacter implementeert BPI_SandboxCharacter_Pawn (de AnimBP vraagt daarmee de toestand op)
 - mesh = SKM_UEFN_Mannequin (het skelet van de MM-animaties), AnimClass = SandboxCharacter_CMC_ABP
+- de AnimBP krijgt UEWAnimInstance als ouder (kijk-IK, ademhaling, vermoeidheid in C++)
 
 Vereist: Tools/Unreal/migrate_gasp.py is gedraaid. De functie Get_PropertiesForAnimation wordt daarna via
 de MCP (graph-DSL) ingevuld; zie docs/SESSION_LOG.md.
@@ -17,7 +18,14 @@ ANIM_BP = "/Game/Blueprints/SandboxCharacter_CMC_ABP"
 
 bp = unreal.load_asset(CHARACTER_BP)
 interface = unreal.load_asset(INTERFACE_BP).generated_class()
-anim_class = unreal.load_asset(ANIM_BP).generated_class()
+
+anim_bp = unreal.load_asset(ANIM_BP)
+if unreal.BlueprintEditorLibrary.get_blueprint_parent_class(anim_bp) != unreal.EWAnimInstance.static_class():
+    unreal.BlueprintEditorLibrary.reparent_blueprint(anim_bp, unreal.EWAnimInstance.static_class())
+    unreal.BlueprintEditorLibrary.compile_blueprint(anim_bp)
+    unreal.EditorAssetLibrary.save_loaded_asset(anim_bp, only_if_is_dirty=False)
+unreal.log(f"[EW] AnimBP-ouder: {unreal.BlueprintEditorLibrary.get_blueprint_parent_class(anim_bp).get_name()}")
+anim_class = anim_bp.generated_class()
 
 ok = unreal.EWEditorBlueprintLibrary.add_interface_to_blueprint(bp, interface)
 unreal.log(f"[EW] interface: {ok}")

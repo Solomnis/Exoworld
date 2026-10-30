@@ -162,14 +162,19 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       *(2026-10-30: `AEWCharacter` in ExoworldGameplay met camera-rig, sprinten en `UEWAttributeSet`;
       sprinten kost uithoudingsvermogen (12/s, herstel 15/s na 1 s, uitgeput tot 25).
       BP_ThirdPersonCharacter is erop overgezet; het template-personage is weer origineel)*
-- [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
+- [x] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
       trappen
       *(2026-10-30: Motion Matching-AnimBP uit het Game Animation Sample gemigreerd (`Tools/Unreal/migrate_gasp.py`),
       BP_ThirdPersonCharacter implementeert `BPI_SandboxCharacter_Pawn` (`setup_motion_matching.py` +
       `GetPropertiesForAnimation.dsl`), mesh = UEFN-mannequin. Wandelen (Alt) / rennen / sprinten met de
       GASP-snelheden. Starts/stops/pivots komen uit de PSD's. Sluipen/hellingen/trappen nog te testen)*
       Getest door de gebruiker: "het werkt goed" (2026-10-30)
+      Hurken (C), hellingen 15/35 graden en de trap (met onzichtbare pawn-helling) getest: "werkt nu perfect"
 - [ ] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
+      *(2026-10-30: voet-IK zit in de GASP-AnimBP. Kijk-IK, ademhaling en vermoeidheid in C++: de AnimBP is
+      herouderd op `UEWAnimInstance`, die na de graph rug/nek/hoofd draait (kijkrichting camera, begrensd 70/35
+      graden), de borst laat ademen (14 -> 45 per minuut) en bij lage stamina voorover laat hangen.
+      Kijk-IK gezien in PIE; ademhaling/vermoeidheid nog te beoordelen door de gebruiker)*
 - [ ] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
       *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
       bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
