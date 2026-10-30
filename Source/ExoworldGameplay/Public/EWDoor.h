@@ -47,6 +47,9 @@ private:
 
 	void UpdatePrompt();
 
+	/** Duwkant van de klink: dicht = van beide kanten; open = alleen de kant waarvan de deur weg beweegt. */
+	void UpdateApproach();
+
 	UPROPERTY(VisibleAnywhere, Category = "Door")
 	TObjectPtr<USceneComponent> Hinge;
 

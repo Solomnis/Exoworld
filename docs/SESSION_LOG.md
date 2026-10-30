@@ -102,6 +102,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   - Deur kreeg een `Handle` aan de vrije rand (draait mee); deur links AS_OpenDoor, rechts PushButton_R x1,6.
   - Spiegelen van animaties niet gedaan: geen MirrorDataTable in GASP/pakketten.
 - Editor sloot één keer niet binnen 2 minuten (geen dialoog zichtbaar); tweede CloseMainWindow werkte.
+- Test gebruiker: lamp rechts goed, links vervormt de arm; deur van buiten goed; in de deurpost sluiten
+  clipt; van binnen oogt het vreemd. Aanpassingen:
+  - Elleboog-pool vast t.o.v. het lichaam (naar buiten/omlaag/iets achter) i.p.v. uit de animatie;
+    IK-gewicht zakt naar 35% als de animatie-hand 25-55 cm van het doel zit.
+  - Contactmomenten gemeten met `Tools/Unreal/measure_contact_times.py` (verste reik van de hand):
+    AS_OpenDoor 0,79 s (duw begint ~0,55), PushButton_R 1,35 s, PressButton_L 1,21 s (was 1,5 -> oorzaak).
+  - Deur: open = alleen van de duwkant te bedienen (klink draait 180 graden mee), en het blad stopt als het
+    in de nieuwe stand een pawn zou raken (ComponentOverlapMulti). Include: Engine/OverlapResult.h.
 
 ---
 

@@ -5,6 +5,9 @@
 #include "EWInteractableComponent.h"
 #include "EWSaveSubsystem.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/OverlapResult.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -85,6 +88,7 @@ void AEWDoor::OnStateLoaded()
 	// meteen in de bewaarde stand, zonder animatie
 	Hinge->SetRelativeRotation(FRotator(0.f, TargetYaw, 0.f));
 	UpdatePrompt();
+	UpdateApproach();
 }
 
 void AEWDoor::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
@@ -100,6 +104,7 @@ void AEWDoor::HandleInteracted(UEWInteractableComponent* InInteractable, AActor*
 		TargetYaw = Local.X >= 0.f ? OpenAngle : -OpenAngle;
 	}
 	UpdatePrompt();
+	UpdateApproach();
 	SetActorTickEnabled(true);
 }
 
@@ -109,11 +114,35 @@ void AEWDoor::Tick(float DeltaSeconds)
 
 	const float Speed = OpenAngle / OpenTime;
 	const float Yaw = FMath::FInterpConstantTo(Hinge->GetRelativeRotation().Yaw, TargetYaw, DeltaSeconds, Speed);
+
+	// komt het deurblad in de nieuwe stand tegen iemand aan, dan blijft de deur staan waar hij is
+	const FTransform HingeWorld = FTransform(FRotator(0.f, Yaw, 0.f), Hinge->GetRelativeLocation()) * GetRootComponent()->GetComponentTransform();
+	const FTransform PanelWorld = Panel->GetRelativeTransform() * HingeWorld;
+	TArray<FOverlapResult> Overlaps;
+	FComponentQueryParams Params(SCENE_QUERY_STAT(EWDoorSwing), this);
+	if (GetWorld()->ComponentOverlapMulti(Overlaps, Panel, PanelWorld.GetLocation(), PanelWorld.GetRotation(), Params, FCollisionObjectQueryParams(ECC_Pawn)))
+	{
+		TargetYaw = Hinge->GetRelativeRotation().Yaw;
+		UpdatePrompt();
+		UpdateApproach();
+		SetActorTickEnabled(false);
+		return;
+	}
+
 	Hinge->SetRelativeRotation(FRotator(0.f, Yaw, 0.f));
 	if (FMath::IsNearlyEqual(Yaw, TargetYaw))
 	{
 		SetActorTickEnabled(false);
 	}
+}
+
+void AEWDoor::UpdateApproach()
+{
+	// Bij een open deur beweegt de klink bij het sluiten langs de as van het scharnier: bij positieve hoek naar
+	// +X (lokaal), bij negatieve naar -X. De speler staat aan de andere kant en duwt hem dus van zich af.
+	Interactable->bTwoSided = !IsOpen();
+	const float HandleYaw = IsOpen() && TargetYaw > 0.f ? 180.f : 0.f;
+	Handle->SetRelativeRotation(FRotator(0.f, HandleYaw, 0.f));
 }
 
 void AEWDoor::UpdatePrompt()

@@ -200,14 +200,11 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 	const FTransform LowerAnim = CSPose.GetComponentSpaceTransform(LowerIndex);
 	const FTransform HandAnim = CSPose.GetComponentSpaceTransform(HandIndex);
 
-	// elleboog-richting: weg van de lijn schouder-hand, zoals de animatie hem al buigt
-	const FVector Mid = (UpperAnim.GetLocation() + HandAnim.GetLocation()) * 0.5f;
-	FVector Bend = LowerAnim.GetLocation() - Mid;
-	if (Bend.SizeSquared() < 1.f)
-	{
-		Bend = FVector(0.f, 0.f, -1.f);
-	}
-	const FVector JointTarget = LowerAnim.GetLocation() + Bend.GetSafeNormal() * 50.f;
+	// elleboog-richting: naar buiten, omlaag en iets naar achteren t.o.v. het lichaam (stabieler dan de animatie)
+	const FQuat ActorToComponent = State.ComponentRotation.Inverse() * State.ActorRotation;
+	const float Outward = State.bHandIKRight ? 1.f : -1.f;
+	const FVector BendBody = FVector(-0.3f, 0.5f * Outward, -0.8f).GetSafeNormal();
+	const FVector JointTarget = LowerAnim.GetLocation() + ActorToComponent.RotateVector(BendBody) * 40.f;
 
 	FTransform UpperIK = UpperAnim;
 	FTransform LowerIK = LowerAnim;
@@ -217,10 +214,14 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 	const FVector WristTarget = State.HandTargetComponent - Forearm * 9.f;
 	AnimationCore::SolveTwoBoneIK(UpperIK, LowerIK, HandIK, JointTarget, WristTarget, false, 1.0, 1.0);
 
+	// ver van de animatie-hand alleen een beetje bijtrekken, anders wordt de arm onnatuurlijk verdraaid
+	const float Distance = FVector::Dist(HandAnim.GetLocation(), WristTarget);
+	const float Alpha = State.HandIKAlpha * FMath::GetMappedRangeValueClamped(FVector2D(25.f, 55.f), FVector2D(1.f, 0.35f), Distance);
+
 	// zacht mengen tussen animatie en IK
-	UpperIK.BlendWith(UpperAnim, 1.f - State.HandIKAlpha);
-	LowerIK.BlendWith(LowerAnim, 1.f - State.HandIKAlpha);
-	HandIK.BlendWith(HandAnim, 1.f - State.HandIKAlpha);
+	UpperIK.BlendWith(UpperAnim, 1.f - Alpha);
+	LowerIK.BlendWith(LowerAnim, 1.f - Alpha);
+	HandIK.BlendWith(HandAnim, 1.f - Alpha);
 
 	TArray<FBoneTransform> Changed;
 	Changed.Emplace(UpperIndex, UpperIK);
