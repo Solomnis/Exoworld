@@ -28,7 +28,9 @@ $ErrorActionPreference = "Stop"
 $Repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 $Project = Join-Path $Repo "ExoWorld.uproject"
 $Exe = Join-Path $Engine "Engine\Binaries\Win64\UnrealEditor.exe"
-$CsvDir = Join-Path $Repo "Saved\Profiling\CSV"
+# Met de engine in Program Files schrijft -game naar de gebruikersmap i.p.v. <project>/Saved
+$CsvDirs = @((Join-Path $Repo "Saved\Profiling\CSV"),
+             (Join-Path $env:LOCALAPPDATA "UnrealEngine\5.8\Saved\Profiling\CSV"))
 $Stamp = Get-Date -Format "yyyy-MM-dd_HHmm"
 $VramLog = Join-Path $env:TEMP "ew_vram_$Stamp.csv"
 
@@ -36,7 +38,7 @@ if (Get-Process UnrealEditor -ErrorAction SilentlyContinue) {
     Write-Warning "Er draait nog een Unreal-editor; de meting wordt daardoor minder betrouwbaar."
 }
 
-$before = @(Get-ChildItem $CsvDir -Filter *.csv -ErrorAction SilentlyContinue | ForEach-Object FullName)
+$before = @(Get-ChildItem $CsvDirs -Filter *.csv -ErrorAction SilentlyContinue | ForEach-Object FullName)
 
 $exec = "ew.RenderProfile $Profile,r.VSync 0,t.MaxFPS 0"
 $gameArgs = @("`"$Project`"", $Map, "-game", "-fullscreen", "-ResX=$ResX", "-ResY=$ResY",
@@ -54,9 +56,9 @@ while (-not $game.HasExited) {
     Start-Sleep -Seconds 1
 }
 
-$new = Get-ChildItem $CsvDir -Filter *.csv | Where-Object { $before -notcontains $_.FullName } |
-       Sort-Object LastWriteTime | Select-Object -Last 1
-if (-not $new) { throw "Geen nieuw CSV-profiel gevonden in $CsvDir (exitcode $($game.ExitCode))." }
+$new = Get-ChildItem $CsvDirs -Filter *.csv -ErrorAction SilentlyContinue |
+       Where-Object { $before -notcontains $_.FullName } | Sort-Object LastWriteTime | Select-Object -Last 1
+if (-not $new) { throw "Geen nieuw CSV-profiel gevonden in $($CsvDirs -join ' of ') (exitcode $($game.ExitCode))." }
 
 $outDir = Join-Path $Repo "docs\perf"
 New-Item -ItemType Directory -Force $outDir | Out-Null

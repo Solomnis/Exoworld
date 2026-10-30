@@ -146,7 +146,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,
       naamgeving, LOD-check, collision) en een Unreal-Python-script dat automatisch importeert
       *(beide kanten getest in UE 5.8 / Interchange)*
-- [ ] Prestatie-baseline: GPU/CPU-frametijd + VRAM op de vlakte, vastgelegd in `docs/perf/`
+- [x] Prestatie-baseline: GPU/CPU-frametijd + VRAM op de vlakte, vastgelegd in `docs/perf/`
+      *(2026-10-30: DoelPC 1440p ~71 fps, GPU 12,7 ms, game thread 2,5 ms, ~2,7 GB VRAM voor het spel;
+      `Tools/Scripts/Run-PerfBaseline.ps1`)*
 
 ### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
 - [x] Keuze camera: **derde persoon**

@@ -5,6 +5,7 @@ Gebruik: python analyze_perf_csv.py <profiel.csv> <vram.csv> <uit.md> [--warmup 
 import argparse
 import csv
 import statistics
+import sys
 from datetime import date
 
 # Kolommen uit de CSV-profiler (zelfde als 'stat unit'), in ms
@@ -19,6 +20,7 @@ BUDGET_MS = 1000.0 / 60.0
 
 
 def read_profile(path):
+    csv.field_size_limit(sys.maxsize // 2)  # de metadata-rij (o.a. commandline) kan erg lang zijn
     with open(path, newline="", encoding="utf-8", errors="replace") as f:
         rows = list(csv.reader(f))
     header = rows[0]
@@ -84,7 +86,7 @@ def main():
         f"- Kaart: `{a.map}` · profiel **{a.profile}** · {a.res} volledig scherm · VSync uit",
         f"- Build: editor-build met `-game` (Development, niet gecookt) — een gecookte build is meestal iets sneller",
         f"- Frames: {len(measured)} gemeten (eerste {a.warmup} overgeslagen als warm-up)",
-        f"- Hardware: {meta.get('DeviceProfile', '')} {meta.get('GPU', '')} {meta.get('CPU', '')}".rstrip(),
+        f"- Hardware: {meta.get('gpu', '?')} (driver {meta.get('gpudriver', '?')}) · {meta.get('cpu', '?').split('|')[-1]}",
         "",
         "| ms | gemiddeld | mediaan | p95 | p99 | max |",
         "|---|---:|---:|---:|---:|---:|",
