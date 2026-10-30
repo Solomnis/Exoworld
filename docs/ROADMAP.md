@@ -184,12 +184,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       van de gebruiker)*. Motion Warping zodat hand/voet precies op het object komt; animatie per
       interactietag (data-gedreven, zelfde systeem als de interactie):
   - [ ] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
-  - [ ] Deur openen en dichtdoen (duwen/trekken, links/rechts, deur draait mee met de hand)
+        *(2026-10-30: hand tegen de muur via de lichaamslaag (traces vooruit/schuin, alleen langzaam en op de muur af);
+        wegduwen en schouder-botsing nog niet. Wacht op test door de gebruiker)*
+  - [x] Deur openen en dichtdoen (duwen/trekken, links/rechts, deur draait mee met de hand)
         *(2026-10-30 basis: interactie-animatie per interactable (animatie, contactmoment, stand-afstand);
         de speler lijnt uit, speelt de animatie (DefaultSlot, dynamische montage) en op het contactmoment
         draait de deur. Deur = AS_OpenDoor. Nog: aparte trek-animatie, hand exact op de klink (Motion Warping))*
+        *(2026-10-30: hand-IK op de klink, juiste hand per kant, open deur alleen van de duwkant, deur stopt
+        tegen een lichaam. Gebruiker: "werkt goed genoeg". Later nog: echte trek-animatie en rechts-deuranimatie)*
   - [ ] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
-  - [ ] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
+  - [x] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
         *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
   - [ ] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
         (het Game Animation Sample heeft hiervoor `AC_TraversalLogic` + chooser-tabellen)

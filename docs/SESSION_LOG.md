@@ -110,6 +110,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
     AS_OpenDoor 0,79 s (duw begint ~0,55), PushButton_R 1,35 s, PressButton_L 1,21 s (was 1,5 -> oorzaak).
   - Deur: open = alleen van de duwkant te bedienen (klink draait 180 graden mee), en het blad stopt als het
     in de nieuwe stand een pawn zou raken (ComponentOverlapMulti). Include: Engine/OverlapResult.h.
+  - Daarna ging de deur niet meer open: de duwende hand (CharacterMesh, objecttype Pawn) blokkeerde het
+    blad. Nu telt alleen de root-component (capsule) van een pawn. Gebruiker: "werkt goed genoeg".
+- Hand tegen de muur: `UEWAnimInstance::UpdateWallTouch` (3 traces vanaf borsthoogte, vooruit en 40 graden
+  schuin, verticale muur binnen capsule + 45 cm, alleen < 380 cm/s en als je erop afloopt of heel dicht staat).
+  Gebruikt de hand-IK zonder afstandsdemping (`bHandIKFullReach`); een interactie gaat voor.
+- Let op: tijdens het testen speelde de gebruiker zelf in de PIE-sessie die Claude startte; niet storen.
 
 ---
 

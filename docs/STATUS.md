@@ -51,11 +51,9 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Opnieuw testen: deur van beide kanten openen en sluiten (hand naar de klink, juiste hand per kant),
-  lamp-schakelaar (hand op de knop). Melden wat nog niet klopt.
+- Testen: langzaam op een muur of de deurpost aflopen (niet sprinten) -> hand tegen de muur; weglopen -> hand zakt.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Contextuele animaties: deur, oppakken, bedienen, contact, parkour/klimmen, zitten/ladders
-   (montages + Motion Warping; GASP heeft traversal; Fab-pakketten nog compatibel maken met het UEFN-skelet)
+1. Contextuele animaties: oppakken (animatie ontbreekt nog), parkour/traversal (GASP), klimmen, zitten/ladders
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

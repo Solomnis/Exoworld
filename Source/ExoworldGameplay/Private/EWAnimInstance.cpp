@@ -7,6 +7,10 @@
 #include "BonePose.h"
 #include "TwoBoneIK.h"
 #include "EWAttributeSet.h"
+#include "Components/CapsuleComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 
 namespace
@@ -93,14 +97,73 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	// pas echt voorover hangen als je behoorlijk moe bent
 	BodyLayer.FatigueLean = bEnableBreathing ? ExhaustedLean * FMath::Square(FMath::Clamp((Fatigue - 0.3f) / 0.7f, 0.f, 1.f)) : 0.f;
 
+	UpdateWallTouch(Pawn, DeltaSeconds);
+
+	// een interactie gaat voor; anders eventueel de hand tegen de muur
+	const bool bInteraction = HandIKAlpha > KINDA_SMALL_NUMBER;
+	const FVector HandWorld = bInteraction ? HandIKWorldTarget : WallTouchTarget;
+	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : bWallTouchRight;
+	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : WallTouchAlpha;
+	BodyLayer.bHandIKFullReach = !bInteraction;
+
 	BodyLayer.ActorRotation = Pawn->GetActorQuat();
 	if (const USkeletalMeshComponent* Mesh = GetSkelMeshComponent())
 	{
 		BodyLayer.ComponentRotation = Mesh->GetComponentQuat();
-		BodyLayer.HandTargetComponent = Mesh->GetComponentTransform().InverseTransformPosition(HandIKWorldTarget);
+		BodyLayer.HandTargetComponent = Mesh->GetComponentTransform().InverseTransformPosition(HandWorld);
 	}
-	BodyLayer.bHandIKRight = bHandIKRight;
-	BodyLayer.HandIKAlpha = HandIKAlpha;
+}
+
+void UEWAnimInstance::UpdateWallTouch(const APawn* Pawn, float DeltaSeconds)
+{
+	const ACharacter* Character = Cast<ACharacter>(Pawn);
+	const UWorld* World = GetWorld();
+	float TargetAlpha = 0.f;
+
+	const FVector Velocity = Pawn->GetVelocity();
+	const bool bAllowed = bEnableWallTouch && Character && World && Character->GetCharacterMovement()->IsMovingOnGround()
+		&& Velocity.Size2D() < WallTouchMaxSpeed && HandIKAlpha <= KINDA_SMALL_NUMBER;
+	if (bAllowed)
+	{
+		const float Radius = Character->GetCapsuleComponent()->GetScaledCapsuleRadius();
+		const FVector Chest = Pawn->GetActorLocation() + FVector(0.f, 0.f, 45.f);
+		const FVector Forward = Pawn->GetActorForwardVector();
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWallTouch), false, Pawn);
+
+		// recht vooruit en schuin links/rechts; de dichtstbijzijnde verticale muur telt
+		float BestDistance = TNumericLimits<float>::Max();
+		FHitResult Best;
+		for (const float Yaw : { 0.f, -40.f, 40.f })
+		{
+			const FVector Dir = Forward.RotateAngleAxis(Yaw, FVector::UpVector);
+			FHitResult Hit;
+			if (World->LineTraceSingleByChannel(Hit, Chest, Chest + Dir * (Radius + WallTouchReach), ECC_Visibility, Params)
+				&& FMath::Abs(Hit.ImpactNormal.Z) < 0.3f && Hit.Distance < BestDistance)
+			{
+				BestDistance = Hit.Distance;
+				Best = Hit;
+			}
+		}
+
+		if (Best.bBlockingHit)
+		{
+			// alleen als je op de muur afloopt, of er heel dicht bij staat
+			const FVector WallNormal = Best.ImpactNormal.GetSafeNormal2D();
+			const float Approach = FVector::DotProduct(Velocity, -WallNormal);
+			const float Closeness = FMath::GetMappedRangeValueClamped(FVector2D(Radius + 10.f, Radius + WallTouchReach), FVector2D(1.f, 0.f), BestDistance);
+			const float Intent = FMath::Max(FMath::GetMappedRangeValueClamped(FVector2D(20.f, 120.f), FVector2D(0.f, 1.f), Approach),
+				BestDistance < Radius + 12.f ? 1.f : 0.f);
+			TargetAlpha = Closeness * Intent;
+
+			// hand aan de kant van het raakpunt, op schouderhoogte, net vóór het oppervlak
+			const FVector ToHit = Best.ImpactPoint - Pawn->GetActorLocation();
+			bWallTouchRight = FVector::DotProduct(ToHit, Pawn->GetActorRightVector()) >= 0.f;
+			const FVector Side = Pawn->GetActorRightVector() * (bWallTouchRight ? 18.f : -18.f);
+			WallTouchTarget = Best.ImpactPoint + Side + FVector(0.f, 0.f, 15.f) + WallNormal * 2.f;
+		}
+	}
+
+	WallTouchAlpha = FMath::FInterpTo(WallTouchAlpha, TargetAlpha, DeltaSeconds, WallTouchInterpSpeed);
 }
 
 void UEWAnimInstance::SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha)
@@ -216,7 +279,8 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 
 	// ver van de animatie-hand alleen een beetje bijtrekken, anders wordt de arm onnatuurlijk verdraaid
 	const float Distance = FVector::Dist(HandAnim.GetLocation(), WristTarget);
-	const float Alpha = State.HandIKAlpha * FMath::GetMappedRangeValueClamped(FVector2D(25.f, 55.f), FVector2D(1.f, 0.35f), Distance);
+	const float Alpha = State.bHandIKFullReach ? State.HandIKAlpha
+		: State.HandIKAlpha * FMath::GetMappedRangeValueClamped(FVector2D(25.f, 55.f), FVector2D(1.f, 0.35f), Distance);
 
 	// zacht mengen tussen animatie en IK
 	UpperIK.BlendWith(UpperAnim, 1.f - Alpha);

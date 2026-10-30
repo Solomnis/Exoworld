@@ -28,6 +28,8 @@ struct FEWBodyLayerState
 	FVector HandTargetComponent = FVector::ZeroVector;
 	bool bHandIKRight = false;
 	float HandIKAlpha = 0.f;
+	/** Bij contact met een muur volledig IK, ook als de animatie-hand ver weg hangt. */
+	bool bHandIKFullReach = false;
 };
 
 /**
@@ -117,6 +119,23 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
 	void ClearHandIK() { HandIKAlpha = 0.f; }
 
+	// --- Contact met de omgeving ---
+
+	/** Hand tegen een muur/deurpost zetten als je er langzaam op afloopt. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Body Layer|Wall Touch")
+	bool bEnableWallTouch = true;
+
+	/** Hoe ver vóór het lichaam (vanaf de rand van de capsule) een muur wordt opgemerkt. */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Wall Touch", meta = (ClampMin = 0, Units = "cm"))
+	float WallTouchReach = 45.f;
+
+	/** Boven deze snelheid geen hand tegen de muur (rennend zet je je niet af met je hand). */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Wall Touch", meta = (ClampMin = 0, Units = "cm/s"))
+	float WallTouchMaxSpeed = 380.f;
+
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Wall Touch", meta = (ClampMin = 0))
+	float WallTouchInterpSpeed = 6.f;
+
 	/** 0 = uitgerust, 1 = uitgeput (afgeleid van het uithoudingsvermogen). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Body Layer")
 	float Fatigue = 0.f;
@@ -135,4 +154,11 @@ private:
 	FVector HandIKWorldTarget = FVector::ZeroVector;
 	bool bHandIKRight = false;
 	float HandIKAlpha = 0.f;
+
+	/** Zoekt een muur vóór het personage en werkt de muur-hand bij. */
+	void UpdateWallTouch(const APawn* Pawn, float DeltaSeconds);
+
+	FVector WallTouchTarget = FVector::ZeroVector;
+	bool bWallTouchRight = false;
+	float WallTouchAlpha = 0.f;
 };
