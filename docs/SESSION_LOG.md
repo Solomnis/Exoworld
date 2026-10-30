@@ -134,6 +134,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Gebruiker: parkour "werkt goed", maar de camera volgt de sprong niet goed. Oorzaak: CameraLagMaxDistance 60
   (snelle root motion -> camera springt), camerabotsing met het obstakel, auto-centreren. Nu tijdens traversal:
   lag 200 cm / snelheid 7, geen collision test, geen auto-centreren; daarna de grens met 150 cm/s terug naar 60.
+- Gebruiker: camera nu goed; personage clipt eerst in het obstakel en wordt teruggetrokken. Oorzaak: vaart
+  blijft behouden in MOVE_Flying terwijl de collision met het obstakel al uit staat. Nu StopMovementImmediately
+  bij de start en het obstakel pas na 0,2 s negeren (IgnoreCollisionDelay).
 
 ---
 

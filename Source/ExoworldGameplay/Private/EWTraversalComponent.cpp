@@ -9,6 +9,7 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "MotionWarpingComponent.h"
+#include "TimerManager.h"
 
 namespace
 {
@@ -209,13 +210,22 @@ bool UEWTraversalComponent::TryTraversal()
 		Warping->RemoveWarpTarget(BackFloorTarget);
 	}
 
-	// root motion bepaalt de baan; de capsule mag door het obstakel
-	Character->GetCharacterMovement()->SetMovementMode(MOVE_Flying);
-	if (UPrimitiveComponent* Obstacle = Check.Obstacle.Get())
+	// root motion bepaalt de baan: eerst alle vaart weg, anders schiet de capsule het obstakel in
+	// voordat de montage het overneemt
+	UCharacterMovementComponent* Movement = Character->GetCharacterMovement();
+	Movement->StopMovementImmediately();
+	Movement->SetMovementMode(MOVE_Flying);
+
+	// pas als het lichaam er echt overheen gaat, mag de capsule door het obstakel
+	IgnoredObstacle = Check.Obstacle;
+	GetWorld()->GetTimerManager().SetTimer(IgnoreTimer, FTimerDelegate::CreateWeakLambda(this, [this]
 	{
-		Character->GetCapsuleComponent()->IgnoreComponentWhenMoving(Obstacle, true);
-		IgnoredObstacle = Obstacle;
-	}
+		ACharacter* Owner = GetCharacter();
+		if (UPrimitiveComponent* Obstacle = IgnoredObstacle.Get(); Owner && Obstacle && IsTraversing())
+		{
+			Owner->GetCapsuleComponent()->IgnoreComponentWhenMoving(Obstacle, true);
+		}
+	}), IgnoreCollisionDelay, false);
 
 	if (Anim->Montage_Play(Montage) <= 0.f)
 	{
@@ -231,6 +241,7 @@ bool UEWTraversalComponent::TryTraversal()
 void UEWTraversalComponent::OnMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 {
 	ActiveMontage = nullptr;
+	GetWorld()->GetTimerManager().ClearTimer(IgnoreTimer);
 	if (ACharacter* Character = GetCharacter())
 	{
 		// laten vallen: staat hij op de grond, dan landt hij direct

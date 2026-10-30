@@ -130,6 +130,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Traversal|Limits", meta = (Units = "cm/s"))
 	float RunSpeed = 350.f;
 
+	/** Na zoveel seconden negeert de capsule het obstakel (eerder zou hij erin schieten). */
+	UPROPERTY(EditAnywhere, Category = "Traversal|Limits", meta = (ClampMin = 0, Units = "s"))
+	float IgnoreCollisionDelay = 0.2f;
+
 	UPROPERTY(EditAnywhere, Category = "Traversal|Debug")
 	bool bDrawDebug = false;
 
@@ -152,4 +156,5 @@ private:
 	TObjectPtr<UAnimMontage> ActiveMontage;
 
 	TWeakObjectPtr<UPrimitiveComponent> IgnoredObstacle;
+	FTimerHandle IgnoreTimer;
 };
