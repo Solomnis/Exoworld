@@ -35,7 +35,8 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
-- **Motion Matching**: GASP-AnimBP op het personage (UEFN-mannequin); Alt = wandelen, Shift = sprinten.
+- **Motion Matching**: GASP-AnimBP op het personage (UEFN-mannequin); Alt = wandelen, Shift = sprinten,
+  C = hurken (getest door de gebruiker: "het werkt goed"; hurken/trap/hellingen nog niet).
 - **Opslaan/laden**: F5/F9 (slot 'Quick'), `ew.Save`/`ew.Load [slot]`, wereldfeiten `ew.Fact naam [waarde]`.
 - **Inventaris**: riem/buidel/rug met gewicht, overbelast > 25 kg; console `ew.Inventory`; tests `Tools/Scripts/Run-Tests.ps1`.
 - **Interactie**: E / X-knop; deur in de schaalmuur en een kistje op L_Proving_Flat (getest via screenshot).
@@ -50,9 +51,8 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Motion Matching testen op L_Proving_Flat: lopen, stoppen, omdraaien, Alt (wandelen), Shift (sprinten),
-  springen, lock-on (strafen). Melden hoe het voelt/oogt.
-- In de editor stond een melding "2 changes to source content files": op *Don't Import* klikken.
+- Testen op L_Proving_Flat: hurken (C / B-knop) en sluipen, de trap (10 treden van 18 cm) en de
+  hellingen van 15°, 35° en 50° (de laatste hoort te steil te zijn). Melden hoe het oogt.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)

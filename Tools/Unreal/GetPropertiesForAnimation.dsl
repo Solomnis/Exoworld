@@ -15,7 +15,7 @@
   (return (Utilities|Struct|MakeSCharacterPropertiesforAnimation
     (Utilities|Struct|MakeSPlayerInputState (Movement|WantstoSprint) (Movement|WantstoWalk) strafing false false)
     (Utilities|Enum|BytetoEnumE_MovementMode (select (Movement|IsMovingonGround cmc) 0 1))
-    (Utilities|Enum|BytetoEnumE_Stance 0)
+    (Utilities|Enum|BytetoEnumE_Stance (Movement|GetStanceIndex))
     (Utilities|Enum|BytetoEnumE_RotationMode (select strafing 1 0))
     (Utilities|Enum|BytetoEnumE_Gait gait)
     (Utilities|Enum|BytetoEnumE_MovementDirection 0)

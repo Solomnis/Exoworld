@@ -63,6 +63,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   800, remmen 500/2000, draaisnelheid -1 op de grond (de animatie toont het draaien), Landed -> JustLanded.
   Tick vóór CMC en mesh (AddTickPrerequisiteActor).
 - PIE: UEFN-mannequin in rusthouding, AnimBP draait. Lopen zelf nog niet getest (geen invoer mogelijk).
+- Gebruiker: Motion Matching "werkt goed". Roadmap uitgebreid met contextuele animaties (contact,
+  deuren, oppakken, bedienen, parkour, klimmen, zitten/ladders).
+- Hurken: C / Gamepad B, CrouchSpeeds 225/200/180 (GASP), crouched half height 60, sprinten = opstaan;
+  Stance gaat via `GetStanceIndex` naar de AnimBP (DSL bijgewerkt).
+- Testgeometrie in L_Proving_Flat (outlinermap TestGeo): trap 10 x 18/30 cm + bordes op 1,80 m,
+  hellingen 15/35/50 graden bij x = -100, y = -900...-1700.
 
 ---
 

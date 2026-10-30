@@ -42,6 +42,8 @@ AEWCharacter::AEWCharacter()
 	Movement->BrakingDecelerationWalking = BrakingWithoutInput;
 	Movement->BrakingDecelerationFalling = 1500.f;
 	Movement->bUseSeparateBrakingFriction = true;
+	Movement->GetNavAgentPropertiesRef().bCanCrouch = true;
+	Movement->SetCrouchedHalfHeight(60.f);
 
 	// dezelfde componentnamen als het template, zodat de Blueprint zijn instellingen houdt
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -94,6 +96,7 @@ void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Input->BindAction(QuickSaveAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickSave);
 	Input->BindAction(QuickLoadAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickLoad);
 	Input->BindAction(WalkAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleWalk);
+	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleCrouch);
 }
 
 void AEWCharacter::Move(const FInputActionValue& Value)
@@ -190,6 +193,18 @@ void AEWCharacter::DoToggleWalk()
 	bWantsToWalk = !bWantsToWalk;
 }
 
+void AEWCharacter::DoToggleCrouch()
+{
+	if (bIsCrouched)
+	{
+		UnCrouch();
+	}
+	else
+	{
+		Crouch();
+	}
+}
+
 bool AEWCharacter::IsStrafing() const
 {
 	return GetCharacterMovement()->bUseControllerDesiredRotation;
@@ -235,6 +250,11 @@ void AEWCharacter::UpdateMovement(float DeltaSeconds)
 		const float TurnAngle = bHasInput ? FMath::Abs(FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Movement->GetCurrentAcceleration().Rotation().Yaw)) : 180.f;
 		const bool bCanSprint = bWantsToSprint && !bExhausted && !Inventory->IsOverburdened() && bHasInput && (!IsStrafing() || TurnAngle < 50.f);
 		Gait = bCanSprint ? EEWGait::Sprint : (bWantsToWalk ? EEWGait::Walk : EEWGait::Run);
+		// wie gaat sprinten, staat op
+		if (bCanSprint && bIsCrouched)
+		{
+			UnCrouch();
+		}
 	}
 	CameraRig->SetSprinting(Gait == EEWGait::Sprint);
 
@@ -242,13 +262,15 @@ void AEWCharacter::UpdateMovement(float DeltaSeconds)
 	Movement->BrakingDecelerationWalking = bHasInput ? BrakingWithInput : BrakingWithoutInput;
 	Movement->BrakingFriction = bHasInput ? 0.f : 3.f;
 	Movement->MaxWalkSpeed = CalculateMaxSpeed();
+	Movement->MaxWalkSpeedCrouched = CalculateMaxSpeed();
 	// in de lucht langzaam draaien, op de grond direct (de animatie toont de draai)
 	Movement->RotationRate = FRotator(0.f, Movement->IsFalling() ? 200.f : -1.f, 0.f);
 }
 
 float AEWCharacter::CalculateMaxSpeed() const
 {
-	const FVector& Speeds = Gait == EEWGait::Sprint ? SprintSpeeds : (Gait == EEWGait::Walk ? WalkSpeeds : RunSpeeds);
+	const FVector& Speeds = bIsCrouched ? CrouchSpeeds
+		: Gait == EEWGait::Sprint ? SprintSpeeds : (Gait == EEWGait::Walk ? WalkSpeeds : RunSpeeds);
 	float Speed = Speeds.X;
 
 	// tijdens strafen: vooruit -> zijwaarts -> achteruit naar gelang de hoek tussen looprichting en lichaam

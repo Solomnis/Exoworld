@@ -71,6 +71,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Movement")
 	bool WantsToWalk() const { return bWantsToWalk; }
 
+	/** Houding als getal (0 = staan, 1 = hurken), volgorde van E_Stance in de AnimBP. */
+	UFUNCTION(BlueprintPure, Category = "Movement")
+	int32 GetStanceIndex() const { return bIsCrouched ? 1 : 0; }
+
 	UFUNCTION(BlueprintPure, Category = "Movement")
 	bool WantsToSprint() const { return bWantsToSprint; }
 
@@ -119,6 +123,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoToggleWalk();
 
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	virtual void DoToggleCrouch();
+
 protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -164,6 +171,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> WalkAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> CrouchAction;
+
 	// --- Beweging ---
 
 	// Snelheden per looptempo in cm/s: X = vooruit, Y = zijwaarts, Z = achteruit (zijwaarts/achteruit
@@ -178,6 +188,10 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	FVector SprintSpeeds = FVector(700.f, 700.f, 700.f);
+
+	/** Gehurkt sluipen. */
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	FVector CrouchSpeeds = FVector(225.f, 200.f, 180.f);
 
 	/** Snelheidsfactor als de inventaris te zwaar is (en dan niet sprinten). */
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, ClampMax = 1))
