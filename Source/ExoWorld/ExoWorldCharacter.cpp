@@ -14,6 +14,9 @@
 
 AExoWorldCharacter::AExoWorldCharacter()
 {
+	// Tick blends the max walk speed between running and sprinting
+	PrimaryActorTick.bCanEverTick = true;
+
 	// Set size for collision capsule
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
 		
@@ -30,7 +33,7 @@ AExoWorldCharacter::AExoWorldCharacter()
 	// instead of recompiling to adjust them
 	GetCharacterMovement()->JumpZVelocity = 500.f;
 	GetCharacterMovement()->AirControl = 0.35f;
-	GetCharacterMovement()->MaxWalkSpeed = 500.f;
+	GetCharacterMovement()->MaxWalkSpeed = RunSpeed;
 	GetCharacterMovement()->MinAnalogWalkSpeed = 20.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
@@ -65,6 +68,10 @@ void AExoWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 		// Looking
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AExoWorldCharacter::Look);
+
+		// Sprinting
+		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Started, this, &AExoWorldCharacter::DoSprintStart);
+		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Completed, this, &AExoWorldCharacter::DoSprintEnd);
 	}
 	else
 	{
@@ -130,4 +137,27 @@ void AExoWorldCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+
+void AExoWorldCharacter::DoSprintStart()
+{
+	bWantsToSprint = true;
+}
+
+void AExoWorldCharacter::DoSprintEnd()
+{
+	bWantsToSprint = false;
+}
+
+void AExoWorldCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	// only change pace on the ground, so a sprint jump keeps its momentum in the air
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	if (Movement->IsMovingOnGround())
+	{
+		const float TargetSpeed = bWantsToSprint ? SprintSpeed : RunSpeed;
+		Movement->MaxWalkSpeed = FMath::FInterpConstantTo(Movement->MaxWalkSpeed, TargetSpeed, DeltaSeconds, SpeedBlendRate);
+	}
 }
