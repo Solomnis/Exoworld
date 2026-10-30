@@ -26,7 +26,6 @@ import unreal
 MAT_DIR = "/Game/Exoworld/Shared/Debug/Materials"
 MAP_PATH = "/Game/Exoworld/Maps/Debug/L_Proving_Flat"
 DEBUG_MESH_DIR = "/Game/Exoworld/Shared/Debug"
-STARTUP_MAP = "/Game/ThirdPerson/Lvl_ThirdPerson"
 
 # Naam -> lineaire basiskleur (gelijk aan de Blender-generator)
 DEBUG_MATERIALS = {
@@ -137,10 +136,27 @@ def spawn_mesh(mesh_path, location, label, scale=(1, 1, 1), material=None):
     return actor
 
 
+def open_empty_map():
+    """Nieuwe kaart, of de bestaande leeggemaakt. Verwijderen is onbetrouwbaar (OneDrive houdt
+    het .umap vast, waarna new_level weigert), dus een bestaande kaart wordt hergebruikt."""
+    levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    # Ook op schijf kijken: na een mislukte delete kent de registry de kaart soms niet meer
+    umap = Path(unreal.Paths.project_content_dir()) / (MAP_PATH[len("/Game/"):] + ".umap")
+    if not eal.does_asset_exist(MAP_PATH) and not umap.exists():
+        return levels.new_level(MAP_PATH)
+    if not levels.load_level(MAP_PATH):
+        return False
+    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    old = [a for a in actors.get_all_level_actors() if not isinstance(a, unreal.WorldSettings)]
+    actors.destroy_actors(old)
+    unreal.log(f"[EW] bestaande kaart leeggemaakt ({len(old)} actors)")
+    return True
+
+
 def build_map(grid_mat):
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-    if not levels.new_level(MAP_PATH):
-        unreal.log_error(f"[EW] kon kaart niet aanmaken: {MAP_PATH}")
+    if not open_empty_map():
+        unreal.log_error(f"[EW] kon kaart niet openen of aanmaken: {MAP_PATH}")
         return
 
     # Grond: Engine-plane is 100x100 cm -> schaal 2000 = 2x2 km
@@ -178,18 +194,9 @@ def main(argv):
     mats = {name: build_material(name, rgb) for name, rgb in DEBUG_MATERIALS.items()}
     unreal.log(f"[EW] materialen klaar: {', '.join(mats)}")
     run_import(force="--reimport" in argv)
-    if eal.does_asset_exist(MAP_PATH) and "--rebuild-map" not in argv:
+    if "--rebuild-map" not in argv and eal.does_asset_exist(MAP_PATH):
         unreal.log(f"[EW] kaart bestaat al, niet aangeraakt: {MAP_PATH} (gebruik --rebuild-map)")
         return
-    if eal.does_asset_exist(MAP_PATH):
-        # Een geopende kaart kan niet weg: eerst naar de opstartkaart wisselen
-        levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-        world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-        if world and world.get_path_name().startswith(MAP_PATH):
-            levels.load_level(STARTUP_MAP)
-        if not eal.delete_asset(MAP_PATH):
-            unreal.log_error(f"[EW] kon oude kaart niet verwijderen: {MAP_PATH}")
-            return
     build_map(mats["M_Debug_Grid"])
 
 
