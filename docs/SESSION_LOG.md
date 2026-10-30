@@ -116,6 +116,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   schuin, verticale muur binnen capsule + 45 cm, alleen < 380 cm/s en als je erop afloopt of heel dicht staat).
   Gebruikt de hand-IK zonder afstandsdemping (`bHandIKFullReach`); een interactie gaat voor.
 - Let op: tijdens het testen speelde de gebruiker zelf in de PIE-sessie die Claude startte; niet storen.
+- Test gebruiker: arm komt mooi tegen de muur, maar de hand klapt dubbel en omlaag; lopend clipt de arm.
+  Oorzaak: de IK zette alleen de arm, de hand hield zijn hangende stand (componentruimte). Nu:
+  - hand draait mee met de onderarm (delta van lowerarm toegepast op de hand) - ook bij knoppen/deuren;
+  - tegen een muur: palm plat op het oppervlak (palmnormaal uit middle_01/index_01/pinky_01, teken via
+    de hangende pose: palm wijst naar het been), daarna om de normaal gedraaid tot de vingers omhoog wijzen;
+    pols 8 cm onder het contactpunt en 3 cm van de muur.
+  - Capsulestraal van BP_ThirdPersonCharacter is 35 (niet 42); grens 'dicht bij de muur' = straal + 20 cm.
+- CaptureViewport toont de editorwereld, niet PIE; voor PIE-beelden het scherm vastleggen.
 
 ---
 

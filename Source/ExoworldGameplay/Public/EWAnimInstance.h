@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimInstanceProxy.h"
+#include "BonePose.h"
 #include "EWAnimInstance.generated.h"
 
 /** Wat de animatiethread nodig heeft; elke update door de gamethread gevuld. */
@@ -30,6 +31,9 @@ struct FEWBodyLayerState
 	float HandIKAlpha = 0.f;
 	/** Bij contact met een muur volledig IK, ook als de animatie-hand ver weg hangt. */
 	bool bHandIKFullReach = false;
+
+	/** Handpalm plat tegen een oppervlak met deze normaal (componentruimte); nul = hand volgt de onderarm. */
+	FVector PalmSurfaceNormal = FVector::ZeroVector;
 };
 
 /**
@@ -50,6 +54,8 @@ struct EXOWORLDGAMEPLAY_API FEWAnimInstanceProxy : public FAnimInstanceProxy
 private:
 	void ApplyBodyLayer(FPoseContext& Output) const;
 	void ApplyHandIK(FPoseContext& Output) const;
+	void AlignPalmToSurface(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, FCompactPoseBoneIndex HandIndex,
+		const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, FTransform& InOutHand) const;
 
 	FEWBodyLayerState State;
 };
@@ -159,6 +165,7 @@ private:
 	void UpdateWallTouch(const APawn* Pawn, float DeltaSeconds);
 
 	FVector WallTouchTarget = FVector::ZeroVector;
+	FVector WallTouchNormal = FVector::ZeroVector;
 	bool bWallTouchRight = false;
 	float WallTouchAlpha = 0.f;
 };

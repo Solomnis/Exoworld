@@ -105,12 +105,17 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : bWallTouchRight;
 	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : WallTouchAlpha;
 	BodyLayer.bHandIKFullReach = !bInteraction;
+	BodyLayer.PalmSurfaceNormal = FVector::ZeroVector;
 
 	BodyLayer.ActorRotation = Pawn->GetActorQuat();
 	if (const USkeletalMeshComponent* Mesh = GetSkelMeshComponent())
 	{
 		BodyLayer.ComponentRotation = Mesh->GetComponentQuat();
 		BodyLayer.HandTargetComponent = Mesh->GetComponentTransform().InverseTransformPosition(HandWorld);
+		if (!bInteraction)
+		{
+			BodyLayer.PalmSurfaceNormal = Mesh->GetComponentTransform().InverseTransformVectorNoScale(WallTouchNormal);
+		}
 	}
 }
 
@@ -152,14 +157,15 @@ void UEWAnimInstance::UpdateWallTouch(const APawn* Pawn, float DeltaSeconds)
 			const float Approach = FVector::DotProduct(Velocity, -WallNormal);
 			const float Closeness = FMath::GetMappedRangeValueClamped(FVector2D(Radius + 10.f, Radius + WallTouchReach), FVector2D(1.f, 0.f), BestDistance);
 			const float Intent = FMath::Max(FMath::GetMappedRangeValueClamped(FVector2D(20.f, 120.f), FVector2D(0.f, 1.f), Approach),
-				BestDistance < Radius + 12.f ? 1.f : 0.f);
+				BestDistance < Radius + 20.f ? 1.f : 0.f);
 			TargetAlpha = Closeness * Intent;
 
 			// hand aan de kant van het raakpunt, op schouderhoogte, net vóór het oppervlak
 			const FVector ToHit = Best.ImpactPoint - Pawn->GetActorLocation();
 			bWallTouchRight = FVector::DotProduct(ToHit, Pawn->GetActorRightVector()) >= 0.f;
 			const FVector Side = Pawn->GetActorRightVector() * (bWallTouchRight ? 18.f : -18.f);
-			WallTouchTarget = Best.ImpactPoint + Side + FVector(0.f, 0.f, 15.f) + WallNormal * 2.f;
+			WallTouchTarget = Best.ImpactPoint + Side + FVector(0.f, 0.f, 15.f);
+			WallTouchNormal = WallNormal;
 		}
 	}
 
@@ -269,13 +275,30 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 	const FVector BendBody = FVector(-0.3f, 0.5f * Outward, -0.8f).GetSafeNormal();
 	const FVector JointTarget = LowerAnim.GetLocation() + ActorToComponent.RotateVector(BendBody) * 40.f;
 
+	const bool bPalmOnSurface = !State.PalmSurfaceNormal.IsNearlyZero();
+	const FVector SurfaceNormal = State.PalmSurfaceNormal.GetSafeNormal();
+	const FVector Up = FVector::UpVector; // de mesh staat rechtop: componentruimte-Z is omhoog
+
+	// polsdoel: bij een knop/klink een handbreedte terug langs de onderarm; tegen een muur iets onder de
+	// handpalm (vingers wijzen omhoog) en een vinger dik van het oppervlak af
+	const FVector Forearm = (HandAnim.GetLocation() - LowerAnim.GetLocation()).GetSafeNormal();
+	const FVector WristTarget = bPalmOnSurface
+		? State.HandTargetComponent + SurfaceNormal * 3.f - Up * 8.f
+		: State.HandTargetComponent - Forearm * 9.f;
+
 	FTransform UpperIK = UpperAnim;
 	FTransform LowerIK = LowerAnim;
 	FTransform HandIK = HandAnim;
-	// het doel is voor de handpalm; de pols (het handbot) blijft een handbreedte terug langs de onderarm
-	const FVector Forearm = (HandAnim.GetLocation() - LowerAnim.GetLocation()).GetSafeNormal();
-	const FVector WristTarget = State.HandTargetComponent - Forearm * 9.f;
 	AnimationCore::SolveTwoBoneIK(UpperIK, LowerIK, HandIK, JointTarget, WristTarget, false, 1.0, 1.0);
+
+	// de hand draait mee met de onderarm (anders blijft hij in de hangende stand en klapt hij dubbel)
+	const FQuat ForearmDelta = LowerIK.GetRotation() * LowerAnim.GetRotation().Inverse();
+	HandIK.SetRotation((ForearmDelta * HandAnim.GetRotation()).GetNormalized());
+
+	if (bPalmOnSurface)
+	{
+		AlignPalmToSurface(Bones, CSPose, HandIndex, HandAnim, ActorToComponent, SurfaceNormal, HandIK);
+	}
 
 	// ver van de animatie-hand alleen een beetje bijtrekken, anders wordt de arm onnatuurlijk verdraaid
 	const float Distance = FVector::Dist(HandAnim.GetLocation(), WristTarget);
@@ -293,4 +316,49 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 	Changed.Emplace(HandIndex, HandIK);
 	CSPose.SafeSetCSBoneTransforms(Changed);
 	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CSPose), Output.Pose);
+}
+
+void FEWAnimInstanceProxy::AlignPalmToSurface(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, FCompactPoseBoneIndex HandIndex,
+	const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, FTransform& InOutHand) const
+{
+	// vingerrichting en handbreedte uit de vingerbotten van de animatie, in de ruimte van de hand
+	const TCHAR* Side = State.bHandIKRight ? TEXT("r") : TEXT("l");
+	FBoneReference Middle(*FString::Printf(TEXT("middle_01_%s"), Side));
+	FBoneReference Index(*FString::Printf(TEXT("index_01_%s"), Side));
+	FBoneReference Pinky(*FString::Printf(TEXT("pinky_01_%s"), Side));
+	Middle.Initialize(Bones);
+	Index.Initialize(Bones);
+	Pinky.Initialize(Bones);
+	if (!Middle.IsValidToEvaluate(Bones) || !Index.IsValidToEvaluate(Bones) || !Pinky.IsValidToEvaluate(Bones))
+	{
+		return;
+	}
+	const FVector MiddleLocal = HandAnim.InverseTransformPosition(CSPose.GetComponentSpaceTransform(Middle.GetCompactPoseIndex(Bones)).GetLocation());
+	const FVector IndexLocal = HandAnim.InverseTransformPosition(CSPose.GetComponentSpaceTransform(Index.GetCompactPoseIndex(Bones)).GetLocation());
+	const FVector PinkyLocal = HandAnim.InverseTransformPosition(CSPose.GetComponentSpaceTransform(Pinky.GetCompactPoseIndex(Bones)).GetLocation());
+	const FVector FingerLocal = MiddleLocal.GetSafeNormal();
+	const FVector AcrossLocal = (IndexLocal - PinkyLocal).GetSafeNormal();
+
+	// welke kant van het vlak vinger x breedte is de handpalm? In de hangende stand wijst de palm naar het been
+	const FVector Medial = ActorToComponent.RotateVector(FVector(0.f, State.bHandIKRight ? -1.f : 1.f, 0.f));
+	FVector PalmLocal = FVector::CrossProduct(FingerLocal, AcrossLocal).GetSafeNormal();
+	if (FVector::DotProduct(HandAnim.TransformVectorNoScale(PalmLocal), Medial) < 0.f)
+	{
+		PalmLocal = -PalmLocal;
+	}
+
+	// 1) palm plat tegen het oppervlak
+	const FQuat ToSurface = FQuat::FindBetweenNormals(InOutHand.TransformVectorNoScale(PalmLocal), -SurfaceNormal);
+	InOutHand.SetRotation((ToSurface * InOutHand.GetRotation()).GetNormalized());
+
+	// 2) draaien om de normaal tot de vingers schuin omhoog langs het oppervlak wijzen
+	const FVector Up = FVector::UpVector;
+	const FVector WantedFingers = (Up - SurfaceNormal * FVector::DotProduct(Up, SurfaceNormal)).GetSafeNormal();
+	const FVector Fingers = InOutHand.TransformVectorNoScale(FingerLocal);
+	const FVector FingersInPlane = (Fingers - SurfaceNormal * FVector::DotProduct(Fingers, SurfaceNormal)).GetSafeNormal();
+	if (!WantedFingers.IsNearlyZero() && !FingersInPlane.IsNearlyZero())
+	{
+		const FQuat Twist = FQuat::FindBetweenNormals(FingersInPlane, WantedFingers);
+		InOutHand.SetRotation((Twist * InOutHand.GetRotation()).GetNormalized());
+	}
 }
