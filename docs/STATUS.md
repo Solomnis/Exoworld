@@ -30,16 +30,17 @@
   **Getest en werkend** (2026-10-30): materialen met raster, collision (UCX), socket `EyeLevel`,
   maten kloppen, en de kaart staat in `Content/Exoworld/Maps/Debug/L_Proving_Flat`.
   Opnieuw draaien: `py "<repo>/Tools/Unreal/setup_proving_ground.py" [--reimport] [--rebuild-map]`
+- **C++-modules** `ExoworldCore/Gameplay/World/Editor` gebouwd en geladen (2026-10-30).
+  Renderingprofielen *Ultra / Hoog / DoelPC* in `Config/DefaultGame.ini`, commando `ew.RenderProfile [naam]`.
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Niets.
+- In de console exact `ew.RenderProfile` typen (zonder extra tekst) om de profielen te testen.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
-1. Renderingprofielen *Ultra / Hoog / Doel-PC*
-2. C++-modulestructuur `ExoworldCore/Gameplay/World/Editor` (build: editor dicht)
-3. Contentmappen Era1500/Era2026/Shared
-4. Testkaart naar World Partition + belichting kalibreren
-5. Rennen toevoegen aan het basispersonage
-6. Prestatie-baseline in `docs/perf/` → mijlpaal M0
+1. Renderingprofielen *Ultra / Hoog / Doel-PC* testen in de editor
+2. Contentmappen Era1500/Era2026/Shared
+3. Testkaart naar World Partition + belichting kalibreren
+4. Rennen toevoegen aan het basispersonage
+5. Prestatie-baseline in `docs/perf/` → mijlpaal M0
 (DLSS-plugin: wanneer de gebruiker hem van NVIDIA downloadt.)

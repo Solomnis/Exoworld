@@ -125,8 +125,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Pose Search, Chaos Cloth, Water, Python Editor Scripting *(MetaHuman → fase 1; DLSS → zie hieronder)*
 - [ ] DLSS-plugin van NVIDIA installeren (zit niet in de engine; tot die tijd TSR)
 - [x] Projectinstellingen: Nanite, Lumen (software), VSM, Substrate, TSR
-- [ ] Renderingprofielen *Ultra / Hoog / Doel-PC*
-- [ ] C++-modulestructuur: `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld`, `ExoworldEditor`
+- [ ] Renderingprofielen *Ultra / Hoog / Doel-PC* *(code + ini staan, console-commando `ew.RenderProfile`;
+      nog testen in de editor)*
+- [x] C++-modulestructuur: `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld`, `ExoworldEditor`
+      *(gebouwd en geladen in de editor, 2026-10-30)*
 - [ ] Contentmapstructuur per tijdperk en naamgevingsregels *(regels staan in CLAUDE.md; mappen Era1500/Era2026 nog aanmaken)*
 - [x] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak, zon/lucht/atmosfeer/wolken/mist,
       schaalreferenties (1 m kubus, deuropening 0,85×1,85 m, mens 1,70 m), debug-rastermaterialen.

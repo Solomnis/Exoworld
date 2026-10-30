@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-30 — Sessie 5: modules gebouwd
+- De editor is herstart; `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld` en `ExoworldEditor`
+  zijn gebouwd (19:01) en worden geladen (Output Log: `InternalLoadLibrary`).
+- De test van de profielen is nog niet gelukt: in de console stond `(de ~-toets) ew.RenderProfile.`,
+  met de uitleg en een punt erbij. Les: geef commando's los in een codeblok, zonder uitleg ernaast.
+
+---
+
 ## 2026-10-30 — Sessie 4: build gelukt, testomgeving staat
 - De gebruiker had de editor herstart; de module was opnieuw gebouwd en alle plugins en
   renderinstellingen waren geladen.
