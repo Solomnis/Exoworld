@@ -141,7 +141,7 @@ def open_empty_map():
     het .umap vast, waarna new_level weigert), dus een bestaande kaart wordt hergebruikt."""
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     # Ook op schijf kijken: na een mislukte delete kent de registry de kaart soms niet meer
-    umap = Path(unreal.Paths.project_content_dir()) / (MAP_PATH[len("/Game/"):] + ".umap")
+    umap = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())) / (MAP_PATH[len("/Game/"):] + ".umap")
     if not eal.does_asset_exist(MAP_PATH) and not umap.exists():
         return levels.new_level(MAP_PATH)
     if not levels.load_level(MAP_PATH):
