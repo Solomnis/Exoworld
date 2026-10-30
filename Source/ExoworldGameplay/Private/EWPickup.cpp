@@ -3,6 +3,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "EWGameplayTags.h"
 #include "EWInteractableComponent.h"
+#include "EWInventoryComponent.h"
+#include "EWItemDefinition.h"
 #include "Engine/StaticMesh.h"
 #include "ExoworldCore.h"
 #include "UObject/ConstructorHelpers.h"
@@ -28,7 +30,6 @@ AEWPickup::AEWPickup()
 	Interactable->SetupAttachment(Mesh);
 	Interactable->InteractionType = EWTags::Interaction_Pickup;
 	Interactable->ActionText = LOCTEXT("PickupAction", "Oppakken");
-	Interactable->ObjectName = LOCTEXT("PickupName", "Kistje");
 	// iets ruimer bereik: je bukt naar iets op de grond
 	Interactable->InteractionRange = 250.f;
 }
@@ -37,13 +38,33 @@ void AEWPickup::BeginPlay()
 {
 	Super::BeginPlay();
 	Interactable->OnInteracted.AddDynamic(this, &AEWPickup::HandleInteracted);
+	if (Item)
+	{
+		Interactable->ObjectName = Item->DisplayName;
+	}
 }
 
 void AEWPickup::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
 {
-	UE_LOG(LogExoworld, Log, TEXT("%s pakt %s op (%s)"), *GetNameSafe(InteractingActor), *GetName(), *ItemId.ToString());
-	Interactable->bEnabled = false;
-	Destroy();
+	UEWInventoryComponent* Inventory = InteractingActor ? InteractingActor->FindComponentByClass<UEWInventoryComponent>() : nullptr;
+	if (!Inventory || !Item)
+	{
+		return;
+	}
+
+	const int32 Left = Inventory->AddItem(Item, Count);
+	UE_LOG(LogExoworld, Log, TEXT("%s pakt %d x %s op%s"), *GetNameSafe(InteractingActor), Count - Left,
+		*Item->DisplayName.ToString(), Left > 0 ? *FString::Printf(TEXT(", %d past niet"), Left) : TEXT(""));
+
+	if (Left == 0)
+	{
+		Interactable->bEnabled = false;
+		Destroy();
+	}
+	else
+	{
+		Count = Left;
+	}
 }
 
 #undef LOCTEXT_NAMESPACE

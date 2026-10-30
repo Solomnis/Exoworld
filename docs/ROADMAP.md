@@ -1,4 +1,4 @@
-# EXOWORLD — Roadmap
+﻿# EXOWORLD — Roadmap
 
 > Levend document. Vinkjes (`[x]`) worden bijgewerkt en gecommit zodra iets af is.
 > Huidige stand en eerstvolgende stap: zie `docs/STATUS.md`.
@@ -171,7 +171,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
       bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
       Interaction.Door/Pickup/Sit/Ladder bestaan; zitten en ladders wachten op animaties (Game Animation Sample))*
-- [ ] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
+- [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
+      *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
 - [ ] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*

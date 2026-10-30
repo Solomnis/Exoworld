@@ -7,6 +7,7 @@
 #include "EWAttributeSet.h"
 #include "EWCameraRigComponent.h"
 #include "EWInteractorComponent.h"
+#include "EWInventoryComponent.h"
 #include "ExoworldCore.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -47,6 +48,7 @@ AEWCharacter::AEWCharacter()
 
 	CameraRig = CreateDefaultSubobject<UEWCameraRigComponent>(TEXT("CameraRig"));
 	Interactor = CreateDefaultSubobject<UEWInteractorComponent>(TEXT("Interactor"));
+	Inventory = CreateDefaultSubobject<UEWInventoryComponent>(TEXT("Inventory"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
 	Attributes = CreateDefaultSubobject<UEWAttributeSet>(TEXT("Attributes"));
@@ -177,8 +179,9 @@ void AEWCharacter::UpdateSprintAndStamina(float DeltaSeconds)
 	// in de lucht blijft de toestand gelijk, zodat een sprintsprong zijn vaart houdt
 	if (Movement->IsMovingOnGround())
 	{
-		bIsSprinting = bWantsToSprint && !bExhausted && bMoving;
-		const float TargetSpeed = bIsSprinting ? SprintSpeed : RunSpeed;
+		const bool bOverburdened = Inventory->IsOverburdened();
+		bIsSprinting = bWantsToSprint && !bExhausted && !bOverburdened && bMoving;
+		const float TargetSpeed = bIsSprinting ? SprintSpeed : RunSpeed * (bOverburdened ? OverburdenedSpeedScale : 1.f);
 		Movement->MaxWalkSpeed = FMath::FInterpConstantTo(Movement->MaxWalkSpeed, TargetSpeed, DeltaSeconds, SpeedBlendRate);
 	}
 	CameraRig->SetSprinting(bIsSprinting);

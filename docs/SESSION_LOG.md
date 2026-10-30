@@ -1,4 +1,4 @@
-# Sessielogboek
+﻿# Sessielogboek
 
 Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we gebleven zijn.
 

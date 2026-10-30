@@ -5,11 +5,12 @@
 #include "EWPickup.generated.h"
 
 class UEWInteractableComponent;
+class UEWItemDefinition;
 class UStaticMeshComponent;
 
 /**
- * Voorwerp dat de speler kan oppakken. Voorlopig verdwijnt het en wordt het gelogd;
- * zodra de inventaris er is, gaat ItemId daarheen.
+ * Voorwerp in de wereld dat de speler kan oppakken. Gaat de inventaris van de speler in als er
+ * plek is; wat niet past blijft liggen.
  */
 UCLASS(ClassGroup = (Exoworld))
 class EXOWORLDGAMEPLAY_API AEWPickup : public AActor
@@ -19,9 +20,11 @@ class EXOWORLDGAMEPLAY_API AEWPickup : public AActor
 public:
 	AEWPickup();
 
-	/** Sleutel voor de (toekomstige) inventaris. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pickup")
-	FName ItemId = TEXT("Debug.Box");
+	TObjectPtr<UEWItemDefinition> Item;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pickup", meta = (ClampMin = 1))
+	int32 Count = 1;
 
 protected:
 	virtual void BeginPlay() override;

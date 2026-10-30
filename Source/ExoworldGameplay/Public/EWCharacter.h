@@ -10,6 +10,7 @@ class UEWAbilitySystemComponent;
 class UEWAttributeSet;
 class UEWCameraRigComponent;
 class UEWInteractorComponent;
+class UEWInventoryComponent;
 class UInputAction;
 class USpringArmComponent;
 struct FInputActionValue;
@@ -39,6 +40,7 @@ public:
 	UCameraComponent* GetFollowCamera() const { return FollowCamera; }
 	UEWCameraRigComponent* GetCameraRig() const { return CameraRig; }
 	UEWInteractorComponent* GetInteractor() const { return Interactor; }
+	UEWInventoryComponent* GetInventory() const { return Inventory; }
 
 	/** True als het personage op dit moment echt sprint (knop vast, genoeg uithoudingsvermogen, in beweging). */
 	UFUNCTION(BlueprintPure, Category = "Movement")
@@ -117,6 +119,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, Units = "cm/s"))
 	float SprintSpeed = 650.f;
 
+	/** Snelheidsfactor als de inventaris te zwaar is (en dan niet sprinten). */
+	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, ClampMax = 1))
+	float OverburdenedSpeedScale = 0.6f;
+
 	/** Hoe snel de maximale snelheid tussen lopen en sprinten overgaat (cm/s per seconde). */
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0))
 	float SpeedBlendRate = 900.f;
@@ -157,6 +163,9 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWInteractorComponent> Interactor;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWInventoryComponent> Inventory;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWAbilitySystemComponent> AbilitySystem;

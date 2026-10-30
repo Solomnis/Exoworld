@@ -1,4 +1,4 @@
-# STATUS — waar staan we nu?
+﻿# STATUS — waar staan we nu?
 
 **Laatst bijgewerkt:** 2026-10-30
 **Huidige fase:** FASE 1 — De speler (M0 bereikt 2026-10-30) (zie `docs/ROADMAP.md`)
@@ -35,6 +35,7 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
+- **Inventaris**: riem/buidel/rug met gewicht, overbelast > 25 kg; console `ew.Inventory`; tests `Tools/Scripts/Run-Tests.ps1`.
 - **Interactie**: E / X-knop; deur in de schaalmuur en een kistje op L_Proving_Flat (getest via screenshot).
 - **AEWCharacter** (ExoworldGameplay): speler met GAS-attributen (gezondheid, uithoudingsvermogen, honger,
   kou, angst), camera-rig, sprinten met uithoudingsvermogen. BP_ThirdPersonCharacter erft hiervan.
