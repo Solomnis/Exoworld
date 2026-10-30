@@ -4,6 +4,7 @@
 #include "CollisionQueryParams.h"
 #include "Engine/World.h"
 #include "EWLockOnTargetComponent.h"
+#include "EWTraversalComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -33,6 +34,7 @@ void UEWCameraRigComponent::BeginPlay()
 	OwnerCharacter = Cast<ACharacter>(GetOwner());
 	SpringArm = GetOwner()->FindComponentByClass<USpringArmComponent>();
 	Camera = GetOwner()->FindComponentByClass<UCameraComponent>();
+	Traversal = GetOwner()->FindComponentByClass<UEWTraversalComponent>();
 
 	if (SpringArm)
 	{
@@ -43,8 +45,8 @@ void UEWCameraRigComponent::BeginPlay()
 		SpringArm->ProbeChannel = ECC_Camera;
 		// een beetje naijlen maakt de camera minder "vastgeschroefd"
 		SpringArm->bEnableCameraLag = true;
-		SpringArm->CameraLagSpeed = 12.f;
-		SpringArm->CameraLagMaxDistance = 60.f;
+		SpringArm->CameraLagSpeed = NormalLagSpeed;
+		SpringArm->CameraLagMaxDistance = NormalLagMaxDistance;
 	}
 	if (Camera)
 	{
@@ -63,12 +65,13 @@ void UEWCameraRigComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 
 	TimeSinceLookInput += DeltaTime;
 	TimeSinceTargetSwitch += DeltaTime;
+	UpdateTraversalMode(DeltaTime);
 
 	if (IsLockedOn() || LockedTarget.IsStale())
 	{
 		UpdateLockOn(DeltaTime);
 	}
-	else
+	else if (!bInTraversalMode)
 	{
 		UpdateAutoCenter(DeltaTime);
 	}
@@ -309,5 +312,33 @@ void UEWCameraRigComponent::UpdateFraming(float DeltaTime)
 	if (Camera)
 	{
 		Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, bSprintFraming ? SprintFOV : BaseFOV, DeltaTime, BlendSpeed));
+	}
+}
+
+void UEWCameraRigComponent::UpdateTraversalMode(float DeltaTime)
+{
+	const bool bTraversing = Traversal && Traversal->IsTraversing();
+	// na afloop de grens langzaam terug, zodat de camera niet alsnog in één keer bijtrekt
+	if (!bTraversing && SpringArm->CameraLagMaxDistance > NormalLagMaxDistance)
+	{
+		SpringArm->CameraLagMaxDistance = FMath::FInterpConstantTo(SpringArm->CameraLagMaxDistance, NormalLagMaxDistance, DeltaTime, 150.f);
+	}
+	if (bTraversing == bInTraversalMode)
+	{
+		return;
+	}
+	bInTraversalMode = bTraversing;
+
+	// tijdens parkour: zachter volgen zonder harde grens (anders springt de camera bij snelle root motion)
+	// en geen botsing met het obstakel waar je overheen gaat
+	SpringArm->CameraLagSpeed = bTraversing ? TraversalLagSpeed : NormalLagSpeed;
+	if (bTraversing)
+	{
+		SpringArm->CameraLagMaxDistance = TraversalLagMaxDistance;
+	}
+	SpringArm->bDoCollisionTest = !bTraversing;
+	if (bTraversing)
+	{
+		TimeSinceLookInput = 0.f;
 	}
 }

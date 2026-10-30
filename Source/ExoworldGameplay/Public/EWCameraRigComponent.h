@@ -8,6 +8,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class UEWLockOnTargetComponent;
 class ACharacter;
+class UEWTraversalComponent;
 
 /**
  * Derdepersoonscamera van de speler. Stuurt de SpringArm en Camera van de eigenaar aan:
@@ -107,6 +108,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Camera|Lock-On", meta = (ClampMin = 0, Units = "s"))
 	float SwitchTargetCooldown = 0.35f;
 
+	// --- Parkour ---
+
+	/** Tijdens parkour: hoe ver de camera mag achterblijven en hoe snel hij volgt (rustiger, geen sprongen). */
+	UPROPERTY(EditAnywhere, Category = "Camera|Traversal", meta = (ClampMin = 0, Units = "cm"))
+	float TraversalLagMaxDistance = 200.f;
+
+	UPROPERTY(EditAnywhere, Category = "Camera|Traversal", meta = (ClampMin = 0))
+	float TraversalLagSpeed = 7.f;
+
 	// --- Bediening ---
 
 	/** Geeft true terug als de rig de invoer heeft verwerkt (de eigenaar moet hem dan niet toepassen). */
@@ -141,6 +151,7 @@ private:
 	void UpdateLockOn(float DeltaTime);
 	void UpdateAutoCenter(float DeltaTime);
 	void UpdateFraming(float DeltaTime);
+	void UpdateTraversalMode(float DeltaTime);
 
 	UPROPERTY(Transient)
 	TObjectPtr<ACharacter> OwnerCharacter;
@@ -150,6 +161,13 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UCameraComponent> Camera;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UEWTraversalComponent> Traversal;
+
+	bool bInTraversalMode = false;
+	float NormalLagSpeed = 12.f;
+	float NormalLagMaxDistance = 60.f;
 
 	TWeakObjectPtr<UEWLockOnTargetComponent> LockedTarget;
 

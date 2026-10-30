@@ -131,6 +131,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Montages (Neutral stand/walk/run) via `Tools/Unreal/migrate_gasp_traversal.py` (60 pakketten incl. Catch).
   Montage-sets op de BP-CDO-component gezet via MCP (pad `Default__BP_ThirdPersonCharacter_C:Traversal`).
   `UMotionWarpingComponent` 'MotionWarping' op AEWCharacter; spatie probeert eerst een traversal.
+- Gebruiker: parkour "werkt goed", maar de camera volgt de sprong niet goed. Oorzaak: CameraLagMaxDistance 60
+  (snelle root motion -> camera springt), camerabotsing met het obstakel, auto-centreren. Nu tijdens traversal:
+  lag 200 cm / snelheid 7, geen collision test, geen auto-centreren; daarna de grens met 150 cm/s terug naar 60.
 
 ---
 
