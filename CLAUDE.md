@@ -62,4 +62,6 @@ ExoWorld/
   Per tijdperk: Architecture, Props, Characters, Vegetation, Materials, Textures, Audio, VFX.
   Shared: Characters, Animation, Materials, Textures, Audio, VFX, UI, Blueprints, Data, Debug.
   Kaarten: `Content/Exoworld/Maps/{Era1500,Era2026,Debug}`.
+- Trappen: echte treden voor beeld en voet-IK + een onzichtbare helling door de neuzen van de treden
+  (collisionprofiel `InvisibleWall`) waar de capsule over glijdt. Zonder die helling haperen de voeten op de trap.
 - Echte schaal: 1 UU = 1 cm. Blender-export in centimeters, Z-up, +X forward.

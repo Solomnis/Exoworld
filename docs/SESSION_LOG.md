@@ -69,6 +69,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Stance gaat via `GetStanceIndex` naar de AnimBP (DSL bijgewerkt).
 - Testgeometrie in L_Proving_Flat (outlinermap TestGeo): trap 10 x 18/30 cm + bordes op 1,80 m,
   hellingen 15/35/50 graden bij x = -100, y = -900...-1700.
+- Test gebruiker: hellingen 15/35 perfect (lopend en gehurkt), 50 graden niet beloopbaar (klopt: walkable
+  floor ~45 graden). Trap: stilstaand staan de voeten goed (voet-IK van GASP werkt), lopend clipt het
+  (capsule stapt per trede). Oplossing: onzichtbare helling `Stair_PawnRamp` (30,96 graden, door de neuzen),
+  profiel InvisibleWall (blokkeert de capsule, niet Visibility). Regel toegevoegd aan CLAUDE.md.
 
 ---
 
