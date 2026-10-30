@@ -141,8 +141,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       kleuren ogen nu flets door auto-exposure met een zon van 10 lux)*
       *(2026-10-30: zon 100.000 lux, handmatige belichting f/16 · 1/100 · ISO 100 = EV 14,6,
       `r.EyeAdaptation.CachedLightingPreExposure=8` tegen het clippen van de Lumen-cache)*
-- [ ] Basispersonage (tijdelijk de UE-mannequin) met Enhanced Input: lopen, rennen, springen, camera
-      *(lopen/springen/camera komen uit het template; rennen ontbreekt nog)*
+- [x] Basispersonage (tijdelijk de UE-mannequin) met Enhanced Input: lopen, rennen, springen, camera
+      *(rennen 2026-10-30: Shift/linkerstick-klik, 3,5 → 6,5 m/s met vloeiende overgang; getest door de gebruiker)*
 - [x] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,
       naamgeving, LOD-check, collision) en een Unreal-Python-script dat automatisch importeert
       *(beide kanten getest in UE 5.8 / Interchange)*
