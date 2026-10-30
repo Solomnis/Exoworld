@@ -21,7 +21,8 @@ public class ExoWorld : ModuleRules
 			"Slate",
 			"GameplayAbilities",
 			"GameplayTags",
-			"GameplayTasks"
+			"GameplayTasks",
+			"ExoworldGameplay"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });

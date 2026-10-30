@@ -9,6 +9,7 @@
 
 class USpringArmComponent;
 class UCameraComponent;
+class UEWCameraRigComponent;
 class UInputAction;
 struct FInputActionValue;
 
@@ -30,7 +31,11 @@ class AExoWorldCharacter : public ACharacter
 	/** Follow camera */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
-	
+
+	/** Drives the boom and camera: shoulder, exploration auto-center, sprint framing, lock-on */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	UEWCameraRigComponent* CameraRig;
+
 protected:
 
 	/** Jump Input Action */
@@ -52,6 +57,14 @@ protected:
 	/** Sprint Input Action (hold) */
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* SprintAction;
+
+	/** Lock-On Input Action (toggle) */
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* LockOnAction;
+
+	/** Swap Shoulder Input Action */
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* SwapShoulderAction;
 
 	/** Normal running speed in cm/s (~3.5 m/s, a relaxed run) */
 	UPROPERTY(EditAnywhere, Category="Movement", meta = (ClampMin = 0, Units = "cm/s"))
@@ -116,6 +129,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoSprintEnd();
 
+	/** Handles lock-on toggle inputs from either controls or UI interfaces */
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoToggleLockOn();
+
+	/** Handles shoulder swap inputs from either controls or UI interfaces */
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoSwapShoulder();
+
 public:
 
 	/** Returns CameraBoom subobject **/
@@ -123,5 +144,8 @@ public:
 
 	/** Returns FollowCamera subobject **/
 	FORCEINLINE class UCameraComponent* GetFollowCamera() const { return FollowCamera; }
+
+	/** Returns CameraRig subobject **/
+	FORCEINLINE UEWCameraRigComponent* GetCameraRig() const { return CameraRig; }
 };
 

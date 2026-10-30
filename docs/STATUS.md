@@ -43,7 +43,7 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- (niets)
+- Camera testen op L_Proving_Flat: V (schouder), middelste muisknop (lock-on), snelle muisbeweging (ander doelwit), sprinten, 3 s niet kijken tijdens lopen (centreren).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Derdepersoonscamera: schouder-offset, collision, lock-on, cinematische verkenningscamera

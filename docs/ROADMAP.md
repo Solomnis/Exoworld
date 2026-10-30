@@ -154,6 +154,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] Keuze camera: **derde persoon**
 - [ ] Derdepersoonscamera: schouder-offset, collision, lock-on voor gevechten, cinematische
       camera bij verkennen
+      *(2026-10-30 gebouwd: `UEWCameraRigComponent` + `UEWLockOnTargetComponent` in ExoworldGameplay,
+      oefenpoppen `AEWLockOnDummy` op L_Proving_Flat; V = schouder, middelste muisknop = lock-on.
+      Wacht op test door de gebruiker)*
 - [ ] `AEWCharacter` in C++ met GAS (`UEWAbilitySystemComponent`, attributen: gezondheid,
       uithoudingsvermogen, honger, kou, angst)
 - [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,

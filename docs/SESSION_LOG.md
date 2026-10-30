@@ -4,6 +4,22 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-30 — Sessie 8: derdepersoonscamera
+- Werkwijze: de gebruiker laat Claude zelfstandig doorwerken. Build-cyclus zonder hulp: editor dicht →
+  `Build.bat ExoWorldEditor Win64 Development -Project=...` (~110 s) → editor starten → wachten tot de MCP
+  antwoordt. Live Coding via Ctrl+Alt+F11 niet gebruikt (vensterfocus nodig; headerwijzigingen breken het).
+- `UEWCameraRigComponent` (ExoworldGameplay): schouder-offset (0,55,60) met wisselen, arm 320/380 (sprint)/
+  360 (lock-on), FOV 75→82 bij sprint, camera-lag, collision-probe op ECC_Camera, auto-centreren na 2,5 s
+  zonder kijk-invoer (niet bij teruglopen > 120°), lock-on met zichtlijn, afstandsgrens, wisselen via een
+  snelle muisbeweging. Strafen tijdens lock-on via bUseControllerDesiredRotation.
+- `UEWLockOnTargetComponent` (registry per wereld) + `AEWLockOnDummy` (3 stuks op L_Proving_Flat).
+- IA_LockOn (middelste muisknop / rechterstick-klik), IA_SwapShoulder (V / D-pad links) via MCP.
+- Gecontroleerd in PIE: rig-waarden en input-acties staan op het gespawnde personage. Lock-on zelf nog
+  niet getest (Claude kan geen toetsen indrukken). Gamepad-wisselen van doelwit werkt nog niet
+  (drempel is op muisbewegingen afgesteld).
+
+---
+
 ## 2026-10-30 — Sessie 7: prestatie-baseline, M0 bereikt
 - Claude draait nu in een losse PowerShell (`claude --continue`), dus de editor kon dicht voor de meting.
 - `Tools/Scripts/Run-PerfBaseline.ps1` + `analyze_perf_csv.py`: `-game -fullscreen` 2560x1440,

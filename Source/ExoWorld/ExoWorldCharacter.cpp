@@ -11,6 +11,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "ExoWorld.h"
+#include "EWCameraRigComponent.h"
 
 AExoWorldCharacter::AExoWorldCharacter()
 {
@@ -49,6 +50,9 @@ AExoWorldCharacter::AExoWorldCharacter()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 
+	// Camera behaviour (shoulder, auto-center, sprint framing, lock-on) lives in a reusable component
+	CameraRig = CreateDefaultSubobject<UEWCameraRigComponent>(TEXT("CameraRig"));
+
 	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
 }
@@ -72,6 +76,10 @@ void AExoWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		// Sprinting
 		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Started, this, &AExoWorldCharacter::DoSprintStart);
 		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Completed, this, &AExoWorldCharacter::DoSprintEnd);
+
+		// Camera
+		EnhancedInputComponent->BindAction(LockOnAction, ETriggerEvent::Started, this, &AExoWorldCharacter::DoToggleLockOn);
+		EnhancedInputComponent->BindAction(SwapShoulderAction, ETriggerEvent::Started, this, &AExoWorldCharacter::DoSwapShoulder);
 	}
 	else
 	{
@@ -119,6 +127,12 @@ void AExoWorldCharacter::DoMove(float Right, float Forward)
 
 void AExoWorldCharacter::DoLook(float Yaw, float Pitch)
 {
+	// the camera rig consumes look input while locked on (used to switch targets instead)
+	if (CameraRig->HandleLookInput(Yaw, Pitch))
+	{
+		return;
+	}
+
 	if (GetController() != nullptr)
 	{
 		// add yaw and pitch input to controller
@@ -142,11 +156,23 @@ void AExoWorldCharacter::DoJumpEnd()
 void AExoWorldCharacter::DoSprintStart()
 {
 	bWantsToSprint = true;
+	CameraRig->SetSprinting(true);
 }
 
 void AExoWorldCharacter::DoSprintEnd()
 {
 	bWantsToSprint = false;
+	CameraRig->SetSprinting(false);
+}
+
+void AExoWorldCharacter::DoToggleLockOn()
+{
+	CameraRig->ToggleLockOn();
+}
+
+void AExoWorldCharacter::DoSwapShoulder()
+{
+	CameraRig->SwapShoulder();
 }
 
 void AExoWorldCharacter::Tick(float DeltaSeconds)
