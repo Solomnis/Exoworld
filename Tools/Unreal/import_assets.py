@@ -120,8 +120,8 @@ def apply_settings(mesh, data, report):
     hulls = len(body.get_editor_property("agg_geom").get_editor_property("convex_elems")) if body else 0
     if hulls != data["collision_hulls"]:
         report.append(f"  collision: {hulls} hulls in Unreal, {data['collision_hulls']} verwacht")
-    sockets = {str(s.get_editor_property("socket_name")) for s in mesh.get_editor_property("sockets")}
-    missing = set(data["sockets"]) - sockets
+    # 'sockets' is protected in Python; find_socket is wel publiek
+    missing = {name for name in data["sockets"] if mesh.find_socket(name) is None}
     if missing:
         report.append(f"  sockets ontbreken: {sorted(missing)}")
     bounds = mesh.get_bounding_box()
