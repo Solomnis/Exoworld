@@ -32,10 +32,11 @@
   Opnieuw draaien: `py "<repo>/Tools/Unreal/setup_proving_ground.py" [--reimport] [--rebuild-map]`
 - **C++-modules** `ExoworldCore/Gameplay/World/Editor` gebouwd en geladen (2026-10-30).
   Renderingprofielen *Ultra / Hoog / DoelPC* in `Config/DefaultGame.ini`, commando `ew.RenderProfile [naam]`.
+  `ew.RenderProfile` zonder naam toont de drie profielen in het Output Log (getest 2026-10-30).
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- In de console exact `ew.RenderProfile` typen (zonder extra tekst) om de profielen te testen.
+- Een profiel toepassen met `ew.RenderProfile DoelPC` (via het Cmd-veld onderaan de editor) en melden wat er gebeurt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
 1. Renderingprofielen *Ultra / Hoog / Doel-PC* testen in de editor

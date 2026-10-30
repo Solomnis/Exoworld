@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-30 — Sessie 6: profielen zichtbaar
+- De ~-toets opende de console niet (toetsenbordindeling). Het **Cmd-veld** onderaan de editor
+  (of Window → Output Log) werkt wel. Gebruik dat voortaan bij uitleg aan de gebruiker.
+- `ew.RenderProfile` toont Ultra, Hoog en DoelPC in het Output Log. Volgende stap: een profiel toepassen.
+
+---
+
 ## 2026-10-30 — Sessie 5: modules gebouwd
 - De editor is herstart; `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld` en `ExoworldEditor`
   zijn gebouwd (19:01) en worden geladen (Output Log: `InternalLoadLibrary`).
