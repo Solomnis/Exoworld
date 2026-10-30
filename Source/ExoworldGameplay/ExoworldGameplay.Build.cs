@@ -15,7 +15,10 @@ public class ExoworldGameplay : ModuleRules
 			"GameplayAbilities",
 			"GameplayTags",
 			"GameplayTasks",
-			"ExoworldCore"
+			"ExoworldCore",
+			"UMG",
+			"Slate",
+			"SlateCore"
 		});
 	}
 }

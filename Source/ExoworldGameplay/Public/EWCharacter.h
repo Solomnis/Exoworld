@@ -9,6 +9,7 @@ class UCameraComponent;
 class UEWAbilitySystemComponent;
 class UEWAttributeSet;
 class UEWCameraRigComponent;
+class UEWInteractorComponent;
 class UInputAction;
 class USpringArmComponent;
 struct FInputActionValue;
@@ -37,6 +38,7 @@ public:
 	USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
 	UCameraComponent* GetFollowCamera() const { return FollowCamera; }
 	UEWCameraRigComponent* GetCameraRig() const { return CameraRig; }
+	UEWInteractorComponent* GetInteractor() const { return Interactor; }
 
 	/** True als het personage op dit moment echt sprint (knop vast, genoeg uithoudingsvermogen, in beweging). */
 	UFUNCTION(BlueprintPure, Category = "Movement")
@@ -68,6 +70,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoSwapShoulder();
 
+	UFUNCTION(BlueprintCallable, Category = "Input")
+	virtual void DoInteract();
+
 protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -98,6 +103,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> SwapShoulderAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> InteractAction;
 
 	// --- Beweging ---
 
@@ -146,6 +154,9 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWCameraRigComponent> CameraRig;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWInteractorComponent> Interactor;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWAbilitySystemComponent> AbilitySystem;

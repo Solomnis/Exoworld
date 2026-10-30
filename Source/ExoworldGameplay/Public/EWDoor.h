@@ -1,0 +1,57 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "EWDoor.generated.h"
+
+class UEWInteractableComponent;
+class UStaticMeshComponent;
+
+/**
+ * Draaideur: gaat open van de speler af en sluit weer. De actor-oorsprong is de onderkant van het
+ * scharnier; het deurblad ligt langs +Y. Standaardmaat 85 x 185 cm (de deuropening van de schaalmuur).
+ * Het blad is voorlopig een geschaalde kubus; later een echte mesh via de Blender-pipeline.
+ */
+UCLASS(ClassGroup = (Exoworld))
+class EXOWORLDGAMEPLAY_API AEWDoor : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AEWDoor();
+
+	UPROPERTY(EditAnywhere, Category = "Door", meta = (ClampMin = 0, ClampMax = 180))
+	float OpenAngle = 95.f;
+
+	/** Seconden voor helemaal open of dicht. */
+	UPROPERTY(EditAnywhere, Category = "Door", meta = (ClampMin = 0.05, Units = "s"))
+	float OpenTime = 0.9f;
+
+	UPROPERTY(EditAnywhere, Category = "Door")
+	FVector DoorSize = FVector(4.f, 85.f, 185.f);
+
+	UFUNCTION(BlueprintPure, Category = "Door")
+	bool IsOpen() const { return TargetYaw != 0.f; }
+
+protected:
+	virtual void OnConstruction(const FTransform& Transform) override;
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+
+private:
+	UFUNCTION()
+	void HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor);
+
+	void UpdatePrompt();
+
+	UPROPERTY(VisibleAnywhere, Category = "Door")
+	TObjectPtr<USceneComponent> Hinge;
+
+	UPROPERTY(VisibleAnywhere, Category = "Door")
+	TObjectPtr<UStaticMeshComponent> Panel;
+
+	UPROPERTY(VisibleAnywhere, Category = "Door")
+	TObjectPtr<UEWInteractableComponent> Interactable;
+
+	float TargetYaw = 0.f;
+};

@@ -164,8 +164,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       BP_ThirdPersonCharacter is erop overgezet; het template-personage is weer origineel)*
 - [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
       trappen
+      *(2026-10-30: wacht op het **Game Animation Sample** van Fab (gratis, download door de gebruiker);
+      plugins PoseSearch/MotionWarping/AnimationWarping staan al aan. Intussen eerst het interactiesysteem)*
 - [ ] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
 - [ ] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
+      *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
+      bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
+      Interaction.Door/Pickup/Sit/Ladder bestaan; zitten en ladders wachten op animaties (Game Animation Sample))*
 - [ ] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
 - [ ] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
 

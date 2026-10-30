@@ -24,6 +24,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Touch-events in de BP (DoMove/DoLook/DoJumpStart/End) vinden de functies op AEWCharacter.
 - PIE-check: attributen 100/100/100/100/0/0/0, rig-waarden en acties aanwezig.
 - `GameplayCueNotifyPaths=/Game/Exoworld/Shared/GameplayCues` tegen de GAS-waarschuwing.
+- Motion Matching geparkeerd (roadmap): animaties ontbreken; Game Animation Sample moet de gebruiker downloaden.
+- Interactiesysteem: tags (native, `EWGameplayTags`), interactable/interactor, prompt-widget in C++
+  (`RebuildWidget` bouwt de boom; anchors vóór `AddToViewport` zetten), deur en pickup. UHT verbiedt
+  parameternamen die een member schaduwen (`Instigator`, `Interactable`).
+- Screenshots: `CaptureEditorImage` faalt als de editor niet vooraan staat; dan via PowerShell
+  `SetForegroundWindow` + `CopyFromScreen`. Prompt "[E] Openen Deur" gezien.
 
 ---
 

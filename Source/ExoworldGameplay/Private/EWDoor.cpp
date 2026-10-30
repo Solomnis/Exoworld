@@ -1,0 +1,95 @@
+#include "EWDoor.h"
+
+#include "Components/StaticMeshComponent.h"
+#include "EWGameplayTags.h"
+#include "EWInteractableComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
+#include "UObject/ConstructorHelpers.h"
+
+#define LOCTEXT_NAMESPACE "Exoworld"
+
+AEWDoor::AEWDoor()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
+
+	USceneComponent* Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	SetRootComponent(Root);
+
+	Hinge = CreateDefaultSubobject<USceneComponent>(TEXT("Hinge"));
+	Hinge->SetupAttachment(Root);
+
+	Panel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Panel"));
+	Panel->SetupAttachment(Hinge);
+	Panel->SetCollisionProfileName(TEXT("BlockAll"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (Cube.Succeeded())
+	{
+		Panel->SetStaticMesh(Cube.Object);
+	}
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> Wood(TEXT("/Game/Exoworld/Shared/Debug/Materials/M_Debug_Wood.M_Debug_Wood"));
+	if (Wood.Succeeded())
+	{
+		Panel->SetMaterial(0, Wood.Object);
+	}
+
+	Interactable = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Interactable"));
+	Interactable->SetupAttachment(Root);
+	Interactable->InteractionType = EWTags::Interaction_Door;
+	Interactable->ObjectName = LOCTEXT("DoorName", "Deur");
+	Interactable->ActionText = LOCTEXT("DoorOpen", "Openen");
+}
+
+void AEWDoor::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+
+	// engine-kubus is 100 cm en gecentreerd: schalen en zo verschuiven dat de rand op het scharnier ligt
+	Panel->SetRelativeScale3D(DoorSize / 100.f);
+	Panel->SetRelativeLocation(FVector(0.f, DoorSize.Y * 0.5f, DoorSize.Z * 0.5f));
+	// interactiepunt midden op de deur, op handhoogte
+	Interactable->SetRelativeLocation(FVector(0.f, DoorSize.Y * 0.5f, 105.f));
+}
+
+void AEWDoor::BeginPlay()
+{
+	Super::BeginPlay();
+	Interactable->OnInteracted.AddDynamic(this, &AEWDoor::HandleInteracted);
+}
+
+void AEWDoor::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
+{
+	if (IsOpen())
+	{
+		TargetYaw = 0.f;
+	}
+	else
+	{
+		// van de speler af draaien: staat hij aan de +X-kant, dan draait het blad naar -X
+		const FVector Local = GetActorTransform().InverseTransformPosition(InteractingActor ? InteractingActor->GetActorLocation() : FVector::ZeroVector);
+		TargetYaw = Local.X >= 0.f ? OpenAngle : -OpenAngle;
+	}
+	UpdatePrompt();
+	SetActorTickEnabled(true);
+}
+
+void AEWDoor::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	const float Speed = OpenAngle / OpenTime;
+	const float Yaw = FMath::FInterpConstantTo(Hinge->GetRelativeRotation().Yaw, TargetYaw, DeltaSeconds, Speed);
+	Hinge->SetRelativeRotation(FRotator(0.f, Yaw, 0.f));
+	if (FMath::IsNearlyEqual(Yaw, TargetYaw))
+	{
+		SetActorTickEnabled(false);
+	}
+}
+
+void AEWDoor::UpdatePrompt()
+{
+	Interactable->ActionText = IsOpen() ? LOCTEXT("DoorClose", "Sluiten") : LOCTEXT("DoorOpen", "Openen");
+}
+
+#undef LOCTEXT_NAMESPACE

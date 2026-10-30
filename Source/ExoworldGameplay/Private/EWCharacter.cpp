@@ -6,6 +6,7 @@
 #include "EWAbilitySystemComponent.h"
 #include "EWAttributeSet.h"
 #include "EWCameraRigComponent.h"
+#include "EWInteractorComponent.h"
 #include "ExoworldCore.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -45,6 +46,7 @@ AEWCharacter::AEWCharacter()
 	FollowCamera->bUsePawnControlRotation = false;
 
 	CameraRig = CreateDefaultSubobject<UEWCameraRigComponent>(TEXT("CameraRig"));
+	Interactor = CreateDefaultSubobject<UEWInteractorComponent>(TEXT("Interactor"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
 	Attributes = CreateDefaultSubobject<UEWAttributeSet>(TEXT("Attributes"));
@@ -79,6 +81,7 @@ void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Input->BindAction(SprintAction, ETriggerEvent::Completed, this, &AEWCharacter::DoSprintEnd);
 	Input->BindAction(LockOnAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleLockOn);
 	Input->BindAction(SwapShoulderAction, ETriggerEvent::Started, this, &AEWCharacter::DoSwapShoulder);
+	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AEWCharacter::DoInteract);
 }
 
 void AEWCharacter::Move(const FInputActionValue& Value)
@@ -147,6 +150,11 @@ void AEWCharacter::DoToggleLockOn()
 void AEWCharacter::DoSwapShoulder()
 {
 	CameraRig->SwapShoulder();
+}
+
+void AEWCharacter::DoInteract()
+{
+	Interactor->Interact();
 }
 
 void AEWCharacter::Tick(float DeltaSeconds)
