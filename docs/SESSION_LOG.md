@@ -15,7 +15,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Standaard gebeurt dit in place (`-ConversionSuffix` geeft `_WP`). Draai het via PowerShell: Git Bash maakt van
   `/Game/...` een Windows-pad. Het rapport `L_Proving_Flat.ini` wordt naast de kaart gezet; dat is verwijderd.
 - Na het laden toont de editor "No loaded region(s)": vloer en schaalobjecten zijn ruimtelijk geladen. De MCP
-  kan geen regio's laden; de gebruiker doet dat in de World Partition-editor.
+  kan geen regio's laden; de gebruiker heeft dat gedaan in de World Partition-editor (gelukt).
+- De editor had zelf `bUsedWithNanite` aangezet op M_Debug_Brick/Neutral/Wood → gecommit, en
+  `setup_proving_ground.py` zet de vlag nu zelf.
 
 ---
 

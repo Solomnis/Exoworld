@@ -97,6 +97,8 @@ def build_material(name, rgb):
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
 
     mel.layout_material_expressions(mat)
+    # De schaalobjecten zijn Nanite-meshes; zonder deze vlag zet de editor hem later zelf (en markeert het asset als gewijzigd).
+    mat.set_editor_property("used_with_nanite", True)
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat, only_if_is_dirty=False)
     return mat

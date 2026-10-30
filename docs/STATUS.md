@@ -39,7 +39,7 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- In de World Partition-editor een regio laden voor `L_Proving_Flat` (vloer + schaalobjecten zichtbaar maken) en bevestigen.
+- (niets)
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
 1. Belichting van de testkaart kalibreren
