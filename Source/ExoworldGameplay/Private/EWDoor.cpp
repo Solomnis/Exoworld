@@ -115,12 +115,19 @@ void AEWDoor::Tick(float DeltaSeconds)
 	const float Speed = OpenAngle / OpenTime;
 	const float Yaw = FMath::FInterpConstantTo(Hinge->GetRelativeRotation().Yaw, TargetYaw, DeltaSeconds, Speed);
 
-	// komt het deurblad in de nieuwe stand tegen iemand aan, dan blijft de deur staan waar hij is
+	// komt het deurblad in de nieuwe stand tegen iemands lichaam aan, dan blijft de deur staan waar hij is.
+	// Alleen de capsule telt: de hand die de deur duwt raakt het blad juist expres.
 	const FTransform HingeWorld = FTransform(FRotator(0.f, Yaw, 0.f), Hinge->GetRelativeLocation()) * GetRootComponent()->GetComponentTransform();
 	const FTransform PanelWorld = Panel->GetRelativeTransform() * HingeWorld;
 	TArray<FOverlapResult> Overlaps;
 	FComponentQueryParams Params(SCENE_QUERY_STAT(EWDoorSwing), this);
-	if (GetWorld()->ComponentOverlapMulti(Overlaps, Panel, PanelWorld.GetLocation(), PanelWorld.GetRotation(), Params, FCollisionObjectQueryParams(ECC_Pawn)))
+	GetWorld()->ComponentOverlapMulti(Overlaps, Panel, PanelWorld.GetLocation(), PanelWorld.GetRotation(), Params, FCollisionObjectQueryParams(ECC_Pawn));
+	const bool bBlockedByBody = Overlaps.ContainsByPredicate([](const FOverlapResult& Overlap)
+	{
+		const APawn* Pawn = Cast<APawn>(Overlap.GetActor());
+		return Pawn && Overlap.GetComponent() == Pawn->GetRootComponent();
+	});
+	if (bBlockedByBody)
 	{
 		TargetYaw = Hinge->GetRelativeRotation().Yaw;
 		UpdatePrompt();
