@@ -1,0 +1,131 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "EWClimbComponent.generated.h"
+
+class ACharacter;
+class UAnimMontage;
+class UAnimSequenceBase;
+class UPrimitiveComponent;
+
+UENUM(BlueprintType)
+enum class EEWClimbState : uint8
+{
+	None,
+	/** Naar de hangplek glijden. */
+	Grabbing,
+	Hanging,
+	Shimmying,
+	ClimbingUp
+};
+
+/**
+ * Aan een richel hangen, zijwaarts schuiven, optrekken en loslaten. Werkt op willekeurige geometrie:
+ * een verticale muur met een beloopbare bovenkant. Grijpen bij springen naar een te hoge richel, of
+ * vanzelf tijdens een val langs een richel. Animaties uit de FreeAnimationLibrary (root motion aan
+ * voor schuiven en optrekken).
+ */
+UCLASS(ClassGroup = (Exoworld), meta = (BlueprintSpawnableComponent))
+class EXOWORLDGAMEPLAY_API UEWClimbComponent : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:
+	UEWClimbComponent();
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Climb|Animations")
+	TObjectPtr<UAnimSequenceBase> HangIdle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Climb|Animations")
+	TObjectPtr<UAnimSequenceBase> ShimmyLeft;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Climb|Animations")
+	TObjectPtr<UAnimSequenceBase> ShimmyRight;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Climb|Animations")
+	TObjectPtr<UAnimSequenceBase> ClimbUp;
+
+	/** Hoogte van de handen boven de voeten in de hang-animatie (gemeten: 143 cm). */
+	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (Units = "cm"))
+	float HandHeight = 143.f;
+
+	/** Hoe ver de handen onder de bovenkant van de richel grijpen. */
+	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (Units = "cm"))
+	float GripBelowTop = 4.f;
+
+	/** Capsulestraal tijdens het hangen (handen zitten ~20 cm vóór de voeten). */
+	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (Units = "cm"))
+	float HangCapsuleRadius = 22.f;
+
+	/** Springend grijpen: richels van deze hoogte boven de voeten. */
+	UPROPERTY(EditAnywhere, Category = "Climb|Limits", meta = (Units = "cm"))
+	float MinJumpGrabHeight = 220.f;
+
+	UPROPERTY(EditAnywhere, Category = "Climb|Limits", meta = (Units = "cm"))
+	float MaxJumpGrabHeight = 340.f;
+
+	/** Vallend grijpen: de richel moet tussen deze hoogtes boven de voeten zitten. */
+	UPROPERTY(EditAnywhere, Category = "Climb|Limits", meta = (Units = "cm"))
+	float MinFallGrabHeight = 120.f;
+
+	UPROPERTY(EditAnywhere, Category = "Climb|Limits", meta = (Units = "cm"))
+	float MaxFallGrabHeight = 190.f;
+
+	UPROPERTY(EditAnywhere, Category = "Climb|Limits", meta = (Units = "s"))
+	float GrabDuration = 0.25f;
+
+	UFUNCTION(BlueprintPure, Category = "Climb")
+	bool IsClimbing() const { return State != EEWClimbState::None; }
+
+	UFUNCTION(BlueprintPure, Category = "Climb")
+	EEWClimbState GetState() const { return State; }
+
+	/** Probeert een richel te grijpen (springend: hoge richel; anders: vallend langs een richel). */
+	UFUNCTION(BlueprintCallable, Category = "Climb")
+	bool TryGrabLedge(bool bFromJump);
+
+	/** Beweeginvoer tijdens het hangen: links/rechts = schuiven, vooruit = optrekken. */
+	void HandleMoveInput(float Right, float Forward);
+
+	UFUNCTION(BlueprintCallable, Category = "Climb")
+	void TryClimbUp();
+
+	UFUNCTION(BlueprintCallable, Category = "Climb")
+	void Drop();
+
+protected:
+	virtual void BeginPlay() override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+private:
+	struct FLedge
+	{
+		FVector Top = FVector::ZeroVector;
+		FVector Normal = FVector::ZeroVector;
+		TWeakObjectPtr<UPrimitiveComponent> Component;
+	};
+
+	ACharacter* GetCharacter() const;
+	bool FindLedge(const FVector& Center, float FeetZ, const FVector& Forward, float MinHeight, float MaxHeight, FLedge& Out) const;
+	void HangTransform(const FLedge& Ledge, FVector& OutLocation, FRotator& OutRotation) const;
+	void StartShimmy(float Direction);
+	UAnimMontage* Play(UAnimSequenceBase* Animation, int32 LoopCount, float BlendIn = 0.2f);
+	void PlayHangIdle();
+	void OnShimmyEnded(UAnimMontage* Montage, bool bInterrupted);
+	void OnClimbUpEnded(UAnimMontage* Montage, bool bInterrupted);
+	void Release(bool bLanded);
+
+	EEWClimbState State = EEWClimbState::None;
+	FLedge Ledge;
+	FVector GrabStart = FVector::ZeroVector;
+	FRotator GrabStartRotation = FRotator::ZeroRotator;
+	FVector GrabEnd = FVector::ZeroVector;
+	FRotator GrabEndRotation = FRotator::ZeroRotator;
+	float GrabElapsed = 0.f;
+	float SavedRadius = 0.f;
+	float ShimmyDirection = 0.f;
+	float LastMoveInputTime = -1.f;
+	float LastMoveRight = 0.f;
+	float GrabCooldownUntil = 0.f;
+};

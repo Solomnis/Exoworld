@@ -51,9 +51,8 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Parkour testen op L_Proving_Flat (rechts van de start): spatie voor het hek (90 cm: vault, rennend
-  hurdle), de kist (1 m: mantle) en de muur (2,2 m: hoge mantle); stilstaand, lopend en rennend.
-- Hand tegen de muur: nog geen terugkoppeling na de palm-fix.
+- Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
+  W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)

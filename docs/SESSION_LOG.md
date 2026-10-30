@@ -148,6 +148,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Klimanimaties gemeten (`Tools/Unreal/measure_climb_anims.py`): hangen handen 143 cm boven de root, 20 cm
   vooruit; schuiven ~77 cm root motion per cyclus; optrekken 72 vooruit/151 omhoog; ladder: root blijft staan
   maar het bekken stijgt 249 cm in 7,2 s (niet herhaalbaar op de plaats -> ladders later).
+- `UEWClimbComponent`: muur via horizontale traces op 15 cm-stappen (een capsule-sweep raakte eerst de bovenrand
+  met een schuine normaal -> afgekeurd), bovenkant via trace omlaag. Hangen: MOVE_Flying, capsulestraal 22,
+  voeten = top - 4 - 143, capsule 1 cm van de muur. Schuiven/optrekken als dynamische montage met root motion
+  (bEnableRootMotion op de FAL-animaties, ook in setup_motion_matching.py). Vallend grijpen getest in PIE
+  (spawn naast de 3 m-muur -> hangt op x=-173, handen 4 cm onder de rand).
+- CloseMainWindow werd twee keer genegeerd zonder zichtbare dialoog; `taskkill /PID` (zonder /F) sluit netjes.
 
 ---
 

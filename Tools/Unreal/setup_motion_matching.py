@@ -56,3 +56,13 @@ compatible = [unreal.load_asset(p) for p in PACK_SKELETONS if unreal.EditorAsset
 skeleton.set_editor_property("compatible_skeletons", compatible)
 unreal.EditorAssetLibrary.save_loaded_asset(skeleton, only_if_is_dirty=False)
 unreal.log(f"[EW] compatibele skeletten: {len(compatible)}")
+
+# Klimanimaties: root motion aan voor schuiven en optrekken (de root beweegt in deze animaties)
+for path in ["/Game/FreeAnimationLibrary/Animations/LedgeClimb/anim_LedgeClimbing_Left",
+             "/Game/FreeAnimationLibrary/Animations/LedgeClimb/anim_LedgeClimbing_Right",
+             "/Game/FreeAnimationLibrary/Animations/LedgeClimb/anim_LedgeClimb_ClimbUp"]:
+    anim = unreal.load_asset(path)
+    if anim:
+        anim.set_editor_property("enable_root_motion", True)
+        unreal.EditorAssetLibrary.save_loaded_asset(anim, only_if_is_dirty=False)
+unreal.log("[EW] root motion aan voor klimanimaties")

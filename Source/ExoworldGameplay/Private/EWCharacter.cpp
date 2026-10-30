@@ -9,6 +9,7 @@
 #include "EWInteractorComponent.h"
 #include "EWInventoryComponent.h"
 #include "EWSaveSubsystem.h"
+#include "EWClimbComponent.h"
 #include "EWTraversalComponent.h"
 #include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
@@ -61,6 +62,7 @@ AEWCharacter::AEWCharacter()
 	Interactor = CreateDefaultSubobject<UEWInteractorComponent>(TEXT("Interactor"));
 	Inventory = CreateDefaultSubobject<UEWInventoryComponent>(TEXT("Inventory"));
 	Traversal = CreateDefaultSubobject<UEWTraversalComponent>(TEXT("Traversal"));
+	Climb = CreateDefaultSubobject<UEWClimbComponent>(TEXT("Climb"));
 	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
@@ -121,6 +123,12 @@ void AEWCharacter::DoMove(float Right, float Forward)
 	{
 		return;
 	}
+	// aan een richel: links/rechts schuiven, vooruit optrekken
+	if (Climb->IsClimbing())
+	{
+		Climb->HandleMoveInput(Right, Forward);
+		return;
+	}
 
 	// bewegen ten opzichte van de kijkrichting van de camera, alleen in het horizontale vlak
 	const FRotator YawRotation(0.f, GetController()->GetControlRotation().Yaw, 0.f);
@@ -143,8 +151,14 @@ void AEWCharacter::DoLook(float Yaw, float Pitch)
 
 void AEWCharacter::DoJumpStart()
 {
-	// eerst kijken of er iets is om over te springen of op te klimmen
-	if (Traversal->IsTraversing() || Traversal->TryTraversal())
+	// aan een richel: optrekken
+	if (Climb->IsClimbing())
+	{
+		Climb->TryClimbUp();
+		return;
+	}
+	// eerst kijken of er iets is om over te springen of op te klimmen, dan of er een hoge richel te grijpen is
+	if (Traversal->IsTraversing() || Traversal->TryTraversal() || Climb->TryGrabLedge(true))
 	{
 		return;
 	}
@@ -204,6 +218,12 @@ void AEWCharacter::DoToggleWalk()
 
 void AEWCharacter::DoToggleCrouch()
 {
+	// aan een richel: loslaten
+	if (Climb->IsClimbing())
+	{
+		Climb->Drop();
+		return;
+	}
 	if (bIsCrouched)
 	{
 		UnCrouch();

@@ -202,6 +202,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         met Motion Warping (FrontLedge/BackLedge/BackFloor). Spatie. Testobstakels op L_Proving_Flat.
         Getest: "werkt nu goed" (na camera-fix en startmoment op afstand). GASP's eigen AC_TraversalLogic werkt alleen met LevelBlock_Traversable)*
   - [ ] Klimmen: muren/randen beklimmen en langs een rand schuiven (FreeAnimationLibrary heeft klimanimaties)
+        *(2026-10-30: `UEWClimbComponent`: richel grijpen (springend 2,2-3,4 m of vallend), hangen, schuiven (A/D,
+        root motion), optrekken (W/spatie), loslaten (C). Grijpen vallend getest in PIE. Muurklimmen (vrij over
+        een muur) en ladders nog niet: ladder-animaties zijn niet herhaalbaar op de plaats)*
   - [ ] Zitten en opstaan (bank, stoel, grond), ladders op en af
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*

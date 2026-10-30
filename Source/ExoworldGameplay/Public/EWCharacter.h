@@ -12,6 +12,7 @@ class UEWCameraRigComponent;
 class UEWInteractorComponent;
 class UEWInventoryComponent;
 class UEWTraversalComponent;
+class UEWClimbComponent;
 class UMotionWarpingComponent;
 class UInputAction;
 class USpringArmComponent;
@@ -53,6 +54,7 @@ public:
 	UEWInteractorComponent* GetInteractor() const { return Interactor; }
 	UEWInventoryComponent* GetInventory() const { return Inventory; }
 	UEWTraversalComponent* GetTraversal() const { return Traversal; }
+	UEWClimbComponent* GetClimb() const { return Climb; }
 
 	/** True als het personage op dit moment echt sprint (knop vast, genoeg uithoudingsvermogen, in beweging). */
 	UFUNCTION(BlueprintPure, Category = "Movement")
@@ -260,6 +262,9 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWTraversalComponent> Traversal;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWClimbComponent> Climb;
 
 	/** Zelfde naam als in het Game Animation Sample; de traversal-montages warpen hiermee naar de randen. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
