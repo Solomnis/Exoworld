@@ -35,11 +35,17 @@ AEWDoor::AEWDoor()
 		Panel->SetMaterial(0, Wood.Object);
 	}
 
+	Handle = CreateDefaultSubobject<USceneComponent>(TEXT("Handle"));
+	Handle->SetupAttachment(Hinge);
+
 	Interactable = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Interactable"));
 	Interactable->SetupAttachment(Root);
 	Interactable->InteractionType = EWTags::Interaction_Door;
 	Interactable->ObjectName = LOCTEXT("DoorName", "Deur");
 	Interactable->ActionText = LOCTEXT("DoorOpen", "Openen");
+	Interactable->HandTarget = Handle;
+	Interactable->bTwoSided = true;
+	Interactable->StandDistance = 45.f;
 }
 
 void AEWDoor::OnConstruction(const FTransform& Transform)
@@ -49,8 +55,10 @@ void AEWDoor::OnConstruction(const FTransform& Transform)
 	// engine-kubus is 100 cm en gecentreerd: schalen en zo verschuiven dat de rand op het scharnier ligt
 	Panel->SetRelativeScale3D(DoorSize / 100.f);
 	Panel->SetRelativeLocation(FVector(0.f, DoorSize.Y * 0.5f, DoorSize.Z * 0.5f));
-	// interactiepunt midden op de deur, op handhoogte
+	// interactiepunt midden op de deur, op handhoogte; de klink 10 cm van de vrije rand
 	Interactable->SetRelativeLocation(FVector(0.f, DoorSize.Y * 0.5f, 105.f));
+	Handle->SetRelativeLocation(FVector(0.f, DoorSize.Y - 10.f, 100.f));
+	Interactable->HandSurfaceOffset = DoorSize.X * 0.5f + 1.f;
 }
 
 void AEWDoor::BeginPlay()

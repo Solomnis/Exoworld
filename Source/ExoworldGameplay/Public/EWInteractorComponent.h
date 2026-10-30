@@ -6,6 +6,16 @@
 
 class UEWInteractableComponent;
 class UEWInteractionPromptWidget;
+class UAnimSequenceBase;
+
+/** De gekozen interactie-animatie (welke hand) voor de lopende interactie. */
+struct FEWInteractionAnimationChoice
+{
+	UAnimSequenceBase* Animation = nullptr;
+	float ContactTime = 0.f;
+	float PlayRate = 1.f;
+	bool bRightHand = false;
+};
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FEWFocusChangedSignature, UEWInteractableComponent*, NewFocus);
 
@@ -45,6 +55,16 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Interaction|Animation", meta = (ClampMin = 0, Units = "s"))
 	float AnimationBlendOut = 0.3f;
 
+	/** Hand-IK rond het contactmoment: aanloop ervoor, vasthouden erna, loslaten (seconden). */
+	UPROPERTY(EditAnywhere, Category = "Interaction|Hand IK", meta = (ClampMin = 0, Units = "s"))
+	float HandReachTime = 0.35f;
+
+	UPROPERTY(EditAnywhere, Category = "Interaction|Hand IK", meta = (ClampMin = 0, Units = "s"))
+	float HandHoldTime = 0.3f;
+
+	UPROPERTY(EditAnywhere, Category = "Interaction|Hand IK", meta = (ClampMin = 0, Units = "s"))
+	float HandReleaseTime = 0.35f;
+
 	/** True tijdens een interactie-animatie (dan geen nieuwe interactie). */
 	UFUNCTION(BlueprintPure, Category = "Interaction")
 	bool IsBusy() const { return Phase != EPhase::Idle; }
@@ -67,6 +87,8 @@ private:
 	void StartAnimation();
 	void TriggerContact();
 	void FinishAnimatedInteraction();
+	void UpdateHandIK();
+	FVector GetHandTargetLocation() const;
 	void SetFocus(UEWInteractableComponent* NewFocus);
 	void UpdatePrompt();
 
@@ -79,6 +101,10 @@ private:
 	FQuat AlignStartRotation = FQuat::Identity;
 	FQuat AlignEndRotation = FQuat::Identity;
 	float AlignElapsed = 0.f;
+	FEWInteractionAnimationChoice Choice;
+	float PlayElapsed = 0.f;
+	/** +1 of -1: aan welke kant van het handdoel (langs +X) de speler staat. */
+	float ApproachSide = 1.f;
 	FTimerHandle ContactTimer;
 	FTimerHandle FinishTimer;
 

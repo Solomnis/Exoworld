@@ -7,6 +7,23 @@
 
 class UAnimSequenceBase;
 
+/** Eén interactie-animatie met het moment waarop de hand het object raakt. */
+USTRUCT(BlueprintType)
+struct FEWInteractionAnimation
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction")
+	TObjectPtr<UAnimSequenceBase> Animation = nullptr;
+
+	/** Moment (seconden, bij afspeelsnelheid 1) waarop de hand het object raakt. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = 0, Units = "s"))
+	float ContactTime = 0.4f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = 0.1))
+	float PlayRate = 1.f;
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FEWInteractedSignature, UEWInteractableComponent*, Interactable, AActor*, Instigator);
 
 /**
@@ -16,8 +33,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FEWInteractedSignature, UEWInteract
  *
  * Gedrag koppelen: in C++ via OnInteracted, in Blueprint via het event "On Interacted".
  *
- * Contextuele animatie (optioneel): de speler stapt naar StandDistance van dit punt (aan zijn eigen kant),
- * draait ernaartoe, speelt InteractionAnimation af en op ContactTime gebeurt het effect (OnInteracted).
+ * Contextuele animatie (optioneel): de speler kiest de linker- of rechterhand (kant van het doel), stapt naar
+ * StandDistance van het handdoel, speelt de animatie af; hand-IK trekt de hand rond het contactmoment precies
+ * naar het handdoel en op het contactmoment gebeurt het effect (OnInteracted).
  */
 UCLASS(ClassGroup = (Exoworld), meta = (BlueprintSpawnableComponent))
 class EXOWORLDGAMEPLAY_API UEWInteractableComponent : public USceneComponent
@@ -46,20 +64,36 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction")
 	bool bEnabled = true;
 
-	/** Animatie van de speler (AnimSequence of montage, ook uit een compatibel skelet). Leeg = direct effect. */
+	/** Animatie met de linkerhand (AnimSequence of montage, ook uit een compatibel skelet). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation")
-	TObjectPtr<UAnimSequenceBase> InteractionAnimation;
+	FEWInteractionAnimation LeftHand;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation", meta = (ClampMin = 0.1))
-	float AnimationPlayRate = 1.f;
+	/** Animatie met de rechterhand. Zijn beide gezet, dan kiest de speler de hand aan de kant van het doel. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation")
+	FEWInteractionAnimation RightHand;
 
-	/** Moment in de animatie (seconden, bij afspeelsnelheid 1) waarop de hand het object raakt. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation", meta = (ClampMin = 0, Units = "s"))
-	float ContactTime = 0.4f;
-
-	/** Afstand van het interactiepunt waar de speler gaat staan; 0 = blijven staan waar je bent. */
+	/** Afstand tot het handdoel waar de speler gaat staan; 0 = blijven staan waar je bent. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation", meta = (ClampMin = 0, Units = "cm"))
 	float StandDistance = 0.f;
+
+	/** Zijwaartse verschuiving van het lichaam t.o.v. het handdoel, zodat de gekozen hand er natuurlijk bij kan. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation", meta = (ClampMin = 0, Units = "cm"))
+	float StandSideOffset = 20.f;
+
+	/** True = van beide kanten bruikbaar (deur); false = alleen van de voorkant (+X van het handdoel). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation")
+	bool bTwoSided = false;
+
+	/** Waar de hand naartoe gaat (bijv. de klink of de knop). Leeg = deze component zelf. Het handdoel kijkt langs +X. */
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "Interaction|Animation")
+	TObjectPtr<USceneComponent> HandTarget;
+
+	/** Afstand van de hand vóór het oppervlak van het handdoel (helft van de dikte van knop/deur). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation", meta = (Units = "cm"))
+	float HandSurfaceOffset = 3.f;
+
+	bool HasAnimation() const { return LeftHand.Animation || RightHand.Animation; }
+	const USceneComponent* GetHandTarget() const { return HandTarget ? HandTarget.Get() : this; }
 
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
 	FEWInteractedSignature OnInteracted;

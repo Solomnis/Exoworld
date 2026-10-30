@@ -23,6 +23,11 @@ struct FEWBodyLayerState
 
 	FQuat ActorRotation = FQuat::Identity;
 	FQuat ComponentRotation = FQuat::Identity;
+
+	/** Hand-IK: doel in componentruimte, welke hand en hoe sterk (0..1). */
+	FVector HandTargetComponent = FVector::ZeroVector;
+	bool bHandIKRight = false;
+	float HandIKAlpha = 0.f;
 };
 
 /**
@@ -42,6 +47,7 @@ struct EXOWORLDGAMEPLAY_API FEWAnimInstanceProxy : public FAnimInstanceProxy
 
 private:
 	void ApplyBodyLayer(FPoseContext& Output) const;
+	void ApplyHandIK(FPoseContext& Output) const;
 
 	FEWBodyLayerState State;
 };
@@ -102,6 +108,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Body Layer|Breathing", meta = (ClampMin = 0))
 	float FatigueInterpSpeed = 1.f;
 
+	// --- Hand-IK (interacties) ---
+
+	/** Trekt een hand naar een punt in de wereld; Alpha 0 = animatie, 1 = hand op het doel. Elke frame zetten. */
+	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
+	void SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha);
+
+	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
+	void ClearHandIK() { HandIKAlpha = 0.f; }
+
 	/** 0 = uitgerust, 1 = uitgeput (afgeleid van het uithoudingsvermogen). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Body Layer")
 	float Fatigue = 0.f;
@@ -116,4 +131,8 @@ private:
 
 	FEWBodyLayerState BodyLayer;
 	float BreathPhase = 0.f;
+
+	FVector HandIKWorldTarget = FVector::ZeroVector;
+	bool bHandIKRight = false;
+	float HandIKAlpha = 0.f;
 };

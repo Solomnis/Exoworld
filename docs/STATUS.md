@@ -51,8 +51,8 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Testen op L_Proving_Flat: E bij de deur (stapt ervoor, duwt hem open) en bij de lamp-schakelaar
-  naast de startplek (drukt de knop, lamp aan/uit). Melden of het contactmoment klopt en hoe het oogt.
+- Opnieuw testen: deur van beide kanten openen en sluiten (hand naar de klink, juiste hand per kant),
+  lamp-schakelaar (hand op de knop). Melden wat nog niet klopt.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)

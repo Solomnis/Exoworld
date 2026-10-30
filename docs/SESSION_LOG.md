@@ -92,6 +92,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Gevonden in de pakketten: deur open/intrappen, knop, rad/hendel, aanraken, ladder op/af, klimmen,
   richel, mantle, vault, zitten. GASP: traversal (vault/mantle/hurdle) en bank-interacties.
   Geen oppak-animatie gevonden.
+- Test gebruiker: deur altijd linkerhand en geen rekening met de kant; dichtdoen grijpt in de lucht;
+  lamp: drukt naast de knop. Oplossing:
+  - Hand-IK in de lichaamslaag (`UEWAnimInstance::SetHandIK`, TwoBoneIK uit AnimationCore op
+    upperarm/lowerarm/hand, pols 9 cm terug langs de onderarm zodat de palm het doel raakt).
+  - Interactable: `LeftHand`/`RightHand` (animatie, contactmoment, snelheid), `HandTarget` (klink/knop,
+    kijkt langs +X), `bTwoSided`, `StandSideOffset`, `HandSurfaceOffset`. Hand = kant van het doel.
+  - IK-gewicht: oplopen 0,35 s voor contact, 0,3 s vasthouden (hand volgt de draaiende klink), 0,35 s los.
+  - Deur kreeg een `Handle` aan de vrije rand (draait mee); deur links AS_OpenDoor, rechts PushButton_R x1,6.
+  - Spiegelen van animaties niet gedaan: geen MirrorDataTable in GASP/pakketten.
+- Editor sloot één keer niet binnen 2 minuten (geen dialoog zichtbaar); tweede CloseMainWindow werkte.
 
 ---
 

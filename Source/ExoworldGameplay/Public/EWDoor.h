@@ -53,6 +53,10 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Door")
 	TObjectPtr<UStaticMeshComponent> Panel;
 
+	/** Waar de hand de deur pakt/duwt: vrije rand op handhoogte, draait mee met het scharnier. */
+	UPROPERTY(VisibleAnywhere, Category = "Door")
+	TObjectPtr<USceneComponent> Handle;
+
 	UPROPERTY(VisibleAnywhere, Category = "Door")
 	TObjectPtr<UEWInteractableComponent> Interactable;
 

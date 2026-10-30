@@ -5,6 +5,7 @@
 #include "Animation/AnimNodeBase.h"
 #include "BoneContainer.h"
 #include "BonePose.h"
+#include "TwoBoneIK.h"
 #include "EWAttributeSet.h"
 #include "GameFramework/Pawn.h"
 
@@ -96,7 +97,17 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	if (const USkeletalMeshComponent* Mesh = GetSkelMeshComponent())
 	{
 		BodyLayer.ComponentRotation = Mesh->GetComponentQuat();
+		BodyLayer.HandTargetComponent = Mesh->GetComponentTransform().InverseTransformPosition(HandIKWorldTarget);
 	}
+	BodyLayer.bHandIKRight = bHandIKRight;
+	BodyLayer.HandIKAlpha = HandIKAlpha;
+}
+
+void UEWAnimInstance::SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha)
+{
+	bHandIKRight = bRightHand;
+	HandIKWorldTarget = WorldTarget;
+	HandIKAlpha = FMath::Clamp(Alpha, 0.f, 1.f);
 }
 
 void FEWAnimInstanceProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeconds)
@@ -114,6 +125,7 @@ bool FEWAnimInstanceProxy::Evaluate_WithRoot(FPoseContext& Output, FAnimNode_Bas
 	if (InRootNode == GetRootNode())
 	{
 		ApplyBodyLayer(Output);
+		ApplyHandIK(Output);
 	}
 	return true;
 }
@@ -155,5 +167,65 @@ void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const
 		CSPose.SafeSetCSBoneTransforms(Changed);
 	}
 
+	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CSPose), Output.Pose);
+}
+
+void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
+{
+	if (State.HandIKAlpha <= KINDA_SMALL_NUMBER)
+	{
+		return;
+	}
+
+	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+	const TCHAR* Side = State.bHandIKRight ? TEXT("r") : TEXT("l");
+	FBoneReference Upper(*FString::Printf(TEXT("upperarm_%s"), Side));
+	FBoneReference Lower(*FString::Printf(TEXT("lowerarm_%s"), Side));
+	FBoneReference Hand(*FString::Printf(TEXT("hand_%s"), Side));
+	Upper.Initialize(Bones);
+	Lower.Initialize(Bones);
+	Hand.Initialize(Bones);
+	if (!Upper.IsValidToEvaluate(Bones) || !Lower.IsValidToEvaluate(Bones) || !Hand.IsValidToEvaluate(Bones))
+	{
+		return;
+	}
+
+	FCSPose<FCompactPose> CSPose;
+	CSPose.InitPose(Output.Pose);
+	const FCompactPoseBoneIndex UpperIndex = Upper.GetCompactPoseIndex(Bones);
+	const FCompactPoseBoneIndex LowerIndex = Lower.GetCompactPoseIndex(Bones);
+	const FCompactPoseBoneIndex HandIndex = Hand.GetCompactPoseIndex(Bones);
+
+	const FTransform UpperAnim = CSPose.GetComponentSpaceTransform(UpperIndex);
+	const FTransform LowerAnim = CSPose.GetComponentSpaceTransform(LowerIndex);
+	const FTransform HandAnim = CSPose.GetComponentSpaceTransform(HandIndex);
+
+	// elleboog-richting: weg van de lijn schouder-hand, zoals de animatie hem al buigt
+	const FVector Mid = (UpperAnim.GetLocation() + HandAnim.GetLocation()) * 0.5f;
+	FVector Bend = LowerAnim.GetLocation() - Mid;
+	if (Bend.SizeSquared() < 1.f)
+	{
+		Bend = FVector(0.f, 0.f, -1.f);
+	}
+	const FVector JointTarget = LowerAnim.GetLocation() + Bend.GetSafeNormal() * 50.f;
+
+	FTransform UpperIK = UpperAnim;
+	FTransform LowerIK = LowerAnim;
+	FTransform HandIK = HandAnim;
+	// het doel is voor de handpalm; de pols (het handbot) blijft een handbreedte terug langs de onderarm
+	const FVector Forearm = (HandAnim.GetLocation() - LowerAnim.GetLocation()).GetSafeNormal();
+	const FVector WristTarget = State.HandTargetComponent - Forearm * 9.f;
+	AnimationCore::SolveTwoBoneIK(UpperIK, LowerIK, HandIK, JointTarget, WristTarget, false, 1.0, 1.0);
+
+	// zacht mengen tussen animatie en IK
+	UpperIK.BlendWith(UpperAnim, 1.f - State.HandIKAlpha);
+	LowerIK.BlendWith(LowerAnim, 1.f - State.HandIKAlpha);
+	HandIK.BlendWith(HandAnim, 1.f - State.HandIKAlpha);
+
+	TArray<FBoneTransform> Changed;
+	Changed.Emplace(UpperIndex, UpperIK);
+	Changed.Emplace(LowerIndex, LowerIK);
+	Changed.Emplace(HandIndex, HandIK);
+	CSPose.SafeSetCSBoneTransforms(Changed);
 	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CSPose), Output.Pose);
 }

@@ -47,8 +47,10 @@ AEWSwitch::AEWSwitch()
 	Interactable->SetupAttachment(Root);
 	Interactable->InteractionType = EWTags::Interaction_Use;
 	Interactable->ObjectName = LOCTEXT("SwitchName", "Lamp");
-	Interactable->StandDistance = 55.f;
-	Interactable->ContactTime = 1.1f;
+	Interactable->HandTarget = Button;
+	Interactable->bTwoSided = false;
+	Interactable->StandDistance = 45.f;
+	Interactable->HandSurfaceOffset = 3.f;
 }
 
 void AEWSwitch::OnConstruction(const FTransform& Transform)
