@@ -124,6 +124,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
     pols 8 cm onder het contactpunt en 3 cm van de muur.
   - Capsulestraal van BP_ThirdPersonCharacter is 35 (niet 42); grens 'dicht bij de muur' = straal + 20 cm.
 - CaptureViewport toont de editorwereld, niet PIE; voor PIE-beelden het scherm vastleggen.
+- Parkour: GASP's AC_TraversalLogic hangt af van LevelBlock_Traversable (randen als splines) -> niet
+  bruikbaar voor gewone gebouwen. Eigen `UEWTraversalComponent`: capsule-sweep vooruit (knie-hoofd),
+  top-trace, diepte-scan per 10 cm, grond erachter, kamer-check bovenop; type op hoogte/diepte/snelheid.
+  MOVE_Flying + capsule negeert het obstakel tijdens de montage; terug naar Falling bij het einde.
+  Montages (Neutral stand/walk/run) via `Tools/Unreal/migrate_gasp_traversal.py` (60 pakketten incl. Catch).
+  Montage-sets op de BP-CDO-component gezet via MCP (pad `Default__BP_ThirdPersonCharacter_C:Traversal`).
+  `UMotionWarpingComponent` 'MotionWarping' op AEWCharacter; spatie probeert eerst een traversal.
 
 ---
 

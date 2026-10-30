@@ -9,6 +9,8 @@
 #include "EWInteractorComponent.h"
 #include "EWInventoryComponent.h"
 #include "EWSaveSubsystem.h"
+#include "EWTraversalComponent.h"
+#include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -58,6 +60,8 @@ AEWCharacter::AEWCharacter()
 	CameraRig = CreateDefaultSubobject<UEWCameraRigComponent>(TEXT("CameraRig"));
 	Interactor = CreateDefaultSubobject<UEWInteractorComponent>(TEXT("Interactor"));
 	Inventory = CreateDefaultSubobject<UEWInventoryComponent>(TEXT("Inventory"));
+	Traversal = CreateDefaultSubobject<UEWTraversalComponent>(TEXT("Traversal"));
+	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
 	Attributes = CreateDefaultSubobject<UEWAttributeSet>(TEXT("Attributes"));
@@ -139,6 +143,11 @@ void AEWCharacter::DoLook(float Yaw, float Pitch)
 
 void AEWCharacter::DoJumpStart()
 {
+	// eerst kijken of er iets is om over te springen of op te klimmen
+	if (Traversal->IsTraversing() || Traversal->TryTraversal())
+	{
+		return;
+	}
 	Jump();
 }
 

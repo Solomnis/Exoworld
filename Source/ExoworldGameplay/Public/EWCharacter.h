@@ -11,6 +11,8 @@ class UEWAttributeSet;
 class UEWCameraRigComponent;
 class UEWInteractorComponent;
 class UEWInventoryComponent;
+class UEWTraversalComponent;
+class UMotionWarpingComponent;
 class UInputAction;
 class USpringArmComponent;
 struct FInputActionValue;
@@ -50,6 +52,7 @@ public:
 	UEWCameraRigComponent* GetCameraRig() const { return CameraRig; }
 	UEWInteractorComponent* GetInteractor() const { return Interactor; }
 	UEWInventoryComponent* GetInventory() const { return Inventory; }
+	UEWTraversalComponent* GetTraversal() const { return Traversal; }
 
 	/** True als het personage op dit moment echt sprint (knop vast, genoeg uithoudingsvermogen, in beweging). */
 	UFUNCTION(BlueprintPure, Category = "Movement")
@@ -254,6 +257,13 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWInventoryComponent> Inventory;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWTraversalComponent> Traversal;
+
+	/** Zelfde naam als in het Game Animation Sample; de traversal-montages warpen hiermee naar de randen. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UMotionWarpingComponent> MotionWarping;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWAbilitySystemComponent> AbilitySystem;
