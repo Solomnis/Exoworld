@@ -24,6 +24,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Daarna een rode melding: Lumen-cache clipt buiten EV [-8;12]. Opgelost met
   `r.EyeAdaptation.CachedLightingPreExposure=8` in `[SystemSettings]` (bereik [-4;16]).
   Getest via het Cmd-veld: de waarschuwing is weg (screenshot).
+- Rennen: code in `AExoWorldCharacter` (RunSpeed 350, SprintSpeed 650 cm/s, vloeiende overgang in Tick)
+  + `Tools/Unreal/setup_sprint_input.py` (IA_Sprint, Shift/linkerstick-klik, SprintAction op de BP).
+  NOG NIET GEBOUWD. Les: Claude draait in een terminal die aan de editor vastzit; de editor sluiten sluit
+  ook Claude. Voor een build: eerst een losse PowerShell openen, `cd "C:\Program Files (x86)\UE_5.8"`,
+  `claude --continue`, en pas dan de editor sluiten.
 - MCP-tips: `find_actors` wil `name`, `tag` en `collision_channels` (mogen leeg); `CaptureViewport` wil
   `captureTransform` + `annotations` (alles 0). Hulpscript: een kleine Python-client in de scratchpad.
 

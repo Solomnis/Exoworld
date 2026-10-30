@@ -40,7 +40,7 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- (niets)
+- Claude starten in een losse PowerShell (`claude --continue`), dan de editor sluiten -> build + sprint-invoer.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
 1. Rennen toevoegen aan het basispersonage
