@@ -14,14 +14,24 @@
 - C++-projectbestanden geschreven: `Unreal/Exoworld.uproject` (plugins), `Source/` (module
   `Exoworld`), `Config/DefaultEngine.ini` (Lumen SW, VSM, Nanite, Substrate, TSR, PSO-precaching)
 
+- **Blender-pipeline v1** (`Tools/README.md`): validatie + headless FBX-export met manifest
+  (`Tools/Blender/`), wrapper `Tools/Scripts/Export-BlenderAssets.ps1`, Unreal-importscript
+  `Tools/Unreal/import_assets.py` (Nanite, UCX-collision, sockets, materiaal op slotnaam, SHA-check).
+  Getest in Blender: export + round-trip (maten, namen, sockets kloppen) en een negatieve
+  validatietest. Het Unreal-importscript is nog **niet** getest (wacht op de build).
+- Schaalreferenties via generator: `Art/Blender/Shared/Debug/ScaleRefs.blend`
+  (kubus van 1 m, muur met deur van 0,85×1,85 m, persoon van 1,70 m)
+
 ## Wacht op de gebruiker
-- **Eerste build:** mislukte omdat de Unreal-editor openstond (Live Coding actief). Build draaien
-  met de editor gesloten.
+- **Eerste build:** nog steeds geblokkeerd. Er staat een Unreal-editor open met een ánder project
+  (`OneDrive\Documenten\oefenen games\ExoWorld\ExoWorld.uproject`) en Live Coding actief. UBT weigert
+  dan elke build, ook voor dit project. Sluit die editor, of druk daar op Ctrl+Alt+F11.
 
 ## Eerstvolgende stappen
-1. Editor-target bouwen:
+1. Editor-target bouwen (editor dicht):
    `Build.bat ExoworldEditor Win64 Development -Project=E:\Projects\Exoworld\Unreal\Exoworld.uproject -WaitMutex`
-2. Project openen, controleren of plugins laden; DLSS-plugin (NVIDIA) later toevoegen
+2. Project openen en de plugins controleren. Daarna `import_assets.py --all` draaien en de
+   schaalreferenties in Unreal controleren (afmetingen, collision, socket `EyeLevel`)
 3. Testkaart `L_Proving_Flat` (2×2 km vlakte + lucht + schaalreferenties)
-4. Blender-pipeline v1 (export- en importscripts)
-5. Prestatie-baseline vastleggen in `docs/perf/`
+4. Debug-materialen `M_Debug_*` in Unreal (rastermateriaal van 1 m), zodat de slots gekoppeld worden
+5. Prestatie-baseline vastleggen in `docs/perf/`; de DLSS-plugin (NVIDIA) later toevoegen
