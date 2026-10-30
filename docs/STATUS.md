@@ -22,16 +22,22 @@
 - Schaalreferenties via generator: `Art/Blender/Shared/Debug/ScaleRefs.blend`
   (kubus van 1 m, muur met deur van 0,85×1,85 m, persoon van 1,70 m)
 
+- **Testomgeving-script** `Tools/Unreal/setup_proving_ground.py`: debug-materialen met
+  wereldraster (1 m / 10 m), daarna de import, daarna de kaart `L_Proving_Flat` (2×2 km, zon, atmosfeer,
+  wolken, mist, skylight, PlayerStart, schaalreferenties). Ingesteld als opstartkaart. **Nog niet
+  getest** (wacht op de build).
+
 ## Wacht op de gebruiker
 - **Eerste build:** nog steeds geblokkeerd. Er staat een Unreal-editor open met een ánder project
   (`OneDrive\Documenten\oefenen games\ExoWorld\ExoWorld.uproject`) en Live Coding actief. UBT weigert
   dan elke build, ook voor dit project. Sluit die editor, of druk daar op Ctrl+Alt+F11.
 
 ## Eerstvolgende stappen
+(Gecontroleerd op 2026-10-30, sessie 3: de andere editor stond nog open, met maar 0,4 GB vrij RAM.)
+
 1. Editor-target bouwen (editor dicht):
    `Build.bat ExoworldEditor Win64 Development -Project=E:\Projects\Exoworld\Unreal\Exoworld.uproject -WaitMutex`
-2. Project openen en de plugins controleren. Daarna `import_assets.py --all` draaien en de
-   schaalreferenties in Unreal controleren (afmetingen, collision, socket `EyeLevel`)
-3. Testkaart `L_Proving_Flat` (2×2 km vlakte + lucht + schaalreferenties)
-4. Debug-materialen `M_Debug_*` in Unreal (rastermateriaal van 1 m), zodat de slots gekoppeld worden
-5. Prestatie-baseline vastleggen in `docs/perf/`; de DLSS-plugin (NVIDIA) later toevoegen
+2. Project openen en de plugins controleren. Daarna `setup_proving_ground.py` draaien (materialen,
+   import, kaart) en de schaalreferenties controleren (afmetingen, collision, socket `EyeLevel`,
+   raster). Fouten in de Python-API direct herstellen; het script is nog ongetest.
+3. Prestatie-baseline vastleggen in `docs/perf/`; de DLSS-plugin (NVIDIA) later toevoegen

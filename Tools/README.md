@@ -53,3 +53,13 @@ py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py" --filter ScaleRef
 ```
 Het importscript zet de SHA-1 van de FBX als metadata (`EW.SourceSha1`) op de asset en controleert
 na de import het aantal collision-hulls, de sockets en de afmetingen tegen het manifest.
+
+### Testomgeving (fase 0)
+```
+py "E:/Projects/Exoworld/Tools/Unreal/setup_proving_ground.py"                 # materialen + import + kaart
+py "E:/Projects/Exoworld/Tools/Unreal/setup_proving_ground.py" --rebuild-map   # kaart opnieuw opbouwen
+```
+Maakt `M_Debug_Grid/_Neutral/_Brick/_Wood` (wereld-uitgelijnd raster: dunne lijn per 1 m, dikke lijn
+per 10 m) en draait daarna de import, zodat de materiaalslots gekoppeld worden. Bouwt tot slot
+`L_Proving_Flat`: een vlakte van 2×2 km met zon, atmosfeer, wolken, mist, skylight (real-time capture),
+een globaal post-process-volume, een PlayerStart en de drie schaalreferenties. Dit is de opstartkaart.

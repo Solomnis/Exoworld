@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-30 — Sessie 3: testomgeving voorbereid
+- De build is nog steeds geblokkeerd: de editor van `OneDrive\...\oefenen games\ExoWorld` staat
+  open met Live Coding (4 GB), en er is maar 0,4 GB RAM vrij. Die editor niet zelf gesloten
+  (mogelijk niet-opgeslagen werk).
+- `Tools/Unreal/setup_proving_ground.py` geschreven (stappen 3 en 4 van de oude lijst in één script).
+  Het raster is een Custom-HLSL-node met `fwidth` voor anti-aliasing; de as langs de normaal is
+  uitgeschakeld, anders kleurt een vlak op een hele meter volledig als lijn.
+- `L_Proving_Flat` ingesteld als `EditorStartupMap` en `GameDefaultMap`.
+
+---
+
 ## 2026-10-30 — Sessie 2: Blender-pipeline v1
 - De build opnieuw geprobeerd. Hij is geblokkeerd door Live Coding van een andere open editor
   (`OneDrive\...\oefenen games\ExoWorld`). UBT blokkeert op de `UnrealEditor.exe` van de engine en
