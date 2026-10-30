@@ -17,6 +17,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Gecontroleerd in PIE: rig-waarden en input-acties staan op het gespawnde personage. Lock-on zelf nog
   niet getest (Claude kan geen toetsen indrukken). Gamepad-wisselen van doelwit werkt nog niet
   (drempel is op muisbewegingen afgesteld).
+- Gebruiker: camera "werkt super goed".
+- `AEWCharacter` + `UEWAbilitySystemComponent` + `UEWAttributeSet` (ExoworldGameplay). Het template-personage
+  is teruggezet naar de originele versie (commit 5955e66); BP_ThirdPersonCharacter via MCP `set_parent`
+  herouderd. Invoeracties met dezelfde naam bleven behouden; Sprint/LockOn/SwapShoulder opnieuw gezet.
+  Touch-events in de BP (DoMove/DoLook/DoJumpStart/End) vinden de functies op AEWCharacter.
+- PIE-check: attributen 100/100/100/100/0/0/0, rig-waarden en acties aanwezig.
+- `GameplayCueNotifyPaths=/Game/Exoworld/Shared/GameplayCues` tegen de GAS-waarschuwing.
 
 ---
 

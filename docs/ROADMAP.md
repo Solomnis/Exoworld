@@ -152,13 +152,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
 ### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
 - [x] Keuze camera: **derde persoon**
-- [ ] Derdepersoonscamera: schouder-offset, collision, lock-on voor gevechten, cinematische
+- [x] Derdepersoonscamera: schouder-offset, collision, lock-on voor gevechten, cinematische
       camera bij verkennen
       *(2026-10-30 gebouwd: `UEWCameraRigComponent` + `UEWLockOnTargetComponent` in ExoworldGameplay,
       oefenpoppen `AEWLockOnDummy` op L_Proving_Flat; V = schouder, middelste muisknop = lock-on.
-      Wacht op test door de gebruiker)*
-- [ ] `AEWCharacter` in C++ met GAS (`UEWAbilitySystemComponent`, attributen: gezondheid,
+      Getest door de gebruiker: "werkt super goed")*
+- [x] `AEWCharacter` in C++ met GAS (`UEWAbilitySystemComponent`, attributen: gezondheid,
       uithoudingsvermogen, honger, kou, angst)
+      *(2026-10-30: `AEWCharacter` in ExoworldGameplay met camera-rig, sprinten en `UEWAttributeSet`;
+      sprinten kost uithoudingsvermogen (12/s, herstel 15/s na 1 s, uitgeput tot 25).
+      BP_ThirdPersonCharacter is erop overgezet; het template-personage is weer origineel)*
 - [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
       trappen
 - [ ] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding

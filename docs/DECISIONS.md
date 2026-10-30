@@ -19,3 +19,4 @@
 | 2026-10-30 | `r.RayTracing=False`, Software Lumen met mesh-SDF's (het template had hardware-RT aan) | Prestatiebudget RTX 2070 SUPER; hardware-RT pas na meting |
 | 2026-10-30 | Modules `ExoworldCore/Gameplay/World/Editor` naast de template-module `ExoWorld` | Volgens de roadmap; template-code blijft in `ExoWorld` tot die naar Gameplay verhuist. Core hangt van niets af, Editor alleen in de editor |
 | 2026-10-30 | Renderingprofielen als data (cvar-lijsten in `DefaultGame.ini`), console `ew.RenderProfile` | Zonder rebuild bij te stellen na metingen; game-build start met `DoelPC` |
+| 2026-10-30 | `AEWCharacter` in ExoworldGameplay (template-personage overgezet), ASC op het personage, geen replicatie | Single-player; ExoWorld hangt al van Gameplay af, dus Gameplay kan niet van het template erven. Het template-personage gaat terug naar de oorspronkelijke staat |

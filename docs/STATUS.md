@@ -35,6 +35,9 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
+- **AEWCharacter** (ExoworldGameplay): speler met GAS-attributen (gezondheid, uithoudingsvermogen, honger,
+  kou, angst), camera-rig, sprinten met uithoudingsvermogen. BP_ThirdPersonCharacter erft hiervan.
+- **Derdepersoonscamera** getest en goedgekeurd door de gebruiker.
 - **Prestatie-baseline M0** (`docs/perf/2026-10-30_2004_L_Proving_Flat_DoelPC.md`): DoelPC 1440p ~71 fps,
   GPU-begrensd (12,7 ms), CPU ruim (2,5 ms), ~2,7 GB VRAM. Meetscript `Tools/Scripts/Run-PerfBaseline.ps1`.
 - Rennen: Shift / linkerstick-klik, 3,5 -> 6,5 m/s (getest 2026-10-30).
@@ -43,10 +46,10 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Camera testen op L_Proving_Flat: V (schouder), middelste muisknop (lock-on), snelle muisbeweging (ander doelwit), sprinten, 3 s niet kijken tijdens lopen (centreren).
+- (optioneel) Uithoudingsvermogen voelen: ~8 s sprinten tot uitgeput; in Play `showdebug abilitysystem` toont de waarden.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Derdepersoonscamera: schouder-offset, collision, lock-on, cinematische verkenningscamera
-2. `AEWCharacter` in C++ met GAS
-3. Motion Matching-locomotie
+1. Motion Matching-locomotie (lopen, sluipen, rennen, starten/stoppen, draaien, hellingen, trappen)
+2. Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
+3. Interactiesysteem
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)
