@@ -6,14 +6,20 @@
 ## Klaar
 - Git-repo `E:\Projects\Tijdbreuk` met LFS
 - Context-systeem (CLAUDE.md, STATUS, SESSION_LOG, DECISIONS) + roadmap
+- Kernkeuzes vastgelegd (Zwolle/Hattem 1535↔2026, Reiziger, 3e persoon, fantasy) + `docs/WORLD.md`
+- C++-projectbestanden geschreven: `Unreal/Tijdbreuk.uproject` (plugins), `Source/` (module
+  `Tijdbreuk`), `Config/DefaultEngine.ini` (Lumen SW, VSM, Nanite, Substrate, TSR, PSO-precaching)
 
 ## Wacht op de gebruiker
-- Antwoorden op de open beslissingen in `ROADMAP.md` §12 (setting, protagonist, camera, gevecht,
-  titel, GitHub-remote)
+- **GitHub-repo aanmaken:** werd door de permissiecontrole geblokkeerd. De gebruiker kan het zelf
+  doen met: `! gh repo create Tijdbreuk --private --source "E:\Projects\Tijdbreuk" --remote origin --push`
+- **Eerste build:** mislukte omdat de Unreal-editor openstond (Live Coding actief). Build draaien
+  met de editor gesloten.
 
 ## Eerstvolgende stappen
-1. C++-project `Tijdbreuk` aanmaken in `E:\Projects\Tijdbreuk\Unreal\` (UE 5.8.4)
-2. Plugins en rendering-instellingen (Nanite, Lumen SW, VSM, Substrate, TSR)
+1. Editor-target bouwen:
+   `Build.bat TijdbreukEditor Win64 Development -Project=E:\Projects\Tijdbreuk\Unreal\Tijdbreuk.uproject -WaitMutex`
+2. Project openen, controleren of plugins laden; DLSS-plugin (NVIDIA) later toevoegen
 3. Testkaart `L_Proving_Flat` (2×2 km vlakte + lucht + schaalreferenties)
 4. Blender-pipeline v1 (export- en importscripts)
 5. Prestatie-baseline vastleggen in `docs/perf/`
