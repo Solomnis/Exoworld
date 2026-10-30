@@ -11,7 +11,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - `Tools/Unreal/setup_proving_ground.py` geschreven (stappen 3 en 4 van de oude lijst in één script).
   Het raster is een Custom-HLSL-node met `fwidth` voor anti-aliasing; de as langs de normaal is
   uitgeschakeld, anders kleurt een vlak op een hele meter volledig als lijn.
-- `L_Proving_Flat` ingesteld als `EditorStartupMap` en `GameDefaultMap`.
+- **Verhuisd:** volgens de gebruiker is `OneDrive\Documenten\oefenen games\ExoWorld` het echte project
+  (Third Person-template met C++-module `ExoWorld`, eigen aanpassingen in `Lvl_ThirdPerson`, Unreal-MCP).
+  De gebruiker koos ervoor alles naar OneDrive te verplaatsen. `.git` is gekopieerd (geschiedenis intact),
+  het `.uproject` staat nu in de root en de map `Unreal/` is vervallen. Samengevoegd: plugins,
+  renderinstellingen (hardware-RT uit, mesh-SDF's aan), projectnaam, GAS-modules in Build.cs.
+  De opstartkaart blijft `Lvl_ThirdPerson`.
 
 ---
 

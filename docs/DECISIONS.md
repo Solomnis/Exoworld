@@ -15,3 +15,5 @@
 | 2026-10-30 | Titel **Exoworld**; alles hernoemd (map, project, module, C++-prefix `EW`) | Keuze gebruiker; hernoemen vóór de eerste build is het goedkoopst |
 | 2026-10-30 | Hoofdpersoon Jeremy: man, 23, reiziger uit de omgeving van Zwolle | Keuze gebruiker |
 | 2026-10-30 | Magie werkt in beide tijdperken; NPC-reacties verschillen per tijdperk (Getuigensysteem) | Keuze gebruiker; wordt een systeem in plaats van gescripte reacties |
+| 2026-10-30 | Project verhuisd naar `OneDrive\Documenten\oefenen games\ExoWorld` (het Third Person-project van de gebruiker); `E:\Projects\Exoworld` vervalt | De gebruiker werkt al in dat project (level, MCP-koppeling) en koos hier zelf voor, ondanks het risico op OneDrive-vergrendelingen |
+| 2026-10-30 | `r.RayTracing=False`, Software Lumen met mesh-SDF's (het template had hardware-RT aan) | Prestatiebudget RTX 2070 SUPER; hardware-RT pas na meting |

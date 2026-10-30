@@ -1,17 +1,21 @@
 # Unreal Engine
-Unreal/Binaries/
-Unreal/Intermediate/
-Unreal/Saved/
-Unreal/DerivedDataCache/
-Unreal/Build/
-Unreal/.vs/
-Unreal/Plugins/*/Binaries/
-Unreal/Plugins/*/Intermediate/
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
 *.sln
+*.slnx
 *.suo
 *.VC.db
 *.opensdf
 *.sdf
+
+# Lokale Claude-instellingen
+.claude/settings.local.json
 
 # Blender
 *.blend1

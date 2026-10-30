@@ -1,8 +1,8 @@
 """Bouwt de testomgeving van fase 0: debug-materialen + testkaart L_Proving_Flat.
 
 Gebruik in de editor (Output Log, Python):
-    py "E:/Projects/Exoworld/Tools/Unreal/setup_proving_ground.py"
-    py "E:/Projects/Exoworld/Tools/Unreal/setup_proving_ground.py" --rebuild-map
+    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/setup_proving_ground.py"
+    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/setup_proving_ground.py" --rebuild-map
 Of headless:
     UnrealEditor-Cmd.exe <Exoworld.uproject> -run=pythonscript -script="<dit script>"
 

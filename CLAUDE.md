@@ -21,7 +21,7 @@ Details staan in `docs/WORLD.md`.
 ## Omgeving
 | Onderdeel | Waarde |
 |---|---|
-| Project | `E:\Projects\Exoworld` (git, LFS actief) |
+| Project | `C:\Users\jerem\OneDrive\Documenten\oefenen games\ExoWorld` (git, LFS actief). Het `.uproject` staat in de root |
 | Engine | UE 5.8.4: `C:\Program Files (x86)\UE_5.8` |
 | Blender | 5.2: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (headless: `blender -b -P script.py`) |
 | IDE | Visual Studio Community 2022 |
@@ -36,12 +36,13 @@ Details staan in `docs/WORLD.md`.
 - GPU-frame ≤ 16,6 ms · VRAM ≤ ~6,5 GB · game-RAM ≤ ~10 GB (editor + Blender tegelijk is krap met 16 GB).
 - Nanite + Virtual Shadow Maps + **Software Lumen** als basis; hardware-RT alleen waar het meetbaar loont.
 
-## Mappenstructuur (gepland)
+## Mappenstructuur
 ```
-Exoworld/
+ExoWorld/
   CLAUDE.md            ← dit bestand
+  ExoWorld.uproject    ← Unreal-project (C++-module `ExoWorld`, gestart vanaf het Third Person-template)
+  Source/ Content/ Config/
   docs/                ← roadmap, status, log, beslissingen, design
-  Unreal/              ← het .uproject (C++), Source/, Content/, Config/
   Art/Blender/         ← .blend bronbestanden (LFS)
   Art/Textures/        ← bron-textures (LFS)
   Tools/Blender/       ← Python-scripts voor de Blender→Unreal pipeline
@@ -49,7 +50,10 @@ Exoworld/
 ```
 
 ## Conventies
-- C++ modules met prefix `EW` (bijv. `AEWCharacter`, `UEWCausalitySubsystem`).
+- De projectmap staat in OneDrive. De Unreal-cachemappen (Binaries, Intermediate, Saved, DDC) synchroniseren
+  mee, wat bestanden tijdelijk kan vergrendelen. Mislukt een build door een vergrendeling: pauzeer OneDrive.
+- C++-module `ExoWorld` (template-klassen `AExoWorldCharacter` enz.). Nieuwe eigen klassen krijgen de
+  prefix `EW` (bijv. `AEWCharacter`, `UEWCausalitySubsystem`).
 - Asset-naamgeving volgens de UE-stijlgids: `SM_`, `SK_`, `M_`, `MI_`, `T_*_D/_N/_ORM`, `BP_`, `ABP_`, `NS_`.
 - Content per tijdperk: `Content/Exoworld/Era1500/…`, `Content/Exoworld/Era2026/…`, `Content/Exoworld/Shared/…`.
 - Echte schaal: 1 UU = 1 cm. Blender-export in centimeters, Z-up, +X forward.

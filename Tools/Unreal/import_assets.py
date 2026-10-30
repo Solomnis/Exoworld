@@ -1,9 +1,9 @@
 """Importeert geexporteerde Blender-assets (Art/Export/**/<Asset>.json + .fbx) in Unreal.
 
 Gebruik in de editor (Output Log, Python):
-    py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py"              # alles wat gewijzigd is
-    py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py" --all        # alles opnieuw
-    py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py" --filter Door
+    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py"              # alles wat gewijzigd is
+    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py" --all        # alles opnieuw
+    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py" --filter Door
 Of headless:
     UnrealEditor-Cmd.exe <Exoworld.uproject> -run=pythonscript -script="<dit script> --all"
 
@@ -25,7 +25,7 @@ BLEND_TAG = "EW.SourceBlend"
 
 def repo_root() -> Path:
     project_dir = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
-    return Path(project_dir).resolve().parent
+    return Path(project_dir).resolve()   # het .uproject staat in de repo-root
 
 
 def find_manifests(root: Path, name_filter):

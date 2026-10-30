@@ -47,17 +47,17 @@ Art/Export/<Era>/<Categorie>/<Asset>.fbx + <Asset>.json (manifest)
 ```
 In de Unreal-editor (Output Log → Python):
 ```
-py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py"            # alleen gewijzigde assets
-py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py" --all
-py "E:/Projects/Exoworld/Tools/Unreal/import_assets.py" --filter ScaleRef
+py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py"            # alleen gewijzigde assets
+py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py" --all
+py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py" --filter ScaleRef
 ```
 Het importscript zet de SHA-1 van de FBX als metadata (`EW.SourceSha1`) op de asset en controleert
 na de import het aantal collision-hulls, de sockets en de afmetingen tegen het manifest.
 
 ### Testomgeving (fase 0)
 ```
-py "E:/Projects/Exoworld/Tools/Unreal/setup_proving_ground.py"                 # materialen + import + kaart
-py "E:/Projects/Exoworld/Tools/Unreal/setup_proving_ground.py" --rebuild-map   # kaart opnieuw opbouwen
+py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/setup_proving_ground.py"                 # materialen + import + kaart
+py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/setup_proving_ground.py" --rebuild-map   # kaart opnieuw opbouwen
 ```
 Maakt `M_Debug_Grid/_Neutral/_Brick/_Wood` (wereld-uitgelijnd raster: dunne lijn per 1 m, dikke lijn
 per 10 m) en draait daarna de import, zodat de materiaalslots gekoppeld worden. Bouwt tot slot
