@@ -8,3 +8,7 @@
 | 2026-10-30 | Software Lumen als basis, DLSS/TSR, doel 1440p@60 | RTX 2070 SUPER, 8 GB VRAM |
 | 2026-10-30 | MetaHuman voor mensen, Megascans voor natuur/oppervlakken, Blender voor kits/kleding/props | Realistische kwaliteit haalbaar maken |
 | 2026-10-30 | Verticale slice vóór uitbreiding | Beheersbare scope voor AAA-kwaliteit |
+| 2026-10-30 | Setting: Zwolle + Hattem aan de IJssel, 1535 ↔ 2026 | Keuze gebruiker; IJssel als grens Habsburg/Gelre, sterke ankergebouwen in beide tijden |
+| 2026-10-30 | Hoofdpersoon: de Reiziger; derde persoon; fantasy-gevecht | Keuze gebruiker |
+| 2026-10-30 | 1535 = realistisch fundament + fantasy-laag (magie, skills, architectuur) | Keuze gebruiker |
+| 2026-10-30 | Private GitHub-repo als back-up | Keuze gebruiker; let op: gratis LFS-opslag op GitHub is beperkt (1 GB) |

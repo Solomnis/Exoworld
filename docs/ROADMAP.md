@@ -13,8 +13,10 @@ universum verbindt zijn wereld met 2026. Fragmenten van de moderne wereld lekken
 zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrijpen en te herstellen.
 
 ### Ontwerppijlers
-1. **Geloofwaardig verleden.** Historisch onderbouwde architectuur, kleding, wapens, taal en
-   dagritme. Realisme gaat vóór spektakel.
+1. **Geloofwaardig verleden, met magie.** Het jaar 1535 ziet er realistisch uit: historisch
+   onderbouwde kleding, materialen, licht en dagritme. Het is tegelijk een fantasywereld met magie,
+   vaardigheden en fantastische architectuur, die als fantasy-laag op dat echte fundament is gebouwd.
+   De regel: *alles wat niet magisch is, moet echt aanvoelen*.
 2. **Twee tijdperken, één plek.** Dezelfde geografie in 1500 en in 2026. De speler herkent
    landschappen, kerktorens en rivieren door de eeuwen heen.
 3. **Oorzaak en gevolg.** Daden in het verleden veranderen het heden zichtbaar en blijvend
@@ -24,11 +26,12 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 5. **Gericht op één PC.** Elk systeem wordt gebouwd en gemeten voor een RTX 2070 SUPER, i7-9700K en
    16 GB RAM.
 
-### Voorstel voor de setting (nog te beslissen, zie §12)
-**De Habsburgse Nederlanden, ca. 1530–1540.** Opkomende reformatie, beeldenstorm in de lucht,
-inquisitie, handelssteden, polders, windmolens, landsknechten en de eerste vuurwapens. Het grote
-voordeel: dezelfde Nederlandse plek in 2026 (snelweg, windturbines, nieuwbouwwijk naast een
-middeleeuwse kerk) geeft een direct herkenbaar en sterk contrast.
+### Setting (besloten)
+**Zwolle en Hattem aan de IJssel, 1535 ↔ 2026.** Uitwerking in `docs/WORLD.md`.
+- **Hoofdpersoon:** een *Reiziger*, een buitenstaander zonder vaste stad, en daarom een vreemde in
+  beide tijdperken.
+- **Camera:** derde persoon.
+- **Gevecht:** fantasy-actie, met wapens, magie en vaardigheden in combinatie (zie fase 6).
 
 ---
 
@@ -124,7 +127,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] Prestatie-baseline: GPU/CPU-frametijd + VRAM op de vlakte, vastgelegd in `docs/perf/`
 
 ### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
-- [ ] Keuze camera (1e / 3e persoon / wisselbaar), zie §12
+- [x] Keuze camera: **derde persoon**
+- [ ] Derdepersoonscamera: schouder-offset, collision, lock-on voor gevechten, cinematische
+      camera bij verkennen
 - [ ] `ATBCharacter` in C++ met GAS (`UTBAbilitySystemComponent`, attributen: gezondheid,
       uithoudingsvermogen, honger, kou, angst)
 - [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
@@ -184,9 +189,15 @@ Het technische hart van het spel.
 - [ ] Perceptiesysteem v1: betekenis-laag voor moderne objecten
 
 ### FASE 6 — Gameplay  ·  *Mijlpaal M6: "Het spel is speelbaar"*
-- [ ] **Gevecht 1500:** zwaard, dolk, hellebaard, haakbus (lont, herladen, kruitdamp). Gewicht,
-      timing, uithoudingsvermogen. Realistisch, niet arcadeachtig
-- [ ] Gevechts-AI (StateTree): flankeren, terugtrekken, overgave, moraal
+- [ ] **Fantasy-actiegevecht (GAS):** lichte en zware aanvallen, combo's, ontwijken, pareren,
+      lock-on. Wapens met een historische basis (zwaard, dolk, hellebaard, haakbus) en een
+      fantasy-twist. Zwaar en geloofwaardig in animatie, vloeiend in besturing
+- [ ] **Magiesysteem:** spreukenscholen, mana/energie, combinaties van wapen + magie.
+      Verbonden met de breuk (zie `WORLD.md`)
+- [ ] **Vaardighedenboom** per discipline (wapens, magie, reizen/overleven, kennis)
+- [ ] Vijanden: mensen (soldaten, rovers, inquisiteurs) + bovennatuurlijke wezens uit de breuk
+- [ ] Gevechts-AI (StateTree): flankeren, terugtrekken, overgave, moraal, magie-tegenmaatregelen
+- [ ] Gevechts-VFX (Niagara): magie, impact, scheur-energie
 - [ ] Questsysteem (data-gedreven, gekoppeld aan causaliteit)
 - [ ] Dialoogsysteem met keuzes, reputatie en perceptie-varianten
 - [ ] Progressie: vaardigheden (GAS) + **kennis** (perceptie) + reputatie per tijdperk
@@ -293,11 +304,12 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 - Meerdere scheuren met eigen "tijdsklimaat"
 - Een NPC uit 2026 die de omgekeerde reis maakt
 
-## 12. Open beslissingen (nodig van de gebruiker)
-1. **Plaats en jaar.** Voorstel: Habsburgse Nederlanden, ca. 1535. Of een andere regio of een ander
-   jaar?
-2. **Protagonist.** Beroep, leeftijd, achtergrond (bijv. landsknecht, smid, monnik, cartograaf).
-3. **Camera.** Eerste persoon, derde persoon, of beide?
-4. **Gevechtsstijl.** Realistisch/zwaar (Kingdom Come-achtig), of toegankelijker?
-5. **Titel.** "Tijdbreuk" is een werktitel.
-6. **GitHub-remote.** Een private repo als back-up aanmaken op het account `Solomnis`?
+## 12. Beslissingen
+**Besloten (2026-10-30):** Zwolle + Hattem, 1535 ↔ 2026 · hoofdpersoon is een Reiziger ·
+derde persoon · fantasy-gevecht · realistisch 1535 met magie, skills en fantasy-architectuur ·
+private GitHub-repo.
+
+**Nog open:**
+1. **Titel.** "Tijdbreuk" is een werktitel.
+2. **De Reiziger.** Man of vrouw, leeftijd, naam, waar komt hij/zij vandaan?
+3. **Magie.** Bestaat magie in 2026 ook, of alleen in 1535 (zie voorstel in `WORLD.md`)?
