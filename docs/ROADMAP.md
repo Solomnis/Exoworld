@@ -168,11 +168,23 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       BP_ThirdPersonCharacter implementeert `BPI_SandboxCharacter_Pawn` (`setup_motion_matching.py` +
       `GetPropertiesForAnimation.dsl`), mesh = UEFN-mannequin. Wandelen (Alt) / rennen / sprinten met de
       GASP-snelheden. Starts/stops/pivots komen uit de PSD's. Sluipen/hellingen/trappen nog te testen)*
+      Getest door de gebruiker: "het werkt goed" (2026-10-30)
 - [ ] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
 - [ ] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
       *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
       bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
       Interaction.Door/Pickup/Sit/Ladder bestaan; zitten en ladders wachten op animaties (Game Animation Sample))*
+- [ ] **Contextuele animaties** bij interacties en contact met de wereld *(toegevoegd 2026-10-30 op verzoek
+      van de gebruiker)*. Motion Warping zodat hand/voet precies op het object komt; animatie per
+      interactietag (data-gedreven, zelfde systeem als de interactie):
+  - [ ] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
+  - [ ] Deur openen en dichtdoen (duwen/trekken, links/rechts, deur draait mee met de hand)
+  - [ ] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
+  - [ ] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
+  - [ ] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
+        (het Game Animation Sample heeft hiervoor `AC_TraversalLogic` + chooser-tabellen)
+  - [ ] Klimmen: muren/randen beklimmen en langs een rand schuiven (FreeAnimationLibrary heeft klimanimaties)
+  - [ ] Zitten en opstaan (bank, stoel, grond), ladders op en af
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
