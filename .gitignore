@@ -1,0 +1,29 @@
+# Unreal Engine
+Unreal/Binaries/
+Unreal/Intermediate/
+Unreal/Saved/
+Unreal/DerivedDataCache/
+Unreal/Build/
+Unreal/.vs/
+Unreal/Plugins/*/Binaries/
+Unreal/Plugins/*/Intermediate/
+*.sln
+*.suo
+*.VC.db
+*.opensdf
+*.sdf
+
+# Blender
+*.blend1
+*.blend2
+
+# Exports zijn reproduceerbaar uit .blend + scripts
+Art/Export/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+desktop.ini

@@ -1,0 +1,303 @@
+# TIJDBREUK — Roadmap
+
+> Levend document. Vinkjes (`[x]`) worden bijgewerkt en gecommit zodra iets af is.
+> Huidige stand en eerstvolgende stap: zie `docs/STATUS.md`.
+
+---
+
+## 1. Visie in één alinea
+
+Een realistische, verhaalgedreven RPG. De speler is een mens uit de 16e eeuw: geen held met
+superkrachten, maar iemand met de kennis, het geloof en de angsten van zijn tijd. Een scheur in het
+universum verbindt zijn wereld met 2026. Fragmenten van de moderne wereld lekken zijn tijd binnen, en
+zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrijpen en te herstellen.
+
+### Ontwerppijlers
+1. **Geloofwaardig verleden.** Historisch onderbouwde architectuur, kleding, wapens, taal en
+   dagritme. Realisme gaat vóór spektakel.
+2. **Twee tijdperken, één plek.** Dezelfde geografie in 1500 en in 2026. De speler herkent
+   landschappen, kerktorens en rivieren door de eeuwen heen.
+3. **Oorzaak en gevolg.** Daden in het verleden veranderen het heden zichtbaar en blijvend
+   (het *Causaliteitssysteem*).
+4. **Een vreemde in de toekomst.** De protagonist begrijpt 2026 niet. Wat de speler ziet en leest,
+   gaat door zijn 16e-eeuwse blik (het *Perceptiesysteem*).
+5. **Gericht op één PC.** Elk systeem wordt gebouwd en gemeten voor een RTX 2070 SUPER, i7-9700K en
+   16 GB RAM.
+
+### Voorstel voor de setting (nog te beslissen, zie §12)
+**De Habsburgse Nederlanden, ca. 1530–1540.** Opkomende reformatie, beeldenstorm in de lucht,
+inquisitie, handelssteden, polders, windmolens, landsknechten en de eerste vuurwapens. Het grote
+voordeel: dezelfde Nederlandse plek in 2026 (snelweg, windturbines, nieuwbouwwijk naast een
+middeleeuwse kerk) geeft een direct herkenbaar en sterk contrast.
+
+---
+
+## 2. Eerlijke kaders (belangrijk voor de verwachtingen)
+
+- **Omvang.** Een volledige AAA-game wordt normaal gebouwd door honderden mensen. We werken met een
+  **vertical slice**-strategie: eerst één klein gebied en 30–60 minuten gameplay op AAA-niveau,
+  daarna uitbreiden. Liever klein en prachtig dan groot en leeg.
+- **Realistische assets.** Met Blender-scripting maak ik goed: architectuur, rekwisieten, modulaire
+  kits, procedurele textures, kleding-basismeshes, LODs en pipeline-automatisering. Voor
+  fotorealistische **oppervlakken en natuur** gebruiken we gescande assets (Quixel Megascans via Fab,
+  gratis binnen Unreal). Voor fotorealistische **mensen** gebruiken we **MetaHuman**, met
+  16e-eeuwse kleding die we zelf in Blender maken.
+- **Hardware.** De RTX 2070 SUPER (8 GB) kan Nanite, Lumen en VSM aan, maar alleen met discipline.
+  Prestaties worden vanaf dag 1 gemeten, niet pas aan het einde.
+  - *Advies:* een upgrade van 16 → 32 GB RAM maakt het tegelijk draaien van de Unreal-editor en
+    Blender veel stabieler. Het is geen vereiste, maar wel de goedkoopste grote verbetering.
+  - *Advies:* zet het project op een SSD. Staat E: op een HDD, dan worden shader-compilatie en
+    laadtijden traag.
+
+---
+
+## 3. Technische architectuur (overzicht)
+
+| Domein | Technologie | Waarom |
+|---|---|---|
+| Wereld | World Partition + **Data Layers** per tijdperk | Eén kaart, twee tijdperken op exact dezelfde coördinaten |
+| Procedureel | **PCG Framework** + eigen PCG-nodes | Bossen, akkers, steden, puin en tijdperk-variaties |
+| Rendering | Nanite, Lumen (software), Virtual Shadow Maps, Substrate-materialen | Realisme binnen het budget |
+| Upscaling | DLSS 4 (NVIDIA-plugin) met TSR als fallback | Ruimte voor 1440p @ 60 |
+| Animatie | **Motion Matching** + Pose Search, Control Rig, IK Rig/Retargeter | Natuurlijke beweging zonder handmatige state-machines |
+| Personages | MetaHuman + Blender-kleding + **Chaos Cloth** | Fotorealistische mensen in historische kleding |
+| Gameplay | **Gameplay Ability System (GAS)**, Enhanced Input | Schaalbaar systeem voor vaardigheden, gevechten en effecten |
+| AI | **StateTree** + Smart Objects + EQS; **Mass Entity** voor menigtes | Geloofwaardige dagritmes en levendige steden |
+| Data | Data Assets, Gameplay Tags, eigen subsystems in C++ | Data-gedreven, makkelijk uit te breiden |
+| Audio | MetaSounds + Audio Modulation | Procedurele omgevingsgeluiden per tijdperk |
+| Opslaan | Eigen serialisatie van het causaliteitsgrafiek + wereldstaat | Het verleden moet het heden onthouden |
+| Pipeline | Blender (Python, headless) → FBX/USD → Unreal Python-import | Herhaalbaar en reproduceerbaar via git |
+
+### Innovatieve kernsystemen (wat dit project onderscheidt)
+1. **Causaliteitssysteem (`UTBCausalitySubsystem`).** Een gerichte graaf van *gebeurtenissen*
+   in 1500 → *gevolgen* in 2026. Elk gevolg stuurt Data Layers, PCG-parameters, NPC-staten en
+   tekst/dialoog aan. Voorbeeld: red je de molenaar in 1535, dan staat de molen in 2026 nog
+   (als museum) en praten NPC's in 2026 over "de oude familie De Wit".
+2. **Tijdperk-overvloeiing (Era Blend).** Rond scheuren vloeien beide tijdperken ruimtelijk in
+   elkaar over: per pixel via een Material Parameter Collection + afstandsvelden, en per object via
+   Nanite-geometrie die tussen tijdperk-varianten "verkruimelt". Er is geen laadscherm; de wereld
+   scheurt letterlijk open.
+3. **Scheur-vensters.** Live blik in het andere tijdperk via Scene Capture / tweede view-family met
+   strikt budget (lage resolutie + upscaling + update om de paar frames). Dit wordt een gameplay-
+   mechaniek: kijken, plannen en dan oversteken.
+4. **Perceptiesysteem.** Objecten uit 2026 hebben een *betekenis-laag*: de UI, beschrijvingen en
+   dialoogkeuzes tonen hoe een 16e-eeuwer ze interpreteert ("een spiegel die spreekt", "een kar
+   zonder paard"). Naarmate de protagonist leert, verschuift die laag. Kennis is zo een
+   progressie-as naast vaardigheden.
+5. **Levende dagritmes.** StateTree + Smart Objects: elke NPC heeft een beroep, een rooster, een
+   kerkgang, markttijden en reacties op weer en licht. Mass Entity zorgt voor menigtes op afstand
+   zonder CPU-explosie.
+6. **Historisch correcte belichting.** In 1500 is de nacht echt donker (kaarsen, toortsen,
+   maanlicht). In 2026 bepalen lichtvervuiling en straatlantaarns het beeld. Het contrast in licht is
+   een emotioneel instrument.
+7. **Prestatiebewaking als systeem.** Een eigen in-game "budget HUD" en geautomatiseerde
+   performance-captures (Unreal Insights / `stat` dumps) per milestone, vastgelegd in git zodat
+   regressies direct zichtbaar zijn.
+8. *(Experimenteel, later evalueren)* Lokale, kleine taalmodellen voor ambient NPC-gesprekken.
+   Dit gebeurt alleen als het binnen het VRAM-budget past en de kwaliteit historisch consistent te
+   houden is. Het is geen kernafhankelijkheid.
+
+---
+
+## 4. Fases en mijlpalen
+
+Iedere fase eindigt met een **mijlpaal**: iets speelbaars of zichtbaars, plus een
+prestatiemeting die in git wordt vastgelegd.
+
+### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"*
+Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
+
+- [ ] Git-repo met LFS, `.gitignore` en `.gitattributes` voor Unreal en Blender
+- [ ] Context-systeem: `CLAUDE.md`, `STATUS.md`, `SESSION_LOG.md`, `DECISIONS.md`
+- [ ] Nieuw **C++-project** `Tijdbreuk` (UE 5.8) in `Unreal/`
+- [ ] Plugins aan: Enhanced Input, GAS, StateTree, Smart Objects, Mass, PCG, Motion Matching /
+      Pose Search, Chaos Cloth, MetaHuman, Water, Python Editor Scripting, DLSS (indien beschikbaar)
+- [ ] Projectinstellingen: Nanite, Lumen (software), VSM, Substrate, TSR; renderingprofielen
+      *Ultra / Hoog / Doel-PC*
+- [ ] C++-modulestructuur: `TijdbreukCore`, `TijdbreukGameplay`, `TijdbreukWorld`, `TijdbreukEditor`
+- [ ] Contentmapstructuur per tijdperk en naamgevingsregels
+- [ ] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak landschap, World Partition aan,
+      zon/lucht/atmosfeer/wolken, schaalreferenties (1 m kubus, deuropening, mens 1,75 m)
+- [ ] Basispersonage (tijdelijk de UE-mannequin) met Enhanced Input: lopen, rennen, springen, camera
+- [ ] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,
+      naamgeving, LOD-check, collision) en een Unreal-Python-script dat automatisch importeert
+- [ ] Prestatie-baseline: GPU/CPU-frametijd + VRAM op de vlakte, vastgelegd in `docs/perf/`
+
+### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
+- [ ] Keuze camera (1e / 3e persoon / wisselbaar), zie §12
+- [ ] `ATBCharacter` in C++ met GAS (`UTBAbilitySystemComponent`, attributen: gezondheid,
+      uithoudingsvermogen, honger, kou, angst)
+- [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
+      trappen
+- [ ] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
+- [ ] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
+- [ ] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
+- [ ] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
+
+### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
+De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
+
+- [ ] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
+      (`docs/research/`)
+- [ ] Landschap ~1×1 km: rivier/gracht, polder, bos, akkers, dijk, zandpad
+- [ ] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
+      plassen, natheid na regen
+- [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in kruisverband, rieten daken,
+      luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
+- [ ] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
+- [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
+- [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
+- [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)
+- [ ] Water: rivier, gracht, regenplassen
+- [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
+- [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
+
+### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
+- [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
+- [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
+      leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie
+- [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
+- [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
+- [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen)
+- [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
+- [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
+- [ ] Reacties: NPC's merken de speler op, roddelen, reageren op misdaad en vreemd gedrag
+
+### FASE 4 — De Breuk  ·  *Mijlpaal M4: "De eerste scheur"*
+Het technische hart van het spel.
+
+- [ ] Data Layers `Era_1500` / `Era_2026` op dezelfde kaartcoördinaten
+- [ ] `UTBEraSubsystem`: actief tijdperk, overgangen, streaming en budgetbewaking
+- [ ] **Era Blend-materiaalfunctie**: per-pixel overvloeiing rond scheurpunten (MPC + SDF)
+- [ ] Scheur-VFX (Niagara): vervorming, licht dat verkeerd valt, geluid dat uit de toekomst lekt
+- [ ] **Scheur-vensters**: live blik in het andere tijdperk met strikt budget
+- [ ] `UTBCausalitySubsystem` v1: gebeurtenis → gevolg-graaf, opslag, Data Layer- en PCG-sturing
+- [ ] Eerste causaliteitsdemo: één keuze in 1500 verandert zichtbaar een plek in 2026
+- [ ] Prestatiemeting tijdens overgangen (geen haperingen: PSO-precaching, streaming-budgetten)
+
+### FASE 5 — De wereld van 2026  ·  *Mijlpaal M5: "Dezelfde plek, 500 jaar later"*
+- [ ] Hetzelfde gebied in 2026: asfalt, stoepen, nieuwbouw, het dorp als oude kern, de kerk
+      gerestaureerd, de molen afhankelijk van de causaliteit
+- [ ] Moderne bouwkit + rekwisieten (lantaarnpalen, auto's, verkeersborden, fietsen, afval)
+- [ ] Moderne belichting: natriumlampen/LED, lichtvervuiling, schermen
+- [ ] Moderne NPC's + kleding, Mass-verkeer (auto's/fietsers)
+- [ ] Perceptiesysteem v1: betekenis-laag voor moderne objecten
+
+### FASE 6 — Gameplay  ·  *Mijlpaal M6: "Het spel is speelbaar"*
+- [ ] **Gevecht 1500:** zwaard, dolk, hellebaard, haakbus (lont, herladen, kruitdamp). Gewicht,
+      timing, uithoudingsvermogen. Realistisch, niet arcadeachtig
+- [ ] Gevechts-AI (StateTree): flankeren, terugtrekken, overgave, moraal
+- [ ] Questsysteem (data-gedreven, gekoppeld aan causaliteit)
+- [ ] Dialoogsysteem met keuzes, reputatie en perceptie-varianten
+- [ ] Progressie: vaardigheden (GAS) + **kennis** (perceptie) + reputatie per tijdperk
+- [ ] Overleving-light: honger, kou, rust; geen grind, wel betekenis
+- [ ] Ambachten/handel passend bij de tijd
+
+### FASE 7 — Verticale slice  ·  *Mijlpaal M7: "30–60 minuten AAA"*
+- [ ] Openingsscène: het normale leven in 1500 → het eerste teken van de breuk
+- [ ] Eerste bezoek aan 2026 (schok, verwarring, perceptiesysteem in actie)
+- [ ] Eén causaliteitsboog met minstens twee uitkomsten
+- [ ] Cinematics (Sequencer), cameravoering, muziek
+- [ ] Afgerond tot polish-niveau, inclusief menu's, opslaan, instellingen
+- [ ] Externe speltest + feedbackronde
+
+### FASE 8 — Audio  *(loopt parallel vanaf fase 2)*
+- [ ] MetaSounds-omgevingen: 1500 (wind, vee, klokken, smidse) en 2026 (verkeer, sirenes,
+      luchtvaart)
+- [ ] Geluid dat "lekt" door scheuren
+- [ ] Voetstappen per ondergrond, kleding-foley, wapens
+- [ ] Muziek: renaissance-instrumentatie (luit, schalmei, koorzang) vs. modern/elektronisch, die in
+      scheuren door elkaar loopt
+
+### FASE 9 — UI/UX  *(loopt parallel vanaf fase 1)*
+- [ ] Minimalistische, diegetische UI (kaart als perkament, dagboek in de hand)
+- [ ] Perceptie-UI: beschrijvingen in de stem van de protagonist
+- [ ] Instellingen inclusief grafische presets, afgestemd op de doel-PC
+- [ ] Toegankelijkheid: ondertitels, toetsen herdefiniëren, kleurenblind-opties
+
+### FASE 10 — Optimalisatie & polish  *(doorlopend, piek vóór M7 en release)*
+- [ ] Wekelijkse prestatie-captures met vaste camera-routes (geautomatiseerd)
+- [ ] Nanite/VSM-budgetten, Lumen-instellingen, texture streaming pool
+- [ ] PSO-cache tegen shader-haperingen
+- [ ] Geheugenaudits (Memory Insights), CPU-threading (Mass, async loading)
+- [ ] Laadtijden, World Partition-streamingafstanden
+
+### FASE 11 — Uitbreiding & release
+- [ ] Meer gebieden (stad, kasteel, moderne stad) via dezelfde kits en PCG
+- [ ] Hoofdverhaal uitschrijven tot het einde
+- [ ] Packaging, installer, crash reporting
+- [ ] Eventueel: Steam-pagina, trailer
+
+---
+
+## 5. Blender → Unreal pipeline (detail)
+
+| Stap | Hulpmiddel | Resultaat |
+|---|---|---|
+| Modelleren | Blender 5.2 (handmatig of via Python) | `Art/Blender/<Era>/<Asset>.blend` |
+| Validatie | `Tools/Blender/validate.py` | schaal, transform applied, n-gons, UV-overlap, texel density |
+| Bakken | `Tools/Blender/bake.py` | `T_<Asset>_D/_N/_ORM` (4K bron → 2K/1K in Unreal) |
+| Export | `Tools/Blender/export.py` (headless) | FBX/USD met `UCX_`-collision en sockets |
+| Import | `Tools/Unreal/import_assets.py` | Nanite aan, juiste map, materiaalinstanties aangemaakt |
+| Controle | Unreal Python-validator | naamgeving, texturegroottes, triangle-budgetten |
+
+Regel: **elke asset is reproduceerbaar uit git** (bron `.blend` + script), nooit alleen een
+geïmporteerde `.uasset`.
+
+## 6. Kwaliteitsrichtlijnen "realisme"
+- Echte afmetingen (deuren ~1,8–1,9 m in 1500, mensen gemiddeld kleiner dan nu).
+- Geen perfecte rechte lijnen in 1500: verzakte balken, ongelijke stenen, handgemaakt.
+- Slijtage waar handen, voeten en weer komen; vuil verzamelt zich onderaan muren.
+- Kleuren: natuurlijke verfstoffen (wede, meekrap, wouw). Fel rood/paars = rijkdom.
+- Elk materiaal wordt beoordeeld onder minstens 3 lichtsituaties (middag, schemer, kaarslicht).
+- Referentiefoto's/bronnen bij elke grote asset in `docs/research/`.
+
+## 7. Prestatiebudgetten per scène (startwaarden, worden bijgesteld na metingen)
+| Post | Budget (1440p, DLSS Q) |
+|---|---|
+| GPU frametijd | ≤ 16,6 ms |
+| Lumen (GI + reflecties) | ≤ 4 ms |
+| Virtual Shadow Maps | ≤ 2,5 ms |
+| Nanite basepass | ≤ 3 ms |
+| Post/VFX/translucency | ≤ 2 ms |
+| Scheur-venster (actief) | ≤ 1,5 ms |
+| VRAM totaal | ≤ 6,5 GB |
+| Game-thread CPU | ≤ 10 ms |
+
+## 8. Gebruik van bestaande code (GitHub)
+We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren vóór gebruik):
+- Epic's eigen voorbeeldprojecten: Lyra (GAS-architectuur), Game Animation Sample (Motion Matching),
+  City Sample (Mass-menigtes en -verkeer), Electric Dreams (PCG)
+- Community-plugins voor dialoog/quests, save-systemen en Blender→Unreal-tools
+- Elke externe code wordt genoteerd in `docs/DECISIONS.md` met bron en licentie.
+
+## 9. Werkwijze per sessie
+1. Lees `CLAUDE.md` → `docs/STATUS.md` → laatste entries van `docs/SESSION_LOG.md` → `git log`.
+2. Pak de eerstvolgende taak uit `STATUS.md`.
+3. Werk in kleine stappen; commit na elk werkend stuk.
+4. Sluit af door `STATUS.md` en `SESSION_LOG.md` bij te werken en te committen.
+
+## 10. Risico's
+| Risico | Aanpak |
+|---|---|
+| Te grote scope | Verticale slice eerst; nieuwe ideeën naar een backlog |
+| 16 GB RAM met editor + Blender | Blender headless gebruiken; upgrade naar 32 GB adviseren |
+| 8 GB VRAM | Strenge texture-budgetten, streaming pool, DLSS |
+| Shader-haperingen | PSO-precaching vanaf fase 4 |
+| Contextverlies | Git-geheugen (dit systeem); commit vaak |
+| Realisme dat "bijna goed" is (uncanny) | MetaHuman + scan-data, en veel tijd steken in kleding en licht |
+
+## 11. Backlog (ideeën voor later)
+- Paarden en karren
+- Boekdrukkunst als kennisbron (pamfletten verspreiden invloed)
+- Meerdere scheuren met eigen "tijdsklimaat"
+- Een NPC uit 2026 die de omgekeerde reis maakt
+
+## 12. Open beslissingen (nodig van de gebruiker)
+1. **Plaats en jaar.** Voorstel: Habsburgse Nederlanden, ca. 1535. Of een andere regio of een ander
+   jaar?
+2. **Protagonist.** Beroep, leeftijd, achtergrond (bijv. landsknecht, smid, monnik, cartograaf).
+3. **Camera.** Eerste persoon, derde persoon, of beide?
+4. **Gevechtsstijl.** Realistisch/zwaar (Kingdom Come-achtig), of toegankelijker?
+5. **Titel.** "Tijdbreuk" is een werktitel.
+6. **GitHub-remote.** Een private repo als back-up aanmaken op het account `Solomnis`?
