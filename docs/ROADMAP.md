@@ -134,7 +134,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak, zon/lucht/atmosfeer/wolken/mist,
       schaalreferenties (1 m kubus, deuropening 0,85×1,85 m, mens 1,70 m), debug-rastermaterialen.
       Gebouwd door `Tools/Unreal/setup_proving_ground.py`; collision getest door de gebruiker
-- [ ] Testkaart omzetten naar **World Partition** (nu nog een gewone kaart)
+- [x] Testkaart omzetten naar **World Partition** *(2026-10-30 in place via `WorldPartitionConvertCommandlet`;
+      actors staan nu als externe actors in `Content/__ExternalActors__/Exoworld/...`)*
 - [ ] Testkaart-belichting kalibreren: echte zonsterkte (~75.000–100.000 lux) en vaste/gekalibreerde
       exposure, zodat de prestatie-baseline en de look representatief zijn *(toegevoegd 2026-10-30:
       kleuren ogen nu flets door auto-exposure met een zon van 10 lux)*

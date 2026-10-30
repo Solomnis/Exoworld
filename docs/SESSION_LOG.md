@@ -9,7 +9,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (of Window → Output Log) werkt wel. Gebruik dat voortaan bij uitleg aan de gebruiker.
 - `ew.RenderProfile` toont Ultra, Hoog en DoelPC in het Output Log. `ew.RenderProfile DoelPC` gaf `toegepast (11 cvars)` zonder waarschuwingen → afgevinkt.
 - Contentmappen per tijdperk aangemaakt (lege mappen met `.gitkeep`).
-- Volgende: `L_Proving_Flat` naar World Partition (de gebruiker doet dit via Tools → Convert Level).
+- `L_Proving_Flat` omgezet naar World Partition. De gebruiker vond de kaart niet in het Convert Level-venster,
+  daarom headless gedaan (editor mocht open blijven, want de kaart was daar niet geladen):
+  `UnrealEditor-Cmd.exe <uproject> /Game/Exoworld/Maps/Debug/L_Proving_Flat -run=WorldPartitionConvertCommandlet -AllowCommandletRendering -SCCProvider=None -unattended -nullrhi`
+  Standaard gebeurt dit in place (`-ConversionSuffix` geeft `_WP`). Draai het via PowerShell: Git Bash maakt van
+  `/Game/...` een Windows-pad. Het rapport `L_Proving_Flat.ini` wordt naast de kaart gezet; dat is verwijderd.
+- Na het laden toont de editor "No loaded region(s)": vloer en schaalobjecten zijn ruimtelijk geladen. De MCP
+  kan geen regio's laden; de gebruiker doet dat in de World Partition-editor.
 
 ---
 
