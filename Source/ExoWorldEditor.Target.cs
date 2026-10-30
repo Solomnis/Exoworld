@@ -10,6 +10,6 @@ public class ExoWorldEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
-		ExtraModuleNames.Add("ExoWorld");
+		ExtraModuleNames.AddRange(new string[] { "ExoWorld", "ExoworldCore", "ExoworldGameplay", "ExoworldWorld", "ExoworldEditor" });
 	}
 }

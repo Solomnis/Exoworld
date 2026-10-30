@@ -17,3 +17,5 @@
 | 2026-10-30 | Magie werkt in beide tijdperken; NPC-reacties verschillen per tijdperk (Getuigensysteem) | Keuze gebruiker; wordt een systeem in plaats van gescripte reacties |
 | 2026-10-30 | Project verhuisd naar `OneDrive\Documenten\oefenen games\ExoWorld` (het Third Person-project van de gebruiker); `E:\Projects\Exoworld` vervalt | De gebruiker werkt al in dat project (level, MCP-koppeling) en koos hier zelf voor, ondanks het risico op OneDrive-vergrendelingen |
 | 2026-10-30 | `r.RayTracing=False`, Software Lumen met mesh-SDF's (het template had hardware-RT aan) | Prestatiebudget RTX 2070 SUPER; hardware-RT pas na meting |
+| 2026-10-30 | Modules `ExoworldCore/Gameplay/World/Editor` naast de template-module `ExoWorld` | Volgens de roadmap; template-code blijft in `ExoWorld` tot die naar Gameplay verhuist. Core hangt van niets af, Editor alleen in de editor |
+| 2026-10-30 | Renderingprofielen als data (cvar-lijsten in `DefaultGame.ini`), console `ew.RenderProfile` | Zonder rebuild bij te stellen na metingen; game-build start met `DoelPC` |

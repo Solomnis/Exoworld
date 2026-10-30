@@ -1,0 +1,23 @@
+using UnrealBuildTool;
+
+// Alleen in de editor: tools, validatie en pipeline-hulp. Nooit in de game-build.
+public class ExoworldEditor : ModuleRules
+{
+	public ExoworldEditor(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		PublicDependencyModuleNames.AddRange(new string[] {
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"ExoworldCore",
+			"ExoworldGameplay",
+			"ExoworldWorld"
+		});
+
+		PrivateDependencyModuleNames.AddRange(new string[] {
+			"UnrealEd"
+		});
+	}
+}
