@@ -8,7 +8,9 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "AnimNotifyState_MotionWarping.h"
 #include "MotionWarpingComponent.h"
+#include "RootMotionModifier.h"
 #include "TimerManager.h"
 
 namespace
@@ -227,7 +229,9 @@ bool UEWTraversalComponent::TryTraversal()
 		}
 	}), IgnoreCollisionDelay, false);
 
-	if (Anim->Montage_Play(Montage) <= 0.f)
+	const float DistanceToLedge = FVector::Dist2D(Character->GetActorLocation(), Check.FrontLedge);
+	const float StartTime = FindStartTime(Montage, DistanceToLedge);
+	if (Anim->Montage_Play(Montage, 1.f, EMontagePlayReturnType::MontageLength, StartTime) <= 0.f)
 	{
 		OnMontageEnded(Montage, true);
 		return false;
@@ -252,4 +256,44 @@ void UEWTraversalComponent::OnMontageEnded(UAnimMontage* Montage, bool bInterrup
 		}
 	}
 	IgnoredObstacle.Reset();
+}
+
+float UEWTraversalComponent::FindStartTime(const UAnimMontage* Montage, float DistanceToLedge)
+{
+	// het warpvenster dat naar de voorrand gaat
+	float WindowStart = -1.f;
+	float WindowEnd = -1.f;
+	for (const FAnimNotifyEvent& Notify : Montage->Notifies)
+	{
+		const UAnimNotifyState_MotionWarping* Warp = Cast<UAnimNotifyState_MotionWarping>(Notify.NotifyStateClass);
+		const URootMotionModifier_Warp* Modifier = Warp ? Cast<URootMotionModifier_Warp>(Warp->RootMotionModifier) : nullptr;
+		if (Modifier && Modifier->WarpTargetName == FrontLedgeTarget)
+		{
+			WindowStart = Notify.GetTriggerTime();
+			WindowEnd = Notify.GetEndTriggerTime();
+			break;
+		}
+	}
+	if (WindowEnd <= 0.f)
+	{
+		return 0.f;
+	}
+
+	// zoek tussen 0 en het begin van het venster het moment waarop de resterende horizontale root motion
+	// tot het einde van het venster het best overeenkomt met de echte afstand
+	const FAnimExtractContext Context;
+	float BestTime = 0.f;
+	float BestError = TNumericLimits<float>::Max();
+	constexpr float Step = 1.f / 60.f;
+	for (float Time = 0.f; Time <= WindowStart; Time += Step)
+	{
+		const float Remaining = Montage->ExtractRootMotionFromTrackRange(Time, WindowEnd, Context).GetTranslation().Size2D();
+		const float Error = FMath::Abs(Remaining - DistanceToLedge);
+		if (Error < BestError)
+		{
+			BestError = Error;
+			BestTime = Time;
+		}
+	}
+	return BestTime;
 }

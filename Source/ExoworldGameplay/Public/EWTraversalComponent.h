@@ -149,6 +149,12 @@ public:
 
 private:
 	UAnimMontage* PickMontage(EEWTraversalType Type, float Speed) const;
+
+	/**
+	 * Startmoment in de montage zodat de root motion tot het einde van het FrontLedge-warpvenster precies
+	 * de huidige afstand tot de rand aflegt (anders loopt de aanloop het obstakel in).
+	 */
+	static float FindStartTime(const UAnimMontage* Montage, float DistanceToLedge);
 	void OnMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 	ACharacter* GetCharacter() const;
 

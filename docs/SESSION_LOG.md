@@ -137,6 +137,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Gebruiker: camera nu goed; personage clipt eerst in het obstakel en wordt teruggetrokken. Oorzaak: vaart
   blijft behouden in MOVE_Flying terwijl de collision met het obstakel al uit staat. Nu StopMovementImmediately
   bij de start en het obstakel pas na 0,2 s negeren (IgnoreCollisionDelay).
+- Gebruiker: nog steeds clippen, ook lopend. Echte oorzaak: de montages beginnen op t=0 met een aanloop die
+  voor een vaste afstand is opgenomen; dichterbij loopt die aanloop het obstakel in. GASP kiest het startmoment
+  via de chooser/curve Distance_From_Ledge (niet in alle animaties). Nu `FindStartTime`: zoekt in de montage het
+  FrontLedge-warpvenster (UAnimNotifyState_MotionWarping + URootMotionModifier_Warp) en kiest het startmoment
+  waarop de horizontale root motion tot het einde van dat venster gelijk is aan de echte afstand tot de rand.
 
 ---
 
