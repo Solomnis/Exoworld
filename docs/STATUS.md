@@ -9,12 +9,12 @@
 - Kernkeuzes vastgelegd: titel Exoworld, Zwolle/Hattem 1535↔2026, Jeremy (23), 3e persoon,
   fantasy-gevecht, magie in beide tijdperken + Getuigensysteem (zie `docs/WORLD.md`)
 - Alles hernoemd van Tijdbreuk naar Exoworld (map, project, module, prefix `EW`)
+- Private GitHub-repo: https://github.com/Solomnis/Exoworld (remote `origin`, branch `main`).
+  Push na elke commit-reeks. Let op de LFS-limiet (1 GB gratis) zodra er assets komen.
 - C++-projectbestanden geschreven: `Unreal/Exoworld.uproject` (plugins), `Source/` (module
   `Exoworld`), `Config/DefaultEngine.ini` (Lumen SW, VSM, Nanite, Substrate, TSR, PSO-precaching)
 
 ## Wacht op de gebruiker
-- **GitHub-repo aanmaken:** werd door de permissiecontrole geblokkeerd. De gebruiker kan het zelf
-  doen met: `! gh repo create Exoworld --private --source "E:\Projects\Exoworld" --remote origin --push`
 - **Eerste build:** mislukte omdat de Unreal-editor openstond (Live Coding actief). Build draaien
   met de editor gesloten.
 
