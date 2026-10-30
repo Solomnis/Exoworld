@@ -35,11 +35,11 @@
 ## Wacht op de gebruiker
 - Niets.
 
-## Eerstvolgende stappen
-1. In `L_Proving_Flat` even zelf rondlopen (Play vanaf de PlayerStart): klopt de schaal van de deur
-   en de persoon van 1,70 m ten opzichte van het Third Person-personage? Collision testen.
-2. Belichting: de kleuren ogen flets (auto-exposure, zon op 10 lux). Belichting instellen
-   (zon ~75.000-100.000 lux of exposure vast) zodat 1535 er realistisch uitziet.
-3. Prestatie-baseline vastleggen in `docs/perf/` (`stat unit`, `stat gpu`, 1440p + TSR).
-4. DLSS-plugin (NVIDIA) later toevoegen.
-5. Daarna fase 1 volgens `docs/ROADMAP.md`.
+## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
+1. Renderingprofielen *Ultra / Hoog / Doel-PC*
+2. C++-modulestructuur `ExoworldCore/Gameplay/World/Editor` (build: editor dicht)
+3. Contentmappen Era1500/Era2026/Shared
+4. Testkaart naar World Partition + belichting kalibreren
+5. Rennen toevoegen aan het basispersonage
+6. Prestatie-baseline in `docs/perf/` → mijlpaal M0
+(DLSS-plugin: wanneer de gebruiker hem van NVIDIA downloadt.)

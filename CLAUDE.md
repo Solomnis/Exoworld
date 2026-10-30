@@ -15,6 +15,9 @@ Details staan in `docs/WORLD.md`.
   - Na elk afgerond stuk werk: update `docs/STATUS.md`, voeg een entry toe aan `docs/SESSION_LOG.md`
     en **commit**. Commit klein en vaak, zodat er nooit werk zonder context verloren gaat.
   - Ontwerpkeuzes gaan in `docs/DECISIONS.md` (met datum en reden).
+- **Volg de roadmap** (`docs/ROADMAP.md`), in volgorde. Is iets nodig wat er niet in staat (een fix,
+  een extra stap, een omweg), zet het dan eerst als punt in de roadmap (met datum en reden) en
+  werk het daarna af. Zo blijft de roadmap de enige bron van "wat moet er nog".
 - Kwaliteit boven snelheid: neem de tijd voor realistische details in mensen en omgeving.
 - Het doel is een AAA-uitstraling, geoptimaliseerd voor de PC van de gebruiker (zie hieronder).
 

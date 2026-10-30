@@ -120,19 +120,26 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
 - [x] Git-repo met LFS, `.gitignore` en `.gitattributes` voor Unreal en Blender
 - [x] Context-systeem: `CLAUDE.md`, `STATUS.md`, `SESSION_LOG.md`, `DECISIONS.md`
-- [ ] Nieuw **C++-project** `Exoworld` (UE 5.8) in `Unreal/`
-- [ ] Plugins aan: Enhanced Input, GAS, StateTree, Smart Objects, Mass, PCG, Motion Matching /
-      Pose Search, Chaos Cloth, MetaHuman, Water, Python Editor Scripting, DLSS (indien beschikbaar)
-- [ ] Projectinstellingen: Nanite, Lumen (software), VSM, Substrate, TSR; renderingprofielen
-      *Ultra / Hoog / Doel-PC*
+- [x] **C++-project** `ExoWorld` (UE 5.8, Third Person-template), `.uproject` in de repo-root
+- [x] Plugins aan: Enhanced Input, GAS, StateTree, Smart Objects, Mass, PCG, Motion Matching /
+      Pose Search, Chaos Cloth, Water, Python Editor Scripting *(MetaHuman → fase 1; DLSS → zie hieronder)*
+- [ ] DLSS-plugin van NVIDIA installeren (zit niet in de engine; tot die tijd TSR)
+- [x] Projectinstellingen: Nanite, Lumen (software), VSM, Substrate, TSR
+- [ ] Renderingprofielen *Ultra / Hoog / Doel-PC*
 - [ ] C++-modulestructuur: `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld`, `ExoworldEditor`
-- [ ] Contentmapstructuur per tijdperk en naamgevingsregels
-- [ ] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak landschap, World Partition aan,
-      zon/lucht/atmosfeer/wolken, schaalreferenties (1 m kubus, deuropening, mens 1,75 m)
+- [ ] Contentmapstructuur per tijdperk en naamgevingsregels *(regels staan in CLAUDE.md; mappen Era1500/Era2026 nog aanmaken)*
+- [x] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak, zon/lucht/atmosfeer/wolken/mist,
+      schaalreferenties (1 m kubus, deuropening 0,85×1,85 m, mens 1,70 m), debug-rastermaterialen.
+      Gebouwd door `Tools/Unreal/setup_proving_ground.py`; collision getest door de gebruiker
+- [ ] Testkaart omzetten naar **World Partition** (nu nog een gewone kaart)
+- [ ] Testkaart-belichting kalibreren: echte zonsterkte (~75.000–100.000 lux) en vaste/gekalibreerde
+      exposure, zodat de prestatie-baseline en de look representatief zijn *(toegevoegd 2026-10-30:
+      kleuren ogen nu flets door auto-exposure met een zon van 10 lux)*
 - [ ] Basispersonage (tijdelijk de UE-mannequin) met Enhanced Input: lopen, rennen, springen, camera
-- [ ] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,
+      *(lopen/springen/camera komen uit het template; rennen ontbreekt nog)*
+- [x] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,
       naamgeving, LOD-check, collision) en een Unreal-Python-script dat automatisch importeert
-      *(Blender-kant klaar en getest; de Unreal-import is geschreven en wordt na de eerste build getest)*
+      *(beide kanten getest in UE 5.8 / Interchange)*
 - [ ] Prestatie-baseline: GPU/CPU-frametijd + VRAM op de vlakte, vastgelegd in `docs/perf/`
 
 ### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
