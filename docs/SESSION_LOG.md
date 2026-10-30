@@ -142,6 +142,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   via de chooser/curve Distance_From_Ledge (niet in alle animaties). Nu `FindStartTime`: zoekt in de montage het
   FrontLedge-warpvenster (UAnimNotifyState_MotionWarping + URootMotionModifier_Warp) en kiest het startmoment
   waarop de horizontale root motion tot het einde van dat venster gelijk is aan de echte afstand tot de rand.
+- Gebruiker: parkour "werkt nu goed" -> afgevinkt.
+- Mesh-offset gecorrigeerd: capsule half height is 90 in de BP, mesh stond op -96 (voeten 6 cm in de grond,
+  gemaskeerd door voet-IK). Nu -90; setup_motion_matching.py leest de capsulehoogte.
+- Klimanimaties gemeten (`Tools/Unreal/measure_climb_anims.py`): hangen handen 143 cm boven de root, 20 cm
+  vooruit; schuiven ~77 cm root motion per cyclus; optrekken 72 vooruit/151 omhoog; ladder: root blijft staan
+  maar het bekken stijgt 249 cm in 7,2 s (niet herhaalbaar op de plaats -> ladders later).
 
 ---
 

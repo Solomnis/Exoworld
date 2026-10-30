@@ -34,8 +34,8 @@ cdo = unreal.get_default_object(bp.generated_class())
 mesh_comp = cdo.get_editor_property("mesh")
 mesh_comp.set_editor_property("skeletal_mesh_asset", unreal.load_asset(MESH))
 mesh_comp.set_editor_property("anim_class", anim_class)
-# zelfde plaatsing als de UE5-mannequin: voeten op de onderkant van de capsule, kijkend langs +X
-mesh_comp.set_editor_property("relative_location", unreal.Vector(0, 0, -96))
+# voeten precies op de onderkant van de capsule (half height 90 in de BP), kijkend langs +X
+mesh_comp.set_editor_property("relative_location", unreal.Vector(0, 0, -cdo.get_editor_property("capsule_component").get_editor_property("capsule_half_height")))
 mesh_comp.set_editor_property("relative_rotation", unreal.Rotator(0, 0, -90))
 
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
