@@ -23,6 +23,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   f/16, 1/100 s, ISO 100 → EV 14,6. Ook in het setup-script.
 - Daarna een rode melding: Lumen-cache clipt buiten EV [-8;12]. Opgelost met
   `r.EyeAdaptation.CachedLightingPreExposure=8` in `[SystemSettings]` (bereik [-4;16]).
+  Getest via het Cmd-veld: de waarschuwing is weg (screenshot).
 - MCP-tips: `find_actors` wil `name`, `tag` en `collision_channels` (mogen leeg); `CaptureViewport` wil
   `captureTransform` + `annotations` (alles 0). Hulpscript: een kleine Python-client in de scratchpad.
 

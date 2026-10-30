@@ -40,8 +40,7 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- In het Cmd-veld `r.EyeAdaptation.CachedLightingPreExposure 8` typen (of de editor herstarten) en melden of de
-  rode Lumen-waarschuwing weg is.
+- (niets)
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
 1. Rennen toevoegen aan het basispersonage
