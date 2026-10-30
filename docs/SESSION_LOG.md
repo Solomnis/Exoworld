@@ -43,6 +43,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Headless test: `-game -nullrhi -ExecCmds="ew.Fact ...,ew.Save Test,...,ew.Load Test,..."` met
   `-csvCaptureFrames=400 -ExitAfterCsvProfiling` om vanzelf te stoppen: feit terug, 5 actors, speler hersteld.
 - Nog niet: actors die tijdens het spel gespawnd worden (alleen geplaatste actors), meerdere kaarten tegelijk.
+- Gebruiker: alles getest, "werkt perfect". Fab-pakketten toegevoegd (zie docs/ASSETS.md, ~1,7 GB) -> buiten git.
+  Bruikbaar: OverAnim (8-richtingen walk/jog, voet-IK Control Rig `CR_OA_Mannequin_FootIK`), klimmen, zitten.
+  Geen starts/stops/pivots; LocomotionAnimPack onvolledig.
+- De MCP kan geen AnimGraphs bewerken (graph-DSL alleen voor Blueprint-graphs), dus een Motion Matching-
+  AnimBP bouwen gaat niet automatisch. Plan: Game Animation Sample als apart project laten aanmaken en de
+  MM-opzet headless migreren (AssetTools.migrate_packages via -run=pythonscript).
 
 ---
 

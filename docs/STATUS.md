@@ -49,7 +49,9 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- (optioneel) Uithoudingsvermogen voelen: ~8 s sprinten tot uitgeput; in Play `showdebug abilitysystem` toont de waarden.
+- **Game Animation Sample**: in de Epic Games Launcher (Unreal Engine -> Samples) als *apart project* aanmaken
+  en het pad doorgeven. Claude migreert daarna de Motion Matching-opzet naar Exoworld.
+- LocomotionAnimPack opnieuw aan het project toevoegen (kwam onvolledig binnen).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Motion Matching + voet-/kijk-IK + zitten/ladders: zodra de gebruiker het Game Animation Sample (Fab) heeft gedownload
