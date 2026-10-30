@@ -118,8 +118,8 @@ prestatiemeting die in git wordt vastgelegd.
 ### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"*
 Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
-- [ ] Git-repo met LFS, `.gitignore` en `.gitattributes` voor Unreal en Blender
-- [ ] Context-systeem: `CLAUDE.md`, `STATUS.md`, `SESSION_LOG.md`, `DECISIONS.md`
+- [x] Git-repo met LFS, `.gitignore` en `.gitattributes` voor Unreal en Blender
+- [x] Context-systeem: `CLAUDE.md`, `STATUS.md`, `SESSION_LOG.md`, `DECISIONS.md`
 - [ ] Nieuw **C++-project** `Exoworld` (UE 5.8) in `Unreal/`
 - [ ] Plugins aan: Enhanced Input, GAS, StateTree, Smart Objects, Mass, PCG, Motion Matching /
       Pose Search, Chaos Cloth, MetaHuman, Water, Python Editor Scripting, DLSS (indien beschikbaar)
@@ -132,6 +132,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] Basispersonage (tijdelijk de UE-mannequin) met Enhanced Input: lopen, rennen, springen, camera
 - [ ] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,
       naamgeving, LOD-check, collision) en een Unreal-Python-script dat automatisch importeert
+      *(Blender-kant klaar en getest; de Unreal-import is geschreven en wordt na de eerste build getest)*
 - [ ] Prestatie-baseline: GPU/CPU-frametijd + VRAM op de vlakte, vastgelegd in `docs/perf/`
 
 ### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
