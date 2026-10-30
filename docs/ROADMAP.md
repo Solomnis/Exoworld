@@ -1,4 +1,4 @@
-﻿# EXOWORLD — Roadmap
+# EXOWORLD — Roadmap
 
 > Levend document. Vinkjes (`[x]`) worden bijgewerkt en gecommit zodra iets af is.
 > Huidige stand en eerstvolgende stap: zie `docs/STATUS.md`.

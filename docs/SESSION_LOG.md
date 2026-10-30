@@ -1,4 +1,4 @@
-﻿# Sessielogboek
+# Sessielogboek
 
 Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we gebleven zijn.
 
@@ -30,6 +30,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   parameternamen die een member schaduwen (`Instigator`, `Interactable`).
 - Screenshots: `CaptureEditorImage` faalt als de editor niet vooraan staat; dan via PowerShell
   `SetForegroundWindow` + `CopyFromScreen`. Prompt "[E] Openen Deur" gezien.
+- Inventaris: `UEWItemDefinition` (data-asset, PrimaryAssetType EWItem), `UEWInventoryComponent` (riem 3/6 kg,
+  buidel 6/2 kg, rug 16/30 kg, overbelast > 25 kg: 60% snelheid, niet sprinten), console `ew.Inventory`.
+  Pickups gebruiken nu een itemdefinitie. Items: Kistje 3 kg, Zak meel 25 kg, Mes, Stuiver (12) op L_Proving_Flat.
+- Automatische tests `Exoworld.Inventory.*` (4/4 groen) via `Tools/Scripts/Run-Tests.ps1` (headless, kan met de editor open).
+  MCP set_properties: FText als string, tag-arrays als `[{"tagName":"..."}]`.
+- Let op: PowerShell `Set-Content -Encoding utf8` zet een BOM en `.Replace` faalt stil op CRLF; docs via Python bewerken.
 
 ---
 

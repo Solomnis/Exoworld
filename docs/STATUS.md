@@ -1,4 +1,4 @@
-﻿# STATUS — waar staan we nu?
+# STATUS — waar staan we nu?
 
 **Laatst bijgewerkt:** 2026-10-30
 **Huidige fase:** FASE 1 — De speler (M0 bereikt 2026-10-30) (zie `docs/ROADMAP.md`)
@@ -51,7 +51,6 @@
 - (optioneel) Uithoudingsvermogen voelen: ~8 s sprinten tot uitgeput; in Play `showdebug abilitysystem` toont de waarden.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Inventaris-basis (gewicht, plaats op het lichaam)
-2. Save/Load-fundament
-3. Motion Matching + voet-/kijk-IK + zitten/ladders: zodra de gebruiker het Game Animation Sample (Fab) heeft gedownload
+1. Save/Load-fundament
+2. Motion Matching + voet-/kijk-IK + zitten/ladders: zodra de gebruiker het Game Animation Sample (Fab) heeft gedownload
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)
