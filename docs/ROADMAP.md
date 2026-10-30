@@ -115,7 +115,7 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 Iedere fase eindigt met een **mijlpaal**: iets speelbaars of zichtbaars, plus een
 prestatiemeting die in git wordt vastgelegd.
 
-### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"*
+### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"* — **bereikt 2026-10-30** (alleen DLSS wacht nog op de download van de gebruiker)
 Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
 - [x] Git-repo met LFS, `.gitignore` en `.gitattributes` voor Unreal en Blender

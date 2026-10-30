@@ -1,7 +1,7 @@
 # STATUS — waar staan we nu?
 
 **Laatst bijgewerkt:** 2026-10-30
-**Huidige fase:** FASE 0 — Fundament (zie `docs/ROADMAP.md`)
+**Huidige fase:** FASE 1 — De speler (M0 bereikt 2026-10-30) (zie `docs/ROADMAP.md`)
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.
@@ -35,6 +35,8 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
+- **Prestatie-baseline M0** (`docs/perf/2026-10-30_2004_L_Proving_Flat_DoelPC.md`): DoelPC 1440p ~71 fps,
+  GPU-begrensd (12,7 ms), CPU ruim (2,5 ms), ~2,7 GB VRAM. Meetscript `Tools/Scripts/Run-PerfBaseline.ps1`.
 - Rennen: Shift / linkerstick-klik, 3,5 -> 6,5 m/s (getest 2026-10-30).
 - Belichting testkaart: zon 100.000 lux, vaste belichting EV 14,6 (sunny 16), CachedLightingPreExposure=8.
 - Contentmappen `Era1500/Era2026/Shared` + `Maps/Era1500|Era2026` aangemaakt (indeling in CLAUDE.md).
@@ -43,6 +45,8 @@
 ## Wacht op de gebruiker
 - (niets)
 
-## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
-1. Prestatie-baseline in `docs/perf/` → mijlpaal M0
-(DLSS-plugin: wanneer de gebruiker hem van NVIDIA downloadt.)
+## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
+1. Derdepersoonscamera: schouder-offset, collision, lock-on, cinematische verkenningscamera
+2. `AEWCharacter` in C++ met GAS
+3. Motion Matching-locomotie
+(DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

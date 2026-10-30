@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-30 — Sessie 7: prestatie-baseline, M0 bereikt
+- Claude draait nu in een losse PowerShell (`claude --continue`), dus de editor kon dicht voor de meting.
+- `Tools/Scripts/Run-PerfBaseline.ps1` + `analyze_perf_csv.py`: `-game -fullscreen` 2560x1440,
+  `-csvCaptureFrames=3000 -ExitAfterCsvProfiling`, `-ExecCmds="ew.RenderProfile DoelPC,r.VSync 0,t.MaxFPS 0"`,
+  VRAM via nvidia-smi. Valkuilen: met de engine in Program Files schrijft `-game` CSV/logs naar
+  `%LOCALAPPDATA%\UnrealEngine\5.8\Saved`; de metadata-rij is groter dan de standaard csv-veldlimiet van Python.
+- Resultaat: ~71 fps, GPU 12,7 ms (begrenzer), game thread 2,5 ms, VRAM spel ~2,7 GB. Rapport in `docs/perf/`.
+- Fase 0 afgerond (behalve DLSS, wacht op download). Volgende: fase 1, derdepersoonscamera.
+
+---
+
 ## 2026-10-30 — Sessie 6: profielen zichtbaar
 - De ~-toets opende de console niet (toetsenbordindeling). Het **Cmd-veld** onderaan de editor
   (of Window → Output Log) werkt wel. Gebruik dat voortaan bij uitleg aan de gebruiker.
