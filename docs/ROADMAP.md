@@ -195,12 +195,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
   - [ ] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
   - [x] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
         *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
-  - [ ] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
+  - [x] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
         (het Game Animation Sample heeft hiervoor `AC_TraversalLogic` + chooser-tabellen)
         *(2026-10-30: eigen `UEWTraversalComponent` (C++) op willekeurige geometrie: scant voorkant, bovenkant,
         diepte en grond erachter; kiest hurdle/vault/mantle/hoge mantle (tot 2,6 m) en speelt de GASP-montages
         met Motion Warping (FrontLedge/BackLedge/BackFloor). Spatie. Testobstakels op L_Proving_Flat.
-        Wacht op test door de gebruiker. GASP's eigen AC_TraversalLogic werkt alleen met LevelBlock_Traversable)*
+        Getest: "werkt nu goed" (na camera-fix en startmoment op afstand). GASP's eigen AC_TraversalLogic werkt alleen met LevelBlock_Traversable)*
   - [ ] Klimmen: muren/randen beklimmen en langs een rand schuiven (FreeAnimationLibrary heeft klimanimaties)
   - [ ] Zitten en opstaan (bank, stoel, grond), ladders op en af
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
