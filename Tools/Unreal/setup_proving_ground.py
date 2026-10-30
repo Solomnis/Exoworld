@@ -26,6 +26,7 @@ import unreal
 MAT_DIR = "/Game/Exoworld/Shared/Debug/Materials"
 MAP_PATH = "/Game/Exoworld/Maps/Debug/L_Proving_Flat"
 DEBUG_MESH_DIR = "/Game/Exoworld/Shared/Debug"
+STARTUP_MAP = "/Game/ThirdPerson/Lvl_ThirdPerson"
 
 # Naam -> lineaire basiskleur (gelijk aan de Blender-generator)
 DEBUG_MATERIALS = {
@@ -181,7 +182,14 @@ def main(argv):
         unreal.log(f"[EW] kaart bestaat al, niet aangeraakt: {MAP_PATH} (gebruik --rebuild-map)")
         return
     if eal.does_asset_exist(MAP_PATH):
-        eal.delete_asset(MAP_PATH)
+        # Een geopende kaart kan niet weg: eerst naar de opstartkaart wisselen
+        levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+        if world and world.get_path_name().startswith(MAP_PATH):
+            levels.load_level(STARTUP_MAP)
+        if not eal.delete_asset(MAP_PATH):
+            unreal.log_error(f"[EW] kon oude kaart niet verwijderen: {MAP_PATH}")
+            return
     build_map(mats["M_Debug_Grid"])
 
 
