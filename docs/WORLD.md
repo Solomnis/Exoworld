@@ -35,20 +35,38 @@ fietspaden, windturbines en de Veluwe als natuurgebied.
 **Kern van het contrast:** gebouwen die in beide tijdperken bestaan (Sassenpoort, kerken, Dijkpoort)
 zijn de *ankers* waar de speler zich aan oriënteert. De scheuren openen bij voorkeur op die plekken.
 
-## Fantasy-laag (voorstel, nog niet definitief)
-- **Magie in 1535** is zeldzaam, gevreesd en kerkelijk verboden: wie magie gebruikt, riskeert de
-  brandstapel. Dat geeft sociale spanning bij elk gebruik in het openbaar.
-- **Oorsprong:** de magie neemt sterk toe sinds de breuk ontstond. De breuk "lekt" energie.
-  Magie en de scheur zijn dus hetzelfde probleem. Hoe meer de Reiziger de breuk herstelt, hoe
-  zwakker magie wordt: een moreel dilemma voor het einde.
-- **Magie in 2026:** vrijwel afwezig. Alleen rond scheuren werkt het, en moderne mensen zien het
-  als een storing, een hallucinatie of een virale video.
+## Fantasy-laag
+- **Oorsprong (voorstel):** sinds de breuk ontstond neemt de magie sterk toe, omdat de breuk
+  energie "lekt". Magie en de scheur zijn zo hetzelfde probleem. Hoe meer Jeremy de breuk herstelt,
+  hoe zwakker de magie wordt: een moreel dilemma voor het einde.
+- **Magie werkt in beide tijdperken (besloten).** Jeremy neemt zijn magie mee naar 2026. Het
+  verschil zit in hoe de wereld reageert. Dat is een kernmechaniek (zie hieronder).
+
+### Hoe de wereld reageert op magie (besloten: per tijdperk anders)
+| | 1535 | 2026 |
+|---|---|---|
+| Eerste reactie | Angst, bidden, vluchten, een kruis slaan | Verbazing, telefoon pakken en filmen, ongeloof ("is dit een stunt?") |
+| Gezag | Pastoor en schout melden het; de inquisitie gaat zoeken; kans op de brandstapel | Politie, later "mannen in pakken"/onderzoekers; afzettingen rond de plek |
+| Sociale gevolgen | Je wordt heks/ketter genoemd, of juist als heilige of profeet aanbeden (wederdopers!) | Viral gaan, fans, complotdenkers, media, wetenschappers die je opzoeken |
+| Herinnering | Roddel verspreidt zich te voet, langzaam, en wordt overdreven | Gaat in minuten rond, maar wordt ook snel als "fake" afgedaan |
+| Gameplay | Reputatie per stad/dorp; vermommen en onderduiken | Een "online bekendheid"-meter; camera's en drones zien meer |
+
+Dit wordt een eigen systeem: het **Getuigensysteem** (`UEWWitnessSubsystem`). NPC's die magie zien,
+krijgen een herinnering met plaats, tijd en ernst. Hun reactie volgt uit tijdperk, beroep, geloof
+en persoonlijkheid, en het nieuws verspreidt zich met de snelheid van dat tijdperk.
 - **Fantasy-architectuur:** bestaande historische gebouwen met bovennatuurlijke elementen.
   Torens die door de breuk scheef zijn gegroeid, zwevende puinstukken, kristallisatie, en
   "versteende momenten" (stukjes van 2026 die midden in 1535 zijn vastgezet, zoals een
   lantaarnpaal in een akker).
 - **Wezens:** ontstaan uit de breuk; ze zijn een mengsel van beide tijden.
 
-## De Reiziger
-Een reiziger zonder vaste woonplaats: handelaar, pelgrim of huurling op weg. Hij/zij hoort in
-1535 nergens echt bij, en in 2026 nog minder. Details volgen (zie ROADMAP §12).
+## De hoofdpersoon: Jeremy, de Reiziger
+- **Man, 23 jaar**, geboren in de omgeving van Zwolle (exacte plek, familie en beroep van zijn
+  ouders nog uit te werken).
+- **Een reiziger:** hij is al jong vertrokken en trekt langs steden en dorpen. Hij kent de streek,
+  maar hoort nergens echt bij. In 2026 komt hij terug op plekken die hij kent, maar herkent hij ze
+  bijna niet meer.
+- **Historisch detail:** in 1535 zou zijn naam in kerkelijke en officiële bronnen als
+  *Jeremias* geschreven worden; vrienden noemen hem Jeremy.
+- **Uiterlijk (voor MetaHuman, uit te werken):** iemand die veel buiten leeft, met een verweerde
+  huid, kleding die versleten is van het reizen, een mantel, een reistas en een wandelstaf.

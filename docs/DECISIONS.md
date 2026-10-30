@@ -12,3 +12,6 @@
 | 2026-10-30 | Hoofdpersoon: de Reiziger; derde persoon; fantasy-gevecht | Keuze gebruiker |
 | 2026-10-30 | 1535 = realistisch fundament + fantasy-laag (magie, skills, architectuur) | Keuze gebruiker |
 | 2026-10-30 | Private GitHub-repo als back-up | Keuze gebruiker; let op: gratis LFS-opslag op GitHub is beperkt (1 GB) |
+| 2026-10-30 | Titel **Exoworld**; alles hernoemd (map, project, module, C++-prefix `EW`) | Keuze gebruiker; hernoemen vóór de eerste build is het goedkoopst |
+| 2026-10-30 | Hoofdpersoon Jeremy: man, 23, reiziger uit de omgeving van Zwolle | Keuze gebruiker |
+| 2026-10-30 | Magie werkt in beide tijdperken; NPC-reacties verschillen per tijdperk (Getuigensysteem) | Keuze gebruiker; wordt een systeem in plaats van gescripte reacties |

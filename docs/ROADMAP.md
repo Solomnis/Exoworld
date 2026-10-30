@@ -1,4 +1,4 @@
-# TIJDBREUK — Roadmap
+# EXOWORLD — Roadmap
 
 > Levend document. Vinkjes (`[x]`) worden bijgewerkt en gecommit zodra iets af is.
 > Huidige stand en eerstvolgende stap: zie `docs/STATUS.md`.
@@ -28,8 +28,10 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 
 ### Setting (besloten)
 **Zwolle en Hattem aan de IJssel, 1535 ↔ 2026.** Uitwerking in `docs/WORLD.md`.
-- **Hoofdpersoon:** een *Reiziger*, een buitenstaander zonder vaste stad, en daarom een vreemde in
-  beide tijdperken.
+- **Hoofdpersoon:** **Jeremy** (23), een reiziger uit de omgeving van Zwolle. Een buitenstaander
+  zonder vaste stad, en daarom een vreemde in beide tijdperken.
+- **Magie:** werkt in beide tijdperken, maar de wereld reageert er totaal anders op (het
+  *Getuigensysteem*).
 - **Camera:** derde persoon.
 - **Gevecht:** fantasy-actie, met wapens, magie en vaardigheden in combinatie (zie fase 6).
 
@@ -72,7 +74,7 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 | Pipeline | Blender (Python, headless) → FBX/USD → Unreal Python-import | Herhaalbaar en reproduceerbaar via git |
 
 ### Innovatieve kernsystemen (wat dit project onderscheidt)
-1. **Causaliteitssysteem (`UTBCausalitySubsystem`).** Een gerichte graaf van *gebeurtenissen*
+1. **Causaliteitssysteem (`UEWCausalitySubsystem`).** Een gerichte graaf van *gebeurtenissen*
    in 1500 → *gevolgen* in 2026. Elk gevolg stuurt Data Layers, PCG-parameters, NPC-staten en
    tekst/dialoog aan. Voorbeeld: red je de molenaar in 1535, dan staat de molen in 2026 nog
    (als museum) en praten NPC's in 2026 over "de oude familie De Wit".
@@ -96,7 +98,13 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 7. **Prestatiebewaking als systeem.** Een eigen in-game "budget HUD" en geautomatiseerde
    performance-captures (Unreal Insights / `stat` dumps) per milestone, vastgelegd in git zodat
    regressies direct zichtbaar zijn.
-8. *(Experimenteel, later evalueren)* Lokale, kleine taalmodellen voor ambient NPC-gesprekken.
+8. **Getuigensysteem (`UEWWitnessSubsystem`).** Elke NPC die magie (of iets anders vreemds) ziet,
+   onthoudt wat, waar en wanneer. De reactie hangt af van tijdperk, beroep, geloof en karakter:
+   in 1535 bidden, vluchten, de inquisitie halen of je als profeet aanbidden; in 2026 filmen,
+   de politie bellen, viral gaan. Het nieuws verspreidt zich via een sociaal netwerk van NPC's met
+   de snelheid van het tijdperk (te voet ↔ internet) en voedt reputatie en vijandige facties.
+   Geen gescripte reacties, maar een systeem dat situaties zelf laat ontstaan.
+9. *(Experimenteel, later evalueren)* Lokale, kleine taalmodellen voor ambient NPC-gesprekken.
    Dit gebeurt alleen als het binnen het VRAM-budget past en de kwaliteit historisch consistent te
    houden is. Het is geen kernafhankelijkheid.
 
@@ -112,12 +120,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
 - [ ] Git-repo met LFS, `.gitignore` en `.gitattributes` voor Unreal en Blender
 - [ ] Context-systeem: `CLAUDE.md`, `STATUS.md`, `SESSION_LOG.md`, `DECISIONS.md`
-- [ ] Nieuw **C++-project** `Tijdbreuk` (UE 5.8) in `Unreal/`
+- [ ] Nieuw **C++-project** `Exoworld` (UE 5.8) in `Unreal/`
 - [ ] Plugins aan: Enhanced Input, GAS, StateTree, Smart Objects, Mass, PCG, Motion Matching /
       Pose Search, Chaos Cloth, MetaHuman, Water, Python Editor Scripting, DLSS (indien beschikbaar)
 - [ ] Projectinstellingen: Nanite, Lumen (software), VSM, Substrate, TSR; renderingprofielen
       *Ultra / Hoog / Doel-PC*
-- [ ] C++-modulestructuur: `TijdbreukCore`, `TijdbreukGameplay`, `TijdbreukWorld`, `TijdbreukEditor`
+- [ ] C++-modulestructuur: `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld`, `ExoworldEditor`
 - [ ] Contentmapstructuur per tijdperk en naamgevingsregels
 - [ ] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak landschap, World Partition aan,
       zon/lucht/atmosfeer/wolken, schaalreferenties (1 m kubus, deuropening, mens 1,75 m)
@@ -130,7 +138,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] Keuze camera: **derde persoon**
 - [ ] Derdepersoonscamera: schouder-offset, collision, lock-on voor gevechten, cinematische
       camera bij verkennen
-- [ ] `ATBCharacter` in C++ met GAS (`UTBAbilitySystemComponent`, attributen: gezondheid,
+- [ ] `AEWCharacter` in C++ met GAS (`UEWAbilitySystemComponent`, attributen: gezondheid,
       uithoudingsvermogen, honger, kou, angst)
 - [ ] **Motion Matching**-locomotie: lopen, sluipen, rennen, starten/stoppen, draaien, hellingen,
       trappen
@@ -172,11 +180,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 Het technische hart van het spel.
 
 - [ ] Data Layers `Era_1500` / `Era_2026` op dezelfde kaartcoördinaten
-- [ ] `UTBEraSubsystem`: actief tijdperk, overgangen, streaming en budgetbewaking
+- [ ] `UEWEraSubsystem`: actief tijdperk, overgangen, streaming en budgetbewaking
 - [ ] **Era Blend-materiaalfunctie**: per-pixel overvloeiing rond scheurpunten (MPC + SDF)
 - [ ] Scheur-VFX (Niagara): vervorming, licht dat verkeerd valt, geluid dat uit de toekomst lekt
 - [ ] **Scheur-vensters**: live blik in het andere tijdperk met strikt budget
-- [ ] `UTBCausalitySubsystem` v1: gebeurtenis → gevolg-graaf, opslag, Data Layer- en PCG-sturing
+- [ ] `UEWCausalitySubsystem` v1: gebeurtenis → gevolg-graaf, opslag, Data Layer- en PCG-sturing
 - [ ] Eerste causaliteitsdemo: één keuze in 1500 verandert zichtbaar een plek in 2026
 - [ ] Prestatiemeting tijdens overgangen (geen haperingen: PSO-precaching, streaming-budgetten)
 
@@ -194,6 +202,8 @@ Het technische hart van het spel.
       fantasy-twist. Zwaar en geloofwaardig in animatie, vloeiend in besturing
 - [ ] **Magiesysteem:** spreukenscholen, mana/energie, combinaties van wapen + magie.
       Verbonden met de breuk (zie `WORLD.md`)
+- [ ] **Getuigensysteem v1:** waarnemen → herinnering → reactie per tijdperk → verspreiding van
+      nieuws → reputatie (1535: per stad; 2026: "online bekendheid")
 - [ ] **Vaardighedenboom** per discipline (wapens, magie, reizen/overleven, kennis)
 - [ ] Vijanden: mensen (soldaten, rovers, inquisiteurs) + bovennatuurlijke wezens uit de breuk
 - [ ] Gevechts-AI (StateTree): flankeren, terugtrekken, overgave, moraal, magie-tegenmaatregelen
@@ -305,11 +315,12 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 - Een NPC uit 2026 die de omgekeerde reis maakt
 
 ## 12. Beslissingen
-**Besloten (2026-10-30):** Zwolle + Hattem, 1535 ↔ 2026 · hoofdpersoon is een Reiziger ·
-derde persoon · fantasy-gevecht · realistisch 1535 met magie, skills en fantasy-architectuur ·
-private GitHub-repo.
+**Besloten (2026-10-30):** titel **Exoworld** · Zwolle + Hattem, 1535 ↔ 2026 · hoofdpersoon
+**Jeremy** (man, 23, reiziger uit de omgeving van Zwolle) · derde persoon · fantasy-gevecht ·
+realistisch 1535 met magie, skills en fantasy-architectuur · **magie werkt ook in 2026**, en NPC's
+reageren er per tijdperk anders op · private GitHub-repo.
 
-**Nog open:**
-1. **Titel.** "Tijdbreuk" is een werktitel.
-2. **De Reiziger.** Man of vrouw, leeftijd, naam, waar komt hij/zij vandaan?
-3. **Magie.** Bestaat magie in 2026 ook, of alleen in 1535 (zie voorstel in `WORLD.md`)?
+**Nog open (geen haast):**
+1. Jeremy's achtergrond: geboorteplek, familie, waarom hij reist.
+2. Magiescholen: welke soorten magie (bijv. element, licht/schaduw, tijd)?
+3. Oorsprong van de breuk: wat of wie veroorzaakte hem?

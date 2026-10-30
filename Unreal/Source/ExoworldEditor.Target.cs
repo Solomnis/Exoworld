@@ -1,12 +1,12 @@
 using UnrealBuildTool;
 
-public class TijdbreukEditorTarget : TargetRules
+public class ExoworldEditorTarget : TargetRules
 {
-	public TijdbreukEditorTarget(TargetInfo Target) : base(Target)
+	public ExoworldEditorTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.Add("Tijdbreuk");
+		ExtraModuleNames.Add("Exoworld");
 	}
 }

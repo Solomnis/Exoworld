@@ -1,8 +1,11 @@
-# TIJDBREUK — context voor Claude (lees dit eerst)
+# EXOWORLD — context voor Claude (lees dit eerst)
 
-Werktitel: **Tijdbreuk**. Realistische AAA-RPG in Unreal Engine 5.8. Een persoon uit de jaren 1500
-raakt via een scheur in het universum verbonden met een moderne tijdlijn (2026) en maakt het zijn
-doel om die breuk te herstellen.
+Titel: **Exoworld**. Realistische fantasy-AAA-RPG in Unreal Engine 5.8, derde persoon.
+**Jeremy** (23), een reiziger uit de omgeving van Zwolle, leeft in 1535. Via een scheur in het
+universum raakt zijn wereld verbonden met 2026, en hij maakt het zijn doel die breuk te herstellen.
+Setting: Zwolle en Hattem aan de IJssel. 1535 is realistisch, maar met magie, skills en
+fantasy-architectuur. Magie werkt in beide tijdperken, en NPC's reageren er per tijdperk anders op.
+Details staan in `docs/WORLD.md`.
 
 ## Hoe we werken (afspraken met de gebruiker)
 - De gebruiker communiceert in het **Nederlands**. Antwoord in het Nederlands.
@@ -18,7 +21,7 @@ doel om die breuk te herstellen.
 ## Omgeving
 | Onderdeel | Waarde |
 |---|---|
-| Project | `E:\Projects\Tijdbreuk` (git, LFS actief) |
+| Project | `E:\Projects\Exoworld` (git, LFS actief) |
 | Engine | UE 5.8.4: `C:\Program Files (x86)\UE_5.8` |
 | Blender | 5.2: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (headless: `blender -b -P script.py`) |
 | IDE | Visual Studio Community 2022 |
@@ -35,7 +38,7 @@ doel om die breuk te herstellen.
 
 ## Mappenstructuur (gepland)
 ```
-Tijdbreuk/
+Exoworld/
   CLAUDE.md            ← dit bestand
   docs/                ← roadmap, status, log, beslissingen, design
   Unreal/              ← het .uproject (C++), Source/, Content/, Config/
@@ -46,7 +49,7 @@ Tijdbreuk/
 ```
 
 ## Conventies
-- C++ modules met prefix `TB` (bijv. `ATBCharacter`, `UTBCausalitySubsystem`).
+- C++ modules met prefix `EW` (bijv. `AEWCharacter`, `UEWCausalitySubsystem`).
 - Asset-naamgeving volgens de UE-stijlgids: `SM_`, `SK_`, `M_`, `MI_`, `T_*_D/_N/_ORM`, `BP_`, `ABP_`, `NS_`.
-- Content per tijdperk: `Content/Tijdbreuk/Era1500/…`, `Content/Tijdbreuk/Era2026/…`, `Content/Tijdbreuk/Shared/…`.
+- Content per tijdperk: `Content/Exoworld/Era1500/…`, `Content/Exoworld/Era2026/…`, `Content/Exoworld/Shared/…`.
 - Echte schaal: 1 UU = 1 cm. Blender-export in centimeters, Z-up, +X forward.

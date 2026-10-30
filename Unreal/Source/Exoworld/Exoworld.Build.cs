@@ -1,8 +1,8 @@
 using UnrealBuildTool;
 
-public class Tijdbreuk : ModuleRules
+public class Exoworld : ModuleRules
 {
-	public Tijdbreuk(ReadOnlyTargetRules Target) : base(Target)
+	public Exoworld(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 

@@ -2,10 +2,10 @@
 	"FileVersion": 3,
 	"EngineAssociation": "5.8",
 	"Category": "",
-	"Description": "Tijdbreuk - Zwolle & Hattem, 1535 <-> 2026",
+	"Description": "Exoworld - Zwolle & Hattem, 1535 <-> 2026",
 	"Modules": [
 		{
-			"Name": "Tijdbreuk",
+			"Name": "Exoworld",
 			"Type": "Runtime",
 			"LoadingPhase": "Default",
 			"AdditionalDependencies": [
