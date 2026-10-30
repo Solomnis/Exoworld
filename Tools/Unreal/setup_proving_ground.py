@@ -169,7 +169,7 @@ def build_map(grid_mat):
     sun_comp = sun.get_component_by_class(unreal.DirectionalLightComponent)
     sun_comp.set_mobility(unreal.ComponentMobility.MOVABLE)
     sun_comp.set_editor_property("atmosphere_sun_light", True)
-    sun_comp.set_editor_property("intensity", 10.0)          # lux, overdag
+    sun_comp.set_editor_property("intensity", 100000.0)      # lux, zomerzon rond het middaguur
     spawn(unreal.SkyAtmosphere, label="SkyAtmosphere")
     spawn(unreal.VolumetricCloud, label="VolumetricCloud")
     fog = spawn(unreal.ExponentialHeightFog, label="HeightFog")
@@ -181,6 +181,15 @@ def build_map(grid_mat):
 
     ppv = spawn(unreal.PostProcessVolume, label="PostProcess_Global")
     ppv.set_editor_property("unbound", True)
+    # Vaste belichting volgens "sunny 16": f/16, 1/100 s, ISO 100 = EV100 ~14,6 (past bij 100.000 lux)
+    pps = ppv.get_editor_property("settings")
+    for prop, value in (("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL),
+                        ("auto_exposure_apply_physical_camera_exposure", True),
+                        ("camera_iso", 100.0), ("camera_shutter_speed", 100.0),
+                        ("depth_of_field_fstop", 16.0), ("auto_exposure_bias", 0.0)):
+        pps.set_editor_property("override_" + prop, True)
+        pps.set_editor_property(prop, value)
+    ppv.set_editor_property("settings", pps)
 
     spawn(unreal.PlayerStart, (-600, 0, 100), label="PlayerStart")
 

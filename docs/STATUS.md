@@ -35,14 +35,15 @@
   Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
 - `L_Proving_Flat` is een World Partition-kaart (2026-10-30). Let op: `setup_proving_ground.py --rebuild-map`
   is geschreven voor een gewone kaart en is nog niet getest op de WP-versie.
+- Belichting testkaart: zon 100.000 lux, vaste belichting EV 14,6 (sunny 16), CachedLightingPreExposure=8.
 - Contentmappen `Era1500/Era2026/Shared` + `Maps/Era1500|Era2026` aangemaakt (indeling in CLAUDE.md).
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- (niets)
+- In het Cmd-veld `r.EyeAdaptation.CachedLightingPreExposure 8` typen (of de editor herstarten) en melden of de
+  rode Lumen-waarschuwing weg is.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
-1. Belichting van de testkaart kalibreren
-2. Rennen toevoegen aan het basispersonage
-3. Prestatie-baseline in `docs/perf/` → mijlpaal M0
+1. Rennen toevoegen aan het basispersonage
+2. Prestatie-baseline in `docs/perf/` → mijlpaal M0
 (DLSS-plugin: wanneer de gebruiker hem van NVIDIA downloadt.)

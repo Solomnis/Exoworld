@@ -136,9 +136,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Gebouwd door `Tools/Unreal/setup_proving_ground.py`; collision getest door de gebruiker
 - [x] Testkaart omzetten naar **World Partition** *(2026-10-30 in place via `WorldPartitionConvertCommandlet`;
       actors staan nu als externe actors in `Content/__ExternalActors__/Exoworld/...`)*
-- [ ] Testkaart-belichting kalibreren: echte zonsterkte (~75.000–100.000 lux) en vaste/gekalibreerde
+- [x] Testkaart-belichting kalibreren: echte zonsterkte (~75.000–100.000 lux) en vaste/gekalibreerde
       exposure, zodat de prestatie-baseline en de look representatief zijn *(toegevoegd 2026-10-30:
       kleuren ogen nu flets door auto-exposure met een zon van 10 lux)*
+      *(2026-10-30: zon 100.000 lux, handmatige belichting f/16 · 1/100 · ISO 100 = EV 14,6,
+      `r.EyeAdaptation.CachedLightingPreExposure=8` tegen het clippen van de Lumen-cache)*
 - [ ] Basispersonage (tijdelijk de UE-mannequin) met Enhanced Input: lopen, rennen, springen, camera
       *(lopen/springen/camera komen uit het template; rennen ontbreekt nog)*
 - [x] **Blender-pipeline v1**: script dat een `.blend` headless exporteert (schaal, assen,

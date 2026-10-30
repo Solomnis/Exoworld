@@ -18,6 +18,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   kan geen regio's laden; de gebruiker heeft dat gedaan in de World Partition-editor (gelukt).
 - De editor had zelf `bUsedWithNanite` aangezet op M_Debug_Brick/Neutral/Wood → gecommit, en
   `setup_proving_ground.py` zet de vlag nu zelf.
+- Belichting via MCP (`ObjectTools.set_properties`; een gedeeltelijke `Settings`-struct overschrijft alleen
+  de meegegeven velden): zon 10 → 100.000 lux; PostProcess: AEM_Manual + physical camera exposure,
+  f/16, 1/100 s, ISO 100 → EV 14,6. Ook in het setup-script.
+- Daarna een rode melding: Lumen-cache clipt buiten EV [-8;12]. Opgelost met
+  `r.EyeAdaptation.CachedLightingPreExposure=8` in `[SystemSettings]` (bereik [-4;16]).
+- MCP-tips: `find_actors` wil `name`, `tag` en `collision_channels` (mogen leeg); `CaptureViewport` wil
+  `captureTransform` + `annotations` (alles 0). Hulpscript: een kleine Python-client in de scratchpad.
 
 ---
 
