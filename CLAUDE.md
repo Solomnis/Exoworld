@@ -59,4 +59,7 @@ ExoWorld/
   prefix `EW` (bijv. `AEWCharacter`, `UEWCausalitySubsystem`).
 - Asset-naamgeving volgens de UE-stijlgids: `SM_`, `SK_`, `M_`, `MI_`, `T_*_D/_N/_ORM`, `BP_`, `ABP_`, `NS_`.
 - Content per tijdperk: `Content/Exoworld/Era1500/…`, `Content/Exoworld/Era2026/…`, `Content/Exoworld/Shared/…`.
+  Per tijdperk: Architecture, Props, Characters, Vegetation, Materials, Textures, Audio, VFX.
+  Shared: Characters, Animation, Materials, Textures, Audio, VFX, UI, Blueprints, Data, Debug.
+  Kaarten: `Content/Exoworld/Maps/{Era1500,Era2026,Debug}`.
 - Echte schaal: 1 UU = 1 cm. Blender-export in centimeters, Z-up, +X forward.

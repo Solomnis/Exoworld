@@ -125,11 +125,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Pose Search, Chaos Cloth, Water, Python Editor Scripting *(MetaHuman → fase 1; DLSS → zie hieronder)*
 - [ ] DLSS-plugin van NVIDIA installeren (zit niet in de engine; tot die tijd TSR)
 - [x] Projectinstellingen: Nanite, Lumen (software), VSM, Substrate, TSR
-- [ ] Renderingprofielen *Ultra / Hoog / Doel-PC* *(code + ini staan, console-commando `ew.RenderProfile`;
-      nog testen in de editor)*
+- [x] Renderingprofielen *Ultra / Hoog / Doel-PC* *(console-commando `ew.RenderProfile [naam]`;
+      getest in de editor 2026-10-30: DoelPC past 11 cvars toe zonder waarschuwingen)*
 - [x] C++-modulestructuur: `ExoworldCore`, `ExoworldGameplay`, `ExoworldWorld`, `ExoworldEditor`
       *(gebouwd en geladen in de editor, 2026-10-30)*
-- [ ] Contentmapstructuur per tijdperk en naamgevingsregels *(regels staan in CLAUDE.md; mappen Era1500/Era2026 nog aanmaken)*
+- [x] Contentmapstructuur per tijdperk en naamgevingsregels *(regels in CLAUDE.md; mappen Era1500/Era2026/Shared aangemaakt
+      2026-10-30, met `.gitkeep` zodat lege mappen in git blijven)*
 - [x] **Vlakte-testkaart** (`L_Proving_Flat`): 2×2 km vlak, zon/lucht/atmosfeer/wolken/mist,
       schaalreferenties (1 m kubus, deuropening 0,85×1,85 m, mens 1,70 m), debug-rastermaterialen.
       Gebouwd door `Tools/Unreal/setup_proving_ground.py`; collision getest door de gebruiker

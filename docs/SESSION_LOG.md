@@ -7,7 +7,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 ## 2026-10-30 — Sessie 6: profielen zichtbaar
 - De ~-toets opende de console niet (toetsenbordindeling). Het **Cmd-veld** onderaan de editor
   (of Window → Output Log) werkt wel. Gebruik dat voortaan bij uitleg aan de gebruiker.
-- `ew.RenderProfile` toont Ultra, Hoog en DoelPC in het Output Log. Volgende stap: een profiel toepassen.
+- `ew.RenderProfile` toont Ultra, Hoog en DoelPC in het Output Log. `ew.RenderProfile DoelPC` gaf `toegepast (11 cvars)` zonder waarschuwingen → afgevinkt.
+- Contentmappen per tijdperk aangemaakt (lege mappen met `.gitkeep`).
+- Volgende: `L_Proving_Flat` naar World Partition (de gebruiker doet dit via Tools → Convert Level).
 
 ---
 

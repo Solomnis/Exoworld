@@ -32,16 +32,16 @@
   Opnieuw draaien: `py "<repo>/Tools/Unreal/setup_proving_ground.py" [--reimport] [--rebuild-map]`
 - **C++-modules** `ExoworldCore/Gameplay/World/Editor` gebouwd en geladen (2026-10-30).
   Renderingprofielen *Ultra / Hoog / DoelPC* in `Config/DefaultGame.ini`, commando `ew.RenderProfile [naam]`.
-  `ew.RenderProfile` zonder naam toont de drie profielen in het Output Log (getest 2026-10-30).
+  Getest 2026-10-30: de lijst verschijnt en `ew.RenderProfile DoelPC` past 11 cvars toe zonder waarschuwingen.
+- Contentmappen `Era1500/Era2026/Shared` + `Maps/Era1500|Era2026` aangemaakt (indeling in CLAUDE.md).
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Een profiel toepassen met `ew.RenderProfile DoelPC` (via het Cmd-veld onderaan de editor) en melden wat er gebeurt.
+- De testkaart `L_Proving_Flat` omzetten naar World Partition (Tools → Convert Level) — stappen staan in de chat/SESSION_LOG.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 0)
-1. Renderingprofielen *Ultra / Hoog / Doel-PC* testen in de editor
-2. Contentmappen Era1500/Era2026/Shared
-3. Testkaart naar World Partition + belichting kalibreren
-4. Rennen toevoegen aan het basispersonage
-5. Prestatie-baseline in `docs/perf/` → mijlpaal M0
+1. Testkaart naar World Partition
+2. Belichting van de testkaart kalibreren
+3. Rennen toevoegen aan het basispersonage
+4. Prestatie-baseline in `docs/perf/` → mijlpaal M0
 (DLSS-plugin: wanneer de gebruiker hem van NVIDIA downloadt.)
