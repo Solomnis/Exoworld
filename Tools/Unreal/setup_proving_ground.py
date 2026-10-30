@@ -121,12 +121,12 @@ def spawn(cls, location=(0, 0, 0), rotation=(0, 0, 0), label=None):
     return actor
 
 
-def spawn_mesh(mesh_path, location, label, scale=(1, 1, 1), material=None):
+def spawn_mesh(mesh_path, location, label, scale=(1, 1, 1), material=None, rotation=(0, 0, 0)):
     mesh = eal.load_asset(mesh_path)
     if mesh is None:
         unreal.log_warning(f"[EW] mesh ontbreekt, overgeslagen: {mesh_path}")
         return None
-    actor = spawn(unreal.StaticMeshActor, location, label=label)
+    actor = spawn(unreal.StaticMeshActor, location, rotation, label=label)
     comp = actor.static_mesh_component
     comp.set_static_mesh(mesh)
     actor.set_actor_scale3d(unreal.Vector(*scale))
@@ -183,8 +183,11 @@ def build_map(grid_mat):
     spawn(unreal.PlayerStart, (-600, 0, 100), label="PlayerStart")
 
     # Schaalreferenties op een rij langs +Y, kijkrichting van de PlayerStart (+X)
-    for i, name in enumerate(("SM_ScaleRef_Cube100", "SM_ScaleRef_Door1500", "SM_ScaleRef_Person170")):
-        spawn_mesh(f"{DEBUG_MESH_DIR}/{name}", (0, (i - 1) * 300, 0), name.replace("SM_", ""))
+    # De muur loopt in Blender langs X; 90 graden draaien zodat de PlayerStart door de deur kijkt.
+    refs = (("SM_ScaleRef_Cube100", 0), ("SM_ScaleRef_Door1500", 90), ("SM_ScaleRef_Person170", 0))
+    for i, (name, yaw) in enumerate(refs):
+        spawn_mesh(f"{DEBUG_MESH_DIR}/{name}", (0, (i - 1) * 300, 0), name.replace("SM_", ""),
+                   rotation=(0, 0, yaw))
 
     levels.save_current_level()
     unreal.log(f"[EW] kaart opgeslagen: {MAP_PATH}")

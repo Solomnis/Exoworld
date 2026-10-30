@@ -103,19 +103,17 @@ def apply_settings(mesh, data, report):
         mesh.set_editor_property("nanite_settings", settings)
 
     # Materialen op slotnaam
-    materials = mesh.get_editor_property("static_materials")
-    changed = False
-    for slot in materials:
+    # Let op: elementen van static_materials zijn kopieen; aanpassen daarvan doet niets.
+    for index, slot in enumerate(mesh.get_editor_property("static_materials")):
         slot_name = str(slot.get_editor_property("material_slot_name"))
         mat = find_material(slot_name)
         if mat is None:
             report.append(f"  materiaal '{slot_name}' bestaat nog niet in /Game/Exoworld")
             continue
-        if slot.get_editor_property("material_interface") != mat:
-            slot.set_editor_property("material_interface", mat)
-            changed = True
-    if changed:
-        mesh.set_editor_property("static_materials", materials)
+        if mesh.get_material(index) != mat:
+            mesh.set_material(index, mat)
+        if mesh.get_material(index) != mat:
+            report.append(f"  materiaal '{slot_name}' kon niet aan slot {index} gekoppeld worden")
 
     # Controles tegen het manifest
     body = mesh.get_editor_property("body_setup")
