@@ -1,0 +1,18 @@
+# Externe assets (Fab)
+
+Deze pakketten staan **niet** in git (ze zijn opnieuw te downloaden en samen ~1,7 GB, boven de gratis
+GitHub-LFS-limiet van 1 GB). Op een nieuwe pc: via Fab / de Epic Games Launcher aan het project toevoegen.
+Eigen assets die ernaar verwijzen werken pas als deze pakketten aanwezig zijn.
+
+| Map in het project | Inhoud | Gebruikt voor |
+|---|---|---|
+| `Plugins/Marketplace/OverAnim` | Plugin OverAnim 0.2.0 (DynaMax, beta, 5.8) met 8-richtingen loop/jog-sets (unarmed/pistol/rifle) en Motion Matching-voorbeelden | Basis voor Motion Matching |
+| `Content/FreeAnimationLibrary` | Klimmen, hurken, dekking, counters/finishers, e.d. | Klimmen/ladders, sluipen |
+| `Content/FreeAnimationSet` | Diverse animaties (Manny + UEFN) | Nog te bekijken |
+| `Content/FreeAnimationsPack2` | Diverse animaties | Nog te bekijken |
+| `Content/GameAnimsPack` | Diverse game-animaties (o.a. zitten) | Zitten, interacties |
+| `Content/CombatMagicAnims` | Gevecht en spreuken | Fase 3 (gevecht/magie) |
+| `Content/LookWindowPack01` | Uit het raam kijken (in-place en root motion) | NPC-gedrag |
+| `Content/LocomotionAnimPack` | **Onvolledig binnengekomen** (alleen de demokaart); opnieuw toevoegen | — |
+
+Alle pakketten gebruiken het UE5-mannequinskelet; elk heeft een eigen kopie van `SK_Mannequin`.

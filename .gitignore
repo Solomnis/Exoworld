@@ -31,3 +31,15 @@ __pycache__/
 # OS
 Thumbs.db
 desktop.ini
+
+# Pakketten van Fab: opnieuw te downloaden, niet in git (LFS-limiet). Lijst in docs/ASSETS.md
+Plugins/Marketplace/
+Content/CombatMagicAnims/
+Content/FreeAnimationLibrary/
+Content/FreeAnimationSet/
+Content/FreeAnimationsPack2/
+Content/GameAnimsPack/
+Content/LookWindowPack01/
+Content/LocomotionAnimPack/
+Content/__ExternalActors__/LocomotionAnimPack/
+Content/__ExternalObjects__/LocomotionAnimPack/
