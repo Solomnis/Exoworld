@@ -53,6 +53,8 @@ def assign_to_character(action):
     bp = unreal.load_asset(CHARACTER_BP)
     cdo = unreal.get_default_object(bp.generated_class())
     cdo.set_editor_property("sprint_action", action)
+    # Zonder compile krijgen gespawnde personages de oude standaardwaarde (None)
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     unreal.log(f"[EW] SprintAction gezet op {CHARACTER_BP}")
 

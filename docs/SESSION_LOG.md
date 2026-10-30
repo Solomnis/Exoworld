@@ -28,7 +28,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   + `Tools/Unreal/setup_sprint_input.py` (IA_Sprint, Shift/linkerstick-klik, SprintAction op de BP).
   Gebouwd door de editor zelf bij het heropenen (rebuild-vraag, 19:52). IA_Sprint + mapping + SprintAction
   via MCP gezet (DataAssetTools.create; IMC `DefaultKeyMappings` volledig teruggeschreven + 2 nieuwe,
-  bestaande mappings gecontroleerd ongewijzigd; CDO van de BP via set_properties). Les: Claude draait in een terminal die aan de editor vastzit; de editor sluiten sluit
+  bestaande mappings gecontroleerd ongewijzigd; CDO van de BP via set_properties).
+  Valkuil: zonder `compile_blueprint` kreeg het gespawnde personage in PIE SprintAction=None, hoewel de CDO
+  hem had. Na compile + save klopt het (gecontroleerd in PIE). Les: Claude draait in een terminal die aan de editor vastzit; de editor sluiten sluit
   ook Claude. Voor een build: eerst een losse PowerShell openen, `cd "C:\Program Files (x86)\UE_5.8"`,
   `claude --continue`, en pas dan de editor sluiten.
 - MCP-tips: `find_actors` wil `name`, `tag` en `collision_channels` (mogen leeg); `CaptureViewport` wil
