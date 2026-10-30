@@ -6,6 +6,7 @@ namespace EWTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Interaction_Pickup, "Interaction.Pickup", "Voorwerp oppakken");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Interaction_Sit, "Interaction.Sit", "Gaan zitten");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Interaction_Ladder, "Interaction.Ladder", "Ladder op of af");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Interaction_Use, "Interaction.Use", "Iets bedienen: knop, hendel, schakelaar");
 
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Inventory_Slot_Belt, "Inventory.Slot.Belt", "Aan de riem: snel te pakken, weinig plek");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Inventory_Slot_Pouch, "Inventory.Slot.Pouch", "Buidel: kleine, lichte dingen");

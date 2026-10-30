@@ -5,7 +5,13 @@
 #include "EWInteractableComponent.h"
 #include "EWInteractionPromptWidget.h"
 #include "GameFramework/Pawn.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimSequenceBase.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "TimerManager.h"
 
 UEWInteractorComponent::UEWInteractorComponent()
 {
@@ -17,7 +23,23 @@ UEWInteractorComponent::UEWInteractorComponent()
 void UEWInteractorComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	SetFocus(FindBestInteractable());
+
+	if (Phase == EPhase::Aligning)
+	{
+		// zacht naar de stand-plek glijden en naar het object draaien
+		AlignElapsed += DeltaTime;
+		const float Alpha = AlignDuration > 0.f ? FMath::Clamp(AlignElapsed / AlignDuration, 0.f, 1.f) : 1.f;
+		const float Smooth = FMath::SmoothStep(0.f, 1.f, Alpha);
+		GetOwner()->SetActorLocationAndRotation(FMath::Lerp(AlignStartLocation, AlignEndLocation, Smooth),
+			FQuat::Slerp(AlignStartRotation, AlignEndRotation, Smooth), true);
+		if (Alpha >= 1.f)
+		{
+			StartAnimation();
+		}
+		return;
+	}
+
+	SetFocus(Phase == EPhase::Idle ? FindBestInteractable() : nullptr);
 }
 
 void UEWInteractorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -32,11 +54,97 @@ void UEWInteractorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void UEWInteractorComponent::Interact()
 {
-	if (UEWInteractableComponent* Target = Focus.Get())
+	UEWInteractableComponent* Target = Focus.Get();
+	if (!Target || IsBusy())
+	{
+		return;
+	}
+
+	if (Target->InteractionAnimation && Cast<ACharacter>(GetOwner()))
+	{
+		BeginAnimatedInteraction(Target);
+		return;
+	}
+
+	Target->Interact(GetOwner());
+	// de toestand kan veranderd zijn (deur open -> "Sluiten"), dus de prompt meteen bijwerken
+	UpdatePrompt();
+}
+
+void UEWInteractorComponent::BeginAnimatedInteraction(UEWInteractableComponent* Target)
+{
+	ACharacter* Character = CastChecked<ACharacter>(GetOwner());
+	ActiveTarget = Target;
+	Phase = EPhase::Aligning;
+	AlignElapsed = 0.f;
+	SetFocus(nullptr);
+
+	if (AController* Controller = Character->GetController())
+	{
+		Controller->SetIgnoreMoveInput(true);
+	}
+	Character->GetCharacterMovement()->StopMovementImmediately();
+
+	// stand-plek: op StandDistance van het punt, aan de kant waar de speler nu staat, op de eigen hoogte
+	const FVector Point = Target->GetComponentLocation();
+	const FVector Here = Character->GetActorLocation();
+	FVector Away = (Here - Point).GetSafeNormal2D();
+	if (Away.IsNearlyZero())
+	{
+		Away = -Character->GetActorForwardVector();
+	}
+	AlignStartLocation = Here;
+	AlignEndLocation = Target->StandDistance > 0.f ? FVector(Point.X, Point.Y, Here.Z) + Away * Target->StandDistance : Here;
+	AlignStartRotation = Character->GetActorQuat();
+	AlignEndRotation = FRotator(0.f, (-Away).Rotation().Yaw, 0.f).Quaternion();
+
+	// ook bij elke frame uitlijnen, niet 10x per seconde
+	SetComponentTickInterval(0.f);
+}
+
+void UEWInteractorComponent::StartAnimation()
+{
+	Phase = EPhase::Playing;
+	SetComponentTickInterval(0.1f);
+
+	ACharacter* Character = CastChecked<ACharacter>(GetOwner());
+	UEWInteractableComponent* Target = ActiveTarget.Get();
+	UAnimInstance* Anim = Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
+	if (!Target || !Anim)
+	{
+		TriggerContact();
+		FinishAnimatedInteraction();
+		return;
+	}
+
+	const float Rate = Target->AnimationPlayRate;
+	const float Length = Target->InteractionAnimation->GetPlayLength() / Rate;
+	Anim->PlaySlotAnimationAsDynamicMontage(Target->InteractionAnimation, TEXT("DefaultSlot"), AnimationBlendIn, AnimationBlendOut, Rate);
+
+	FTimerManager& Timers = GetWorld()->GetTimerManager();
+	Timers.SetTimer(ContactTimer, FTimerDelegate::CreateUObject(this, &UEWInteractorComponent::TriggerContact), FMath::Max(Target->ContactTime / Rate, KINDA_SMALL_NUMBER), false);
+	// beweging vrijgeven zodra de animatie begint uit te faden
+	Timers.SetTimer(FinishTimer, FTimerDelegate::CreateUObject(this, &UEWInteractorComponent::FinishAnimatedInteraction), FMath::Max(Length - AnimationBlendOut, KINDA_SMALL_NUMBER), false);
+}
+
+void UEWInteractorComponent::TriggerContact()
+{
+	if (UEWInteractableComponent* Target = ActiveTarget.Get())
 	{
 		Target->Interact(GetOwner());
-		// de toestand kan veranderd zijn (deur open -> "Sluiten"), dus de prompt meteen bijwerken
-		UpdatePrompt();
+	}
+}
+
+void UEWInteractorComponent::FinishAnimatedInteraction()
+{
+	Phase = EPhase::Idle;
+	ActiveTarget.Reset();
+	if (const APawn* Pawn = Cast<APawn>(GetOwner()))
+	{
+		if (AController* Controller = Pawn->GetController())
+		{
+			Controller->SetIgnoreMoveInput(false);
+		}
 	}
 }
 

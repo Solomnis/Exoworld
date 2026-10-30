@@ -80,6 +80,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   spine_03-05), vooroverhangen bij vermoeidheid (1 - stamina). Alleen op de hoofdgraph (InRootNode == RootNode).
   De GASP-AnimBP is herouderd via `setup_motion_matching.py` (reparent_blueprint).
 - Test in PIE: lichaam 70 graden gedraaid (RootComponent via MCP), camera vooruit -> romp/hoofd kijken vooruit.
+- Gebruiker: lichaamslaag "ziet er goed uit"; na uitputting te snel weer sprinten -> herstel 10/s na 1,5 s,
+  sprinten pas weer vanaf 50 stamina.
+- Fab-animaties op het UEFN-skelet: `CompatibleSkeletons` van SK_UEFN_Mannequin = de SK_Mannequin-skeletten
+  van de pakketten (ook in setup_motion_matching.py). AnimBP heeft `DefaultSlot`.
+- Contextuele interactie: UEWInteractableComponent kreeg InteractionAnimation/ContactTime/StandDistance/
+  AnimationPlayRate; UEWInteractorComponent: uitlijnen (0,25 s, sweep) -> PlaySlotAnimationAsDynamicMontage ->
+  timer op het contactmoment -> Interact; beweeg-invoer genegeerd tijdens de reeks. Animaties per
+  instantie gezet (C++ verwijst niet naar Fab-content). Deur: AS_OpenDoor (1,07 s, contact 0,4 s).
+  `AEWSwitch` met anim_PushButton_R (2,83 s, contact 1,1 s), tag Interaction.Use.
+- Gevonden in de pakketten: deur open/intrappen, knop, rad/hendel, aanraken, ladder op/af, klimmen,
+  richel, mantle, vault, zitten. GASP: traversal (vault/mantle/hurdle) en bank-interacties.
+  Geen oppak-animatie gevonden.
 
 ---
 

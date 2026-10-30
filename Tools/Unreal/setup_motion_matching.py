@@ -41,3 +41,18 @@ mesh_comp.set_editor_property("relative_rotation", unreal.Rotator(0, 0, -90))
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False)
 unreal.log(f"[EW] mesh={mesh_comp.get_editor_property('skeletal_mesh_asset').get_name()} anim={mesh_comp.get_editor_property('anim_class').get_name()}")
+
+# Fab-animaties (UE5-mannequinskelet) bruikbaar maken op het UEFN-skelet: compatibele skeletten (zelfde botnamen)
+PACK_SKELETONS = [
+    "/Game/FreeAnimationLibrary/Demo/Characters/Mannequins/Meshes/SK_Mannequin",
+    "/Game/GameAnimsPack/Demo/Mannequins/Meshes/SK_Mannequin",
+    "/Game/CombatMagicAnims/Demo/Mannequins/Meshes/SK_Mannequin",
+    "/Game/FreeAnimationsPack2/Demo/Mannequins/Meshes/SK_Mannequin",
+    "/Game/LookWindowPack01/Demo/Characters/Meshes/SK_Mannequin",
+    "/Game/Characters/Mannequins/Meshes/SK_Mannequin",
+]
+skeleton = unreal.load_asset("/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin")
+compatible = [unreal.load_asset(p) for p in PACK_SKELETONS if unreal.EditorAssetLibrary.does_asset_exist(p)]
+skeleton.set_editor_property("compatible_skeletons", compatible)
+unreal.EditorAssetLibrary.save_loaded_asset(skeleton, only_if_is_dirty=False)
+unreal.log(f"[EW] compatibele skeletten: {len(compatible)}")

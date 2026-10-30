@@ -216,15 +216,15 @@ protected:
 
 	/** Herstel als je niet sprint (punten per seconde). */
 	UPROPERTY(EditAnywhere, Category = "Stamina", meta = (ClampMin = 0))
-	float StaminaRegenRate = 15.f;
+	float StaminaRegenRate = 10.f;
 
 	/** Wachttijd na het sprinten voordat het herstel begint. */
 	UPROPERTY(EditAnywhere, Category = "Stamina", meta = (ClampMin = 0, Units = "s"))
-	float StaminaRegenDelay = 1.f;
+	float StaminaRegenDelay = 1.5f;
 
 	/** Na uitputting pas weer sprinten vanaf deze waarde. */
 	UPROPERTY(EditAnywhere, Category = "Stamina", meta = (ClampMin = 0))
-	float SprintRecoverStamina = 25.f;
+	float SprintRecoverStamina = 50.f;
 
 	/** True zolang de sprintknop is ingedrukt. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement")

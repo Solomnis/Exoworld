@@ -170,11 +170,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       GASP-snelheden. Starts/stops/pivots komen uit de PSD's. Sluipen/hellingen/trappen nog te testen)*
       Getest door de gebruiker: "het werkt goed" (2026-10-30)
       Hurken (C), hellingen 15/35 graden en de trap (met onzichtbare pawn-helling) getest: "werkt nu perfect"
-- [ ] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
+- [x] Voet-IK, kijk-IK, ademhaling en vermoeidheid in de houding
       *(2026-10-30: voet-IK zit in de GASP-AnimBP. Kijk-IK, ademhaling en vermoeidheid in C++: de AnimBP is
       herouderd op `UEWAnimInstance`, die na de graph rug/nek/hoofd draait (kijkrichting camera, begrensd 70/35
       graden), de borst laat ademen (14 -> 45 per minuut) en bij lage stamina voorover laat hangen.
       Kijk-IK gezien in PIE; ademhaling/vermoeidheid nog te beoordelen door de gebruiker)*
+      Gebruiker: "ziet er goed uit". Herstel na uitputting trager gemaakt (sprinten pas weer vanaf 50%).
 - [ ] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
       *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
       bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
@@ -184,8 +185,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       interactietag (data-gedreven, zelfde systeem als de interactie):
   - [ ] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
   - [ ] Deur openen en dichtdoen (duwen/trekken, links/rechts, deur draait mee met de hand)
+        *(2026-10-30 basis: interactie-animatie per interactable (animatie, contactmoment, stand-afstand);
+        de speler lijnt uit, speelt de animatie (DefaultSlot, dynamische montage) en op het contactmoment
+        draait de deur. Deur = AS_OpenDoor. Nog: aparte trek-animatie, hand exact op de klink (Motion Warping))*
   - [ ] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
   - [ ] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
+        *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
   - [ ] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
         (het Game Animation Sample heeft hiervoor `AC_TraversalLogic` + chooser-tabellen)
   - [ ] Klimmen: muren/randen beklimmen en langs een rand schuiven (FreeAnimationLibrary heeft klimanimaties)

@@ -51,9 +51,9 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
-- Beoordelen: kijk-IK (hoofd/rug draaien mee met de camera), ademhaling in rust, en na lang sprinten:
-  snellere ademhaling en vooroverhangen. Waarden zijn instelbaar in de AnimBP (categorie Body Layer).
-- LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen).
+- Testen op L_Proving_Flat: E bij de deur (stapt ervoor, duwt hem open) en bij de lamp-schakelaar
+  naast de startplek (drukt de knop, lamp aan/uit). Melden of het contactmoment klopt en hoe het oogt.
+- LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Contextuele animaties: deur, oppakken, bedienen, contact, parkour/klimmen, zitten/ladders
