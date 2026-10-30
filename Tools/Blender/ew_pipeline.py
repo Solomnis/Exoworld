@@ -328,8 +328,11 @@ def export_asset(a: Asset, out_fbx: Path):
             tmp.objects.link(col)
             created.append(col)
 
+        # Sockets onder de render-mesh hangen: met UCX erbij telt Interchange meerdere meshes
+        # en neemt het alleen sockets mee die een mesh als ouder hebben.
         for name, matrix in sockets:
             s = bpy.data.objects.new(name, None)
+            s.parent = render               # render staat op de oorsprong (identiteit)
             s.matrix_world = a.pivot @ matrix
             tmp.objects.link(s)
             created.append(s)

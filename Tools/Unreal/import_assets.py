@@ -57,7 +57,9 @@ def build_options():
     ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
     sm = ui.static_mesh_import_data
     sm.set_editor_property("combine_meshes", True)
-    sm.set_editor_property("auto_generate_collision", False)   # wij leveren UCX_ mee
+    # Interchange (UE 5.8) koppelt dit aan 'Import Collisions': False zet ook UCX_ uit.
+    # True importeert onze UCX_; alleen zonder UCX_ wordt een 18DOP gegenereerd.
+    sm.set_editor_property("auto_generate_collision", True)
     sm.set_editor_property("generate_lightmap_u_vs", False)    # Lumen, geen lightmaps
     sm.set_editor_property("remove_degenerates", True)
     sm.set_editor_property("convert_scene", True)

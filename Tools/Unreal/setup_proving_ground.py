@@ -14,6 +14,7 @@ Stappen:
 3. Kaart /Game/Exoworld/Maps/Debug/L_Proving_Flat: een vlakte van 2x2 km, zon + atmosfeer +
    wolken + mist + skylight, PlayerStart, en een rij schaalreferenties bij de oorsprong.
    Een bestaande kaart blijft staan, tenzij --rebuild-map is opgegeven.
+Met --reimport worden alle assets opnieuw geimporteerd (import_assets.py --all), ook ongewijzigde.
 """
 
 import runpy
@@ -101,10 +102,10 @@ def build_material(name, rgb):
     return mat
 
 
-def run_import():
+def run_import(force=False):
     script = Path(__file__).with_name("import_assets.py")
     saved = sys.argv
-    sys.argv = [str(script)]          # alleen gewijzigde assets
+    sys.argv = [str(script)] + (["--all"] if force else [])   # standaard alleen gewijzigde assets
     try:
         runpy.run_path(str(script), run_name="__main__")
     finally:
@@ -153,8 +154,7 @@ def build_map(grid_mat):
     spawn(unreal.SkyAtmosphere, label="SkyAtmosphere")
     spawn(unreal.VolumetricCloud, label="VolumetricCloud")
     fog = spawn(unreal.ExponentialHeightFog, label="HeightFog")
-    fog.get_component_by_class(unreal.ExponentialHeightFogComponent).set_editor_property(
-        "volumetric_fog", True)
+    fog.get_component_by_class(unreal.ExponentialHeightFogComponent).set_volumetric_fog(True)
     sky = spawn(unreal.SkyLight, (0, 0, 500), label="SkyLight")
     sky_comp = sky.get_component_by_class(unreal.SkyLightComponent)
     sky_comp.set_mobility(unreal.ComponentMobility.MOVABLE)
@@ -176,7 +176,7 @@ def build_map(grid_mat):
 def main(argv):
     mats = {name: build_material(name, rgb) for name, rgb in DEBUG_MATERIALS.items()}
     unreal.log(f"[EW] materialen klaar: {', '.join(mats)}")
-    run_import()
+    run_import(force="--reimport" in argv)
     if eal.does_asset_exist(MAP_PATH) and "--rebuild-map" not in argv:
         unreal.log(f"[EW] kaart bestaat al, niet aangeraakt: {MAP_PATH} (gebruik --rebuild-map)")
         return
