@@ -166,6 +166,33 @@ void UEWAnimInstance::UpdatePushing(const APawn* Pawn, float DeltaSeconds)
 		}
 	}
 	PushAlpha = FMath::FInterpTo(PushAlpha, TargetAlpha, DeltaSeconds, PushInterpSpeed);
+
+	// debug: wijzen de handpalmen naar het voorwerp? (1 = recht ertegen, -1 = rug van de hand)
+	static const IConsoleVariable* Debug = IConsoleManager::Get().FindConsoleVariable(TEXT("ew.InteractDebug"));
+	const USkeletalMeshComponent* Mesh = GetSkelMeshComponent();
+	if (Debug && Debug->GetInt() > 0 && Mesh && PushAlpha > 0.9f && World && World->GetTimeSeconds() - LastPalmLogTime > 0.5f)
+	{
+		LastPalmLogTime = World->GetTimeSeconds();
+		float Dots[2];
+		float CurlDots[2];
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			const TCHAR* Side = Index == 0 ? TEXT("l") : TEXT("r");
+			const FVector Hand = Mesh->GetSocketLocation(*FString::Printf(TEXT("hand_%s"), Side));
+			const FVector Finger = Mesh->GetSocketLocation(*FString::Printf(TEXT("middle_01_%s"), Side)) - Hand;
+			const FVector Across = Mesh->GetSocketLocation(*FString::Printf(TEXT("index_01_%s"), Side))
+				- Mesh->GetSocketLocation(*FString::Printf(TEXT("pinky_01_%s"), Side));
+			Dots[Index] = FVector::DotProduct(FEWAnimInstanceProxy::PalmDirection(Finger, Across, Index == 1), -PushNormal);
+			// onafhankelijke controle: vingers krullen naar de palmkant (vingertop t.o.v. de rechte lijn van de vinger)
+			const FVector Base = Mesh->GetSocketLocation(*FString::Printf(TEXT("middle_01_%s"), Side));
+			const FVector Tip = Mesh->GetSocketLocation(*FString::Printf(TEXT("middle_03_%s"), Side));
+			const FVector Dir = Finger.GetSafeNormal();
+			const FVector Curl = ((Tip - Base) - Dir * FVector::DotProduct(Tip - Base, Dir)).GetSafeNormal();
+			CurlDots[Index] = FVector::DotProduct(Curl, -PushNormal);
+		}
+		UE_LOG(LogExoworld, Display, TEXT("Duwen: handpalm naar het voorwerp links %.2f, rechts %.2f; vingerkromming naar het voorwerp links %.2f, rechts %.2f (positief = palm ertegen)"),
+			Dots[0], Dots[1], CurlDots[0], CurlDots[1]);
+	}
 }
 
 void UEWAnimInstance::UpdateWallTouch(const APawn* Pawn, float DeltaSeconds)
@@ -354,6 +381,12 @@ void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const
 	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CSPose), Output.Pose);
 }
 
+FVector FEWAnimInstanceProxy::PalmDirection(const FVector& Finger, const FVector& Across, bool bRight)
+{
+	// Finger: pols -> middelvinger, Across: pink -> wijsvinger
+	return (FVector::CrossProduct(Finger, Across) * (bRight ? 1.f : -1.f)).GetSafeNormal();
+}
+
 float FEWAnimInstanceProxy::ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const
 {
 	const TCHAR* Side = State.bHandIKRight ? TEXT("r") : TEXT("l");
@@ -508,13 +541,11 @@ void FEWAnimInstanceProxy::AlignPalmToSurface(const FBoneContainer& Bones, FCSPo
 	const FVector FingerLocal = MiddleLocal.GetSafeNormal();
 	const FVector AcrossLocal = (IndexLocal - PinkyLocal).GetSafeNormal();
 
-	// welke kant van het vlak vinger x breedte is de handpalm? In de hangende stand wijst de palm naar het been
-	const FVector Medial = ActorToComponent.RotateVector(FVector(0.f, bRight ? -1.f : 1.f, 0.f));
-	FVector PalmLocal = FVector::CrossProduct(FingerLocal, AcrossLocal).GetSafeNormal();
-	if (FVector::DotProduct(HandAnim.TransformVectorNoScale(PalmLocal), Medial) < 0.f)
-	{
-		PalmLocal = -PalmLocal;
-	}
+	// welke kant is de handpalm? Anatomisch vast, onafhankelijk van de houding: rechterhand plat met de vingers
+	// vooruit (+X) heeft de duim/wijsvinger links (-Y), en X x -Y = -Z = omlaag = de palm. Links andersom.
+	// (Eerder werd het uit de houding geraden, "de palm wijst naar het been"; tijdens het lopen klopte dat niet
+	// en duwde hij met de rug van zijn handen.)
+	const FVector PalmLocal = FEWAnimInstanceProxy::PalmDirection(FingerLocal, AcrossLocal, bRight);
 
 	// 1) palm plat tegen het oppervlak
 	const FQuat ToSurface = FQuat::FindBetweenNormals(InOutHand.TransformVectorNoScale(PalmLocal), -SurfaceNormal);

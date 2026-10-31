@@ -68,6 +68,10 @@ private:
 	/** Hoeveel graden de rug voorover moet zodat de schouder binnen armlengte van het handdoel komt. */
 	float ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const;
 	void ApplyHandIK(FPoseContext& Output) const;
+public:
+	/** Richting van de handpalm uit de vingerrichting (pols -> middelvinger) en pink -> wijsvinger; anatomisch vast. */
+	static FVector PalmDirection(const FVector& Finger, const FVector& Across, bool bRight);
+private:
 	void ApplyHandIKFor(FPoseContext& Output, bool bRight, const FVector& TargetComponent, float IKAlpha, const FVector& PalmNormal) const;
 	void AlignPalmToSurface(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, FCompactPoseBoneIndex HandIndex,
 		const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, bool bRight, FTransform& InOutHand) const;
@@ -231,6 +235,7 @@ private:
 	float PushAlpha = 0.f;
 	FVector PushPoint = FVector::ZeroVector;
 	FVector PushNormal = FVector::ForwardVector;
+	float LastPalmLogTime = 0.f;
 
 	/** Zoekt naast de schouders naar iets waar je tegenaan stoot en laat de romp wegdraaien. */
 	void UpdateShoulderBump(const APawn* Pawn, float DeltaSeconds);

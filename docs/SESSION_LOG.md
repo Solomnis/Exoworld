@@ -91,6 +91,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
     (nieuw: tweede hand-IK, `ApplyHandIKFor` per hand) bovenaan de voorkant, palm plat, rug buigt mee (ReachLean).
   - `ew.TestWalk <x> <y> <yaw> <s> [walk|run]`: loopt rechtdoor en logt de verplaatsing van duwbare voorwerpen.
     Let op: met `ew.InteractDebug 1` maakt hij screenshots die het spel laten haperen (minder geduwd).
+- Gebruiker: hij duwt met de rug van zijn handen. Oorzaak: `AlignPalmToSurface` raadde de palmkant uit de houding
+  ("in rust wijst de palm naar het been"), wat tijdens het lopen niet klopt. Nu anatomisch vast:
+  palm = (pols->middelvinger) x (pink->wijsvinger), voor links omgekeerd (`FEWAnimInstanceProxy::PalmDirection`).
+  Geldt ook voor de hand tegen de muur. Debug (`ew.InteractDebug 1`) logt bij duwen de palmrichting en, als
+  onafhankelijke controle, de kromming van de middelvinger (krult naar de palm): beide 0,92-1,00 naar de kist.
 
 ---
 
