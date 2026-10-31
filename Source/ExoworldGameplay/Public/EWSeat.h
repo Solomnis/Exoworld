@@ -42,6 +42,9 @@ private:
 
 	void HandleLeftSeat(AActor* LeftSeat);
 
+	/** Laat de bank wel/niet meetellen als grond voor de voet-IK (Visibility-kanaal). */
+	void SetFootTracesBlocked(bool bBlocked);
+
 	UPROPERTY(VisibleAnywhere, Category = "Seat")
 	TObjectPtr<UStaticMeshComponent> Plank;
 

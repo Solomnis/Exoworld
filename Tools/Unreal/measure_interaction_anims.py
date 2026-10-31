@@ -44,6 +44,8 @@ for path in ANIMS:
         hl = cs(anim, [b.format(s="l") for b in CHAIN], t)
         hr = cs(anim, [b.format(s="r") for b in CHAIN], t)
         samples.append((t, p, hl, hr))
+    feet = [(s[0], cs(anim, ["root", "pelvis", "thigh_l", "calf_l", "foot_l"], s[0]), cs(anim, ["root", "pelvis", "thigh_r", "calf_r", "foot_r"], s[0])) for s in samples]
+    unreal.log_warning("[EW]   voeten t:l(y,z)/r(y,z) " + " ".join(f"{t:.2f}:({l.y:.0f},{l.z:.0f})/({r.y:.0f},{r.z:.0f})" for t, l, r in feet))
     curve = " ".join(f"{s[0]:.1f}:{s[1].z:.0f}/{s[1].y:.0f}" for s in samples)
     low = min(samples, key=lambda s: min(s[2].z, s[3].z))
     unreal.log_warning(f"[EW] {path.split('/')[-1]}: {length:.2f}s rootmotion={rm} root d=({r1.x-r0.x:.0f},{r1.y-r0.y:.0f},{r1.z-r0.z:.0f})")

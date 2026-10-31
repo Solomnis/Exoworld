@@ -35,6 +35,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   het opstaan vrij van is. Bank bezet = interactable uit.
 - MCP: `save_actor` faalt op een nieuwe World Partition-actor ("Asset does not exist"); `save_assets([])` werkt.
 - `ew.TestInteract` maakt bij zitten na 2,5 s een screenshot, staat na 3,5 s op en maakt na 3,9 s nog een screenshot.
+- Gebruiker: zitten "ziet er supergoed uit", maar na het opstaan stond één been even op de bank (als een traptree).
+  Gemeten (ew.TestInteract logt nu voeten > 25 cm): na het opstaan stond foot_r op 52 cm, boven de rand van de bank.
+  Oorzaak: de voet-IK (Foot Placement, Visibility-traces) vond de bank. Oplossing: de bank negeert Visibility zolang
+  iemand zit en tot de speler er vrij van staat (OnLeftSeat pas dan), en een stap van 30 cm bij het opstaan.
+  Daarna hoogste voet 17 cm.
 
 ---
 

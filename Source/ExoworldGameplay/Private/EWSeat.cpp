@@ -89,6 +89,7 @@ void AEWSeat::HandleInteracted(UEWInteractableComponent* InInteractable, AActor*
 	{
 		// bezet tot de speler weer opstaat (één persoon per bank, voorlopig)
 		Interactable->bEnabled = false;
+		SetFootTracesBlocked(false);
 		Sitter = Sit;
 		Sit->OnLeftSeat.AddUObject(this, &AEWSeat::HandleLeftSeat);
 	}
@@ -101,12 +102,24 @@ void AEWSeat::HandleLeftSeat(AActor* LeftSeat)
 		return;
 	}
 	Interactable->bEnabled = true;
+	SetFootTracesBlocked(true);
 	// de speler kan later een andere stoel kiezen; deze hoeft niet meer te luisteren
 	if (UEWSitComponent* Sit = Sitter.Get())
 	{
 		Sit->OnLeftSeat.RemoveAll(this);
 	}
 	Sitter.Reset();
+}
+
+void AEWSeat::SetFootTracesBlocked(bool bBlocked)
+{
+	// de voet-IK van de AnimBP (Foot Placement) zoekt de grond met Visibility-traces; zonder dit zet hij tijdens
+	// het gaan zitten en opstaan een voet óp de bank alsof het een traptree is
+	const ECollisionResponse Response = bBlocked ? ECR_Block : ECR_Ignore;
+	for (UStaticMeshComponent* Part : { Plank.Get(), LegLeft.Get(), LegRight.Get() })
+	{
+		Part->SetCollisionResponseToChannel(ECC_Visibility, Response);
+	}
 }
 
 #undef LOCTEXT_NAMESPACE

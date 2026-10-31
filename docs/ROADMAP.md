@@ -216,7 +216,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         L_Proving_Flat bij x=-600, y=-350). Geen animatie voor gaan zitten: omdraaien -> begin van GASP-hurken tot
         zithoogte (voeten schuiven naar de zitplek) -> AS_Sit_01 als loop; opstaan = GASP opstaan-uit-hurken met een
         stap naar voren. E, spatie of vooruit = opstaan. Getest met `ew.TestInteract EWSeat` (screenshots zittend en
-        opstaand). Nog: zitten op de grond, andere zithoogtes dan 45 cm, ladders. Wacht op test door de gebruiker)*
+        opstaand). Gebruiker: "ziet er supergoed uit"; voet die na het opstaan op de bank stond is opgelost.
+        Nog: zitten op de grond, andere zithoogtes dan 45 cm, ladders)*
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem

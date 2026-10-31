@@ -409,6 +409,34 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 				Timers.SetTimer(ShotSeated, FTimerDelegate::CreateLambda([Shot]() { Shot(TEXT("zittend")); }), 2.5f, false);
 				Timers.SetTimer(StandUp, FTimerDelegate::CreateLambda([WeakSit]() { if (WeakSit.IsValid()) { WeakSit->StandUp(); } }), 3.5f, false);
 				Timers.SetTimer(ShotStanding, FTimerDelegate::CreateLambda([Shot]() { Shot(TEXT("opstaan")); }), 3.9f, false);
+
+				// hoogste voet (boven de vloer) tijdens zitten en opstaan: een voet op de bank = ~45 cm
+				TWeakObjectPtr<ACharacter> WeakCharacter = Cast<ACharacter>(Pawn);
+				TSharedRef<float> MaxFoot = MakeShared<float>(0.f);
+				TSharedRef<float> Elapsed = MakeShared<float>(0.f);
+				TSharedRef<FTimerHandle> FootTimer = MakeShared<FTimerHandle>();
+				Timers.SetTimer(*FootTimer, FTimerDelegate::CreateLambda([WeakCharacter, MaxFoot, Elapsed, FootTimer, World]()
+				{
+					*Elapsed += 0.03f;
+					if (const ACharacter* Character = WeakCharacter.Get())
+					{
+						const float Floor = Character->GetActorLocation().Z - Character->GetSimpleCollisionHalfHeight();
+						for (const TCHAR* Foot : { TEXT("foot_l"), TEXT("foot_r") })
+						{
+							const float Height = Character->GetMesh()->GetSocketLocation(Foot).Z - Floor;
+							if (Height > 25.f)
+							{
+								UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract: t=%.2f %s %.0f cm hoog"), *Elapsed, Foot, Height);
+							}
+							*MaxFoot = FMath::Max(*MaxFoot, Height);
+						}
+					}
+					if (*Elapsed > 5.f)
+					{
+						UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract: hoogste voet tijdens zitten/opstaan %.0f cm boven de vloer"), *MaxFoot);
+						World->GetTimerManager().ClearTimer(*FootTimer);
+					}
+				}), 0.03f, true);
 			}
 			return;
 		}

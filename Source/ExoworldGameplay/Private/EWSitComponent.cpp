@@ -41,6 +41,7 @@ bool UEWSitComponent::SitOn(const FTransform& SeatPoint, AActor* SeatActor)
 	if (bWaitingToClearSeat && Seat.IsValid())
 	{
 		Character->GetCapsuleComponent()->IgnoreActorWhenMoving(Seat.Get(), false);
+		OnLeftSeat.Broadcast(Seat.Get());
 	}
 	bWaitingToClearSeat = false;
 
@@ -133,9 +134,9 @@ void UEWSitComponent::FinishStandUp()
 	MoveDuration = 0.f;
 	SetMoveInputIgnored(false);
 	bWaitingToClearSeat = Seat.IsValid();
-	OnLeftSeat.Broadcast(Seat.Get());
 	if (!bWaitingToClearSeat)
 	{
+		OnLeftSeat.Broadcast(nullptr);
 		SetComponentTickEnabled(false);
 	}
 }
@@ -159,7 +160,7 @@ void UEWSitComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActor
 	if (bWaitingToClearSeat && Phase == EPhase::Idle)
 	{
 		const ACharacter* Character = CastChecked<ACharacter>(GetOwner());
-		const AActor* SeatActor = Seat.Get();
+		AActor* SeatActor = Seat.Get();
 		const float Radius = Character->GetCapsuleComponent()->GetScaledCapsuleRadius();
 		const FBox Box = SeatActor ? SeatActor->GetComponentsBoundingBox().ExpandBy(FVector(Radius, Radius, 0.f)) : FBox(ForceInit);
 		if (!SeatActor || !Box.IsInsideXY(Character->GetActorLocation()))
@@ -170,6 +171,8 @@ void UEWSitComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActor
 			}
 			Seat.Reset();
 			bWaitingToClearSeat = false;
+			// pas nu is de stoel echt vrij (ook voor de voet-IK, anders staat een voet nog op de rand)
+			OnLeftSeat.Broadcast(SeatActor);
 			SetComponentTickEnabled(false);
 		}
 	}

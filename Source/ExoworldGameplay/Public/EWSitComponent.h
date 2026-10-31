@@ -56,7 +56,7 @@ public:
 
 	/** Bij het opstaan zo ver naar voren stappen. */
 	UPROPERTY(EditAnywhere, Category = "Sit", meta = (ClampMin = 0, Units = "cm"))
-	float StandUpStep = 25.f;
+	float StandUpStep = 30.f;
 
 	UPROPERTY(EditAnywhere, Category = "Sit", meta = (ClampMin = 0, Units = "s"))
 	float TurnDuration = 0.35f;
@@ -83,7 +83,7 @@ public:
 	bool CanStandUp() const { return Phase == EPhase::Seated || Phase == EPhase::SittingDown; }
 
 	DECLARE_MULTICAST_DELEGATE_OneParam(FEWSeatChanged, AActor* /*Seat*/);
-	/** Na het opstaan (de stoel is weer vrij). */
+	/** Na het opstaan, zodra de speler vrij van de stoel staat (de stoel is weer vrij). */
 	FEWSeatChanged OnLeftSeat;
 
 protected:
