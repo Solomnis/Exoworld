@@ -193,6 +193,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         *(2026-10-30: hand-IK op de klink, juiste hand per kant, open deur alleen van de duwkant, deur stopt
         tegen een lichaam. Gebruiker: "werkt goed genoeg". Later nog: echte trek-animatie en rechts-deuranimatie)*
   - [ ] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
+        *(2026-10-31: `AEWPickup` kiest de animatie op hoogte: laag = hurken + opstaan (GASP-overgangen als één
+        montage uit delen), hoger = reiken (PushButton_R / PressButton_L). De hand gaat naar de bovenkant van het
+        voorwerp; de rug buigt voorover als de arm te kort is (`bReachWithBody`). Het voorwerp gaat mee in de hand
+        en verdwijnt dan in de inventaris. Gemeten met `ew.TestInteract`: hand 9-18 cm van het doel op het
+        contactmoment. Nog: neerleggen, tafelhoogte/boven je hoofd testen, zware voorwerpen (> 10 kg) met twee
+        handen tillen (toegevoegd 2026-10-31: de zak meel van 25 kg gaat nu met één hand). Wacht op test door de gebruiker)*
   - [x] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
         *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
   - [x] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle

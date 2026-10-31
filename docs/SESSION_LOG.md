@@ -4,6 +4,30 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-31 — Sessie 9: oppakken
+- Claude draait nu vanuit een los PowerShell-venster; de editor openen/sluiten kost geen context meer.
+  De Unreal-MCP is vanuit deze sessie bereikbaar via HTTP (JSON-RPC: initialize -> tools/call `call_tool`).
+- Animaties gemeten (`Tools/Unreal/measure_interaction_anims.py`, headless, ook met de editor open; gebruik
+  `unreal.log_warning`, want `unreal.log` komt niet in de commandlet-uitvoer): AS_Sit_01..04 en
+  BenchConversation3 zijn alleen zittend stilzitten (bekken 55-59 cm, root stil). Geen oppak-animatie aanwezig;
+  AS_GraspLying is liggend. GASP Stand_to_Crouch: bekken 91 -> 43 cm in 0,6 s; Crouch_to_Stand terug in 0,5 s.
+- `FEWInteractionAnimation`: StartTime/EndTime en FollowUp(+EndTime). De interactor bouwt dan zelf een
+  dynamische montage uit segmenten (`MakeInteractionMontage`; `SetCompositeLength` i.p.v. het beschermde
+  SequenceLength). Interactable: `bApproachFromAnySide`, `bReachWithBody`.
+- Lichaamslaag: `ComputeReachLean` zoekt in stapjes van 2,5 graden (max 55) hoeveel de rug om spine_02 voorover
+  moet tot de schouder binnen 0,9 x armlengte van het doel komt; alleen bij doelen onder de schouder.
+- `AEWPickup`: handdoel = bovenkant van de bounds, animatie op hoogte boven de vloer (< 60 cm = bukken),
+  voorwerp hangt na het contact 0,6 s aan hand_l/hand_r en verdwijnt dan.
+- Testen zonder toetsen: `ew.TestInteract <deel van de actornaam>` (zet de speler 1,2 m ervoor + camera) en
+  `ew.InteractDebug 1` (logt de afstand hand-doel en maakt een HighResShot). Standalone:
+  `UnrealEditor.exe <uproject> /Game/Exoworld/Maps/Debug/L_Proving_Flat -game -windowed -ExecCmds="ew.InteractDebug 1,ew.TestInteract <id>" -csvCaptureFrames=400 -ExitAfterCsvProfiling`.
+  Labels werken niet in -game; gebruik een stuk van de UAID (de waarschuwing toont alle namen).
+  Screenshots komen in `%LOCALAPPDATA%\UnrealEngine\5.8\Saved\Screenshots\WindowsEditor`.
+- Resultaat: kistje hand 9 cm van het doel, zak meel 18 cm; screenshots tonen hurken, hand op het voorwerp en
+  het voorwerp in de hand bij het opstaan.
+
+---
+
 ## 2026-10-30 — Sessie 8: derdepersoonscamera
 - Werkwijze: de gebruiker laat Claude zelfstandig doorwerken. Build-cyclus zonder hulp: editor dicht →
   `Build.bat ExoWorldEditor Win64 Development -Project=...` (~110 s) → editor starten → wachten tot de MCP

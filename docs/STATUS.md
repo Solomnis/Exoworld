@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-10-30
+**Laatst bijgewerkt:** 2026-10-31
 **Huidige fase:** FASE 1 — De speler (M0 bereikt 2026-10-30) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -51,10 +51,13 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
+- Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
+  voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.
 - Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
   W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Contextuele animaties: oppakken (animatie ontbreekt nog), parkour/traversal (GASP), klimmen, zitten/ladders
+1. Contextuele animaties: oppakken (basis klaar, wacht op test; nog neerleggen en zwaar tillen), zitten/ladders.
+   Zitten: de pakketten hebben alleen zittend stilzitten (AS_Sit_01..04, bekken op 55 cm), geen gaan zitten/opstaan.
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)
