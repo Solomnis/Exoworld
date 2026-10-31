@@ -11,6 +11,7 @@
 #include "EWSaveSubsystem.h"
 #include "EWClimbComponent.h"
 #include "EWSitComponent.h"
+#include "EWLadderComponent.h"
 #include "EWTraversalComponent.h"
 #include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
@@ -65,6 +66,7 @@ AEWCharacter::AEWCharacter()
 	Traversal = CreateDefaultSubobject<UEWTraversalComponent>(TEXT("Traversal"));
 	Climb = CreateDefaultSubobject<UEWClimbComponent>(TEXT("Climb"));
 	Sit = CreateDefaultSubobject<UEWSitComponent>(TEXT("Sit"));
+	Ladder = CreateDefaultSubobject<UEWLadderComponent>(TEXT("Ladder"));
 	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
@@ -134,6 +136,12 @@ void AEWCharacter::DoMove(float Right, float Forward)
 		}
 		return;
 	}
+	// op een ladder: vooruit = omhoog, achteruit = omlaag
+	if (Ladder->IsOnLadder())
+	{
+		Ladder->HandleMoveInput(Right, Forward);
+		return;
+	}
 	// aan een richel: links/rechts schuiven, vooruit optrekken
 	if (Climb->IsClimbing())
 	{
@@ -166,6 +174,11 @@ void AEWCharacter::DoJumpStart()
 	if (Sit->IsSeated())
 	{
 		Sit->StandUp();
+		return;
+	}
+	// op een ladder: springen doet niets (omhoog klimmen gaat met vooruit)
+	if (Ladder->IsOnLadder())
+	{
 		return;
 	}
 	// aan een richel: optrekken
@@ -241,6 +254,12 @@ void AEWCharacter::DoToggleWalk()
 
 void AEWCharacter::DoToggleCrouch()
 {
+	// op een ladder: loslaten
+	if (Ladder->IsOnLadder())
+	{
+		Ladder->Dismount();
+		return;
+	}
 	// aan een richel: loslaten
 	if (Climb->IsClimbing())
 	{

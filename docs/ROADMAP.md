@@ -218,6 +218,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         stap naar voren. E, spatie of vooruit = opstaan. Getest met `ew.TestInteract EWSeat` (screenshots zittend en
         opstaand). Gebruiker: "ziet er supergoed uit"; voet die na het opstaan op de bank stond is opgelost.
         Nog: zitten op de grond, andere zithoogtes dan 45 cm, ladders)*
+        *(2026-10-31: ladders: `AEWLadder` (sporten om de 41,5 cm) + `UEWLadderComponent`. De klimanimatie is niet
+        herhaalbaar op de plaats; de component zet zelf de positie in één klimcyclus van 2,4 s (83 cm), laat de capsule
+        gelijkmatig stijgen en de mesh binnen de cyclus evenveel zakken. W = omhoog, S = omlaag (de animatie terug),
+        loslaten = doorklimmen tot handen en voeten op een sport staan, onderaan S = eraf, C = loslaten (vallen).
+        Bovenaan grijpt hij de rand van de muur (UEWClimbComponent) en trekt zich meteen op. Getest met
+        `ew.TestInteract EWLadder`: 3 m-ladder op, bovenop de muur. Nog: omlaag en onderaan eraf testen, van bovenaf
+        op de ladder stappen (nu alleen van onderaf), losse ladder zonder muur. Wacht op test door de gebruiker)*
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem

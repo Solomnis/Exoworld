@@ -6,6 +6,8 @@
 #include "EWAnimInstance.h"
 #include "EWMontageUtils.h"
 #include "EWSitComponent.h"
+#include "EWLadderComponent.h"
+#include "EWClimbComponent.h"
 #include "EWInteractionPromptWidget.h"
 #include "GameFramework/Pawn.h"
 #include "Animation/AnimInstance.h"
@@ -387,6 +389,48 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 			PC->SetControlRotation(FRotator(-20.f, (-Away).Rotation().Yaw + 35.f, 0.f));
 			Interactor->InteractWith(Candidate);
 			UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract: %s"), *Owner->GetActorNameOrLabel());
+
+			// stapte de speler op een ladder: 6 s "vooruit" (omhoog), screenshots onderweg, eindpositie loggen
+			if (UEWLadderComponent* Ladder = Pawn->FindComponentByClass<UEWLadderComponent>(); Ladder && Ladder->IsOnLadder())
+			{
+				TWeakObjectPtr<APlayerController> WeakPC = PC;
+				TWeakObjectPtr<UEWLadderComponent> WeakLadder = Ladder;
+				TSharedRef<float> Elapsed = MakeShared<float>(0.f);
+				TSharedRef<FTimerHandle> InputTimer = MakeShared<FTimerHandle>();
+				const float StartZ = Pawn->GetActorLocation().Z;
+				World->GetTimerManager().SetTimer(*InputTimer, FTimerDelegate::CreateLambda([WeakPC, WeakLadder, Elapsed, InputTimer, World, StartZ]()
+				{
+					const float Before = *Elapsed;
+					*Elapsed += 0.02f;
+					APlayerController* Controller = WeakPC.Get();
+					const APawn* Climber = Controller ? Controller->GetPawn() : nullptr;
+					if (!Climber)
+					{
+						World->GetTimerManager().ClearTimer(*InputTimer);
+						return;
+					}
+					if (*Elapsed < 6.f && WeakLadder.IsValid() && WeakLadder->IsOnLadder())
+					{
+						WeakLadder->HandleMoveInput(0.f, 1.f);
+					}
+					for (const float ShotTime : { 1.5f, 3.0f, 4.6f, 6.5f })
+					{
+						if (Before < ShotTime && *Elapsed >= ShotTime)
+						{
+							const UEWClimbComponent* Climb = Climber->FindComponentByClass<UEWClimbComponent>();
+							UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract ladder t=%.1f: %.0f cm gestegen, op ladder=%d, klimt=%d"), ShotTime,
+								Climber->GetActorLocation().Z - StartZ, WeakLadder.IsValid() && WeakLadder->IsOnLadder(), Climb && Climb->IsClimbing());
+							Controller->ConsoleCommand(TEXT("HighResShot 1"));
+						}
+					}
+					if (*Elapsed > 8.f)
+					{
+						UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract ladder klaar: %.0f cm gestegen, staat op %s"), Climber->GetActorLocation().Z - StartZ,
+							*Climber->GetActorLocation().ToCompactString());
+						World->GetTimerManager().ClearTimer(*InputTimer);
+					}
+				}), 0.02f, true);
+			}
 
 			// ging de speler zitten: na 2,5 s een screenshot, dan opstaan en halverwege nog een screenshot
 			if (UEWSitComponent* Sit = Pawn->FindComponentByClass<UEWSitComponent>(); Sit && Sit->IsSeated())

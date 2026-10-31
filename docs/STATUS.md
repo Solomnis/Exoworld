@@ -53,12 +53,15 @@
 ## Wacht op de gebruiker
 - Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
   voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.
-- Zitten: nog even controleren dat er na het opstaan geen voet meer op de bank staat (opgelost en gemeten).
+- **Ladder testen** (nieuw): ladder tegen de klimmuur van 3 m (x=-47, y=2650; rechts achteraan). E = erop,
+  W = omhoog (bovenaan klimt hij vanzelf over de rand), S = omlaag en onderaan eraf, C = loslaten.
+  Vooral omlaag en onderaan eraf zijn nog niet door Claude getest.
 - Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
   W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Contextuele animaties: oppakken (nog neerleggen en zwaar tillen), zitten (bank klaar en goedgekeurd;
-   nog op de grond en andere hoogtes), ladders (ladder-animaties zijn niet herhaalbaar op de plaats).
+   nog op de grond en andere hoogtes), ladders (op en over de rand werkt; van bovenaf opstappen nog niet).
+2. Daarna: wegduwen/schouder-botsing (contact), neerleggen en zwaar tillen (oppakken).
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

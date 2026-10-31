@@ -85,6 +85,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Climb")
 	bool TryGrabLedge(bool bFromJump);
 
+	/** Grijpt de richel vóór het personage (120-190 cm boven de voeten) en trekt zich meteen op (bijv. bovenaan een ladder). */
+	bool GrabLedgeAndClimbUp();
+
 	/** Beweeginvoer tijdens het hangen: links/rechts = schuiven, vooruit = optrekken. */
 	void HandleMoveInput(float Right, float Forward);
 
@@ -128,4 +131,5 @@ private:
 	float LastMoveInputTime = -1.f;
 	float LastMoveRight = 0.f;
 	float GrabCooldownUntil = 0.f;
+	bool bClimbUpWhenHanging = false;
 };

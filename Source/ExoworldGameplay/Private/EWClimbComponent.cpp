@@ -1,5 +1,8 @@
 #include "EWClimbComponent.h"
 
+#include "ExoworldCore.h"
+#include "Engine/OverlapResult.h"
+
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Animation/AnimSequenceBase.h"
@@ -91,6 +94,16 @@ void UEWClimbComponent::HangTransform(const FLedge& InLedge, FVector& OutLocatio
 	OutRotation = FRotator(0.f, (-InLedge.Normal).Rotation().Yaw, 0.f);
 }
 
+bool UEWClimbComponent::GrabLedgeAndClimbUp()
+{
+	if (!TryGrabLedge(false))
+	{
+		return false;
+	}
+	bClimbUpWhenHanging = true;
+	return true;
+}
+
 bool UEWClimbComponent::TryGrabLedge(bool bFromJump)
 {
 	ACharacter* Character = GetCharacter();
@@ -153,6 +166,12 @@ void UEWClimbComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 		if (Alpha >= 1.f)
 		{
 			State = EEWClimbState::Hanging;
+			// van een ladder af: meteen door naar boven
+			if (bClimbUpWhenHanging)
+			{
+				bClimbUpWhenHanging = false;
+				TryClimbUp();
+			}
 		}
 		break;
 	}
@@ -257,6 +276,7 @@ void UEWClimbComponent::TryClimbUp()
 	ACharacter* Character = GetCharacter();
 	if (State != EEWClimbState::Hanging || !ClimbUp)
 	{
+		UE_LOG(LogExoworld, Log, TEXT("Optrekken kan niet: toestand %d"), static_cast<int32>(State));
 		return;
 	}
 
@@ -265,8 +285,12 @@ void UEWClimbComponent::TryClimbUp()
 	const float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
 	const FVector StandOnTop = Ledge.Top - Ledge.Normal * (SavedRadius + 15.f) + FVector(0.f, 0.f, HalfHeight + 2.f);
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWClimbRoom), false, Character);
-	if (GetWorld()->OverlapAnyTestByChannel(StandOnTop, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(SavedRadius, HalfHeight), Params))
+	TArray<FOverlapResult> Blocking;
+	if (GetWorld()->OverlapMultiByChannel(Blocking, StandOnTop, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(SavedRadius, HalfHeight), Params)
+		|| Blocking.Num() > 0)
 	{
+		UE_LOG(LogExoworld, Log, TEXT("Optrekken kan niet: bovenop staat %s in de weg (plek %s)"),
+			Blocking.Num() > 0 ? *GetNameSafe(Blocking[0].GetActor()) : TEXT("iets"), *StandOnTop.ToCompactString());
 		return;
 	}
 

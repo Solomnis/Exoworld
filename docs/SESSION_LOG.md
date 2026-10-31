@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-10-31 — Sessie 9: oppakken en zitten
+## 2026-10-31 — Sessie 9: oppakken, zitten en ladders
 - Claude draait nu vanuit een los PowerShell-venster; de editor openen/sluiten kost geen context meer.
   De Unreal-MCP is vanuit deze sessie bereikbaar via HTTP (JSON-RPC: initialize -> tools/call `call_tool`).
 - Animaties gemeten (`Tools/Unreal/measure_interaction_anims.py`, headless, ook met de editor open; gebruik
@@ -40,6 +40,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Oorzaak: de voet-IK (Foot Placement, Visibility-traces) vond de bank. Oplossing: de bank negeert Visibility zolang
   iemand zit en tot de speler er vrij van staat (OnLeftSeat pas dan), en een stap van 30 cm bij het opstaan.
   Daarna hoogste voet 17 cm.
+- Ladders: `Tools/Unreal/measure_ladder_anims.py` -> anim_Ladder_Up: stap 1,2 s / 41,5 cm, cyclus 2,4 s / 83 cm
+  (houding bij 2,4 s = begin + 83 cm), handen 42 cm en voeten 45 cm vóór de root. anim_Ladder_Down = Up achterstevoren
+  maar 180 graden gedraaid opgenomen -> niet gebruikt; omlaag = Up teruglopen.
+- `UEWLadderComponent`: montage [Up 0-2,4] gepauzeerd, `Montage_SetPosition(fmod(s, 2,4))` per frame; actor-Z =
+  basis + s x 34,6 cm/s, mesh-Z = normaal - fase x 34,6 (root van de mesh blijft per cyclus op zijn plek, dus de
+  voeten blijven op de sport). MOVE_Flying op de ladder. Bovenaan (voeten 175 cm onder de top) ->
+  `UEWClimbComponent::GrabLedgeAndClimbUp` (grijpen en bij Hanging meteen TryClimbUp).
+- `AEWLadder`: geen collision (anders storen de sporten de voet-IK, camera en het grijpen van de rand).
+- Valkuil: een Python-replace op C++ met een andere inspringing faalde stil (de vlag werd nooit gelezen); daarna
+  met Edit. TryClimbUp logt nu waarom optrekken niet kan.
+- Test: `ew.TestInteract EWLadder` houdt 6 s "vooruit" vast: 135 cm na 4,6 s, daarna rand gegrepen en opgetrokken,
+  eindigt bovenop de muur (voeten 302 cm, muur 300 cm). Screenshots: handen en voeten op de sporten.
 
 ---
 
