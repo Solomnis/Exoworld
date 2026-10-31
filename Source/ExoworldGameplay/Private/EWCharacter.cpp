@@ -10,6 +10,7 @@
 #include "EWInventoryComponent.h"
 #include "EWSaveSubsystem.h"
 #include "EWClimbComponent.h"
+#include "EWSitComponent.h"
 #include "EWTraversalComponent.h"
 #include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
@@ -63,6 +64,7 @@ AEWCharacter::AEWCharacter()
 	Inventory = CreateDefaultSubobject<UEWInventoryComponent>(TEXT("Inventory"));
 	Traversal = CreateDefaultSubobject<UEWTraversalComponent>(TEXT("Traversal"));
 	Climb = CreateDefaultSubobject<UEWClimbComponent>(TEXT("Climb"));
+	Sit = CreateDefaultSubobject<UEWSitComponent>(TEXT("Sit"));
 	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
@@ -123,6 +125,15 @@ void AEWCharacter::DoMove(float Right, float Forward)
 	{
 		return;
 	}
+	// zittend: vooruit = opstaan
+	if (Sit->IsSeated())
+	{
+		if (Forward > 0.5f)
+		{
+			Sit->StandUp();
+		}
+		return;
+	}
 	// aan een richel: links/rechts schuiven, vooruit optrekken
 	if (Climb->IsClimbing())
 	{
@@ -151,6 +162,12 @@ void AEWCharacter::DoLook(float Yaw, float Pitch)
 
 void AEWCharacter::DoJumpStart()
 {
+	// zittend: opstaan
+	if (Sit->IsSeated())
+	{
+		Sit->StandUp();
+		return;
+	}
 	// aan een richel: optrekken
 	if (Climb->IsClimbing())
 	{
@@ -192,6 +209,12 @@ void AEWCharacter::DoSwapShoulder()
 
 void AEWCharacter::DoInteract()
 {
+	// zittend: E = opstaan
+	if (Sit->IsSeated())
+	{
+		Sit->StandUp();
+		return;
+	}
 	Interactor->Interact();
 }
 

@@ -197,7 +197,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         montage uit delen), hoger = reiken (PushButton_R / PressButton_L). De hand gaat naar de bovenkant van het
         voorwerp; de rug buigt voorover als de arm te kort is (`bReachWithBody`). Het voorwerp gaat mee in de hand
         en verdwijnt dan in de inventaris. Gemeten met `ew.TestInteract`: hand 9-18 cm van het doel op het
-        contactmoment. Nog: neerleggen, tafelhoogte/boven je hoofd testen, zware voorwerpen (> 10 kg) met twee
+        contactmoment. Gebruiker 2026-10-31: "het werkt". Nog: neerleggen, tafelhoogte/boven je hoofd testen, zware voorwerpen (> 10 kg) met twee
         handen tillen (toegevoegd 2026-10-31: de zak meel van 25 kg gaat nu met één hand). Wacht op test door de gebruiker)*
   - [x] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
         *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
@@ -212,6 +212,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         root motion), optrekken (W/spatie), loslaten (C). Grijpen vallend getest in PIE. Muurklimmen (vrij over
         een muur) en ladders nog niet: ladder-animaties zijn niet herhaalbaar op de plaats)*
   - [ ] Zitten en opstaan (bank, stoel, grond), ladders op en af
+        *(2026-10-31: zitten op een bank/stoel: `UEWSitComponent` + `AEWSeat` (bank 160 cm, zithoogte 45 cm, op
+        L_Proving_Flat bij x=-600, y=-350). Geen animatie voor gaan zitten: omdraaien -> begin van GASP-hurken tot
+        zithoogte (voeten schuiven naar de zitplek) -> AS_Sit_01 als loop; opstaan = GASP opstaan-uit-hurken met een
+        stap naar voren. E, spatie of vooruit = opstaan. Getest met `ew.TestInteract EWSeat` (screenshots zittend en
+        opstaand). Nog: zitten op de grond, andere zithoogtes dan 45 cm, ladders. Wacht op test door de gebruiker)*
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem

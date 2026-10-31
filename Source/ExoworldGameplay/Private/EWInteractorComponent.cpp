@@ -4,6 +4,8 @@
 #include "Engine/World.h"
 #include "EWInteractableComponent.h"
 #include "EWAnimInstance.h"
+#include "EWMontageUtils.h"
+#include "EWSitComponent.h"
 #include "EWInteractionPromptWidget.h"
 #include "GameFramework/Pawn.h"
 #include "Animation/AnimInstance.h"
@@ -184,42 +186,11 @@ void UEWInteractorComponent::StartAnimation()
 
 UAnimMontage* UEWInteractorComponent::MakeInteractionMontage(const FEWInteractionAnimation& Settings) const
 {
-	// zoals PlaySlotAnimationAsDynamicMontage, maar met een deel van de animatie en een eventueel vervolg
-	UAnimSequenceBase* First = Settings.Animation;
-	UAnimMontage* Montage = NewObject<UAnimMontage>();
-	Montage->SetSkeleton(First->GetSkeleton());
-	FSlotAnimationTrack& Track = Montage->SlotAnimTracks[0];
-	Track.SlotName = TEXT("DefaultSlot");
-
-	float Position = 0.f;
-	auto AddSegment = [&Track, &Position](UAnimSequenceBase* Animation, float Start, float End)
-	{
-		FAnimSegment Segment;
-		Segment.SetAnimReference(Animation, true);
-		const float Length = Animation->GetPlayLength();
-		Segment.AnimStartTime = FMath::Clamp(Start, 0.f, Length);
-		Segment.AnimEndTime = End > Segment.AnimStartTime ? FMath::Min(End, Length) : Length;
-		Segment.StartPos = Position;
-		Position += Segment.GetLength();
-		Track.AnimTrack.AnimSegments.Add(Segment);
+	const FEWMontagePart Parts[] = {
+		{ Settings.Animation, Settings.StartTime, Settings.EndTime },
+		{ Settings.FollowUp, 0.f, Settings.FollowUpEndTime },
 	};
-	AddSegment(First, Settings.StartTime, Settings.EndTime);
-	if (Settings.FollowUp)
-	{
-		AddSegment(Settings.FollowUp, 0.f, Settings.FollowUpEndTime);
-	}
-
-	Montage->SetCompositeLength(Position);
-
-	FCompositeSection Section;
-	Section.SectionName = TEXT("Default");
-	Section.Link(First, First->GetPlayLength());
-	Section.SetTime(0.f);
-	Montage->CompositeSections.Add(Section);
-
-	Montage->BlendIn.SetBlendTime(AnimationBlendIn);
-	Montage->BlendOut.SetBlendTime(AnimationBlendOut);
-	return Montage;
+	return EWMontage::Build(Parts, AnimationBlendIn, AnimationBlendOut);
 }
 
 FVector UEWInteractorComponent::GetHandTargetLocation() const
@@ -416,6 +387,29 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 			PC->SetControlRotation(FRotator(-20.f, (-Away).Rotation().Yaw + 35.f, 0.f));
 			Interactor->InteractWith(Candidate);
 			UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract: %s"), *Owner->GetActorNameOrLabel());
+
+			// ging de speler zitten: na 2,5 s een screenshot, dan opstaan en halverwege nog een screenshot
+			if (UEWSitComponent* Sit = Pawn->FindComponentByClass<UEWSitComponent>(); Sit && Sit->IsSeated())
+			{
+				TWeakObjectPtr<APlayerController> WeakPC = PC;
+				TWeakObjectPtr<UEWSitComponent> WeakSit = Sit;
+				auto Shot = [WeakPC, WeakSit](const TCHAR* Label)
+				{
+					if (APlayerController* Controller = WeakPC.Get())
+					{
+						const APawn* Seated = Controller->GetPawn();
+						UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract %s: zit=%d, root z=%.0f"), Label, WeakSit.IsValid() && WeakSit->IsSeated(),
+							Seated ? Seated->GetActorLocation().Z - Seated->GetSimpleCollisionHalfHeight() : 0.f);
+						Controller->ConsoleCommand(TEXT("HighResShot 1"));
+					}
+				};
+				FTimerManager& Timers = World->GetTimerManager();
+				// elke timer een eigen handle: SetTimer met een bestaande handle stopt de vorige
+				FTimerHandle ShotSeated, StandUp, ShotStanding;
+				Timers.SetTimer(ShotSeated, FTimerDelegate::CreateLambda([Shot]() { Shot(TEXT("zittend")); }), 2.5f, false);
+				Timers.SetTimer(StandUp, FTimerDelegate::CreateLambda([WeakSit]() { if (WeakSit.IsValid()) { WeakSit->StandUp(); } }), 3.5f, false);
+				Timers.SetTimer(ShotStanding, FTimerDelegate::CreateLambda([Shot]() { Shot(TEXT("opstaan")); }), 3.9f, false);
+			}
 			return;
 		}
 		FString Names;

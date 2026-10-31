@@ -53,11 +53,13 @@
 ## Wacht op de gebruiker
 - Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
   voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.
+- Zitten testen: bank op L_Proving_Flat (links van de start, x=-600 y=-350). E = gaan zitten; E, spatie of
+  vooruit = opstaan. Melden of het gaan zitten/opstaan natuurlijk genoeg oogt.
 - Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
   W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Contextuele animaties: oppakken (basis klaar, wacht op test; nog neerleggen en zwaar tillen), zitten/ladders.
-   Zitten: de pakketten hebben alleen zittend stilzitten (AS_Sit_01..04, bekken op 55 cm), geen gaan zitten/opstaan.
+1. Contextuele animaties: oppakken (nog neerleggen en zwaar tillen), zitten (bank klaar, wacht op test;
+   nog op de grond en andere hoogtes), ladders (ladder-animaties zijn niet herhaalbaar op de plaats).
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

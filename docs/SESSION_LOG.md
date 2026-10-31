@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-10-31 — Sessie 9: oppakken
+## 2026-10-31 — Sessie 9: oppakken en zitten
 - Claude draait nu vanuit een los PowerShell-venster; de editor openen/sluiten kost geen context meer.
   De Unreal-MCP is vanuit deze sessie bereikbaar via HTTP (JSON-RPC: initialize -> tools/call `call_tool`).
 - Animaties gemeten (`Tools/Unreal/measure_interaction_anims.py`, headless, ook met de editor open; gebruik
@@ -25,6 +25,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Screenshots komen in `%LOCALAPPDATA%\UnrealEngine\5.8\Saved\Screenshots\WindowsEditor`.
 - Resultaat: kistje hand 9 cm van het doel, zak meel 18 cm; screenshots tonen hurken, hand op het voorwerp en
   het voorwerp in de hand bij het opstaan.
+- Gebruiker: oppakken "het werkt". Let op: de editor start in `Lvl_ThirdPerson`; L_Proving_Flat is World
+  Partition, dus in de editor zie je de objecten pas na *Load Region*; in PIE streamen ze vanzelf.
+- `EWMontage::Build` (EWMontageUtils): gedeelde bouwer voor montages uit stukken (deel van een animatie, herhalingen).
+- Zitten: `UEWSitComponent` (op AEWCharacter) + `AEWSeat`. Omdraaien op 60 cm voor de zitplek (0,35 s), dan
+  Stand_to_Crouch 0-0,5 s (bekken ~53 cm) + AS_Sit_01 x1000 terwijl de actor naar zitplek + 17 cm schuift
+  (bekken zit in AS_Sit_01 17 cm achter de root; de root blijft op de vloer). Opstaan: Crouch_to_Stand 0,05-0,9 s
+  met 25 cm naar voren. De stoel wordt genegeerd door de capsule (`IgnoreActorWhenMoving`) tot de capsule er na
+  het opstaan vrij van is. Bank bezet = interactable uit.
+- MCP: `save_actor` faalt op een nieuwe World Partition-actor ("Asset does not exist"); `save_assets([])` werkt.
+- `ew.TestInteract` maakt bij zitten na 2,5 s een screenshot, staat na 3,5 s op en maakt na 3,9 s nog een screenshot.
 
 ---
 
