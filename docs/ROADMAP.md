@@ -176,7 +176,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       graden), de borst laat ademen (14 -> 45 per minuut) en bij lage stamina voorover laat hangen.
       Kijk-IK gezien in PIE; ademhaling/vermoeidheid nog te beoordelen door de gebruiker)*
       Gebruiker: "ziet er goed uit". Herstel na uitputting trager gemaakt (sprinten pas weer vanaf 50%).
-- [ ] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
+- [x] Interactiesysteem (deuren, voorwerpen oppakken, zitten, ladders), data-gedreven via tags
+      *(2026-10-31 afgevinkt: deuren, oppakken, zitten (bank) en ladders werken en zijn getest door de gebruiker)*
       *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
       bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
       Interaction.Door/Pickup/Sit/Ladder bestaan; zitten en ladders wachten op animaties (Game Animation Sample))*
@@ -207,13 +208,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         diepte en grond erachter; kiest hurdle/vault/mantle/hoge mantle (tot 2,6 m) en speelt de GASP-montages
         met Motion Warping (FrontLedge/BackLedge/BackFloor). Spatie. Testobstakels op L_Proving_Flat.
         Getest: "werkt nu goed" (na camera-fix en startmoment op afstand). GASP's eigen AC_TraversalLogic werkt alleen met LevelBlock_Traversable)*
-  - [ ] Klimmen: muren/randen beklimmen en langs een rand schuiven (FreeAnimationLibrary heeft klimanimaties)
+  - [x] Klimmen: muren/randen beklimmen en langs een rand schuiven (FreeAnimationLibrary heeft klimanimaties)
         *(2026-10-30: `UEWClimbComponent`: richel grijpen (springend 2,2-3,4 m of vallend), hangen, schuiven (A/D,
         root motion), optrekken (W/spatie), loslaten (C). Grijpen vallend getest in PIE. Muurklimmen (vrij over
         een muur) en ladders nog niet: ladder-animaties zijn niet herhaalbaar op de plaats)*
         *(2026-10-31: clippen in de muur bij schuiven opgelost: de mesh schuift van de muur af tot knieën en voeten
-        erbuiten blijven; gemeten met `ew.TestClimb`)*
-  - [ ] Zitten en opstaan (bank, stoel, grond), ladders op en af
+        erbuiten blijven; gemeten met `ew.TestClimb`. Schuifstappen vloeien in elkaar over, ook optrekken zonder
+        clippen. Gebruiker 2026-10-31: "het werkt perfect". Vrij over een muur klimmen staat in de backlog)*
+  - [x] Zitten en opstaan (bank, stoel, grond), ladders op en af
+        *(2026-10-31 afgevinkt voor bank en ladder (getest: "werkt perfect"); zitten op de grond staat in de backlog)*
         *(2026-10-31: zitten op een bank/stoel: `UEWSitComponent` + `AEWSeat` (bank 160 cm, zithoogte 45 cm, op
         L_Proving_Flat bij x=-600, y=-350). Geen animatie voor gaan zitten: omdraaien -> begin van GASP-hurken tot
         zithoogte (voeten schuiven naar de zitplek) -> AS_Sit_01 als loop; opstaan = GASP opstaan-uit-hurken met een
@@ -400,6 +403,21 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 - Boekdrukkunst als kennisbron (pamfletten verspreiden invloed)
 - Meerdere scheuren met eigen "tijdsklimaat"
 - Een NPC uit 2026 die de omgekeerde reis maakt
+
+*Toegevoegd door Claude (2026-10-31), ideeën die voortbouwen op het speler-werk van fase 1:*
+- **Zware voorwerpen dragen:** met twee handen tillen en dragen (langzamer lopen, geen sprinten, niet klimmen),
+  neerzetten met dezelfde hurk-overgang. Past bij het inventaris-gewicht.
+- **Neerleggen/werpen** vanuit de inventaris, met de oppak-animatie achterstevoren.
+- **Zitten op de grond en op randen** (benen over een muur of kade aan de IJssel laten hangen), andere zithoogtes.
+- **Vrij klimmen over ruwe muren** (stadsmuur, vakwerk) met handgrepen die per materiaal worden gevonden.
+- **Van bovenaf een ladder op** en een losse ladder (zonder muur) met een eigen afstap-animatie.
+- **Leunen en wachten:** tegen een muur of hek leunen als de speler een tijd stilstaat (idle-gedrag).
+- **Kou zichtbaar maken:** adem-wolkjes en rillen bij lage temperatuur, gekoppeld aan het Kou-attribuut.
+- **Natte en vuile kleding** na regen, modder of water (materiaalparameters per kledingstuk).
+- **Voorwerp bekijken:** opgepakte voorwerpen in de hand draaien en bekijken (de 16e-eeuwse blik op 2026-voorwerpen,
+  sluit aan op het Perceptiesysteem).
+- **Testcommando's uitbreiden tot automatische tests:** `ew.TestInteract`/`ew.TestClimb` meten nu al
+  hand-afstand, voethoogte en clippen; die metingen kunnen als regressietest bij elke build draaien.
 
 ## 12. Beslissingen
 **Besloten (2026-10-30):** titel **Exoworld** · Zwolle + Hattem, 1535 ↔ 2026 · hoofdpersoon
