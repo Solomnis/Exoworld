@@ -54,6 +54,8 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Blokmodel binnenstad Hattem** (2026-10-31): 278 huizen op de echte percelen, muur, 6 poorten, 10 torens,
+  kasteel, kerk. Gecontroleerd met opnames vanuit de lucht, bij de Dijkpoort en in een straat.
 - **Landschap Hattem 1535** (2026-10-31): kaart `Maps/Era1500/L_Hattem_1535` (World Partition), 2,5 × 2 km echte
   AHN4-hoogtes zonder kanaal/jachthaven/nieuwbouw, dageraadlicht. Script: `Tools/Terrain/` (README). Nog zonder
   materiaal (rastermateriaal) en zonder water.
@@ -71,13 +73,13 @@
   `ew.InteractDebug 1` voor metingen en screenshots.
 
 ## Wacht op de gebruiker
-- Optioneel: open `Maps/Era1500/L_Hattem_1535` en loop/vlieg rond (in de editor eerst *Load Region*, of gewoon Play).
+- Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
+  In de editor zie je het landschap pas na *Load Region* (World Partition-venster).
 - Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Blokmodel van de binnenstad op `L_Hattem_1535` (straten, Markt, kerkhof, muur, gracht, zes poorten, torens,
-   kasteel), op basis van de huidige plattegrond + stadsrekeningen 1460–1487.
-2. Daarna het landschapsmateriaal (modder, gras, zandpaden, nat) en water.
+1. Landschapsmateriaal (Substrate, RVT): modder, karrensporen, gras, plassen, natheid (roadmap fase 2).
+2. Daarna de modulaire bouwkit 1500 (Blender), die de blokken straat voor straat vervangt.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

@@ -1,0 +1,147 @@
+"""
+Blokmodel van de ommuurde binnenstad van Hattem (1535) als JSON voor Tools/Unreal/setup_hattem_blockout.py.
+
+Bronnen:
+- BAG-panden (PDOK WFS `bag:pand`, met bouwjaar): de huidige percelen volgen grotendeels de middeleeuwse
+  verkaveling, dus elk pand binnen de muur wordt een blok met een zadeldak (nok haaks op de straat);
+- muurring, poorten, torens en kasteel: ingetekend op de luchtfoto + AHN (de huidige gracht volgt de oude
+  loop), namen en ligging uit de stadsrekeningen 1460–1487 (referentieboek §2.1). Posities zijn schattingen.
+
+Gebruik:  python build_hattem_blockout.py [--download]
+Uitvoer:  Art/Terrain/Hattem_1535/blockout.json (RD-coördinaten, meters)
+"""
+import json, math, sys, urllib.request
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+RAW = REPO / "Art/Terrain/Hattem_raw"
+OUT = REPO / "Art/Terrain/Hattem_1535/blockout.json"
+BAG = RAW / "bag_panden.json"
+BAG_URL = ("https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&request=GetFeature&typeName=bag:pand"
+           "&bbox=201000,498500,201650,499020,urn:ogc:def:crs:EPSG::28992&outputFormat=application/json"
+           "&srsName=EPSG:28992&count=2000")
+
+# Binnenkant van de gracht = stadsmuur (RD, met de klok mee vanaf de westpunt). Ingetekend; ±5 m.
+RING = [(201167, 498802), (201180, 498850), (201220, 498877), (201270, 498882), (201320, 498882),
+        (201360, 498881), (201390, 498882), (201430, 498866), (201475, 498832), (201510, 498797),
+        (201524, 498765), (201525, 498730), (201517, 498700), (201492, 498665), (201465, 498632),
+        (201435, 498612), (201400, 498605), (201360, 498617), (201320, 498642), (201275, 498675),
+        (201230, 498705), (201190, 498740), (201171, 498775)]
+
+# Poorten: naam, RD-punt op de muur (stadsrekeningen; plek = waar de straat de stad uit gaat)
+GATES = [("Dijkpoort", (201385, 498882), "noord, naar de IJsseldijk; staat er nog (binnenpoort)"),
+         ("Hoenwaardsche poort", (201524, 498768), "oost, naar de Hoenwaard; naar het voorbeeld van de Sassenpoort"),
+         ("Waterpoort", (201519, 498705), "oost, trap naar de Streng"),
+         ("Nieuwstadpoort", (201392, 498606), "zuid, naar de Nieuwe Stad"),
+         ("Slotpoort", (201300, 498656), "zuidwest, tussen kasteel en stad"),
+         ("Dorppoort", (201168, 498800), "west, naar het oude dorp en de Veluwe")]
+
+# Torens in de muur (namen uit de rekeningen; plekken geschat, behalve waar de bron een richting geeft)
+TOWERS = [("Molentoren", (201178, 498840), "bij de perdemolen, ten noorden van de Dorppoort"),
+          ("Cleyne toirnken", (201250, 498881), ""), ("Knoekertstoren", (201330, 498882), ""),
+          ("Vryentoren", (201455, 498848), ""), ("Strengtoren", (201525, 498745), "aan de Streng"),
+          ("Bourgondische toren", (201505, 498683), ""), ("Verkentoren", (201465, 498632), "zuidoosthoek"),
+          ("Bolwerkstoren", (201430, 498610), ""), ("Lenartstoren", (201345, 498627), ""),
+          ("Nyentoren", (201200, 498730), "")]
+
+# Kasteel (Huis des hertogs, "Dikke Tinne", 1404): zuidwesthoek, binnen de muur, eigen gracht
+CASTLE = {"name": "Huis des hertogs (Sint-Lucia, Dikke Tinne)", "center": (201258, 498708), "size": (34, 30),
+          "keep": (16, 16, 22.0), "yaw_deg": 35.0}
+
+HOUSE_EAVE = 6.0          # m: twee bouwlagen
+ROOF_PITCH = 50.0         # graden
+MIN_AREA, MAX_AREA = 15.0, 500.0
+
+
+def point_in_poly(x, y, poly):
+    inside = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+def hull(points):
+    pts = sorted(set(points))
+    if len(pts) < 3:
+        return pts
+    cross = lambda o, a, b: (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def min_area_rect(points):
+    """Kleinste omsluitende rechthoek: (cx, cy, lengte, breedte, hoek van de lange zijde in graden)."""
+    h = hull(points)
+    best = None
+    for (x1, y1), (x2, y2) in zip(h, h[1:] + h[:1]):
+        a = math.atan2(y2 - y1, x2 - x1)
+        c, s = math.cos(a), math.sin(a)
+        us = [x * c + y * s for x, y in h]; vs = [-x * s + y * c for x, y in h]
+        area = (max(us) - min(us)) * (max(vs) - min(vs))
+        if best is None or area < best[0]:
+            best = (area, a, min(us), max(us), min(vs), max(vs))
+    _, a, u0, u1, v0, v1 = best
+    c, s = math.cos(a), math.sin(a)
+    uc, vc = (u0 + u1) / 2, (v0 + v1) / 2
+    cx, cy = uc * c - vc * s, uc * s + vc * c
+    L, W = u1 - u0, v1 - v0
+    ang = math.degrees(a)
+    if W > L:
+        L, W, ang = W, L, ang + 90
+    return cx, cy, L, W, ang
+
+
+def polygon_area(poly):
+    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def main():
+    if "--download" in sys.argv or not BAG.exists():
+        RAW.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(BAG_URL, BAG)
+    features = json.load(open(BAG, encoding="utf-8"))["features"]
+    cx0, cy0 = CASTLE["center"]; cr = max(CASTLE["size"]) * 0.75
+    houses, church, skipped = [], None, 0
+    for f in features:
+        g = f["geometry"]
+        rings = [g["coordinates"][0]] if g["type"] == "Polygon" else [p[0] for p in g["coordinates"]]
+        year = int(f["properties"].get("bouwjaar") or 2000)
+        for ring in rings:
+            pts = [(p[0], p[1]) for p in ring[:-1]]
+            area = polygon_area(pts)
+            mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            if not point_in_poly(mx, my, RING):
+                continue
+            if year < 1300 and area > 500:
+                church = {"footprint": pts, "rect": min_area_rect(pts), "bouwjaar": year,
+                          "id": f["properties"]["identificatie"]}
+                continue
+            if area < MIN_AREA or area > MAX_AREA or math.hypot(mx - cx0, my - cy0) < cr:
+                skipped += 1
+                continue
+            cx, cy, L, W, ang = min_area_rect(pts)
+            # zeer diepe smalle percelen: niet hoger dan een gewoon huis; brede panden iets lager dak
+            houses.append({"center": (round(cx, 2), round(cy, 2)), "length": round(L, 2), "width": round(W, 2),
+                           "yaw_deg": round(ang, 2), "eave": HOUSE_EAVE if W < 9 else HOUSE_EAVE - 0.5,
+                           "pitch": ROOF_PITCH, "bouwjaar": year, "area": round(area, 1),
+                           "id": f["properties"]["identificatie"]})
+    data = {"source": "BAG (PDOK) + stadsrekeningen Hattem 1460-1487; zie docs/research/REFERENTIEBOEK_1500.md",
+            "ring": RING, "wall": {"height": 7.0, "thickness": 1.5},
+            "gates": [{"name": n, "pos": p, "note": t} for n, p, t in GATES],
+            "towers": [{"name": n, "pos": p, "note": t} for n, p, t in TOWERS],
+            "castle": CASTLE, "church": church, "houses": houses}
+    OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    old = sum(1 for h in houses if h["bouwjaar"] < 1700)
+    print(f"{len(houses)} huizen ({old} van voor 1700), kerk {'gevonden' if church else 'NIET gevonden'}, "
+          f"{skipped} overgeslagen (te klein/groot of in het kasteel) -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()

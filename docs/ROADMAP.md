@@ -269,9 +269,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `Maps/Era1500/L_Hattem_1535` (World Partition, dageraad). Nog: oevers van de IJssel bijwerken (rechte rand
       bij de oude kanaalmonding, restjes kribben), zandpaden, dijk- en akkervormen; bos/heide/akkers komen met het
       landschapsmateriaal en PCG)*
-- [ ] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
+- [x] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
       torens en kasteel (Huis des hertogs) als eenvoudige vormen, op ware schaal
-      *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487)*
+      *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487.
+      Klaar 2026-10-31: 278 huizen op de BAG-percelen (nok haaks op de straat, panden van voor 1700 in baksteenkleur),
+      muurring met 100 stukken, 6 poorten (Hoenwaardsche poort groter met 4 hoektorens), 10 torens, kasteel met
+      voorburcht, kerk met westtoren. `Tools/Terrain/build_hattem_blockout.py` + `Tools/Unreal/setup_hattem_blockout.py`.
+      Plekken van poorten, torens en kasteel zijn schattingen; grote moderne panden zijn nog grote blokken)*
 - [ ] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
       plassen, natheid na regen
 - [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,

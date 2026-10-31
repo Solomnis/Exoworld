@@ -51,6 +51,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Screenshots van -game komen nu in `<project>/Saved/Screenshots/WindowsEditor`.
 - Screenshots: reliëf, dijk en stadsverhoging zichtbaar, lange ochtendschaduwen. Nog geen water/materiaal.
 - Ruwe data (`Art/Terrain/*_raw`, `.r16`, `.npy`) staat in .gitignore (opnieuw te maken); de PNG-hoogtekaart gaat via LFS.
+- Blokmodel: BAG-panden via PDOK-WFS (`bag:pand`, 746 rond de binnenstad, met bouwjaar: 1 van 1200 = de kerk,
+  2 uit de 15e, 15 uit de 16e, 45 uit de 17e eeuw). Muurring, poorten, torens en kasteel ingetekend op luchtfoto +
+  BAG (`build_hattem_blockout.py` -> `blockout.json`); huizen = kleinste omsluitende rechthoek per pand.
+  Kit `SM_Blockout_Box/Gable/Tower/Cone` (1 m, draaipunt onderaan) via `Tools/Blender/generators/blockout_kit.py`
+  en de bestaande pipeline; `scale_refs.py` draait `build()` nu alleen als hoofdscript (was bij import).
+- `-ExecutePythonScript` werkte niet toen de editor met een kaart als argument startte (geen [EW] in het log);
+  de gebruiker heeft het script zelf gestart (Output Log, Cmd: `py "<script>"`). De MCP heeft geen vrije Python
+  (alleen een sandbox), maar wel `CaptureViewport` (parameter `annotations` meegeven, anders een fout) voor opnames
+  vanuit de editor.
+- Overpass (OSM) reageerde traag/406; BAG via PDOK is beter (bouwjaren).
 - Metselverband: staand verband voor 1535 (kruisverband in Amsterdam pas vanaf ~1550), voegen platvol/dagstreep,
   rode rivierklei. Bouwkit in de roadmap aangepast.
 

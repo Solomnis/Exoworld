@@ -1,0 +1,240 @@
+"""
+Blokmodel (greybox) van de binnenstad van Hattem op L_Hattem_1535, uit Art/Terrain/Hattem_1535/blockout.json
+(gemaakt door Tools/Terrain/build_hattem_blockout.py). Vormen uit de kit SM_Blockout_* (Tools/Blender/generators/
+blockout_kit.py). Alles staat in de outliermap "Blockout/..." en wordt bij opnieuw draaien eerst verwijderd.
+
+Gebruik (editor, met of zonder de kaart open):  py "<repo>/Tools/Unreal/setup_hattem_blockout.py"
+"""
+import json
+import math
+import runpy
+import struct
+import sys
+from pathlib import Path
+
+import unreal
+
+REPO = Path(__file__).resolve().parents[2]
+TERRAIN = REPO / "Art/Terrain/Hattem_1535"
+MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
+KIT = "/Game/Exoworld/Shared/Debug"
+ORIGIN_RD = (201330.0, 498760.0)
+FOLDER = "Blockout"
+
+eal = unreal.EditorAssetLibrary
+actors_ss = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+
+
+# --- hoogte en coördinaten -------------------------------------------------------------------
+meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
+raw = (TERRAIN / f"heightmap_{meta['width_px']}x{meta['height_px']}.r16").read_bytes()
+
+
+def ground(x, y):
+    col = min(max(int(round(x - meta["rd_top_left"][0])), 0), meta["width_px"] - 1)
+    row = min(max(int(round(meta["rd_top_left"][1] - y)), 0), meta["height_px"] - 1)
+    v = struct.unpack_from("<H", raw, (row * meta["width_px"] + col) * 2)[0]
+    return (v - 32768) / 128.0 * meta["zscale_cm"] / 100.0
+
+
+def world(x, y, z):
+    return unreal.Vector((x - ORIGIN_RD[0]) * 100.0, (ORIGIN_RD[1] - y) * 100.0, z * 100.0)
+
+
+def rd_yaw(angle_deg):
+    """Hoek in RD (tegen de klok in vanaf oost) -> Unreal-yaw (Y = zuid)."""
+    return -angle_deg
+
+
+def corners(cx, cy, L, W, ang_deg):
+    a = math.radians(ang_deg); c, s = math.cos(a), math.sin(a)
+    return [(cx + u * c - v * s, cy + u * s + v * c) for u, v in ((-L/2, -W/2), (L/2, -W/2), (L/2, W/2), (-L/2, W/2))]
+
+
+# --- plaatsen --------------------------------------------------------------------------------
+meshes = {}
+materials = {}
+
+
+def mesh(name):
+    if name not in meshes:
+        meshes[name] = eal.load_asset(f"{KIT}/{name}")
+    return meshes[name]
+
+
+def mat(name):
+    if name not in materials:
+        materials[name] = eal.load_asset(f"{KIT}/Materials/{name}")
+    return materials[name]
+
+
+def place(kind, x, y, z, yaw, scale, label, folder, material=None):
+    actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, z), unreal.Rotator(0, 0, yaw))
+    comp = actor.static_mesh_component
+    comp.set_static_mesh(mesh(kind))
+    actor.set_actor_scale3d(unreal.Vector(*scale))
+    if material:
+        comp.set_material(0, mat(material))
+    actor.set_actor_label(label)
+    actor.set_folder_path(f"{FOLDER}/{folder}")
+    return actor
+
+
+def house(h):
+    (cx, cy), L, W = h["center"], h["length"], h["width"]
+    pts = corners(cx, cy, L, W, h["yaw_deg"])
+    g_min = min(ground(*p) for p in pts + [(cx, cy)])
+    eave = ground(cx, cy) + h["eave"]
+    base = g_min - 0.5
+    yaw = rd_yaw(h["yaw_deg"])
+    old = h["bouwjaar"] < 1700
+    place("SM_Blockout_Box", cx, cy, base, yaw, (L, W, eave - base), f"Huis_{h['id'][-6:]}",
+          "Huizen", "M_Debug_Brick" if old else None)
+    # nok langs de lange as (haaks op de straat): de topgevels staan aan de korte kanten
+    rise = W / 2 * math.tan(math.radians(h["pitch"]))
+    place("SM_Blockout_Gable", cx, cy, eave, yaw, (L + 0.3, W + 0.6, rise), f"Dak_{h['id'][-6:]}", "Huizen")
+
+
+def ring_segments(ring):
+    return list(zip(ring, ring[1:] + ring[:1]))
+
+
+def wall(data, gates, towers):
+    hgt, thick = data["wall"]["height"], data["wall"]["thickness"]
+    gate_pts = [g["pos"] for g in gates]
+    n = 0
+    for (x1, y1), (x2, y2) in ring_segments(data["ring"]):
+        length = math.hypot(x2 - x1, y2 - y1)
+        pieces = max(1, int(math.ceil(length / 10.0)))
+        ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        for i in range(pieces):
+            t0, t1 = i / pieces, (i + 1) / pieces
+            ax, ay = x1 + (x2 - x1) * t0, y1 + (y2 - y1) * t0
+            bx, by = x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1
+            mx, my = (ax + bx) / 2, (ay + by) / 2
+            if any(math.hypot(mx - gx, my - gy) < 7.5 for gx, gy in gate_pts):
+                continue   # opening voor de poort
+            g0 = min(ground(ax, ay), ground(bx, by), ground(mx, my)) - 1.0
+            top = ground(mx, my) + hgt
+            place("SM_Blockout_Box", mx, my, g0, rd_yaw(ang), (length / pieces + 0.4, thick, top - g0),
+                  f"Muur_{n:03d}", "Muur", "M_Debug_Brick")
+            n += 1
+    return n
+
+
+def wall_angle_at(ring, x, y):
+    best = None
+    for (x1, y1), (x2, y2) in ring_segments(ring):
+        dx, dy = x2 - x1, y2 - y1
+        t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+        d = math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+        if best is None or d < best[0]:
+            best = (d, math.degrees(math.atan2(dy, dx)))
+    return best[1]
+
+
+def gate(g, ring):
+    x, y = g["pos"]
+    ang = wall_angle_at(ring, x, y)
+    yaw = rd_yaw(ang)
+    big = g["name"].startswith("Hoenwaard")       # naar het voorbeeld van de Sassenpoort
+    w_along, depth, height = (12.0, 12.0, 16.0) if big else (9.0, 10.0, 13.0)
+    passage_w, passage_h = 3.6, 4.5
+    pier = (w_along - passage_w) / 2
+    base = min(ground(x, y), ground(x + 4, y + 4), ground(x - 4, y - 4)) - 1.0
+    top = ground(x, y) + height
+    a = math.radians(ang); c, s = math.cos(a), math.sin(a)
+    name = g["name"].replace(" ", "")
+    for side in (-1, 1):
+        off = side * (passage_w / 2 + pier / 2)
+        place("SM_Blockout_Box", x + off * c, y + off * s, base, yaw, (pier, depth, top - base),
+              f"{name}_Pijler{'L' if side < 0 else 'R'}", "Poorten", "M_Debug_Brick")
+    place("SM_Blockout_Box", x, y, ground(x, y) + passage_h, yaw, (passage_w + 0.2, depth, height - passage_h),
+          f"{name}_Boog", "Poorten", "M_Debug_Brick")
+    place("SM_Blockout_Gable", x, y, top, yaw, (w_along + 0.4, depth + 0.4, 6.0 if big else 5.0), f"{name}_Dak", "Poorten")
+    if big:
+        for u in (-1, 1):
+            for v in (-1, 1):
+                px = x + u * w_along / 2 * c - v * depth / 2 * s
+                py = y + u * w_along / 2 * s + v * depth / 2 * c
+                place("SM_Blockout_Tower", px, py, base, 0, (3.5, 3.5, top - base + 2.0), f"{name}_Hoektoren", "Poorten",
+                      "M_Debug_Brick")
+                place("SM_Blockout_Cone", px, py, top + 2.0, 0, (3.9, 3.9, 4.0), f"{name}_Hoektorendak", "Poorten")
+
+
+def tower(t):
+    x, y = t["pos"]
+    base = ground(x, y) - 1.0
+    top = ground(x, y) + 11.0
+    name = t["name"].replace(" ", "")
+    place("SM_Blockout_Tower", x, y, base, 0, (7.0, 7.0, top - base), name, "Torens", "M_Debug_Brick")
+    place("SM_Blockout_Cone", x, y, top, 0, (7.8, 7.8, 5.0), f"{name}_Dak", "Torens")
+
+
+def castle(c):
+    x, y = c["center"]; sx, sy = c["size"]; kx, ky, kh = c["keep"]
+    yaw = rd_yaw(c["yaw_deg"])
+    a = math.radians(c["yaw_deg"]); co, si = math.cos(a), math.sin(a)
+    g = ground(x, y)
+    place("SM_Blockout_Box", x, y, g - 1.0, yaw, (kx, ky, kh + 1.0), "Kasteel_DikkeTinne", "Kasteel", "M_Debug_Brick")
+    place("SM_Blockout_Gable", x, y, g + kh, yaw, (kx + 0.4, ky + 0.4, 6.0), "Kasteel_DikkeTinne_Dak", "Kasteel")
+    # ringmuur van de voorburcht
+    for u, v, L, W in ((0, -sy / 2, sx, 1.5), (0, sy / 2, sx, 1.5), (-sx / 2, 0, 1.5, sy), (sx / 2, 0, 1.5, sy)):
+        px, py = x + u * co - v * si, y + u * si + v * co
+        place("SM_Blockout_Box", px, py, g - 1.0, yaw, (L, W, 8.0 + 1.0), "Kasteel_Ringmuur", "Kasteel", "M_Debug_Brick")
+
+
+def church(ch):
+    cx, cy, L, W, ang = ch["rect"]
+    g = ground(cx, cy)
+    yaw = rd_yaw(ang)
+    place("SM_Blockout_Box", cx, cy, g - 1.0, yaw, (L, W, 13.0), "Kerk_Schip", "Kerk", "M_Debug_Brick")
+    place("SM_Blockout_Gable", cx, cy, g + 12.0, yaw, (L + 0.4, W + 0.8, W / 2 * math.tan(math.radians(55))), "Kerk_Dak", "Kerk")
+    # toren (tufsteen, 12e eeuw) aan de westkant van de lange as
+    a = math.radians(ang); c, s = math.cos(a), math.sin(a)
+    sign = -1 if c >= 0 else 1                    # het uiteinde met de kleinste x = west
+    # het BAG-pand bevat de toren al: toren binnen de westkant van de plattegrond
+    tx, ty = cx + sign * (L / 2 - 4.5) * c, cy + sign * (L / 2 - 4.5) * s
+    place("SM_Blockout_Box", tx, ty, g - 1.0, yaw, (9.0, 9.0, 27.0), "Kerk_Toren", "Kerk", "M_Debug_Neutral")
+    place("SM_Blockout_Cone", tx, ty, g + 26.0, 0, (10.0, 10.0, 14.0), "Kerk_Torenspits", "Kerk")
+
+
+def main():
+    # kit importeren (alleen wat gewijzigd is)
+    saved = sys.argv
+    sys.argv = [str(Path(__file__).with_name("import_assets.py")), "--filter", "Blockout"]
+    try:
+        runpy.run_path(sys.argv[0], run_name="__main__")
+    finally:
+        sys.argv = saved
+
+    levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    world_now = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    if not world_now or world_now.get_path_name().split(".")[0] != MAP_PATH:
+        levels.load_level(MAP_PATH)
+
+    old = [a for a in actors_ss.get_all_level_actors() if str(a.get_folder_path()).startswith(FOLDER)]
+    if old:
+        actors_ss.destroy_actors(old)
+
+    data = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    with unreal.ScopedSlowTask(len(data["houses"]) + 30, "Blokmodel Hattem") as task:
+        task.make_dialog(False)
+        for h in data["houses"]:
+            house(h)
+            task.enter_progress_frame(1)
+        walls = wall(data, data["gates"], data["towers"])
+        for g in data["gates"]:
+            gate(g, data["ring"])
+        for t in data["towers"]:
+            tower(t)
+        castle(data["castle"])
+        if data.get("church"):
+            church(data["church"])
+
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    unreal.log_warning(f"[EW] blokmodel Hattem: {len(data['houses'])} huizen, {walls} muurstukken, "
+                       f"{len(data['gates'])} poorten, {len(data['towers'])} torens, kasteel, kerk")
+
+
+main()
