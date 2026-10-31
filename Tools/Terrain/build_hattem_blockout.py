@@ -102,6 +102,33 @@ def polygon_area(poly):
     return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]))) / 2
 
 
+def _inside_rect(px, py, h, margin=0.0):
+    (cx, cy), L, W = h["center"], h["length"], h["width"]
+    a = math.radians(h["yaw_deg"]); c, s = math.cos(a), math.sin(a)
+    u, v = (px - cx) * c + (py - cy) * s, -(px - cx) * s + (py - cy) * c
+    return abs(u) <= L / 2 + margin and abs(v) <= W / 2 + margin
+
+
+def assign_house_types(houses):
+    """Straatkant (front: +1 = in de richting van yaw_deg, -1 = andersom), geveltype en dak, vast per pand-id.
+    Straatkant = de topgevel waar 3 m ervoor geen ander huis staat. Geveltype: houten voorgevel (gewoon in 1535),
+    bakstenen trapgevel voor brede/oude panden. Dak: meest riet, soms holle pannen (rijker, of trapgevel)."""
+    for h in houses:
+        (cx, cy), L = h["center"], h["length"]
+        a = math.radians(h["yaw_deg"]); c, s = math.cos(a), math.sin(a)
+        free = {}
+        for sign in (1, -1):
+            px, py = cx + sign * (L / 2 + 3.0) * c, cy + sign * (L / 2 + 3.0) * s
+            free[sign] = point_in_poly(px, py, RING) and not any(
+                o is not h and _inside_rect(px, py, o) for o in houses)
+        h["front"] = 1 if free[1] or not free[-1] else -1
+        r = (int(h["id"][-6:]) * 2654435761 % 1000) / 1000.0         # vaste "willekeur" per pand
+        h["facade"] = "trapgevel" if h["width"] >= 7.0 and (h["bouwjaar"] < 1700 or r < 0.2) else "hout"
+        h["roof"] = "pannen" if r < (0.55 if h["facade"] == "trapgevel" else 0.25) else "riet"
+        h["chimney"] = r > 0.3
+        h["seed"] = int(h["id"][-6:])
+
+
 def main():
     if "--download" in sys.argv or not BAG.exists():
         RAW.mkdir(parents=True, exist_ok=True)
@@ -132,6 +159,7 @@ def main():
                            "yaw_deg": round(ang, 2), "eave": HOUSE_EAVE if W < 9 else HOUSE_EAVE - 0.5,
                            "pitch": ROOF_PITCH, "bouwjaar": year, "area": round(area, 1),
                            "id": f["properties"]["identificatie"]})
+    assign_house_types(houses)
     data = {"source": "BAG (PDOK) + stadsrekeningen Hattem 1460-1487; zie docs/research/REFERENTIEBOEK_1500.md",
             "ring": RING, "wall": {"height": 7.0, "thickness": 1.5},
             "gates": [{"name": n, "pos": p, "note": t} for n, p, t in GATES],

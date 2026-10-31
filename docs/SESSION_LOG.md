@@ -82,6 +82,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (`WorldPartitionBlueprintLibrary.load_actors`), dan wisselen en alles opslaan.
 - Eerste versie te geel/woestijnachtig van boven (de grastexture is bruin door blad) -> `Tint_Gras` (0.72, 1.12,
   0.62) en gras in de verte (50->300 m) naar de gemiddelde kleur. Screenshots: groene weide dichtbij, egaal ver weg.
+- Bouwkit/huizen: brickbond-texturen van Poly Haven zijn modern halfsteens -> eigen generator
+  (`Tools/Textures/gen_materials_1535.py`): staand verband (strek/kop om en om, koppen recht boven elkaar, kop-laag
+  kwart steen verschoven), handgevormde randen (ruis), afgebrokkelde hoeken, verweerde kalkvoeg; riet (stengels
+  nok->goot in gangen); holle pannen (S-profiel ook in de kleur). Straatkant per huis = topgevel waar 3 m ervoor
+  geen ander huis staat (221x +, 57x -). Typen: 173 hout/riet, 34 hout/pannen, 52 trapgevel/pannen, 19 trapgevel/riet.
+- Valkuil: `TextureSampleParameter2D` zonder standaardtexture -> `M_EW_Surface` compileert niet (alle instanties
+  vallen terug op het raster, zonder duidelijke fout in het log). Oplossing: standaardtexture op elke parameter.
+- Screenshots: straat met trapgevels, pannendaken, kruiskozijnen en luiken; luchtopname met 270 huizen.
 - Gebruiker: "gebruik GitHub voornamelijk om je context te behouden en laat de modellen in Unreal" -> `Content/`,
   `Art/**/*.blend` en de hoogtekaart-PNG uit de index (`git rm --cached`, 1605 bestanden; lokaal bewaard) en in
   .gitignore. Al geüploade LFS-objecten (~274 MB) blijven in de geschiedenis staan.

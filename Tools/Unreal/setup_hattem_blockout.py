@@ -80,8 +80,22 @@ def place(kind, x, y, z, yaw, scale, label, folder, material=None):
     return actor
 
 
+HOUSE_DIR = "/Game/Exoworld/Era1500/Architecture"
+
+
 def house(h):
     (cx, cy), L, W = h["center"], h["length"], h["width"]
+    # echt huismodel (Tools/Blender/generators/hattem_houses.py), straatkant = lokale +X
+    path = f"{HOUSE_DIR}/SM_Huis_{h['id'][-6:]}"
+    if eal.does_asset_exist(path):
+        if path not in meshes:
+            meshes[path] = eal.load_asset(path)
+        yaw = rd_yaw(h["yaw_deg"]) + (180.0 if h.get("front", 1) < 0 else 0.0)
+        actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(cx, cy, ground(cx, cy)), unreal.Rotator(0, 0, yaw))
+        actor.static_mesh_component.set_static_mesh(meshes[path])
+        actor.set_actor_label(f"Huis_{h['id'][-6:]}")
+        actor.set_folder_path(f"{FOLDER}/Huizen")
+        return
     pts = corners(cx, cy, L, W, h["yaw_deg"])
     g_min = min(ground(*p) for p in pts + [(cx, cy)])
     eave = ground(cx, cy) + h["eave"]

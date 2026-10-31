@@ -64,3 +64,5 @@ Content/
 Art/**/*.blend
 Art/**/*.blend1
 Art/Terrain/**/heightmap_*.png
+Art/Textures/Era1500/*/
+Art/Textures/Shared/Bouw/*/

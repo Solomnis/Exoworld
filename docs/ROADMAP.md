@@ -283,11 +283,18 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       straten binnen de muur, 19 oude routes uit het NWB). Gras: tint, macrovariatie, egaal in de verte.
       Parameter Natheid (donkerder/gladder op modder en paden). Nog niet: runtime virtual texturing,
       hoogte-gemengde overgangen, echte plassen, minder herhaling op paden; dat volgt bij de optimalisatie/M2)*
-- [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
+- [x] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
       *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen
       Duits sierlijk vakwerk; stadshuizen = houten voorgevel tussen bakstenen zijmuren; baksteen ~30x15x8,5 cm;
       verband nog te verifiëren)*
+      *(2026-10-31 v1: huizengenerator `Tools/Blender/generators/hattem_houses.py` bouwt per BAG-perceel een huis uit
+      vaste bouwdelen (bakstenen zij-/achtermuren, houten voorgevel met overstek of bakstenen trapgevel, kruiskozijnen
+      met glas-in-lood en luiken, deur, riet- of pannendak, schoorsteen); 278 huizen, ~800 driehoeken, Nanite.
+      Eigen texturen `Tools/Textures/gen_materials_1535.py` (baksteen staand verband klein/groot, riet, holle pannen),
+      eiken/leem van Poly Haven; `M_EW_Surface` + instanties, `M_EW_GlasInLood`. Alles in één keer:
+      `Tools/Unreal/setup_hattem_town.py`. Nog niet: slijtage-/vuilmaskers, vakwerk met leem bij boerderijen,
+      variatie in gevelhoogte en dakhelling, interieurs)*
 - [ ] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes

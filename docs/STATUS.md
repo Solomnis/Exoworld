@@ -55,6 +55,9 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Huizen van Hattem v1** (2026-10-31): 270 echte huizen op de BAG-percelen (houten voorgevels en trapgevels,
+  riet/pannen, kruiskozijnen met glas-in-lood en luiken), eigen 1535-texturen (baksteen staand verband, riet,
+  holle pannen). Opnieuw maken: zie roadmap (bouwkit) en `Tools/Unreal/setup_hattem_town.py`.
 - **Landschapsmateriaal v1** (2026-10-31): gras/modder/zand/bosgrond/pad met een berekend masker (oevers,
   uiterwaard, hoge grond, straten, oude routes). Zie roadmap voor wat nog ontbreekt.
 - **Blokmodel binnenstad Hattem** (2026-10-31): 278 huizen op de echte percelen, muur, 6 poorten, 10 torens,
@@ -84,6 +87,7 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Modulaire bouwkit 1500 (Blender), die de blokken straat voor straat vervangt (roadmap fase 2).
-2. Daarna kernpanden, rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
+1. Kernpanden: kerk met tufstenen toren, stadsmuur + poorten (Dijkpoort, Hoenwaardsche poort), torens, kasteel
+   (nu nog blokken), daarna molen, herberg, smidse, boerderijen (roadmap fase 2).
+2. Daarna rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

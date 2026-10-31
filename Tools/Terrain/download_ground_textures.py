@@ -23,6 +23,11 @@ LAYERS = {
     "Bosgrond": "forrest_ground_01",
     "Pad": "brown_mud_dry",
 }
+# bouwmaterialen (gebruik: --bouw): eiken planken/balken en leem/kalkpleister
+BUILD = {
+    "Eiken": "weathered_brown_planks",
+    "Leem": "white_rough_plaster",
+}
 MAPS = {"Diffuse": "diff", "nor_dx": "nor_dx", "arm": "arm", "Displacement": "disp"}
 
 
@@ -32,9 +37,14 @@ def get_json(url):
 
 
 def main():
+    import sys
+    global OUT
+    layers = LAYERS
+    if "--bouw" in sys.argv:
+        OUT, layers = REPO / "Art/Textures/Shared/Bouw", BUILD
     OUT.mkdir(parents=True, exist_ok=True)
     sources = {}
-    for layer, asset in LAYERS.items():
+    for layer, asset in layers.items():
         files = get_json(f"{API}/files/{asset}")
         info = get_json(f"{API}/info/{asset}")
         folder = OUT / asset

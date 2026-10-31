@@ -1,0 +1,23 @@
+{
+  "Eiken": {
+    "id": "weathered_brown_planks",
+    "name": "Weathered Brown Planks",
+    "size_m": 1.8,
+    "authors": [
+      "Dimitrios Savva",
+      "Rico Cilliers"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/weathered_brown_planks"
+  },
+  "Leem": {
+    "id": "white_rough_plaster",
+    "name": "White Rough Plaster",
+    "size_m": 1.0,
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/white_rough_plaster"
+  }
+}
