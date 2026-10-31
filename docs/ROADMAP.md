@@ -259,8 +259,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-10-31 v1: `docs/research/REFERENTIEBOEK_1500.md`, 20 bronnen, met zekerheid per feit. Voorstel
       M2-gebied: IJsselkant van Hattem (heide -> beek/watermolen -> enk/boerderijen -> Dijkpoort/kerk -> dijk -> IJssel).
       Open vragen staan in §7 en worden per onderdeel afgewerkt)*
-- [ ] Metselverband en baksteenkleur rond 1535 verifiëren vóór de bakstenen textuur
-      *(toegevoegd 2026-10-31: "kruisverband" in de bouwkit is niet bevestigd voor de 16e eeuw)*
+- [x] Metselverband en baksteenkleur rond 1535 verifiëren vóór de bakstenen textuur
+      *(toegevoegd 2026-10-31: "kruisverband" in de bouwkit is niet bevestigd voor de 16e eeuw.
+      Klaar 2026-10-31: **staand verband** (kruisverband pas ~1550), platvolle voegen, rode rivierklei,
+      groot formaat voor muren/poorten/kerk en klein voor huizen; referentieboek §4.2)*
 - [ ] Landschap ~2×1 km rond Hattem: rivier/gracht, polder (Hoenwaard), bos, heide, akkers (enk), dijk, zandpad
       *(2026-10-31: gebied vergroot op verzoek van de gebruiker, met de hele binnenstad; zie DECISIONS)*
 - [ ] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
@@ -268,7 +270,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487)*
 - [ ] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
       plassen, natheid na regen
-- [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in kruisverband, rieten daken,
+- [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
       *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen
       Duits sierlijk vakwerk; stadshuizen = houten voorgevel tussen bakstenen zijmuren; baksteen ~30x15x8,5 cm;

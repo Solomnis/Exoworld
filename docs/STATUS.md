@@ -54,6 +54,7 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Metselwerk 1535 uitgezocht**: staand verband (kruisverband pas ~1550), platvolle voegen, rode rivierklei.
 - **M2-gebied gekozen** (2026-10-31, gebruiker): Hattem met de hele ommuurde binnenstad + de IJsselkant, ~2×1 km.
 - **Referentieboek 1535 v1** (2026-10-31): `docs/research/REFERENTIEBOEK_1500.md`: politiek, Hattem, Zwolle,
   bouwen, landschap, voorstel M2-gebied, open vragen, 20 bronnen.
@@ -72,7 +73,6 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Metselverband/baksteen verifiëren (roadmap-punt).
-2. Landschap ~2×1 km rond Hattem (hoogtes uit AHN-gegevens) en het blokmodel van de binnenstad
+1. Landschap ~2×1 km rond Hattem (hoogtes uit AHN-gegevens) en het blokmodel van de binnenstad
    (plattegrond uit de kadasterkaart + stadsrekeningen 1460–1487).
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

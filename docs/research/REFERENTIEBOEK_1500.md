@@ -105,9 +105,19 @@ Hoefer, *De rekeningen der stad Hattem 1460–1487* (1895), met zijn toelichting
 - Formaat in het noorden tot in de 16e eeuw: ongeveer **30–32 × 14–16 × 8–9 cm** ("kloostermoppen", een
   19e-eeuwse naam); vanuit het zuiden komt sinds 1325 een kleiner formaat op [17] ✅
 - Steenhoogte en kleur variëren per partij; lokaal gebakken (vgl. de Hoenwaard bij Hattem [7]).
-- **Metselverband:** de roadmap noemt "kruisverband". Voor de 16e eeuw is dat **nog niet bevestigd**; mogelijk
-  past staand verband of wild/Vlaams verband beter. Uitzoeken voordat de bakstenen textuur gemaakt wordt
-  (bron om te lezen: Orsel, *Metselwerk in Leiden*) [17] ❓
+- **Metselverband (uitgezocht 2026-10-31):** Vlaams en Noors verband zijn 13e/14e-eeuws en na 1325 zeldzaam.
+  **Staand verband** (strek- en koplagen om en om, de koppen recht boven elkaar) komt in de 15e/16e eeuw op; de
+  Waag in Amsterdam (~1480) staat in staand verband. **Kruisverband** wordt in Amsterdam pas **vanaf ~1550**
+  gewoon (elders noemen bronnen zelfs de late 17e eeuw) [23][24] ✅ (bronnen verschillen over kruisverband ⚠️)
+  → **Keuze voor 1535: staand verband.** Voor oudere bouw (muren, poorten, kerk) mag het onregelmatiger zijn.
+- **Voegen:** geen aparte voeg. De specie is bij het metselen **platvol** afgestreken of met een **dagstreep**;
+  een uitgesneden voeg komt pas in de tweede helft van de 17e eeuw [23] ✅. Kalkmortel, licht grijs/gebroken wit ❓
+- **Kleur:** rivierklei (zoals bij de IJssel) geeft **rodere** stenen; verschillen in de oventemperatuur geven
+  kleurvariatie binnen één muur [23] ✅
+- **Formaat per gebruik:** Hattem kocht in 1470 **"groote stenen"** bij Windesheim [21], dus er bestond een groot
+  formaat naast een kleiner formaat. Amsterdam ~1480: 22–25 cm lang en 5,5 cm dik [23]; het noorden tot in de
+  16e eeuw ~30–32 × 14–16 × 8–9 cm [17]. → **Keuze:** groot formaat (~29 × 14 × 8 cm) voor muren, poorten, torens
+  en de kerk; kleiner formaat (~23 × 11 × 5,5 cm) voor huizen ❓ (verdeling is een aanname)
 - Natuursteen voor details (lijsten, kozijnen, kerktracering): waarschijnlijk **Bentheimer zandsteen**, en
   **tufsteen** voor oudere bouw (Hattemse toren [7]) ✅ tufsteen / ❓ Bentheimer
 
@@ -160,7 +170,7 @@ historisch verdedigbare plek.
   belichtingsdoel van M2 natuurlijk.
 
 ## 7. Nog uitzoeken (volgorde van belang voor fase 2)
-1. Metselverband en baksteenkleur in de IJsselsteden rond 1535 (Orsel; monumentenregister Deventer/Zwolle).
+1. ~~Metselverband en baksteenkleur~~ (uitgezocht: staand verband, platvolle voegen, rode rivierklei; §4.2).
 2. Hattem na 1528: bleef het Gelders? Namen van de vier poorten. Een kaart (Jacob van Deventer maakte rond
    1558–1573 stadsplattegronden; Zwolle staat erin [20]; Hattem nog niet gevonden).
 3. De loop van de IJssel, de dijk en de uiterwaarden bij Hattem rond 1535 (historische kaarten, AHN-hoogtes).
@@ -189,6 +199,8 @@ historisch verdedigbare plek.
 17. Baksteenformaten — https://www.grotekerk-dordrecht.nl/wp-content/uploads/2026/02/METSELTEKENS.pdf ; https://www.erfgoedleiden.nl/images/uploads/2020/BOL20_Metselwerk_in_Leiden.pdf
 18. Hallehuis / los hoes — https://dbnl.org/tekst/fock001duiz01_01/fock001duiz01_01_0046.php
 19. Veluwe: schapen, plaggen, enken, stuifzand — https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/1999/Lascaris_M._-_Zandverstuivingen_op_de_noordwestelijke_Veluwe_-_jaargang_1999-2.pdf ; https://download.boekhuis.nl/9789462584839_fragm-docb.pdf
+23. Vrienden van de Amsterdamse Binnenstad, *Oog voor detail: oud metselwerk* — https://www.amsterdamsebinnenstad.nl/binnenstad/254/metselwerk.php
+24. Metselverbanden: Landschapsbeheer Zeeland — https://landschapsbeheerzeeland.nl/sites/default/files/2018-04/slz_1_metselen_lr.pdf ; Súdwest-Fryslân — https://sudwestfryslan.nl/publicatie/het-detail-metselverbanden ; BOEi — https://www.boei.nl/mensen-vertellen/metselverbanden-klezoor-die-erop-let/
 21. F.A. Hoefer, *De rekeningen der stad Hattem 1460–1487*, Bijdragen en Mededeelingen van het Historisch Genootschap 16 (1895) — https://dbnl.org/tekst/_bij005189501_01/_bij005189501_01_0005.php
 22. Bestemmingsplan Binnenstad Hattem / cultuurhistorisch advies 2010 — https://ruimtelijkeplannen.nl/documents/NL.IMRO.0244.bpBinnenstad-0003/vb_NL.IMRO.0244.bpBinnenstad-0003.pdf
 20. Jacob van Deventer — https://en.wikipedia.org/wiki/Jacob_van_Deventer_(cartographer) ; https://pure.uva.nl/ws/files/37451056/RUTTE_VANNIEUWENHUYZEstedenatlas_jacob_van_deventer_full.pdf

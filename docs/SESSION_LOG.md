@@ -31,6 +31,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   riet/stro nog gewoon (Zwolle 1460s), glas-in-lood direct in kruiskozijnen. Landschap: 111.000 schapen op de
   Veluwe (1526), potstal/plaggen, enken, stuifzand, minder bos dan nu. Voorstel M2-gebied: IJsselkant van Hattem.
   Geen bron gevonden voor het metselverband -> roadmap-punt toegevoegd.
+- Gebruiker: gebied goed, maar ook het **centrum van Hattem** erbij -> ~2×1 km, stad op ware schaal, landschap
+  ingekort (DECISIONS). Bron gevonden: Hoefer, *De rekeningen der stad Hattem 1460–1487* (DBNL): zes poorten
+  (o.a. de Hoenwaardsche poort naar het voorbeeld van de Sassenpoort), elf torennamen, een dubbele gracht,
+  het kasteel in de zuidwesthoek, een tichelwerk, "groote stenen" van Windesheim, pannen en leien. Roadmap-punt
+  toegevoegd: blokmodel van de hele binnenstad.
+- Metselverband: staand verband voor 1535 (kruisverband in Amsterdam pas vanaf ~1550), voegen platvol/dagstreep,
+  rode rivierklei. Bouwkit in de roadmap aangepast.
 
 ---
 
