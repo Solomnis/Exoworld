@@ -123,6 +123,7 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoInteract();
+	void DoPutDown();
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoQuickSave();
@@ -174,6 +175,10 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> QuickSaveAction;
+
+	/** Neerleggen (G / D-pad omlaag): de laatst opgepakte stapel, een stuk tegelijk. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> PutDownAction;
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> QuickLoadAction;

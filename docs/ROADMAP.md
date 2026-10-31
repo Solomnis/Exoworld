@@ -184,13 +184,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] **Contextuele animaties** bij interacties en contact met de wereld *(toegevoegd 2026-10-30 op verzoek
       van de gebruiker)*. Motion Warping zodat hand/voet precies op het object komt; animatie per
       interactietag (data-gedreven, zelfde systeem als de interactie):
-  - [ ] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
+  - [x] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
         *(2026-10-30: hand tegen de muur via de lichaamslaag (traces vooruit/schuin, alleen langzaam en op de muur af);
         wegduwen en schouder-botsing nog niet. Wacht op test door de gebruiker)*
         *(2026-10-31: schouder-botsing (romp draait kort weg en buigt iets achterover als een schouder al lopend iets
         raakt; alleen bij het begin van het contact) en wegduwen: `AEWPushable` (kist 30 kg met natuurkunde), duwkracht
         ~400 N i.p.v. de engine-standaard, en de lichaamslaag zet twee handen op de kist en buigt voorover. Getest met
-        `ew.TestWalk`: botsing langs de klimmuur bij 420 cm/s, kist 130-148 cm in 3 s. Wacht op test door de gebruiker)*
+        `ew.TestWalk`: botsing langs de klimmuur bij 420 cm/s. Daarna: handpalmen anatomisch bepaald (duwde met de rug
+        van de hand) en eigen framerate-onafhankelijke duw (30 kg ~ 1,2 m/s). Gebruiker 2026-10-31: "het werkt")*
   - [x] Deur openen en dichtdoen (duwen/trekken, links/rechts, deur draait mee met de hand)
         *(2026-10-30 basis: interactie-animatie per interactable (animatie, contactmoment, stand-afstand);
         de speler lijnt uit, speelt de animatie (DefaultSlot, dynamische montage) en op het contactmoment
@@ -204,6 +205,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         en verdwijnt dan in de inventaris. Gemeten met `ew.TestInteract`: hand 9-18 cm van het doel op het
         contactmoment. Gebruiker 2026-10-31: "het werkt". Nog: neerleggen, tafelhoogte/boven je hoofd testen, zware voorwerpen (> 10 kg) met twee
         handen tillen (toegevoegd 2026-10-31: de zak meel van 25 kg gaat nu met één hand). Wacht op test door de gebruiker)*
+        *(2026-10-31: neerleggen met G / D-pad omlaag: dezelfde hurk-animatie, hand naar de vloer voor de voeten, op het
+        contactmoment ligt het voorwerp er (vorm uit `WorldMesh`/`WorldScale` van de itemdefinitie). Voorlopig de laatst
+        toegevoegde stapel, een stuk per keer (kiezen komt met het inventarisscherm, fase 9). Kleine platte dingen laat hij
+        vanaf ~25 cm los. Gemeten met `ew.TestPutDown`: onderkant precies op de vloer, hand 12-20 cm van het doel.
+        Wacht op test door de gebruiker. Zware dingen met twee handen: zie de backlog)*
   - [x] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
         *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
   - [x] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
@@ -240,6 +246,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
       *(2026-10-30: `UEWSaveSubsystem` + `UEWSaveGame` + `IEWSaveable` (SaveGame-velden), opgepakte actors
       blijven weg, wereldfeiten (`ew.Fact`), F5/F9 en `ew.Save`/`ew.Load`; headless getest)*
+- [ ] Tijdens het spel gespawnde voorwerpen opslaan (neergelegde voorwerpen verdwijnen nu bij laden)
+      *(toegevoegd 2026-10-31: nodig sinds neerleggen; nu slaat het save-systeem alleen geplaatste actors op)*
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
@@ -415,6 +423,7 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 - **Zitten op de grond en op randen** (benen over een muur of kade aan de IJssel laten hangen), andere zithoogtes.
 - **Vrij klimmen over ruwe muren** (stadsmuur, vakwerk) met handgrepen die per materiaal worden gevonden.
 - **Van bovenaf een ladder op** en een losse ladder (zonder muur) met een eigen afstap-animatie.
+- **Op één knie** voor voorwerpen die plat op de vloer liggen (mes, munt), in plaats van hurken en ver reiken.
 - **Leunen en wachten:** tegen een muur of hek leunen als de speler een tijd stilstaat (idle-gedrag).
 - **Kou zichtbaar maken:** adem-wolkjes en rillen bij lage temperatuur, gekoppeld aan het Kou-attribuut.
 - **Natte en vuile kleding** na regen, modder of water (materiaalparameters per kledingstuk).

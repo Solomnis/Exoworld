@@ -109,6 +109,7 @@ void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Input->BindAction(LockOnAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleLockOn);
 	Input->BindAction(SwapShoulderAction, ETriggerEvent::Started, this, &AEWCharacter::DoSwapShoulder);
 	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AEWCharacter::DoInteract);
+	Input->BindAction(PutDownAction, ETriggerEvent::Started, this, &AEWCharacter::DoPutDown);
 	Input->BindAction(QuickSaveAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickSave);
 	Input->BindAction(QuickLoadAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickLoad);
 	Input->BindAction(WalkAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleWalk);
@@ -235,6 +236,15 @@ void AEWCharacter::DoInteract()
 		return;
 	}
 	Interactor->Interact();
+}
+
+void AEWCharacter::DoPutDown()
+{
+	if (Sit->IsSeated() || Ladder->IsOnLadder() || Climb->IsClimbing())
+	{
+		return;
+	}
+	Interactor->PutDown();
 }
 
 void AEWCharacter::DoQuickSave()

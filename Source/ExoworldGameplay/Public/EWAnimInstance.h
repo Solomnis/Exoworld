@@ -146,7 +146,7 @@ public:
 
 	/** Hoe ver de rug maximaal voorover buigt om iets te pakken (graden, totaal over de rug). */
 	UPROPERTY(EditAnywhere, Category = "Body Layer|Hand IK", meta = (ClampMin = 0, ClampMax = 90))
-	float MaxReachLean = 55.f;
+	float MaxReachLean = 70.f;
 
 	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
 	void ClearHandIK() { HandIKAlpha = 0.f; }

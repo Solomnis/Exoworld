@@ -102,6 +102,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   PushPower / massa (3600 -> 30 kg = 120 cm/s, 20-150 cm/s) via SetPhysicsLinearVelocity, en de speler loopt met die
   snelheid mee (CalculateMaxSpeed). CMC bEnablePhysicsInteraction uit. Gemeten (3 s tegen de kist):
   rennen 192, wandelen 182, 30 fps 174, 144 fps 191 cm.
+- Gebruiker: duwen "het werkt" -> contact afgevinkt.
+- Neerleggen: `UEWInteractorComponent::PutDown(Item)` (zonder item: laatste stapel), zelfde fasen als een
+  interactie maar zonder doel (`bPuttingDown`), animatie = `AEWPickup`-CDO GroundAnimation, hand-IK naar het
+  vloerpunt (42 cm vooruit, 20 cm rechts), op het contactmoment `AEWPickup::SpawnDropped` (deferred spawn met
+  Item/Count/mesh/schaal). `UEWItemDefinition::WorldMesh/WorldScale`. Invoer IA_PutDown (G, D-pad omlaag) via
+  `Tools/Unreal/setup_putdown_input.py` (zet ook de WorldScale van de vier testvoorwerpen).
+- `ew.TestPutDown <itempad>` (wacht 1,5 s tot de speler op de grond staat). Hand-afstand: eerst 23/18/43 cm
+  (kistje/zak/mes); vloerpunt dichterbij, kleine dingen loslaten vanaf 25 cm en MaxReachLean 55 -> 70 graden:
+  14/12/20 cm (de pols zit ~9 cm achter de handpalm). Onderkant van het voorwerp steeds precies op de vloer.
+- Nog niet: neergelegde (gespawnde) voorwerpen opslaan -> roadmap-punt toegevoegd.
 
 ---
 

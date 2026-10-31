@@ -111,6 +111,31 @@ void AEWPickup::HandleInteracted(UEWInteractableComponent* InInteractable, AActo
 	}
 }
 
+AEWPickup* AEWPickup::SpawnDropped(UWorld* World, UEWItemDefinition* InItem, int32 InCount, const FVector& FloorPoint, float Yaw)
+{
+	if (!World || !InItem || InCount <= 0)
+	{
+		return nullptr;
+	}
+	// de kubus is 100 cm en gecentreerd: de onderkant op de vloer
+	const FVector Scale = InItem->WorldScale;
+	const FTransform Transform(FRotator(0.f, Yaw, 0.f), FloorPoint + FVector(0.f, 0.f, 50.f * Scale.Z), FVector::OneVector);
+	AEWPickup* Pickup = World->SpawnActorDeferred<AEWPickup>(AEWPickup::StaticClass(), Transform);
+	if (!Pickup)
+	{
+		return nullptr;
+	}
+	Pickup->Item = InItem;
+	Pickup->Count = InCount;
+	if (UStaticMesh* Shape = InItem->WorldMesh.LoadSynchronous())
+	{
+		Pickup->Mesh->SetStaticMesh(Shape);
+	}
+	Pickup->Mesh->SetRelativeScale3D(Scale);
+	Pickup->FinishSpawning(Transform);
+	return Pickup;
+}
+
 void AEWPickup::SetupInteractionAnimation()
 {
 	// hand naar het midden van de bovenkant

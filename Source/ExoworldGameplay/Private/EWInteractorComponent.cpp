@@ -5,6 +5,10 @@
 #include "EWInteractableComponent.h"
 #include "EWAnimInstance.h"
 #include "EWMontageUtils.h"
+#include "EWInventoryComponent.h"
+#include "EWItemDefinition.h"
+#include "EWPickup.h"
+#include "Components/CapsuleComponent.h"
 #include "EWSitComponent.h"
 #include "EWLadderComponent.h"
 #include "EWClimbComponent.h"
@@ -156,7 +160,7 @@ void UEWInteractorComponent::StartAnimation()
 	ACharacter* Character = CastChecked<ACharacter>(GetOwner());
 	UEWInteractableComponent* Target = ActiveTarget.Get();
 	UAnimInstance* Anim = Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
-	if (!Target || !Anim)
+	if ((!Target && !bPuttingDown) || !Anim)
 	{
 		TriggerContact();
 		FinishAnimatedInteraction();
@@ -197,6 +201,13 @@ UAnimMontage* UEWInteractorComponent::MakeInteractionMontage(const FEWInteractio
 
 FVector UEWInteractorComponent::GetHandTargetLocation() const
 {
+	if (bPuttingDown)
+	{
+		// de hand houdt het voorwerp vast: pols net boven de bovenkant ervan. Kleine platte dingen (mes, munt) laat hij
+		// vanaf ~25 cm los: lager kan niet vanuit deze hurkhouding (daarvoor zou hij op een knie moeten)
+		const float Height = PutDownItem ? 100.f * PutDownItem->WorldScale.Z : 20.f;
+		return PutDownPoint + FVector(0.f, 0.f, FMath::Max(Height + 4.f, 25.f));
+	}
 	const UEWInteractableComponent* Target = ActiveTarget.Get();
 	// net vóór het oppervlak aan de kant van de speler
 	return Target->GetHandTarget()->GetComponentLocation() + ApproachNormal * Target->HandSurfaceOffset;
@@ -206,7 +217,7 @@ void UEWInteractorComponent::UpdateHandIK()
 {
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
 	UEWAnimInstance* Anim = Character && Character->GetMesh() ? Cast<UEWAnimInstance>(Character->GetMesh()->GetAnimInstance()) : nullptr;
-	if (!Anim || !ActiveTarget.IsValid())
+	if (!Anim || (!ActiveTarget.IsValid() && !bPuttingDown))
 	{
 		return;
 	}
@@ -223,11 +234,17 @@ void UEWInteractorComponent::UpdateHandIK()
 		const float After = PlayElapsed - Contact - HandHoldTime;
 		Alpha = After <= 0.f ? 1.f : (HandReleaseTime > 0.f ? FMath::Clamp(1.f - After / HandReleaseTime, 0.f, 1.f) : 0.f);
 	}
-	Anim->SetHandIK(Choice.bRightHand, GetHandTargetLocation(), FMath::SmoothStep(0.f, 1.f, Alpha), ActiveTarget->bReachWithBody);
+	const bool bReachWithBody = bPuttingDown || ActiveTarget->bReachWithBody;
+	Anim->SetHandIK(Choice.bRightHand, GetHandTargetLocation(), FMath::SmoothStep(0.f, 1.f, Alpha), bReachWithBody);
 }
 
 void UEWInteractorComponent::TriggerContact()
 {
+	if (bPuttingDown)
+	{
+		SpawnPutDownItem();
+		return;
+	}
 	if (UEWInteractableComponent* Target = ActiveTarget.Get())
 	{
 		const ACharacter* Character = Cast<ACharacter>(GetOwner());
@@ -246,9 +263,85 @@ void UEWInteractorComponent::TriggerContact()
 	}
 }
 
+bool UEWInteractorComponent::PutDown(UEWItemDefinition* Item)
+{
+	ACharacter* Character = Cast<ACharacter>(GetOwner());
+	const UEWInventoryComponent* Inventory = Character ? Character->FindComponentByClass<UEWInventoryComponent>() : nullptr;
+	if (!Character || !Inventory || IsBusy() || !Character->GetCharacterMovement()->IsMovingOnGround())
+	{
+		return false;
+	}
+	if (!Item && Inventory->GetEntries().Num() > 0)
+	{
+		Item = Inventory->GetEntries().Last().Item;
+	}
+	if (!Item || Inventory->CountItem(Item) <= 0)
+	{
+		return false;
+	}
+
+	// een plek op de vloer voor de voeten, iets naar de kant van de rechterhand
+	const FVector Feet = Character->GetActorLocation() - FVector(0.f, 0.f, Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+	const FVector Spot = Feet + Character->GetActorForwardVector() * PutDownDistance + Character->GetActorRightVector() * 20.f;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWPutDown), false, Character);
+	FHitResult Floor;
+	if (!GetWorld()->LineTraceSingleByChannel(Floor, Spot + FVector(0.f, 0.f, 60.f), Spot - FVector(0.f, 0.f, 60.f), ECC_Visibility, Params)
+		|| Floor.ImpactNormal.Z < 0.7f)
+	{
+		return false;
+	}
+
+	const AEWPickup* Defaults = GetDefault<AEWPickup>();
+	Choice.Settings = Defaults->GroundAnimation;
+	Choice.bRightHand = true;
+	if (!Choice.Settings.Animation)
+	{
+		return false;
+	}
+
+	PutDownItem = Item;
+	PutDownPoint = Floor.ImpactPoint;
+	bPuttingDown = true;
+	SetFocus(nullptr);
+	if (AController* Controller = Character->GetController())
+	{
+		Controller->SetIgnoreMoveInput(true);
+	}
+	Character->GetCharacterMovement()->StopMovementImmediately();
+	StartAnimation();
+	return true;
+}
+
+void UEWInteractorComponent::SpawnPutDownItem()
+{
+	UEWInventoryComponent* Inventory = GetOwner()->FindComponentByClass<UEWInventoryComponent>();
+	if (!Inventory || !PutDownItem || Inventory->RemoveItem(PutDownItem, 1) <= 0)
+	{
+		return;
+	}
+	const AEWPickup* Dropped = AEWPickup::SpawnDropped(GetWorld(), PutDownItem, 1, PutDownPoint, GetOwner()->GetActorRotation().Yaw);
+	UE_LOG(LogExoworld, Log, TEXT("%s legt %s neer"), *GetNameSafe(GetOwner()), *PutDownItem->DisplayName.ToString());
+
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	if (CVarInteractDebug.GetValueOnGameThread() > 0 && Character && Dropped)
+	{
+		const FVector Hand = Character->GetMesh()->GetSocketLocation(TEXT("hand_r"));
+		const FBox Box = Dropped->GetComponentsBoundingBox();
+		UE_LOG(LogExoworld, Display, TEXT("Neerleggen %s: rechterhand %.0f cm van het doel, onderkant %.1f cm boven de vloer, %.0f cm voor de voeten"),
+			*PutDownItem->DisplayName.ToString(), FVector::Dist(Hand, GetHandTargetLocation()), Box.Min.Z - PutDownPoint.Z,
+			FVector::Dist2D(PutDownPoint, Character->GetActorLocation()));
+		if (APlayerController* PC = Character->GetController<APlayerController>())
+		{
+			PC->ConsoleCommand(TEXT("HighResShot 1"));
+		}
+	}
+}
+
 void UEWInteractorComponent::FinishAnimatedInteraction()
 {
 	Phase = EPhase::Idle;
+	bPuttingDown = false;
+	PutDownItem = nullptr;
 	ActiveTarget.Reset();
 	SetComponentTickInterval(0.1f);
 	if (const ACharacter* Character = Cast<ACharacter>(GetOwner()))
@@ -492,4 +585,34 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 			Names += FString::Printf(TEXT(" %s"), *GetNameSafe(Candidate->GetOwner()));
 		}
 		UE_LOG(LogExoworld, Warning, TEXT("ew.TestInteract: niets gevonden met '%s'; wel:%s"), *Args[0], *Names);
+	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GEWTestPutDownCommand(
+	TEXT("ew.TestPutDown"),
+	TEXT("ew.TestPutDown <itempad> - stopt een stuk van het voorwerp in de inventaris en legt het neer (bijv. /Game/Exoworld/Shared/Data/Items/DA_Item_DebugBox)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+		UEWInteractorComponent* Interactor = Pawn ? Pawn->FindComponentByClass<UEWInteractorComponent>() : nullptr;
+		UEWInventoryComponent* Inventory = Pawn ? Pawn->FindComponentByClass<UEWInventoryComponent>() : nullptr;
+		UEWItemDefinition* Item = Args.Num() > 0 ? LoadObject<UEWItemDefinition>(nullptr, *Args[0]) : nullptr;
+		if (!Interactor || !Inventory || !Item)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.TestPutDown: geen speler, inventaris of voorwerp"));
+			return;
+		}
+		PC->SetControlRotation(FRotator(-25.f, Pawn->GetActorRotation().Yaw + 60.f, 0.f));
+		Inventory->AddItem(Item, 1);
+		// even wachten tot de speler op de grond staat (bij het starten valt hij nog van het startpunt)
+		TWeakObjectPtr<UEWInteractorComponent> WeakInteractor = Interactor;
+		TWeakObjectPtr<UEWItemDefinition> WeakItem = Item;
+		FTimerHandle Handle;
+		World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([WeakInteractor, WeakItem]()
+		{
+			if (WeakInteractor.IsValid() && WeakItem.IsValid())
+			{
+				UE_LOG(LogExoworld, Display, TEXT("ew.TestPutDown: %s, gelukt=%d"), *WeakItem->GetName(), WeakInteractor->PutDown(WeakItem.Get()));
+			}
+		}), 1.5f, false);
 	}));

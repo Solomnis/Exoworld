@@ -5,6 +5,8 @@
 #include "GameplayTagContainer.h"
 #include "EWItemDefinition.generated.h"
 
+class UStaticMesh;
+
 /**
  * Beschrijving van één soort voorwerp (data-asset, één per soort). Wat de speler bij zich
  * heeft is een aantal van zo'n definitie in de inventaris.
@@ -32,6 +34,14 @@ public:
 	/** Waar het gedragen mag worden, in volgorde van voorkeur (bijv. eerst riem, anders rug). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item", meta = (Categories = "Inventory.Slot"))
 	TArray<FGameplayTag> PreferredSlots;
+
+	/** Vorm als het voorwerp in de wereld ligt (neergelegd). Leeg = een kubus van de engine. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item|World")
+	TSoftObjectPtr<UStaticMesh> WorldMesh;
+
+	/** Schaal van WorldMesh (de engine-kubus is 100 cm: 0,3 = 30 cm). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item|World")
+	FVector WorldScale = FVector(0.3f);
 
 	virtual FPrimaryAssetId GetPrimaryAssetId() const override;
 };

@@ -47,6 +47,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup|Animation", meta = (ClampMin = 0, Units = "cm"))
 	float GroundHeight = 60.f;
 
+	/**
+	 * Legt Count stuks van Item neer met de onderkant op FloorPoint (vorm uit de itemdefinitie).
+	 * Let op: tijdens het spel gespawnde voorwerpen worden nog niet opgeslagen (zie ROADMAP).
+	 */
+	static AEWPickup* SpawnDropped(UWorld* World, UEWItemDefinition* InItem, int32 InCount, const FVector& FloorPoint, float Yaw);
+
 	/** Zo lang blijft het voorwerp in de hand voordat het in de inventaris verdwijnt. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup|Animation", meta = (ClampMin = 0, Units = "s"))
 	float HoldInHandTime = 0.6f;

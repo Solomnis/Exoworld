@@ -6,6 +6,7 @@
 #include "EWInteractorComponent.generated.h"
 
 class UEWInteractionPromptWidget;
+class UEWItemDefinition;
 class UAnimMontage;
 
 /** De gekozen interactie-animatie (welke hand) voor de lopende interactie. */
@@ -70,6 +71,17 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Interaction")
 	void Interact();
 
+	/**
+	 * Legt een stuk van Item uit de inventaris voor de voeten neer, met de oppak-animatie (hurken, hand naar de grond,
+	 * opstaan). Zonder Item: de laatst toegevoegde stapel (tot er een inventarisscherm is). False als het niet kan.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Interaction")
+	bool PutDown(UEWItemDefinition* Item = nullptr);
+
+	/** Afstand voor de voeten waar het voorwerp neerkomt. */
+	UPROPERTY(EditAnywhere, Category = "Interaction|Put Down", meta = (ClampMin = 0, Units = "cm"))
+	float PutDownDistance = 42.f;
+
 	/** Interactie met een bepaald punt, ook zonder dat de speler ernaar kijkt (scripts, AI, tests). */
 	UFUNCTION(BlueprintCallable, Category = "Interaction")
 	void InteractWith(UEWInteractableComponent* Target);
@@ -108,6 +120,13 @@ private:
 	float PlayElapsed = 0.f;
 	/** Horizontale richting van het handdoel naar de kant waar de speler staat. */
 	FVector ApproachNormal = FVector::ForwardVector;
+	/** Neerleggen: welk voorwerp en waar (vloerpunt). */
+	UPROPERTY(Transient)
+	TObjectPtr<UEWItemDefinition> PutDownItem;
+	FVector PutDownPoint = FVector::ZeroVector;
+	bool bPuttingDown = false;
+	void SpawnPutDownItem();
+
 	FTimerHandle ContactTimer;
 	FTimerHandle FinishTimer;
 

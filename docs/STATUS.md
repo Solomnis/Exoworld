@@ -51,6 +51,8 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
+- **Neerleggen** (nieuw): pak iets op (kistje, zak meel, mes, stuiver) en druk op **G**: hij hurkt en legt het
+  voor zijn voeten neer. Dan kun je het weer oppakken met E. Let op: neergelegde voorwerpen worden nog niet opgeslagen.
 - **Wegduwen** (nieuw): duwbare kist op L_Proving_Flat bij x=-600, y=450 (vlak voor de start). Loop ertegenaan:
   twee handen op de kist, licht voorover, kist schuift langzaam mee. Voelt de snelheid goed?
   Opgelost (2026-10-31): hij duwde met de rug van zijn handen; nu met de handpalmen (gemeten). Ook bij de muur-hand.
@@ -70,5 +72,5 @@
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Contextuele animaties: oppakken (nog neerleggen en zwaar tillen), zitten (bank klaar en goedgekeurd;
    nog op de grond en andere hoogtes), ladders (op en over de rand werkt; van bovenaf opstappen nog niet).
-2. Daarna: neerleggen en zwaar tillen (oppakken); dan is fase 1 op mijlpaal M1 na klaar.
+2. Daarna: neergelegde voorwerpen opslaan (save), dan mijlpaal M1 (prestatiemeting + afronding fase 1).
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)
