@@ -54,19 +54,20 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Neergelegde voorwerpen worden opgeslagen** (2026-10-31): gespawnde actors gaan als klasse + plek + SaveGame-velden
+  in de save (versie 2) en worden bij laden teruggezet. Headless getest, beide richtingen.
 - **Testcommando's** (zonder toetsen, in een spelvenster; zie SESSION_LOG sessie 9): `ew.TestInteract <naam> [updown]`,
-  `ew.TestClimb <x> <y> <yaw>`, `ew.TestWalk <x> <y> <yaw> <s> [walk|run]`, `ew.TestPutDown <itempad>`, met
+  `ew.TestClimb <x> <y> <yaw>`, `ew.TestWalk <x> <y> <yaw> <s> [walk|run]`, `ew.TestPutDown <itempad>`, `ew.ListPickups`, `ew.After <s> <commando>` (wacht, ook over laden heen; om tests
+  achter elkaar te zetten in -ExecCmds), met
   `ew.InteractDebug 1` voor metingen en screenshots.
 
 ## Wacht op de gebruiker
-- Niets dringends. Alles van sessie 9 is getest en goedgekeurd.
+- Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. **Tijdens het spel gespawnde voorwerpen opslaan** (neergelegde voorwerpen verdwijnen nu bij laden; roadmap-punt
-   onder Save/Load). Daarna een test: neerleggen, F5, F9, voorwerp moet er nog liggen.
-2. **Mijlpaal M1 "Een mens die echt loopt"**: prestatiemeting op L_Proving_Flat (`Tools/Scripts/Run-PerfBaseline.ps1`,
+1. **Mijlpaal M1 "Een mens die echt loopt"**: prestatiemeting op L_Proving_Flat (`Tools/Scripts/Run-PerfBaseline.ps1`,
    vergelijken met M0 in `docs/perf/`), alles van fase 1 nalopen en M1 in de roadmap afvinken.
-3. Dan **fase 2: De wereld van 1500** (onderzoek & referentieboek eerst).
+2. Dan **fase 2: De wereld van 1500** (onderzoek & referentieboek eerst).
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

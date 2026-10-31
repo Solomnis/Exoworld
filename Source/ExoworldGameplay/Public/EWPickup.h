@@ -25,8 +25,13 @@ class EXOWORLDGAMEPLAY_API AEWPickup : public AActor, public IEWSaveable
 public:
 	AEWPickup();
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pickup")
+	/** Wordt opgeslagen (nodig om een neergelegd voorwerp na laden terug te zetten). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, SaveGame, Category = "Pickup")
 	TObjectPtr<UEWItemDefinition> Item;
+
+	/** Vorm (mesh + schaal) uit de itemdefinitie halen, zoals bij neergelegde voorwerpen. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, SaveGame, Category = "Pickup")
+	bool bShapeFromItem = false;
 
 	/** Wordt opgeslagen: deels opgepakt blijft deels liggen. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, SaveGame, Category = "Pickup", meta = (ClampMin = 1))
@@ -49,7 +54,7 @@ public:
 
 	/**
 	 * Legt Count stuks van Item neer met de onderkant op FloorPoint (vorm uit de itemdefinitie).
-	 * Let op: tijdens het spel gespawnde voorwerpen worden nog niet opgeslagen (zie ROADMAP).
+	 * Het voorwerp wordt opgeslagen als gespawnde actor (UEWSaveSubsystem::RegisterDynamic).
 	 */
 	static AEWPickup* SpawnDropped(UWorld* World, UEWItemDefinition* InItem, int32 InCount, const FVector& FloorPoint, float Yaw);
 
@@ -57,11 +62,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup|Animation", meta = (ClampMin = 0, Units = "s"))
 	float HoldInHandTime = 0.6f;
 
+	// IEWSaveable
+	virtual void OnStateLoaded() override;
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+	/** Mesh en schaal uit Item (alleen als bShapeFromItem). */
+	void ApplyItemShape();
+
 	UFUNCTION()
 	void HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor);
 

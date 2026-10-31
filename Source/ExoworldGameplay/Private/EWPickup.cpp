@@ -12,6 +12,8 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "ExoworldCore.h"
+#include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
 #include "UObject/ConstructorHelpers.h"
 
 #define LOCTEXT_NAMESPACE "Exoworld"
@@ -127,13 +129,32 @@ AEWPickup* AEWPickup::SpawnDropped(UWorld* World, UEWItemDefinition* InItem, int
 	}
 	Pickup->Item = InItem;
 	Pickup->Count = InCount;
-	if (UStaticMesh* Shape = InItem->WorldMesh.LoadSynchronous())
+	Pickup->bShapeFromItem = true;
+	Pickup->ApplyItemShape();
+	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(World))
 	{
-		Pickup->Mesh->SetStaticMesh(Shape);
+		Saves->RegisterDynamic(Pickup);
 	}
-	Pickup->Mesh->SetRelativeScale3D(Scale);
 	Pickup->FinishSpawning(Transform);
 	return Pickup;
+}
+
+void AEWPickup::OnStateLoaded()
+{
+	ApplyItemShape();
+}
+
+void AEWPickup::ApplyItemShape()
+{
+	if (!bShapeFromItem || !Item)
+	{
+		return;
+	}
+	if (UStaticMesh* Shape = Item->WorldMesh.LoadSynchronous())
+	{
+		Mesh->SetStaticMesh(Shape);
+	}
+	Mesh->SetRelativeScale3D(Item->WorldScale);
 }
 
 void AEWPickup::SetupInteractionAnimation()
@@ -185,5 +206,23 @@ void AEWPickup::TakeIntoHand(AActor* InteractingActor)
 	AttachToComponent(Body, FAttachmentTransformRules::KeepWorldTransform, Hand);
 	SetLifeSpan(HoldInHandTime);
 }
+
+static FAutoConsoleCommandWithWorld GEWListPickupsCommand(
+	TEXT("ew.ListPickups"),
+	TEXT("ew.ListPickups - toont alle voorwerpen in de wereld (gespawnd = neergelegd, wordt opgeslagen)."),
+	FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+	{
+		const UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(World);
+		int32 Num = 0;
+		for (TActorIterator<AEWPickup> It(World); It; ++It)
+		{
+			++Num;
+			const FBox Box = It->GetComponentsBoundingBox();
+			UE_LOG(LogExoworld, Display, TEXT("Voorwerp %s: %d x %s, onderkant %s, grootte %s%s"), *It->GetName(), It->Count,
+				*GetNameSafe(It->Item), *FVector(Box.GetCenter().X, Box.GetCenter().Y, Box.Min.Z).ToCompactString(),
+				*Box.GetSize().ToCompactString(), Saves && Saves->IsDynamic(*It) ? TEXT(" (gespawnd)") : TEXT(""));
+		}
+		UE_LOG(LogExoworld, Display, TEXT("%d voorwerpen"), Num);
+	}));
 
 #undef LOCTEXT_NAMESPACE

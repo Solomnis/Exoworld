@@ -40,6 +40,15 @@ public:
 	/** Voor actors die blijvend uit de wereld gaan (opgepakt, vernietigd). */
 	void MarkActorRemoved(AActor* Actor);
 
+	/**
+	 * Voor IEWSaveable-actors die tijdens het spel gespawnd worden: aanroepen vóór FinishSpawning.
+	 * Ze worden opgeslagen met klasse en plek en bij laden opnieuw gespawnd (hun naam is niet stabiel,
+	 * dus ze doen niet mee met de toestand op naam).
+	 */
+	void RegisterDynamic(AActor* Actor);
+
+	bool IsDynamic(const AActor* Actor) const;
+
 	// --- Wereldfeiten ---
 
 	UFUNCTION(BlueprintCallable, Category = "Save|Facts")
@@ -57,11 +66,14 @@ private:
 	void CapturePlayer(FEWSavedPlayer& Out) const;
 	void ApplyPendingPlayer();
 	void HandlePostLoadMap(UWorld* World);
+	void SpawnPendingDynamicActors();
 
 	TMap<FName, FEWSavedActor> ActorStates;
 	TSet<FName> RemovedActors;
 	TMap<FName, int32> Facts;
 	TArray<TWeakObjectPtr<AActor>> Saveables;
+	TArray<TWeakObjectPtr<AActor>> DynamicActors;
+	TArray<FEWSavedDynamicActor> PendingDynamicActors;
 
 	TOptional<FEWSavedPlayer> PendingPlayer;
 	int32 PlayerApplyAttempts = 0;

@@ -246,8 +246,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem
       *(2026-10-30: `UEWSaveSubsystem` + `UEWSaveGame` + `IEWSaveable` (SaveGame-velden), opgepakte actors
       blijven weg, wereldfeiten (`ew.Fact`), F5/F9 en `ew.Save`/`ew.Load`; headless getest)*
-- [ ] Tijdens het spel gespawnde voorwerpen opslaan (neergelegde voorwerpen verdwijnen nu bij laden)
-      *(toegevoegd 2026-10-31: nodig sinds neerleggen; nu slaat het save-systeem alleen geplaatste actors op)*
+- [x] Tijdens het spel gespawnde voorwerpen opslaan (neergelegde voorwerpen verdwijnen nu bij laden)
+      *(toegevoegd 2026-10-31: nodig sinds neerleggen. Klaar 2026-10-31: `RegisterDynamic` in de save-subsystem,
+      save-versie 2 met klasse + plek + SaveGame-velden; getest: neerleggen -> opslaan -> laden ligt op dezelfde plek,
+      weer oppakken -> opslaan -> laden blijft weg en zit in de inventaris)*
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.

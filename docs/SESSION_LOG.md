@@ -4,6 +4,26 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-10-31 — Sessie 10: neergelegde voorwerpen opslaan
+- `UEWSaveSubsystem::RegisterDynamic(Actor)` (vóór FinishSpawning): gespawnde IEWSaveable-actors doen niet mee met de
+  toestand op naam (hun naam, bijv. EWPickup_0, is niet stabiel), maar gaan als `FEWSavedDynamicActor`
+  (klasse, transform, SaveGame-data) in `UEWSaveGame::DynamicActors` (save-versie 2). Bij laden: volgende tick na
+  PostLoadMap opnieuw spawnen (deferred), eerst `ReadActor` (dus OnStateLoaded vóór BeginPlay), dan FinishSpawning.
+  Oppakken van een gespawnd voorwerp haalt het uit de lijst i.p.v. de naam aan RemovedActors toe te voegen.
+- `AEWPickup`: `Item` is nu SaveGame, nieuw `bShapeFromItem` (SaveGame) + `ApplyItemShape()` (mesh/schaal uit de
+  itemdefinitie, ook in OnStateLoaded).
+- Nieuw: `ew.After <s> <commando...>` (ExoworldCore, FTSTicker: werkt ook na het opnieuw laden van de kaart; de
+  timers van de wereld niet) en `ew.ListPickups`. Let op: de ticker telt echte tijd, en laden duurt ~15 s, dus
+  wachttijden na een ew.Load ruim kiezen.
+- Test 1: `ew.TestPutDown DA_Item_DebugBox, ew.After 7.5 ew.Save Test, ew.After 9 ew.Load Test, ew.After 16 ew.ListPickups`
+  -> "1 gespawnd", na laden EWPickup_0 op dezelfde plek (onderkant op de vloer, 30x30x30 cm).
+- Test 2: laden, `ew.TestInteract EWPickup_0` (hand 9 cm van het doel), opslaan in Test2, laden -> 4 voorwerpen
+  (alleen de geplaatste), "0 gespawnd, 0 verwijderd", inventaris 3,0 kg (kistje zit erin).
+- De Python-fouten bij het opstarten (unreal.AgentSkill / PythonTestRunner) komen uit experimentele engine-plugins,
+  niet uit ons project.
+
+---
+
 ## 2026-10-31 — Sessie 9: oppakken, zitten en ladders
 - Claude draait nu vanuit een los PowerShell-venster; de editor openen/sluiten kost geen context meer.
   De Unreal-MCP is vanuit deze sessie bereikbaar via HTTP (JSON-RPC: initialize -> tools/call `call_tool`).

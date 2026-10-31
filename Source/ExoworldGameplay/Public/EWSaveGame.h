@@ -52,6 +52,25 @@ struct FEWSavedActor
 };
 
 /**
+ * Een actor die tijdens het spel gespawnd is (bijv. een neergelegd voorwerp). Die staat niet in het level,
+ * dus bij laden wordt hij opnieuw gespawnd: klasse + plek + SaveGame-velden.
+ */
+USTRUCT()
+struct FEWSavedDynamicActor
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	FSoftClassPath Class;
+
+	UPROPERTY()
+	FTransform Transform;
+
+	UPROPERTY()
+	TArray<uint8> Data;
+};
+
+/**
  * Eén savebestand: speler + wereld. De wereld bestaat uit de toestand van IEWSaveable-actors
  * (op actornaam, die is stabiel in World Partition), actors die uit het level verdwenen zijn
  * (opgepakt, vernietigd) en wereldfeiten voor het latere causaliteitssysteem.
@@ -63,7 +82,7 @@ class EXOWORLDGAMEPLAY_API UEWSaveGame : public USaveGame
 
 public:
 	/** Ophogen bij een formaatwijziging; oudere saves kunnen dan omgezet of geweigerd worden. */
-	static constexpr int32 CurrentVersion = 1;
+	static constexpr int32 CurrentVersion = 2; // 2: DynamicActors
 
 	UPROPERTY()
 	int32 Version = CurrentVersion;
@@ -83,6 +102,10 @@ public:
 
 	UPROPERTY()
 	TSet<FName> RemovedActors;
+
+	/** Tijdens het spel gespawnde actors (sinds versie 2). */
+	UPROPERTY()
+	TArray<FEWSavedDynamicActor> DynamicActors;
 
 	/** Wereldfeiten, bijv. "Quest.Molen.Afgebrand" = 1. */
 	UPROPERTY()

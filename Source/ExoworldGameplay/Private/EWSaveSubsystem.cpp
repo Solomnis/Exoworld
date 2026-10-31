@@ -65,10 +65,22 @@ bool UEWSaveSubsystem::SaveToSlot(const FString& Slot)
 	Save->Actors = ActorStates;
 	Save->RemovedActors = RemovedActors;
 	Save->Facts = Facts;
+	for (const TWeakObjectPtr<AActor>& Actor : DynamicActors)
+	{
+		if (Actor.IsValid() && !Actor->IsActorBeingDestroyed())
+		{
+			FEWSavedDynamicActor& Entry = Save->DynamicActors.AddDefaulted_GetRef();
+			Entry.Class = FSoftClassPath(Actor->GetClass());
+			Entry.Transform = Actor->GetActorTransform();
+			FEWSavedActor State;
+			WriteActor(Actor.Get(), State);
+			Entry.Data = MoveTemp(State.Data);
+		}
+	}
 
 	const bool bOk = UGameplayStatics::SaveGameToSlot(Save, Slot, 0);
-	UE_LOG(LogExoworld, Display, TEXT("Opslaan in '%s' %s (%d actors, %d verwijderd, %d feiten)"), *Slot,
-		bOk ? TEXT("gelukt") : TEXT("MISLUKT"), Save->Actors.Num(), Save->RemovedActors.Num(), Save->Facts.Num());
+	UE_LOG(LogExoworld, Display, TEXT("Opslaan in '%s' %s (%d actors, %d verwijderd, %d gespawnd, %d feiten)"), *Slot,
+		bOk ? TEXT("gelukt") : TEXT("MISLUKT"), Save->Actors.Num(), Save->RemovedActors.Num(), Save->DynamicActors.Num(), Save->Facts.Num());
 	return bOk;
 }
 
@@ -91,6 +103,8 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 	RemovedActors = Save->RemovedActors;
 	Facts = Save->Facts;
 	Saveables.Reset();
+	DynamicActors.Reset();
+	PendingDynamicActors = Save->DynamicActors;
 	PendingPlayer = Save->Player;
 	PlayerApplyAttempts = 0;
 
@@ -103,7 +117,7 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 
 void UEWSaveSubsystem::RegisterSaveable(AActor* Actor)
 {
-	if (!Actor || !Actor->Implements<UEWSaveable>())
+	if (!Actor || !Actor->Implements<UEWSaveable>() || IsDynamic(Actor))
 	{
 		return;
 	}
@@ -124,6 +138,11 @@ void UEWSaveSubsystem::RegisterSaveable(AActor* Actor)
 void UEWSaveSubsystem::UnregisterSaveable(AActor* Actor, EEndPlayReason::Type Reason)
 {
 	Saveables.Remove(Actor);
+	if (IsDynamic(Actor))
+	{
+		// blijft in DynamicActors staan zolang hij bestaat; bij het wisselen van kaart is hij weg
+		return;
+	}
 	// alleen bij uitladen door streaming bewaren; bij het wisselen van kaart is de toestand al bijgewerkt
 	if (Actor && Reason == EEndPlayReason::RemovedFromWorld)
 	{
@@ -133,11 +152,66 @@ void UEWSaveSubsystem::UnregisterSaveable(AActor* Actor, EEndPlayReason::Type Re
 
 void UEWSaveSubsystem::MarkActorRemoved(AActor* Actor)
 {
-	if (Actor)
+	if (Actor && IsDynamic(Actor))
+	{
+		DynamicActors.Remove(Actor);
+	}
+	else if (Actor)
 	{
 		RemovedActors.Add(Actor->GetFName());
 		ActorStates.Remove(Actor->GetFName());
 	}
+}
+
+void UEWSaveSubsystem::RegisterDynamic(AActor* Actor)
+{
+	if (Actor && Actor->Implements<UEWSaveable>())
+	{
+		DynamicActors.AddUnique(Actor);
+	}
+}
+
+bool UEWSaveSubsystem::IsDynamic(const AActor* Actor) const
+{
+	return Actor && DynamicActors.ContainsByPredicate([Actor](const TWeakObjectPtr<AActor>& Entry) { return Entry.Get() == Actor; });
+}
+
+void UEWSaveSubsystem::SpawnPendingDynamicActors()
+{
+	UWorld* World = GetGameInstance()->GetWorld();
+	if (!World)
+	{
+		return;
+	}
+	const TArray<FEWSavedDynamicActor> Pending = MoveTemp(PendingDynamicActors);
+	PendingDynamicActors.Reset();
+	int32 Spawned = 0;
+	for (const FEWSavedDynamicActor& Entry : Pending)
+	{
+		UClass* Class = Entry.Class.TryLoadClass<AActor>();
+		if (!Class || !Class->ImplementsInterface(UEWSaveable::StaticClass()))
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("Gespawnde actor niet teruggezet: klasse %s onbekend"), *Entry.Class.ToString());
+			continue;
+		}
+		FActorSpawnParameters Params;
+		Params.bDeferConstruction = true;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		AActor* Actor = World->SpawnActor<AActor>(Class, Entry.Transform, Params);
+		if (!Actor)
+		{
+			continue;
+		}
+		// toestand vóór BeginPlay, zodat de actor zich meteen goed opzet (bijv. de vorm van een voorwerp)
+		RegisterDynamic(Actor);
+		FEWSavedActor State;
+		State.Data = Entry.Data;
+		ReadActor(Actor, State);
+		Actor->FinishSpawning(Entry.Transform);
+		++Spawned;
+		UE_LOG(LogExoworld, Display, TEXT("Teruggezet: %s op %s"), *Actor->GetName(), *Actor->GetActorLocation().ToCompactString());
+	}
+	UE_LOG(LogExoworld, Display, TEXT("%d van %d gespawnde actors teruggezet"), Spawned, Pending.Num());
 }
 
 void UEWSaveSubsystem::WriteActor(AActor* Actor, FEWSavedActor& Out)
@@ -196,7 +270,15 @@ void UEWSaveSubsystem::CapturePlayer(FEWSavedPlayer& Out) const
 
 void UEWSaveSubsystem::HandlePostLoadMap(UWorld* World)
 {
-	if (PendingPlayer.IsSet() && World && World->GetGameInstance() == GetGameInstance())
+	if (!World || World->GetGameInstance() != GetGameInstance())
+	{
+		return;
+	}
+	if (PendingDynamicActors.Num() > 0)
+	{
+		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UEWSaveSubsystem::SpawnPendingDynamicActors));
+	}
+	if (PendingPlayer.IsSet())
 	{
 		// het personage wordt pas na het laden van de kaart gespawnd; volgende frame toepassen
 		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UEWSaveSubsystem::ApplyPendingPlayer));
