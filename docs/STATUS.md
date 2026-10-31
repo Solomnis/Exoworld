@@ -54,6 +54,7 @@
 - **Wegduwen** (nieuw): duwbare kist op L_Proving_Flat bij x=-600, y=450 (vlak voor de start). Loop ertegenaan:
   twee handen op de kist, licht voorover, kist schuift langzaam mee. Voelt de snelheid goed?
   Opgelost (2026-10-31): hij duwde met de rug van zijn handen; nu met de handpalmen (gemeten). Ook bij de muur-hand.
+  Opgelost (2026-10-31): kist kwam amper vooruit; nu vaste duwsnelheid op gewicht (30 kg ~ 1,2 m/s), ook bij elke framerate.
 - **Schouder-botsing** (nieuw): ren rakelings langs een muur of de deurpost; de romp moet kort wegdraaien.
 - Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
   voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.

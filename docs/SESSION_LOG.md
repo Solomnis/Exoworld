@@ -96,6 +96,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   palm = (pols->middelvinger) x (pink->wijsvinger), voor links omgekeerd (`FEWAnimInstanceProxy::PalmDirection`).
   Geldt ook voor de hand tegen de muur. Debug (`ew.InteractDebug 1`) logt bij duwen de palmrichting en, als
   onafhankelijke controle, de kromming van de middelvinger (krult naar de palm): beide 0,92-1,00 naar de kist.
+- Gebruiker: in het spel komt de kist amper vooruit. De CMC-duw hangt van de framerate af (een duwtje per frame met
+  contact, een stilstaande kist alleen InitialPushForceFactor): in tests wisselend 15-148 cm. Nu eigen duwen in
+  `AEWCharacter::UpdatePushing`: trace op heuphoogte in de looprichting, simulerend object < 150 kg -> snelheid
+  PushPower / massa (3600 -> 30 kg = 120 cm/s, 20-150 cm/s) via SetPhysicsLinearVelocity, en de speler loopt met die
+  snelheid mee (CalculateMaxSpeed). CMC bEnablePhysicsInteraction uit. Gemeten (3 s tegen de kist):
+  rennen 192, wandelen 182, 30 fps 174, 144 fps 191 cm.
 
 ---
 

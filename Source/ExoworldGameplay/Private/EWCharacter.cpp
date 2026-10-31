@@ -52,11 +52,9 @@ AEWCharacter::AEWCharacter()
 	Movement->bUseSeparateBrakingFriction = true;
 	Movement->GetNavAgentPropertiesRef().bCanCrouch = true;
 	Movement->SetCrouchedHalfHeight(60.f);
-	// wegduwen van losse voorwerpen met de kracht van een mens (~400 N, in kg*cm/s2), niet de engine-standaard van
-	// 7500 N waarmee een kist van 40 kg 20 m wegschiet; zware dingen gaan zo vanzelf langzamer
-	Movement->bEnablePhysicsInteraction = true;
-	Movement->PushForceFactor = 40000.f;
-	Movement->bPushForceScaledToMass = false;
+	// losse voorwerpen duwen doet UpdatePushing zelf: de duw van de engine hangt af van de framerate (een duwtje per
+	// frame met contact) en kreeg een stilstaande kist in het spel nauwelijks in beweging
+	Movement->bEnablePhysicsInteraction = false;
 
 	// dezelfde componentnamen als het template, zodat de Blueprint zijn instellingen houdt
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -308,6 +306,7 @@ void AEWCharacter::Landed(const FHitResult& Hit)
 void AEWCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	UpdatePushing();
 	UpdateMovement(DeltaSeconds);
 	UpdateStamina(DeltaSeconds);
 }
@@ -359,7 +358,51 @@ float AEWCharacter::CalculateMaxSpeed() const
 		Speed = Angle <= 90.f ? FMath::GetMappedRangeValueClamped(FVector2D(0.f, 90.f), FVector2D(Speeds.X, Speeds.Y), Angle)
 		                      : FMath::GetMappedRangeValueClamped(FVector2D(90.f, 180.f), FVector2D(Speeds.Y, Speeds.Z), Angle);
 	}
-	return Speed * (Inventory->IsOverburdened() ? OverburdenedSpeedScale : 1.f);
+	Speed *= Inventory->IsOverburdened() ? OverburdenedSpeedScale : 1.f;
+	// tijdens het duwen loop je mee met het voorwerp
+	return PushSpeed > 0.f ? FMath::Min(Speed, PushSpeed + 10.f) : Speed;
+}
+
+void AEWCharacter::UpdatePushing()
+{
+	PushSpeed = 0.f;
+	const UCharacterMovementComponent* Movement = GetCharacterMovement();
+	const FVector Direction = Movement->GetCurrentAcceleration().GetSafeNormal2D();
+	if (!Movement->IsMovingOnGround() || Direction.IsNearlyZero())
+	{
+		return;
+	}
+
+	// iets los en verschuifbaars vlak voor je, op heuphoogte, waar je op af loopt
+	const FVector Hip = GetActorLocation() - FVector(0.f, 0.f, 35.f);
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWPushGameplay), false, this);
+	FHitResult Hit;
+	if (!GetWorld()->LineTraceSingleByChannel(Hit, Hip, Hip + Direction * (GetCapsuleComponent()->GetScaledCapsuleRadius() + 15.f), ECC_Visibility, Params))
+	{
+		return;
+	}
+	UPrimitiveComponent* Pushed = Hit.GetComponent();
+	const FVector PushDirection = -Hit.ImpactNormal.GetSafeNormal2D();
+	if (!Pushed || !Pushed->IsSimulatingPhysics() || FMath::Abs(Hit.ImpactNormal.Z) > 0.5f || FVector::DotProduct(Direction, PushDirection) < 0.6f)
+	{
+		return;
+	}
+	const float Mass = Pushed->GetMass();
+	if (Mass > MaxPushMass)
+	{
+		return;
+	}
+
+	// vaste duwsnelheid op gewicht (30 kg ~ 1,2 m/s), onafhankelijk van de framerate; wrijving remt hem zelf af
+	// zodra je loslaat
+	PushSpeed = FMath::Clamp(PushPower / FMath::Max(Mass, 1.f), MinPushSpeed, MaxPushSpeed);
+	FVector Velocity = Pushed->GetPhysicsLinearVelocity();
+	const float Along = FVector::DotProduct(Velocity, PushDirection);
+	if (Along < PushSpeed)
+	{
+		Velocity += PushDirection * (PushSpeed - Along);
+		Pushed->SetPhysicsLinearVelocity(Velocity);
+	}
 }
 
 void AEWCharacter::UpdateStamina(float DeltaSeconds)

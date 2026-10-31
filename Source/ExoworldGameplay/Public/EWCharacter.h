@@ -207,6 +207,19 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, ClampMax = 1))
 	float OverburdenedSpeedScale = 0.6f;
 
+	/** Duwen: snelheid = PushPower / gewicht (30 kg -> 120 cm/s), begrensd; zwaarder dan MaxPushMass gaat niet. */
+	UPROPERTY(EditAnywhere, Category = "Movement|Push", meta = (ClampMin = 0))
+	float PushPower = 3600.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement|Push", meta = (ClampMin = 0, Units = "cm/s"))
+	float MinPushSpeed = 20.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement|Push", meta = (ClampMin = 0, Units = "cm/s"))
+	float MaxPushSpeed = 150.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement|Push", meta = (ClampMin = 0, Units = "kg"))
+	float MaxPushMass = 150.f;
+
 	/** Versnelling op de grond (cm/s²). */
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0))
 	float GroundAcceleration = 800.f;
@@ -249,6 +262,12 @@ private:
 	void UpdateMovement(float DeltaSeconds);
 	void UpdateStamina(float DeltaSeconds);
 	float CalculateMaxSpeed() const;
+
+	/** Duwt een los voorwerp waar je tegenaan loopt met een snelheid die past bij het gewicht. */
+	void UpdatePushing();
+
+	/** Duwsnelheid van dit frame (0 = niet aan het duwen). */
+	float PushSpeed = 0.f;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<USpringArmComponent> CameraBoom;
