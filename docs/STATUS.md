@@ -55,7 +55,8 @@
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
 - **Blokmodel binnenstad Hattem** (2026-10-31): 278 huizen op de echte percelen, muur, 6 poorten, 10 torens,
-  kasteel, kerk. Gecontroleerd met opnames vanuit de lucht, bij de Dijkpoort en in een straat.
+  kasteel, kerk. Gecontroleerd met opnames vanuit de lucht, bij de Dijkpoort en in een straat; door alle zes
+  poorten gelopen met `ew.TestWalk` (na de fix van de dichte poorten en het vallen door het landschap).
 - **Landschap Hattem 1535** (2026-10-31): kaart `Maps/Era1500/L_Hattem_1535` (World Partition), 2,5 × 2 km echte
   AHN4-hoogtes zonder kanaal/jachthaven/nieuwbouw, dageraadlicht. Script: `Tools/Terrain/` (README). Nog zonder
   materiaal (rastermateriaal) en zonder water.

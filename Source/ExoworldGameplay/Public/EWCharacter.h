@@ -137,6 +137,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoToggleCrouch();
 
+	/**
+	 * Wacht (zonder te vallen) tot er grond onder het personage is en zet het er dan op. Nodig bij World
+	 * Partition: bij het starten of na een teleport is het landschap daar soms nog niet geladen, en wie er
+	 * eenmaal doorheen valt, komt er niet meer op. SearchAbove: zoek ook zoveel cm boven het personage
+	 * (bij een teleport op een onbekende hoogte); dan telt alleen het landschap, niet daken of muren.
+	 */
+	void WaitForGround(float SearchAbove = 200.f);
+
 protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -263,6 +271,9 @@ protected:
 	bool bWantsToWalk = false;
 
 private:
+	void TryPlaceOnGround(float SearchAbove, int32 Attempt);
+	FTimerHandle GroundWaitTimer;
+
 	/** Looptempo, snelheid, remmen en draaien bijwerken; draait vóór de CharacterMovement-tick. */
 	void UpdateMovement(float DeltaSeconds);
 	void UpdateStamina(float DeltaSeconds);

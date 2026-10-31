@@ -60,6 +60,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   de gebruiker heeft het script zelf gestart (Output Log, Cmd: `py "<script>"`). De MCP heeft geen vrije Python
   (alleen een sandbox), maar wel `CaptureViewport` (parameter `annotations` meegeven, anders een fout) voor opnames
   vanuit de editor.
+- Gebruiker: de poorten waren dicht. Oorzaken: (1) muurstukken van 10 m die net buiten de "midden < 7,5 m"-regel
+  vielen staken voor de doorgang -> de muur wordt nu exact rond elke poort weggeknipt (halve poortbreedte);
+  8 huizen in een doorgang worden weggelaten; (2) het script had al stil gedraaid bij het opstarten
+  (-ExecutePythonScript met kaartargument), en bij opnieuw draaien ruimde het alleen *geladen* WP-actors op ->
+  1458 actors (2 blokmodellen). Nu laadt het script eerst alle StaticMeshActors via
+  `WorldPartitionBlueprintLibrary.get_actor_descs/load_actors` en ruimt dan op -> 740 actors.
+- In -game viel de speler door het landschap (pawn bestond voordat de WP-cel met het landschap geladen was).
+  `AEWCharacter::WaitForGround`: zonder grond onder zich wacht hij met beweging uit (max. 30 s) en zet zich dan op
+  de grond; `ew.TestWalk` zet de speler 100 m hoger neer en laat hem op het landschap zakken (niet op daken).
+- Test `ew.TestWalk` door alle zes poorten (12 m buiten, 8 s rennen naar binnen): 23–28 m de stad in, allemaal door.
 - Overpass (OSM) reageerde traag/406; BAG via PDOK is beter (bouwjaren).
 - Metselverband: staand verband voor 1535 (kruisverband in Amsterdam pas vanaf ~1550), voegen platvol/dagstreep,
   rode rivierklei. Bouwkit in de roadmap aangepast.

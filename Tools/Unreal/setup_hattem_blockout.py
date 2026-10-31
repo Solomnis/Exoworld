@@ -99,26 +99,56 @@ def ring_segments(ring):
     return list(zip(ring, ring[1:] + ring[:1]))
 
 
+def gate_half_width(g):
+    return 6.0 if g["name"].startswith("Hoenwaard") else 4.5
+
+
 def wall(data, gates, towers):
+    """Muur langs de ring, in stukken van max. 10 m. Rond elke poort wordt de muur precies weggeknipt
+    (halve poortbreedte), zodat de doorgang vrij is; de pijlers van de poort sluiten erop aan."""
     hgt, thick = data["wall"]["height"], data["wall"]["thickness"]
-    gate_pts = [g["pos"] for g in gates]
     n = 0
     for (x1, y1), (x2, y2) in ring_segments(data["ring"]):
-        length = math.hypot(x2 - x1, y2 - y1)
-        pieces = max(1, int(math.ceil(length / 10.0)))
-        ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
-        for i in range(pieces):
-            t0, t1 = i / pieces, (i + 1) / pieces
-            ax, ay = x1 + (x2 - x1) * t0, y1 + (y2 - y1) * t0
-            bx, by = x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1
-            mx, my = (ax + bx) / 2, (ay + by) / 2
-            if any(math.hypot(mx - gx, my - gy) < 7.5 for gx, gy in gate_pts):
-                continue   # opening voor de poort
-            g0 = min(ground(ax, ay), ground(bx, by), ground(mx, my)) - 1.0
-            top = ground(mx, my) + hgt
-            place("SM_Blockout_Box", mx, my, g0, rd_yaw(ang), (length / pieces + 0.4, thick, top - g0),
-                  f"Muur_{n:03d}", "Muur", "M_Debug_Brick")
-            n += 1
+        dx, dy = x2 - x1, y2 - y1
+        length = math.hypot(dx, dy)
+        ang = math.degrees(math.atan2(dy, dx))
+        # stukken van de lijn (parameter t in 0..1) die binnen een poort vallen
+        cuts = []
+        for g in gates:
+            gx, gy = g["pos"]
+            t = ((gx - x1) * dx + (gy - y1) * dy) / (length * length)
+            dist = abs((gx - x1) * dy - (gy - y1) * dx) / length
+            r = gate_half_width(g)
+            if dist < r:
+                half = math.sqrt(r * r - dist * dist) / length
+                cuts.append((t - half, t + half))
+        spans, start = [], 0.0
+        for c0, c1 in sorted(cuts):
+            if c1 <= 0 or c0 >= 1:
+                continue
+            if c0 > start:
+                spans.append((start, c0))
+            start = max(start, c1)
+        if start < 1:
+            spans.append((start, 1.0))
+        for s0, s1 in spans:
+            span_len = (s1 - s0) * length
+            if span_len < 0.3:
+                continue
+            pieces = max(1, int(math.ceil(span_len / 10.0)))
+            for i in range(pieces):
+                t0 = s0 + (s1 - s0) * i / pieces
+                t1 = s0 + (s1 - s0) * (i + 1) / pieces
+                ax, ay = x1 + dx * t0, y1 + dy * t0
+                bx, by = x1 + dx * t1, y1 + dy * t1
+                mx, my = (ax + bx) / 2, (ay + by) / 2
+                g0 = min(ground(ax, ay), ground(bx, by), ground(mx, my)) - 1.0
+                top = ground(mx, my) + hgt
+                # alleen overlap (+0,4 m) als het stuk niet tegen een poort eindigt
+                extra = 0.4 if (t0 > s0 or s0 == 0.0) and (t1 < s1 or s1 == 1.0) else 0.0
+                place("SM_Blockout_Box", mx, my, g0, rd_yaw(ang), (span_len / pieces + extra, thick, top - g0),
+                      f"Muur_{n:03d}", "Muur", "M_Debug_Brick")
+                n += 1
     return n
 
 
@@ -213,11 +243,45 @@ def main():
     if not world_now or world_now.get_path_name().split(".")[0] != MAP_PATH:
         levels.load_level(MAP_PATH)
 
+    # World Partition: actors in niet-geladen gebieden staan niet in get_all_level_actors. Eerst alle
+    # StaticMeshActors laden (dat zijn hier alleen blokmodel-stukken), anders blijven oude versies op schijf staan.
+    wpl = getattr(unreal, "WorldPartitionBlueprintLibrary", None)
+    if wpl:
+        try:
+            descs = wpl.get_actor_descs()
+            guids = [d.guid for d in descs if "StaticMeshActor" in str(getattr(d, "native_class", "")) or
+                     "StaticMeshActor" in str(getattr(d, "actor_class", ""))]
+            if guids:
+                wpl.load_actors(guids)
+            unreal.log_warning(f"[EW] {len(guids)} van {len(descs)} World Partition-actors geladen om op te ruimen")
+        except Exception as exc:   # noqa: BLE001
+            unreal.log_error(f"[EW] laden van niet-geladen actors mislukt: {exc}")
     old = [a for a in actors_ss.get_all_level_actors() if str(a.get_folder_path()).startswith(FOLDER)]
     if old:
         actors_ss.destroy_actors(old)
+        unreal.log_warning(f"[EW] {len(old)} oude blokmodel-actors verwijderd")
 
     data = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    # huizen die in de doorgang van een poort staan (binnen 15 m in/uit de stad) weglaten
+    def blocks_gate(h):
+        cx, cy = h["center"]
+        a = math.radians(h["yaw_deg"]); c, s = math.cos(a), math.sin(a)
+        for g in data["gates"]:
+            gx, gy = g["pos"]
+            wa = math.radians(wall_angle_at(data["ring"], gx, gy))
+            nx, ny = -math.sin(wa), math.cos(wa)          # haaks op de muur
+            for k in range(-15, 16):
+                for side in (-1.5, 0.0, 1.5):              # doorgang van ~3 m breed
+                    px = gx + nx * k + math.cos(wa) * side - cx
+                    py = gy + ny * k + math.sin(wa) * side - cy
+                    u, v = px * c + py * s, -px * s + py * c
+                    if abs(u) <= h["length"] / 2 and abs(v) <= h["width"] / 2:
+                        return True
+        return False
+    blocked = [h for h in data["houses"] if blocks_gate(h)]
+    data["houses"] = [h for h in data["houses"] if h not in blocked]
+    if blocked:
+        unreal.log_warning(f"[EW] {len(blocked)} huizen weggelaten omdat ze een poortdoorgang blokkeren")
     with unreal.ScopedSlowTask(len(data["houses"]) + 30, "Blokmodel Hattem") as task:
         task.make_dialog(False)
         for h in data["houses"]:

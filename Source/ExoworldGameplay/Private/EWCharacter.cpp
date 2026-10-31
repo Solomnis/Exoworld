@@ -303,6 +303,73 @@ void AEWCharacter::BeginPlay()
 	// eerst dit personage (looptempo, maximale snelheid), dan de beweging, dan de animatie
 	GetCharacterMovement()->AddTickPrerequisiteActor(this);
 	GetMesh()->AddTickPrerequisiteActor(this);
+	WaitForGround();
+}
+
+void AEWCharacter::WaitForGround(float SearchAbove)
+{
+	GetWorldTimerManager().ClearTimer(GroundWaitTimer);
+	TryPlaceOnGround(SearchAbove, 0);
+}
+
+void AEWCharacter::TryPlaceOnGround(float SearchAbove, int32 Attempt)
+{
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	const FVector Here = GetActorLocation();
+	const FVector From = Here + FVector(0.f, 0.f, SearchAbove);
+	const FVector To = Here - FVector(0.f, 0.f, 20000.f);
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWaitForGround), false, this);
+
+	// bij zoeken van boven: alleen het landschap (anders landt hij op een dak); anders de eerste vaste grond
+	const FHitResult* Ground = nullptr;
+	TArray<FHitResult> Hits;
+	GetWorld()->LineTraceMultiByChannel(Hits, From, To, ECC_Visibility, Params);
+	for (const FHitResult& Hit : Hits)
+	{
+		const bool bLandscape = Hit.GetComponent() && Hit.GetComponent()->GetClass()->GetName().Contains(TEXT("Landscape"));
+		if (Hit.bBlockingHit && (SearchAbove <= 200.f || bLandscape))
+		{
+			Ground = &Hit;
+			break;
+		}
+	}
+
+	if (Ground)
+	{
+		if (Ground->ImpactPoint.Z > Here.Z - HalfHeight - 1.f || SearchAbove > 200.f)
+		{
+			SetActorLocation(Ground->ImpactPoint + FVector(0.f, 0.f, HalfHeight + 2.f), false, nullptr, ETeleportType::TeleportPhysics);
+		}
+		if (Movement->MovementMode == MOVE_None)
+		{
+			Movement->SetMovementMode(MOVE_Falling);
+		}
+		if (Attempt > 0)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("Grond geladen na %.1f s, speler op %s"), Attempt * 0.1f, *GetActorLocation().ToCompactString());
+		}
+		return;
+	}
+
+	// nog geen grond: stil blijven hangen en het zo opnieuw proberen (max. 30 s)
+	if (Attempt == 0)
+	{
+		Movement->StopMovementImmediately();
+		Movement->DisableMovement();
+	}
+	if (Attempt < 300)
+	{
+		GetWorldTimerManager().SetTimer(GroundWaitTimer, FTimerDelegate::CreateWeakLambda(this, [this, SearchAbove, Attempt]
+		{
+			TryPlaceOnGround(SearchAbove, Attempt + 1);
+		}), 0.1f, false);
+	}
+	else
+	{
+		UE_LOG(LogExoworld, Warning, TEXT("Na 30 s nog geen grond onder %s; beweging weer aan"), *Here.ToCompactString());
+		Movement->SetMovementMode(MOVE_Falling);
+	}
 }
 
 void AEWCharacter::Landed(const FHitResult& Hit)
@@ -461,7 +528,10 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 		const FRotator Facing(0.f, FCString::Atof(*Args[2]), 0.f);
 		const float Duration = FCString::Atof(*Args[3]);
 		Character->SetWantsToWalk(Args.Num() > 4 && Args[4] == TEXT("walk"));
-		Character->TeleportTo(FVector(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), Character->GetActorLocation().Z), Facing);
+		// hoog boven de plek neerzetten (vrij van alles) en dan op het landschap laten zakken
+		Character->SetActorLocationAndRotation(FVector(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), Character->GetActorLocation().Z + 10000.f),
+			Facing, false, nullptr, ETeleportType::TeleportPhysics);
+		Character->WaitForGround(20000.f);
 		PC->SetControlRotation(FRotator(-20.f, Facing.Yaw, 0.f));
 
 		// begin-posities van duwbare voorwerpen
