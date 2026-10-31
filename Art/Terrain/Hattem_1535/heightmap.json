@@ -1,0 +1,29 @@
+{
+  "rd_origin_bottom_left": [
+    200000,
+    497699
+  ],
+  "rd_top_left": [
+    200000,
+    499732
+  ],
+  "width_px": 2541,
+  "height_px": 2033,
+  "meters_per_px": 1.0,
+  "zscale_cm": 25.0,
+  "height_formula": "Z_cm = (v - 32768) / 128 * zscale_cm",
+  "unreal_axes": "X = oost, Y = zuid (rij 0 = noord); Z = NAP",
+  "min_m": -2.962210545513441,
+  "max_m": 19.738673957360856,
+  "removed": [
+    "Apeldoorns Kanaal (1829) + dijken",
+    "jachthaven"
+  ],
+  "water_kept": [
+    "IJssel",
+    "IJssel (noordelijk deel)",
+    "uiterwaardwater west",
+    "uiterwaardwater midden",
+    "oude rivierarm"
+  ]
+}

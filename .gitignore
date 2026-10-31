@@ -49,3 +49,8 @@ Content/Audio/
 Content/Blueprints/
 Content/Characters/UEFN_Mannequin/
 Content/Misc/
+
+# Terrein: opnieuw te maken met Tools/Terrain/build_hattem_heightmap.py (downloadt AHN van PDOK)
+Art/Terrain/*_raw/
+Art/Terrain/**/*.r16
+Art/Terrain/**/*.npy

@@ -2,6 +2,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
 
@@ -32,7 +33,13 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAfterCommand(
 			// de huidige spelwereld op het moment van uitvoeren (na laden is dat een nieuwe)
 			UWorld* World = GEngine && GEngine->GameViewport ? GEngine->GameViewport->GetWorld() : nullptr;
 			UE_LOG(LogExoworld, Display, TEXT("ew.After: %s"), *Command);
-			if (GEngine)
+			// via de speler, zodat ook cheats (ghost, BugItGo) en HighResShot werken
+			APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			if (PC)
+			{
+				PC->ConsoleCommand(Command, true);
+			}
+			else if (GEngine)
 			{
 				GEngine->Exec(World, *Command);
 			}
