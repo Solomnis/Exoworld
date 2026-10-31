@@ -14,6 +14,12 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "TimerManager.h"
+#include "EngineUtils.h"
+#include "ExoworldCore.h"
+
+static TAutoConsoleVariable<int32> CVarInteractDebug(
+	TEXT("ew.InteractDebug"), 0,
+	TEXT("1 = op het contactmoment de afstand hand-doel loggen en een screenshot maken."));
 
 UEWInteractorComponent::UEWInteractorComponent()
 {
@@ -63,8 +69,12 @@ void UEWInteractorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void UEWInteractorComponent::Interact()
 {
-	UEWInteractableComponent* Target = Focus.Get();
-	if (!Target || IsBusy())
+	InteractWith(Focus.Get());
+}
+
+void UEWInteractorComponent::InteractWith(UEWInteractableComponent* Target)
+{
+	if (!Target || !Target->bEnabled || IsBusy())
 	{
 		return;
 	}
@@ -247,6 +257,18 @@ void UEWInteractorComponent::TriggerContact()
 {
 	if (UEWInteractableComponent* Target = ActiveTarget.Get())
 	{
+		const ACharacter* Character = Cast<ACharacter>(GetOwner());
+		if (CVarInteractDebug.GetValueOnGameThread() > 0 && Character && Character->GetMesh())
+		{
+			const FVector Hand = Character->GetMesh()->GetSocketLocation(Choice.bRightHand ? TEXT("hand_r") : TEXT("hand_l"));
+			const FVector Goal = GetHandTargetLocation();
+			UE_LOG(LogExoworld, Display, TEXT("Interactie-contact %s: %s-hand %.0f cm van het doel (hand z=%.0f, doel z=%.0f)"),
+				*GetNameSafe(Target->GetOwner()), Choice.bRightHand ? TEXT("rechter") : TEXT("linker"), FVector::Dist(Hand, Goal), Hand.Z, Goal.Z);
+			if (APlayerController* PC = Character->GetController<APlayerController>())
+			{
+				PC->ConsoleCommand(TEXT("HighResShot 1"));
+			}
+		}
 		Target->Interact(GetOwner());
 	}
 }
@@ -358,3 +380,48 @@ void UEWInteractorComponent::UpdatePrompt()
 	const UEWInteractableComponent* Target = Focus.Get();
 	Prompt->ShowPrompt(Target ? FText::Format(NSLOCTEXT("Exoworld", "PromptFormat", "[{0}]  {1}"), KeyLabel, Target->GetPromptText()) : FText::GetEmpty());
 }
+
+static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
+	TEXT("ew.TestInteract"),
+	TEXT("ew.TestInteract <naam> - zet de speler 1,2 m voor het interactieve punt waarvan de actornaam <naam> bevat en start de interactie."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+		UEWInteractorComponent* Interactor = Pawn ? Pawn->FindComponentByClass<UEWInteractorComponent>() : nullptr;
+		if (!Interactor || Args.Num() == 0)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.TestInteract: geen speler met interactor, of geen naam"));
+			return;
+		}
+
+		TArray<UEWInteractableComponent*> All;
+		UEWInteractableComponent::GetInteractablesInWorld(World, All);
+		for (UEWInteractableComponent* Candidate : All)
+		{
+			const AActor* Owner = Candidate->GetOwner();
+			if (!Owner || !(Owner->GetActorNameOrLabel().Contains(Args[0]) || Owner->GetName().Contains(Args[0])))
+			{
+				continue;
+			}
+			const FVector Point = Candidate->GetComponentLocation();
+			FVector Away = (Pawn->GetActorLocation() - Point).GetSafeNormal2D();
+			if (Away.IsNearlyZero())
+			{
+				Away = FVector::ForwardVector;
+			}
+			const FVector Stand = Point + Away * 120.f;
+			Pawn->TeleportTo(FVector(Stand.X, Stand.Y, Pawn->GetActorLocation().Z), (-Away).Rotation());
+			// camera schuin achter de speler, iets van opzij, zodat de hand zichtbaar is
+			PC->SetControlRotation(FRotator(-20.f, (-Away).Rotation().Yaw + 35.f, 0.f));
+			Interactor->InteractWith(Candidate);
+			UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract: %s"), *Owner->GetActorNameOrLabel());
+			return;
+		}
+		FString Names;
+		for (const UEWInteractableComponent* Candidate : All)
+		{
+			Names += FString::Printf(TEXT(" %s"), *GetNameSafe(Candidate->GetOwner()));
+		}
+		UE_LOG(LogExoworld, Warning, TEXT("ew.TestInteract: niets gevonden met '%s'; wel:%s"), *Args[0], *Names);
+	}));

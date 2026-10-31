@@ -70,6 +70,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Interaction")
 	void Interact();
 
+	/** Interactie met een bepaald punt, ook zonder dat de speler ernaar kijkt (scripts, AI, tests). */
+	UFUNCTION(BlueprintCallable, Category = "Interaction")
+	void InteractWith(UEWInteractableComponent* Target);
+
 	UFUNCTION(BlueprintPure, Category = "Interaction")
 	UEWInteractableComponent* GetFocus() const { return Focus.Get(); }
 
