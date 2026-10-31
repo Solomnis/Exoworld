@@ -82,6 +82,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (`WorldPartitionBlueprintLibrary.load_actors`), dan wisselen en alles opslaan.
 - Eerste versie te geel/woestijnachtig van boven (de grastexture is bruin door blad) -> `Tint_Gras` (0.72, 1.12,
   0.62) en gras in de verte (50->300 m) naar de gemiddelde kleur. Screenshots: groene weide dichtbij, egaal ver weg.
+- Gebruiker: "gebruik GitHub voornamelijk om je context te behouden en laat de modellen in Unreal" -> `Content/`,
+  `Art/**/*.blend` en de hoogtekaart-PNG uit de index (`git rm --cached`, 1605 bestanden; lokaal bewaard) en in
+  .gitignore. Al geüploade LFS-objecten (~274 MB) blijven in de geschiedenis staan.
 - Overpass (OSM) reageerde traag/406; BAG via PDOK is beter (bouwjaren).
 - Metselverband: staand verband voor 1535 (kruisverband in Amsterdam pas vanaf ~1550), voegen platvol/dagstreep,
   rode rivierklei. Bouwkit in de roadmap aangepast.

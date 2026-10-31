@@ -57,3 +57,10 @@ Art/Terrain/**/*.npy
 # Bodemtexturen (Poly Haven, CC0): opnieuw te downloaden met Tools/Terrain/download_ground_textures.py
 Art/Textures/Shared/Landscape/*/
 Art/Terrain/**/landmask_4096.png
+
+# Afspraak 2026-10-31: GitHub is voor context (code, scripts, docs). Grote binaire bestanden blijven alleen
+# lokaal (OneDrive als back-up); de scripts in Tools/ maken ze opnieuw.
+Content/
+Art/**/*.blend
+Art/**/*.blend1
+Art/Terrain/**/heightmap_*.png

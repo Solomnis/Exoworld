@@ -12,7 +12,8 @@
   fantasy-gevecht, magie in beide tijdperken + Getuigensysteem (zie `docs/WORLD.md`)
 - Alles hernoemd van Tijdbreuk naar Exoworld (map, project, module, prefix `EW`)
 - Private GitHub-repo: https://github.com/Solomnis/Exoworld (remote `origin`, branch `main`).
-  Push na elke commit-reeks. Let op de LFS-limiet (1 GB gratis) zodra er assets komen.
+  Push na elke commit-reeks. **Sinds 2026-10-31 alleen context in git** (code, Config, docs, scripts);
+  `Content/` en `.blend` blijven lokaal in OneDrive. Alles wat scripts maken staat in `Tools/` (zie README's).
 - Renderinstellingen in `Config/DefaultEngine.ini`: Software Lumen (mesh-SDF's), VSM, Nanite, Substrate,
   TSR, PSO-precaching; hardware-RT uit
 

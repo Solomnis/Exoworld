@@ -15,6 +15,11 @@ Details staan in `docs/WORLD.md`.
   - Na elk afgerond stuk werk: update `docs/STATUS.md`, voeg een entry toe aan `docs/SESSION_LOG.md`
     en **commit**. Commit klein en vaak, zodat er nooit werk zonder context verloren gaat.
   - Ontwerpkeuzes gaan in `docs/DECISIONS.md` (met datum en reden).
+- **Wat in git staat (afspraak 2026-10-31):** GitHub is voor *context*: `Source/`, `Config/`, `docs/`, `Tools/`
+  (alle scripts), `.uproject` en kleine voorbeeldplaatjes. **`Content/` en `.blend`-bestanden staan niet in git**;
+  die blijven lokaal in de projectmap (OneDrive is de back-up). Maak assets daarom zoveel mogelijk met een
+  script in `Tools/` (dan zijn ze opnieuw te maken) en noteer in STATUS/SESSION_LOG welk script wat maakt.
+  Handwerk in de editor bestaat alleen in OneDrive: noem het in SESSION_LOG.
 - **Volg de roadmap** (`docs/ROADMAP.md`), in volgorde. Is iets nodig wat er niet in staat (een fix,
   een extra stap, een omweg), zet het dan eerst als punt in de roadmap (met datum en reden) en
   werk het daarna af. Zo blijft de roadmap de enige bron van "wat moet er nog".
