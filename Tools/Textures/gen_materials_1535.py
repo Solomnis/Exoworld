@@ -65,7 +65,9 @@ def save(name, color_lin, height, rough, size_m, normal_strength):
 
 
 # --- baksteen in staand verband ------------------------------------------------------------
-def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed):
+def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed, res=4096):
+    global RES
+    RES_saved, RES = RES, res
     rng = np.random.default_rng(seed)
     tile_w = n_stretchers * (L + joint)           # cm
     tile_h = n_pairs * 2 * (H + joint)
@@ -135,6 +137,22 @@ def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed):
             return np.stack([np.asarray(Image.fromarray(a[..., i].astype("f4")).resize((RES, RES), Image.BILINEAR)) for i in range(a.shape[2])], -1)
         return np.asarray(Image.fromarray(a.astype("f4")).resize((RES, RES), Image.BILINEAR))
     save(name, sq(color), sq(height) * RES / max(img_size), sq(rough), size, 1.0)
+    RES = RES_saved
+
+
+def macro_noise(seed=21):
+    """T_Ruis: naadloze ruis voor variatie op grote schaal. R = fijn, G = middel, B = grof (lineair)."""
+    rng = np.random.default_rng(seed)
+    n = 2048
+    chans = []
+    for sigma in (6, 24, 80):
+        a = tile_noise((n, n), sigma, rng)
+        a = np.clip((a - 0.5) * 1.6 + 0.5, 0, 1)          # meer contrast
+        chans.append(a)
+    folder = OUT / "Ruis"
+    folder.mkdir(parents=True, exist_ok=True)
+    Image.fromarray((np.stack(chans, -1) * 255).round().astype("u1"), "RGB").save(folder / "T_Ruis.png")
+    print("Ruis: 2048 px, R/G/B = fijn/middel/grof")
 
 
 # --- riet --------------------------------------------------------------------------------------
@@ -206,8 +224,10 @@ def pantiles(seed=11):
 
 
 MAKERS = {
-    "Baksteen_Klein": lambda: bricks("Baksteen_Klein", 23, 11, 5, 1, 5, 10, 1),
-    "Baksteen_Groot": lambda: bricks("Baksteen_Groot", 29, 14, 8, 1, 4, 7, 2),
+    # tegels van ~3,6 m: dezelfde steen komt veel minder vaak terug (per huis verschuift het materiaal nog)
+    "Baksteen_Klein": lambda: bricks("Baksteen_Klein", 23, 11, 5, 1, 15, 30, 1),
+    "Baksteen_Groot": lambda: bricks("Baksteen_Groot", 29, 14, 8, 1, 12, 20, 2),
+    "Ruis": macro_noise,
     "Riet": thatch,
     "Pannen": pantiles,
 }

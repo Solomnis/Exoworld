@@ -36,6 +36,14 @@ def get_json(url):
         return json.load(r)
 
 
+def average_linear(path):
+    """Gemiddelde lineaire kleur (voor de overgang naar een egale kleur op afstand in het materiaal)."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert("RGB").resize((256, 256))) / 255.0
+    return [round(float(x), 4) for x in (a ** 2.2).reshape(-1, 3).mean(0)]
+
+
 def main():
     import sys
     global OUT
@@ -59,7 +67,8 @@ def main():
         dims_mm = info.get("dimensions") or [2000, 2000]
         sources[layer] = {"id": asset, "name": info.get("name"), "size_m": round(dims_mm[0] / 1000.0, 2),
                           "authors": list((info.get("authors") or {}).keys()), "license": "CC0 (Poly Haven)",
-                          "url": f"https://polyhaven.com/a/{asset}"}
+                          "url": f"https://polyhaven.com/a/{asset}",
+                          "avg_lin": average_linear(folder / f"{asset}_diff_2k.jpg")}
         print(f"{layer}: {asset} ({sources[layer]['size_m']} m)")
     (OUT / "sources.json").write_text(json.dumps(sources, indent=2, ensure_ascii=False), encoding="utf-8")
 

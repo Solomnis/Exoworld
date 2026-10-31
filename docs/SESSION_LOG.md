@@ -90,6 +90,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Valkuil: `TextureSampleParameter2D` zonder standaardtexture -> `M_EW_Surface` compileert niet (alle instanties
   vallen terug op het raster, zonder duidelijke fout in het log). Oplossing: standaardtexture op elke parameter.
 - Screenshots: straat met trapgevels, pannendaken, kruiskozijnen en luiken; luchtopname met 270 huizen.
+- Gebruiker: twee huizen in de kerk (klopt: BAG 1621, tegen de kerk aangebouwd -> weggelaten), herhalend patroon
+  op baksteen en grond zichtbaar, en nieuwe wensen (betreedbare huizen met inrichting die pas in de buurt wordt
+  gemaakt, gilden/winkels/markten zoals in 1535, hetzelfde voor 2026) -> in de roadmap (fase 2, 3, 5).
+- Tegen herhaling: zie roadmap. Valkuilen: (1) T_Ruis is als masker geïmporteerd en moet met SAMPLERTYPE_MASKS
+  gelezen worden, anders compileren beide materialen niet (alles raster); (2) "Failed to compile" in het log bij het
+  opstarten gaat over de oude versie: kijk naar opnames na het opnieuw bouwen; (3) Python-patch met "
+" in een
+  heredoc leverde echte regeleinden in strings op -> HLSL nu als lijst van regels met " ".join; (4) de normal map
+  tekent het patroon nog na als alleen de kleur vervaagt -> ook het reliëf op afstand vlak maken.
 - Gebruiker: "gebruik GitHub voornamelijk om je context te behouden en laat de modellen in Unreal" -> `Content/`,
   `Art/**/*.blend` en de hoogtekaart-PNG uit de index (`git rm --cached`, 1605 bestanden; lokaal bewaard) en in
   .gitignore. Al geüploade LFS-objecten (~274 MB) blijven in de geschiedenis staan.

@@ -159,6 +159,18 @@ def main():
                            "yaw_deg": round(ang, 2), "eave": HOUSE_EAVE if W < 9 else HOUSE_EAVE - 0.5,
                            "pitch": ROOF_PITCH, "bouwjaar": year, "area": round(area, 1),
                            "id": f["properties"]["identificatie"]})
+    if church:
+        # huizen die de kerk overlappen weglaten (tegen de kerk aangebouwd, na 1535; o.a. twee van 1621)
+        ccx, ccy, cL, cW, cang = church["rect"]
+        k = {"center": (ccx, ccy), "length": cL - 1.0, "width": cW - 1.0, "yaw_deg": cang}
+        def overlaps(h):
+            (x, y), l, w = h["center"], h["length"], h["width"]
+            b = math.radians(h["yaw_deg"]); cb, sb = math.cos(b), math.sin(b)
+            pts = [(x + u * cb - v * sb, y + u * sb + v * cb) for u in (-l / 2, 0, l / 2) for v in (-w / 2, 0, w / 2)]
+            return sum(_inside_rect(px, py, k) for px, py in pts) >= 2
+        before = len(houses)
+        houses = [h for h in houses if not overlaps(h)]
+        print(f"{before - len(houses)} huizen in de kerk weggelaten")
     assign_house_types(houses)
     data = {"source": "BAG (PDOK) + stadsrekeningen Hattem 1460-1487; zie docs/research/REFERENTIEBOEK_1500.md",
             "ring": RING, "wall": {"height": 7.0, "thickness": 1.5},

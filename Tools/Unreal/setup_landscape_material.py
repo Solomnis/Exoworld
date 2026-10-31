@@ -91,7 +91,7 @@ def lerp(mat, a, b, alpha, x, y, a_out="", b_out="", alpha_out=""):
     return l
 
 
-def build_material(textures, mask_tex, sizes):
+def build_material(textures, mask_tex, sizes, avgs):
     path = f"{MAT_DIR}/{MAT_NAME}"
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
@@ -106,6 +106,27 @@ def build_material(textures, mask_tex, sizes):
     mel.connect_material_expressions(land, "", div, "B")
     mask = sampler(mat, mask_tex, div, -2000, 100, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
 
+    # ruis (Tools/Textures/gen_materials_1535.py, geïmporteerd door setup_building_materials.py)
+    ruis_tex = eal.load_asset("/Game/Exoworld/Era1500/Textures/Bouw/Ruis/T_Ruis")
+    def ruis_at(meters, x, y_):
+        k = expr(mat, unreal.MaterialExpressionConstant, x - 300, y_ + 60); k.set_editor_property("r", meters)
+        d = expr(mat, unreal.MaterialExpressionDivide, x - 150, y_)
+        mel.connect_material_expressions(coords, "", d, "A"); mel.connect_material_expressions(k, "", d, "B")
+        return sampler(mat, ruis_tex, d, x, y_, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)   # T_Ruis is als masker (lineair) geïmporteerd
+    mix_mask = ruis_at(23.0, -2000, 400)          # waar de tweede laag doorkomt
+    macro_ruis = ruis_at(61.0, -2000, 600)        # vlekken op grote schaal
+
+    # vervaging op afstand voor alle lagen behalve gras (dat heeft een eigen, verdere overgang)
+    depth_all = expr(mat, unreal.MaterialExpressionPixelDepth, -2400, 800)
+    dk0 = expr(mat, unreal.MaterialExpressionConstant, -2400, 880); dk0.set_editor_property("r", 1500.0)
+    dk1 = expr(mat, unreal.MaterialExpressionConstant, -2400, 940); dk1.set_editor_property("r", 7500.0)
+    dsub = expr(mat, unreal.MaterialExpressionSubtract, -2250, 820)
+    mel.connect_material_expressions(depth_all, "", dsub, "A"); mel.connect_material_expressions(dk0, "", dsub, "B")
+    ddiv = expr(mat, unreal.MaterialExpressionDivide, -2150, 820)
+    mel.connect_material_expressions(dsub, "", ddiv, "A"); mel.connect_material_expressions(dk1, "", ddiv, "B")
+    far_fade = expr(mat, unreal.MaterialExpressionSaturate, -2050, 820)
+    mel.connect_material_expressions(ddiv, "", far_fade, "")
+
     layers = {}
     y = -1600
     for name in ORDER:
@@ -114,7 +135,15 @@ def build_material(textures, mask_tex, sizes):
         uv = expr(mat, unreal.MaterialExpressionDivide, -2200, y)
         mel.connect_material_expressions(coords, "", uv, "A")
         mel.connect_material_expressions(tile, "", uv, "B")
-        diff = sampler(mat, tex["diff"], uv, -1900, y, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+        diff_a = sampler(mat, tex["diff"], uv, -1900, y, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+        # tegen herhaling: dezelfde texture gedraaid (40 graden) en 1,6x groter, gemengd via de ruis
+        rot = expr(mat, unreal.MaterialExpressionCustom, -2050, y + 120)
+        rot.set_editor_property("code", "return float2(UV.x * 0.766 - UV.y * 0.643, UV.x * 0.643 + UV.y * 0.766) * 0.62 + 0.37;")
+        rot.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT2)
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", "UV"); rot.set_editor_property("inputs", [ci])
+        mel.connect_material_expressions(uv, "", rot, "UV")
+        diff_b = sampler(mat, tex["diff"], rot, -1900, y + 120, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+        diff = lerp(mat, diff_a, diff_b, mix_mask, -1750, y, alpha_out="G")
         nor = sampler(mat, tex["nor_dx"], uv, -1900, y + 220, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
         arm = sampler(mat, tex["arm"], uv, -1900, y + 440, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
         color = diff
@@ -151,6 +180,15 @@ def build_material(textures, mask_tex, sizes):
             fade = expr(mat, unreal.MaterialExpressionSaturate, -1150, y + 1120)
             mel.connect_material_expressions(fdiv, "", fade, "")
             color = lerp(mat, tinted, far, fade, -1100, y + 100)
+        if name != "Gras":
+            # ver weg (15 -> 90 m) naar de gemiddelde kleur van de laag: geen zichtbaar herhalend patroon
+            avg_c = expr(mat, unreal.MaterialExpressionConstant3Vector, -1500, y + 700)
+            avg_c.set_editor_property("constant", unreal.LinearColor(*avgs[name], 1))
+            color = lerp(mat, color, avg_c, far_fade, -1300, y + 50)
+            # reliëf ook vervagen, anders tekent de normal map het patroon nog in licht en schaduw
+            flat = expr(mat, unreal.MaterialExpressionConstant3Vector, -1500, y + 780)
+            flat.set_editor_property("constant", unreal.LinearColor(0, 0, 1, 1))
+            nor = lerp(mat, nor, flat, far_fade, -1300, y + 260)
         layers[name] = (color, nor, arm)
         y += 900
 
@@ -183,6 +221,12 @@ def build_material(textures, mask_tex, sizes):
     wet_amount = mul(mat, wet, soak, 50, 1050)
     dark = expr(mat, unreal.MaterialExpressionConstant3Vector, 50, 1250)
     dark.set_editor_property("constant", unreal.LinearColor(0.55, 0.55, 0.55, 1))
+    vlek = expr(mat, unreal.MaterialExpressionLinearInterpolate, 50, -500)
+    lo = expr(mat, unreal.MaterialExpressionConstant, -100, -560); lo.set_editor_property("r", 0.82)
+    hi = expr(mat, unreal.MaterialExpressionConstant, -100, -500); hi.set_editor_property("r", 1.12)
+    mel.connect_material_expressions(lo, "", vlek, "A"); mel.connect_material_expressions(hi, "", vlek, "B")
+    mel.connect_material_expressions(macro_ruis, "B", vlek, "Alpha")
+    base = mul(mat, base, vlek, 150, -450)
     base_wet = mul(mat, base, dark, 200, -300)
     base_final = lerp(mat, base, base_wet, wet_amount, 400, -400)
     smooth = expr(mat, unreal.MaterialExpressionConstant, 200, 500); smooth.set_editor_property("r", 0.12)
@@ -210,7 +254,8 @@ def main():
         }
         sizes[layer] = float(info["size_m"]) * 1.5     # iets groter tegelen: minder herhaling, past bij de korrel
     mask_tex = import_texture(MASK, "/Game/Exoworld/Era1500/Textures", "mask_rgba")
-    mat = build_material(textures, mask_tex, sizes)
+    avgs = {layer: info.get("avg_lin", (0.2, 0.15, 0.1)) for layer, info in sources.items()}
+    mat = build_material(textures, mask_tex, sizes, avgs)
 
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

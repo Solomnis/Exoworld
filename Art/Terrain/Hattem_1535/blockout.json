@@ -1017,25 +1017,6 @@
   },
   {
    "center": [
-    201390.66,
-    498726.57
-   ],
-   "length": 12.1,
-   "width": 10.11,
-   "yaw_deg": 175.23,
-   "eave": 5.5,
-   "pitch": 50.0,
-   "bouwjaar": 1621,
-   "area": 85.9,
-   "id": "0244100000006366",
-   "front": 1,
-   "facade": "trapgevel",
-   "roof": "pannen",
-   "chimney": true,
-   "seed": 6366
-  },
-  {
-   "center": [
     201392.55,
     498839.31
    ],
@@ -1147,25 +1128,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 6375
-  },
-  {
-   "center": [
-    201389.64,
-    498741.98
-   ],
-   "length": 10.88,
-   "width": 7.48,
-   "yaw_deg": -95.73,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1621,
-   "area": 76.3,
-   "id": "0244100000006376",
-   "front": 1,
-   "facade": "trapgevel",
-   "roof": "pannen",
-   "chimney": false,
-   "seed": 6376
   },
   {
    "center": [

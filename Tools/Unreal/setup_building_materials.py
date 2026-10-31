@@ -41,6 +41,11 @@ def import_texture(path, dest, kind):
     return tex
 
 
+# vaste willekeur per huis uit de objectpositie (HLSL, één regel; r = drie getallen 0..1)
+HASH = ("float3 r = frac(sin(float3(dot(P.xy, float2(12.9898, 78.233)), dot(P.xy, float2(39.346, 11.135)), "
+        "dot(P.xy, float2(73.156, 52.235))) * 0.01) * 43758.5453);")
+
+
 def expr(mat, cls, x, y):
     return mel.create_material_expression(mat, cls, x, y)
 
@@ -52,7 +57,7 @@ def recreate(name, factory, cls):
     return tools.create_asset(name, MAT_DIR, cls, factory)
 
 
-def master_surface(defaults):
+def master_surface(defaults, ruis):
     mat = recreate("M_EW_Surface", unreal.MaterialFactoryNew(), unreal.Material)
     mel.delete_all_material_expressions(mat)
     uv = expr(mat, unreal.MaterialExpressionTextureCoordinate, -1400, 0)
@@ -60,8 +65,28 @@ def master_surface(defaults):
     ty = expr(mat, unreal.MaterialExpressionScalarParameter, -1400, 200); ty.set_editor_property("parameter_name", "TegelY"); ty.set_editor_property("default_value", 1.0)
     app = expr(mat, unreal.MaterialExpressionAppendVector, -1250, 150)
     mel.connect_material_expressions(tx, "", app, "A"); mel.connect_material_expressions(ty, "", app, "B")
-    div = expr(mat, unreal.MaterialExpressionDivide, -1100, 50)
-    mel.connect_material_expressions(uv, "", div, "A"); mel.connect_material_expressions(app, "", div, "B")
+    div0 = expr(mat, unreal.MaterialExpressionDivide, -1100, 50)
+    mel.connect_material_expressions(uv, "", div0, "A"); mel.connect_material_expressions(app, "", div0, "B")
+    # per huis (objectpositie) een vaste willekeurige verschuiving: bij baksteen/pannen in hele stenen (Module, m),
+    # anders vrij; zo heeft elk huis een ander deel van de texture
+    obj = expr(mat, unreal.MaterialExpressionObjectPositionWS, -1400, 300)
+    mx = expr(mat, unreal.MaterialExpressionScalarParameter, -1400, 380); mx.set_editor_property("parameter_name", "ModuleX"); mx.set_editor_property("default_value", 0.0)
+    my = expr(mat, unreal.MaterialExpressionScalarParameter, -1400, 450); my.set_editor_property("parameter_name", "ModuleY"); my.set_editor_property("default_value", 0.0)
+    shift = expr(mat, unreal.MaterialExpressionCustom, -950, 150)
+    shift.set_editor_property("code", " ".join([
+        HASH,
+        "float2 off;",
+        "off.x = MX > 0 ? floor(r.x * 16.0) * MX / TX : r.x * 7.0;",
+        "off.y = MY > 0 ? floor(r.y * 16.0) * MY / TY : r.y * 7.0;",
+        "return UV + off;"]))
+    shift.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT2)
+    ins = []
+    for n in ("UV", "P", "MX", "MY", "TX", "TY"):
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
+    shift.set_editor_property("inputs", ins)
+    for src, n in ((div0, "UV"), (obj, "P"), (mx, "MX"), (my, "MY"), (tx, "TX"), (ty, "TY")):
+        mel.connect_material_expressions(src, "", shift, n)
+    div = shift
     samples = {}
     for i, (pname, stype) in enumerate((("Kleur", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR),
                                          ("Normal", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL),
@@ -75,8 +100,36 @@ def master_surface(defaults):
         samples[pname] = s
     tint = expr(mat, unreal.MaterialExpressionVectorParameter, -900, 600)
     tint.set_editor_property("parameter_name", "Tint"); tint.set_editor_property("default_value", unreal.LinearColor(1, 1, 1, 1))
-    col = expr(mat, unreal.MaterialExpressionMultiply, -500, -300)
-    mel.connect_material_expressions(samples["Kleur"], "RGB", col, "A"); mel.connect_material_expressions(tint, "", col, "B")
+    col0 = expr(mat, unreal.MaterialExpressionMultiply, -500, -300)
+    mel.connect_material_expressions(samples["Kleur"], "RGB", col0, "A"); mel.connect_material_expressions(tint, "", col0, "B")
+    # variatie: tint per huis (+-), vlekken op grote schaal (wereldruis 9 m en 31 m), vuil onderaan de muur
+    wpos = expr(mat, unreal.MaterialExpressionWorldPosition, -1400, 900)
+    ruis_a = expr(mat, unreal.MaterialExpressionTextureSample, -900, 900); ruis_b = expr(mat, unreal.MaterialExpressionTextureSample, -900, 1100)
+    for smp, scale in ((ruis_a, 900.0), (ruis_b, 3100.0)):
+        smp.set_editor_property("texture", ruis); smp.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+        smp.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS)
+        m = expr(mat, unreal.MaterialExpressionComponentMask, -1250, 900 if scale < 1000 else 1100)
+        m.set_editor_property("r", True); m.set_editor_property("g", True)
+        k = expr(mat, unreal.MaterialExpressionConstant, -1250, 980 if scale < 1000 else 1180); k.set_editor_property("r", 1.0 / scale)
+        mm = expr(mat, unreal.MaterialExpressionMultiply, -1100, 900 if scale < 1000 else 1100)
+        mel.connect_material_expressions(wpos, "", m, ""); mel.connect_material_expressions(m, "", mm, "A"); mel.connect_material_expressions(k, "", mm, "B")
+        mel.connect_material_expressions(mm, "", smp, "UVs")
+    var_amt = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 1300); var_amt.set_editor_property("parameter_name", "Variatie"); var_amt.set_editor_property("default_value", 1.0)
+    vary = expr(mat, unreal.MaterialExpressionCustom, -500, 900)
+    vary.set_editor_property("code", " ".join([
+        HASH,
+        "float3 huis = 1.0 + (r - 0.5) * float3(0.16, 0.12, 0.10) * V;",
+        "float vlek = lerp(0.82, 1.12, A.g * 0.5 + B.b * 0.5);",
+        "float vuil = 1.0 - 0.28 * saturate(1.0 - (W.z - P.z) / 110.0) * (0.6 + 0.4 * A.r);",
+        "return C * huis * lerp(1.0, vlek * vuil, V);"]))
+    vary.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    ins = []
+    for n in ("C", "P", "W", "A", "B", "V"):
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
+    vary.set_editor_property("inputs", ins)
+    for src, n in ((col0, "C"), (obj, "P"), (wpos, "W"), (ruis_a, "A"), (ruis_b, "B"), (var_amt, "V")):
+        mel.connect_material_expressions(src, "", vary, n)
+    col = vary
     rmul = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 760); rmul.set_editor_property("parameter_name", "Ruwheid"); rmul.set_editor_property("default_value", 1.0)
     rough = expr(mat, unreal.MaterialExpressionMultiply, -500, 200)
     mel.connect_material_expressions(samples["ARM"], "G", rough, "A"); mel.connect_material_expressions(rmul, "", rough, "B")
@@ -121,7 +174,7 @@ def glass_lead():
     return mat
 
 
-def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0):
+def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0)):
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
     mel.set_material_instance_texture_parameter_value(mi, "Kleur", tex["D"])
@@ -130,6 +183,8 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0):
     mel.set_material_instance_scalar_parameter_value(mi, "TegelX", size[0])
     mel.set_material_instance_scalar_parameter_value(mi, "TegelY", size[1])
     mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", rough)
+    mel.set_material_instance_scalar_parameter_value(mi, "ModuleX", module[0])
+    mel.set_material_instance_scalar_parameter_value(mi, "ModuleY", module[1])
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1))
     eal.save_loaded_asset(mi)
 
@@ -141,9 +196,12 @@ def main():
         tex = {k: import_texture(folder / f"T_{name}_{k}.png", f"{TEX_DIR}/{name}", kind)
                for k, kind in (("D", "color"), ("N", "normal"), ("ARM", "masks"))}
         gen[name] = (tex, json.loads((folder / "tile.json").read_text(encoding="utf-8"))["size_m"])
-    master = master_surface(gen["Baksteen_Klein"][0])
+    ruis = import_texture(GEN / "Ruis" / "T_Ruis.png", f"{TEX_DIR}/Ruis", "masks")
+    master = master_surface(gen["Baksteen_Klein"][0], ruis)
+    # verschuiving per huis in hele stenen/pannen (m): strek + voeg, twee lagen; pannen: dekbreedte, latafstand
+    modules = {"Baksteen_Klein": (0.24, 0.12), "Baksteen_Groot": (0.30, 0.18), "Pannen": (0.20, 0.28), "Riet": (0.0, 0.0)}
     for name, (tex, size) in gen.items():
-        instance(f"MI_{name}", master, tex, size)
+        instance(f"MI_{name}", master, tex, size, module=modules[name])
     sources = json.loads((BOUW / "sources.json").read_text(encoding="utf-8"))
     for layer, tint in (("Eiken", (0.75, 0.7, 0.65)), ("Leem", (0.78, 0.68, 0.55))):   # eiken donkerder, leem okerkleurig
         info = sources[layer]; folder = BOUW / info["id"]

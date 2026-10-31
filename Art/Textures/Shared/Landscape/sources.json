@@ -7,7 +7,12 @@
       "Charlotte Baglioni"
     ],
     "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/leafy_grass"
+    "url": "https://polyhaven.com/a/leafy_grass",
+    "avg_lin": [
+      0.3211,
+      0.2357,
+      0.1018
+    ]
   },
   "Modder": {
     "id": "brown_mud_02",
@@ -17,7 +22,12 @@
       "Rob Tuytel"
     ],
     "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/brown_mud_02"
+    "url": "https://polyhaven.com/a/brown_mud_02",
+    "avg_lin": [
+      0.0753,
+      0.058,
+      0.0365
+    ]
   },
   "Zand": {
     "id": "sand_01",
@@ -27,7 +37,12 @@
       "Rob Tuytel"
     ],
     "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/sand_01"
+    "url": "https://polyhaven.com/a/sand_01",
+    "avg_lin": [
+      0.388,
+      0.311,
+      0.1628
+    ]
   },
   "Bosgrond": {
     "id": "forrest_ground_01",
@@ -37,7 +52,12 @@
       "Rob Tuytel"
     ],
     "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/forrest_ground_01"
+    "url": "https://polyhaven.com/a/forrest_ground_01",
+    "avg_lin": [
+      0.2925,
+      0.2491,
+      0.1148
+    ]
   },
   "Pad": {
     "id": "brown_mud_dry",
@@ -47,6 +67,11 @@
       "Rob Tuytel"
     ],
     "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/brown_mud_dry"
+    "url": "https://polyhaven.com/a/brown_mud_dry",
+    "avg_lin": [
+      0.1836,
+      0.1096,
+      0.0482
+    ]
   }
 }

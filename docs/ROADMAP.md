@@ -295,6 +295,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       eiken/leem van Poly Haven; `M_EW_Surface` + instanties, `M_EW_GlasInLood`. Alles in één keer:
       `Tools/Unreal/setup_hattem_town.py`. Nog niet: slijtage-/vuilmaskers, vakwerk met leem bij boerderijen,
       variatie in gevelhoogte en dakhelling, interieurs)*
+- [x] Huizen: geen huizen in de kerk (twee clippen erin, gemeld door de gebruiker)
+      *(toegevoegd 2026-10-31; klaar: huizen die de kerk overlappen worden weggelaten, het waren er twee van 1621)*
+- [x] Geen zichtbaar herhalend patroon op baksteen en grond: elk huis uniek (eigen verschuiving/tint/verwering
+      per huis), en ook op het landschap variatie op grote schaal
+      *(toegevoegd 2026-10-31, wens gebruiker; klaar v1: baksteentegel 3,6 m, per huis een vaste verschuiving in hele
+      stenen + tint, vlekken op 9/31 m (T_Ruis), opspattend vuil onderaan; landschap: gedraaide tweede laag via ruis,
+      vlekken op 61 m, alle lagen naar hun gemiddelde kleur en vlak reliëf op 15-90 m)*
 - [ ] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
@@ -313,6 +320,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
 - [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
 - [ ] Reacties: NPC's merken de speler op, roddelen, reageren op misdaad en vreemd gedrag
+- [ ] **Huizen betreedbaar (1535):** de meeste huizen in Hattem kun je binnenlopen (echte deur, binnenmuren,
+      verdiepingen, trap/ladder naar de zolder). De inrichting wordt pas gegenereerd als de speler in de buurt komt
+      of naar binnen gaat, en weer opgeruimd als hij weggaat (rekenkracht sparen), met een vaste uitkomst per huis
+      (zelfde huis = zelfde inrichting, en wat de speler verplaatst blijft bewaard via het save-systeem).
+      Inrichting volgens beroep en stand van de bewoners (haard, bedstee, kist, tafel, gereedschap)
+      *(toegevoegd 2026-10-31, wens gebruiker; afhankelijk van de NPC-archetypes en de rekwisieten)*
+- [ ] **Gilden, werkplaatsen en markten (1535):** winkels/werkplaatsen aan de straat zoals toen (luiken die
+      opengaan als toonbank, werkplaats achter de voorkamer, uithangtekens), gildebepalingen (wie wat mag maken en
+      verkopen), marktdagen op de Markt met kramen, waag, keurmeesters en marktrecht; kopen, verkopen en afdingen
+      met munten van die tijd (stuivers, Gelderse guldens)
+      *(toegevoegd 2026-10-31, wens gebruiker; eerst onderzoek: gilden en markten in Hattem/Zwolle rond 1535)*
 
 ### FASE 4 — De Breuk  ·  *Mijlpaal M4: "De eerste scheur"*
 Het technische hart van het spel.
@@ -333,6 +351,10 @@ Het technische hart van het spel.
 - [ ] Moderne belichting: natriumlampen/LED, lichtvervuiling, schermen
 - [ ] Moderne NPC's + kleding, Mass-verkeer (auto's/fietsers)
 - [ ] Perceptiesysteem v1: betekenis-laag voor moderne objecten
+- [ ] **Huizen en winkels betreedbaar (2026):** net als in 1535 (inrichting pas genereren in de buurt, vaste
+      uitkomst per pand), maar met een modern interieur: woningen, winkels en horeca in de binnenstad van Hattem en
+      Zwolle, met werkende winkels (kassa, schappen, openingstijden)
+      *(toegevoegd 2026-10-31, wens gebruiker; hergebruikt het systeem van fase 3)*
 
 ### FASE 6 — Gameplay  ·  *Mijlpaal M6: "Het spel is speelbaar"*
 - [ ] **Fantasy-actiegevecht (GAS):** lichte en zware aanvallen, combo's, ontwijken, pareren,
