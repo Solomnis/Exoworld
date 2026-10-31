@@ -1,7 +1,7 @@
 # STATUS — waar staan we nu?
 
 **Laatst bijgewerkt:** 2026-10-31
-**Huidige fase:** FASE 1 — De speler (M0 bereikt 2026-10-30) (zie `docs/ROADMAP.md`)
+**Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31) (zie `docs/ROADMAP.md`)
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.
@@ -54,6 +54,8 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Mijlpaal M1 bereikt** (2026-10-31): prestatiemeting `docs/perf/2026-10-31_1919_L_Proving_Flat_DoelPC.md`:
+  65 fps (M0: 71), GPU 13,8 ms, game thread 3,9 ms; de kaart heeft 2x zoveel actors. Nog binnen budget, minder marge.
 - **Neergelegde voorwerpen worden opgeslagen** (2026-10-31): gespawnde actors gaan als klasse + plek + SaveGame-velden
   in de save (versie 2) en worden bij laden teruggezet. Headless getest, beide richtingen.
 - **Testcommando's** (zonder toetsen, in een spelvenster; zie SESSION_LOG sessie 9): `ew.TestInteract <naam> [updown]`,
@@ -67,7 +69,6 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. **Mijlpaal M1 "Een mens die echt loopt"**: prestatiemeting op L_Proving_Flat (`Tools/Scripts/Run-PerfBaseline.ps1`,
-   vergelijken met M0 in `docs/perf/`), alles van fase 1 nalopen en M1 in de roadmap afvinken.
-2. Dan **fase 2: De wereld van 1500** (onderzoek & referentieboek eerst).
+1. **Fase 2: De wereld van 1500**, eerste punt: onderzoek & referentieboek (architectuur, materialen, landschap
+   en dorpsindeling van Zwolle/Hattem rond 1535).
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

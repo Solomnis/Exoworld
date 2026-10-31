@@ -150,7 +150,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       *(2026-10-30: DoelPC 1440p ~71 fps, GPU 12,7 ms, game thread 2,5 ms, ~2,7 GB VRAM voor het spel;
       `Tools/Scripts/Run-PerfBaseline.ps1`)*
 
-### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"*
+### FASE 1 — De speler  ·  *Mijlpaal M1: "Een mens die echt loopt"* — **bereikt 2026-10-31** (prestatiemeting: `docs/perf/2026-10-31_1919_L_Proving_Flat_DoelPC.md`, 65 fps / GPU 13,8 ms)
 - [x] Keuze camera: **derde persoon**
 - [x] Derdepersoonscamera: schouder-offset, collision, lock-on voor gevechten, cinematische
       camera bij verkennen

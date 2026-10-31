@@ -21,6 +21,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (alleen de geplaatste), "0 gespawnd, 0 verwijderd", inventaris 3,0 kg (kistje zit erin).
 - De Python-fouten bij het opstarten (unreal.AgentSkill / PythonTestRunner) komen uit experimentele engine-plugins,
   niet uit ons project.
+- **Mijlpaal M1**: `Run-PerfBaseline.ps1` (DoelPC, 1440p): 65 fps, GPU 13,8 ms, GT 3,9 ms, 14,9% frames > 16,7 ms
+  (M0: 71 fps, 12,9 / 2,6 ms, 1,3%). Verschil per stat vergeleken met de M0-CSV: 71 i.p.v. 37 actors, animatie
+  +0,4 ms, actor-ticks +0,3 ms, GPU +0,8 ms. Conclusie in het rapport; M1 afgevinkt, door naar fase 2.
 
 ---
 
