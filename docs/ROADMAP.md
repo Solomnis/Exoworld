@@ -254,13 +254,21 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
-- [ ] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
+- [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
       (`docs/research/`)
+      *(2026-10-31 v1: `docs/research/REFERENTIEBOEK_1500.md`, 20 bronnen, met zekerheid per feit. Voorstel
+      M2-gebied: IJsselkant van Hattem (heide -> beek/watermolen -> enk/boerderijen -> Dijkpoort/kerk -> dijk -> IJssel).
+      Open vragen staan in §7 en worden per onderdeel afgewerkt)*
+- [ ] Metselverband en baksteenkleur rond 1535 verifiëren vóór de bakstenen textuur
+      *(toegevoegd 2026-10-31: "kruisverband" in de bouwkit is niet bevestigd voor de 16e eeuw)*
 - [ ] Landschap ~1×1 km: rivier/gracht, polder, bos, akkers, dijk, zandpad
 - [ ] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
       plassen, natheid na regen
 - [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in kruisverband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
+      *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen
+      Duits sierlijk vakwerk; stadshuizen = houten voorgevel tussen bakstenen zijmuren; baksteen ~30x15x8,5 cm;
+      verband nog te verifiëren)*
 - [ ] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes

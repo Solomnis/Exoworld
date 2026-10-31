@@ -14,6 +14,10 @@ Deze afwisseling (rivier ↔ uiterwaard ↔ grote stad ↔ klein stadje ↔ bos/
 compact gebied veel variatie. Dat is ideaal voor een verticale slice.
 
 ## 1535: historische ankerpunten (te verifiëren)
+> Stand van het onderzoek: zie `docs/research/REFERENTIEBOEK_1500.md`. Bevestigd: Overijssel Habsburgs sinds
+> oktober 1528, Karel van Gelre regeert tot 1538, wederdopers bij Bergklooster (Zwolle) in maart 1534, kasteel
+> Sint-Lucia ("Dikke Tinne", 1404) in Hattem. **Niet bevestigd:** dopers in Hattem, de Peperbus in aanbouw in
+> 1535 (bronnen: toren 1454–1463), Hattem Gelders na 1528. De Dijkpoort had in 1535 nog geen hoektorentjes (1908).
 - **Grens- en machtsconflict.** Zwolle en het Oversticht zijn sinds kort Habsburgs (Karel V).
   Hattem hoort bij het **Hertogdom Gelre** van Karel van Egmond, de vijand van Habsburg. De IJssel
   is in 1535 dus een **grensrivier tussen twee machten**.

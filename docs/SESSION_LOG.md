@@ -24,6 +24,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Mijlpaal M1**: `Run-PerfBaseline.ps1` (DoelPC, 1440p): 65 fps, GPU 13,8 ms, GT 3,9 ms, 14,9% frames > 16,7 ms
   (M0: 71 fps, 12,9 / 2,6 ms, 1,3%). Verschil per stat vergeleken met de M0-CSV: 71 i.p.v. 37 actors, animatie
   +0,4 ms, actor-ticks +0,3 ms, GPU +0,8 ms. Conclusie in het rapport; M1 afgevinkt, door naar fase 2.
+- **Fase 2, referentieboek v1** (`docs/research/REFERENTIEBOEK_1500.md`) via webonderzoek. Belangrijkste
+  bijstellingen van WORLD.md: dopers in Hattem niet gevonden (wel Bergklooster bij Zwolle, maart 1534); de Peperbus
+  was volgens de meeste bronnen al in 1463 klaar; de Dijkpoort-torentjes zijn van 1908. Bouwen: houten voorgevels
+  tussen bakstenen zijmuren in de stad, los hoes/hallehuis (eiken gebint, leem, stro, veldkeien) op het land,
+  riet/stro nog gewoon (Zwolle 1460s), glas-in-lood direct in kruiskozijnen. Landschap: 111.000 schapen op de
+  Veluwe (1526), potstal/plaggen, enken, stuifzand, minder bos dan nu. Voorstel M2-gebied: IJsselkant van Hattem.
+  Geen bron gevonden voor het metselverband -> roadmap-punt toegevoegd.
 
 ---
 
