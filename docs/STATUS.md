@@ -57,7 +57,7 @@
   W = omhoog (bovenaan klimt hij vanzelf over de rand), S = omlaag en onderaan eraf, C = loslaten.
   Gebruiker: "werkt goed". Opgelost (2026-10-31), nog even nakijken: geen haperend frame meer bijna bovenaan,
   arm rustig bij onderaan loslaten, Shift = sneller klimmen.
-- Klimmen: clippen in de muur bij schuiven (A/D) is verminderd (mesh schuift van de muur af); nakijken.
+- Klimmen nakijken: schuifstappen vloeien nu in elkaar over, en ook bij het optrekken blijft het lichaam uit de muur.
 - Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
   W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).

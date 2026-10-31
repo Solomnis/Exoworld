@@ -62,6 +62,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (ClampMin = 0, Units = "cm"))
 	float HandOverEdge = 6.f;
 
+	/** Overvloeitijd tussen schuifstappen en de hangpose. */
+	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (ClampMin = 0, Units = "s"))
+	float ShimmyBlend = 0.25f;
+
 	/** Capsulestraal tijdens het hangen (handen zitten ~20 cm vóór de voeten). */
 	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (Units = "cm"))
 	float HangCapsuleRadius = 22.f;
@@ -150,6 +154,7 @@ private:
 	/** Schuift de mesh van de muur af zodat het lichaam er niet in steekt (zie WallClearance). */
 	void UpdateWallClearance(ACharacter* Character, float DeltaTime);
 	float WallOffset = 0.f;
+	TWeakObjectPtr<UAnimMontage> ShimmyMontage;
 	float DefaultMeshX = 0.f;
 	TMap<FString, float> WallDepth;
 };

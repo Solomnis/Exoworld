@@ -152,7 +152,7 @@ void UEWClimbComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 		return;
 	}
 
-	if (State == EEWClimbState::Hanging || State == EEWClimbState::Shimmying)
+	if (State == EEWClimbState::Hanging || State == EEWClimbState::Shimmying || State == EEWClimbState::ClimbingUp)
 	{
 		MeasureWallDepth(Character);
 	}
@@ -235,10 +235,13 @@ void UEWClimbComponent::StartShimmy(float Direction)
 
 	ShimmyDirection = Direction;
 	State = EEWClimbState::Shimmying;
-	if (UAnimMontage* Montage = Play(Animation, 1, 0.15f))
+	if (UAnimMontage* Montage = Play(Animation, 1, ShimmyBlend))
 	{
-		FOnMontageEnded Ended = FOnMontageEnded::CreateUObject(this, &UEWClimbComponent::OnShimmyEnded);
-		Character->GetMesh()->GetAnimInstance()->Montage_SetEndDelegate(Ended, Montage);
+		// verder zodra de stap begint uit te faden (niet pas als hij helemaal weg is): dan vloeit de volgende
+		// stap of de hangpose er direct in over, in plaats van eerst terug te vallen naar de basishouding
+		ShimmyMontage = Montage;
+		FOnMontageBlendingOutStarted BlendingOut = FOnMontageBlendingOutStarted::CreateUObject(this, &UEWClimbComponent::OnShimmyEnded);
+		Character->GetMesh()->GetAnimInstance()->Montage_SetBlendingOutDelegate(BlendingOut, Montage);
 	}
 	else
 	{
@@ -248,10 +251,11 @@ void UEWClimbComponent::StartShimmy(float Direction)
 
 void UEWClimbComponent::OnShimmyEnded(UAnimMontage* Montage, bool bInterrupted)
 {
-	if (State != EEWClimbState::Shimmying)
+	if (State != EEWClimbState::Shimmying || Montage != ShimmyMontage.Get())
 	{
 		return;
 	}
+	ShimmyMontage.Reset();
 	ACharacter* Character = GetCharacter();
 
 	// opnieuw op de richel uitlijnen waar we nu zijn
@@ -363,12 +367,12 @@ UAnimMontage* UEWClimbComponent::Play(UAnimSequenceBase* Animation, int32 LoopCo
 {
 	const ACharacter* Character = GetCharacter();
 	UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
-	return Anim && Animation ? Anim->PlaySlotAnimationAsDynamicMontage(Animation, ClimbSlot, BlendIn, 0.2f, 1.f, LoopCount) : nullptr;
+	return Anim && Animation ? Anim->PlaySlotAnimationAsDynamicMontage(Animation, ClimbSlot, BlendIn, BlendIn, 1.f, LoopCount) : nullptr;
 }
 
 void UEWClimbComponent::PlayHangIdle()
 {
-	Play(HangIdle, 1000, 0.2f);
+	Play(HangIdle, 1000, ShimmyBlend);
 }
 
 void UEWClimbComponent::UpdateWallClearance(ACharacter* Character, float DeltaTime)
@@ -377,7 +381,7 @@ void UEWClimbComponent::UpdateWallClearance(ACharacter* Character, float DeltaTi
 	// gemeten staken kuiten en voeten tijdens het schuiven tot 32 cm in de muur. Daarom schuift de mesh elke frame
 	// zoveel van de muur af als het diepste lichaamsdeel erin zou steken. Handen mogen bovenop de rand liggen.
 	float Target = 0.f;
-	if (State == EEWClimbState::Hanging || State == EEWClimbState::Shimmying)
+	if (State == EEWClimbState::Hanging || State == EEWClimbState::Shimmying || State == EEWClimbState::ClimbingUp)
 	{
 		struct FPart { const TCHAR* Bone; float Allowed; };
 		const FPart Parts[] = {
@@ -390,6 +394,11 @@ void UEWClimbComponent::UpdateWallClearance(ACharacter* Character, float DeltaTi
 		{
 			// diepte zonder de huidige verschuiving (die zit al in de getoonde houding)
 			const FVector Location = Character->GetMesh()->GetSocketLocation(Part.Bone);
+			// boven de bovenkant (tijdens het optrekken) zit niets in de muur
+			if (Location.Z > Ledge.Top.Z - 2.f)
+			{
+				continue;
+			}
 			const float Depth = FVector::DotProduct(Location - Ledge.Top, -Ledge.Normal) + WallOffset;
 			Target = FMath::Max(Target, Depth - Part.Allowed);
 		}
@@ -419,12 +428,16 @@ void UEWClimbComponent::MeasureWallDepth(const ACharacter* Character)
 	{
 		return;
 	}
-	const bool bShimmy = State == EEWClimbState::Shimmying;
+	const TCHAR* Phase = State == EEWClimbState::Shimmying ? TEXT("schuiven") : (State == EEWClimbState::ClimbingUp ? TEXT("optrekken") : TEXT("hangen"));
 	for (const TCHAR* Bone : { TEXT("hand_l"), TEXT("hand_r"), TEXT("calf_l"), TEXT("calf_r"), TEXT("ball_l"), TEXT("ball_r"), TEXT("head") })
 	{
 		const FVector Location = Character->GetMesh()->GetSocketLocation(Bone);
+		if (Location.Z > Ledge.Top.Z - 2.f)
+		{
+			continue;
+		}
 		const float Depth = FVector::DotProduct(Location - Ledge.Top, -Ledge.Normal);
-		float& Worst = WallDepth.FindOrAdd(FString::Printf(TEXT("%s %s"), bShimmy ? TEXT("schuiven") : TEXT("hangen"), Bone), -1000.f);
+		float& Worst = WallDepth.FindOrAdd(FString::Printf(TEXT("%s %s"), Phase, Bone), -1000.f);
 		Worst = FMath::Max(Worst, Depth);
 	}
 }
@@ -488,14 +501,18 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestClimbCommand(
 			{
 				Climber->HandleMoveInput(1.f, 0.f);
 			}
-			for (const float ShotTime : { 0.8f, 1.6f, 4.2f })
+			else if (*Elapsed >= 6.6f && *Elapsed < 6.8f)
+			{
+				Climber->HandleMoveInput(0.f, 1.f);
+			}
+			for (const float ShotTime : { 1.6f, 4.2f, 7.2f, 7.6f })
 			{
 				if (Before < ShotTime && *Elapsed >= ShotTime && WeakPC.IsValid())
 				{
 					WeakPC->ConsoleCommand(TEXT("HighResShot 1"));
 				}
 			}
-			if (*Elapsed > 7.f)
+			if (*Elapsed > 9.5f)
 			{
 				Climber->LogWallDepth();
 				World->GetTimerManager().ClearTimer(*Timer);

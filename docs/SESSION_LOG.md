@@ -71,6 +71,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
     af als het diepste deel (kuiten, voeten, borst, hoofd; handen mogen 6 cm over de rand) erin zou steken
     (snel weg, rustig terug). Na: schuiven kuit -1 / voet 11 (piek) / hand 8 cm; screenshot zonder zichtbaar clippen.
     Test: `ew.TestClimb -190 2450 0` (klimmuur, -X-kant).
+- Gebruiker: "werkt beter", maar de schuifstappen lopen niet mooi in elkaar over, en bij het optrekken clipt hij nog.
+  - Schuiven: de volgende stap/hangpose startte pas als de vorige montage helemaal uitgefadet was (OnMontageEnded),
+    dus fadete hij eerst 0,2 s naar de basishouding (zweven). Nu `Montage_SetBlendingOutDelegate`: verder zodra de
+    stap begint uit te faden (crossfade 0,25 s, `ShimmyBlend`), met een check op de montage zelf.
+  - Optrekken: de muur-afstand stond tijdens ClimbingUp uit (offset terug naar 0, lichaam de muur in). Nu ook tijdens
+    optrekken, maar alleen voor botten onder de bovenkant van de muur.
+  - Na (ew.TestClimb, nu ook met optrekken): optrekken max 1 cm (tenen), schuiven tenen max 7 cm.
 
 ---
 
