@@ -8,6 +8,8 @@
 #include "EWClimbComponent.h"
 #include "EWLadder.h"
 #include "EWMontageUtils.h"
+#include "ExoworldCore.h"
+#include "HAL/IConsoleManager.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -20,6 +22,18 @@ UEWLadderComponent::UEWLadderComponent()
 
 	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> Up(TEXT("/Game/FreeAnimationLibrary/Animations/Ladder/anim_Ladder_Up.anim_Ladder_Up"));
 	ClimbAnimation = Up.Object;
+}
+
+void UEWLadderComponent::BeginPlay()
+{
+	Super::BeginPlay();
+	// vóór de mesh rekenen: positie in de animatie, actor- en mesh-hoogte moeten in hetzelfde frame kloppen.
+	// Anders toont de mesh bij het begin van een nieuwe klimcyclus één frame de oude houding op de nieuwe hoogte
+	// (83 cm te hoog of te laag).
+	if (const ACharacter* Character = Cast<ACharacter>(GetOwner()); Character && Character->GetMesh())
+	{
+		Character->GetMesh()->PrimaryComponentTick.AddPrerequisite(this, PrimaryComponentTick);
+	}
 }
 
 bool UEWLadderComponent::Mount(AEWLadder* Ladder)
@@ -68,9 +82,10 @@ bool UEWLadderComponent::Mount(AEWLadder* Ladder)
 	return true;
 }
 
-void UEWLadderComponent::HandleMoveInput(float Right, float Forward)
+void UEWLadderComponent::HandleMoveInput(float Right, float Forward, bool bFast)
 {
 	InputForward = Forward;
+	bInputFast = bFast;
 	LastInputTime = GetWorld()->GetTimeSeconds();
 }
 
@@ -115,10 +130,29 @@ void UEWLadderComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 		return;
 	}
 
+	// debug: sprong van het bekken tussen twee getoonde frames (deze component rekent vóór de mesh, dus de botten
+	// zijn nog die van het vorige frame). Een glitch van één frame geeft een sprong van tientallen cm.
+	static const IConsoleVariable* Debug = IConsoleManager::Get().FindConsoleVariable(TEXT("ew.InteractDebug"));
+	if (Debug && Debug->GetInt() > 0)
+	{
+		const float Pelvis = Character->GetMesh()->GetSocketLocation(TEXT("pelvis")).Z;
+		if (LastPelvisZ != 0.f)
+		{
+			const float Jump = FMath::Abs(Pelvis - LastPelvisZ);
+			MaxPelvisJump = FMath::Max(MaxPelvisJump, Jump);
+			if (Jump > 15.f)
+			{
+				UE_LOG(LogExoworld, Warning, TEXT("Ladder: bekken sprong %.0f cm in één frame (voortgang %.2f s)"), Jump, Progress);
+			}
+		}
+		LastPelvisZ = Pelvis;
+	}
+
 	// invoer: alleen als hij deze frame (of net) nog gegeven werd
 	const float Input = GetWorld()->GetTimeSeconds() - LastInputTime < 0.1f ? InputForward : 0.f;
 	const float Direction = Input > 0.3f ? 1.f : (Input < -0.3f ? -1.f : 0.f);
-	const float Step = DeltaTime * ClimbSpeed;
+	const bool bInputActive = GetWorld()->GetTimeSeconds() - LastInputTime < 0.1f;
+	const float Step = DeltaTime * (bInputActive && bInputFast ? FastClimbSpeed : ClimbSpeed);
 
 	if (Direction < 0.f && Progress <= KINDA_SMALL_NUMBER)
 	{
@@ -210,7 +244,7 @@ void UEWLadderComponent::Dismount()
 
 	if (UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance())
 	{
-		Anim->Montage_Stop(BlendTime, Montage);
+		Anim->Montage_Stop(Progress <= KINDA_SMALL_NUMBER ? StepOffDuration : BlendTime, Montage);
 	}
 	// onderaan staan, hoger loslaten = vallen
 	const bool bAtBottom = Progress <= KINDA_SMALL_NUMBER;
@@ -219,16 +253,22 @@ void UEWLadderComponent::Dismount()
 	State = EState::Leaving;
 	MeshZFrom = Character->GetMesh()->GetRelativeLocation().Z;
 	MoveFrom = Character->GetActorLocation();
-	// een stapje van de ladder af
-	MoveTo = bAtBottom ? MoveFrom - Character->GetActorForwardVector() * 10.f : MoveFrom;
+	// een stap van de ladder af; rustig, zodat de armen van de sporten naar beneden kunnen komen
+	MoveTo = bAtBottom ? MoveFrom - Character->GetActorForwardVector() * StepOffDistance : MoveFrom;
 	TurnFrom = Character->GetActorQuat();
 	TurnTo = TurnFrom;
 	MoveElapsed = 0.f;
-	MoveDuration = BlendTime;
+	MoveDuration = bAtBottom ? StepOffDuration : BlendTime;
 }
 
 void UEWLadderComponent::FinishLeaving()
 {
+	if (LastPelvisZ != 0.f)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("Ladder: grootste sprong van het bekken per frame %.1f cm"), MaxPelvisJump);
+	}
+	LastPelvisZ = 0.f;
+	MaxPelvisJump = 0.f;
 	if (ACharacter* Character = Cast<ACharacter>(GetOwner()))
 	{
 		FVector Mesh = Character->GetMesh()->GetRelativeLocation();

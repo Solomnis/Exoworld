@@ -52,6 +52,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   met Edit. TryClimbUp logt nu waarom optrekken niet kan.
 - Test: `ew.TestInteract EWLadder` houdt 6 s "vooruit" vast: 135 cm na 4,6 s, daarna rand gegrepen en opgetrokken,
   eindigt bovenop de muur (voeten 302 cm, muur 300 cm). Screenshots: handen en voeten op de sporten.
+- Gebruiker: ladder "werkt goed"; wens: sprintknop. Bugs: 1 frame fout bijna boven (omhoog en omlaag), arm raar bij
+  onderaan loslaten.
+  - Glitch: de laddercomponent tickte ná de mesh, dus bij de cyclusgrens (2,4 s = 83 cm) toonde de mesh één frame de
+    oude houding op de nieuwe hoogte. Gemeten met `ew.InteractDebug 1` (sprong van het bekken per frame): zonder fix
+    96 cm bij voortgang 2,40 s, met `Mesh->PrimaryComponentTick.AddPrerequisite(LadderComponent)` max 2,6 cm.
+    `ew.TestInteract EWLadder updown` klimt 3,3 s op (voorbij de grens) en dan omlaag tot eraf.
+  - Arm onderaan: na het afstappen (10 cm) stond hij zo dicht bij de muur achter de ladder dat de muur-hand inviel
+    terwijl de arm nog van de sport kwam. Nu 30 cm terug in 0,5 s met een even lange uitblend.
+  - Shift = sneller klimmen (1,6x).
 
 ---
 

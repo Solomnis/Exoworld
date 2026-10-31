@@ -48,9 +48,19 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Ladder", meta = (Units = "cm"))
 	float DistanceToLadder = 42.f;
 
-	/** Afspeelsnelheid omhoog / omlaag. */
+	/** Afspeelsnelheid omhoog / omlaag, en met de sprintknop. */
 	UPROPERTY(EditAnywhere, Category = "Ladder", meta = (ClampMin = 0.1))
 	float ClimbSpeed = 1.f;
+
+	UPROPERTY(EditAnywhere, Category = "Ladder", meta = (ClampMin = 0.1))
+	float FastClimbSpeed = 1.6f;
+
+	/** Onderaan eraf: zo ver een stap terug (ver genoeg van een muur achter de ladder voor de muur-hand). */
+	UPROPERTY(EditAnywhere, Category = "Ladder", meta = (ClampMin = 0, Units = "cm"))
+	float StepOffDistance = 30.f;
+
+	UPROPERTY(EditAnywhere, Category = "Ladder", meta = (ClampMin = 0, Units = "s"))
+	float StepOffDuration = 0.5f;
 
 	UPROPERTY(EditAnywhere, Category = "Ladder", meta = (ClampMin = 0, Units = "s"))
 	float MountDuration = 0.3f;
@@ -68,14 +78,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Ladder")
 	bool IsOnLadder() const { return State != EState::None; }
 
-	/** Beweeginvoer op de ladder: vooruit = omhoog, achteruit = omlaag. */
-	void HandleMoveInput(float Right, float Forward);
+	/** Beweeginvoer op de ladder: vooruit = omhoog, achteruit = omlaag; bFast = sprintknop. */
+	void HandleMoveInput(float Right, float Forward, bool bFast = false);
 
 	/** Eraf (onderaan) of loslaten. */
 	UFUNCTION(BlueprintCallable, Category = "Ladder")
 	void Dismount();
 
 protected:
+	virtual void BeginPlay() override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 private:
@@ -97,6 +108,7 @@ private:
 	/** Richting waarin het laatst geklommen werd (om door te klimmen tot een rustpunt). */
 	float LastDirection = 0.f;
 	float InputForward = 0.f;
+	bool bInputFast = false;
 	float LastInputTime = -1.f;
 
 	/** Actorhoogte bij Progress 0 en de normale mesh-hoogte. */
@@ -112,4 +124,8 @@ private:
 	float MoveElapsed = 0.f;
 	float MoveDuration = 0.f;
 	bool bHandedOff = false;
+
+	/** Debug (ew.InteractDebug): bekkenhoogte van het vorige frame en de grootste sprong. */
+	float LastPelvisZ = 0.f;
+	float MaxPelvisJump = 0.f;
 };

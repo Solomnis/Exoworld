@@ -139,7 +139,7 @@ void AEWCharacter::DoMove(float Right, float Forward)
 	// op een ladder: vooruit = omhoog, achteruit = omlaag
 	if (Ladder->IsOnLadder())
 	{
-		Ladder->HandleMoveInput(Right, Forward);
+		Ladder->HandleMoveInput(Right, Forward, bWantsToSprint);
 		return;
 	}
 	// aan een richel: links/rechts schuiven, vooruit optrekken

@@ -398,7 +398,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 				TSharedRef<float> Elapsed = MakeShared<float>(0.f);
 				TSharedRef<FTimerHandle> InputTimer = MakeShared<FTimerHandle>();
 				const float StartZ = Pawn->GetActorLocation().Z;
-				World->GetTimerManager().SetTimer(*InputTimer, FTimerDelegate::CreateLambda([WeakPC, WeakLadder, Elapsed, InputTimer, World, StartZ]()
+				// "updown": 3,3 s omhoog (voorbij het begin van de tweede klimcyclus), dan omlaag tot eraf
+				const bool bUpDown = Args.Num() > 1 && Args[1] == TEXT("updown");
+				World->GetTimerManager().SetTimer(*InputTimer, FTimerDelegate::CreateLambda([WeakPC, WeakLadder, Elapsed, InputTimer, World, StartZ, bUpDown]()
 				{
 					const float Before = *Elapsed;
 					*Elapsed += 0.02f;
@@ -409,9 +411,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 						World->GetTimerManager().ClearTimer(*InputTimer);
 						return;
 					}
-					if (*Elapsed < 6.f && WeakLadder.IsValid() && WeakLadder->IsOnLadder())
+					if (*Elapsed < (bUpDown ? 9.f : 6.f) && WeakLadder.IsValid() && WeakLadder->IsOnLadder())
 					{
-						WeakLadder->HandleMoveInput(0.f, 1.f);
+						WeakLadder->HandleMoveInput(0.f, bUpDown && *Elapsed > 3.3f ? -1.f : 1.f);
 					}
 					for (const float ShotTime : { 1.5f, 3.0f, 4.6f, 6.5f })
 					{

@@ -224,7 +224,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         loslaten = doorklimmen tot handen en voeten op een sport staan, onderaan S = eraf, C = loslaten (vallen).
         Bovenaan grijpt hij de rand van de muur (UEWClimbComponent) en trekt zich meteen op. Getest met
         `ew.TestInteract EWLadder`: 3 m-ladder op, bovenop de muur. Nog: omlaag en onderaan eraf testen, van bovenaf
-        op de ladder stappen (nu alleen van onderaf), losse ladder zonder muur. Wacht op test door de gebruiker)*
+        op de ladder stappen (nu alleen van onderaf), losse ladder zonder muur. Gebruiker: "werkt goed"; daarna
+        opgelost: haperend frame bij de cyclusgrens, arm bij afstappen; Shift = sneller klimmen)*
 - [x] Inventaris-basis (gewicht, plaats op het lichaam: riem, buidel, rug)
       *(2026-10-30: `UEWInventoryComponent` + `UEWItemDefinition`, overbelasting maakt trager; tests groen)*
 - [x] Save/Load-fundament (wereldstaat + spelerstaat), voorbereid op het causaliteitssysteem

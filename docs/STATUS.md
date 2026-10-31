@@ -53,9 +53,10 @@
 ## Wacht op de gebruiker
 - Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
   voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.
-- **Ladder testen** (nieuw): ladder tegen de klimmuur van 3 m (x=-47, y=2650; rechts achteraan). E = erop,
+- **Ladder nakijken**: ladder tegen de klimmuur van 3 m (x=-47, y=2650; rechts achteraan). E = erop,
   W = omhoog (bovenaan klimt hij vanzelf over de rand), S = omlaag en onderaan eraf, C = loslaten.
-  Vooral omlaag en onderaan eraf zijn nog niet door Claude getest.
+  Gebruiker: "werkt goed". Opgelost (2026-10-31), nog even nakijken: geen haperend frame meer bijna bovenaan,
+  arm rustig bij onderaan loslaten, Shift = sneller klimmen.
 - Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
   W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
