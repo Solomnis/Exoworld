@@ -54,3 +54,6 @@ Content/Misc/
 Art/Terrain/*_raw/
 Art/Terrain/**/*.r16
 Art/Terrain/**/*.npy
+# Bodemtexturen (Poly Haven, CC0): opnieuw te downloaden met Tools/Terrain/download_ground_textures.py
+Art/Textures/Shared/Landscape/*/
+Art/Terrain/**/landmask_4096.png

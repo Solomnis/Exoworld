@@ -70,6 +70,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `AEWCharacter::WaitForGround`: zonder grond onder zich wacht hij met beweging uit (max. 30 s) en zet zich dan op
   de grond; `ew.TestWalk` zet de speler 100 m hoger neer en laat hem op het landschap zakken (niet op daken).
 - Test `ew.TestWalk` door alle zes poorten (12 m buiten, 8 s rennen naar binnen): 23–28 m de stad in, allemaal door.
+- Landschapsmateriaal: geen bodemtexturen in het project -> Poly Haven CC0 (leafy_grass, brown_mud_02, sand_01,
+  forrest_ground_01, brown_mud_dry; 2K diff/nor_dx/arm) via `download_ground_textures.py`. Masker RGBA 4096
+  (`build_hattem_landmask.py`): modder <14 m van water + vlekken in de uiterwaard (laag en <300 m van de IJssel),
+  zand/bos op hoge grond (ruis), paden = straten binnen de muur (zonder huizen) + 19 NWB-wegen met een oude naam
+  (Hoenwaardseweg, Hoopjesweg, Veen, Gaedsberghweg, Hessenweg, Molecaten, Kleine Veerweg...), poortaanlopen.
+  `setup_landscape_material.py` bouwt `M_Landscape_Hattem` (LandscapeLayerCoords, gedeelde samplers).
+- Crash in -game: `SetParentEditorOnly() may only be used to initialize...` (MaterialInstanceConstant.cpp:81) ->
+  het materiaal was gewisseld terwijl de meeste landschapsdelen (WP streaming-proxies) niet geladen waren; hun
+  materiaalinstanties op schijf hoorden nog bij het oude materiaal. Oplossing: eerst alle proxies laden
+  (`WorldPartitionBlueprintLibrary.load_actors`), dan wisselen en alles opslaan.
+- Eerste versie te geel/woestijnachtig van boven (de grastexture is bruin door blad) -> `Tint_Gras` (0.72, 1.12,
+  0.62) en gras in de verte (50->300 m) naar de gemiddelde kleur. Screenshots: groene weide dichtbij, egaal ver weg.
 - Overpass (OSM) reageerde traag/406; BAG via PDOK is beter (bouwjaren).
 - Metselverband: staand verband voor 1535 (kruisverband in Amsterdam pas vanaf ~1550), voegen platvol/dagstreep,
   rode rivierklei. Bouwkit in de roadmap aangepast.

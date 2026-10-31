@@ -276,8 +276,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       muurring met 100 stukken, 6 poorten (Hoenwaardsche poort groter met 4 hoektorens), 10 torens, kasteel met
       voorburcht, kerk met westtoren. `Tools/Terrain/build_hattem_blockout.py` + `Tools/Unreal/setup_hattem_blockout.py`.
       Plekken van poorten, torens en kasteel zijn schattingen; grote moderne panden zijn nog grote blokken)*
-- [ ] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
+- [x] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
       plassen, natheid na regen
+      *(2026-10-31 v1: `M_Landscape_Hattem` met 5 lagen (gras, modder, zand, bosgrond, pad; Poly Haven CC0), gemengd
+      met een berekend masker (`Tools/Terrain/build_hattem_landmask.py`: oevers, natte uiterwaard, hoge grond,
+      straten binnen de muur, 19 oude routes uit het NWB). Gras: tint, macrovariatie, egaal in de verte.
+      Parameter Natheid (donkerder/gladder op modder en paden). Nog niet: runtime virtual texturing,
+      hoogte-gemengde overgangen, echte plassen, minder herhaling op paden; dat volgt bij de optimalisatie/M2)*
 - [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
       *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen

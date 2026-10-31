@@ -25,3 +25,17 @@ gemigreerd met `Tools/Unreal/migrate_gasp.py` naar `/Game/Blueprints`, `/Game/Ch
 ## Opmerking
 
 Alle pakketten gebruiken het UE5-mannequinskelet; elk heeft een eigen kopie van `SK_Mannequin`.
+
+## Bodemtexturen (Poly Haven, CC0)
+
+Niet in git als bron (`Art/Textures/Shared/Landscape/`, opnieuw te downloaden met
+`Tools/Terrain/download_ground_textures.py`); de geïmporteerde assets staan in `/Game/Exoworld/Shared/Textures/Landscape`.
+Licentie CC0 (https://polyhaven.com/license), geen naamsvermelding verplicht. Auteurs en maten in `sources.json`.
+
+| Laag | Poly Haven-id |
+|---|---|
+| Gras | leafy_grass |
+| Modder | brown_mud_02 |
+| Zand | sand_01 |
+| Bosgrond | forrest_ground_01 |
+| Pad | brown_mud_dry |

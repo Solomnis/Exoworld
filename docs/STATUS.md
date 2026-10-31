@@ -54,6 +54,8 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Landschapsmateriaal v1** (2026-10-31): gras/modder/zand/bosgrond/pad met een berekend masker (oevers,
+  uiterwaard, hoge grond, straten, oude routes). Zie roadmap voor wat nog ontbreekt.
 - **Blokmodel binnenstad Hattem** (2026-10-31): 278 huizen op de echte percelen, muur, 6 poorten, 10 torens,
   kasteel, kerk. Gecontroleerd met opnames vanuit de lucht, bij de Dijkpoort en in een straat; door alle zes
   poorten gelopen met `ew.TestWalk` (na de fix van de dichte poorten en het vallen door het landschap).
@@ -81,6 +83,6 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Landschapsmateriaal (Substrate, RVT): modder, karrensporen, gras, plassen, natheid (roadmap fase 2).
-2. Daarna de modulaire bouwkit 1500 (Blender), die de blokken straat voor straat vervangt.
+1. Modulaire bouwkit 1500 (Blender), die de blokken straat voor straat vervangt (roadmap fase 2).
+2. Daarna kernpanden, rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

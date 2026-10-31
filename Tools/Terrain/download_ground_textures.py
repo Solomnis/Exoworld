@@ -1,0 +1,58 @@
+"""
+Downloadt de bodemtexturen voor het landschap van Poly Haven (CC0, https://polyhaven.com/license).
+
+Per texture: kleur (diff), normal in DirectX-vorm (nor_dx), ARM (AO/ruwheid/metaal) en hoogte (disp), 2K JPG.
+Uitvoer: Art/Textures/Shared/Landscape/<id>/  +  sources.json (maat in m, auteurs, licentie).
+
+Gebruik:  python download_ground_textures.py
+"""
+import json
+import urllib.request
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / "Art/Textures/Shared/Landscape"
+API = "https://api.polyhaven.com"
+HEADERS = {"User-Agent": "Exoworld-terrain/1.0"}
+
+# laag -> Poly Haven-id
+LAYERS = {
+    "Gras": "leafy_grass",
+    "Modder": "brown_mud_02",
+    "Zand": "sand_01",
+    "Bosgrond": "forrest_ground_01",
+    "Pad": "brown_mud_dry",
+}
+MAPS = {"Diffuse": "diff", "nor_dx": "nor_dx", "arm": "arm", "Displacement": "disp"}
+
+
+def get_json(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as r:
+        return json.load(r)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    sources = {}
+    for layer, asset in LAYERS.items():
+        files = get_json(f"{API}/files/{asset}")
+        info = get_json(f"{API}/info/{asset}")
+        folder = OUT / asset
+        folder.mkdir(exist_ok=True)
+        for key, short in MAPS.items():
+            url = files[key]["2k"]["jpg"]["url"]
+            target = folder / f"{asset}_{short}_2k.jpg"
+            if not target.exists():
+                with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=120) as r:
+                    target.write_bytes(r.read())
+                print(f"  {target.name}")
+        dims_mm = info.get("dimensions") or [2000, 2000]
+        sources[layer] = {"id": asset, "name": info.get("name"), "size_m": round(dims_mm[0] / 1000.0, 2),
+                          "authors": list((info.get("authors") or {}).keys()), "license": "CC0 (Poly Haven)",
+                          "url": f"https://polyhaven.com/a/{asset}"}
+        print(f"{layer}: {asset} ({sources[layer]['size_m']} m)")
+    (OUT / "sources.json").write_text(json.dumps(sources, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
