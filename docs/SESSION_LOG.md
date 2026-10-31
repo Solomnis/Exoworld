@@ -78,6 +78,19 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   - Optrekken: de muur-afstand stond tijdens ClimbingUp uit (offset terug naar 0, lichaam de muur in). Nu ook tijdens
     optrekken, maar alleen voor botten onder de bovenkant van de muur.
   - Na (ew.TestClimb, nu ook met optrekken): optrekken max 1 cm (tenen), schuiven tenen max 7 cm.
+- Gebruiker: klimmen "werkt perfect". Roadmap: interactiesysteem, klimmen, zitten/ladders afgevinkt; ideeën in de
+  backlog (zwaar dragen, neerleggen, zitten op de grond/randen, vrij klimmen, leunen, kou zichtbaar, natte kleding,
+  voorwerp bekijken, testcommando's als regressietests).
+- Contact met objecten:
+  - Schouder-botsing in de lichaamslaag (`UpdateShoulderBump`): traces schuin naar voren langs de schouders
+    (straal + 12 cm, WorldStatic/Dynamic/Pawn/PhysicsBody), alleen bij het begin van contact, sterkte op snelheid
+    (150-700 cm/s): romp (spine_02-05) draait tot 22 graden weg en 6 graden achterover, ebt weg. BP-capsule heeft straal 35.
+  - Wegduwen: `AEWPushable` (kubus, PhysicsActor, 30 kg). De CMC duwde met PushForceFactor 750000 (7500 N): kist
+    21 m weg. Nu 40000 (~400 N), niet geschaald op massa -> 130-148 cm in 3 s lopen.
+  - Lichaamslaag `UpdatePushing`: trace op heuphoogte, simulerend object en je loopt erop af -> twee handen
+    (nieuw: tweede hand-IK, `ApplyHandIKFor` per hand) bovenaan de voorkant, palm plat, rug buigt mee (ReachLean).
+  - `ew.TestWalk <x> <y> <yaw> <s> [walk|run]`: loopt rechtdoor en logt de verplaatsing van duwbare voorwerpen.
+    Let op: met `ew.InteractDebug 1` maakt hij screenshots die het spel laten haperen (minder geduwd).
 
 ---
 

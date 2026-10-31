@@ -32,9 +32,17 @@ struct FEWBodyLayerState
 	/** Bij contact met een muur volledig IK, ook als de animatie-hand ver weg hangt. */
 	bool bHandIKFullReach = false;
 
+	/** Schouder-botsing: romp kort wegdraaien (graden, + = naar rechts) en achterover (graden). */
+	float BumpYaw = 0.f;
+	float BumpLean = 0.f;
+
 	/** Rug voorover buigen tot de hand bij het doel kan (iets van de grond pakken). */
 	bool bReachWithBody = false;
 	float MaxReachLean = 0.f;
+
+	/** Tweede hand (duwen met twee handen): doel in componentruimte en sterkte. */
+	FVector SecondHandTargetComponent = FVector::ZeroVector;
+	float SecondHandAlpha = 0.f;
 
 	/** Handpalm plat tegen een oppervlak met deze normaal (componentruimte); nul = hand volgt de onderarm. */
 	FVector PalmSurfaceNormal = FVector::ZeroVector;
@@ -60,8 +68,9 @@ private:
 	/** Hoeveel graden de rug voorover moet zodat de schouder binnen armlengte van het handdoel komt. */
 	float ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const;
 	void ApplyHandIK(FPoseContext& Output) const;
+	void ApplyHandIKFor(FPoseContext& Output, bool bRight, const FVector& TargetComponent, float IKAlpha, const FVector& PalmNormal) const;
 	void AlignPalmToSurface(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, FCompactPoseBoneIndex HandIndex,
-		const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, FTransform& InOutHand) const;
+		const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, bool bRight, FTransform& InOutHand) const;
 
 	FEWBodyLayerState State;
 };
@@ -155,6 +164,48 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Body Layer|Wall Touch", meta = (ClampMin = 0))
 	float WallTouchInterpSpeed = 6.f;
 
+	// --- Duwen ---
+
+	/** Twee handen tegen een los, verschuifbaar voorwerp (kist, ton) als je ertegenaan loopt. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Body Layer|Push")
+	bool bEnablePushing = true;
+
+	/** Hoe ver voor de capsule een duwbaar voorwerp wordt opgemerkt. */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Push", meta = (ClampMin = 0, Units = "cm"))
+	float PushReach = 25.f;
+
+	/** Halve afstand tussen de handen. */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Push", meta = (ClampMin = 0, Units = "cm"))
+	float PushHandSpacing = 20.f;
+
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Push", meta = (ClampMin = 0))
+	float PushInterpSpeed = 6.f;
+
+	// --- Schouder-botsing ---
+
+	/** Romp kort wegdraaien als een schouder al lopend tegen een muur, deurpost of persoon stoot. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Body Layer|Shoulder Bump")
+	bool bEnableShoulderBump = true;
+
+	/** Pas boven deze snelheid (lopend schuif je er gewoon langs). */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Shoulder Bump", meta = (ClampMin = 0, Units = "cm/s"))
+	float BumpMinSpeed = 150.f;
+
+	/** Hoe ver buiten de capsule een schouder iets raakt. */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Shoulder Bump", meta = (ClampMin = 0, Units = "cm"))
+	float BumpReach = 12.f;
+
+	/** Wegdraaien en achterover bij volle snelheid (sprint). */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Shoulder Bump", meta = (ClampMin = 0))
+	float BumpMaxYaw = 22.f;
+
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Shoulder Bump", meta = (ClampMin = 0))
+	float BumpMaxLean = 6.f;
+
+	/** Hoe snel de botsing wegebt (per seconde). */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Shoulder Bump", meta = (ClampMin = 0))
+	float BumpRecovery = 4.f;
+
 	/** 0 = uitgerust, 1 = uitgeput (afgeleid van het uithoudingsvermogen). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Body Layer")
 	float Fatigue = 0.f;
@@ -174,6 +225,20 @@ private:
 	bool bHandIKRight = false;
 	bool bHandIKReachWithBody = false;
 	float HandIKAlpha = 0.f;
+
+	/** Zoekt een duwbaar voorwerp voor het personage (twee handen erop). */
+	void UpdatePushing(const APawn* Pawn, float DeltaSeconds);
+	float PushAlpha = 0.f;
+	FVector PushPoint = FVector::ZeroVector;
+	FVector PushNormal = FVector::ForwardVector;
+
+	/** Zoekt naast de schouders naar iets waar je tegenaan stoot en laat de romp wegdraaien. */
+	void UpdateShoulderBump(const APawn* Pawn, float DeltaSeconds);
+
+	/** Botsing per kant (0 = links, 1 = rechts): nu contact, en de impuls die wegebt. */
+	bool bShoulderContact[2] = { false, false };
+	float BumpYawTarget = 0.f;
+	float BumpLeanTarget = 0.f;
 
 	/** Zoekt een muur vóór het personage en werkt de muur-hand bij. */
 	void UpdateWallTouch(const APawn* Pawn, float DeltaSeconds);

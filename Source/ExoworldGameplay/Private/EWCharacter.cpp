@@ -12,6 +12,9 @@
 #include "EWClimbComponent.h"
 #include "EWSitComponent.h"
 #include "EWLadderComponent.h"
+#include "EWPushable.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
 #include "EWTraversalComponent.h"
 #include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
@@ -49,6 +52,11 @@ AEWCharacter::AEWCharacter()
 	Movement->bUseSeparateBrakingFriction = true;
 	Movement->GetNavAgentPropertiesRef().bCanCrouch = true;
 	Movement->SetCrouchedHalfHeight(60.f);
+	// wegduwen van losse voorwerpen met de kracht van een mens (~400 N, in kg*cm/s2), niet de engine-standaard van
+	// 7500 N waarmee een kist van 40 kg 20 m wegschiet; zware dingen gaan zo vanzelf langzamer
+	Movement->bEnablePhysicsInteraction = true;
+	Movement->PushForceFactor = 40000.f;
+	Movement->bPushForceScaledToMass = false;
 
 	// dezelfde componentnamen als het template, zodat de Blueprint zijn instellingen houdt
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -384,3 +392,69 @@ void AEWCharacter::UpdateStamina(float DeltaSeconds)
 		AbilitySystem->SetNumericAttributeBase(UEWAttributeSet::GetStaminaAttribute(), NewStamina);
 	}
 }
+
+static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
+	TEXT("ew.TestWalk"),
+	TEXT("ew.TestWalk <x> <y> <yaw> <seconden> [walk|run] - zet de speler neer en laat hem zo lang rechtdoor lopen; logt waar hij en de duwbare voorwerpen eindigen."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEWCharacter* Character = PC ? Cast<AEWCharacter>(PC->GetPawn()) : nullptr;
+		if (!Character || Args.Num() < 4)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.TestWalk: geen speler of te weinig argumenten"));
+			return;
+		}
+		const FRotator Facing(0.f, FCString::Atof(*Args[2]), 0.f);
+		const float Duration = FCString::Atof(*Args[3]);
+		Character->SetWantsToWalk(Args.Num() > 4 && Args[4] == TEXT("walk"));
+		Character->TeleportTo(FVector(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), Character->GetActorLocation().Z), Facing);
+		PC->SetControlRotation(FRotator(-20.f, Facing.Yaw, 0.f));
+
+		// begin-posities van duwbare voorwerpen
+		TSharedRef<TMap<TWeakObjectPtr<AActor>, FVector>> Start = MakeShared<TMap<TWeakObjectPtr<AActor>, FVector>>();
+		for (TActorIterator<AEWPushable> It(World); It; ++It)
+		{
+			Start->Add(*It, It->GetActorLocation());
+		}
+
+		TWeakObjectPtr<AEWCharacter> WeakCharacter = Character;
+		TWeakObjectPtr<APlayerController> WeakPC = PC;
+		TSharedRef<float> Elapsed = MakeShared<float>(0.f);
+		TSharedRef<FTimerHandle> Timer = MakeShared<FTimerHandle>();
+		World->GetTimerManager().SetTimer(*Timer, FTimerDelegate::CreateLambda([WeakCharacter, WeakPC, Elapsed, Timer, World, Duration, Start, Facing]()
+		{
+			const float Before = *Elapsed;
+			*Elapsed += 0.005f;
+			AEWCharacter* Walker = WeakCharacter.Get();
+			if (!Walker)
+			{
+				World->GetTimerManager().ClearTimer(*Timer);
+				return;
+			}
+			if (*Elapsed < Duration)
+			{
+				Walker->AddMovementInput(Facing.Vector(), 1.f);
+			}
+			for (const float ShotTime : { Duration * 0.5f, Duration })
+			{
+				if (Before < ShotTime && *Elapsed >= ShotTime && WeakPC.IsValid())
+				{
+					WeakPC->ConsoleCommand(TEXT("HighResShot 1"));
+				}
+			}
+			if (*Elapsed > Duration + 1.f)
+			{
+				UE_LOG(LogExoworld, Display, TEXT("ew.TestWalk klaar: speler op %s"), *Walker->GetActorLocation().ToCompactString());
+				for (const TPair<TWeakObjectPtr<AActor>, FVector>& Pair : *Start)
+				{
+					if (const AActor* Pushed = Pair.Key.Get())
+					{
+						UE_LOG(LogExoworld, Display, TEXT("ew.TestWalk: %s %.0f cm verplaatst"), *Pushed->GetName(), FVector::Dist2D(Pushed->GetActorLocation(), Pair.Value));
+					}
+				}
+				Walker->SetWantsToWalk(false);
+				World->GetTimerManager().ClearTimer(*Timer);
+			}
+		}), 0.005f, true);
+	}));

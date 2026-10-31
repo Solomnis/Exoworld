@@ -187,6 +187,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
   - [ ] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
         *(2026-10-30: hand tegen de muur via de lichaamslaag (traces vooruit/schuin, alleen langzaam en op de muur af);
         wegduwen en schouder-botsing nog niet. Wacht op test door de gebruiker)*
+        *(2026-10-31: schouder-botsing (romp draait kort weg en buigt iets achterover als een schouder al lopend iets
+        raakt; alleen bij het begin van het contact) en wegduwen: `AEWPushable` (kist 30 kg met natuurkunde), duwkracht
+        ~400 N i.p.v. de engine-standaard, en de lichaamslaag zet twee handen op de kist en buigt voorover. Getest met
+        `ew.TestWalk`: botsing langs de klimmuur bij 420 cm/s, kist 130-148 cm in 3 s. Wacht op test door de gebruiker)*
   - [x] Deur openen en dichtdoen (duwen/trekken, links/rechts, deur draait mee met de hand)
         *(2026-10-30 basis: interactie-animatie per interactable (animatie, contactmoment, stand-afstand);
         de speler lijnt uit, speelt de animatie (DefaultSlot, dynamische montage) en op het contactmoment

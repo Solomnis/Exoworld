@@ -51,6 +51,9 @@
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
 ## Wacht op de gebruiker
+- **Wegduwen** (nieuw): duwbare kist op L_Proving_Flat bij x=-600, y=450 (vlak voor de start). Loop ertegenaan:
+  twee handen op de kist, licht voorover, kist schuift langzaam mee. Voelt de snelheid goed?
+- **Schouder-botsing** (nieuw): ren rakelings langs een muur of de deurpost; de romp moet kort wegdraaien.
 - Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
   voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.
 - **Ladder nakijken**: ladder tegen de klimmuur van 3 m (x=-47, y=2650; rechts achteraan). E = erop,
@@ -65,5 +68,5 @@
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Contextuele animaties: oppakken (nog neerleggen en zwaar tillen), zitten (bank klaar en goedgekeurd;
    nog op de grond en andere hoogtes), ladders (op en over de rand werkt; van bovenaf opstappen nog niet).
-2. Daarna: wegduwen/schouder-botsing (contact), neerleggen en zwaar tillen (oppakken).
+2. Daarna: neerleggen en zwaar tillen (oppakken); dan is fase 1 op mijlpaal M1 na klaar.
 (DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)

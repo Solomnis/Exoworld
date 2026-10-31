@@ -79,6 +79,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Movement")
 	bool WantsToWalk() const { return bWantsToWalk; }
+	void SetWantsToWalk(bool bWalk) { bWantsToWalk = bWalk; }
 
 	/** Houding als getal (0 = staan, 1 = hurken), volgorde van E_Stance in de AnimBP. */
 	UFUNCTION(BlueprintPure, Category = "Movement")

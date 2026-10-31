@@ -12,6 +12,8 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
+#include "ExoworldCore.h"
+#include "HAL/IConsoleManager.h"
 
 namespace
 {
@@ -97,28 +99,73 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	// pas echt voorover hangen als je behoorlijk moe bent
 	BodyLayer.FatigueLean = bEnableBreathing ? ExhaustedLean * FMath::Square(FMath::Clamp((Fatigue - 0.3f) / 0.7f, 0.f, 1.f)) : 0.f;
 
+	UpdatePushing(Pawn, DeltaSeconds);
 	UpdateWallTouch(Pawn, DeltaSeconds);
+	UpdateShoulderBump(Pawn, DeltaSeconds);
 
-	// een interactie gaat voor; anders eventueel de hand tegen de muur
+	// een interactie gaat voor, dan duwen (twee handen), anders eventueel de hand tegen de muur
 	const bool bInteraction = HandIKAlpha > KINDA_SMALL_NUMBER;
-	const FVector HandWorld = bInteraction ? HandIKWorldTarget : WallTouchTarget;
-	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : bWallTouchRight;
-	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : WallTouchAlpha;
+	const bool bPushing = !bInteraction && PushAlpha > KINDA_SMALL_NUMBER;
+	const FVector PushRight = FVector::CrossProduct(FVector::UpVector, -PushNormal).GetSafeNormal();
+	const FVector HandWorld = bInteraction ? HandIKWorldTarget : (bPushing ? PushPoint + PushRight * PushHandSpacing : WallTouchTarget);
+	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : (bPushing ? true : bWallTouchRight);
+	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : (bPushing ? PushAlpha : WallTouchAlpha);
 	BodyLayer.bHandIKFullReach = !bInteraction;
-	BodyLayer.bReachWithBody = bInteraction && bHandIKReachWithBody;
+	BodyLayer.bReachWithBody = (bInteraction && bHandIKReachWithBody) || bPushing;
 	BodyLayer.MaxReachLean = MaxReachLean;
 	BodyLayer.PalmSurfaceNormal = FVector::ZeroVector;
+	BodyLayer.SecondHandAlpha = bPushing ? PushAlpha : 0.f;
 
 	BodyLayer.ActorRotation = Pawn->GetActorQuat();
 	if (const USkeletalMeshComponent* Mesh = GetSkelMeshComponent())
 	{
+		const FTransform& ToWorld = Mesh->GetComponentTransform();
 		BodyLayer.ComponentRotation = Mesh->GetComponentQuat();
-		BodyLayer.HandTargetComponent = Mesh->GetComponentTransform().InverseTransformPosition(HandWorld);
+		BodyLayer.HandTargetComponent = ToWorld.InverseTransformPosition(HandWorld);
 		if (!bInteraction)
 		{
-			BodyLayer.PalmSurfaceNormal = Mesh->GetComponentTransform().InverseTransformVectorNoScale(WallTouchNormal);
+			BodyLayer.PalmSurfaceNormal = ToWorld.InverseTransformVectorNoScale(bPushing ? PushNormal : WallTouchNormal);
+		}
+		// tweede hand (links) alleen bij duwen
+		BodyLayer.SecondHandTargetComponent = ToWorld.InverseTransformPosition(PushPoint - PushRight * PushHandSpacing);
+	}
+}
+
+void UEWAnimInstance::UpdatePushing(const APawn* Pawn, float DeltaSeconds)
+{
+	const ACharacter* Character = Cast<ACharacter>(Pawn);
+	const UWorld* World = GetWorld();
+	float TargetAlpha = 0.f;
+
+	const bool bAllowed = bEnablePushing && Character && World && Character->GetCharacterMovement()->IsMovingOnGround()
+		&& HandIKAlpha <= KINDA_SMALL_NUMBER;
+	if (bAllowed)
+	{
+		// iets los en verschuifbaars vlak voor je, op heuphoogte (ook lage kisten en tonnen)
+		const float Radius = Character->GetCapsuleComponent()->GetScaledCapsuleRadius();
+		const FVector Hip = Pawn->GetActorLocation() - FVector(0.f, 0.f, 35.f);
+		const FVector Forward = Pawn->GetActorForwardVector();
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(EWPush), false, Pawn);
+		FHitResult Hit;
+		if (World->LineTraceSingleByChannel(Hit, Hip, Hip + Forward * (Radius + PushReach), ECC_Visibility, Params)
+			&& Hit.GetComponent() && Hit.GetComponent()->IsSimulatingPhysics() && FMath::Abs(Hit.ImpactNormal.Z) < 0.5f)
+		{
+			// je moet er wel op af lopen (of er al tegenaan duwen)
+			const FVector Normal = Hit.ImpactNormal.GetSafeNormal2D();
+			const bool bIntent = FVector::DotProduct(Character->GetCharacterMovement()->GetCurrentAcceleration(), -Normal) > 1.f
+				|| FVector::DotProduct(Pawn->GetVelocity(), -Normal) > 20.f;
+			if (bIntent)
+			{
+				TargetAlpha = 1.f;
+				PushNormal = Normal;
+				// handen bovenaan de voorkant, maar niet hoger dan borsthoogte
+				const float TopZ = Hit.GetComponent()->Bounds.GetBox().Max.Z;
+				const float HandZ = FMath::Min(TopZ - 6.f, Pawn->GetActorLocation().Z + 35.f);
+				PushPoint = FVector(Hit.ImpactPoint.X, Hit.ImpactPoint.Y, HandZ) + Normal * 2.f;
+			}
 		}
 	}
+	PushAlpha = FMath::FInterpTo(PushAlpha, TargetAlpha, DeltaSeconds, PushInterpSpeed);
 }
 
 void UEWAnimInstance::UpdateWallTouch(const APawn* Pawn, float DeltaSeconds)
@@ -174,6 +221,66 @@ void UEWAnimInstance::UpdateWallTouch(const APawn* Pawn, float DeltaSeconds)
 	WallTouchAlpha = FMath::FInterpTo(WallTouchAlpha, TargetAlpha, DeltaSeconds, WallTouchInterpSpeed);
 }
 
+void UEWAnimInstance::UpdateShoulderBump(const APawn* Pawn, float DeltaSeconds)
+{
+	const ACharacter* Character = Cast<ACharacter>(Pawn);
+	const UWorld* World = GetWorld();
+	const float Speed = Pawn->GetVelocity().Size2D();
+	const bool bAllowed = bEnableShoulderBump && Character && World && Character->GetCharacterMovement()->IsMovingOnGround()
+		&& Speed > BumpMinSpeed && HandIKAlpha <= KINDA_SMALL_NUMBER;
+
+	if (bAllowed)
+	{
+		const float Radius = Character->GetCapsuleComponent()->GetScaledCapsuleRadius();
+		const FVector Shoulder = Pawn->GetActorLocation() + FVector(0.f, 0.f, 55.f);
+		const FVector Forward = Pawn->GetActorForwardVector();
+		const FVector Right = Pawn->GetActorRightVector();
+		FCollisionObjectQueryParams Objects;
+		Objects.AddObjectTypesToQuery(ECC_WorldStatic);
+		Objects.AddObjectTypesToQuery(ECC_WorldDynamic);
+		Objects.AddObjectTypesToQuery(ECC_Pawn);
+		Objects.AddObjectTypesToQuery(ECC_PhysicsBody);
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(EWShoulderBump), false, Pawn);
+
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			// schuin naar voren langs de schouder: daar stoot je als eerste
+			const float Side = Index == 0 ? -1.f : 1.f;
+			const FVector Dir = (Right * Side + Forward * 0.45f).GetSafeNormal();
+			FHitResult Hit;
+			const bool bHit = World->LineTraceSingleByObjectType(Hit, Shoulder, Shoulder + Dir * (Radius + BumpReach), Objects, Params)
+				&& FMath::Abs(Hit.ImpactNormal.Z) < 0.5f;
+
+			// alleen bij het begin van het contact, niet steeds opnieuw als je langs een muur blijft schuren
+			if (bHit && !bShoulderContact[Index])
+			{
+				const float Strength = FMath::GetMappedRangeValueClamped(FVector2D(BumpMinSpeed, 700.f), FVector2D(0.35f, 1.f), Speed);
+				// van het geraakte ding af draaien: links geraakt -> romp naar rechts
+				BumpYawTarget = -Side * BumpMaxYaw * Strength;
+				BumpLeanTarget = BumpMaxLean * Strength;
+				static const IConsoleVariable* Debug = IConsoleManager::Get().FindConsoleVariable(TEXT("ew.InteractDebug"));
+				if (Debug && Debug->GetInt() > 0)
+				{
+					UE_LOG(LogExoworld, Display, TEXT("Schouder-botsing %s tegen %s bij %.0f cm/s (draai %.0f graden)"),
+						Index == 0 ? TEXT("links") : TEXT("rechts"), *GetNameSafe(Hit.GetActor()), Speed, BumpYawTarget);
+				}
+			}
+			bShoulderContact[Index] = bHit;
+		}
+	}
+	else
+	{
+		bShoulderContact[0] = bShoulderContact[1] = false;
+	}
+
+	// snel erin, rustig weer recht
+	const float Decay = FMath::Exp(-BumpRecovery * DeltaSeconds);
+	BumpYawTarget *= Decay;
+	BumpLeanTarget *= Decay;
+	BodyLayer.BumpYaw = FMath::FInterpTo(BodyLayer.BumpYaw, BumpYawTarget, DeltaSeconds, 18.f);
+	BodyLayer.BumpLean = FMath::FInterpTo(BodyLayer.BumpLean, BumpLeanTarget, DeltaSeconds, 18.f);
+}
+
 void UEWAnimInstance::SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha, bool bReachWithBody)
 {
 	bHandIKRight = bRightHand;
@@ -221,8 +328,11 @@ void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const
 			continue;
 		}
 
-		const float Pitch = State.LookPitch * Bone.PitchShare + State.BreathPitch * Bone.BreathShare - Lean * Bone.LeanShare;
-		const float Yaw = State.LookYaw * Bone.YawShare;
+		// botsing: de romp draait weg (niet het hoofd, dat blijft kijken) en buigt iets achterover
+		const float BumpYawShare = Bone.LeanShare;
+		const float Pitch = State.LookPitch * Bone.PitchShare + State.BreathPitch * Bone.BreathShare - Lean * Bone.LeanShare
+			+ State.BumpLean * Bone.LeanShare;
+		const float Yaw = State.LookYaw * Bone.YawShare + State.BumpYaw * BumpYawShare;
 		if (FMath::IsNearlyZero(Pitch, 1e-3f) && FMath::IsNearlyZero(Yaw, 1e-3f))
 		{
 			continue;
@@ -290,13 +400,23 @@ float FEWAnimInstanceProxy::ComputeReachLean(const FBoneContainer& Bones, FCSPos
 
 void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 {
-	if (State.HandIKAlpha <= KINDA_SMALL_NUMBER)
+	ApplyHandIKFor(Output, State.bHandIKRight, State.HandTargetComponent, State.HandIKAlpha, State.PalmSurfaceNormal);
+	// bij duwen ook de andere hand
+	if (State.SecondHandAlpha > KINDA_SMALL_NUMBER)
+	{
+		ApplyHandIKFor(Output, !State.bHandIKRight, State.SecondHandTargetComponent, State.SecondHandAlpha, State.PalmSurfaceNormal);
+	}
+}
+
+void FEWAnimInstanceProxy::ApplyHandIKFor(FPoseContext& Output, bool bRight, const FVector& TargetComponent, float IKAlpha, const FVector& PalmNormal) const
+{
+	if (IKAlpha <= KINDA_SMALL_NUMBER)
 	{
 		return;
 	}
 
 	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
-	const TCHAR* Side = State.bHandIKRight ? TEXT("r") : TEXT("l");
+	const TCHAR* Side = bRight ? TEXT("r") : TEXT("l");
 	FBoneReference Upper(*FString::Printf(TEXT("upperarm_%s"), Side));
 	FBoneReference Lower(*FString::Printf(TEXT("lowerarm_%s"), Side));
 	FBoneReference Hand(*FString::Printf(TEXT("hand_%s"), Side));
@@ -320,20 +440,20 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 
 	// elleboog-richting: naar buiten, omlaag en iets naar achteren t.o.v. het lichaam (stabieler dan de animatie)
 	const FQuat ActorToComponent = State.ComponentRotation.Inverse() * State.ActorRotation;
-	const float Outward = State.bHandIKRight ? 1.f : -1.f;
+	const float Outward = bRight ? 1.f : -1.f;
 	const FVector BendBody = FVector(-0.3f, 0.5f * Outward, -0.8f).GetSafeNormal();
 	const FVector JointTarget = LowerAnim.GetLocation() + ActorToComponent.RotateVector(BendBody) * 40.f;
 
-	const bool bPalmOnSurface = !State.PalmSurfaceNormal.IsNearlyZero();
-	const FVector SurfaceNormal = State.PalmSurfaceNormal.GetSafeNormal();
+	const bool bPalmOnSurface = !PalmNormal.IsNearlyZero();
+	const FVector SurfaceNormal = PalmNormal.GetSafeNormal();
 	const FVector Up = FVector::UpVector; // de mesh staat rechtop: componentruimte-Z is omhoog
 
 	// polsdoel: bij een knop/klink een handbreedte terug langs de onderarm; tegen een muur iets onder de
 	// handpalm (vingers wijzen omhoog) en een vinger dik van het oppervlak af
 	const FVector Forearm = (HandAnim.GetLocation() - LowerAnim.GetLocation()).GetSafeNormal();
 	const FVector WristTarget = bPalmOnSurface
-		? State.HandTargetComponent + SurfaceNormal * 3.f - Up * 8.f
-		: State.HandTargetComponent - Forearm * 9.f;
+		? TargetComponent + SurfaceNormal * 3.f - Up * 8.f
+		: TargetComponent - Forearm * 9.f;
 
 	FTransform UpperIK = UpperAnim;
 	FTransform LowerIK = LowerAnim;
@@ -346,13 +466,13 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 
 	if (bPalmOnSurface)
 	{
-		AlignPalmToSurface(Bones, CSPose, HandIndex, HandAnim, ActorToComponent, SurfaceNormal, HandIK);
+		AlignPalmToSurface(Bones, CSPose, HandIndex, HandAnim, ActorToComponent, SurfaceNormal, bRight, HandIK);
 	}
 
 	// ver van de animatie-hand alleen een beetje bijtrekken, anders wordt de arm onnatuurlijk verdraaid
 	const float Distance = FVector::Dist(HandAnim.GetLocation(), WristTarget);
-	const float Alpha = (State.bHandIKFullReach || State.bReachWithBody) ? State.HandIKAlpha
-		: State.HandIKAlpha * FMath::GetMappedRangeValueClamped(FVector2D(25.f, 55.f), FVector2D(1.f, 0.35f), Distance);
+	const float Alpha = (State.bHandIKFullReach || State.bReachWithBody) ? IKAlpha
+		: IKAlpha * FMath::GetMappedRangeValueClamped(FVector2D(25.f, 55.f), FVector2D(1.f, 0.35f), Distance);
 
 	// zacht mengen tussen animatie en IK
 	UpperIK.BlendWith(UpperAnim, 1.f - Alpha);
@@ -368,10 +488,10 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 }
 
 void FEWAnimInstanceProxy::AlignPalmToSurface(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, FCompactPoseBoneIndex HandIndex,
-	const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, FTransform& InOutHand) const
+	const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, bool bRight, FTransform& InOutHand) const
 {
 	// vingerrichting en handbreedte uit de vingerbotten van de animatie, in de ruimte van de hand
-	const TCHAR* Side = State.bHandIKRight ? TEXT("r") : TEXT("l");
+	const TCHAR* Side = bRight ? TEXT("r") : TEXT("l");
 	FBoneReference Middle(*FString::Printf(TEXT("middle_01_%s"), Side));
 	FBoneReference Index(*FString::Printf(TEXT("index_01_%s"), Side));
 	FBoneReference Pinky(*FString::Printf(TEXT("pinky_01_%s"), Side));
@@ -389,7 +509,7 @@ void FEWAnimInstanceProxy::AlignPalmToSurface(const FBoneContainer& Bones, FCSPo
 	const FVector AcrossLocal = (IndexLocal - PinkyLocal).GetSafeNormal();
 
 	// welke kant van het vlak vinger x breedte is de handpalm? In de hangende stand wijst de palm naar het been
-	const FVector Medial = ActorToComponent.RotateVector(FVector(0.f, State.bHandIKRight ? -1.f : 1.f, 0.f));
+	const FVector Medial = ActorToComponent.RotateVector(FVector(0.f, bRight ? -1.f : 1.f, 0.f));
 	FVector PalmLocal = FVector::CrossProduct(FingerLocal, AcrossLocal).GetSafeNormal();
 	if (FVector::DotProduct(HandAnim.TransformVectorNoScale(PalmLocal), Medial) < 0.f)
 	{
