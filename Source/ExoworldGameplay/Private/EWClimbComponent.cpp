@@ -2,6 +2,9 @@
 
 #include "ExoworldCore.h"
 #include "Engine/OverlapResult.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "TimerManager.h"
 
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
@@ -29,6 +32,7 @@ void UEWClimbComponent::BeginPlay()
 	if (const ACharacter* Character = GetCharacter())
 	{
 		SavedRadius = Character->GetCapsuleComponent()->GetUnscaledCapsuleRadius();
+		DefaultMeshX = Character->GetMesh()->GetRelativeLocation().X;
 	}
 }
 
@@ -147,6 +151,12 @@ void UEWClimbComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 	{
 		return;
 	}
+
+	if (State == EEWClimbState::Hanging || State == EEWClimbState::Shimmying)
+	{
+		MeasureWallDepth(Character);
+	}
+	UpdateWallClearance(Character, DeltaTime);
 
 	switch (State)
 	{
@@ -360,3 +370,135 @@ void UEWClimbComponent::PlayHangIdle()
 {
 	Play(HangIdle, 1000, 0.2f);
 }
+
+void UEWClimbComponent::UpdateWallClearance(ACharacter* Character, float DeltaTime)
+{
+	// De hang- en vooral de schuifanimaties zijn opgenomen met het lichaam dichter bij de muur dan onze hangplek:
+	// gemeten staken kuiten en voeten tijdens het schuiven tot 32 cm in de muur. Daarom schuift de mesh elke frame
+	// zoveel van de muur af als het diepste lichaamsdeel erin zou steken. Handen mogen bovenop de rand liggen.
+	float Target = 0.f;
+	if (State == EEWClimbState::Hanging || State == EEWClimbState::Shimmying)
+	{
+		struct FPart { const TCHAR* Bone; float Allowed; };
+		const FPart Parts[] = {
+			{ TEXT("calf_l"), -WallClearance }, { TEXT("calf_r"), -WallClearance },
+			{ TEXT("ball_l"), -WallClearance }, { TEXT("ball_r"), -WallClearance },
+			{ TEXT("head"), -WallClearance }, { TEXT("spine_05"), -WallClearance },
+			{ TEXT("hand_l"), HandOverEdge }, { TEXT("hand_r"), HandOverEdge },
+		};
+		for (const FPart& Part : Parts)
+		{
+			// diepte zonder de huidige verschuiving (die zit al in de getoonde houding)
+			const FVector Location = Character->GetMesh()->GetSocketLocation(Part.Bone);
+			const float Depth = FVector::DotProduct(Location - Ledge.Top, -Ledge.Normal) + WallOffset;
+			Target = FMath::Max(Target, Depth - Part.Allowed);
+		}
+	}
+	// snel weg van de muur, rustig terug
+	WallOffset = FMath::FInterpTo(WallOffset, Target, DeltaTime, Target > WallOffset ? 40.f : 6.f);
+	if (WallOffset < 0.05f && Target == 0.f)
+	{
+		WallOffset = 0.f;
+	}
+
+	USkeletalMeshComponent* Mesh = Character->GetMesh();
+	FVector Relative = Mesh->GetRelativeLocation();
+	const float WantedX = DefaultMeshX - WallOffset;
+	if (!FMath::IsNearlyEqual(Relative.X, WantedX, 0.01f))
+	{
+		Relative.X = WantedX;
+		Mesh->SetRelativeLocation(Relative);
+	}
+}
+
+void UEWClimbComponent::MeasureWallDepth(const ACharacter* Character)
+{
+	// debug (ew.InteractDebug): hoe diep steken lichaamsdelen in de muur (positief = in de muur)
+	static const IConsoleVariable* Debug = IConsoleManager::Get().FindConsoleVariable(TEXT("ew.InteractDebug"));
+	if (!Debug || Debug->GetInt() <= 0)
+	{
+		return;
+	}
+	const bool bShimmy = State == EEWClimbState::Shimmying;
+	for (const TCHAR* Bone : { TEXT("hand_l"), TEXT("hand_r"), TEXT("calf_l"), TEXT("calf_r"), TEXT("ball_l"), TEXT("ball_r"), TEXT("head") })
+	{
+		const FVector Location = Character->GetMesh()->GetSocketLocation(Bone);
+		const float Depth = FVector::DotProduct(Location - Ledge.Top, -Ledge.Normal);
+		float& Worst = WallDepth.FindOrAdd(FString::Printf(TEXT("%s %s"), bShimmy ? TEXT("schuiven") : TEXT("hangen"), Bone), -1000.f);
+		Worst = FMath::Max(Worst, Depth);
+	}
+}
+
+void UEWClimbComponent::LogWallDepth()
+{
+	FString Text;
+	for (const TPair<FString, float>& Pair : WallDepth)
+	{
+		Text += FString::Printf(TEXT(" %s=%.0f"), *Pair.Key, Pair.Value);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("Klimmen, diepste punt in de muur (cm, positief = erin):%s"), *Text);
+	WallDepth.Reset();
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWTestClimbCommand(
+	TEXT("ew.TestClimb"),
+	TEXT("ew.TestClimb <x> <y> <yaw> - hangt de speler aan de richel vóór dat punt (yaw = kijkrichting naar de muur), schuift 2,5 s naar links en 2,5 s naar rechts en logt hoe diep het lichaam in de muur steekt."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		ACharacter* Character = PC ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
+		UEWClimbComponent* Climb = Character ? Character->FindComponentByClass<UEWClimbComponent>() : nullptr;
+		if (!Climb || Args.Num() < 3)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.TestClimb: geen speler of te weinig argumenten"));
+			return;
+		}
+		// voeten 150 cm onder de rand van een muur van 3 m
+		const FRotator Facing(0.f, FCString::Atof(*Args[2]), 0.f);
+		const float HalfHeight = Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+		Character->TeleportTo(FVector(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), 150.f + HalfHeight), Facing);
+		PC->SetControlRotation(FRotator(-15.f, Facing.Yaw + 150.f, 0.f));
+		Character->GetCharacterMovement()->SetMovementMode(MOVE_Flying);
+		if (!Climb->TryGrabLedge(false))
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.TestClimb: geen richel gevonden"));
+			return;
+		}
+
+		TWeakObjectPtr<UEWClimbComponent> WeakClimb = Climb;
+		TWeakObjectPtr<APlayerController> WeakPC = PC;
+		TSharedRef<float> Elapsed = MakeShared<float>(0.f);
+		TSharedRef<FTimerHandle> Timer = MakeShared<FTimerHandle>();
+		World->GetTimerManager().SetTimer(*Timer, FTimerDelegate::CreateLambda([WeakClimb, WeakPC, Elapsed, Timer, World]()
+		{
+			const float Before = *Elapsed;
+			*Elapsed += 0.02f;
+			UEWClimbComponent* Climber = WeakClimb.Get();
+			if (!Climber)
+			{
+				World->GetTimerManager().ClearTimer(*Timer);
+				return;
+			}
+			// 1 s hangen, 2,5 s links, 2,5 s rechts
+			if (*Elapsed > 1.f && *Elapsed < 3.5f)
+			{
+				Climber->HandleMoveInput(-1.f, 0.f);
+			}
+			else if (*Elapsed >= 3.5f && *Elapsed < 6.f)
+			{
+				Climber->HandleMoveInput(1.f, 0.f);
+			}
+			for (const float ShotTime : { 0.8f, 1.6f, 4.2f })
+			{
+				if (Before < ShotTime && *Elapsed >= ShotTime && WeakPC.IsValid())
+				{
+					WeakPC->ConsoleCommand(TEXT("HighResShot 1"));
+				}
+			}
+			if (*Elapsed > 7.f)
+			{
+				Climber->LogWallDepth();
+				World->GetTimerManager().ClearTimer(*Timer);
+			}
+		}), 0.02f, true);
+	}));

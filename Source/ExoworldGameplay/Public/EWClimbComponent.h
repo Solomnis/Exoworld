@@ -54,6 +54,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (Units = "cm"))
 	float GripBelowTop = 4.f;
 
+	/** Zo ver blijven knieën, voeten, borst en hoofd van de muur tijdens hangen en schuiven. */
+	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (ClampMin = 0, Units = "cm"))
+	float WallClearance = 2.f;
+
+	/** Zo ver mag de pols voorbij de muurkant liggen (de hand ligt bovenop de rand). */
+	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (ClampMin = 0, Units = "cm"))
+	float HandOverEdge = 6.f;
+
 	/** Capsulestraal tijdens het hangen (handen zitten ~20 cm vóór de voeten). */
 	UPROPERTY(EditAnywhere, Category = "Climb|Pose", meta = (Units = "cm"))
 	float HangCapsuleRadius = 22.f;
@@ -97,6 +105,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Climb")
 	void Drop();
 
+	/** Debug: logt (en wist) hoe diep lichaamsdelen tijdens hangen/schuiven in de muur staken. */
+	void LogWallDepth();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
@@ -132,4 +143,13 @@ private:
 	float LastMoveRight = 0.f;
 	float GrabCooldownUntil = 0.f;
 	bool bClimbUpWhenHanging = false;
+
+	/** Debug (ew.InteractDebug): diepste punt per lichaamsdeel in de muur. */
+	void MeasureWallDepth(const ACharacter* Character);
+
+	/** Schuift de mesh van de muur af zodat het lichaam er niet in steekt (zie WallClearance). */
+	void UpdateWallClearance(ACharacter* Character, float DeltaTime);
+	float WallOffset = 0.f;
+	float DefaultMeshX = 0.f;
+	TMap<FString, float> WallDepth;
 };

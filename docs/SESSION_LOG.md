@@ -61,6 +61,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   - Arm onderaan: na het afstappen (10 cm) stond hij zo dicht bij de muur achter de ladder dat de muur-hand inviel
     terwijl de arm nog van de sport kwam. Nu 30 cm terug in 0,5 s met een even lange uitblend.
   - Shift = sneller klimmen (1,6x).
+- Gebruiker: bij klimmen zonder ladder en A/D (schuiven) clipt hij een beetje in de muur.
+  - `Tools/Unreal/measure_hang_depth.py`: in de schuifanimaties komen handen/voeten 10-15 cm verder naar voren dan bij
+    stil hangen (ze zijn dichter bij de muur opgenomen).
+  - In het spel gemeten met `ew.TestClimb <x> <y> <yaw>` + `ew.InteractDebug 1` (hangt aan de richel, schuift 2,5 s
+    links en rechts, logt het diepste punt per bot t.o.v. het muurvlak). Voor: hangen kuit 10 / voet 5, schuiven
+    hand 27 / kuit 17 / voet 32 cm in de muur.
+  - `UEWClimbComponent::UpdateWallClearance`: tijdens hangen en schuiven schuift de mesh elke frame zoveel van de muur
+    af als het diepste deel (kuiten, voeten, borst, hoofd; handen mogen 6 cm over de rand) erin zou steken
+    (snel weg, rustig terug). Na: schuiven kuit -1 / voet 11 (piek) / hand 8 cm; screenshot zonder zichtbaar clippen.
+    Test: `ew.TestClimb -190 2450 0` (klimmuur, -X-kant).
 
 ---
 

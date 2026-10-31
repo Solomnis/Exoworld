@@ -211,6 +211,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         *(2026-10-30: `UEWClimbComponent`: richel grijpen (springend 2,2-3,4 m of vallend), hangen, schuiven (A/D,
         root motion), optrekken (W/spatie), loslaten (C). Grijpen vallend getest in PIE. Muurklimmen (vrij over
         een muur) en ladders nog niet: ladder-animaties zijn niet herhaalbaar op de plaats)*
+        *(2026-10-31: clippen in de muur bij schuiven opgelost: de mesh schuift van de muur af tot knieën en voeten
+        erbuiten blijven; gemeten met `ew.TestClimb`)*
   - [ ] Zitten en opstaan (bank, stoel, grond), ladders op en af
         *(2026-10-31: zitten op een bank/stoel: `UEWSitComponent` + `AEWSeat` (bank 160 cm, zithoogte 45 cm, op
         L_Proving_Flat bij x=-600, y=-350). Geen animatie voor gaan zitten: omdraaien -> begin van GASP-hurken tot
