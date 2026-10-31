@@ -50,27 +50,23 @@
 - Contentmappen `Era1500/Era2026/Shared` + `Maps/Era1500|Era2026` aangemaakt (indeling in CLAUDE.md).
 - Editor-build met GAS/PCG/Python/StateTree enz. werkt; Lumen, VSM, Nanite en Substrate zijn actief.
 
+- **Contextuele animaties (2026-10-31, alles getest door de gebruiker):** oppakken (hurken + opstaan, rug buigt mee,
+  voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
+  bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
+  (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Testcommando's** (zonder toetsen, in een spelvenster; zie SESSION_LOG sessie 9): `ew.TestInteract <naam> [updown]`,
+  `ew.TestClimb <x> <y> <yaw>`, `ew.TestWalk <x> <y> <yaw> <s> [walk|run]`, `ew.TestPutDown <itempad>`, met
+  `ew.InteractDebug 1` voor metingen en screenshots.
+
 ## Wacht op de gebruiker
-- **Neerleggen** (nieuw): pak iets op (kistje, zak meel, mes, stuiver) en druk op **G**: hij hurkt en legt het
-  voor zijn voeten neer. Dan kun je het weer oppakken met E. Let op: neergelegde voorwerpen worden nog niet opgeslagen.
-- **Wegduwen** (nieuw): duwbare kist op L_Proving_Flat bij x=-600, y=450 (vlak voor de start). Loop ertegenaan:
-  twee handen op de kist, licht voorover, kist schuift langzaam mee. Voelt de snelheid goed?
-  Opgelost (2026-10-31): hij duwde met de rug van zijn handen; nu met de handpalmen (gemeten). Ook bij de muur-hand.
-  Opgelost (2026-10-31): kist kwam amper vooruit; nu vaste duwsnelheid op gewicht (30 kg ~ 1,2 m/s), ook bij elke framerate.
-- **Schouder-botsing** (nieuw): ren rakelings langs een muur of de deurpost; de romp moet kort wegdraaien.
-- Oppakken testen op L_Proving_Flat (kistje, zak meel, mes, stuiver): E bij het voorwerp -> hurken, hand op het
-  voorwerp, opstaan met het voorwerp in de hand. Melden hoe het eruitziet en voelt.
-- **Ladder nakijken**: ladder tegen de klimmuur van 3 m (x=-47, y=2650; rechts achteraan). E = erop,
-  W = omhoog (bovenaan klimt hij vanzelf over de rand), S = omlaag en onderaan eraf, C = loslaten.
-  Gebruiker: "werkt goed". Opgelost (2026-10-31), nog even nakijken: geen haperend frame meer bijna bovenaan,
-  arm rustig bij onderaan loslaten, Shift = sneller klimmen.
-- Klimmen nakijken: schuifstappen vloeien nu in elkaar over, en ook bij het optrekken blijft het lichaam uit de muur.
-- Klimmen testen bij de bakstenen muur van 3 m (rechts achteraan): spatie ervoor = grijpen, A/D = schuiven,
-  W of spatie = optrekken, C = loslaten. Melden hoe de handen op de rand zitten.
+- Niets dringends. Alles van sessie 9 is getest en goedgekeurd.
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
+- DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Contextuele animaties: oppakken (nog neerleggen en zwaar tillen), zitten (bank klaar en goedgekeurd;
-   nog op de grond en andere hoogtes), ladders (op en over de rand werkt; van bovenaf opstappen nog niet).
-2. Daarna: neergelegde voorwerpen opslaan (save), dan mijlpaal M1 (prestatiemeting + afronding fase 1).
-(DLSS-plugin uit fase 0: wanneer de gebruiker hem van NVIDIA downloadt.)
+1. **Tijdens het spel gespawnde voorwerpen opslaan** (neergelegde voorwerpen verdwijnen nu bij laden; roadmap-punt
+   onder Save/Load). Daarna een test: neerleggen, F5, F9, voorwerp moet er nog liggen.
+2. **Mijlpaal M1 "Een mens die echt loopt"**: prestatiemeting op L_Proving_Flat (`Tools/Scripts/Run-PerfBaseline.ps1`,
+   vergelijken met M0 in `docs/perf/`), alles van fase 1 nalopen en M1 in de roadmap afvinken.
+3. Dan **fase 2: De wereld van 1500** (onderzoek & referentieboek eerst).
+Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

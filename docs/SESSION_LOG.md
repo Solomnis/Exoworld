@@ -112,6 +112,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (kistje/zak/mes); vloerpunt dichterbij, kleine dingen loslaten vanaf 25 cm en MaxReachLean 55 -> 70 graden:
   14/12/20 cm (de pols zit ~9 cm achter de handpalm). Onderkant van het voorwerp steeds precies op de vloer.
 - Nog niet: neergelegde (gespawnde) voorwerpen opslaan -> roadmap-punt toegevoegd.
+- Gebruiker: neerleggen "het werkt". Contextuele animaties afgevinkt. Einde sessie 9; volgende keer: gespawnde
+  voorwerpen opslaan, dan mijlpaal M1 (zie STATUS).
 
 ---
 

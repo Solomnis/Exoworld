@@ -181,7 +181,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       *(2026-10-30: kern klaar — `UEWInteractableComponent` (tag + tekst), `UEWInteractorComponent` (kijkrichting,
       bereik, zichtlijn, prompt "[E] ..."), `AEWDoor` (draait van de speler af), `AEWPickup`. Tags
       Interaction.Door/Pickup/Sit/Ladder bestaan; zitten en ladders wachten op animaties (Game Animation Sample))*
-- [ ] **Contextuele animaties** bij interacties en contact met de wereld *(toegevoegd 2026-10-30 op verzoek
+- [x] **Contextuele animaties** bij interacties en contact met de wereld *(toegevoegd 2026-10-30 op verzoek
       van de gebruiker)*. Motion Warping zodat hand/voet precies op het object komt; animatie per
       interactietag (data-gedreven, zelfde systeem als de interactie):
   - [x] Contact met objecten: hand tegen een muur/deurpost als je ertegenaan loopt, wegduwen, schouder-botsing
@@ -198,7 +198,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         draait de deur. Deur = AS_OpenDoor. Nog: aparte trek-animatie, hand exact op de klink (Motion Warping))*
         *(2026-10-30: hand-IK op de klink, juiste hand per kant, open deur alleen van de duwkant, deur stopt
         tegen een lichaam. Gebruiker: "werkt goed genoeg". Later nog: echte trek-animatie en rechts-deuranimatie)*
-  - [ ] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
+  - [x] Iets oppakken (van de grond, van tafelhoogte, boven je hoofd) en neerleggen
         *(2026-10-31: `AEWPickup` kiest de animatie op hoogte: laag = hurken + opstaan (GASP-overgangen als één
         montage uit delen), hoger = reiken (PushButton_R / PressButton_L). De hand gaat naar de bovenkant van het
         voorwerp; de rug buigt voorover als de arm te kort is (`bReachWithBody`). Het voorwerp gaat mee in de hand
@@ -209,7 +209,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
         contactmoment ligt het voorwerp er (vorm uit `WorldMesh`/`WorldScale` van de itemdefinitie). Voorlopig de laatst
         toegevoegde stapel, een stuk per keer (kiezen komt met het inventarisscherm, fase 9). Kleine platte dingen laat hij
         vanaf ~25 cm los. Gemeten met `ew.TestPutDown`: onderkant precies op de vloer, hand 12-20 cm van het doel.
-        Wacht op test door de gebruiker. Zware dingen met twee handen: zie de backlog)*
+        Gebruiker 2026-10-31: "het werkt". Zware dingen met twee handen en op één knie: zie de backlog)*
   - [x] Iets aan- of uitzetten / bedienen (hendel, schakelaar, kaars, lantaarn, luik)
         *(2026-10-30: `AEWSwitch` (paal met knop en lamp, Interaction.Use, anim_PushButton_R, opgeslagen stand))*
   - [x] Parkour/traversal: over een obstakel springen (vault), op een rand klimmen (mantle), hurdle
