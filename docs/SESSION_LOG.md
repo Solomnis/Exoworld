@@ -36,6 +36,21 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (o.a. de Hoenwaardsche poort naar het voorbeeld van de Sassenpoort), elf torennamen, een dubbele gracht,
   het kasteel in de zuidwesthoek, een tichelwerk, "groote stenen" van Windesheim, pannen en leien. Roadmap-punt
   toegevoegd: blokmodel van de hele binnenstad.
+- Landschap: AHN4 DTM via PDOK-WCS (`dtm_05m`, met SCALEFACTOR 0.5 -> 1 m; de server geeft max. 4000 px per
+  kant). Luchtfoto via PDOK-WMS `Actueel_orthoHR`. Hattem ligt op RD ~201330, 498760 (binnenstad ~370 × 250 m);
+  van de Veluwerand tot de IJssel is het ~2,2 km, dus inkorten is niet nodig -> 2540 × 2032 m.
+  `Tools/Terrain/build_hattem_heightmap.py`: gaten opvullen (piramide + gladstrijken), kanaal (polylijn 32 m breed),
+  jachthaven en sportbaan weg, water houden via zaadpunten (lijst van grote "geen waarde"-vlakken), kribben weg met
+  een closing op de rivier, stadsgracht = smalle stukken in een kader rond de stad. Valkuilen: de AHN-tif heeft
+  een float-predictor (pip `imagecodecs` nodig); mijn eerste zaadpunten lagen naast het water.
+- `UEWEditorBlueprintLibrary::CreateLandscapeFromRaw` (ALandscape::Import + ULandscapeSubsystem::ChangeGridSize,
+  zoals de New Landscape-knop). `Tools/Unreal/setup_hattem_map.py` maakt de WP-kaart, het landschap, dageraadlicht
+  (zon 6 graden boven de horizon in het noordoosten, EV100 ~9,9) en de PlayerStart; draait ook met
+  `UnrealEditor.exe <uproject> -ExecutePythonScript=<script>` (klaar in ~70 s).
+- `ew.After` stuurt commando's nu via de PlayerController (anders werken `ghost`, `BugItGo` en `HighResShot` niet).
+  Screenshots van -game komen nu in `<project>/Saved/Screenshots/WindowsEditor`.
+- Screenshots: reliëf, dijk en stadsverhoging zichtbaar, lange ochtendschaduwen. Nog geen water/materiaal.
+- Ruwe data (`Art/Terrain/*_raw`, `.r16`, `.npy`) staat in .gitignore (opnieuw te maken); de PNG-hoogtekaart gaat via LFS.
 - Metselverband: staand verband voor 1535 (kruisverband in Amsterdam pas vanaf ~1550), voegen platvol/dagstreep,
   rode rivierklei. Bouwkit in de roadmap aangepast.
 

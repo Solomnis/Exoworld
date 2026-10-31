@@ -54,6 +54,9 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Landschap Hattem 1535** (2026-10-31): kaart `Maps/Era1500/L_Hattem_1535` (World Partition), 2,5 × 2 km echte
+  AHN4-hoogtes zonder kanaal/jachthaven/nieuwbouw, dageraadlicht. Script: `Tools/Terrain/` (README). Nog zonder
+  materiaal (rastermateriaal) en zonder water.
 - **Metselwerk 1535 uitgezocht**: staand verband (kruisverband pas ~1550), platvolle voegen, rode rivierklei.
 - **M2-gebied gekozen** (2026-10-31, gebruiker): Hattem met de hele ommuurde binnenstad + de IJsselkant, ~2×1 km.
 - **Referentieboek 1535 v1** (2026-10-31): `docs/research/REFERENTIEBOEK_1500.md`: politiek, Hattem, Zwolle,
@@ -68,11 +71,13 @@
   `ew.InteractDebug 1` voor metingen en screenshots.
 
 ## Wacht op de gebruiker
+- Optioneel: open `Maps/Era1500/L_Hattem_1535` en loop/vlieg rond (in de editor eerst *Load Region*, of gewoon Play).
 - Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Landschap ~2×1 km rond Hattem (hoogtes uit AHN-gegevens) en het blokmodel van de binnenstad
-   (plattegrond uit de kadasterkaart + stadsrekeningen 1460–1487).
+1. Blokmodel van de binnenstad op `L_Hattem_1535` (straten, Markt, kerkhof, muur, gracht, zes poorten, torens,
+   kasteel), op basis van de huidige plattegrond + stadsrekeningen 1460–1487.
+2. Daarna het landschapsmateriaal (modder, gras, zandpaden, nat) en water.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

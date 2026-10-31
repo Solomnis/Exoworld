@@ -264,7 +264,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       Klaar 2026-10-31: **staand verband** (kruisverband pas ~1550), platvolle voegen, rode rivierklei,
       groot formaat voor muren/poorten/kerk en klein voor huizen; referentieboek §4.2)*
 - [ ] Landschap ~2×1 km rond Hattem: rivier/gracht, polder (Hoenwaard), bos, heide, akkers (enk), dijk, zandpad
-      *(2026-10-31: gebied vergroot op verzoek van de gebruiker, met de hele binnenstad; zie DECISIONS)*
+      *(2026-10-31: gebied vergroot op verzoek van de gebruiker, met de hele binnenstad; zie DECISIONS.
+      Hoogtes klaar: echte AHN4-hoogtes, 2540×2032 m, moderne werken eruit (`Tools/Terrain/`), kaart
+      `Maps/Era1500/L_Hattem_1535` (World Partition, dageraad). Nog: oevers van de IJssel bijwerken (rechte rand
+      bij de oude kanaalmonding, restjes kribben), zandpaden, dijk- en akkervormen; bos/heide/akkers komen met het
+      landschapsmateriaal en PCG)*
 - [ ] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
       torens en kasteel (Huis des hertogs) als eenvoudige vormen, op ware schaal
       *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487)*
