@@ -39,6 +39,44 @@ als doperse broeihaard blijft een verhaalkeuze tot er een bron is.
 | Dijkpoort | Rond 1400 (sommige bronnen: 15e eeuw). **Let op:** de vier hoektorentjes zijn pas van **1908**; in 1535 dus zonder [3] | ⚠️ |
 | Watermolens | Molecaten (Molecatense beek, Veluwerand bij Hattem): de oudste vermelding is van **1348**, de naam betekent "woning bij een molen". De bestaande watermolen met bovenslagrad dateert van ~1597, dus de molen van 1535 is een eigen ontwerp. Papiermolens zijn van later (17e eeuw) [11] | ✅ / ⚠️ |
 
+### 2.1 De ommuurde stad volgens de stadsrekeningen 1460–1487 [21]
+Hoefer, *De rekeningen der stad Hattem 1460–1487* (1895), met zijn toelichting op de topografie. ✅ tenzij anders vermeld.
+- **Ommuurd** in elk geval sinds **1395** ("also als die nu begraaven ende bemuyrd is").
+- **Poorten:** **Dijkpoort** (noord; alleen de binnenpoort staat er nog), **Hoenwaardsche poort** (oost; in de
+  15e eeuw herbouwd **naar het voorbeeld van de Sassenpoort in Zwolle**), **Nieuwstadpoort** (zuid; verdwenen,
+  wel op de kaart van Van Deventer), **Dorppoort** (west), **Waterpoort** (waarschijnlijk oost, via een trap
+  vanaf de Streng) en **Slotpoort** (tussen het kasteel en de stad).
+- **Torens in de muur:** toren bij de **perdemolen** (paardenmolen; later Molentoren, ten noorden van de
+  Dorppoort), cleyne toirnken, Knoekertstoren, Vryentoren, Zwanehansentoren, Strengtoren, Bourgondische toren,
+  Bolwerkstoren, Lenartstoren, **Verkentoren** (zuidoosthoek), Nyentoren. De namen wisselden; de meeste plekken
+  zijn geschat.
+- **Water:** een **natte gracht** rondom, **dubbel** tussen de Nieuwstadpoort en de Dijkpoort (Van Deventer).
+  Langs de oostmuur loopt de **Grift of Streng**. De **schuttersdoelen** liggen tussen de grachten.
+- **Kasteel (Huis des hertogs):** in de **zuidwesthoek**, binnen de muur, met een **eigen gracht**, gescheiden
+  van de stad door de zuidmuur en de **voorburcht** (oost en noord). Ten westen van de stad lag een
+  **Molenberg** die bij het muurwerk is afgegraven.
+- **In de stad:** Grote Kerk (Sint-Andries) met **kerkhof** en een school ernaast; de **Markt**; het
+  **Heilige Geest-gasthuis** bij de Markt (Gasthuissteeg); de **Ridderstraat** (genoemd naar de ridder Sint-Joris,
+  met de pastorie); de **Sint-Joriënsteeg** met de **Sint-Joriënkapel**; een overdekt **vleeshuis** (waarschijnlijk
+  bij de Nieuwstadpoort). Het stadhuis zit pas sinds 1570 in het oude stenen gasthuis aan de Markt, dus in 1535
+  ergens anders ❓.
+- **Buiten de stad:** de **Hoenwaard** (polder langs de IJssel), de **Hoenwaardse dijk** (zuidoost), het **Veen**
+  (weidegrond in het zuiden), de **Wysenberch** (bij de dijk), de **Hoenwaardse brug** en **Nieuwstadbrug**,
+  de kloosters **Hulsbergen** (zuid) en **Clarenwater** (noordwest), een **veer over de IJssel**.
+- **Bouwmaterialen in de rekeningen:** een **stedelijk tichelwerk** (tichelmeester Wolter); **17.000 grote
+  stenen** gekocht bij het klooster **Windesheim** (17 stuivers per duizend); **pannen** (overpannen en
+  onderpannen, dus **monniken en nonnen**); **leien** en leinagels (leidekker Henrick) voor belangrijke daken;
+  **grijze steen** over de IJssel aangevoerd voor de luiken van de Hoenwaardse poort; **hakesteen** voor de
+  Nieuwstadpoort en de Molentoren; **lood**; **wagenschot** (eiken), **elzenhout**; een **glazenmaker**;
+  **leem** als dakbedekking als er niets anders was. De Nieuwe Stad is ooit afgebrand ("doe die Nyerstat brande").
+- **Ambachten en plekken voor het spel:** kuiper (Johan Cuper), glazenmaker, gieter van kanonskogels
+  (Otte Sticker), leidekker, metselaar (meester Bernt), timmerlieden, een **waakhuis** bij de Hoenwaardse
+  poort, huizen waar de raad at en wijn dronk (bijv. "meister Jans huis", "Alyt Bussen huys": de herberg-
+  kandidaten), een **dijkgraaf** (Jacob van Essen).
+- Stratenpatroon: een rapport uit 2010 noemt het centrum een **geplande militaire stad**, met een oudere
+  doorgaande weg **Dorpsweg–Kerkstraat–Adelaarshoek** over de zandrug [22]. De afmetingen van de ommuurde stad:
+  nog meten op de kadasterkaart ❓
+
 ## 3. Zwolle: de grote stad (voor later, fase 5/7)
 
 | Onderdeel | Gegevens | Zekerheid |
@@ -97,7 +135,11 @@ een natuurlijke indeling van hoog naar laag: heide en stuifzand, bosrand met bek
 boerderijen, het stadje, dijk en uiterwaard, de rivier ❓ (de geografie is bekend; de exacte hoogtes nog meten
 in AHN-gegevens).
 
-## 6. Voorstel: het gebied voor M2 ("Een dorp bij dageraad")
+## 6. Het gebied voor M2 ("Een dorp bij dageraad")
+
+> **Besloten 2026-10-31:** de gebruiker wil ook **het centrum van Hattem**. Het gebied wordt ~2×1 km: de hele
+> ommuurde stad (§2.1) op ware schaal, met het landschap ingekort (zie `DECISIONS.md`). Het oorspronkelijke
+> voorstel hieronder blijft de basis voor de rand.
 
 Een gebied van ~1×1 km **aan de IJsselkant van Hattem**: alles wat de roadmap vraagt, op een
 historisch verdedigbare plek.
@@ -147,4 +189,6 @@ historisch verdedigbare plek.
 17. Baksteenformaten — https://www.grotekerk-dordrecht.nl/wp-content/uploads/2026/02/METSELTEKENS.pdf ; https://www.erfgoedleiden.nl/images/uploads/2020/BOL20_Metselwerk_in_Leiden.pdf
 18. Hallehuis / los hoes — https://dbnl.org/tekst/fock001duiz01_01/fock001duiz01_01_0046.php
 19. Veluwe: schapen, plaggen, enken, stuifzand — https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/1999/Lascaris_M._-_Zandverstuivingen_op_de_noordwestelijke_Veluwe_-_jaargang_1999-2.pdf ; https://download.boekhuis.nl/9789462584839_fragm-docb.pdf
+21. F.A. Hoefer, *De rekeningen der stad Hattem 1460–1487*, Bijdragen en Mededeelingen van het Historisch Genootschap 16 (1895) — https://dbnl.org/tekst/_bij005189501_01/_bij005189501_01_0005.php
+22. Bestemmingsplan Binnenstad Hattem / cultuurhistorisch advies 2010 — https://ruimtelijkeplannen.nl/documents/NL.IMRO.0244.bpBinnenstad-0003/vb_NL.IMRO.0244.bpBinnenstad-0003.pdf
 20. Jacob van Deventer — https://en.wikipedia.org/wiki/Jacob_van_Deventer_(cartographer) ; https://pure.uva.nl/ws/files/37451056/RUTTE_VANNIEUWENHUYZEstedenatlas_jacob_van_deventer_full.pdf

@@ -261,7 +261,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       Open vragen staan in §7 en worden per onderdeel afgewerkt)*
 - [ ] Metselverband en baksteenkleur rond 1535 verifiëren vóór de bakstenen textuur
       *(toegevoegd 2026-10-31: "kruisverband" in de bouwkit is niet bevestigd voor de 16e eeuw)*
-- [ ] Landschap ~1×1 km: rivier/gracht, polder, bos, akkers, dijk, zandpad
+- [ ] Landschap ~2×1 km rond Hattem: rivier/gracht, polder (Hoenwaard), bos, heide, akkers (enk), dijk, zandpad
+      *(2026-10-31: gebied vergroot op verzoek van de gebruiker, met de hele binnenstad; zie DECISIONS)*
+- [ ] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
+      torens en kasteel (Huis des hertogs) als eenvoudige vormen, op ware schaal
+      *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487)*
 - [ ] Landschapsmateriaal (Substrate, runtime virtual texturing): modder, karrensporen, gras,
       plassen, natheid na regen
 - [ ] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in kruisverband, rieten daken,

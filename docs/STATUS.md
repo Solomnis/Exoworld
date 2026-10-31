@@ -54,6 +54,7 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **M2-gebied gekozen** (2026-10-31, gebruiker): Hattem met de hele ommuurde binnenstad + de IJsselkant, ~2×1 km.
 - **Referentieboek 1535 v1** (2026-10-31): `docs/research/REFERENTIEBOEK_1500.md`: politiek, Hattem, Zwolle,
   bouwen, landschap, voorstel M2-gebied, open vragen, 20 bronnen.
 - **Mijlpaal M1 bereikt** (2026-10-31): prestatiemeting `docs/perf/2026-10-31_1919_L_Proving_Flat_DoelPC.md`:
@@ -66,12 +67,12 @@
   `ew.InteractDebug 1` voor metingen en screenshots.
 
 ## Wacht op de gebruiker
-- Kiezen: het M2-gebied (voorstel in referentieboek §6).
 - Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. **Keuze van de gebruiker:** het M2-gebied (voorstel: IJsselkant van Hattem, zie referentieboek §6).
-2. Metselverband/baksteen verifiëren, dan het landschap van ~1×1 km (hoogtes uit AHN-gegevens).
+1. Metselverband/baksteen verifiëren (roadmap-punt).
+2. Landschap ~2×1 km rond Hattem (hoogtes uit AHN-gegevens) en het blokmodel van de binnenstad
+   (plattegrond uit de kadasterkaart + stadsrekeningen 1460–1487).
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).
