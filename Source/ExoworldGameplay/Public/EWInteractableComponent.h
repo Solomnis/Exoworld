@@ -22,6 +22,24 @@ struct FEWInteractionAnimation
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = 0.1))
 	float PlayRate = 1.f;
+
+	/** Deel van de animatie dat speelt (seconden); EndTime 0 = tot het eind. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = 0, Units = "s"))
+	float StartTime = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = 0, Units = "s"))
+	float EndTime = 0.f;
+
+	/** Optioneel daarna nog een animatie in dezelfde montage, bijv. opstaan na het bukken. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction")
+	TObjectPtr<UAnimSequenceBase> FollowUp = nullptr;
+
+	/** Tot waar de vervolganimatie speelt (seconden); 0 = tot het eind. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction", meta = (ClampMin = 0, Units = "s"))
+	float FollowUpEndTime = 0.f;
+
+	/** True als alleen een deel speelt of er een vervolg is (dan bouwt de speler zelf een montage). */
+	bool NeedsCustomMontage() const { return StartTime > 0.f || EndTime > 0.f || FollowUp != nullptr; }
 };
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FEWInteractedSignature, UEWInteractableComponent*, Interactable, AActor*, Instigator);
@@ -83,6 +101,17 @@ public:
 	/** True = van beide kanten bruikbaar (deur); false = alleen van de voorkant (+X van het handdoel). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation")
 	bool bTwoSided = false;
+
+	/** True = van elke kant bruikbaar (voorwerp op de grond); de speler kijkt dan recht naar het handdoel. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation")
+	bool bApproachFromAnySide = false;
+
+	/**
+	 * True = de hand gaat helemaal naar het doel en de rug buigt voorover als de arm te kort is
+	 * (iets van de grond pakken). False = ver van de animatie-hand alleen een beetje bijtrekken.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Animation")
+	bool bReachWithBody = false;
 
 	/** Waar de hand naartoe gaat (bijv. de klink of de knop). Leeg = deze component zelf. Het handdoel kijkt langs +X. */
 	UPROPERTY(Transient, BlueprintReadWrite, Category = "Interaction|Animation")

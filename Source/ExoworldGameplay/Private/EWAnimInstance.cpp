@@ -105,6 +105,8 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : bWallTouchRight;
 	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : WallTouchAlpha;
 	BodyLayer.bHandIKFullReach = !bInteraction;
+	BodyLayer.bReachWithBody = bInteraction && bHandIKReachWithBody;
+	BodyLayer.MaxReachLean = MaxReachLean;
 	BodyLayer.PalmSurfaceNormal = FVector::ZeroVector;
 
 	BodyLayer.ActorRotation = Pawn->GetActorQuat();
@@ -172,9 +174,10 @@ void UEWAnimInstance::UpdateWallTouch(const APawn* Pawn, float DeltaSeconds)
 	WallTouchAlpha = FMath::FInterpTo(WallTouchAlpha, TargetAlpha, DeltaSeconds, WallTouchInterpSpeed);
 }
 
-void UEWAnimInstance::SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha)
+void UEWAnimInstance::SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha, bool bReachWithBody)
 {
 	bHandIKRight = bRightHand;
+	bHandIKReachWithBody = bReachWithBody;
 	HandIKWorldTarget = WorldTarget;
 	HandIKAlpha = FMath::Clamp(Alpha, 0.f, 1.f);
 }
@@ -207,6 +210,8 @@ void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const
 
 	// draaiingen zijn bedoeld t.o.v. het lichaam (actor): yaw om omhoog, pitch om de rechter-as
 	const FQuat ActorToComponent = State.ComponentRotation.Inverse() * State.ActorRotation;
+	const float ReachLean = State.bReachWithBody ? ComputeReachLean(Bones, CSPose, ActorToComponent) * State.HandIKAlpha : 0.f;
+	const float Lean = FMath::Max(State.FatigueLean, ReachLean);
 	for (const FEWBodyBone& Bone : BodyBones)
 	{
 		FBoneReference Reference(Bone.Name);
@@ -216,7 +221,7 @@ void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const
 			continue;
 		}
 
-		const float Pitch = State.LookPitch * Bone.PitchShare + State.BreathPitch * Bone.BreathShare - State.FatigueLean * Bone.LeanShare;
+		const float Pitch = State.LookPitch * Bone.PitchShare + State.BreathPitch * Bone.BreathShare - Lean * Bone.LeanShare;
 		const float Yaw = State.LookYaw * Bone.YawShare;
 		if (FMath::IsNearlyZero(Pitch, 1e-3f) && FMath::IsNearlyZero(Yaw, 1e-3f))
 		{
@@ -237,6 +242,50 @@ void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const
 	}
 
 	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CSPose), Output.Pose);
+}
+
+float FEWAnimInstanceProxy::ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const
+{
+	const TCHAR* Side = State.bHandIKRight ? TEXT("r") : TEXT("l");
+	FBoneReference Pivot(TEXT("spine_02"));
+	FBoneReference Upper(*FString::Printf(TEXT("upperarm_%s"), Side));
+	FBoneReference Lower(*FString::Printf(TEXT("lowerarm_%s"), Side));
+	FBoneReference Hand(*FString::Printf(TEXT("hand_%s"), Side));
+	Pivot.Initialize(Bones);
+	Upper.Initialize(Bones);
+	Lower.Initialize(Bones);
+	Hand.Initialize(Bones);
+	if (!Pivot.IsValidToEvaluate(Bones) || !Upper.IsValidToEvaluate(Bones) || !Lower.IsValidToEvaluate(Bones) || !Hand.IsValidToEvaluate(Bones))
+	{
+		return 0.f;
+	}
+
+	const FVector PivotLocation = CSPose.GetComponentSpaceTransform(Pivot.GetCompactPoseIndex(Bones)).GetLocation();
+	const FVector Shoulder = CSPose.GetComponentSpaceTransform(Upper.GetCompactPoseIndex(Bones)).GetLocation();
+	const FVector Elbow = CSPose.GetComponentSpaceTransform(Lower.GetCompactPoseIndex(Bones)).GetLocation();
+	const FVector Wrist = CSPose.GetComponentSpaceTransform(Hand.GetCompactPoseIndex(Bones)).GetLocation();
+	// niet helemaal gestrekt: een gestrekte arm ziet er stijf uit en de rug buigt niet precies om spine_02
+	const float Reach = 0.9f * (FVector::Dist(Shoulder, Elbow) + FVector::Dist(Elbow, Wrist));
+	const FVector Target = State.HandTargetComponent;
+
+	// voorover buigen helpt alleen bij iets onder de schouder
+	if (Target.Z >= Shoulder.Z || FVector::Dist(Shoulder, Target) <= Reach)
+	{
+		return 0.f;
+	}
+
+	// in stapjes voorover tot de schouder dichtbij genoeg is
+	constexpr float Step = 2.5f;
+	for (float Angle = Step; Angle <= State.MaxReachLean; Angle += Step)
+	{
+		const FQuat Delta = ActorToComponent * FRotator(-Angle, 0.f, 0.f).Quaternion() * ActorToComponent.Inverse();
+		const FVector Leaned = PivotLocation + Delta.RotateVector(Shoulder - PivotLocation);
+		if (FVector::Dist(Leaned, Target) <= Reach)
+		{
+			return Angle;
+		}
+	}
+	return State.MaxReachLean;
 }
 
 void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
@@ -302,7 +351,7 @@ void FEWAnimInstanceProxy::ApplyHandIK(FPoseContext& Output) const
 
 	// ver van de animatie-hand alleen een beetje bijtrekken, anders wordt de arm onnatuurlijk verdraaid
 	const float Distance = FVector::Dist(HandAnim.GetLocation(), WristTarget);
-	const float Alpha = State.bHandIKFullReach ? State.HandIKAlpha
+	const float Alpha = (State.bHandIKFullReach || State.bReachWithBody) ? State.HandIKAlpha
 		: State.HandIKAlpha * FMath::GetMappedRangeValueClamped(FVector2D(25.f, 55.f), FVector2D(1.f, 0.35f), Distance);
 
 	// zacht mengen tussen animatie en IK

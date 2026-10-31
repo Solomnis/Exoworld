@@ -2,18 +2,16 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "EWInteractableComponent.h"
 #include "EWInteractorComponent.generated.h"
 
-class UEWInteractableComponent;
 class UEWInteractionPromptWidget;
-class UAnimSequenceBase;
+class UAnimMontage;
 
 /** De gekozen interactie-animatie (welke hand) voor de lopende interactie. */
 struct FEWInteractionAnimationChoice
 {
-	UAnimSequenceBase* Animation = nullptr;
-	float ContactTime = 0.f;
-	float PlayRate = 1.f;
+	FEWInteractionAnimation Settings;
 	bool bRightHand = false;
 };
 
@@ -88,6 +86,7 @@ private:
 	void TriggerContact();
 	void FinishAnimatedInteraction();
 	void UpdateHandIK();
+	UAnimMontage* MakeInteractionMontage(const FEWInteractionAnimation& Settings) const;
 	FVector GetHandTargetLocation() const;
 	void SetFocus(UEWInteractableComponent* NewFocus);
 	void UpdatePrompt();
@@ -103,8 +102,8 @@ private:
 	float AlignElapsed = 0.f;
 	FEWInteractionAnimationChoice Choice;
 	float PlayElapsed = 0.f;
-	/** +1 of -1: aan welke kant van het handdoel (langs +X) de speler staat. */
-	float ApproachSide = 1.f;
+	/** Horizontale richting van het handdoel naar de kant waar de speler staat. */
+	FVector ApproachNormal = FVector::ForwardVector;
 	FTimerHandle ContactTimer;
 	FTimerHandle FinishTimer;
 

@@ -1,5 +1,7 @@
 #include "EWPickup.h"
 
+#include "Animation/AnimSequenceBase.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "EWGameplayTags.h"
 #include "EWInteractableComponent.h"
@@ -7,6 +9,8 @@
 #include "EWItemDefinition.h"
 #include "EWSaveSubsystem.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Character.h"
 #include "ExoworldCore.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -33,6 +37,27 @@ AEWPickup::AEWPickup()
 	Interactable->ActionText = LOCTEXT("PickupAction", "Oppakken");
 	// iets ruimer bereik: je bukt naar iets op de grond
 	Interactable->InteractionRange = 250.f;
+	Interactable->bApproachFromAnySide = true;
+	Interactable->bReachWithBody = true;
+	Interactable->HandSurfaceOffset = 0.f;
+
+	// standaard-animaties (Game Animation Sample / FreeAnimationLibrary); per voorwerp aan te passen.
+	// Bukken: hurken tot het bekken laag is (0,6 s), even pakken, en dan opstaan (weer rechtop na 0,6 s).
+	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> Crouch(TEXT("/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Transition_Stand_to_Crouch.M_Neutral_Transition_Stand_to_Crouch"));
+	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> Stand(TEXT("/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Transition_Crouch_to_Stand.M_Neutral_Transition_Crouch_to_Stand"));
+	GroundAnimation.Animation = Crouch.Object;
+	GroundAnimation.EndTime = 0.95f;
+	GroundAnimation.FollowUp = Stand.Object;
+	GroundAnimation.FollowUpEndTime = 0.9f;
+	GroundAnimation.ContactTime = 0.75f;
+
+	// reiken: dezelfde animaties als de schakelaar (contactmomenten gemeten met measure_contact_times.py)
+	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> PushRight(TEXT("/Game/FreeAnimationLibrary/Animations/Interaction/anim_PushButton_R.anim_PushButton_R"));
+	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> PressLeft(TEXT("/Game/FreeAnimationLibrary/Animations/Interaction/anim_PressButton_L.anim_PressButton_L"));
+	ReachRight.Animation = PushRight.Object;
+	ReachRight.ContactTime = 1.35f;
+	ReachLeft.Animation = PressLeft.Object;
+	ReachLeft.ContactTime = 1.21f;
 }
 
 void AEWPickup::BeginPlay()
@@ -43,6 +68,7 @@ void AEWPickup::BeginPlay()
 	{
 		Interactable->ObjectName = Item->DisplayName;
 	}
+	SetupInteractionAnimation();
 	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
 	{
 		Saves->RegisterSaveable(this);
@@ -77,12 +103,62 @@ void AEWPickup::HandleInteracted(UEWInteractableComponent* InInteractable, AActo
 		{
 			Saves->MarkActorRemoved(this);
 		}
-		Destroy();
+		TakeIntoHand(InteractingActor);
 	}
 	else
 	{
 		Count = Left;
 	}
+}
+
+void AEWPickup::SetupInteractionAnimation()
+{
+	// hand naar het midden van de bovenkant
+	const FBoxSphereBounds Bounds = Mesh->Bounds;
+	const FVector Top = Bounds.Origin + FVector(0.f, 0.f, Bounds.BoxExtent.Z);
+	Interactable->SetWorldLocation(Top);
+
+	// hoogte van de onderkant boven de vloer eronder
+	float Height = 0.f;
+	const FVector Bottom = Bounds.Origin - FVector(0.f, 0.f, Bounds.BoxExtent.Z);
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWPickupFloor), false, this);
+	FHitResult Hit;
+	if (GetWorld()->LineTraceSingleByChannel(Hit, Bottom + FVector(0.f, 0.f, 1.f), Bottom - FVector(0.f, 0.f, 500.f), ECC_Visibility, Params))
+	{
+		Height = Bottom.Z - Hit.ImpactPoint.Z;
+	}
+
+	if (Height < GroundHeight && GroundAnimation.Animation)
+	{
+		Interactable->LeftHand = GroundAnimation;
+		Interactable->RightHand = GroundAnimation;
+		Interactable->StandDistance = 45.f;
+	}
+	else
+	{
+		Interactable->LeftHand = ReachLeft;
+		Interactable->RightHand = ReachRight;
+		Interactable->StandDistance = 45.f;
+	}
+}
+
+void AEWPickup::TakeIntoHand(AActor* InteractingActor)
+{
+	const ACharacter* Character = Cast<ACharacter>(InteractingActor);
+	USkeletalMeshComponent* Body = Character ? Character->GetMesh() : nullptr;
+	if (!Body || HoldInHandTime <= 0.f)
+	{
+		Destroy();
+		return;
+	}
+
+	// de hand die het voorwerp pakte is de dichtstbijzijnde
+	const FVector Here = Mesh->Bounds.Origin;
+	const FName Hand = FVector::DistSquared(Body->GetSocketLocation(TEXT("hand_r")), Here) <= FVector::DistSquared(Body->GetSocketLocation(TEXT("hand_l")), Here)
+		? FName(TEXT("hand_r")) : FName(TEXT("hand_l"));
+	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	AttachToComponent(Body, FAttachmentTransformRules::KeepWorldTransform, Hand);
+	SetLifeSpan(HoldInHandTime);
 }
 
 #undef LOCTEXT_NAMESPACE

@@ -7,6 +7,7 @@
 #include "EWInteractionPromptWidget.h"
 #include "GameFramework/Pawn.h"
 #include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
 #include "Animation/AnimSequenceBase.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
@@ -93,13 +94,21 @@ void UEWInteractorComponent::BeginAnimatedInteraction(UEWInteractableComponent* 
 	}
 	Character->GetCharacterMovement()->StopMovementImmediately();
 
-	// handdoel en de kant waar de speler staat (een deur van twee kanten, een knop alleen van voren)
+	// handdoel en de kant waar de speler staat (een deur van twee kanten, een knop alleen van voren,
+	// een voorwerp op de grond van overal)
 	const USceneComponent* HandTarget = Target->GetHandTarget();
 	const FVector Point = HandTarget->GetComponentLocation();
 	const FVector Here = Character->GetActorLocation();
 	const FVector Normal = HandTarget->GetForwardVector().GetSafeNormal2D();
-	ApproachSide = (Target->bTwoSided && FVector::DotProduct(Here - Point, Normal) < 0.f) ? -1.f : 1.f;
-	const FVector Facing = -Normal * ApproachSide;
+	if (Target->bApproachFromAnySide && (Here - Point).SizeSquared2D() > 1.f)
+	{
+		ApproachNormal = (Here - Point).GetSafeNormal2D();
+	}
+	else
+	{
+		ApproachNormal = (Target->bTwoSided && FVector::DotProduct(Here - Point, Normal) < 0.f) ? -Normal : Normal;
+	}
+	const FVector Facing = -ApproachNormal;
 	const FVector Right(-Facing.Y, Facing.X, 0.f);
 
 	// hand aan de kant van het doel: staat het doel rechts van de speler, dan de rechterhand
@@ -107,10 +116,7 @@ void UEWInteractorComponent::BeginAnimatedInteraction(UEWInteractableComponent* 
 	const FEWInteractionAnimation& Preferred = bTargetOnRight ? Target->RightHand : Target->LeftHand;
 	const FEWInteractionAnimation& Other = bTargetOnRight ? Target->LeftHand : Target->RightHand;
 	const bool bUsePreferred = Preferred.Animation != nullptr;
-	const FEWInteractionAnimation& Chosen = bUsePreferred ? Preferred : Other;
-	Choice.Animation = Chosen.Animation;
-	Choice.ContactTime = Chosen.ContactTime;
-	Choice.PlayRate = Chosen.PlayRate;
+	Choice.Settings = bUsePreferred ? Preferred : Other;
 	Choice.bRightHand = bUsePreferred ? bTargetOnRight : !bTargetOnRight;
 
 	// stand-plek: voor het handdoel, lichaam iets opzij zodat de gekozen hand er natuurlijk bij kan
@@ -119,7 +125,7 @@ void UEWInteractorComponent::BeginAnimatedInteraction(UEWInteractableComponent* 
 	if (Target->StandDistance > 0.f)
 	{
 		const float Side = Choice.bRightHand ? -Target->StandSideOffset : Target->StandSideOffset;
-		const FVector Stand = Point + Normal * ApproachSide * Target->StandDistance + Right * Side;
+		const FVector Stand = Point + ApproachNormal * Target->StandDistance + Right * Side;
 		AlignEndLocation = FVector(Stand.X, Stand.Y, Here.Z);
 	}
 	AlignStartRotation = Character->GetActorQuat();
@@ -143,26 +149,74 @@ void UEWInteractorComponent::StartAnimation()
 		return;
 	}
 
-	const float Rate = Choice.PlayRate;
-	const float Length = Choice.Animation->GetPlayLength() / Rate;
-	Anim->PlaySlotAnimationAsDynamicMontage(Choice.Animation, TEXT("DefaultSlot"), AnimationBlendIn, AnimationBlendOut, Rate);
+	const FEWInteractionAnimation& Settings = Choice.Settings;
+	const float Rate = Settings.PlayRate;
+	float Length = Settings.Animation->GetPlayLength() / Rate;
+	if (Settings.NeedsCustomMontage())
+	{
+		UAnimMontage* Montage = MakeInteractionMontage(Settings);
+		Length = Montage->GetPlayLength() / Rate;
+		Anim->Montage_Play(Montage, Rate);
+	}
+	else
+	{
+		Anim->PlaySlotAnimationAsDynamicMontage(Settings.Animation, TEXT("DefaultSlot"), AnimationBlendIn, AnimationBlendOut, Rate);
+	}
 	PlayElapsed = 0.f;
 	// elke frame, voor de hand-IK
 	SetComponentTickInterval(0.f);
 
 	FTimerManager& Timers = GetWorld()->GetTimerManager();
-	Timers.SetTimer(ContactTimer, FTimerDelegate::CreateUObject(this, &UEWInteractorComponent::TriggerContact), FMath::Max(Choice.ContactTime / Rate, KINDA_SMALL_NUMBER), false);
+	Timers.SetTimer(ContactTimer, FTimerDelegate::CreateUObject(this, &UEWInteractorComponent::TriggerContact), FMath::Max(Settings.ContactTime / Rate, KINDA_SMALL_NUMBER), false);
 	// beweging vrijgeven zodra de animatie begint uit te faden
 	Timers.SetTimer(FinishTimer, FTimerDelegate::CreateUObject(this, &UEWInteractorComponent::FinishAnimatedInteraction), FMath::Max(Length - AnimationBlendOut, KINDA_SMALL_NUMBER), false);
+}
+
+UAnimMontage* UEWInteractorComponent::MakeInteractionMontage(const FEWInteractionAnimation& Settings) const
+{
+	// zoals PlaySlotAnimationAsDynamicMontage, maar met een deel van de animatie en een eventueel vervolg
+	UAnimSequenceBase* First = Settings.Animation;
+	UAnimMontage* Montage = NewObject<UAnimMontage>();
+	Montage->SetSkeleton(First->GetSkeleton());
+	FSlotAnimationTrack& Track = Montage->SlotAnimTracks[0];
+	Track.SlotName = TEXT("DefaultSlot");
+
+	float Position = 0.f;
+	auto AddSegment = [&Track, &Position](UAnimSequenceBase* Animation, float Start, float End)
+	{
+		FAnimSegment Segment;
+		Segment.SetAnimReference(Animation, true);
+		const float Length = Animation->GetPlayLength();
+		Segment.AnimStartTime = FMath::Clamp(Start, 0.f, Length);
+		Segment.AnimEndTime = End > Segment.AnimStartTime ? FMath::Min(End, Length) : Length;
+		Segment.StartPos = Position;
+		Position += Segment.GetLength();
+		Track.AnimTrack.AnimSegments.Add(Segment);
+	};
+	AddSegment(First, Settings.StartTime, Settings.EndTime);
+	if (Settings.FollowUp)
+	{
+		AddSegment(Settings.FollowUp, 0.f, Settings.FollowUpEndTime);
+	}
+
+	Montage->SetCompositeLength(Position);
+
+	FCompositeSection Section;
+	Section.SectionName = TEXT("Default");
+	Section.Link(First, First->GetPlayLength());
+	Section.SetTime(0.f);
+	Montage->CompositeSections.Add(Section);
+
+	Montage->BlendIn.SetBlendTime(AnimationBlendIn);
+	Montage->BlendOut.SetBlendTime(AnimationBlendOut);
+	return Montage;
 }
 
 FVector UEWInteractorComponent::GetHandTargetLocation() const
 {
 	const UEWInteractableComponent* Target = ActiveTarget.Get();
-	const USceneComponent* HandTarget = Target->GetHandTarget();
 	// net vóór het oppervlak aan de kant van de speler
-	const FVector Normal = HandTarget->GetForwardVector().GetSafeNormal2D() * ApproachSide;
-	return HandTarget->GetComponentLocation() + Normal * Target->HandSurfaceOffset;
+	return Target->GetHandTarget()->GetComponentLocation() + ApproachNormal * Target->HandSurfaceOffset;
 }
 
 void UEWInteractorComponent::UpdateHandIK()
@@ -175,7 +229,7 @@ void UEWInteractorComponent::UpdateHandIK()
 	}
 
 	// 0 -> 1 tot het contactmoment, even vasthouden (de hand gaat mee met een draaiende deur), dan loslaten
-	const float Contact = Choice.ContactTime / Choice.PlayRate;
+	const float Contact = Choice.Settings.ContactTime / Choice.Settings.PlayRate;
 	float Alpha;
 	if (PlayElapsed < Contact)
 	{
@@ -186,7 +240,7 @@ void UEWInteractorComponent::UpdateHandIK()
 		const float After = PlayElapsed - Contact - HandHoldTime;
 		Alpha = After <= 0.f ? 1.f : (HandReleaseTime > 0.f ? FMath::Clamp(1.f - After / HandReleaseTime, 0.f, 1.f) : 0.f);
 	}
-	Anim->SetHandIK(Choice.bRightHand, GetHandTargetLocation(), FMath::SmoothStep(0.f, 1.f, Alpha));
+	Anim->SetHandIK(Choice.bRightHand, GetHandTargetLocation(), FMath::SmoothStep(0.f, 1.f, Alpha), ActiveTarget->bReachWithBody);
 }
 
 void UEWInteractorComponent::TriggerContact()

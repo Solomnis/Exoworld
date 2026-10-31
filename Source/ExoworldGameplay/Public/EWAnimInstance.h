@@ -32,6 +32,10 @@ struct FEWBodyLayerState
 	/** Bij contact met een muur volledig IK, ook als de animatie-hand ver weg hangt. */
 	bool bHandIKFullReach = false;
 
+	/** Rug voorover buigen tot de hand bij het doel kan (iets van de grond pakken). */
+	bool bReachWithBody = false;
+	float MaxReachLean = 0.f;
+
 	/** Handpalm plat tegen een oppervlak met deze normaal (componentruimte); nul = hand volgt de onderarm. */
 	FVector PalmSurfaceNormal = FVector::ZeroVector;
 };
@@ -53,6 +57,8 @@ struct EXOWORLDGAMEPLAY_API FEWAnimInstanceProxy : public FAnimInstanceProxy
 
 private:
 	void ApplyBodyLayer(FPoseContext& Output) const;
+	/** Hoeveel graden de rug voorover moet zodat de schouder binnen armlengte van het handdoel komt. */
+	float ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const;
 	void ApplyHandIK(FPoseContext& Output) const;
 	void AlignPalmToSurface(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, FCompactPoseBoneIndex HandIndex,
 		const FTransform& HandAnim, const FQuat& ActorToComponent, const FVector& SurfaceNormal, FTransform& InOutHand) const;
@@ -118,9 +124,16 @@ public:
 
 	// --- Hand-IK (interacties) ---
 
-	/** Trekt een hand naar een punt in de wereld; Alpha 0 = animatie, 1 = hand op het doel. Elke frame zetten. */
+	/**
+	 * Trekt een hand naar een punt in de wereld; Alpha 0 = animatie, 1 = hand op het doel. Elke frame zetten.
+	 * bReachWithBody: de hand gaat helemaal naar het doel en de rug buigt mee als de arm te kort is.
+	 */
 	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
-	void SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha);
+	void SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha, bool bReachWithBody = false);
+
+	/** Hoe ver de rug maximaal voorover buigt om iets te pakken (graden, totaal over de rug). */
+	UPROPERTY(EditAnywhere, Category = "Body Layer|Hand IK", meta = (ClampMin = 0, ClampMax = 90))
+	float MaxReachLean = 55.f;
 
 	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
 	void ClearHandIK() { HandIKAlpha = 0.f; }
@@ -159,6 +172,7 @@ private:
 
 	FVector HandIKWorldTarget = FVector::ZeroVector;
 	bool bHandIKRight = false;
+	bool bHandIKReachWithBody = false;
 	float HandIKAlpha = 0.f;
 
 	/** Zoekt een muur vóór het personage en werkt de muur-hand bij. */
