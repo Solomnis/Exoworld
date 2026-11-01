@@ -371,6 +371,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
 - [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
 - [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen)
+- [ ] **Kroegen en herbergen als ontmoetingsplek:** in 1535 meerdere herbergen, tapperijen en bierhuizen (bier was het
+      dagelijkse drinken) waar dorpelingen 's avonds en op marktdagen samenkomen: drinken, eten, dobbelen, roddelen,
+      muziek, ruzie; de waard schenkt, gasten zitten aan tafels en op banken. Betreedbaar met interieur (tapkast, vaten,
+      haard, tafels). In 2026 hetzelfde met **bars en cafés** (terras, bediening, muziek). NPC's gaan er volgens hun
+      dagritme heen; ook een plek voor geruchten en het Getuigensysteem
+      *(toegevoegd 2026-11-01, wens gebruiker; hangt af van betreedbare huizen + dagritmes)*
 - [ ] **Poortwachters:** NPC's bewaken de stadspoorten, sluiten 's avonds de poortdeuren (en laten het valhek zakken)
       en doen ze 's ochtends weer open; 's nachts kom je alleen binnen met een reden/omkoping of via een andere weg.
       Poortdeuren en valhek worden daarvoor beweegbaar (nu staan ze vast open)
