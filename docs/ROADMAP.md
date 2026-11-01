@@ -349,6 +349,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       boerderijen, molen) en drie marktkramen met aardewerk op de Markt (`build_props` in `build_hattem_blockout.py`).
       Nog: in Unreal controleren, meer soorten (manden, emmers, ladders, brandhout, hekken, kisten, smidsgereedschap,
       tafels/banken binnen), losse rommel via PCG, schuine/liggende plaatsing (hooivork tegen de muur))*
+- [ ] **Rekwisieten realistischer (v2)** — samen met "Gebouwen realistischer": hogere detailgraad (afgeronde randen,
+      ongelijke duigen, nerf en houtsplinters, deuken en scherven), fotoscan-texturen, gebruikssporen (vet, roet, modder,
+      slijtplekken), losse inhoud (graan in de zak, water in de kuip, waren op de kramen) en natuurlijke, rommelige
+      plaatsing *(toegevoegd 2026-11-01, wens gebruiker)*
 - [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
       - texturen naar AAA-niveau: hogere resolutie en echte fotoscans waar het kan (baksteen, eiken, riet, leem, leien),
         Substrate-lagen (nat, mos, roet), tegelmaat en kleur per oppervlak nagekeken met referentiefoto's;
