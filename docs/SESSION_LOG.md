@@ -28,6 +28,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - `hattem_dijkpoort.py` hergebruikt de bouwstenen van `hattem_church.py` (nu importeerbaar). Valkuil: overlappende
   snijvormen (doorgang + valheksleuf) -> de EXACT-boolean liet een achterwand staan; opgelost met `use_self`.
 - Opnames: veldzijde, stadszijde, vanuit de lucht. `ew.TestWalk 5205 -12600 87 8 run` -> eindigt op Y -8655 (39 m, door).
+- MotionBricks (NVIDIA, gebruiker): onderzocht en in de roadmap (fase 3) gezet: voor later, alleen als het beter is dan
+  kant-en-klare mocap. De ZIP-download bevat alleen LFS-verwijzingen (134 bytes) i.p.v. de ONNX-modellen (~380 MB).
+- Herberg + smidse als `role` in de huizengenerator (pand 6383/6379 vlak binnen de Dijkpoort). Python-patch met veel
+  quotes via een bash-heredoc brak ("unexpected EOF"): zulke patches als .py in de scratchpad schrijven.
+- Camera-opnames: de straat bij de poort is maar ~7 m breed; 9 m voor de gevel = in het huis aan de overkant (zwart beeld).
+- Hoefstal stond eerst aan de kant van de herberg (uithangbord erin): verplaatst naar de andere kant. Alleen dat ene huis
+  opnieuw geimporteerd (wrapper rond `import_assets.py --filter SM_Huis_006379`). Let op: de FBX-export is niet
+  bit-gelijk, dus na een volledige huizen-export worden alle 271 huizen opnieuw geimporteerd (~1 min extra).
 
 ---
 

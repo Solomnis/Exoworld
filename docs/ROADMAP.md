@@ -317,6 +317,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       eiken deuren aan de stadszijde, uitgekraagde borstwering op consoles met spitsboogfries en kantelen, tentdak met
       leien, geen hoektorentjes (Cuypers 1909). Muurring loopt nu door de poort; `ew.TestWalk` erdoor: 39 m, vrij.
       Nog: de verdwenen voorpoort met verbindingsmuren (plek en vorm onbekend), stadsmuur zelf nog blokken)*
+      *(2026-11-01: **herberg en smidse klaar (v1)** als rol in de huizengenerator (`SPECIAL_PANDEN` in
+      `build_hattem_blockout.py`, `inn_extras`/`smithy_ground` in `hattem_houses.py`), vlak binnen de Dijkpoort.
+      Herberg (pand 6383, 14 x 8,7 m): brede deur, open luiken, bank, uithangbord aan een arm met schoor en een krans.
+      Smidse (pand 6379, bouwjaar 1525): open werkplaats 4,5 m diep met haard, trekkap, brede schoorsteen, aambeeld,
+      luifel op schoren, toonbank, pannendak, hoefstal (travalje) op straat. Nog: beschilderd uithangbord, smidsvuur met
+      licht en rook (bij belichting/VFX), metaalmateriaal, interieur herberg (bij "huizen betreedbaar").
+      Volgende: boerderij (los hoes) en watermolen buiten de stad)*
 - [ ] **Glas-in-lood voor de kerk(en)** (later): echte kerkramen met gebrandschilderd glas (heiligen, wapens,
       ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
       *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*
@@ -348,6 +355,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       en toevoegen aan de Motion Matching-database of als montage; (2) pas daarna eventueel **in het spel** via Unreal NNE
       (ONNX) voor alleen de speler, eerst meten. Eerst nodig: `git clone` + `git lfs pull` (de ZIP-download bevat alleen
       LFS-verwijzingen, geen modellen) en Python/uv)*
+      *(2026-11-01, besluit gebruiker: voor later, en alleen inzetten als het beter is dan de alternatieven (kant-en-klare
+      mocap van Fab/ActorCore, eigen video-mocap met Move AI/Rokoko). Per ontbrekende beweging kiezen)*
 - [ ] Reacties: NPC's merken de speler op, roddelen, reageren op misdaad en vreemd gedrag
 - [ ] **Huizen betreedbaar (1535):** de meeste huizen in Hattem kun je binnenlopen (echte deur, binnenmuren,
       verdiepingen, trap/ladder naar de zolder). De inrichting wordt pas gegenereerd als de speler in de buurt komt

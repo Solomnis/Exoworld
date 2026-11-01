@@ -41,6 +41,9 @@ GATES = [("Dijkpoort", (201381.4, 498874.0), "noord, naar de IJsseldijk; staat e
 GATE_MODELS = {"Dijkpoort": {"model": "SM_Poort_Dijkpoort", "yaw_deg": 93.1, "half_width": 3.0}}
 # BAG-panden die geen huis worden: 6333 = de Dijkpoort zelf; 6364 = 17e-eeuws pandje tegen de poort, op de muurlijn
 SKIP_PANDEN = {"0244100000006333", "0244100000006364"}
+# Panden met een bijzondere functie (kernpanden, roadmap fase 2): herberg en smidse vlak binnen de Dijkpoort, aan de
+# straat die de stad in loopt. 6383 = breed pand (14 x 8,7 m); 6379 = pand met bouwjaar 1525.
+SPECIAL_PANDEN = {"0244100000006383": "herberg", "0244100000006379": "smidse"}
 
 # Torens in de muur (namen uit de rekeningen; plekken geschat, behalve waar de bron een richting geeft)
 TOWERS = [("Molentoren", (201178, 498840), "bij de perdemolen, ten noorden van de Dorppoort"),
@@ -133,6 +136,13 @@ def assign_house_types(houses):
         h["roof"] = "pannen" if r < (0.55 if h["facade"] == "trapgevel" else 0.25) else "riet"
         h["chimney"] = r > 0.3
         h["seed"] = int(h["id"][-6:])
+        role = SPECIAL_PANDEN.get(h["id"])
+        if role:
+            h["role"] = role
+            h["chimney"] = True
+            if role == "smidse":                       # open werkplaats aan de straat: houten voorgevel
+                h["facade"] = "hout"
+                h["roof"] = "pannen"                   # geen riet boven een smidsvuur
 
 
 def main():
