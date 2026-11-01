@@ -363,6 +363,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - per huis meer variatie in gevelhoogte, dakhelling, vensterindeling en kleur.
       *(toegevoegd 2026-11-01, vraag gebruiker: "worden de huizen later nog geretextured zodat ze er realistischer uitzien?")*
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
+      *(2026-11-01, deelstappen (omweg: eerst begroeiing nodig, die was er niet):*
+      - [x] *Bodembegroeiing CC0 (Poly Haven): `Tools/Terrain/download_vegetation.py` (gras, brandnetel, onkruid,
+            paardenbloem, speenkruid, varen, struiken, stronken, dood hout, wortels, zwerfkeien) -> Blender
+            `vegetation_polyhaven.py` (70 varianten `SM_Veg_*`, draaipunt onderaan, collision alleen op keien/hout) ->
+            Unreal `setup_vegetation.py` (M_EW_Foliage two-sided foliage + kleurvariatie per instantie, M_EW_Rock).
+            Geen dennen (op de Veluwe pas later aangeplant)*
+      - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar. Keuze gebruiker: Procedural Vegetation Editor
+            (experimenteel, in de engine, Nanite-foliage met wind; presets Leaf_Tree_01-04/Shrub_01) of Megascans via Fab*
+      - [ ] *PCG-graphs op L_Hattem_1535: gras/bloemen op weiland en bermen (landmasker), brandnetels/onkruid/rommel
+            rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
+            zwerfkeien op de heide, niets op paden/water/in gebouwen*
 - [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)
 - [ ] Water: rivier, gracht, regenplassen
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering

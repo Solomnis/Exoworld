@@ -66,3 +66,6 @@ Art/**/*.blend1
 Art/Terrain/**/heightmap_*.png
 Art/Textures/Era1500/*/
 Art/Textures/Shared/Bouw/*/
+
+# gedownloade begroeiing (Tools/Terrain/download_vegetation.py)
+Art/Vegetation/
