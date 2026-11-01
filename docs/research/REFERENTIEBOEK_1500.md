@@ -36,7 +36,7 @@ als doperse broeihaard blijft een verhaalkeuze tot er een bron is.
 | Kasteel | Kasteel **Sint-Lucia**, gebouwd 1404, bijnaam **"Dikke Tinne"** (zeer dikke muren); in 1401 gaf hertog Willem I de stad de weide de **Hoenwaard**. Het kasteel wordt rond 1580 deels gesloopt en in 1778 afgebroken. Daarnaast een "Huis des hertogs" en een **Slotpoort** in het zuidwesten [3][7] | ✅ |
 | Hoenwaard | Weide waar de burgers vee lieten grazen en **steen bakten** [7] | ✅ |
 | Muren en poorten | Muren en poorten; een bron noemt vier stadspoorten in de 15e eeuw. Alleen de **Dijkpoort** staat er nog, de rest is verdwenen [3] | ✅ (namen ❓) |
-| Dijkpoort | Rond 1400 (sommige bronnen: 15e eeuw). **Let op:** de vier hoektorentjes zijn pas van **1908**; in 1535 dus zonder [3] | ⚠️ |
+| Dijkpoort | Rond 1400 (sommige bronnen: 15e eeuw). **Let op:** de vier hoektorentjes zijn pas van **1908**; in 1535 dus zonder [3]. Aanvulling 2026-11-01 [25][26]: vierkant bakstenen poortgebouw (BAG-pand 6333, kern ~7,2 x 7,8 m) met spitsbogige doorgang, **sleuf van een valhek**, **overblijfselen van de oude uitkraging** (dus een uitgekraagde bovenbouw bestond al), trap in de muurdikte; bovendeel, vensters en hoektorentjes zijn van de restauratie door Cuypers (1909). Er was een **voorpoort** (verdwenen), met verbindingsmuren | ✅ (bovenbouw ⚠️) |
 | Watermolens | Molecaten (Molecatense beek, Veluwerand bij Hattem): de oudste vermelding is van **1348**, de naam betekent "woning bij een molen". De bestaande watermolen met bovenslagrad dateert van ~1597, dus de molen van 1535 is een eigen ontwerp. Papiermolens zijn van later (17e eeuw) [11] | ✅ / ⚠️ |
 
 ### 2.1 De ommuurde stad volgens de stadsrekeningen 1460–1487 [21]
@@ -206,3 +206,4 @@ historisch verdedigbare plek.
 20. Jacob van Deventer — https://en.wikipedia.org/wiki/Jacob_van_Deventer_(cartographer) ; https://pure.uva.nl/ws/files/37451056/RUTTE_VANNIEUWENHUYZEstedenatlas_jacob_van_deventer_full.pdf
 24. Grote of Andreaskerk (Hattem), nl.wikipedia (o.a. Spoel 1999) — https://nl.wikipedia.org/wiki/Andreaskerk_(Hattem)
 25. Voorloopige lijst der Nederlandsche monumenten, deel IV Gelderland (1915), Hattem — https://dbnl.org/tekst/_voo016voor02_01/_voo016voor02_01_0053.php
+26. Rijksmonumentenregister 20937 (Dijkpoort, binnenpoort) — https://monumentenregister.cultureelerfgoed.nl/monumenten/pdf/20937

@@ -129,9 +129,9 @@ class Group:
         self.parts.setdefault(mat, bmesh.new()).from_mesh(me)
         bpy.data.meshes.remove(me)
 
-    def to_objects(self, coll):
+    def to_objects(self, coll, prefix=NAME):
         for mat, bm in self.parts.items():
-            bm_to_object(bm, f"{NAME}_{mat}", mat, coll)
+            bm_to_object(bm, f"{prefix}_{mat}", mat, coll)
 
 
 # --- vensters en deuren ------------------------------------------------------------------------------
@@ -228,11 +228,13 @@ class Openings:
                                      *sorted((f(-w / 2 - 0.3, 0, 0).y, f(w / 2 + 0.3, 0.6, 0).y)), -0.3, 0.12))
 
 
-def cut_object(ob, cutter_ob, solver):
+def cut_object(ob, cutter_ob, solver, self_intersect=False):
     mod = ob.modifiers.new("ramen", "BOOLEAN")
     mod.operation = "DIFFERENCE"
     mod.object = cutter_ob
     mod.solver = solver
+    if self_intersect:                 # snijvormen die elkaar overlappen (bijv. doorgang + valheksleuf)
+        mod.use_self = True
     if hasattr(mod, "material_mode"):
         mod.material_mode = "TRANSFER"
     dg = bpy.context.evaluated_depsgraph_get()
@@ -450,4 +452,5 @@ def build():
     print(f"[EW] kerk -> {OUT} ({tris} driehoeken, {len(coll.objects)} objecten)")
 
 
-build()
+if __name__ == "__main__":
+    build()

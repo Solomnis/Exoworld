@@ -114,6 +114,8 @@ def ring_segments(ring):
 
 
 def gate_half_width(g):
+    if g.get("model"):
+        return g.get("half_width", 3.0)
     return 6.0 if g["name"].startswith("Hoenwaard") else 4.5
 
 
@@ -179,6 +181,13 @@ def wall_angle_at(ring, x, y):
 
 def gate(g, ring):
     x, y = g["pos"]
+    path = f"{HOUSE_DIR}/{g.get('model', '-')}"
+    if g.get("model") and eal.does_asset_exist(path):      # echt poortmodel (Blender), lokaal +X = naar buiten
+        actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y)), unreal.Rotator(0, 0, rd_yaw(g["yaw_deg"])))
+        actor.static_mesh_component.set_static_mesh(eal.load_asset(path))
+        actor.set_actor_label(g["name"].replace(" ", ""))
+        actor.set_folder_path(f"{FOLDER}/Poorten")
+        return
     ang = wall_angle_at(ring, x, y)
     yaw = rd_yaw(ang)
     big = g["name"].startswith("Hoenwaard")       # naar het voorbeeld van de Sassenpoort

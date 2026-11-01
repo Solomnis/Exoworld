@@ -58,6 +58,8 @@
 - **Kerk Sint-Andreas (1535) v1** (2026-11-01): basiliek met tufstenen romaanse toren (zadeldak), koor en kapellen op de
   BAG-plattegrond, echte vensteruitsparingen met maaswerk, leien. `Tools/Blender/generators/hattem_church.py`, geplaatst door
   `setup_hattem_blockout.py` (alles: `setup_hattem_town.py`). Gecontroleerd met opnames in het spel.
+- **Dijkpoort (1535) v1** (2026-11-01): op het echte BAG-pand, doorgang met valhek, uitkraging met kantelen, tentdak;
+  `Tools/Blender/generators/hattem_dijkpoort.py`. Door de poort gelopen met `ew.TestWalk`.
 - **Tegen herhalende patronen** (2026-10-31): per huis eigen verschuiving/tint/vlekken; landschap met gedraaide tweede laag.
 - **Huizen van Hattem v1** (2026-10-31): 270 echte huizen op de BAG-percelen (houten voorgevels en trapgevels,
   riet/pannen, kruiskozijnen met glas-in-lood en luiken), eigen 1535-texturen (baksteen staand verband, riet,
@@ -91,7 +93,6 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Kernpanden: kerk is klaar (v1). Volgende: de Dijkpoort (zonder de torentjes van 1908), daarna herberg, smidse,
-   boerderij (los hoes), watermolen. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
+1. Kernpanden: kerk en Dijkpoort zijn klaar (v1). Volgende: herberg, smidse, boerderij (los hoes), watermolen. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
 2. Daarna rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

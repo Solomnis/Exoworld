@@ -20,6 +20,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `SM_Kerk_Hattem` (als die bestaat) i.p.v. de blokken; `setup_hattem_town.py` importeert ook `SM_Kerk_`. Gedraaid met
   `UnrealEditor.exe <uproject> -ExecutePythonScript=setup_hattem_town.py` (~2 min). Opnames in -game: toren west, zuidportaal,
   vanaf het noordoosten (eerst stond de camera in een huis/onder het maaiveld: posities nu uitgerekend vanuit de kerkas).
+- Gebruiker: glas-in-lood (gebrandschilderd) voor de kerk(en) later -> roadmap.
+- Dijkpoort: monumentenregister 20937 (PDF: tekst via de Read-tool, geen pypdf) + lijst 1915: valheksleuf en resten van
+  de oude uitkraging; torentjes/bovendeel van Cuypers 1909. BAG-pand 6333 (bouwjaar 1400) is de poort zelf: stond als
+  huis in de stad en de blokpoort stond 8 m te noordelijk. Nu: `GATE_MODELS` + `SKIP_PANDEN` in `build_hattem_blockout.py`,
+  muurring met twee punten op de zijkanten van de poort, muur maar 3 m weggeknipt (valt binnen het poortgebouw).
+- `hattem_dijkpoort.py` hergebruikt de bouwstenen van `hattem_church.py` (nu importeerbaar). Valkuil: overlappende
+  snijvormen (doorgang + valheksleuf) -> de EXACT-boolean liet een achterwand staan; opgelost met `use_self`.
+- Opnames: veldzijde, stadszijde, vanuit de lucht. `ew.TestWalk 5205 -12600 87 8 run` -> eindigt op Y -8655 (39 m, door).
 
 ---
 

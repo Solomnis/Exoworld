@@ -312,6 +312,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       spitsboogvensters met maaswerk en middenstijl (echte uitsparingen via booleans), steunberen, leien. Nieuwe texturen
       Tufsteen/Leien/Zandsteen in `gen_materials_1535.py`. Nog: interieur (gewelven, koorhek) bij "huizen betreedbaar",
       dakruiter/haan, kerkhof met muur. Volgende: de Dijkpoort, dan herberg, smidse, boerderij, molen)*
+      *(2026-11-01: **Dijkpoort klaar (v1)**: `Tools/Blender/generators/hattem_dijkpoort.py` -> `SM_Poort_Dijkpoort` op het
+      echte BAG-pand (6333, ~1400): bakstenen poortgebouw, spitsbogige doorgang met opgehaald valhek in een sleuf, open
+      eiken deuren aan de stadszijde, uitgekraagde borstwering op consoles met spitsboogfries en kantelen, tentdak met
+      leien, geen hoektorentjes (Cuypers 1909). Muurring loopt nu door de poort; `ew.TestWalk` erdoor: 39 m, vrij.
+      Nog: de verdwenen voorpoort met verbindingsmuren (plek en vorm onbekend), stadsmuur zelf nog blokken)*
+- [ ] **Glas-in-lood voor de kerk(en)** (later): echte kerkramen met gebrandschilderd glas (heiligen, wapens,
+      ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
+      *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
 - [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)

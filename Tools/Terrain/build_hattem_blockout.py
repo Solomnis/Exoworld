@@ -23,18 +23,24 @@ BAG_URL = ("https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&re
 
 # Binnenkant van de gracht = stadsmuur (RD, met de klok mee vanaf de westpunt). Ingetekend; ±5 m.
 RING = [(201167, 498802), (201180, 498850), (201220, 498877), (201270, 498882), (201320, 498882),
-        (201360, 498881), (201390, 498882), (201430, 498866), (201475, 498832), (201510, 498797),
+        (201360, 498881), (201377.6, 498874.0), (201385.2, 498874.4), (201430, 498866),   # door de Dijkpoort (BAG) (201475, 498832), (201510, 498797),
         (201524, 498765), (201525, 498730), (201517, 498700), (201492, 498665), (201465, 498632),
         (201435, 498612), (201400, 498605), (201360, 498617), (201320, 498642), (201275, 498675),
         (201230, 498705), (201190, 498740), (201171, 498775)]
 
 # Poorten: naam, RD-punt op de muur (stadsrekeningen; plek = waar de straat de stad uit gaat)
-GATES = [("Dijkpoort", (201385, 498882), "noord, naar de IJsseldijk; staat er nog (binnenpoort)"),
+GATES = [("Dijkpoort", (201381.4, 498874.0), "noord, naar de IJsseldijk; staat er nog (binnenpoort, BAG-pand 6333)"),
          ("Hoenwaardsche poort", (201524, 498768), "oost, naar de Hoenwaard; naar het voorbeeld van de Sassenpoort"),
          ("Waterpoort", (201519, 498705), "oost, trap naar de Streng"),
          ("Nieuwstadpoort", (201392, 498606), "zuid, naar de Nieuwe Stad"),
          ("Slotpoort", (201300, 498656), "zuidwest, tussen kasteel en stad"),
          ("Dorppoort", (201168, 498800), "west, naar het oude dorp en de Veluwe")]
+
+# Poorten met een eigen model (Tools/Blender/generators/hattem_<naam>.py): model, richting van de doorgang naar buiten
+# (RD-hoek), halve breedte waarover de muur wordt weggeknipt (binnen het poortgebouw, zodat de muur erop aansluit)
+GATE_MODELS = {"Dijkpoort": {"model": "SM_Poort_Dijkpoort", "yaw_deg": 93.1, "half_width": 3.0}}
+# BAG-panden die geen huis worden: 6333 = de Dijkpoort zelf; 6364 = 17e-eeuws pandje tegen de poort, op de muurlijn
+SKIP_PANDEN = {"0244100000006333", "0244100000006364"}
 
 # Torens in de muur (namen uit de rekeningen; plekken geschat, behalve waar de bron een richting geeft)
 TOWERS = [("Molentoren", (201178, 498840), "bij de perdemolen, ten noorden van de Dorppoort"),
@@ -150,6 +156,9 @@ def main():
                 church = {"footprint": pts, "rect": min_area_rect(pts), "bouwjaar": year,
                           "id": f["properties"]["identificatie"]}
                 continue
+            if f["properties"]["identificatie"] in SKIP_PANDEN:
+                skipped += 1
+                continue
             if area < MIN_AREA or area > MAX_AREA or math.hypot(mx - cx0, my - cy0) < cr:
                 skipped += 1
                 continue
@@ -174,7 +183,7 @@ def main():
     assign_house_types(houses)
     data = {"source": "BAG (PDOK) + stadsrekeningen Hattem 1460-1487; zie docs/research/REFERENTIEBOEK_1500.md",
             "ring": RING, "wall": {"height": 7.0, "thickness": 1.5},
-            "gates": [{"name": n, "pos": p, "note": t} for n, p, t in GATES],
+            "gates": [{"name": n, "pos": p, "note": t, **GATE_MODELS.get(n, {})} for n, p, t in GATES],
             "towers": [{"name": n, "pos": p, "note": t} for n, p, t in TOWERS],
             "castle": CASTLE, "church": church, "houses": houses}
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
