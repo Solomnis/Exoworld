@@ -266,6 +266,20 @@ def saddle_roof(g, u0, u1, v0, v1, eave, ridge, over=0.45, gable_over=0.25, mat=
     hw = (v1 - v0) / 2
     slope = (ridge - eave) / hw
     ez = eave - over * slope
+    if not hip_plan:
+        # twee dakvlakken met dikte (geen massief prisma): zo blijven de topgevels onder de overstek zichtbaar
+        thick = 0.35 if mat == "MI_Riet" else 0.18
+        for side in (-1, 1):
+            ve = vm + side * (hw + over)
+            dv, dz = vm - ve, ridge - ez
+            ln = math.hypot(dv, dz)
+            nv, nz = -dz / ln * side * -1, abs(dv) / ln          # normaal naar buiten/boven
+            if nv * side < 0:
+                nv = -nv
+            pts = [(u, v - nv * t, z - nz * t) for u in (u0 - gable_over, u1 + gable_over)
+                   for v, z in ((ve, ez), (vm, ridge + thick * 0.6)) for t in (0.0, thick)]
+            g.add(mat, bm_hull(pts), uv="roof")
+        return
     pts = []
     for u in (u0 - gable_over, u1 + (0 if hip_plan else gable_over)):
         pts += [(u, v0 - over, ez), (u, v1 + over, ez), (u, vm, ridge)]

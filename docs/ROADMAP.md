@@ -305,7 +305,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-01, gebruiker: "als dit later ook kan wanneer de gebouwen in Blender worden gemaakt, hoeft het nu
       niet". Rest naar later: zwakke structuur in het gras van bovenaf (bij de optimalisatie/M2), en per gebouw
       variatie al in Blender meegeven (vertex colors/eigen UV-verschuiving) bij de echte kernpanden en de bouwkit v2)*
-- [ ] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
+- [x] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
       *(2026-11-01: **kerk klaar (v1)**: `Tools/Blender/generators/hattem_church.py` -> `SM_Kerk_Hattem` (23k driehoeken,
       Nanite) op de BAG-plattegrond: basiliek met 5 traveeën, koor en Annakapel met 3/8-sluiting, rechtgesloten Mariakapel,
       romaanse tufstenen toren (lisenen, rondboogfries, galmgaten) met baksteen erboven en zadeldak (spits pas 1611),
@@ -328,8 +328,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       24x11 m): los hoes met eiken stijlen op veldkeien, leemvakken met regels, planken topgevels, wolfeinden met uilenbord
       en makelaar, strodak tot 2,2 m, deeldeuren met middenstijl aan de schuurkant, zijdeur en luiken aan de woonkant,
       geen schoorsteen (uilengat), hooiberg en mestvaalt op het erf. Vier stuks op de zandrug ten westen van de stad
-      (`FARMS` in `build_hattem_blockout.py`). Nog niet in Unreal gecontroleerd (editor stond open). Nog: veldkei-materiaal
-      (nu tufsteen), stro i.p.v. riet, erf met hagen/houtwal (PCG), interieur met vee. Volgende: watermolen)*
+      (`FARMS` in `build_hattem_blockout.py`). In Unreal gecontroleerd (opnames langs de oude weg). Nog: veldkei-materiaal
+      (nu tufsteen), stro i.p.v. riet, erf met hagen/houtwal (PCG), interieur met vee)*
+      *(2026-11-01: **watermolen (v1)**: `Tools/Blender/generators/hattem_watermill.py` -> `SM_Watermolen_Molecaten`, eigen
+      ontwerp (de huidige molen is van ~1597): bakstenen molenhuis met riet, bovenslagrad (4,6 m) met velgen, spaken en
+      emmers, as op een stenen lager, houten goot op palen met schuif, zolderluik met hijsbalk. Bij Molecaten aan de voet
+      van de Veluwerand (`LANDMARKS`). Nog: beek, molenvijver/dam waar de goot begint en de bedding onder het rad (bij
+      Water), draaiend rad + vallend water (animatie/VFX), maalwerk binnen. Gedeelde dakfunctie verbeterd: zadeldaken
+      zijn nu twee dakvlakken met dikte, zodat de topgevels onder de overstek zichtbaar zijn (ook bij de kerk))*
 - [ ] **Collision kerk:** je loopt nu door de steunberen rond de kerk heen (de collision is één doos per bouwdeel,
       zonder de beren). Steunberen, plint en trappen van de portalen krijgen eigen collision
       *(toegevoegd 2026-11-01, gemeld door de gebruiker; aandachtspunt voor later)*

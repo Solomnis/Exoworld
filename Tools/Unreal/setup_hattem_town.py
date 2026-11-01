@@ -15,6 +15,7 @@ for script, args in (("setup_building_materials.py", []), ("import_assets.py", [
                      ("import_assets.py", ["--filter", "SM_Kerk_"]),
                      ("import_assets.py", ["--filter", "SM_Poort_"]),
                      ("import_assets.py", ["--filter", "SM_Boerderij_"]),
+                     ("import_assets.py", ["--filter", "SM_Watermolen_"]),
                      ("setup_hattem_blockout.py", [])):
     saved = sys.argv
     sys.argv = [str(HERE / script)] + args

@@ -40,7 +40,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Boerderijen: `hattem_farm.py` (los hoes, 3 varianten). Eerste render: het strodak bedekte de kopgevels (schilddak i.p.v.
   wolfeind) en het uilenbord zweefde: hull-punten van de wolfeind-overstek weg, uilenbord naar de top van het wolfeind.
   Plekken: zandrug west van de stad (y ~498790, 5-6 m hoog), vlakheid getoetst op de AHN-hoogtekaart.
-  De editor stond open (door de gebruiker gestart): niet gesloten; Unreal-controle wacht.
+  De editor stond open (door de gebruiker gestart): niet gesloten. De gebruiker draaide `setup_hattem_town.py` zelf;
+  opnames via een los -game-proces naast de open editor werken prima.
+- Watermolen bij Molecaten (PDOK-locatieserver: straat Molecaten ~200183, 497791; kaartrand y = 497699). Dal in de
+  AHN-hoogtes bij x ~200175. Eigen ontwerp met bovenslagrad. Fout gevonden in `saddle_roof` (kerk): het massieve
+  dakprisma met gevel-overstek bedekte de topgevels -> nu twee dakvlakken met dikte. Kerk opnieuw gemaakt.
 
 ---
 
