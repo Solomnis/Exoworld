@@ -343,6 +343,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
       *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
+- [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
+      - texturen naar AAA-niveau: hogere resolutie en echte fotoscans waar het kan (baksteen, eiken, riet, leem, leien),
+        Substrate-lagen (nat, mos, roet), tegelmaat en kleur per oppervlak nagekeken met referentiefoto's;
+      - verwering per gebouw vanuit Blender (vertex colors/maskers): vuil en mos onderaan, regenstrepen onder vensters,
+        roet boven schoorstenen, verkleurd hout, gebroken stenen; decals voor details;
+      - vorm: afgeronde randen (bevels), scheve en doorgezakte lijnen, dikkere kozijnen, deurbeslag, dakgoten,
+        ongelijke dakranden, zodat niets er "uit een doos" uitziet;
+      - per huis meer variatie in gevelhoogte, dakhelling, vensterindeling en kleur.
+      *(toegevoegd 2026-11-01, vraag gebruiker: "worden de huizen later nog geretextured zodat ze er realistischer uitzien?")*
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
 - [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)
 - [ ] Water: rivier, gracht, regenplassen
