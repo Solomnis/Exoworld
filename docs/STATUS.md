@@ -1,7 +1,7 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-01
-**Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31) (zie `docs/ROADMAP.md`)
+**Laatst bijgewerkt:** 2026-11-01 (einde sessie 11)
+**Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.
@@ -94,9 +94,30 @@
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
-## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Kernpanden klaar (v1): kerk, Dijkpoort, herberg, smidse, boerderijen, watermolen (watermolen + nieuwe kerkdaken nog in
-   Unreal importeren met `setup_hattem_town.py`). Rekwisieten v1 klaar. PCG-regels bezig: bodembegroeiing (Poly Haven) + Landscape Grass klaar (57 fps in het weiland);
-   volgende: bomen/hagen met de Procedural Vegetation Editor, daarna verspreiden van hagen/keien/rommel. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
-2. Daarna rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
-Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).
+## Eerstvolgende stappen (fase 2, roadmappunt "PCG-regels")
+**Stand 2026-11-01 (einde sessie 11):** kernpanden v1 klaar (kerk, Dijkpoort, herberg, smidse, 4 boerderijen,
+watermolen), rekwisieten v1 klaar (64 geplaatst), bodembegroeiing + Landscape Grass klaar (57 fps in het weiland,
+64 zonder gras). Alles staat in Unreal en is met opnames gecontroleerd.
+
+1. **Bomen en hagen met de Procedural Vegetation Editor** (keuze gebruiker):
+   - plugin `ProceduralVegetationEditor` (experimenteel) aanzetten in `ExoWorld.uproject`, editor herstarten;
+   - uit de presets `PVE_Preset_Leaf_Tree_01..04` en `PVE_Preset_Shrub_01` varianten maken voor eik, beuk, berk,
+     meidoorn/hazelaar (haag) en exporteren naar Nanite-foliage (eerst uitzoeken of exporteren via Python kan;
+     de exporter is privé, dus mogelijk via de editor-UI of een eigen C++-hulpje in `ExoworldEditor`);
+   - wind (DynamicWind) en prestaties meten.
+2. **Verspreiden** (regels in Python zoals `build_props`, of PCG): hagen langs erven en paden, bosrand op de
+   Veluwerand (bomen + varens/dood hout), zwerfkeien op de heide, brandnetels/rommel rond huizen en erven,
+   modder op looproutes; niets op paden, water of in gebouwen.
+3. Daarna de rest van fase 2: tijd van de dag + weer, water (IJssel, gracht, beek bij de molen met vijver/dam),
+   belichting (donkere nachten, vuur- en kaarslicht, smidsvuur), prestatiemeting M2 + optimalisatie
+   (lichtere grasmeshes, render thread zit nu op ~17 ms in het weiland).
+
+**Werkwijze die goed ging (sessie 11):**
+- De gebruiker mag de editor laten sluiten/openen (toestemming 2026-11-01); scripts via
+  `UnrealEditor.exe <uproject> -ExecutePythonScript=<script>`, opnames via een los `-game`-proces met
+  `ew.After`/`BugItGo`/`HighResShot` (posities uitrekenen vanuit RD-coördinaten, straten zijn smal).
+- Patches met veel quotes als .py in de scratchpad schrijven (bash-heredocs braken soms).
+- Na een `py ...` van de gebruiker in het log controleren of de run er echt is (`[EW] ...`-regels).
+
+Ideeën voor later staan in de backlog en in de nieuwe roadmappunten (gebouwen/rekwisieten realistischer v2,
+glas-in-lood, poortwachters, kroegen/bars, betreedbare huizen, MotionBricks).

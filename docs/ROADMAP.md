@@ -375,6 +375,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             Optimaliseren bij M2: lichtere grasmeshes (nu ~100k driehoeken per pol), dichtheid/afstand per profiel*
       - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar via de **Procedural Vegetation Editor** (keuze
             gebruiker 2026-11-01; presets Leaf_Tree_01-04/Shrub_01, Nanite-foliage met wind)*
+            *(**volgende sessie begint hier**: plugin aanzetten, exportroute uitzoeken, varianten maken; zie STATUS)*
       - [ ] *Verspreiden van de grotere dingen (regels in Python zoals de rekwisieten, of PCG): brandnetels/onkruid/rommel
             rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
             zwerfkeien op de heide, niets op paden/water/in gebouwen*
