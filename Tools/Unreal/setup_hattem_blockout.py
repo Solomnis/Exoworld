@@ -329,6 +329,15 @@ def main():
         castle(data["castle"])
         if data.get("church"):
             church(data["church"])
+        for f in data.get("farms", []):
+            path = f"{HOUSE_DIR}/{f['model']}"
+            if eal.does_asset_exist(path):
+                x, y = f["pos"]
+                actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y)),
+                                                         unreal.Rotator(0, 0, rd_yaw(f["yaw_deg"])))
+                actor.static_mesh_component.set_static_mesh(eal.load_asset(path))
+                actor.set_actor_label(f"Boerderij_{int(x)}_{int(y)}")
+                actor.set_folder_path(f"{FOLDER}/Boerderijen")
 
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     unreal.log_warning(f"[EW] blokmodel Hattem: {len(data['houses'])} huizen, {walls} muurstukken, "

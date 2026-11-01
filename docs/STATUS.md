@@ -95,6 +95,6 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Kernpanden: kerk, Dijkpoort, herberg en smidse zijn klaar (v1). Volgende: boerderij (los hoes) en watermolen. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
+1. Kernpanden: kerk, Dijkpoort, herberg, smidse en boerderijen (v1; boerderijen nog niet in Unreal gecontroleerd). Volgende: watermolen. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
 2. Daarna rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

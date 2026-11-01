@@ -45,6 +45,12 @@ SKIP_PANDEN = {"0244100000006333", "0244100000006364"}
 # straat die de stad in loopt. 6383 = breed pand (14 x 8,7 m); 6379 = pand met bouwjaar 1525.
 SPECIAL_PANDEN = {"0244100000006383": "herberg", "0244100000006379": "smidse"}
 
+# Boerderijen (los hoes, Tools/Blender/generators/hattem_farm.py) op de zandrug ten westen van de stad (oude dorpsweg,
+# enk): vlakke plekken (< 0,7 m verschil over 16 x 26 m) uit de AHN-hoogtekaart, >70 m uit elkaar. yaw = RD-richting van
+# lokaal +X (woonkant); de deeldeuren (-X) wijzen de andere kant op.
+FARMS = [("A", (200845, 498790), 95.0), ("C", (200925, 498785), 84.0), ("B", (201015, 498795), 262.0),
+         ("A", (200780, 498820), 276.0)]
+
 # Torens in de muur (namen uit de rekeningen; plekken geschat, behalve waar de bron een richting geeft)
 TOWERS = [("Molentoren", (201178, 498840), "bij de perdemolen, ten noorden van de Dorppoort"),
           ("Cleyne toirnken", (201250, 498881), ""), ("Knoekertstoren", (201330, 498882), ""),
@@ -195,7 +201,8 @@ def main():
             "ring": RING, "wall": {"height": 7.0, "thickness": 1.5},
             "gates": [{"name": n, "pos": p, "note": t, **GATE_MODELS.get(n, {})} for n, p, t in GATES],
             "towers": [{"name": n, "pos": p, "note": t} for n, p, t in TOWERS],
-            "castle": CASTLE, "church": church, "houses": houses}
+            "castle": CASTLE, "church": church, "houses": houses,
+            "farms": [{"model": f"SM_Boerderij_{v}", "pos": p, "yaw_deg": a} for v, p, a in FARMS]}
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     old = sum(1 for h in houses if h["bouwjaar"] < 1700)
     print(f"{len(houses)} huizen ({old} van voor 1700), kerk {'gevonden' if church else 'NIET gevonden'}, "

@@ -324,6 +324,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       luifel op schoren, toonbank, pannendak, hoefstal (travalje) op straat. Nog: beschilderd uithangbord, smidsvuur met
       licht en rook (bij belichting/VFX), metaalmateriaal, interieur herberg (bij "huizen betreedbaar").
       Volgende: boerderij (los hoes) en watermolen buiten de stad)*
+      *(2026-11-01: **boerderijen (v1)**: `Tools/Blender/generators/hattem_farm.py` -> `SM_Boerderij_A/B/C` (20x10, 18x9,
+      24x11 m): los hoes met eiken stijlen op veldkeien, leemvakken met regels, planken topgevels, wolfeinden met uilenbord
+      en makelaar, strodak tot 2,2 m, deeldeuren met middenstijl aan de schuurkant, zijdeur en luiken aan de woonkant,
+      geen schoorsteen (uilengat), hooiberg en mestvaalt op het erf. Vier stuks op de zandrug ten westen van de stad
+      (`FARMS` in `build_hattem_blockout.py`). Nog niet in Unreal gecontroleerd (editor stond open). Nog: veldkei-materiaal
+      (nu tufsteen), stro i.p.v. riet, erf met hagen/houtwal (PCG), interieur met vee. Volgende: watermolen)*
 - [ ] **Collision kerk:** je loopt nu door de steunberen rond de kerk heen (de collision is één doos per bouwdeel,
       zonder de beren). Steunberen, plint en trappen van de portalen krijgen eigen collision
       *(toegevoegd 2026-11-01, gemeld door de gebruiker; aandachtspunt voor later)*

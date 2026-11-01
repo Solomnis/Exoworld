@@ -36,6 +36,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Hoefstal stond eerst aan de kant van de herberg (uithangbord erin): verplaatst naar de andere kant. Alleen dat ene huis
   opnieuw geimporteerd (wrapper rond `import_assets.py --filter SM_Huis_006379`). Let op: de FBX-export is niet
   bit-gelijk, dus na een volledige huizen-export worden alle 271 huizen opnieuw geimporteerd (~1 min extra).
+- Gebruiker -> roadmap: poortwachters (poorten 's nachts dicht), smidse betreedbaar, collision van de steunberen van de kerk.
+- Boerderijen: `hattem_farm.py` (los hoes, 3 varianten). Eerste render: het strodak bedekte de kopgevels (schilddak i.p.v.
+  wolfeind) en het uilenbord zweefde: hull-punten van de wolfeind-overstek weg, uilenbord naar de top van het wolfeind.
+  Plekken: zandrug west van de stad (y ~498790, 5-6 m hoog), vlakheid getoetst op de AHN-hoogtekaart.
+  De editor stond open (door de gebruiker gestart): niet gesloten; Unreal-controle wacht.
 
 ---
 
