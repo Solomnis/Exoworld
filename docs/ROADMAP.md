@@ -324,6 +324,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       luifel op schoren, toonbank, pannendak, hoefstal (travalje) op straat. Nog: beschilderd uithangbord, smidsvuur met
       licht en rook (bij belichting/VFX), metaalmateriaal, interieur herberg (bij "huizen betreedbaar").
       Volgende: boerderij (los hoes) en watermolen buiten de stad)*
+- [ ] **Collision kerk:** je loopt nu door de steunberen rond de kerk heen (de collision is één doos per bouwdeel,
+      zonder de beren). Steunberen, plint en trappen van de portalen krijgen eigen collision
+      *(toegevoegd 2026-11-01, gemeld door de gebruiker; aandachtspunt voor later)*
 - [ ] **Glas-in-lood voor de kerk(en)** (later): echte kerkramen met gebrandschilderd glas (heiligen, wapens,
       ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
       *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*
@@ -341,6 +344,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
 - [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
 - [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen)
+- [ ] **Poortwachters:** NPC's bewaken de stadspoorten, sluiten 's avonds de poortdeuren (en laten het valhek zakken)
+      en doen ze 's ochtends weer open; 's nachts kom je alleen binnen met een reden/omkoping of via een andere weg.
+      Poortdeuren en valhek worden daarvoor beweegbaar (nu staan ze vast open)
+      *(toegevoegd 2026-11-01, wens gebruiker; hangt af van tijd van de dag (fase 2) en de dagritmes hierboven)*
 - [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
 - [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
 - [ ] **MotionBricks (NVIDIA) uitproberen** voor extra/betere animaties
@@ -358,6 +365,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-01, besluit gebruiker: voor later, en alleen inzetten als het beter is dan de alternatieven (kant-en-klare
       mocap van Fab/ActorCore, eigen video-mocap met Move AI/Rokoko). Per ontbrekende beweging kiezen)*
 - [ ] Reacties: NPC's merken de speler op, roddelen, reageren op misdaad en vreemd gedrag
+- [ ] **Smidse betreedbaar:** de werkplaats is open maar heeft nu één dichte collision-doos; bij de betreedbare huizen
+      krijgt de smidse collision per muur zodat je de werkplaats in kunt lopen *(toegevoegd 2026-11-01, gemeld door de gebruiker)*
 - [ ] **Huizen betreedbaar (1535):** de meeste huizen in Hattem kun je binnenlopen (echte deur, binnenmuren,
       verdiepingen, trap/ladder naar de zolder). De inrichting wordt pas gegenereerd als de speler in de buurt komt
       of naar binnen gaat, en weer opgeruimd als hij weggaat (rekenkracht sparen), met een vaste uitkomst per huis
