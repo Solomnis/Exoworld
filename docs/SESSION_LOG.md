@@ -50,6 +50,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Render-truc: collectie-instanties naast elkaar; bron-collecties loskoppelen i.p.v. hide_render (anders alles leeg).
   Markt: PDOK-locatieserver "Markt Hattem" (lijn 201383,498759 -> 201363,498740 -> 201378,498702), vrije ruimte op de
   BAG-percelen -> drie kramen rond (201372, 498757).
+- De eerste `py ...`-poging van de gebruiker kwam niet aan (geen [EW]-regels na 11:41 UTC in ExoWorld.log): controleren
+  in het log of de run er echt is ("[EW] 64 rekwisieten geplaatst"). Opnames: Markt, smidse, boerderij in orde.
+  Gebruiker -> roadmap: kroegen/bars als ontmoetingsplek; rekwisieten realistischer (v2).
 
 ---
 

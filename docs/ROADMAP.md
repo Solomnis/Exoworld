@@ -342,12 +342,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] **Glas-in-lood voor de kerk(en)** (later): echte kerkramen met gebrandschilderd glas (heiligen, wapens,
       ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
       *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*
-- [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
+- [x] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
       *(2026-11-01 v1: `Tools/Blender/generators/props_1535.py` -> 13 assets `SM_Prop_*` (ton, kuip, kar, marktkraam,
       kruik, kan, kom, grape, zak, hooivork, schop, hakblok met bijl, kaars) + texturen IJzer (metaal in ARM.B, nu ook
       aangesloten in `M_EW_Surface`), Aardewerk, Linnen. 64 stuks geplaatst t.o.v. de gebouwen (herberg, smidse,
       boerderijen, molen) en drie marktkramen met aardewerk op de Markt (`build_props` in `build_hattem_blockout.py`).
-      Nog: in Unreal controleren, meer soorten (manden, emmers, ladders, brandhout, hekken, kisten, smidsgereedschap,
+      In Unreal gecontroleerd (Markt, smidse, boerderij). Nog: meer soorten (manden, emmers, ladders, brandhout, hekken, kisten, smidsgereedschap,
       tafels/banken binnen), losse rommel via PCG, schuine/liggende plaatsing (hooivork tegen de muur))*
 - [ ] **Rekwisieten realistischer (v2)** — samen met "Gebouwen realistischer": hogere detailgraad (afgeronde randen,
       ongelijke duigen, nerf en houtsplinters, deuken en scherven), fotoscan-texturen, gebruikssporen (vet, roet, modder,
