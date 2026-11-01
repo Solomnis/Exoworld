@@ -369,9 +369,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             `vegetation_polyhaven.py` (70 varianten `SM_Veg_*`, draaipunt onderaan, collision alleen op keien/hout) ->
             Unreal `setup_vegetation.py` (M_EW_Foliage two-sided foliage + kleurvariatie per instantie, M_EW_Rock).
             Geen dennen (op de Veluwe pas later aangeplant)*
-      - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar. Keuze gebruiker: Procedural Vegetation Editor
-            (experimenteel, in de engine, Nanite-foliage met wind; presets Leaf_Tree_01-04/Shrub_01) of Megascans via Fab*
-      - [ ] *PCG-graphs op L_Hattem_1535: gras/bloemen op weiland en bermen (landmasker), brandnetels/onkruid/rommel
+      - [x] *Gras, bloemen, varens en onkruid via **Landscape Grass** (M_Landscape_Hattem -> GT_Weide/Bloemen/Bosrand/
+            Onkruid, gewicht uit het landmasker; alleen rond de camera). Gemeten in het weiland (DoelPC, 1440p):
+            57 fps met gras / 64 fps zonder; gras kost 1,8 ms GPU en ~270 MB VRAM (`docs/perf/2026-11-01_1330/1332_*`).
+            Optimaliseren bij M2: lichtere grasmeshes (nu ~100k driehoeken per pol), dichtheid/afstand per profiel*
+      - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar via de **Procedural Vegetation Editor** (keuze
+            gebruiker 2026-11-01; presets Leaf_Tree_01-04/Shrub_01, Nanite-foliage met wind)*
+      - [ ] *Verspreiden van de grotere dingen (regels in Python zoals de rekwisieten, of PCG): brandnetels/onkruid/rommel
             rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
             zwerfkeien op de heide, niets op paden/water/in gebouwen*
 - [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)

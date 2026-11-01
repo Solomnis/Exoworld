@@ -18,6 +18,8 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "Art/Vegetation/PolyHaven"
 TEX_DIR = "/Game/Exoworld/Shared/Vegetation/Textures"
 MAT_DIR = "/Game/Exoworld/Shared/Vegetation/Materials"
+# tint per soort (de grassen van Poly Haven zijn droog/bruin; een Hollandse weide in de ochtend is groener)
+TINT = {"grass_medium_01": (0.62, 1.05, 0.48), "grass_medium_02": (0.66, 1.05, 0.5), "fern_02": (0.85, 1.0, 0.75)}
 SOLID = {"rock_moss_set_01", "stone_01", "tree_stump_01", "tree_stump_02", "dead_tree_trunk", "root_cluster_01"}
 
 eal = unreal.EditorAssetLibrary
@@ -116,6 +118,8 @@ def main():
         mel.set_material_instance_parent(mi, m_rock if aid in SOLID else m_fol)
         for k, pn in (("D", "Kleur"), ("N", "Normal"), ("ARM", "ARM")):
             mel.set_material_instance_texture_parameter_value(mi, pn, tex[aid][k])
+        if aid in TINT:
+            mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*TINT[aid], 1))
         eal.save_loaded_asset(mi)
     unreal.log_warning(f"[EW] begroeiing: M_EW_Foliage, M_EW_Rock + {len(sources)} instanties")
     saved = sys.argv

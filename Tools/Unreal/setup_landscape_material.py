@@ -4,6 +4,7 @@ Landschapsmateriaal voor L_Hattem_1535: vijf bodemlagen (Poly Haven, CC0) gemeng
 Bronnen:  Art/Textures/Shared/Landscape/<id>/*  (Tools/Terrain/download_ground_textures.py)
           Art/Terrain/Hattem_1535/landmask_4096.png  (Tools/Terrain/build_hattem_landmask.py)
 Masker:   R = modder, G = zand, B = bosgrond, A = pad; gras = de rest.
+Gras:     Landscape Grass Output met GT_Weide/Bloemen/Bosrand/Onkruid (meshes uit setup_vegetation.py), gewicht uit het masker.
 Uitvoer:  /Game/Exoworld/Shared/Textures/Landscape/..., /Game/Exoworld/Era1500/Materials/M_Landscape_Hattem
           (parameters: Tegelmaat_<laag> in m, Natheid 0..1), toegewezen aan het landschap.
 
@@ -91,7 +92,83 @@ def lerp(mat, a, b, alpha, x, y, a_out="", b_out="", alpha_out=""):
     return l
 
 
-def build_material(textures, mask_tex, sizes, avgs):
+VEG = "/Game/Exoworld/Shared/Vegetation"
+GRASS_DIR = "/Game/Exoworld/Shared/Vegetation/Grass"
+# Landscape Grass (alleen rond de camera, door Unreal zelf geplant): soort -> (meshes, dichtheid per variant,
+# eindafstand cm, schaal min-max). Dichtheid = instanties per 10 x 10 m per variant. Gewicht komt uit het landmasker.
+GRASS = {
+    "Weide": ([f"SM_Veg_GrassMedium01_{i:02d}" for i in range(1, 12)] + [f"SM_Veg_GrassMedium02_{i:02d}" for i in (3, 4, 5)],
+              200.0, 6500, (0.9, 1.7)),
+    "Bloemen": ([f"SM_Veg_Dandelion01_{i:02d}" for i in range(1, 6)] + [f"SM_Veg_Celandine01_{i:02d}" for i in range(1, 6)],
+                6.0, 3500, (0.8, 1.3)),
+    "Bosrand": ([f"SM_Veg_Fern02_{i:02d}" for i in range(1, 5)] + ["SM_Veg_DryBranchesMedium01_01", "SM_Veg_DryBranchesMedium01_02",
+                 "SM_Veg_TreeStump01_01", "SM_Veg_TreeStump02_01"], 8.0, 9000, (0.8, 1.4)),
+    "Onkruid": ([f"SM_Veg_NettlePlant_{i:02d}" for i in (1, 2, 5, 6)] + [f"SM_Veg_WeedPlant02_{i:02d}" for i in range(1, 6)],
+                25.0, 4000, (2.5, 4.0)),
+}
+# gewicht per soort uit het masker (R modder, G zand, B bosgrond, A pad; gras = de rest)
+GRASS_WEIGHT = {
+    "Weide": "return saturate((1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a) * 1.4 - 0.25);",
+    "Bloemen": "return saturate((1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a) * 1.4 - 0.25);",
+    "Bosrand": "return saturate(M.b * (1 - M.a) * (1 - M.g) * 1.3 - 0.2);",
+    "Onkruid": "return saturate(M.r * (1 - M.a) * (1 - M.r) * 3.0);",
+}
+
+
+def make_grass_types():
+    out = {}
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    for name, (meshes, dens, cull, (smin, smax)) in GRASS.items():
+        path = f"{GRASS_DIR}/GT_{name}"
+        gt = eal.load_asset(path) if eal.does_asset_exist(path) else tools.create_asset(f"GT_{name}", GRASS_DIR, unreal.LandscapeGrassType, None)
+        varieties = []
+        for m in meshes:
+            mesh = eal.load_asset(f"{VEG}/{m}")
+            if not mesh:
+                unreal.log_warning(f"[EW] gras: {m} ontbreekt")
+                continue
+            v = unreal.GrassVariety()
+            v.set_editor_property("grass_mesh", mesh)
+            for prop, val in (("grass_density", unreal.PerPlatformFloat(default=dens)),
+                              ("start_cull_distance", unreal.PerPlatformInt(default=int(cull * 0.55))),
+                              ("end_cull_distance", unreal.PerPlatformInt(default=cull)),
+                              ("random_rotation", True), ("align_to_surface", True),
+                              ("scaling", unreal.GrassScaling.UNIFORM),
+                              ("scale_x", unreal.FloatInterval(min=smin, max=smax))):
+                try:
+                    v.set_editor_property(prop, val)
+                except Exception as exc:  # noqa: BLE001
+                    unreal.log_warning(f"[EW] gras {name}: {prop} niet gezet ({exc})")
+            varieties.append(v)
+        gt.set_editor_property("grass_varieties", varieties)
+        eal.save_loaded_asset(gt)
+        out[name] = gt
+        unreal.log_warning(f"[EW] grassoort GT_{name}: {len(varieties)} varianten")
+    return out
+
+
+def add_grass_output(mat, mask, grass_types):
+    node = expr(mat, unreal.MaterialExpressionLandscapeGrassOutput, 400, 1600)
+    inputs = []
+    for name, gt in grass_types.items():
+        gi = unreal.GrassInput()
+        gi.set_editor_property("name", name)
+        gi.set_editor_property("grass_type", gt)
+        inputs.append(gi)
+    node.set_editor_property("grass_types", inputs)
+    y = 1500
+    for name in grass_types:
+        c = expr(mat, unreal.MaterialExpressionCustom, 100, y)
+        c.set_editor_property("code", GRASS_WEIGHT[name])
+        c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", "M"); c.set_editor_property("inputs", [ci])
+        mel.connect_material_expressions(mask, "RGBA", c, "M")
+        if not mel.connect_material_expressions(c, "", node, name):
+            unreal.log_error(f"[EW] grasuitgang {name} niet verbonden")
+        y += 120
+
+
+def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
     path = f"{MAT_DIR}/{MAT_NAME}"
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
@@ -236,6 +313,8 @@ def build_material(textures, mask_tex, sizes, avgs):
     mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
     mel.connect_material_property(rough_final, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(ao_src[0], ao_src[1], unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
+    if grass_types:
+        add_grass_output(mat, mask, grass_types)
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat)
     return mat
@@ -255,7 +334,8 @@ def main():
         sizes[layer] = float(info["size_m"]) * 1.5     # iets groter tegelen: minder herhaling, past bij de korrel
     mask_tex = import_texture(MASK, "/Game/Exoworld/Era1500/Textures", "mask_rgba")
     avgs = {layer: info.get("avg_lin", (0.2, 0.15, 0.1)) for layer, info in sources.items()}
-    mat = build_material(textures, mask_tex, sizes, avgs)
+    grass_types = make_grass_types() if eal.does_asset_exist(f"{VEG}/SM_Veg_GrassMedium01_01") else None
+    mat = build_material(textures, mask_tex, sizes, avgs, grass_types)
 
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

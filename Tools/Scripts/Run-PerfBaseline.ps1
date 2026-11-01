@@ -21,7 +21,8 @@ param(
     [int]$WarmupFrames = 900,
     [int]$ResX = 2560,
     [int]$ResY = 1440,
-    [string]$Engine = "C:\Program Files (x86)\UE_5.8"
+    [string]$Engine = "C:\Program Files (x86)\UE_5.8",
+    [string]$Extra = ""        # extra commando's, bijv. "ew.After 25 BugItGo x y z p y r" (camera op een vaste plek)
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,6 +42,7 @@ if (Get-Process UnrealEditor -ErrorAction SilentlyContinue) {
 $before = @(Get-ChildItem $CsvDirs -Filter *.csv -ErrorAction SilentlyContinue | ForEach-Object FullName)
 
 $exec = "ew.RenderProfile $Profile,r.VSync 0,t.MaxFPS 0"
+if ($Extra) { $exec = "$exec,$Extra" }
 $gameArgs = @("`"$Project`"", $Map, "-game", "-fullscreen", "-ResX=$ResX", "-ResY=$ResY",
           "-csvCaptureFrames=$Frames", "-ExitAfterCsvProfiling", "-unattended", "-nosplash",
           "-ExecCmds=`"$exec`"", "-csvMetadata=`"profile=$Profile,map=$Map`"")

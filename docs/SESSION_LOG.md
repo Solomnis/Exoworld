@@ -53,6 +53,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - De eerste `py ...`-poging van de gebruiker kwam niet aan (geen [EW]-regels na 11:41 UTC in ExoWorld.log): controleren
   in het log of de run er echt is ("[EW] 64 rekwisieten geplaatst"). Opnames: Markt, smidse, boerderij in orde.
   Gebruiker -> roadmap: kroegen/bars als ontmoetingsplek; rekwisieten realistischer (v2).
+- Begroeiing: Poly Haven heeft geen eik/beuk/berk/meidoorn (wel gras, varens, brandnetel, stronken, keien; de dennen
+  passen niet bij 1535). Engine heeft de experimentele Procedural Vegetation Editor met loofboom-presets (voorbeelden zijn
+  SkeletalMesh + NaniteAssembly + DynamicWind). Gebruiker koos PVE en gaf toestemming de editor zelf te sluiten.
+- `rock_moss_set_01` heeft geen ARM (alleen rough) -> downloadscript maakt er een. Poly Haven-normals zijn OpenGL:
+  `flip_green_channel` bij import. Landscape Grass: masker moet met pin "RGBA" in de Custom-node (anders "swizzle 'a'
+  out of bounds" en valt het hele landschap terug op het standaardmateriaal).
+- `Run-PerfBaseline.ps1 -Extra "..."` voor een vaste cameraplek (ew.After + BugItGo).
 
 ---
 

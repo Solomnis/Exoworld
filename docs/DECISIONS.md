@@ -27,3 +27,11 @@
 | 2026-10-31 | Landschap op **echte hoogtes zonder inkorting**: AHN4 (PDOK) 1 m, RD 200000–202540 × 497699–499732 (2,5 × 2 km), Z = NAP, oorsprong = midden binnenstad (RD 201330, 498760), X = oost, Y = zuid | Van heide tot IJssel past in werkelijkheid in 2,5 km; echte hoogtes zijn authentieker dan een ingekort landschap. Moderne werken (kanaal 1829, jachthaven, sportbaan) worden in het script weggehaald, zodat het herhaalbaar is |
 | 2026-10-31 | Landschap: componenten van 127 quads (20 × 16), Z-schaal 25 (±64 m, stap 0,2 cm), World Partition-grid 4 componenten | Past exact op 2541 × 2033 hoekpunten; hoge hoogteprecisie voor vlak polderland |
 | 2026-10-31 | GitHub alleen voor context (code, Config, docs, Tools-scripts, kleine voorbeelden); `Content/` en `.blend` niet meer in git (1605 bestanden uit de index, lokaal bewaard) | Voorstel gebruiker: de gratis LFS-ruimte (1 GB, al 274 MB) raakt anders snel vol door modellen en texturen. Bijna alle assets komen uit scripts en zijn opnieuw te maken; OneDrive is de back-up van de projectmap |
+
+## 2026-11-01 — Begroeiing: Landscape Grass + Procedural Vegetation Editor
+- Gras, bloemen, varens en onkruid via **Landscape Grass** uit het landschapsmateriaal, niet via PCG-graphs: ons
+  landschap heeft geen geschilderde lagen maar een berekend masker; het materiaal kent de gewichten al, en Unreal plant
+  het gras alleen rond de camera (nodig voor de prestaties).
+- Bomen/hagen: **Procedural Vegetation Editor** (keuze gebruiker), niet Megascans; bodembegroeiing uit Poly Haven (CC0).
+- Grotere losse dingen (hagen, keien, rommel rond huizen): regels in Python of PCG, nog te kiezen per onderdeel.
+

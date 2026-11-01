@@ -54,6 +54,17 @@ def download(url, dest):
         dest.write_bytes(r.read())
 
 
+def make_arm(tex, aid, res):
+    """Sommige sets hebben alleen een ruwheidskaart: maak dan zelf een ARM (AO = 1, ruwheid, metaal = 0)."""
+    arm = tex / f"{aid}_arm_{res}.jpg"
+    rough = tex / f"{aid}_rough_{res}.jpg"
+    if arm.exists() or not rough.exists():
+        return
+    from PIL import Image
+    r = Image.open(rough).convert("L")
+    Image.merge("RGB", (Image.new("L", r.size, 255), r, Image.new("L", r.size, 0))).save(arm, quality=95)
+
+
 def main():
     res = sys.argv[sys.argv.index("--res") + 1] if "--res" in sys.argv else "2k"
     sources = {}
@@ -65,6 +76,7 @@ def main():
         download(entry["url"], folder / f"{aid}.gltf")
         for rel, inc in entry.get("include", {}).items():
             download(inc["url"], folder / rel)
+        make_arm(folder / "textures", aid, res)
         info = get_json(f"{API}/info/{aid}")
         sources[aid] = {"role": role, "name": name, "authors": list(info.get("authors", {})), "license": "CC0",
                         "polycount": info.get("polycount"), "url": f"https://polyhaven.com/a/{aid}"}
