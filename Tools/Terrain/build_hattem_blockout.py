@@ -55,6 +55,56 @@ FARMS = [("A", (200845, 498790), 95.0), ("C", (200925, 498785), 84.0), ("B", (20
 # van de Veluwerand in het beekdal (straat Molecaten ~200183, 497791 via PDOK); goot komt van -X (west, de helling)
 LANDMARKS = [("SM_Watermolen_Molecaten", (200205, 497785), 0.0)]
 
+# Rekwisieten (Tools/Blender/generators/props_1535.py) t.o.v. een gebouw: (model, lokaal x, lokaal y, lokale draaiing,
+# hoogte boven maaiveld). Lokaal = het assenstelsel van het model (huizen: +X = straatkant; boerderij: -X = deeldeuren).
+FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0)}       # zelfde als VARIANTS in hattem_farm.py
+def _farm_props(L, W):
+    hw = W / 2
+    return [("SM_Prop_Kar", -L / 2 - 4.5, -hw - 1.8, 25), ("SM_Prop_Hooivork", -L / 2 - 0.3, hw - 0.9, 90),
+            ("SM_Prop_Schop", -L / 2 - 0.3, hw - 1.2, 90), ("SM_Prop_Zak", -L / 2 - 0.8, -2.4, 10),
+            ("SM_Prop_Zak", -L / 2 - 0.8, -2.95, -15), ("SM_Prop_Ton", L / 2 - 3.4, hw + 0.6, 0),
+            ("SM_Prop_Kuip", L / 2 - 4.3, hw + 0.7, 0), ("SM_Prop_Hakblok", L / 2 + 2.2, -hw + 1.2, 40)]
+HOUSE_PROPS = {
+    "herberg": lambda L, W: [("SM_Prop_Ton", L / 2 + 1.0, W / 2 - 0.5, 0), ("SM_Prop_Ton", L / 2 + 1.0, W / 2 - 1.2, 30),
+                             ("SM_Prop_Kan", L / 2 + 0.45, W / 2 - 2.2, 0, 0.48), ("SM_Prop_Kom", L / 2 + 0.45, W / 2 - 2.6, 0, 0.48)],
+    "smidse": lambda L, W: [("SM_Prop_Kuip", L / 2 - 1.6, -0.6, 0), ("SM_Prop_Ton", L / 2 + 0.5, -W / 2 + 0.45, 0),
+                            ("SM_Prop_Kar", L / 2 + 4.0, -W / 2 - 1.5, 200)],
+}
+MILL_PROPS = [("SM_Prop_Zak", 0.2, -3.25 - 0.55, 0), ("SM_Prop_Zak", 0.8, -3.25 - 0.5, 25), ("SM_Prop_Zak", 0.5, -3.25 - 1.1, -10),
+              ("SM_Prop_Kar", -6.0, -3.25 - 3.0, 20)]
+# Marktkramen op de Markt (west van de kerk; vrije ruimte bepaald op de BAG-percelen): open kant naar het zuiden (-Y)
+MARKET = [((201368.6, 498757.0), 0.0), ((201371.9, 498757.2), 0.0), ((201375.2, 498757.4), 0.0)]
+STALL_GOODS = [("SM_Prop_Kruik", -0.8, 0.0, 0, 0.9), ("SM_Prop_Kruik", -0.5, 0.15, 40, 0.9), ("SM_Prop_Kan", -0.15, -0.1, 0, 0.9),
+               ("SM_Prop_Kom", 0.25, 0.1, 0, 0.9), ("SM_Prop_Kom", 0.6, -0.15, 0, 0.9), ("SM_Prop_Grape", 0.95, 0.1, 0, 0.9)]
+
+
+def _rel(cx, cy, ang_deg, items):
+    a = math.radians(ang_deg); c, s = math.cos(a), math.sin(a)
+    out = []
+    for it in items:
+        model, x, y, yaw = it[:4]
+        z = it[4] if len(it) > 4 else 0.0
+        out.append({"model": model, "pos": (round(cx + x * c - y * s, 3), round(cy + x * s + y * c, 3)),
+                    "yaw_deg": round(ang_deg + yaw, 2), "z": z})
+    return out
+
+
+def build_props(houses):
+    props = []
+    for h in houses:
+        if h.get("role") in HOUSE_PROPS:
+            ang = h["yaw_deg"] + (180.0 if h["front"] < 0 else 0.0)
+            props += _rel(*h["center"], ang, HOUSE_PROPS[h["role"]](h["length"], h["width"]))
+    for v, (x, y), a in FARMS:
+        props += _rel(x, y, a, _farm_props(*FARM_SIZES[v]))
+    for m, (x, y), a in LANDMARKS:
+        if "Watermolen" in m:
+            props += _rel(x, y, a, MILL_PROPS)
+    for (x, y), a in MARKET:
+        props += _rel(x, y, a, [("SM_Prop_Marktkraam", 0.0, 0.0, 0)] + STALL_GOODS)
+    return props
+
+
 # Torens in de muur (namen uit de rekeningen; plekken geschat, behalve waar de bron een richting geeft)
 TOWERS = [("Molentoren", (201178, 498840), "bij de perdemolen, ten noorden van de Dorppoort"),
           ("Cleyne toirnken", (201250, 498881), ""), ("Knoekertstoren", (201330, 498882), ""),
@@ -207,7 +257,8 @@ def main():
             "towers": [{"name": n, "pos": p, "note": t} for n, p, t in TOWERS],
             "castle": CASTLE, "church": church, "houses": houses,
             "farms": [{"model": f"SM_Boerderij_{v}", "pos": p, "yaw_deg": a} for v, p, a in FARMS]
-                     + [{"model": m, "pos": p, "yaw_deg": a} for m, p, a in LANDMARKS]}
+                     + [{"model": m, "pos": p, "yaw_deg": a} for m, p, a in LANDMARKS],
+            "props": build_props(houses)}
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     old = sum(1 for h in houses if h["bouwjaar"] < 1700)
     print(f"{len(houses)} huizen ({old} van voor 1700), kerk {'gevonden' if church else 'NIET gevonden'}, "

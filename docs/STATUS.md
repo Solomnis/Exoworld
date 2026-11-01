@@ -96,6 +96,6 @@
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
 1. Kernpanden klaar (v1): kerk, Dijkpoort, herberg, smidse, boerderijen, watermolen (watermolen + nieuwe kerkdaken nog in
-   Unreal importeren met `setup_hattem_town.py`). Volgende roadmappunt: rekwisieten (tonnen, karren, gereedschap, marktkramen). Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
+   Unreal importeren met `setup_hattem_town.py`). Rekwisieten v1 gemaakt en geplaatst (nog in Unreal importeren/controleren). Daarna: PCG-regels. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
 2. Daarna rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

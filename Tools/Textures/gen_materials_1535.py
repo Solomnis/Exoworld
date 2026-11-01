@@ -56,13 +56,13 @@ def ao_from_height(h):
     return np.clip(1.0 - np.maximum(blur - h, 0) * 3.0, 0.4, 1.0)
 
 
-def save(name, color_lin, height, rough, size_m, normal_strength):
+def save(name, color_lin, height, rough, size_m, normal_strength, metal=None):
     folder = OUT / name
     folder.mkdir(parents=True, exist_ok=True)
     Image.fromarray(lin_to_srgb8(color_lin), "RGB").save(folder / f"T_{name}_D.png")
     Image.fromarray(normal_dx(height, normal_strength), "RGB").save(folder / f"T_{name}_N.png")
     ao = ao_from_height(height)
-    arm = np.stack([ao, np.clip(rough, 0, 1), np.zeros_like(ao)], -1)
+    arm = np.stack([ao, np.clip(rough, 0, 1), np.zeros_like(ao) if metal is None else np.clip(metal, 0, 1)], -1)
     Image.fromarray((arm * 255).round().astype("u1"), "RGB").save(folder / f"T_{name}_ARM.png")
     hn = (height - height.min()) / (height.max() - height.min() + 1e-9)
     Image.fromarray((hn * 65535).round().astype("<u2"), "I;16").save(folder / f"T_{name}_H.png")
@@ -355,7 +355,51 @@ def sandstone(seed=51):
     save("Zandsteen", col, height, rough, [size / 100, size / 100], 1.0)
 
 
+# --- rekwisieten: ijzer, aardewerk, linnen -------------------------------------------------------
+def iron(seed=61):
+    """Gesmeed ijzer: donker grijsblauw met hamerslag, roest in vlekken en randen (metaal in ARM.B)."""
+    rng = np.random.default_rng(seed)
+    size = 1.0
+    hammer = tile_noise((RES, RES), 6, rng)
+    rust_m = np.clip((tile_noise((RES, RES), 20, rng) - 0.68) * 3.0 + (tile_noise((RES, RES), 3, rng) - 0.5) * 0.6, 0, 1)
+    base = srgb_to_lin((58, 60, 64)) * (0.8 + 0.35 * hammer[..., None])
+    rust = srgb_to_lin((112, 58, 30)) * (0.7 + 0.5 * tile_noise((RES, RES), 1.5, rng)[..., None])
+    col = base * (1 - rust_m[..., None]) + rust * rust_m[..., None]
+    height = (hammer * 0.6 + rust_m * 0.4 * tile_noise((RES, RES), 1, rng)) * (RES / 100) * 0.4
+    rough = 0.45 + 0.4 * rust_m + 0.1 * hammer
+    save("IJzer", col, height, rough, [size, size], 1.0, metal=np.clip(1.0 - rust_m * 1.2, 0, 1))
+
+
+def pottery(seed=71):
+    """Roodbakkend aardewerk met (deels) loodglazuur: oranjebruin, glanzende geelgroene glazuurvlekken, gebruikssporen."""
+    rng = np.random.default_rng(seed)
+    clay = srgb_to_lin((150, 78, 46)) * (0.85 + 0.25 * tile_noise((RES, RES), 2, rng)[..., None])
+    glaze_m = np.clip((tile_noise((RES, RES), 30, rng) - 0.5) * 3, 0, 1) * 0.8
+    glaze = srgb_to_lin((128, 82, 34)) * (0.8 + 0.3 * tile_noise((RES, RES), 8, rng)[..., None])
+    col = clay * (1 - glaze_m[..., None]) + glaze * glaze_m[..., None]
+    rings = (np.sin(np.mgrid[0:RES, 0:RES][0] / RES * 2 * np.pi * 60) * 0.5 + 0.5)       # draairingen
+    height = (0.3 * rings + 0.2 * tile_noise((RES, RES), 1, rng)) * (RES / 100) * 0.2
+    rough = 0.75 - 0.5 * glaze_m
+    save("Aardewerk", col, height, rough, [0.5, 0.5], 1.0)
+
+
+def linen(seed=81):
+    """Ongebleekt linnen/zeildoek: weefsel, verkleurd en vuil aan de randen van de tegel (grote vlekken)."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:RES, 0:RES]
+    threads = RES / 100 * 1.2                                                              # ~1,2 draad per mm (tegel 1 m)
+    weave = (np.sin(xx / RES * 2 * np.pi * 400) * np.sin(yy / RES * 2 * np.pi * 400))
+    col = srgb_to_lin((196, 184, 156)) * (0.9 + 0.08 * weave[..., None]) * (0.8 + 0.25 * tile_noise((RES, RES), 40, rng)[..., None])
+    col = col * (0.85 + 0.15 * tile_noise((RES, RES), 2, rng)[..., None])
+    height = (weave * 0.5 + 0.5) * threads * 0.2
+    rough = 0.9 + 0.05 * tile_noise((RES, RES), 2, rng)
+    save("Linnen", col, height, rough, [1.0, 1.0], 1.0)
+
+
 MAKERS = {
+    "IJzer": iron,
+    "Aardewerk": pottery,
+    "Linnen": linen,
     "Tufsteen": tuff,
     "Leien": slates,
     "Zandsteen": sandstone,

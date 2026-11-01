@@ -1,0 +1,276 @@
+"""Genereert Art/Blender/Era1500/Props/Props_1535.blend: rekwisieten voor 1535 (één collectie per asset).
+
+Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/props_1535.py
+
+Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangbare 16e-eeuwse vormen, o.a. Bruegel):
+  SM_Prop_Ton          eiken ton (duigen, bol), 6 ijzeren hoepels              ~0,6 x 0,9 m
+  SM_Prop_Kuip         halve ton met twee oren (water, was, bluswater smidse)
+  SM_Prop_Kar          tweewielige kar met zijborden, rustend op de disselbomen
+  SM_Prop_Marktkraam   kraam: schragentafel, vier palen, schuin linnen zeil
+  SM_Prop_Kruik / SM_Prop_Kan / SM_Prop_Kom / SM_Prop_Grape (driepotige kookpot)  roodbakkend aardewerk
+  SM_Prop_Zak          graanzak van linnen, dichtgebonden
+  SM_Prop_Hooivork, SM_Prop_Schop, SM_Prop_Hakblok (met bijl)
+  SM_Prop_Kaars        kaars op een ijzeren pin met druppelschaal
+Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hattem_church as hc  # noqa: E402
+from hattem_church import Group, bm_hull, bm_to_object  # noqa: E402
+from hattem_church import bm_box as _bm_box  # noqa: E402
+from scale_refs import reset_scene, material  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "Art/Blender/Era1500/Props/Props_1535.blend"
+
+
+def bm_box(x0, x1, y0, y1, z0, z1):
+    return _bm_box(min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), min(z0, z1), max(z0, z1))
+
+
+def lathe(profile, seg=24, cap_top=False, cap_bottom=True, center=(0, 0, 0), axis="z"):
+    """Draaivorm uit een profiel [(r, z), ...] van onder naar boven. UV: u = omtrek in m, v = hoogte in m."""
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    rings = []
+    for r, z in profile:
+        ring = []
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            x, y = r * math.cos(a), r * math.sin(a)
+            p = (x, y, z) if axis == "z" else (x, z, y) if axis == "y" else (z, y, x)
+            ring.append(bm.verts.new((p[0] + center[0], p[1] + center[1], p[2] + center[2])))
+        rings.append(ring)
+    for i in range(len(rings) - 1):
+        r0 = max(profile[i][0], profile[i + 1][0])
+        for k in range(seg):
+            j = (k + 1) % seg
+            f = bm.faces.new((rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k]))
+            for loop, (kk, ii) in zip(f.loops, ((k, i), (k + 1, i), (k + 1, i + 1), (k, i + 1))):
+                loop[uv].uv = (2 * math.pi * r0 * kk / seg, profile[ii][1])
+    if cap_bottom:
+        bm.faces.new(list(reversed(rings[0])))
+    if cap_top:
+        bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+class Asset:
+    def __init__(self, name):
+        self.name = name
+        self.coll = bpy.data.collections.new(name)
+        bpy.context.scene.collection.children.link(self.coll)
+        self.coll.instance_offset = (0, 0, 0)
+        self.g = Group()
+
+    def add(self, mat, bm, uv="box"):
+        if uv == "keep":                       # UV's al gezet (draaivorm): direct samenvoegen
+            me = bpy.data.meshes.new("tmp")
+            bm.to_mesh(me)
+            bm.free()
+            self.g.parts.setdefault(mat, bmesh.new()).from_mesh(me)
+            bpy.data.meshes.remove(me)
+        else:
+            self.g.add(mat, bm, uv)
+
+    def ucx(self, bm):
+        n = sum(1 for o in self.coll.objects if o.name.startswith("UCX_"))
+        ob = bm_to_object(bm, f"UCX_{self.name}_{n:02d}", None, self.coll)
+        ob.display_type = "WIRE"
+        ob.hide_render = True
+
+    def done(self):
+        self.g.to_objects(self.coll, self.name)
+
+
+def barrel_profile(r_end, r_mid, h, n=9):
+    return [(r_end + (r_mid - r_end) * math.sin(math.pi * i / (n - 1)), h * i / (n - 1)) for i in range(n)]
+
+
+def ton():
+    a = Asset("SM_Prop_Ton")
+    h, re, rm = 0.9, 0.26, 0.31
+    a.add("MI_Eiken", lathe(barrel_profile(re, rm, h), seg=20, cap_top=True), "keep")
+    a.add("MI_Eiken", lathe([(re - 0.02, h - 0.03), (re - 0.02, h - 0.01)], seg=20, cap_top=True), "keep")   # deksel iets lager
+    for z in (0.06, 0.18, h - 0.18, h - 0.06):
+        r = re + (rm - re) * math.sin(math.pi * z / h) + 0.008
+        a.add("MI_IJzer", lathe([(r, z - 0.025), (r, z + 0.025)], seg=20, cap_bottom=False), "keep")
+    for z in (0.36, h - 0.36):
+        r = re + (rm - re) * math.sin(math.pi * z / h) + 0.008
+        a.add("MI_IJzer", lathe([(r, z - 0.02), (r, z + 0.02)], seg=20, cap_bottom=False), "keep")
+    a.ucx(bm_hull([(rm * math.cos(t), rm * math.sin(t), z) for t in [k * math.pi / 4 for k in range(8)] for z in (0, h)]))
+    a.done()
+
+
+def kuip():
+    a = Asset("SM_Prop_Kuip")
+    a.add("MI_Eiken", lathe([(0.32, 0.0), (0.35, 0.2), (0.37, 0.42)], seg=20), "keep")
+    a.add("MI_Eiken", lathe([(0.34, 0.42), (0.33, 0.06)], seg=20, cap_bottom=True), "keep")             # binnenkant
+    for z in (0.08, 0.32):
+        r = 0.32 + 0.05 * z / 0.42 + 0.01
+        a.add("MI_IJzer", lathe([(r, z - 0.02), (r, z + 0.02)], seg=20, cap_bottom=False), "keep")
+    for s in (-1, 1):                                                                                  # oren
+        a.add("MI_Eiken", bm_box(s * 0.34, s * 0.45, -0.05, 0.05, 0.3, 0.55))
+    a.ucx(bm_box(-0.37, 0.37, -0.37, 0.37, 0, 0.42))
+    a.done()
+
+
+def wheel(a, x, y, r=0.65, w=0.09):
+    """Spaakwiel in het XZ-vlak (as langs Y)."""
+    seg = 16
+    for k in range(seg):
+        t0, t1 = 2 * math.pi * k / seg, 2 * math.pi * (k + 1) / seg
+        a.add("MI_Eiken", bm_hull([(x + rr * math.cos(t), y + dy, r + rr * math.sin(t)) for t in (t0, t1) for rr in (r - 0.07, r) for dy in (-w / 2, w / 2)]))
+        a.add("MI_IJzer", bm_hull([(x + rr * math.cos(t), y + dy, r + rr * math.sin(t)) for t in (t0, t1) for rr in (r, r + 0.012) for dy in (-w / 2, w / 2)]))
+    for k in range(10):
+        t = 2 * math.pi * k / 10
+        a.add("MI_Eiken", bm_hull([(x + rr * math.cos(t) - s * math.sin(t), y + dy, r + rr * math.sin(t) + s * math.cos(t))
+                                   for rr in (0.1, r - 0.06) for s in (-0.02, 0.02) for dy in (-0.02, 0.02)]))
+    a.add("MI_Eiken", lathe([(0.11, -0.12), (0.11, 0.12)], seg=10, cap_top=True, center=(x, y, r), axis="y"), "keep")
+
+
+def kar():
+    a = Asset("SM_Prop_Kar")
+    r = 0.65
+    tilt = -math.atan2(r - 0.05, 2.6)                     # bak kantelt naar voren tot de bomen de grond raken
+    def rot(p):                                          # kantelen rond de as (x = 0, z = r)
+        x, y, z = p
+        dz = z - r
+        return (x * math.cos(tilt) - dz * math.sin(tilt), y, r + x * math.sin(tilt) + dz * math.cos(tilt))
+    def box(mat, x0, x1, y0, y1, z0, z1):
+        a.add(mat, bm_hull([rot((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]))
+    box("MI_Eiken", -1.3, 1.0, -0.6, 0.6, r + 0.05, r + 0.1)                     # bodem
+    for s in (-1, 1):
+        box("MI_Eiken", -1.3, 1.0, s * 0.6 - 0.03, s * 0.6 + 0.03, r + 0.1, r + 0.5)   # zijborden
+        box("MI_Eiken", -1.3, 1.0, s * 0.55 - 0.06, s * 0.55 + 0.06, r - 0.05, r + 0.05)   # langsbalken
+        box("MI_Eiken", 1.0, 2.6, s * 0.45 - 0.05, s * 0.45 + 0.05, r - 0.05, r + 0.05)    # disselbomen
+        for x in (-1.2, -0.4, 0.4):
+            box("MI_Eiken", x - 0.03, x + 0.03, s * 0.6 - 0.04, s * 0.6 + 0.04, r + 0.1, r + 0.55)
+    box("MI_Eiken", -1.33, -1.27, -0.6, 0.6, r + 0.1, r + 0.45)                    # achterschot
+    box("MI_Eiken", 2.0, 2.06, -0.45, 0.45, r - 0.03, r + 0.03)                    # dwarshout tussen de bomen
+    a.add("MI_IJzer", bm_box(-0.04, 0.04, -0.85, 0.85, r - 0.04, r + 0.04))          # as
+    for s in (-1, 1):
+        wheel(a, 0.0, s * 0.78)
+    a.ucx(bm_box(-1.35, 1.0, -0.85, 0.85, 0.0, r + 0.55))
+    a.done()
+
+
+def marktkraam():
+    a = Asset("SM_Prop_Marktkraam")
+    L, D = 2.4, 1.0
+    for x in (-L / 2, L / 2):                              # schragen + blad
+        for s in (-1, 1):
+            a.add("MI_Eiken", bm_hull([(x + dx, s * 0.35 * dy, z) for dx in (-0.03, 0.03) for dy, z in ((1, 0.0), (0.2, 0.85))] +
+                                      [(x + dx, s * 0.35 * 0.2 + s * 0.02, 0.85) for dx in (-0.03, 0.03)]))
+    a.add("MI_Eiken", bm_box(-L / 2 - 0.1, L / 2 + 0.1, -D / 2, D / 2, 0.85, 0.9))
+    for x in (-L / 2 - 0.05, L / 2 + 0.05):                 # palen voor het zeil: voor laag, achter hoog
+        for y, hgt in ((-D / 2 - 0.15, 2.0), (D / 2 + 0.3, 2.4)):
+            a.add("MI_Eiken", bm_box(x - 0.04, x + 0.04, y - 0.04, y + 0.04, 0.0, hgt))
+    # zeil (linnen) schuin van achter naar voren, iets doorhangend in het midden
+    for k in range(6):
+        y0 = D / 2 + 0.3 - (D + 0.45) * k / 6
+        y1 = D / 2 + 0.3 - (D + 0.45) * (k + 1) / 6
+        z0 = 2.4 - 0.4 * k / 6 - 0.05 * math.sin(math.pi * k / 6)
+        z1 = 2.4 - 0.4 * (k + 1) / 6 - 0.05 * math.sin(math.pi * (k + 1) / 6)
+        a.add("MI_Linnen", bm_hull([(x, y, z + dz) for x in (-L / 2 - 0.15, L / 2 + 0.15) for y, z in ((y0, z0), (y1, z1)) for dz in (0, 0.01)]))
+    a.add("MI_Linnen", bm_box(-L / 2 - 0.15, L / 2 + 0.15, -D / 2 - 0.17, -D / 2 - 0.15, 1.6, 2.0))       # valletje voor
+    a.add("MI_Eiken", bm_box(-L / 2, L / 2, D / 2 + 0.15, D / 2 + 0.2, 0.1, 0.85))                         # achterbord
+    a.ucx(bm_box(-L / 2 - 0.1, L / 2 + 0.1, -D / 2, D / 2, 0, 0.9))
+    a.done()
+
+
+def pottery_items():
+    for name, prof, extra in (
+        ("SM_Prop_Kruik", [(0.05, 0.0), (0.09, 0.05), (0.12, 0.16), (0.11, 0.26), (0.05, 0.33), (0.04, 0.38), (0.05, 0.4)], "oor"),
+        ("SM_Prop_Kan", [(0.055, 0.0), (0.075, 0.04), (0.085, 0.12), (0.07, 0.2), (0.065, 0.26), (0.075, 0.28)], "oor"),
+        ("SM_Prop_Kom", [(0.06, 0.0), (0.09, 0.02), (0.15, 0.07), (0.17, 0.1)], None),
+        ("SM_Prop_Grape", [(0.06, 0.08), (0.12, 0.12), (0.15, 0.2), (0.14, 0.3), (0.12, 0.33), (0.13, 0.35)], "poten"),
+    ):
+        a = Asset(name)
+        a.add("MI_Aardewerk", lathe(prof, seg=18), "keep")
+        inner = [(max(r - 0.008, 0.01), z) for r, z in reversed(prof)][:3]
+        a.add("MI_Aardewerk", lathe(list(reversed(inner)), seg=18, cap_bottom=True), "keep")
+        top = prof[-1][1]
+        if extra == "oor":                                # oor (lus) aan de zijkant
+            r = prof[len(prof) // 2][0]
+            for k in range(6):
+                t0, t1 = math.pi * k / 6 - math.pi / 2, math.pi * (k + 1) / 6 - math.pi / 2
+                a.add("MI_Aardewerk", bm_hull([(r + 0.04 * math.cos(t) + 0.01, dy, top * 0.6 + 0.07 * math.sin(t) + dz)
+                                               for t in (t0, t1) for dy in (-0.012, 0.012) for dz in (-0.008, 0.008)]))
+        if extra == "poten":
+            for k in range(3):
+                t = 2 * math.pi * k / 3
+                a.add("MI_Aardewerk", bm_hull([(0.1 * math.cos(t) + dx, 0.1 * math.sin(t) + dy, z) for dx in (-0.015, 0.015)
+                                               for dy in (-0.015, 0.015) for z in (0.0, 0.1)]))
+        rmax = max(r for r, _ in prof)
+        a.ucx(bm_box(-rmax, rmax, -rmax, rmax, 0, top))
+        a.done()
+
+
+def zak():
+    a = Asset("SM_Prop_Zak")
+    prof = [(0.18, 0.0), (0.24, 0.08), (0.25, 0.3), (0.21, 0.5), (0.08, 0.62), (0.05, 0.66), (0.09, 0.74)]
+    bm = lathe(prof, seg=14, cap_top=True)
+    for v in bm.verts:                                    # plat en ongelijk: zakt in
+        v.co.x *= 1.15
+        v.co.y *= 0.8
+        v.co.z *= 1.0 - 0.05 * math.cos(3 * math.atan2(v.co.y, v.co.x))
+    a.add("MI_Linnen", bm, "keep")
+    a.add("MI_Linnen", lathe([(0.055, 0.6), (0.055, 0.65)], seg=10, cap_bottom=False), "keep")   # touw
+    a.ucx(bm_box(-0.29, 0.29, -0.2, 0.2, 0, 0.7))
+    a.done()
+
+
+def gereedschap():
+    a = Asset("SM_Prop_Hooivork")                         # staande tegen een muur: lokaal langs Z
+    a.add("MI_Eiken", lathe([(0.018, 0.0), (0.018, 1.45)], seg=8, cap_top=True), "keep")
+    for s in (-1, 1):
+        a.add("MI_Eiken", bm_hull([(dx, 0.0, 1.4) for dx in (-0.015, 0.015)] + [(s * 0.12 + dx, 0.0, 1.85) for dx in (-0.01, 0.01)] +
+                                  [(dx, 0.015, 1.45) for dx in (-0.015, 0.015)]))
+    a.ucx(bm_box(-0.13, 0.13, -0.03, 0.03, 0, 1.85))
+    a.done()
+    a = Asset("SM_Prop_Schop")
+    a.add("MI_Eiken", lathe([(0.018, 0.4), (0.018, 1.35)], seg=8, cap_top=True), "keep")
+    a.add("MI_Eiken", bm_box(-0.11, 0.11, -0.012, 0.012, 0.05, 0.42))
+    a.add("MI_IJzer", bm_box(-0.115, 0.115, -0.014, 0.014, 0.0, 0.07))          # ijzeren beslag aan de snede
+    a.ucx(bm_box(-0.12, 0.12, -0.03, 0.03, 0, 1.35))
+    a.done()
+    a = Asset("SM_Prop_Hakblok")
+    a.add("MI_Eiken", lathe([(0.28, 0.0), (0.27, 0.5)], seg=14, cap_top=True), "keep")
+    # bijl schuin in het blok
+    t = math.radians(35)
+    a.add("MI_Eiken", bm_hull([(0.05 + 0.6 * math.sin(t) * k + dx, dy, 0.5 + 0.6 * math.cos(t) * k) for k in (0, 1) for dx in (-0.018, 0.018) for dy in (-0.018, 0.018)]))
+    a.add("MI_IJzer", bm_hull([(0.05 + dx, dy, 0.45 + dz) for dx, dz in ((-0.12, -0.02), (0.06, -0.02), (0.06, 0.12), (-0.05, 0.1)) for dy in (-0.01, 0.01)]))
+    a.ucx(bm_box(-0.28, 0.28, -0.28, 0.28, 0, 0.5))
+    a.done()
+
+
+def kaars():
+    a = Asset("SM_Prop_Kaars")
+    a.add("MI_IJzer", lathe([(0.06, 0.0), (0.06, 0.012), (0.01, 0.02), (0.008, 0.12), (0.05, 0.13), (0.05, 0.14)], seg=12), "keep")
+    a.add("MI_Linnen", lathe([(0.012, 0.14), (0.012, 0.32)], seg=10, cap_top=True), "keep")
+    a.ucx(bm_box(-0.06, 0.06, -0.06, 0.06, 0, 0.32))
+    a.done()
+
+
+def build():
+    reset_scene()
+    for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
+                    ("MI_Linnen", (0.75, 0.7, 0.6))):
+        hc.MATS[nm] = material(nm, rgb)
+    for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars):
+        fn()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
+    print(f"[EW] rekwisieten -> {OUT} ({len(bpy.data.collections)} assets)")
+
+
+if __name__ == "__main__":
+    build()

@@ -329,6 +329,21 @@ def main():
         castle(data["castle"])
         if data.get("church"):
             church(data["church"])
+        n_props = 0
+        for pr in data.get("props", []):
+            path = f"/Game/Exoworld/Era1500/Props/{pr['model']}"
+            if not eal.does_asset_exist(path):
+                continue
+            x, y = pr["pos"]
+            actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y) + pr.get("z", 0.0)),
+                                                     unreal.Rotator(0, 0, rd_yaw(pr["yaw_deg"])))
+            if path not in meshes:
+                meshes[path] = eal.load_asset(path)
+            actor.static_mesh_component.set_static_mesh(meshes[path])
+            actor.set_actor_label(pr["model"][8:])
+            actor.set_folder_path(f"{FOLDER}/Rekwisieten")
+            n_props += 1
+        unreal.log_warning(f"[EW] {n_props} rekwisieten geplaatst")
         for f in data.get("farms", []):
             path = f"{HOUSE_DIR}/{f['model']}"
             if eal.does_asset_exist(path):

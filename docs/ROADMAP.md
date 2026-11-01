@@ -343,6 +343,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
       *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
+      *(2026-11-01 v1: `Tools/Blender/generators/props_1535.py` -> 13 assets `SM_Prop_*` (ton, kuip, kar, marktkraam,
+      kruik, kan, kom, grape, zak, hooivork, schop, hakblok met bijl, kaars) + texturen IJzer (metaal in ARM.B, nu ook
+      aangesloten in `M_EW_Surface`), Aardewerk, Linnen. 64 stuks geplaatst t.o.v. de gebouwen (herberg, smidse,
+      boerderijen, molen) en drie marktkramen met aardewerk op de Markt (`build_props` in `build_hattem_blockout.py`).
+      Nog: in Unreal controleren, meer soorten (manden, emmers, ladders, brandhout, hekken, kisten, smidsgereedschap,
+      tafels/banken binnen), losse rommel via PCG, schuine/liggende plaatsing (hooivork tegen de muur))*
 - [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
       - texturen naar AAA-niveau: hogere resolutie en echte fotoscans waar het kan (baksteen, eiken, riet, leem, leien),
         Substrate-lagen (nat, mos, roet), tegelmaat en kleur per oppervlak nagekeken met referentiefoto's;

@@ -45,6 +45,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Watermolen bij Molecaten (PDOK-locatieserver: straat Molecaten ~200183, 497791; kaartrand y = 497699). Dal in de
   AHN-hoogtes bij x ~200175. Eigen ontwerp met bovenslagrad. Fout gevonden in `saddle_roof` (kerk): het massieve
   dakprisma met gevel-overstek bedekte de topgevels -> nu twee dakvlakken met dikte. Kerk opnieuw gemaakt.
+- Gebruiker: worden de huizen later realistischer? -> roadmappunt "Gebouwen realistischer (v2)" vóór M2.
+- Rekwisieten v1 (`props_1535.py`, draaivormen via `lathe`). Kar stond eerst achterover (kantelhoek omgekeerd).
+  Render-truc: collectie-instanties naast elkaar; bron-collecties loskoppelen i.p.v. hide_render (anders alles leeg).
+  Markt: PDOK-locatieserver "Markt Hattem" (lijn 201383,498759 -> 201363,498740 -> 201378,498702), vrije ruimte op de
+  BAG-percelen -> drie kramen rond (201372, 498757).
 
 ---
 
