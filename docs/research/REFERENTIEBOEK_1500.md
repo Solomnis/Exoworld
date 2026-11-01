@@ -32,7 +32,7 @@ als doperse broeihaard blijft een verhaalkeuze tot er een bron is.
 | Onderdeel | Gegevens | Zekerheid |
 |---|---|---|
 | Ouderdom | Eerste vermelding 891; stadsrechten 1299; parochie 1176 (kapel op de Gaedsbergh), na 1299 naar de nieuwe stad verplaatst [3][7] | ✅ |
-| Kerk (Sint-Andreas) | Toren van **tufsteen** uit de 12e eeuw (romaans), kerk gotisch en in fasen gebouwd [3][7] | ✅ (fasering ⚠️) |
+| Kerk (Sint-Andreas) | Toren van **tufsteen** uit de 12e eeuw (romaans), kerk gotisch en in fasen gebouwd [3][7]. Aanvulling 2026-11-01 [24][25]: gotische **basiliek** (hoog middenschip, lagere zijbeuken; nok ~24 m), koor 1407, vernieuwd en klaar in 1504 (3/8-gesloten); rechtgesloten Mariakapel ten noorden en 3/8-gesloten Annakapel ten zuiden van het koor (de lijst van 1915 en Wikipedia zijn het niet eens over welke kapel waar ligt: wij volgen de BAG-vorm + 1915). Toren 16,5 m romaans, verhoogd met ~8 m baksteen; **zadeldak tot 1611** (daarna de leien spits met lantaarn). Traptoren is 17e-eeuws. De lijst van 1915 noemt het schip een hallenkerk; Spoel (1999) een basiliek: wij volgen Spoel | ✅ (kapellen ⚠️) |
 | Kasteel | Kasteel **Sint-Lucia**, gebouwd 1404, bijnaam **"Dikke Tinne"** (zeer dikke muren); in 1401 gaf hertog Willem I de stad de weide de **Hoenwaard**. Het kasteel wordt rond 1580 deels gesloopt en in 1778 afgebroken. Daarnaast een "Huis des hertogs" en een **Slotpoort** in het zuidwesten [3][7] | ✅ |
 | Hoenwaard | Weide waar de burgers vee lieten grazen en **steen bakten** [7] | ✅ |
 | Muren en poorten | Muren en poorten; een bron noemt vier stadspoorten in de 15e eeuw. Alleen de **Dijkpoort** staat er nog, de rest is verdwenen [3] | ✅ (namen ❓) |
@@ -204,3 +204,5 @@ historisch verdedigbare plek.
 21. F.A. Hoefer, *De rekeningen der stad Hattem 1460–1487*, Bijdragen en Mededeelingen van het Historisch Genootschap 16 (1895) — https://dbnl.org/tekst/_bij005189501_01/_bij005189501_01_0005.php
 22. Bestemmingsplan Binnenstad Hattem / cultuurhistorisch advies 2010 — https://ruimtelijkeplannen.nl/documents/NL.IMRO.0244.bpBinnenstad-0003/vb_NL.IMRO.0244.bpBinnenstad-0003.pdf
 20. Jacob van Deventer — https://en.wikipedia.org/wiki/Jacob_van_Deventer_(cartographer) ; https://pure.uva.nl/ws/files/37451056/RUTTE_VANNIEUWENHUYZEstedenatlas_jacob_van_deventer_full.pdf
+24. Grote of Andreaskerk (Hattem), nl.wikipedia (o.a. Spoel 1999) — https://nl.wikipedia.org/wiki/Andreaskerk_(Hattem)
+25. Voorloopige lijst der Nederlandsche monumenten, deel IV Gelderland (1915), Hattem — https://dbnl.org/tekst/_voo016voor02_01/_voo016voor02_01_0053.php

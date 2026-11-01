@@ -228,9 +228,20 @@ def castle(c):
         place("SM_Blockout_Box", px, py, g - 1.0, yaw, (L, W, 8.0 + 1.0), "Kasteel_Ringmuur", "Kasteel", "M_Debug_Brick")
 
 
+CHURCH_AXIS_DEG = -3.2          # zelfde als AXIS_DEG in Tools/Blender/generators/hattem_church.py
+
+
 def church(ch):
     cx, cy, L, W, ang = ch["rect"]
     g = ground(cx, cy)
+    # echte kerk (Tools/Blender/generators/hattem_church.py): draaipunt = middelpunt van de BAG-rechthoek
+    path = f"{HOUSE_DIR}/SM_Kerk_Hattem"
+    if eal.does_asset_exist(path):
+        actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(cx, cy, g), unreal.Rotator(0, 0, rd_yaw(CHURCH_AXIS_DEG)))
+        actor.static_mesh_component.set_static_mesh(eal.load_asset(path))
+        actor.set_actor_label("Kerk_SintAndreas")
+        actor.set_folder_path(f"{FOLDER}/Kerk")
+        return
     yaw = rd_yaw(ang)
     place("SM_Blockout_Box", cx, cy, g - 1.0, yaw, (L, W, 13.0), "Kerk_Schip", "Kerk", "M_Debug_Brick")
     place("SM_Blockout_Gable", cx, cy, g + 12.0, yaw, (L + 0.4, W + 0.8, W / 2 * math.tan(math.radians(55))), "Kerk_Dak", "Kerk")

@@ -4,6 +4,25 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-01 — Sessie 11: kerk Sint-Andreas
+- Gebruiker: de rasters zijn weg genoeg; de rest kan later bij het bouwen in Blender -> genoteerd in de roadmap, door naar
+  de kernpanden.
+- Onderzoek kerk (referentieboek §2, bronnen 24/25): basiliek (Spoel 1999), nok 24 m, toren 16,5 m tufsteen + ~8 m baksteen,
+  zadeldak tot 1611, koor 3/8 (1504), Mariakapel rechtgesloten (noord), Annakapel 3/8 (zuid). De BAG-plattegrond bevestigt
+  de kapelvormen. Plattegrond omgerekend naar de kerkas (-3,2 graden in RD); maaiveld onder de kerk is vlak (+-0,5 m).
+- `gen_materials_1535.py`: Tufsteen (onregelmatige lagen, 3 m tegel), Leien (rijen van 14 cm, 2 m), Zandsteen (Bentheimer,
+  2 m). Eerste versie tufsteen leek op hout (te fijne strepen) en zandsteen had felle roestvlekken: bijgesteld.
+- `Tools/Blender/generators/hattem_church.py` -> `Art/Blender/Era1500/Architecture/Hattem_Kerk.blend` -> `SM_Kerk_Hattem`.
+  Vensters/deuren: snijvormen (dagkanten krijgen MI_Zandsteen via Boolean EXACT met material_mode TRANSFER), glas-in-lood
+  achterin, middenstijl + twee dunne spitsboogjes (arc_bar). Daken als convexe hull (schilddak boven de 3/8-sluiting).
+  Snelle controle met Workbench-renders in Blender voordat het naar Unreal gaat (scratchpad-script render_church.py).
+- Unreal: `setup_building_materials.py` maakt MI_Tufsteen/MI_Leien/MI_Zandsteen; `setup_hattem_blockout.py` plaatst
+  `SM_Kerk_Hattem` (als die bestaat) i.p.v. de blokken; `setup_hattem_town.py` importeert ook `SM_Kerk_`. Gedraaid met
+  `UnrealEditor.exe <uproject> -ExecutePythonScript=setup_hattem_town.py` (~2 min). Opnames in -game: toren west, zuidportaal,
+  vanaf het noordoosten (eerst stond de camera in een huis/onder het maaiveld: posities nu uitgerekend vanuit de kerkas).
+
+---
+
 ## 2026-10-31 — Sessie 10: neergelegde voorwerpen opslaan
 - `UEWSaveSubsystem::RegisterDynamic(Actor)` (vóór FinishSpawning): gespawnde IEWSaveable-actors doen niet mee met de
   toestand op naam (hun naam, bijv. EWPickup_0, is niet stabiel), maar gaan als `FEWSavedDynamicActor`

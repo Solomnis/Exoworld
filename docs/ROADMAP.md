@@ -302,7 +302,16 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(toegevoegd 2026-10-31, wens gebruiker; klaar v1: baksteentegel 3,6 m, per huis een vaste verschuiving in hele
       stenen + tint, vlekken op 9/31 m (T_Ruis), opspattend vuil onderaan; landschap: gedraaide tweede laag via ruis,
       vlekken op 61 m, alle lagen naar hun gemiddelde kleur en vlak reliëf op 15-90 m)*
+      *(2026-11-01, gebruiker: "als dit later ook kan wanneer de gebouwen in Blender worden gemaakt, hoeft het nu
+      niet". Rest naar later: zwakke structuur in het gras van bovenaf (bij de optimalisatie/M2), en per gebouw
+      variatie al in Blender meegeven (vertex colors/eigen UV-verschuiving) bij de echte kernpanden en de bouwkit v2)*
 - [ ] Kernpanden: kerk met toren, molen, herberg, smidse, boerderijen, een poort
+      *(2026-11-01: **kerk klaar (v1)**: `Tools/Blender/generators/hattem_church.py` -> `SM_Kerk_Hattem` (23k driehoeken,
+      Nanite) op de BAG-plattegrond: basiliek met 5 traveeën, koor en Annakapel met 3/8-sluiting, rechtgesloten Mariakapel,
+      romaanse tufstenen toren (lisenen, rondboogfries, galmgaten) met baksteen erboven en zadeldak (spits pas 1611),
+      spitsboogvensters met maaswerk en middenstijl (echte uitsparingen via booleans), steunberen, leien. Nieuwe texturen
+      Tufsteen/Leien/Zandsteen in `gen_materials_1535.py`. Nog: interieur (gewelven, koorhek) bij "huizen betreedbaar",
+      dakruiter/haan, kerkhof met muur. Volgende: de Dijkpoort, dan herberg, smidse, boerderij, molen)*
 - [ ] Rekwisieten: tonnen, karren, gereedschap, aardewerk, kaarsen, marktkramen (Blender)
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
 - [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)

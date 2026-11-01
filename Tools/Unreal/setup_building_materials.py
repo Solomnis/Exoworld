@@ -5,7 +5,7 @@ instantie per oppervlak, en M_EW_GlasInLood (ruitjes van lood, procedureel).
 Bronnen:  Art/Textures/Era1500/<naam>/T_<naam>_D/N/ARM.png + tile.json  (Tools/Textures/gen_materials_1535.py)
           Art/Textures/Shared/Bouw/<id>/...  (Tools/Terrain/download_ground_textures.py --bouw, Poly Haven CC0)
 Instanties (namen = materiaalslots in Blender): MI_Baksteen_Klein, MI_Baksteen_Groot, MI_Riet, MI_Pannen,
-MI_Eiken, MI_Leem, MI_GlasInLood.  Meshes hebben UV's op wereldmaat (1 UV = 1 m).
+MI_Tufsteen, MI_Leien, MI_Zandsteen, MI_Eiken, MI_Leem, MI_GlasInLood.  Meshes hebben UV's op wereldmaat (1 UV = 1 m).
 
 Gebruik (editor):  py "<repo>/Tools/Unreal/setup_building_materials.py"
 """
@@ -191,7 +191,7 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
 
 def main():
     gen = {}
-    for name in ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen"):
+    for name in ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen"):
         folder = GEN / name
         tex = {k: import_texture(folder / f"T_{name}_{k}.png", f"{TEX_DIR}/{name}", kind)
                for k, kind in (("D", "color"), ("N", "normal"), ("ARM", "masks"))}
@@ -199,7 +199,8 @@ def main():
     ruis = import_texture(GEN / "Ruis" / "T_Ruis.png", f"{TEX_DIR}/Ruis", "masks")
     master = master_surface(gen["Baksteen_Klein"][0], ruis)
     # verschuiving per huis in hele stenen/pannen (m): strek + voeg, twee lagen; pannen: dekbreedte, latafstand
-    modules = {"Baksteen_Klein": (0.24, 0.12), "Baksteen_Groot": (0.30, 0.18), "Pannen": (0.20, 0.28), "Riet": (0.0, 0.0)}
+    modules = {"Baksteen_Klein": (0.24, 0.12), "Baksteen_Groot": (0.30, 0.18), "Pannen": (0.20, 0.28), "Riet": (0.0, 0.0),
+               "Tufsteen": (0.0, 0.0), "Leien": (0.0, 2.0 / 14), "Zandsteen": (0.0, 0.0)}
     for name, (tex, size) in gen.items():
         instance(f"MI_{name}", master, tex, size, module=modules[name])
     sources = json.loads((BOUW / "sources.json").read_text(encoding="utf-8"))
@@ -211,7 +212,7 @@ def main():
     glass = glass_lead()
     gi = recreate("MI_GlasInLood", unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(gi, glass); eal.save_loaded_asset(gi)
-    unreal.log_warning("[EW] bouwmaterialen klaar: M_EW_Surface + 6 instanties, M_EW_GlasInLood")
+    unreal.log_warning("[EW] bouwmaterialen klaar: M_EW_Surface + 9 instanties, M_EW_GlasInLood")
 
 
 main()

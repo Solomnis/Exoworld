@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-10-31
+**Laatst bijgewerkt:** 2026-11-01
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -55,6 +55,10 @@
   voorwerp in de hand), neerleggen (G), zitten op een bank (`AEWSeat`), ladders (`AEWLadder`, W/S, Shift sneller,
   bovenaan over de rand), klimmen zonder clippen (schuiven vloeit in elkaar over), schouder-botsing, wegduwen
   (`AEWPushable`, eigen duw op gewicht, twee handpalmen op de kist).
+- **Kerk Sint-Andreas (1535) v1** (2026-11-01): basiliek met tufstenen romaanse toren (zadeldak), koor en kapellen op de
+  BAG-plattegrond, echte vensteruitsparingen met maaswerk, leien. `Tools/Blender/generators/hattem_church.py`, geplaatst door
+  `setup_hattem_blockout.py` (alles: `setup_hattem_town.py`). Gecontroleerd met opnames in het spel.
+- **Tegen herhalende patronen** (2026-10-31): per huis eigen verschuiving/tint/vlekken; landschap met gedraaide tweede laag.
 - **Huizen van Hattem v1** (2026-10-31): 270 echte huizen op de BAG-percelen (houten voorgevels en trapgevels,
   riet/pannen, kruiskozijnen met glas-in-lood en luiken), eigen 1535-texturen (baksteen staand verband, riet,
   holle pannen). Opnieuw maken: zie roadmap (bouwkit) en `Tools/Unreal/setup_hattem_town.py`.
@@ -87,7 +91,7 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (volgorde van ROADMAP fase 1)
-1. Kernpanden: kerk met tufstenen toren, stadsmuur + poorten (Dijkpoort, Hoenwaardsche poort), torens, kasteel
-   (nu nog blokken), daarna molen, herberg, smidse, boerderijen (roadmap fase 2).
+1. Kernpanden: kerk is klaar (v1). Volgende: de Dijkpoort (zonder de torentjes van 1908), daarna herberg, smidse,
+   boerderij (los hoes), watermolen. Stadsmuur, overige poorten, torens en kasteel zijn nog blokken.
 2. Daarna rekwisieten, PCG (bosrand, hagen), tijd/weer, water en belichting.
 Ideeën voor later staan in de backlog van de roadmap (o.a. zwaar dragen, op één knie, van bovenaf een ladder op).

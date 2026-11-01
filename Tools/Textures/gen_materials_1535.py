@@ -4,6 +4,12 @@ Genereert historische oppervlakken voor 1535 als PBR-texturen (naadloos herhalen
   Baksteen_Groot   staand verband, 29 x 14 x 8 cm, voeg 1 cm (muren, poorten, kerk)
   Riet             rieten dak: stengels van nok naar goot, verweerd
   Pannen           holle pannen (S-profiel), rode rivierklei, overlappende rijen
+  Tufsteen         romaanse kerktoren: grijsbeige blokken in onregelmatige lagen
+  Leien            rechthoekige leien (kerkdaken)
+  Zandsteen        Bentheimer zandsteen (omlijstingen, afdekkingen)
+  Tufsteen         romaanse kerktoren: grijsbeige blokken in onregelmatige lagen
+  Leien            rechthoekige leien (kerkdaken)
+  Zandsteen        Bentheimer zandsteen (omlijstingen, afdekkingen)
 Per oppervlak: <naam>_D.png (kleur, sRGB), _N.png (normal, DirectX), _ARM.png (AO/ruwheid/metaal), _H.png (hoogte)
 en tile.json met de maat van één tegel in meters (het materiaal schaalt daarop).
 
@@ -223,7 +229,136 @@ def pantiles(seed=11):
     save("Pannen", sq(color), sq(height) * RES / max(Wp, Hp), sq(rough), [W_cm / 100, H_cm / 100], 1.0)
 
 
+# --- tufsteen (romaanse kerktoren) -----------------------------------------------------------------
+def courses_blocks(Wcm, Hcm, h_range, l_range, joint, rng, px):
+    """Onregelmatige blokken in lagen, naadloos: lagen tellen op tot Hcm, blokken per laag tot Wcm.
+    Geeft per pixel: blok-id, afstand tot de blokrand (cm), steen ja/nee."""
+    hs = rng.uniform(*h_range, size=64)
+    n = max(1, int(round(Hcm / hs.mean())))
+    hs = hs[:n] * Hcm / hs[:n].sum()
+    edges_y = np.concatenate([[0], np.cumsum(hs)])
+    Wp, Hp = int(round(Wcm * px)), int(round(Hcm * px))
+    yy, xx = np.mgrid[0:Hp, 0:Wp] / px
+    xx = xx + (tile_noise((Hp, Wp), 3, rng) - 0.5) * 0.8
+    yy = (yy + (tile_noise((Hp, Wp), 3, rng) - 0.5) * 0.6) % Hcm
+    course = np.clip(np.searchsorted(edges_y, yy, side="right") - 1, 0, n - 1)
+    in_y = yy - edges_y[course]
+    ch = hs[course]
+    ids = np.zeros((Hp, Wp), "i8"); in_x = np.zeros((Hp, Wp)); bl = np.zeros((Hp, Wp))
+    for c in range(n):
+        ls = rng.uniform(*l_range, size=64)
+        m = max(1, int(round(Wcm / ls.mean())))
+        ls = ls[:m] * Wcm / ls[:m].sum()
+        ex = np.concatenate([[0], np.cumsum(ls)])
+        sel = course == c
+        xs = (xx[sel] - rng.uniform(0, Wcm)) % Wcm
+        k = np.clip(np.searchsorted(ex, xs, side="right") - 1, 0, m - 1)
+        ids[sel] = c * 1000 + k; in_x[sel] = xs - ex[k]; bl[sel] = ls[k]
+    is_stone = (in_y < ch - joint) & (in_x < bl - joint)
+    edge = np.minimum.reduce([in_x, bl - joint - in_x, in_y, ch - joint - in_y])
+    return ids, edge, is_stone, (Wp, Hp)
+
+
+def per_id(ids, rng, fn):
+    u, inv = np.unique(ids, return_inverse=True)
+    vals = np.array([fn() for _ in u])
+    return vals[inv.reshape(ids.shape)]
+
+
+def to_square(a, size):
+    if a.ndim == 3:
+        return np.stack([np.asarray(Image.fromarray(a[..., i].astype("f4")).resize((RES, RES), Image.BILINEAR)) for i in range(a.shape[2])], -1)
+    return np.asarray(Image.fromarray(a.astype("f4")).resize((RES, RES), Image.BILINEAR))
+
+
+def tuff(seed=31):
+    """Rijnlandse tufsteen: grijsbeige, poreus, lagen van 15-28 cm, blokken 25-60 cm, dunne kalkvoeg, verweerd."""
+    rng = np.random.default_rng(seed)
+    W_cm = H_cm = 300.0
+    px = RES / W_cm
+    ids, edge, stone, (Wp, Hp) = courses_blocks(W_cm, H_cm, (15, 28), (25, 60), 1.0, rng, px)
+    def tone():
+        r = rng.random()
+        if r < 0.12:
+            return srgb_to_lin((128, 124, 108)) * rng.uniform(0.8, 1.0)       # donkerder, groenig grijs
+        if r < 0.22:
+            return srgb_to_lin((164, 152, 124)) * rng.uniform(0.9, 1.05)      # geliger
+        return srgb_to_lin((156, 148, 128)) * rng.uniform(0.82, 1.12)
+    col = per_id(ids, rng, tone)
+    grain = tile_noise((Hp, Wp), 0.8, rng)
+    pores = tile_noise((Hp, Wp), 1.2, rng) > 0.8                              # gaatjes en puimsteenkorrels
+    specks = tile_noise((Hp, Wp), 0.6, rng) > 0.9
+    col = col * (0.8 + 0.3 * grain[..., None]) * (0.9 + 0.2 * tile_noise((Hp, Wp), 6, rng)[..., None])
+    col = np.where(pores[..., None], col * 0.6, col)
+    col = np.where(specks[..., None], srgb_to_lin((70, 66, 60)), col)
+    # verwering: afgeronde, afgesleten randen, donkere strepen van regenwater
+    streak = ndimage.gaussian_filter(rng.standard_normal((Hp, Wp)), (90, 18), mode="wrap")
+    streak = (streak - streak.min()) / (streak.max() - streak.min())
+    col = col * (0.88 + 0.18 * streak[..., None]) * (0.85 + 0.25 * tile_noise((Hp, Wp), 50, rng)[..., None])
+    mortar = srgb_to_lin((150, 146, 134)) * (0.7 + 0.3 * tile_noise((Hp, Wp), 2, rng)[..., None])
+    color = np.where(stone[..., None], col, mortar)
+    bevel = np.clip(edge / 2.0, 0, 1)                                          # sterk afgerond (zacht gesteente)
+    height = np.where(stone, 1.0 * np.sqrt(bevel) - pores * 0.25 + 0.15 * tile_noise((Hp, Wp), 4, rng), 0.0) * px
+    rough = np.where(stone, 0.9 + 0.08 * grain, 0.95)
+    save("Tufsteen", to_square(color, RES), to_square(height, RES) * RES / max(Wp, Hp), to_square(rough, RES),
+         [W_cm / 100, H_cm / 100], 1.0)
+
+
+# --- leien (kerkdak) ------------------------------------------------------------------------------
+def slates(seed=41):
+    """Rechthoekige leien in rijen (U langs de nok, V langs de helling), blauwgrijs, hier en daar korstmos."""
+    rng = np.random.default_rng(seed)
+    W_cm = H_cm = 200.0
+    gauge = H_cm / 14                                                          # ~14 cm zichtbaar per rij
+    px = RES / W_cm
+    yy, xx = np.mgrid[0:RES, 0:RES] / px
+    row = (yy // gauge).astype(int)
+    v = (yy - row * gauge) / gauge
+    ids = np.zeros((RES, RES), "i8"); u = np.zeros((RES, RES)); wid = np.zeros((RES, RES))
+    for r in range(14):
+        ls = rng.uniform(18, 30, size=32)
+        m = max(1, int(round(W_cm / ls.mean())))
+        ls = ls[:m] * W_cm / ls[:m].sum()
+        ex = np.concatenate([[0], np.cumsum(ls)])
+        sel = row == r
+        xs = (xx[sel] + rng.uniform(0, W_cm)) % W_cm
+        k = np.clip(np.searchsorted(ex, xs, side="right") - 1, 0, m - 1)
+        ids[sel] = r * 100 + k; u[sel] = (xs - ex[k]) / ls[k]; wid[sel] = ls[k]
+    col = per_id(ids, rng, lambda: srgb_to_lin((62, 66, 74)) * rng.uniform(0.7, 1.25) * np.array([1, 1, rng.uniform(0.9, 1.1)]))
+    gap = (u * wid < 0.35) | ((1 - u) * wid < 0.35)                            # spleet tussen twee leien
+    shadow = np.clip((1.0 - v) / 0.12, 0, 1)                                   # schaduw onder de rij erboven
+    col = col * (0.85 + 0.25 * tile_noise((RES, RES), 1.0, rng)[..., None]) * (0.5 + 0.5 * shadow[..., None])
+    col = np.where(gap[..., None], col * 0.35, col)
+    lichen = (tile_noise((RES, RES), 5, rng) > 0.8) & (tile_noise((RES, RES), 40, rng) > 0.55)
+    col = np.where(lichen[..., None], srgb_to_lin((120, 122, 92)), col)
+    height = (v * 0.6 - gap * 0.3 + 0.1 * tile_noise((RES, RES), 2, rng)) * px
+    rough = np.where(lichen, 0.95, 0.55 + 0.2 * tile_noise((RES, RES), 6, rng))
+    save("Leien", col, height, rough, [W_cm / 100, H_cm / 100], 1.0)
+
+
+# --- Bentheimer zandsteen (omlijstingen, afdekkingen) ---------------------------------------------
+def sandstone(seed=51):
+    rng = np.random.default_rng(seed)
+    size = 200.0
+    px = RES / size
+    grain = tile_noise((RES, RES), 0.7, rng)
+    bed = ndimage.gaussian_filter(rng.standard_normal((RES, RES)), (2, 60), mode="wrap")   # fijne gelaagdheid
+    bed = (bed - bed.min()) / (bed.max() - bed.min())
+    iron = tile_noise((RES, RES), 25, rng)
+    col = srgb_to_lin((196, 176, 136)) * (0.85 + 0.2 * grain[..., None]) * (0.92 + 0.12 * bed[..., None])
+    rust = np.clip((iron - 0.55) / 0.3, 0, 1)[..., None] * 0.5
+    col = col * (1.0 - rust * np.array([0.0, 0.15, 0.3]))                                  # zachte roestzweem
+    soot = tile_noise((RES, RES), 60, rng)
+    col = col * (0.75 + 0.3 * soot[..., None])                                             # grijs verweerd
+    height = (0.3 * grain + 0.4 * bed + 0.3 * tile_noise((RES, RES), 6, rng)) * px * 0.3
+    rough = 0.8 + 0.12 * grain
+    save("Zandsteen", col, height, rough, [size / 100, size / 100], 1.0)
+
+
 MAKERS = {
+    "Tufsteen": tuff,
+    "Leien": slates,
+    "Zandsteen": sandstone,
     # tegels van ~3,6 m: dezelfde steen komt veel minder vaak terug (per huis verschuift het materiaal nog)
     "Baksteen_Klein": lambda: bricks("Baksteen_Klein", 23, 11, 5, 1, 15, 30, 1),
     "Baksteen_Groot": lambda: bricks("Baksteen_Groot", 29, 14, 8, 1, 12, 20, 2),
