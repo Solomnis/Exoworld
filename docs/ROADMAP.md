@@ -336,6 +336,18 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen)
 - [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
 - [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
+- [ ] **MotionBricks (NVIDIA) uitproberen** voor extra/betere animaties
+      *(toegevoegd 2026-11-01, voorstel gebruiker; code staat in `Downloads/motionbricks-main`. Bevindingen: generatief
+      model (~200M parameters, ~380 MB per ONNX-model) dat vanuit 4 recente poses + 1-4 doelposes 0,6-1,9 s beweging maakt
+      (30 Hz); code Apache 2.0, modellen NVIDIA Open Model Agreement (commercieel toegestaan); de BVH-voorbeeldclips alleen
+      voor evaluatie (niet in het spel). Geen Unreal-plugin: alleen een Python-runtime met TensorRT. GPU-tijd 1,3 ms (FP16)
+      per generatie op een RTX 4090, op onze RTX 2070 SUPER naar schatting 3-5 ms: dat past niet naast ons budget van
+      16,6 ms als het in het spel draait. Eigen skelet (SOMA, 30 gewrichten, Y-up) -> retargeten naar ons skelet.
+      Plan: (1) **offline** gebruiken: met de editors overgangen en interacties maken die we missen (knielen in de kerk,
+      over een hek stappen, zwaar dragen, zitten op een rand), als BVH exporteren, in Unreal retargeten (IK Retargeter)
+      en toevoegen aan de Motion Matching-database of als montage; (2) pas daarna eventueel **in het spel** via Unreal NNE
+      (ONNX) voor alleen de speler, eerst meten. Eerst nodig: `git clone` + `git lfs pull` (de ZIP-download bevat alleen
+      LFS-verwijzingen, geen modellen) en Python/uv)*
 - [ ] Reacties: NPC's merken de speler op, roddelen, reageren op misdaad en vreemd gedrag
 - [ ] **Huizen betreedbaar (1535):** de meeste huizen in Hattem kun je binnenlopen (echte deur, binnenmuren,
       verdiepingen, trap/ladder naar de zolder). De inrichting wordt pas gegenereerd als de speler in de buurt komt
