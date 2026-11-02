@@ -12,6 +12,7 @@ Stappen (alles opnieuw te maken; Content/ staat niet in git):
        via een wijzigingsbestand in Saved/EWTrees, bakt de stamtexturen en exporteert met `ew.PVExport`
        (plugin Plugins/EWVegetationTools). Klaar = "[EW] PVExport wachtrij leeg"; met --quit sluit de editor dan.
 Opties: --only SK_Eik_A,SK_Beuk_A   --skip-prepare (geen import van texturen/takjes)   --sweep (proefreeks SWEEP)
+        --static (zelfde bomen als StaticMesh SM_<Soort>_<X>: verre bomen zonder wind)
 """
 import runpy
 import sys
@@ -204,6 +205,9 @@ def run():
             continue
         rel = write_overrides(name, soort, kind, seed, extra)
         cmd = f"ew.PVExport {dst} {BASE} {name} bake @{rel}"
+        if "--static" in args:
+            # statische variant (SM_<naam>) voor bomen verder weg: geen botten/wind, goedkoper (zie SESSION_LOG sessie 12)
+            cmd = f"ew.PVExport {dst} {BASE} SM_{name.split('_', 1)[1]} static bake @{rel}"
         unreal.log(f"[EW] {cmd}")
         unreal.SystemLibrary.execute_console_command(None, cmd)
         count += 1

@@ -103,8 +103,9 @@
   SK_Meidoorn_A-B), ~7 MB per boom, 6-20 s export per boom; `r.Nanite.Foliage=1` staat aan.
 
 1. ~~Vorm bijstellen~~ klaar (2026-11-02): eik breed uitwaaierend (~15-18 m), beuk dicht (~15 m), berk slank (~14 m).
-2. **Wind en prestaties meten** (een rij bomen + gras in het weiland). Meidoorn mag nog wat dichter.
-3. Verspreiden: hagen langs erven en paden, bosrand op de Veluwerand, keien op de heide, rommel rond huizen.
+2. ~~Wind en prestaties~~ klaar (2026-11-02): zie `docs/perf/2026-11-02_bomen_samenvatting.md`. Wind werkt alleen via
+   InstancedSkinnedMesh + DynamicWind-provider; dichtbij SK_ met wind, verder weg SM_ statisch.
+3. **Verspreiden** (volgende stap): hagen langs erven en paden, bosrand op de Veluwerand, keien op de heide, rommel rond huizen.
 4. Daarna de rest van fase 2 (tijd van de dag + weer, water, belichting, meting M2).
 
 **Werkwijze die goed ging (sessie 11-12):**
@@ -112,6 +113,8 @@
   `-EWExec="py @Tools/Unreal/<script>.py ..."`; opnames uit de editor: `python Tools/Scripts/ue_mcp.py shot x y z pitch yaw uit.png`.
 - Opnames: `ue_mcp.py shot` rendert eerst 15 opwarmbeelden. Een editor op de achtergrond rendert alleen bij een opname en
   Nanite laadt pas detail tijdens het renderen; zonder opwarmen lijken bomen voxelblokjes.
+- In het spel testen zonder de kaart te veranderen: `ew.TestTrees <n> [min_m] [max_m] [zaadje] [hoek] [isk|skel|sm]`;
+  weilandcamera: `ew.After 18 ghost,ew.After 19 BugItGo -46000 0 727 -6 -129.8 0`.
 - Console-commando's in de draaiende editor: `python Tools/Scripts/ue_mcp.py cmd "<commando>"` (bestand Saved/EWCommands.txt).
 - De gebruiker mag de editor laten sluiten/openen (toestemming 2026-11-01); scripts via
   `UnrealEditor.exe <uproject> -ExecutePythonScript=<script>`, opnames via een los `-game`-proces met

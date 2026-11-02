@@ -47,6 +47,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   berk R2 (zwaartekracht 3,4, 55 cycli, takken max 4 m) en R3 (hangender, Gravity-node 0,5). Vastgelegd in SPECIES_TREE en
   VARIANTS; beuk/berk-PV-kopieen eerst verwijderd zodat oude waarden (PlantTargetLength 30) niet blijven hangen.
   Eindresultaat: eik 15-18 m / ~14 m breed, beuk 15-16 m / 13-16 m, berk 14-15 m / 9-10 m, struiken ~2,8 m.
+- Wind en prestaties (een hulpagent zocht DynamicWind uit in de engine-bron): geen windactor nodig, maar wind werkt
+  alleen op een UInstancedSkinnedMeshComponent met `SetTransformProvider(UDynamicWindData)`; een SkeletalMeshActor beweegt
+  niet. Nieuw `ew.TestTrees` (ExoworldWorld) in modi isk/skel/sm; `setup_trees_pve.py --static` maakt SM_-varianten.
+  Metingen in `docs/perf/2026-11-02_bomen_samenvatting.md`. Valkuil: de perf-runs schrijven geen Saved/Logs; daarom
+  elke modus ook met een losse -game-opname gecontroleerd. Windbeweging bewezen met twee opnames 1 s uit elkaar (verschilbeeld).
 
 ---
 
