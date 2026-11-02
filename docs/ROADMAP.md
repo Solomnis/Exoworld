@@ -375,11 +375,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             Optimaliseren bij M2: lichtere grasmeshes (nu ~100k driehoeken per pol), dichtheid/afstand per profiel*
       - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar via de **Procedural Vegetation Editor** (keuze
             gebruiker 2026-11-01; presets Leaf_Tree_01-04/Shrub_01, Nanite-foliage met wind)*
-            *(**volgende sessie begint hier**: plugin aanzetten, exportroute uitzoeken, varianten maken; zie STATUS)*
             - [x] *Exportroute (2026-11-02): eigen plugin `Plugins/EWVegetationTools` met `ew.PVExport`/`ew.PVInfo` en de
                   opstartoptie `-EWExec` (de exporter van Epic is privé: kopie via `Tools/Unreal/vendor_pv_export.py`)*
             - [x] *Omweg (2026-11-02): `r.Nanite.Foliage=1` in DefaultEngine.ini; zonder dit voegt de exporter alle bladeren
                   samen tot één mesh van ~1 GB per boom*
+            - [x] *Soorten v1 (2026-11-02): eigen bladeren (make_leaves.py) en takjes als geometrie (twigs_1535.py), schors van
+                  Poly Haven gebakken per soort; 11 varianten geexporteerd (`setup_trees_pve.py`): eik 3, beuk 2, berk 2,
+                  hazelaar 2, meidoorn 2 (struiken voor hagen)*
+            - [ ] *Vorm bijstellen (**volgende sessie begint hier**): eik heeft een te smalle ronde kroon (6-7 m breed, moet
+                  breed uitwaaieren), beuk te ijl en slungelig (moet de dichtste zijn), berk te kaal; parameters in
+                  `SPECIES_TREE`, kijken met `preview_trees.py` + `ue_mcp.py shot`*
+            - [ ] *Wind (DynamicWind, standaard boom-windinstellingen zitten al in de export) en prestaties meten*
       - [ ] *Verspreiden van de grotere dingen (regels in Python zoals de rekwisieten, of PCG): brandnetels/onkruid/rommel
             rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
             zwerfkeien op de heide, niets op paden/water/in gebouwen*

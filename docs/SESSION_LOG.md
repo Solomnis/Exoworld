@@ -4,6 +4,37 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-02 — Sessie 12: bomen en hagen met de Procedural Vegetation Editor
+- Plugin `ProceduralVegetationEditor` + `DynamicWind` aangezet. De exporter van Epic (`PV::Export::ExportCollectionAsMesh`)
+  zit privé in de editor-DLL -> eigen plugin `Plugins/EWVegetationTools` met een kopie (`Tools/Unreal/vendor_pv_export.py`,
+  opnieuw draaien na een engine-update) en de commando's `ew.PVInfo <asset>`, `ew.PVExport <asset> <map> <naam>
+  [static|skeletal] [bake] [Node.Pad=Waarde | @bestand]`, `ew.PVQuitWhenDone`. Graaf doorrekenen zoals de PVE-tests:
+  `UPCGDefaultExecutionSource` + inspectie, data van de Export-node.
+- Opstartoptie `-EWExec="cmd;cmd"` (ook `py @Tools/...`): `-ExecCmds` werkt niet in de editor en `-ExecutePythonScript`
+  sluit de editor meteen na het script (asynchrone export werd afgebroken). De Unreal-MCP heeft geen console-tool.
+- Valkuilen: (1) zonder `r.Nanite.Foliage=1` voegt de exporter alle bladeren samen: 1,08 GB per boom en 4 min; met: 6,7 MB,
+  27 s. Na het aanzetten compileert de editor een tijd shaders. (2) Bij het opstarten is de asset-registry nog niet klaar:
+  `wait_for_completion()`; `does_asset_exist` gaf toch onwaar -> bestaande PV-kopie hergebruiken. (3) De exporter maakt
+  onderdelen `SKM_<takje>` naast de takjes; die moeten mee opgeslagen worden, anders geen bladeren na een herstart.
+  (4) Direct na het openen tekent Nanite de boom als voxelblokjes (data nog niet gestreamd/gebouwd); na ~1 min goed.
+- Soortdata: de JSON-groeidata van Epic (beuk, hazelaar, esp, esdoorn) hoort bij het verouderde preset-systeem en wordt
+  niet geladen. Soorten dus zelf: groeiparameters per soort (`SPECIES_TREE` in `setup_trees_pve.py`), eigen bladeren,
+  eigen schors.
+- Bladeren: `Tools/Vegetation/make_leaves.py` tekent per soort een atlas (2x2) met vorm, nerven, kleur, normal en
+  doorschijnendheid, plus de omtrek als rijen (JSON). Eerste versies: eik/meidoorn waren onderaan het breedst (vorm piekte
+  op 28% van de lengte) en de berkenschors had ronde vlekken -> bijgesteld (lenticellen als liggende streepjes).
+  `twigs_1535.py` (Blender) bouwt per soort 3 takjes met bladeren als echte geometrie langs die omtrek (zoals de takjes
+  van Epic: geen alfa, sneller met Nanite), ~550-1650 vlakken. Materialen: kinderen van de PVE-voorbeeldmaterialen
+  (master MA_Foliage_Trees; "Normal" = RG normal + B doorschijnendheid; VT-texturen).
+- Schors (Poly Haven CC0, `download_ground_textures.py --schors`): eik jolcham_oak_bark_01, beuk japanese_hackberry_bark,
+  hazelaar sakura_bark, meidoorn trident_maple_bark, berk afgeleid van sakura. Gebakken met de TrunkTextureSetup-node
+  (Mode=TextureCreate + `BakeTextures()`, wel geexporteerd) -> T_Stam_<Soort>.
+- Kijken: `Tools/Unreal/preview_trees.py` zet de bomen op een rij in L_Proving_Flat (niet opgeslagen), opnames met
+  `python Tools/Scripts/ue_mcp.py shot x y z pitch yaw uit.png` (Git Bash: `MSYS_NO_PATHCONV=1` bij /Game-paden).
+- Eerste eik: 10,6 m en te ijl -> hoger, dikkere stam, twijgen dichter op elkaar.
+
+---
+
 ## 2026-11-01 — Sessie 11: kerk Sint-Andreas
 - Gebruiker: de rasters zijn weg genoeg; de rest kan later bij het bouwen in Blender -> genoteerd in de roadmap, door naar
   de kernpanden.

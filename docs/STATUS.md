@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-01 (einde sessie 11)
+**Laatst bijgewerkt:** 2026-11-02 (sessie 12)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -94,25 +94,23 @@
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
-## Eerstvolgende stappen (fase 2, roadmappunt "PCG-regels")
-**Stand 2026-11-01 (einde sessie 11):** kernpanden v1 klaar (kerk, Dijkpoort, herberg, smidse, 4 boerderijen,
-watermolen), rekwisieten v1 klaar (64 geplaatst), bodembegroeiing + Landscape Grass klaar (57 fps in het weiland,
-64 zonder gras). Alles staat in Unreal en is met opnames gecontroleerd.
+## Eerstvolgende stappen (fase 2, roadmappunt "PCG-regels" -> bomen en hagen)
+**Stand 2026-11-02 (sessie 12):** bomen en hagen uit de Procedural Vegetation Editor werken van begin tot eind met scripts:
+- plugin `Plugins/EWVegetationTools` (`ew.PVExport`, `ew.PVInfo`, `ew.PVQuitWhenDone`, opstartoptie `-EWExec`);
+- bladeren per soort (`Tools/Vegetation/make_leaves.py`), takjes (`twigs_1535.py` -> Export-BlenderAssets), schors
+  (`download_ground_textures.py --schors`), alles samen: `UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_trees_pve.py --quit"`;
+- 11 varianten in `/Game/Exoworld/Era1500/Vegetation/Trees` (SK_Eik_A-C, SK_Beuk_A-B, SK_Berk_A-B, SK_Hazelaar_A-B,
+  SK_Meidoorn_A-B), ~7 MB per boom, 6-20 s export per boom; `r.Nanite.Foliage=1` staat aan.
 
-1. **Bomen en hagen met de Procedural Vegetation Editor** (keuze gebruiker):
-   - plugin `ProceduralVegetationEditor` (experimenteel) aanzetten in `ExoWorld.uproject`, editor herstarten;
-   - uit de presets `PVE_Preset_Leaf_Tree_01..04` en `PVE_Preset_Shrub_01` varianten maken voor eik, beuk, berk,
-     meidoorn/hazelaar (haag) en exporteren naar Nanite-foliage (eerst uitzoeken of exporteren via Python kan;
-     de exporter is privé, dus mogelijk via de editor-UI of een eigen C++-hulpje in `ExoworldEditor`);
-   - wind (DynamicWind) en prestaties meten.
-2. **Verspreiden** (regels in Python zoals `build_props`, of PCG): hagen langs erven en paden, bosrand op de
-   Veluwerand (bomen + varens/dood hout), zwerfkeien op de heide, brandnetels/rommel rond huizen en erven,
-   modder op looproutes; niets op paden, water of in gebouwen.
-3. Daarna de rest van fase 2: tijd van de dag + weer, water (IJssel, gracht, beek bij de molen met vijver/dam),
-   belichting (donkere nachten, vuur- en kaarslicht, smidsvuur), prestatiemeting M2 + optimalisatie
-   (lichtere grasmeshes, render thread zit nu op ~17 ms in het weiland).
+1. **Vorm bijstellen** (eik breder uitwaaieren, beuk dichter, berk voller) met `preview_trees.py` + `ue_mcp.py shot`.
+2. Wind en prestaties meten (een rij bomen + gras in het weiland).
+3. Verspreiden: hagen langs erven en paden, bosrand op de Veluwerand, keien op de heide, rommel rond huizen.
+4. Daarna de rest van fase 2 (tijd van de dag + weer, water, belichting, meting M2).
 
-**Werkwijze die goed ging (sessie 11):**
+**Werkwijze die goed ging (sessie 11-12):**
+- Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met
+  `-EWExec="py @Tools/Unreal/<script>.py ..."`; opnames uit de editor: `python Tools/Scripts/ue_mcp.py shot x y z pitch yaw uit.png`.
+- Nanite-bomen pas ~1 min na het openen beoordelen (eerst voxelblokjes).
 - De gebruiker mag de editor laten sluiten/openen (toestemming 2026-11-01); scripts via
   `UnrealEditor.exe <uproject> -ExecutePythonScript=<script>`, opnames via een los `-game`-proces met
   `ew.After`/`BugItGo`/`HighResShot` (posities uitrekenen vanuit RD-coördinaten, straten zijn smal).
