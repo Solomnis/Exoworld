@@ -69,3 +69,7 @@ Art/Textures/Shared/Bouw/*/
 
 # gedownloade begroeiing (Tools/Terrain/download_vegetation.py)
 Art/Vegetation/
+
+# schors (Poly Haven) en zelfgemaakte bladtexturen: opnieuw te maken met de scripts
+Art/Textures/Shared/Schors/*/
+Art/Textures/Shared/Blad/

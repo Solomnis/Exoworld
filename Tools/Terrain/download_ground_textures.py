@@ -4,7 +4,7 @@ Downloadt de bodemtexturen voor het landschap van Poly Haven (CC0, https://polyh
 Per texture: kleur (diff), normal in DirectX-vorm (nor_dx), ARM (AO/ruwheid/metaal) en hoogte (disp), 2K JPG.
 Uitvoer: Art/Textures/Shared/Landscape/<id>/  +  sources.json (maat in m, auteurs, licentie).
 
-Gebruik:  python download_ground_textures.py
+Gebruik:  python download_ground_textures.py [--bouw | --schors]
 """
 import json
 import urllib.request
@@ -28,6 +28,13 @@ BUILD = {
     "Eiken": "weathered_brown_planks",
     "Leem": "white_rough_plaster",
 }
+# schors voor de PVE-bomen (gebruik: --schors); berk wordt in Tools/Vegetation/make_leaves.py van sakura afgeleid
+BARK = {
+    "Eik": "jolcham_oak_bark_01",
+    "Beuk": "japanese_hackberry_bark",
+    "Hazelaar": "sakura_bark",
+    "Meidoorn": "trident_maple_bark",
+}
 MAPS = {"Diffuse": "diff", "nor_dx": "nor_dx", "arm": "arm", "Displacement": "disp"}
 
 
@@ -50,6 +57,8 @@ def main():
     layers = LAYERS
     if "--bouw" in sys.argv:
         OUT, layers = REPO / "Art/Textures/Shared/Bouw", BUILD
+    if "--schors" in sys.argv:
+        OUT, layers = REPO / "Art/Textures/Shared/Schors", BARK
     OUT.mkdir(parents=True, exist_ok=True)
     sources = {}
     for layer, asset in layers.items():

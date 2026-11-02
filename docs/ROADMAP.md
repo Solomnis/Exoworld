@@ -376,6 +376,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar via de **Procedural Vegetation Editor** (keuze
             gebruiker 2026-11-01; presets Leaf_Tree_01-04/Shrub_01, Nanite-foliage met wind)*
             *(**volgende sessie begint hier**: plugin aanzetten, exportroute uitzoeken, varianten maken; zie STATUS)*
+            - [x] *Exportroute (2026-11-02): eigen plugin `Plugins/EWVegetationTools` met `ew.PVExport`/`ew.PVInfo` en de
+                  opstartoptie `-EWExec` (de exporter van Epic is privé: kopie via `Tools/Unreal/vendor_pv_export.py`)*
+            - [x] *Omweg (2026-11-02): `r.Nanite.Foliage=1` in DefaultEngine.ini; zonder dit voegt de exporter alle bladeren
+                  samen tot één mesh van ~1 GB per boom*
       - [ ] *Verspreiden van de grotere dingen (regels in Python zoals de rekwisieten, of PCG): brandnetels/onkruid/rommel
             rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
             zwerfkeien op de heide, niets op paden/water/in gebouwen*

@@ -34,6 +34,8 @@ def run():
         only = set(args[args.index("--only") + 1].split(","))
 
     lib = unreal.EditorAssetLibrary
+    # bij het opstarten (-EWExec) is de asset-registry nog aan het scannen
+    unreal.AssetRegistryHelpers.get_asset_registry().wait_for_completion()
     if not lib.does_directory_exist(PV_DIR):
         lib.make_directory(PV_DIR)
 
@@ -42,9 +44,9 @@ def run():
         if only and v["name"] not in only:
             continue
         dst = f"{PV_DIR}/PV_{v['name'].split('_', 1)[1]}"
-        if lib.does_asset_exist(dst):
-            lib.delete_asset(dst)
-        if not lib.duplicate_asset(SAMPLES[v["src"]], dst):
+        # bestaat de kopie al, dan die hergebruiken (de wijzigingen hieronder zijn absolute waarden);
+        # verwijderen lukt bij het opstarten niet betrouwbaar
+        if unreal.load_asset(dst) is None and not lib.duplicate_asset(SAMPLES[v["src"]], dst):
             unreal.log_error(f"[EW] kopie mislukt: {SAMPLES[v['src']]} -> {dst}")
             continue
         cmd = " ".join(["ew.PVExport", dst, OUT_DIR, v["name"], v.get("type", "")] + v["overrides"])
