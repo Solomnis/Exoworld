@@ -75,6 +75,9 @@ SPECIES_TREE = {
              # proefreeks 2026-11-02 (R2): slank, ~13,5 m hoog, ~8,5 m breed (zwaartekracht 6 liet hem omvallen)
              f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=55", f"{G}.Phototropism.LightRequirement=0.30",
              f"{G}.TrunkGrowth.BranchTargetLength=4", f"{G}.TrunkGrowth.IncrementalRadius=0.0028"],
+    # struiken (graaf van de voorbeeldstruik; beide groeiers): meidoorn was te ijl voor een haag (2026-11-02)
+    "Meidoorn": ["PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.06",
+                 "PVGrowerSettings.GrowerParams.Phototropism.LightRequirement=0.2"],
 }
 
 # varianten: (naam, soort, voorbeeld, zaadje)
@@ -176,6 +179,7 @@ def write_overrides(name, soort, kind, seed, extra=()):
         lines += SPECIES_TREE.get(soort, [])
     else:
         lines += [f"PVGrowerSettings.GrowerParams.RandomSeed={seed}", f"PVFoliageDistributorSettings.RandomSeed={seed}"]
+        lines += SPECIES_TREE.get(soort, [])
     lines += list(extra)
     folder = REPO / WORK_REL
     folder.mkdir(parents=True, exist_ok=True)

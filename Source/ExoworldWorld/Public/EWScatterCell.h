@@ -1,0 +1,68 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "EWScatterCell.generated.h"
+
+class UTransformProviderData;
+class UPrimitiveComponent;
+
+/** Een soort begroeiing in een cel: een mesh met al zijn plekken. */
+USTRUCT(BlueprintType)
+struct EXOWORLDWORLD_API FEWScatterBatch
+{
+	GENERATED_BODY()
+
+	/** SkeletalMesh (PVE-boom met wind) of StaticMesh (verre boom, struik, kei, brandnetel ...). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	TSoftObjectPtr<UObject> Mesh;
+
+	/** Plekken relatief aan de cel-actor. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	TArray<FTransform> Transforms;
+
+	/** Alleen voor SkeletalMesh: wind via de DynamicWind-transformprovider. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	bool bWind = true;
+
+	/** Botsing (stammen, keien). Struiken en kruiden hebben geen botsing. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	bool bCollision = false;
+};
+
+/**
+ * Een vak van de kaart (bijv. 128 x 128 m) met verspreide begroeiing als instanties.
+ * Wordt gevuld door Tools/Unreal/setup_hattem_scatter.py uit Art/Terrain/Hattem_1535/scatter.json.
+ * Per batch een InstancedSkinnedMeshComponent (wind, dichtbij paden/erven) of InstancedStaticMeshComponent.
+ * De componenten worden bij het bouwen (editor) en bij BeginPlay gemaakt en niet opgeslagen; alleen de lijsten wel.
+ */
+UCLASS()
+class EXOWORLDWORLD_API AEWScatterCell : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AEWScatterCell();
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	TArray<FEWScatterBatch> Batches;
+
+	/** DynamicWind-transformprovider (UDynamicWindData). Leeg = standaard uit DefaultGame.ini / het PVE-voorbeeld. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	TSoftObjectPtr<UTransformProviderData> WindProvider;
+
+	/** Componenten opnieuw maken uit de lijsten (ook vanuit Python aan te roepen). */
+	UFUNCTION(BlueprintCallable, CallInEditor, Category = "Scatter")
+	void Rebuild();
+
+	/** Aantal instanties in deze cel (voor rapporten). */
+	UFUNCTION(BlueprintCallable, Category = "Scatter")
+	int32 GetInstanceCount() const;
+
+	virtual void OnConstruction(const FTransform& Transform) override;
+	virtual void BeginPlay() override;
+
+private:
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UPrimitiveComponent>> Built;
+};
