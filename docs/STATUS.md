@@ -94,19 +94,18 @@
 - LocomotionAnimPack opnieuw toevoegen (kwam onvolledig binnen; mogelijk de oppak-animaties).
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
-## Eerstvolgende stappen (fase 2, roadmappunt "PCG-regels" -> bomen en hagen)
-**Stand 2026-11-02 (sessie 12):** bomen en hagen uit de Procedural Vegetation Editor werken van begin tot eind met scripts:
-- plugin `Plugins/EWVegetationTools` (`ew.PVExport`, `ew.PVInfo`, `ew.PVQuitWhenDone`, opstartoptie `-EWExec`);
-- bladeren per soort (`Tools/Vegetation/make_leaves.py`), takjes (`twigs_1535.py` -> Export-BlenderAssets), schors
-  (`download_ground_textures.py --schors`), alles samen: `UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_trees_pve.py --quit"`;
-- 11 varianten in `/Game/Exoworld/Era1500/Vegetation/Trees` (SK_Eik_A-C, SK_Beuk_A-B, SK_Berk_A-B, SK_Hazelaar_A-B,
-  SK_Meidoorn_A-B), ~7 MB per boom, 6-20 s export per boom; `r.Nanite.Foliage=1` staat aan.
+## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-02 (sessie 12):** bomen en hagen klaar en verspreid over L_Hattem_1535.
+- 11 PVE-soortvarianten (eik 3, beuk 2, berk 2, hazelaar 2, meidoorn 2), elk als SK_ (wind) en SM_ (statisch);
+  `setup_trees_pve.py` (zie ook `--sweep`, `--static`), plugin `Plugins/EWVegetationTools`.
+- Verspreiding: `python Tools/Terrain/build_hattem_scatter.py` -> `scatter.json` (+ `scatter_preview.png`), daarna
+  `UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_hattem_scatter.py --quit"` (vervangt alle EWScatter_-cellen).
+- Landmasker hersteld (modder/zand/bosgrond stonden alleen op paden); landschapsmateriaal opnieuw geladen.
+- Prestaties weiland met alles: 50 fps (GPU 18 ms, render thread 19,8 ms), boven het budget -> M2.
 
-1. ~~Vorm bijstellen~~ klaar (2026-11-02): eik breed uitwaaierend (~15-18 m), beuk dicht (~15 m), berk slank (~14 m).
-2. ~~Wind en prestaties~~ klaar (2026-11-02): zie `docs/perf/2026-11-02_bomen_samenvatting.md`. Wind werkt alleen via
-   InstancedSkinnedMesh + DynamicWind-provider; dichtbij SK_ met wind, verder weg SM_ statisch.
-3. **Verspreiden** (volgende stap): hagen langs erven en paden, bosrand op de Veluwerand, keien op de heide, rommel rond huizen.
-4. Daarna de rest van fase 2 (tijd van de dag + weer, water, belichting, meting M2).
+1. **Tijd van de dag + weer** (mist, regen, wind aan het weer koppelen via `UDynamicWindSubsystem::UpdateWindParameters`).
+2. Water (IJssel, gracht, beek bij de molen), belichting (donkere nachten, vuur/kaars), prestatiemeting M2 + optimalisatie.
+3. Open punten begroeiing (roadmap): botsing op stammen, hagen bij de moderne rotonde, eventueel meer bos/heide.
 
 **Werkwijze die goed ging (sessie 11-12):**
 - Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met

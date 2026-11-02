@@ -52,6 +52,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   niet. Nieuw `ew.TestTrees` (ExoworldWorld) in modi isk/skel/sm; `setup_trees_pve.py --static` maakt SM_-varianten.
   Metingen in `docs/perf/2026-11-02_bomen_samenvatting.md`. Valkuil: de perf-runs schrijven geen Saved/Logs; daarom
   elke modus ook met een losse -game-opname gecontroleerd. Windbeweging bewezen met twee opnames 1 s uit elkaar (verschilbeeld).
+- Verspreiden: een hulpagent schreef `Tools/Terrain/build_hattem_scatter.py` (regels per categorie, uitsluitingen water/
+  paden/gebouwen/muur, vaste seed, asserts, voorbeeldkaart) en vond een fout in `build_hattem_landmask.py`: PIL schaalt RGBA
+  met voorvermenigvuldigde alfa, waardoor modder/zand/bosgrond alleen op paden stonden (0,03% i.p.v. 3,6/0,2/1,2%). Per kanaal
+  geschaald; landschapsmateriaal opnieuw geladen (`setup_landscape_material.py`).
+- `AEWScatterCell` (ExoworldWorld): lijsten mesh + transforms, bouwt transient ISKM (wind) / ISM in OnConstruction en BeginPlay.
+  Valkuilen: (1) `spawn_actor_from_class` negeerde de plek (statische root) -> `set_actor_location` erna; alle 154 cellen
+  stonden eerst op x = 38,9 km. (2) World Partition: `get_all_level_actors` ziet niet-geladen actors niet, dus de foute cellen
+  bleven bestaan; met de editor dicht de 154 externe-actorbestanden (van 14:04) verwijderd, en het script laadt nu eerst alle
+  EWScatter_-cellen via `WorldPartitionBlueprintLibrary.get_actor_descs/load_actors`. (3) ISKM `AddInstances` wil een
+  AnimationIndices-array van dezelfde lengte.
+- Opnames in het spel: erf met dichte meidoorn/hazelaar-haag en eik, bosrand bij de molen, open akkers ten oosten. Meting
+  weiland: 50 fps (`docs/perf/2026-11-02_1410_..._verspreid.md`).
 
 ---
 

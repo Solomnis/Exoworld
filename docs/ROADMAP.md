@@ -387,12 +387,20 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             - [x] *Wind en prestaties (2026-11-02, `docs/perf/2026-11-02_bomen_samenvatting.md`): wind werkt via
                   InstancedSkinnedMesh + DynamicWind-provider; 100 bomen = ~2,6 ms GPU skinned met wind, ~1,7 ms statisch.
                   Besluit: dichtbij SK_ met wind, verder weg SM_ statisch. Testcommando `ew.TestTrees`*
-            - [ ] *Meidoorn dichter maken (hagen); windprovider naar ons project kopieren*
-      - [ ] *Verspreiden van de grotere dingen (**volgende sessie begint hier**; regels in Python zoals de rekwisieten, of PCG;
-            bomen als instanties: SK_ met wind dichtbij, SM_ verder weg): brandnetels/onkruid/rommel
-            rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
-            zwerfkeien op de heide, niets op paden/water/in gebouwen*
-- [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt)
+            - [x] *Meidoorn dichter gemaakt (hagen); windprovider gekopieerd naar /Game/Exoworld/Shared/Vegetation/DA_EW_Wind_Bomen*
+      - [x] *Fix (2026-11-02, gevonden door de verspreidingsberekening): `landmask_4096.png` was kapot: PIL vermenigvuldigt
+            bij het schalen van RGBA de kleurkanalen met alfa (= pad), dus modder/zand/bosgrond stonden alleen op paden.
+            Per kanaal schalen, masker opnieuw maken en opnieuw in Unreal laden*
+      - [x] *Verspreiden v1 (2026-11-02): `Tools/Terrain/build_hattem_scatter.py` (hagen langs oude wegen en rond erven,
+            bos + bosrand op de Veluwerand, solitaire eiken/beuken, keien op de heide, brandnetels/rommel bij erven en
+            achter huizen, ~10 bomen in de stad; 6620 stuks) -> `scatter.json` -> `setup_hattem_scatter.py` -> 154 cellen
+            `AEWScatterCell` van 128 m (skinned met wind binnen 60 m van paden/erven/stad, verder statisch).
+            Gemeten in het weiland: 50 fps (GPU 18 ms, render thread 19,8 ms) -> optimaliseren bij M2*
+      - [ ] *Nog te doen bij de begroeiing: botsing op boomstammen (de PVE-export heeft geen collision; nu loop je door
+            stammen), hagen bij de moderne rotonde (Apeldoornseweg) weghalen, meer bos/heide als het referentieboek dat
+            vraagt (nu alleen de zuidwesthoek), zand op de heide is fel in de ochtendzon (belichting/kleur nakijken)*
+- [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) (**volgende sessie begint hier**;
+      wind: `UDynamicWindSubsystem::UpdateWindParameters` koppelen aan het weer)
 - [ ] Water: rivier, gracht, regenplassen
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget

@@ -113,7 +113,11 @@ def main():
     rgba = np.stack([mud, sand, forest, path], -1)
     total = rgba.sum(-1, keepdims=True)
     rgba = rgba / np.maximum(total, 1.0)
-    out = Image.fromarray((rgba * 255).round().astype("u1"), "RGBA").resize((SIZE, SIZE), Image.BILINEAR)
+    # per kanaal schalen: PIL vermenigvuldigt bij het schalen van RGBA de kleur met alfa (pad), waardoor modder/zand/bos
+    # buiten de paden wegvielen (fout gevonden 2026-11-02)
+    chans = [Image.fromarray((rgba[..., i] * 255).round().astype("u1"), "L").resize((SIZE, SIZE), Image.BILINEAR)
+             for i in range(4)]
+    out = Image.merge("RGBA", chans)
     out.save(T / f"landmask_{SIZE}.png")
 
     # voorbeeld: gras groen, modder bruin, zand geel, bos donkergroen, pad grijsbruin

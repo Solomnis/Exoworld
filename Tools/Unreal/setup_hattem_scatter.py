@@ -65,6 +65,12 @@ def main():
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     les.load_level(MAP)
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    # World Partition: cellen buiten het geladen gebied ziet get_all_level_actors niet -> eerst alle oude cellen laden
+    wpl = unreal.WorldPartitionBlueprintLibrary
+    guids = [d.guid for d in wpl.get_actor_descs() if str(d.label).startswith("EWScatter_")]
+    if guids:
+        wpl.load_actors(guids)
+        unreal.log(f"[EW] scatter: {len(guids)} bestaande cellen geladen om te vervangen")
     removed = 0
     for a in eas.get_all_level_actors():
         if a.get_actor_label().startswith("EWScatter_"):
@@ -96,6 +102,8 @@ def main():
         ox, oy = (cx + 0.5) * CELL, (cy + 0.5) * CELL
         oz = min(it["z"] for items in batches.values() for it in items)
         actor = eas.spawn_actor_from_class(unreal.EWScatterCell, unreal.Vector(ox, oy, oz))
+        # de spawnplek wordt genegeerd (statische root): expliciet zetten
+        actor.set_actor_location(unreal.Vector(ox, oy, oz), False, False)
         actor.set_actor_label(f"EWScatter_{cx}_{cy}")
         actor.set_folder_path("Begroeiing")
         actor.set_editor_property("wind_provider", wind)
@@ -121,6 +129,11 @@ def main():
 
     for m in sorted(missing):
         unreal.log_warning(f"[EW] scatter: mesh ontbreekt: {m}")
+    # controle: liggen de cellen echt verspreid?
+    locs = [a.get_actor_location() for a in eas.get_all_level_actors() if a.get_actor_label().startswith("EWScatter_")]
+    if locs:
+        xs = [l.x for l in locs]
+        unreal.log(f"[EW] scatter: cellen x van {min(xs) / 100:.0f} tot {max(xs) / 100:.0f} m")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     unreal.log(f"[EW] scatter: {n_actors} cellen, {n_inst} instanties, {removed} oude cellen verwijderd, "
                f"{len(missing)} ontbrekende meshes")
