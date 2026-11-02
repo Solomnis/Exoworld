@@ -1,0 +1,62 @@
+{
+  "Eik": {
+    "id": "jolcham_oak_bark_01",
+    "name": "Jolcham Oak Bark 01",
+    "size_m": 1.0,
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/jolcham_oak_bark_01",
+    "avg_lin": [
+      0.1076,
+      0.0817,
+      0.0453
+    ]
+  },
+  "Beuk": {
+    "id": "japanese_hackberry_bark",
+    "name": "Japanese Hackberry Bark",
+    "size_m": 1.89,
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/japanese_hackberry_bark",
+    "avg_lin": [
+      0.2244,
+      0.1669,
+      0.0836
+    ]
+  },
+  "Hazelaar": {
+    "id": "sakura_bark",
+    "name": "Sakura Bark",
+    "size_m": 1.6,
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/sakura_bark",
+    "avg_lin": [
+      0.2051,
+      0.1433,
+      0.0986
+    ]
+  },
+  "Meidoorn": {
+    "id": "trident_maple_bark",
+    "name": "Trident Maple Bark",
+    "size_m": 1.8,
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/trident_maple_bark",
+    "avg_lin": [
+      0.0749,
+      0.0434,
+      0.0203
+    ]
+  }
+}
