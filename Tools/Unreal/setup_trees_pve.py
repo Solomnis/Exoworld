@@ -63,20 +63,27 @@ SPECIES_TREE = {
             # proefreeks 2026-11-02 (O5): zijtakken onbeperkt en uitwaaierend, 65 cycli -> ~15 m hoog, ~14 m breed
             f"{G}.TrunkGrowth.BranchTargetLength=0", f"{G}.TrunkGrowth.BranchScale=1.25",
             f"{G}.Phyllotaxy.AxilAngle=65", f"{CYC}=65"],
-    "Beuk": [f"{G}.Phyllotaxy.AxilAngle=38", f"{G}.BranchPhyllotaxy.AxilAngle=45",
-             f"{G}.Phototropism.Apical=0.30", f"{G}.TrunkGrowth.PlantTargetLength=30", "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.15",
-             f"{G}.TrunkGrowth.IncrementalRadius=0.0038", f"{G}.Foliage.Density=4"],
+    "Beuk": [f"{G}.Phyllotaxy.AxilAngle=40", f"{G}.BranchPhyllotaxy.AxilAngle=45",
+             f"{G}.TrunkGrowth.IncrementalRadius=0.0038", f"{G}.Foliage.Density=6",
+             # proefreeks 2026-11-02 (B5): dichte gesloten kroon, ~16 m hoog, ~13 m breed
+             f"{G}.Phototropism.LightRequirement=0.15", f"{G}.TrunkGrowth.BranchScale=1.1",
+             f"{G}.TrunkGrowth.BranchTargetLength=0", f"{CYC}=65", "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.08"],
     "Berk": [f"{G}.Phyllotaxy.AxilAngle=30", f"{G}.BranchPhyllotaxy.AxilAngle=35",
-             f"{G}.TrunkGrowth.PlantTargetLength=24", f"{G}.TrunkGrowth.BranchTargetLength=3.5", "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.2",
-             f"{G}.TrunkGrowth.IncrementalRadius=0.0022", f"{G}.GravityParams.GravitationalForce=6.0",
-             f"{G}.Phototropism.Apical=0.35"],
+             f"{G}.TrunkGrowth.PlantTargetLength=24", f"{G}.Phototropism.Apical=0.35",
+             "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.2",
+             # proefreeks 2026-11-02 (R2): slank, ~13,5 m hoog, ~8,5 m breed (zwaartekracht 6 liet hem omvallen)
+             f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=55", f"{G}.Phototropism.LightRequirement=0.30",
+             f"{G}.TrunkGrowth.BranchTargetLength=4", f"{G}.TrunkGrowth.IncrementalRadius=0.0028"],
 }
 
 # varianten: (naam, soort, voorbeeld, zaadje)
 VARIANTS = [
     ("SK_Eik_A", "Eik", "boom", 1535), ("SK_Eik_B", "Eik", "boom", 2026), ("SK_Eik_C", "Eik", "boom", 1404, [f"{G}.Phototropism.LightRequirement=0.35"]),
-    ("SK_Beuk_A", "Beuk", "boom", 1535), ("SK_Beuk_B", "Beuk", "boom", 2026),
-    ("SK_Berk_A", "Berk", "boom", 1535), ("SK_Berk_B", "Berk", "boom", 2026),
+    ("SK_Beuk_A", "Beuk", "boom", 1535), ("SK_Beuk_B", "Beuk", "boom", 2026, [f"{G}.Phototropism.LightRequirement=0.10",
+                                            f"{G}.TrunkGrowth.BranchScale=1.2", f"{CYC}=70", f"{G}.Phyllotaxy.AxilAngle=45",
+                                            f"{G}.Phototropism.Apical=0.2"]),
+    ("SK_Berk_A", "Berk", "boom", 1535), ("SK_Berk_B", "Berk", "boom", 2026, [f"{CYC}=60", f"{G}.Phototropism.LightRequirement=0.25",
+                                           f"{G}.TrunkGrowth.BranchTargetLength=5", "PVGravitySettings.GravitySettings.Gravity=0.5"]),
     ("SK_Hazelaar_A", "Hazelaar", "struik", 1535), ("SK_Hazelaar_B", "Hazelaar", "struik", 2026),
     ("SK_Meidoorn_A", "Meidoorn", "struik", 1535), ("SK_Meidoorn_B", "Meidoorn", "struik", 2026),
 ]
@@ -86,21 +93,8 @@ VARIANTS = [
 # BranchTargetLength (0 = onbeperkt) en BranchScale (> 1 = zijtakken groeien harder dan de stam: uitwaaieren);
 # dichtheid: LightRequirement (lager = meer knoppen lopen uit).
 SWEEP = [
-    # ronde 3 (2026-11-02): eik vastgelegd (O5/O6). Beuk: dichte koepel; berk: R1 viel om (zwaartekracht 6 te sterk)
-    ("SK_Test_B5", "Beuk", "boom", 1535, [f"{G}.Phototropism.LightRequirement=0.15", f"{G}.TrunkGrowth.BranchScale=1.1",
-                                           f"{G}.TrunkGrowth.BranchTargetLength=0", f"{CYC}=65", f"{G}.Phyllotaxy.AxilAngle=40",
-                                           f"{G}.Foliage.Density=6",
-                                           "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.08"]),
-    ("SK_Test_B6", "Beuk", "boom", 1535, [f"{G}.Phototropism.LightRequirement=0.10", f"{G}.TrunkGrowth.BranchScale=1.2",
-                                           f"{G}.TrunkGrowth.BranchTargetLength=0", f"{CYC}=70", f"{G}.Phyllotaxy.AxilAngle=45",
-                                           f"{G}.Phototropism.Apical=0.2", f"{G}.Foliage.Density=6",
-                                           "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.08"]),
-    ("SK_Test_R2", "Berk", "boom", 1535, [f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=55",
-                                           f"{G}.Phototropism.LightRequirement=0.30", f"{G}.TrunkGrowth.BranchTargetLength=4",
-                                           f"{G}.TrunkGrowth.IncrementalRadius=0.0028"]),
-    ("SK_Test_R3", "Berk", "boom", 1535, [f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=60",
-                                           f"{G}.Phototropism.LightRequirement=0.25", f"{G}.TrunkGrowth.BranchTargetLength=5",
-                                           f"{G}.TrunkGrowth.IncrementalRadius=0.0028", "PVGravitySettings.GravitySettings.Gravity=0.5"]),
+    # proefreeksen 2026-11-02: ronde 1-2 eik (O5/O6 gekozen), ronde 3 beuk (B5/B6) en berk (R2/R3); zie SESSION_LOG sessie 12.
+    # Nieuwe proef: ("SK_Test_X1", "<Soort>", "boom"|"struik", <zaadje>, ["Node.Pad=Waarde", ...]),
 ]
 
 eal = unreal.EditorAssetLibrary

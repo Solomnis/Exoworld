@@ -382,10 +382,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             - [x] *Soorten v1 (2026-11-02): eigen bladeren (make_leaves.py) en takjes als geometrie (twigs_1535.py), schors van
                   Poly Haven gebakken per soort; 11 varianten geexporteerd (`setup_trees_pve.py`): eik 3, beuk 2, berk 2,
                   hazelaar 2, meidoorn 2 (struiken voor hagen)*
-            - [ ] *Vorm bijstellen (**volgende sessie begint hier**): eik heeft een te smalle ronde kroon (6-7 m breed, moet
-                  breed uitwaaieren), beuk te ijl en slungelig (moet de dichtste zijn), berk te kaal; parameters in
-                  `SPECIES_TREE`, kijken met `preview_trees.py` + `ue_mcp.py shot`*
-            - [ ] *Wind (DynamicWind, standaard boom-windinstellingen zitten al in de export) en prestaties meten*
+            - [x] *Vorm bijstellen (2026-11-02, proefreeksen `--sweep`): eik ~15-18 m hoog en ~14 m breed met uitwaaierende
+                  zijtakken, beuk dichte gesloten kroon (~15 m), berk slank met witte stam (~14 m); meidoorn nog wat ijl*
+            - [ ] *Wind (DynamicWind, standaard boom-windinstellingen zitten al in de export) en prestaties meten
+                  (**volgende sessie begint hier**: een rij bomen in het weiland van L_Hattem_1535, Run-PerfBaseline -Extra)*
       - [ ] *Verspreiden van de grotere dingen (regels in Python zoals de rekwisieten, of PCG): brandnetels/onkruid/rommel
             rond huizen en erven, hagen langs erven en paden, bosrand met varens/dood hout/stronken op de Veluwerand,
             zwerfkeien op de heide, niets op paden/water/in gebouwen*

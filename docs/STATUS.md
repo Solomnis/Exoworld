@@ -102,15 +102,17 @@
 - 11 varianten in `/Game/Exoworld/Era1500/Vegetation/Trees` (SK_Eik_A-C, SK_Beuk_A-B, SK_Berk_A-B, SK_Hazelaar_A-B,
   SK_Meidoorn_A-B), ~7 MB per boom, 6-20 s export per boom; `r.Nanite.Foliage=1` staat aan.
 
-1. **Vorm bijstellen** (eik breder uitwaaieren, beuk dichter, berk voller) met `preview_trees.py` + `ue_mcp.py shot`.
-2. Wind en prestaties meten (een rij bomen + gras in het weiland).
+1. ~~Vorm bijstellen~~ klaar (2026-11-02): eik breed uitwaaierend (~15-18 m), beuk dicht (~15 m), berk slank (~14 m).
+2. **Wind en prestaties meten** (een rij bomen + gras in het weiland). Meidoorn mag nog wat dichter.
 3. Verspreiden: hagen langs erven en paden, bosrand op de Veluwerand, keien op de heide, rommel rond huizen.
 4. Daarna de rest van fase 2 (tijd van de dag + weer, water, belichting, meting M2).
 
 **Werkwijze die goed ging (sessie 11-12):**
 - Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met
   `-EWExec="py @Tools/Unreal/<script>.py ..."`; opnames uit de editor: `python Tools/Scripts/ue_mcp.py shot x y z pitch yaw uit.png`.
-- Nanite-bomen pas ~1 min na het openen beoordelen (eerst voxelblokjes).
+- Opnames: `ue_mcp.py shot` rendert eerst 15 opwarmbeelden. Een editor op de achtergrond rendert alleen bij een opname en
+  Nanite laadt pas detail tijdens het renderen; zonder opwarmen lijken bomen voxelblokjes.
+- Console-commando's in de draaiende editor: `python Tools/Scripts/ue_mcp.py cmd "<commando>"` (bestand Saved/EWCommands.txt).
 - De gebruiker mag de editor laten sluiten/openen (toestemming 2026-11-01); scripts via
   `UnrealEditor.exe <uproject> -ExecutePythonScript=<script>`, opnames via een los `-game`-proces met
   `ew.After`/`BugItGo`/`HighResShot` (posities uitrekenen vanuit RD-coördinaten, straten zijn smal).

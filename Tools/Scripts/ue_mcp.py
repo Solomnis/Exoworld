@@ -4,7 +4,7 @@
     python Tools/Scripts/ue_mcp.py tools <toolset>           # tools in een toolset
     python Tools/Scripts/ue_mcp.py call <toolset> <tool> '<json-argumenten>'
     python Tools/Scripts/ue_mcp.py img <assetpad> <uit.png>   # thumbnail van een asset
-    python Tools/Scripts/ue_mcp.py shot x y z pitch yaw <uit.png>   # viewport-opname
+    python Tools/Scripts/ue_mcp.py shot x y z pitch yaw <uit.png> [opwarm=15]   # viewport-opname
     python Tools/Scripts/ue_mcp.py cmd "stat fps" "r.X 1"          # console-commando's in de draaiende editor
 """
 import json
@@ -77,6 +77,11 @@ def main():
         x, y, z, pitch, yaw = map(float, sys.argv[2:7])
         t = {"location": {"x": x, "y": y, "z": z}, "rotation": {"pitch": pitch, "yaw": yaw, "roll": 0},
              "scale": {"x": 1, "y": 1, "z": 1}}
+        # een editor op de achtergrond rendert alleen bij een opname, en Nanite laadt pas detail tijdens het renderen:
+        # eerst 15 opwarmbeelden (anders voxelblokjes)
+        for _ in range(int(sys.argv[8]) if len(sys.argv) > 8 else 15):
+            tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset", "tool_name": "CaptureViewport",
+                               "arguments": {"captureTransform": t, "bShowUI": False, "annotations": {"gridSpacing": 0, "gridExtent": 0, "gridHeight": 0, "maxLabelDistance": 0, "classFilter": {"refPath": "/Script/Engine.Actor"}, "maxLabels": 0}}})
         res = tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset", "tool_name": "CaptureViewport",
                                  "arguments": {"captureTransform": t, "bShowUI": False, "annotations": {"gridSpacing": 0, "gridExtent": 0, "gridHeight": 0, "maxLabelDistance": 0, "classFilter": {"refPath": "/Script/Engine.Actor"}, "maxLabels": 0}}})
         try:

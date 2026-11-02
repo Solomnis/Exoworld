@@ -40,8 +40,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Nieuw commandokanaal: `python Tools/Scripts/ue_mcp.py cmd "<commando>"` schrijft Saved/EWCommands.txt; de plugin voert de
   regels elke seconde uit in de draaiende editor (ook `py "<pad>"`). Valkuil: `r.Nanite.Streaming.StreamingPoolSize 2048`
   laat de editor crashen (moet kleiner zijn dan de grootste GPU-allocatie, 2048 MB); 1536 veranderde niets.
-- Voxelblokjes waren geen geheugenprobleem: ook Epic's eigen voorbeeldboom is de eerste minuten blokkerig. Grote bomen
-  pas na ~4 min in de editor beoordelen.
+- Voxelblokjes waren geen geheugenprobleem en ook geen wachttijd: een editor op de achtergrond rendert alleen bij een
+  opname, en Nanite laadt pas detail tijdens het renderen. Na 15 opnames achter elkaar is alles scherp ->
+  `ue_mcp.py shot` warmt nu standaard 15 beelden op.
+- Ronde 3: beuk B5 (licht 0,15, BranchScale 1,1, 65 cycli, spacing 0,08) en B6 (licht 0,10, 70 cycli) = dichte kronen;
+  berk R2 (zwaartekracht 3,4, 55 cycli, takken max 4 m) en R3 (hangender, Gravity-node 0,5). Vastgelegd in SPECIES_TREE en
+  VARIANTS; beuk/berk-PV-kopieen eerst verwijderd zodat oude waarden (PlantTargetLength 30) niet blijven hangen.
+  Eindresultaat: eik 15-18 m / ~14 m breed, beuk 15-16 m / 13-16 m, berk 14-15 m / 9-10 m, struiken ~2,8 m.
 
 ---
 
