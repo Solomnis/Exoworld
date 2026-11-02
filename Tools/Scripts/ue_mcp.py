@@ -3,7 +3,8 @@
     python Tools/Scripts/ue_mcp.py list                      # toolsets
     python Tools/Scripts/ue_mcp.py tools <toolset>           # tools in een toolset
     python Tools/Scripts/ue_mcp.py call <toolset> <tool> '<json-argumenten>'
-    python Tools/Scripts/ue_mcp.py py "<python-code>"        # Python in de editor (via de python-toolset)
+    python Tools/Scripts/ue_mcp.py img <assetpad> <uit.png>   # thumbnail van een asset
+    python Tools/Scripts/ue_mcp.py shot x y z pitch yaw <uit.png>   # viewport-opname
 """
 import json
 import sys
@@ -59,6 +60,30 @@ def main():
         print(tool("list_toolsets", {}))
     elif cmd == "tools":
         print(tool("describe_toolset", {"toolset_name": sys.argv[2]}))
+    elif cmd == "img":  # img <assetpad> <uit.png>: thumbnail van een asset
+        import base64
+        res = tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset", "tool_name": "CaptureAssetImage",
+                                 "arguments": {"assetPath": sys.argv[2]}})
+        data = json.loads(res)["returnValue"]["data"] if res.strip().startswith("{") else None
+        if not data:
+            print(res[:500])
+            return
+        open(sys.argv[3], "wb").write(base64.b64decode(data))
+        print("opgeslagen:", sys.argv[3])
+    elif cmd == "shot":  # shot x y z pitch yaw <uit.png>: viewport-opname vanaf een camerapositie
+        import base64
+        x, y, z, pitch, yaw = map(float, sys.argv[2:7])
+        t = {"location": {"x": x, "y": y, "z": z}, "rotation": {"pitch": pitch, "yaw": yaw, "roll": 0},
+             "scale": {"x": 1, "y": 1, "z": 1}}
+        res = tool("call_tool", {"toolset_name": "EditorToolset.EditorAppToolset", "tool_name": "CaptureViewport",
+                                 "arguments": {"captureTransform": t, "bShowUI": False, "annotations": {"gridSpacing": 0, "gridExtent": 0, "gridHeight": 0, "maxLabelDistance": 0, "classFilter": {"refPath": "/Script/Engine.Actor"}, "maxLabels": 0}}})
+        try:
+            data = json.loads(res)["returnValue"]["image"]["data"]
+        except Exception:
+            print(res[:500])
+            return
+        open(sys.argv[7], "wb").write(base64.b64decode(data))
+        print("opgeslagen:", sys.argv[7])
     elif cmd == "call":
         args = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
         print(tool("call_tool", {"toolset_name": sys.argv[2], "tool_name": sys.argv[3], "arguments": args}))

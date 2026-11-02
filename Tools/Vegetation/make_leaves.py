@@ -88,6 +88,28 @@ SPECIES = {
 }
 
 
+def leaf_rows(spec, r, margin, n_rows=48):
+    """Omtrek van het blad als rijen (v, x_links, x_rechts) in celcoordinaten 0..1 (x naar rechts, v = 0 voet .. 1 top).
+    Zelfde vorm als de texture; gebruikt door de Blender-generator voor bladeren als echte geometrie."""
+    p = spec["petiole"]
+    bend = (r[2] - 0.5) * 0.08
+    rows = []
+    vs = list(np.linspace(0.0, p, 4)) + list(p + (1 - p) * np.linspace(0, 1, n_rows) ** 0.9)
+    for v in vs:
+        t = (v - p) / (1 - p)
+        if v < p:
+            half_l = half_r = 0.012 + 0.006 * (1 - v / max(p, 1e-3))
+        else:
+            w = float(spec["shape"](np.array([t]), r)[0])
+            half_l, half_r = w, w * (1 + 0.04 * (r[3] - 0.5))
+            if t >= 0.999:
+                half_l = half_r = 0.0
+        c = bend * math.sin(math.pi * min(max(v, 0), 1))
+        # u (-1..1) -> x = 0.5 + u/2 ; v -> y_cel = margin + (1 - v) * (1 - 2 margin) (beeld-y, naar beneden)
+        rows.append([round(float(v), 5), round(0.5 + (c - half_l) / 2, 5), round(0.5 + (c + half_r) / 2, 5)])
+    return rows
+
+
 def draw_leaf(spec, rng):
     n = CELL * SS
     ys, xs = np.mgrid[0:n, 0:n].astype(np.float32)
@@ -156,7 +178,8 @@ def draw_leaf(spec, rng):
     bleed = col_img.filter(ImageFilter.GaussianBlur(12))
     a_np = np.asarray(a_img).astype(np.float32)[..., None] / 255.0
     col_np = np.asarray(col_img).astype(np.float32) * np.clip(a_np * 4, 0, 1) + np.asarray(bleed).astype(np.float32) * (1 - np.clip(a_np * 4, 0, 1))
-    return col_np.astype(np.uint8), np.asarray(a_img), np.asarray(down(nrm * 0.5 + 0.5)), np.asarray(down(trans))
+    return (col_np.astype(np.uint8), np.asarray(a_img), np.asarray(down(nrm * 0.5 + 0.5)), np.asarray(down(trans)),
+            leaf_rows(spec, r, margin))
 
 
 def make_species(name, spec, seed):
@@ -165,9 +188,11 @@ def make_species(name, spec, seed):
     ca = np.zeros((size, size, 4), np.uint8)
     nm = np.zeros((size, size, 3), np.uint8)
     tr = np.zeros((size, size), np.uint8)
+    cells = []
     for i in range(4):
         cy, cx = divmod(i, 2)
-        c, a, n, t = draw_leaf(spec, rng)
+        c, a, n, t, rows = draw_leaf(spec, rng)
+        cells.append({"cell": [cx, cy], "rows": rows})
         sl = (slice(cy * CELL, (cy + 1) * CELL), slice(cx * CELL, (cx + 1) * CELL))
         ca[sl[0], sl[1], :3] = c
         ca[sl[0], sl[1], 3] = a
@@ -177,6 +202,11 @@ def make_species(name, spec, seed):
     Image.fromarray(ca, "RGBA").save(OUT / f"T_Blad_{name}_CA.png")
     Image.fromarray(nm, "RGB").save(OUT / f"T_Blad_{name}_N.png")
     Image.fromarray(tr, "L").save(OUT / f"T_Blad_{name}_T.png")
+    # voor het bladmateriaal van de PVE (MA_Foliage_Trees): "Normal" = R,G normal + B doorschijnendheid
+    nt = np.dstack([nm[..., 0], nm[..., 1], tr])
+    Image.fromarray(nt, "RGB").save(OUT / f"T_Blad_{name}_NT.png")
+    import json
+    (OUT / f"T_Blad_{name}_omtrek.json").write_text(json.dumps({"margin": 0.04, "cells": cells}), encoding="utf-8")
     print(f"[EW] blad {name}: {OUT / f'T_Blad_{name}_CA.png'}")
 
 

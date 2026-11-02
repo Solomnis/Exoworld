@@ -28,6 +28,9 @@
 #include "DataTypes/PVData.h"
 #include "DataTypes/PVMeshData.h"
 #include "Nodes/PVExportSettings.h"
+#include "Nodes/PVTrunkTextureSetupSettings.h"
+#include "Misc/FileHelper.h"
+#include "RenderingThread.h"
 #include "Facades/PVFoliageFacade.h"
 #include "Facades/PVAttributesNames.h"
 
@@ -111,9 +114,9 @@ namespace EWVeg
 			}
 			FString Value;
 			Prop->ExportTextItem_InContainer(Value, Obj, nullptr, nullptr, PPF_None);
-			if (Value.Len() > 800)
+			if (Value.Len() > 6000)
 			{
-				Value = Value.Left(800) + TEXT(" ...");
+				Value = Value.Left(6000) + TEXT(" ...");
 			}
 			UE_LOG(LogEWVegetation, Display, TEXT("%s%s = %s"), *Indent, *Prop->GetName(), *Value);
 		}
@@ -186,6 +189,37 @@ namespace EWVeg
 		}
 		UE_LOG(LogEWVegetation, Display, TEXT("[EW] %s -> %d node(s)"), *Arg, Count);
 		return Count > 0;
+	}
+
+	// Stamtexturen opnieuw bakken (Mode=TextureCreate): bronbeelden laden, trim sheet opbouwen, naar assets bakken.
+	static void BakeTrunkTextures(UPCGGraph* Graph)
+	{
+		for (UPCGNode* Node : Graph->GetNodes())
+		{
+			// de klasse is niet geexporteerd (geen StaticClass), BakeTextures() wel: op naam controleren
+			UPCGSettings* Settings = const_cast<UPCGSettings*>(Node->GetSettings());
+			if (!Settings || Settings->GetClass()->GetName() != TEXT("PVTrunkTextureSetupSettings"))
+			{
+				continue;
+			}
+			UPVTrunkTextureSetupSettings* Trunk = static_cast<UPVTrunkTextureSetupSettings*>(Settings);
+			if (FBoolProperty* Baked = CastField<FBoolProperty>(Trunk->GetClass()->FindPropertyByName(TEXT("bTexturesBaked"))))
+			{
+				Baked->SetPropertyValue_InContainer(Trunk, false);
+			}
+			Trunk->Modify();
+			Trunk->PostLoad();   // laadt de bronbeelden en bouwt de trim sheet (zelfde pad als bij het openen van het asset)
+			FlushRenderingCommands();
+			Trunk->BakeTextures();
+			FlushRenderingCommands();
+			FString Errors;
+			if (FStrProperty* ErrProp = CastField<FStrProperty>(Trunk->GetClass()->FindPropertyByName(TEXT("BakingErrors"))))
+			{
+				Errors = ErrProp->GetPropertyValue_InContainer(Trunk);
+			}
+			UE_LOG(LogEWVegetation, Display, TEXT("[EW] stamtexturen gebakken voor %s %s"), *NodeKey(Node),
+				Errors.IsEmpty() ? TEXT("(ok)") : *(TEXT("FOUT: ") + Errors));
+		}
 	}
 
 	struct FJob
@@ -264,7 +298,19 @@ namespace EWVeg
 			UE_LOG(LogEWVegetation, Display, TEXT("[EW]    asset %s"), *Path);
 		}
 		Packages.AddUnique(Job.PV->GetOutermost());
+		// de exporter maakt ook onderdelen (SKM_<takje> naast elk takje, gebakken stamtexturen, materialen):
+		// alle gewijzigde pakketten onder /Game meenemen, anders ontbreken ze na een herstart (geen bladeren)
+		TArray<UPackage*> Dirty;
+		FEditorFileUtils::GetDirtyContentPackages(Dirty);
+		for (UPackage* Pkg : Dirty)
+		{
+			if (Pkg && Pkg->GetName().StartsWith(TEXT("/Game/")))
+			{
+				Packages.AddUnique(Pkg);
+			}
+		}
 		UEditorLoadingAndSavingUtils::SavePackages(Packages, /*bOnlyDirty=*/false);
+		UE_LOG(LogEWVegetation, Display, TEXT("[EW]    %d pakket(ten) opgeslagen"), Packages.Num());
 		UE_LOG(LogEWVegetation, Display, TEXT("[EW] PVExport klaar: %s -> %d mesh(es) in %.1f s"), *Job.MeshName, Exported,
 			FPlatformTime::Seconds() - Job.StartTime);
 		return Exported > 0;
@@ -334,9 +380,35 @@ namespace EWVeg
 		Job->PV.Reset(PV);
 		Job->Folder = Args[1];
 		Job->MeshName = Args[2];
+		bool bBake = false;
 		for (int32 i = 3; i < Args.Num(); ++i)
 		{
-			if (Args[i].Contains(TEXT("=")))
+			if (Args[i].StartsWith(TEXT("@")))
+			{
+				// wijzigingen uit een bestand: een "Node.Pad=Waarde" per regel (# = commentaar); mag spaties bevatten
+				// relatief pad = binnen de projectmap (de projectmap heeft spaties, console-argumenten niet)
+				FString File = Args[i].Mid(1);
+				if (FPaths::IsRelative(File))
+				{
+					File = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / File);
+				}
+				TArray<FString> Lines;
+				FFileHelper::LoadFileToStringArray(Lines, *File);
+				UE_LOG(LogEWVegetation, Display, TEXT("[EW] %d regels uit %s"), Lines.Num(), *File);
+				for (FString Line : Lines)
+				{
+					Line.TrimStartAndEndInline();
+					if (!Line.IsEmpty() && !Line.StartsWith(TEXT("#")))
+					{
+						ApplyOverride(Graph, Line);
+					}
+				}
+			}
+			else if (Args[i].Equals(TEXT("bake"), ESearchCase::IgnoreCase))
+			{
+				bBake = true;
+			}
+			else if (Args[i].Contains(TEXT("=")))
 			{
 				ApplyOverride(Graph, Args[i]);
 			}
@@ -344,6 +416,10 @@ namespace EWVeg
 			{
 				Job->MeshType = Args[i];
 			}
+		}
+		if (bBake)
+		{
+			BakeTrunkTextures(Graph);
 		}
 		Graph->Modify();
 		PV->MarkPackageDirty();
