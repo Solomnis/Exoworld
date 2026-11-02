@@ -32,6 +32,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Kijken: `Tools/Unreal/preview_trees.py` zet de bomen op een rij in L_Proving_Flat (niet opgeslagen), opnames met
   `python Tools/Scripts/ue_mcp.py shot x y z pitch yaw uit.png` (Git Bash: `MSYS_NO_PATHCONV=1` bij /Game-paden).
 - Eerste eik: 10,6 m en te ijl -> hoger, dikkere stam, twijgen dichter op elkaar.
+- Vorm bijstellen met proefreeksen (`setup_trees_pve.py --sweep`, `preview_trees.py --filter Test`). Uit de tooltips:
+  grootte = groeicycli (node CreateConstant_0, standaard 45) x SegmentLength; `PlantTargetLength` doet weinig. Kroonbreedte:
+  `BranchTargetLength` (5 m = smalle kroon; 0 = onbeperkt) en `BranchScale` (> 1 = uitwaaieren). Dichtheid: `LightRequirement`.
+  Eik vastgelegd: O5 (65 cycli, onbeperkt, BranchScale 1,25, hoek 65; ~15 m hoog, ~14 m breed) voor A/B, O6 (licht 0,35) voor C.
+  Berk met zwaartekracht 6 viel om (kale paal) -> terug naar 3,4.
+- Nieuw commandokanaal: `python Tools/Scripts/ue_mcp.py cmd "<commando>"` schrijft Saved/EWCommands.txt; de plugin voert de
+  regels elke seconde uit in de draaiende editor (ook `py "<pad>"`). Valkuil: `r.Nanite.Streaming.StreamingPoolSize 2048`
+  laat de editor crashen (moet kleiner zijn dan de grootste GPU-allocatie, 2048 MB); 1536 veranderde niets.
+- Voxelblokjes waren geen geheugenprobleem: ook Epic's eigen voorbeeldboom is de eerste minuten blokkerig. Grote bomen
+  pas na ~4 min in de editor beoordelen.
 
 ---
 

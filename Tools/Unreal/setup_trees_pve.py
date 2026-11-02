@@ -11,7 +11,7 @@ Stappen (alles opnieuw te maken; Content/ staat niet in git):
      - kopieert per variant het voorbeeld-PV-asset (boom of struik), zet soortparameters (groei, takjes, schors)
        via een wijzigingsbestand in Saved/EWTrees, bakt de stamtexturen en exporteert met `ew.PVExport`
        (plugin Plugins/EWVegetationTools). Klaar = "[EW] PVExport wachtrij leeg"; met --quit sluit de editor dan.
-Opties: --only SK_Eik_A,SK_Beuk_A   --skip-prepare   (geen import van texturen/takjes)
+Opties: --only SK_Eik_A,SK_Beuk_A   --skip-prepare (geen import van texturen/takjes)   --sweep (proefreeks SWEEP)
 """
 import runpy
 import sys
@@ -47,6 +47,7 @@ BARK = {
 SOORTEN = list(BARK)
 
 G = "ProceduralVegetationGrower_0.GrowerParams"   # hoofd-groeier van de boomgraaf
+CYC = "CreateConstant_0.AttributeTypes.DoubleValue"   # groeicycli (MainGrowerCycles), standaard 45
 # Soortparameters (eerste afstelling 2026-11-02, op het oog bij te stellen):
 #  eik  : breed, knoestig, zware vrijwel horizontale gesteltakken, lage stam
 #  beuk : hoog, dichte koepel, sterke topgroei, gladde stam
@@ -58,7 +59,10 @@ SPECIES_TREE = {
             f"{G}.BranchPhototropism.Axillary=0.45", f"{G}.Bifurcation.SplitAngle=75",
             f"{G}.BranchBifurcation.SplitAngle=70", f"{G}.GravityParams.GravitationalForce=4.0",
             f"{G}.TrunkGrowth.IncrementalRadius=0.006", f"{G}.TrunkGrowth.PlantTargetLength=26",
-            "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.18"],
+            "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.18",
+            # proefreeks 2026-11-02 (O5): zijtakken onbeperkt en uitwaaierend, 65 cycli -> ~15 m hoog, ~14 m breed
+            f"{G}.TrunkGrowth.BranchTargetLength=0", f"{G}.TrunkGrowth.BranchScale=1.25",
+            f"{G}.Phyllotaxy.AxilAngle=65", f"{CYC}=65"],
     "Beuk": [f"{G}.Phyllotaxy.AxilAngle=38", f"{G}.BranchPhyllotaxy.AxilAngle=45",
              f"{G}.Phototropism.Apical=0.30", f"{G}.TrunkGrowth.PlantTargetLength=30", "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.15",
              f"{G}.TrunkGrowth.IncrementalRadius=0.0038", f"{G}.Foliage.Density=4"],
@@ -70,11 +74,33 @@ SPECIES_TREE = {
 
 # varianten: (naam, soort, voorbeeld, zaadje)
 VARIANTS = [
-    ("SK_Eik_A", "Eik", "boom", 1535), ("SK_Eik_B", "Eik", "boom", 2026), ("SK_Eik_C", "Eik", "boom", 1404),
+    ("SK_Eik_A", "Eik", "boom", 1535), ("SK_Eik_B", "Eik", "boom", 2026), ("SK_Eik_C", "Eik", "boom", 1404, [f"{G}.Phototropism.LightRequirement=0.35"]),
     ("SK_Beuk_A", "Beuk", "boom", 1535), ("SK_Beuk_B", "Beuk", "boom", 2026),
     ("SK_Berk_A", "Berk", "boom", 1535), ("SK_Berk_B", "Berk", "boom", 2026),
     ("SK_Hazelaar_A", "Hazelaar", "struik", 1535), ("SK_Hazelaar_B", "Hazelaar", "struik", 2026),
     ("SK_Meidoorn_A", "Meidoorn", "struik", 1535), ("SK_Meidoorn_B", "Meidoorn", "struik", 2026),
+]
+
+# Proefreeksen (--sweep): (naam, soort, voorbeeld, zaadje, extra wijzigingen bovenop SPECIES_TREE)
+# Groottebepalend zijn groeicycli (node CreateConstant_0 = MainGrowerCycles) x SegmentLength; de kroonbreedte vooral
+# BranchTargetLength (0 = onbeperkt) en BranchScale (> 1 = zijtakken groeien harder dan de stam: uitwaaieren);
+# dichtheid: LightRequirement (lager = meer knoppen lopen uit).
+SWEEP = [
+    # ronde 3 (2026-11-02): eik vastgelegd (O5/O6). Beuk: dichte koepel; berk: R1 viel om (zwaartekracht 6 te sterk)
+    ("SK_Test_B5", "Beuk", "boom", 1535, [f"{G}.Phototropism.LightRequirement=0.15", f"{G}.TrunkGrowth.BranchScale=1.1",
+                                           f"{G}.TrunkGrowth.BranchTargetLength=0", f"{CYC}=65", f"{G}.Phyllotaxy.AxilAngle=40",
+                                           f"{G}.Foliage.Density=6",
+                                           "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.08"]),
+    ("SK_Test_B6", "Beuk", "boom", 1535, [f"{G}.Phototropism.LightRequirement=0.10", f"{G}.TrunkGrowth.BranchScale=1.2",
+                                           f"{G}.TrunkGrowth.BranchTargetLength=0", f"{CYC}=70", f"{G}.Phyllotaxy.AxilAngle=45",
+                                           f"{G}.Phototropism.Apical=0.2", f"{G}.Foliage.Density=6",
+                                           "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.08"]),
+    ("SK_Test_R2", "Berk", "boom", 1535, [f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=55",
+                                           f"{G}.Phototropism.LightRequirement=0.30", f"{G}.TrunkGrowth.BranchTargetLength=4",
+                                           f"{G}.TrunkGrowth.IncrementalRadius=0.0028"]),
+    ("SK_Test_R3", "Berk", "boom", 1535, [f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=60",
+                                           f"{G}.Phototropism.LightRequirement=0.25", f"{G}.TrunkGrowth.BranchTargetLength=5",
+                                           f"{G}.TrunkGrowth.IncrementalRadius=0.0028", "PVGravitySettings.GravitySettings.Gravity=0.5"]),
 ]
 
 eal = unreal.EditorAssetLibrary
@@ -145,7 +171,7 @@ def bark_line(soort):
             f'Generations=({",".join(gens)}))')
 
 
-def write_overrides(name, soort, kind, seed):
+def write_overrides(name, soort, kind, seed, extra=()):
     twigs = ",".join(f'(Mesh="{VEG}/SM_Twijg_{soort}_{i:02d}.SM_Twijg_{soort}_{i:02d}")' for i in (1, 2, 3))
     lines = [f"PVFoliagePaletteSettings.FoliageInfos=({twigs})", bark_line(soort)]
     if kind == "boom":
@@ -155,6 +181,7 @@ def write_overrides(name, soort, kind, seed):
         lines += SPECIES_TREE.get(soort, [])
     else:
         lines += [f"PVGrowerSettings.GrowerParams.RandomSeed={seed}", f"PVFoliageDistributorSettings.RandomSeed={seed}"]
+    lines += list(extra)
     folder = REPO / WORK_REL
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -172,7 +199,8 @@ def run():
         prepare()
 
     count = 0
-    for name, soort, kind, seed in VARIANTS:
+    todo = SWEEP if "--sweep" in args else [v if len(v) == 5 else v + ([],) for v in VARIANTS]
+    for name, soort, kind, seed, extra in todo:
         if only and name not in only:
             continue
         dst = f"{PV_DIR}/PV_{name.split('_', 1)[1]}"
@@ -180,7 +208,7 @@ def run():
         if unreal.load_asset(dst) is None and not eal.duplicate_asset(SAMPLES[kind], dst):
             unreal.log_error(f"[EW] kopie mislukt: {SAMPLES[kind]} -> {dst}")
             continue
-        rel = write_overrides(name, soort, kind, seed)
+        rel = write_overrides(name, soort, kind, seed, extra)
         cmd = f"ew.PVExport {dst} {BASE} {name} bake @{rel}"
         unreal.log(f"[EW] {cmd}")
         unreal.SystemLibrary.execute_console_command(None, cmd)

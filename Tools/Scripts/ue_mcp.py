@@ -5,6 +5,7 @@
     python Tools/Scripts/ue_mcp.py call <toolset> <tool> '<json-argumenten>'
     python Tools/Scripts/ue_mcp.py img <assetpad> <uit.png>   # thumbnail van een asset
     python Tools/Scripts/ue_mcp.py shot x y z pitch yaw <uit.png>   # viewport-opname
+    python Tools/Scripts/ue_mcp.py cmd "stat fps" "r.X 1"          # console-commando's in de draaiende editor
 """
 import json
 import sys
@@ -52,8 +53,9 @@ def tool(name, arguments):
 
 
 def main():
-    init()
     cmd = sys.argv[1]
+    if cmd != "cmd":
+        init()
     if cmd == "raw":
         print(json.dumps(rpc("tools/list"), indent=1)[:6000])
     elif cmd == "list":
@@ -84,6 +86,12 @@ def main():
             return
         open(sys.argv[7], "wb").write(base64.b64decode(data))
         print("opgeslagen:", sys.argv[7])
+    elif cmd == "cmd":  # cmd "<console-commando>" ...: via Saved/EWCommands.txt (plugin EWVegetationTools)
+        from pathlib import Path
+        f = Path(__file__).resolve().parents[2] / "Saved/EWCommands.txt"
+        f.write_text(chr(10).join(sys.argv[2:]) + chr(10), encoding="utf-8")
+        print("verstuurd:", sys.argv[2:])
+        return
     elif cmd == "call":
         args = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
         print(tool("call_tool", {"toolset_name": sys.argv[2], "tool_name": sys.argv[3], "arguments": args}))

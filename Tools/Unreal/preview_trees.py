@@ -2,7 +2,11 @@
 Niets wordt opgeslagen. Gebruik in de editor:  py @Tools/Unreal/preview_trees.py  (via -EWExec of de console)
 De bomen staan op y = 6000 cm, x = 0, 2000, 4000 ...; camera's: zie [EW]-regels in het log.
 """
+import sys
+
 import unreal
+
+FILTER = sys.argv[sys.argv.index("--filter") + 1] if "--filter" in sys.argv else ""   # bijv. --filter Test
 
 BASE = "/Game/Exoworld/Era1500/Vegetation/Trees"
 MAP = "/Game/Exoworld/Maps/Debug/L_Proving_Flat"
@@ -17,7 +21,7 @@ for a in eas.get_all_level_actors():
         eas.destroy_actor(a)
 
 assets = sorted(a.package_name for a in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path(BASE, False)
-                if str(a.asset_class_path.asset_name) == "SkeletalMesh")
+                if str(a.asset_class_path.asset_name) == "SkeletalMesh" and FILTER in str(a.asset_name))
 for i, path in enumerate(assets):
     mesh = unreal.load_asset(str(path))
     loc = unreal.Vector(i * 2000.0, 6000.0, 0.0)

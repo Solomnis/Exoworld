@@ -16,6 +16,7 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
+#include "HAL/FileManager.h"
 #include "Engine/Engine.h"
 #include "HAL/IConsoleManager.h"
 #include "Containers/Ticker.h"
@@ -462,6 +463,29 @@ class FEWVegetationToolsModule : public IModuleInterface
 public:
 	virtual void StartupModule() override
 	{
+		// Commandokanaal: staat Saved/EWCommands.txt er, dan worden de regels als console-commando uitgevoerd en
+		// wordt het bestand verwijderd (zo kan een script een draaiende editor besturen; de MCP heeft geen console-tool)
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float) -> bool
+		{
+			const FString File = FPaths::ProjectSavedDir() / TEXT("EWCommands.txt");
+			if (GEngine && FPaths::FileExists(File))
+			{
+				TArray<FString> Lines;
+				FFileHelper::LoadFileToStringArray(Lines, *File);
+				IFileManager::Get().Delete(*File);
+				for (FString Line : Lines)
+				{
+					Line.TrimStartAndEndInline();
+					if (!Line.IsEmpty() && !Line.StartsWith(TEXT("#")))
+					{
+						UE_LOG(LogEWVegetation, Display, TEXT("[EW] EWCommands: %s"), *Line);
+						GEngine->Exec(nullptr, *Line);
+					}
+				}
+			}
+			return true;
+		}), 1.0f);
+
 		FString Exec;
 		if (FParse::Value(FCommandLine::Get(), TEXT("EWExec="), Exec, /*bShouldStopOnSeparator=*/false))
 		{
