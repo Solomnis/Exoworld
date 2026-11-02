@@ -26,20 +26,16 @@
    498881
   ],
   [
-   201390,
-   498882
+   201377.6,
+   498874.0
+  ],
+  [
+   201385.2,
+   498874.4
   ],
   [
    201430,
    498866
-  ],
-  [
-   201475,
-   498832
-  ],
-  [
-   201510,
-   498797
   ],
   [
    201524,
@@ -102,10 +98,13 @@
   {
    "name": "Dijkpoort",
    "pos": [
-    201385,
-    498882
+    201381.4,
+    498874.0
    ],
-   "note": "noord, naar de IJsseldijk; staat er nog (binnenpoort)"
+   "note": "noord, naar de IJsseldijk; staat er nog (binnenpoort, BAG-pand 6333)",
+   "model": "SM_Poort_Dijkpoort",
+   "yaw_deg": 93.1,
+   "half_width": 3.0
   },
   {
    "name": "Hoenwaardsche poort",
@@ -770,25 +769,6 @@
   },
   {
    "center": [
-    201381.39,
-    498873.94
-   ],
-   "length": 8.86,
-   "width": 8.48,
-   "yaw_deg": 93.76,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1400,
-   "area": 61.4,
-   "id": "0244100000006333",
-   "front": 1,
-   "facade": "trapgevel",
-   "roof": "pannen",
-   "chimney": true,
-   "seed": 6333
-  },
-  {
-   "center": [
     201386.0,
     498651.29
    ],
@@ -979,25 +959,6 @@
   },
   {
    "center": [
-    201387.47,
-    498875.23
-   ],
-   "length": 9.88,
-   "width": 6.13,
-   "yaw_deg": -87.4,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1700,
-   "area": 43.9,
-   "id": "0244100000006364",
-   "front": 1,
-   "facade": "hout",
-   "roof": "pannen",
-   "chimney": false,
-   "seed": 6364
-  },
-  {
-   "center": [
     201395.73,
     498836.09
    ],
@@ -1163,9 +1124,10 @@
    "id": "0244100000006379",
    "front": 1,
    "facade": "hout",
-   "roof": "riet",
+   "roof": "pannen",
    "chimney": true,
-   "seed": 6379
+   "seed": 6379,
+   "role": "smidse"
   },
   {
    "center": [
@@ -1260,7 +1222,8 @@
    "facade": "hout",
    "roof": "riet",
    "chimney": true,
-   "seed": 6383
+   "seed": 6383,
+   "role": "herberg"
   },
   {
    "center": [
@@ -2651,25 +2614,6 @@
   },
   {
    "center": [
-    201438.27,
-    498859.68
-   ],
-   "length": 14.19,
-   "width": 5.46,
-   "yaw_deg": 57.53,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1934,
-   "area": 73.4,
-   "id": "0244100000006527",
-   "front": -1,
-   "facade": "hout",
-   "roof": "pannen",
-   "chimney": false,
-   "seed": 6527
-  },
-  {
-   "center": [
     201435.57,
     498838.01
    ],
@@ -3715,25 +3659,6 @@
   },
   {
    "center": [
-    201461.88,
-    498837.47
-   ],
-   "length": 11.98,
-   "width": 11.15,
-   "yaw_deg": -132.99,
-   "eave": 5.5,
-   "pitch": 50.0,
-   "bouwjaar": 1993,
-   "area": 105.7,
-   "id": "0244100000006619",
-   "front": 1,
-   "facade": "trapgevel",
-   "roof": "pannen",
-   "chimney": false,
-   "seed": 6619
-  },
-  {
-   "center": [
     201326.72,
     498687.81
    ],
@@ -4068,7 +3993,7 @@
    "bouwjaar": 1890,
    "area": 408.6,
    "id": "0244100000006666",
-   "front": 1,
+   "front": -1,
    "facade": "hout",
    "roof": "riet",
    "chimney": true,
@@ -4771,7 +4696,7 @@
    "bouwjaar": 1700,
    "area": 138.3,
    "id": "0244100000006737",
-   "front": 1,
+   "front": -1,
    "facade": "hout",
    "roof": "riet",
    "chimney": true,
@@ -4814,25 +4739,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 6243
-  },
-  {
-   "center": [
-    201467.69,
-    498832.3
-   ],
-   "length": 8.64,
-   "width": 4.54,
-   "yaw_deg": -134.72,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 2020,
-   "area": 39.1,
-   "id": "0244100000011973",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 11973
   },
   {
    "center": [
@@ -5916,6 +5822,626 @@
    "roof": "pannen",
    "chimney": false,
    "seed": 6698
+  }
+ ],
+ "farms": [
+  {
+   "model": "SM_Boerderij_A",
+   "pos": [
+    200845,
+    498790
+   ],
+   "yaw_deg": 95.0
+  },
+  {
+   "model": "SM_Boerderij_C",
+   "pos": [
+    200925,
+    498785
+   ],
+   "yaw_deg": 84.0
+  },
+  {
+   "model": "SM_Boerderij_B",
+   "pos": [
+    201015,
+    498795
+   ],
+   "yaw_deg": 262.0
+  },
+  {
+   "model": "SM_Boerderij_A",
+   "pos": [
+    200780,
+    498820
+   ],
+   "yaw_deg": 276.0
+  },
+  {
+   "model": "SM_Watermolen_Molecaten",
+   "pos": [
+    200205,
+    497785
+   ],
+   "yaw_deg": 0.0
+  }
+ ],
+ "props": [
+  {
+   "model": "SM_Prop_Kuip",
+   "pos": [
+    201388.584,
+    498852.599
+   ],
+   "yaw_deg": 168.06,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    201386.901,
+    498854.79
+   ],
+   "yaw_deg": 168.06,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kar",
+   "pos": [
+    201383.88,
+    498857.422
+   ],
+   "yaw_deg": 368.06,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    201385.512,
+    498856.049
+   ],
+   "yaw_deg": 168.06,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    201385.656,
+    498856.734
+   ],
+   "yaw_deg": 198.06,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kan",
+   "pos": [
+    201386.401,
+    498857.599
+   ],
+   "yaw_deg": 168.06,
+   "z": 0.48
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201386.484,
+    498857.99
+   ],
+   "yaw_deg": 168.06,
+   "z": 0.48
+  },
+  {
+   "model": "SM_Prop_Kar",
+   "pos": [
+    200853.038,
+    498776.148
+   ],
+   "yaw_deg": 120.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hooivork",
+   "pos": [
+    200841.813,
+    498779.382
+   ],
+   "yaw_deg": 185.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Schop",
+   "pos": [
+    200842.112,
+    498779.408
+   ],
+   "yaw_deg": 185.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200848.332,
+    498779.45
+   ],
+   "yaw_deg": 105.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200848.88,
+    498779.498
+   ],
+   "yaw_deg": 80.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    200838.846,
+    498796.087
+   ],
+   "yaw_deg": 95.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kuip",
+   "pos": [
+    200838.825,
+    498795.182
+   ],
+   "yaw_deg": 95.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hakblok",
+   "pos": [
+    200847.722,
+    498802.485
+   ],
+   "yaw_deg": 135.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kar",
+   "pos": [
+    200930.535,
+    498767.827
+   ],
+   "yaw_deg": 109.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hooivork",
+   "pos": [
+    200919.139,
+    498773.248
+   ],
+   "yaw_deg": 174.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Schop",
+   "pos": [
+    200919.438,
+    498773.217
+   ],
+   "yaw_deg": 174.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200926.049,
+    498772.019
+   ],
+   "yaw_deg": 94.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200926.596,
+    498771.962
+   ],
+   "yaw_deg": 69.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    200919.832,
+    498794.191
+   ],
+   "yaw_deg": 84.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kuip",
+   "pos": [
+    200919.639,
+    498793.306
+   ],
+   "yaw_deg": 84.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hakblok",
+   "pos": [
+    200930.761,
+    498798.673
+   ],
+   "yaw_deg": 124.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kar",
+   "pos": [
+    201010.64,
+    498809.245
+   ],
+   "yaw_deg": 287.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hooivork",
+   "pos": [
+    201019.859,
+    498803.708
+   ],
+   "yaw_deg": 352.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Schop",
+   "pos": [
+    201019.562,
+    498803.75
+   ],
+   "yaw_deg": 352.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    201013.987,
+    498805.039
+   ],
+   "yaw_deg": 272.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    201013.443,
+    498805.115
+   ],
+   "yaw_deg": 247.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    201019.271,
+    498788.745
+   ],
+   "yaw_deg": 262.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kuip",
+   "pos": [
+    201019.495,
+    498789.622
+   ],
+   "yaw_deg": 262.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hakblok",
+   "pos": [
+    201010.173,
+    498784.368
+   ],
+   "yaw_deg": 302.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kar",
+   "pos": [
+    200771.722,
+    498833.71
+   ],
+   "yaw_deg": 301.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hooivork",
+   "pos": [
+    200783.001,
+    498830.672
+   ],
+   "yaw_deg": 366.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Schop",
+   "pos": [
+    200782.703,
+    498830.641
+   ],
+   "yaw_deg": 366.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200776.484,
+    498830.49
+   ],
+   "yaw_deg": 286.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200775.937,
+    498830.432
+   ],
+   "yaw_deg": 261.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Ton",
+   "pos": [
+    200786.259,
+    498814.022
+   ],
+   "yaw_deg": 276.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kuip",
+   "pos": [
+    200786.265,
+    498814.927
+   ],
+   "yaw_deg": 276.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Hakblok",
+   "pos": [
+    200777.496,
+    498807.47
+   ],
+   "yaw_deg": 316.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200205.2,
+    497781.2
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200205.8,
+    497781.25
+   ],
+   "yaw_deg": 25.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Zak",
+   "pos": [
+    200205.5,
+    497780.65
+   ],
+   "yaw_deg": -10.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kar",
+   "pos": [
+    200199.0,
+    497778.75
+   ],
+   "yaw_deg": 20.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Marktkraam",
+   "pos": [
+    201368.6,
+    498757.0
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kruik",
+   "pos": [
+    201367.8,
+    498757.0
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kruik",
+   "pos": [
+    201368.1,
+    498757.15
+   ],
+   "yaw_deg": 40.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kan",
+   "pos": [
+    201368.45,
+    498756.9
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201368.85,
+    498757.1
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201369.2,
+    498756.85
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Grape",
+   "pos": [
+    201369.55,
+    498757.1
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Marktkraam",
+   "pos": [
+    201371.9,
+    498757.2
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kruik",
+   "pos": [
+    201371.1,
+    498757.2
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kruik",
+   "pos": [
+    201371.4,
+    498757.35
+   ],
+   "yaw_deg": 40.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kan",
+   "pos": [
+    201371.75,
+    498757.1
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201372.15,
+    498757.3
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201372.5,
+    498757.05
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Grape",
+   "pos": [
+    201372.85,
+    498757.3
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Marktkraam",
+   "pos": [
+    201375.2,
+    498757.4
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.0
+  },
+  {
+   "model": "SM_Prop_Kruik",
+   "pos": [
+    201374.4,
+    498757.4
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kruik",
+   "pos": [
+    201374.7,
+    498757.55
+   ],
+   "yaw_deg": 40.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kan",
+   "pos": [
+    201375.05,
+    498757.3
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201375.45,
+    498757.5
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Kom",
+   "pos": [
+    201375.8,
+    498757.25
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
+  },
+  {
+   "model": "SM_Prop_Grape",
+   "pos": [
+    201376.15,
+    498757.5
+   ],
+   "yaw_deg": 0.0,
+   "z": 0.9
   }
  ]
 }

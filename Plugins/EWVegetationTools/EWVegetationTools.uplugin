@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "EW Vegetation Tools",
+	"Description": "Exoworld: bomen en struiken uit de Procedural Vegetation Editor doorrekenen en exporteren met een commando (ew.PVExport, ew.PVInfo).",
+	"Category": "Exoworld",
+	"CreatedBy": "Exoworld",
+	"CanContainContent": false,
+	"IsExperimentalVersion": true,
+	"Modules": [
+		{
+			"Name": "EWVegetationTools",
+			"Type": "Editor",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [ "Win64" ]
+		}
+	],
+	"Plugins": [
+		{ "Name": "ProceduralVegetationEditor", "Enabled": true },
+		{ "Name": "PCG", "Enabled": true },
+		{ "Name": "DynamicWind", "Enabled": true },
+		{ "Name": "GeometryScripting", "Enabled": true },
+		{ "Name": "Dataflow", "Enabled": true },
+		{ "Name": "PlanarCut", "Enabled": true }
+	]
+}
