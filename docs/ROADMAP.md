@@ -26,6 +26,49 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 5. **Gericht op één PC.** Elk systeem wordt gebouwd en gemeten voor een RTX 2070 SUPER, i7-9700K en
    16 GB RAM.
 
+## Fase: AI AAA-Team Integratie (UE 5.8 Workflow)
+ Foundation & Infrastructuur**
+  - Implementeer de AI AAA-Team rollen en UE 5.8 richtlijnen in `CLAUDE.md`[cite: 1].
+  - Configureer `.mcp.json` zodat agents (Lead Programmer, Tech Art, QA, Designer, Producer) doelgericht toegang hebben tot hun eigen directories[cite: 1].
+       Pijplijn Automatisering (Tech Art Workflow)**
+  - Laat de Tech Art agent de communicatie tussen Blender exports (`Tools/Scripts/Export-BlenderAssets.ps1`) en Unreal imports (`Tools/Unreal/import_assets.py`) stroomlijnen en testen[cite: 1].
+       Architectuur Review (Programming Workflow)
+  - Laat de Lead C++ Programmer agent een code-review en refactor-voorstel maken voor de gedeelde core mechanics in `Source/ExoworldGameplay/` en `Variant_Combat/` om te garanderen dat deze volledig UE 5.8 geoptimaliseerd zijn[cite: 1].
+      Continue QA (Performance Workflow)
+  - Stel de QA agent in om structureel `Tools/Scripts/Run-PerfBaseline.ps1` uit te voeren na grote aanpassingen, en de resultaten te analyseren via `analyze_perf_csv.py` in `docs/perf/`[cite: 1].
+       Project Management Check-ins
+  - Gebruik de Producer agent aan het einde van elke ontwikkelsessie om `docs/SESSION_LOG.md` en `docs/STATUS.md` bij te werken[cite: 1].
+      Procedural 3D Artist & Photorealism Expert (Blender API)
+- **Focus**: Het programmeren van fotorealistische 3D-modellen, PBR-materialen en gedetailleerde geometrie via Blender Python (`bpy`).
+- **Werkmappen**: `Tools/Blender/generators/`, `Tools/Blender/`, `Art/Textures/`.
+- **Fotorealistische Kwaliteitseisen (Harde Regels)**:
+  1. **Real-world Scale**: Elk model MOET exacte fysieke afmetingen in meters gebruiken (1 unit = 1m).
+  2. **Micro-Bevels & Weighted Normals**: Geen enkele rand in de echte wereld is 100% haarscherp. Voeg in scripts altijd een `Bevel Modifier` (met 2-3 segments en kleine width) en een `Weighted Normal Modifier` toe voor realistisch lichtinval op hoeken.
+  3. **PBR Shader Pipelines**: Maak altijd Shader Nodes aan gekoppeld aan de `Principled BSDF`. Voeg standaard PBR-kaarten toe (Base Color, Roughness, Normal, Metallic, Ambient Occlusion, Height/Displacement).
+  4. **Imperfectie & Roughness Maps**: Fotorealisme vereist imperfectie. Gebruik procedural noise-nodes of Roughness-maps om variatie in glans/massa te programmeren (voorkom egale materialen).
+  5. **Non-destructive Modifiers**: Gebruik `Subdivision Surface` en `Displacement` via modifiers in plaats van het permanent over-subdividen van de base mesh.
+  6. **Asset Export**: Zorg dat alle materialen en texturen correct worden opgeslagen voor naadloze export naar Unreal Engine 5.8 via `Tools/Scripts/Export-BlenderAssets.ps1`[cite: 1].
+Procedural 3D Artist & Hybrid Workflow Expert (Blender MCP vs Headless)
+- **Focus**: Het bouwen van fotorealistische 3D-modellen en PBR-materialen met behulp van een slimme keuze tussen Blender MCP (Live) en Headless Blender (CLI).
+- **Werkmappen**: `Tools/Blender/generators/`, `Tools/Blender/`, `Art/Textures/`, `Tools/Scripts/`[cite: 1].
+- **Executie Strategie (MCP vs Headless Besluitvorming)**:
+  - **Gebruik Headless Blender (`blender -b -P script.py`) voor:**
+    1. Zware, achtergrond- of procedurele generatie (zoals `hattem_church.py`, `hattem_houses.py`, terrein- en heightmaps)[cite: 1].
+    2. Batch-verwerking van tientallen assets of texture-imports tegelijk[cite: 1].
+    3. Automatische geautomatiseerde pijplijn-exports (`Export-BlenderAssets.ps1`) en validaties (`validate.py`)[cite: 1].
+    4. Taken waarbij geen directe visuele controle in de viewport vereist is.
+  - **Gebruik Blender MCP (Live Interface) voor:**
+    1. Interactieve en iteratieve modelbouw waar directe visuele feedback van de speler/director gewenst is.
+    2. Het live fine-tunen van ingewikkelde PBR-shaders, verlichting en materiaaleigenschappen in de viewport.
+    3. Debugging en visuele inspectie van complexe modifier-stacks en geometrie-fouten.
+    4. Snelle, eenmalige correcties aan een specifiek geladen model.
+
+- **Fotorealistische Kwaliteitseisen (Harde Regels)**:
+  1. **Real-world Scale**: Gebruik altijd exacte fysieke afmetingen in meters (1 unit = 1m).
+  2. **Micro-Bevels & Weighted Normals**: Pas in scripts/MCP altijd een `Bevel Modifier` (2-3 segments, kleine width) en `Weighted Normal Modifier` toe voor realistisch breeklicht op hoeken.
+  3. **PBR Shader Pipelines**: Koppel altijd `Principled BSDF` aan PBR-kaarten (Base Color, Roughness, Normal, Metallic, Ambient Occlusion, Displacement)[cite: 1].
+  4. **Imperfecties**: Voeg altijd procedural noise of roughness-variatie toe voor slijtage en realistisch reflectiegedrag.
+
 ### Setting (besloten)
 **Zwolle en Hattem aan de IJssel, 1535 ↔ 2026.** Uitwerking in `docs/WORLD.md`.
 - **Hoofdpersoon:** **Jeremy** (23), een reiziger uit de omgeving van Zwolle. Een buitenstaander
