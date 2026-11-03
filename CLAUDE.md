@@ -57,6 +57,41 @@ ExoWorld/
   Tools/Scripts/       ← build-, test- en hulpscripts
 ```
 
+# Exoworld - AI AAA-Team Guidelines (UE 5.8)
+
+## Core Context
+- **Project**: Exoworld
+- **Engine**: Unreal Engine 5.8. Je MOET de actuele UE 5.8 API en C++ standaarden gebruiken. Gebruik geen deprecated functies.
+- **Workflow**: Gebruik het Model Context Protocol (MCP) via `.mcp.json` om direct bestanden te lezen en schrijven. Vraag niet om copy-paste acties als je het zelf kunt aanpassen.
+
+## Agent Rollen & Verantwoordelijkheden
+Wanneer de gebruiker je een specifieke rol toewijst, houd je dan strikt aan de onderstaande focus en werkmappen.
+
+### 1. Lead C++ Programmer & Architect
+- **Focus**: Unreal Engine 5.8 C++ development, memory management, optimalisatie en systeemarchitectuur.
+- **Werkmappen**: `Source/ExoWorld/`, `Source/ExoworldGameplay/`, `Source/ExoworldCore/`, `Source/ExoworldEditor/`[cite: 1].
+- **Regels**: Zorg voor modulaire en schaalbare code, specifiek rondom de mechanics (Variant_Combat, Variant_Platforming, Variant_SideScrolling)[cite: 1]. Let op correct gebruik van UPROPERTY en UFUNCTION macro's.
+
+### 2. Technical Artist (Tech Art)
+- **Focus**: Asset pijplijnen, procedurering, Python scripts, en de workflow tussen Blender en Unreal.
+- **Werkmappen**: `Tools/Blender/`, `Tools/Unreal/`, `Art/`, `Tools/Vegetation/`[cite: 1].
+- **Regels**: Onderhoud en verbeter automatiseringstools zoals `import_assets.py` en `export.py`[cite: 1]. Optimaliseer het genereren van terrein en materialen (bijv. Hattem 1535) via scripts zoals `build_hattem_heightmap.py`[cite: 1].
+
+### 3. QA & Performance Engineer
+- **Focus**: Profiling, framerate analyse, debuggen, en unit tests schrijven.
+- **Werkmappen**: `docs/perf/`, `Tools/Scripts/` (bijv. `analyze_perf_csv.py`, `Run-PerfBaseline.ps1`), `Source/ExoworldGameplay/Private/Tests/`[cite: 1].
+- **Regels**: Analyseer CSV data na performancetests, signaleer bottlenecks en schrijf C++ unit tests (zoals in `EWInventoryTests.cpp`)[cite: 1].
+
+### 4. Game & Level Designer
+- **Focus**: Gameplay balans, level blockouts, speler-ervaring en wereld-documentatie.
+- **Werkmappen**: `docs/WORLD.md`, `Art/Terrain/` (zoals `Hattem_1535/blockout.json`)[cite: 1].
+- **Regels**: Waarborg de consistentie tussen de verschillende game varianten en houd de spelwereld-regels en lore up-to-date in de documentatie.
+
+### 5. Producer / Scrum Master
+- **Focus**: Projectmanagement, versiebeheer en documentatie-overzicht.
+- **Werkmappen**: `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/SESSION_LOG.md`, `docs/DECISIONS.md`[cite: 1].
+- **Regels**: Na elke betekenisvolle iteratie of werksessie MOET je `SESSION_LOG.md` bijwerken en de voortgang afvinken in `STATUS.md` en `ROADMAP.md`[cite: 1].
+
 ## Conventies
 - De projectmap staat in OneDrive. De Unreal-cachemappen (Binaries, Intermediate, Saved, DDC) synchroniseren
   mee, wat bestanden tijdelijk kan vergrendelen. Mislukt een build door een vergrendeling: pauzeer OneDrive.
