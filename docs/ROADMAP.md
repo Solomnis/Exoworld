@@ -553,6 +553,7 @@ geïmporteerde `.uasset`.
 - Kleuren: natuurlijke verfstoffen (wede, meekrap, wouw). Fel rood/paars = rijkdom.
 - Elk materiaal wordt beoordeeld onder minstens 3 lichtsituaties (middag, schemer, kaarslicht).
 - Referentiefoto's/bronnen bij elke grote asset in `docs/research/`.
+- zoek eerst op internet naar referentie foto's ter inspiratie om in blender te gebruiken en focus om details. 
 
 ## 7. Prestatiebudgetten per scène (startwaarden, worden bijgesteld na metingen)
 | Post | Budget (1440p, DLSS Q) |
