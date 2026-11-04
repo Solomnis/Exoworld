@@ -504,7 +504,12 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 		{
 			if (bVisible)
 			{
-				RainParticles->SetWorldLocation(CamLoc + FVector(0.f, 0.f, CVarEWRainHeight.GetValueOnGameThread()));
+				// schuin vallen met de wind: zelfde valrichting als de regenkoker; het systeem staat bovenwinds zodat de
+				// druppels schuin naar de camera toe vallen (werkt als het emitter in lokale ruimte rekent)
+				const float LeanP = FMath::Min(Current.WindSpeed * 0.25f, 5.6f);
+				const FVector FallP = (FVector(Current.WindDirection.X, Current.WindDirection.Y, 0.f).GetSafeNormal() * LeanP + FVector(0.f, 0.f, -8.f)).GetSafeNormal();
+				const float Height = CVarEWRainHeight.GetValueOnGameThread();
+				RainParticles->SetWorldLocationAndRotation(CamLoc - FallP * Height, FRotationMatrix::MakeFromZ(-FallP).Rotator());
 				RainParticles->SetVariableFloat(FName(TEXT("SpawnRateMultiplyer")), Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread());   // Regen = 1x, Storm = 1,25x de dichtheid
 				if (!RainParticles->IsActive())
 				{

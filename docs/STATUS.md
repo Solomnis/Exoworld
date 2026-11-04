@@ -95,10 +95,7 @@
 - **AI-team** (2026-11-04): agents in `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); zie CLAUDE.md.
 
 ## Wacht op de gebruiker
-- Play op L_Hattem_1535: gras alleen nog op grasbodem (niet op paden, niet in de rivier)? Werken de console op `/` en de
-  toetsen PageUp/PageDown (uur), Home (weer), End (snel)? Begint de regen nu bovenaan het scherm? Zeg wat je van nacht en regen vindt. Na Play blijft de editor op het DoelPC-profiel staan
-  (je editor stond op scalability Laag: Settings > Engine Scalability).
-  PIE-stoppen met de verspreide bomen is na de afsluitfix nog niet apart getest.
+- (2026-11-04) Nacht, regen, gras en toetsen getest door de gebruiker: "het werkt goed".
 - Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
   In de editor zie je het landschap pas na *Load Region* (World Partition-venster).
 - Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).
@@ -106,10 +103,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-04 (sessie 13):** tijd van de dag + weer staat (regen v1, donkere nachten, in de save); afsluitcrash opgelost.
-1. Rest van het tijd/weer-punt (roadmap): regen v2 (niet onder daken, kringen, begroeiing nat), wind op doek zodra er doek is.
-2. Prestaties weiland uitzoeken (41 fps met vaste camera, render thread 24 ms; zie roadmap) -> goed werk voor de ew-qa-agent.
-3. Water (IJssel, gracht, beek bij de molen), vuur- en kaarslicht, prestatiemeting M2.
+**Stand 2026-11-04 (sessie 13):** tijd + weer klaar (goedgekeurd door de gebruiker); water v1: IJssel, plassen, grachtstukken.
+1. Water verder (roadmap): historische check van de plassen (ew-designer), stadsgracht en beek uitgraven, zwemmen.
+2. Prestaties weiland uitzoeken (41 fps met vaste camera; zie roadmap) -> ew-qa-agent.
+3. Vuur- en kaarslicht, prestatiemeting M2.
 
 **Werkwijze die goed ging (sessie 11-12):**
 - Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met

@@ -412,7 +412,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [ ] *Nog te doen bij de begroeiing: botsing op boomstammen (de PVE-export heeft geen collision; nu loop je door
             stammen), hagen bij de moderne rotonde (Apeldoornseweg) weghalen, meer bos/heide als het referentieboek dat
             vraagt (nu alleen de zuidwesthoek), zand op de heide is fel in de ochtendzon (belichting/kleur nakijken)*
-- [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) (**bezig, sessie 13**)
+- [x] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) *(2026-11-04: getest en goedgekeurd door de
+      gebruiker: nacht, regen, natheid, gras, toetsen; open deelpunten hieronder blijven staan als verfijning)*
   - [x] `UEWTimeWeatherSubsystem`: zonnestand (breedte Hattem, dag van het jaar), maan, weertypes Helder/Bewolkt/Mist/
         Regen/Storm met overgangen en vanzelf wisselen, wolken (dekking/grijs), mist + ochtendnevel, belichting, wind via
         DynamicWind (met vlagen). Commando's `ew.Time`, `ew.Day`, `ew.Weather`, `ew.TimeInfo`, `ew.CloudParam`. (2026-11-04)
@@ -451,7 +452,22 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)
   - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is
-- [ ] Water: rivier, gracht, regenplassen
+- [ ] Water: rivier, gracht, regenplassen (**bezig**)
+  - [x] IJssel, uiterwaardplassen, oude rivierarm en drie bestaande grachtstukken als eigen watervlakken (2026-11-04):
+        `python Tools/Terrain/build_hattem_water.py` -> `water.json` (contour per lichaam + peil; IJssel +0,50 m NAP),
+        daarna `-EWExec="py @Tools/Unreal/setup_hattem_water.py --quit"` (M_EW_Water Single Layer Water met stromende
+        golfjes, mesh + actor per lichaam, altijd geladen). Water-plugin bewust niet (experimenteel, extra GPU, WP-ontladen).
+        Kost weinig: 19,7 ms GPU aan de oever. Script en onderzoek door de tech-art-agent; drie fouten bij het draaien
+        verholpen (Python-naam `set_mesh_u_vs_...`, ComponentMask -> Custom float2, materiaal vers aanmaken).
+  - [ ] Historisch nakijken (ew-designer): zijn het noordelijke IJsseldeel (rechte afsnijding, lijkt nevengeul van Ruimte
+        voor de Rivier) en de uiterwaardplassen (klei/zandputten?) modern? Zo ja: weg uit het masker van 1535.
+  - [ ] Stadsgracht 1535: grachtband langs de muurring (~15-20 m, dubbel tussen Nieuwstadpoort en Dijkpoort) uitgraven in
+        de hoogtekaart + water_mask; nodig: een stap die alleen de hoogtes van het bestaande landschap vervangt
+        (`setup_hattem_map.py --rebuild` gooit alle actors weg)
+  - [ ] Beek (Molecatense beek) en molenvijver met dam bij de watermolen: middenlijn + dalend peil, bedding uitgraven,
+        nieuw soort "beek" (strip met peil per punt) in build_hattem_water.py
+  - [ ] Zwemmen/waden: water-volume (PhysicsVolume met water) uit de contour + animaties; nu loop je over de bodem
+  - [ ] Regenkringen op het water (MPC_EW_Weer.Regen in M_EW_Water) en regenplassen op paden
 - [ ] *(toegevoegd 2026-11-04)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
       bepalen wat de render thread zo zwaar maakt (verspreide cellen, natheid in materialen, wolken), dan optimaliseren.

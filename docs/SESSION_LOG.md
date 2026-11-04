@@ -42,7 +42,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (let op: het masker is 4096x4096, de kaart 2541x2033 -> rijen en kolommen apart schalen). Regen: Niagara-druppels
   zijn licht en verdwijnen tegen een lichte lucht; verre laag donkerder (Dekking 0,45, Helderheid 0,22); Niagara 6 m hoger.
   Console ook op `/` (Slash).
-- Content gemaakt door scripts (niet in git): `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
+- Vervolg 3: gebruiker keurde nacht/regen/gras/toetsen goed ("het werkt goed"). Water: tech-art-agent koos eigen
+  watervlakken (Water-plugin is experimenteel, kost GPU, WaterBodies verdwijnen bij WP-ontladen), schreef
+  build_hattem_water.py (gedraaid) en setup_hattem_water.py. Bij het draaien: `set_mesh_uvs_from_planar_projection` heet in
+  Python `set_mesh_u_vs_from_planar_projection`; ComponentMask via Python gaf float4 -> Custom-node met float2; een al
+  naar Substrate omgezet SLW-materiaal hergebruiken gaf een tweede SLW-node -> materiaal elke run vers. Ook: Niagara-regen
+  kantelt nu met de wind (systeem bovenwinds). Opnames IJsseloever: helder ondiep water met rimpels; 47 fps aan de oever.
+- Content gemaakt door scripts (niet in git): `/Game/Exoworld/Shared/Materials/Water/*`, `/Game/Exoworld/Era1500/Water/Hattem/*`, `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
   en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
 
 ---
