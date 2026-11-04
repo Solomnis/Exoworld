@@ -487,7 +487,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         anim_SwimIdle / anim_Swim_Surface_Fwd (FreeAnimationLibrary, compatibel skelet) als lus op DefaultSlot. Getest met
         ew.TestWalk de IJssel in (opname: schouders boven water). Nog: zwemmen kost uithoudingsvermogen, links/rechts-anims,
         uit het water klimmen bij een steile oever, onderwater (duiken), natte kleding.
-  - [ ] Regenkringen op het water (MPC_EW_Weer.Regen in M_EW_Water) en regenplassen op paden
+  - [x] Regenkringen op het water v1 (2026-11-04): Custom-node in M_EW_Water (setup_hattem_water.py), cellen van 0,5 m,
+        sterkte en dichtheid uit MPC_EW_Weer.Regen; op afstand subtiel. Nog: regenplassen op paden (MF_EW_Nat doet al plassen
+        op vlakke delen; controleren op de paden)
 - [ ] *(toegevoegd 2026-11-04)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
       bepalen wat de render thread zo zwaar maakt (verspreide cellen, natheid in materialen, wolken), dan optimaliseren.

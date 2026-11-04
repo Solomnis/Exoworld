@@ -113,8 +113,31 @@ float2 b = mul(R, UV) / t2 - frac(mul(R, q) * T / t2);
 return float4(a, b);
 """
 # Combineren: xy optellen (vlakke "whiteout"-menging), sterkte schalen, normaliseren.
-NRM_CODE_NORMALMAP = "float2 xy = (A.xy + B.xy) * S; return normalize(float3(xy, 1.0));"
-NRM_CODE_COLOR = "float2 xy = ((A.xy * 2.0 - 1.0) + (B.xy * 2.0 - 1.0)) * S; return normalize(float3(xy, 1.0));"
+# Regenkringen (MPC_EW_Weer.Regen, R 0..1): per cel van 0,5 m een kring die uitdijt en uitdooft, twee verschoven lagen.
+# UV = meters (planaire UV), T = tijd. Alleen ALU, alleen op waterpixels (2026-11-04).
+RIPPLE_CODE = """
+if (R > 0.01)
+{
+    for (int k = 0; k < 2; k++)
+    {
+        float2 p = UV * 2.0 + k * 0.5;
+        float2 cell = floor(p);
+        float2 f = frac(p) - 0.5;
+        float h = frac(sin(dot(cell + k * 17.0, float2(12.9898, 78.233))) * 43758.5453);
+        float ph = frac(T * (0.9 + 0.4 * h) + h);
+        float2 o = (float2(frac(h * 7.13), frac(h * 3.71)) - 0.5) * 0.5;
+        float2 dv = f - o;
+        float r = length(dv);
+        float rad = ph * 0.45;
+        float ring = sin((r - rad) * 70.0) * saturate(1.0 - ph) * saturate(1.0 - abs(r - rad) * 14.0);
+        xy += (r > 1e-3 ? dv / r : float2(0.0, 0.0)) * ring * 0.55 * saturate(R * 1.5) * step(h, 0.35 + 0.65 * R);
+    }
+}
+return normalize(float3(xy, 1.0));
+"""
+NRM_CODE_NORMALMAP = "float2 xy = (A.xy + B.xy) * S;" + RIPPLE_CODE
+NRM_CODE_COLOR = "float2 xy = ((A.xy * 2.0 - 1.0) + (B.xy * 2.0 - 1.0)) * S;" + RIPPLE_CODE
+MPC_WEER = "/Game/Exoworld/Shared/Materials/Weer/MPC_EW_Weer"
 
 
 def make_material():
@@ -154,9 +177,20 @@ def make_material():
                                   else unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
             connect(m, "", s, "UVs", f"normal-laag {i}")
             samples.append(s)
-        nrm = custom(mat, NRM_CODE_NORMALMAP if is_nm else NRM_CODE_COLOR, CT.CMOT_FLOAT3, ["A", "B", "S"], -600, -150,
-                     "normal-lagen mengen")
+        nrm = custom(mat, NRM_CODE_NORMALMAP if is_nm else NRM_CODE_COLOR, CT.CMOT_FLOAT3, ["A", "B", "S", "UV", "T", "R"],
+                     -600, -150, "normal-lagen mengen + regenkringen")
         connect(samples[0], "RGB", nrm, "A"); connect(samples[1], "RGB", nrm, "B"); connect(strength, "", nrm, "S")
+        connect(tc, "", nrm, "UV"); connect(t, "", nrm, "T")
+        mpc = eal.load_asset(MPC_WEER) if eal.does_asset_exist(MPC_WEER) else None
+        if mpc:
+            rain = mel.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -900, 250)
+            rain.set_editor_property("collection", mpc)
+            rain.set_editor_property("parameter_name", "Regen")
+            connect(rain, "", nrm, "R", "regen")
+        else:
+            zero_r = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -900, 250)
+            connect(zero_r, "", nrm, "R")
+            log(f"{MPC_WEER} ontbreekt (setup_weather_assets.py): geen regenkringen")
         mel.connect_material_property(nrm, "", MP.MP_NORMAL)
     else:
         log(f"{NORMAL_TEX} ontbreekt (Water-plugin uit?): water zonder golfjes")
