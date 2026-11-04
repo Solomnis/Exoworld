@@ -19,6 +19,11 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogEWTimeWeather, Log, All);
 
+static TAutoConsoleVariable<float> CVarEWExposureMinEV(TEXT("ew.ExposureMinEV"), -1.5f,
+	TEXT("Ondergrens automatische belichting (EV100). Lager = lichtere nachten; maanlicht 'juist' belicht is ~-6. Gekozen 2026-11-04: -1,5 (-3 te licht, 0 bijna zwart)."));
+static TAutoConsoleVariable<float> CVarEWNightSaturation(TEXT("ew.NightSaturation"), 0.4f,
+	TEXT("Kleurverzadiging bij volle nacht (1 = gewoon). Ogen zien in het donker weinig kleur (staafjes)."));
+
 // ------------------------------------------------------------------------------------------------ weer
 FEWWeatherState FEWWeatherState::Lerp(const FEWWeatherState& A, const FEWWeatherState& B, float T)
 {
@@ -302,13 +307,20 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// bij EV100 1 was het beeld zwart). Bewolking iets compenseren.
 	FPostProcessSettings& S = PP->Settings;
 	S.bOverride_AutoExposureMethod = true;      S.AutoExposureMethod = EAutoExposureMethod::AEM_Histogram;
-	S.bOverride_AutoExposureMinBrightness = true; S.AutoExposureMinBrightness = -3.0f;
+	S.bOverride_AutoExposureMinBrightness = true; S.AutoExposureMinBrightness = CVarEWExposureMinEV.GetValueOnGameThread();
 	S.bOverride_AutoExposureMaxBrightness = true; S.AutoExposureMaxBrightness = 16.0f;
 	S.bOverride_HistogramLogMin = true;         S.HistogramLogMin = -8.f;
 	S.bOverride_HistogramLogMax = true;         S.HistogramLogMax = 18.f;
 	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 2.f;
 	S.bOverride_AutoExposureSpeedDown = true;   S.AutoExposureSpeedDown = 1.5f;
 	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = Current.ExposureOffset;   // < 0: somberder bij slecht weer
+
+	// Nachtzicht: tussen -4 en -12 graden zonnestand verdwijnt de kleur grotendeels en krijgt het beeld een lichte
+	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.
+	const float Night = FMath::Clamp((-SunElevationDeg - 4.f) / 8.f, 0.f, 1.f);
+	const float Sat = FMath::Lerp(1.f, CVarEWNightSaturation.GetValueOnGameThread(), Night);
+	S.bOverride_ColorSaturation = true;         S.ColorSaturation = FVector4(Sat, Sat, Sat, 1.f);
+	S.bOverride_ColorGain = true;               S.ColorGain = FVector4(FMath::Lerp(1.f, 0.88f, Night), FMath::Lerp(1.f, 0.95f, Night), FMath::Lerp(1.f, 1.12f, Night), 1.f);
 }
 
 void UEWTimeWeatherSubsystem::ApplyWind(float DeltaTime)

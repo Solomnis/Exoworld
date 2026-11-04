@@ -412,8 +412,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [ ] *Nog te doen bij de begroeiing: botsing op boomstammen (de PVE-export heeft geen collision; nu loop je door
             stammen), hagen bij de moderne rotonde (Apeldoornseweg) weghalen, meer bos/heide als het referentieboek dat
             vraagt (nu alleen de zuidwesthoek), zand op de heide is fel in de ochtendzon (belichting/kleur nakijken)*
-- [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) (**volgende sessie begint hier**;
-      wind: `UDynamicWindSubsystem::UpdateWindParameters` koppelen aan het weer)
+- [ ] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) (**bezig, sessie 13**)
+  - [x] `UEWTimeWeatherSubsystem`: zonnestand (breedte Hattem, dag van het jaar), maan, weertypes Helder/Bewolkt/Mist/
+        Regen/Storm met overgangen en vanzelf wisselen, wolken (dekking/grijs), mist + ochtendnevel, belichting, wind via
+        DynamicWind (met vlagen). Commando's `ew.Time`, `ew.Day`, `ew.Weather`, `ew.TimeInfo`, `ew.CloudParam`. (2026-11-04)
+  - [x] *(fix 2026-11-04)* Crash bij afsluiten op L_Hattem_1535 (use-after-free in DynamicWind: scattercellen melden hun
+        proxies nu af en laten de scene bijwerken in EndPlay). Bestond al sinds de verspreiding (sessie 12).
+  - [x] Nachten: belichtingsgrens `ew.ExposureMinEV` -1,5 en kleurverlies + blauwe zweem in het donker
+        (`ew.NightSaturation`). Gecontroleerd met opnames om 21, 23 en 2 uur. (2026-11-04)
+  - [ ] Regen zichtbaar: druppels rond de camera, natte oppervlakken (MPC + materiaalfunctie), donkere regenwolken
+        (onderzoek/script door de tech-art-agent, daarna inbouwen)
+  - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is; tijd van de dag in de save
 - [ ] Water: rivier, gracht, regenplassen
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
