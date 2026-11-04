@@ -15,7 +15,7 @@ import json, sys, urllib.request
 from pathlib import Path
 import numpy as np
 import tifffile
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 REPO = Path(__file__).resolve().parents[2]
@@ -45,14 +45,39 @@ REMOVE_BOXES = [(201090, 499080, 201400, 499330),     # jachthaven (xmin, ymin, 
 # Water dat in 1535 al bestond: een punt erin (RD), diepte in m onder de oever.
 # Punten gekozen uit de lijst van grote watervlakken (zie --list). Niet bewaard (onzeker of modern, ❓):
 # het meer ten zuidoosten (201800-202200, 497850-498450) en het meer ten westen van de stad (200380-200820).
+# 2026-11-04 (ew-designer, docs/research/WATER_1535_VOORSTEL.md): "IJssel (noordelijk deel)" = nevengeul Scheller en
+# Oldeneler Buitenwaarden (Ruimte voor de Rivier), "uiterwaardwater midden" = kleiput -> modern, worden dichtgevuld.
+# "Oude rivierarm" is de Grift/Voorgang (40 voet, sinds 1415).
 KEEP_WATER = [((202034, 499333), 3.5, "IJssel"),
-              ((202067, 499523), 3.5, "IJssel (noordelijk deel)"),
-              ((201232, 499680), 2.0, "uiterwaardwater west"),
-              ((201632, 499692), 2.0, "uiterwaardwater midden"),
-              ((201541, 499107), 1.5, "oude rivierarm")]
+              ((201541, 499107), 1.5, "Voorgang")]
 # Stadsgracht: smalle stukken water rond de binnenstad (de huidige gracht volgt grotendeels de oude loop).
 MOAT_BOX = (201060, 498540, 201580, 498980)
 MOAT_DEPTH = 1.2
+
+# Watergangen van 1535 die nu ontbreken (voorstel ew-designer, ❓ = aanname; zie WATER_1535_VOORSTEL.md).
+# (naam, soort, RD-middenlijn, breedte m, peil m NAP, diepte m). Graven gebeurt na het opvullen.
+# Streng en Voorgang staan via de verbinding in open contact met de IJssel -> IJsselpeil 0,5 (voorstel zei +0,6 ❓).
+CHANNELS = [
+    ("binnengracht", "gracht", [(201485, 498598), (201460, 498590), (201420, 498582), (201392, 498578), (201367, 498580),
+        (201337, 498590), (201307, 498599), (201285, 498612), (201267, 498635), (201250, 498658), (201225, 498678),
+        (201198, 498693), (201170, 498711), (201153, 498732), (201144, 498760), (201130, 498790), (201130, 498818),
+        (201137, 498845), (201158, 498861), (201194, 498878), (201224, 498892), (201254, 498900), (201284, 498904),
+        (201314, 498907), (201344, 498908), (201381, 498906), (201420, 498900)], 18.0, 1.7, 1.5),
+    ("buitengracht", "gracht", [(201392, 498541), (201340, 498550), (201290, 498566), (201245, 498595), (201205, 498625),
+        (201165, 498655), (201125, 498688), (201085, 498728), (201060, 498770), (201052, 498810), (201058, 498850),
+        (201078, 498888), (201115, 498915), (201165, 498925), (201215, 498928), (201262, 498933), (201300, 498937),
+        (201335, 498940), (201362, 498938)], 10.0, 1.7, 1.3),
+    ("kasteelgracht", "gracht", [(201250, 498673), (201293, 498703), (201266, 498743), (201223, 498713)], 8.0, 1.7, 1.2),
+    ("Streng", "rivier", [(201420, 498900), (201465, 498880), (201505, 498845), (201540, 498800), (201565, 498760),
+        (201575, 498720), (201568, 498680), (201545, 498645), (201510, 498612), (201485, 498598)], 12.0, 0.5, 1.5),
+    ("Voorgang-Streng", "rivier", [(201465, 498880), (201480, 498930), (201491, 498970), (201506, 498980), (201519, 498992),
+        (201521, 499014)], 12.0, 0.5, 1.5),
+    ("Voorgang-IJssel", "rivier", [(201782, 499214), (201778, 499242), (201772, 499275), (201773, 499305),
+        (201775, 499335)], 12.0, 0.5, 1.5),
+]
+# Dammen tussen gracht (+1,7) en Streng (+0,5): hier wordt niet gegraven (RD, straal m)
+DAMS = [((201425, 498902), 13.0), ((201485, 498598), 13.0)]   # straal > halve grachtbreedte (18 m), anders lekt het
+BANK_WIDTH = 8.0          # m: oever naast een gegraven gang loopt schuin af (1:2) naar net boven het peil
 
 
 def rd_to_px(x, y):
@@ -136,7 +161,12 @@ def main():
         depth = np.maximum(depth, np.where(comp, d * np.clip(dist / 15.0, 0.25, 1.0), 0))
         print(f"  water: {name}, {comp.sum()} m2")
 
-    # stadsgracht: langgerekte stukken (vult < 25% van de eigen omhullende) binnen MOAT_BOX
+    # stadsgracht: langgerekte stukken (vult < 25% van de eigen omhullende) binnen MOAT_BOX, maar niet binnen de muurring
+    # (daar ligt een latere tuinvijver, peil +4,5; ew-designer 2026-11-04)
+    blk = json.loads((OUT / "blockout.json").read_text(encoding="utf-8"))
+    ring_img = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(ring_img).polygon([rd_to_px(x, y) for x, y in blk["ring"]], fill=1)
+    inside_ring = np.asarray(ring_img, bool)
     objs = ndimage.find_objects(labels)
     bx0, by0, bx1, by1 = MOAT_BOX
     c0, r0 = rd_to_px(bx0, by1); c1, r1 = rd_to_px(bx1, by0)
@@ -146,6 +176,10 @@ def main():
             continue
         comp = labels[sl] == i + 1
         area = comp.sum()
+        rr_, cc_ = np.nonzero(comp)
+        if inside_ring[sl][rr_, cc_].mean() > 0.5:
+            print(f"  overgeslagen: water binnen de muurring ({area} m2, modern)")
+            continue
         if area > 300 and area < 0.25 * comp.size:
             sub = np.zeros((H, W), bool); sub[sl] = comp
             water |= sub
@@ -162,6 +196,42 @@ def main():
     # 3. waterbodem onder de oever
     final = np.where(water, filled - depth, filled)
 
+    # 4. watergangen van 1535 graven (na het opvullen): bodemprofiel, schuine oevers, dammen blijven staan
+    rr, cc = np.mgrid[0:H, 0:W]
+    dam = np.zeros((H, W), bool)
+    for (x, y), rad in DAMS:
+        c, r = rd_to_px(x, y)
+        dam |= np.hypot(cc - c, rr - r) <= rad
+    seeds = [{"rd": list(KEEP_WATER[0][0]), "name": "IJssel", "kind": "rivier", "level": None},
+             {"rd": list(KEEP_WATER[1][0]), "name": "Voorgang", "kind": "rivier", "level": None}]
+    for name, kind, pts, width, level, dep in CHANNELS:
+        half = width / 2.0
+        # afstand tot de middenlijn (alleen in de omhullende rekenen)
+        d = np.full((H, W), np.inf)
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            ca, ra = rd_to_px(xa, ya); cb, rb = rd_to_px(xb, yb)
+            m = half + BANK_WIDTH + 2
+            r0, r1 = int(max(0, min(ra, rb) - m)), int(min(H, max(ra, rb) + m))
+            c0, c1 = int(max(0, min(ca, cb) - m)), int(min(W, max(ca, cb) + m))
+            r, c = rr[r0:r1, c0:c1], cc[r0:r1, c0:c1]
+            dx, dy = cb - ca, rb - ra
+            t = np.clip(((c - ca) * dx + (r - ra) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
+            d[r0:r1, c0:c1] = np.minimum(d[r0:r1, c0:c1], np.hypot(c - (ca + t * dx), r - (ra + t * dy)))
+        chan = (d <= half) & ~dam
+        bank = (d > half) & (d <= half + BANK_WIDTH) & ~dam & ~water
+        bottom = level - dep * (0.35 + 0.65 * np.clip(1.0 - (d / half) ** 2, 0, 1))
+        final = np.where(chan, np.minimum(final, bottom), final)
+        final = np.where(bank, np.minimum(final, level + 0.25 + (d - half) * 0.5), final)
+        water |= chan
+        seeds.append({"rd": list(pts[len(pts) // 2]), "name": name, "kind": kind, "level": level})
+        print(f"  gegraven: {name}, {chan.sum()} m2, peil {level:+.2f}, diepte {dep} m")
+    for (x, y), rad in DAMS:
+        c, r = rd_to_px(x, y)
+        sel = np.hypot(cc - c, rr - r) <= rad
+        final[sel] = np.maximum(final[sel], 2.2)          # dam boven het grachtpeil
+        water &= ~sel
+    (OUT / "water_seeds.json").write_text(json.dumps(seeds, indent=1, ensure_ascii=False), encoding="utf-8")
+
     OUT.mkdir(parents=True, exist_ok=True)
     q = np.clip(np.round(final * 100.0 / ZSCALE * 128.0 + 32768.0), 0, 65535).astype('<u2')
     Image.fromarray(q, mode='I;16').save(OUT / f"heightmap_{W}x{H}.png")
@@ -171,7 +241,9 @@ def main():
             "meters_per_px": 1.0, "zscale_cm": ZSCALE, "height_formula": "Z_cm = (v - 32768) / 128 * zscale_cm",
             "unreal_axes": "X = oost, Y = zuid (rij 0 = noord); Z = NAP",
             "min_m": float(final.min()), "max_m": float(final.max()),
-            "removed": ["Apeldoorns Kanaal (1829) + dijken", "jachthaven"],
+            "removed": ["Apeldoorns Kanaal (1829) + dijken", "jachthaven", "nevengeul Scheller/Oldeneler (RvdR)",
+                        "kleiput uiterwaard midden", "tuinvijver binnen de muur"],
+            "dug_1535": [ch[0] for ch in CHANNELS],
             "water_kept": [n for _, _, n in KEEP_WATER]}
     (OUT / "heightmap.json").write_text(json.dumps(meta, indent=2), encoding='utf-8')
 

@@ -13,17 +13,25 @@
   "zscale_cm": 25.0,
   "height_formula": "Z_cm = (v - 32768) / 128 * zscale_cm",
   "unreal_axes": "X = oost, Y = zuid (rij 0 = noord); Z = NAP",
-  "min_m": -2.962210545513441,
+  "min_m": -2.9369999766349792,
   "max_m": 19.738673957360856,
   "removed": [
     "Apeldoorns Kanaal (1829) + dijken",
-    "jachthaven"
+    "jachthaven",
+    "nevengeul Scheller/Oldeneler (RvdR)",
+    "kleiput uiterwaard midden",
+    "tuinvijver binnen de muur"
+  ],
+  "dug_1535": [
+    "binnengracht",
+    "buitengracht",
+    "kasteelgracht",
+    "Streng",
+    "Voorgang-Streng",
+    "Voorgang-IJssel"
   ],
   "water_kept": [
     "IJssel",
-    "IJssel (noordelijk deel)",
-    "uiterwaardwater west",
-    "uiterwaardwater midden",
-    "oude rivierarm"
+    "Voorgang"
   ]
 }

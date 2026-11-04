@@ -44,10 +44,9 @@ MIN_AREA = 80             # m2: kleinere stukjes overslaan
 
 # Zaadpunten (RD) -> naam, soort; uit KEEP_WATER in build_hattem_heightmap.py
 SEEDS = [((202034, 499333), "IJssel", "rivier"),
-         ((202067, 499523), "IJssel (noordelijk deel)", "rivier"),
-         ((201232, 499680), "uiterwaardwater west", "plas"),
-         ((201632, 499692), "uiterwaardwater midden", "plas"),
-         ((201541, 499107), "oude rivierarm", "arm")]
+         ((201541, 499107), "Voorgang", "rivier")]
+# build_hattem_heightmap.py schrijft water_seeds.json (ook de gegraven watergangen van 1535, met vast peil); die wint.
+FIXED_LEVELS = {}
 MOAT_BOX = (201060, 498540, 201580, 498980)        # RD xmin, ymin, xmax, ymax (zelfde als in build_hattem_heightmap.py)
 
 # Materiaal per soort (setup_hattem_water.py maakt er een materiaalinstantie van)
@@ -220,10 +219,18 @@ def main():
 
     labels, n = ndimage.label(mask, structure=np.ones((3, 3)))
     print(f"masker: {mask.sum()} m2 in {n} stukken")
+    seeds = SEEDS
+    sf = OUT / "water_seeds.json"
+    if sf.exists():
+        js = json.loads(sf.read_text(encoding="utf-8"))
+        seeds = [((s["rd"][0], s["rd"][1]), s["name"], s["kind"]) for s in js]
+        for s in js:
+            if s.get("level") is not None:
+                FIXED_LEVELS[s["name"]] = s["level"]
 
     # 1. naam + soort per maskerstuk
     info = {}
-    for (x, y), name, kind in SEEDS:
+    for (x, y), name, kind in seeds:
         c, r = rd_to_px(x, y, meta)
         lab = labels[r, c]
         if lab == 0:
@@ -250,7 +257,10 @@ def main():
         ring &= ~ndimage.binary_dilation(border, iterations=3)
         bank = float(np.percentile(z[ring], BANK_PCT)) if ring.any() else float("nan")
         bed_med = float(np.median(z[comp]))
-        if kind == "rivier":
+        if name in FIXED_LEVELS:
+            level = FIXED_LEVELS[name]
+            why = "vast peil (gegraven 1535, WATER_1535_VOORSTEL.md)"
+        elif kind == "rivier":
             level = IJSSEL_PEIL
             why = "IJssel-zomerpeil"
         else:
