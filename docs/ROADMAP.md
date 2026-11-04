@@ -452,6 +452,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)
   - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is
+- [ ] *(toegevoegd 2026-11-04, gebruiker)* Speler tijdelijk als MetaHuman om de animaties te beoordelen.
+      Gemaakt: `UEWEditorBlueprintLibrary::SetMetaHumanFixedBodyType` + `Tools/Unreal/setup_player_metahuman.py`
+      (character-asset MHC_Speler, lichaamstype via `--body`, assembleren). Geblokkeerd: (1) MetaHuman Optional Content
+      ontbreekt (Epic Launcher: UE 5.8 > Opties > MetaHuman Creator-data), (2) "Character is not rigged": auto-rigging is een
+      Epic-clouddienst (ingelogd in de editor, of in de Creator op "Rig" klikken). Daarna: assembleren en de MetaHuman aan
+      AEWCharacter hangen (body via leader pose / retarget van de mannequin, gezicht apart).
 - [ ] Water: rivier, gracht, regenplassen (**bezig**)
   - [x] IJssel, uiterwaardplassen, oude rivierarm en drie bestaande grachtstukken als eigen watervlakken (2026-11-04):
         `python Tools/Terrain/build_hattem_water.py` -> `water.json` (contour per lichaam + peil; IJssel +0,50 m NAP),

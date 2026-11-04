@@ -2,11 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
+#include "MetaHumanBodyType.h"
 #include "EWEditorBlueprintLibrary.generated.h"
 
 class UBlueprint;
 class UMaterialInterface;
 class ALandscape;
+class UMetaHumanCharacter;
 
 /**
  * Editor-hulpfuncties voor scripts (Python: unreal.EWEditorBlueprintLibrary) die de engine zelf
@@ -33,6 +35,13 @@ public:
 	 * (hoogte = (waarde - 32768) / 128 * Scale.Z). In een World Partition-kaart wordt het landschap
 	 * verdeeld in streaming-proxies van GridSize x GridSize componenten.
 	 */
+	/**
+	 * Zet een vast MetaHuman-lichaamstype (zoals in de Creator onder Body > Fixed) op een MetaHuman Character-asset en
+	 * slaat de lichaamsstaat op. De subsystemfunctie is geen UFUNCTION, daarom via C++. Geeft false bij een fout.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|MetaHuman")
+	static bool SetMetaHumanFixedBodyType(UMetaHumanCharacter* Character, EMetaHumanBodyType BodyType);
+
 	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Landscape")
 	static ALandscape* CreateLandscapeFromRaw(const FString& RawFile, int32 SizeX, int32 SizeY, FVector Location, FVector Scale,
 		UMaterialInterface* Material, const FString& Label, int32 GridSize = 4);

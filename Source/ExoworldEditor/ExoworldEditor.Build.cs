@@ -21,6 +21,9 @@ public class ExoworldEditor : ModuleRules
 			"Kismet",
 			"BlueprintGraph",
 			"Landscape",
+			"MetaHumanCharacter",
+			"MetaHumanCharacterEditor",
+			"MetaHumanSDKRuntime",
 			"Foliage"   // LandscapeEdit.h (FLandscapeEditDataInterface) include InstancedFoliageActor.h
 		});
 	}

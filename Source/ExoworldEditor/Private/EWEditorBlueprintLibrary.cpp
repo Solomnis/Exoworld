@@ -1,4 +1,7 @@
 #include "EWEditorBlueprintLibrary.h"
+#include "Editor.h"
+#include "MetaHumanCharacter.h"
+#include "MetaHumanCharacterEditorSubsystem.h"
 
 #include "Engine/Blueprint.h"
 #include "Kismet2/BlueprintEditorUtils.h"
@@ -265,4 +268,28 @@ int32 UEWEditorBlueprintLibrary::ReplaceLandscapeHeightsFromRaw(ALandscape* Land
 		*Landscape->GetActorLabel(), Changed, Heights.Num(), *EditLayer->GetName().ToString(), MaxDelta, NumProxies,
 		Mismatch == 0 ? TEXT("klopt") : TEXT("wijkt af"));
 	return Changed;
+}
+
+bool UEWEditorBlueprintLibrary::SetMetaHumanFixedBodyType(UMetaHumanCharacter* Character, EMetaHumanBodyType BodyType)
+{
+	UMetaHumanCharacterEditorSubsystem* Sub = GEditor ? GEditor->GetEditorSubsystem<UMetaHumanCharacterEditorSubsystem>() : nullptr;
+	if (!Character || !Sub)
+	{
+		return false;
+	}
+	const bool bWasEditing = Sub->IsObjectAddedForEditing(Character);
+	if (!bWasEditing && !Sub->TryAddObjectToEdit(Character))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[EW] MetaHuman: %s kan niet bewerkt worden (al open?)"), *Character->GetName());
+		return false;
+	}
+	Sub->SetMetaHumanBodyType(Character, BodyType, UMetaHumanCharacterEditorSubsystem::EBodyMeshUpdateMode::Full);
+	Sub->CommitBodyState(Character);
+	Character->MarkPackageDirty();
+	if (!bWasEditing)
+	{
+		Sub->RemoveObjectToEdit(Character);
+	}
+	UE_LOG(LogTemp, Display, TEXT("[EW] MetaHuman: %s lichaamstype %s"), *Character->GetName(), *StaticEnum<EMetaHumanBodyType>()->GetNameStringByValue(static_cast<int64>(BodyType)));
+	return true;
 }

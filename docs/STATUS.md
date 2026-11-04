@@ -95,6 +95,8 @@
 - **AI-team** (2026-11-04): agents in `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); zie CLAUDE.md.
 
 ## Wacht op de gebruiker
+- MetaHuman voor de speler: installeer de MetaHuman Creator-data (Epic Launcher > UE 5.8 > Opties) en zorg dat je in de
+  editor bent ingelogd met je Epic-account (nodig voor auto-rigging). Zie roadmap.
 - (2026-11-04) Nacht, regen, gras en toetsen getest door de gebruiker: "het werkt goed".
 - Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
   In de editor zie je het landschap pas na *Load Region* (World Partition-venster).
