@@ -36,7 +36,9 @@ TS = unreal.TextureCompressionSettings
 def import_texture(path, dest, kind):
     name = path.stem
     asset_path = f"{dest}/{name}"
-    if not eal.does_asset_exist(asset_path):
+    # Het masker altijd opnieuw importeren: het wordt door build_hattem_landmask.py vaak opnieuw gemaakt, en een bestaande
+    # textuur werd overgeslagen (nieuw masker kwam niet in Unreal, gevonden 2026-11-04). Bodemtexturen veranderen niet.
+    if kind == "mask_rgba" or not eal.does_asset_exist(asset_path):
         task = unreal.AssetImportTask()
         task.filename = str(path)
         task.destination_path = dest
@@ -119,10 +121,13 @@ GRASS = {
 }
 # gewicht per soort uit het masker (R modder, G zand, B bosgrond, A pad; gras = de rest)
 GRASS_WEIGHT = {
-    "Weide": "return saturate((1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a) * 1.4 - 0.25);",
-    "Bloemen": "return saturate((1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a) * 1.4 - 0.25);",
-    "Bosrand": "return saturate(M.b * (1 - M.a) * (1 - M.g) * 1.3 - 0.2);",
-    "Onkruid": "return saturate(M.r * (1 - M.a) * (1 - M.r) * 3.0);",
+    # Pas gras vanaf 60% zuivere grasbodem, vol vanaf 100%: geen gras op/langs paden, modder (= ook water) en zand
+    # (2026-11-04, gebruiker: "gras alleen op grasbodem"). Was saturate(g * 1.4 - 0.25): gras tot halverwege de padrand.
+    "Weide": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.6) * 2.5);",
+    "Bloemen": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.7) * 3.3);",
+    "Bosrand": "return saturate(M.b * (1 - M.a) * (1 - M.g) * (1 - M.r) * 1.3 - 0.2);",
+    # onkruid alleen in een smalle strook op de overgang gras -> modder (R ~0,15-0,45), niet in de hele oever/rivierbodem
+    "Onkruid": "float p = 1 - M.a; return saturate(1 - abs(M.r - 0.3) / 0.15) * p * p;",
 }
 
 

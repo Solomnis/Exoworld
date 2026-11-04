@@ -431,6 +431,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] *(toegevoegd 2026-11-04, gebruiker)* Tijd/weer bedienen in het spel zonder console: PageUp/PageDown (+/-1 uur),
         Home (volgend weer), End (tijd snel/normaal), melding in beeld; console ook op F10. Uitzetten: `ew.TimeKeys 0`.
         Toetsen niet door Claude te testen (Windows blokkeert SendKeys naar het spel) -> gebruiker test.
+  - [x] *(toegevoegd 2026-11-04, gebruiker)* Gras alleen op grasbodem: water telt in het masker nu als modder (rivierbodem),
+        gras pas vanaf 60% zuivere grasbodem, onkruid alleen in een smalle strook gras->modder. Bug gevonden: het masker
+        werd nooit opnieuw geimporteerd (bestond al) -> wordt nu altijd opnieuw geimporteerd. Gecontroleerd op pad en oever.
+  - [x] *(toegevoegd 2026-11-04, gebruiker)* Console ook op `/` (gebruiker test)
+  - [x] *(toegevoegd 2026-11-04, gebruiker)* Regen "pas halverwege het scherm": de lichte druppels waren tegen de lichte lucht
+        onzichtbaar. Verre regenlaag donkerder/dekkender (zichtbaar tegen de lucht), Niagara 6 m boven de camera
+        (`ew.RainHeight`; op 12 m verdwenen de druppels).
   - [ ] Later: tijd/weer-toetsen vervangen door rusten/wachten in het spel (bed, bank, kampvuur)
   - [x] *(toegevoegd 2026-11-04, gebruiker)* Regenpakket van de gebruiker overgenomen (`Tools/Scripts/Import-WeatherSystem.ps1`
         -> `Content/WeatherSystem/{Rain,Materials,Textures,BluePrints}`): `RainNiagaraSystem` rond de camera

@@ -49,6 +49,8 @@ static TAutoConsoleVariable<bool> CVarEWRainParticles(TEXT("ew.RainParticles"), 
 	TEXT("Niagara-regen uit het regenpakket gebruiken (1) of alleen de regenkoker (0)."));
 static TAutoConsoleVariable<float> CVarEWRainDensity(TEXT("ew.RainDensity"), 3.0f,
 	TEXT("Vermenigvuldiger voor het aantal Niagara-regendruppels (SpawnRateMultiplyer bij Regen). 1 = zoals in het pakket."));
+static TAutoConsoleVariable<float> CVarEWRainHeight(TEXT("ew.RainHeight"), 600.f,
+	TEXT("Hoogte (cm) van het Niagara-regensysteem boven de camera. Op 12 m verdwenen de druppels uit beeld; 6 m gekozen (2026-11-04)."));
 static TAutoConsoleVariable<bool> CVarEWRainShell(TEXT("ew.RainShell"), true,
 	TEXT("Verre regenkoker (strepen op afstand) tonen."));
 static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
@@ -502,7 +504,7 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 		{
 			if (bVisible)
 			{
-				RainParticles->SetWorldLocation(CamLoc);
+				RainParticles->SetWorldLocation(CamLoc + FVector(0.f, 0.f, CVarEWRainHeight.GetValueOnGameThread()));
 				RainParticles->SetVariableFloat(FName(TEXT("SpawnRateMultiplyer")), Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread());   // Regen = 1x, Storm = 1,25x de dichtheid
 				if (!RainParticles->IsActive())
 				{

@@ -35,6 +35,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (3) Regenpakket van de gebruiker (E:/System weer/WeatherSystem) gekopieerd met hetzelfde /Game/WeatherSystem-pad;
   Niagara-regen (User.SpawnRateMultiplyer) rond de camera, x3 dichtheid; GeneralMPC.Humidity = natheid. Namen van
   parameters uit de .uasset-bytes gehaald (regex), zonder editor.
+- Vervolg 2 (feedback gebruiker): gras groeide in de rivier (water = leeg masker = gras) en tot halverwege padranden.
+  Masker: water = modder; grasgewicht pas vanaf 60% grasbodem; onkruid smalle strook. Grote valkuil: `import_texture` in
+  setup_landscape_material.py sloeg bestaande texturen over, dus nieuwe maskers (ook die van 2 nov.?) kwamen nooit in Unreal;
+  het masker wordt nu altijd opnieuw geimporteerd. Controle-opnames: speler met BugItGo op een padpixel/oeverpixel
+  (let op: het masker is 4096x4096, de kaart 2541x2033 -> rijen en kolommen apart schalen). Regen: Niagara-druppels
+  zijn licht en verdwijnen tegen een lichte lucht; verre laag donkerder (Dekking 0,45, Helderheid 0,22); Niagara 6 m hoger.
+  Console ook op `/` (Slash).
 - Content gemaakt door scripts (niet in git): `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
   en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
 

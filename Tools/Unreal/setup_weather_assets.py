@@ -313,7 +313,9 @@ RAIN_CODE = "\n".join([
 # naam -> (kolommen, rijen, lengte, snelheid, breedte, dekking, helderheid, dichtheid)
 RAIN_LAYERS = {
     "MI_EW_Regen_Dichtbij": (260.0, 10.0, 0.22, 4.0, 0.10, 0.35, 0.55, 1.0),
-    "MI_EW_Regen_Ver": (520.0, 16.0, 0.30, 6.0, 0.08, 0.25, 0.45, 1.0),
+    # Ver: donkerder en dekkender, zodat de strepen ook tegen een lichte lucht te zien zijn (anders leek de regen pas
+    # halverwege het scherm te beginnen, gebruiker 2026-11-04). Was (..., 0.25, 0.45, 1.0).
+    "MI_EW_Regen_Ver": (520.0, 16.0, 0.30, 6.0, 0.08, 0.45, 0.22, 1.0),
 }
 
 

@@ -110,6 +110,10 @@ def main():
     mud = mud * (1 - path * 0.6)
     sand *= (1 - path); forest *= (1 - path)
 
+    # water: rivierbodem = modder, anders telt het als gras (leeg masker) en groeit er gras in de IJssel (2026-11-04)
+    mud = np.where(water, 1.0, mud)
+    sand = np.where(water, 0.0, sand); forest = np.where(water, 0.0, forest); path = np.where(water, 0.0, path)
+
     rgba = np.stack([mud, sand, forest, path], -1)
     total = rgba.sum(-1, keepdims=True)
     rgba = rgba / np.maximum(total, 1.0)
