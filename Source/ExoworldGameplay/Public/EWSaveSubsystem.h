@@ -76,6 +76,8 @@ private:
 	TArray<FEWSavedDynamicActor> PendingDynamicActors;
 
 	TOptional<FEWSavedPlayer> PendingPlayer;
+	FEWSavedClock PendingClock;
+	void ApplyPendingClock();
 	int32 PlayerApplyAttempts = 0;
 	FDelegateHandle PostLoadMapHandle;
 };

@@ -8,6 +8,7 @@
 #include "EWInventoryComponent.h"
 #include "EWItemDefinition.h"
 #include "EWSaveable.h"
+#include "EWTimeWeatherSubsystem.h"
 #include "ExoworldCore.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -65,6 +66,15 @@ bool UEWSaveSubsystem::SaveToSlot(const FString& Slot)
 	Save->Actors = ActorStates;
 	Save->RemovedActors = RemovedActors;
 	Save->Facts = Facts;
+	if (const UEWTimeWeatherSubsystem* Clock = World->GetSubsystem<UEWTimeWeatherSubsystem>())
+	{
+		Save->Clock.bValid = true;
+		Save->Clock.TimeOfDay = Clock->GetTimeOfDay();
+		Save->Clock.DayOfYear = Clock->GetDayOfYear();
+		Save->Clock.TimeScale = Clock->GetTimeScale();
+		Save->Clock.Weather = static_cast<uint8>(Clock->GetWeather());
+		Save->Clock.bAutoWeather = Clock->IsAutoWeather();
+	}
 	for (const TWeakObjectPtr<AActor>& Actor : DynamicActors)
 	{
 		if (Actor.IsValid() && !Actor->IsActorBeingDestroyed())
@@ -107,6 +117,7 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 	PendingDynamicActors = Save->DynamicActors;
 	PendingPlayer = Save->Player;
 	PlayerApplyAttempts = 0;
+	PendingClock = Save->Clock;   // versie < 3: bValid = false, de kaart houdt zijn begintijd
 
 	UE_LOG(LogExoworld, Display, TEXT("Laden van '%s' (opgeslagen %s): %s"), *Slot, *Save->SavedAt.ToString(), *Save->MapPackage);
 	UGameplayStatics::OpenLevel(GetGameInstance()->GetWorld(), FName(*Save->MapPackage));
@@ -278,11 +289,31 @@ void UEWSaveSubsystem::HandlePostLoadMap(UWorld* World)
 	{
 		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UEWSaveSubsystem::SpawnPendingDynamicActors));
 	}
+	if (PendingClock.bValid)
+	{
+		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UEWSaveSubsystem::ApplyPendingClock));
+	}
 	if (PendingPlayer.IsSet())
 	{
 		// het personage wordt pas na het laden van de kaart gespawnd; volgende frame toepassen
 		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UEWSaveSubsystem::ApplyPendingPlayer));
 	}
+}
+
+void UEWSaveSubsystem::ApplyPendingClock()
+{
+	UWorld* World = GetGameInstance()->GetWorld();
+	UEWTimeWeatherSubsystem* Clock = World ? World->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+	if (Clock && PendingClock.bValid)
+	{
+		Clock->SetTimeOfDay(PendingClock.TimeOfDay);
+		Clock->SetDayOfYear(PendingClock.DayOfYear);
+		Clock->SetTimeScale(PendingClock.TimeScale);
+		Clock->SetWeather(static_cast<EEWWeather>(FMath::Min<uint8>(PendingClock.Weather, static_cast<uint8>(EEWWeather::Storm))), 0.01f);
+		Clock->SetAutoWeather(PendingClock.bAutoWeather);
+		UE_LOG(LogExoworld, Display, TEXT("Tijd/weer hersteld: dag %d, %.2f uur, weer %d"), PendingClock.DayOfYear, PendingClock.TimeOfDay, PendingClock.Weather);
+	}
+	PendingClock = FEWSavedClock();
 }
 
 void UEWSaveSubsystem::ApplyPendingPlayer()

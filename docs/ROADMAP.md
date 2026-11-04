@@ -422,7 +422,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         (`ew.NightSaturation`). Gecontroleerd met opnames om 21, 23 en 2 uur. (2026-11-04)
   - [ ] Regen zichtbaar: druppels rond de camera, natte oppervlakken (MPC + materiaalfunctie), donkere regenwolken
         (onderzoek/script door de tech-art-agent, daarna inbouwen)
-  - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is; tijd van de dag in de save
+  - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
+        Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
+        4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)
+  - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is
 - [ ] Water: rivier, gracht, regenplassen
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget

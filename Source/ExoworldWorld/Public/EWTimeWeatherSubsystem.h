@@ -71,6 +71,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Tijd") float GetTimeOfDay() const { return TimeOfDay; }
 	/** Spelseconden per echte seconde (30 = een dag duurt 48 minuten; 0 = stilstaan). */
 	UFUNCTION(BlueprintCallable, Category = "Tijd") void SetTimeScale(float Scale) { TimeScale = FMath::Max(Scale, 0.f); }
+	UFUNCTION(BlueprintPure, Category = "Tijd") float GetTimeScale() const { return TimeScale; }
+	UFUNCTION(BlueprintPure, Category = "Tijd") int32 GetDayOfYear() const { return DayOfYear; }
 	UFUNCTION(BlueprintCallable, Category = "Tijd") void SetDayOfYear(int32 Day) { DayOfYear = FMath::Clamp(Day, 1, 365); }
 	UFUNCTION(BlueprintCallable, Category = "Weer") void SetWeather(EEWWeather Weather, float TransitionSeconds = 60.f);
 	UFUNCTION(BlueprintPure, Category = "Weer") EEWWeather GetWeather() const { return TargetWeather; }

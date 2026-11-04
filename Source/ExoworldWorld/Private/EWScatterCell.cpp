@@ -58,15 +58,34 @@ void AEWScatterCell::EndPlay(const EEndPlayReason::Type Reason)
 	// komt er bij afsluiten niet, dus de proxies meldden zich pas af na het opruimen van de provider (vrijgegeven
 	// geheugen). Daarom: componenten weg en de scene nu meteen laten bijwerken, voor CleanupWorld de provider opruimt.
 	ClearBuilt();
+	// Bij afsluiten, kaartwissel (laden) en PIE-stop, per cel (elke cel na zijn eigen ClearBuilt). FSyncScope: zonder die scope
+	// draaide het commando bij een kaartwissel binnen een render command pipe en faalde de check
+	// !RenderCommandPipe::IsReplaying in FScene::Update (gezien 2026-11-04 bij ew.Load).
 	UWorld* World = GetWorld();
-	if (World && World->Scene && (World->bIsTearingDown || Reason == EEndPlayReason::Quit || Reason == EEndPlayReason::EndPlayInEditor))
+	// Let op: bij afsluiten ontlaadt World Partition de cellen eerst (reden RemovedFromWorld, bIsTearingDown = true).
+	const bool bTeardown = (World && World->bIsTearingDown) || Reason == EEndPlayReason::Quit || Reason == EEndPlayReason::LevelTransition || Reason == EEndPlayReason::EndPlayInEditor;
+	if (World && World->Scene && bTeardown)
 	{
 		FSceneInterface* Scene = World->Scene;
-		ENQUEUE_RENDER_COMMAND(EWScatterCellFlushRemovals)(
-			[Scene](FRHICommandListImmediate& RHICmdList)
-			{
-				Scene->UpdateAllPrimitiveSceneInfos(RHICmdList);
-			});
+		auto Enqueue = [Scene]()
+		{
+			ENQUEUE_RENDER_COMMAND(EWScatterCellFlushRemovals)(
+				[Scene](FRHICommandListImmediate& RHICmdList)
+				{
+					Scene->UpdateAllPrimitiveSceneInfos(RHICmdList);
+				});
+		};
+		// Alleen bij een kaartwissel/PIE-stop de pipes stilzetten, niet als het spel afsluit. Bij afsluiten (Quit) gaf een FSyncScope zelf een crash
+		// (2026-11-04: 3 van 3 met scope, 0 van 7 zonder); bij een kaartwissel faalde het zonder scope op de check.
+		if (!IsEngineExitRequested())
+		{
+			UE::RenderCommandPipe::FSyncScope SyncScope;
+			Enqueue();
+		}
+		else
+		{
+			Enqueue();
+		}
 	}
 	Super::EndPlay(Reason);
 }

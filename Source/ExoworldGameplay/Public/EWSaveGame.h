@@ -5,6 +5,20 @@
 #include "GameplayTagContainer.h"
 #include "EWSaveGame.generated.h"
 
+/** Klok en weer (UEWTimeWeatherSubsystem). */
+USTRUCT()
+struct FEWSavedClock
+{
+	GENERATED_BODY()
+
+	UPROPERTY() bool bValid = false;
+	UPROPERTY() float TimeOfDay = 6.5f;
+	UPROPERTY() int32 DayOfYear = 135;
+	UPROPERTY() float TimeScale = 30.f;
+	UPROPERTY() uint8 Weather = 0;
+	UPROPERTY() bool bAutoWeather = true;
+};
+
 /** Opgeslagen voorwerp in de inventaris. */
 USTRUCT()
 struct FEWSavedInventoryEntry
@@ -82,7 +96,7 @@ class EXOWORLDGAMEPLAY_API UEWSaveGame : public USaveGame
 
 public:
 	/** Ophogen bij een formaatwijziging; oudere saves kunnen dan omgezet of geweigerd worden. */
-	static constexpr int32 CurrentVersion = 2; // 2: DynamicActors
+	static constexpr int32 CurrentVersion = 3; // 2: DynamicActors, 3: Clock
 
 	UPROPERTY()
 	int32 Version = CurrentVersion;
@@ -110,4 +124,8 @@ public:
 	/** Wereldfeiten, bijv. "Quest.Molen.Afgebrand" = 1. */
 	UPROPERTY()
 	TMap<FName, int32> Facts;
+
+	/** Tijd van de dag en weer (sinds versie 3; leeg bij een kaart zonder tijd/weer). */
+	UPROPERTY()
+	FEWSavedClock Clock;
 };
