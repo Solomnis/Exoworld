@@ -474,8 +474,6 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         de kanaalverwijdering): west y ~499580, oost y ~499490. Welke oever klopt voor 1535? -> ew-designer (oude kaarten), dan
         CANAL/oeverlijn in build_hattem_heightmap.py aanpassen.
   - [x] Oude SM_EW_Water_*-assets opgeruimd (setup_hattem_water.py ruimt ongebruikte nu zelf op); navmesh: geen (nodig in fase 3). (2026-11-04)
-  - [ ] *(vervalt)* oude SM_EW_Water_*-assets van
-        verwijderde lichamen opruimen; navmesh nakijken (bestaat die?)
   - [x] Molecatense beek (2 m, aflopend peil 9,4 -> 1,8) als lint met hoogte per hoekpunt (`BEEK` in build_hattem_heightmap.py
         -> beek.json/beek_mask.npy -> lichaam "Molecatense_beek" met z_cm) + molenkolk (+7,3) met kade en oplopende bodem
         (gladde waterlijn). Gecontroleerd met opnames (2026-11-04).
