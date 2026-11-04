@@ -36,4 +36,22 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Landscape")
 	static ALandscape* CreateLandscapeFromRaw(const FString& RawFile, int32 SizeX, int32 SizeY, FVector Location, FVector Scale,
 		UMaterialInterface* Material, const FString& Label, int32 GridSize = 4);
+
+	/**
+	 * Vervangt de hoogtes van een BESTAAND landschap door een 16-bit RAW-hoogtekaart (zelfde formaat als
+	 * CreateLandscapeFromRaw: little endian, rij 0 = -Y, SizeX x SizeY hoekpunten = de hele landschapsomvang).
+	 * Alle actors (huizen, begroeiing, water) blijven staan; alleen de hoogtes veranderen.
+	 *
+	 * - Schrijft in edit layer EditLayerIndex (0 = de basislaag waarin CreateLandscapeFromRaw importeerde) en
+	 *   laat daarna de edit layers samenvoegen (eindhoogtekaart, normalen, collision) en wacht daarop.
+	 * - World Partition: ALLE streaming-proxies moeten geladen zijn (Python: WorldPartitionBlueprintLibrary.load_actors);
+	 *   anders weigert de functie (niet-geladen delen zouden de oude hoogtes houden en naden geven).
+	 * - Markeert de gewijzigde proxy-pakketten als 'dirty'; opslaan doet de aanroeper (save_dirty_packages).
+	 * - bBuildAll: daarna ook grass maps, fysieke materialen en (indien aan) Nanite opnieuw bouwen (Build > Build Landscape).
+	 *
+	 * @return aantal gewijzigde hoekpunten (0 = niets anders), of -1 bij een fout (zie de log, categorie LogExoworld).
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Landscape")
+	static int32 ReplaceLandscapeHeightsFromRaw(ALandscape* Landscape, const FString& RawFile, int32 SizeX, int32 SizeY,
+		int32 EditLayerIndex = 0, bool bBuildAll = true);
 };

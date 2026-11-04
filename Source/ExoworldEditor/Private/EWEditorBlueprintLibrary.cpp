@@ -5,7 +5,12 @@
 #include "Kismet2/KismetEditorUtilities.h"
 #include "Editor.h"
 #include "ExoworldCore.h"
+#include "AssetCompilingManager.h"
 #include "Landscape.h"
+#include "LandscapeDataAccess.h"
+#include "LandscapeEdit.h"
+#include "LandscapeEditLayer.h"
+#include "LandscapeEditTypes.h"
 #include "LandscapeInfo.h"
 #include "LandscapeProxy.h"
 #include "LandscapeSubsystem.h"
@@ -91,4 +96,173 @@ ALandscape* UEWEditorBlueprintLibrary::CreateLandscapeFromRaw(const FString& Raw
 	UE_LOG(LogExoworld, Display, TEXT("Landschap %s: %dx%d hoekpunten, %d x %d componenten"), *Landscape->GetActorLabel(), SizeX, SizeY,
 		(SizeX - 1) / QuadsPerComponent, (SizeY - 1) / QuadsPerComponent);
 	return Landscape;
+}
+
+int32 UEWEditorBlueprintLibrary::ReplaceLandscapeHeightsFromRaw(ALandscape* Landscape, const FString& RawFile, int32 SizeX, int32 SizeY,
+	int32 EditLayerIndex, bool bBuildAll)
+{
+	ULandscapeInfo* Info = Landscape ? Landscape->GetLandscapeInfo() : nullptr;
+	UWorld* World = Landscape ? Landscape->GetWorld() : nullptr;
+	if (!Info || !World)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("ReplaceLandscapeHeightsFromRaw: geen landschap of geen LandscapeInfo"));
+		return -1;
+	}
+
+	// 1. De nieuwe hoogtes inlezen (zelfde formaat als CreateLandscapeFromRaw)
+	TArray<uint8> Bytes;
+	if (SizeX < 2 || SizeY < 2 || !FFileHelper::LoadFileToArray(Bytes, *RawFile) || Bytes.Num() != SizeX * SizeY * 2)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("ReplaceLandscapeHeightsFromRaw: %s niet gelezen of verkeerde grootte (%d bytes, verwacht %d)"),
+			*RawFile, Bytes.Num(), SizeX * SizeY * 2);
+		return -1;
+	}
+	TArray<uint16> Heights;
+	Heights.SetNumUninitialized(SizeX * SizeY);
+	FMemory::Memcpy(Heights.GetData(), Bytes.GetData(), Bytes.Num());   // Windows = little endian
+
+	// 2. De omvang moet precies kloppen, en alle delen (World Partition-proxies) moeten geladen zijn.
+	//    Extents zijn in quads met een inclusieve Max, dus aantal hoekpunten = Width() + 1.
+	const FIntRect Complete = Info->GetCompleteLandscapeExtent();
+	if (Complete.Width() + 1 != SizeX || Complete.Height() + 1 != SizeY)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("ReplaceLandscapeHeightsFromRaw: landschap is %dx%d hoekpunten (%s), bestand %dx%d"),
+			Complete.Width() + 1, Complete.Height() + 1, *Complete.ToString(), SizeX, SizeY);
+		return -1;
+	}
+	FIntRect Loaded;
+	const int32 ExpectedComponents = (Info->ComponentSizeQuads > 0)
+		? ((SizeX - 1) / Info->ComponentSizeQuads) * ((SizeY - 1) / Info->ComponentSizeQuads) : -1;
+	if (!Info->GetLandscapeExtent(Loaded) || Loaded != Complete || Info->XYtoComponentMap.Num() != ExpectedComponents)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("ReplaceLandscapeHeightsFromRaw: niet alle landschapsdelen geladen (%d van %d componenten, geladen %s, totaal %s). Laad eerst alle proxies."),
+			Info->XYtoComponentMap.Num(), ExpectedComponents, *Loaded.ToString(), *Complete.ToString());
+		return -1;
+	}
+	const int32 X1 = Complete.Min.X, Y1 = Complete.Min.Y, X2 = Complete.Max.X, Y2 = Complete.Max.Y;
+
+	// 3. De edit layer waarin we schrijven (0 = basislaag; daar zette Import de hoogtes in)
+	const ULandscapeEditLayerBase* EditLayer = Landscape->GetEditLayerConst(EditLayerIndex);
+	if (!EditLayer)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("ReplaceLandscapeHeightsFromRaw: edit layer %d bestaat niet"), EditLayerIndex);
+		return -1;
+	}
+	const FGuid LayerGuid = EditLayer->GetGuid();
+	const int32 NumEditLayers = Landscape->GetEditLayersConst().Num();
+	if (NumEditLayers > 1)
+	{
+		UE_LOG(LogExoworld, Warning, TEXT("ReplaceLandscapeHeightsFromRaw: landschap heeft %d edit layers; andere lagen tellen bovenop '%s' mee in de eindhoogte"),
+			NumEditLayers, *EditLayer->GetName().ToString());
+	}
+
+	// 4. Vergelijken met wat er nu in die laag staat (alleen voor de log, en om niets te doen als alles gelijk is)
+	TArray<uint16> Old;
+	Old.SetNumZeroed(SizeX * SizeY);
+	{
+		FLandscapeEditDataInterface ReadEdit(Info, LayerGuid, /*bInUploadTextureChangesToGPU=*/false);
+		int32 RX1 = X1, RY1 = Y1, RX2 = X2, RY2 = Y2;
+		ReadEdit.GetHeightData(RX1, RY1, RX2, RY2, Old.GetData(), 0);
+	}
+	int32 Changed = 0;
+	int32 MaxDelta = 0;
+	int32 MaxDeltaIndex = 0;
+	for (int32 i = 0; i < Heights.Num(); ++i)
+	{
+		const int32 Delta = FMath::Abs((int32)Heights[i] - (int32)Old[i]);
+		if (Delta > 0)
+		{
+			++Changed;
+			if (Delta > MaxDelta)
+			{
+				MaxDelta = Delta;
+				MaxDeltaIndex = i;
+			}
+		}
+	}
+	if (Changed == 0)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("ReplaceLandscapeHeightsFromRaw: hoogtes in '%s' zijn al gelijk aan %s; niets gedaan"),
+			*EditLayer->GetName().ToString(), *RawFile);
+		return 0;
+	}
+
+	// 5. Schrijven in de edit layer (zoals de Import-knop van de landschapseditor, FEdModeLandscape::ImportHeightData)
+	FAssetCompilingManager::Get().FinishAllCompilation();   // landschapsshaders klaar voor het samenvoegen
+	{
+		FScopedSetLandscapeEditingLayer Scope(Landscape, LayerGuid);
+		FLandscapeEditDataInterface Edit(Info, LayerGuid);
+		TSet<ULandscapeComponent*> Components;
+		Edit.GetComponentsInRegion(X1, Y1, X2, Y2, &Components);
+		for (ULandscapeComponent* Component : Components)
+		{
+			// 'user triggered': anders markeert de standaard-dirtymodus (InLandscapeModeAndUserTriggeredChanges) de
+			// samengevoegde hoogtekaarten buiten de landschapsmodus niet als gewijzigd en worden ze niet opgeslagen
+			Component->RequestHeightmapUpdate(/*bUpdateAll=*/true, /*bUpdateCollision=*/true, /*bInUserTriggered=*/true);
+		}
+		Edit.SetHeightData(X1, Y1, X2, Y2, Heights.GetData(), 0, /*InCalcNormals=*/false);
+		Edit.Flush();
+	}
+
+	// 6. Edit layers samenvoegen -> eindhoogtekaart + normalen + collision, en daarop wachten
+	//    (niet ForceLayersFullUpdate: die vraagt de update aan als 'niet door de gebruiker' en dan blijft de dirty-vlag uit)
+	Landscape->RequestLayersContentUpdateForceAll(ELandscapeLayerUpdateMode::Update_Heightmap_All, /*bInUserTriggered=*/true);
+	Landscape->ForceUpdateLayersContent();
+
+	// 7. Controle: staat de eindhoogte (samengevoegd) gelijk aan het bestand?
+	TArray<uint16> Final;
+	Final.SetNumZeroed(SizeX * SizeY);
+	{
+		FLandscapeEditDataInterface FinalRead(Info, FGuid(), /*bInUploadTextureChangesToGPU=*/false);   // lege GUID = eindhoogtekaart
+		int32 RX1 = X1, RY1 = Y1, RX2 = X2, RY2 = Y2;
+		FinalRead.GetHeightData(RX1, RY1, RX2, RY2, Final.GetData(), 0);
+	}
+	int32 Mismatch = 0;
+	int32 MaxMismatch = 0;
+	for (int32 i = 0; i < Heights.Num(); ++i)
+	{
+		const int32 Delta = FMath::Abs((int32)Heights[i] - (int32)Final[i]);
+		if (Delta > 0)
+		{
+			++Mismatch;
+			MaxMismatch = FMath::Max(MaxMismatch, Delta);
+		}
+	}
+	if (Mismatch > 0 && NumEditLayers == 1)
+	{
+		UE_LOG(LogExoworld, Warning, TEXT("ReplaceLandscapeHeightsFromRaw: eindhoogte wijkt op %d hoekpunten af van het bestand (max %d eenheden); samenvoegen nog niet klaar?"),
+			Mismatch, MaxMismatch);
+	}
+
+	// Collision-controle op het punt met de grootste wijziging (alleen log)
+	{
+		const FTransform& ToWorld = Landscape->LandscapeActorToWorld();
+		const FVector Expected = ToWorld.TransformPosition(FVector(X1 + MaxDeltaIndex % SizeX, Y1 + MaxDeltaIndex / SizeX,
+			LandscapeDataAccess::GetLocalHeight(Heights[MaxDeltaIndex])));
+		const TOptional<float> CollisionZ = Landscape->GetHeightAtLocation(Expected, EHeightfieldSource::Complex);
+		UE_LOG(LogExoworld, Display, TEXT("ReplaceLandscapeHeightsFromRaw: grootste wijziging bij (%.0f, %.0f) cm: verwacht z %.1f cm, collision %s"),
+			Expected.X, Expected.Y, Expected.Z, CollisionZ.IsSet() ? *FString::Printf(TEXT("%.1f cm"), CollisionZ.GetValue()) : TEXT("niet gevonden"));
+	}
+
+	// 8. Alle proxies dirty (eindhoogtekaart, collision en edit layer staan in hun externe actorbestanden), daarna bouwen
+	int32 NumProxies = 0;
+	Info->ForEachLandscapeProxy([&NumProxies](ALandscapeProxy* Proxy)
+	{
+		Proxy->MarkPackageDirty();
+		++NumProxies;
+		return true;
+	});
+	if (ULandscapeSubsystem* Subsystem = World->GetSubsystem<ULandscapeSubsystem>())
+	{
+		Subsystem->MarkModifiedLandscapesAsDirty(UE::Landscape::EBuildFlags::WriteFinalLog);
+		if (bBuildAll)
+		{
+			Subsystem->BuildAll(UE::Landscape::EBuildFlags::WriteFinalLog);   // grass maps, fysieke materialen, Nanite
+		}
+	}
+
+	UE_LOG(LogExoworld, Display, TEXT("Landschap %s: %d van %d hoekpunten vervangen in laag '%s' (max verschil %d eenheden), %d proxies, eindhoogte %s"),
+		*Landscape->GetActorLabel(), Changed, Heights.Num(), *EditLayer->GetName().ToString(), MaxDelta, NumProxies,
+		Mismatch == 0 ? TEXT("klopt") : TEXT("wijkt af"));
+	return Changed;
 }

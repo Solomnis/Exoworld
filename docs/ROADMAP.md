@@ -462,11 +462,16 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] Historisch nagekeken door de ontwerper-agent (2026-11-04): referentieboek §5.1 + voorstel met coordinaten in
         `docs/research/WATER_1535_VOORSTEL.md`. Modern (weg): noordelijk IJsseldeel (nevengeul RvdR), uiterwaardwater midden
         (kleiput), vijver binnen de muur. "Oude rivierarm" = Grift/Voorgang (12 m, houden, peil +0,6).
-  - [ ] Hoogtes van het bestaande landschap kunnen vervangen zonder actors weg te gooien (`setup_hattem_map.py --rebuild`
-        gooit alles weg) -> tech-art-agent onderzoekt (bezig)
-  - [ ] Modern water dichten in de hoogtekaart (inpainting zoals het kanaal) + uit masker en water.json; inkeping IJsseloever
-  - [ ] Binnengracht (18 m, +1,7), buitengracht west (10 m, +1,7), Streng oostkant (12 m, +0,6) met dammen, kasteelgracht,
-        Voorgang-verbindingen; uitgraven in de hoogtekaart, water_mask en water.json (voorstel-coordinaten)
+  - [x] Hoogtes van het bestaande landschap vervangen zonder actors weg te gooien (2026-11-04, tech-art-agent):
+        C++ `UEWEditorBlueprintLibrary::ReplaceLandscapeHeightsFromRaw` (zoals de Import-knop; laag 0, samenvoegen,
+        dirty markeren, BuildAll) + `Tools/Unreal/update_hattem_heights.py [--dry-run]`. Werkvolgorde: Tools/Terrain/README.md.
+        Eerste run: 105.267 hoekpunten vervangen, eindhoogte en collision kloppen.
+  - [x] Modern water dichtgevuld (nevengeul, kleiput, tuinvijver) en binnengracht (18 m, +1,7), buitengracht west (10 m),
+        kasteelgracht, Streng (12 m, +0,5 = IJsselpeil i.p.v. +0,6: open verbinding) en Voorgang-verbindingen gegraven met
+        dammen (`CHANNELS`/`DAMS` in build_hattem_heightmap.py). Landmasker, landschapsmateriaal, water en verspreiding
+        opnieuw. Gecontroleerd met opnames vanaf de oevers. Back-up kaart: `Saved/Backup_L_Hattem_1535_20261104`.
+  - [ ] Inkeping in de IJsseloever (rest kanaalverwijdering, ~201400-201440, 499580); oude SM_EW_Water_*-assets van
+        verwijderde lichamen opruimen; navmesh nakijken (bestaat die?)
   - [ ] Molecatense beek (2 m, aflopend peil 9,4 -> 1,8) + molenkolk: lint met peil per punt in build_hattem_water.py
   - [ ] *(fout gevonden 2026-11-04)* Watermolen staat ~130 m naast de beek (LANDMARKS 200205, 497785 = straat Molecaten):
         verplaatsen naar ~200360, 497805, beekrichting ~54 graden

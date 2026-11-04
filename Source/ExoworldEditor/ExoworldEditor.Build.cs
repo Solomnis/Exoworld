@@ -20,7 +20,8 @@ public class ExoworldEditor : ModuleRules
 			"UnrealEd",
 			"Kismet",
 			"BlueprintGraph",
-			"Landscape"
+			"Landscape",
+			"Foliage"   // LandscapeEdit.h (FLandscapeEditDataInterface) include InstancedFoliageActor.h
 		});
 	}
 }

@@ -48,6 +48,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Python `set_mesh_u_vs_from_planar_projection`; ComponentMask via Python gaf float4 -> Custom-node met float2; een al
   naar Substrate omgezet SLW-materiaal hergebruiken gaf een tweede SLW-node -> materiaal elke run vers. Ook: Niagara-regen
   kantelt nu met de wind (systeem bovenwinds). Opnames IJsseloever: helder ondiep water met rimpels; 47 fps aan de oever.
+- Vervolg 4: ontwerper-agent zocht het water van 1535 uit (referentieboek §5.1, `docs/research/WATER_1535_VOORSTEL.md`).
+  Ik heb build_hattem_heightmap.py uitgebreid (modern water weg, `CHANNELS` graven met bodemprofiel + oevers 1:2,
+  `DAMS`, `water_seeds.json` met vaste peilen) en build_hattem_water.py leest die zaadpunten. Valkuil: dammen van 6 m
+  in een gracht van 18 m lekten -> alles 1 waterlichaam; straal 13 m. Tech-art-agent schreef de C++-functie om hoogtes
+  in het bestaande landschap te vervangen (Python kan het niet exact; LandscapeImportHeightmapFromRenderTarget afgewezen).
+  Volgorde die werkte: heightmap -> update_hattem_heights.py -> landmask + scatter + water (Python) -> in een editorrun
+  `py setup_landscape_material;py setup_hattem_water;py setup_hattem_scatter --quit`. Water in een verzonken gracht zie je
+  van 30 m afstand niet (achter de oeverrand) -> opnames vanaf de rand.
 - Content gemaakt door scripts (niet in git): `/Game/Exoworld/Shared/Materials/Water/*`, `/Game/Exoworld/Era1500/Water/Hattem/*`, `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
   en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
 
