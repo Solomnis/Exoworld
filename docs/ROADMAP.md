@@ -483,7 +483,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] Waden (2026-11-04): AEWCharacter meet de waterdiepte (wateractors met tag EWWater, peil = actor-Z, binnen de omtrek,
         grond eronder), snelheid x1 -> x0,35 bij 1,2 m, niet sprinten boven 40 cm; `ew.WaterDebug 1`. Getest met ew.TestWalk
         door de Streng (500 -> 175 cm/s bij 1,5 m). Oevers van gegraven geulen hadden een trede van 0,8 m: nu talud 1:2.
-  - [ ] Zwemmen (dieper dan ~1,4 m): zwemanimaties + bewegingsmodus; waden-animatie (benen hoog)
+  - [ ] Zwemmen (dieper dan ~1,4 m): zwemanimaties + bewegingsmodus; waden-animatie (benen hoog). Gevonden 2026-11-04:
+        `Content/FreeAnimationLibrary/Animations/Swim/` (SwimIdle, Surface_Fwd/Left/Right) op het UE5-skelet SK_Mannequin ->
+        retargeten naar het UEFN-skelet van ons personage (RTG uit GASP). Plan: in UpdateWater bij diepte > 140 cm MOVE_Flying
+        met Z op peil - ~60 cm (hoofd boven water), terug naar lopen < 120 cm; zwemanimatie als lus-montage op de DefaultSlot.
   - [ ] Regenkringen op het water (MPC_EW_Weer.Regen in M_EW_Water) en regenplassen op paden
 - [ ] *(toegevoegd 2026-11-04)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
