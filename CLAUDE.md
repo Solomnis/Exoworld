@@ -57,40 +57,26 @@ ExoWorld/
   Tools/Scripts/       ← build-, test- en hulpscripts
 ```
 
-# Exoworld - AI AAA-Team Guidelines (UE 5.8)
+## AI-team (agents) — afspraak 2026-11-04
+De hoofdsessie (Claude) is regisseur én producer: die volgt de roadmap, bedient de editor (sluiten/bouwen/openen,
+MCP, opnames), controleert het werk van agents en werkt STATUS/SESSION_LOG/ROADMAP bij en commit. Specialisten
+staan als agents in `.claude/agents/`:
 
-## Core Context
-- **Project**: Exoworld
-- **Engine**: Unreal Engine 5.8. Je MOET de actuele UE 5.8 API en C++ standaarden gebruiken. Gebruik geen deprecated functies.
-- **Workflow**: Gebruik het Model Context Protocol (MCP) via `.mcp.json` om direct bestanden te lezen en schrijven. Vraag niet om copy-paste acties als je het zelf kunt aanpassen.
+| Agent | Rol | Werkmappen |
+|---|---|---|
+| `ew-programmer` | Lead C++ / architectuur, code-review, crashanalyse | `Source/`, `Plugins/*/Source/` |
+| `ew-techart` | Blender-generators, Unreal-Python, materialen, terrein, procedurele 3D | `Tools/`, `Art/` |
+| `ew-qa` | Prestatiemetingen, logs/crashes, automatiseringstests | `docs/perf/`, `Tools/Scripts/`, `Saved/` |
+| `ew-designer` | Historisch onderzoek, levelontwerp, lore | `docs/WORLD.md`, `docs/research/`, `Art/Terrain/` |
 
-## Agent Rollen & Verantwoordelijkheden
-Wanneer de gebruiker je een specifieke rol toewijst, houd je dan strikt aan de onderstaande focus en werkmappen.
-
-### 1. Lead C++ Programmer & Architect
-- **Focus**: Unreal Engine 5.8 C++ development, memory management, optimalisatie en systeemarchitectuur.
-- **Werkmappen**: `Source/ExoWorld/`, `Source/ExoworldGameplay/`, `Source/ExoworldCore/`, `Source/ExoworldEditor/`[cite: 1].
-- **Regels**: Zorg voor modulaire en schaalbare code, specifiek rondom de mechanics (Variant_Combat, Variant_Platforming, Variant_SideScrolling)[cite: 1]. Let op correct gebruik van UPROPERTY en UFUNCTION macro's.
-
-### 2. Technical Artist (Tech Art)
-- **Focus**: Asset pijplijnen, procedurering, Python scripts, en de workflow tussen Blender en Unreal.
-- **Werkmappen**: `Tools/Blender/`, `Tools/Unreal/`, `Art/`, `Tools/Vegetation/`[cite: 1].
-- **Regels**: Onderhoud en verbeter automatiseringstools zoals `import_assets.py` en `export.py`[cite: 1]. Optimaliseer het genereren van terrein en materialen (bijv. Hattem 1535) via scripts zoals `build_hattem_heightmap.py`[cite: 1].
-
-### 3. QA & Performance Engineer
-- **Focus**: Profiling, framerate analyse, debuggen, en unit tests schrijven.
-- **Werkmappen**: `docs/perf/`, `Tools/Scripts/` (bijv. `analyze_perf_csv.py`, `Run-PerfBaseline.ps1`), `Source/ExoworldGameplay/Private/Tests/`[cite: 1].
-- **Regels**: Analyseer CSV data na performancetests, signaleer bottlenecks en schrijf C++ unit tests (zoals in `EWInventoryTests.cpp`)[cite: 1].
-
-### 4. Game & Level Designer
-- **Focus**: Gameplay balans, level blockouts, speler-ervaring en wereld-documentatie.
-- **Werkmappen**: `docs/WORLD.md`, `Art/Terrain/` (zoals `Hattem_1535/blockout.json`)[cite: 1].
-- **Regels**: Waarborg de consistentie tussen de verschillende game varianten en houd de spelwereld-regels en lore up-to-date in de documentatie.
-
-### 5. Producer / Scrum Master
-- **Focus**: Projectmanagement, versiebeheer en documentatie-overzicht.
-- **Werkmappen**: `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/SESSION_LOG.md`, `docs/DECISIONS.md`[cite: 1].
-- **Regels**: Na elke betekenisvolle iteratie of werksessie MOET je `SESSION_LOG.md` bijwerken en de voortgang afvinken in `STATUS.md` en `ROADMAP.md`[cite: 1].
+Wanneer een agent inzetten (agents kosten extra tokens en beginnen zonder context):
+- Wel: losstaand werk dat parallel kan terwijl de hoofdsessie iets anders doet (onderzoek, een script schrijven,
+  een code-review, een meting analyseren), of breed zoeken in de engine-bron.
+- Niet: kleine aanpassingen, werk dat de draaiende editor nodig heeft, en het bijwerken van de docs (dat doet de
+  hoofdsessie zelf aan het eind van elk stuk werk).
+- Geef een agent een volledige opdracht (doel, bestanden, hoe te controleren); agents committen niet zelf.
+- Algemeen: gebruik de UE 5.8-API (opzoeken in de engine-bron bij twijfel, geen deprecated functies) en pas
+  bestanden zelf aan in plaats van de gebruiker te laten kopiëren/plakken.
 
 ## Conventies
 - De projectmap staat in OneDrive. De Unreal-cachemappen (Binaries, Intermediate, Saved, DDC) synchroniseren
@@ -104,4 +90,4 @@ Wanneer de gebruiker je een specifieke rol toewijst, houd je dan strikt aan de o
   Kaarten: `Content/Exoworld/Maps/{Era1500,Era2026,Debug}`.
 - Trappen: echte treden voor beeld en voet-IK + een onzichtbare helling door de neuzen van de treden
   (collisionprofiel `InvisibleWall`) waar de capsule over glijdt. Zonder die helling haperen de voeten op de trap.
-- Echte schaal: 1 UU = 1 cm. Blender-export in centimeters, Z-up, +X forward.
+- Echte schaal: 1 UU = 1 cm. In Blender werken we in meters (1 BU = 1 m); de export zet om naar cm. Z-up, +X forward.
