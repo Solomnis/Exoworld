@@ -53,7 +53,10 @@ FARMS = [("A", (200845, 498790), 95.0), ("C", (200925, 498785), 84.0), ("B", (20
 
 # Losse bouwwerken buiten de stad: watermolen bij Molecaten (Tools/Blender/generators/hattem_watermill.py), aan de voet
 # van de Veluwerand in het beekdal (straat Molecaten ~200183, 497791 via PDOK); goot komt van -X (west, de helling)
-LANDMARKS = [("SM_Watermolen_Molecaten", (200205, 497785), 0.0)]
+# 2026-11-04 (ew-designer, WATER_1535_VOORSTEL.md): de oude plek (200205, 497785) lag midden op de straat Molecaten, ~130 m
+# van de beek. Nu aan de Molecatense beek (stroomt hier naar het NO, ~51 graden): lokaal +X = stroomrichting, het rad (+Y)
+# hangt boven de beek; het huis staat 4 m rechts van de beeklijn (200368, 497815). ❓
+LANDMARKS = [("SM_Watermolen_Molecaten", (200371, 497812), 51.0)]
 
 # Rekwisieten (Tools/Blender/generators/props_1535.py) t.o.v. een gebouw: (model, lokaal x, lokaal y, lokale draaiing,
 # hoogte boven maaiveld). Lokaal = het assenstelsel van het model (huizen: +X = straatkant; boerderij: -X = deeldeuren).

@@ -475,7 +475,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] Molecatense beek (2 m, aflopend peil 9,4 -> 1,8) als lint met hoogte per hoekpunt (`BEEK` in build_hattem_heightmap.py
         -> beek.json/beek_mask.npy -> lichaam "Molecatense_beek" met z_cm) + molenkolk (+7,3) met kade en oplopende bodem
         (gladde waterlijn). Gecontroleerd met opnames (2026-11-04).
-  - [ ] *(fout gevonden 2026-11-04)* Watermolen staat ~130 m naast de beek (LANDMARKS 200205, 497785 = straat Molecaten):
+  - [x] *(fout gevonden 2026-11-04, opgelost)* Watermolen nu aan de beek (200371, 497812, 51 graden, rad boven de beek; gecontroleerd
+        met een opname). Model heeft nog een bovenslagrad; voor 1535 eerder middelslag (~1,3 m val) ❓. Was: staat ~130 m naast de beek (LANDMARKS 200205, 497785 = straat Molecaten):
         verplaatsen naar ~200360, 497805, beekrichting ~54 graden
   - [ ] Zwemmen/waden: water-volume (PhysicsVolume met water) uit de contour + animaties; nu loop je over de bodem
   - [ ] Regenkringen op het water (MPC_EW_Weer.Regen in M_EW_Water) en regenplassen op paden
