@@ -1,0 +1,461 @@
+#include "EWTimeWeatherSubsystem.h"
+
+#include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Components/VolumetricCloudComponent.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/PostProcessVolume.h"
+#include "Engine/SkyLight.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInstanceDynamic.h"
+
+// DynamicWind: de subsystemklasse is niet geexporteerd en de header kan niet ingesloten worden (privé include);
+// UpdateWindParameters is een Blueprint-functie, dus aanroepen via reflectie (ProcessEvent)
+#include "DynamicWindParameters.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogEWTimeWeather, Log, All);
+
+// ------------------------------------------------------------------------------------------------ weer
+FEWWeatherState FEWWeatherState::Lerp(const FEWWeatherState& A, const FEWWeatherState& B, float T)
+{
+	FEWWeatherState R;
+	R.CloudCoverage = FMath::Lerp(A.CloudCoverage, B.CloudCoverage, T);
+	R.SunScale = FMath::Lerp(A.SunScale, B.SunScale, T);
+	R.FogDensity = FMath::Lerp(A.FogDensity, B.FogDensity, T);
+	R.WindSpeed = FMath::Lerp(A.WindSpeed, B.WindSpeed, T);
+	R.WindAmplitude = FMath::Lerp(A.WindAmplitude, B.WindAmplitude, T);
+	R.WindDirection = FMath::Lerp(A.WindDirection, B.WindDirection, T).GetSafeNormal();
+	R.Rain = FMath::Lerp(A.Rain, B.Rain, T);
+	R.ExposureOffset = FMath::Lerp(A.ExposureOffset, B.ExposureOffset, T);
+	return R;
+}
+
+FEWWeatherState FEWWeatherState::Preset(EEWWeather Weather)
+{
+	// Overheersende wind in de IJsselvallei: zuidwest (waait naar het noordoosten: +X oost, -Y noord)
+	const FVector SW(0.7, -0.7, 0.0);
+	FEWWeatherState S;
+	switch (Weather)
+	{
+	case EEWWeather::Helder:
+		S.CloudCoverage = 0.25f; S.SunScale = 1.0f;  S.FogDensity = 0.008f; S.WindSpeed = 8.f;  S.WindAmplitude = 0.45f; S.Rain = 0.f;  S.ExposureOffset = 0.f;
+		break;
+	case EEWWeather::Bewolkt:
+		S.CloudCoverage = 0.85f; S.SunScale = 0.3f; S.FogDensity = 0.015f; S.WindSpeed = 12.f; S.WindAmplitude = 0.75f; S.Rain = 0.f;  S.ExposureOffset = -0.3f;
+		break;
+	case EEWWeather::Mist:
+		S.CloudCoverage = 0.6f;  S.SunScale = 0.4f;  S.FogDensity = 0.35f;  S.WindSpeed = 4.f;  S.WindAmplitude = 0.15f; S.Rain = 0.f;  S.ExposureOffset = 0.f;
+		break;
+	case EEWWeather::Regen:
+		S.CloudCoverage = 1.0f;  S.SunScale = 0.05f; S.FogDensity = 0.05f;  S.WindSpeed = 16.f; S.WindAmplitude = 1.1f;  S.Rain = 0.8f; S.ExposureOffset = -0.6f;
+		break;
+	case EEWWeather::Storm:
+		S.CloudCoverage = 1.0f;  S.SunScale = 0.03f; S.FogDensity = 0.04f;  S.WindSpeed = 28.f; S.WindAmplitude = 2.2f;  S.Rain = 1.0f; S.ExposureOffset = -1.0f;
+		break;
+	}
+	S.WindDirection = SW;
+	return S;
+}
+
+// ------------------------------------------------------------------------------------------------ subsystem
+bool UEWTimeWeatherSubsystem::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* World = Cast<UWorld>(Outer);
+	return World && (World->WorldType == EWorldType::Game || World->WorldType == EWorldType::PIE);
+}
+
+void UEWTimeWeatherSubsystem::OnWorldBeginPlay(UWorld& InWorld)
+{
+	Super::OnWorldBeginPlay(InWorld);
+	Current = From = To = FEWWeatherState::Preset(TargetWeather);
+	FindActors();
+}
+
+TStatId UEWTimeWeatherSubsystem::GetStatId() const
+{
+	RETURN_QUICK_DECLARE_CYCLE_STAT(UEWTimeWeatherSubsystem, STATGROUP_Tickables);
+}
+
+void UEWTimeWeatherSubsystem::FindActors()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+	for (TActorIterator<ADirectionalLight> It(World); It; ++It)
+	{
+		UDirectionalLightComponent* C = Cast<UDirectionalLightComponent>(It->GetLightComponent());
+		if (C && C->IsUsedAsAtmosphereSunLight() && C->GetAtmosphereSunLightIndex() == 0 && !Sun.IsValid())
+		{
+			Sun = *It;
+			SunBaseIntensity = C->Intensity;
+			// wolken werpen schaduw op het land (standaard uit; geen setter, dus eigenschap + render state)
+			C->bCastCloudShadows = true;
+			C->MarkRenderStateDirty();
+		}
+		else if (C && C->GetAtmosphereSunLightIndex() == 1)
+		{
+			Moon = *It;
+		}
+	}
+	Sky = TActorIterator<ASkyLight>(World) ? *TActorIterator<ASkyLight>(World) : nullptr;
+	Fog = TActorIterator<AExponentialHeightFog>(World) ? *TActorIterator<AExponentialHeightFog>(World) : nullptr;
+	Clouds = TActorIterator<AVolumetricCloud>(World) ? *TActorIterator<AVolumetricCloud>(World) : nullptr;
+	for (TActorIterator<APostProcessVolume> It(World); It; ++It)
+	{
+		if (It->bUnbound)
+		{
+			PostProcess = *It;
+			BaseExposureBias = It->Settings.AutoExposureBias;
+			break;
+		}
+	}
+
+	// maan: tweede atmosfeerlicht, zwak en blauwig (volle maan ~0,25 lux)
+	if (!Moon.IsValid() && Sun.IsValid())
+	{
+		FActorSpawnParameters P;
+		P.ObjectFlags |= RF_Transient;
+		ADirectionalLight* M = World->SpawnActor<ADirectionalLight>(ADirectionalLight::StaticClass(), FTransform::Identity, P);
+		if (UDirectionalLightComponent* C = M ? Cast<UDirectionalLightComponent>(M->GetLightComponent()) : nullptr)
+		{
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetAtmosphereSunLight(true);
+			C->SetAtmosphereSunLightIndex(1);
+			C->SetLightColor(FLinearColor(0.62f, 0.72f, 1.0f));
+			C->SetIntensity(0.f);
+			C->SetCastShadows(true);
+			Moon = M;
+		}
+	}
+	bFound = Sun.IsValid();
+	UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: zon %s, maan %s, skylight %s, mist %s, wolken %s, postprocess %s"),
+		Sun.IsValid() ? TEXT("ja") : TEXT("NEE"), Moon.IsValid() ? TEXT("ja") : TEXT("nee"), Sky.IsValid() ? TEXT("ja") : TEXT("nee"),
+		Fog.IsValid() ? TEXT("ja") : TEXT("nee"), Clouds.IsValid() ? TEXT("ja") : TEXT("nee"), PostProcess.IsValid() ? TEXT("ja") : TEXT("nee"));
+}
+
+void UEWTimeWeatherSubsystem::Tick(float DeltaTime)
+{
+	if (!bFound)
+	{
+		return;
+	}
+	const float GameSeconds = DeltaTime * TimeScale;
+	TimeOfDay += GameSeconds / 3600.f;
+	if (TimeOfDay >= 24.f)
+	{
+		TimeOfDay -= 24.f;
+		DayOfYear = DayOfYear % 365 + 1;
+	}
+	GameClock += DeltaTime;
+
+	// weer wisselt vanzelf (elke 1-4 speluren), met plausibele overgangen
+	if (bAutoWeather)
+	{
+		WeatherTimer -= GameSeconds;
+		if (WeatherTimer <= 0.f)
+		{
+			WeatherTimer = FMath::FRandRange(3600.f, 4.f * 3600.f);
+			SetWeather(PickNextWeather(TargetWeather), FMath::FRandRange(600.f, 1500.f) / FMath::Max(TimeScale, 1.f));
+			UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] weer wisselt: %s"), *Describe());
+		}
+	}
+
+	ApplyWeather(DeltaTime);
+	ApplySun();
+	ApplyClouds();
+	ApplyExposure();
+	ApplyWind(DeltaTime);
+}
+
+EEWWeather UEWTimeWeatherSubsystem::PickNextWeather(EEWWeather Now)
+{
+	// kansen per huidig weer (IJsselvallei, gematigd zeeklimaat): vooral helder <-> bewolkt, regen via bewolkt,
+	// storm zeldzaam, mist vooral 's ochtends
+	const bool bMorning = TimeOfDay > 4.f && TimeOfDay < 9.f;
+	TArray<TPair<EEWWeather, float>> Options;
+	switch (Now)
+	{
+	case EEWWeather::Helder:  Options = {{EEWWeather::Helder, 0.45f}, {EEWWeather::Bewolkt, 0.45f}, {EEWWeather::Mist, bMorning ? 0.2f : 0.03f}}; break;
+	case EEWWeather::Bewolkt: Options = {{EEWWeather::Helder, 0.35f}, {EEWWeather::Bewolkt, 0.3f}, {EEWWeather::Regen, 0.3f}, {EEWWeather::Storm, 0.04f}}; break;
+	case EEWWeather::Mist:    Options = {{EEWWeather::Helder, 0.5f}, {EEWWeather::Bewolkt, 0.4f}, {EEWWeather::Mist, 0.1f}}; break;
+	case EEWWeather::Regen:   Options = {{EEWWeather::Bewolkt, 0.55f}, {EEWWeather::Regen, 0.3f}, {EEWWeather::Storm, 0.1f}, {EEWWeather::Helder, 0.05f}}; break;
+	case EEWWeather::Storm:   Options = {{EEWWeather::Regen, 0.6f}, {EEWWeather::Bewolkt, 0.4f}}; break;
+	}
+	float Total = 0.f;
+	for (const auto& O : Options) Total += O.Value;
+	float R = FMath::FRandRange(0.f, Total);
+	for (const auto& O : Options)
+	{
+		if ((R -= O.Value) <= 0.f) return O.Key;
+	}
+	return Now;
+}
+
+void UEWTimeWeatherSubsystem::SetWeather(EEWWeather Weather, float TransitionSeconds)
+{
+	TargetWeather = Weather;
+	From = Current;
+	To = FEWWeatherState::Preset(Weather);
+	TransitionTime = 0.f;
+	TransitionDuration = FMath::Max(TransitionSeconds, 0.01f);
+}
+
+void UEWTimeWeatherSubsystem::ApplyWeather(float DeltaTime)
+{
+	if (TransitionTime < TransitionDuration)
+	{
+		TransitionTime += DeltaTime;
+		Current = FEWWeatherState::Lerp(From, To, FMath::SmoothStep(0.f, 1.f, TransitionTime / TransitionDuration));
+	}
+	if (AExponentialHeightFog* F = Fog.Get())
+	{
+		// ochtendnevel: rond zonsopkomst extra mist boven de lage IJsselvlakte
+		const float Dawn = FMath::Clamp(1.f - FMath::Abs(TimeOfDay - 6.5f) / 2.5f, 0.f, 1.f);
+		F->GetComponent()->SetFogDensity(Current.FogDensity + 0.03f * Dawn * (1.f - Current.Rain));
+	}
+}
+
+void UEWTimeWeatherSubsystem::ApplySun()
+{
+	// zonnestand (vereenvoudigd, nauwkeurig tot ~1 graad): declinatie, uurhoek, hoogte en azimut (vanaf noord, met de klok mee)
+	const float Lat = FMath::DegreesToRadians(LatitudeDeg);
+	const float Decl = FMath::DegreesToRadians(23.44f) * FMath::Sin(2.f * PI * (284.f + DayOfYear) / 365.f);
+	const float H = FMath::DegreesToRadians(15.f * (TimeOfDay - 12.f));
+	const float SinEl = FMath::Sin(Lat) * FMath::Sin(Decl) + FMath::Cos(Lat) * FMath::Cos(Decl) * FMath::Cos(H);
+	const float El = FMath::Asin(SinEl);
+	const float Az = FMath::Atan2(FMath::Sin(H), FMath::Cos(H) * FMath::Sin(Lat) - FMath::Tan(Decl) * FMath::Cos(Lat)) + PI;
+	SunElevationDeg = FMath::RadiansToDegrees(El);
+	SunAzimuthDeg = FMath::RadiansToDegrees(Az);
+
+	// richting naar de zon in Unreal (X oost, Y zuid, Z omhoog); het licht schijnt de andere kant op
+	const FVector ToSun(FMath::Cos(El) * FMath::Sin(Az), -FMath::Cos(El) * FMath::Cos(Az), FMath::Sin(El));
+	if (ADirectionalLight* S = Sun.Get())
+	{
+		S->SetActorRotation((-ToSun).Rotation());
+		// De atmosfeer houdt direct licht onder de horizon zelf tegen; het zonlicht is nodig voor de schemerhemel.
+		// Pas tussen -10 en -18 graden (nautische tot astronomische schemering) uitfaden; nooit precies 0.
+		const float Horizon = FMath::Clamp((SunElevationDeg + 18.f) / 8.f, 0.f, 1.f);
+		S->GetLightComponent()->SetIntensity(FMath::Max(SunBaseIntensity * Current.SunScale * Horizon, 1.f));
+	}
+	if (ADirectionalLight* M = Moon.Get())
+	{
+		// eenvoudige volle maan: tegenover de zon, iets hoger
+		const FVector ToMoon = FVector(-ToSun.X, -ToSun.Y, FMath::Max(-ToSun.Z, 0.15f)).GetSafeNormal();
+		M->SetActorRotation((-ToMoon).Rotation());
+		const float NightAmount = FMath::Clamp((-SunElevationDeg - 2.f) / 8.f, 0.f, 1.f);
+		M->GetLightComponent()->SetIntensity(0.4f * NightAmount * (1.f - 0.85f * Current.CloudCoverage));
+	}
+}
+
+void UEWTimeWeatherSubsystem::ApplyClouds()
+{
+	AVolumetricCloud* C = Clouds.Get();
+	UVolumetricCloudComponent* Comp = C ? C->FindComponentByClass<UVolumetricCloudComponent>() : nullptr;
+	if (!Comp)
+	{
+		return;
+	}
+	if (!CloudMID)
+	{
+		// standaardmateriaal m_SimpleVolumetricCloud_Inst: dekking via Cloud_GlobalCoverage (negatief = minder wolken)
+		CloudMID = UMaterialInstanceDynamic::Create(Comp->GetMaterial(), this);
+		if (!CloudMID)
+		{
+			return;
+		}
+		Comp->SetMaterial(CloudMID);
+		CloudMID->GetScalarParameterValue(FName(TEXT("Cloud_GlobalCoverage")), BaseCloudCoverage);
+		CloudMID->GetScalarParameterValue(FName(TEXT("Cloud_GlobalDensity")), BaseCloudDensity);
+		CloudMID->GetVectorParameterValue(FName(TEXT("Cloud_AlbedoColor")), BaseCloudAlbedo);
+		UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] wolken: standaard dekking %.3f, dichtheid %.3f, albedo %s"),
+			BaseCloudCoverage, BaseCloudDensity, *BaseCloudAlbedo.ToString());
+	}
+	if (bFreezeClouds)
+	{
+		return;
+	}
+	// dekking 0..1 -> rond de standaardwaarde (0,3 = standaard)
+	// Afgesteld met ew.CloudParam (2026-11-02): -0,2 = losse stapelwolken, 0 = bewolkt; boven ~0,2 lossen de wolken op
+	// in nevel. Dus dekking 0..1 -> -0,25..0,05. Dichtheid niet veranderen (hoger gaf juist ijlere wolken).
+	CloudMID->SetScalarParameterValue(FName(TEXT("Cloud_GlobalCoverage")), FMath::Lerp(-0.25f, 0.05f, Current.CloudCoverage));
+	// regenwolken zijn grijs/donker
+	const float Heavy = FMath::Clamp((Current.CloudCoverage - 0.3f) / 0.7f, 0.f, 1.f);
+	const float Grey = FMath::Lerp(1.f, 0.35f, FMath::Max(Heavy * 0.4f, Current.Rain));
+	CloudMID->SetVectorParameterValue(FName(TEXT("Cloud_AlbedoColor")), BaseCloudAlbedo * Grey);
+}
+
+void UEWTimeWeatherSubsystem::ApplyExposure()
+{
+	APostProcessVolume* PP = PostProcess.Get();
+	if (!PP)
+	{
+		return;
+	}
+	// Automatische belichting (histogram) binnen grenzen: EV100 -3..16. De ondergrens houdt nachten bewust donker:
+	// maanlicht zou 'juist' rond EV100 -6 belicht worden, wij stoppen op -3 (ongeveer 3 stops te donker, wel speelbaar;
+	// bij EV100 1 was het beeld zwart). Bewolking iets compenseren.
+	FPostProcessSettings& S = PP->Settings;
+	S.bOverride_AutoExposureMethod = true;      S.AutoExposureMethod = EAutoExposureMethod::AEM_Histogram;
+	S.bOverride_AutoExposureMinBrightness = true; S.AutoExposureMinBrightness = -3.0f;
+	S.bOverride_AutoExposureMaxBrightness = true; S.AutoExposureMaxBrightness = 16.0f;
+	S.bOverride_HistogramLogMin = true;         S.HistogramLogMin = -8.f;
+	S.bOverride_HistogramLogMax = true;         S.HistogramLogMax = 18.f;
+	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 2.f;
+	S.bOverride_AutoExposureSpeedDown = true;   S.AutoExposureSpeedDown = 1.5f;
+	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = Current.ExposureOffset;   // < 0: somberder bij slecht weer
+}
+
+void UEWTimeWeatherSubsystem::ApplyWind(float DeltaTime)
+{
+	WindTimer -= DeltaTime;
+	if (WindTimer > 0.f)
+	{
+		return;
+	}
+	WindTimer = 0.25f;
+	UWorld* World = GetWorld();
+	static UClass* WindClass = FindObject<UClass>(nullptr, TEXT("/Script/DynamicWind.DynamicWindSubsystem"));
+	if (!World || !WindClass)
+	{
+		return;
+	}
+	UObject* WindSys = World->GetSubsystemBase(WindClass);
+	static UFunction* UpdateFunc = WindClass->FindFunctionByName(TEXT("UpdateWindParameters"));
+	if (!WindSys || !UpdateFunc)
+	{
+		return;
+	}
+	// vlagen: twee trage golven bovenop de basiswind
+	const float T = static_cast<float>(GameClock);
+	const float Gust = 1.f + 0.25f * FMath::Sin(T * 0.37f) + 0.15f * FMath::Sin(T * 1.13f + 1.7f);
+	FDynamicWindParameters P;
+	P.WindDirection = Current.WindDirection;
+	P.WindSpeed = Current.WindSpeed * Gust;
+	P.WindAmplitude = Current.WindAmplitude * Gust;
+	struct { FDynamicWindParameters Parameters; } Args{P};
+	WindSys->ProcessEvent(UpdateFunc, &Args);
+}
+
+void UEWTimeWeatherSubsystem::DebugCloudParam(FName Name, float Value)
+{
+	bFreezeClouds = true;   // het weer laat het wolkenmateriaal nu met rust
+	if (CloudMID)
+	{
+		CloudMID->SetScalarParameterValue(Name, Value);
+		UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] wolkenmateriaal: %s = %.3f"), *Name.ToString(), Value);
+	}
+}
+
+FString UEWTimeWeatherSubsystem::Describe() const
+{
+	static const TCHAR* Names[] = {TEXT("Helder"), TEXT("Bewolkt"), TEXT("Mist"), TEXT("Regen"), TEXT("Storm")};
+	// controle: wat het windsysteem echt gebruikt en wat er in het wolkenmateriaal staat
+	float Blended = -1.f;
+	static UClass* WindClass = FindObject<UClass>(nullptr, TEXT("/Script/DynamicWind.DynamicWindSubsystem"));
+	if (UObject* WindSys = (WindClass && GetWorld()) ? GetWorld()->GetSubsystemBase(WindClass) : nullptr)
+	{
+		if (UFunction* F = WindClass->FindFunctionByName(TEXT("GetBlendedWindAmplitude")))
+		{
+			struct { float ReturnValue = -1.f; } R;
+			WindSys->ProcessEvent(F, &R);
+			Blended = R.ReturnValue;
+		}
+	}
+	float Coverage = -99.f;
+	if (CloudMID)
+	{
+		CloudMID->GetScalarParameterValue(FName(TEXT("Cloud_GlobalCoverage")), Coverage);
+	}
+	return FString::Printf(TEXT("dag %d, %02d:%02d, zon %.1f graden hoog (azimut %.0f), weer %s (wolken %.2f -> materiaal %.2f, mist %.3f, wind %.0f/%.2f, cvar-override amplitude %.2f (-1 = geen, dan geldt onze wind)), tempo x%.0f"),
+		DayOfYear, static_cast<int32>(TimeOfDay), static_cast<int32>(FMath::Fmod(TimeOfDay, 1.f) * 60.f), SunElevationDeg, SunAzimuthDeg,
+		Names[static_cast<int32>(TargetWeather)], Current.CloudCoverage, Coverage, Current.FogDensity, Current.WindSpeed, Current.WindAmplitude, Blended, TimeScale);
+}
+
+// ------------------------------------------------------------------------------------------------ commando's
+namespace EWTimeWeatherCommands
+{
+	static UEWTimeWeatherSubsystem* Get(UWorld* World)
+	{
+		UEWTimeWeatherSubsystem* S = World ? World->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+		if (!S)
+		{
+			UE_LOG(LogEWTimeWeather, Warning, TEXT("[EW] tijd/weer: geen spelwereld"));
+		}
+		return S;
+	}
+
+	static FAutoConsoleCommandWithWorldAndArgs TimeCmd(TEXT("ew.Time"),
+		TEXT("ew.Time <uur 0-24> [tempo]: zet de tijd (zonnetijd); tempo = spelseconden per seconde (30 = dag van 48 min, 0 = stil)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (UEWTimeWeatherSubsystem* S = Get(World))
+			{
+				if (Args.Num() > 0) S->SetTimeOfDay(FCString::Atof(*Args[0]));
+				if (Args.Num() > 1) S->SetTimeScale(FCString::Atof(*Args[1]));
+				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] %s"), *S->Describe());
+			}
+		}));
+
+	static FAutoConsoleCommandWithWorldAndArgs DayCmd(TEXT("ew.Day"), TEXT("ew.Day <1-365>: dag van het jaar (zonnestand en daglengte)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (UEWTimeWeatherSubsystem* S = Get(World); S && Args.Num() > 0)
+			{
+				S->SetDayOfYear(FCString::Atoi(*Args[0]));
+				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] %s"), *S->Describe());
+			}
+		}));
+
+	static FAutoConsoleCommandWithWorldAndArgs WeatherCmd(TEXT("ew.Weather"),
+		TEXT("ew.Weather <Helder|Bewolkt|Mist|Regen|Storm> [overgang_s=60] | ew.Weather auto [1|0]: weer zetten (zet wisselen uit) of vanzelf laten wisselen"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UEWTimeWeatherSubsystem* S = Get(World);
+			if (!S || Args.Num() == 0)
+			{
+				return;
+			}
+			if (Args[0].Equals(TEXT("auto"), ESearchCase::IgnoreCase))
+			{
+				S->SetAutoWeather(Args.Num() < 2 || FCString::Atoi(*Args[1]) != 0);
+				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] weer wisselt vanzelf: %s"), S->IsAutoWeather() ? TEXT("aan") : TEXT("uit"));
+				return;
+			}
+			const UEnum* Enum = StaticEnum<EEWWeather>();
+			const int64 Value = Enum->GetValueByNameString(Args[0]);
+			if (Value == INDEX_NONE)
+			{
+				UE_LOG(LogEWTimeWeather, Warning, TEXT("[EW] onbekend weer: %s"), *Args[0]);
+				return;
+			}
+			S->SetAutoWeather(false);   // handmatig gekozen weer blijft staan
+			S->SetWeather(static_cast<EEWWeather>(Value), Args.Num() > 1 ? FCString::Atof(*Args[1]) : 60.f);
+			UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] weer -> %s"), *Args[0]);
+		}));
+
+	static FAutoConsoleCommandWithWorldAndArgs CloudParamCmd(TEXT("ew.CloudParam"),
+		TEXT("ew.CloudParam <parameter> <waarde>: zet een scalar van het wolkenmateriaal (afstellen; het weer overschrijft het weer met ew.Weather)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UEWTimeWeatherSubsystem* S = Get(World);
+			if (S && Args.Num() > 1)
+			{
+				S->DebugCloudParam(FName(*Args[0]), FCString::Atof(*Args[1]));
+			}
+		}));
+
+	static FAutoConsoleCommandWithWorld InfoCmd(TEXT("ew.TimeInfo"), TEXT("ew.TimeInfo: tijd, zonnestand en weer in het log"),
+		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+		{
+			if (UEWTimeWeatherSubsystem* S = Get(World))
+			{
+				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] %s"), *S->Describe());
+			}
+		}));
+}

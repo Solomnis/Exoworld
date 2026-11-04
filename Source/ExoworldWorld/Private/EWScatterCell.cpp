@@ -5,6 +5,9 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "RenderingThread.h"
+#include "SceneInterface.h"
 
 namespace
 {
@@ -47,16 +50,46 @@ int32 AEWScatterCell::GetInstanceCount() const
 	return Count;
 }
 
-void AEWScatterCell::Rebuild()
+void AEWScatterCell::EndPlay(const EEndPlayReason::Type Reason)
+{
+	// Bij het afsluiten crashte de renderer (sinds de cellen met DynamicWind bestaan). Oorzaak: UDynamicWindSubsystem
+	// ruimt in PreDeinitialize de windprovider op, maar de render-proxies van de bomen (FDynamicWindDataProxy) houden
+	// er een losse pointer naar. Het weghalen van primitives verwerkt de scene pas bij de volgende frame-update; die
+	// komt er bij afsluiten niet, dus de proxies meldden zich pas af na het opruimen van de provider (vrijgegeven
+	// geheugen). Daarom: componenten weg en de scene nu meteen laten bijwerken, voor CleanupWorld de provider opruimt.
+	ClearBuilt();
+	UWorld* World = GetWorld();
+	if (World && World->Scene && (World->bIsTearingDown || Reason == EEndPlayReason::Quit || Reason == EEndPlayReason::EndPlayInEditor))
+	{
+		FSceneInterface* Scene = World->Scene;
+		ENQUEUE_RENDER_COMMAND(EWScatterCellFlushRemovals)(
+			[Scene](FRHICommandListImmediate& RHICmdList)
+			{
+				Scene->UpdateAllPrimitiveSceneInfos(RHICmdList);
+			});
+	}
+	Super::EndPlay(Reason);
+}
+
+void AEWScatterCell::ClearBuilt()
 {
 	for (UPrimitiveComponent* Comp : Built)
 	{
+		if (UInstancedSkinnedMeshComponent* Skinned = Cast<UInstancedSkinnedMeshComponent>(Comp))
+		{
+			Skinned->SetTransformProvider(nullptr);
+		}
 		if (Comp)
 		{
 			Comp->DestroyComponent();
 		}
 	}
 	Built.Reset();
+}
+
+void AEWScatterCell::Rebuild()
+{
+	ClearBuilt();
 
 	UTransformProviderData* Wind = WindProvider.LoadSynchronous();
 	for (int32 i = 0; !Wind && i < UE_ARRAY_COUNT(DefaultWindProviders); ++i)

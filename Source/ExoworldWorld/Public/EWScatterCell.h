@@ -55,12 +55,16 @@ public:
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "Scatter")
 	void Rebuild();
 
+	/** Componenten weghalen (windkoppeling eerst los). */
+	void ClearBuilt();
+
 	/** Aantal instanties in deze cel (voor rapporten). */
 	UFUNCTION(BlueprintCallable, Category = "Scatter")
 	int32 GetInstanceCount() const;
 
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 private:
 	UPROPERTY(Transient)

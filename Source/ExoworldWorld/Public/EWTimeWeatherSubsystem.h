@@ -1,0 +1,128 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "EWTimeWeatherSubsystem.generated.h"
+
+class ADirectionalLight;
+class AExponentialHeightFog;
+class APostProcessVolume;
+class ASkyLight;
+class AVolumetricCloud;
+class UMaterialInstanceDynamic;
+
+/** Weertypes (1535: geen weerbericht, wel zichtbaar weer). */
+UENUM(BlueprintType)
+enum class EEWWeather : uint8
+{
+	Helder,
+	Bewolkt,
+	Mist,
+	Regen,
+	Storm,
+};
+
+/** Alle weerparameters die tussen twee weertypes geleidelijk overgaan. */
+USTRUCT(BlueprintType)
+struct EXOWORLDWORLD_API FEWWeatherState
+{
+	GENERATED_BODY()
+
+	/** 0 = onbewolkt, 1 = gesloten wolkendek. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float CloudCoverage = 0.3f;
+	/** Vermenigvuldiger op het zonlicht (dikke bewolking dempt het directe licht). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float SunScale = 1.0f;
+	/** Basisdichtheid van de hoogtemist. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float FogDensity = 0.01f;
+	/** Wind: snelheid en uitslag (DynamicWind) en richting waarheen de wind waait (X oost, Y zuid). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float WindSpeed = 10.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float WindAmplitude = 0.6f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") FVector WindDirection = FVector(0.7, -0.7, 0.0);
+	/** Regen 0..1 (later: deeltjes, natte oppervlakken, plassen). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float Rain = 0.0f;
+	/** Belichtingscorrectie in EV (bewolkt is donkerder; de camera compenseert deels). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weer") float ExposureOffset = 0.0f;
+
+	static FEWWeatherState Lerp(const FEWWeatherState& A, const FEWWeatherState& B, float T);
+	static FEWWeatherState Preset(EEWWeather Weather);
+};
+
+/**
+ * Tijd van de dag en weer voor de spelwereld (Hattem, 52,5 graden noorderbreedte).
+ * - De zon volgt de echte zonnestand voor de dag van het jaar en het uur (zonnetijd).
+ * - 's Nachts een maanlicht (zwak, blauwig); de belichting volgt het licht, maar nachten blijven donker.
+ * - Weer gaat geleidelijk over (wolken, mist, zonlicht, wind via DynamicWind, regen).
+ * Zoekt in de wereld de zon (DirectionalLight met atmosfeerindex 0), SkyLight, hoogtemist, wolken en de
+ * onbegrensde PostProcessVolume. Commando's: ew.Time, ew.TimeScale, ew.Day, ew.Weather, ew.TimeInfo.
+ */
+UCLASS()
+class EXOWORLDWORLD_API UEWTimeWeatherSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+
+	/** Uur van de dag (zonnetijd), 0..24. */
+	UFUNCTION(BlueprintCallable, Category = "Tijd") void SetTimeOfDay(float Hours) { TimeOfDay = FMath::Fmod(FMath::Max(Hours, 0.f), 24.f); }
+	UFUNCTION(BlueprintPure, Category = "Tijd") float GetTimeOfDay() const { return TimeOfDay; }
+	/** Spelseconden per echte seconde (30 = een dag duurt 48 minuten; 0 = stilstaan). */
+	UFUNCTION(BlueprintCallable, Category = "Tijd") void SetTimeScale(float Scale) { TimeScale = FMath::Max(Scale, 0.f); }
+	UFUNCTION(BlueprintCallable, Category = "Tijd") void SetDayOfYear(int32 Day) { DayOfYear = FMath::Clamp(Day, 1, 365); }
+	UFUNCTION(BlueprintCallable, Category = "Weer") void SetWeather(EEWWeather Weather, float TransitionSeconds = 60.f);
+	UFUNCTION(BlueprintPure, Category = "Weer") EEWWeather GetWeather() const { return TargetWeather; }
+	/** Weer vanzelf laten wisselen (standaard aan; ew.Weather <naam> zet het uit). */
+	UFUNCTION(BlueprintCallable, Category = "Weer") void SetAutoWeather(bool bEnable) { bAutoWeather = bEnable; }
+	UFUNCTION(BlueprintPure, Category = "Weer") bool IsAutoWeather() const { return bAutoWeather; }
+	UFUNCTION(BlueprintPure, Category = "Tijd") float GetSunElevation() const { return SunElevationDeg; }
+	UFUNCTION(BlueprintPure, Category = "Tijd") bool IsNight() const { return SunElevationDeg < -6.f; }
+
+	FString Describe() const;
+	/** Afstellen: zet een scalar van het wolkenmateriaal en bevries daarna de weersturing van de wolken. */
+	void DebugCloudParam(FName Name, float Value);
+
+private:
+	void FindActors();
+	EEWWeather PickNextWeather(EEWWeather Now);
+	void ApplySun();
+	void ApplyWeather(float DeltaTime);
+	void ApplyWind(float GameSeconds);
+	void ApplyClouds();
+	void ApplyExposure();
+
+	float TimeOfDay = 6.5f;
+	float TimeScale = 30.f;
+	int32 DayOfYear = 135;          // 15 mei
+	float LatitudeDeg = 52.5f;
+	float SunElevationDeg = 0.f;
+	float SunAzimuthDeg = 0.f;
+	double GameClock = 0.0;
+
+	EEWWeather TargetWeather = EEWWeather::Helder;
+	FEWWeatherState Current;
+	FEWWeatherState From;
+	FEWWeatherState To;
+	float TransitionTime = 0.f;
+	float TransitionDuration = 0.f;
+	float WindTimer = 0.f;
+
+	TWeakObjectPtr<ADirectionalLight> Sun;
+	TWeakObjectPtr<ADirectionalLight> Moon;
+	TWeakObjectPtr<ASkyLight> Sky;
+	TWeakObjectPtr<AExponentialHeightFog> Fog;
+	TWeakObjectPtr<AVolumetricCloud> Clouds;
+	TWeakObjectPtr<APostProcessVolume> PostProcess;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> CloudMID;
+	float SunBaseIntensity = 100000.f;
+	float BaseExposureBias = 0.f;
+	float BaseCloudCoverage = 0.f;
+	float BaseCloudDensity = 1.f;
+	FLinearColor BaseCloudAlbedo = FLinearColor::White;
+	bool bFound = false;
+	bool bFreezeClouds = false;
+	bool bAutoWeather = true;
+	float WeatherTimer = 2.f * 3600.f;   // spelseconden tot de volgende wisseling
+};

@@ -13,5 +13,8 @@ public class ExoworldWorld : ModuleRules
 			"Engine",
 			"ExoworldCore"
 		});
+
+		// tijd/weer stuurt de wind van de PVE-bomen aan (plugin DynamicWind)
+		PrivateDependencyModuleNames.AddRange(new string[] { "DynamicWind", "RenderCore" });
 	}
 }
