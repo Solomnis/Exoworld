@@ -1,4 +1,4 @@
-﻿#include "EWCharacter.h"
+#include "EWCharacter.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -24,6 +24,9 @@
 #include "InputActionValue.h"
 #include "KismetAnimationLibrary.h"
 #include "TimerManager.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimSequenceBase.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
@@ -32,10 +35,16 @@ static TAutoConsoleVariable<bool> CVarEWWaterDebug(TEXT("ew.WaterDebug"), false,
 
 AEWCharacter::AEWCharacter()
 {
-	// Tick: looptempo, beweging en uithoudingsvermogen (vÃ³Ã³r de CharacterMovement, zie BeginPlay)
+	// Tick: looptempo, beweging en uithoudingsvermogen (vóór de CharacterMovement, zie BeginPlay)
 	PrimaryActorTick.bCanEverTick = true;
 
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.f);
+
+	// zwemmen: animaties uit de FreeAnimationLibrary (compatibel skelet, net als ladder en zitten)
+	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> SwimIdle(TEXT("/Game/FreeAnimationLibrary/Animations/Swim/anim_SwimIdle.anim_SwimIdle"));
+	static ConstructorHelpers::FObjectFinder<UAnimSequenceBase> SwimFwd(TEXT("/Game/FreeAnimationLibrary/Animations/Swim/anim_Swim_Surface_Fwd.anim_Swim_Surface_Fwd"));
+	SwimIdleAnimation = SwimIdle.Object;
+	SwimForwardAnimation = SwimFwd.Object;
 
 	// de controller draait alleen de camera; het personage draait naar de looprichting
 	bUseControllerRotationPitch = false;
@@ -390,6 +399,7 @@ void AEWCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	UpdatePushing();
 	UpdateWater(DeltaSeconds);
+	UpdateSwimming(DeltaSeconds);
 	UpdateMovement(DeltaSeconds);
 	UpdateStamina(DeltaSeconds);
 }
@@ -488,9 +498,10 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 			continue;
 		}
 		const FBox Box = Water->GetComponentsBoundingBox(true);   // true: ook zonder botsing (het water heeft er geen)
-		if (Box.IsInsideXY(Feet))
+		if (Box.IsInsideXY(Feet) && Level - Ground.ImpactPoint.Z > Depth)
 		{
-			Depth = FMath::Max(Depth, Level - Ground.ImpactPoint.Z);
+			Depth = Level - Ground.ImpactPoint.Z;
+			WaterLevel = Level;
 		}
 	}
 	WaterDepth = Depth;
@@ -499,6 +510,57 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 		UE_LOG(LogExoworld, Display, TEXT("[EW] waden: diepte %.0f cm, snelheid %.0f cm/s"), WaterDepth, GetVelocity().Size2D());
 		GEngine->AddOnScreenDebugMessage(0x45570002, 0.3f, FColor::Cyan,
 			FString::Printf(TEXT("water %.0f cm, snelheid x%.2f"), WaterDepth, FMath::Lerp(1.f, WadeMinSpeedScale, FMath::Clamp(WaterDepth / WadeFullDepth, 0.f, 1.f))));
+	}
+}
+
+void AEWCharacter::UpdateSwimming(float DeltaSeconds)
+{
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (!bSwimming)
+	{
+		if (WaterDepth > SwimStartDepth && (Movement->IsMovingOnGround() || Movement->IsFalling()))
+		{
+			bSwimming = true;
+			if (bIsCrouched)
+			{
+				UnCrouch();
+			}
+			// Geen water-volume: vliegen zonder zwaartekracht en zelf op het oppervlak houden (zie hieronder)
+			Movement->SetMovementMode(MOVE_Flying);
+			CurrentSwimAnimation = nullptr;
+			UE_LOG(LogExoworld, Display, TEXT("[EW] zwemmen: begint (diepte %.0f cm)"), WaterDepth);
+		}
+		return;
+	}
+	if (WaterDepth < SwimStopDepth || Movement->MovementMode != MOVE_Flying)
+	{
+		bSwimming = false;
+		if (Movement->MovementMode == MOVE_Flying)
+		{
+			Movement->SetMovementMode(MOVE_Walking);
+		}
+		if (Anim)
+		{
+			Anim->StopSlotAnimation(0.3f, TEXT("DefaultSlot"));
+		}
+		CurrentSwimAnimation = nullptr;
+		UE_LOG(LogExoworld, Display, TEXT("[EW] zwemmen: stopt (diepte %.0f cm)"), WaterDepth);
+		return;
+	}
+	// drijven: verticaal naar het oppervlak veren, horizontaal volgt de invoer (MaxFlySpeed)
+	Movement->MaxFlySpeed = SwimSpeed;
+	Movement->BrakingDecelerationFlying = 300.f;
+	const float TargetZ = WaterLevel + SwimCenterOffset;
+	FVector Velocity = Movement->Velocity;
+	Velocity.Z = FMath::Clamp((TargetZ - GetActorLocation().Z) * 4.f, -150.f, 150.f);
+	Movement->Velocity = Velocity;
+	// animatie: stil drijven of vooruit zwemmen
+	UAnimSequenceBase* Wanted = GetVelocity().Size2D() > 40.f ? SwimForwardAnimation.Get() : SwimIdleAnimation.Get();
+	if (Anim && Wanted && Wanted != CurrentSwimAnimation)
+	{
+		Anim->PlaySlotAnimationAsDynamicMontage(Wanted, TEXT("DefaultSlot"), 0.3f, 0.3f, 1.f, 1000);
+		CurrentSwimAnimation = Wanted;
 	}
 }
 

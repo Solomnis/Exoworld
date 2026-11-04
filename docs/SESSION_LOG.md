@@ -64,6 +64,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   tag + bounds + peil; (2) `GetComponentsBoundingBox()` telt alleen colliderende componenten -> `(true)`; (3) de testwandeling
   stopte bij de Streng door een trede van 0,8 m aan de geulrand (oever begon op peil+0,25, bodem op peil-0,5) -> talud vanaf
   de bodemrand. Opstartregel met een absoluut scriptpad liep vast op quotes -> scripts in Tools/Unreal zetten.
+- Vervolg 7: zwemmen v1 (MOVE_Flying + drijven, zwemanimaties uit de FreeAnimationLibrary op DefaultSlot). Encodingfout
+  hersteld in EWCharacter.cpp en setup_hattem_water.py (PowerShell Get/Set-Content maakte van UTF-8 dubbel gecodeerde tekst).
 - Content gemaakt door scripts (niet in git): `/Game/Exoworld/Shared/Materials/Water/*`, `/Game/Exoworld/Era1500/Water/Hattem/*`, `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
   en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
 

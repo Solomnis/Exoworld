@@ -109,6 +109,9 @@ gracht, kasteelgracht, Molecatense beek + molenkolk; modern water weg. Hoogtes w
 1. Inkeping IJsseloever, oude SM_EW_Water_*-assets opruimen, zwemmen.
 3. Prestaties weiland (41 fps) -> ew-qa-agent; vuur- en kaarslicht; prestatiemeting M2.
 
+**Let op (2026-11-04):** bronbestanden NIET met PowerShell `Get-Content`/`Set-Content` aanpassen: PS 5.1 leest UTF-8
+als ANSI en schrijft dubbel gecodeerd terug ("vÃ³Ã³r"). Gebruik Python of de Edit-tool.
+
 **Werkwijze die goed ging (sessie 11-12):**
 - Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met
   `-EWExec="py @Tools/Unreal/<script>.py ..."`; opnames uit de editor: `python Tools/Scripts/ue_mcp.py shot x y z pitch yaw uit.png`.

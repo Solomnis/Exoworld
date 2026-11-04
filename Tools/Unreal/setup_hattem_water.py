@@ -171,7 +171,7 @@ def make_material():
     ok &= mel.connect_material_property(black, "", MP.MP_BASE_COLOR)
     ok &= mel.connect_material_property(zero, "", MP.MP_OPACITY)
 
-    # Single Layer Water-uitgang: coÃ«fficiÃ«nten in 1/cm (water.json geeft ze per meter; de MI deelt door 100)
+    # Single Layer Water-uitgang: coëfficiënten in 1/cm (water.json geeft ze per meter; de MI deelt door 100)
     slw = mel.create_material_expression(mat, unreal.MaterialExpressionSingleLayerWaterMaterialOutput, 0, 400)
     scat = vector(mat, "Verstrooiing", (0.0055, 0.0050, 0.0032), -400, 450)
     absb = vector(mat, "Absorptie", (0.0060, 0.0032, 0.0030), -400, 550)

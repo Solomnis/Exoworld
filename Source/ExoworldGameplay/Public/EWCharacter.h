@@ -279,6 +279,24 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
 	float WadeNoSprintDepth = 40.f;
 
+	/** Zwemmen: dieper dan Start (cm) begint het, ondieper dan Stop houdt het op. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimStartDepth = 140.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimStopDepth = 115.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimSpeed = 160.f;
+	/** Hoogte van het capsulemidden t.o.v. het wateroppervlak tijdens het zwemmen (cm; negatief = eronder). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimCenterOffset = -40.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	TObjectPtr<UAnimSequenceBase> SwimIdleAnimation;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	TObjectPtr<UAnimSequenceBase> SwimForwardAnimation;
+
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement|Water")
+	bool bSwimming = false;
+
 	/** Waterdiepte bij de voeten (cm), 0 = droog. Uit de watervlakken met tag EWWater. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement|Water")
 	float WaterDepth = 0.f;
@@ -298,6 +316,12 @@ private:
 	/** Waterdiepte meten (elke 0,15 s): object-trace op WorldStatic naar een actor met tag EWWater. */
 	void UpdateWater(float DeltaSeconds);
 	float WaterCheckTimer = 0.f;
+	/** Wateroppervlak (cm) van het water waarin je staat. */
+	float WaterLevel = 0.f;
+	/** Zwemmen starten/stoppen en drijven op het oppervlak (elke frame). */
+	void UpdateSwimming(float DeltaSeconds);
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> CurrentSwimAnimation;
 	TArray<TWeakObjectPtr<AActor>> WaterActors;
 	double WaterSearchTime = -10.0;
 
