@@ -87,7 +87,7 @@ BEEK = [(200300, 497699, 9.4), (200318, 497735, 8.2), (200333, 497765, 7.3), (20
 BEEK_WIDTH, BEEK_DEPTH = 2.0, 0.5
 # molenkolk bij de molen: centrum, halve assen (m), hoek van de lange as vanaf oost (graden), peil
 KOLK = ((200335, 497772), 12.0, 7.0, 54.0, 7.3)
-BANK_WIDTH = 8.0          # m: oever naast een gegraven gang loopt schuin af (1:2) naar net boven het peil
+BANK_WIDTH = 12.0          # m: oever naast een gegraven gang loopt schuin af (1:2) naar net boven het peil
 
 
 def rd_to_px(x, y):
@@ -231,7 +231,8 @@ def main():
         bank = (d > half) & (d <= half + BANK_WIDTH) & ~dam & ~water
         bottom = level - dep * (0.35 + 0.65 * np.clip(1.0 - (d / half) ** 2, 0, 1))
         final = np.where(chan, np.minimum(final, bottom), final)
-        final = np.where(bank, np.minimum(final, level + 0.25 + (d - half) * 0.5), final)
+        # oever begint op de bodemrand (anders een trede van ~0,8 m die je niet op kunt, 2026-11-04) en loopt 1:2 op
+        final = np.where(bank, np.minimum(final, level - dep * 0.35 + (d - half) * 0.5), final)
         water |= chan
         seeds.append({"rd": list(pts[len(pts) // 2]), "name": name, "kind": kind, "level": level})
         print(f"  gegraven: {name}, {chan.sum()} m2, peil {level:+.2f}, diepte {dep} m")
@@ -259,7 +260,7 @@ def main():
     beek = (dmin <= half + 0.5) & ~water
     bank = (dmin > half + 0.5) & (dmin <= half + 5) & ~water
     final = np.where(beek, np.minimum(final, lev - BEEK_DEPTH * (0.5 + 0.5 * np.clip(1 - (dmin / half) ** 2, 0, 1))), final)
-    final = np.where(bank, np.minimum(final, lev + 0.15 + (dmin - half) * 0.6), final)
+    final = np.where(bank, np.minimum(final, lev - BEEK_DEPTH * 0.5 + (dmin - half) * 0.6), final)
     (kx, ky), ka, kb, kang, klev = KOLK
     kc, kr = rd_to_px(kx, ky)
     ang = np.radians(kang)

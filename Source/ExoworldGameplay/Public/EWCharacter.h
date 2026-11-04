@@ -270,6 +270,19 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement")
 	bool bWantsToWalk = false;
 
+	/** Waden: waterdiepte (cm) waarbij je het traagst gaat, en de snelheidsfactor daar. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float WadeFullDepth = 120.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float WadeMinSpeedScale = 0.35f;
+	/** Dieper dan dit (cm) kun je niet sprinten. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float WadeNoSprintDepth = 40.f;
+
+	/** Waterdiepte bij de voeten (cm), 0 = droog. Uit de watervlakken met tag EWWater. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement|Water")
+	float WaterDepth = 0.f;
+
 private:
 	void TryPlaceOnGround(float SearchAbove, int32 Attempt);
 	FTimerHandle GroundWaitTimer;
@@ -281,6 +294,12 @@ private:
 
 	/** Duwt een los voorwerp waar je tegenaan loopt met een snelheid die past bij het gewicht. */
 	void UpdatePushing();
+
+	/** Waterdiepte meten (elke 0,15 s): object-trace op WorldStatic naar een actor met tag EWWater. */
+	void UpdateWater(float DeltaSeconds);
+	float WaterCheckTimer = 0.f;
+	TArray<TWeakObjectPtr<AActor>> WaterActors;
+	double WaterSearchTime = -10.0;
 
 	/** Duwsnelheid van dit frame (0 = niet aan het duwen). */
 	float PushSpeed = 0.f;

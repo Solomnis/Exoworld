@@ -1,4 +1,4 @@
-#include "EWCharacter.h"
+﻿#include "EWCharacter.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -24,10 +24,15 @@
 #include "InputActionValue.h"
 #include "KismetAnimationLibrary.h"
 #include "TimerManager.h"
+#include "Engine/Engine.h"
+#include "Engine/World.h"
+#include "HAL/IConsoleManager.h"
+
+static TAutoConsoleVariable<bool> CVarEWWaterDebug(TEXT("ew.WaterDebug"), false, TEXT("Waterdiepte en waadsnelheid in beeld tonen."));
 
 AEWCharacter::AEWCharacter()
 {
-	// Tick: looptempo, beweging en uithoudingsvermogen (vóór de CharacterMovement, zie BeginPlay)
+	// Tick: looptempo, beweging en uithoudingsvermogen (vÃ³Ã³r de CharacterMovement, zie BeginPlay)
 	PrimaryActorTick.bCanEverTick = true;
 
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.f);
@@ -384,6 +389,7 @@ void AEWCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdatePushing();
+	UpdateWater(DeltaSeconds);
 	UpdateMovement(DeltaSeconds);
 	UpdateStamina(DeltaSeconds);
 }
@@ -403,7 +409,7 @@ void AEWCharacter::UpdateMovement(float DeltaSeconds)
 	{
 		// sprinten kan alleen ongeveer in de kijkrichting (zoals het Game Animation Sample)
 		const float TurnAngle = bHasInput ? FMath::Abs(FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Movement->GetCurrentAcceleration().Rotation().Yaw)) : 180.f;
-		const bool bCanSprint = bWantsToSprint && !bExhausted && !Inventory->IsOverburdened() && bHasInput && (!IsStrafing() || TurnAngle < 50.f);
+		const bool bCanSprint = bWantsToSprint && WaterDepth < WadeNoSprintDepth && !bExhausted && !Inventory->IsOverburdened() && bHasInput && (!IsStrafing() || TurnAngle < 50.f);
 		Gait = bCanSprint ? EEWGait::Sprint : (bWantsToWalk ? EEWGait::Walk : EEWGait::Run);
 		// wie gaat sprinten, staat op
 		if (bCanSprint && bIsCrouched)
@@ -436,8 +442,64 @@ float AEWCharacter::CalculateMaxSpeed() const
 		                      : FMath::GetMappedRangeValueClamped(FVector2D(90.f, 180.f), FVector2D(Speeds.Y, Speeds.Z), Angle);
 	}
 	Speed *= Inventory->IsOverburdened() ? OverburdenedSpeedScale : 1.f;
+	// waden: hoe dieper, hoe trager (zwemmen bestaat nog niet)
+	Speed *= FMath::Lerp(1.f, WadeMinSpeedScale, FMath::Clamp(WaterDepth / WadeFullDepth, 0.f, 1.f));
 	// tijdens het duwen loop je mee met het voorwerp
 	return PushSpeed > 0.f ? FMath::Min(Speed, PushSpeed + 10.f) : Speed;
+}
+
+void AEWCharacter::UpdateWater(float DeltaSeconds)
+{
+	WaterCheckTimer -= DeltaSeconds;
+	if (WaterCheckTimer > 0.f)
+	{
+		return;
+	}
+	WaterCheckTimer = 0.15f;
+	// Water (setup_hattem_water.py): actors met tag EWWater, vlak op peil = actor-Z, zonder botsing. Diepte = peil min
+	// grond, als de voeten binnen de omtrek van het vlak staan en de grond lager ligt dan het peil.
+	// opnieuw zoeken zolang er niets is (World Partition laadt het water mogelijk na de eerste tick), hooguit elke 2 s
+	if (WaterActors.Num() == 0 && GetWorld()->GetTimeSeconds() - WaterSearchTime > 2.0)
+	{
+		WaterSearchTime = GetWorld()->GetTimeSeconds();
+		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+		{
+			if (It->ActorHasTag(TEXT("EWWater")))
+			{
+				WaterActors.Add(*It);
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] waden: %d watervlakken gevonden"), WaterActors.Num());
+	}
+	const FVector Feet = GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+	FHitResult Ground;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWater), false, this);
+	const bool bGround = GetWorld()->LineTraceSingleByChannel(Ground, Feet + FVector(0.f, 0.f, 50.f), Feet - FVector(0.f, 0.f, 400.f), ECC_Visibility, Params);
+	float Depth = 0.f;
+	for (const TWeakObjectPtr<AActor>& Water : WaterActors)
+	{
+		if (!bGround || !Water.IsValid())
+		{
+			continue;
+		}
+		const float Level = Water->GetActorLocation().Z;
+		if (Level <= Ground.ImpactPoint.Z || Level < 1.f)       // Z ~0 = beek (hoogte per punt): niet waden
+		{
+			continue;
+		}
+		const FBox Box = Water->GetComponentsBoundingBox(true);   // true: ook zonder botsing (het water heeft er geen)
+		if (Box.IsInsideXY(Feet))
+		{
+			Depth = FMath::Max(Depth, Level - Ground.ImpactPoint.Z);
+		}
+	}
+	WaterDepth = Depth;
+	if (CVarEWWaterDebug.GetValueOnGameThread() && GEngine)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("[EW] waden: diepte %.0f cm, snelheid %.0f cm/s"), WaterDepth, GetVelocity().Size2D());
+		GEngine->AddOnScreenDebugMessage(0x45570002, 0.3f, FColor::Cyan,
+			FString::Printf(TEXT("water %.0f cm, snelheid x%.2f"), WaterDepth, FMath::Lerp(1.f, WadeMinSpeedScale, FMath::Clamp(WaterDepth / WadeFullDepth, 0.f, 1.f))));
+	}
 }
 
 void AEWCharacter::UpdatePushing()

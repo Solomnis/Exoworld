@@ -171,7 +171,7 @@ def make_material():
     ok &= mel.connect_material_property(black, "", MP.MP_BASE_COLOR)
     ok &= mel.connect_material_property(zero, "", MP.MP_OPACITY)
 
-    # Single Layer Water-uitgang: coëfficiënten in 1/cm (water.json geeft ze per meter; de MI deelt door 100)
+    # Single Layer Water-uitgang: coÃ«fficiÃ«nten in 1/cm (water.json geeft ze per meter; de MI deelt door 100)
     slw = mel.create_material_expression(mat, unreal.MaterialExpressionSingleLayerWaterMaterialOutput, 0, 400)
     scat = vector(mat, "Verstrooiing", (0.0055, 0.0050, 0.0032), -400, 450)
     absb = vector(mat, "Absorptie", (0.0060, 0.0032, 0.0030), -400, 550)
@@ -271,12 +271,16 @@ def make_mesh(body, mi):
         nopt.set_editor_property("enable_recompute_normals", False)
         nopt.set_editor_property("enable_recompute_tangents", True)
         nopt.set_editor_property("enable_nanite", False)            # Nanite + Single Layer Water: niet nodig, plat vlak
-        nopt.set_editor_property("enable_collision", False)
+        nopt.set_editor_property("enable_collision", True)
         sm = first(unreal.GeometryScript_NewAssetUtils.create_new_static_mesh_asset_from_mesh(mesh, path, nopt))
         if not sm:
             unreal.log_error(f"[EW] water: {path} maken mislukt")
             return None
     sm.set_material(0, mi)
+    # botsing = het vlak zelf (complex als simpel), alleen voor de waad-trace
+    bs = sm.get_editor_property("body_setup")
+    if bs:
+        bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
     eal.save_loaded_asset(sm)
     return sm, tris
 
@@ -327,7 +331,10 @@ def main():
         smc = actor.static_mesh_component
         smc.set_static_mesh(sm)
         smc.set_material(0, mi)
+        # geen botsing; AEWCharacter vindt het water via de tag EWWater + omtrek + peil (actor-Z). Collision via
+        # GeometryScript-meshes werd niet gebouwd (trace raakte alleen het landschap, 2026-11-04).
         smc.set_collision_profile_name("NoCollision")
+        actor.tags = ["EWWater"]
         smc.set_editor_property("cast_shadow", False)
         smc.set_editor_property("affect_distance_field_lighting", False)
         got = actor.get_actor_location()
@@ -336,6 +343,24 @@ def main():
 
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"klaar: {len(built)}/{len(bodies)} waterlichamen geplaatst, {removed} oude actors verwijderd")
+
+    # opruimen: SM_/MI_ van lichamen die niet meer in water.json staan (en nergens meer gebruikt worden)
+    keep = {f"{pre}{b['id']}" for b in bodies for pre in ("SM_EW_Water_", "MI_EW_Water_")}
+    gone = 0
+    for path in sorted(eal.list_assets(ASSET_DIR, recursive=False), key=lambda p: not p.split("/")[-1].startswith("SM_")):
+        name = path.split("/")[-1].split(".")[0]
+        if name in keep:
+            continue
+        refs = [r for r in eal.find_package_referencers_for_asset(path, False) if not r.startswith(ASSET_DIR)]
+        if refs:
+            log(f"{name} niet opgeruimd: nog gebruikt door {refs[:3]}")
+            continue
+        if eal.delete_asset(path):
+            gone += 1
+    log(f"opgeruimd: {gone} oude watermeshes/-instanties")
+    nav = [a.get_name() for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+           if a.get_class().get_name() in ("NavMeshBoundsVolume", "RecastNavMesh")]
+    log(f"navmesh in de kaart: {nav if nav else 'geen'}")
     if "--quit" in args:
         unreal.SystemLibrary.execute_console_command(None, "QUIT_EDITOR")
 

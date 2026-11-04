@@ -472,7 +472,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         opnieuw. Gecontroleerd met opnames vanaf de oevers. Back-up kaart: `Saved/Backup_L_Hattem_1535_20261104`.
   - [ ] Inkeping in de IJsseloever: gemeten 2026-11-04 is het een sprong van ~90 m in de zuidoever op x ~201450 (oostrand van
         de kanaalverwijdering): west y ~499580, oost y ~499490. Welke oever klopt voor 1535? -> ew-designer (oude kaarten), dan
-        CANAL/oeverlijn in build_hattem_heightmap.py aanpassen; oude SM_EW_Water_*-assets van
+        CANAL/oeverlijn in build_hattem_heightmap.py aanpassen.
+  - [x] Oude SM_EW_Water_*-assets opgeruimd (setup_hattem_water.py ruimt ongebruikte nu zelf op); navmesh: geen (nodig in fase 3). (2026-11-04)
+  - [ ] *(vervalt)* oude SM_EW_Water_*-assets van
         verwijderde lichamen opruimen; navmesh nakijken (bestaat die?)
   - [x] Molecatense beek (2 m, aflopend peil 9,4 -> 1,8) als lint met hoogte per hoekpunt (`BEEK` in build_hattem_heightmap.py
         -> beek.json/beek_mask.npy -> lichaam "Molecatense_beek" met z_cm) + molenkolk (+7,3) met kade en oplopende bodem
@@ -480,7 +482,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] *(fout gevonden 2026-11-04, opgelost)* Watermolen nu aan de beek (200371, 497812, 51 graden, rad boven de beek; gecontroleerd
         met een opname). Model heeft nog een bovenslagrad; voor 1535 eerder middelslag (~1,3 m val) ❓. Was: staat ~130 m naast de beek (LANDMARKS 200205, 497785 = straat Molecaten):
         verplaatsen naar ~200360, 497805, beekrichting ~54 graden
-  - [ ] Zwemmen/waden: water-volume (PhysicsVolume met water) uit de contour + animaties; nu loop je over de bodem
+  - [x] Waden (2026-11-04): AEWCharacter meet de waterdiepte (wateractors met tag EWWater, peil = actor-Z, binnen de omtrek,
+        grond eronder), snelheid x1 -> x0,35 bij 1,2 m, niet sprinten boven 40 cm; `ew.WaterDebug 1`. Getest met ew.TestWalk
+        door de Streng (500 -> 175 cm/s bij 1,5 m). Oevers van gegraven geulen hadden een trede van 0,8 m: nu talud 1:2.
+  - [ ] Zwemmen (dieper dan ~1,4 m): zwemanimaties + bewegingsmodus; waden-animatie (benen hoog)
   - [ ] Regenkringen op het water (MPC_EW_Weer.Regen in M_EW_Water) en regenplassen op paden
 - [ ] *(toegevoegd 2026-11-04)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
