@@ -459,13 +459,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         golfjes, mesh + actor per lichaam, altijd geladen). Water-plugin bewust niet (experimenteel, extra GPU, WP-ontladen).
         Kost weinig: 19,7 ms GPU aan de oever. Script en onderzoek door de tech-art-agent; drie fouten bij het draaien
         verholpen (Python-naam `set_mesh_u_vs_...`, ComponentMask -> Custom float2, materiaal vers aanmaken).
-  - [ ] Historisch nakijken (ew-designer): zijn het noordelijke IJsseldeel (rechte afsnijding, lijkt nevengeul van Ruimte
-        voor de Rivier) en de uiterwaardplassen (klei/zandputten?) modern? Zo ja: weg uit het masker van 1535.
-  - [ ] Stadsgracht 1535: grachtband langs de muurring (~15-20 m, dubbel tussen Nieuwstadpoort en Dijkpoort) uitgraven in
-        de hoogtekaart + water_mask; nodig: een stap die alleen de hoogtes van het bestaande landschap vervangt
-        (`setup_hattem_map.py --rebuild` gooit alle actors weg)
-  - [ ] Beek (Molecatense beek) en molenvijver met dam bij de watermolen: middenlijn + dalend peil, bedding uitgraven,
-        nieuw soort "beek" (strip met peil per punt) in build_hattem_water.py
+  - [x] Historisch nagekeken door de ontwerper-agent (2026-11-04): referentieboek §5.1 + voorstel met coordinaten in
+        `docs/research/WATER_1535_VOORSTEL.md`. Modern (weg): noordelijk IJsseldeel (nevengeul RvdR), uiterwaardwater midden
+        (kleiput), vijver binnen de muur. "Oude rivierarm" = Grift/Voorgang (12 m, houden, peil +0,6).
+  - [ ] Hoogtes van het bestaande landschap kunnen vervangen zonder actors weg te gooien (`setup_hattem_map.py --rebuild`
+        gooit alles weg) -> tech-art-agent onderzoekt (bezig)
+  - [ ] Modern water dichten in de hoogtekaart (inpainting zoals het kanaal) + uit masker en water.json; inkeping IJsseloever
+  - [ ] Binnengracht (18 m, +1,7), buitengracht west (10 m, +1,7), Streng oostkant (12 m, +0,6) met dammen, kasteelgracht,
+        Voorgang-verbindingen; uitgraven in de hoogtekaart, water_mask en water.json (voorstel-coordinaten)
+  - [ ] Molecatense beek (2 m, aflopend peil 9,4 -> 1,8) + molenkolk: lint met peil per punt in build_hattem_water.py
+  - [ ] *(fout gevonden 2026-11-04)* Watermolen staat ~130 m naast de beek (LANDMARKS 200205, 497785 = straat Molecaten):
+        verplaatsen naar ~200360, 497805, beekrichting ~54 graden
   - [ ] Zwemmen/waden: water-volume (PhysicsVolume met water) uit de contour + animaties; nu loop je over de bodem
   - [ ] Regenkringen op het water (MPC_EW_Weer.Regen in M_EW_Water) en regenplassen op paden
 - [ ] *(toegevoegd 2026-11-04)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
