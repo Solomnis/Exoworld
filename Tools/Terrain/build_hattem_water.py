@@ -209,6 +209,30 @@ def edge_check(poly, z, level, w, h):
 
 
 # ------------------------------------------------------------------------------------------------ hoofdprogramma
+def beek_bodies(meta):
+    """Beek met aflopend peil als lint (beek.json van build_hattem_heightmap.py): punten + z per punt (cm, t.o.v. de pivot)."""
+    f = OUT / "beek.json"
+    if not f.exists():
+        return []
+    b = json.loads(f.read_text(encoding="utf-8"))
+    ring = [(x, y, z) for (x, y), z in zip(b["left"], b["level"])] + [(x, y, z) for (x, y), z in zip(b["right"][::-1], b["level"][::-1])]
+    world = [((x - ORIGIN_RD[0]) * 100.0, (ORIGIN_RD[1] - y) * 100.0, z * 100.0) for x, y, z in ring]
+    # Unreal: Y naar het zuiden -> tegen de klok in nodig voor append_triangulated_polygon
+    area = sum(a[0] * c[1] - c[0] * a[1] for a, c in zip(world, world[1:] + world[:1]))
+    if area < 0:
+        world = world[::-1]
+    piv = (sum(p[0] for p in world) / len(world), sum(p[1] for p in world) / len(world))
+    first, last = b["left"][0], b["left"][-1]
+    d = ((last[0] - first[0]) * 100.0, (first[1] - last[1]) * 100.0)
+    n = max((d[0] ** 2 + d[1] ** 2) ** 0.5, 1e-6)
+    look = dict(LOOK["gracht"]); look["flow"] = 0.35
+    print(f"  -> Molecatense_beek (lint) {len(world)} punten, peil {b['level'][0]:+.2f} -> {b['level'][-1]:+.2f}")
+    return [{"id": "Molecatense_beek", "name": "Molecatense beek", "kind": "beek", "level_m": 0.0, "level_cm": 0.0, "area_m2": int(abs(area) / 2e4),
+             "level_reason": "aflopend peil per punt (beek.json)", "flow_dir": [round(d[0] / n, 4), round(d[1] / n, 4)],
+             "look": look, "pivot_cm": [round(piv[0], 1), round(piv[1], 1), 0.0],
+             "points_cm": [[round(x, 1), round(y, 1)] for x, y, _ in world], "z_cm": [round(z, 1) for _, _, z in world]}]
+
+
 def main():
     meta = json.loads((OUT / "heightmap.json").read_text(encoding="utf-8"))
     w, h = meta["width_px"], meta["height_px"]
@@ -216,6 +240,8 @@ def main():
     z = (raw.astype("f8") - 32768.0) / 128.0 * meta["zscale_cm"] / 100.0
     mask = np.load(OUT / "water_mask.npy")
     assert mask.shape == (h, w), mask.shape
+    if (OUT / "beek_mask.npy").exists():
+        mask &= ~np.load(OUT / "beek_mask.npy")      # beek heeft een aflopend peil: apart lint (hieronder)
 
     labels, n = ndimage.label(mask, structure=np.ones((3, 3)))
     print(f"masker: {mask.sum()} m2 in {n} stukken")
@@ -355,7 +381,7 @@ def main():
         "bron": ["Zuiderzee ~NAP -0,1..-0,2 m voor de afsluiting; verhang Beneden-IJssel bij lage afvoer 1-2 cm/km",
                  "RWS memo kans op lage waterstanden Eefde (2020): laagste waterstand Eefde NAP +1,35 m",
                  "AHN4-waterlijn langs de IJssel bij Hattem: NAP +0,55..+0,7 m"],
-        "bodies": bodies,
+        "bodies": bodies + beek_bodies(meta),
     }
     (OUT / "water.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
 

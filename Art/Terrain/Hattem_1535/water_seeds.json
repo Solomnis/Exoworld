@@ -70,5 +70,14 @@
   "name": "Voorgang-IJssel",
   "kind": "rivier",
   "level": 0.5
+ },
+ {
+  "rd": [
+   200335,
+   497772
+  ],
+  "name": "molenkolk",
+  "kind": "plas",
+  "level": 7.3
  }
 ]

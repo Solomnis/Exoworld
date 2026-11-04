@@ -103,10 +103,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-04 (sessie 13):** tijd + weer klaar (goedgekeurd door de gebruiker); water v1: IJssel, plassen, grachtstukken.
-1. Water verder (roadmap): historische check van de plassen (ew-designer), stadsgracht en beek uitgraven, zwemmen.
-2. Prestaties weiland uitzoeken (41 fps met vaste camera; zie roadmap) -> ew-qa-agent.
-3. Vuur- en kaarslicht, prestatiemeting M2.
+**Stand 2026-11-04 (sessie 13, eind):** tijd + weer klaar; water van 1535 in Unreal: IJssel, Streng, Voorgang, dubbele
+gracht, kasteelgracht, Molecatense beek + molenkolk; modern water weg. Hoogtes wijzigen: `update_hattem_heights.py`
+(werkvolgorde in Tools/Terrain/README.md; draai de editorstappen in aparte runs, samen gaf een GPU-crash).
+1. Watermolen verplaatsen naar ~200360, 497805 aan de beek (LANDMARKS in build_hattem_blockout.py), roadmap water.
+2. Inkeping IJsseloever, oude SM_EW_Water_*-assets opruimen, zwemmen.
+3. Prestaties weiland (41 fps) -> ew-qa-agent; vuur- en kaarslicht; prestatiemeting M2.
 
 **Werkwijze die goed ging (sessie 11-12):**
 - Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met

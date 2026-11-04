@@ -56,6 +56,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Volgorde die werkte: heightmap -> update_hattem_heights.py -> landmask + scatter + water (Python) -> in een editorrun
   `py setup_landscape_material;py setup_hattem_water;py setup_hattem_scatter --quit`. Water in een verzonken gracht zie je
   van 30 m afstand niet (achter de oeverrand) -> opnames vanaf de rand.
+- Vervolg 5: beek + molenkolk. Valkuilen: Python-klasse heet `GeometryScript_MeshEdits` (niet MeshBasicEdits);
+  heights + materiaal + water + scatter in een editorrun gaf een GPU-crash (page fault) -> aparte runs; kolkoever in
+  trapjes door vlakke bodem + pixelellips -> bodem laten oplopen naar de kade (`klev - 1 + 1.25*e`).
 - Content gemaakt door scripts (niet in git): `/Game/Exoworld/Shared/Materials/Water/*`, `/Game/Exoworld/Era1500/Water/Hattem/*`, `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
   en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
 

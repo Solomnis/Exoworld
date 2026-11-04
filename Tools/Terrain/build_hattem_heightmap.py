@@ -77,6 +77,16 @@ CHANNELS = [
 ]
 # Dammen tussen gracht (+1,7) en Streng (+0,5): hier wordt niet gegraven (RD, straal m)
 DAMS = [((201425, 498902), 13.0), ((201485, 498598), 13.0)]   # straal > halve grachtbreedte (18 m), anders lekt het
+# Molecatense beek 1535 (natuurlijke bronbeek, voorstel ew-designer ❓): RD x, y, waterpeil m NAP (aflopend)
+BEEK = [(200300, 497699, 9.4), (200318, 497735, 8.2), (200333, 497765, 7.3), (200355, 497799, 6.0), (200381, 497831, 5.9),
+        (200405, 497861, 5.5), (200427, 497888, 5.3), (200489, 497878, 5.0), (200549, 497891, 4.9), (200605, 497908, 4.7),
+        (200661, 497925, 4.4), (200747, 497962, 3.8), (200831, 498001, 3.6), (200844, 498045, 3.5), (200874, 498138, 3.4),
+        (200911, 498214, 2.7), (200935, 498240, 2.65), (200959, 498260, 2.5), (200985, 498279, 2.45), (201032, 498275, 2.4),
+        (201080, 498267, 2.35), (201120, 498259, 2.3), (201146, 498273, 2.25), (201172, 498297, 2.2), (201197, 498338, 2.15),
+        (201264, 498349, 2.1), (201337, 498356, 2.0), (201370, 498420, 1.95), (201385, 498490, 1.9), (201390, 498541, 1.8)]
+BEEK_WIDTH, BEEK_DEPTH = 2.0, 0.5
+# molenkolk bij de molen: centrum, halve assen (m), hoek van de lange as vanaf oost (graden), peil
+KOLK = ((200335, 497772), 12.0, 7.0, 54.0, 7.3)
 BANK_WIDTH = 8.0          # m: oever naast een gegraven gang loopt schuin af (1:2) naar net boven het peil
 
 
@@ -230,6 +240,53 @@ def main():
         sel = np.hypot(cc - c, rr - r) <= rad
         final[sel] = np.maximum(final[sel], 2.2)          # dam boven het grachtpeil
         water &= ~sel
+    # 5. beek (aflopend peil): smalle geul + lint voor build_hattem_water.py; niet in de vlakke waterlichamen
+    beek = np.zeros((H, W), bool)
+    half = BEEK_WIDTH / 2.0
+    dmin = np.full((H, W), np.inf); lev = np.zeros((H, W))
+    for (xa, ya, la), (xb, yb, lb) in zip(BEEK, BEEK[1:]):
+        ca, ra = rd_to_px(xa, ya); cb, rb = rd_to_px(xb, yb)
+        m = half + 6
+        r0, r1 = int(max(0, min(ra, rb) - m)), int(min(H, max(ra, rb) + m))
+        c0, c1 = int(max(0, min(ca, cb) - m)), int(min(W, max(ca, cb) + m))
+        r, c = rr[r0:r1, c0:c1], cc[r0:r1, c0:c1]
+        dx, dy = cb - ca, rb - ra
+        t = np.clip(((c - ca) * dx + (r - ra) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
+        d = np.hypot(c - (ca + t * dx), r - (ra + t * dy))
+        closer = d < dmin[r0:r1, c0:c1]
+        dmin[r0:r1, c0:c1] = np.where(closer, d, dmin[r0:r1, c0:c1])
+        lev[r0:r1, c0:c1] = np.where(closer, la + t * (lb - la), lev[r0:r1, c0:c1])
+    beek = (dmin <= half + 0.5) & ~water
+    bank = (dmin > half + 0.5) & (dmin <= half + 5) & ~water
+    final = np.where(beek, np.minimum(final, lev - BEEK_DEPTH * (0.5 + 0.5 * np.clip(1 - (dmin / half) ** 2, 0, 1))), final)
+    final = np.where(bank, np.minimum(final, lev + 0.15 + (dmin - half) * 0.6), final)
+    (kx, ky), ka, kb, kang, klev = KOLK
+    kc, kr = rd_to_px(kx, ky)
+    ang = np.radians(kang)
+    u = (cc - kc) * np.cos(ang) - (rr - kr) * np.sin(ang)      # rij omlaag = zuid, dus y-teken omdraaien
+    v = (cc - kc) * np.sin(ang) + (rr - kr) * np.cos(ang)
+    e = (u / ka) ** 2 + (v / kb) ** 2
+    kolk = e <= 1.0
+    final = np.where(kolk, np.minimum(final, klev - 1.0 + 1.25 * e), final)   # bodem loopt op naar de kade: gladde waterlijn
+    kring = (e > 1.0) & (e <= 1.6) & ~kolk
+    final = np.where(kring, klev + 0.3, final)       # kade rondom (de kolk ligt op een helling: aan de lage kant een dam)
+    # oever van de kolk gladstrijken: anders trapjes van 1 m (pixelellips + vlakke kade)
+    zone = ndimage.binary_dilation(kolk | kring, iterations=3)
+    sm = ndimage.gaussian_filter(final, 1.6)
+    final = np.where(zone & ~kolk, sm, final)
+    final = np.where(kring, np.maximum(final, klev + 0.25), final)   # kade blijft boven het water
+    water |= kolk
+    seeds.append({"rd": [kx, ky], "name": "molenkolk", "kind": "plas", "level": klev})
+    np.save(OUT / "beek_mask.npy", beek & ~kolk)
+    water |= beek            # voor landmasker/verspreiding; build_hattem_water.py haalt de beek er weer uit
+    # lint: links heen, rechts terug, met peil per punt (RD); iets breder dan de geul zodat de rand onder de oever ligt
+    pts = np.array([(x, y) for x, y, _ in BEEK], float)
+    tang = np.gradient(pts, axis=0); tang /= np.linalg.norm(tang, axis=1)[:, None]
+    nrm = np.stack([-tang[:, 1], tang[:, 0]], 1) * (half + 0.8)
+    strip = {"left": (pts + nrm).round(2).tolist(), "right": (pts - nrm).round(2).tolist(),
+             "level": [lv for _, _, lv in BEEK], "width_m": BEEK_WIDTH}
+    (OUT / "beek.json").write_text(json.dumps(strip, indent=1), encoding="utf-8")
+    print(f"  gegraven: Molecatense beek {beek.sum()} m2 (peil {BEEK[0][2]} -> {BEEK[-1][2]}), molenkolk {kolk.sum()} m2")
     (OUT / "water_seeds.json").write_text(json.dumps(seeds, indent=1, ensure_ascii=False), encoding="utf-8")
 
     OUT.mkdir(parents=True, exist_ok=True)

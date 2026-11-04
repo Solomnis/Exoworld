@@ -236,6 +236,15 @@ def make_mesh(body, mi):
     opts = unreal.GeometryScriptPrimitiveOptions()
     unreal.GeometryScript_Primitives.append_triangulated_polygon(mesh, opts, unreal.Transform(), pts, True)
     tris = mesh.get_triangle_count()
+    if body.get("z_cm"):
+        # lint met aflopend peil (beek): hoogte per hoekpunt op XY terugzoeken (triangulatie houdt de punten)
+        zmap = {(round(x - px), round(y - py)): z for (x, y), z in zip(body["points_cm"], body["z_cm"])}
+        for vid in range(mesh.get_vertex_count()):
+            res = unreal.GeometryScript_MeshQueries.get_vertex_position(mesh, vid)
+            pos = res[0] if isinstance(res, tuple) else res
+            z = zmap.get((round(pos.x), round(pos.y)))
+            if z is not None:
+                unreal.GeometryScript_MeshEdits.set_vertex_position(mesh, vid, unreal.Vector(pos.x, pos.y, z))
     if tris == 0:
         unreal.log_error(f"[EW] water: {body['id']}: triangulatie mislukt ({len(pts)} punten)")
         return None
