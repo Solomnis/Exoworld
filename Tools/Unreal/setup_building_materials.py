@@ -6,10 +6,12 @@ Bronnen:  Art/Textures/Era1500/<naam>/T_<naam>_D/N/ARM.png + tile.json  (Tools/T
           Art/Textures/Shared/Bouw/<id>/...  (Tools/Terrain/download_ground_textures.py --bouw, Poly Haven CC0)
 Instanties (namen = materiaalslots in Blender): MI_Baksteen_Klein, MI_Baksteen_Groot, MI_Riet, MI_Pannen,
 MI_Tufsteen, MI_Leien, MI_Zandsteen, MI_Eiken, MI_Leem, MI_GlasInLood.  Meshes hebben UV's op wereldmaat (1 UV = 1 m).
+Weer: bestaat MF_EW_Nat (setup_weather_assets.py), dan hangt die in M_EW_Surface (parameters Natgevoeligheid, NatGlans).
 
 Gebruik (editor):  py "<repo>/Tools/Unreal/setup_building_materials.py"
 """
 import json
+import runpy
 from pathlib import Path
 
 import unreal
@@ -48,6 +50,20 @@ HASH = ("float3 r = frac(sin(float3(dot(P.xy, float2(12.9898, 78.233)), dot(P.xy
 
 def expr(mat, cls, x, y):
     return mel.create_material_expression(mat, cls, x, y)
+
+
+def weer_lib():
+    """Functies uit setup_weather_assets.py (nat_aansluiten, mf_bestaat); None als dat niet lukt."""
+    try:
+        return runpy.run_path(str(Path(__file__).with_name("setup_weather_assets.py")), run_name="ew_weer")
+    except Exception as exc:  # noqa: BLE001
+        unreal.log_warning(f"[EW] weer-bibliotheek niet geladen ({exc}); materialen blijven droog")
+        return None
+
+
+# natheid per oppervlak: (gevoeligheid = hoeveel donkerder, glans = hoeveel gladder); standaard (1, 1)
+NAT = {"Riet": (1.0, 0.25), "Linnen": (0.9, 0.15), "IJzer": (0.15, 0.9), "Leien": (0.6, 1.0), "Pannen": (0.9, 0.9),
+       "Eiken": (0.9, 0.6), "Leem": (1.0, 0.5)}
 
 
 def recreate(name, factory, cls):
@@ -138,6 +154,16 @@ def master_surface(defaults, ruis):
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(samples["ARM"], "R", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
     mel.connect_material_property(samples["ARM"], "B", unreal.MaterialProperty.MP_METALLIC)     # metaal (ijzer); anders 0
+    # natte oppervlakken (MPC_EW_Weer.Nat): MF_EW_Nat tussen kleur/ruwheid/normal en de uitgangen
+    weer = weer_lib()
+    if weer and weer["mf_bestaat"]():
+        gev = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1300)
+        gev.set_editor_property("parameter_name", "Natgevoeligheid"); gev.set_editor_property("default_value", 1.0)
+        gev.set_editor_property("group", "Weer")
+        glans = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1380)
+        glans.set_editor_property("parameter_name", "NatGlans"); glans.set_editor_property("default_value", 1.0)
+        glans.set_editor_property("group", "Weer")
+        weer["nat_aansluiten"](mat, {"Gevoeligheid": (gev, ""), "Glans": (glans, "")}, 0, 0)
     mat.set_editor_property("used_with_nanite", True)
     mel.recompile_material(mat); eal.save_loaded_asset(mat)
     return mat
@@ -175,7 +201,7 @@ def glass_lead():
     return mat
 
 
-def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0)):
+def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0)):
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
     mel.set_material_instance_texture_parameter_value(mi, "Kleur", tex["D"])
@@ -187,6 +213,9 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
     mel.set_material_instance_scalar_parameter_value(mi, "ModuleX", module[0])
     mel.set_material_instance_scalar_parameter_value(mi, "ModuleY", module[1])
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1))
+    # bestaan alleen als MF_EW_Nat in het hoofdmateriaal hangt; anders geeft dit stil False
+    mel.set_material_instance_scalar_parameter_value(mi, "Natgevoeligheid", nat[0])
+    mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", nat[1])
     eal.save_loaded_asset(mi)
 
 
@@ -204,13 +233,13 @@ def main():
                "Tufsteen": (0.0, 0.0), "Leien": (0.0, 2.0 / 14), "Zandsteen": (0.0, 0.0),
                "IJzer": (0.0, 0.0), "Aardewerk": (0.0, 0.0), "Linnen": (0.0, 0.0)}
     for name, (tex, size) in gen.items():
-        instance(f"MI_{name}", master, tex, size, module=modules[name])
+        instance(f"MI_{name}", master, tex, size, module=modules[name], nat=NAT.get(name, (1.0, 1.0)))
     sources = json.loads((BOUW / "sources.json").read_text(encoding="utf-8"))
     for layer, tint in (("Eiken", (0.75, 0.7, 0.65)), ("Leem", (0.78, 0.68, 0.55))):   # eiken donkerder, leem okerkleurig
         info = sources[layer]; folder = BOUW / info["id"]
         tex = {k: import_texture(folder / f"{info['id']}_{short}_2k.jpg", f"{TEX_DIR}/{layer}", kind)
                for k, short, kind in (("D", "diff", "color"), ("N", "nor_dx", "normal"), ("ARM", "arm", "masks"))}
-        instance(f"MI_{layer}", master, tex, (info["size_m"], info["size_m"]), tint)
+        instance(f"MI_{layer}", master, tex, (info["size_m"], info["size_m"]), tint, nat=NAT.get(layer, (1.0, 1.0)))
     glass = glass_lead()
     gi = recreate("MI_GlasInLood", unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(gi, glass); eal.save_loaded_asset(gi)

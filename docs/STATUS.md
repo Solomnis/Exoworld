@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-02 (sessie 12)
+**Laatst bijgewerkt:** 2026-11-04 (sessie 13)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -87,7 +87,16 @@
   achter elkaar te zetten in -ExecCmds), met
   `ew.InteractDebug 1` voor metingen en screenshots.
 
+- **Tijd en weer** (2026-11-04): `UEWTimeWeatherSubsystem` (ExoworldWorld): zonnestand, maan, weertypes met overgangen,
+  wolken, mist, belichting, wind (DynamicWind), donkere nachten met nachtzicht, regen v1 (regenkoker + natte oppervlakken via
+  `MPC_EW_Weer`/`MF_EW_Nat`, script `Tools/Unreal/setup_weather_assets.py`), tijd/weer in de save (versie 3).
+  Commando's: `ew.Time <uur> [tempo]`, `ew.Day`, `ew.Weather <Helder|Bewolkt|Mist|Regen|Storm|auto>`, `ew.Wet`, `ew.TimeInfo`,
+  cvars `ew.ExposureMinEV` (-1,5), `ew.NightSaturation` (0,4).
+- **AI-team** (2026-11-04): agents in `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); zie CLAUDE.md.
+
 ## Wacht op de gebruiker
+- Kijk in het spel naar dag/nacht en regen (Play op L_Hattem_1535, console: `ew.Time 23 0`, `ew.Weather Regen 5`, `ew.Wet 1`)
+  en zeg wat je ervan vindt. PIE-stoppen met de verspreide bomen is na de afsluitfix nog niet apart getest.
 - Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
   In de editor zie je het landschap pas na *Load Region* (World Partition-venster).
 - Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).
@@ -95,17 +104,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-02 (sessie 12):** bomen en hagen klaar en verspreid over L_Hattem_1535.
-- 11 PVE-soortvarianten (eik 3, beuk 2, berk 2, hazelaar 2, meidoorn 2), elk als SK_ (wind) en SM_ (statisch);
-  `setup_trees_pve.py` (zie ook `--sweep`, `--static`), plugin `Plugins/EWVegetationTools`.
-- Verspreiding: `python Tools/Terrain/build_hattem_scatter.py` -> `scatter.json` (+ `scatter_preview.png`), daarna
-  `UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_hattem_scatter.py --quit"` (vervangt alle EWScatter_-cellen).
-- Landmasker hersteld (modder/zand/bosgrond stonden alleen op paden); landschapsmateriaal opnieuw geladen.
-- Prestaties weiland met alles: 50 fps (GPU 18 ms, render thread 19,8 ms), boven het budget -> M2.
-
-1. **Tijd van de dag + weer** (mist, regen, wind aan het weer koppelen via `UDynamicWindSubsystem::UpdateWindParameters`).
-2. Water (IJssel, gracht, beek bij de molen), belichting (donkere nachten, vuur/kaars), prestatiemeting M2 + optimalisatie.
-3. Open punten begroeiing (roadmap): botsing op stammen, hagen bij de moderne rotonde, eventueel meer bos/heide.
+**Stand 2026-11-04 (sessie 13):** tijd van de dag + weer staat (regen v1, donkere nachten, in de save); afsluitcrash opgelost.
+1. Rest van het tijd/weer-punt (roadmap): regen v2 (niet onder daken, kringen, begroeiing nat), wind op doek zodra er doek is.
+2. Prestaties weiland uitzoeken (41 fps met vaste camera, render thread 24 ms; zie roadmap) -> goed werk voor de ew-qa-agent.
+3. Water (IJssel, gracht, beek bij de molen), vuur- en kaarslicht, prestatiemeting M2.
 
 **Werkwijze die goed ging (sessie 11-12):**
 - Scripts in een draaiende editor starten kan niet via de MCP (geen console-tool): editor starten met

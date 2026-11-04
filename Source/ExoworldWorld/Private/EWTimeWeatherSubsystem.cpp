@@ -12,12 +12,28 @@
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "GameFramework/PlayerController.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h"
 
 // DynamicWind: de subsystemklasse is niet geexporteerd en de header kan niet ingesloten worden (privé include);
 // UpdateWindParameters is een Blueprint-functie, dus aanroepen via reflectie (ProcessEvent)
 #include "DynamicWindParameters.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogEWTimeWeather, Log, All);
+
+// assets uit Tools/Unreal/setup_weather_assets.py
+namespace EWWeatherAssets
+{
+	static const TCHAR* MPC   = TEXT("/Game/Exoworld/Shared/Materials/Weer/MPC_EW_Weer.MPC_EW_Weer");
+	static const TCHAR* Shell = TEXT("/Game/Exoworld/Shared/VFX/Weer/SM_EW_RegenKoker.SM_EW_RegenKoker");
+	static const TCHAR* Near  = TEXT("/Game/Exoworld/Shared/VFX/Weer/MI_EW_Regen_Dichtbij.MI_EW_Regen_Dichtbij");
+	static const TCHAR* Far   = TEXT("/Game/Exoworld/Shared/VFX/Weer/MI_EW_Regen_Ver.MI_EW_Regen_Ver");
+}
 
 static TAutoConsoleVariable<float> CVarEWExposureMinEV(TEXT("ew.ExposureMinEV"), -1.5f,
 	TEXT("Ondergrens automatische belichting (EV100). Lager = lichtere nachten; maanlicht 'juist' belicht is ~-6. Gekozen 2026-11-04: -1,5 (-3 te licht, 0 bijna zwart)."));
@@ -56,10 +72,10 @@ FEWWeatherState FEWWeatherState::Preset(EEWWeather Weather)
 		S.CloudCoverage = 0.6f;  S.SunScale = 0.4f;  S.FogDensity = 0.35f;  S.WindSpeed = 4.f;  S.WindAmplitude = 0.15f; S.Rain = 0.f;  S.ExposureOffset = 0.f;
 		break;
 	case EEWWeather::Regen:
-		S.CloudCoverage = 1.0f;  S.SunScale = 0.05f; S.FogDensity = 0.05f;  S.WindSpeed = 16.f; S.WindAmplitude = 1.1f;  S.Rain = 0.8f; S.ExposureOffset = -0.6f;
+		S.CloudCoverage = 1.0f;  S.SunScale = 0.05f; S.FogDensity = 0.06f;  S.WindSpeed = 16.f; S.WindAmplitude = 1.1f;  S.Rain = 0.8f; S.ExposureOffset = -1.2f;
 		break;
 	case EEWWeather::Storm:
-		S.CloudCoverage = 1.0f;  S.SunScale = 0.03f; S.FogDensity = 0.04f;  S.WindSpeed = 28.f; S.WindAmplitude = 2.2f;  S.Rain = 1.0f; S.ExposureOffset = -1.0f;
+		S.CloudCoverage = 1.0f;  S.SunScale = 0.03f; S.FogDensity = 0.04f;  S.WindSpeed = 28.f; S.WindAmplitude = 2.2f;  S.Rain = 1.0f; S.ExposureOffset = -1.6f;
 		break;
 	}
 	S.WindDirection = SW;
@@ -78,6 +94,7 @@ void UEWTimeWeatherSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	Super::OnWorldBeginPlay(InWorld);
 	Current = From = To = FEWWeatherState::Preset(TargetWeather);
 	FindActors();
+	LoadWeatherAssets();
 }
 
 TStatId UEWTimeWeatherSubsystem::GetStatId() const
@@ -111,6 +128,10 @@ void UEWTimeWeatherSubsystem::FindActors()
 	Sky = TActorIterator<ASkyLight>(World) ? *TActorIterator<ASkyLight>(World) : nullptr;
 	Fog = TActorIterator<AExponentialHeightFog>(World) ? *TActorIterator<AExponentialHeightFog>(World) : nullptr;
 	Clouds = TActorIterator<AVolumetricCloud>(World) ? *TActorIterator<AVolumetricCloud>(World) : nullptr;
+	if (UVolumetricCloudComponent* CC = Clouds.IsValid() ? Clouds->FindComponentByClass<UVolumetricCloudComponent>() : nullptr)
+	{
+		BaseCloudBottomKm = CC->LayerBottomAltitude;
+	}
 	for (TActorIterator<APostProcessVolume> It(World); It; ++It)
 	{
 		if (It->bUnbound)
@@ -176,6 +197,8 @@ void UEWTimeWeatherSubsystem::Tick(float DeltaTime)
 	ApplyClouds();
 	ApplyExposure();
 	ApplyWind(DeltaTime);
+	ApplySurfaces(DeltaTime);
+	ApplyRain();
 }
 
 EEWWeather UEWTimeWeatherSubsystem::PickNextWeather(EEWWeather Now)
@@ -291,8 +314,12 @@ void UEWTimeWeatherSubsystem::ApplyClouds()
 	CloudMID->SetScalarParameterValue(FName(TEXT("Cloud_GlobalCoverage")), FMath::Lerp(-0.25f, 0.05f, Current.CloudCoverage));
 	// regenwolken zijn grijs/donker
 	const float Heavy = FMath::Clamp((Current.CloudCoverage - 0.3f) / 0.7f, 0.f, 1.f);
-	const float Grey = FMath::Lerp(1.f, 0.35f, FMath::Max(Heavy * 0.4f, Current.Rain));
-	CloudMID->SetVectorParameterValue(FName(TEXT("Cloud_AlbedoColor")), BaseCloudAlbedo * Grey);
+	const float Dark = FMath::Clamp(FMath::Max(Heavy * 0.35f, FMath::Sqrt(Current.Rain)), 0.f, 1.f);
+	const FLinearColor Tint = FMath::Lerp(FLinearColor::White, FLinearColor(0.86f, 0.9f, 1.f), Dark);
+	CloudMID->SetVectorParameterValue(FName(TEXT("Cloud_AlbedoColor")), BaseCloudAlbedo * Tint * FMath::Lerp(1.f, 0.16f, Dark));
+	// donkere onderkant en lagere wolkenlaag (nimbostratus ~1,5 km); afgerond zodat de render state niet elk beeld herbouwd wordt
+	Comp->SetSkyLightCloudBottomOcclusion(FMath::RoundToFloat(FMath::Lerp(0.5f, 0.95f, Dark) * 50.f) / 50.f);
+	Comp->SetLayerBottomAltitude(FMath::RoundToFloat(FMath::Lerp(BaseCloudBottomKm, FMath::Min(BaseCloudBottomKm, 1.5f), Current.Rain) * 20.f) / 20.f);
 }
 
 void UEWTimeWeatherSubsystem::ApplyExposure()
@@ -352,6 +379,100 @@ void UEWTimeWeatherSubsystem::ApplyWind(float DeltaTime)
 	P.WindAmplitude = Current.WindAmplitude * Gust;
 	struct { FDynamicWindParameters Parameters; } Args{P};
 	WindSys->ProcessEvent(UpdateFunc, &Args);
+}
+
+void UEWTimeWeatherSubsystem::LoadWeatherAssets()
+{
+	UWorld* World = GetWorld();
+	WeatherMPC = LoadObject<UMaterialParameterCollection>(nullptr, EWWeatherAssets::MPC);
+	UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, EWWeatherAssets::Shell);
+	UMaterialInterface* NearMat = LoadObject<UMaterialInterface>(nullptr, EWWeatherAssets::Near);
+	UMaterialInterface* FarMat = LoadObject<UMaterialInterface>(nullptr, EWWeatherAssets::Far);
+	if (World && Mesh && NearMat && FarMat)
+	{
+		// regenkoker: twee open cilinders om de camera met een doorschijnend strepenmateriaal
+		FActorSpawnParameters P;
+		P.ObjectFlags |= RF_Transient;
+		RainActor = World->SpawnActor<AActor>(AActor::StaticClass(), FTransform::Identity, P);
+		USceneComponent* Root = NewObject<USceneComponent>(RainActor, TEXT("Root"));
+		Root->SetMobility(EComponentMobility::Movable);
+		RainActor->SetRootComponent(Root);
+		Root->RegisterComponent();
+		const FBoxSphereBounds B = Mesh->GetBounds();   // engine-cilinder: 100 x 100 cm
+		auto MakeShell = [&](const TCHAR* Name, UMaterialInterface* Mat, float RadiusCm, float HeightCm)
+		{
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(RainActor, Name);
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetStaticMesh(Mesh);
+			C->SetMaterial(0, Mat);
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->SetGenerateOverlapEvents(false);
+			C->SetCastShadow(false);
+			C->bReceivesDecals = false;
+			C->bAffectDistanceFieldLighting = false;
+			C->bAffectDynamicIndirectLighting = false;
+			C->bVisibleInReflectionCaptures = false;
+			C->bVisibleInRealTimeSkyCaptures = false;
+			C->bVisibleInRayTracing = false;
+			const FVector Scale(RadiusCm / B.BoxExtent.X, RadiusCm / B.BoxExtent.Y, 0.5f * HeightCm / B.BoxExtent.Z);
+			C->SetRelativeScale3D(Scale);
+			C->SetRelativeLocation(-B.Origin * Scale);      // midden van de koker op de camera
+			C->SetupAttachment(Root);
+			C->RegisterComponent();
+			C->SetVisibility(false);
+			return C;
+		};
+		RainNear = MakeShell(TEXT("RegenDichtbij"), NearMat, 300.f, 2000.f);
+		RainFar = MakeShell(TEXT("RegenVer"), FarMat, 900.f, 3000.f);
+	}
+	UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] weer-assets: MPC %s, regenkoker %s"),
+		WeatherMPC ? TEXT("ja") : TEXT("NEE (setup_weather_assets.py)"), RainActor ? TEXT("ja") : TEXT("NEE"));
+}
+
+void UEWTimeWeatherSubsystem::ApplySurfaces(float DeltaTime)
+{
+	const float Dt = DeltaTime * FMath::Max(TimeScale, 1.f);   // spelseconden (ook bij stilstaande tijd)
+	if (Current.Rain > 0.05f)
+	{
+		// nat in ~15 spelminuten bij flinke regen; motregen maakt minder nat (plafond 0,35..1)
+		const float Cap = 0.35f + 0.65f * Current.Rain;
+		Wetness = FMath::Min(Wetness + Dt * Current.Rain / 900.f, FMath::Max(Wetness, Cap));
+	}
+	else
+	{
+		// opdrogen: ~3 speluren bewolkt, ~1,3 uur in volle zon; in mist en 's nachts veel trager
+		const float SunDry = FMath::Clamp(SunElevationDeg / 30.f, 0.f, 1.f) * Current.SunScale;
+		const float Air = Current.FogDensity > 0.1f ? 0.2f : 1.f;
+		Wetness = FMath::Max(Wetness - Dt * (0.33f + 2.f * SunDry) * Air / 10800.f, 0.f);
+	}
+	Daylight = FMath::Lerp(0.06f, 1.f, FMath::Clamp((SunElevationDeg + 6.f) / 16.f, 0.f, 1.f)) * FMath::Lerp(1.f, 0.7f, Current.CloudCoverage);
+	UWorld* World = GetWorld();
+	if (UMaterialParameterCollectionInstance* P = (WeatherMPC && World) ? World->GetParameterCollectionInstance(WeatherMPC) : nullptr)
+	{
+		P->SetScalarParameterValue(TEXT("Nat"), Wetness);
+		P->SetScalarParameterValue(TEXT("Regen"), Current.Rain);
+		P->SetScalarParameterValue(TEXT("Daglicht"), Daylight);
+	}
+}
+
+void UEWTimeWeatherSubsystem::ApplyRain()
+{
+	if (!RainActor || !RainNear || !RainFar)
+	{
+		return;
+	}
+	const bool bVisible = Current.Rain > 0.01f;
+	RainNear->SetVisibility(bVisible);
+	RainFar->SetVisibility(bVisible);
+	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	if (!bVisible || !PC || !PC->PlayerCameraManager)
+	{
+		return;
+	}
+	// valsnelheid ~8 m/s; wind blaast schuin (hoogstens ~35 graden)
+	const float Lean = FMath::Min(Current.WindSpeed * 0.25f, 5.6f);
+	const FVector Fall = (FVector(Current.WindDirection.X, Current.WindDirection.Y, 0.f).GetSafeNormal() * Lean + FVector(0.f, 0.f, -8.f)).GetSafeNormal();
+	RainActor->SetActorLocationAndRotation(PC->PlayerCameraManager->GetCameraLocation(), FRotationMatrix::MakeFromZ(-Fall).Rotator());
 }
 
 void UEWTimeWeatherSubsystem::DebugCloudParam(FName Name, float Value)
@@ -459,6 +580,17 @@ namespace EWTimeWeatherCommands
 			if (S && Args.Num() > 1)
 			{
 				S->DebugCloudParam(FName(*Args[0]), FCString::Atof(*Args[1]));
+			}
+		}));
+
+	static FAutoConsoleCommandWithWorldAndArgs WetCmd(TEXT("ew.Wet"), TEXT("ew.Wet <0..1>: natheid direct zetten (opnames)"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UEWTimeWeatherSubsystem* S = Get(World);
+			if (S && Args.Num() > 0)
+			{
+				S->DebugSetWetness(FCString::Atof(*Args[0]));
+				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] natheid -> %.2f"), S->GetWetness());
 			}
 		}));
 

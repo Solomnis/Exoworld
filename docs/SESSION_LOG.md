@@ -4,6 +4,34 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
+- Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
+  `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); `.mcp.json` kan geen mappen per agent afschermen.
+  Producer = hoofdsessie. Blender-kwaliteitsregels naar roadmap §6; schaal rechtgezet (Blender in m, export naar cm).
+- **Afsluitcrash op L_Hattem_1535** (bestond sinds de verspreiding): `UDynamicWindSubsystem::PreDeinitialize` ruimt de
+  windprovider op terwijl de ISKM-proxies van de bomen er een kale pointer naar houden en ook UObjects (skeletal mesh,
+  skelet) lezen; het weghalen van primitives verwerkt de scene pas bij de volgende frame-update, die bij afsluiten niet
+  komt. Fix in `AEWScatterCell::EndPlay`: componenten weg + `Scene->UpdateAllPrimitiveSceneInfos` via een render-commando.
+  Valkuilen: (1) bij afsluiten ontlaadt World Partition de cellen eerst (reden RemovedFromWorld, `bIsTearingDown`), dus
+  niet alleen op `Quit` testen; (2) bij een kaartwissel (ew.Load) faalt `FScene::Update` op `!RenderCommandPipe::IsReplaying`
+  -> `UE::RenderCommandPipe::FSyncScope`; (3) diezelfde scope bij afsluiten gaf zelf een crash -> alleen als
+  `!IsEngineExitRequested()`. Eindtest 4/4 schoon. Engine heeft geen PDB's: callstacks zijn naamloos, bisecten werkt.
+- Tijd/weer-subsystem afgemaakt en gecommit. `windsysteem -1` was geen fout (= geen cvar-override). Opnames om 6:35, 12,
+  bewolkt, regen, 19:47, 23, mist: nacht veel te licht -> `ew.ExposureMinEV` -1,5 (vergeleken -3/-1,5/0) + nachtzicht
+  (verzadiging 0,4, blauwe zweem, tussen -4 en -12 graden zon). Gecontroleerd om 21, 23 en 2 uur.
+- Tijd/weer in de save (versie 3, `FEWSavedClock`; ExoworldGameplay hangt nu af van ExoworldWorld).
+- Regen: een tech-art-agent zocht uit dat Niagara via Python niet te bouwen is (geen API voor modules/user parameters) en
+  schreef `setup_weather_assets.py` + aanpassingen aan `setup_building_materials.py`/`setup_landscape_material.py`
+  (MF_EW_Nat in M_EW_Surface en het landschap) + een C++-voorstel, dat ik heb ingebouwd. Fout gevonden bij het draaien:
+  `set_material_instance_scalar_parameter_value` vond de parameters niet vlak na het hercompileren -> direct
+  `scalar_parameter_values` zetten. Opnames: regen-strepen zichtbaar, riet/schors donker en nat, lucht grijs; storm schuin.
+- Meting met vaste camera in het weiland: droog 41 fps (GPU 22,6 ms, render thread 24,3 ms), regen 40 fps (+0,8 ms GPU).
+  Niet vergelijkbaar met de 50 fps van sessie 12 (geen vaste camera) -> roadmappunt.
+- Content gemaakt door scripts (niet in git): `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
+  en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
+
+---
+
 ## 2026-11-02 — Sessie 12: bomen en hagen met de Procedural Vegetation Editor
 - Plugin `ProceduralVegetationEditor` + `DynamicWind` aangezet. De exporter van Epic (`PV::Export::ExportCollectionAsMesh`)
   zit privé in de editor-DLL -> eigen plugin `Plugins/EWVegetationTools` met een kopie (`Tools/Unreal/vendor_pv_export.py`,

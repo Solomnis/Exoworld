@@ -10,6 +10,8 @@ class APostProcessVolume;
 class ASkyLight;
 class AVolumetricCloud;
 class UMaterialInstanceDynamic;
+class UMaterialParameterCollection;
+class UStaticMeshComponent;
 
 /** Weertypes (1535: geen weerbericht, wel zichtbaar weer). */
 UENUM(BlueprintType)
@@ -82,6 +84,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Tijd") float GetSunElevation() const { return SunElevationDeg; }
 	UFUNCTION(BlueprintPure, Category = "Tijd") bool IsNight() const { return SunElevationDeg < -6.f; }
 
+	/** Natheid 0..1 (MPC_EW_Weer.Nat): loopt traag op tijdens regen en droogt daarna langzaam op. */
+	UFUNCTION(BlueprintPure, Category = "Weer") float GetWetness() const { return Wetness; }
+	void DebugSetWetness(float Value) { Wetness = FMath::Clamp(Value, 0.f, 1.f); }
+
 	FString Describe() const;
 	/** Afstellen: zet een scalar van het wolkenmateriaal en bevries daarna de weersturing van de wolken. */
 	void DebugCloudParam(FName Name, float Value);
@@ -94,6 +100,16 @@ private:
 	void ApplyWind(float GameSeconds);
 	void ApplyClouds();
 	void ApplyExposure();
+	void LoadWeatherAssets();
+	void ApplySurfaces(float DeltaTime);
+	void ApplyRain();
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> WeatherMPC;
+	UPROPERTY(Transient) TObjectPtr<AActor> RainActor;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RainNear;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RainFar;
+	float Wetness = 0.f;
+	float Daylight = 1.f;
+	float BaseCloudBottomKm = 5.f;
 
 	float TimeOfDay = 6.5f;
 	float TimeScale = 30.f;

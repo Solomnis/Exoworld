@@ -7,10 +7,12 @@ Masker:   R = modder, G = zand, B = bosgrond, A = pad; gras = de rest.
 Gras:     Landscape Grass Output met GT_Weide/Bloemen/Bosrand/Onkruid (meshes uit setup_vegetation.py), gewicht uit het masker.
 Uitvoer:  /Game/Exoworld/Shared/Textures/Landscape/..., /Game/Exoworld/Era1500/Materials/M_Landscape_Hattem
           (parameters: Tegelmaat_<laag> in m, Natheid 0..1), toegewezen aan het landschap.
+Weer:     bestaat MF_EW_Nat (setup_weather_assets.py), dan volgt de natheid MPC_EW_Weer.Nat (Natheid = extra, handmatig).
 
 Gebruik (editor):  py "<repo>/Tools/Unreal/setup_landscape_material.py"
 """
 import json
+import runpy
 from pathlib import Path
 
 import unreal
@@ -58,6 +60,15 @@ def import_texture(path, dest, kind):
 
 def expr(mat, cls, x, y):
     return mel.create_material_expression(mat, cls, x, y)
+
+
+def weer_lib():
+    """Functies uit setup_weather_assets.py (nat_aansluiten, mf_bestaat); None als dat niet lukt."""
+    try:
+        return runpy.run_path(str(Path(__file__).with_name("setup_weather_assets.py")), run_name="ew_weer")
+    except Exception as exc:  # noqa: BLE001
+        unreal.log_warning(f"[EW] weer-bibliotheek niet geladen ({exc}); landschap zonder MPC-natheid")
+        return None
 
 
 def sampler(mat, tex, uv, x, y, stype):
@@ -284,7 +295,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
         x += 220
 
     # natheid: donkerder en gladder, vooral op modder en paden (plassen waar het masker sterk modder is)
-    wet = scalar(mat, "Natheid", 0.0, -400, 1000, "Weer")
+    wet = scalar(mat, "Natheid", 0.0, -400, 1000, "Weer")      # handmatig; het weer zelf komt uit MPC_EW_Weer.Nat
     wet_w = expr(mat, unreal.MaterialExpressionAdd, -400, 1150)
     mel.connect_material_expressions(mask, "R", wet_w, "A")
     mel.connect_material_expressions(mask, "A", wet_w, "B")
@@ -295,23 +306,34 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
     k1 = expr(mat, unreal.MaterialExpressionConstant, -250, 1300); k1.set_editor_property("r", 1.0)
     mel.connect_material_expressions(k03, "", soak, "A"); mel.connect_material_expressions(k1, "", soak, "B")
     mel.connect_material_expressions(sat, "", soak, "Alpha")
-    wet_amount = mul(mat, wet, soak, 50, 1050)
-    dark = expr(mat, unreal.MaterialExpressionConstant3Vector, 50, 1250)
-    dark.set_editor_property("constant", unreal.LinearColor(0.55, 0.55, 0.55, 1))
     vlek = expr(mat, unreal.MaterialExpressionLinearInterpolate, 50, -500)
     lo = expr(mat, unreal.MaterialExpressionConstant, -100, -560); lo.set_editor_property("r", 0.82)
     hi = expr(mat, unreal.MaterialExpressionConstant, -100, -500); hi.set_editor_property("r", 1.12)
     mel.connect_material_expressions(lo, "", vlek, "A"); mel.connect_material_expressions(hi, "", vlek, "B")
     mel.connect_material_expressions(macro_ruis, "B", vlek, "Alpha")
     base = mul(mat, base, vlek, 150, -450)
-    base_wet = mul(mat, base, dark, 200, -300)
-    base_final = lerp(mat, base, base_wet, wet_amount, 400, -400)
-    smooth = expr(mat, unreal.MaterialExpressionConstant, 200, 500); smooth.set_editor_property("r", 0.12)
-    rough_final = lerp(mat, rough_src[0], smooth, wet_amount, 400, 400, a_out=rough_src[1])
 
-    mel.connect_material_property(base_final, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
-    mel.connect_material_property(rough_final, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    weer = weer_lib()
+    if weer and weer["mf_bestaat"]():
+        # MF_EW_Nat (setup_weather_assets.py): droge waarden aansluiten, dan de functie ertussen. Gras wordt maar een
+        # beetje donker/glad (soak 0,3), modder en paden helemaal; plassen alleen op modder/pad.
+        mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
+        mel.connect_material_property(rough_src[0], rough_src[1], unreal.MaterialProperty.MP_ROUGHNESS)
+        weer["nat_aansluiten"](mat, {"Gevoeligheid": (soak, ""), "Glans": (soak, ""), "Plassen": (sat, ""),
+                                     "NatExtra": (wet, "")}, 500, 0)
+    else:
+        # zonder weer-assets: alleen de handmatige parameter Natheid
+        wet_amount = mul(mat, wet, soak, 50, 1050)
+        dark = expr(mat, unreal.MaterialExpressionConstant3Vector, 50, 1250)
+        dark.set_editor_property("constant", unreal.LinearColor(0.55, 0.55, 0.55, 1))
+        base_wet = mul(mat, base, dark, 200, -300)
+        base_final = lerp(mat, base, base_wet, wet_amount, 400, -400)
+        smooth = expr(mat, unreal.MaterialExpressionConstant, 200, 500); smooth.set_editor_property("r", 0.12)
+        rough_final = lerp(mat, rough_src[0], smooth, wet_amount, 400, 400, a_out=rough_src[1])
+        mel.connect_material_property(base_final, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
+        mel.connect_material_property(rough_final, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(ao_src[0], ao_src[1], unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
     if grass_types:
         add_grass_output(mat, mask, grass_types)

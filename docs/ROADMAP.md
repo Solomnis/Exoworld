@@ -420,13 +420,21 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         proxies nu af en laten de scene bijwerken in EndPlay). Bestond al sinds de verspreiding (sessie 12).
   - [x] Nachten: belichtingsgrens `ew.ExposureMinEV` -1,5 en kleurverlies + blauwe zweem in het donker
         (`ew.NightSaturation`). Gecontroleerd met opnames om 21, 23 en 2 uur. (2026-11-04)
-  - [ ] Regen zichtbaar: druppels rond de camera, natte oppervlakken (MPC + materiaalfunctie), donkere regenwolken
-        (onderzoek/script door de tech-art-agent, daarna inbouwen)
+  - [x] Regen v1 (2026-11-04, script door de tech-art-agent, ingebouwd en getest door de hoofdsessie):
+        `Tools/Unreal/setup_weather_assets.py [--materials] [--rebuild]` maakt `MPC_EW_Weer` (Nat/Regen/Sneeuw/Daglicht),
+        `MF_EW_Nat` (donkerder, gladder, plassen op vlakke delen; in M_EW_Surface en M_Landscape_Hattem) en de
+        "regenkoker" (2 cilinders om de camera met strepenmateriaal, kantelt met de wind; Niagara is via Python niet te
+        bouwen). Natheid loopt op tijdens regen en droogt op (zon/mist/nacht). `ew.Wet <0..1>`. Kost ~0,8 ms GPU.
+  - [ ] Regen v2: regen niet onder daken/luifels (occlusie), kringen in plassen, begroeiing en glas-in-lood nat,
+        regen 's nachts controleren, storm: minder harde zonvlekken op de grond
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)
   - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is
 - [ ] Water: rivier, gracht, regenplassen
+- [ ] *(toegevoegd 2026-11-04)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
+      camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
+      bepalen wat de render thread zo zwaar maakt (verspreide cellen, natheid in materialen, wolken), dan optimaliseren.
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
 
