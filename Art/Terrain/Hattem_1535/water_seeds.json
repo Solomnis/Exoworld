@@ -1,0 +1,74 @@
+[
+ {
+  "rd": [
+   202034,
+   499333
+  ],
+  "name": "IJssel",
+  "kind": "rivier",
+  "level": null
+ },
+ {
+  "rd": [
+   201541,
+   499107
+  ],
+  "name": "Voorgang",
+  "kind": "rivier",
+  "level": null
+ },
+ {
+  "rd": [
+   201153,
+   498732
+  ],
+  "name": "binnengracht",
+  "kind": "gracht",
+  "level": 1.7
+ },
+ {
+  "rd": [
+   201052,
+   498810
+  ],
+  "name": "buitengracht",
+  "kind": "gracht",
+  "level": 1.7
+ },
+ {
+  "rd": [
+   201266,
+   498743
+  ],
+  "name": "kasteelgracht",
+  "kind": "gracht",
+  "level": 1.7
+ },
+ {
+  "rd": [
+   201575,
+   498720
+  ],
+  "name": "Streng",
+  "kind": "rivier",
+  "level": 0.5
+ },
+ {
+  "rd": [
+   201506,
+   498980
+  ],
+  "name": "Voorgang-Streng",
+  "kind": "rivier",
+  "level": 0.5
+ },
+ {
+  "rd": [
+   201772,
+   499275
+  ],
+  "name": "Voorgang-IJssel",
+  "kind": "rivier",
+  "level": 0.5
+ }
+]
