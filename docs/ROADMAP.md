@@ -425,6 +425,19 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         `MF_EW_Nat` (donkerder, gladder, plassen op vlakke delen; in M_EW_Surface en M_Landscape_Hattem) en de
         "regenkoker" (2 cilinders om de camera met strepenmateriaal, kantelt met de wind; Niagara is via Python niet te
         bouwen). Natheid loopt op tijdens regen en droogt op (zon/mist/nacht). `ew.Wet <0..1>`. Kost ~0,8 ms GPU.
+  - [x] *(toegevoegd 2026-11-04, gebruiker)* Gras ontbreekt bij Play in de editor: de editor-scalability zette
+        `grass.DensityScale` op 0 (ook r.ScreenPercentage 50) -> renderprofiel DoelPC nu ook bij PIE (ExoworldCore).
+        Gecontroleerd met `Tools/Unreal/check_pie_settings.py`: voor Play 0, tijdens Play 0,8.
+  - [x] *(toegevoegd 2026-11-04, gebruiker)* Tijd/weer bedienen in het spel zonder console: PageUp/PageDown (+/-1 uur),
+        Home (volgend weer), End (tijd snel/normaal), melding in beeld; console ook op F10. Uitzetten: `ew.TimeKeys 0`.
+        Toetsen niet door Claude te testen (Windows blokkeert SendKeys naar het spel) -> gebruiker test.
+  - [ ] Later: tijd/weer-toetsen vervangen door rusten/wachten in het spel (bed, bank, kampvuur)
+  - [x] *(toegevoegd 2026-11-04, gebruiker)* Regenpakket van de gebruiker overgenomen (`Tools/Scripts/Import-WeatherSystem.ps1`
+        -> `Content/WeatherSystem/{Rain,Materials,Textures,BluePrints}`): `RainNiagaraSystem` rond de camera
+        (`ew.RainDensity` 3 = SpawnRateMultiplyer bij Regen, `ew.RainParticles`), regenkoker alleen nog als verre laag
+        (`ew.RainShell`), `GeneralMPC.Humidity` volgt de natheid.
+  - [ ] Regenpakket: materiaalfuncties (kringen in plassen `AnimatedPuddleNormalMapMF`, aflopende druppels
+        `WetMaterialWithSlidingDropsMF`) in MF_EW_Nat verwerken; Niagara-regen laten meewaaien bij storm
   - [ ] Regen v2: regen niet onder daken/luifels (occlusie), kringen in plassen, begroeiing en glas-in-lood nat,
         regen 's nachts controleren, storm: minder harde zonvlekken op de grond
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.

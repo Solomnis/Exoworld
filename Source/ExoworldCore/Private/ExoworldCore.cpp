@@ -5,6 +5,7 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Modules/ModuleManager.h"
+#include "Engine/World.h"
 
 DEFINE_LOG_CATEGORY(LogExoworld);
 
@@ -23,11 +24,22 @@ void FExoworldCoreModule::StartupModule()
 			UEWRenderProfileSettings::ApplyProfile(GetDefault<UEWRenderProfileSettings>()->DefaultProfile);
 		}
 	});
+
+	// Play in de editor: ook het standaardprofiel, zodat PIE eruitziet als het spel. De editor-scalability zette
+	// grass.DensityScale op 0 (geen gras bij Play, wel in -game; gebruiker 2026-11-04).
+	PostWorldInitHandle = FWorldDelegates::OnPostWorldInitialization.AddLambda([](UWorld* World, const UWorld::InitializationValues)
+	{
+		if (GIsEditor && World && World->WorldType == EWorldType::PIE)
+		{
+			UEWRenderProfileSettings::ApplyProfile(GetDefault<UEWRenderProfileSettings>()->DefaultProfile);
+		}
+	});
 }
 
 void FExoworldCoreModule::ShutdownModule()
 {
 	FCoreDelegates::OnPostEngineInit.Remove(PostEngineInitHandle);
+	FWorldDelegates::OnPostWorldInitialization.Remove(PostWorldInitHandle);
 }
 
 IMPLEMENT_MODULE(FExoworldCoreModule, ExoworldCore);

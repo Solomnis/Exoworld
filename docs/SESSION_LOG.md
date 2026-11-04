@@ -27,7 +27,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `scalar_parameter_values` zetten. Opnames: regen-strepen zichtbaar, riet/schors donker en nat, lucht grijs; storm schuin.
 - Meting met vaste camera in het weiland: droog 41 fps (GPU 22,6 ms, render thread 24,3 ms), regen 40 fps (+0,8 ms GPU).
   Niet vergelijkbaar met de 50 fps van sessie 12 (geen vaste camera) -> roadmappunt.
-- Content gemaakt door scripts (niet in git): `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
+- Vervolg (zelfde dag, feedback gebruiker): (1) geen gras bij Play in de editor: de editor-scalability stond op Laag
+  (grass.DensityScale 0, ScreenPercentage 50); ExoworldCore past nu DoelPC toe bij PIE. Controle-script
+  `Tools/Unreal/check_pie_settings.py` (start PIE via LevelEditorSubsystem en logt cvars). (2) Console ook op F10; toetsen
+  PageUp/PageDown/Home/End voor tijd en weer met melding in beeld. Valkuil: op het eerste frame gaven alle toetsen
+  'net ingedrukt' -> eerste 2 s negeren. SendKeys/SetForegroundWindow vanuit dit proces komen niet in het spel aan.
+  (3) Regenpakket van de gebruiker (E:/System weer/WeatherSystem) gekopieerd met hetzelfde /Game/WeatherSystem-pad;
+  Niagara-regen (User.SpawnRateMultiplyer) rond de camera, x3 dichtheid; GeneralMPC.Humidity = natheid. Namen van
+  parameters uit de .uasset-bytes gehaald (regex), zonder editor.
+- Content gemaakt door scripts (niet in git): `/Game/WeatherSystem/*` (Import-WeatherSystem.ps1), `/Game/Exoworld/Shared/Materials/Weer/*`, `/Game/Exoworld/Shared/VFX/Weer/*`,
   en M_EW_Surface/M_Landscape_Hattem opnieuw gebouwd (`setup_weather_assets.py --materials`).
 
 ---

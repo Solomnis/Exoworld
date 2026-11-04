@@ -12,6 +12,8 @@ class AVolumetricCloud;
 class UMaterialInstanceDynamic;
 class UMaterialParameterCollection;
 class UStaticMeshComponent;
+class UNiagaraComponent;
+class UNiagaraSystem;
 
 /** Weertypes (1535: geen weerbericht, wel zichtbaar weer). */
 UENUM(BlueprintType)
@@ -103,6 +105,11 @@ private:
 	void LoadWeatherAssets();
 	void ApplySurfaces(float DeltaTime);
 	void ApplyRain();
+	void HandleDebugKeys();
+	void ShowStatus(const FString& What) const;
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> PackageMPC;      // GeneralMPC (regenpakket gebruiker)
+	UPROPERTY(Transient) TObjectPtr<UNiagaraSystem> RainSystem;
+	UPROPERTY(Transient) TObjectPtr<UNiagaraComponent> RainParticles;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> WeatherMPC;
 	UPROPERTY(Transient) TObjectPtr<AActor> RainActor;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RainNear;

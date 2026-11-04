@@ -95,8 +95,10 @@
 - **AI-team** (2026-11-04): agents in `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); zie CLAUDE.md.
 
 ## Wacht op de gebruiker
-- Kijk in het spel naar dag/nacht en regen (Play op L_Hattem_1535, console: `ew.Time 23 0`, `ew.Weather Regen 5`, `ew.Wet 1`)
-  en zeg wat je ervan vindt. PIE-stoppen met de verspreide bomen is na de afsluitfix nog niet apart getest.
+- Play op L_Hattem_1535: is het gras er nu? Probeer de toetsen PageUp/PageDown (uur), Home (weer), End (snel), en de
+  console op F10 (bijv. `ew.Wet 1`). Zeg wat je van nacht en regen vindt. Na Play blijft de editor op het DoelPC-profiel staan
+  (je editor stond op scalability Laag: Settings > Engine Scalability).
+  PIE-stoppen met de verspreide bomen is na de afsluitfix nog niet apart getest.
 - Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
   In de editor zie je het landschap pas na *Load Region* (World Partition-venster).
 - Optioneel: zelf proberen in PIE: G (neerleggen), F5, F9 -> het voorwerp ligt er nog (headless al getest).

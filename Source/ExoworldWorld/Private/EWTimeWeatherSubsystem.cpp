@@ -19,6 +19,11 @@
 #include "Materials/MaterialInterface.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
+#include "Engine/Engine.h"
+#include "InputCoreTypes.h"
+#include "NiagaraComponent.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 
 // DynamicWind: de subsystemklasse is niet geexporteerd en de header kan niet ingesloten worden (privé include);
 // UpdateWindParameters is een Blueprint-functie, dus aanroepen via reflectie (ProcessEvent)
@@ -33,10 +38,21 @@ namespace EWWeatherAssets
 	static const TCHAR* Shell = TEXT("/Game/Exoworld/Shared/VFX/Weer/SM_EW_RegenKoker.SM_EW_RegenKoker");
 	static const TCHAR* Near  = TEXT("/Game/Exoworld/Shared/VFX/Weer/MI_EW_Regen_Dichtbij.MI_EW_Regen_Dichtbij");
 	static const TCHAR* Far   = TEXT("/Game/Exoworld/Shared/VFX/Weer/MI_EW_Regen_Ver.MI_EW_Regen_Ver");
+	// regenpakket van de gebruiker (Tools/Scripts/Import-WeatherSystem.ps1)
+	static const TCHAR* RainNS     = TEXT("/Game/WeatherSystem/Rain/Particles/RainNiagaraSystem.RainNiagaraSystem");
+	static const TCHAR* GeneralMPC = TEXT("/Game/WeatherSystem/Materials/MaterialParameterCollections/GeneralMPC.GeneralMPC");
 }
 
 static TAutoConsoleVariable<float> CVarEWExposureMinEV(TEXT("ew.ExposureMinEV"), -1.5f,
 	TEXT("Ondergrens automatische belichting (EV100). Lager = lichtere nachten; maanlicht 'juist' belicht is ~-6. Gekozen 2026-11-04: -1,5 (-3 te licht, 0 bijna zwart)."));
+static TAutoConsoleVariable<bool> CVarEWRainParticles(TEXT("ew.RainParticles"), true,
+	TEXT("Niagara-regen uit het regenpakket gebruiken (1) of alleen de regenkoker (0)."));
+static TAutoConsoleVariable<float> CVarEWRainDensity(TEXT("ew.RainDensity"), 3.0f,
+	TEXT("Vermenigvuldiger voor het aantal Niagara-regendruppels (SpawnRateMultiplyer bij Regen). 1 = zoals in het pakket."));
+static TAutoConsoleVariable<bool> CVarEWRainShell(TEXT("ew.RainShell"), true,
+	TEXT("Verre regenkoker (strepen op afstand) tonen."));
+static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
+	TEXT("Toetsen voor tijd/weer: PageUp/PageDown +/-1 uur, Home volgend weer, End tijd snel/normaal."));
 static TAutoConsoleVariable<float> CVarEWNightSaturation(TEXT("ew.NightSaturation"), 0.4f,
 	TEXT("Kleurverzadiging bij volle nacht (1 = gewoon). Ogen zien in het donker weinig kleur (staafjes)."));
 
@@ -199,6 +215,7 @@ void UEWTimeWeatherSubsystem::Tick(float DeltaTime)
 	ApplyWind(DeltaTime);
 	ApplySurfaces(DeltaTime);
 	ApplyRain();
+	HandleDebugKeys();
 }
 
 EEWWeather UEWTimeWeatherSubsystem::PickNextWeather(EEWWeather Now)
@@ -385,6 +402,8 @@ void UEWTimeWeatherSubsystem::LoadWeatherAssets()
 {
 	UWorld* World = GetWorld();
 	WeatherMPC = LoadObject<UMaterialParameterCollection>(nullptr, EWWeatherAssets::MPC);
+	PackageMPC = LoadObject<UMaterialParameterCollection>(nullptr, EWWeatherAssets::GeneralMPC, nullptr, LOAD_Quiet | LOAD_NoWarn);
+	RainSystem = LoadObject<UNiagaraSystem>(nullptr, EWWeatherAssets::RainNS, nullptr, LOAD_Quiet | LOAD_NoWarn);
 	UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, EWWeatherAssets::Shell);
 	UMaterialInterface* NearMat = LoadObject<UMaterialInterface>(nullptr, EWWeatherAssets::Near);
 	UMaterialInterface* FarMat = LoadObject<UMaterialInterface>(nullptr, EWWeatherAssets::Far);
@@ -425,8 +444,9 @@ void UEWTimeWeatherSubsystem::LoadWeatherAssets()
 		RainNear = MakeShell(TEXT("RegenDichtbij"), NearMat, 300.f, 2000.f);
 		RainFar = MakeShell(TEXT("RegenVer"), FarMat, 900.f, 3000.f);
 	}
-	UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] weer-assets: MPC %s, regenkoker %s"),
-		WeatherMPC ? TEXT("ja") : TEXT("NEE (setup_weather_assets.py)"), RainActor ? TEXT("ja") : TEXT("NEE"));
+	UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] weer-assets: MPC %s, regenkoker %s, Niagara-regen %s, GeneralMPC %s"),
+		WeatherMPC ? TEXT("ja") : TEXT("NEE (setup_weather_assets.py)"), RainActor ? TEXT("ja") : TEXT("NEE"),
+		RainSystem ? TEXT("ja") : TEXT("nee (Import-WeatherSystem.ps1)"), PackageMPC ? TEXT("ja") : TEXT("nee"));
 }
 
 void UEWTimeWeatherSubsystem::ApplySurfaces(float DeltaTime)
@@ -453,6 +473,10 @@ void UEWTimeWeatherSubsystem::ApplySurfaces(float DeltaTime)
 		P->SetScalarParameterValue(TEXT("Regen"), Current.Rain);
 		P->SetScalarParameterValue(TEXT("Daglicht"), Daylight);
 	}
+	if (UMaterialParameterCollectionInstance* P = (PackageMPC && World) ? World->GetParameterCollectionInstance(PackageMPC) : nullptr)
+	{
+		P->SetScalarParameterValue(TEXT("Humidity"), Wetness);
+	}
 }
 
 void UEWTimeWeatherSubsystem::ApplyRain()
@@ -462,9 +486,37 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 		return;
 	}
 	const bool bVisible = Current.Rain > 0.01f;
-	RainNear->SetVisibility(bVisible);
-	RainFar->SetVisibility(bVisible);
 	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	const FVector CamLoc = (PC && PC->PlayerCameraManager) ? PC->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
+
+	// Niagara-regen (pakket van de gebruiker): echte druppels rond de camera; de koker blijft alleen als verre laag
+	const bool bParticles = RainSystem != nullptr && CVarEWRainParticles.GetValueOnGameThread();
+	if (bParticles)
+	{
+		if (bVisible && !RainParticles && PC)
+		{
+			RainParticles = UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), RainSystem, CamLoc, FRotator::ZeroRotator,
+				FVector(1.f), false, true, ENCPoolMethod::None, false);
+		}
+		if (RainParticles)
+		{
+			if (bVisible)
+			{
+				RainParticles->SetWorldLocation(CamLoc);
+				RainParticles->SetVariableFloat(FName(TEXT("SpawnRateMultiplyer")), Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread());   // Regen = 1x, Storm = 1,25x de dichtheid
+				if (!RainParticles->IsActive())
+				{
+					RainParticles->Activate(true);
+				}
+			}
+			else if (RainParticles->IsActive())
+			{
+				RainParticles->Deactivate();   // vallende druppels lopen nog uit
+			}
+		}
+	}
+	RainNear->SetVisibility(bVisible && !bParticles);
+	RainFar->SetVisibility(bVisible && CVarEWRainShell.GetValueOnGameThread());
 	if (!bVisible || !PC || !PC->PlayerCameraManager)
 	{
 		return;
@@ -473,6 +525,51 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 	const float Lean = FMath::Min(Current.WindSpeed * 0.25f, 5.6f);
 	const FVector Fall = (FVector(Current.WindDirection.X, Current.WindDirection.Y, 0.f).GetSafeNormal() * Lean + FVector(0.f, 0.f, -8.f)).GetSafeNormal();
 	RainActor->SetActorLocationAndRotation(PC->PlayerCameraManager->GetCameraLocation(), FRotationMatrix::MakeFromZ(-Fall).Rotator());
+}
+
+void UEWTimeWeatherSubsystem::HandleDebugKeys()
+{
+	// Tijd en weer bedienen zonder console (gebruiker 2026-11-04). Later vervangen door rusten/wachten in het spel.
+	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	// eerste seconden overslaan: bij het starten gaven alle toetsen eenmalig 'net ingedrukt' (2026-11-04)
+	if (!PC || !CVarEWTimeKeys.GetValueOnGameThread() || GameClock < 2.0)
+	{
+		return;
+	}
+	if (PC->WasInputKeyJustPressed(EKeys::PageUp))
+	{
+		SetTimeOfDay(TimeOfDay + 1.f);
+		ShowStatus(TEXT("+1 uur"));
+	}
+	else if (PC->WasInputKeyJustPressed(EKeys::PageDown))
+	{
+		SetTimeOfDay(TimeOfDay + 23.f);
+		ShowStatus(TEXT("-1 uur"));
+	}
+	else if (PC->WasInputKeyJustPressed(EKeys::Home))
+	{
+		const EEWWeather Next = static_cast<EEWWeather>((static_cast<uint8>(TargetWeather) + 1) % (static_cast<uint8>(EEWWeather::Storm) + 1));
+		SetAutoWeather(false);
+		SetWeather(Next, 8.f);
+		ShowStatus(TEXT("weer gewisseld (8 s overgang)"));
+	}
+	else if (PC->WasInputKeyJustPressed(EKeys::End))
+	{
+		SetTimeScale(TimeScale > 30.f ? 30.f : 900.f);
+		ShowStatus(TimeScale > 30.f ? TEXT("tijd snel (1 uur per 4 s)") : TEXT("tijd normaal (dag = 48 min)"));
+	}
+}
+
+void UEWTimeWeatherSubsystem::ShowStatus(const FString& What) const
+{
+	static const TCHAR* Names[] = {TEXT("Helder"), TEXT("Bewolkt"), TEXT("Mist"), TEXT("Regen"), TEXT("Storm")};
+	const FString Line = FString::Printf(TEXT("%s  |  %02d:%02d  |  %s  |  PgUp/PgDn uur, Home weer, End snel"), *What,
+		static_cast<int32>(TimeOfDay), static_cast<int32>(FMath::Fmod(TimeOfDay, 1.f) * 60.f), Names[static_cast<int32>(TargetWeather)]);
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(0x45570001, 4.f, FColor(255, 230, 160), Line);
+	}
+	UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] %s"), *Line);
 }
 
 void UEWTimeWeatherSubsystem::DebugCloudParam(FName Name, float Value)
