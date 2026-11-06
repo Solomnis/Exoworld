@@ -425,7 +425,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [x] *Hagen bij moderne rotondes weg (2026-11-06): NWB fow 4 = rotonde -> 60 m vrij; hagen alleen langs de rijbaan
             (bstCode RB), niet meer langs moderne fietspaden. 7746 -> 6521 planten, 0 binnen 60 m van beide rotondes.*
       - [ ] *Nog te doen bij de begroeiing: meer bos/heide als het referentieboek dat
-            vraagt (nu alleen de zuidwesthoek), zand op de heide is fel in de ochtendzon (belichting/kleur nakijken)*
+            vraagt (nu alleen de zuidwesthoek)*
+      - [x] *Heidezand minder fel (2026-11-06): parameter `Tint_Zand` (0,78/0,78/0,82) in M_Landscape_Hattem; opname om
+            7.12 uur op de heide (RD 200179, 497842): geen schittering meer. Gebruiker beoordeelt.*
 - [x] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) *(2026-11-04: getest en goedgekeurd door de
       gebruiker: nacht, regen, natheid, gras, toetsen; open deelpunten hieronder blijven staan als verfijning)*
   - [x] `UEWTimeWeatherSubsystem`: zonnestand (breedte Hattem, dag van het jaar), maan, weertypes Helder/Bewolkt/Mist/

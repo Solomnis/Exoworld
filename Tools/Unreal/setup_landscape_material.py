@@ -282,6 +282,14 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
             flat = expr(mat, unreal.MaterialExpressionConstant3Vector, -1500, y + 780)
             flat.set_editor_property("constant", unreal.LinearColor(0, 0, 1, 1))
             nor = lerp(mat, nor, flat, far_fade, -1300, y + 260)
+        if name == "Zand":
+            # heidezand was te fel in de lage ochtendzon (gebruiker 2026-11-04): albedo ~22% omlaag, iets minder geel
+            # (texture gemiddeld lineair 0.39/0.31/0.16 -> ~0.30/0.24/0.13; stuifzand op de Veluwe ligt rond 0,25)
+            tz = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 300)
+            tz.set_editor_property("parameter_name", "Tint_Zand")
+            tz.set_editor_property("default_value", unreal.LinearColor(0.78, 0.78, 0.82, 1))
+            tz.set_editor_property("group", "Bodem")
+            color = mul(mat, color, tz, -1000, y + 50)
         layers[name] = (color, nor, arm)
         y += 900
 
