@@ -193,6 +193,34 @@ def glass_lead():
     rough = expr(mat, unreal.MaterialExpressionLinearInterpolate, -400, 120)
     mel.connect_material_expressions(r_g, "", rough, "A"); mel.connect_material_expressions(r_l, "", rough, "B"); mel.connect_material_expressions(rot, "", rough, "Alpha")
     spec = expr(mat, unreal.MaterialExpressionConstant, -400, 260); spec.set_editor_property("r", 0.9)
+    # 's nachts kaarslicht achter een deel van de vensters (per cel van 2,5 m willekeurig aan/uit), licht flikkerend.
+    # MPC_EW_Weer.Daglicht: 0,06 's nachts .. 1 overdag (UEWTimeWeatherSubsystem).
+    mpc = unreal.load_asset("/Game/Exoworld/Shared/Materials/Weer/MPC_EW_Weer")
+    day = expr(mat, unreal.MaterialExpressionCollectionParameter, -900, 400)
+    day.set_editor_property("collection", mpc); day.set_editor_property("parameter_name", "Daglicht")
+    wp = expr(mat, unreal.MaterialExpressionWorldPosition, -900, 500)
+    tm = expr(mat, unreal.MaterialExpressionTime, -900, 580)
+    chance = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 660)
+    chance.set_editor_property("parameter_name", "KansVerlicht"); chance.set_editor_property("default_value", 0.35)
+    glow = expr(mat, unreal.MaterialExpressionCustom, -600, 450)
+    glow.set_editor_property("code",
+        "float night = saturate((0.35 - Day) / 0.25);\n"
+        "float2 cell = floor(P.xy / 250.0);\n"
+        "float h = frac(sin(dot(cell, float2(12.9898, 78.233))) * 43758.5453);\n"
+        "float lit = step(1.0 - Chance, h);\n"
+        "float f = 0.85 + 0.15 * sin(T * (5.0 + h * 4.0) + h * 30.0);\n"
+        "return float3(1.0, 0.5, 0.16) * (1.0 - Lead) * night * lit * f * 3.0;")
+    glow.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    gins = []
+    for n in ("Day", "P", "T", "Chance", "Lead"):
+        ci2 = unreal.CustomInput(); ci2.set_editor_property("input_name", n); gins.append(ci2)
+    glow.set_editor_property("inputs", gins)
+    mel.connect_material_expressions(day, "", glow, "Day")
+    mel.connect_material_expressions(wp, "", glow, "P")
+    mel.connect_material_expressions(tm, "", glow, "T")
+    mel.connect_material_expressions(chance, "", glow, "Chance")
+    mel.connect_material_expressions(rot, "", glow, "Lead")
+    mel.connect_material_property(glow, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
     mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)

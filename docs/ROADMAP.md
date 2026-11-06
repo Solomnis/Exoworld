@@ -543,7 +543,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             onbelicht, additief, flikkert) bij elk poortlicht (2026-11-06). Opname: twee fakkels flankeren de Dijkpoort.
       - [x] Nachtfilter alleen op schaduwen/middentonen (ColorSaturationShadows/Midtones, hooglichten vol): de vlam is nu
             geel-oranje (2026-11-06). Muurlicht oogt nog wat roze (middentonen).
-      - [ ] Kaarsen in vensters; gebruiker beoordeelt fakkels en nachtkleur.
+      - [x] Kaarslicht in vensters (2026-11-06): M_EW_GlasInLood gloeit 's nachts (MPC_EW_Weer.Daglicht < 0,35) achter
+            ~35% van de vensters (per cel van 2,5 m, parameter `KansVerlicht`), licht flikkerend. Opname: warm venster
+            zichtbaar in een donkere straat. Let op: kerkramen doen ook mee.
+      - [ ] Gebruiker beoordeelt fakkels, vensters en nachtkleur.
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
       *(2026-11-06: een MetaHuman-speler kost ~1,7 ms GPU + ~2,4 ms game thread; voor NPC's LOD/groom-LOD en de
       gezichts-AnimBP alleen dichtbij laten rekenen)*
