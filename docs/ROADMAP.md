@@ -456,11 +456,22 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [x] Character `MHC_Speler` via `Tools/Unreal/setup_player_metahuman.py` (2026-11-06): parametrisch lichaam
         (`--list`/`--shape`, werkt zonder Optional Content), auto-rig + huidtexturen via de Epic-clouddienst
         (`--rig`/`--textures`, ingelogd account nodig) en assembleren (`--build`) naar `.../MetaHumans/Speler`.
-      - [x] Koppeling aan BP_ThirdPersonCharacter via `setup_player_metahuman_link.py`: IK-rigs + retargeter
-        (UEFN -> MetaHuman), `ABP_EW_MetaHuman_Retarget` (C++ `CreateRetargetAnimBlueprint`), componenten
-        MH_Lichaam/MH_Gezicht; mannequin onzichtbaar maar blijft het skelet van het spel. `--remove` draait het terug.
+      - [x] Koppeling (2026-11-06, v2): `UEWAppearanceComponent` op AEWCharacter spawnt het gekozen uiterlijk, hangt het
+        lichaam onder de onzichtbare mannequin en zet `ABP_EW_Retarget_<naam>` erop (Retarget Pose From Mesh; IK-rigs,
+        retargeter en AnimBP per skelet via `setup_player_metahuman_link.py`). Uiterlijken: Taro (standaard), Ada,
+        Speler. Wisselen: `ew.Appearance [index|naam|-1]`. Getest in -game: Taro met kleding en haar loopt en rent mee.
       - [ ] Gebruiker beoordeelt de animaties. Bekend: zonder Optional Content geen basiskleur van de huid
         (texture synthesis) en geen vaste lichaamstypen/presets.
+- [ ] *(toegevoegd 2026-11-06, gebruiker)* **Gedownloade systemen in `E:/System weer`** beoordeeld:
+      - [x] **MetaHumans** (Epic-sample, UE 5.7): Ada en Taro gekopieerd naar `/Game/MetaHumans` (zelfde pad, 2,2 GB,
+        alleen lokaal). Uiterlijk wisselen in het spel: `UEWAppearanceComponent` + `ew.Appearance`; ook bedoeld voor NPC's.
+      - [ ] **MLDeformerSample** (38 GB): getrainde ML-deformers (o.a. `MLD_Ada_FaceRig`, Emil) voor realistischer
+        vervormen van huid/spieren. Pas zinvol bij de protagonist (fase NPC's/protagonist); dan een eigen model trainen.
+      - [ ] **HyperAttributeManager v4**: groot Blueprint-raamwerk (voetstappen, dialoog, crafting, NPC-gedrag, ...).
+        Overlapt met onze C++-systemen; alleen als naslag, bv. `FootstepSystem` bij "Voetstappen per ondergrond".
+      - [ ] **Voyager Cover System**: schuttersdekking; mogelijk voor gevechten in 2026, niet voor 1535.
+      - [x] **WeatherSystem**: al in gebruik (regen, sessie 13).
+      - [x] ConvAI-plugin uit het project gehaald (bewaard in `E:/System weer/_uit_project/ConvAI`).
 - [ ] Water: rivier, gracht, regenplassen (**bezig**)
   - [x] IJssel, uiterwaardplassen, oude rivierarm en drie bestaande grachtstukken als eigen watervlakken (2026-11-04):
         `python Tools/Terrain/build_hattem_water.py` -> `water.json` (contour per lichaam + peil; IJssel +0,50 m NAP),

@@ -18,7 +18,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Mesh" (Node is privé -> via reflectie). MH_Lichaam/MH_Gezicht onder Mesh; de mannequin is onzichtbaar maar tikt altijd.
 - Opnames in -game op L_Proving_Flat (lopen/rennen met ew.TestWalk): lichaam volgt de animaties met eigen proporties.
   De eerste -game-start duurde >5 min (mesh-builds na de editor-build).
-- Nieuw in het project (door de gebruiker): ConvAI-plugin (veel buildwaarschuwingen, 'not initialized'-fouten in de log).
+- ConvAI-plugin (door de gebruiker toegevoegd) weer verwijderd op verzoek; bewaard in `E:/System weer/_uit_project/ConvAI`.
+- Vervolg: gebruiker leverde `E:/System weer` (MetaHumans-sample 5.7, MLDeformerSample, HyperAttributeManager, Voyager).
+  MetaHumans Ada + Taro gekopieerd naar `Content/MetaHumans` (verwijzingen kloppen alleen op dat pad). Plugins RigLogic,
+  HairStrands, LiveLink, LiveLinkControlRig, MetaHumanRuntime aangezet. Nieuw `UEWAppearanceComponent` (spawnt de
+  MetaHuman-blueprint, Body onder Mesh + retarget-AnimBP, alles zonder collision, mannequin onzichtbaar maar altijd
+  getikt) en `ew.Appearance`; de vaste componenten van de eerste versie zijn weer uit de blueprint. Ada en Taro delen
+  hetzelfde skelet -> een AnimBP. CDO van de blueprint pas na het compileren vullen.
+- Opname: Taro loopt met kleding en haar; Ada direct na het wisselen grijs/blokjes = shaders nog aan het compileren.
+- Andere systemen beoordeeld (roadmap): ML Deformer pas bij de protagonist, HyperAttributeManager als naslag,
+  Voyager mogelijk voor 2026. Code-review van ExoworldGameplay uitbesteed aan de programmer-agent.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in

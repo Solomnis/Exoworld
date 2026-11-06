@@ -95,10 +95,10 @@
 - **AI-team** (2026-11-04): agents in `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); zie CLAUDE.md.
 
 ## Wacht op de gebruiker
-- MetaHuman voor de speler (2026-11-06): druk op Play; de speler is nu een MetaHuman die door de bestaande animaties
-  wordt aangedreven. Beoordeel lopen, rennen, klimmen, ladders, zitten en zwemmen. Terug naar de mannequin:
-  `setup_player_metahuman_link.py --remove`. Optioneel: MetaHuman Creator-data installeren (Epic Launcher > UE 5.8 >
-  Opties) voor huidkleur en presets.
+- MetaHuman voor de speler (2026-11-06): druk op Play; de speler is nu Taro (Epic MetaHumans-sample). Wisselen met de
+  console (F10 of `/`): `ew.Appearance` (volgende), `ew.Appearance Ada`, `ew.Appearance Speler`, `ew.Appearance -1`
+  (mannequin). De eerste keer dat een uiterlijk verschijnt, is het even grijs (shaders compileren). Beoordeel lopen,
+  rennen, klimmen, ladders, zitten en zwemmen.
 - (2026-11-04) Nacht, regen, gras en toetsen getest door de gebruiker: "het werkt goed".
 - Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
   In de editor zie je het landschap pas na *Load Region* (World Partition-venster).

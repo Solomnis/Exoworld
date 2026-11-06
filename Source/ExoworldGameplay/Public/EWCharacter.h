@@ -15,6 +15,7 @@ class UEWTraversalComponent;
 class UEWClimbComponent;
 class UEWSitComponent;
 class UEWLadderComponent;
+class UEWAppearanceComponent;
 class UMotionWarpingComponent;
 class UInputAction;
 class USpringArmComponent;
@@ -354,6 +355,10 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWLadderComponent> Ladder;
+
+	/** Zichtbaar uiterlijk (MetaHumans) bovenop het spelskelet; zie UEWAppearanceComponent. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWAppearanceComponent> Appearance;
 
 	/** Zelfde naam als in het Game Animation Sample; de traversal-montages warpen hiermee naar de randen. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))

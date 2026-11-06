@@ -12,6 +12,7 @@
 #include "EWClimbComponent.h"
 #include "EWSitComponent.h"
 #include "EWLadderComponent.h"
+#include "EWAppearanceComponent.h"
 #include "EWPushable.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
@@ -87,6 +88,7 @@ AEWCharacter::AEWCharacter()
 	Climb = CreateDefaultSubobject<UEWClimbComponent>(TEXT("Climb"));
 	Sit = CreateDefaultSubobject<UEWSitComponent>(TEXT("Sit"));
 	Ladder = CreateDefaultSubobject<UEWLadderComponent>(TEXT("Ladder"));
+	Appearance = CreateDefaultSubobject<UEWAppearanceComponent>(TEXT("Appearance"));
 	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
