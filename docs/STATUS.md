@@ -101,6 +101,8 @@
   rennen, klimmen, ladders, zitten en zwemmen.
 - Prestatie (2026-11-06, L_Proving_Flat, DoelPC 1440p): Taro 48 fps (GPU 19,1 / GT 7,4 ms), mannequin 52 fps
   (GPU 17,4 / GT 5,0 ms; editor stond open tijdens deze meting). Een MetaHuman kost ~1,7 ms GPU + ~2,4 ms CPU.
+- Na de reviews (2026-11-06) graag beoordelen: NPC-lopen (geen trippelpasjes meer?), zwemmen (beenslag), nieuwe modder,
+  heide/weiland met wilde flora, lantaarns 's avonds, baksteen op de stadsmuur, horizon zonder 'zee'.
 - NPC's (2026-11-06): in Hattem lopen 4 NPC's (smid, marktvrouw, boer, koster) een dagritme; begin op de Markt en
   zet de tijd met `ew.Time` (bv. 12 = middageten). `ew.NPCInfo` toont waar ze zijn. Ze doen nog niets op hun plek.
 - Nacht (2026-11-06): fakkelpalen met vlam bij de poorten, smidsvuur en kaarslicht achter ~1/3 van de vensters

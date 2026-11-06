@@ -72,6 +72,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   weg, navmesh maar 30 m rond de invoker). Nu: verschijnen op de Markt, tussendoelen aan de rand van de navmesh, projectie 10 m.
 - Activiteit-animaties: TMap<FName, TSoftObjectPtr> vanuit Python bleef leeg (stil) -> animatie per stop in de struct.
   Ook: does_asset_exist bij het opstarten soms False -> unreal.load_asset. BenchConversation3 is zittend (NPC zit in de lucht).
+- Gebruiker vroeg agents voor review en onderzoek: 6 agents (code-review volledig, visuele QA met 4 -game-runs, roadmap-audit,
+  groepsgedrag, gehuchten + Zandkamp 40 (= 8051 XD Hattem, binnen de kaart, RD 200717/498926), wilde-flora-generator).
+- Fixes: zwembenen (graph overschreef de benen; nu uit de animatie na de graph), NPC-versnelling langs paden
+  (NavMovementProperties via GetNavMovementProperties(); oude veld is deprecated/protected), modder mud_forest, ISM eerst
+  vullen dan registreren (navmesh), vuurlicht 5 s-tick overdag en geen jitter met schaduw, lantaarns, wereldbaksteen,
+  horizonring. M_EW_FoliageVC: Multiply float3 x VectorParameter compileerde niet (stil, standaardmateriaal = zwarte
+  planten) -> custom nodes; SimpleGrassWind via Python ook vervangen door eigen wind; geen pow 2.2 op vertexkleur.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in

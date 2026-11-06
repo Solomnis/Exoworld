@@ -280,7 +280,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       (2026-11-06; opname buiten de Dijkpoort: geen afdrukken meer)
 - [ ] **Zwemmen: benen** bewegen niet (stijf naar beneden gestrekt), alleen de armen -> echte zwemslag met beenslag
       *(2026-11-06: de animatie heeft wel beenslag (kuit 50°, dij 20°); de GASP-graph overschrijft de benen na de slot ->
-      UEWAnimInstance zet de beenbotten nu na de hele graph terug uit de zwemanimatie. Gebouwd, nog niet in beeld gezien.)*
+      UEWAnimInstance zet de beenbotten nu na de hele graph terug uit de zwemanimatie. Opnames in de IJssel: benen achter
+      het lichaam en in beweging (beenslag). Gebruiker beoordeelt.)*
 - [ ] **NPC-loopanimatie:** NPC's lijken heel snel kleine stapjes te zetten -> natuurlijk lopen (motion matching/
       versnelling bij AI-paden) *(2026-11-06: bUseAccelerationForPaths + bRequestedMoveUseAcceleration aan; gebruiker beoordeelt)*
 - [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken (**bezig**)
