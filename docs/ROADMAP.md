@@ -131,7 +131,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   `Variant_*` is templatecode van Epic; die alleen opruimen/verwijderen als we ze niet gebruiken.
 - [ ] QA: na elke grote wijziging `Run-PerfBaseline.ps1` + `analyze_perf_csv.py`, verslag in `docs/perf/`
   (gebeurt al bij mijlpalen; vanaf nu ook na grote wijzigingen).
-- [ ] Blender-MCP (live) onderzoeken voor interactief modelleren naast headless Blender (zie §6).
+- [x] Blender-MCP (live) onderzoeken voor interactief modelleren naast headless Blender (zie §6).
+  *(2026-11-06: `docs/research/BLENDER_MCP.md`. Advies: later, en dan de officiële Blender Lab-server (5.1+), alleen
+  voor schetsen/controleren; generators blijven de bron. Willekeurige Python -> nooit op de allow-lijst.)*
 
 ### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"* — **bereikt 2026-10-30** (alleen DLSS wacht nog op de download van de gebruiker)
 Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
