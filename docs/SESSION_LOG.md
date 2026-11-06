@@ -40,6 +40,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Acties afgeschermd (review B1-B3) met `IsBusyWithAction()`; gecontroleerd met unit-tests (4/4) en in -game:
   bank (zitten/opstaan, voet max 17 cm), ladder op/af, oppakken, richel grijpen. Let op: overlappende ew.After-tests
   storen elkaar; klim-dieptes alleen met `ew.InteractDebug 1`. Pickup-namen hebben nu UAID's -> `ew.TestInteract EWPickup`.
+- Prestatie met Taro (L_Proving_Flat, DoelPC, 1440p): 48 fps, GPU 19,1 ms, VRAM-piek 5,3 GB
+  (`docs/perf/2026-11-06_1527_L_Proving_Flat_DoelPC.md`). Vergelijking met de mannequin is afgebroken: Claude Code
+  stopte de run omdat het werkgeheugen bijna op was. Opnieuw doen: `Run-PerfBaseline.ps1 -Extra "ew.After 3 ew.Appearance -1"`.
+- Variant_*-opruiming (review) voorbereid maar teruggezet (niet gebouwd); stappen staan in de review.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
