@@ -1,4 +1,4 @@
-#include "EWTimeWeatherSubsystem.h"
+﻿#include "EWTimeWeatherSubsystem.h"
 
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
@@ -510,7 +510,25 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 				const FVector FallP = (FVector(Current.WindDirection.X, Current.WindDirection.Y, 0.f).GetSafeNormal() * LeanP + FVector(0.f, 0.f, -8.f)).GetSafeNormal();
 				const float Height = CVarEWRainHeight.GetValueOnGameThread();
 				RainParticles->SetWorldLocationAndRotation(CamLoc - FallP * Height, FRotationMatrix::MakeFromZ(-FallP).Rotator());
-				RainParticles->SetVariableFloat(FName(TEXT("SpawnRateMultiplyer")), Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread());   // Regen = 1x, Storm = 1,25x de dichtheid
+				// overdekt (dak, luifel, poort): recht omhoog vanaf de camera iets geraakt? dan bijna geen druppels rond de
+				// camera (de verre laag blijft). Zacht overvloeien, en niet elke frame tracen.
+				RoofCheckTimer -= GetWorld()->GetDeltaSeconds();
+				if (RoofCheckTimer <= 0.f)
+				{
+					RoofCheckTimer = 0.2f;
+					FCollisionQueryParams Q(SCENE_QUERY_STAT(EWRainRoof), false, PC->GetPawn());
+					FHitResult Hit;
+					const bool bWasCovered = bCovered;
+					bCovered = GetWorld()->LineTraceSingleByChannel(Hit, CamLoc, CamLoc + FVector(0.f, 0.f, 3000.f), ECC_Visibility, Q);
+					if (bCovered != bWasCovered)
+					{
+						UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] regen: %s (camera %s%s)"), bCovered ? TEXT("overdekt") : TEXT("open lucht"),
+							*CamLoc.ToCompactString(), bCovered ? *FString::Printf(TEXT(", dak %s"), *GetNameSafe(Hit.GetActor())) : TEXT(""));
+					}
+				}
+				RoofCover = FMath::FInterpTo(RoofCover, bCovered ? 1.f : 0.f, GetWorld()->GetDeltaSeconds(), 3.f);
+				RainParticles->SetVariableFloat(FName(TEXT("SpawnRateMultiplyer")),
+					Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread() * (1.f - 0.9f * RoofCover));   // Regen = 1x, Storm = 1,25x
 				if (!RainParticles->IsActive())
 				{
 					RainParticles->Activate(true);

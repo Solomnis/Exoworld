@@ -110,6 +110,10 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> PackageMPC;      // GeneralMPC (regenpakket gebruiker)
 	UPROPERTY(Transient) TObjectPtr<UNiagaraSystem> RainSystem;
 	UPROPERTY(Transient) TObjectPtr<UNiagaraComponent> RainParticles;
+	/** Regen onder daken: 0 = open lucht, 1 = overdekt (zacht), zie ApplyRain. */
+	float RoofCover = 0.f;
+	float RoofCheckTimer = 0.f;
+	bool bCovered = false;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> WeatherMPC;
 	UPROPERTY(Transient) TObjectPtr<AActor> RainActor;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RainNear;

@@ -462,7 +462,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         (`ew.RainShell`), `GeneralMPC.Humidity` volgt de natheid.
   - [ ] Regenpakket: materiaalfuncties (kringen in plassen `AnimatedPuddleNormalMapMF`, aflopende druppels
         `WetMaterialWithSlidingDropsMF`) in MF_EW_Nat verwerken; Niagara-regen laten meewaaien bij storm
-  - [ ] Regen v2: regen niet onder daken/luifels (occlusie), kringen in plassen, begroeiing en glas-in-lood nat,
+  - [x] Regen niet onder daken (2026-11-06): trace omhoog vanaf de camera (elke 0,2 s), Niagara-druppels -90% en zacht
+        overvloeien; getest door de Dijkpoort (log: overdekt onder de poort, open lucht erna).
+  - [ ] Regen v2: kringen in plassen, begroeiing en glas-in-lood nat,
         regen 's nachts controleren, storm: minder harde zonvlekken op de grond
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
