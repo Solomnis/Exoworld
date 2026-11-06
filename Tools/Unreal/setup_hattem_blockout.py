@@ -62,9 +62,14 @@ def mesh(name):
     return meshes[name]
 
 
+WORLD_BRICK = "/Game/Exoworld/Era1500/Materials/M_EW_BaksteenWereld"   # setup_building_materials.py
+
+
 def mat(name):
     if name not in materials:
-        materials[name] = eal.load_asset(f"{KIT}/Materials/{name}")
+        # roze debugraster -> echte baksteen in wereldprojectie (visuele review 2026-11-06), als die er is
+        world_brick = eal.load_asset(WORLD_BRICK) if name == "M_Debug_Brick" else None
+        materials[name] = world_brick or eal.load_asset(f"{KIT}/Materials/{name}")
     return materials[name]
 
 

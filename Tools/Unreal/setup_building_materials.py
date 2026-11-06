@@ -266,6 +266,47 @@ def flame():
     return mat
 
 
+def world_brick(gen_entry):
+    """Baksteen (groot) in wereldprojectie (triplanar) voor geschaalde blokmodel-vormen (muren, poorten, torens,
+    kasteel) die nog geen eigen Blender-model hebben; vervangt het roze M_Debug_Brick (visuele review 2026-11-06)."""
+    tex, size = gen_entry
+    mat = recreate("M_EW_BaksteenWereld", unreal.MaterialFactoryNew(), unreal.Material)
+    mel.delete_all_material_expressions(mat)
+    wp = expr(mat, unreal.MaterialExpressionWorldPosition, -1200, 0)
+    nrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -1200, 100)
+    outs = []
+    for i, (key, kind) in enumerate((("D", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR),
+                                      ("ARM", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS))):
+        to = expr(mat, unreal.MaterialExpressionTextureObject, -1200, 220 + i * 120)
+        to.set_editor_property("texture", tex[key])
+        to.set_editor_property("sampler_type", kind)
+        c = expr(mat, unreal.MaterialExpressionCustom, -800, i * 200)
+        c.set_editor_property("code",
+            "float3 n = abs(N); n /= (n.x + n.y + n.z);\n"
+            "float s = 1.0 / (Size * 100.0);\n"
+            "float3 a = Tex.Sample(TexSampler, P.yz * s).rgb;\n"
+            "float3 b = Tex.Sample(TexSampler, P.xz * s).rgb;\n"
+            "float3 c = Tex.Sample(TexSampler, P.xy * s).rgb;\n"
+            + ("return a * n.x + b * n.y + c * n.z;" if key == "D" else "return (a * n.x + b * n.y + c * n.z).g;"))
+        c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3 if key == "D"
+                              else unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+        ins = []
+        for n in ("Tex", "P", "N", "Size"):
+            ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
+        c.set_editor_property("inputs", ins)
+        sz = expr(mat, unreal.MaterialExpressionConstant, -1000, 400 + i * 60); sz.set_editor_property("r", float(size[0]))
+        mel.connect_material_expressions(to, "", c, "Tex")
+        mel.connect_material_expressions(wp, "", c, "P")
+        mel.connect_material_expressions(nrm, "", c, "N")
+        mel.connect_material_expressions(sz, "", c, "Size")
+        outs.append(c)
+    mel.connect_material_property(outs[0], "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(outs[1], "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mat.set_editor_property("used_with_nanite", True)
+    mel.recompile_material(mat); eal.save_loaded_asset(mat)
+    return mat
+
+
 def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0)):
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
@@ -306,6 +347,7 @@ def main():
                for k, short, kind in (("D", "diff", "color"), ("N", "nor_dx", "normal"), ("ARM", "arm", "masks"))}
         instance(f"MI_{layer}", master, tex, (info["size_m"], info["size_m"]), tint, nat=NAT.get(layer, (1.0, 1.0)))
     flame()
+    world_brick(gen["Baksteen_Groot"])
     glass = glass_lead()
     gi = recreate("MI_GlasInLood", unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(gi, glass); eal.save_loaded_asset(gi)
