@@ -276,21 +276,37 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
-- [ ] **Modder zonder schoenafdrukken:** de moddertextuur (Brown Mud 02) heeft moderne schoenzolen -> andere textuur
-      of eigen modder zonder afdrukken (alleen hoef/klompen/blote voeten passen bij 1535)
+- [x] **Modder zonder schoenafdrukken:** Modder = Poly Haven `mud_forest` (blad, takjes, geen zolen) i.p.v. brown_mud_02
+      (2026-11-06; opname buiten de Dijkpoort: geen afdrukken meer)
 - [ ] **Zwemmen: benen** bewegen niet (stijf naar beneden gestrekt), alleen de armen -> echte zwemslag met beenslag
+      *(2026-11-06: de animatie heeft wel beenslag (kuit 50°, dij 20°); de GASP-graph overschrijft de benen na de slot ->
+      UEWAnimInstance zet de beenbotten nu na de hele graph terug uit de zwemanimatie. Gebouwd, nog niet in beeld gezien.)*
 - [ ] **NPC-loopanimatie:** NPC's lijken heel snel kleine stapjes te zetten -> natuurlijk lopen (motion matching/
-      versnelling bij AI-paden)
-- [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken
-- [ ] **Meer verlichting** in en rond de stad 's avonds (straat, poorten, erven, herberg); licht achter de ramen van
+      versnelling bij AI-paden) *(2026-11-06: bUseAccelerationForPaths + bRequestedMoveUseAcceleration aan; gebruiker beoordeelt)*
+- [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken (**bezig**)
+      *(2026-11-06: `wildflowers_1535.py` (tech-art-agent): 16 soorten x 3 (raaigras, kropaar, struisgras, zuring, pitrus,
+      riet, boterbloem, madeliefje, rode/witte klaver, weegbree, duizendblad, klaproos, korenbloem, struikhei, jeneverbes),
+      materiaal M_EW_FoliageVC (`setup_wildflowers.py`), 8 nieuwe grassoorten in het landschapsmateriaal. Opnames: weiland
+      gemengd, heide met struikhei. Nog: hei te bleek/schaars, meer stenen, struiken langs erven, akkers/enk-kanaal.)*
+- [x] **Meer verlichting** in en rond de stad 's avonds (straat, poorten, erven, herberg); licht achter de ramen van
       binnenuit hoort bij "Huizen betreedbaar" (interieur) -> daar bewaard; v1 (kaarslicht in het glas) bestaat al
+      *(2026-11-06: `SM_Prop_Lantaarn` + 25 lantaarnpalen (herberg, rijkere huizen, kerk, erven), totaal 50 vuurlichten)*
 - [ ] **Markt mooier:** meer kramen, waren, mensen, details (waag, pomp, kraampjes met luifels)
 - [ ] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8031 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
       leven leiden
-- [ ] **Controle van eerdere roadmappunten** die nog open staan maar al hadden kunnen gebeuren (agent), met voorrang
+- [x] **Controle van eerdere roadmappunten** die nog open staan maar al hadden kunnen gebeuren (agent), met voorrang
+      *(2026-11-06: `docs/reviews/2026-11-06_roadmap_audit.md`; ook code-review `..._volledig.md` en visuele review `..._visueel.md`)*
+- [x] **Visuele review, snelle winst:** roze debugmuur -> baksteen in wereldprojectie (M_EW_BaksteenWereld); blauwe 'zee' aan de
+      rand -> ring van land (`setup_hattem_horizon.py`) (2026-11-06)
+- [ ] **Uit de visuele review:** kleding 1535 voor speler/NPC's (nu moderne hoodie/jeans), bestrating/goot/mest/stro in
+      straten en op de Markt, graven op het kerkhof, verwering/variatie in gevels, grasrand langs gevels weg, zandvloer
+      brandt door in de zon, avond te bleek, harde rand van de grasdichtheid, pop-in bij de poort
+- [ ] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
+      WP-cel, populatiesubsystem (NPC's onthouden waar ze zijn bij ontladen/laden), dagritme vloeiender (ReceiveMoveCompleted),
+      zon-VSM-cache, klok los van de zon, uiterlijk-fallback
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling

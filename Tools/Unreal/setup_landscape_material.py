@@ -109,15 +109,31 @@ VEG = "/Game/Exoworld/Shared/Vegetation"
 GRASS_DIR = "/Game/Exoworld/Shared/Vegetation/Grass"
 # Landscape Grass (alleen rond de camera, door Unreal zelf geplant): soort -> (meshes, dichtheid per variant,
 # eindafstand cm, schaal min-max). Dichtheid = instanties per 10 x 10 m per variant. Gewicht komt uit het landmasker.
+def _wild(soort):
+    """Wilde flora uit Tools/Blender/generators/wildflowers_1535.py: drie varianten per soort."""
+    return [f"SM_Veg_{soort}_{i:02d}" for i in (1, 2, 3)]
+
+
 GRASS = {
+    # Poly Haven-gras iets minder dicht (was 200): de wilde soorten hieronder zorgen voor de menging (2026-11-06)
     "Weide": ([f"SM_Veg_GrassMedium01_{i:02d}" for i in range(1, 12)] + [f"SM_Veg_GrassMedium02_{i:02d}" for i in (3, 4, 5)],
-              200.0, 6500, (0.9, 1.7)),
+              120.0, 6500, (0.9, 1.7)),
+    # biodiversiteit (gebruiker 2026-11-06): inheemse grassen, kruiden, akkerrand, heide, natte oever
+    "WeideGras": (_wild("Raaigras") + _wild("Kropaar") + _wild("Struisgras"), 25.0, 5000, (0.8, 1.2)),
+    "WeideKruiden": (_wild("Boterbloem") + _wild("RodeKlaver") + _wild("Weegbree") + _wild("Duizendblad") + _wild("Zuring"),
+                     5.0, 4000, (0.85, 1.15)),
+    "WeideLaag": (_wild("Madeliefje") + _wild("WitteKlaver"), 12.0, 2500, (0.9, 1.3)),
+    "Akkerrand": (_wild("Klaproos") + _wild("Korenbloem") + _wild("Raaigras"), 10.0, 4500, (0.85, 1.15)),
+    "Heide": (_wild("Struikhei"), 45.0, 6000, (0.8, 1.4)),
+    "Jeneverbes": (_wild("Jeneverbes"), 0.25, 15000, (0.8, 1.2)),
+    "NatteRand": (_wild("Pitrus"), 6.0, 6000, (0.8, 1.3)),
+    "Riet": (_wild("Riet"), 12.0, 9000, (0.85, 1.15)),
     "Bloemen": ([f"SM_Veg_Dandelion01_{i:02d}" for i in range(1, 6)] + [f"SM_Veg_Celandine01_{i:02d}" for i in range(1, 6)],
                 6.0, 3500, (0.8, 1.3)),
     "Bosrand": ([f"SM_Veg_Fern02_{i:02d}" for i in range(1, 5)] + ["SM_Veg_DryBranchesMedium01_01", "SM_Veg_DryBranchesMedium01_02",
                  "SM_Veg_TreeStump01_01", "SM_Veg_TreeStump02_01"], 8.0, 9000, (0.8, 1.4)),
     "Onkruid": ([f"SM_Veg_NettlePlant_{i:02d}" for i in (1, 2, 5, 6)] + [f"SM_Veg_WeedPlant02_{i:02d}" for i in range(1, 6)],
-                25.0, 4000, (2.5, 4.0)),
+                15.0, 4000, (2.5, 4.0)),   # was 25: overlapt nu met NatteRand
 }
 # gewicht per soort uit het masker (R modder, G zand, B bosgrond, A pad; gras = de rest)
 GRASS_WEIGHT = {
@@ -128,6 +144,17 @@ GRASS_WEIGHT = {
     "Bosrand": "return saturate(M.b * (1 - M.a) * (1 - M.g) * (1 - M.r) * 1.3 - 0.2);",
     # onkruid alleen in een smalle strook op de overgang gras -> modder (R ~0,15-0,45), niet in de hele oever/rivierbodem
     "Onkruid": "float p = 1 - M.a; return saturate(1 - abs(M.r - 0.3) / 0.15) * p * p;",
+    # wilde flora (2026-11-06, voorstel tech-art-agent)
+    "WeideGras": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.55) * 2.5);",
+    "WeideKruiden": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.75) * 4.0);",
+    "WeideLaag": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.7) * 3.3);",
+    # akkerrand/enk: smalle strook langs paden en zandranden (het masker heeft nog geen apart akkerkanaal)
+    "Akkerrand": "float e = max(saturate(1 - abs(M.a - 0.25) / 0.15), saturate(1 - abs(M.g - 0.3) / 0.15)); return e * (1 - M.r) * (1 - M.b);",
+    "Heide": "return saturate((M.g - 0.4) * 2.5) * (1 - M.a) * (1 - M.r);",
+    "Jeneverbes": "return saturate((M.g - 0.6) * 2.5) * (1 - M.a) * (1 - M.r);",
+    # natte rand = modderlaag R: pitrus op de overgang, riet verder de oever op
+    "NatteRand": "return saturate(1 - abs(M.r - 0.25) / 0.12) * (1 - M.a) * (1 - M.g);",
+    "Riet": "return saturate(1 - abs(M.r - 0.55) / 0.15) * (1 - M.a);",
 }
 
 
