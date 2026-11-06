@@ -526,6 +526,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       bepalen wat de render thread zo zwaar maakt (verspreide cellen, natheid in materialen, wolken), dan optimaliseren.
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
+      *(2026-11-06: een MetaHuman-speler kost ~1,7 ms GPU + ~2,4 ms game thread; voor NPC's LOD/groom-LOD en de
+      gezichts-AnimBP alleen dichtbij laten rekenen)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd

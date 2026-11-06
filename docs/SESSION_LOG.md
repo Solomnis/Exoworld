@@ -42,7 +42,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   storen elkaar; klim-dieptes alleen met `ew.InteractDebug 1`. Pickup-namen hebben nu UAID's -> `ew.TestInteract EWPickup`.
 - Prestatie met Taro (L_Proving_Flat, DoelPC, 1440p): 48 fps, GPU 19,1 ms, VRAM-piek 5,3 GB
   (`docs/perf/2026-11-06_1527_L_Proving_Flat_DoelPC.md`). Vergelijking met de mannequin is afgebroken: Claude Code
-  stopte de run omdat het werkgeheugen bijna op was. Opnieuw doen: `Run-PerfBaseline.ps1 -Extra "ew.After 3 ew.Appearance -1"`.
+  stopte de run omdat het werkgeheugen bijna op was. Later opnieuw (editor van de gebruiker stond open): mannequin 52 fps,
+  GPU 17,4 ms, GT 5,0 ms -> MetaHuman ~+1,7 ms GPU, ~+2,4 ms game thread (`docs/perf/2026-11-06_1649_...`).
 - Variant_*-opruiming (review) voorbereid maar teruggezet (niet gebouwd); stappen staan in de review.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
