@@ -161,14 +161,19 @@ def build_masks(path):
     if not feats:
         print("LET OP: nwb.json ontbreekt; geen hagen langs wegen")
     by_w = {}
+    roundabouts = []   # middelpunten van moderne rotondes (NWB fow 4): daar geen hagen
     for f in feats:
         name = f["properties"].get("sttNaam")
         if name not in OLD_ROADS:
             continue
         g = f["geometry"]
+        modern = f["properties"].get("fow") == "4" or f["properties"].get("bstCode") != "RB"   # rotonde, fietspad e.d.
         for line in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]):
             pts = [(p[0], p[1]) for p in line]
-            lines.append((name, OLD_ROADS[name], pts))
+            if f["properties"].get("fow") == "4":
+                roundabouts.append((sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)))
+            if not modern:
+                lines.append((name, OLD_ROADS[name], pts))      # alleen de rijbaan krijgt hagen
             by_w.setdefault(OLD_ROADS[name], []).append(pts)
     for wdt, ls in by_w.items():
         im = Image.new("L", (W, H), 0); dd = ImageDraw.Draw(im)
@@ -184,7 +189,7 @@ def build_masks(path):
     src = on_path | wall_line | buildings
     wind = ndimage.distance_transform_edt(~src) <= WIND_DIST
     return dict(blocked=blocked, town=town, wind=wind, buildings=buildings, wall_dist=wall_dist,
-                roads_block=roads_block, lines=lines, ring=BLK["ring"])
+                roads_block=roads_block, lines=lines, roundabouts=roundabouts, ring=BLK["ring"])
 
 
 # --- hulpjes ---------------------------------------------------------------------------------------------------------
@@ -294,6 +299,9 @@ def hedge_line(pts, offset_fn, masks, sp, out, gap_p=0.035, oak_every=(30, 60), 
         out.append(item(hedge_shrub(), hx, hy, masks)); sp.add(hx, hy)
 
 
+ROUNDABOUT_CLEAR = 60.0   # m rond een moderne rotonde geen hagen langs de weg
+
+
 def build_hagen(masks, forest):
     out, sp = [], Spacing(3.0)
     # erven: rechthoek ~12-15 m rond de boerderij, opening naar de dichtstbijzijnde weg
@@ -345,6 +353,8 @@ def build_hagen(masks, forest):
             segs.append(cur)
         for seg in segs:
             mid = seg[len(seg) // 2]
+            if any(math.dist(mid, c) < ROUNDABOUT_CLEAR for c in masks["roundabouts"]):
+                continue
             h = height(*mid)
             p = 0.40 * (0.25 if h < 2.0 else 1.0)
             if sample(forest, *mid) is not None and sample(forest, *mid) > 0.3:
