@@ -44,7 +44,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (`docs/perf/2026-11-06_1527_L_Proving_Flat_DoelPC.md`). Vergelijking met de mannequin is afgebroken: Claude Code
   stopte de run omdat het werkgeheugen bijna op was. Later opnieuw (editor van de gebruiker stond open): mannequin 52 fps,
   GPU 17,4 ms, GT 5,0 ms -> MetaHuman ~+1,7 ms GPU, ~+2,4 ms game thread (`docs/perf/2026-11-06_1649_...`).
-- Variant_*-opruiming (review) voorbereid maar teruggezet (niet gebouwd); stappen staan in de review.
+- Variant_* opgeruimd: broncode weg (ging per ongeluk al mee in commit 9421a5c, git rm stond nog klaar), include-paden uit
+  ExoWorld.Build.cs, content naar `E:/System weer/_uit_project/Variant_content`. Build ok; L_Proving_Flat en
+  Lvl_ThirdPerson laden zonder fouten. AExoWorldCharacter blijft zolang de redirect bestaat.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in

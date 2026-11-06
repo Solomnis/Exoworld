@@ -27,20 +27,7 @@ public class ExoWorld : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"ExoWorld",
-			"ExoWorld/Variant_Platforming",
-			"ExoWorld/Variant_Platforming/Animation",
-			"ExoWorld/Variant_Combat",
-			"ExoWorld/Variant_Combat/AI",
-			"ExoWorld/Variant_Combat/Animation",
-			"ExoWorld/Variant_Combat/Gameplay",
-			"ExoWorld/Variant_Combat/Interfaces",
-			"ExoWorld/Variant_Combat/UI",
-			"ExoWorld/Variant_SideScrolling",
-			"ExoWorld/Variant_SideScrolling/AI",
-			"ExoWorld/Variant_SideScrolling/Gameplay",
-			"ExoWorld/Variant_SideScrolling/Interfaces",
-			"ExoWorld/Variant_SideScrolling/UI"
+			"ExoWorld"
 		});
 
 		// Uncomment if you are using Slate UI
