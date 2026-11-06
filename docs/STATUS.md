@@ -101,6 +101,8 @@
   rennen, klimmen, ladders, zitten en zwemmen.
 - Prestatie (2026-11-06, L_Proving_Flat, DoelPC 1440p): Taro 48 fps (GPU 19,1 / GT 7,4 ms), mannequin 52 fps
   (GPU 17,4 / GT 5,0 ms; editor stond open tijdens deze meting). Een MetaHuman kost ~1,7 ms GPU + ~2,4 ms CPU.
+- Nacht (2026-11-06): fakkellicht bij de poorten en een smidsvuur (`ew.Time 22`, loop naar een poort). Zeg of het te
+  rood/donker/fel is. Fakkelmodellen komen nog.
 - Heide (2026-11-06): zand is ~22% donkerder; kijk of het nu goed is in de ochtend (`ew.Time 7`, heide in het zuidwesten).
   Te donker/groen? Pas `Tint_Zand` aan of zeg het.
 - Kerk (2026-11-06): loop op `L_Hattem_1535` langs de steunberen; je zou er nu niet meer doorheen moeten lopen.

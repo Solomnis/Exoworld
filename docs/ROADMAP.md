@@ -535,7 +535,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `docs/perf/2026-11-04_weiland_ab_samenvatting.md`; volgende: gras ~4 ms, verspreiding ~3 ms, vol. mist ~3 ms)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
       bepalen wat de render thread zo zwaar maakt (verspreide cellen, natheid in materialen, wolken), dan optimaliseren.
-- [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering
+- [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering (**bezig**)
+      - [x] `UEWFlickerLightComponent` / `AEWFireLight` (ExoworldWorld): flikkert met ruis, brandt pas als de zon onder
+            6 graden zakt; `setup_hattem_lights.py`: 4 fakkellichten per poort (12 cd) + smidsvuur met schaduw (2026-11-06).
+            Nachtopname bij de Dijkpoort: donker met warme lichtplekken (eerste versie 45 cd was te fel en egaal).
+      - [ ] Fakkel- en vuurmodellen (Blender) bij de lichten; kaarsen in vensters; kleur onder het nachtfilter nakijken
+            (oogt rood), gebruiker beoordeelt
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
       *(2026-11-06: een MetaHuman-speler kost ~1,7 ms GPU + ~2,4 ms game thread; voor NPC's LOD/groom-LOD en de
       gezichts-AnimBP alleen dichtbij laten rekenen)*
