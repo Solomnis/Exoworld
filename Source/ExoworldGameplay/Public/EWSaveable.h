@@ -4,7 +4,7 @@
 #include "UObject/Interface.h"
 #include "EWSaveable.generated.h"
 
-UINTERFACE(MinimalAPI, BlueprintType)
+UINTERFACE(MinimalAPI, BlueprintType, meta = (CannotImplementInterfaceInBlueprint))
 class UEWSaveable : public UInterface
 {
 	GENERATED_BODY()

@@ -274,6 +274,15 @@ void UEWLadderComponent::FinishLeaving()
 		FVector Mesh = Character->GetMesh()->GetRelativeLocation();
 		Mesh.Z = DefaultMeshZ;
 		Character->GetMesh()->SetRelativeLocation(Mesh);
+		// ladder weg tijdens het klimmen (vernietigd of door World Partition ontladen): niet blijven zweven
+		if (!bHandedOff && Character->GetCharacterMovement()->MovementMode == MOVE_Flying)
+		{
+			Character->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+			if (UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance(); Anim && Montage)
+			{
+				Anim->Montage_Stop(BlendTime, Montage);
+			}
+		}
 	}
 	if (AEWLadder* Ladder = ActiveLadder.Get())
 	{

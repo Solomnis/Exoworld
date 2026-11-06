@@ -127,7 +127,8 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   WaitForGround door daken/bomen heen, acties afgeschermd via `AEWCharacter::IsBusyWithAction` (E niet op ladder/
   richel/tijdens klim, C niet zittend/zwemmend/bij interactie, niet springen tijdens interactie, geen prompt tijdens
   acties, lock-on los bij acties, zwemmen stopt bij richel/ladder). Open: dit later als GAS-tags (`State.*`), harde /Game-paden naar
-  DeveloperSettings, (Variant_* is weg, 2026-11-06), save-interface/sleutels, ladder die verdwijnt, botcache in de AnimInstance.)*
+  DeveloperSettings, botcache in de AnimInstance. Klaar 2026-11-06: Variant_* weg, save-interface null-veilig, actorsleutels
+  per kaart (save versie 4, oude saves blijven werken), ladder die verdwijnt -> vallen, stamina niet elke frame.)*
   `Variant_*` is templatecode van Epic; die alleen opruimen/verwijderen als we ze niet gebruiken.
 - [ ] QA: na elke grote wijziging `Run-PerfBaseline.ps1` + `analyze_perf_csv.py`, verslag in `docs/perf/`
   (gebeurt al bij mijlpalen; vanaf nu ook na grote wijzigingen).

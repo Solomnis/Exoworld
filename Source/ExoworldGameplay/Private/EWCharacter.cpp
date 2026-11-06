@@ -692,6 +692,8 @@ void AEWCharacter::UpdateStamina(float DeltaSeconds)
 		}
 	}
 
+	// eerst begrenzen: anders is een volle balk elke frame 'anders' en vuurt elke luisteraar 60x per seconde
+	NewStamina = FMath::Clamp(NewStamina, 0.f, Attributes->GetMaxStamina());
 	if (NewStamina != Stamina)
 	{
 		// de attributenset begrenst de waarde tussen 0 en het maximum

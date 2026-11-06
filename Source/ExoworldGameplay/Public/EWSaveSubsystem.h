@@ -60,6 +60,11 @@ public:
 	static const FString QuickSlot;
 
 private:
+	/** Sleutel van een geplaatste actor in de save: "<kaart>.<actornaam>". */
+	static FName ActorKey(const AActor* Actor);
+	/** Geladen save is ouder dan versie 4 (sleutels zonder kaartnaam). */
+	bool bLegacyKeys = false;
+
 	static void WriteActor(AActor* Actor, FEWSavedActor& Out);
 	static void ReadActor(AActor* Actor, const FEWSavedActor& In);
 

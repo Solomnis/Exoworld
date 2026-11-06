@@ -55,7 +55,7 @@ bool UEWSaveSubsystem::SaveToSlot(const FString& Slot)
 	{
 		if (Actor.IsValid())
 		{
-			WriteActor(Actor.Get(), ActorStates.FindOrAdd(Actor->GetFName()));
+			WriteActor(Actor.Get(), ActorStates.FindOrAdd(ActorKey(Actor.Get())));
 		}
 	}
 
@@ -117,7 +117,8 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 	PendingDynamicActors = Save->DynamicActors;
 	PendingPlayer = Save->Player;
 	PlayerApplyAttempts = 0;
-	PendingClock = Save->Clock;   // versie < 3: bValid = false, de kaart houdt zijn begintijd
+	PendingClock = Save->Clock;
+	bLegacyKeys = Save->Version < 4;   // versie < 3: bValid = false, de kaart houdt zijn begintijd
 
 	UE_LOG(LogExoworld, Display, TEXT("Laden van '%s' (opgeslagen %s): %s"), *Slot, *Save->SavedAt.ToString(), *Save->MapPackage);
 	UGameplayStatics::OpenLevel(GetGameInstance()->GetWorld(), FName(*Save->MapPackage));
@@ -126,6 +127,14 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 
 // --- Actors ---
 
+FName UEWSaveSubsystem::ActorKey(const AActor* Actor)
+{
+	// kaart + naam: anders haalt een opgepakt EWPickup_2 in kaart A ook EWPickup_2 in kaart B weg
+	const UWorld* World = Actor ? Actor->GetWorld() : nullptr;
+	const FString Map = World ? UWorld::RemovePIEPrefix(World->GetMapName()) : FString();
+	return FName(*FString::Printf(TEXT("%s.%s"), *Map, *Actor->GetName()));
+}
+
 void UEWSaveSubsystem::RegisterSaveable(AActor* Actor)
 {
 	if (!Actor || !Actor->Implements<UEWSaveable>() || IsDynamic(Actor))
@@ -133,14 +142,19 @@ void UEWSaveSubsystem::RegisterSaveable(AActor* Actor)
 		return;
 	}
 
-	if (RemovedActors.Contains(Actor->GetFName()))
+	// saves van vóór versie 4 gebruikten de kale actornaam (zonder kaart)
+	const FName Key = ActorKey(Actor);
+	const FName LegacyKey = bLegacyKeys ? Actor->GetFName() : Key;
+	if (RemovedActors.Contains(Key) || RemovedActors.Contains(LegacyKey))
 	{
 		Actor->Destroy();
 		return;
 	}
 
 	Saveables.AddUnique(Actor);
-	if (const FEWSavedActor* State = ActorStates.Find(Actor->GetFName()))
+	const FEWSavedActor* State = ActorStates.Find(Key);
+	State = State ? State : ActorStates.Find(LegacyKey);
+	if (State)
 	{
 		ReadActor(Actor, *State);
 	}
@@ -157,7 +171,7 @@ void UEWSaveSubsystem::UnregisterSaveable(AActor* Actor, EEndPlayReason::Type Re
 	// alleen bij uitladen door streaming bewaren; bij het wisselen van kaart is de toestand al bijgewerkt
 	if (Actor && Reason == EEndPlayReason::RemovedFromWorld)
 	{
-		WriteActor(Actor, ActorStates.FindOrAdd(Actor->GetFName()));
+		WriteActor(Actor, ActorStates.FindOrAdd(ActorKey(Actor)));
 	}
 }
 
@@ -169,8 +183,8 @@ void UEWSaveSubsystem::MarkActorRemoved(AActor* Actor)
 	}
 	else if (Actor)
 	{
-		RemovedActors.Add(Actor->GetFName());
-		ActorStates.Remove(Actor->GetFName());
+		RemovedActors.Add(ActorKey(Actor));
+		ActorStates.Remove(ActorKey(Actor));
 	}
 }
 
@@ -241,7 +255,11 @@ void UEWSaveSubsystem::ReadActor(AActor* Actor, const FEWSavedActor& In)
 	FObjectAndNameAsStringProxyArchive Ar(Reader, true);
 	Ar.ArIsSaveGame = true;
 	Actor->Serialize(Ar);
-	Cast<IEWSaveable>(Actor)->OnStateLoaded();
+	// native implementatie: een Blueprint die de interface toevoegt, heeft geen native cast (zou crashen)
+	if (IEWSaveable* Saveable = Cast<IEWSaveable>(Actor))
+	{
+		Saveable->OnStateLoaded();
+	}
 }
 
 // --- Speler ---

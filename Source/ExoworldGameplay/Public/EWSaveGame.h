@@ -96,7 +96,7 @@ class EXOWORLDGAMEPLAY_API UEWSaveGame : public USaveGame
 
 public:
 	/** Ophogen bij een formaatwijziging; oudere saves kunnen dan omgezet of geweigerd worden. */
-	static constexpr int32 CurrentVersion = 3; // 2: DynamicActors, 3: Clock
+	static constexpr int32 CurrentVersion = 4; // 2: DynamicActors, 3: Clock, 4: actorsleutels met kaartnaam
 
 	UPROPERTY()
 	int32 Version = CurrentVersion;

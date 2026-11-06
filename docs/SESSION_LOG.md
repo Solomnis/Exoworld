@@ -47,6 +47,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Variant_* opgeruimd: broncode weg (ging per ongeluk al mee in commit 9421a5c, git rm stond nog klaar), include-paden uit
   ExoWorld.Build.cs, content naar `E:/System weer/_uit_project/Variant_content`. Build ok; L_Proving_Flat en
   Lvl_ThirdPerson laden zonder fouten. AExoWorldCharacter blijft zolang de redirect bestaat.
+- Review S1/S2/L1/C2: save-sleutel `<kaart>.<actor>` (versie 4; `bLegacyKeys` leest oude saves), IEWSaveable niet in BP
+  (CannotImplementInterfaceInBlueprint + null-check), ladder weg -> MOVE_Falling + montage stop, stamina eerst begrensd.
+  Test: 4 voorwerpen, kistje oppakken, ew.Save/ew.Load -> 3 voorwerpen, kistje in de inventaris (3/25 kg).
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
