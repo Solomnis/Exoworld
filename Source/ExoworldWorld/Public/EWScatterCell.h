@@ -28,6 +28,17 @@ struct EXOWORLDWORLD_API FEWScatterBatch
 	/** Botsing (stammen, keien). Struiken en kruiden hebben geen botsing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
 	bool bCollision = false;
+
+	/**
+	 * Stamstraal in cm bij schaal 1 (> 0 = onzichtbare cilinder als botsing om de stam, voor meshes zonder eigen
+	 * collision zoals de PVE-bomen). Schaalt mee met de instantie (X).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	float TrunkRadius = 0.f;
+
+	/** Hoogte van die stamcilinder in cm (niet geschaald; hoog genoeg om niet overheen te klimmen). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Scatter")
+	float TrunkHeight = 400.f;
 };
 
 /**

@@ -28,6 +28,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Opname: Taro loopt met kleding en haar; Ada direct na het wisselen grijs/blokjes = shaders nog aan het compileren.
 - Andere systemen beoordeeld (roadmap): ML Deformer pas bij de protagonist, HyperAttributeManager als naslag,
   Voyager mogelijk voor 2026. Code-review van ExoworldGameplay uitbesteed aan de programmer-agent.
+- Tweede opname Ada: zwart silhouet zonder haar = 8K-texturen en grooms nog aan het bouwen (log: Building texture
+  FaceCavity_MAIN 8192x8192); eenmalig, daarna in de DDC.
+- Kerk: UCX per steunbeer (2 delen), traptrede en torenplint -> 55 convexe vormen (gecontroleerd via body_setup.agg_geom
+  in een commandlet; editor-subsystems werken daar niet).
+- Stambotsing: stamstraal gemeten met GeometryScript (copy_mesh_from_static_mesh + get_all_vertex_positions(dm, False)
+  -> tuple (mesh, VectorList, bool), `.convert_vector_list_to_array()`), mediaan tussen 30 en 80 cm. Test met
+  ew.TestWalk tegen een losse eik: stopt precies voor de stam; Taro legt een hand op de stam.
+- Review-fixes: WaitForGround tracet herhaald en negeert niet-landschap (multi-trace stopte bij het eerste dak);
+  water wordt opnieuw gezocht na FWorldDelegates::LevelAddedToWorld.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in

@@ -122,7 +122,10 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   `ew-designer`. Producer = de hoofdsessie zelf (docs bijwerken kost via een agent meer dan het oplevert). (2026-11-04)
 - [ ] Tech Art: Blender-export (`Export-BlenderAssets.ps1`) -> Unreal-import (`import_assets.py`) end-to-end testen en
   stroomlijnen; aanpakken bij de volgende nieuwe Blender-asset.
-- [ ] Programmer: code-review + refactorvoorstel voor `Source/ExoworldGameplay/` (UE 5.8-API, geheugen, tick-kosten).
+- [x] Programmer: code-review + refactorvoorstel voor `Source/ExoworldGameplay/` (UE 5.8-API, geheugen, tick-kosten).
+  *(2026-11-06: `docs/reviews/2026-11-06_ExoworldGameplay.md`. Al opgelost: water opnieuw zoeken na WP-laden,
+  WaitForGround door daken/bomen heen. Open: acties tegen elkaar afschermen (GAS-tags), harde /Game-paden naar
+  DeveloperSettings, Variant_* weg, save-interface/sleutels, ladder die verdwijnt, botcache in de AnimInstance.)*
   `Variant_*` is templatecode van Epic; die alleen opruimen/verwijderen als we ze niet gebruiken.
 - [ ] QA: na elke grote wijziging `Run-PerfBaseline.ps1` + `analyze_perf_csv.py`, verslag in `docs/perf/`
   (gebeurt al bij mijlpalen; vanaf nu ook na grote wijzigingen).
@@ -411,8 +414,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             achter huizen, ~10 bomen in de stad; 6620 stuks) -> `scatter.json` -> `setup_hattem_scatter.py` -> 154 cellen
             `AEWScatterCell` van 128 m (skinned met wind binnen 60 m van paden/erven/stad, verder statisch).
             Gemeten in het weiland: 50 fps (GPU 18 ms, render thread 19,8 ms) -> optimaliseren bij M2*
-      - [ ] *Nog te doen bij de begroeiing: botsing op boomstammen (de PVE-export heeft geen collision; nu loop je door
-            stammen), hagen bij de moderne rotonde (Apeldoornseweg) weghalen, meer bos/heide als het referentieboek dat
+      - [x] *Botsing op boomstammen (2026-11-06): onzichtbare cilinders per soort in AEWScatterCell (`TrunkRadius`, gemeten:
+            eik 42, beuk 33, berk 18 cm; hazelaar/meidoorn kern 40 cm). Test: speler stopt op 92018 (verwacht 92018).*
+      - [ ] *Nog te doen bij de begroeiing: hagen bij de moderne rotonde (Apeldoornseweg) weghalen, meer bos/heide als het referentieboek dat
             vraagt (nu alleen de zuidwesthoek), zand op de heide is fel in de ochtendzon (belichting/kleur nakijken)*
 - [x] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) *(2026-11-04: getest en goedgekeurd door de
       gebruiker: nacht, regen, natheid, gras, toetsen; open deelpunten hieronder blijven staan als verfijning)*

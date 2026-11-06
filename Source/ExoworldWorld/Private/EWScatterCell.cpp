@@ -1,4 +1,5 @@
 #include "EWScatterCell.h"
+#include "Engine/CollisionProfile.h"
 
 #include "Animation/TransformProviderData.h"
 #include "Components/InstancedSkinnedMeshComponent.h"
@@ -150,6 +151,32 @@ void AEWScatterCell::Rebuild()
 			Comp->SetCollisionEnabled(Collision);
 			Comp->RegisterComponent();
 			Comp->AddInstances(Batch.Transforms, /*bShouldReturnIndices=*/false, /*bWorldSpace=*/false, /*bUpdateNavigation=*/false);
+			Built.Add(Comp);
+		}
+
+		// Stambotsing: onzichtbare cilinders (Engine BasicShapes: 100 x 100 x 100 cm, draaipunt in het midden).
+		static UStaticMesh* Cylinder = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+		if (Batch.TrunkRadius > 0.f && Cylinder)
+		{
+			TArray<FTransform> Trunks;
+			Trunks.Reserve(Batch.Transforms.Num());
+			for (const FTransform& T : Batch.Transforms)
+			{
+				const float Radius = Batch.TrunkRadius * T.GetScale3D().X;
+				const FVector Up = T.GetRotation().GetUpVector();
+				Trunks.Emplace(FQuat::Identity, T.GetLocation() + Up * (Batch.TrunkHeight * 0.5f),
+					FVector(Radius / 50.f, Radius / 50.f, Batch.TrunkHeight / 100.f));
+			}
+			UInstancedStaticMeshComponent* Comp = NewObject<UInstancedStaticMeshComponent>(this, NAME_None, RF_Transient);
+			Comp->SetupAttachment(RootComponent);
+			Comp->SetMobility(EComponentMobility::Static);
+			Comp->SetStaticMesh(Cylinder);
+			Comp->SetVisibility(false);
+			Comp->SetHiddenInGame(true);
+			Comp->SetCastShadow(false);
+			Comp->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
+			Comp->RegisterComponent();
+			Comp->AddInstances(Trunks, /*bShouldReturnIndices=*/false, /*bWorldSpace=*/false, /*bUpdateNavigation=*/false);
 			Built.Add(Comp);
 		}
 	}

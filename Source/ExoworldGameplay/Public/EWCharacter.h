@@ -150,6 +150,7 @@ protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void Landed(const FHitResult& Hit) override;
 
@@ -325,6 +326,8 @@ private:
 	TObjectPtr<UAnimSequenceBase> CurrentSwimAnimation;
 	TArray<TWeakObjectPtr<AActor>> WaterActors;
 	double WaterSearchTime = -10.0;
+	bool bWaterDirty = false;
+	FDelegateHandle LevelAddedHandle;
 
 	/** Duwsnelheid van dit frame (0 = niet aan het duwen). */
 	float PushSpeed = 0.f;

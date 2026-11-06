@@ -320,6 +320,20 @@ void AEWCharacter::BeginPlay()
 	GetCharacterMovement()->AddTickPrerequisiteActor(this);
 	GetMesh()->AddTickPrerequisiteActor(this);
 	WaitForGround();
+	// World Partition: water in later geladen cellen -> lijst opnieuw opbouwen (UpdateWater)
+	LevelAddedHandle = FWorldDelegates::LevelAddedToWorld.AddWeakLambda(this, [this](ULevel*, UWorld* World)
+	{
+		if (World == GetWorld())
+		{
+			bWaterDirty = true;
+		}
+	});
+}
+
+void AEWCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	FWorldDelegates::LevelAddedToWorld.Remove(LevelAddedHandle);
+	Super::EndPlay(EndPlayReason);
 }
 
 void AEWCharacter::WaitForGround(float SearchAbove)
@@ -337,18 +351,23 @@ void AEWCharacter::TryPlaceOnGround(float SearchAbove, int32 Attempt)
 	const FVector To = Here - FVector(0.f, 0.f, 20000.f);
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWaitForGround), false, this);
 
-	// bij zoeken van boven: alleen het landschap (anders landt hij op een dak); anders de eerste vaste grond
+	// bij zoeken van boven: alleen het landschap (anders landt hij op een dak); anders de eerste vaste grond.
+	// Een multi-trace stopt bij de eerste blokkerende hit (dak, boom), dus herhaald tracen en die negeren.
 	const FHitResult* Ground = nullptr;
-	TArray<FHitResult> Hits;
-	GetWorld()->LineTraceMultiByChannel(Hits, From, To, ECC_Visibility, Params);
-	for (const FHitResult& Hit : Hits)
+	FHitResult Hit;
+	for (int32 Step = 0; Step < 16; ++Step)
 	{
+		if (!GetWorld()->LineTraceSingleByChannel(Hit, From, To, ECC_Visibility, Params))
+		{
+			break;
+		}
 		const bool bLandscape = Hit.GetComponent() && Hit.GetComponent()->GetClass()->GetName().Contains(TEXT("Landscape"));
-		if (Hit.bBlockingHit && (SearchAbove <= 200.f || bLandscape))
+		if (SearchAbove <= 200.f || bLandscape)
 		{
 			Ground = &Hit;
 			break;
 		}
+		Params.AddIgnoredComponent(Hit.GetComponent());
 	}
 
 	if (Ground)
@@ -471,8 +490,12 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 	// Water (setup_hattem_water.py): actors met tag EWWater, vlak op peil = actor-Z, zonder botsing. Diepte = peil min
 	// grond, als de voeten binnen de omtrek van het vlak staan en de grond lager ligt dan het peil.
 	// opnieuw zoeken zolang er niets is (World Partition laadt het water mogelijk na de eerste tick), hooguit elke 2 s
-	if (WaterActors.Num() == 0 && GetWorld()->GetTimeSeconds() - WaterSearchTime > 2.0)
+	// ... en opnieuw nadat World Partition een cel heeft geladen (bWaterDirty, zie BeginPlay)
+	if ((WaterActors.Num() == 0 || bWaterDirty) && GetWorld()->GetTimeSeconds() - WaterSearchTime > 2.0)
 	{
+		bWaterDirty = false;
+		const int32 Before = WaterActors.Num();
+		WaterActors.Reset();
 		WaterSearchTime = GetWorld()->GetTimeSeconds();
 		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
 		{
@@ -481,7 +504,10 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 				WaterActors.Add(*It);
 			}
 		}
-		UE_LOG(LogExoworld, Display, TEXT("[EW] waden: %d watervlakken gevonden"), WaterActors.Num());
+		if (WaterActors.Num() != Before)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] waden: %d watervlakken gevonden"), WaterActors.Num());
+		}
 	}
 	const FVector Feet = GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	FHitResult Ground;
