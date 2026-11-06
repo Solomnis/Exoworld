@@ -4,6 +4,22 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-06 — Sessie 14: speler als MetaHuman
+- Zonder MetaHuman Optional Content werken vaste lichaamstypen niet, maar het parametrische lichaam wel:
+  `setup_player_metahuman.py --list` logt de maten, `--shape Naam=waarde,...` zet ze (komma's: EWExec splitst op `;`).
+- Auto-rig (`--rig`, 23 s) en huidtexturen (`--textures`, ~70 s) via de Epic-clouddienst; inloggen ging vanzelf
+  (persistente Epic-login). De basiskleur van de huid faalt zonder Optional Content (texture synthesis) -> gezicht wit.
+- Valkuil: in een slate-tick-callback is `sys.argv` al van een later script -> argumenten bij de start kopiëren (`ARGS`).
+  Daardoor bleef de editor eerder open (`--quit` werd niet gezien).
+- `build_meta_human` geeft via Python een RuntimeError ("Cannot break link ..." in de gekopieerde control rigs), maar de
+  assets komen er wel (BP_MHC_Speler, body/face meshes in `.../MetaHumans/Speler`).
+- Koppeling: `setup_player_metahuman_link.py` maakt IK-rigs (auto retarget definition + FBIK), RTG_EW_UEFN_naar_MetaHuman
+  (default ops, exacte ketenkoppeling) en via C++ `CreateRetargetAnimBlueprint` een AnimBP met alleen "Retarget Pose From
+  Mesh" (Node is privé -> via reflectie). MH_Lichaam/MH_Gezicht onder Mesh; de mannequin is onzichtbaar maar tikt altijd.
+- Opnames in -game op L_Proving_Flat (lopen/rennen met ew.TestWalk): lichaam volgt de animaties met eigen proporties.
+  De eerste -game-start duurde >5 min (mesh-builds na de editor-build).
+- Nieuw in het project (door de gebruiker): ConvAI-plugin (veel buildwaarschuwingen, 'not initialized'-fouten in de log).
+
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
   `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); `.mcp.json` kan geen mappen per agent afschermen.

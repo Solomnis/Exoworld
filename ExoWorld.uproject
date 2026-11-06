@@ -155,6 +155,10 @@
 		{
 			"Name": "EWVegetationTools",
 			"Enabled": true
+		},
+		{
+			"Name": "MetaHumanCharacter",
+			"Enabled": true
 		}
 	]
 }

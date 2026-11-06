@@ -1,21 +1,30 @@
-"""MetaHuman voor de speler: character-asset maken (of hergebruiken), vast lichaamstype zetten en assembleren.
+"""MetaHuman voor de speler: character-asset maken (of hergebruiken), lichaam instellen, rig aanvragen en assembleren.
 
 Gebruik (editor dicht):
-  UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_player_metahuman.py --body <EMetaHumanBodyType> [--rebuild] --quit"
-  --body     naam uit EMetaHumanBodyType (zie MetaHumanSDK/MetaHumanBodyType.h); zonder: lichaam ongewijzigd
-  --rebuild  character-asset opnieuw maken
+  UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_player_metahuman.py [opties] --quit"
+  --rebuild          character-asset opnieuw maken
+  --body <type>      vast lichaamstype uit EMetaHumanBodyType (vereist MetaHuman Optional Content)
+  --list             parametrische lichaamsmaten (constraints) loggen
+  --shape A=1,B=2    parametrische maten zetten (naam=doelwaarde, cm; geen spaties: _ wordt spatie), werkt zonder Optional Content
+  --rig              auto-rigging aanvragen (Epic-clouddienst; opent zo nodig een inlogvenster) en wachten
+  --textures         huidtexturen aanvragen (Epic-clouddienst; nodig voor assembleren)
+  --build            assembleren (alleen als het character gerigd is)
 Uitvoer: /Game/Exoworld/Shared/Characters/MetaHumans/MHC_Speler (character) en de geassembleerde blueprint +
 meshes in /Game/Exoworld/Shared/Characters/MetaHumans/Speler (BuildMetaHuman, geoptimaliseerde pijplijn).
 Logregels: [EW] metahuman: ...
 """
 import sys
+import time
 
 import unreal
 
 DIR = "/Game/Exoworld/Shared/Characters/MetaHumans"
 NAME = "MHC_Speler"
 BUILD_DIR = f"{DIR}/Speler"
+RIG_TIMEOUT = 600.0
+ARGS = list(sys.argv)  # kopie: sys.argv is in latere tick-callbacks al van een ander script
 eal = unreal.EditorAssetLibrary
+sub = unreal.get_editor_subsystem(unreal.MetaHumanCharacterEditorSubsystem)
 
 
 def log(msg):
@@ -23,15 +32,40 @@ def log(msg):
 
 
 def arg(name, default=None):
-    if name in sys.argv:
-        i = sys.argv.index(name)
-        return sys.argv[i + 1] if i + 1 < len(sys.argv) else default
+    if name in ARGS:
+        i = ARGS.index(name)
+        return ARGS[i + 1] if i + 1 < len(ARGS) else default
     return default
 
 
-def main():
+def finish():
+    if character and sub.is_object_added_for_editing(character):
+        sub.remove_object_to_edit(character)
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    if "--quit" in ARGS:
+        unreal.SystemLibrary.execute_console_command(None, "QUIT_EDITOR")
+
+
+def build():
+    if not sub.can_build_meta_human(character, True):
+        log("assembleren kan niet (zie fout hierboven)")
+        return
+    params = unreal.MetaHumanCharacterEditorBuildParameters()
+    params.pipeline_type = unreal.MetaHumanDefaultPipelineType.OPTIMIZED
+    params.pipeline_quality = unreal.MetaHumanQualityLevel.MEDIUM
+    params.absolute_build_path = BUILD_DIR
+    params.common_folder_path = f"{DIR}/Common"
+    params.enable_wardrobe_item_validation = False
+    sub.build_meta_human(character=character, params=params)
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    built = eal.list_assets(BUILD_DIR, recursive=True)
+    log(f"geassembleerd: {len(built)} assets in {BUILD_DIR}: {[p.split('/')[-1].split('.')[0] for p in built][:30]}")
+
+
+def setup():
+    global character
     path = f"{DIR}/{NAME}"
-    if "--rebuild" in sys.argv and eal.does_asset_exist(path):
+    if "--rebuild" in ARGS and eal.does_asset_exist(path):
         eal.delete_asset(path)
     if eal.does_asset_exist(path):
         character = eal.load_asset(path)
@@ -45,37 +79,79 @@ def main():
     body = arg("--body")
     if body:
         bt = getattr(unreal.MetaHumanBodyType, body.upper(), None)
-        if bt is None:
-            log(f"onbekend lichaamstype {body}; mogelijk: {[n for n in dir(unreal.MetaHumanBodyType) if n.isupper()]}")
-        else:
-            ok = unreal.EWEditorBlueprintLibrary.set_meta_human_fixed_body_type(character, bt)
-            log(f"lichaamstype gezet: {ok}")
-    eal.save_loaded_asset(character)
+        ok = bt is not None and unreal.EWEditorBlueprintLibrary.set_meta_human_fixed_body_type(character, bt)
+        log(f"vast lichaamstype gezet: {ok}")
 
-    sub = unreal.get_editor_subsystem(unreal.MetaHumanCharacterEditorSubsystem)
     if not sub.try_add_object_to_edit(character):
         log("character kan niet bewerkt worden (al open?)")
-        return
-    try:
-        log(f"kan bouwen: {sub.can_build_meta_human(character)}")
-        params = unreal.MetaHumanCharacterEditorBuildParameters()
-        params.pipeline_type = unreal.MetaHumanDefaultPipelineType.OPTIMIZED
-        params.pipeline_quality = unreal.MetaHumanQualityLevel.MEDIUM
-        params.absolute_build_path = BUILD_DIR
-        params.common_folder_path = f"{DIR}/Common"
-        params.enable_wardrobe_item_validation = False
-        sub.build_meta_human(character=character, params=params)
-        log("assembleren aangevraagd")
-    finally:
-        if sub.is_object_added_for_editing(character):
-            sub.remove_object_to_edit(character)
-    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    built = eal.list_assets(BUILD_DIR, recursive=True)
-    log(f"klaar: {len(built)} assets in {BUILD_DIR}: {[p.split('/')[-1].split('.')[0] for p in built][:20]}")
+        character = None
+        return False
+
+    if "--list" in ARGS or arg("--shape"):
+        cons = list(sub.get_body_constraints(character))
+        if "--list" in ARGS:
+            for c in cons:
+                log(f"maat {c.name}: actief={c.is_active} doel={c.target_measurement:.1f} "
+                    f"bereik={c.min_measurement:.1f}..{c.max_measurement:.1f}")
+        shape = arg("--shape")
+        if shape:
+            wanted = dict(kv.split("=") for kv in shape.replace("_", " ").split(",") if "=" in kv)
+            for c in cons:
+                if str(c.name) in wanted:
+                    c.is_active = True
+                    c.target_measurement = float(wanted[str(c.name)])
+            missing = set(wanted) - {str(c.name) for c in cons}
+            sub.set_body_constraints(character, cons)
+            sub.commit_body_state(character)
+            log(f"maten gezet: {len(wanted) - len(missing)}; onbekend: {sorted(missing)}")
+    eal.save_loaded_asset(character)
+    return True
 
 
+character = None
 try:
-    main()
-finally:
-    if "--quit" in sys.argv:
+    ready = setup()
+except Exception as e:  # noqa: BLE001
+    log(f"fout: {e}")
+    ready = False
+
+if not ready:
+    if "--quit" in ARGS:
         unreal.SystemLibrary.execute_console_command(None, "QUIT_EDITOR")
+elif "--rig" in ARGS or "--textures" in ARGS:
+    # Cloudaanvragen (Epic-account): rig en/of huidtexturen; daarna wachten tot assembleren kan.
+    if "--rig" in ARGS:
+        rp = unreal.MetaHumanCharacterAutoRiggingRequestParams()  # rig_type JointsOnly: genoeg voor animaties
+        rp.report_progress = True
+        sub.request_auto_rigging(character, rp)
+        log("auto-rigging aangevraagd")
+    if "--textures" in ARGS:
+        tp = unreal.MetaHumanCharacterTextureRequestParams()
+        tp.report_progress = True
+        sub.request_texture_sources(character, tp)
+        log("huidtexturen aangevraagd")
+    start = time.time()
+    state = {"last": 0.0}
+
+    def tick(_dt):
+        now = time.time() - start
+        ready = now > 5 and sub.can_build_meta_human(character)
+        if ready or now > RIG_TIMEOUT:
+            unreal.unregister_slate_post_tick_callback(handle)
+            log(f"cloudaanvragen {'klaar' if ready else 'NIET klaar (time-out)'} na {now:.0f} s")
+            try:
+                if "--build" in ARGS:
+                    build()
+            finally:
+                finish()
+        elif now - state["last"] > 30:
+            state["last"] = now
+            log(f"nog bezig ({now:.0f} s)")
+
+    handle = unreal.register_slate_post_tick_callback(tick)
+else:
+    try:
+        if "--build" in ARGS:
+            build()
+    finally:
+        finish()

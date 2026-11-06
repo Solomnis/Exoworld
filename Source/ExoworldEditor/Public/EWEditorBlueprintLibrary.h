@@ -14,6 +14,10 @@ class UMetaHumanCharacter;
  * Editor-hulpfuncties voor scripts (Python: unreal.EWEditorBlueprintLibrary) die de engine zelf
  * niet aan Python of de MCP blootstelt.
  */
+class UAnimBlueprint;
+class USkeleton;
+class UIKRetargeter;
+
 UCLASS()
 class EXOWORLDEDITOR_API UEWEditorBlueprintLibrary : public UBlueprintFunctionLibrary
 {
@@ -63,4 +67,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Landscape")
 	static int32 ReplaceLandscapeHeightsFromRaw(ALandscape* Landscape, const FString& RawFile, int32 SizeX, int32 SizeY,
 		int32 EditLayerIndex = 0, bool bBuildAll = true);
+
+	/**
+	 * Maakt een AnimBlueprint (skelet Skeleton) met alleen een "Retarget Pose From Mesh"-node (bron = de skeletal mesh
+	 * waaraan dit component hangt) naar de uitvoer. Zo volgt bv. een MetaHuman-lichaam de verborgen speler-mannequin,
+	 * met de eigen lichaamsverhoudingen. Bestaat het asset al, dan wordt het vervangen. Compileert en geeft het asset terug.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Animation")
+	static UAnimBlueprint* CreateRetargetAnimBlueprint(const FString& PackagePath, const FString& AssetName, USkeleton* Skeleton,
+		UIKRetargeter* Retargeter);
 };

@@ -24,6 +24,11 @@ public class ExoworldEditor : ModuleRules
 			"MetaHumanCharacter",
 			"MetaHumanCharacterEditor",
 			"MetaHumanSDKRuntime",
+			"AnimGraph",
+			"AssetTools",
+			"EditorScriptingUtilities",
+			"IKRig",
+			"IKRigDeveloper",
 			"Foliage"   // LandscapeEdit.h (FLandscapeEditDataInterface) include InstancedFoliageActor.h
 		});
 	}

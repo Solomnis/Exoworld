@@ -2,6 +2,14 @@
 #include "Editor.h"
 #include "MetaHumanCharacter.h"
 #include "MetaHumanCharacterEditorSubsystem.h"
+#include "AnimGraphNode_RetargetPoseFromMesh.h"
+#include "AnimGraphNode_Root.h"
+#include "Animation/AnimBlueprint.h"
+#include "AssetToolsModule.h"
+#include "EdGraphSchema_K2.h"
+#include "EditorAssetLibrary.h"
+#include "Factories/AnimBlueprintFactory.h"
+#include "Retargeter/IKRetargeter.h"
 
 #include "Engine/Blueprint.h"
 #include "Kismet2/BlueprintEditorUtils.h"
@@ -292,4 +300,86 @@ bool UEWEditorBlueprintLibrary::SetMetaHumanFixedBodyType(UMetaHumanCharacter* C
 	}
 	UE_LOG(LogTemp, Display, TEXT("[EW] MetaHuman: %s lichaamstype %s"), *Character->GetName(), *StaticEnum<EMetaHumanBodyType>()->GetNameStringByValue(static_cast<int64>(BodyType)));
 	return true;
+}
+
+UAnimBlueprint* UEWEditorBlueprintLibrary::CreateRetargetAnimBlueprint(const FString& PackagePath, const FString& AssetName,
+	USkeleton* Skeleton, UIKRetargeter* Retargeter)
+{
+	if (!Skeleton || !Retargeter)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[EW] CreateRetargetAnimBlueprint: skelet of retargeter ontbreekt"));
+		return nullptr;
+	}
+	const FString ObjectPath = PackagePath / AssetName;
+	if (UEditorAssetLibrary::DoesAssetExist(ObjectPath))
+	{
+		UEditorAssetLibrary::DeleteAsset(ObjectPath);
+	}
+	UAnimBlueprintFactory* Factory = NewObject<UAnimBlueprintFactory>();
+	Factory->TargetSkeleton = Skeleton;
+	Factory->ParentClass = UAnimInstance::StaticClass();
+	Factory->BlueprintType = BPTYPE_Normal;
+	IAssetTools& AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>("AssetTools").Get();
+	UAnimBlueprint* AnimBP = Cast<UAnimBlueprint>(AssetTools.CreateAsset(AssetName, PackagePath, UAnimBlueprint::StaticClass(), Factory));
+	if (!AnimBP)
+	{
+		return nullptr;
+	}
+
+	UEdGraph* AnimGraph = nullptr;
+	for (UEdGraph* Graph : AnimBP->FunctionGraphs)
+	{
+		if (Graph && Graph->GetFName() == UEdGraphSchema_K2::GN_AnimGraph)
+		{
+			AnimGraph = Graph;
+		}
+	}
+	UAnimGraphNode_Root* Root = nullptr;
+	if (AnimGraph)
+	{
+		for (UEdGraphNode* N : AnimGraph->Nodes)
+		{
+			if (UAnimGraphNode_Root* R = Cast<UAnimGraphNode_Root>(N))
+			{
+				Root = R;
+			}
+		}
+	}
+	if (!Root)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[EW] CreateRetargetAnimBlueprint: geen AnimGraph/uitvoernode"));
+		return AnimBP;
+	}
+
+	FGraphNodeCreator<UAnimGraphNode_RetargetPoseFromMesh> Creator(*AnimGraph);
+	UAnimGraphNode_RetargetPoseFromMesh* Retarget = Creator.CreateNode();
+	// Node is privé in UAnimGraphNode_RetargetPoseFromMesh: via reflectie zetten.
+	if (FStructProperty* NodeProp = FindFProperty<FStructProperty>(UAnimGraphNode_RetargetPoseFromMesh::StaticClass(), TEXT("Node")))
+	{
+		FAnimNode_RetargetPoseFromMesh* AnimNode = NodeProp->ContainerPtrToValuePtr<FAnimNode_RetargetPoseFromMesh>(Retarget);
+		AnimNode->IKRetargeterAsset = Retargeter;
+		AnimNode->RetargetFrom = ERetargetSourceMode::ParentSkeletalMeshComponent;
+	}
+	Retarget->NodePosX = Root->NodePosX - 400;
+	Retarget->NodePosY = Root->NodePosY;
+	Creator.Finalize();
+
+	UEdGraphPin* Out = nullptr;
+	for (UEdGraphPin* Pin : Retarget->Pins)
+	{
+		if (Pin->Direction == EGPD_Output) { Out = Pin; }
+	}
+	UEdGraphPin* In = nullptr;
+	for (UEdGraphPin* Pin : Root->Pins)
+	{
+		if (Pin->Direction == EGPD_Input) { In = Pin; }
+	}
+	if (Out && In)
+	{
+		Out->MakeLinkTo(In);
+	}
+	FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(AnimBP);
+	FKismetEditorUtilities::CompileBlueprint(AnimBP);
+	UE_LOG(LogTemp, Display, TEXT("[EW] CreateRetargetAnimBlueprint: %s (verbonden: %s)"), *ObjectPath, (Out && In) ? TEXT("ja") : TEXT("nee"));
+	return AnimBP;
 }
