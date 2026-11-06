@@ -70,6 +70,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opnieuw proberen elke 3 s. Valkuil: bash-heredoc met C++ brak op een aanhalingsteken -> bestanden met de Write-tool.
 - Hattem-NPC's: eerste poging -> 2 NPC's op een dak (verschenen midden in hun huis) en de smid vond geen pad (doel 96 m
   weg, navmesh maar 30 m rond de invoker). Nu: verschijnen op de Markt, tussendoelen aan de rand van de navmesh, projectie 10 m.
+- Activiteit-animaties: TMap<FName, TSoftObjectPtr> vanuit Python bleef leeg (stil) -> animatie per stop in de struct.
+  Ook: does_asset_exist bij het opstarten soms False -> unreal.load_asset. BenchConversation3 is zittend (NPC zit in de lucht).
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in

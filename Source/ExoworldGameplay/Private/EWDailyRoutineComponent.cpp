@@ -1,6 +1,10 @@
 #include "EWDailyRoutineComponent.h"
 
 #include "AIController.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimSequenceBase.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/Character.h"
 #include "EWCharacter.h"
 #include "EWTimeWeatherSubsystem.h"
 #include "Engine/World.h"
@@ -76,6 +80,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	{
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %.1f uur -> %s (stop %d)"), *GetOwner()->GetName(), Hour,
 			*Stops[Wanted].Activity.ToString(), Wanted);
+		StopActivity();
 		ActiveStop = Wanted;
 		MoveToActiveStop();
 		return;
@@ -84,7 +89,14 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	const APawn* Pawn = Cast<APawn>(GetOwner());
 	const AAIController* AI = Pawn ? Cast<AAIController>(Pawn->GetController()) : nullptr;
 	const float Dist = FVector::Dist2D(GetOwner()->GetActorLocation(), Stops[ActiveStop].Location);
-	if (AI && Dist > Stops[ActiveStop].AcceptRadius * 1.5f && AI->GetMoveStatus() == EPathFollowingStatus::Idle)
+	// aangekomen (of zo dicht als de navmesh toelaat: doel in een gebouw) en stil: de activiteit doen
+	const bool bIdle = AI && AI->GetMoveStatus() == EPathFollowingStatus::Idle;
+	if (bIdle && !bDoingActivity && (Dist <= Stops[ActiveStop].AcceptRadius * 1.5f || Dist < 1200.f))
+	{
+		StartActivity();
+		return;
+	}
+	if (AI && Dist > Stops[ActiveStop].AcceptRadius * 1.5f && bIdle && !bDoingActivity)
 	{
 		RetryTimer -= DeltaTime;
 		if (RetryTimer <= 0.f)
@@ -92,6 +104,34 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 			RetryTimer = 3.f;
 			MoveToActiveStop();
 		}
+	}
+}
+
+void UEWDailyRoutineComponent::StartActivity()
+{
+	bDoingActivity = true;
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
+	UAnimSequenceBase* Seq = Stops.IsValidIndex(ActiveStop) ? Stops[ActiveStop].Animation.Get() : nullptr;
+	if (Anim && Seq)
+	{
+		Anim->PlaySlotAnimationAsDynamicMontage(Seq, TEXT("DefaultSlot"), 0.4f, 0.4f, 1.f, 10000);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint met %s%s"), *GetOwner()->GetName(), *GetActivity().ToString(),
+		Seq ? *FString::Printf(TEXT(" (%s)"), *Seq->GetName()) : TEXT(""));
+}
+
+void UEWDailyRoutineComponent::StopActivity()
+{
+	if (!bDoingActivity)
+	{
+		return;
+	}
+	bDoingActivity = false;
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	if (UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr)
+	{
+		Anim->StopSlotAnimation(0.4f, TEXT("DefaultSlot"));
 	}
 }
 

@@ -20,6 +20,14 @@ NPC_BP = f"{NPC_DIR}/BP_EW_NPC"
 PARENT_BP = "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter"
 MAPS = {"proving": "/Game/Exoworld/Maps/Debug/L_Proving_Flat", "hattem": "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"}
 LABEL = "EWNPC_"
+# Activiteit -> animatie (lus) op de plek; uit de animatiepakketten (compatibel skelet, zie setup_motion_matching.py).
+# Werken/Slapen/Thuis: nog geen passende animatie -> gewoon staan.
+ACTIVITY_ANIMS = {
+    "Kerk": "/Game/CombatMagicAnims/Animations/AS_ChantingPrayer",
+    "Drinken": "/Game/FreeAnimationsPack2/Animations/AS_DrinkingWineFromGlass",
+}
+# Niet gebruiken: AS_AS_BenchConversation3 en (waarschijnlijk) AS_Eats zijn zittend -> NPC "zit" in de lucht (2026-11-06).
+# Zitten bij eten/praten komt met Smart Objects (bank/stoel) of eigen staande animaties.
 eal = unreal.EditorAssetLibrary
 actors_ss = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
@@ -164,6 +172,13 @@ def main():
             s.set_editor_property("start_hour", hour)
             s.set_editor_property("location", unreal.Vector(sx, sy, sz))
             s.set_editor_property("activity", act)
+            if act in ACTIVITY_ANIMS:
+                # direct laden: does_asset_exist geeft bij het opstarten (asset registry nog bezig) soms False
+                anim = unreal.load_asset(ACTIVITY_ANIMS[act])
+                if anim:
+                    s.set_editor_property("animation", anim)
+                else:
+                    log(f"animatie voor {act} niet gevonden: {ACTIVITY_ANIMS[act]}")
             rs.append(s)
         routine.set_editor_property("stops", rs)
         n += 1

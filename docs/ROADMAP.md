@@ -567,7 +567,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             tussen huis, smidse, herberg, Markt, kerk en boerderij (uit blockout.json). Doelen buiten de navmesh rond de
             NPC -> tussendoel richting het doel; doel in een gebouw -> dichtstbijzijnde begaanbare plek (10 m). Test:
             smid loopt 96 m naar de herberg, koster naar de kerk, allemaal aangekomen; geen mislukte paden.
-      - [ ] Activiteiten op de plek (Smart Objects: zitten, werken-animatie), StateTree i.p.v. de vaste lijst, meer NPC's
+      - [x] Animatie per stop (`FEWRoutineStop::Animation`, lus in de DefaultSlot bij aankomst): Kerk = AS_ChantingPrayer
+            (opname: koster bidt staand bij de kerk), Drinken = AS_DrinkingWineFromGlass. Zittende animaties (Bench-
+            Conversation, Eats) gaven NPC's die in de lucht zitten -> weggelaten tot er banken/stoelen (Smart Objects) zijn.
+      - [ ] Smart Objects (bank, stoel, aambeeld), werk-animaties (smid, boer), StateTree i.p.v. de vaste lijst, meer NPC's
 - [ ] **Kroegen en herbergen als ontmoetingsplek:** in 1535 meerdere herbergen, tapperijen en bierhuizen (bier was het
       dagelijkse drinken) waar dorpelingen 's avonds en op marktdagen samenkomen: drinken, eten, dobbelen, roddelen,
       muziek, ruzie; de waard schenkt, gasten zitten aan tafels en op banken. Betreedbaar met interieur (tapkast, vaten,

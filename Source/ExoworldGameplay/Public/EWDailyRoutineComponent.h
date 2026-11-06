@@ -25,6 +25,10 @@ struct FEWRoutineStop
 	/** Hoe dichtbij is "aangekomen" (cm). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	float AcceptRadius = 120.f;
+
+	/** Animatie (lus in de DefaultSlot) zolang de NPC hier is; leeg = gewoon staan. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	TObjectPtr<class UAnimSequenceBase> Animation = nullptr;
 };
 
 /**
@@ -67,6 +71,10 @@ public:
 private:
 	void MoveToActiveStop();
 
+	void StartActivity();
+	void StopActivity();
+
 	int32 ActiveStop = INDEX_NONE;
 	float RetryTimer = 0.f;
+	bool bDoingActivity = false;
 };
