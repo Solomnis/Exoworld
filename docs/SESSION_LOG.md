@@ -50,6 +50,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Review S1/S2/L1/C2: save-sleutel `<kaart>.<actor>` (versie 4; `bLegacyKeys` leest oude saves), IEWSaveable niet in BP
   (CannotImplementInterfaceInBlueprint + null-check), ladder weg -> MOVE_Falling + montage stop, stamina eerst begrensd.
   Test: 4 voorwerpen, kistje oppakken, ew.Save/ew.Load -> 3 voorwerpen, kistje in de inventaris (3/25 kg).
+- Hagen: NWB `fow` 4 = rotonde, `bstCode` != RB = fietspad e.d.; hagen alleen langs rijbanen en 60 m vrij rond rotondes.
+- Heidezand: `Tint_Zand` (0,78/0,78/0,82). Landschapsmateriaal draaien met EWExec "py ...setup_landscape_material.py;QUIT_EDITOR".
+- Regen onder daken: trace omhoog vanaf de camera; log `[EW] regen: overdekt/open lucht` (LogEWTimeWeather, niet LogExoworld:
+  die categorie bestaat niet in ExoworldWorld).
+- IJsseloever: designer-agent vond dat de sprong uit onze CANAL-knip kwam; IJSSEL_BANK_FIX trekt de AHN-oever door.
+  Volledige keten in 4 aparte editorruns (hoogtes, materiaal, water, begroeiing) zonder fouten.
+- Vuurlicht: eerste versie (45 cd, kleur 1/0.52/0.22) gaf een egaal roze-wit plein onder het nachtfilter; 12 cd en
+  verzadigd oranje (255,105,28) geeft lichtplekken. Kleur oogt nog rood (nachtfilter).
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
