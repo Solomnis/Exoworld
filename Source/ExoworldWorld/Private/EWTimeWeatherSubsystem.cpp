@@ -365,8 +365,17 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.
 	const float Night = FMath::Clamp((-SunElevationDeg - 4.f) / 8.f, 0.f, 1.f);
 	const float Sat = FMath::Lerp(1.f, CVarEWNightSaturation.GetValueOnGameThread(), Night);
-	S.bOverride_ColorSaturation = true;         S.ColorSaturation = FVector4(Sat, Sat, Sat, 1.f);
-	S.bOverride_ColorGain = true;               S.ColorGain = FVector4(FMath::Lerp(1.f, 0.88f, Night), FMath::Lerp(1.f, 0.95f, Night), FMath::Lerp(1.f, 1.12f, Night), 1.f);
+	// nachtzicht alleen in schaduwen en middentonen: heldere delen (vuur, kaarsen, maan op water) houden hun kleur,
+	// zoals het oog dichtbij een vlam weer kleur ziet (anders worden vlammen en vuurlicht bleek-roze)
+	const FVector4 NightGain(FMath::Lerp(1.f, 0.88f, Night), FMath::Lerp(1.f, 0.95f, Night), FMath::Lerp(1.f, 1.12f, Night), 1.f);
+	S.bOverride_ColorSaturation = true;          S.ColorSaturation = FVector4(1.f, 1.f, 1.f, 1.f);
+	S.bOverride_ColorSaturationShadows = true;   S.ColorSaturationShadows = FVector4(Sat, Sat, Sat, 1.f);
+	S.bOverride_ColorSaturationMidtones = true;  S.ColorSaturationMidtones = FVector4(Sat, Sat, Sat, 1.f);
+	S.bOverride_ColorSaturationHighlights = true; S.ColorSaturationHighlights = FVector4(1.f, 1.f, 1.f, 1.f);
+	S.bOverride_ColorGain = true;                S.ColorGain = FVector4(1.f, 1.f, 1.f, 1.f);
+	S.bOverride_ColorGainShadows = true;         S.ColorGainShadows = NightGain;
+	S.bOverride_ColorGainMidtones = true;        S.ColorGainMidtones = NightGain;
+	S.bOverride_ColorCorrectionHighlightsMin = true; S.ColorCorrectionHighlightsMin = 0.25f;
 }
 
 void UEWTimeWeatherSubsystem::ApplyWind(float DeltaTime)

@@ -541,8 +541,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             Nachtopname bij de Dijkpoort: donker met warme lichtplekken (eerste versie 45 cd was te fel en egaal).
       - [x] Fakkelpaal `SM_Prop_Fakkel` (props_1535.py: eiken paal, ijzeren korf, teerkop) met vlam `MI_Vlam` (M_EW_Vlam:
             onbelicht, additief, flikkert) bij elk poortlicht (2026-11-06). Opname: twee fakkels flankeren de Dijkpoort.
-      - [ ] Nachtfilter (`ew.NightSaturation` 0,4) haalt ook de kleur uit vuur -> vlammen/licht bleek-roze; oplossing:
-            verzadiging per helderheid (heldere delen niet ontkleuren). Kaarsen in vensters. Gebruiker beoordeelt.
+      - [x] Nachtfilter alleen op schaduwen/middentonen (ColorSaturationShadows/Midtones, hooglichten vol): de vlam is nu
+            geel-oranje (2026-11-06). Muurlicht oogt nog wat roze (middentonen).
+      - [ ] Kaarsen in vensters; gebruiker beoordeelt fakkels en nachtkleur.
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
       *(2026-11-06: een MetaHuman-speler kost ~1,7 ms GPU + ~2,4 ms game thread; voor NPC's LOD/groom-LOD en de
       gezichts-AnimBP alleen dichtbij laten rekenen)*
