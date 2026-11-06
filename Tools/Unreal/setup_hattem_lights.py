@@ -57,6 +57,7 @@ def wall_angle(ring, x, y):
 
 
 TORCH = "/Game/Exoworld/Era1500/Props/SM_Prop_Fakkel"   # props_1535.py; vlam op ~2,6-2,9 m
+LANTERN = "/Game/Exoworld/Era1500/Props/SM_Prop_Lantaarn"   # props_1535.py; arm naar +X, vlam op x 0,5 / z 2,62 m
 
 
 def torch(label, x, y):
@@ -118,9 +119,40 @@ def main():
         sx, sy = smithy["center"]
         spawn("Smidsvuur", sx, sy, ground(sx, sy) + 1.0, 80.0, 0.2, 1100.0, shadows=True, jitter=1.5)
         n += 1
+
+    # Lantaarns (2026-11-06, gebruiker: meer licht in en rond de stad). In 1535 geen straatverlichting; wel een
+    # lantaarn bij de herberg, rijkere huizen (trapgevel) aan de straatkant, bij de kerk en op de erven.
+    spots = []   # (label, x, y, hoek RD in graden = richting van de arm)
+    for h in data["houses"]:
+        rich = h.get("facade") == "trapgevel" and (int(h["id"][-4:]) % 3 == 0)
+        if h.get("role") == "herberg" or rich:
+            a = math.radians(h["yaw_deg"] + (180.0 if h.get("front", 1) < 0 else 0.0))
+            fx, fy = math.cos(a), math.sin(a)
+            sx_, sy_ = -fy, fx
+            px = h["center"][0] + fx * (h["length"] / 2 + 0.9) + sx_ * h["width"] * 0.3
+            py = h["center"][1] + fy * (h["length"] / 2 + 0.9) + sy_ * h["width"] * 0.3
+            spots.append((f"Huis_{h['id'][-5:]}", px, py, math.degrees(a)))
+    rect = data["church"]["rect"]
+    side = math.radians(rect[4] + 90.0)
+    off = rect[3] / 2 + 2.5
+    spots.append(("Kerk", rect[0] + off * math.cos(side), rect[1] + off * math.sin(side), math.degrees(side)))
+    for i, f in enumerate(data.get("farms", [])):
+        a = math.radians(f.get("yaw_deg", 0.0))
+        spots.append((f"Erf_{i}", f["pos"][0] + 9.0 * math.cos(a), f["pos"][1] + 9.0 * math.sin(a), f.get("yaw_deg", 0.0)))
+    lantern = unreal.EditorAssetLibrary.load_asset(LANTERN)
+    for label, px, py, ang in spots:
+        gz = ground(px, py)
+        if lantern:
+            post = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(px, py, gz), unreal.Rotator(0, 0, -ang))
+            post.static_mesh_component.set_static_mesh(lantern)
+            post.set_actor_label(f"{LABEL}{label}_Lantaarnpaal")
+            post.set_folder_path(FOLDER)
+        a = math.radians(ang)
+        spawn(f"{label}_Lantaarn", px + 0.5 * math.cos(a), py + 0.5 * math.sin(a), gz + 2.62, 8.0, 0.12, 700.0, jitter=1.0)
+        n += 1
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    log(f"{n} vuurlichten geplaatst ({len(data['gates'])} poorten x 4 fakkels{', smidsvuur' if smithy else ''}), "
-        f"{len(old)} oude verwijderd")
+    log(f"{n} vuurlichten geplaatst ({len(data['gates'])} poorten x 4 fakkels{', smidsvuur' if smithy else ''}, "
+        f"{len(spots)} lantaarns), {len(old)} oude verwijderd")
 
 
 try:

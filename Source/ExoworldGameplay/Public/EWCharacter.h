@@ -146,6 +146,9 @@ public:
 	 */
 	void WaitForGround(float SearchAbove = 200.f);
 
+	/** De zwemanimatie die nu speelt (null = niet zwemmen); de AnimInstance neemt hier de benen uit over. */
+	const UAnimSequenceBase* GetCurrentSwimAnimation() const { return bSwimming ? CurrentSwimAnimation.Get() : nullptr; }
+
 	/** Bezig met een actie die de beweging zelf stuurt (zitten, ladder, richel, sprong/klim, interactie)? */
 	UFUNCTION(BlueprintPure, Category = "Actions")
 	bool IsBusyWithAction() const;
@@ -302,6 +305,7 @@ protected:
 
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement|Water")
 	bool bSwimming = false;
+
 
 	/** Waterdiepte bij de voeten (cm), 0 = droog. Uit de watervlakken met tag EWWater. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement|Water")

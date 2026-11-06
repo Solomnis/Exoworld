@@ -18,7 +18,7 @@ HEADERS = {"User-Agent": "Exoworld-terrain/1.0"}
 # laag -> Poly Haven-id
 LAYERS = {
     "Gras": "leafy_grass",
-    "Modder": "brown_mud_02",
+    "Modder": "mud_forest",          # was brown_mud_02: moderne schoenafdrukken (gebruiker 2026-11-06)
     "Zand": "sand_01",
     "Bosgrond": "forrest_ground_01",
     "Pad": "brown_mud_dry",

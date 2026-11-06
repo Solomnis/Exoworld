@@ -46,6 +46,12 @@ struct FEWBodyLayerState
 
 	/** Handpalm plat tegen een oppervlak met deze normaal (componentruimte); nul = hand volgt de onderarm. */
 	FVector PalmSurfaceNormal = FVector::ZeroVector;
+
+	/** Zwemmen: de benen komen uit deze animatie (op SwimTime), na de hele graph; anders trekt de GASP-graph ze
+	 *  stijf naar beneden (voet-IK/warping na de slot). Null = niet zwemmen. */
+	const class UAnimSequenceBase* SwimLegAnimation = nullptr;
+	float SwimTime = 0.f;
+	float SwimLegAlpha = 0.f;
 };
 
 /**
@@ -68,6 +74,7 @@ private:
 	/** Hoeveel graden de rug voorover moet zodat de schouder binnen armlengte van het handdoel komt. */
 	float ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const;
 	void ApplyHandIK(FPoseContext& Output) const;
+	void ApplySwimLegs(FPoseContext& Output) const;
 public:
 	/** Richting van de handpalm uit de vingerrichting (pols -> middelvinger) en pink -> wijsvinger; anatomisch vast. */
 	static FVector PalmDirection(const FVector& Finger, const FVector& Across, bool bRight);
@@ -223,6 +230,12 @@ private:
 	friend struct FEWAnimInstanceProxy;
 
 	FEWBodyLayerState BodyLayer;
+
+	/** Zwemmen: klok, inblend en de laatst gebruikte zwemanimatie (voor het uitvloeien). */
+	float SwimClock = 0.f;
+	float SwimLegAlpha = 0.f;
+	UPROPERTY(Transient)
+	TObjectPtr<const UAnimSequenceBase> LastSwimAnim;
 	float BreathPhase = 0.f;
 
 	FVector HandIKWorldTarget = FVector::ZeroVector;

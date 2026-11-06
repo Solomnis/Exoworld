@@ -149,8 +149,9 @@ void AEWScatterCell::Rebuild()
 			Comp->SetMobility(EComponentMobility::Static);
 			Comp->SetStaticMesh(StaticMesh);
 			Comp->SetCollisionEnabled(Collision);
-			Comp->RegisterComponent();
+			// eerst vullen, dan registreren: een ISM die leeg registreert, komt nooit in de navmesh (review 2026-11-06)
 			Comp->AddInstances(Batch.Transforms, /*bShouldReturnIndices=*/false, /*bWorldSpace=*/false, /*bUpdateNavigation=*/false);
+			Comp->RegisterComponent();
 			Built.Add(Comp);
 		}
 
@@ -175,8 +176,8 @@ void AEWScatterCell::Rebuild()
 			Comp->SetHiddenInGame(true);
 			Comp->SetCastShadow(false);
 			Comp->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
-			Comp->RegisterComponent();
 			Comp->AddInstances(Trunks, /*bShouldReturnIndices=*/false, /*bWorldSpace=*/false, /*bUpdateNavigation=*/false);
+			Comp->RegisterComponent();   // na het vullen: zo komen de stammen in de navmesh
 			Built.Add(Comp);
 		}
 	}

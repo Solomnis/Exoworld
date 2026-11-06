@@ -44,17 +44,20 @@ void UEWFlickerLightComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		{
 			SetVisibility(false);
 		}
+		SetComponentTickInterval(5.f);   // overdag: alleen af en toe kijken of het al donker wordt
 		return;
 	}
 	if (!IsVisible())
 	{
 		SetVisibility(true);
+		SetComponentTickInterval(1.f / 30.f);
 	}
 	// twee lagen ruis: traag golven + snel knetteren
 	const float T = Time * FlickerSpeed + Seed;
 	const float Noise = 0.7f * FMath::PerlinNoise1D(T * 0.35f) + 0.3f * FMath::PerlinNoise1D(T * 1.7f + 17.f);
 	SetIntensity(BaseIntensity * Dark * FMath::Max(0.f, 1.f + FlickerAmount * Noise * 2.f));
-	if (JitterCm > 0.f)
+	// met schaduw niet bewegen: een verschuivende schaduwlamp moet elke frame opnieuw schaduw renderen
+	if (JitterCm > 0.f && !CastShadows)
 	{
 		SetRelativeLocation(BaseLocation + JitterCm * FVector(FMath::PerlinNoise1D(T * 0.5f + 3.f), FMath::PerlinNoise1D(T * 0.5f + 9.f),
 			0.5f * FMath::PerlinNoise1D(T * 0.5f + 27.f)));

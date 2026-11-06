@@ -5,6 +5,7 @@
 #include "Animation/AnimSequenceBase.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "EWCharacter.h"
 #include "EWTimeWeatherSubsystem.h"
 #include "Engine/World.h"
@@ -31,6 +32,14 @@ void UEWDailyRoutineComponent::BeginPlay()
 	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
 	{
 		Character->SetWantsToWalk(true);   // NPC's wandelen
+		// Motion matching (GASP) kiest animaties op versnelling. Bij AI-paden zet de CMC standaard alleen de snelheid
+		// (versnelling 0) -> de AnimBP ziet steeds start/stop en de NPC "trippelt" met snelle kleine pasjes.
+		// Met versnelling langs het pad loopt hij zoals de speler.
+		if (UCharacterMovementComponent* Move = Character->GetCharacterMovement())
+		{
+			Move->GetNavMovementProperties()->bUseAccelerationForPaths = true;
+			Move->bRequestedMoveUseAcceleration = true;
+		}
 	}
 }
 

@@ -3,6 +3,9 @@
 #include "AbilitySystemComponent.h"
 #include "AbilitySystemInterface.h"
 #include "Animation/AnimNodeBase.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AttributesRuntime.h"
+#include "EWCharacter.h"
 #include "BoneContainer.h"
 #include "BonePose.h"
 #include "TwoBoneIK.h"
@@ -129,6 +132,19 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		// tweede hand (links) alleen bij duwen
 		BodyLayer.SecondHandTargetComponent = ToWorld.InverseTransformPosition(PushPoint - PushRight * PushHandSpacing);
 	}
+
+	// zwemmen: benen uit de zwemanimatie (zie FEWAnimInstanceProxy::ApplySwimLegs), zacht in- en uitvloeien
+	const AEWCharacter* Swimmer = Cast<AEWCharacter>(Pawn);
+	const UAnimSequenceBase* SwimAnim = Swimmer ? Swimmer->GetCurrentSwimAnimation() : nullptr;
+	SwimLegAlpha = FMath::FInterpTo(SwimLegAlpha, SwimAnim ? 1.f : 0.f, DeltaSeconds, 4.f);
+	if (SwimAnim)
+	{
+		LastSwimAnim = SwimAnim;
+	}
+	SwimClock += DeltaSeconds;
+	BodyLayer.SwimLegAnimation = SwimLegAlpha > 0.01f ? LastSwimAnim.Get() : nullptr;
+	BodyLayer.SwimTime = SwimClock;
+	BodyLayer.SwimLegAlpha = SwimLegAlpha;
 }
 
 void UEWAnimInstance::UpdatePushing(const APawn* Pawn, float DeltaSeconds)
@@ -332,8 +348,47 @@ bool FEWAnimInstanceProxy::Evaluate_WithRoot(FPoseContext& Output, FAnimNode_Bas
 	{
 		ApplyBodyLayer(Output);
 		ApplyHandIK(Output);
+		ApplySwimLegs(Output);
 	}
 	return true;
+}
+
+void FEWAnimInstanceProxy::ApplySwimLegs(FPoseContext& Output) const
+{
+	const UAnimSequence* Seq = Cast<UAnimSequence>(State.SwimLegAnimation);
+	if (!Seq || State.SwimLegAlpha <= 0.f)
+	{
+		return;
+	}
+	// de zwemanimatie zelf (met eigen klok) uitlezen en alleen de beenbotten (lokaal) overnemen
+	FCompactPose SwimPose;
+	SwimPose.SetBoneContainer(&Output.Pose.GetBoneContainer());
+	SwimPose.ResetToRefPose();
+	FBlendedCurve Curve;
+	Curve.InitFrom(Output.Curve);
+	UE::Anim::FStackAttributeContainer Attributes;
+	FAnimationPoseData PoseData(SwimPose, Curve, Attributes);
+	const double Time = FMath::Fmod(State.SwimTime, FMath::Max(Seq->GetPlayLength(), 0.01f));
+	Seq->GetAnimationPose(PoseData, FAnimExtractContext(Time, false));
+
+	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+	static const FName LegBones[] = { TEXT("thigh_l"), TEXT("calf_l"), TEXT("foot_l"), TEXT("ball_l"),
+		TEXT("thigh_r"), TEXT("calf_r"), TEXT("foot_r"), TEXT("ball_r") };
+	for (const FName& Name : LegBones)
+	{
+		const int32 MeshIndex = Bones.GetPoseBoneIndexForBoneName(Name);
+		if (MeshIndex == INDEX_NONE)
+		{
+			continue;
+		}
+		const FCompactPoseBoneIndex Index = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(MeshIndex));
+		if (!Index.IsValid())
+		{
+			continue;
+		}
+		FTransform& Out = Output.Pose[Index];
+		Out.SetRotation(FQuat::Slerp(Out.GetRotation(), SwimPose[Index].GetRotation(), State.SwimLegAlpha));
+	}
 }
 
 void FEWAnimInstanceProxy::ApplyBodyLayer(FPoseContext& Output) const

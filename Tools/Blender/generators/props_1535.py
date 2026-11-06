@@ -12,6 +12,7 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Hooivork, SM_Prop_Schop, SM_Prop_Hakblok (met bijl)
   SM_Prop_Kaars        kaars op een ijzeren pin met druppelschaal
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
+  SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
 Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py).
 """
 import math
@@ -280,12 +281,34 @@ def fakkel():
     a.done()
 
 
+def lantaarn():
+    """Lantaarnpaal: eiken paal met een arm (+X), daaraan een ijzeren lantaarn met hoornen ruitjes en een kaarsvlam.
+    De vlam zit op ~2,56-2,68 m (M_EW_Vlam rekent de kleur uit de hoogte 2,56-2,92 m), het licht op x 0,5 m."""
+    a = Asset("SM_Prop_Lantaarn")
+    a.add("MI_Eiken", bm_box(-0.06, 0.06, -0.06, 0.06, 0.0, 3.05))                                   # paal
+    a.add("MI_Eiken", bm_box(-0.05, 0.62, -0.04, 0.04, 2.98, 3.05))                                  # arm
+    a.add("MI_Eiken", bm_hull([(0.0, dy, 2.75) for dy in (-0.03, 0.03)] + [(0.0, dy, 2.98) for dy in (-0.03, 0.03)] +
+                              [(0.25, dy, 2.98) for dy in (-0.03, 0.03)]))                            # schoor
+    a.add("MI_IJzer", bm_box(0.495, 0.505, -0.005, 0.005, 2.92, 2.99))                               # haak
+    x0, x1, y0, y1 = 0.41, 0.59, -0.09, 0.09
+    for xa, ya in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):                                         # stijlen
+        a.add("MI_IJzer", bm_box(xa - 0.008, xa + 0.008, ya - 0.008, ya + 0.008, 2.45, 2.85))
+    a.add("MI_IJzer", bm_box(x0 - 0.01, x1 + 0.01, y0 - 0.01, y1 + 0.01, 2.43, 2.46))                 # bodem
+    a.add("MI_IJzer", bm_hull([(x, y, 2.85) for x in (x0 - 0.02, x1 + 0.02) for y in (y0 - 0.02, y1 + 0.02)] +
+                              [(0.5, 0.0, 2.93)]))                                                   # dakje
+    a.add("MI_Linnen", lathe([(0.018, 2.46), (0.018, 2.56)], seg=8, cap_top=True, center=(0.5, 0, 0)), "keep")   # kaars
+    a.add("MI_Vlam", lathe([(0.012, 2.56), (0.018, 2.59), (0.012, 2.63), (0.002, 2.68)], seg=8, cap_bottom=False,
+                           cap_top=True, center=(0.5, 0, 0)), "keep")
+    a.ucx(bm_box(-0.07, 0.07, -0.07, 0.07, 0, 3.0))
+    a.done()
+
+
 def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1))):
         hc.MATS[nm] = material(nm, rgb)
-    for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel):
+    for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
