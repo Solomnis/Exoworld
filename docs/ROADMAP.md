@@ -274,6 +274,23 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       weer oppakken -> opslaan -> laden blijft weg en zit in de inventaris)*
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
+
+#### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
+- [ ] **Modder zonder schoenafdrukken:** de moddertextuur (Brown Mud 02) heeft moderne schoenzolen -> andere textuur
+      of eigen modder zonder afdrukken (alleen hoef/klompen/blote voeten passen bij 1535)
+- [ ] **Zwemmen: benen** bewegen niet (stijf naar beneden gestrekt), alleen de armen -> echte zwemslag met beenslag
+- [ ] **NPC-loopanimatie:** NPC's lijken heel snel kleine stapjes te zetten -> natuurlijk lopen (motion matching/
+      versnelling bij AI-paden)
+- [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken
+- [ ] **Meer verlichting** in en rond de stad 's avonds (straat, poorten, erven, herberg); licht achter de ramen van
+      binnenuit hoort bij "Huizen betreedbaar" (interieur) -> daar bewaard; v1 (kaarslicht in het glas) bestaat al
+- [ ] **Markt mooier:** meer kramen, waren, mensen, details (waag, pomp, kraampjes met luifels)
+- [ ] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
+      (zie ook "Gebouwen realistischer (v2)")
+- [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
+      een huis op de plek van Zandkamp 40 (8031 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
+      leven leiden
+- [ ] **Controle van eerdere roadmappunten** die nog open staan maar al hadden kunnen gebeuren (agent), met voorrang
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
@@ -598,6 +615,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-01, besluit gebruiker: voor later, en alleen inzetten als het beter is dan de alternatieven (kant-en-klare
       mocap van Fab/ActorCore, eigen video-mocap met Move AI/Rokoko). Per ontbrekende beweging kiezen)*
 - [ ] Reacties: NPC's merken de speler op, roddelen, reageren op misdaad en vreemd gedrag
+- [ ] *(toegevoegd 2026-11-06, gebruiker)* **Zoveel mogelijk beroepen** van rond 1535 (ambachten, handel, landbouw,
+      geestelijken, stadsbestuur, wacht, rondtrekkers), elk met eigen werkplek, gereedschap, kleding en dagritme
+- [ ] *(toegevoegd 2026-11-06, gebruiker)* **Groepsgedrag van mensen** (onderzoek door een agent): hoe mensen buiten
+      rondlopen waar anderen zijn, groepjes die praten, uitwijken, blijven staan als er iets gebeurt, kinderen die
+      spelen, nieuwsgierigheid -> ontwerp voor NPC-gedrag
+- [ ] *(toegevoegd 2026-11-06, gebruiker)* **NPC's leren en onthouden:** gedrag past zich aan naarmate het spel langer
+      loopt (gewoontes, relaties, wat ze van de speler weten) en dat wordt opgeslagen in de save
+- [ ] *(toegevoegd 2026-11-06, gebruiker)* **Dieren:** vee (koeien, schapen, varkens, kippen, paarden), honden en
+      katten in de stad, vogels, wild in bos en uiterwaard
 - [ ] **Smidse betreedbaar:** de werkplaats is open maar heeft nu één dichte collision-doos; bij de betreedbare huizen
       krijgt de smidse collision per muur zodat je de werkplaats in kunt lopen *(toegevoegd 2026-11-01, gemeld door de gebruiker)*
 - [ ] **Huizen betreedbaar (1535):** de meeste huizen in Hattem kun je binnenlopen (echte deur, binnenmuren,
@@ -605,6 +631,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       of naar binnen gaat, en weer opgeruimd als hij weggaat (rekenkracht sparen), met een vaste uitkomst per huis
       (zelfde huis = zelfde inrichting, en wat de speler verplaatst blijft bewaard via het save-systeem).
       Inrichting volgens beroep en stand van de bewoners (haard, bedstee, kist, tafel, gereedschap)
+      's Avonds natuurlijk licht van binnenuit door de ramen (haardvuur, kaars, olielamp per bewoner) *(gebruiker 2026-11-06)*
       *(toegevoegd 2026-10-31, wens gebruiker; afhankelijk van de NPC-archetypes en de rekwisieten)*
 - [ ] **Gilden, werkplaatsen en markten (1535):** winkels/werkplaatsen aan de straat zoals toen (luiken die
       opengaan als toonbank, werkplaats achter de voorkamer, uithangtekens), gildebepalingen (wie wat mag maken en
@@ -649,6 +676,8 @@ Het technische hart van het spel.
 - [ ] Gevechts-AI (StateTree): flankeren, terugtrekken, overgave, moraal, magie-tegenmaatregelen
 - [ ] Gevechts-VFX (Niagara): magie, impact, scheur-energie
 - [ ] Questsysteem (data-gedreven, gekoppeld aan causaliteit)
+- [ ] *(toegevoegd 2026-11-06, gebruiker)* **Gildehuizen/-kroegen met een questbord:** een muur met opdrachten waaruit
+      je kiest; daar ook NPC's ronselen en met een eigen groep (team) op pad gaan en die aanvoeren
 - [ ] Dialoogsysteem met keuzes, reputatie en perceptie-varianten
 - [ ] Progressie: vaardigheden (GAS) + **kennis** (perceptie) + reputatie per tijdperk
 - [ ] Overleving-light: honger, kou, rust; geen grind, wel betekenis
