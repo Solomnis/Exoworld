@@ -58,6 +58,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Volledige keten in 4 aparte editorruns (hoogtes, materiaal, water, begroeiing) zonder fouten.
 - Vuurlicht: eerste versie (45 cd, kleur 1/0.52/0.22) gaf een egaal roze-wit plein onder het nachtfilter; 12 cd en
   verzadigd oranje (255,105,28) geeft lichtplekken. Kleur oogt nog rood (nachtfilter).
+- Fakkelpaal SM_Prop_Fakkel (props_1535.py) + M_EW_Vlam/MI_Vlam (onbelicht, additief, UV.y: FBX keert V om -> 1-V =
+  hoogte). Eerste vlam (sterkte 8) was wit overbelicht -> 2,5 en oranjer. Valkuil: Python-heredoc met "\n" in een
+  shaderstring gaf echte regelovergangen -> syntaxfout; zulke bewerkingen met de Edit-tool doen.
+- Nachtfilter: verzadiging/gain alleen op Shadows/Midtones (HighlightsMin 0,25) -> vlammen weer geel-oranje.
+- Kaarslicht in vensters via M_EW_GlasInLood (MPC Daglicht, hash per 2,5 m-cel, KansVerlicht 0,35, sterkte 3).
+  Valkuil: BugItGo midden in de stad kwam in een huis (zwart beeld) -> TestWalk door de Dijkpoort gebruiken.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
