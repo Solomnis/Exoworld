@@ -39,6 +39,11 @@ CANAL = [(201420, 499560), (201420, 499300), (201425, 499050), (201460, 498960),
          (201600, 498700), (201700, 498570), (201800, 498490), (201900, 498430), (202000, 498360),
          (202100, 498270), (202180, 498150), (202230, 498000), (202260, 497850), (202280, 497690)]
 CANAL_HALF_WIDTH = 32.0   # water + kanaaldijken
+# IJsseloever 1535 over de kanaalmonding (docs/research/IJSSELOEVER_1535.md): rechte lijn tussen ongestoorde AHN-oever.
+# In IJSSEL_FIX_BOX wordt alles ten noordoosten van de lijn rivier en alles ten zuidwesten land (kanaal, leidam, inham weg).
+IJSSEL_BANK_FIX = [(201340, 499586), (201360, 499579), (201400, 499554), (201420, 499542), (201450, 499525),
+                   (201480, 499505), (201520, 499480), (201540, 499468), (201560, 499456)]
+IJSSEL_FIX_BOX = (201340, 499420, 201560, 499620)    # xmin, ymin, xmax, ymax; bovenrand blijft onder de overkant
 REMOVE_BOXES = [(201090, 499080, 201400, 499330),     # jachthaven (xmin, ymin, xmax, ymax)
                 (200990, 499030, 201100, 499160)]     # sportbaan
 
@@ -154,6 +159,13 @@ def main():
 
     # 2. water dat blijft: componenten van "geen waarde" (zonder de verwijderde stukken) met een zaadpunt
     labels, n = ndimage.label(nodata & ~remove)
+    bx0, by0, bx1, by1 = IJSSEL_FIX_BOX
+    img = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(img).polygon([rd_to_px(x, y) for x, y in IJSSEL_BANK_FIX + [(bx1, by1), (bx0, by1)]], fill=1)
+    fix_river = np.asarray(img, bool)
+    fix_box = np.zeros((H, W), bool)
+    c0, r0 = rd_to_px(bx0, by1); c1, r1 = rd_to_px(bx1, by0); fix_box[int(r0):int(r1), int(c0):int(c1)] = True
+    fix_land = fix_box & ~fix_river
     water = np.zeros((H, W), bool)
     depth = np.zeros((H, W))
     for (x, y), d, name in KEEP_WATER:
@@ -163,6 +175,8 @@ def main():
             print(f"  waarschuwing: zaadpunt {name} ({x},{y}) ligt niet in water")
             continue
         comp = labels == lab
+        if name == "IJssel":
+            comp = (comp & ~fix_land) | fix_river        # oeverlijn 1535 over de oude kanaalmonding
         if d >= 3.0:
             # rivier: kribben (19e eeuw) wegwerken door de oeverlijn te sluiten
             comp = ndimage.binary_closing(comp, structure=np.ones((3, 3)), iterations=18) | comp

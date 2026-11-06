@@ -508,9 +508,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         kasteelgracht, Streng (12 m, +0,5 = IJsselpeil i.p.v. +0,6: open verbinding) en Voorgang-verbindingen gegraven met
         dammen (`CHANNELS`/`DAMS` in build_hattem_heightmap.py). Landmasker, landschapsmateriaal, water en verspreiding
         opnieuw. Gecontroleerd met opnames vanaf de oevers. Back-up kaart: `Saved/Backup_L_Hattem_1535_20261104`.
-  - [ ] Inkeping in de IJsseloever: gemeten 2026-11-04 is het een sprong van ~90 m in de zuidoever op x ~201450 (oostrand van
+  - [x] Inkeping in de IJsseloever: gemeten 2026-11-04 is het een sprong van ~90 m in de zuidoever op x ~201450 (oostrand van
         de kanaalverwijdering): west y ~499580, oost y ~499490. Welke oever klopt voor 1535? -> ew-designer (oude kaarten), dan
         CANAL/oeverlijn in build_hattem_heightmap.py aanpassen.
+        *(klaar 2026-11-06: de sprong kwam uit onze kanaalknip; oeverlijn = ongestoorde AHN-oever doorgetrokken
+        (`IJSSEL_BANK_FIX`, `docs/research/IJSSELOEVER_1535.md`). Gemeten: y 499524 bij x 201450 (doel 499525); hele keten
+        opnieuw gedraaid (hoogtes, materiaal, water, begroeiing), luchtopname: gladde schuine oever.)*
   - [x] Oude SM_EW_Water_*-assets opgeruimd (setup_hattem_water.py ruimt ongebruikte nu zelf op); navmesh: geen (nodig in fase 3). (2026-11-04)
   - [x] Molecatense beek (2 m, aflopend peil 9,4 -> 1,8) als lint met hoogte per hoekpunt (`BEEK` in build_hattem_heightmap.py
         -> beek.json/beek_mask.npy -> lichaam "Molecatense_beek" met z_cm) + molenkolk (+7,3) met kade en oplopende bodem
