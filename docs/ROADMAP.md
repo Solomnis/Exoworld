@@ -563,7 +563,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             rond invokers (DefaultEngine.ini, RuntimeGeneration Dynamic) + NavMeshBoundsVolume via `setup_npcs.py`.
             Test op L_Proving_Flat: 2 NPC's (Taro, Ada) lopen om 12.10 uur 30 m naar hun nieuwe stop en komen aan.
             Console `ew.NPCInfo`.
-      - [ ] Activiteiten op de plek (Smart Objects: zitten, werken-animatie), StateTree i.p.v. de vaste lijst, NPC's in Hattem
+      - [x] NPC's in Hattem (2026-11-06, `setup_npcs.py --map hattem`): smid, marktvrouw, boer, koster met dagritmes
+            tussen huis, smidse, herberg, Markt, kerk en boerderij (uit blockout.json). Doelen buiten de navmesh rond de
+            NPC -> tussendoel richting het doel; doel in een gebouw -> dichtstbijzijnde begaanbare plek (10 m). Test:
+            smid loopt 96 m naar de herberg, koster naar de kerk, allemaal aangekomen; geen mislukte paden.
+      - [ ] Activiteiten op de plek (Smart Objects: zitten, werken-animatie), StateTree i.p.v. de vaste lijst, meer NPC's
 - [ ] **Kroegen en herbergen als ontmoetingsplek:** in 1535 meerdere herbergen, tapperijen en bierhuizen (bier was het
       dagelijkse drinken) waar dorpelingen 's avonds en op marktdagen samenkomen: drinken, eten, dobbelen, roddelen,
       muziek, ruzie; de waard schenkt, gasten zitten aan tafels en op banken. Betreedbaar met interieur (tapkast, vaten,

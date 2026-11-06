@@ -68,6 +68,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   SubobjectDataSubsystem, CDO auto_possess_ai + ai_controller_class. Navmesh: invokers (RegisterInvoker in de
   routine) + bGenerateNavigationOnlyAroundNavigationInvokers. De allereerste MoveTo faalt (navmesh nog niet klaar) ->
   opnieuw proberen elke 3 s. Valkuil: bash-heredoc met C++ brak op een aanhalingsteken -> bestanden met de Write-tool.
+- Hattem-NPC's: eerste poging -> 2 NPC's op een dak (verschenen midden in hun huis) en de smid vond geen pad (doel 96 m
+  weg, navmesh maar 30 m rond de invoker). Nu: verschijnen op de Markt, tussendoelen aan de rand van de navmesh, projectie 10 m.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in

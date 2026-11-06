@@ -36,6 +36,56 @@ NPCS = {
 }
 
 
+def hattem_npcs():
+    """Dagritmes voor Hattem uit blockout.json (RD -> Unreal, z uit de hoogtekaart). Plekken: smidse, herberg, Markt
+    (gemiddelde van de kramen), kerk (midden van de rechthoek), een boerderij en huizen rond de Markt als 'thuis'."""
+    import json
+    import math
+    import struct
+    from pathlib import Path
+    terrain = Path(__file__).resolve().parents[2] / "Art/Terrain/Hattem_1535"
+    meta = json.loads((terrain / "heightmap.json").read_text(encoding="utf-8"))
+    raw = (terrain / f"heightmap_{meta['width_px']}x{meta['height_px']}.r16").read_bytes()
+    b = json.loads((terrain / "blockout.json").read_text(encoding="utf-8"))
+
+    def ground(x, y):
+        col = min(max(int(round(x - meta["rd_top_left"][0])), 0), meta["width_px"] - 1)
+        row = min(max(int(round(meta["rd_top_left"][1] - y)), 0), meta["height_px"] - 1)
+        v = struct.unpack_from("<H", raw, (row * meta["width_px"] + col) * 2)[0]
+        return (v - 32768) / 128.0 * meta["zscale_cm"] / 100.0
+
+    def at(x, y):
+        return ((x - 201330.0) * 100.0, (498760.0 - y) * 100.0, ground(x, y) * 100.0 + 100.0)
+
+    kramen = [p["pos"] for p in b["props"] if "Marktkraam" in p.get("model", "")]
+    markt = (sum(p[0] for p in kramen) / len(kramen), sum(p[1] for p in kramen) / len(kramen) - 6.0)   # voor de kramen
+    role = {h["role"]: h["center"] for h in b["houses"] if h.get("role")}
+    rect = b["church"]["rect"]
+    # rect = [midden x, midden y, lengte, breedte, hoek van de as]; stop: 4 m buiten de zuidgevel (zuidportaal)
+    side = math.radians(rect[4] + 90.0)
+    off = rect[3] / 2 + 4.0
+    kerk = (rect[0] + off * math.cos(side), rect[1] + off * math.sin(side))
+    if ground(*kerk) < -50:   # buiten de kaart? andere kant
+        kerk = (rect[0] - off * math.cos(side), rect[1] - off * math.sin(side))
+    homes = sorted((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], markt))
+    farm = b["farms"][0]["pos"]
+
+    def stops(*items):
+        return [(hour, *at(*pos), act) for hour, pos, act in items]
+
+    street = at(*markt)   # verschijnen op straat (de Markt), niet in een huis (dan duwt de botsing ze op het dak)
+    plan = [
+        ("Smid", "Taro", stops((5.5, homes[3]["center"], "Thuis"), (7.0, role["smidse"], "Werken"), (12.0, role["herberg"], "Eten"),
+                               (13.0, role["smidse"], "Werken"), (18.5, role["herberg"], "Drinken"), (21.0, homes[3]["center"], "Slapen"))),
+        ("Marktvrouw", "Ada", stops((6.0, homes[8]["center"], "Thuis"), (8.0, markt, "Markt"), (12.0, homes[8]["center"], "Eten"),
+                                    (14.0, markt, "Markt"), (17.0, kerk, "Kerk"), (18.0, homes[8]["center"], "Slapen"))),
+        ("Boer", "Taro", stops((5.0, farm, "Werken"), (9.0, markt, "Markt"), (11.0, farm, "Werken"), (19.0, role["herberg"], "Drinken"),
+                               (21.0, farm, "Slapen"))),
+        ("Koster", "Ada", stops((6.0, kerk, "Kerk"), (10.0, markt, "Markt"), (11.0, kerk, "Kerk"), (19.0, homes[14]["center"], "Slapen"))),
+    ]
+    return [(n, l, st, at(*farm) if n == "Boer" else street) for n, l, st in plan]
+
+
 def log(msg):
     unreal.log_warning(f"[EW] npc-setup: {msg}")
 
@@ -85,6 +135,8 @@ def main():
     vol = actors_ss.spawn_actor_from_class(unreal.NavMeshBoundsVolume, unreal.Vector(0, 0, 0))
     vol.set_actor_label(f"{LABEL}NavBounds")
     vol.set_actor_scale3d(unreal.Vector(1500, 1500, 50))          # basisbrush 200 cm -> 3 x 3 km, 100 m hoog
+    if key == "hattem":
+        vol.set_actor_location(unreal.Vector(0, 0, 500), False, False)
     vol.set_folder_path("NPC")
     try:
         vol.set_editor_property("is_spatially_loaded", False)     # World Partition: altijd geladen
@@ -93,8 +145,11 @@ def main():
 
     names = None
     n = 0
-    for name, look, stops in NPCS.get(key, []):
-        x, y, z = stops[0][1], stops[0][2], stops[0][3]
+    plan = hattem_npcs() if key == "hattem" else NPCS.get(key, [])
+    for entry in plan:
+        name, look, stops = entry[:3]
+        x, y, z = entry[3] if len(entry) > 3 else (stops[0][1], stops[0][2], stops[0][3])
+        x += n * 150.0   # niet allemaal op dezelfde plek
         npc = actors_ss.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x, y, z + 100))
         npc.set_actor_label(f"{LABEL}{name}")
         npc.set_folder_path("NPC")

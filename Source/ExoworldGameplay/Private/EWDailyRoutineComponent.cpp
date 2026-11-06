@@ -104,7 +104,33 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		return;
 	}
 	const FEWRoutineStop& Stop = Stops[ActiveStop];
-	const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Stop.Location, Stop.AcceptRadius, true, true, true, false);
+	// stops liggen vaak bij/in een gebouw (geen navmesh): naar de dichtstbijzijnde begaanbare plek binnen 6 m
+	FVector Goal = Stop.Location;
+	bool bOnNav = false;
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	if (Nav)
+	{
+		FNavLocation Projected;
+		if (Nav->ProjectPointToNavigation(Stop.Location, Projected, FVector(1000.f, 1000.f, 500.f)))
+		{
+			Goal = Projected.Location;
+			bOnNav = true;
+		}
+	}
+	// De navmesh bestaat alleen rond invokers (NavGenerationRadius): ligt het doel daarbuiten, dan eerst een tussendoel
+	// aan de rand ervan, richting het doel. Bij de volgende poging is de navmesh met de NPC meegeschoven.
+	if (!bOnNav && Nav)
+	{
+		const FVector From = GetOwner()->GetActorLocation();
+		const FVector Dir = (Stop.Location - From).GetSafeNormal2D();
+		const float Step = FMath::Min(FVector::Dist2D(From, Stop.Location), NavGenerationRadius * 0.7f);
+		FNavLocation Mid;
+		if (Nav->ProjectPointToNavigation(From + Dir * Step, Mid, FVector(800.f, 800.f, 500.f)))
+		{
+			Goal = Mid.Location;
+		}
+	}
+	const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Goal, bOnNav ? Stop.AcceptRadius : 50.f, true, true, false, false);
 	if (Result == EPathFollowingRequestResult::Failed)
 	{
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen pad naar %s (navmesh nog niet klaar?)"), *GetOwner()->GetName(), *Stop.Location.ToCompactString());
