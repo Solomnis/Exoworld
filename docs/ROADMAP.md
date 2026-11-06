@@ -539,8 +539,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [x] `UEWFlickerLightComponent` / `AEWFireLight` (ExoworldWorld): flikkert met ruis, brandt pas als de zon onder
             6 graden zakt; `setup_hattem_lights.py`: 4 fakkellichten per poort (12 cd) + smidsvuur met schaduw (2026-11-06).
             Nachtopname bij de Dijkpoort: donker met warme lichtplekken (eerste versie 45 cd was te fel en egaal).
-      - [ ] Fakkel- en vuurmodellen (Blender) bij de lichten; kaarsen in vensters; kleur onder het nachtfilter nakijken
-            (oogt rood), gebruiker beoordeelt
+      - [x] Fakkelpaal `SM_Prop_Fakkel` (props_1535.py: eiken paal, ijzeren korf, teerkop) met vlam `MI_Vlam` (M_EW_Vlam:
+            onbelicht, additief, flikkert) bij elk poortlicht (2026-11-06). Opname: twee fakkels flankeren de Dijkpoort.
+      - [ ] Nachtfilter (`ew.NightSaturation` 0,4) haalt ook de kleur uit vuur -> vlammen/licht bleek-roze; oplossing:
+            verzadiging per helderheid (heldere delen niet ontkleuren). Kaarsen in vensters. Gebruiker beoordeelt.
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
       *(2026-11-06: een MetaHuman-speler kost ~1,7 ms GPU + ~2,4 ms game thread; voor NPC's LOD/groom-LOD en de
       gezichts-AnimBP alleen dichtbij laten rekenen)*

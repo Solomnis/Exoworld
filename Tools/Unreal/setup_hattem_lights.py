@@ -56,6 +56,20 @@ def wall_angle(ring, x, y):
     return ang
 
 
+TORCH = "/Game/Exoworld/Era1500/Props/SM_Prop_Fakkel"   # props_1535.py; vlam op ~2,6-2,9 m
+
+
+def torch(label, x, y):
+    """Fakkelpaal op de grond (als het model bestaat); het licht komt net boven de vlam."""
+    if not unreal.EditorAssetLibrary.does_asset_exist(TORCH):
+        return False
+    a = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y)))
+    a.static_mesh_component.set_static_mesh(unreal.EditorAssetLibrary.load_asset(TORCH))
+    a.set_actor_label(f"{LABEL}{label}_Paal")
+    a.set_folder_path(FOLDER)
+    return True
+
+
 def spawn(label, x, y, z, intensity, amount, radius, shadows=False, jitter=3.0):
     actor = actors_ss.spawn_actor_from_class(unreal.EWFireLight, world(x, y, z))
     actor.set_actor_label(f"{LABEL}{label}")
@@ -95,7 +109,9 @@ def main():
             for s_across in (-1, 1):
                 px = x + s_along * half * ux + s_across * depth * vx
                 py = y + s_along * half * uy + s_across * depth * vy
-                spawn(f"{g['name'].replace(' ', '')}_{n % 4}", px, py, ground(px, py) + 2.6, 12.0, 0.3, 650.0)
+                label = f"{g['name'].replace(' ', '')}_{n % 4}"
+                torch(label, px, py)
+                spawn(label, px, py, ground(px, py) + 2.75, 12.0, 0.3, 650.0)
                 n += 1
     smithy = next((h for h in data["houses"] if h.get("role") == "smidse"), None)
     if smithy:

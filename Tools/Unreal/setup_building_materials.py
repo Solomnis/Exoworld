@@ -201,6 +201,43 @@ def glass_lead():
     return mat
 
 
+def flame():
+    """Vlam van fakkels/kaarsen: onbelicht, additief, gloeiend; onderaan geel-wit, naar boven oranje en doorzichtig,
+    met flikkering in de tijd (los van het licht, dat flikkert in UEWFlickerLightComponent)."""
+    mat = recreate("M_EW_Vlam", unreal.MaterialFactoryNew(), unreal.Material)
+    mel.delete_all_material_expressions(mat)
+    mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_ADDITIVE)
+    mat.set_editor_property("two_sided", True)
+    uv = expr(mat, unreal.MaterialExpressionTextureCoordinate, -900, 0)
+    t = expr(mat, unreal.MaterialExpressionTime, -900, 120)
+    wp = expr(mat, unreal.MaterialExpressionWorldPosition, -900, 220)
+    code = expr(mat, unreal.MaterialExpressionCustom, -600, 0)
+    # UV.y = hoogte in m vanaf de voet van het draaiprofiel (props_1535.lathe); vlam van z 2,56 tot 2,92
+    code.set_editor_property("code",
+        # FBX-import keert V om: 1 - V = hoogte in m
+        "float h = saturate(((1.0 - UV.y) - 2.56) / 0.36);\n"
+        "float f = 0.8 + 0.2 * sin(T * 13.0 + P.x * 0.05) * sin(T * 7.3 + P.y * 0.05);\n"
+        "float3 c = lerp(float3(1.0, 0.6, 0.18), float3(0.9, 0.22, 0.02), h);\n"
+        "return c * (1.0 - h * 0.85) * f * Strength;")
+    code.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    ins = []
+    for n in ("UV", "T", "P", "Strength"):
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
+    code.set_editor_property("inputs", ins)
+    strength = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 320)
+    strength.set_editor_property("parameter_name", "Sterkte"); strength.set_editor_property("default_value", 2.5)
+    mel.connect_material_expressions(uv, "", code, "UV")
+    mel.connect_material_expressions(t, "", code, "T")
+    mel.connect_material_expressions(wp, "", code, "P")
+    mel.connect_material_expressions(strength, "", code, "Strength")
+    mel.connect_material_property(code, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(mat); eal.save_loaded_asset(mat)
+    mi = recreate("MI_Vlam", unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
+    mel.set_material_instance_parent(mi, mat); eal.save_loaded_asset(mi)
+    return mat
+
+
 def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0)):
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
@@ -240,10 +277,11 @@ def main():
         tex = {k: import_texture(folder / f"{info['id']}_{short}_2k.jpg", f"{TEX_DIR}/{layer}", kind)
                for k, short, kind in (("D", "diff", "color"), ("N", "nor_dx", "normal"), ("ARM", "arm", "masks"))}
         instance(f"MI_{layer}", master, tex, (info["size_m"], info["size_m"]), tint, nat=NAT.get(layer, (1.0, 1.0)))
+    flame()
     glass = glass_lead()
     gi = recreate("MI_GlasInLood", unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(gi, glass); eal.save_loaded_asset(gi)
-    unreal.log_warning("[EW] bouwmaterialen klaar: M_EW_Surface + 12 instanties, M_EW_GlasInLood")
+    unreal.log_warning("[EW] bouwmaterialen klaar: M_EW_Surface + 12 instanties, M_EW_GlasInLood, M_EW_Vlam")
 
 
 main()
