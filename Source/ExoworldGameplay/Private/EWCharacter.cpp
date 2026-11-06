@@ -104,6 +104,10 @@ void AEWCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 	AbilitySystem->InitAbilityActorInfo(this, this);
+	// NPC (AI-controller): geen interactie zoeken en geen camera-rig; dat is werk voor de speler
+	const bool bPlayer = NewController && NewController->IsPlayerController();
+	Interactor->SetComponentTickEnabled(bPlayer);
+	CameraRig->SetComponentTickEnabled(bPlayer);
 }
 
 void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

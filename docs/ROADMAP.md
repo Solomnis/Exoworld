@@ -557,7 +557,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie
 - [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
 - [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
-- [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen)
+- [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen) (**bezig**)
+      - [x] v1 (2026-11-06): `UEWDailyRoutineComponent` (stops met uur/plek/activiteit, AIController.MoveToLocation,
+            wandeltempo), `BP_EW_NPC` (kind van de speler-BP, AI-gestuurd; interactie en camera-rig uit), navmesh alleen
+            rond invokers (DefaultEngine.ini, RuntimeGeneration Dynamic) + NavMeshBoundsVolume via `setup_npcs.py`.
+            Test op L_Proving_Flat: 2 NPC's (Taro, Ada) lopen om 12.10 uur 30 m naar hun nieuwe stop en komen aan.
+            Console `ew.NPCInfo`.
+      - [ ] Activiteiten op de plek (Smart Objects: zitten, werken-animatie), StateTree i.p.v. de vaste lijst, NPC's in Hattem
 - [ ] **Kroegen en herbergen als ontmoetingsplek:** in 1535 meerdere herbergen, tapperijen en bierhuizen (bier was het
       dagelijkse drinken) waar dorpelingen 's avonds en op marktdagen samenkomen: drinken, eten, dobbelen, roddelen,
       muziek, ruzie; de waard schenkt, gasten zitten aan tafels en op banken. Betreedbaar met interieur (tapkast, vaten,

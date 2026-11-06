@@ -22,7 +22,9 @@ public class ExoworldGameplay : ModuleRules
 			"SlateCore",
 			"AnimGraphRuntime",
 			"AnimationCore",
-			"MotionWarping"
+			"MotionWarping",
+			"AIModule",
+			"NavigationSystem"
 		});
 	}
 }

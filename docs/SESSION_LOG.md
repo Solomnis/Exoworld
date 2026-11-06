@@ -64,6 +64,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Nachtfilter: verzadiging/gain alleen op Shadows/Midtones (HighlightsMin 0,25) -> vlammen weer geel-oranje.
 - Kaarslicht in vensters via M_EW_GlasInLood (MPC Daglicht, hash per 2,5 m-cel, KansVerlicht 0,35, sterkte 3).
   Valkuil: BugItGo midden in de stad kwam in een huis (zwart beeld) -> TestWalk door de Dijkpoort gebruiken.
+- NPC v1: BP_EW_NPC als kind van BP_ThirdPersonCharacter (BlueprintFactory parent_class), Routine-component via
+  SubobjectDataSubsystem, CDO auto_possess_ai + ai_controller_class. Navmesh: invokers (RegisterInvoker in de
+  routine) + bGenerateNavigationOnlyAroundNavigationInvokers. De allereerste MoveTo faalt (navmesh nog niet klaar) ->
+  opnieuw proberen elke 3 s. Valkuil: bash-heredoc met C++ brak op een aanhalingsteken -> bestanden met de Write-tool.
 
 ## 2026-11-04 — Sessie 13: tijd en weer, afsluitcrash, AI-team
 - Gebruiker paste CLAUDE.md en ROADMAP.md aan op GitHub (rollen voor agents). Omgezet naar echte Claude Code-agents in
