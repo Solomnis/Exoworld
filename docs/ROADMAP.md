@@ -124,7 +124,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   stroomlijnen; aanpakken bij de volgende nieuwe Blender-asset.
 - [x] Programmer: code-review + refactorvoorstel voor `Source/ExoworldGameplay/` (UE 5.8-API, geheugen, tick-kosten).
   *(2026-11-06: `docs/reviews/2026-11-06_ExoworldGameplay.md`. Al opgelost: water opnieuw zoeken na WP-laden,
-  WaitForGround door daken/bomen heen. Open: acties tegen elkaar afschermen (GAS-tags), harde /Game-paden naar
+  WaitForGround door daken/bomen heen, acties afgeschermd via `AEWCharacter::IsBusyWithAction` (E niet op ladder/
+  richel/tijdens klim, C niet zittend/zwemmend/bij interactie, niet springen tijdens interactie, geen prompt tijdens
+  acties, lock-on los bij acties, zwemmen stopt bij richel/ladder). Open: dit later als GAS-tags (`State.*`), harde /Game-paden naar
   DeveloperSettings, Variant_* weg, save-interface/sleutels, ladder die verdwijnt, botcache in de AnimInstance.)*
   `Variant_*` is templatecode van Epic; die alleen opruimen/verwijderen als we ze niet gebruiken.
 - [ ] QA: na elke grote wijziging `Run-PerfBaseline.ps1` + `analyze_perf_csv.py`, verslag in `docs/perf/`

@@ -1,4 +1,5 @@
 #include "EWInteractorComponent.h"
+#include "EWCharacter.h"
 
 #include "CollisionQueryParams.h"
 #include "Engine/World.h"
@@ -62,7 +63,10 @@ void UEWInteractorComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 		return;
 	}
 
-	SetFocus(Phase == EPhase::Idle ? FindBestInteractable() : nullptr);
+	// geen prompt/focus zolang het personage met iets anders bezig is (ladder, richel, zitten, sprong/klim)
+	const AEWCharacter* Character = Cast<AEWCharacter>(GetOwner());
+	const bool bOtherAction = Character && Character->IsBusyWithAction();
+	SetFocus(Phase == EPhase::Idle && !bOtherAction ? FindBestInteractable() : nullptr);
 }
 
 void UEWInteractorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)

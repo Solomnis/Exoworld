@@ -146,6 +146,10 @@ public:
 	 */
 	void WaitForGround(float SearchAbove = 200.f);
 
+	/** Bezig met een actie die de beweging zelf stuurt (zitten, ladder, richel, sprong/klim, interactie)? */
+	UFUNCTION(BlueprintPure, Category = "Actions")
+	bool IsBusyWithAction() const;
+
 protected:
 	virtual void PossessedBy(AController* NewController) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;

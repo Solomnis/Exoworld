@@ -210,6 +210,11 @@ void AEWCharacter::DoJumpStart()
 		Climb->TryClimbUp();
 		return;
 	}
+	// tijdens het uitlijnen of een oppak-animatie: niet springen (vecht met de uitlijning)
+	if (Interactor->IsBusy())
+	{
+		return;
+	}
 	// eerst kijken of er iets is om over te springen of op te klimmen, dan of er een hoge richel te grijpen is
 	if (Traversal->IsTraversing() || Traversal->TryTraversal() || Climb->TryGrabLedge(true))
 	{
@@ -249,6 +254,11 @@ void AEWCharacter::DoInteract()
 	if (Sit->IsSeated())
 	{
 		Sit->StandUp();
+		return;
+	}
+	// op een ladder, aan een richel of midden in een sprong/klim: geen interactie
+	if (Ladder->IsOnLadder() || Climb->IsClimbing() || Traversal->IsTraversing())
+	{
 		return;
 	}
 	Interactor->Interact();
@@ -296,6 +306,11 @@ void AEWCharacter::DoToggleCrouch()
 	if (Climb->IsClimbing())
 	{
 		Climb->Drop();
+		return;
+	}
+	// zittend, tijdens een interactie of sprong/klim, of zwemmend: niet hurken
+	if (Sit->IsSeated() || Interactor->IsBusy() || Traversal->IsTraversing() || bSwimming)
+	{
 		return;
 	}
 	if (bIsCrouched)
@@ -421,6 +436,11 @@ void AEWCharacter::Tick(float DeltaSeconds)
 	UpdatePushing();
 	UpdateWater(DeltaSeconds);
 	UpdateSwimming(DeltaSeconds);
+	// lock-on loslaten bij acties die zelf de draairichting bepalen (anders draait hij naar het doelwit op de bank e.d.)
+	if (CameraRig->IsLockedOn() && IsBusyWithAction())
+	{
+		CameraRig->ClearLockOn();
+	}
 	UpdateMovement(DeltaSeconds);
 	UpdateStamina(DeltaSeconds);
 }
@@ -545,6 +565,20 @@ void AEWCharacter::UpdateSwimming(float DeltaSeconds)
 {
 	UCharacterMovementComponent* Movement = GetCharacterMovement();
 	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	// aan een richel of op een ladder: niet (meer) zwemmen; Climb/Ladder bepalen de beweging
+	if (Climb->IsClimbing() || Ladder->IsOnLadder())
+	{
+		if (bSwimming)
+		{
+			bSwimming = false;
+			if (Anim)
+			{
+				Anim->StopSlotAnimation(0.2f, TEXT("DefaultSlot"));
+			}
+			CurrentSwimAnimation = nullptr;
+		}
+		return;
+	}
 	if (!bSwimming)
 	{
 		if (WaterDepth > SwimStartDepth && (Movement->IsMovingOnGround() || Movement->IsFalling()))
@@ -733,3 +767,8 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 			}
 		}), 0.005f, true);
 	}));
+
+bool AEWCharacter::IsBusyWithAction() const
+{
+	return Sit->IsSeated() || Ladder->IsOnLadder() || Climb->IsClimbing() || Traversal->IsTraversing() || Interactor->IsBusy();
+}
