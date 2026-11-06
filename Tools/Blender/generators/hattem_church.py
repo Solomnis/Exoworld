@@ -226,6 +226,7 @@ class Openings:
         # traptrede van zandsteen
         g.add("MI_Zandsteen", bm_box(*sorted((f(-w / 2 - 0.3, 0, 0).x, f(w / 2 + 0.3, 0.6, 0).x)),
                                      *sorted((f(-w / 2 - 0.3, 0, 0).y, f(w / 2 + 0.3, 0.6, 0).y)), -0.3, 0.12))
+        EXTRA_UCX.append([f(t, d, z) for t in (-w / 2 - 0.3, w / 2 + 0.3) for d in (0.0, 0.6) for z in (-0.3, 0.12)])
 
 
 def cut_object(ob, cutter_ob, solver, self_intersect=False):
@@ -246,14 +247,21 @@ def cut_object(ob, cutter_ob, solver, self_intersect=False):
 
 
 # --- onderdelen -------------------------------------------------------------------------------------
+EXTRA_UCX = []   # losse collisionvormen (steunberen, traptreden, plint), aangevuld door de onderdelen
+
+
 def buttress(g, p, n, h, width=0.9, depth=1.1, mat="MI_Baksteen_Groot"):
     """Steunbeer met één versprong en schuine afdekkingen."""
     f = wall_frame(p, n)
     h1 = h * 0.55
     w = width / 2
-    g.add(mat, bm_hull([f(t, d, z) for t in (-w, w) for d, z in ((-0.3, PLINTH), (depth, PLINTH), (depth, h1), (-0.3, h1 + 0.55 * depth))]))
+    lower = [f(t, d, z) for t in (-w, w) for d, z in ((-0.3, PLINTH), (depth, PLINTH), (depth, h1), (-0.3, h1 + 0.55 * depth))]
+    g.add(mat, bm_hull(lower))
     d2 = depth * 0.65
-    g.add(mat, bm_hull([f(t, d, z) for t in (-w * 0.9, w * 0.9) for d, z in ((-0.3, h1), (d2, h1), (d2, h), (-0.3, h + 0.9 * d2))]))
+    upper = [f(t, d, z) for t in (-w * 0.9, w * 0.9) for d, z in ((-0.3, h1), (d2, h1), (d2, h), (-0.3, h + 0.9 * d2))]
+    g.add(mat, bm_hull(upper))
+    EXTRA_UCX.append(lower)     # beer apart in de collision (anders loop je erdoorheen)
+    EXTRA_UCX.append(upper)
     for (dd, zz) in ((depth, h1), (d2, h)):          # zandstenen afdekking op de schuine kant
         g.add("MI_Zandsteen", bm_hull([f(t, d, z) for t in (-w - 0.03, w + 0.03)
                                        for d, z in ((dd + 0.05, zz - 0.05), (dd + 0.05, zz + 0.02), (-0.25, zz + 0.55 * dd + 0.02 + (0.35 * dd if dd == d2 else 0)))]))
@@ -306,6 +314,7 @@ def gable_wall(g, u0, u1, v0, v1, eave, ridge, mat="MI_Baksteen_Groot"):
 
 
 def build():
+    EXTRA_UCX.clear()
     reset_scene()
     for name, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Tufsteen", (0.55, 0.52, 0.45)),
                       ("MI_Zandsteen", (0.7, 0.62, 0.45)), ("MI_Leien", (0.18, 0.19, 0.22)),
@@ -399,6 +408,7 @@ def build():
                              (T["u1"] - 0.6, T["u1"] + 0.0, T["v1"] - 0.6, T["v1"] + 0.12)):
         g.add("MI_Tufsteen", bm_box(a0, a1, b0, b1, PLINTH, T["tuff"] - 0.9))
     g.add("MI_Tufsteen", bm_box(T["u0"] - 0.25, T["u1"], T["v0"] - 0.25, T["v1"] + 0.25, PLINTH, 0.6))      # plint
+    EXTRA_UCX.append([(u, v, z) for u in (T["u0"] - 0.25, T["u1"]) for v in (T["v0"] - 0.25, T["v1"] + 0.25) for z in (PLINTH, 0.6)])
     g.add("MI_Tufsteen", bm_box(T["u0"] - 0.15, T["u1"], T["v0"] - 0.15, T["v1"] + 0.15, T["tuff"] - 0.9, T["tuff"]))  # lijst
     for face in range(3):                             # rondboogfries (boogjes onder de lijst), W/N/Z
         for k in range(7):
@@ -459,6 +469,8 @@ def build():
     ucx(3, bm_prism(plan, PLINTH, C["eave"]))
     ucx(4, bm_box(NC["u0"], NC["u1"], NC["v0"], NC["v1"], PLINTH, NC["eave"]))
     ucx(5, bm_prism(splan, PLINTH, SC["eave"]))
+    for i, pts in enumerate(EXTRA_UCX):        # steunberen, traptreden, plint toren
+        ucx(6 + i, bm_hull(pts))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

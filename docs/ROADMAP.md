@@ -349,9 +349,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       van de Veluwerand (`LANDMARKS`). Nog: beek, molenvijver/dam waar de goot begint en de bedding onder het rad (bij
       Water), draaiend rad + vallend water (animatie/VFX), maalwerk binnen. Gedeelde dakfunctie verbeterd: zadeldaken
       zijn nu twee dakvlakken met dikte, zodat de topgevels onder de overstek zichtbaar zijn (ook bij de kerk))*
-- [ ] **Collision kerk:** je loopt nu door de steunberen rond de kerk heen (de collision is één doos per bouwdeel,
+- [x] **Collision kerk:** je loopt nu door de steunberen rond de kerk heen (de collision is één doos per bouwdeel,
       zonder de beren). Steunberen, plint en trappen van de portalen krijgen eigen collision
       *(toegevoegd 2026-11-01, gemeld door de gebruiker; aandachtspunt voor later)*
+      *(klaar 2026-11-06: `hattem_church.py` geeft elke steunbeer (2 delen), traptrede en de torenplint een eigen
+      UCX-vorm: 55 i.p.v. 6 convexe vormen in SM_Kerk_Hattem. Nog door de gebruiker na te lopen.)*
 - [ ] **Glas-in-lood voor de kerk(en)** (later): echte kerkramen met gebrandschilderd glas (heiligen, wapens,
       ornament; kleur), lood volgend de vormen, licht dat gekleurd naar binnen valt; ook voor andere kerken/kapellen
       *(toegevoegd 2026-11-01, wens gebruiker; nu nog het eenvoudige ruitjesglas `M_EW_GlasInLood` van de huizen)*

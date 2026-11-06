@@ -99,6 +99,7 @@
   console (F10 of `/`): `ew.Appearance` (volgende), `ew.Appearance Ada`, `ew.Appearance Speler`, `ew.Appearance -1`
   (mannequin). De eerste keer dat een uiterlijk verschijnt, is het even grijs (shaders compileren). Beoordeel lopen,
   rennen, klimmen, ladders, zitten en zwemmen.
+- Kerk (2026-11-06): loop op `L_Hattem_1535` langs de steunberen; je zou er nu niet meer doorheen moeten lopen.
 - (2026-11-04) Nacht, regen, gras en toetsen getest door de gebruiker: "het werkt goed".
 - Optioneel: loop door het blokmodel van Hattem (Play op `L_Hattem_1535`) en zeg wat er niet klopt of ontbreekt.
   In de editor zie je het landschap pas na *Load Region* (World Partition-venster).
