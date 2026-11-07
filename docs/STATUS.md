@@ -103,6 +103,7 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-07) Beeld in beweging na de prestatie-instellingen (TSR High i.p.v. Episch): flikkeren dakpannen, vakwerk of bladeren nu meer?
 - (2026-11-07) **Nieuwe huizen** in Hattem: loop door de straten en over de Markt. Zeg wat te nep, te vies, te schoon
   of te groen is. De boer loopt nu ook 's ochtends van zijn erf naar de Markt (west van de stad).
 - (2026-11-07) Beoordeel op `L_Hattem_1535`: de **Markt** (overdag), de **heide** in het zuidwesten (paarsbruine hei,
@@ -133,8 +134,8 @@
 
 ## Eerstvolgende stappen (fase 2)
 **Stand 2026-11-07 (sessie 15, eind):** huizen v2, biodiversiteit v2, markt, code-review, boer-NPC klaar.
-1. **Prestatiemeting** met de nieuwe huizen (6,2 mln driehoeken, fotoscans) op de Markt en in een straat (ew-qa).
-   Is het te zwaar: eiken-afronding naar 1 segment (-40%).
+1. Prestatie-vervolg (roadmap): Markt nu 59 fps / GPU 15,4 ms na TSR High + wolkenschaduw 256 in DoelPC; de huizen
+   kosten maar ~3 ms (Nanite). Nog meten in het weiland, wolkschaduw-extent, logspam van de GASP-AnimBP.
 2. Roadmap: **Meer huizen en gehuchten buiten het centrum** (Zandkamp 40, `docs/research/GEHUCHTEN_1535.md`).
 3. Kleine punten: NPC's altijd geladen, geen navmesh in het water, SM_Huis_015191 herimport, jeneverbes in groepjes.
 

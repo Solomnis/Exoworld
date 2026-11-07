@@ -341,6 +341,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       bij stilstand. Test: erf -> Markt 7 min, terug 12 min via de Slotpoort.)*
 - [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **NPC's altijd geladen** (`is_spatially_loaded = False` in
       `setup_npcs.py`), anders verdwijnen ze als hun WP-cel uitlaadt; later populatie 'op papier' bij veel NPC's.
+- [ ] *(toegevoegd 2026-11-07, reden: GPU-analyse Markt, `docs/perf/2026-11-07_markt_analyse.md`)* **Prestatie-vervolg:**
+      DoelPC nu TSR High + wolkenschaduw 256 (Markt 43 -> 59 fps). Nog: TSR/wolkschaduw in beweging en in het weiland
+      beoordelen; CloudShadowExtent 150 -> 30-50 km in `EWTimeWeatherSubsystem`; GASP-AnimBP-logspam ('Failed to find
+      console variable DDCvar.*', ~20/frame) weg; MetaHuman-CPU (groom/LOD, ~2,3 ms game thread); A/B-meetscript
+      (`ab_run.ps1`/`ab_analyze.py`) in `Tools/Scripts/` opnemen.
 - [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **Geen navmesh in het water** (NavModifier NavArea_Null op de
       watervlakken in `setup_hattem_water.py`): de boer waadt nu door de slotgracht; evt. `Via`-punten (poorten) per stop.
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
