@@ -1,23 +1,122 @@
 {
   "Eiken": {
-    "id": "weathered_brown_planks",
-    "name": "Weathered Brown Planks",
-    "size_m": 1.8,
-    "authors": [
-      "Dimitrios Savva",
-      "Rico Cilliers"
-    ],
-    "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/weathered_brown_planks"
-  },
-  "Leem": {
-    "id": "white_rough_plaster",
-    "name": "White Rough Plaster",
-    "size_m": 1.0,
+    "id": "old_planks_02",
+    "name": "Old Planks 02",
+    "size_m": 2.0,
+    "resolution": "2k",
     "authors": [
       "Rob Tuytel"
     ],
     "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/white_rough_plaster"
+    "url": "https://polyhaven.com/a/old_planks_02",
+    "use": "MI_Eiken: balken, planken, luiken, deuren (verweerd eiken)",
+    "avg_lin": [
+      0.1224,
+      0.0896,
+      0.0606
+    ]
+  },
+  "Leem": {
+    "id": "clay_plaster",
+    "name": "Clay Plaster",
+    "size_m": 2.0,
+    "resolution": "2k",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/clay_plaster",
+    "use": "MI_Leem: lemen vakken in vakwerk, leemwanden",
+    "avg_lin": [
+      0.1712,
+      0.1011,
+      0.0413
+    ]
+  },
+  "Riet": {
+    "id": "riet_01",
+    "name": "Riet 01",
+    "size_m": 2.5,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/riet_01",
+    "use": "MI_Riet: rieten daken (oud, grijs verweerd)",
+    "avg_lin": [
+      0.1213,
+      0.1067,
+      0.0898
+    ]
+  },
+  "Pannen": {
+    "id": "roof_09",
+    "name": "Roof 09",
+    "size_m": 4.0,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/roof_09",
+    "use": "MI_Pannen: gebakken pannen (oud, rood-bruin)",
+    "avg_lin": [
+      0.2578,
+      0.1875,
+      0.1291
+    ]
+  },
+  "Leien": {
+    "id": "roof_slates_02",
+    "name": "Roof Slates 02",
+    "size_m": 3.0,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/roof_slates_02",
+    "use": "MI_Leien: leien daken (kerk, rijke huizen)",
+    "avg_lin": [
+      0.2939,
+      0.2503,
+      0.1896
+    ]
+  },
+  "Zandsteen": {
+    "id": "worn_rock_natural_01",
+    "name": "Worn Rock Natural 01",
+    "size_m": 2.0,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel",
+      "Dimitrios Savva"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/worn_rock_natural_01",
+    "use": "MI_Zandsteen: Bentheimer dorpels, lijsten, omlijstingen",
+    "avg_lin": [
+      0.4026,
+      0.28,
+      0.1445
+    ]
+  },
+  "BaksteenDetail": {
+    "id": "medieval_red_brick",
+    "name": "Medieval Red Brick",
+    "size_m": 2.0,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/medieval_red_brick",
+    "use": "donor steenoppervlak voor MI_Baksteen_* (gen_materials_1535.py)",
+    "avg_lin": [
+      0.2301,
+      0.132,
+      0.0851
+    ]
   }
 }

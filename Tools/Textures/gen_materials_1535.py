@@ -7,9 +7,15 @@ Genereert historische oppervlakken voor 1535 als PBR-texturen (naadloos herhalen
   Tufsteen         romaanse kerktoren: grijsbeige blokken in onregelmatige lagen
   Leien            rechthoekige leien (kerkdaken)
   Zandsteen        Bentheimer zandsteen (omlijstingen, afdekkingen)
-  Tufsteen         romaanse kerktoren: grijsbeige blokken in onregelmatige lagen
-  Leien            rechthoekige leien (kerkdaken)
-  Zandsteen        Bentheimer zandsteen (omlijstingen, afdekkingen)
+  IJzer, Aardewerk, Linnen   rekwisieten; Ruis = T_Ruis (variatie op grote schaal)
+Riet, Pannen, Leien en Zandsteen zijn sinds v2 (2026-11-07) vervangen door fotoscans
+(Tools/Textures/download_building_textures.py); de versies hier blijven de terugval als een fotoscan ontbreekt.
+
+Baksteen v2 (2026-11-07): het verband, de maat en de kleur per steen (rode rivierklei, ovenvariatie) komen van hier; het
+steenoppervlak (korrel, putjes, brandvlekken, reliëf, ruwheid) wordt per steen uit de fotoscan medieval_red_brick
+(Poly Haven, CC0) gehaald (losse stenen herkend op de hoogtekaart, uitsnede zonder voeg, willekeurig per steen, soms
+gespiegeld). De voeg is platvol (kalk, zandkorrels, hier en daar over de steenrand gesmeerd), en de AO heeft een extra
+holteterm in de voegen (het materiaal laat mos daar beginnen). Berekend op 4K, opgeslagen op 2K (VRAM).
 Per oppervlak: <naam>_D.png (kleur, sRGB), _N.png (normal, DirectX), _ARM.png (AO/ruwheid/metaal), _H.png (hoogte)
 en tile.json met de maat van één tegel in meters (het materiaal schaalt daarop).
 
@@ -56,12 +62,15 @@ def ao_from_height(h):
     return np.clip(1.0 - np.maximum(blur - h, 0) * 3.0, 0.4, 1.0)
 
 
-def save(name, color_lin, height, rough, size_m, normal_strength, metal=None):
+def save(name, color_lin, height, rough, size_m, normal_strength, metal=None, ao_mul=None):
+    """ao_mul: extra holte-AO (0..1, vermenigvuldigd); het materiaal laat mos in de holtes (lage AO) beginnen."""
     folder = OUT / name
     folder.mkdir(parents=True, exist_ok=True)
     Image.fromarray(lin_to_srgb8(color_lin), "RGB").save(folder / f"T_{name}_D.png")
     Image.fromarray(normal_dx(height, normal_strength), "RGB").save(folder / f"T_{name}_N.png")
     ao = ao_from_height(height)
+    if ao_mul is not None:
+        ao = np.clip(ao * ao_mul, 0.2, 1.0)
     arm = np.stack([ao, np.clip(rough, 0, 1), np.zeros_like(ao) if metal is None else np.clip(metal, 0, 1)], -1)
     Image.fromarray((arm * 255).round().astype("u1"), "RGB").save(folder / f"T_{name}_ARM.png")
     hn = (height - height.min()) / (height.max() - height.min() + 1e-9)
@@ -70,8 +79,88 @@ def save(name, color_lin, height, rough, size_m, normal_strength, metal=None):
     print(f"{name}: {size_m[0]} x {size_m[1]} m")
 
 
+# --- fotoscan-donor voor het steenoppervlak ---------------------------------------------------
+DONOR = REPO / "Art/Textures/Shared/Bouw/medieval_red_brick"     # Tools/Textures/download_building_textures.py
+
+
+def brick_donor(seed=5):
+    """Losse stenen uit de fotoscan medieval_red_brick (Poly Haven, CC0): per steen een uitsnede (binnenkant, zonder
+    voeg en rand) van kleurverhouding (kleur / gemiddelde van die steen), hoogtedetail en ruwheid. Het verband van de
+    fotoscan (halfsteens) wordt niet gebruikt; alleen het oppervlak. None als de fotoscan ontbreekt."""
+    files = {k: DONOR / f"medieval_red_brick_{k}_2k.jpg" for k in ("diff", "disp", "arm")}
+    if not all(f.exists() for f in files.values()):
+        print("LET OP: fotoscan medieval_red_brick ontbreekt (download_building_textures.py); baksteen zonder fotodetail")
+        return None
+    diff = srgb_to_lin(np.asarray(Image.open(files["diff"]).convert("RGB"), dtype="f4")).astype("f4")
+    disp = np.asarray(Image.open(files["disp"]).convert("L"), dtype="f4") / 255.0
+    rough = np.asarray(Image.open(files["arm"]).convert("RGB"), dtype="f4")[..., 1] / 255.0
+    # stenen = hoger dan de omgeving (de voeg ligt terug); kleine stukjes en aan elkaar gegroeide stenen weg
+    loc = ndimage.gaussian_filter(disp, 1.5) - ndimage.gaussian_filter(disp, 25)
+    m = ndimage.binary_opening(loc > 0.0, iterations=2)
+    lab, n = ndimage.label(m)
+    patches = []
+    for i, o in enumerate(ndimage.find_objects(lab)):
+        h, w = o[0].stop - o[0].start, o[1].stop - o[1].start
+        if not (25 < h < 90 and 80 < w < 300) or (lab[o] == i + 1).sum() < 0.6 * h * w:
+            continue
+        # binnenkant: 18% van de lengte en 25% van de hoogte van de rand af (geen voeg/afgebrokkelde rand)
+        y0, y1 = o[0].start + int(h * 0.25), o[0].stop - int(h * 0.25)
+        x0, x1 = o[1].start + int(w * 0.18), o[1].stop - int(w * 0.18)
+        c = diff[y0:y1, x0:x1]
+        mean = c.reshape(-1, 3).mean(0) + 1e-4
+        ratio = np.clip(c / mean, 0.35, 1.9)
+        hd = disp[y0:y1, x0:x1]
+        patches.append((ratio, hd - hd.mean(), rough[y0:y1, x0:x1]))
+    if len(patches) < 20:
+        print(f"LET OP: maar {len(patches)} stenen in de fotoscan gevonden; baksteen zonder fotodetail")
+        return None
+    ph = max(q[0].shape[0] for q in patches)
+    pw = max(q[0].shape[1] for q in patches)
+    n = len(patches)
+    R = np.ones((n, ph, pw, 3), "f4"); D = np.zeros((n, ph, pw), "f4"); G = np.full((n, ph, pw), 0.85, "f4")
+    sizes = np.zeros((n, 2), "i4")
+    for k, (r, d, g) in enumerate(patches):
+        R[k, :r.shape[0], :r.shape[1]] = r; D[k, :d.shape[0], :d.shape[1]] = d; G[k, :g.shape[0], :g.shape[1]] = g
+        sizes[k] = r.shape[:2]
+    print(f"  fotodonor: {n} stenen (gem. {sizes[:, 0].mean():.0f} x {sizes[:, 1].mean():.0f} px)")
+    return dict(R=R, D=D, G=G, sizes=sizes, rng=np.random.default_rng(seed))
+
+
+def sample_donor(donor, brick_id, u, v, aspect):
+    """Per pixel van een steen (u, v = 0..1 over lengte/hoogte; aspect = lengte/hoogte van de steen) een pixel uit een
+    willekeurige donorsteen (vast per steen-id, soms gespiegeld). Een kop (kort) neemt een kortere uitsnede, zodat de
+    korrel niet uitgerekt wordt. Bilineair. Geeft (kleurverhouding, hoogtedetail, ruwheid)."""
+    rng = donor["rng"]
+    sizes = donor["sizes"]
+    ids, inv = np.unique(brick_id, return_inverse=True)
+    inv = inv.reshape(brick_id.shape)
+    pick = rng.integers(0, len(sizes), size=len(ids))
+    flip_x = rng.random(len(ids)) < 0.5
+    flip_y = rng.random(len(ids)) < 0.3
+    start = rng.random(len(ids))
+    k = pick[inv]
+    hh = sizes[k, 0].astype("f4")
+    ww = sizes[k, 1].astype("f4")
+    # breedte van de uitsnede: zelfde verhouding als de steen (in donorpixels), hooguit de hele donorsteen
+    rw = np.minimum(ww, hh * aspect)
+    x0 = start[inv] * (ww - rw)
+    uu = np.where(flip_x[inv], 1.0 - u, u)
+    vv = np.where(flip_y[inv], 1.0 - v, v)
+    fx = x0 + np.clip(uu, 0, 1) * (rw - 1)
+    fy = np.clip(vv, 0, 1) * (hh - 1)
+    ix = np.floor(fx).astype("i4"); iy = np.floor(fy).astype("i4")
+    ax = (fx - ix).astype("f4"); ay = (fy - iy).astype("f4")
+    ix1 = np.minimum(ix + 1, ww.astype("i4") - 1); iy1 = np.minimum(iy + 1, hh.astype("i4") - 1)
+
+    def bil(arr):
+        a, b = (ax[..., None], ay[..., None]) if arr.ndim == 4 else (ax, ay)
+        return (arr[k, iy, ix] * (1 - a) * (1 - b) + arr[k, iy, ix1] * a * (1 - b)
+                + arr[k, iy1, ix] * (1 - a) * b + arr[k, iy1, ix1] * a * b)
+    return bil(donor["R"]), bil(donor["D"]), bil(donor["G"])
+
+
 # --- baksteen in staand verband ------------------------------------------------------------
-def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed, res=4096):
+def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed, res=4096, out_res=2048):
     global RES
     RES_saved, RES = RES, res
     rng = np.random.default_rng(seed)
@@ -103,12 +192,13 @@ def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed, res=4096):
     base = {}
     for b in ids:
         r = rng.random()
-        if r < 0.04:
-            c = srgb_to_lin((88, 46, 42)) * rng.uniform(0.8, 1.1)        # overbakken, paarsbruin
-        elif r < 0.06:
-            c = srgb_to_lin((168, 112, 76)) * rng.uniform(0.9, 1.05)     # ondergebakken, geler
+        if r < 0.03:
+            # overbakken, paarsbruin; v2: minder donker (review 2026-11-06: harde donkere 'accentstenen' lezen modern)
+            c = srgb_to_lin((114, 60, 48)) * rng.uniform(0.85, 1.05)
+        elif r < 0.045:
+            c = srgb_to_lin((152, 102, 72)) * rng.uniform(0.85, 1.0)     # ondergebakken, geler (v2: minder licht)
         else:
-            c = srgb_to_lin((150, 70, 48)) * rng.uniform(0.75, 1.2) * np.array([1, rng.uniform(0.9, 1.1), rng.uniform(0.85, 1.15)])
+            c = srgb_to_lin((142, 68, 50)) * rng.uniform(0.78, 1.15)   # v2: iets doffer rood-bruin * np.array([1, rng.uniform(0.9, 1.1), rng.uniform(0.85, 1.15)])
         base[b] = c
     lut_keys = np.array(list(base.keys()))
     lut_vals = np.array(list(base.values()))
@@ -117,32 +207,61 @@ def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed, res=4096):
     brick_col = lut_vals[order][pos]
     grain = tile_noise((Hp, Wp), 1.2, rng)[..., None]
     blotch = tile_noise((Hp, Wp), 18, rng)[..., None]
-    brick_col = brick_col * (0.82 + 0.25 * grain) * (0.9 + 0.2 * blotch)
+    # fotoscan-detail (v2, 2026-11-07): korrel, putjes, brandvlekken en ruwheid van echte handgevormde stenen; de kleur
+    # per steen (rode rivierklei) en het verband blijven van ons. Zonder donor: de oude synthetische korrel.
+    donor = brick_donor(seed)
+    photo_h = photo_r = None
+    if donor is not None:
+        u = np.where(header, in_brick_x / W, in_brick_x / L)
+        v = in_course_y / H
+        ratio, photo_h, photo_r = sample_donor(donor, brick_id, u, v, np.where(header, W / H, L / H))
+        brick_col = brick_col * ratio * (0.95 + 0.1 * grain) * (0.9 + 0.2 * blotch)
+        del ratio, u, v
+    else:
+        brick_col = brick_col * (0.82 + 0.25 * grain) * (0.9 + 0.2 * blotch)
     # verloop per steen (ongelijk gebakken) en donkere randen/afgebrokkelde hoeken
     gx = np.where(header, in_brick_x / W, in_brick_x / L)
     tilt = ((brick_id * 7919) % 97) / 97.0 - 0.5
     brick_col = brick_col * (1.0 + 0.18 * tilt[..., None] * (gx[..., None] - 0.5))
     chip = (edge < 0.6) & (tile_noise((Hp, Wp), 2.5, rng) > 0.72)
     brick_col = brick_col * np.where(chip[..., None], 0.7, 1.0)
-    # kalkmortel, verweerd: grijzer en vuiler dan nieuw
-    mortar = srgb_to_lin((164, 156, 140)) * (0.7 + 0.35 * tile_noise((Hp, Wp), 2, rng)[..., None]) * (0.85 + 0.2 * blotch)
-    color = np.where(is_brick[..., None], brick_col, mortar)
-    # hoogte: steen 4 mm boven de voeg, afgeronde rand (3 mm), putjes
+    # kalkmortel, platvol afgestreken (referentieboek §4.2: geen uitgesneden voeg vóór ~1650): de specie ligt bijna
+    # gelijk met de steen en is hier en daar over de steenrand gesmeerd. Gebroken wit met zandkorrels, verweerd/vuil.
+    sand = tile_noise((Hp, Wp), 0.7, rng)[..., None]
+    mortar = (srgb_to_lin((176, 168, 150)) * (0.72 + 0.3 * tile_noise((Hp, Wp), 2, rng)[..., None])
+              * (0.9 + 0.15 * sand) * (0.85 + 0.2 * blotch))
+    smear = is_brick & (edge < 0.25) & (tile_noise((Hp, Wp), 3.0, rng) > 0.6)    # specie over de rand
+    mortar_mask = ~is_brick | smear
+    color = np.where(mortar_mask[..., None], mortar, brick_col)
+    # hoogte: steen ~1,5 mm boven de (platvolle) voeg, afgeronde rand, putjes; fotoscan-reliëf op de steen
     bevel = np.clip(edge / 0.3, 0, 1)
     pits = (tile_noise((Hp, Wp), 0.8, rng) > 0.86) * 0.08
-    height = np.where(is_brick & ~chip, 0.4 * np.sqrt(bevel) - pits, 0.05 * tile_noise((Hp, Wp), 1, rng))
+    brick_h = 0.15 * np.sqrt(bevel) - pits
+    if photo_h is not None:
+        brick_h = brick_h + photo_h * 0.6 * bevel          # disp-detail (rond 0) -> enkele mm reliëf op de steen
+    mortar_h = 0.03 + 0.03 * tile_noise((Hp, Wp), 1, rng) + 0.02 * sand[..., 0]
+    height = np.where(is_brick & ~chip & ~smear, brick_h, np.where(smear, 0.13, mortar_h))
+    # holte-AO: voegen en afgebrokkelde hoeken donkerder (mos begint daar, zie M_EW_Surface)
+    cavity = ndimage.gaussian_filter(mortar_mask.astype("f4") * 0.6 + chip * 0.4, 1.5, mode="wrap")
+    ao_mul = 1.0 - 0.45 * cavity
     # vuil en verwering over de hele muur (grote vlekken)
     color = color * (0.8 + 0.3 * tile_noise((Hp, Wp), 60, rng)[..., None])
     height = height * px_per_cm          # in pixels
-    rough = np.where(is_brick, 0.82 + 0.1 * grain[..., 0], 0.93)
+    if photo_r is not None:
+        rough = np.where(is_brick, np.clip(0.55 + 0.45 * photo_r, 0.7, 0.98), 0.93)
+    else:
+        rough = np.where(is_brick, 0.82 + 0.1 * grain[..., 0], 0.93)
+    rough = np.where(smear, 0.93, rough)
     size = [round(tile_w / 100.0, 4), round(tile_h / 100.0, 4)]
     img_size = (Wp, Hp)
-    # naar vierkant RES x RES (materiaal gebruikt de echte maat uit tile.json)
+    # naar vierkant OUT_RES x OUT_RES (materiaal gebruikt de echte maat uit tile.json). Berekend op 4K, opgeslagen op 2K
+    # (v2, 2026-11-07: VRAM-budget; 2K over 3,6 m = ~570 px/m, genoeg op loopafstand)
+    RES = out_res
     def sq(a):
         if a.ndim == 3:
-            return np.stack([np.asarray(Image.fromarray(a[..., i].astype("f4")).resize((RES, RES), Image.BILINEAR)) for i in range(a.shape[2])], -1)
+            return np.stack([np.asarray(Image.fromarray(a[..., i].astype("f4")).resize((RES, RES), Image.LANCZOS)) for i in range(a.shape[2])], -1)
         return np.asarray(Image.fromarray(a.astype("f4")).resize((RES, RES), Image.BILINEAR))
-    save(name, sq(color), sq(height) * RES / max(img_size), sq(rough), size, 1.0)
+    save(name, sq(color), sq(height) * RES / max(img_size), sq(rough), size, 1.0, ao_mul=sq(ao_mul))
     RES = RES_saved
 
 

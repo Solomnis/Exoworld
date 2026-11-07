@@ -290,6 +290,13 @@ def _join_meshes(meshes, name):
     bm.free()
     for mat in combined:
         out.materials.append(mat)
+    # Kleurattribuut na het samenvoegen weer actief zetten (bmesh -> mesh laat dat leeg). 'Verwering' (huizen,
+    # 2026-11-07) gaat voor; de FBX-export schrijft vertexkleur als sRGB (standaard, wilde flora rekent daarop).
+    attrs = out.color_attributes
+    if len(attrs):
+        name = "Verwering" if "Verwering" in attrs else attrs[0].name
+        attrs.active_color = attrs[name]
+        attrs.render_color_index = attrs.find(name)
     return out
 
 
@@ -351,6 +358,8 @@ def export_asset(a: Asset, out_fbx: Path):
             bake_space_transform=False,
             use_mesh_modifiers=False,      # al toegepast in _evaluated_mesh
             mesh_smooth_type="FACE",
+            colors_type="SRGB",            # standaard; M_EW_Surface/M_EW_FoliageVC rekenen met gamma 2,2
+            prioritize_active_color=True,  # actieve kleurattribuut (bv. 'Verwering') als eerste FBX-laag
             use_tspace=True,
             use_triangles=False,
             use_custom_props=False,

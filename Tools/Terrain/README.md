@@ -18,6 +18,10 @@ Bodemmaskers (`build_hattem_landmask.py`): `landmask_4096.png` (R modder, G zand
 `landmask2_4096.png` (R heide, G akker/enk, B ploegrichting van de akkerstrook (0 = geen enk), A akkerrand). Beide gebruikt
 door `Tools/Unreal/setup_landscape_material.py` (bodemlagen + grassoorten) en `build_hattem_scatter.py` (keien, houtwallen).
 De laag Akker (`forest_ground_06`) komt van `download_ground_textures.py`.
+Gevelstrook (2026-11-07): rond alle gebouwvoetprints (huizen, boerderijen, kasteel, kerk, torens, muur) zet het masker een
+vuile strook pad (A) van 30-50 cm (+ ~45 cm uitloop) op volle resolutie, zodat er geen gras tegen de gevels groeit; binnen de
+muur zijn de huizen niet meer uit het padmasker geknipt. Daarna opnieuw `setup_landscape_material.py` in de editor.
+Gebouwtexturen: `Tools/Textures/download_building_textures.py` (fotoscans) en `Tools/Textures/gen_materials_1535.py`.
 
 ## Hoogtes wijzigen in het bestaande landschap (zonder `--rebuild`)
 `setup_hattem_map.py --rebuild` gooit alle actors weg. Om alleen de hoogtes te vervangen (water graven/dichten):

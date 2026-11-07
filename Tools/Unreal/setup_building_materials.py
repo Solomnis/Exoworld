@@ -3,10 +3,29 @@ Bouwmaterialen 1535 in Unreal: hoofdmateriaal M_EW_Surface (kleur/normal/ARM, te
 instantie per oppervlak, en M_EW_GlasInLood (ruitjes van lood, procedureel).
 
 Bronnen:  Art/Textures/Era1500/<naam>/T_<naam>_D/N/ARM.png + tile.json  (Tools/Textures/gen_materials_1535.py)
-          Art/Textures/Shared/Bouw/<id>/...  (Tools/Terrain/download_ground_textures.py --bouw, Poly Haven CC0)
+          Art/Textures/Shared/Bouw/<id>/... + sources.json  (Tools/Textures/download_building_textures.py, Poly Haven CC0)
 Instanties (namen = materiaalslots in Blender): MI_Baksteen_Klein, MI_Baksteen_Groot, MI_Riet, MI_Pannen,
 MI_Tufsteen, MI_Leien, MI_Zandsteen, MI_Eiken, MI_Leem, MI_GlasInLood.  Meshes hebben UV's op wereldmaat (1 UV = 1 m).
 Weer: bestaat MF_EW_Nat (setup_weather_assets.py), dan hangt die in M_EW_Surface (parameters Natgevoeligheid, NatGlans).
+
+Texturen v2 (2026-11-07): fotoscans (Poly Haven, 2K) voor eiken, leem, riet, pannen, leien en zandsteen (sources.json,
+rol -> id); baksteen blijft ons eigen staand verband (gen_materials_1535.py) met het steenoppervlak uit een fotoscan.
+Ontbreekt een fotoscan, dan valt de instantie terug op de gegenereerde texture.
+
+Verwering v2 (2026-11-07), afspraak met hattem_houses.py: vertexkleur (lineair geschreven in Blender)
+    R = vuil/vocht onderaan + regenstrepen, G = mos/algen, B = roet, A = ouderdom per huis.
+  - Static switch `GebruikVerwering` (groep Verwering): standaard UIT in M_EW_Surface; dit script zet hem AAN op de
+    gebouwinstanties (niet op IJzer/Aardewerk/Linnen). Uit = exact het oude materiaal (geen extra shaderkosten).
+  - Wit-regel: alle vier kanalen >= 0,985 (een mesh zonder vertexkleur levert in Unreal (1,1,1,1)) = géén verwering.
+    Een huis haalt die waarde nooit: A (ouderdom) is 0,2-0,9. Zo worden kerk, poort, boerderij en rekwisieten (zonder
+    vertexkleur) nooit vies, ook als iemand de switch per ongeluk aanzet.
+  - `VerweringGamma` (standaard 2,2): ew_pipeline.py exporteert FBX met Blenders standaard colors_type='SRGB'; Unreal
+    zet de 8-bitswaarde ongewijzigd in de vertexbuffer, dus het materiaal krijgt sRGB-gecodeerde getallen. 2,2 maakt ze
+    weer lineair (zoals in Blender geschreven). Exporteert de pipeline ooit LINEAR, zet dan VerweringGamma op 1.
+  - Vuil = donkerder/bruiner + ruwer (opgebroken met verticale strepen), mos = groenbruin, begint in de holtes (lage AO
+    van de texture: voegen, tussen pannen) en op naar boven gerichte vlakken, roet = zwart en mat, ouderdom = ontkleuring
+    en vlekkerigheid. Natte delen: de natgevoeligheid stijgt met vuil/mos (MF_EW_Nat blijft gewoon werken).
+  - Werkt met Nanite (alleen pixelshader, geen WPO).
 
 Gebruik (editor):  py "<repo>/Tools/Unreal/setup_building_materials.py"
 """
@@ -64,6 +83,111 @@ def weer_lib():
 # natheid per oppervlak: (gevoeligheid = hoeveel donkerder, glans = hoeveel gladder); standaard (1, 1)
 NAT = {"Riet": (1.0, 0.25), "Linnen": (0.9, 0.15), "IJzer": (0.15, 0.9), "Leien": (0.6, 1.0), "Pannen": (0.9, 0.9),
        "Eiken": (0.9, 0.6), "Leem": (1.0, 0.5)}
+
+
+# --- verwering (HLSL voor Custom-knopen; ingangen zie verwering()) -------------------------------------------------
+# VC = vertexkleur RGB, VA = alfa, AO = texture-AO, Nw = normaal (wereld), Nf = ruis in UV (~1,7 m; r/g/b = fijn/middel/grof),
+# Ns = ruis in verticale strepen (UV x 0,45 m, y 5 m), S/Kv/Km/Kr = sterktes, Gam = gamma van de vertexkleur.
+VERWERING_BASIS = "\n".join([
+    "float4 v = float4(VC.rgb, VA);",
+    "// wit-regel: geen vertexkleur in de mesh = (1,1,1,1) = geen verwering",
+    "float wit = step(0.985, min(min(v.r, v.g), min(v.b, v.a)));",
+    "float k = (1.0 - wit) * S;",
+    "v = exp2(Gam * log2(max(saturate(v), 1e-5)));",
+    "float cav = saturate((1.0 - AO) * 2.5);",
+    "float up = saturate(Nw.z);",
+    "float vuil = saturate((v.r * (0.7 + 0.6 * Ns.r) - (1.0 - Nf.g) * 0.2) * 1.5) * k * Kv;",
+    "float mos = saturate((v.g * (0.5 + 1.0 * cav + 0.5 * up) - (1.0 - Nf.r) * 0.6) * 2.5) * k * Km;",
+    "float roet = saturate((v.b * (0.75 + 0.5 * Nf.g) - 0.08) * 1.5) * k * Kr;",
+    "float oud = saturate(v.a) * k;",
+])
+VERWERING_KLEUR = VERWERING_BASIS + "\n" + "\n".join([
+    "float3 c = C;",
+    "float l = dot(c, float3(0.3, 0.59, 0.11));",
+    "c = lerp(c, l * float3(1.04, 1.0, 0.92), saturate(oud * 0.4));      // ontkleuring",
+    "c *= 1.0 + (Nf.b - 0.5) * 0.4 * oud;                                   // vlekkerig",
+    "c = lerp(c, c * float3(0.40, 0.34, 0.27) + float3(0.020, 0.016, 0.011), vuil);   // donkerder, bruiner (modder)",
+    "c = lerp(c, MK.rgb * (0.65 + 0.7 * Nf.g), mos);",
+    "c = lerp(c, RK.rgb * (0.75 + 0.5 * Nf.r), roet);",
+    "return max(c, 0.0);",
+])
+VERWERING_RUWHEID = VERWERING_BASIS + "\n" + "\n".join([
+    "float r = R;",
+    "r = lerp(r, saturate(r * 1.1 + 0.08), vuil);",
+    "r = lerp(r, 0.96, mos);",
+    "r = lerp(r, 0.93, roet);",
+    "return saturate(r + 0.04 * oud);",
+])
+VERWERING_NAT = VERWERING_BASIS + "\nreturn G * (1.0 + 0.6 * vuil + 0.4 * mos);"
+VERWERING_INGANGEN = ("VC", "VA", "AO", "Nw", "Nf", "Ns", "S", "Kv", "Km", "Kr", "Gam", "MK", "RK")
+
+
+def custom_node(mat, code, out_type, inputs, x, y, desc=""):
+    """Custom-HLSL-knoop; inputs = [(naam, expressie, uitgang)]. Meldt mislukte verbindingen."""
+    c = expr(mat, unreal.MaterialExpressionCustom, x, y)
+    c.set_editor_property("code", code)
+    c.set_editor_property("output_type", out_type)
+    c.set_editor_property("description", desc)
+    cis = []
+    for n, _, _ in inputs:
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); cis.append(ci)
+    c.set_editor_property("inputs", cis)
+    for n, e, o in inputs:
+        if not mel.connect_material_expressions(e, o, c, n):
+            unreal.log_error(f"[EW] verwering: verbinding {desc}.{n} mislukt")
+    return c
+
+
+def static_switch(mat, true_src, false_src, x, y, true_out="", false_out=""):
+    """StaticSwitchParameter 'GebruikVerwering' (alle knopen met deze naam delen één waarde per instantie)."""
+    sw = expr(mat, unreal.MaterialExpressionStaticSwitchParameter, x, y)
+    sw.set_editor_property("parameter_name", "GebruikVerwering")
+    sw.set_editor_property("default_value", False)
+    sw.set_editor_property("group", "Verwering")
+    ok = mel.connect_material_expressions(true_src, true_out, sw, "True")
+    ok &= mel.connect_material_expressions(false_src, false_out, sw, "False")
+    if not ok:
+        unreal.log_error("[EW] verwering: static switch niet (helemaal) verbonden")
+    return sw
+
+
+def verwering(mat, uv, ao_src, ruis):
+    """Maakt de gedeelde ingangen voor de verwering. Geeft een lijst [(naam, expressie, uitgang)] voor custom_node()."""
+    def sp(name, value, y, group="Verwering"):
+        e = expr(mat, unreal.MaterialExpressionScalarParameter, -900, y)
+        e.set_editor_property("parameter_name", name); e.set_editor_property("default_value", value)
+        e.set_editor_property("group", group)
+        return e
+
+    def vp(name, rgb, y):
+        e = expr(mat, unreal.MaterialExpressionVectorParameter, -900, y)
+        e.set_editor_property("parameter_name", name)
+        e.set_editor_property("default_value", unreal.LinearColor(*rgb, 1))
+        e.set_editor_property("group", "Verwering")
+        return e
+
+    def ruis_uv(sx, sy, y):
+        k = expr(mat, unreal.MaterialExpressionConstant2Vector, -1250, y + 60)
+        k.set_editor_property("r", 1.0 / sx); k.set_editor_property("g", 1.0 / sy)
+        m = expr(mat, unreal.MaterialExpressionMultiply, -1100, y)
+        mel.connect_material_expressions(uv, "", m, "A"); mel.connect_material_expressions(k, "", m, "B")
+        s = expr(mat, unreal.MaterialExpressionTextureSample, -950, y)
+        s.set_editor_property("texture", ruis)
+        s.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+        s.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS)
+        mel.connect_material_expressions(m, "", s, "UVs")
+        return s
+
+    vc = expr(mat, unreal.MaterialExpressionVertexColor, -900, 1600)
+    nw = expr(mat, unreal.MaterialExpressionVertexNormalWS, -900, 1700)
+    nf = ruis_uv(1.7, 1.7, 1800)            # vlekken (mos, vuil, ouderdom)
+    ns = ruis_uv(0.45, 5.0, 1950)           # verticale strepen (regen langs de gevel)
+    # mos (lineair): donker groenbruin; roet: bijna zwart
+    return [("VC", vc, ""), ("VA", vc, "A"), ("AO", ao_src[0], ao_src[1]), ("Nw", nw, ""), ("Nf", nf, "RGB"),
+            ("Ns", ns, "RGB"), ("S", sp("Verwering", 1.0, 2100), ""), ("Kv", sp("Verwering_Vuil", 1.0, 2170), ""),
+            ("Km", sp("Verwering_Mos", 1.0, 2240), ""), ("Kr", sp("Verwering_Roet", 1.0, 2310), ""),
+            ("Gam", sp("VerweringGamma", 2.2, 2380), ""), ("MK", vp("MosKleur", (0.045, 0.062, 0.022), 2450), ""),
+            ("RK", vp("RoetKleur", (0.018, 0.016, 0.015), 2550), "")]
 
 
 def recreate(name, factory, cls):
@@ -149,6 +273,15 @@ def master_surface(defaults, ruis):
     rmul = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 760); rmul.set_editor_property("parameter_name", "Ruwheid"); rmul.set_editor_property("default_value", 1.0)
     rough = expr(mat, unreal.MaterialExpressionMultiply, -500, 200)
     mel.connect_material_expressions(samples["ARM"], "G", rough, "A"); mel.connect_material_expressions(rmul, "", rough, "B")
+    # verwering uit de vertexkleur (zie de kop van dit bestand); achter een static switch, zodat instanties zonder
+    # verwering (rekwisieten) precies het oude, goedkopere materiaal houden
+    CT = unreal.CustomMaterialOutputType
+    w_in = verwering(mat, uv, (samples["ARM"], "R"), ruis)
+    w_col = custom_node(mat, VERWERING_KLEUR, CT.CMOT_FLOAT3, [("C", col, "")] + w_in, -300, 1600, "verwering kleur")
+    w_rough = custom_node(mat, VERWERING_RUWHEID, CT.CMOT_FLOAT1, [("R", rough, "")] + w_in, -300, 1800,
+                          "verwering ruwheid")
+    col = static_switch(mat, w_col, col, -100, -300)
+    rough = static_switch(mat, w_rough, rough, -100, 200)
     mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(samples["Normal"], "RGB", unreal.MaterialProperty.MP_NORMAL)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
@@ -163,7 +296,10 @@ def master_surface(defaults, ruis):
         glans = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1380)
         glans.set_editor_property("parameter_name", "NatGlans"); glans.set_editor_property("default_value", 1.0)
         glans.set_editor_property("group", "Weer")
-        weer["nat_aansluiten"](mat, {"Gevoeligheid": (gev, ""), "Glans": (glans, "")}, 0, 0)
+        # met verwering: vuile/bemoste delen worden sneller nat (alleen als GebruikVerwering aan staat)
+        w_gev = custom_node(mat, VERWERING_NAT, CT.CMOT_FLOAT1, [("G", gev, "")] + w_in, -300, 2000, "verwering nat")
+        gev_sw = static_switch(mat, w_gev, gev, -100, 1300)
+        weer["nat_aansluiten"](mat, {"Gevoeligheid": (gev_sw, ""), "Glans": (glans, "")}, 200, 0)
     mat.set_editor_property("used_with_nanite", True)
     mel.recompile_material(mat); eal.save_loaded_asset(mat)
     return mat
@@ -307,9 +443,14 @@ def world_brick(gen_entry):
     return mat
 
 
-def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0)):
+def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0), verwering=True):
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
+    # static switch: verwering uit de vertexkleur (gebouwen aan, rekwisieten uit); werkt de instantie zelf bij
+    # let op: de setter geeft in UE 5.8 altijd False terug (bResult wordt nooit gezet) -> de waarde nalezen
+    mel.set_material_instance_static_switch_parameter_value(mi, "GebruikVerwering", bool(verwering))
+    if mel.get_material_instance_static_switch_parameter_value(mi, "GebruikVerwering") != bool(verwering):
+        unreal.log_warning(f"[EW] {name}: GebruikVerwering niet gezet")
     mel.set_material_instance_texture_parameter_value(mi, "Kleur", tex["D"])
     mel.set_material_instance_texture_parameter_value(mi, "Normal", tex["N"])
     mel.set_material_instance_texture_parameter_value(mi, "ARM", tex["ARM"])
@@ -325,9 +466,54 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
     eal.save_loaded_asset(mi)
 
 
+# Fotoscans (download_building_textures.py): rol -> (tint lineair, tegelmaat in m of None = maat van Poly Haven).
+# Tints brengen de gemiddelde kleur van de scan (sources.json avg_lin) naar de 1535-kleur van het referentieboek:
+#   eiken   0.12/0.09/0.06 -> grijzer verweerd eiken          leem  0.17/0.10/0.04 -> lichter, minder oranje (~0.22/0.16/0.09)
+#   riet    al grijsbruin verweerd (bijna neutraal)            pannen roof_09 -> roder, minder zalm (~0.25/0.12/0.07)
+#   leien   warm grijs -> donker blauwgrijs (~0.07/0.075/0.085) zandsteen geel -> grijs-crème Bentheimer (~0.33/0.29/0.21)
+# Pannen: roof_09 is 4 m met ~12 pannen per rij (33 cm); op 2,6 m geschaald -> ~22 cm, de maat van een oud-Hollandse pan.
+PHOTO = {
+    "Eiken": ((0.9, 0.98, 1.1), None),
+    "Leem": ((1.3, 1.6, 2.2), None),
+    "Riet": ((1.05, 1.0, 0.95), None),
+    "Pannen": ((0.95, 0.65, 0.55), 2.6),
+    "Leien": ((0.24, 0.30, 0.45), None),
+    "Zandsteen": ((0.82, 1.03, 1.45), None),
+}
+GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",
+             "Linnen")
+# rekwisieten: geen verwering (static switch uit)
+ZONDER_VERWERING = {"IJzer", "Aardewerk", "Linnen"}
+
+
+def photo_textures(sources):
+    """Rol -> (texturen, tegelmaat) voor de fotoscans die op schijf staan."""
+    out = {}
+    for layer, (tint, size_override) in PHOTO.items():
+        info = sources.get(layer)
+        if not info:
+            unreal.log_warning(f"[EW] fotoscan {layer} niet in sources.json (download_building_textures.py); gegenereerd")
+            continue
+        folder = BOUW / info["id"]
+        files = {k: folder / f"{info['id']}_{short}_2k.jpg" for k, short in (("D", "diff"), ("N", "nor_dx"), ("ARM", "arm"))}
+        if not all(f.exists() for f in files.values()):
+            unreal.log_warning(f"[EW] fotoscan {info['id']} ontbreekt op schijf; {layer} gegenereerd")
+            continue
+        tex = {k: import_texture(files[k], f"{TEX_DIR}/{layer}", kind)
+               for k, kind in (("D", "color"), ("N", "normal"), ("ARM", "masks"))}
+        size = float(size_override or info["size_m"])
+        out[layer] = (tex, (size, size), tint)
+    return out
+
+
 def main():
+    sources_file = BOUW / "sources.json"
+    sources = json.loads(sources_file.read_text(encoding="utf-8")) if sources_file.exists() else {}
+    photo = photo_textures(sources)
     gen = {}
-    for name in ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk", "Linnen"):
+    for name in GEN_NAMES:
+        if name in photo:
+            continue
         folder = GEN / name
         tex = {k: import_texture(folder / f"T_{name}_{k}.png", f"{TEX_DIR}/{name}", kind)
                for k, kind in (("D", "color"), ("N", "normal"), ("ARM", "masks"))}
@@ -335,17 +521,18 @@ def main():
     ruis = import_texture(GEN / "Ruis" / "T_Ruis.png", f"{TEX_DIR}/Ruis", "masks")
     master = master_surface(gen["Baksteen_Klein"][0], ruis)
     # verschuiving per huis in hele stenen/pannen (m): strek + voeg, twee lagen; pannen: dekbreedte, latafstand
+    # (alleen voor de gegenereerde texturen; fotoscans schuiven vrij)
     modules = {"Baksteen_Klein": (0.24, 0.12), "Baksteen_Groot": (0.30, 0.18), "Pannen": (0.20, 0.28), "Riet": (0.0, 0.0),
                "Tufsteen": (0.0, 0.0), "Leien": (0.0, 2.0 / 14), "Zandsteen": (0.0, 0.0),
                "IJzer": (0.0, 0.0), "Aardewerk": (0.0, 0.0), "Linnen": (0.0, 0.0)}
     for name, (tex, size) in gen.items():
-        instance(f"MI_{name}", master, tex, size, module=modules[name], nat=NAT.get(name, (1.0, 1.0)))
-    sources = json.loads((BOUW / "sources.json").read_text(encoding="utf-8"))
-    for layer, tint in (("Eiken", (0.75, 0.7, 0.65)), ("Leem", (0.78, 0.68, 0.55))):   # eiken donkerder, leem okerkleurig
-        info = sources[layer]; folder = BOUW / info["id"]
-        tex = {k: import_texture(folder / f"{info['id']}_{short}_2k.jpg", f"{TEX_DIR}/{layer}", kind)
-               for k, short, kind in (("D", "diff", "color"), ("N", "nor_dx", "normal"), ("ARM", "arm", "masks"))}
-        instance(f"MI_{layer}", master, tex, (info["size_m"], info["size_m"]), tint, nat=NAT.get(layer, (1.0, 1.0)))
+        instance(f"MI_{name}", master, tex, size, module=modules[name], nat=NAT.get(name, (1.0, 1.0)),
+                 verwering=name not in ZONDER_VERWERING)
+    for layer, (tex, size, tint) in photo.items():
+        instance(f"MI_{layer}", master, tex, size, tint, nat=NAT.get(layer, (1.0, 1.0)))
+    if "Eiken" not in photo or "Leem" not in photo:
+        unreal.log_error("[EW] MI_Eiken/MI_Leem hebben geen texture: draai Tools/Textures/download_building_textures.py")
+    unreal.log_warning(f"[EW] fotoscans: {sorted(photo)}; gegenereerd: {sorted(gen)}")
     flame()
     world_brick(gen["Baksteen_Groot"])
     glass = glass_lead()

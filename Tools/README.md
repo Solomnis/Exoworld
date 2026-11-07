@@ -26,6 +26,7 @@ Art/Export/<Era>/<Categorie>/<Asset>.fbx + <Asset>.json (manifest)
 | Materialen | Slotnamen `M_*`/`MI_*`. Unreal koppelt een slot aan een bestaand asset met dezelfde naam |
 | Eenheden | Meters in Blender; de export zet dit om naar cm (1 UU = 1 cm). +X vooruit, Z omhoog |
 | Nanite | Standaard aan. Uitzetten met custom property `ew_nanite = 0` op de collectie |
+| Vertexkleur | Het actieve kleurattribuut gaat als eerste FBX-laag mee, als sRGB (materialen rekenen met gamma 2,2). Gebouwen: attribuut `Verwering` (R vuil/vocht, G mos, B roet, A ouderdom; zie `generators/hattem_houses.py`) |
 
 ## Validatie (`Tools/Blender/validate.py`)
 - **Fout:** verkeerde naam, geen render-mesh, geen UV-map, leeg materiaalslot, afmeting > 200 m of

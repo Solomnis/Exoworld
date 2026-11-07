@@ -20,6 +20,13 @@ Tweede masker (biodiversiteit, 2026-11-07): Art/Terrain/Hattem_1535/landmask2_40
   A = akkerrand (strook van ~2-3 m tussen de akkerstroken en langs de rand van de enk: korenbloem, klaproos, steentjes)
 Heide en akker liggen alleen op wat in het eerste masker gras is (rest), dus ze verdringen gras, geen modder/pad/bos.
 
+Gevelstrook (2026-11-07, visuele review: "groene rand langs de voet van elke gevel"): rond elke gebouwvoetprint (huizen,
+boerderijen, kasteel, kerk, torens, stadsmuur) ligt een vuile strook vastgetrapte grond (kanaal A = pad) van 30-50 cm
+breed (rafelig, ruis) die in ~45 cm uitloopt; gras (Weide: pas vanaf 60% zuivere grasbodem) begint daardoor op ~0,6-0,8 m
+van de muur. De strook wordt op de volle maskerresolutie (4096 px, ~0,5-0,6 m per texel) berekend, niet op het 1 m-raster.
+Binnen de muur zijn de huizen niet meer uit het padmasker geknipt: de oude uitsparing + erosie liet ~1 m gras rond elk huis.
+Heide/akker/akkerrand (masker 2) wijken op dezelfde strook.
+
 Gebruik:  python build_hattem_landmask.py   (na build_hattem_heightmap.py en build_hattem_blockout.py)
 """
 import json, math, urllib.request
@@ -147,6 +154,56 @@ def enk_en_heide(h, water, forest, sand, path, town, farms, X0, Y1, rng_seed=153
     return heath, akker, np.where(enk, (1 + angle * 254) / 255, 0.0), rand, stats
 
 
+GEVEL_STROOK_M = (0.30, 0.50)    # volle vuile strook langs de gevel (min..max, met ruis)
+GEVEL_UITLOOP_M = 0.45           # daarna in zoveel meter terug naar de bodem eromheen
+TOREN_DIAM_M = 7.0               # blokmodeltorens (setup_hattem_blockout.py: SM_Blockout_Tower 7 x 7 m)
+
+
+def rect_poly(cx, cy, L, Wd, ang_deg):
+    a = math.radians(ang_deg); c, s = math.cos(a), math.sin(a)
+    return [(cx + u * c - v * s, cy + u * s + v * c) for u, v in
+            ((-L / 2, -Wd / 2), (L / 2, -Wd / 2), (L / 2, Wd / 2), (-L / 2, Wd / 2))]
+
+
+def gevelstrook(blk, X0, Y1, W, H, size):
+    """Vuile strook rond gebouwvoetprints op het uitvoerraster (size x size). Geeft (strook 0..1, voetprint bool).
+    1 = onder het gebouw en tot 30-50 cm ervan af, daarna in GEVEL_UITLOOP_M naar 0."""
+    try:
+        from build_hattem_blockout import FARM_SIZES
+    except Exception:                                           # noqa: BLE001 (los te draaien zonder dat script)
+        FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0)}
+    sx, sy = W / size, H / size                                 # m per pixel (x oost, y zuid)
+
+    def p(x, y):
+        return ((x - X0) / sx, (Y1 - y) / sy)
+
+    img = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(img)
+    for hs in blk["houses"]:
+        d.polygon([p(*q) for q in rect_poly(*hs["center"], hs["length"], hs["width"], hs["yaw_deg"])], fill=255)
+    for f in blk.get("farms", []):
+        if "Boerderij" in f["model"]:                           # watermolen staat aan de beek (modder), niet nodig
+            L, Wd = FARM_SIZES[f["model"].split("_")[-1]]
+            d.polygon([p(*q) for q in rect_poly(*f["pos"], L, Wd, f["yaw_deg"])], fill=255)
+    c = blk.get("castle")
+    if c:
+        d.polygon([p(*q) for q in rect_poly(*c["center"], *c["size"], c["yaw_deg"])], fill=255)
+    if blk.get("church"):
+        d.polygon([p(*q) for q in blk["church"]["footprint"]], fill=255)
+    r = TOREN_DIAM_M / 2
+    for t in blk.get("towers", []):
+        tx, ty = p(*t["pos"])
+        d.ellipse([tx - r / sx, ty - r / sy, tx + r / sx, ty + r / sy], fill=255)
+    ring = [p(*q) for q in blk["ring"]]
+    wall_px = max(1, int(round(blk["wall"]["thickness"] / ((sx + sy) / 2))))
+    d.line(ring + ring[:1], fill=255, width=wall_px, joint="curve")
+    foot = np.asarray(img) > 0
+    dist = ndimage.distance_transform_edt(~foot, sampling=(sy, sx))      # meter tot de dichtstbijzijnde gevel
+    w0 = GEVEL_STROOK_M[0] + (GEVEL_STROOK_M[1] - GEVEL_STROOK_M[0]) * smooth_noise((size, size), 6, 21)
+    strook = np.clip(1.0 - (dist - w0) / GEVEL_UITLOOP_M, 0, 1)
+    return strook, foot
+
+
 def main():
     meta = json.loads((T / "heightmap.json").read_text(encoding="utf-8"))
     W, H = meta["width_px"], meta["height_px"]
@@ -181,11 +238,8 @@ def main():
     img = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(img)
     d.polygon([px(*p) for p in blk["ring"]], fill=255)
-    for hs in blk["houses"]:
-        (cx, cy), L, Wd, a = hs["center"], hs["length"], hs["width"], math.radians(hs["yaw_deg"])
-        c, s = math.cos(a), math.sin(a)
-        d.polygon([px(cx + u * c - v * s, cy + u * s + v * c) for u, v in
-                   ((-L/2, -Wd/2), (L/2, -Wd/2), (L/2, Wd/2), (-L/2, Wd/2))], fill=0)
+    # huizen niet meer uitknippen (2026-11-07): de uitsparing + erosie gaf ~1 m gras rond elk huis; onder een huis
+    # groeit nu ook geen (onzichtbaar) gras meer. De gevelstrook hieronder regelt de rand op hoge resolutie.
     town = np.asarray(img, dtype="f8") / 255.0
     town = ndimage.binary_erosion(town > 0.5, iterations=1)    # niet tot tegen de muur
 
@@ -222,8 +276,17 @@ def main():
     rgba = rgba / np.maximum(total, 1.0)
     # per kanaal schalen: PIL vermenigvuldigt bij het schalen van RGBA de kleur met alfa (pad), waardoor modder/zand/bos
     # buiten de paden wegvielen (fout gevonden 2026-11-02)
-    chans = [Image.fromarray((rgba[..., i] * 255).round().astype("u1"), "L").resize((SIZE, SIZE), Image.BILINEAR)
-             for i in range(4)]
+    big = [np.asarray(Image.fromarray(rgba[..., i].astype("f4"), "F").resize((SIZE, SIZE), Image.BILINEAR), dtype="f8")
+           for i in range(4)]
+    # gevelstrook op de volle resolutie: pad (A) omhoog, modder/zand/bos naar verhouding omlaag; niet op het water
+    strook, _foot = gevelstrook(blk, X0, Y1, W, H, SIZE)
+    water_big = np.asarray(Image.fromarray(water.astype("u1") * 255, "L").resize((SIZE, SIZE), Image.NEAREST)) > 0
+    strook[water_big] = 0.0
+    a_new = np.maximum(big[3], strook)
+    rest = big[0] + big[1] + big[2]
+    k = np.where(rest > 1e-6, np.minimum(1.0, (1.0 - a_new) / np.maximum(rest, 1e-6)), 1.0)
+    big = [big[0] * k, big[1] * k, big[2] * k, a_new]
+    chans = [Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L") for c in big]
     out = Image.merge("RGBA", chans)
     out.save(T / f"landmask_{SIZE}.png")
 
@@ -241,6 +304,8 @@ def main():
     m2 = [heath, akker, angle, rand]
     chans2 = [Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L").resize(
         (SIZE, SIZE), Image.NEAREST if i == 2 else Image.BILINEAR) for i, c in enumerate(m2)]   # hoek niet mengen
+    for i in (0, 1, 3):                                       # heide/akker/akkerrand wijken voor de gevelstrook
+        chans2[i] = Image.fromarray((np.asarray(chans2[i], dtype="f8") * (1.0 - strook)).round().astype("u1"), "L")
     Image.merge("RGBA", chans2).save(T / f"landmask2_{SIZE}.png")
 
     # voorbeeld: gras groen, modder bruin, zand geel, bos donkergroen, pad grijsbruin; heide paarsbruin, akker donker
@@ -260,6 +325,7 @@ def main():
     cover.update({k: round(float(v.mean()) * 100, 1) for k, v in (("heide", heath), ("akker", akker), ("akkerrand", rand))})
     print(f"Masker klaar ({SIZE}px), dekking %: {cover}; wegen: {sorted(used)}")
     print(f"Enk: {est}")
+    print(f"Gevelstrook: {float((strook > 0.4).mean()) * 100:.2f}% van het masker grasvrij door gevels/muur")
 
 
 if __name__ == "__main__":

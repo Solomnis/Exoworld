@@ -24,7 +24,7 @@ LAYERS = {
     "Pad": "brown_mud_dry",
     "Akker": "forest_ground_06",     # losse donkere aarde: de enk (plaggenbodem), biodiversiteit 2026-11-07
 }
-# bouwmaterialen (gebruik: --bouw): eiken planken/balken en leem/kalkpleister
+# bouwmaterialen v1 (oud; --bouw roept nu Tools/Textures/download_building_textures.py aan)
 BUILD = {
     "Eiken": "weathered_brown_planks",
     "Leem": "white_rough_plaster",
@@ -57,7 +57,11 @@ def main():
     global OUT
     layers = LAYERS
     if "--bouw" in sys.argv:
-        OUT, layers = REPO / "Art/Textures/Shared/Bouw", BUILD
+        # sinds 2026-11-07 (gebouwen v2) doet Tools/Textures/download_building_textures.py dit, met meer rollen; hier niet
+        # meer zelf schrijven, anders overschrijft deze kortere lijst Art/Textures/Shared/Bouw/sources.json
+        import runpy
+        runpy.run_path(str(REPO / "Tools/Textures/download_building_textures.py"), run_name="__main__")
+        return
     if "--schors" in sys.argv:
         OUT, layers = REPO / "Art/Textures/Shared/Schors", BARK
     OUT.mkdir(parents=True, exist_ok=True)
