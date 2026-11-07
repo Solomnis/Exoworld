@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-04 (sessie 13)
+**Laatst bijgewerkt:** 2026-11-07 (sessie 15)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -93,8 +93,18 @@
   Commando's: `ew.Time <uur> [tempo]`, `ew.Day`, `ew.Weather <Helder|Bewolkt|Mist|Regen|Storm|auto>`, `ew.Wet`, `ew.TimeInfo`,
   cvars `ew.ExposureMinEV` (-1,5), `ew.NightSaturation` (0,4).
 - **AI-team** (2026-11-04): agents in `.claude/agents/` (ew-programmer, ew-techart, ew-qa, ew-designer); zie CLAUDE.md.
+- **Markt 1535** (2026-11-07): 8 kramen (3 met linnen luifel), waterput, waagbalk, manden/kaas/vis/aardewerk/laken;
+  `market_1535.py` + `setup_hattem_market.py` (onderzoek: `docs/research/MARKT_1535.md`).
+- **Biodiversiteit v2** (2026-11-07): heide met donkere struikhei en jeneverbes, enk met akkerstroken (voren, akkerrand),
+  654 keien, struiken bij erven/beek/houtwallen; wilde flora in juiste kleur (sRGB-vertexkleur).
+- **NPC/wereld-techniek** (2026-11-07): NPC-LOD, `UEWWaterSubsystem`, `UEWPopulationSubsystem` (NPC's onthouden hun plek,
+  ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-07) Beoordeel op `L_Hattem_1535`: de **Markt** (overdag), de **heide** in het zuidwesten (paarsbruine hei,
+  jeneverbes, keien), de **enk** bij de boerderijen west van de stad (akkerstroken met voren), en of het weiland nu niet
+  te donker is (de wilde bloemen kregen een kleurcorrectie). Fakkels 's nachts: vlam weer geel (`ew.Time 22`).
+- (2026-11-07) NPC's: `ew.NPCInfo`, `ew.Population`; ew.Save/ew.Load -> ze staan na het laden op hun plek.
 - MetaHuman voor de speler (2026-11-06): druk op Play; de speler is nu Taro (Epic MetaHumans-sample). Wisselen met de
   console (F10 of `/`): `ew.Appearance` (volgende), `ew.Appearance Ada`, `ew.Appearance Speler`, `ew.Appearance -1`
   (mannequin). De eerste keer dat een uiterlijk verschijnt, is het even grijs (shaders compileren). Beoordeel lopen,
@@ -118,11 +128,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-04 (sessie 13, eind):** tijd + weer klaar; water van 1535 in Unreal: IJssel, Streng, Voorgang, dubbele
-gracht, kasteelgracht, Molecatense beek + molenkolk; modern water weg. Hoogtes wijzigen: `update_hattem_heights.py`
-(werkvolgorde in Tools/Terrain/README.md; draai de editorstappen in aparte runs, samen gaf een GPU-crash).
-1. Inkeping IJsseloever, oude SM_EW_Water_*-assets opruimen, zwemmen.
-3. Prestaties weiland (41 fps) -> ew-qa-agent; vuur- en kaarslicht; prestatiemeting M2.
+**Stand 2026-11-07 (sessie 15, eind):** biodiversiteit v2, markt, code-review top-10 en fakkelvlam klaar.
+1. Roadmap-prioriteit: **Alle huizen herzien** (realistischer, v2), daarna **Meer huizen en gehuchten** (Zandkamp 40).
+2. Kleine punten: boer-NPC (pad naar de Markt + tick-cyclus), jeneverbes in groepjes, heidebodem verder weg donkerder.
+3. Prestatiemeting op heide/enk/weiland (ew-qa-agent) en de prestatiemeting M2.
 
 **Let op (2026-11-04):** bronbestanden NIET met PowerShell `Get-Content`/`Set-Content` aanpassen: PS 5.1 leest UTF-8
 als ANSI en schrijft dubbel gecodeerd terug ("vÃ³Ã³r"). Gebruik Python of de Edit-tool.

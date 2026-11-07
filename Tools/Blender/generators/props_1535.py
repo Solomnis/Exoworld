@@ -88,8 +88,11 @@ class Asset:
         ob.display_type = "WIRE"
         ob.hide_render = True
 
-    def done(self):
+    def done(self, nanite=True):
         self.g.to_objects(self.coll, self.name)
+        if not nanite:
+            # additieve vlam (MI_Vlam) kan niet in Nanite: anders tekent het spel het standaardmateriaal (2026-11-07)
+            self.coll["ew_nanite"] = 0
 
 
 def barrel_profile(r_end, r_mid, h, n=9):
@@ -278,7 +281,7 @@ def fakkel():
     a.add("MI_Linnen", lathe([(0.04, 2.42), (0.055, 2.47), (0.055, 2.56), (0.04, 2.6)], seg=10, cap_top=True), "keep")   # teerkop
     a.add("MI_Vlam", lathe([(0.05, 2.56), (0.07, 2.62), (0.06, 2.7), (0.035, 2.8), (0.004, 2.92)], seg=10, cap_bottom=False, cap_top=True), "keep")
     a.ucx(bm_box(-0.09, 0.09, -0.09, 0.09, 0, 2.5))
-    a.done()
+    a.done(nanite=False)
 
 
 def lantaarn():
@@ -300,7 +303,7 @@ def lantaarn():
     a.add("MI_Vlam", lathe([(0.012, 2.56), (0.018, 2.59), (0.012, 2.63), (0.002, 2.68)], seg=8, cap_bottom=False,
                            cap_top=True, center=(0.5, 0, 0)), "keep")
     a.ucx(bm_box(-0.07, 0.07, -0.07, 0.07, 0, 3.0))
-    a.done()
+    a.done(nanite=False)
 
 
 def build():

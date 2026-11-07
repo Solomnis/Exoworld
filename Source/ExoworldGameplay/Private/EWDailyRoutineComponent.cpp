@@ -51,6 +51,13 @@ void UEWDailyRoutineComponent::BeginPlay()
 	if (UEWPopulationSubsystem* Population = UEWPopulationSubsystem::Get(this))
 	{
 		Population->RegisterNPC(this);
+		// Meteen naar de bewaarde plek, zodat hij niet eerst ~1 s op zijn spawnplek (de Markt) staat tot de eerste tick.
+		// De keuze van de stop (en of hij intussen al bij zijn stop zou zijn) volgt in de eerste tick, na het terugzetten van de klok.
+		if (const FEWSavedNPC* Record = Population->FindRecord(UEWPopulationSubsystem::MakeKey(GetOwner())))
+		{
+			const FEWSavedNPC Copy = *Record;
+			TeleportTo(Copy.Location, Copy.Rotation);
+		}
 	}
 }
 
@@ -413,9 +420,11 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 	}
 
 	// onderweg, of intussen een nieuwe stop: zou hij er al zijn? Dan meteen daar (op de navmesh bij de stop).
+	// Alleen na een echte afwezigheid (>= 10 spelminuten): na ew.Load of kort uitladen loopt hij gewoon verder vanaf de
+	// bewaarde plek (anders "springt" hij zichtbaar tientallen meters; test 2026-11-07: smid 34 m na 1 s laden).
 	const double Remaining = FVector::Dist2D(Record.Location, Stops[Wanted].Location);
 	FVector Goal;
-	if (Elapsed * RestoreWalkSpeed >= Remaining && ProjectStop(Wanted, Goal))
+	if (Elapsed >= 600.0 && Elapsed * RestoreWalkSpeed >= Remaining && ProjectStop(Wanted, Goal))
 	{
 		TeleportTo(Goal + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), Record.Rotation);
 		ActiveStop = Wanted;

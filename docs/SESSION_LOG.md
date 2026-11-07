@@ -23,8 +23,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (geldt voor alle 16 wilde soorten; weiland iets donkerder). De oude opmerking 'pow 2.2 maakt zwart' kwam van de
   zelfschaduw van de oude normalen. Diagnose met `viewmode unlit` + SubsurfaceColor-buffer en GeometryScript (vertexkleur).
 - Git Bash + `-game /Game/...`: zet `MSYS_NO_PATHCONV=1`, anders wordt het kaartpad een Windows-pad en hangt het proces.
-- NPC-test: aankomen/activiteit werkt; na `ew.Load` staan NPC's terug op de spawnplek (bug, naar de programmer) en er
-  zijn er 3 i.p.v. 4.
+- NPC-test: aankomen/activiteit werkt. 'Na ew.Load op de spawnplek' was test-timing: `ew.After` telt echte tijd en
+  LoadMap blokkeert ~18 s, dus NPCInfo kwam een frame na het laden. Zet tests >= 25 s na de load. Wel verbeterd: NPC
+  teleporteert in BeginPlay al naar de bewaarde plek; naar de stop springen alleen na >= 600 spelseconden afwezigheid
+  (de smid sprong 34 m en kwam op een dak). Hertest: marktvrouw/koster 'terug op zijn plek', smid 'loopt verder'.
+- 3 i.p.v. 4 NPC's: de boer staat in een WP-cel ~500 m west (laadt pas in de buurt); dat was al zo (roadmap).
+- Fakkel/lantaarn zonder Nanite (`props_1535.py`), opnieuw geexporteerd en geimporteerd; vlam weer geel in het spel.
 
 ## 2026-11-06 — Sessie 14: speler als MetaHuman
 - Zonder MetaHuman Optional Content werken vaste lichaamstypen niet, maar het parametrische lichaam wel:

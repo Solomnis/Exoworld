@@ -322,8 +322,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       afstands-LOD (`ew.NPCLOD`), `UEWWaterSubsystem` (`ew.WaterInfo`), `UEWPopulationSubsystem` (`ew.Population`, save v5),
       dagritme op OnRequestFinished, zon/maan in stapjes (`ew.SunStepDeg`, `ew.ShadowSwap`), klok loopt ook zonder zon,
       uiterlijk eerst laden dan wisselen. Gedrag nog testen in het spel.)*
-- [ ] *(toegevoegd 2026-11-07, reden: log)* **Fakkelvlam:** `MI_Vlam` mist de Nanite-vlag -> in het spel standaardmateriaal.
+- [x] *(toegevoegd 2026-11-07, reden: log)* **Fakkelvlam:** `MI_Vlam` mist de Nanite-vlag -> in het spel standaardmateriaal.
       Additief kan niet in Nanite: Nanite uit op SM_Prop_Fakkel/SM_Prop_Lantaarn (of de vlam als losse niet-Nanite mesh).
+      *(2026-11-07: `props_1535.py` `done(nanite=False)` voor fakkel en lantaarn; opname bij de Dijkpoort om 22 uur: gele vlam,
+      geen waarschuwing meer)*
+- [ ] *(toegevoegd 2026-11-07, reden: test programmer-agent)* **Boer-NPC:** zijn erf ligt ~500 m west van de Markt; hij laadt
+      pas als de speler in de buurt komt, vindt dan geen pad naar de Markt (tussendoelen nodig) en geeft elke frame
+      'CharMoveComp ... would form a cycle' (movement base?).
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
