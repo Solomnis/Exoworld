@@ -139,10 +139,15 @@ def apply_settings(mesh, data, report):
 def main(argv):
     force = "--all" in argv
     name_filter = argv[argv.index("--filter") + 1] if "--filter" in argv else None
+    # --max N: stop na N imports (grote reeksen in delen, elk deel een eigen editorrun; tegen geheugengebrek, 2026-11-07)
+    max_imports = int(argv[argv.index("--max") + 1]) if "--max" in argv else None
     root = repo_root()
     imported = skipped = failed = 0
 
     for manifest, data in find_manifests(root, name_filter):
+        if max_imports is not None and imported + failed >= max_imports:
+            unreal.log("[EW] --max bereikt; draai opnieuw voor de rest")
+            break
         fbx = manifest.with_name(data["fbx"])
         if not force and is_up_to_date(data):
             skipped += 1

@@ -97,10 +97,14 @@
   `market_1535.py` + `setup_hattem_market.py` (onderzoek: `docs/research/MARKT_1535.md`).
 - **Biodiversiteit v2** (2026-11-07): heide met donkere struikhei en jeneverbes, enk met akkerstroken (voren, akkerrand),
   654 keien, struiken bij erven/beek/houtwallen; wilde flora in juiste kleur (sRGB-vertexkleur).
+- **Huizen van Hattem v2** (2026-11-07): 271 huizen met variatie (vakwerk, trapgevels, uitkraging, stoepjes, luifels,
+  kelderluiken, goten), fotoscan-texturen en verwering (vuil, mos, roet, ouderdom); geen grasrand meer langs gevels.
 - **NPC/wereld-techniek** (2026-11-07): NPC-LOD, `UEWWaterSubsystem`, `UEWPopulationSubsystem` (NPC's onthouden hun plek,
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-07) **Nieuwe huizen** in Hattem: loop door de straten en over de Markt. Zeg wat te nep, te vies, te schoon
+  of te groen is. De boer loopt nu ook 's ochtends van zijn erf naar de Markt (west van de stad).
 - (2026-11-07) Beoordeel op `L_Hattem_1535`: de **Markt** (overdag), de **heide** in het zuidwesten (paarsbruine hei,
   jeneverbes, keien), de **enk** bij de boerderijen west van de stad (akkerstroken met voren), en of het weiland nu niet
   te donker is (de wilde bloemen kregen een kleurcorrectie). Fakkels 's nachts: vlam weer geel (`ew.Time 22`).
@@ -128,10 +132,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-07 (sessie 15, eind):** biodiversiteit v2, markt, code-review top-10 en fakkelvlam klaar.
-1. Roadmap-prioriteit: **Alle huizen herzien** (realistischer, v2), daarna **Meer huizen en gehuchten** (Zandkamp 40).
-2. Kleine punten: boer-NPC (pad naar de Markt + tick-cyclus), jeneverbes in groepjes, heidebodem verder weg donkerder.
-3. Prestatiemeting op heide/enk/weiland (ew-qa-agent) en de prestatiemeting M2.
+**Stand 2026-11-07 (sessie 15, eind):** huizen v2, biodiversiteit v2, markt, code-review, boer-NPC klaar.
+1. **Prestatiemeting** met de nieuwe huizen (6,2 mln driehoeken, fotoscans) op de Markt en in een straat (ew-qa).
+   Is het te zwaar: eiken-afronding naar 1 segment (-40%).
+2. Roadmap: **Meer huizen en gehuchten buiten het centrum** (Zandkamp 40, `docs/research/GEHUCHTEN_1535.md`).
+3. Kleine punten: NPC's altijd geladen, geen navmesh in het water, SM_Huis_015191 herimport, jeneverbes in groepjes.
 
 **Let op (2026-11-04):** bronbestanden NIET met PowerShell `Get-Content`/`Set-Content` aanpassen: PS 5.1 leest UTF-8
 als ANSI en schrijft dubbel gecodeerd terug ("vÃ³Ã³r"). Gebruik Python of de Edit-tool.

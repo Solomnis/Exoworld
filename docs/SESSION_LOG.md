@@ -29,6 +29,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (de smid sprong 34 m en kwam op een dak). Hertest: marktvrouw/koster 'terug op zijn plek', smid 'loopt verder'.
 - 3 i.p.v. 4 NPC's: de boer staat in een WP-cel ~500 m west (laadt pas in de buurt); dat was al zo (roadmap).
 - Fakkel/lantaarn zonder Nanite (`props_1535.py`), opnieuw geexporteerd en geimporteerd; vlam weer geel in het spel.
+- Tweede ronde (huizen v2): drie agents (huizen vorm, huizen materialen, boer-NPC); urenlimiet onderbrak ze, hervat met
+  SendMessage zonder werkverlies. Afspraak verwering vooraf vastgelegd (vertexkleur `Verwering` RGBA), daardoor sloten
+  generator en materiaal zonder aanpassing op elkaar aan.
+- Import van 271 huizen (6,2 mln driehoeken) in een run: door Claude Code gestopt (geheugen bijna op). Daarom
+  `import_assets.py --max N`; in delen van 20-30 per editorrun (~7 min, piek ~6,5 GB). `SM_Huis_015191` wordt elke run
+  opnieuw geimporteerd (SHA-tag blijft niet staan?) -> nog uitzoeken.
+- UE 5.8: `set_material_instance_static_switch_parameter_value` geeft ALTIJD False (bResult nooit gezet) -> nalezen
+  met de getter.
+- Eerste opname: hele noordelijke dakvlakken helgroen (mos x2,5 + 'naar boven'-term). Mos nu vlekkerig, max ~60%.
+- Na `setup_hattem_blockout.py` altijd `setup_hattem_market.py --no-import` (anders staan de oude kramen terug).
+- Boer-NPC: tick-cyclus bij alle personages (AddTickPrerequisiteActor vs bTickBeforeOwner, 73.540 meldingen) opgelost;
+  lange paden met uitwijken en tijdelijk 100 m navmesh; erf <-> Markt getest.
 
 ## 2026-11-06 — Sessie 14: speler als MetaHuman
 - Zonder MetaHuman Optional Content werken vaste lichaamstypen niet, maar het parametrische lichaam wel:

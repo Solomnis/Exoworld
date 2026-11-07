@@ -97,7 +97,8 @@ VERWERING_BASIS = "\n".join([
     "float cav = saturate((1.0 - AO) * 2.5);",
     "float up = saturate(Nw.z);",
     "float vuil = saturate((v.r * (0.7 + 0.6 * Ns.r) - (1.0 - Nf.g) * 0.2) * 1.5) * k * Kv;",
-    "float mos = saturate((v.g * (0.5 + 1.0 * cav + 0.5 * up) - (1.0 - Nf.r) * 0.6) * 2.5) * k * Km;",
+    "// mos vlekkerig en hooguit ~60%: eerste versie maakte hele noordelijke dakvlakken helgroen (opname 2026-11-07)",
+    "float mos = saturate((v.g * (0.25 + 0.9 * cav + 0.15 * up) - (1.0 - Nf.r) * 0.75) * 1.8) * 0.6 * k * Km;",
     "float roet = saturate((v.b * (0.75 + 0.5 * Nf.g) - 0.08) * 1.5) * k * Kr;",
     "float oud = saturate(v.a) * k;",
 ])

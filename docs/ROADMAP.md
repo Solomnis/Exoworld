@@ -303,11 +303,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       waagbalk, manden, haringvat, kist laken, aardewerk, kaas) + `setup_hattem_market.py` (74 stukken, 8 kramen, oude 3
       kramen weg). Opname: twee rijen, put in het midden, waag voor de kerk, looppaden vrij. Nog: meer mensen (NPC's),
       kleurcontrole van de nieuwe materialen, schandpaal/kaak later.)*
-- [ ] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
+- [x] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
       *(2026-11-07, sessie 15: **bezig** — vorm/variatie in `hattem_houses.py` (techart-agent) en materialen/fotoscans/
       verwering in `setup_building_materials.py` (tweede techart-agent). Afspraak verwering: vertexkleur `Verwering`
       R = vuil/vocht onderaan, G = mos, B = roet, A = ouderdom per huis; wit = geen verwering.)*
+      *(2026-11-07, klaar v2: 271 huizen (vakwerk 100, baksteen+vakwerk 82, vakwerk/baksteen 54, trapgevels 71, puntgevel 26;
+      37 pakhuizen; brede percelen in 2-3 panden), fotoscans (CC0), verwering in M_EW_Surface, mos begrensd. Gemiddeld
+      22.700 driehoeken per huis (6,2 mln totaal; was 0,25 mln) -> prestatiemeting nodig. Import in delen (`--max 25`).
+      Opnames: Markt, straat bij de Dijkpoort, vanuit de lucht. Gebruiker beoordeelt.)*
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
       leven leiden
