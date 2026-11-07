@@ -283,7 +283,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] **Huizen mooier:** te simpel huis, lelijke zijkant -> tuin bij zulke zijkanten
 - [ ] **Stadsmuren en torens v2:** mooiere muren; toren: dak zonder texture, scherpe hoeken, later betreedbaar
 - [ ] **Bruggen 1535** (2 plekken) en **natuurlijkere gracht** bij de spawn
-- [ ] **Open ruimtes invullen** (2 plekken, 'wat komt hier'): ontwerpvoorstel
+- [ ] **Open ruimtes invullen** (2 plekken, 'wat komt hier'): ontwerpvoorstel klaar (`docs/research/OPEN_RUIMTES_1535.md`):
+      stadswerf bij de Waterpoort, stadshof met boomgaard/bijen/varkenshof in de zuidoosthoek, schuttersdoelen tussen de
+      grachten bij de Dorppoort, erfregel voor kale zijgevels. Uitvoeren (na de lopende huizen-/maskerfixes): kuilen
+      Dorppoort dicht, `open_spaces` in blockout.json, landmasker binnen de muur (erven = tuin/gras), generators
+      `erf_1535.py` + `doelen_1535.py`, scatter-categorie `tuin`, `build/setup_hattem_erven.py`, NPC-routines.
 - [ ] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
