@@ -275,6 +275,18 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 
+#### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
+- [ ] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar
+      1/2, meshes lopen in elkaar over, dit huis klipt door de muur, Ik snap dit gebouw nog niet)
+- [ ] **Door huizen heen kijken** (Ik kan door dit huis kijken 1-3, door de zijkant, Ik kijk door de objecten heen 1-2,
+      raam loopt door huis): o.a. open strook onder de uitkraging
+- [ ] **Huizen mooier:** te simpel huis, lelijke zijkant -> tuin bij zulke zijkanten
+- [ ] **Stadsmuren en torens v2:** mooiere muren; toren: dak zonder texture, scherpe hoeken, later betreedbaar
+- [ ] **Bruggen 1535** (2 plekken) en **natuurlijkere gracht** bij de spawn
+- [ ] **Open ruimtes invullen** (2 plekken, 'wat komt hier'): ontwerpvoorstel
+- [ ] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
+- Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
+
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
 - [x] **Modder zonder schoenafdrukken:** Modder = Poly Haven `mud_forest` (blad, takjes, geen zolen) i.p.v. brown_mud_02
       (2026-11-06; opname buiten de Dijkpoort: geen afdrukken meer)
