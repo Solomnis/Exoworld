@@ -511,12 +511,6 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 
 void UEWTimeWeatherSubsystem::ApplyWind(float DeltaTime)
 {
-	WindTimer -= DeltaTime;
-	if (WindTimer > 0.f)
-	{
-		return;
-	}
-	WindTimer = 0.25f;
 	UWorld* World = GetWorld();
 	static UClass* WindClass = FindObject<UClass>(nullptr, TEXT("/Script/DynamicWind.DynamicWindSubsystem"));
 	if (!World || !WindClass)
@@ -529,13 +523,22 @@ void UEWTimeWeatherSubsystem::ApplyWind(float DeltaTime)
 	{
 		return;
 	}
-	// vlagen: twee trage golven bovenop de basiswind
-	const float T = static_cast<float>(GameClock);
+	// Schokkerige bomen (feedback 2026-11-07, "boom beweegt 1 beeld per seconde"): de DynamicWind-shader rekent de fase
+	// als Time * WindSpeed (DynamicWindEval.usf: FlowSpeed, GustSpeed * Time), niet als opgetelde fase. Elke verandering
+	// van WindSpeed laat dus alle bomen verspringen, en meer naarmate de wereld langer draait (Time). Voorheen zetten we
+	// elke 0,25 s een snelheid met vlagen erin, op de spelklok (bij tempo 30 trilde de vlaag ~5x per seconde en werd
+	// hij op 4 Hz bemonsterd) -> 4x per seconde een sprong. Nu:
+	// - snelheid alleen die van het doelweer: verandert alleen bij een weerwissel (dan een keer een sprong);
+	// - vlagen alleen in de amplitude (vermenigvuldigt de uitslag, geen fase) op wereldtijd (los van het tempo);
+	// - elke frame doorgeven (een render-commando met een struct), zodat ook de amplitude vloeiend verloopt.
+	const float Speed = To.WindSpeed;
+	const float T = World->GetTimeSeconds();
 	const float Gust = 1.f + 0.25f * FMath::Sin(T * 0.37f) + 0.15f * FMath::Sin(T * 1.13f + 1.7f);
 	FDynamicWindParameters P;
 	P.WindDirection = Current.WindDirection;
-	P.WindSpeed = Current.WindSpeed * Gust;
-	P.WindAmplitude = Current.WindAmplitude * Gust;
+	P.WindSpeed = Speed;
+	// de overgang tussen twee weertypes zit in de amplitude (Current loopt vloeiend van From naar To)
+	P.WindAmplitude = Current.WindAmplitude * Gust * (Speed > 0.f ? FMath::Clamp(Current.WindSpeed / Speed, 0.25f, 4.f) : 1.f);
 	struct { FDynamicWindParameters Parameters; } Args{P};
 	WindSys->ProcessEvent(UpdateFunc, &Args);
 }

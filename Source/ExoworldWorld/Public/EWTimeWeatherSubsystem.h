@@ -146,7 +146,6 @@ private:
 	FEWWeatherState To;
 	float TransitionTime = 0.f;
 	float TransitionDuration = 0.f;
-	float WindTimer = 0.f;
 
 	TWeakObjectPtr<ADirectionalLight> Sun;
 	TWeakObjectPtr<ADirectionalLight> Moon;
