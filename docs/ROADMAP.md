@@ -296,7 +296,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
-      een huis op de plek van Zandkamp 40 (8031 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
+      een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
       leven leiden
 - [x] **Controle van eerdere roadmappunten** die nog open staan maar al hadden kunnen gebeuren (agent), met voorrang
       *(2026-11-06: `docs/reviews/2026-11-06_roadmap_audit.md`; ook code-review `..._volledig.md` en visuele review `..._visueel.md`)*
