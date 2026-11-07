@@ -77,3 +77,6 @@ Art/Vegetation/
 Art/Textures/Shared/Schors/*/
 Art/Textures/Shared/Blad/
 Art/Terrain/**/_backup_*/
+
+# Feedback-screenshots van de gebruiker (blijven in OneDrive; de punten staan in docs/ROADMAP.md)
+Feedback/
