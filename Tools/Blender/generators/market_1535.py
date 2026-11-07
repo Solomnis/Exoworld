@@ -15,13 +15,14 @@ Assets (draaipunt midden onderaan op maaiveld; kramen: klantkant = -Y, verkoper 
   SM_Markt_Waterput         gemetselde put (Ø 1,7 m) met hardstenen rand, windas, zwengel, emmer en plankendak
   SM_Markt_Waagbalk         eiken galg met ijzeren balans en twee koperen schalen, blok met gewichten
   SM_Markt_Mand_Leeg / _Groente / _Brood   wilgentenen mand met hengsel (leeg, kool/rapen/uien, broden)
-  SM_Markt_Haringvat        open haringvat met pekel en haring
+  SM_Markt_Haringvat        open haringvat met pekel en haring (krans, op hun zij, half in de pekel)
+  SM_Markt_Visplank         natte plank met haring en twee grotere vissen plat op hun zij (vistafel)
   SM_Markt_Kist_Laken       open eiken kist (deksel open) met rollen laken (rood, blauw, ongeverfd)
   SM_Markt_Aardewerk_Stapel plank met gestapelde kommen, borden, kruiken en een grape
   SM_Markt_Kaas_Stapel      plank op blokken met stapels kaaswielen
 Materiaalslots (Unreal koppelt op naam; nieuwe instanties maakt Tools/Unreal/setup_hattem_market.py):
   bestaand: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Baksteen_Groot, MI_Zandsteen
-  nieuw:    MI_HoutGrijs, MI_Zeildoek, MI_Vlechtwerk, MI_Kaas, MI_Brood, MI_Kool, MI_Raap, MI_Ui, MI_Vis,
+  nieuw:    MI_HoutGrijs, MI_Zeildoek, MI_Vlechtwerk, MI_Kaas, MI_Brood, MI_Kool, MI_Raap, MI_Ui, MI_Vis, MI_VisRug,
             MI_Pekel, MI_Laken_Rood, MI_Laken_Blauw, MI_Koper, MI_Glazuur
 Realisme: harde delen krijgen een Bevel (2 segmenten, alleen randen > 40 graden) + Weighted Normal; doek een Solidify;
 eten en vlechtwerk zijn zacht gearceerd. UV's op wereldmaat (1 UV = 1 m). Collision (UCX_) alleen waar je ertegen loopt.
@@ -247,7 +248,8 @@ MAT_DEFS = {
     "MI_Kool": ((0.50, 0.62, 0.38), (0.66, 0.76, 0.50), (0.45, 0.7), 0.0, 18.0, 0.3),
     "MI_Raap": ((0.82, 0.78, 0.70), (0.45, 0.20, 0.38), (0.4, 0.6), 0.0, 6.0, 0.1),
     "MI_Ui": ((0.72, 0.50, 0.25), (0.82, 0.66, 0.40), (0.35, 0.55), 0.0, 10.0, 0.1),
-    "MI_Vis": ((0.46, 0.48, 0.50), (0.24, 0.27, 0.32), (0.3, 0.45), 0.0, 12.0, 0.1),
+    "MI_Vis": ((0.70, 0.72, 0.74), (0.55, 0.58, 0.62), (0.25, 0.4), 0.0, 12.0, 0.1),      # zilveren flank/buik
+    "MI_VisRug": ((0.20, 0.27, 0.30), (0.12, 0.17, 0.20), (0.25, 0.4), 0.0, 12.0, 0.1),  # donkere rug, vinnen
     "MI_Pekel": ((0.20, 0.19, 0.15), (0.28, 0.26, 0.20), (0.05, 0.15), 0.0, 4.0, 0.0),
     "MI_Baksteen_Groot": ((0.62, 0.32, 0.22), (0.72, 0.42, 0.30), (0.75, 0.95), 0.0, 6.0, 0.3),
     "MI_Zandsteen": ((0.60, 0.60, 0.57), (0.70, 0.69, 0.65), (0.6, 0.85), 0.0, 8.0, 0.25),
@@ -712,35 +714,103 @@ def mand_brood():
     a.done()
 
 
-def haring(a, c, ang, s=1.0):
-    body = blob((0, 0, 0), 0.11 * s, 0.022 * s, 0.03 * s, seg=10, rings=6, amp=0.0)
-    for v in body.verts:          # kop dikker, staart smaller
-        f = 1.0 - 0.45 * max(0.0, -v.co.x / (0.11 * s))
-        v.co.y *= f
+HARING_DIK = 0.012      # halve dikte (m) bij s = 1: een haring is plat (zijkant ~5,5 cm hoog, ~2,5 cm dik)
+
+
+def haring(a, c, ang, s=1.0, roll=0.0, bend=0.0):
+    """Haring die OP ZIJN ZIJ ligt (v2, 2026-11-07; gebruiker: 'de vis ligt niet natuurlijk' -- de oude stond rechtop op
+    de buik en vormde met de staarten een ster boven de pekel). Kop aan +X, rug (+Y) en buik (-Y) in het vlak, dikte
+    omhoog (Z); smalle staartwortel en een gevorkte, platte staartvin. Rug donker blauwgroen (MI_VisRug), flank en buik
+    zilver (MI_Vis). c = midden van de vis; roll = kanteling om de lengteas (rad); bend = kromming in het vlak (de uiteinden
+    schuiven bend * L * t^2 naar +Y; voor een vis langs een cirkel met straal R is bend = L / (2R))."""
+    L = 0.11 * s
+    # bol met de polen op de lengteas (X): de meridianen lopen dan van kop naar staart, zodat de grens rug/flank recht is
+    body = blob((0, 0, 0), HARING_DIK * s, 0.028 * s, L, seg=16, rings=12, amp=0.0)
+    for v in body.verts:
+        v.co = Vector((v.co.z, v.co.y, -v.co.x))         # 90 graden om Y: lengte langs X, dikte langs Z
+    def taper(t):                                        # t: -1 staart .. +1 kop
+        return (1.0 - 0.82 * max(0.0, -t) ** 1.4) * (1.0 - 0.25 * max(0.0, t - 0.6) / 0.4)   # staartwortel, snuit
+    for v in body.verts:
+        t = v.co.x / L
+        f = taper(t)
+        v.co.y *= f * (1.12 if v.co.y > 0 else 1.0)      # rug iets boller dan de buik
         v.co.z *= f
-    a.add("MI_Vis", xf(body, c, rz=ang), "zacht")
-    tail = bm_hull([(-0.1 * s, 0, 0), (-0.15 * s, 0, 0.03 * s), (-0.15 * s, 0, -0.03 * s), (-0.1 * s, 0.003, 0), (-0.15 * s, 0.003, 0.03 * s), (-0.15 * s, 0.003, -0.03 * s)])
-    a.add("MI_Vis", xf(tail, c, rz=ang), "zacht")
+        v.co.y += bend * L * t * t
+    back = body.copy()                                   # rug apart (eigen materiaal), flank/buik blijft
+    def is_rug(f):                                       # bovenste ~30% van de flank, relatief t.o.v. de plaatselijke hoogte
+        q = f.calc_center_median()
+        t = max(-1.0, min(1.0, q.x / L))
+        return (q.y - bend * L * t * t) / (0.028 * s * 1.12 * max(taper(t), 0.05)) > 0.42
+    bmesh.ops.delete(back, geom=[f for f in back.faces if not is_rug(f)], context="FACES")
+    bmesh.ops.delete(body, geom=[f for f in body.faces if is_rug(f)], context="FACES")
+    lobes = []
+    for sgn in (1, -1):                                  # gevorkte staart: twee platte lobben
+        lobes.append(bm_hull([(-0.098 * s, 0.0, -0.0015 * s), (-0.098 * s, 0.0, 0.0015 * s), (-0.104 * s, 0.009 * s * sgn, 0.0),
+                              (-0.16 * s, 0.036 * s * sgn, 0.0), (-0.15 * s, 0.013 * s * sgn, 0.0),
+                              (-0.134 * s, 0.002 * s * sgn, 0.0008 * s)]))
+    for lb in lobes:
+        for v in lb.verts:
+            v.co.y += bend * L
+    for mat, part in [("MI_Vis", body), ("MI_VisRug", back)] + [("MI_VisRug", lb) for lb in lobes]:
+        a.add(mat, xf(part, c, rz=ang, rx=roll), "zacht")
 
 
 def haringvat():
+    """Open haringvat: pekel tot ~7 cm onder de rand. Haring wordt in de rondte gelegd: twee kransen vissen LANGS de duig
+    (kop aan staart, met de ronding mee gebogen), op hun zij en iets gekanteld, half in de pekel; een paar losse vissen in
+    het midden. Geen ster van staarten meer, niets steekt boven de rand uit."""
     a = Asset("SM_Markt_Haringvat")
+    rng = random.Random(1535)
     h, re, rm = 0.6, 0.19, 0.225
     prof = [(re + (rm - re) * math.sin(math.pi * i / 8), h * i / 8) for i in range(9)]
     staves = lambda t, k: 0.002 * (1 if int(t / TAU * 24) % 2 else -1)
     a.add("MI_Eiken", revolve(prof, seg=24, radial=staves), uv="keep")
-    a.add("MI_Eiken", revolve([(re - 0.015, h), (re - 0.015, h - 0.08)], seg=24, cap_bottom=False), uv="keep")
-    a.add("MI_Pekel", revolve([(re - 0.015, h - 0.08), (0.0001, h - 0.08)], seg=24, cap_bottom=False), "zacht", uv="keep")
+    pz = h - 0.07                                      # pekelspiegel
+    a.add("MI_Eiken", revolve([(re - 0.015, h), (re - 0.015, pz - 0.01)], seg=24, cap_bottom=False), uv="keep")
+    a.add("MI_Pekel", revolve([(re - 0.015, pz), (0.0001, pz)], seg=24, cap_bottom=False), "zacht", uv="keep")
     for z in (0.05, 0.14, h - 0.14, h - 0.05):        # houten hoepels (wilgen) en ijzer
         r = re + (rm - re) * math.sin(math.pi * z / h) + 0.006
         a.add("MI_Vlechtwerk" if z in (0.14, h - 0.14) else "MI_IJzer", revolve([(r, z - 0.02), (r, z + 0.02)], seg=24, cap_bottom=False), uv="keep")
-    for k in range(9):                                 # haring in een krans, koppen naar buiten, iets boven de pekel
-        t = TAU * k / 9
-        haring(a, (0.08 * math.cos(t), 0.08 * math.sin(t), h - 0.06 + 0.008 * (k % 2)), t, 0.9)
-    for k in range(3):
-        t = TAU * k / 3 + 0.5
-        haring(a, (0.02 * math.cos(t), 0.02 * math.sin(t), h - 0.04), t + 1.2, 0.85)
+    # kransen (straal van het midden van de vis, aantal, schaal); vis + staart ~0,21 m bij s = 0,8
+    for R, n, s, z0 in ((0.135, 5, 0.76, 0.006), (0.075, 3, 0.6, 0.003)):
+        off = rng.uniform(0, TAU)
+        for k in range(n):
+            t = off + TAU * k / n + rng.uniform(-0.08, 0.08)
+            ss = s * rng.uniform(0.95, 1.05)
+            rr = R + rng.uniform(-0.006, 0.004)
+            haring(a, (rr * math.cos(t), rr * math.sin(t), pz + z0 + rng.uniform(-0.002, 0.002)), t + math.pi / 2, ss,
+                   roll=0.35 + rng.uniform(-0.1, 0.1), bend=0.8 * 0.11 * ss / (2 * rr))   # iets stijver dan de cirkel
+    for k in range(1):                                 # een losse vis in het midden, plat, half onder de pekel
+        t = rng.uniform(0, TAU)
+        haring(a, (0.02 * math.cos(t), 0.02 * math.sin(t), pz + 0.001), t, 0.62,
+               roll=rng.uniform(-0.15, 0.15), bend=rng.uniform(-0.05, 0.05))
     a.ucx(bm_hull([(rm * math.cos(t), rm * math.sin(t), z) for t in [TAU * k / 8 for k in range(8)] for z in (0, h)]))
+    a.done()
+
+
+def visplank():
+    """Natte snijplank met haring en een paar grotere vissen (schol/kabeljauw-achtig) plat op hun zij, voor op de
+    vistafel (v2, 2026-11-07). Vissen liggen op het hout (onderkant = bovenkant plank), deels over elkaar."""
+    a = Asset("SM_Markt_Visplank")
+    rng = random.Random(77)
+    L, D, T, F = 0.66, 0.34, 0.03, 0.02             # plank lang/diep/dik, klosjes eronder
+    a.add("MI_HoutGrijs", bm_box(-L / 2, L / 2, -D / 2, D / 2, F, F + T))
+    for x in (-L / 2 + 0.06, L / 2 - 0.06):
+        a.add("MI_HoutGrijs", bm_box(x - 0.025, x + 0.025, -D / 2 + 0.02, D / 2 - 0.02, 0.0, F))
+    top = F + T
+    xs = [-0.27, -0.18, -0.09, 0.0]
+    for i, x in enumerate(xs):                         # rij haring dwars op de plank, kop om en om
+        s = rng.uniform(0.85, 1.0)
+        ang = (math.pi / 2 if i % 2 else -math.pi / 2) + rng.uniform(-0.12, 0.12)
+        haring(a, (x + rng.uniform(-0.01, 0.01), rng.uniform(-0.02, 0.02), top + HARING_DIK * s * 0.9), ang, s,
+               bend=rng.uniform(-0.05, 0.05))
+    # een haring schuin over de rij heen (ligt op twee andere: één dikte hoger, licht gekanteld)
+    haring(a, (-0.13, 0.02, top + HARING_DIK * 2.6), 0.35, 0.9, roll=0.12, bend=0.03)
+    # twee grotere vissen (kabeljauw/schelvis) aan het eind van de plank
+    # (s = 1,2: lijf + staart ~31 cm, past precies over de diepte van de plank; kop om en om)
+    for j, (x, y, ang) in enumerate(((0.125, 0.024, math.pi / 2 + 0.04), (0.235, -0.024, -math.pi / 2 - 0.05))):
+        haring(a, (x, y, top + HARING_DIK * 1.2 * 0.9), ang, 1.2, bend=0.02 * (1 - 2 * j))
+    a.ucx_box(-L / 2, L / 2, -D / 2, D / 2, 0.0, top + 0.03)
     a.done()
 
 
@@ -864,6 +934,7 @@ LAYOUT = [  # (asset, x, y, draaiing graden)
     ("SM_Markt_Schragentafel", 2.4, -3.8, 0), ("SM_Markt_Kist_Laken", 5.0, -3.6, 0),
     ("SM_Markt_Mand_Leeg", 0.6, -6.1, 0), ("SM_Markt_Mand_Groente", 1.3, -6.2, 0), ("SM_Markt_Mand_Brood", 2.0, -6.1, 0),
     ("SM_Markt_Haringvat", 2.8, -6.1, 0), ("SM_Markt_Aardewerk_Stapel", 3.9, -6.2, 0), ("SM_Markt_Kaas_Stapel", 5.3, -6.2, 0),
+    ("SM_Markt_Visplank", 3.2, -5.4, 0),          # voor de controlerender op de grond, naast het haringvat
 ]
 
 
@@ -925,7 +996,7 @@ def build():
     for name, d in MAT_DEFS.items():
         MATS[name] = pbr(name, *d)
     for fn in (kraam_a, kraam_b, kraam_c, kraam_open, schragentafel, waterput, waagbalk, mand_leeg, mand_groente,
-               mand_brood, haringvat, kist_laken, aardewerk_stapel, kaas_stapel):
+               mand_brood, haringvat, visplank, kist_laken, aardewerk_stapel, kaas_stapel):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

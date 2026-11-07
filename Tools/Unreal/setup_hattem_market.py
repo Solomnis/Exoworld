@@ -104,8 +104,12 @@ MATERIALS = {
     "MI_Kool": ("MI_Linnen", (0.48, 0.72, 0.32), 0.7, 0.5),
     "MI_Raap": ("MI_Linnen", (1.0, 0.88, 0.92), 0.6, 0.5),
     "MI_Ui": ("MI_Leem", (1.15, 0.78, 0.42), 0.6, 0.5),
-    "MI_Vis": ("MI_Leien", (1.25, 1.30, 1.38), 0.5, 0.3),
-    "MI_Pekel": ("MI_Leien", (0.35, 0.33, 0.28), 0.15, 1.0),
+    # vis en pekel (2026-11-07): was MI_Leien, maar die heeft sinds gebouwen v2 een leien-fotoscan (dakpatroon op de vis).
+    # Nu MI_Linnen (egaal, fijn weefsel op 15 cm = schubachtig): zilveren flank/buik, donkere blauwgroene rug, donkere
+    # glanzende pekel. Tints t.o.v. het gemiddelde van linnen (lineair ~0,55/0,48/0,33).
+    "MI_Vis": ("MI_Linnen", (0.76, 0.94, 1.45), 0.38, 0.15),
+    "MI_VisRug": ("MI_Linnen", (0.07, 0.12, 0.20), 0.42, 0.15),
+    "MI_Pekel": ("MI_Linnen", (0.09, 0.094, 0.106), 0.12, 1.0),
     "MI_Koper": ("MI_IJzer", (1.65, 1.10, 0.55), 0.6, 1.0),
     "MI_Glazuur": ("MI_Aardewerk", (0.95, 0.82, 0.38), 0.35, 1.0),
 }
@@ -209,7 +213,7 @@ AARDEWERK = [("Aardewerk_Stapel", -0.45, 0.02, 0, "tafel"), ("Prop_Kruik", 0.35,
              ("Prop_Kom", 0.5, 0.57, 0, 0.95), ("Prop_Kan", -0.55, 0.81, 0, 1.18), ("Prop_Grape", 0.0, 0.81, 0, 1.18),
              ("Prop_Kan", 0.6, 0.81, 30, 1.18), ("Prop_Kom", -0.3, 1.05, 0, 1.41), ("Prop_Kruik", 0.35, 1.05, 0, 1.41)]
 LAKEN = [("Kist_Laken", 0.7, 0.05, 0, "tafel"), ("Mand_Leeg", -0.5, 0.0, 0, "tafel"), ("Prop_Ton", -0.9, 0.95, 0, "grond")]
-VIS = [("Mand_Leeg", 0.4, 0.0, 0, "tafel"), ("Haringvat", -1.35, -0.15, 0, "grond"), ("Haringvat", 1.4, -0.1, 0, "grond"),
+VIS = [("Visplank", -0.4, 0.0, 0, "tafel"), ("Mand_Leeg", 0.55, 0.05, 0, "tafel"), ("Haringvat", -1.35, -0.15, 0, "grond"), ("Haringvat", 1.4, -0.1, 0, "grond"),
        ("Haringvat", 1.45, 0.45, 0, "grond"), ("Prop_Kuip", -0.4, 0.95, 0, "grond")]
 
 STALLS = [

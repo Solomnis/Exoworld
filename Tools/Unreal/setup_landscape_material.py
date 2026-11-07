@@ -182,6 +182,18 @@ GRASS_WEIGHT = {
     "NatteRand": "return saturate(1 - abs(M.r - 0.25) / 0.12) * (1 - M.a) * (1 - M.g);",
     "Riet": "return saturate(1 - abs(M.r - 0.55) / 0.15) * (1 - M.a);",
 }
+# Geen gras op looppaden (gebruiker 2026-11-07, 'haal het gras weg op looppaden'): de padrand (A) is zacht (wegen in het
+# masker zijn vervaagd), en op het bruine deel ervan (A ~0,3-0,6) groeiden nog WeideGras/Weide/Akkerrand (en heide/akker,
+# die alleen lineair met (1 - A) afnamen). Nu gaat ELKE soort behalve Steentjes naar 0 tussen A = 0,15 en 0,35, precies
+# waar de padtextuur gaat overheersen. Geldt ook voor de gevelstrook (ook kanaal A) en voor straten in de stad (A = 1).
+PAD_VRIJ = "float pv = saturate(1 - (M.a - 0.15) / 0.2); "
+for _k, _code in list(GRASS_WEIGHT.items()):
+    if _k == "Steentjes":
+        continue
+    _head, _ret = _code.rsplit("return ", 1)
+    GRASS_WEIGHT[_k] = PAD_VRIJ + _head + "return (" + _ret.rstrip().rstrip(";") + ") * pv;"
+# akkerrandbloemen 'langs paden' op de uiterste rand, niet meer op het pad zelf
+GRASS_WEIGHT["Akkerrand"] = GRASS_WEIGHT["Akkerrand"].replace("abs(M.a - 0.25) / 0.15", "abs(M.a - 0.1) / 0.1")
 
 
 def make_grass_types():
