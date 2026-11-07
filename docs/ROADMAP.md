@@ -305,6 +305,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       kleurcontrole van de nieuwe materialen, schandpaal/kaak later.)*
 - [ ] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
+      *(2026-11-07, sessie 15: **bezig** — vorm/variatie in `hattem_houses.py` (techart-agent) en materialen/fotoscans/
+      verwering in `setup_building_materials.py` (tweede techart-agent). Afspraak verwering: vertexkleur `Verwering`
+      R = vuil/vocht onderaan, G = mos, B = roet, A = ouderdom per huis; wit = geen verwering.)*
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
       leven leiden
