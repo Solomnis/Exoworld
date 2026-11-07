@@ -9,14 +9,21 @@ rond akkers en erven, natte uiterwaard langs de IJssel):
                   eik/beuk/berk (berk aan zandige randen en in de bosrand);
 - bosrand_onder:  ondergroei in het bos (varens, struiken, dood hout, stobben, wortels) en een struikrand van ~10 m;
 - solitair:       losse eiken/beuken in de weilanden en op akkerhoeken;
-- keien:          zwerfkeien in groepjes op heide/zand op de hoge grond;
+- keien:          zwerfkeien/veldkeien (Hattem ligt op de rand van de Veluwse stuwwal): groepjes op heide en stuifzand,
+                  lesesteenhopen langs de rand van de enk, schampstenen bij de erven en losse keien langs de zandwegen
+                  op de hoge grond (2026-11-07; maten: rock_moss_set_01 is ~2 m -> schaal 0,12-0,35, stone_01 is
+                  15 cm -> schaal 2-6, voorheen waren de rotsen 1-5 m en de stenen 9-24 cm);
 - erf:            brandnetels en takkenbossen rond de boerderijen en de molen en achter de huizen in de stad;
+- erf_struiken:   vlier (voorlopig Poly Haven shrub_02), hazelaar en meidoorn op het achtererf/bij de mesthoop;
+- oever:          struikgroepjes (hazelaar, meidoorn, vlier) langs de beek en de kleine wateren (niet IJssel/gracht);
+                  knotwilgen horen hier ook, maar daar is nog geen mesh voor (zie roadmap);
+- enk_houtwal:    houtwal (meidoorn/hazelaar + eiken) langs ~20% van de rand van de enk (landmask2_4096.png);
 - stad_bomen:     hooguit ~10 bomen binnen de muur (kerkhof, achtererven).
 Uitsluitingen: water (+4 m), paden (masker A > 0,3) en oude wegen (+3 m), gebouwen (+2 m), muur (6 m),
 binnen de muur alleen erf en stad_bomen.
 
-Invoer:  Art/Terrain/Hattem_1535/{heightmap.json, heightmap_*.r16, water_mask.npy, landmask_4096.png, blockout.json},
-         Art/Terrain/Hattem_raw/nwb.json
+Invoer:  Art/Terrain/Hattem_1535/{heightmap.json, heightmap_*.r16, water_mask.npy, landmask_4096.png, landmask2_4096.png,
+         blockout.json}, Art/Terrain/Hattem_raw/nwb.json
 Uitvoer: Art/Terrain/Hattem_1535/scatter.json (Unreal-cm: X oost, Y zuid, oorsprong RD 201330, 498760; Z = maaiveld)
          Art/Terrain/Hattem_1535/scatter_preview.png
 Gebruik: python build_hattem_scatter.py   (na build_hattem_landmask.py; vaste seed, dus herhaalbaar)
@@ -99,6 +106,17 @@ def bodemkanalen():
               "met alfa); R/G/B hier opnieuw berekend. Herstel build_hattem_landmask.py (kanalen apart verkleinen).")
         mud, sand, forest = m2 / tot, s2 / tot, f2 / tot
     return mud, sand, forest, path
+
+
+def bodemkanalen2():
+    """Tweede masker (build_hattem_landmask.py): heide, akker, enk (B > 0) en akkerrand op 1 m; leeg als het ontbreekt."""
+    p = T / "landmask2_4096.png"
+    if not p.exists():
+        print("LET OP: landmask2_4096.png ontbreekt; geen heide/enk (draai build_hattem_landmask.py)")
+        z = np.zeros((H, W))
+        return z, z, z, z
+    ch = [np.asarray(c.resize((W, H), Image.BILINEAR), dtype="f8") / 255.0 for c in Image.open(p).split()]
+    return ch[0], ch[1], np.asarray(Image.open(p).split()[2].resize((W, H), Image.NEAREST), dtype="f8") / 255.0, ch[3]
 
 
 def rect_poly(cx, cy, L, Wd, ang_deg, margin=0.0):
@@ -240,8 +258,10 @@ def item(mesh, x, y, masks, scale=None):
         scale = rng.uniform(lo, hi)
     if tree or shrub:
         sink = rng.uniform(5, 10)
-    elif mesh in ("rock_moss_set_01", "stone_01"):
-        sink = rng.uniform(5, 15) * scale            # keien liggen half in de grond
+    elif mesh == "rock_moss_set_01":
+        sink = rng.uniform(18, 35) * scale           # ~1,3 m hoog bij schaal 1: kei ligt voor ~20% in de grond
+    elif mesh == "stone_01":
+        sink = rng.uniform(1.5, 2.6) * scale         # 7 cm hoog bij schaal 1: voor ~30% in de grond
     else:
         sink = 2.0
     wind = bool((tree or shrub) and sample(masks["wind"], x, y))
@@ -356,7 +376,8 @@ def build_hagen(masks, forest):
             if any(math.dist(mid, c) < ROUNDABOUT_CLEAR for c in masks["roundabouts"]):
                 continue
             h = height(*mid)
-            p = 0.40 * (0.25 if h < 2.0 else 1.0)
+            # 0,40 -> 0,32 (2026-11-07): de nieuwe houtwallen rond de enk en struiken bij erven/oevers wegen dit op
+            p = 0.32 * (0.25 if h < 2.0 else 1.0)
             if sample(forest, *mid) is not None and sample(forest, *mid) > 0.3:
                 p = 0.0
             base = wdt / 2 + ROAD_MARGIN + 0.35 + rng.uniform(0, 0.8)
@@ -438,6 +459,7 @@ def build_bos(masks, forest, sand):
 # --- 3. solitaire bomen -----------------------------------------------------------------------------------------------
 def build_solitair(masks, mud, fmask, hedge_sp, n_target=45):
     ok = (~masks["blocked"]) & (~masks["town"]) & (mud < 0.25) & (~ndimage.binary_dilation(fmask, iterations=40))
+    ok &= ~masks["enk"]                                         # de enk zelf is open akker
     ok &= masks["wall_dist"] > 40
     # voorkeur voor akkerranden: 6-25 m van een oude weg of pad
     rd = ndimage.distance_transform_edt(~masks["roads_block"])
@@ -459,19 +481,175 @@ def hedge_sp_ok(items, x, y, r):
 
 
 # --- 4. keien ---------------------------------------------------------------------------------------------------------
-def build_keien(masks, sand, forest):
-    heath = np.clip(ramp(HM, 7.0, 10.0) * (1 - forest) * (0.4 + sand), 0, 1)
-    heath[masks["town"]] = 0
-    centers = candidates(heath > 0.15, 0.0015, heath + 1e-6)
-    out, sp = [], Spacing(18.0)
-    for cx, cy in centers:
-        if not sp.ok(cx, cy, 18.0) or not free(cx, cy, masks):
+def kei(x, y, masks, groot=False):
+    """Eén zwerfkei. rock_moss_set_01 is ~2 x 3 x 1,3 m bij schaal 1, stone_01 15 x 9 x 7 cm (gemeten in de manifesten).
+    Meestal 30-90 cm (veldkeien), soms een grote zwerfkei van 1-1,5 m."""
+    if groot or rng.random() < 0.35:
+        s = rng.uniform(0.45, 0.7) if (groot or rng.random() < 0.06) else rng.uniform(0.12, 0.32)
+        return item("rock_moss_set_01", x, y, masks, s)
+    return item("stone_01", x, y, masks, rng.uniform(2.5, 6.0))
+
+
+def all_spacing(*lists, cell=4.0):
+    sp = Spacing(cell)
+    for items in lists:
+        for it in items:
+            sp.add(*it["_rd"])
+    return sp
+
+
+def build_keien(masks, sand, forest, heath, enk, taken):
+    """Zwerfkeien (2026-11-07): heide/stuifzand, lesesteenhopen langs de enk, erven en zandwegen op de hoge grond."""
+    out, sp = [], taken
+    n = {}
+    # a. groepjes op heide en stuifzand (Veluweflank)
+    w = np.clip(np.maximum(heath, sand) * (1 - forest), 0, 1)
+    w[masks["town"]] = 0
+    csp = Spacing(25.0)
+    for cx, cy in candidates(w > 0.3, 0.0015, w + 1e-6):
+        if not csp.ok(cx, cy, 22.0) or not free(cx, cy, masks):
             continue
-        sp.add(cx, cy)
-        for _ in range(rng.integers(1, 6)):
-            x, y = cx + rng.normal(0, 3.0), cy + rng.normal(0, 3.0)
+        csp.add(cx, cy)
+        for _ in range(rng.integers(1, 5)):
+            x, y = cx + rng.normal(0, 2.5), cy + rng.normal(0, 2.5)
+            if free(x, y, masks) and sp.ok(x, y, 1.2):
+                sp.add(x, y); out.append(kei(x, y, masks))
+    n["heide"] = len(out)
+    # b. lesesteenhopen: boeren rapen de stenen van de akker en leggen ze op de rand (om de 45-90 m)
+    inside = ndimage.distance_transform_edt(enk)
+    band = enk & (inside <= 3.0)
+    hsp = Spacing(45.0)
+    for cx, cy in candidates(band, 0.02):
+        if not hsp.ok(cx, cy, rng.uniform(45, 90)) or not free(cx, cy, masks):
+            continue
+        hsp.add(cx, cy)
+        for _ in range(rng.integers(3, 8)):
+            x, y = cx + rng.normal(0, 0.7), cy + rng.normal(0, 0.7)
             if free(x, y, masks):
-                out.append(item("rock_moss_set_01" if rng.random() < 0.45 else "stone_01", x, y, masks))
+                out.append(item("stone_01", x, y, masks, rng.uniform(1.8, 4.5)))
+        if rng.random() < 0.3 and free(cx, cy, masks):
+            out.append(item("rock_moss_set_01", cx, cy, masks, rng.uniform(0.15, 0.28)))
+        sp.add(cx, cy)
+    n["enkrand"] = len(out) - n["heide"]
+    # c. erven: schampstenen op de hoeken van het huis en een grote kei bij het hek/de mesthoop
+    k0 = len(out)
+    for x, y, a, L, Wd, is_farm in FARMS:
+        if not is_farm:
+            continue
+        hoeken = [(su * (L / 2 + 2.6), sv * (Wd / 2 + 2.6)) for su in (-1, 1) for sv in (-1, 1)]
+        for i in rng.permutation(4)[:int(rng.integers(2, 4))]:
+            bx, by = local_pt(x, y, a, *hoeken[i])
+            if free(bx, by, masks) and sp.ok(bx, by, 1.0):
+                sp.add(bx, by); out.append(item("stone_01", bx, by, masks, rng.uniform(4.0, 6.5)))
+        for _ in range(4):
+            bx, by = local_pt(x, y, a, rng.uniform(-L / 2 - 10, L / 2 + 8), rng.choice([-1, 1]) * (Wd / 2 + rng.uniform(5, 9)))
+            if free(bx, by, masks) and sp.ok(bx, by, 2.0):
+                sp.add(bx, by); out.append(kei(bx, by, masks, groot=rng.random() < 0.5))
+                break
+    n["erf"] = len(out) - k0
+    # d. losse keien langs de zandwegen op de hoge grond (> NAP 3 m), om de 90-220 m, net buiten de berm
+    k0 = len(out)
+    for name, wdt, pts in masks["lines"]:
+        nxt = rng.uniform(20, 120)
+        for x, y, tx, ty, s in walk(pts, lambda: 10.0):
+            if s < nxt:
+                continue
+            nxt = s + rng.uniform(90, 220)
+            if height(x, y) < 3.0:
+                continue
+            side = rng.choice([-1, 1])
+            off = wdt / 2 + ROAD_MARGIN + rng.uniform(0.2, 0.9)
+            bx, by = x - ty * side * off, y + tx * side * off
+            if free(bx, by, masks) and sp.ok(bx, by, 1.5):
+                sp.add(bx, by); out.append(kei(bx, by, masks))
+    n["weg"] = len(out) - k0
+    return out, n
+
+
+def shrub_pick(table):
+    m = pick(table)
+    return m, (rng.uniform(1.3, 1.9) if m == "shrub_02" else rng.uniform(0.8, 1.3))
+
+
+VLIER = "shrub_02"     # voorlopig: Poly Haven-struik (~1,5 m) als vlier, tot er een eigen vlier/knotwilg-mesh is
+
+
+def build_erf_struiken(masks, sp):
+    """Vlier bij de mesthoop (achtererf, -X), een hazelaargroep op een erfhoek, meidoorn langs de zijkant."""
+    out = []
+
+    def put(m, x, y, s, r=1.8):
+        if free(x, y, masks) and sp.ok(x, y, r):
+            sp.add(x, y); out.append(item(m, x, y, masks, s)); return True
+        return False
+    for x, y, a, L, Wd, is_farm in FARMS:
+        if is_farm:
+            for _ in range(int(rng.integers(2, 4))):            # vlier
+                for _try in range(6):
+                    bx, by = local_pt(x, y, a, -L / 2 - rng.uniform(6, 12), rng.uniform(-Wd / 2 - 4, Wd / 2 + 4))
+                    if put(VLIER, bx, by, rng.uniform(1.3, 1.9)):
+                        break
+            su, sv = rng.choice([-1, 1]), rng.choice([-1, 1])   # hazelaargroep op een hoek
+            hx, hy = local_pt(x, y, a, su * (L / 2 + rng.uniform(5, 9)), sv * (Wd / 2 + rng.uniform(5, 9)))
+            want, tries = int(rng.integers(2, 4)), 0
+            while want and tries < 12:
+                tries += 1
+                if put(pick([("Hazelaar_A", 1), ("Hazelaar_B", 1)]), hx + rng.normal(0, 2.0), hy + rng.normal(0, 2.0),
+                       rng.uniform(0.9, 1.3)):
+                    want -= 1
+            want, tries = int(rng.integers(1, 3)), 0             # meidoorn langs de zijkant
+            while want and tries < 10:
+                tries += 1
+                bx, by = local_pt(x, y, a, rng.uniform(-L / 2, L / 2), -sv * (Wd / 2 + rng.uniform(4, 10)))
+                if put(pick([("Meidoorn_A", 1), ("Meidoorn_B", 1)]), bx, by, rng.uniform(0.9, 1.3)):
+                    want -= 1
+        else:                                                    # watermolen: vlier en hazelaar rondom
+            for _ in range(4):
+                ang = rng.uniform(0, 2 * math.pi); r = MILL_RADIUS + rng.uniform(5, 10)
+                put(VLIER if rng.random() < 0.5 else pick([("Hazelaar_A", 1), ("Hazelaar_B", 1)]),
+                    x + r * math.cos(ang), y + r * math.sin(ang), rng.uniform(1.0, 1.6))
+    return out
+
+
+def build_oever(masks, sp):
+    """Struikgroepjes langs de beek en de kleine wateren; open stukken ertussen (vee moest bij het water kunnen)."""
+    labels, n = ndimage.label(WATER)
+    sizes = ndimage.sum(WATER, labels, range(1, n + 1))
+    small = np.isin(labels, 1 + np.flatnonzero(sizes < 30000))          # niet de IJssel en de grote plassen
+    small &= masks["wall_dist"] > 140                                     # niet de stadsgrachten (vrij schootsveld)
+    d = ndimage.distance_transform_edt(~small)
+    band = (d >= WATER_MARGIN + 0.5) & (d <= WATER_MARGIN + 3.0) & ~masks["town"]
+    band &= smooth_noise((H, W), 12, 21) > 0.42                          # ~60% van de oever begroeid
+    out, gsp = [], Spacing(10.0)
+    table = [("Hazelaar_A", 0.22), ("Hazelaar_B", 0.22), ("Meidoorn_A", 0.15), ("Meidoorn_B", 0.15), (VLIER, 0.26)]
+    for cx, cy in candidates(band, 0.03):
+        if not gsp.ok(cx, cy, rng.uniform(12, 30)) or not free(cx, cy, masks):
+            continue
+        gsp.add(cx, cy)
+        for _ in range(int(rng.integers(1, 4))):
+            x, y = cx + rng.normal(0, 1.5), cy + rng.normal(0, 1.5)
+            if free(x, y, masks) and sp.ok(x, y, 1.6):
+                m, s = shrub_pick(table)
+                sp.add(x, y); out.append(item(m, x, y, masks, s))
+    return out
+
+
+def build_enk_houtwal(masks, enk, sp):
+    """Houtwal op ~20% van de rand van de enk: meidoorn/hazelaar om de ~2 m, een eik om de ~40 m."""
+    outside = ndimage.distance_transform_edt(~enk)
+    band = (outside > 0.8) & (outside <= 1.8) & ~masks["town"]
+    for x, y, a, L, Wd, is_farm in FARMS:                      # niet rond de erven: die hebben al een haag
+        c, r = px(x, y)
+        band[max(0, int(r) - 45):int(r) + 45, max(0, int(c) - 45):int(c) + 45] = False
+    band &= smooth_noise((H, W), 22, 31) > 0.6
+    out = []
+    osp = Spacing(40.0)
+    for x, y in candidates(band, 0.004):
+        if osp.ok(x, y, rng.uniform(35, 55)) and free(x, y, masks) and sp.ok(x, y, 5.0):
+            osp.add(x, y); sp.add(x, y); out.append(item(oak(), x, y, masks))
+    for x, y in candidates(band, 0.5):
+        if free(x, y, masks) and sp.ok(x, y, 2.0):
+            sp.add(x, y); out.append(item(hedge_shrub(), x, y, masks, rng.uniform(0.8, 1.3)))
     return out
 
 
@@ -572,16 +750,20 @@ def build_stad_bomen(masks, max_n=10):
 
 # --- voorbeeldplaatje -------------------------------------------------------------------------------------------------
 COLORS = {"hagen": (255, 215, 60), "bos": (20, 90, 30), "bosrand_onder": (150, 230, 90), "solitair": (255, 60, 200),
-          "keien": (200, 200, 210), "erf": (255, 120, 20), "stad_bomen": (0, 230, 255)}
+          "keien": (235, 235, 245), "erf": (255, 120, 20), "stad_bomen": (0, 230, 255), "erf_struiken": (255, 40, 40),
+          "oever": (60, 200, 255), "enk_houtwal": (190, 120, 255)}
 
 
-def preview(cats, forest, sand, path, out_png, width=2048):
+def preview(cats, forest, sand, path, out_png, width=2048, heath=None, akker=None):
     gy, gx = np.gradient(HM)
     shade = np.clip(0.75 + (gx * -0.7 + gy * 0.7) * 1.2, 0.3, 1.2)
     t = ramp(HM, -1, 14)[..., None]
     base = (np.array([0.42, 0.55, 0.32]) * (1 - t) + np.array([0.75, 0.68, 0.45]) * t) * shade[..., None] * 0.8
     base = base * (1 - 0.5 * forest[..., None]) + np.array([0.5, 0.45, 0.35]) * 0.35 * path[..., None] * (path[..., None] > 0.3)
     base = base * (1 - 0.3 * sand[..., None]) + np.array([0.9, 0.82, 0.55]) * 0.3 * sand[..., None]
+    for w_, col in ((heath, [0.40, 0.22, 0.30]), (akker, [0.30, 0.20, 0.12])):
+        if w_ is not None:
+            base = base * (1 - 0.7 * w_[..., None]) + np.array(col) * 0.7 * w_[..., None]
     base[WATER] = [0.18, 0.3, 0.55]
     img = Image.fromarray((np.clip(base, 0, 1) * 255).astype("u1"))
     k = width / W
@@ -593,12 +775,15 @@ def preview(cats, forest, sand, path, out_png, width=2048):
         d.polygon([P(*p) for p in rect_poly(*hs["center"], hs["length"], hs["width"], hs["yaw_deg"])], outline=(40, 30, 30))
     for x, y, a, L, Wd, _ in FARMS:
         d.polygon([P(*p) for p in rect_poly(x, y, L, Wd, a)], fill=(120, 60, 40), outline=(0, 0, 0))
-    order = ["bosrand_onder", "keien", "erf", "hagen", "bos", "solitair", "stad_bomen"]
+    order = ["bosrand_onder", "erf", "hagen", "enk_houtwal", "oever", "erf_struiken", "keien", "bos", "solitair",
+             "stad_bomen"]
     for cat in order:
         col = COLORS[cat]
         for it in cats.get(cat, []):
             x, y = it["_rd"]; X, Y = P(x, y)
             r = 2.5 if it["m"] in TREES else 1.0
+            if cat in ("keien", "erf_struiken", "oever"):
+                r = 1.6
             if cat == "solitair" or cat == "stad_bomen":
                 r = 4
             d.ellipse([X - r, Y - r, X + r, Y + r], fill=col)
@@ -611,15 +796,24 @@ def preview(cats, forest, sand, path, out_png, width=2048):
 
 def main():
     mud, sand, forest, path = bodemkanalen()
+    heath, akker, enk_b, rand = bodemkanalen2()
+    enk = ndimage.binary_closing(enk_b > 0.5 / 255, iterations=2)          # hele enk, ook braakliggende stroken
     masks = build_masks(path)
+    masks["enk"] = enk
     hagen, n_erfhaag = build_hagen(masks, forest)
     bos, onder, fmask = build_bos(masks, forest, sand)
     solitair = build_solitair(masks, mud, fmask, [it for it in hagen if it["m"] in TREES])
-    keien = build_keien(masks, sand, forest)
+    taken = all_spacing(hagen, bos, onder, solitair)
+    keien, n_keien = build_keien(masks, sand, forest, heath, enk, taken)
     erf = build_erf(masks)
+    for it in erf:
+        taken.add(*it["_rd"])
+    erf_struiken = build_erf_struiken(masks, taken)
+    oever = build_oever(masks, taken)
+    enk_houtwal = build_enk_houtwal(masks, enk, taken)
     stad = build_stad_bomen(masks)
     cats = {"hagen": hagen, "bos": bos, "bosrand_onder": onder, "solitair": solitair, "keien": keien, "erf": erf,
-            "stad_bomen": stad}
+            "erf_struiken": erf_struiken, "oever": oever, "enk_houtwal": enk_houtwal, "stad_bomen": stad}
 
     # controle: niets binnen de muur behalve erf/stad_bomen, niets in water/gebouwen
     for cat, items in cats.items():
@@ -628,13 +822,13 @@ def main():
             if cat not in ("erf", "stad_bomen"):
                 assert not sample(masks["town"], *it["_rd"]), (cat, it)
 
-    preview(cats, forest, sand, path, T / "scatter_preview.png")
+    preview(cats, forest, sand, path, T / "scatter_preview.png", heath=heath, akker=np.clip(akker + rand, 0, 1))
     stats = {"total": sum(len(v) for v in cats.values()),
              "wind_true": sum(it["wind"] for v in cats.values() for it in v),
              "per_categorie": {k: len(v) for k, v in cats.items()},
              "per_mesh": dict(sorted(Counter(it["m"] for v in cats.values() for it in v).items())),
              "per_categorie_mesh": {k: dict(sorted(Counter(it["m"] for it in v).items())) for k, v in cats.items()},
-             "hagen_rond_erven": n_erfhaag, "seed": SEED}
+             "hagen_rond_erven": n_erfhaag, "keien_per_plek": n_keien, "seed": SEED}
     for v in cats.values():
         for it in v:
             del it["_rd"]

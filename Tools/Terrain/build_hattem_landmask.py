@@ -10,6 +10,16 @@ Regels (uit het referentieboek §5):
   (alleen wegen met een oude naam/loop, zie OLD_ROADS), plus de doorgangen van de poorten.
 Uitvoer: Art/Terrain/Hattem_1535/landmask_4096.png (RGBA, lineair) + landmask_preview.png
 
+Tweede masker (biodiversiteit, 2026-11-07): Art/Terrain/Hattem_1535/landmask2_4096.png (RGBA, lineair)
+  R = heide   (struikhei op de droge Veluweflank, NAP > ~5 m; in 1535 grote heidevelden ten zuiden/westen van Hattem;
+               de stuifzandplekken van kanaal G blijven open zand ertussen)
+  G = akker   (de enk: omgeploegde/ingezaaide akkers op de droge zandrug bij de boerderijen (Het Dorp) en op de
+               Veluweflank bij Duister/Steeg; in november ingezaaide winterrogge = donkere grond met sprieten)
+  B = ploegrichting (hoek van de akkerstrook 0..180 graden -> 1/255..1, voor de voren in het materiaal; 0 = geen enk,
+      zodat de scatter ook de braakliggende stroken als enk herkent)
+  A = akkerrand (strook van ~2-3 m tussen de akkerstroken en langs de rand van de enk: korenbloem, klaproos, steentjes)
+Heide en akker liggen alleen op wat in het eerste masker gras is (rest), dus ze verdringen gras, geen modder/pad/bos.
+
 Gebruik:  python build_hattem_landmask.py   (na build_hattem_heightmap.py en build_hattem_blockout.py)
 """
 import json, math, urllib.request
@@ -42,6 +52,99 @@ def smooth_noise(shape, sigma, seed):
 
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
+
+
+# Kernen waar een enk bij hoort (RD x, y, straal m): de boerderijen van Het Dorp (blockout) en de gehuchten op de
+# Veluweflank uit docs/research/GEHUCHTEN_1535.md (Duister #8, Steeg #9). De enk ligt op droog zand vlak bij de erven.
+ENK_CORES = [(200390, 498290, 300.0), (200720, 498500, 200.0)]
+ENK_FARM_RADIUS = 280.0
+AKKER_BRAAK = 0.2           # deel van de akkerstroken dat braak/stoppel ligt (blijft gras)
+
+
+def enk_en_heide(h, water, forest, sand, path, town, farms, X0, Y1, rng_seed=1535):
+    """Heide (R), akker (G), ploegrichting (B, 0..1 = 0..180 graden) en akkerrand (A) op het hoogteraster (1 m)."""
+    H, W = h.shape
+    rng = np.random.default_rng(rng_seed)
+    yy, xx = np.mgrid[0:H, 0:W]
+    rx, ry = X0 + xx, Y1 - yy                                   # RD per pixel
+    wdist = ndimage.distance_transform_edt(~water)
+    free = (~water) & (wdist > 12) & (~town) & (forest < 0.3)
+
+    # --- enk: droog zand (NAP 3,6-8 m) binnen bereik van een erf/gehucht, met een rafelige rand
+    prox = np.zeros((H, W))
+    warp = 0.7 + 0.6 * smooth_noise((H, W), 45, 13)              # geen cirkels: straal per richting anders
+    cores = [(x, y, ENK_FARM_RADIUS) for x, y, _ in farms] + ENK_CORES
+    erf = np.zeros((H, W), bool)
+    for cx, cy, r in cores:
+        d = np.hypot(rx - cx, ry - cy)
+        prox = np.maximum(prox, ramp(r * warp - d, 0, 90))
+    for cx, cy, yaw in farms:                                    # erf (huis + ~15 m rondom) hoort niet bij de akker
+        ca, sa = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        du, dv = (rx - cx) * ca + (ry - cy) * sa, -(rx - cx) * sa + (ry - cy) * ca
+        erf |= (np.abs(du) < 30) & (np.abs(dv) < 24)
+    pot = ramp(h, 3.6, 4.3) * (1 - ramp(h, 7.5, 9.0)) * prox * (0.75 + 0.5 * smooth_noise((H, W), 20, 11))
+    enk = ndimage.binary_opening((pot > 0.6) & free & ~erf & (path < 0.5), iterations=3)
+    lab, n = ndimage.label(enk)
+    sizes = ndimage.sum(enk, lab, range(1, n + 1))
+    keep = 1 + np.flatnonzero(sizes >= 15000)                  # alleen enken van >= 1,5 ha
+    enk = np.isin(lab, keep)
+    lab, n = ndimage.label(enk)
+
+    # --- akkerstroken: lange smalle percelen (18-40 m breed, 90-260 m lang) die de helling af lopen
+    parcel = np.zeros((H, W), np.int64)
+    angle = np.zeros((H, W))
+    gy, gx = np.gradient(ndimage.gaussian_filter(h, 25))
+    state = {}
+    for k in range(1, n + 1):
+        m = lab == k
+        # richting van de helling (bergaf, RD-assen: gx = oost, -gy = noord); valt die weg, dan noord-zuid
+        sx, sy = float(gx[m].mean()), float(-gy[m].mean())
+        a = math.atan2(sy, sx) if math.hypot(sx, sy) > 1e-3 else math.pi / 2
+        a += rng.uniform(-0.25, 0.25)
+        ca, sa = math.cos(a), math.sin(a)
+        v = rx[m] * ca + ry[m] * sa                             # langs de strook
+        u = -rx[m] * sa + ry[m] * ca                            # dwars
+        u0 = u.min()
+        edges = np.cumsum(rng.uniform(18, 40, size=int((u.max() - u0) / 18) + 2)) + u0 - rng.uniform(0, 18)
+        strip = np.searchsorted(edges, u)
+        lens = rng.uniform(90, 260, size=strip.max() + 1)
+        offs = rng.uniform(0, 260, size=strip.max() + 1)
+        seg = np.floor((v - v.min() + offs[strip]) / lens[strip]).astype(np.int64)
+        ids = k * 1_000_000 + strip * 1000 + seg
+        parcel[m] = ids
+        angle[m] = (a % math.pi) / math.pi
+        for pid in np.unique(ids):
+            state[int(pid)] = rng.random() >= AKKER_BRAAK       # True = geploegd/ingezaaid
+    # perceelgrenzen (4-buren) en de rand van de enk
+    edge = np.zeros((H, W), bool)
+    edge[:, 1:] |= parcel[:, 1:] != parcel[:, :-1]
+    edge[:, :-1] |= parcel[:, 1:] != parcel[:, :-1]
+    edge[1:, :] |= parcel[1:, :] != parcel[:-1, :]
+    edge[:-1, :] |= parcel[1:, :] != parcel[:-1, :]
+    edge &= enk
+    dedge = ndimage.distance_transform_edt(~edge)
+    dout = ndimage.distance_transform_edt(enk)                  # afstand tot de rand van de enk (binnen)
+    sown = np.zeros((H, W), bool)
+    if state:
+        ids = np.array(sorted(state)); ok = np.array([state[i] for i in ids])
+        sown = enk & ok[np.clip(np.searchsorted(ids, parcel), 0, len(ids) - 1)]
+    rand = np.maximum(ramp(3.0 - dedge, 0, 2.0), ramp(4.5 - dout, 0, 3.0)) * enk
+    # zachte, rafelige randen (opname 2026-11-07: strak afgesneden stroken): 1,8 m vervagen + fijne ruis op de overgang
+    soft = ndimage.gaussian_filter((sown * (1 - rand)).astype("f8"), 1.8)
+    jit = smooth_noise((H, W), 2.5, 14) - 0.5
+    akker = np.clip(soft + jit * 1.6 * soft * (1 - soft) * 4, 0, 1) * (1 - path)
+    rand = rand * (1 - path)
+
+    # --- heide: de droge Veluweflank buiten de enk, met wat begraasde grasplekken; stuifzand (G) blijft open
+    # alleen aan de Veluwekant (west/zuidwest): niet op de dijken en de oude weg-/dijklichamen in het oosten en noorden
+    veluwe = ramp(201000 - rx, 0, 250) * ramp(498950 - ry, 0, 150)
+    heath = ramp(h, 4.0, 5.4) * veluwe * ramp(smooth_noise((H, W), 18, 12), 0.12, 0.38)
+    heath *= (1 - ndimage.gaussian_filter((enk | erf).astype("f8"), 6) * 1.2).clip(0, 1)
+    heath *= free * (1 - forest) * (1 - path) * (1 - sand * 0.85)
+    heath[town] = 0
+    stats = {"enk_ha": round(float(enk.sum()) / 1e4, 1), "enken": int(n), "stroken": len(state),
+             "braak": int(sum(1 for s in state.values() if not s))}
+    return heath, akker, np.where(enk, (1 + angle * 254) / 255, 0.0), rand, stats
 
 
 def main():
@@ -124,14 +227,39 @@ def main():
     out = Image.merge("RGBA", chans)
     out.save(T / f"landmask_{SIZE}.png")
 
-    # voorbeeld: gras groen, modder bruin, zand geel, bos donkergroen, pad grijsbruin
+    # --- tweede masker: heide, akker (enk), ploegrichting, akkerrand; alleen op de grasrest van het eerste masker
+    grass_rest = np.clip(1 - rgba.sum(-1), 0, 1)
+    farms = [(*f["pos"], f["yaw_deg"]) for f in blk.get("farms", []) if "Boerderij" in f["model"]]
+    ring_img = Image.new("L", (W, H), 0)                      # hele stad binnen de muur (ook onder de huizen)
+    ImageDraw.Draw(ring_img).polygon([px(*p) for p in blk["ring"]], fill=255)
+    town_ring = ndimage.binary_dilation(np.asarray(ring_img) > 0, iterations=30)   # + gracht/wal
+    heath, akker, angle, rand, est = enk_en_heide(h, water, rgba[..., 2], rgba[..., 1], rgba[..., 3],
+                                                  town_ring, farms, X0, Y1)
+    heath = heath * grass_rest
+    akker = akker * grass_rest
+    rand = rand * grass_rest
+    m2 = [heath, akker, angle, rand]
+    chans2 = [Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L").resize(
+        (SIZE, SIZE), Image.NEAREST if i == 2 else Image.BILINEAR) for i, c in enumerate(m2)]   # hoek niet mengen
+    Image.merge("RGBA", chans2).save(T / f"landmask2_{SIZE}.png")
+
+    # voorbeeld: gras groen, modder bruin, zand geel, bos donkergroen, pad grijsbruin; heide paarsbruin, akker donker
+    # met voren (overdreven breed), akkerrand okergeel
     cols = np.array([[0.32, 0.22, 0.12], [0.85, 0.75, 0.45], [0.12, 0.25, 0.1], [0.55, 0.47, 0.38]])
     grass = np.array([0.35, 0.55, 0.2])
     prev = grass * (1 - rgba.sum(-1, keepdims=True)) + (rgba[..., :, None] * cols).sum(-2)
+    yy, xx = np.mgrid[0:H, 0:W]
+    a = angle * math.pi
+    furrow = 0.8 + 0.2 * np.sin((xx * np.cos(a) - yy * np.sin(a)) * 2 * math.pi / 6.0)
+    for w_, col in ((heath, [0.33, 0.20, 0.24]), (akker, None), (rand, [0.80, 0.68, 0.30])):
+        c = (np.array([0.30, 0.20, 0.12])[None, None] * furrow[..., None]) if col is None else np.array(col)
+        prev = prev * (1 - w_[..., None]) + c * w_[..., None]
     prev[water] = [0.15, 0.25, 0.45]
     Image.fromarray((np.clip(prev, 0, 1) * 255).astype("u1")).save(T / "landmask_preview.png")
     cover = {k: round(float(v.mean()) * 100, 1) for k, v in zip(("modder", "zand", "bos", "pad"), rgba.transpose(2, 0, 1))}
+    cover.update({k: round(float(v.mean()) * 100, 1) for k, v in (("heide", heath), ("akker", akker), ("akkerrand", rand))})
     print(f"Masker klaar ({SIZE}px), dekking %: {cover}; wegen: {sorted(used)}")
+    print(f"Enk: {est}")
 
 
 if __name__ == "__main__":

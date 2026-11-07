@@ -29,7 +29,7 @@ Soorten (kenmerken die het silhouet bepalen; maten uit Heukels' Flora / FLORON-s
   Duizendblad   fijn geveerd blad, vlakke schermen van kleine witte bloempjes, 30-60 cm
   Klaproos      grote rode bloem (4 kroonbladen, zwarte vlek), knikkende knoppen, 30-70 cm (akkerrand)
   Korenbloem    dunne grijsgroene stengels, blauwe hoofdjes met uitstaande trechterbloempjes (akkerrand)
-  Struikhei     koepelvormig heidestruikje 20-45 cm, paarse bloeitrossen aan de twijgtoppen
+  Struikhei     brede platte heidepol 38-52 cm, donker loof, gedempt mauve en uitgebloeid paarsbruin (herfst)
   Jeneverbes    jonge jeneverbes 0,8-1,4 m, zuilvormig, blauwgrijs-groen naaldenpakket
 """
 import math
@@ -819,38 +819,46 @@ def korenbloem(P, v):
 
 
 def struikhei(P, v):
+    """Struikhei (Calluna) als brede, platte pol. 2026-11-07 (opname: 'hei te bleek en te schaars'): breder en voller
+    (38-52 cm, was 27-36 cm), en de kleur van een Veluwse heide in de herfst: donker olijfgroen loof met gedempt
+    mauve bloei en veel uitgebloeide, roestig paarsbruine trossen (was fel roze-paars 0.60/0.33/0.58).
+    Variant 3 is het meest uitgebloeid (bruin)."""
     rng = P.rng
-    H = 0.20 + 0.08 * v
-    W = 0.22 + 0.10 * v
-    wood = lambda t: mix((0.22, 0.16, 0.10), (0.34, 0.25, 0.16), t)
+    H = 0.24 + 0.07 * v
+    W = 0.36 + 0.10 * v
+    wood = lambda t: mix((0.18, 0.13, 0.09), (0.28, 0.20, 0.13), t)
     tips = []
     for b in range(5 + v):                                       # houtige gesteltakken
         a = 2 * math.pi * b / (5 + v) + rng.uniform(-0.3, 0.3)
-        d = direction(a, rng.uniform(0.6, 1.0))
+        d = direction(a, rng.uniform(0.7, 1.1))
         pts = arc(Vector((0, 0, -SINK)), d, rng.uniform(0.10, 0.16) * (W / 0.3), 2, droop=-0.2)
-        P.tube(pts, [0.005, 0.0035, 0.0025], 4, wood, BLAD)
+        P.tube(pts, [0.006, 0.004, 0.003], 4, wood, BLAD)
         tips.append((pts[-1], a))
-    n = 46 + 6 * v
-    bloom = 0.85 - 0.12 * (v == 3)
+    n = 58 + 6 * v
+    # kans per twijg op (bloei, uitgebloeid); de rest is alleen groen loof
+    p_bloei, p_uit = ((0.40, 0.35), (0.28, 0.45), (0.14, 0.56))[v - 1]
     for i in range(n):
-        # twijgjes over een koepel verdeeld, richting naar buiten/boven
+        # twijgjes over een platte koepel verdeeld, richting naar buiten/boven
         u = (i + 0.5) / n
-        phi = math.acos(1 - u * 0.95)                              # bovenste kap van een bol
+        phi = math.acos(1 - u * 0.97)                              # bovenste kap van een bol
         ang = i * 2.39996 + rng.uniform(-0.2, 0.2)
         dirv = Vector((math.sin(phi) * math.cos(ang), math.sin(phi) * math.sin(ang), math.cos(phi) * 1.0))
         surf = Vector((dirv.x * W / 2, dirv.y * W / 2, dirv.z * H * 0.85))
-        base = surf * rng.uniform(0.35, 0.55) + Vector((0, 0, H * 0.05))
-        d = (dirv * 0.6 + UP * 0.6).normalized()
-        L = rng.uniform(0.06, 0.10) * (H / 0.3) ** 0.5
+        base = surf * rng.uniform(0.35, 0.6) + Vector((0, 0, H * 0.04))
+        d = (dirv * 0.7 + UP * 0.5).normalized()
+        L = rng.uniform(0.07, 0.11) * (W / 0.45) ** 0.5
         pts = arc(base, d, L, 3, droop=-0.1)
-        flowering = rng.random() < bloom
-        cpur = jitter((0.60, 0.33, 0.58), rng, 0.07)
-        cgreen = jitter((0.20, 0.30, 0.14), rng, 0.08)
-        r = rng.uniform(0.009, 0.013)
+        s = rng.random()
+        state = 0 if s < p_bloei else 1 if s < p_bloei + p_uit else 2
+        ctip = (jitter((0.50, 0.30, 0.46), rng, 0.06),             # bloei: gedempt mauve
+                jitter((0.42, 0.27, 0.25), rng, 0.06),             # uitgebloeid: roestig paarsbruin
+                jitter((0.17, 0.22, 0.11), rng, 0.05))[state]      # alleen loof: donker olijfgroen
+        cgreen = jitter((0.15, 0.20, 0.10), rng, 0.05)
+        r = rng.uniform(0.010, 0.015)
 
-        def colf(t, cg=cgreen, cp=cpur, fl=flowering):
-            return mix(cg, cp, smooth(0.35, 0.7, t)) if fl else mix((0.16, 0.24, 0.12), cg, t)
-        P.tube(pts, [r * 0.6, r, r * 0.9, r * 0.3], 3, colf, BLOEM if flowering else BLAD)
+        def colf(t, cg=cgreen, cp=ctip):
+            return mix(mix((0.11, 0.14, 0.08), cg, smooth(0.0, 0.35, t)), cp, smooth(0.35, 0.75, t))
+        P.tube(pts, [r * 0.6, r, r * 0.9, r * 0.3], 3, colf, BLOEM if state < 2 else BLAD)
 
 
 def jeneverbes(P, v):

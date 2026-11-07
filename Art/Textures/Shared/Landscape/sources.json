@@ -73,5 +73,20 @@
       0.1096,
       0.0482
     ]
+  },
+  "Akker": {
+    "id": "forest_ground_06",
+    "name": "Forest Ground 06",
+    "size_m": 2.11,
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/forest_ground_06",
+    "avg_lin": [
+      0.1015,
+      0.0549,
+      0.0241
+    ]
   }
 }

@@ -38,20 +38,26 @@ def main():
     rough = ex(unreal.MaterialExpressionScalarParameter, -1000, 460)
     rough.set_editor_property("parameter_name", "Ruwheid"); rough.set_editor_property("default_value", 0.6)
 
-    # vertexkleur: de FBX-import zet sRGB al om naar lineair (met pow 2.2 erbij werd struikhei zwart, opname 2026-11-06)
+    # vertexkleur: de generator schrijft sRGB-waarden en de import zet die NIET om naar lineair (gemeten 2026-11-07 met
+    # GeometryScript: de waarden in de mesh zijn de sRGB-getallen uit Blender; unlit-opname: struikhei bleek lila).
+    # Zonder omzetting werden donkere soorten pastel/wit (struikhei, jeneverbes); felle kleuren (klaproos) vielen minder op.
+    # (De eerdere "met pow 2.2 werd struikhei zwart" kwam door de zelfschaduw van de echte normalen, sindsdien opgelost.)
+    gam = ex(unreal.MaterialExpressionScalarParameter, -1000, 140)
+    gam.set_editor_property("parameter_name", "Gamma"); gam.set_editor_property("default_value", 2.2)
     col = ex(unreal.MaterialExpressionCustom, -650, 100)
     col.set_editor_property("code",
-        "float3 c = saturate(VC.rgb);\n"
+        "float3 c = pow(saturate(VC.rgb), G);\n"
         "float3 k = float3(1.0 + (R - 0.5) * V * 1.2, 1.0 + (R - 0.5) * V * 0.6, 1.0 - (R - 0.5) * V * 0.4);\n"
         "return c * k;")
     col.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     ins = []
-    for n in ("VC", "R", "V"):
+    for n in ("VC", "R", "V", "G"):
         ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
     col.set_editor_property("inputs", ins)
     mel.connect_material_expressions(vc, "", col, "VC")
     mel.connect_material_expressions(pir, "", col, "R")
     mel.connect_material_expressions(var, "", col, "V")
+    mel.connect_material_expressions(gam, "", col, "G")
 
     # in een custom node: Multiply van float3 (kleur) met een VectorParameter (float4) compileerde niet
     sss = ex(unreal.MaterialExpressionCustom, -350, 300)
@@ -87,6 +93,19 @@ def main():
     mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(sss, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    # Spiegeling + occlusie (2026-11-07): met de normaal bijna omhoog werkt een pol als een horizontale spiegel; bij een
+    # schuine blik weerkaatst de lucht en werden donkere soorten (struikhei, jeneverbes) wit/blauwwit in de opnames.
+    # Lage spiegeling (F0 ~1%) en occlusie onderin de plant (vertex-alfa = relatieve hoogte) houden de kleur.
+    spec = ex(unreal.MaterialExpressionScalarParameter, -1000, 820)
+    spec.set_editor_property("parameter_name", "Spiegeling"); spec.set_editor_property("default_value", 0.12)
+    mel.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)
+    ao = ex(unreal.MaterialExpressionCustom, -350, 850)
+    ao.set_editor_property("code", "return lerp(0.35, 1.0, saturate(A));")
+    ao.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+    ci = unreal.CustomInput(); ci.set_editor_property("input_name", "A")
+    ao.set_editor_property("inputs", [ci])
+    mel.connect_material_expressions(vc, "A", ao, "A")
+    mel.connect_material_property(ao, "", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
     mel.connect_material_property(wind, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
     # Normaal grotendeels omhoog (wereldruimte): dunne takjes/sprieten met echte normalen werden zwart door
     # zelfschaduw en wegdraaiende normalen (struikhei, opname 2026-11-06); zo licht de plant als de bodem
@@ -106,7 +125,8 @@ def main():
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat)
 
-    for name, r, k in (("MI_Veg_Wild_Blad", 0.6, (0.45, 0.55, 0.3)), ("MI_Veg_Wild_Bloem", 0.45, (0.7, 0.65, 0.55))):
+    # ruwheid 0.6/0.45 -> 0.8/0.7 (2026-11-07, zie Spiegeling): mat blad en bloei, geen glans van de lucht
+    for name, r, k in (("MI_Veg_Wild_Blad", 0.8, (0.45, 0.55, 0.3)), ("MI_Veg_Wild_Bloem", 0.7, (0.7, 0.65, 0.55))):
         mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
         mel.set_material_instance_parent(mi, mat)
         mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", r)

@@ -289,6 +289,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       riet, boterbloem, madeliefje, rode/witte klaver, weegbree, duizendblad, klaproos, korenbloem, struikhei, jeneverbes),
       materiaal M_EW_FoliageVC (`setup_wildflowers.py`), 8 nieuwe grassoorten in het landschapsmateriaal. Opnames: weiland
       gemengd, heide met struikhei. Nog: hei te bleek/schaars, meer stenen, struiken langs erven, akkers/enk-kanaal.)*
+      *(2026-11-07, sessie 15: eigen heidekanaal (21 ha) met dichtere, donkere struikhei, struisgras en jeneverbes;
+      enk (3 enken, 88 stroken, laag Akker met voren, akkerrand, steentjes); keien 157 -> 654 (schaal gerepareerd);
+      struiken bij erven, langs de beek en houtwallen. Fix: vertexkleur in M_EW_FoliageVC is sRGB -> pow 2,2 (hei en
+      jeneverbes waren wit). Opnames: hei paarsbruin, enk met zachte randen. Nog: jeneverbes in groepjes i.p.v. gelijkmatig,
+      heidebodem verder weg donkerder (`Tint_Heide`), eigen knotwilg- en vliermesh.)*
 - [x] **Meer verlichting** in en rond de stad 's avonds (straat, poorten, erven, herberg); licht achter de ramen van
       binnenuit hoort bij "Huizen betreedbaar" (interieur) -> daar bewaard; v1 (kaarslicht in het glas) bestaat al
       *(2026-11-06: `SM_Prop_Lantaarn` + 25 lantaarnpalen (herberg, rijkere huizen, kerk, erven), totaal 50 vuurlichten)*

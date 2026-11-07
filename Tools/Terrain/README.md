@@ -14,6 +14,11 @@ om coördinaten af te lezen). Benodigd: `pip install --user numpy scipy tifffile
 
 Assen in Unreal: X = oost, Y = zuid, oorsprong = midden van de binnenstad (RD 201330, 498760).
 
+Bodemmaskers (`build_hattem_landmask.py`): `landmask_4096.png` (R modder, G zand, B bosgrond, A pad) en sinds 2026-11-07
+`landmask2_4096.png` (R heide, G akker/enk, B ploegrichting van de akkerstrook (0 = geen enk), A akkerrand). Beide gebruikt
+door `Tools/Unreal/setup_landscape_material.py` (bodemlagen + grassoorten) en `build_hattem_scatter.py` (keien, houtwallen).
+De laag Akker (`forest_ground_06`) komt van `download_ground_textures.py`.
+
 ## Hoogtes wijzigen in het bestaande landschap (zonder `--rebuild`)
 `setup_hattem_map.py --rebuild` gooit alle actors weg. Om alleen de hoogtes te vervangen (water graven/dichten):
 1. `python build_hattem_heightmap.py` (nieuwe `heightmap_2541x2033.r16` + `water_mask.npy`; zelfde maat en `zscale_cm`);

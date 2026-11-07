@@ -4,6 +4,8 @@ Landschapsmateriaal voor L_Hattem_1535: vijf bodemlagen (Poly Haven, CC0) gemeng
 Bronnen:  Art/Textures/Shared/Landscape/<id>/*  (Tools/Terrain/download_ground_textures.py)
           Art/Terrain/Hattem_1535/landmask_4096.png  (Tools/Terrain/build_hattem_landmask.py)
 Masker:   R = modder, G = zand, B = bosgrond, A = pad; gras = de rest.
+Masker 2: Art/Terrain/Hattem_1535/landmask2_4096.png: R = heide, G = akker (enk), B = ploegrichting, A = akkerrand
+          (2026-11-07). Heide = bosgrond met een donkere paarsbruine tint; akker = eigen laag (forest_ground_06) met voren.
 Gras:     Landscape Grass Output met GT_Weide/Bloemen/Bosrand/Onkruid (meshes uit setup_vegetation.py), gewicht uit het masker.
 Uitvoer:  /Game/Exoworld/Shared/Textures/Landscape/..., /Game/Exoworld/Era1500/Materials/M_Landscape_Hattem
           (parameters: Tegelmaat_<laag> in m, Natheid 0..1), toegewezen aan het landschap.
@@ -20,6 +22,7 @@ import unreal
 REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "Art/Textures/Shared/Landscape"
 MASK = REPO / "Art/Terrain/Hattem_1535/landmask_4096.png"
+MASK2 = REPO / "Art/Terrain/Hattem_1535/landmask2_4096.png"
 TEX_DIR = "/Game/Exoworld/Shared/Textures/Landscape"
 MAT_DIR = "/Game/Exoworld/Era1500/Materials"
 MAT_NAME = "M_Landscape_Hattem"
@@ -27,6 +30,14 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 LAND_SIZE_M = (2540.0, 2032.0)
 ORDER = ["Gras", "Bosgrond", "Zand", "Pad", "Modder"]          # mengvolgorde (laatste ligt bovenop)
 MASK_CHANNEL = {"Bosgrond": "B", "Zand": "G", "Pad": "A", "Modder": "R"}
+# Heide/akker (masker 2) liggen direct op het gras, onder bos/zand/pad/modder
+MASK2_CHANNEL = {"Heide": "R", "Akker": "G"}
+# heidebodem in november: donker paarsbruin (uitgebloeide hei, strooisel), vlekken olijfbruin (mos/grassen).
+# Vermenigvuldigd met de bosgrondtextuur (gemiddeld lineair 0.29/0.25/0.115) -> ~0.09/0.048/0.048 en ~0.076/0.068/0.034
+TINT_HEIDE = (0.31, 0.19, 0.42)
+TINT_HEIDE_MOS = (0.26, 0.27, 0.30)
+# voren op de akker: afstand tussen de ruggen (m)
+VOOR_AFSTAND_M = 0.8
 
 eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
@@ -123,9 +134,16 @@ GRASS = {
     "WeideKruiden": (_wild("Boterbloem") + _wild("RodeKlaver") + _wild("Weegbree") + _wild("Duizendblad") + _wild("Zuring"),
                      5.0, 4000, (0.85, 1.15)),
     "WeideLaag": (_wild("Madeliefje") + _wild("WitteKlaver"), 12.0, 2500, (0.9, 1.3)),
-    "Akkerrand": (_wild("Klaproos") + _wild("Korenbloem") + _wild("Raaigras"), 10.0, 4500, (0.85, 1.15)),
-    "Heide": (_wild("Struikhei"), 45.0, 6000, (0.8, 1.4)),
-    "Jeneverbes": (_wild("Jeneverbes"), 0.25, 15000, (0.8, 1.2)),
+    "Akkerrand": (_wild("Klaproos") + _wild("Korenbloem") + _wild("Raaigras"), 14.0, 4500, (0.85, 1.15)),
+    # heide (2026-11-07): was 45 per variant op alleen het stuifzand (te schaars); nu een eigen heidekanaal en ~2,5 brede pollen
+    # per m2 van 38-52 cm (x 0,9-1,45; ~70% dekking, zoals op de Veluwe). Goedkoper dan weide (~2000 instanties per 100 m2), dus netto winst.
+    "Heide": (_wild("Struikhei"), 85.0, 6000, (0.9, 1.45)),
+    "HeideGras": (_wild("Struisgras"), 5.0, 4000, (0.7, 1.0)),          # bochtige smele/struisgras tussen de hei
+    "Jeneverbes": (_wild("Jeneverbes"), 0.35, 15000, (0.8, 1.3)),
+    # enk in november: ingezaaide winterrogge = kleine sprieten op donkere grond (Poly Haven-graspolletjes 12-17: 2-8 cm)
+    "Akker": ([f"SM_Veg_GrassMedium01_{i:02d}" for i in range(12, 18)], 55.0, 3000, (0.9, 1.5)),
+    # veldkeitjes (stone_01 is 15 cm): opgeploegd op de akker, in de akkerrand, op de heide en langs zandpaden
+    "Steentjes": (["SM_Veg_Stone01_01"], 4.0, 3500, (0.6, 2.2)),
     "NatteRand": (_wild("Pitrus"), 6.0, 6000, (0.8, 1.3)),
     "Riet": (_wild("Riet"), 12.0, 9000, (0.85, 1.15)),
     "Bloemen": ([f"SM_Veg_Dandelion01_{i:02d}" for i in range(1, 6)] + [f"SM_Veg_Celandine01_{i:02d}" for i in range(1, 6)],
@@ -136,22 +154,30 @@ GRASS = {
                 15.0, 4000, (2.5, 4.0)),   # was 25: overlapt nu met NatteRand
 }
 # gewicht per soort uit het masker (R modder, G zand, B bosgrond, A pad; gras = de rest)
+G2 = "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a) * (1 - N.r) * (1 - N.g); "   # gras zonder heide/akker
 GRASS_WEIGHT = {
     # Pas gras vanaf 60% zuivere grasbodem, vol vanaf 100%: geen gras op/langs paden, modder (= ook water) en zand
     # (2026-11-04, gebruiker: "gras alleen op grasbodem"). Was saturate(g * 1.4 - 0.25): gras tot halverwege de padrand.
-    "Weide": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.6) * 2.5);",
-    "Bloemen": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.7) * 3.3);",
+    "Weide": G2 + "return saturate((g - 0.6) * 2.5);",
+    "Bloemen": G2 + "return saturate((g - 0.7) * 3.3);",
     "Bosrand": "return saturate(M.b * (1 - M.a) * (1 - M.g) * (1 - M.r) * 1.3 - 0.2);",
     # onkruid alleen in een smalle strook op de overgang gras -> modder (R ~0,15-0,45), niet in de hele oever/rivierbodem
     "Onkruid": "float p = 1 - M.a; return saturate(1 - abs(M.r - 0.3) / 0.15) * p * p;",
     # wilde flora (2026-11-06, voorstel tech-art-agent)
-    "WeideGras": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.55) * 2.5);",
-    "WeideKruiden": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.75) * 4.0);",
-    "WeideLaag": "float g = (1 - M.r) * (1 - M.g) * (1 - M.b) * (1 - M.a); return saturate((g - 0.7) * 3.3);",
-    # akkerrand/enk: smalle strook langs paden en zandranden (het masker heeft nog geen apart akkerkanaal)
-    "Akkerrand": "float e = max(saturate(1 - abs(M.a - 0.25) / 0.15), saturate(1 - abs(M.g - 0.3) / 0.15)); return e * (1 - M.r) * (1 - M.b);",
-    "Heide": "return saturate((M.g - 0.4) * 2.5) * (1 - M.a) * (1 - M.r);",
-    "Jeneverbes": "return saturate((M.g - 0.6) * 2.5) * (1 - M.a) * (1 - M.r);",
+    "WeideGras": G2 + "return saturate((g - 0.55) * 2.5);",
+    "WeideKruiden": G2 + "return saturate((g - 0.75) * 4.0);",
+    "WeideLaag": G2 + "return saturate((g - 0.7) * 3.3);",
+    # akkerrand: de stroken tussen de akkers en langs de enk (masker 2, A), plus wat langs paden en zandranden
+    "Akkerrand": "float e = max(saturate(1 - abs(M.a - 0.25) / 0.15), saturate(1 - abs(M.g - 0.3) / 0.15)) * 0.4;"
+                 " return max(saturate(N.a * 1.4 - 0.1), e * (1 - N.r)) * (1 - M.r) * (1 - M.b);",
+    # heide: heidekanaal (masker 2, R) + een rand rond het stuifzand
+    "Heide": "float s = saturate(1 - abs(M.g - 0.35) / 0.25) * 0.7;"
+             " return saturate(max(N.r * 1.5 - 0.1, s)) * (1 - M.a) * (1 - M.r);",
+    "HeideGras": "return saturate(N.r * 1.3 - 0.2) * (1 - M.a) * (1 - M.r);",
+    "Jeneverbes": "return max(saturate((N.r - 0.55) * 2.5), saturate((M.g - 0.6) * 2.5)) * (1 - M.a) * (1 - M.r);",
+    "Akker": "return saturate(N.g * 1.5 - 0.3) * (1 - M.a);",
+    "Steentjes": "float pad = saturate(1 - abs(M.a - 0.3) / 0.2) * (1 - M.r);"
+                 " return saturate(max(max(N.g * 0.8, N.a), max(N.r * 0.5, pad * 0.6)));",
     # natte rand = modderlaag R: pitrus op de overgang, riet verder de oever op
     "NatteRand": "return saturate(1 - abs(M.r - 0.25) / 0.12) * (1 - M.a) * (1 - M.g);",
     "Riet": "return saturate(1 - abs(M.r - 0.55) / 0.15) * (1 - M.a);",
@@ -190,7 +216,7 @@ def make_grass_types():
     return out
 
 
-def add_grass_output(mat, mask, grass_types):
+def add_grass_output(mat, mask, mask2, grass_types):
     node = expr(mat, unreal.MaterialExpressionLandscapeGrassOutput, 400, 1600)
     inputs = []
     for name, gt in grass_types.items():
@@ -204,14 +230,43 @@ def add_grass_output(mat, mask, grass_types):
         c = expr(mat, unreal.MaterialExpressionCustom, 100, y)
         c.set_editor_property("code", GRASS_WEIGHT[name])
         c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
-        ci = unreal.CustomInput(); ci.set_editor_property("input_name", "M"); c.set_editor_property("inputs", [ci])
+        ins = []
+        for n in ("M", "N"):
+            ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
+        c.set_editor_property("inputs", ins)
         mel.connect_material_expressions(mask, "RGBA", c, "M")
+        mel.connect_material_expressions(mask2, "RGBA" if isinstance(mask2, unreal.MaterialExpressionTextureSample) else "",
+                                         c, "N")
         if not mel.connect_material_expressions(c, "", node, name):
             unreal.log_error(f"[EW] grasuitgang {name} niet verbonden")
         y += 120
 
 
-def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
+def custom(mat, code, inputs, out_type, x, y):
+    """Custom-HLSL-node; inputs = [(naam, expressie, uitgang)]."""
+    c = expr(mat, unreal.MaterialExpressionCustom, x, y)
+    c.set_editor_property("code", code)
+    c.set_editor_property("output_type", out_type)
+    cis = []
+    for n, _, _ in inputs:
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); cis.append(ci)
+    c.set_editor_property("inputs", cis)
+    for n, e, o in inputs:
+        mel.connect_material_expressions(e, o, c, n)
+    return c
+
+
+# voren: hoek van de akkerstrook in N.b (0..1 = 0..180 graden, RD: x oost, y noord); landschapscoördinaten U = oost,
+# V = zuid (m) -> strookrichting (cos a, -sin a), dwars daarop (sin a, cos a). Vervaagt van 80 naar 280 m (geen moiré).
+VOOR_CODE = ("float a = N.b * 3.14159265; float2 p = float2(sin(a), cos(a));"
+             " float t = dot(UV, p) / %(d).3f;"
+             " float k = saturate(N.g * 1.5) * saturate(1 - (D - 8000) / 20000);")
+# sterkte verlaagd 2026-11-07 (opname: van dichtbij te sterk): kleur 0.72+0.42r -> 0.8+0.3r, reliëf 0.45 -> 0.2
+VOOR_KLEUR = VOOR_CODE + " float r = 0.5 + 0.5 * sin(t * 6.2831853); return C * lerp(1.0, 0.8 + 0.3 * r, k);"
+VOOR_NORMAAL = VOOR_CODE + " float s = 0.2 * cos(t * 6.2831853) * k; return normalize(float3(T.xy - p * s, T.z));"
+
+
+def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=None):
     path = f"{MAT_DIR}/{MAT_NAME}"
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
@@ -225,6 +280,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
     mel.connect_material_expressions(coords, "", div, "A")
     mel.connect_material_expressions(land, "", div, "B")
     mask = sampler(mat, mask_tex, div, -2000, 100, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+    mask2 = sampler(mat, mask2_tex, div, -2000, 250, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR) if mask2_tex is not None else None
 
     # ruis (Tools/Textures/gen_materials_1535.py, geïmporteerd door setup_building_materials.py)
     ruis_tex = eal.load_asset("/Game/Exoworld/Era1500/Textures/Bouw/Ruis/T_Ruis")
@@ -249,7 +305,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
 
     layers = {}
     y = -1600
-    for name in ORDER:
+    for name in ORDER + (["Akker"] if mask2 is not None and "Akker" in textures else []):
         tex = textures[name]
         tile = scalar(mat, f"Tegelmaat_{name}", sizes[name], -2400, y)
         uv = expr(mat, unreal.MaterialExpressionDivide, -2200, y)
@@ -317,20 +373,45 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
             tz.set_editor_property("default_value", unreal.LinearColor(0.78, 0.78, 0.82, 1))
             tz.set_editor_property("group", "Bodem")
             color = mul(mat, color, tz, -1000, y + 50)
+        if name == "Akker":
+            # voren in kleur (ruggen licht, voren donker) en reliëf, alleen op de geploegde stroken
+            vd = expr(mat, unreal.MaterialExpressionPixelDepth, -1150, y + 500)
+            d = {"d": VOOR_AFSTAND_M}
+            color = custom(mat, VOOR_KLEUR % d, [("UV", coords, ""), ("N", mask2, "RGBA"), ("D", vd, ""), ("C", color, "")],
+                           unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y + 50)
+            nor = custom(mat, VOOR_NORMAAL % d, [("UV", coords, ""), ("N", mask2, "RGBA"), ("D", vd, ""), ("T", nor, "")],
+                         unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y + 260)
         layers[name] = (color, nor, arm)
         y += 900
+
+    if mask2 is not None:
+        # heidebodem: bosgrondtextuur met een paarsbruine tint, in vlekken olijfbruin (mos/grassen)
+        bc, bn, ba = layers["Bosgrond"]
+        t1 = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y)
+        t1.set_editor_property("parameter_name", "Tint_Heide")
+        t1.set_editor_property("default_value", unreal.LinearColor(*TINT_HEIDE, 1))
+        t1.set_editor_property("group", "Bodem")
+        t2 = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 150)
+        t2.set_editor_property("parameter_name", "Tint_HeideMos")
+        t2.set_editor_property("default_value", unreal.LinearColor(*TINT_HEIDE_MOS, 1))
+        t2.set_editor_property("group", "Bodem")
+        hc = custom(mat, "return C * lerp(T1.rgb, T2.rgb, saturate(R * 1.6 - 0.3));",
+                    [("C", bc, ""), ("R", macro_ruis, "R"), ("T1", t1, ""), ("T2", t2, "")],
+                    unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y)
+        layers["Heide"] = (hc, bn, ba)
 
     # mengen: gras -> bos -> zand -> pad -> modder
     base, normal, arm = layers["Gras"]
     rough_src, ao_src = (arm, "G"), (arm, "R")
     x = -1200
-    for name in ORDER[1:]:
+    chain = [(n, mask2, MASK2_CHANNEL[n]) for n in ("Heide", "Akker") if n in layers]
+    chain += [(n, mask, MASK_CHANNEL[n]) for n in ORDER[1:]]
+    for name, msk, ch in chain:
         c, n, a = layers[name]
-        ch = MASK_CHANNEL[name]
-        base = lerp(mat, base, c, mask, x, -400, alpha_out=ch)
-        normal = lerp(mat, normal, n, mask, x, 0, alpha_out=ch)
-        rough = lerp(mat, rough_src[0], a, mask, x, 400, a_out=rough_src[1], b_out="G", alpha_out=ch)
-        ao = lerp(mat, ao_src[0], a, mask, x, 700, a_out=ao_src[1], b_out="R", alpha_out=ch)
+        base = lerp(mat, base, c, msk, x, -400, alpha_out=ch)
+        normal = lerp(mat, normal, n, msk, x, 0, alpha_out=ch)
+        rough = lerp(mat, rough_src[0], a, msk, x, 400, a_out=rough_src[1], b_out="G", alpha_out=ch)
+        ao = lerp(mat, ao_src[0], a, msk, x, 700, a_out=ao_src[1], b_out="R", alpha_out=ch)
         rough_src, ao_src = (rough, ""), (ao, "")
         x += 220
 
@@ -376,7 +457,10 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None):
         mel.connect_material_property(rough_final, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(ao_src[0], ao_src[1], unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
     if grass_types:
-        add_grass_output(mat, mask, grass_types)
+        if mask2 is None:      # zonder masker 2: een leeg masker (geen heide/akker) zodat de N-ingangen kloppen
+            mask2 = expr(mat, unreal.MaterialExpressionConstant4Vector, -2000, 250)
+            mask2.set_editor_property("constant", unreal.LinearColor(0, 0, 0, 0))
+        add_grass_output(mat, mask, mask2, grass_types)
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat)
     return mat
@@ -395,9 +479,12 @@ def main():
         }
         sizes[layer] = float(info["size_m"]) * 1.5     # iets groter tegelen: minder herhaling, past bij de korrel
     mask_tex = import_texture(MASK, "/Game/Exoworld/Era1500/Textures", "mask_rgba")
+    mask2_tex = import_texture(MASK2, "/Game/Exoworld/Era1500/Textures", "mask_rgba") if MASK2.exists() else None
+    if mask2_tex is None:
+        unreal.log_warning("[EW] landmask2_4096.png ontbreekt (build_hattem_landmask.py): geen heide/akker")
     avgs = {layer: info.get("avg_lin", (0.2, 0.15, 0.1)) for layer, info in sources.items()}
     grass_types = make_grass_types() if eal.does_asset_exist(f"{VEG}/SM_Veg_GrassMedium01_01") else None
-    mat = build_material(textures, mask_tex, sizes, avgs, grass_types)
+    mat = build_material(textures, mask_tex, sizes, avgs, grass_types, mask2_tex)
 
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

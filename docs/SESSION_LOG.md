@@ -4,6 +4,28 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-07 — Sessie 15: biodiversiteit, markt, code-review-fixes (met drie agents tegelijk)
+- Drie agents parallel (general-purpose met de ew-rolbestanden): techart biodiversiteit, techart markt, programmer
+  code-review top-10. Hoofdsessie: editor dicht, bouwen, scripts draaien, opnames, docs.
+- C++ (programmer-agent, geschreven terwijl de editor open stond): in een keer gebouwd zonder fouten (49 s). Nieuw:
+  `UEWWaterSubsystem`, `UEWPopulationSubsystem` (save v5), NPC-LOD, dagritme op `OnRequestFinished`, zon/maan in stapjes.
+  Gevonden bug: geplaatste NPC's worden al in PostInitializeComponents bezeten; BeginPlay zette de ticks daarna weer aan.
+- Editor opslaan van buitenaf: `ue_mcp.py cmd "py unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)"`,
+  daarna `CloseMainWindow()`; sluiten ging netjes.
+- Biodiversiteit: struikhei-import (`import_assets.py --filter SM_Veg_Struikhei`), landschapsmateriaal (16 grassoorten,
+  nieuwe lagen Heide/Akker, `landmask2_4096.png`), scatter 7035 instanties. Enk: stroken met voren en akkerrand zichtbaar.
+- Markt: `setup_hattem_market.py --quit` -> 14 materiaalinstanties, 14 meshes, 74 stukken; 21 oude actors weg (3 kramen +
+  hun aardewerk). Opname vanaf het noorden: twee rijen kramen, put, waagbalk voor de kerk.
+- Valkuil: `EditorStaticMeshLibrary.has_vertex_colors` gaf False voor alle bloemen, ook gekleurde; niet bruikbaar als test.
+- Log: `MI_Vlam missing usage flag Nanite` -> in het spel standaardmateriaal op de vlam (roadmap).
+- `landmask2_4096.png` en `scatter.json` in .gitignore (gegenereerd).
+- Hei en jeneverbes wit in -game: vertexkleur werd als lineair gebruikt (sRGB) -> pow(VC, 2,2) in M_EW_FoliageVC
+  (geldt voor alle 16 wilde soorten; weiland iets donkerder). De oude opmerking 'pow 2.2 maakt zwart' kwam van de
+  zelfschaduw van de oude normalen. Diagnose met `viewmode unlit` + SubsurfaceColor-buffer en GeometryScript (vertexkleur).
+- Git Bash + `-game /Game/...`: zet `MSYS_NO_PATHCONV=1`, anders wordt het kaartpad een Windows-pad en hangt het proces.
+- NPC-test: aankomen/activiteit werkt; na `ew.Load` staan NPC's terug op de spawnplek (bug, naar de programmer) en er
+  zijn er 3 i.p.v. 4.
+
 ## 2026-11-06 — Sessie 14: speler als MetaHuman
 - Zonder MetaHuman Optional Content werken vaste lichaamstypen niet, maar het parametrische lichaam wel:
   `setup_player_metahuman.py --list` logt de maten, `--shape Naam=waarde,...` zet ze (komma's: EWExec splitst op `;`).

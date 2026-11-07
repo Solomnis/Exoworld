@@ -22,6 +22,7 @@ LAYERS = {
     "Zand": "sand_01",
     "Bosgrond": "forrest_ground_01",
     "Pad": "brown_mud_dry",
+    "Akker": "forest_ground_06",     # losse donkere aarde: de enk (plaggenbodem), biodiversiteit 2026-11-07
 }
 # bouwmaterialen (gebruik: --bouw): eiken planken/balken en leem/kalkpleister
 BUILD = {
