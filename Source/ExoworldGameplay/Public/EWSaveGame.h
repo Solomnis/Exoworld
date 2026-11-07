@@ -85,6 +85,41 @@ struct FEWSavedDynamicActor
 };
 
 /**
+ * Waar een NPC met dagritme was (UEWPopulationSubsystem): bij het uitladen van zijn World Partition-cel en bij opslaan.
+ * Bij het terugkomen zet de dagritme-component hem daar (of, als hij er intussen zou zijn, op zijn huidige stop).
+ */
+USTRUCT()
+struct FEWSavedNPC
+{
+	GENERATED_BODY()
+
+	/** "<kaartpakket>.<actornaam>" (zie UEWPopulationSubsystem::MakeKey). */
+	UPROPERTY()
+	FName Key;
+
+	UPROPERTY()
+	FVector Location = FVector::ZeroVector;
+
+	UPROPERTY()
+	FRotator Rotation = FRotator::ZeroRotator;
+
+	/** Stop waar hij heen ging of was (index in Stops), -1 = nog geen. */
+	UPROPERTY()
+	int32 ActiveStop = INDEX_NONE;
+
+	/** Was hij bij die stop aangekomen (bezig met de activiteit)? */
+	UPROPERTY()
+	bool bArrived = false;
+
+	/** Speltijd van dit record (uur en dag van het jaar); DayOfYear 0 = onbekend. */
+	UPROPERTY()
+	float TimeOfDay = 0.f;
+
+	UPROPERTY()
+	int32 DayOfYear = 0;
+};
+
+/**
  * Eén savebestand: speler + wereld. De wereld bestaat uit de toestand van IEWSaveable-actors
  * (op actornaam, die is stabiel in World Partition), actors die uit het level verdwenen zijn
  * (opgepakt, vernietigd) en wereldfeiten voor het latere causaliteitssysteem.
@@ -96,7 +131,7 @@ class EXOWORLDGAMEPLAY_API UEWSaveGame : public USaveGame
 
 public:
 	/** Ophogen bij een formaatwijziging; oudere saves kunnen dan omgezet of geweigerd worden. */
-	static constexpr int32 CurrentVersion = 4; // 2: DynamicActors, 3: Clock, 4: actorsleutels met kaartnaam
+	static constexpr int32 CurrentVersion = 5; // 2: DynamicActors, 3: Clock, 4: actorsleutels met kaartnaam, 5: NPCs
 
 	UPROPERTY()
 	int32 Version = CurrentVersion;
@@ -128,4 +163,8 @@ public:
 	/** Tijd van de dag en weer (sinds versie 3; leeg bij een kaart zonder tijd/weer). */
 	UPROPERTY()
 	FEWSavedClock Clock;
+
+	/** NPC's met dagritme: waar ze waren (sinds versie 5; leeg in oudere saves, dan beginnen ze op hun spawnplek). */
+	UPROPERTY()
+	TArray<FEWSavedNPC> NPCs;
 };

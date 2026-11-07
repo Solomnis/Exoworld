@@ -59,6 +59,9 @@ public:
 
 	static const FString QuickSlot;
 
+	/** Wacht er na het laden nog een klok (tijd/weer) om teruggezet te worden? NPC's kiezen pas daarna hun stop (SV-5). */
+	bool HasPendingClock() const { return PendingClock.bValid; }
+
 private:
 	/** Sleutel van een geplaatste actor in de save: "<kaart>.<actornaam>". */
 	static FName ActorKey(const AActor* Actor);

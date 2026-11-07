@@ -312,6 +312,9 @@ protected:
 	float WaterDepth = 0.f;
 
 private:
+	/** Speler of NPC: speler-onderdelen (interactie, camera, klimmen) aan of uit; zie PossessedBy en BeginPlay. */
+	void ApplyControllerRole(bool bPlayer);
+
 	void TryPlaceOnGround(float SearchAbove, int32 Attempt);
 	FTimerHandle GroundWaitTimer;
 
@@ -332,10 +335,14 @@ private:
 	void UpdateSwimming(float DeltaSeconds);
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> CurrentSwimAnimation;
-	TArray<TWeakObjectPtr<AActor>> WaterActors;
-	double WaterSearchTime = -10.0;
-	bool bWaterDirty = false;
-	FDelegateHandle LevelAddedHandle;
+
+	/**
+	 * NPC's (niet door een speler bestuurd): animatiedetail naar afstand tot de camera en zichtbaarheid (review top-2).
+	 * 0 = alles, 1 = 30 Hz (middelver), 2 = 15 Hz (ver), 3 = niet in beeld (4 Hz). Zie UEWAppearanceComponent::SetAnimDetail.
+	 * Console: ew.NPCLOD, ew.NPCLODNear, ew.NPCLODFar.
+	 */
+	void UpdateNPCDetail();
+	int32 NPCDetail = -1;
 
 	/** Duwsnelheid van dit frame (0 = niet aan het duwen). */
 	float PushSpeed = 0.f;

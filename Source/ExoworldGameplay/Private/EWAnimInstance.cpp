@@ -18,6 +18,9 @@
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
 
+static TAutoConsoleVariable<bool> CVarEWNPCSensors(TEXT("ew.NPCSensors"), false,
+	TEXT("Omgevingssensoren van de AnimInstance (duwen, hand tegen de muur, schouderbotsing) ook voor NPC's (1) of alleen voor de speler (0)."));
+
 namespace
 {
 	/** Aandeel van elk bot in de draaiing; samen 1, van onder naar boven (ouder vóór kind). */
@@ -102,9 +105,21 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	// pas echt voorover hangen als je behoorlijk moe bent
 	BodyLayer.FatigueLean = bEnableBreathing ? ExhaustedLean * FMath::Square(FMath::Clamp((Fatigue - 0.3f) / 0.7f, 0.f, 1.f)) : 0.f;
 
-	UpdatePushing(Pawn, DeltaSeconds);
-	UpdateWallTouch(Pawn, DeltaSeconds);
-	UpdateShoulderBump(Pawn, DeltaSeconds);
+	// omgevingssensoren (6 traces per frame) alleen voor de speler; NPC's delen deze AnimBP (review 2026-11-06, top-2)
+	if (Pawn->IsPlayerControlled() || CVarEWNPCSensors.GetValueOnGameThread())
+	{
+		UpdatePushing(Pawn, DeltaSeconds);
+		UpdateWallTouch(Pawn, DeltaSeconds);
+		UpdateShoulderBump(Pawn, DeltaSeconds);
+	}
+	else
+	{
+		PushAlpha = 0.f;
+		WallTouchAlpha = 0.f;
+		bShoulderContact[0] = bShoulderContact[1] = false;
+		BumpYawTarget = BumpLeanTarget = 0.f;
+		BodyLayer.BumpYaw = BodyLayer.BumpLean = 0.f;
+	}
 
 	// een interactie gaat voor, dan duwen (twee handen), anders eventueel de hand tegen de muur
 	const bool bInteraction = HandIKAlpha > KINDA_SMALL_NUMBER;

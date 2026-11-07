@@ -293,6 +293,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       binnenuit hoort bij "Huizen betreedbaar" (interieur) -> daar bewaard; v1 (kaarslicht in het glas) bestaat al
       *(2026-11-06: `SM_Prop_Lantaarn` + 25 lantaarnpalen (herberg, rijkere huizen, kerk, erven), totaal 50 vuurlichten)*
 - [ ] **Markt mooier:** meer kramen, waren, mensen, details (waag, pomp, kraampjes met luifels)
+      *(2026-11-07, sessie 15: onderzoek `docs/research/MARKT_1535.md` (waag pas 1621, pompen 18e eeuw -> waterput met
+      windas + waagbalk in de open lucht); `market_1535.py` (14 assets: 3 kramen met luifel, open kraam, schragentafel, put,
+      waagbalk, manden, haringvat, kist laken, aardewerk, kaas) + `setup_hattem_market.py` (74 stukken, 8 kramen, oude 3
+      kramen weg). Opname: twee rijen, put in het midden, waag voor de kerk, looppaden vrij. Nog: meer mensen (NPC's),
+      kleurcontrole van de nieuwe materialen, schandpaal/kaak later.)*
 - [ ] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
@@ -308,6 +313,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
       WP-cel, populatiesubsystem (NPC's onthouden waar ze zijn bij ontladen/laden), dagritme vloeiender (ReceiveMoveCompleted),
       zon-VSM-cache, klok los van de zon, uiterlijk-fallback
+      *(2026-11-07, sessie 15, programmer-agent: alle 7 gebouwd zonder fouten. NPC's zonder camera/klim/interactie-ticks +
+      afstands-LOD (`ew.NPCLOD`), `UEWWaterSubsystem` (`ew.WaterInfo`), `UEWPopulationSubsystem` (`ew.Population`, save v5),
+      dagritme op OnRequestFinished, zon/maan in stapjes (`ew.SunStepDeg`, `ew.ShadowSwap`), klok loopt ook zonder zon,
+      uiterlijk eerst laden dan wisselen. Gedrag nog testen in het spel.)*
+- [ ] *(toegevoegd 2026-11-07, reden: log)* **Fakkelvlam:** `MI_Vlam` mist de Nanite-vlag -> in het spel standaardmateriaal.
+      Additief kan niet in Nanite: Nanite uit op SM_Prop_Fakkel/SM_Prop_Lantaarn (of de vlam als losse niet-Nanite mesh).
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling

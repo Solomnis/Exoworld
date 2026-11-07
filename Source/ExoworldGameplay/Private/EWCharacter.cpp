@@ -14,6 +14,8 @@
 #include "EWLadderComponent.h"
 #include "EWAppearanceComponent.h"
 #include "EWPushable.h"
+#include "EWWaterSubsystem.h"
+#include "Camera/PlayerCameraManager.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "EWTraversalComponent.h"
@@ -33,6 +35,12 @@
 #include "HAL/IConsoleManager.h"
 
 static TAutoConsoleVariable<bool> CVarEWWaterDebug(TEXT("ew.WaterDebug"), false, TEXT("Waterdiepte en waadsnelheid in beeld tonen."));
+static TAutoConsoleVariable<bool> CVarEWNPCLOD(TEXT("ew.NPCLOD"), true,
+	TEXT("Animatiedetail van NPC's naar afstand en zichtbaarheid (1) of altijd volledig (0)."));
+static TAutoConsoleVariable<float> CVarEWNPCLODNear(TEXT("ew.NPCLODNear"), 2500.f,
+	TEXT("NPC-LOD: tot deze afstand (cm) tot de camera volledig animatiedetail, daarna 30 Hz."));
+static TAutoConsoleVariable<float> CVarEWNPCLODFar(TEXT("ew.NPCLODFar"), 6000.f,
+	TEXT("NPC-LOD: vanaf deze afstand (cm) tot de camera 15 Hz. Niet in beeld: 4 Hz."));
 
 AEWCharacter::AEWCharacter()
 {
@@ -104,10 +112,27 @@ void AEWCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 	AbilitySystem->InitAbilityActorInfo(this, this);
+	ApplyControllerRole(NewController && NewController->IsPlayerController());
+}
+
+void AEWCharacter::ApplyControllerRole(bool bPlayer)
+{
+	// Let op: geplaatste NPC's worden al in PostInitializeComponents bezeten, vóórdat de tickfuncties in BeginPlay
+	// geregistreerd worden; die registratie zet de tick weer aan (bStartWithTickEnabled). Daarom roept BeginPlay dit nog eens aan.
 	// NPC (AI-controller): geen interactie zoeken en geen camera-rig; dat is werk voor de speler
-	const bool bPlayer = NewController && NewController->IsPlayerController();
 	Interactor->SetComponentTickEnabled(bPlayer);
 	CameraRig->SetComponentTickEnabled(bPlayer);
+	// review 2026-11-06 (NPC-1 stap 1, NPC-6): een NPC heeft geen camera nodig (de SpringArm deed elke frame een sweep)
+	// en grijpt niet vanzelf richels (de AI kan niet optrekken of loslaten -> bleef hangen)
+	CameraBoom->SetComponentTickEnabled(bPlayer);
+	CameraBoom->bDoCollisionTest = bPlayer;   // speler: zoals UEWCameraRigComponent::BeginPlay
+	Climb->SetComponentTickEnabled(bPlayer);
+	if (bPlayer)
+	{
+		// (weer) een speler: volledig animatiedetail (de NPC-LOD in UpdateNPCDetail geldt alleen voor AI)
+		NPCDetail = -1;
+		Appearance->SetAnimDetail(0);
+	}
 }
 
 void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -338,20 +363,19 @@ void AEWCharacter::BeginPlay()
 	// eerst dit personage (looptempo, maximale snelheid), dan de beweging, dan de animatie
 	GetCharacterMovement()->AddTickPrerequisiteActor(this);
 	GetMesh()->AddTickPrerequisiteActor(this);
-	WaitForGround();
-	// World Partition: water in later geladen cellen -> lijst opnieuw opbouwen (UpdateWater)
-	LevelAddedHandle = FWorldDelegates::LevelAddedToWorld.AddWeakLambda(this, [this](ULevel*, UWorld* World)
+	// al bezeten (zie ApplyControllerRole): de rol opnieuw toepassen nu de tickfuncties geregistreerd zijn
+	if (GetController())
 	{
-		if (World == GetWorld())
-		{
-			bWaterDirty = true;
-		}
-	});
+		ApplyControllerRole(IsPlayerControlled());
+	}
+	WaitForGround();
+	// water: UEWWaterSubsystem houdt de watervlakken bij (ook bij World Partition-cellen), zie UpdateWater
+	// NPC's niet allemaal in dezelfde frame hun water meten
+	WaterCheckTimer = FMath::FRandRange(0.f, 0.15f);
 }
 
 void AEWCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	FWorldDelegates::LevelAddedToWorld.Remove(LevelAddedHandle);
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -437,7 +461,16 @@ void AEWCharacter::Landed(const FHitResult& Hit)
 void AEWCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	UpdatePushing();
+	const bool bPlayer = IsPlayerControlled();
+	if (bPlayer)
+	{
+		UpdatePushing();   // NPC's duwen geen kisten (scheelt een trace per frame per NPC)
+	}
+	else
+	{
+		PushSpeed = 0.f;
+		UpdateNPCDetail();
+	}
 	UpdateWater(DeltaSeconds);
 	UpdateSwimming(DeltaSeconds);
 	// lock-on loslaten bij acties die zelf de draairichting bepalen (anders draait hij naar het doelwit op de bank e.d.)
@@ -513,47 +546,17 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 	WaterCheckTimer = 0.15f;
 	// Water (setup_hattem_water.py): actors met tag EWWater, vlak op peil = actor-Z, zonder botsing. Diepte = peil min
 	// grond, als de voeten binnen de omtrek van het vlak staan en de grond lager ligt dan het peil.
-	// opnieuw zoeken zolang er niets is (World Partition laadt het water mogelijk na de eerste tick), hooguit elke 2 s
-	// ... en opnieuw nadat World Partition een cel heeft geladen (bWaterDirty, zie BeginPlay)
-	if ((WaterActors.Num() == 0 || bWaterDirty) && GetWorld()->GetTimeSeconds() - WaterSearchTime > 2.0)
-	{
-		bWaterDirty = false;
-		const int32 Before = WaterActors.Num();
-		WaterActors.Reset();
-		WaterSearchTime = GetWorld()->GetTimeSeconds();
-		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
-		{
-			if (It->ActorHasTag(TEXT("EWWater")))
-			{
-				WaterActors.Add(*It);
-			}
-		}
-		if (WaterActors.Num() != Before)
-		{
-			UE_LOG(LogExoworld, Display, TEXT("[EW] waden: %d watervlakken gevonden"), WaterActors.Num());
-		}
-	}
-	const FVector Feet = GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
-	FHitResult Ground;
-	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWater), false, this);
-	const bool bGround = GetWorld()->LineTraceSingleByChannel(Ground, Feet + FVector(0.f, 0.f, 50.f), Feet - FVector(0.f, 0.f, 400.f), ECC_Visibility, Params);
+	// De lijst met watervlakken houdt UEWWaterSubsystem bij (één zoektocht bij de start, daarna per WP-cel).
+	const UEWWaterSubsystem* Water = GetWorld()->GetSubsystem<UEWWaterSubsystem>();
 	float Depth = 0.f;
-	for (const TWeakObjectPtr<AActor>& Water : WaterActors)
+	if (Water && Water->GetNumSurfaces() > 0)
 	{
-		if (!bGround || !Water.IsValid())
+		const FVector Feet = GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+		FHitResult Ground;
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWater), false, this);
+		if (GetWorld()->LineTraceSingleByChannel(Ground, Feet + FVector(0.f, 0.f, 50.f), Feet - FVector(0.f, 0.f, 400.f), ECC_Visibility, Params))
 		{
-			continue;
-		}
-		const float Level = Water->GetActorLocation().Z;
-		if (Level <= Ground.ImpactPoint.Z || Level < 1.f)       // Z ~0 = beek (hoogte per punt): niet waden
-		{
-			continue;
-		}
-		const FBox Box = Water->GetComponentsBoundingBox(true);   // true: ook zonder botsing (het water heeft er geen)
-		if (Box.IsInsideXY(Feet) && Level - Ground.ImpactPoint.Z > Depth)
-		{
-			Depth = Level - Ground.ImpactPoint.Z;
-			WaterLevel = Level;
+			Depth = Water->GetWaterDepth(Feet, Ground.ImpactPoint.Z, WaterLevel);
 		}
 	}
 	WaterDepth = Depth;
@@ -773,6 +776,38 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 			}
 		}), 0.005f, true);
 	}));
+
+void AEWCharacter::UpdateNPCDetail()
+{
+	// Goedkoop (een afstand en een tijdstempel), daarom elke frame: een NPC die in beeld komt, krijgt meteen weer volledige
+	// detail. Alleen bij een wissel wordt er iets aan de componenten veranderd.
+	int32 Wanted = 0;
+	if (CVarEWNPCLOD.GetValueOnGameThread())
+	{
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		const FVector Camera = (PC && PC->PlayerCameraManager) ? PC->PlayerCameraManager->GetCameraLocation() : GetActorLocation();
+		const double DistSq = FVector::DistSquared(Camera, GetActorLocation());
+		const double Near = CVarEWNPCLODNear.GetValueOnGameThread();
+		const double Far = CVarEWNPCLODFar.GetValueOnGameThread();
+		if (!Appearance->WasRecentlyRendered(0.25f))
+		{
+			Wanted = 3;
+		}
+		else if (DistSq > Far * Far)
+		{
+			Wanted = 2;
+		}
+		else if (DistSq > Near * Near)
+		{
+			Wanted = 1;
+		}
+	}
+	if (Wanted != NPCDetail)
+	{
+		NPCDetail = Wanted;
+		Appearance->SetAnimDetail(Wanted);
+	}
+}
 
 bool AEWCharacter::IsBusyWithAction() const
 {

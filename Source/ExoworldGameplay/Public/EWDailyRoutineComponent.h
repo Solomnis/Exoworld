@@ -4,6 +4,12 @@
 #include "Components/ActorComponent.h"
 #include "EWDailyRoutineComponent.generated.h"
 
+class AAIController;
+class UPathFollowingComponent;
+struct FAIRequestID;
+struct FEWSavedNPC;
+struct FPathFollowingResult;
+
 /** Eén stop in een dagritme: vanaf StartHour gaat de NPC naar Location en doet daar Activity. */
 USTRUCT(BlueprintType)
 struct FEWRoutineStop
@@ -32,10 +38,17 @@ struct FEWRoutineStop
 };
 
 /**
- * Dagritme v1 voor NPC's: kiest bij de tijd van de dag (UEWTimeWeatherSubsystem) de actieve stop en laat de
+ * Dagritme voor NPC's: kiest bij de tijd van de dag (UEWTimeWeatherSubsystem) de actieve stop en laat de
  * AI-controller er via de navmesh heen lopen (wandeltempo). Registreert de eigenaar als navigation invoker, zodat
- * de navmesh alleen rond NPC's en de speler wordt gebouwd. Later: StateTree + Smart Objects voor de activiteiten.
- * Console: ew.NPCInfo.
+ * de navmesh rond de NPC's wordt gebouwd. Later: StateTree + Smart Objects voor de activiteiten.
+ *
+ * Lopen (review 2026-11-06, NPC-4): de component reageert op het einde van elke beweging (OnRequestFinished van de
+ * padvolging) in plaats van elke seconde de afstand te peilen. Een tussendoel gehaald -> meteen het volgende been
+ * (geen stilstand); het (geprojecteerde) einddoel gehaald -> de activiteit. Mislukt of geblokkeerd -> na een korte pauze
+ * opnieuw. "Aangekomen" is een vlag, geen afstand. De ticks van de NPC's zijn gespreid (0,8-1,2 s).
+ *
+ * Populatie (NPC-2): de plek en stop worden bij het uitladen van de WP-cel en bij opslaan bewaard (UEWPopulationSubsystem)
+ * en bij het terugkomen of na ew.Load teruggezet. Console: ew.NPCInfo, ew.Population.
  */
 UCLASS(ClassGroup = Exoworld, meta = (BlueprintSpawnableComponent))
 class EXOWORLDGAMEPLAY_API UEWDailyRoutineComponent : public UActorComponent
@@ -55,14 +68,28 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Routine")
 	float NavRemovalRadius = 5000.f;
 
+	/**
+	 * Gemiddelde voortgang (cm per spelseconde, omwegen meegerekend) om na het terugkomen in te schatten of de NPC zijn
+	 * stop intussen bereikt zou hebben; zo ja, dan staat hij er meteen.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0))
+	float RestoreWalkSpeed = 120.f;
+
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	int32 GetActiveStop() const { return ActiveStop; }
 
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	FName GetActivity() const { return Stops.IsValidIndex(ActiveStop) ? Stops[ActiveStop].Activity : NAME_None; }
 
+	/** Bij de actieve stop aangekomen (bezig met de activiteit)? */
+	UFUNCTION(BlueprintPure, Category = "Routine")
+	bool HasArrived() const { return bArrived; }
+
 	/** Index van de stop die bij dit uur hoort (de laatste met StartHour <= Hour; voor de eerste: de laatste van gisteren). */
 	int32 FindStopForHour(float Hour) const;
+
+	/** Huidige plek, stop en speltijd voor het populatiesubsystem (Key vult het subsystem zelf in). */
+	void CaptureRecord(FEWSavedNPC& Out) const;
 
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -70,11 +97,38 @@ public:
 
 private:
 	void MoveToActiveStop();
+	/** Navmesh-punt bij een stop (stops liggen vaak bij/in een gebouw): binnen 10 m horizontaal. */
+	bool ProjectStop(int32 StopIndex, FVector& OutGoal) const;
+	void Arrive();
+	void ScheduleRetry(float Seconds);
 
 	void StartActivity();
 	void StopActivity();
 
+	void BindMoveFinished(AAIController* AI);
+	void UnbindMoveFinished();
+	void OnMoveFinished(FAIRequestID RequestID, const FPathFollowingResult& Result);
+
+	/** Plek uit het populatiesubsystem terugzetten (na uitladen/laden). True als er een record was. */
+	bool RestoreFromPopulation(float Hour, int32 Day);
+	void TeleportTo(const FVector& Location, const FRotator& Rotation);
+
 	int32 ActiveStop = INDEX_NONE;
+	/** > 0: zoveel seconden wachten en dan opnieuw MoveToActiveStop. */
 	float RetryTimer = 0.f;
 	bool bDoingActivity = false;
+	bool bArrived = false;
+	/** De lopende beweging gaat naar het (geprojecteerde) einddoel, niet naar een tussendoel. */
+	bool bFinalLeg = false;
+	/** Tijdens onze eigen MoveToLocation: meldingen (afgebroken vorige beweging, meteen-klaar) negeren. */
+	bool bRequestingMove = false;
+	/** Eerste beslissing genomen (pas nadat een geladen klok is teruggezet, SV-5). */
+	bool bStarted = false;
+	float StartWait = 0.f;
+	int32 FailedAttempts = 0;
+	int32 PartialArrivals = 0;
+	FVector CurrentGoal = FVector::ZeroVector;
+	uint32 MoveRequestID = MAX_uint32;
+	TWeakObjectPtr<UPathFollowingComponent> BoundPathFollowing;
+	FDelegateHandle MoveFinishedHandle;
 };

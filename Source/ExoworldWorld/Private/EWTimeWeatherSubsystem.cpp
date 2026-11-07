@@ -57,6 +57,10 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 	TEXT("Toetsen voor tijd/weer: PageUp/PageDown +/-1 uur, Home volgend weer, End tijd snel/normaal."));
 static TAutoConsoleVariable<float> CVarEWNightSaturation(TEXT("ew.NightSaturation"), 0.4f,
 	TEXT("Kleurverzadiging bij volle nacht (1 = gewoon). Ogen zien in het donker weinig kleur (staafjes)."));
+static TAutoConsoleVariable<float> CVarEWSunStepDeg(TEXT("ew.SunStepDeg"), 0.1f,
+	TEXT("Zon en maan pas draaien als hun richting zoveel graden veranderd is (0 = elke frame). Elke draai maakt de VSM-cache van dat licht ongeldig."));
+static TAutoConsoleVariable<bool> CVarEWShadowSwap(TEXT("ew.ShadowSwap"), true,
+	TEXT("'s Nachts alleen de maan en overdag alleen de zon schaduw laten werpen (1), of beide altijd zoals in de kaart (0)."));
 
 // ------------------------------------------------------------------------------------------------ weer
 FEWWeatherState FEWWeatherState::Lerp(const FEWWeatherState& A, const FEWWeatherState& B, float T)
@@ -107,12 +111,37 @@ bool UEWTimeWeatherSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	return World && (World->WorldType == EWorldType::Game || World->WorldType == EWorldType::PIE);
 }
 
+void UEWTimeWeatherSubsystem::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	LevelAddedHandle = FWorldDelegates::LevelAddedToWorld.AddUObject(this, &UEWTimeWeatherSubsystem::HandleLevelAdded);
+}
+
+void UEWTimeWeatherSubsystem::Deinitialize()
+{
+	FWorldDelegates::LevelAddedToWorld.Remove(LevelAddedHandle);
+	Super::Deinitialize();
+}
+
 void UEWTimeWeatherSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 {
 	Super::OnWorldBeginPlay(InWorld);
 	Current = From = To = FEWWeatherState::Preset(TargetWeather);
 	FindActors();
 	LoadWeatherAssets();
+}
+
+void UEWTimeWeatherSubsystem::HandleLevelAdded(ULevel* Level, UWorld* World)
+{
+	// alleen na BeginPlay (daarvoor zoekt OnWorldBeginPlay alles) en alleen als er nog iets ontbreekt
+	if (World != GetWorld() || !World || !World->HasBegunPlay())
+	{
+		return;
+	}
+	if (!Sun.IsValid() || !Sky.IsValid() || !Fog.IsValid() || !Clouds.IsValid() || !PostProcess.IsValid())
+	{
+		FindActors();
+	}
 }
 
 TStatId UEWTimeWeatherSubsystem::GetStatId() const
@@ -127,6 +156,14 @@ void UEWTimeWeatherSubsystem::FindActors()
 	{
 		return;
 	}
+	// Alleen wat nog ontbreekt (ook bij opnieuw zoeken na het laden van een cel); gevonden actors blijven staan.
+	auto FoundMask = [this]()
+	{
+		return (Sun.IsValid() ? 1 : 0) | (Moon.IsValid() ? 2 : 0) | (Sky.IsValid() ? 4 : 0) | (Fog.IsValid() ? 8 : 0)
+			| (Clouds.IsValid() ? 16 : 0) | (PostProcess.IsValid() ? 32 : 0);
+	};
+	const ADirectionalLight* OldSun = Sun.Get();
+	const AVolumetricCloud* OldClouds = Clouds.Get();
 	for (TActorIterator<ADirectionalLight> It(World); It; ++It)
 	{
 		UDirectionalLightComponent* C = Cast<UDirectionalLightComponent>(It->GetLightComponent());
@@ -134,30 +171,54 @@ void UEWTimeWeatherSubsystem::FindActors()
 		{
 			Sun = *It;
 			SunBaseIntensity = C->Intensity;
+			bSunShadowsByDesign = C->CastShadows != 0;
 			// wolken werpen schaduw op het land (standaard uit; geen setter, dus eigenschap + render state)
 			C->bCastCloudShadows = true;
 			C->MarkRenderStateDirty();
 		}
-		else if (C && C->GetAtmosphereSunLightIndex() == 1)
+		else if (C && C->GetAtmosphereSunLightIndex() == 1 && !Moon.IsValid())
 		{
 			Moon = *It;
+			bMoonShadowsByDesign = C->CastShadows != 0;
 		}
 	}
-	Sky = TActorIterator<ASkyLight>(World) ? *TActorIterator<ASkyLight>(World) : nullptr;
-	Fog = TActorIterator<AExponentialHeightFog>(World) ? *TActorIterator<AExponentialHeightFog>(World) : nullptr;
-	Clouds = TActorIterator<AVolumetricCloud>(World) ? *TActorIterator<AVolumetricCloud>(World) : nullptr;
-	if (UVolumetricCloudComponent* CC = Clouds.IsValid() ? Clouds->FindComponentByClass<UVolumetricCloudComponent>() : nullptr)
+	if (!Sky.IsValid())
 	{
-		BaseCloudBottomKm = CC->LayerBottomAltitude;
+		Sky = TActorIterator<ASkyLight>(World) ? *TActorIterator<ASkyLight>(World) : nullptr;
 	}
-	for (TActorIterator<APostProcessVolume> It(World); It; ++It)
+	if (!Fog.IsValid())
 	{
-		if (It->bUnbound)
+		Fog = TActorIterator<AExponentialHeightFog>(World) ? *TActorIterator<AExponentialHeightFog>(World) : nullptr;
+		LastFogDensity = -1.f;
+	}
+	if (!Clouds.IsValid())
+	{
+		Clouds = TActorIterator<AVolumetricCloud>(World) ? *TActorIterator<AVolumetricCloud>(World) : nullptr;
+	}
+	if (Clouds.Get() != OldClouds)
+	{
+		CloudMID = nullptr;   // nieuw wolkenactor: materiaal opnieuw instellen (ApplyClouds)
+		if (UVolumetricCloudComponent* CC = Clouds.IsValid() ? Clouds->FindComponentByClass<UVolumetricCloudComponent>() : nullptr)
 		{
-			PostProcess = *It;
-			BaseExposureBias = It->Settings.AutoExposureBias;
-			break;
+			BaseCloudBottomKm = CC->LayerBottomAltitude;
 		}
+	}
+	if (!PostProcess.IsValid())
+	{
+		for (TActorIterator<APostProcessVolume> It(World); It; ++It)
+		{
+			if (It->bUnbound)
+			{
+				PostProcess = *It;
+				BaseExposureBias = It->Settings.AutoExposureBias;
+				break;
+			}
+		}
+	}
+	if (Sun.Get() != OldSun)
+	{
+		LastSunDir = FVector::ZeroVector;   // nieuwe zon: richting en sterkte meteen zetten
+		LastSunIntensity = -1.f;
 	}
 
 	// maan: tweede atmosfeerlicht, zwak en blauwig (volle maan ~0,25 lux)
@@ -175,9 +236,19 @@ void UEWTimeWeatherSubsystem::FindActors()
 			C->SetIntensity(0.f);
 			C->SetCastShadows(true);
 			Moon = M;
+			bMoonShadowsByDesign = true;
+			LastMoonDir = FVector::ZeroVector;
+			LastMoonIntensity = -1.f;
 		}
 	}
 	bFound = Sun.IsValid();
+	// alleen loggen als er iets veranderd is (bij opnieuw zoeken na elke cel anders veel herhaling); de eerste keer altijd
+	const int32 MaskAfter = FoundMask();
+	if (MaskAfter == LastLoggedMask)
+	{
+		return;
+	}
+	LastLoggedMask = MaskAfter;
 	UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: zon %s, maan %s, skylight %s, mist %s, wolken %s, postprocess %s"),
 		Sun.IsValid() ? TEXT("ja") : TEXT("NEE"), Moon.IsValid() ? TEXT("ja") : TEXT("nee"), Sky.IsValid() ? TEXT("ja") : TEXT("nee"),
 		Fog.IsValid() ? TEXT("ja") : TEXT("nee"), Clouds.IsValid() ? TEXT("ja") : TEXT("nee"), PostProcess.IsValid() ? TEXT("ja") : TEXT("nee"));
@@ -185,10 +256,7 @@ void UEWTimeWeatherSubsystem::FindActors()
 
 void UEWTimeWeatherSubsystem::Tick(float DeltaTime)
 {
-	if (!bFound)
-	{
-		return;
-	}
+	// De klok loopt altijd (dagritmes, IsNight, save-klok, vuurlichten), ook als de zon (nog) niet gevonden is (TW-3).
 	const float GameSeconds = DeltaTime * TimeScale;
 	TimeOfDay += GameSeconds / 3600.f;
 	if (TimeOfDay >= 24.f)
@@ -210,13 +278,17 @@ void UEWTimeWeatherSubsystem::Tick(float DeltaTime)
 		}
 	}
 
-	ApplyWeather(DeltaTime);
-	ApplySun();
-	ApplyClouds();
-	ApplyExposure();
-	ApplyWind(DeltaTime);
-	ApplySurfaces(DeltaTime);
-	ApplyRain();
+	ApplyWeather(DeltaTime);   // weertoestand (en mist, als die er is)
+	ApplySun();                // zonnestand altijd; zon/maan-actors alleen als ze er zijn
+	ApplySurfaces(DeltaTime);  // natheid en MPC
+	// weergave: alleen in een kaart met zon (zoals vroeger; een kaart zonder lucht krijgt geen regen of wind)
+	if (bFound)
+	{
+		ApplyClouds();
+		ApplyExposure();
+		ApplyWind(DeltaTime);
+		ApplyRain();
+	}
 	HandleDebugKeys();
 }
 
@@ -264,7 +336,13 @@ void UEWTimeWeatherSubsystem::ApplyWeather(float DeltaTime)
 	{
 		// ochtendnevel: rond zonsopkomst extra mist boven de lage IJsselvlakte
 		const float Dawn = FMath::Clamp(1.f - FMath::Abs(TimeOfDay - 6.5f) / 2.5f, 0.f, 1.f);
-		F->GetComponent()->SetFogDensity(Current.FogDensity + 0.03f * Dawn * (1.f - Current.Rain));
+		const float Density = Current.FogDensity + 0.03f * Dawn * (1.f - Current.Rain);
+		// niet elke frame de render state van de mist bijwerken: pas bij een merkbaar verschil (TW-5)
+		if (FMath::Abs(Density - LastFogDensity) > 0.0002f)
+		{
+			F->GetComponent()->SetFogDensity(Density);
+			LastFogDensity = Density;
+		}
 	}
 }
 
@@ -282,21 +360,74 @@ void UEWTimeWeatherSubsystem::ApplySun()
 
 	// richting naar de zon in Unreal (X oost, Y zuid, Z omhoog); het licht schijnt de andere kant op
 	const FVector ToSun(FMath::Cos(El) * FMath::Sin(Az), -FMath::Cos(El) * FMath::Cos(Az), FMath::Sin(El));
+
+	// Virtual Shadow Maps: elke draai van een directioneel licht maakt al zijn gecachte schaduwpagina's ongeldig. Daarom pas
+	// draaien als de richting ew.SunStepDeg veranderd is (bij tempo 30 ongeveer elke 0,8 s, bij tempo 900 elke frame) (TW-1).
+	const float StepCos = FMath::Cos(FMath::DegreesToRadians(FMath::Max(CVarEWSunStepDeg.GetValueOnGameThread(), 0.f)));
+	auto NeedsTurn = [StepCos](const FVector& Last, const FVector& Now)
+	{
+		return Last.IsZero() || StepCos >= 1.f || FVector::DotProduct(Last, Now) < StepCos;
+	};
+	// sterkte alleen bij een merkbaar verschil (0,5 %) doorgeven
+	auto NeedsIntensity = [](float Last, float Now)
+	{
+		return Last < 0.f || FMath::Abs(Now - Last) > 0.005f * FMath::Max(Last, 1.f);
+	};
+	// Schaduw wisselen (TW-2): onder -12 graden werpt de zon geen schaduw meer (de atmosfeer houdt zijn directe licht dan
+	// al tegen), boven -10 weer wel; de maan alleen als het (bijna) nacht is. Met marge, want omschakelen herbouwt de render state.
+	const bool bSwap = CVarEWShadowSwap.GetValueOnGameThread();
+
 	if (ADirectionalLight* S = Sun.Get())
 	{
-		S->SetActorRotation((-ToSun).Rotation());
+		ULightComponent* C = S->GetLightComponent();
+		if (NeedsTurn(LastSunDir, ToSun))
+		{
+			S->SetActorRotation((-ToSun).Rotation());
+			LastSunDir = ToSun;
+		}
 		// De atmosfeer houdt direct licht onder de horizon zelf tegen; het zonlicht is nodig voor de schemerhemel.
 		// Pas tussen -10 en -18 graden (nautische tot astronomische schemering) uitfaden; nooit precies 0.
 		const float Horizon = FMath::Clamp((SunElevationDeg + 18.f) / 8.f, 0.f, 1.f);
-		S->GetLightComponent()->SetIntensity(FMath::Max(SunBaseIntensity * Current.SunScale * Horizon, 1.f));
+		const float Intensity = FMath::Max(SunBaseIntensity * Current.SunScale * Horizon, 1.f);
+		if (C && NeedsIntensity(LastSunIntensity, Intensity))
+		{
+			C->SetIntensity(Intensity);
+			LastSunIntensity = Intensity;
+		}
+		if (C && bSunShadowsByDesign)
+		{
+			const bool bWant = !bSwap || (C->CastShadows ? SunElevationDeg > -12.f : SunElevationDeg > -10.f);
+			if ((C->CastShadows != 0) != bWant)
+			{
+				C->SetCastShadows(bWant);
+			}
+		}
 	}
 	if (ADirectionalLight* M = Moon.Get())
 	{
+		ULightComponent* C = M->GetLightComponent();
 		// eenvoudige volle maan: tegenover de zon, iets hoger
 		const FVector ToMoon = FVector(-ToSun.X, -ToSun.Y, FMath::Max(-ToSun.Z, 0.15f)).GetSafeNormal();
-		M->SetActorRotation((-ToMoon).Rotation());
+		if (NeedsTurn(LastMoonDir, ToMoon))
+		{
+			M->SetActorRotation((-ToMoon).Rotation());
+			LastMoonDir = ToMoon;
+		}
 		const float NightAmount = FMath::Clamp((-SunElevationDeg - 2.f) / 8.f, 0.f, 1.f);
-		M->GetLightComponent()->SetIntensity(0.4f * NightAmount * (1.f - 0.85f * Current.CloudCoverage));
+		const float Intensity = 0.4f * NightAmount * (1.f - 0.85f * Current.CloudCoverage);
+		if (C && (NeedsIntensity(LastMoonIntensity, Intensity) || (Intensity == 0.f && LastMoonIntensity != 0.f)))
+		{
+			C->SetIntensity(Intensity);
+			LastMoonIntensity = Intensity;
+		}
+		if (C && bMoonShadowsByDesign)
+		{
+			const bool bWant = !bSwap || (C->CastShadows ? SunElevationDeg < -1.f : SunElevationDeg < -2.f);
+			if ((C->CastShadows != 0) != bWant)
+			{
+				C->SetCastShadows(bWant);
+			}
+		}
 	}
 }
 

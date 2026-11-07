@@ -7,6 +7,7 @@
 #include "EWAttributeSet.h"
 #include "EWInventoryComponent.h"
 #include "EWItemDefinition.h"
+#include "EWPopulationSubsystem.h"
 #include "EWSaveable.h"
 #include "EWTimeWeatherSubsystem.h"
 #include "ExoworldCore.h"
@@ -75,6 +76,11 @@ bool UEWSaveSubsystem::SaveToSlot(const FString& Slot)
 		Save->Clock.Weather = static_cast<uint8>(Clock->GetWeather());
 		Save->Clock.bAutoWeather = Clock->IsAutoWeather();
 	}
+	// NPC's: waar ze nu zijn (geladen) of waren (cel uitgeladen)
+	if (UEWPopulationSubsystem* Population = GetGameInstance()->GetSubsystem<UEWPopulationSubsystem>())
+	{
+		Save->NPCs = Population->CaptureRecords();
+	}
 	for (const TWeakObjectPtr<AActor>& Actor : DynamicActors)
 	{
 		if (Actor.IsValid() && !Actor->IsActorBeingDestroyed())
@@ -89,8 +95,9 @@ bool UEWSaveSubsystem::SaveToSlot(const FString& Slot)
 	}
 
 	const bool bOk = UGameplayStatics::SaveGameToSlot(Save, Slot, 0);
-	UE_LOG(LogExoworld, Display, TEXT("Opslaan in '%s' %s (%d actors, %d verwijderd, %d gespawnd, %d feiten)"), *Slot,
-		bOk ? TEXT("gelukt") : TEXT("MISLUKT"), Save->Actors.Num(), Save->RemovedActors.Num(), Save->DynamicActors.Num(), Save->Facts.Num());
+	UE_LOG(LogExoworld, Display, TEXT("Opslaan in '%s' %s (%d actors, %d verwijderd, %d gespawnd, %d feiten, %d NPC's)"), *Slot,
+		bOk ? TEXT("gelukt") : TEXT("MISLUKT"), Save->Actors.Num(), Save->RemovedActors.Num(), Save->DynamicActors.Num(), Save->Facts.Num(),
+		Save->NPCs.Num());
 	return bOk;
 }
 
@@ -119,6 +126,11 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 	PlayerApplyAttempts = 0;
 	PendingClock = Save->Clock;
 	bLegacyKeys = Save->Version < 4;   // versie < 3: bValid = false, de kaart houdt zijn begintijd
+	// versie < 5: geen NPC's in de save -> lege lijst, ze beginnen op hun spawnplek (zoals vroeger)
+	if (UEWPopulationSubsystem* Population = GetGameInstance()->GetSubsystem<UEWPopulationSubsystem>())
+	{
+		Population->SetRecords(Save->NPCs);
+	}
 
 	UE_LOG(LogExoworld, Display, TEXT("Laden van '%s' (opgeslagen %s): %s"), *Slot, *Save->SavedAt.ToString(), *Save->MapPackage);
 	UGameplayStatics::OpenLevel(GetGameInstance()->GetWorld(), FName(*Save->MapPackage));

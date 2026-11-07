@@ -6,6 +6,8 @@
 
 class ADirectionalLight;
 class AExponentialHeightFog;
+class ULevel;
+class UWorld;
 class APostProcessVolume;
 class ASkyLight;
 class AVolumetricCloud;
@@ -58,6 +60,12 @@ struct EXOWORLDWORLD_API FEWWeatherState
  * - Weer gaat geleidelijk over (wolken, mist, zonlicht, wind via DynamicWind, regen).
  * Zoekt in de wereld de zon (DirectionalLight met atmosfeerindex 0), SkyLight, hoogtemist, wolken en de
  * onbegrensde PostProcessVolume. Commando's: ew.Time, ew.TimeScale, ew.Day, ew.Weather, ew.TimeInfo.
+ *
+ * Klok en weergave zijn gescheiden (review 2026-11-06, TW-3): tijd, dag, weertoestand, zonnestand en natheid lopen altijd,
+ * ook zonder zon in de kaart; zon, maan, wolken, belichting, wind en regen alleen als de zon gevonden is. Ontbrekende
+ * weergave-actors worden opnieuw gezocht als World Partition een cel laadt.
+ * Zon en maan draaien in stapjes (ew.SunStepDeg), zodat de Virtual Shadow Map-cache niet elke frame ongeldig wordt (TW-1);
+ * 's nachts werpt alleen de maan schaduw en overdag alleen de zon (TW-2).
  */
 UCLASS()
 class EXOWORLDWORLD_API UEWTimeWeatherSubsystem : public UTickableWorldSubsystem
@@ -66,6 +74,8 @@ class EXOWORLDWORLD_API UEWTimeWeatherSubsystem : public UTickableWorldSubsystem
 
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
 	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
@@ -151,6 +161,20 @@ private:
 	float BaseCloudDensity = 1.f;
 	FLinearColor BaseCloudAlbedo = FLinearColor::White;
 	bool bFound = false;
+	/** World Partition: ontbrekende weergave-actors opnieuw zoeken als er een cel geladen wordt. */
+	void HandleLevelAdded(ULevel* Level, UWorld* World);
+	FDelegateHandle LevelAddedHandle;
+	/** Welke weergave-actors er bij de laatste melding in het log gevonden waren (bitmasker; -1 = nog niet gemeld). */
+	int32 LastLoggedMask = -1;
+	/** Zon/maan in stapjes: laatst toegepaste richting en sterkte (VSM-cache, TW-1). */
+	FVector LastSunDir = FVector::ZeroVector;
+	FVector LastMoonDir = FVector::ZeroVector;
+	float LastSunIntensity = -1.f;
+	float LastMoonIntensity = -1.f;
+	float LastFogDensity = -1.f;
+	/** Werpen zon/maan volgens de kaart schaduw? Alleen dan zet het subsystem hun schaduw aan/uit (TW-2). */
+	bool bSunShadowsByDesign = true;
+	bool bMoonShadowsByDesign = true;
 	bool bFreezeClouds = false;
 	bool bAutoWeather = true;
 	float WeatherTimer = 2.f * 3600.f;   // spelseconden tot de volgende wisseling

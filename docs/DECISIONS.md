@@ -35,3 +35,13 @@
 - Bomen/hagen: **Procedural Vegetation Editor** (keuze gebruiker), niet Megascans; bodembegroeiing uit Poly Haven (CC0).
 - Grotere losse dingen (hagen, keien, rommel rond huizen): regels in Python of PCG, nog te kiezen per onderdeel.
 
+
+## 2026-11-07 — Markt 1535 en NPC-populatie
+- **Markt zonder pomp en waaggebouw:** de waag van Hattem is van 1621 en de stenen stadspompen zijn 18e-eeuws
+  (`docs/research/MARKT_1535.md`). In 1535 daarom een **waterput met windas** en een **waagbalk in de open lucht**.
+  Groente: kool, rapen, uien (geen oranje peen).
+- **NPC's onthouden hun plek** in `UEWPopulationSubsystem` (GameInstance), niet in de actor: bij het uitladen van een
+  World Partition-cel bewaart het plek/stop/speltijd; bij terugkomen loopt de NPC verder of staat hij al bij zijn stop.
+  In de save als `NPCs` (save-versie 5; oudere saves blijven leesbaar).
+- **Water centraal** in `UEWWaterSubsystem`: een keer zoeken + per geladen/ontladen cel bijwerken, i.p.v. dat elk
+  personage de wereld afzoekt.
