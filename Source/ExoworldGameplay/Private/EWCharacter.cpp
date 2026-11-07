@@ -78,6 +78,10 @@ AEWCharacter::AEWCharacter()
 	// losse voorwerpen duwen doet UpdatePushing zelf: de duw van de engine hangt af van de framerate (een duwtje per
 	// frame met contact) en kreeg een stilstaande kist in het spel nauwelijks in beweging
 	Movement->bEnablePhysicsInteraction = false;
+	// Tickvolgorde: dit personage (looptempo, maximale snelheid) vóór de beweging (BeginPlay). Standaard laat de engine
+	// de eigenaar juist NA de beweging tikken (bTickBeforeOwner, UMovementComponent::RegisterComponentTickFunctions);
+	// beide tegelijk is een cyclus -> elke frame 'LogTick: ... CharMoveComp ... would form a cycle' (bij elk personage).
+	Movement->bTickBeforeOwner = false;
 
 	// dezelfde componentnamen als het template, zodat de Blueprint zijn instellingen houdt
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -360,8 +364,12 @@ bool AEWCharacter::IsStrafing() const
 void AEWCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	// eerst dit personage (looptempo, maximale snelheid), dan de beweging, dan de animatie
-	GetCharacterMovement()->AddTickPrerequisiteActor(this);
+	// eerst dit personage (looptempo, maximale snelheid), dan de beweging, dan de animatie. De omgekeerde afhankelijkheid
+	// van de engine (bTickBeforeOwner) eerst weghalen: geplaatste instanties/blueprints kunnen die nog aan hebben staan.
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	Movement->bTickBeforeOwner = false;
+	PrimaryActorTick.RemovePrerequisite(Movement, Movement->PrimaryComponentTick);
+	Movement->AddTickPrerequisiteActor(this);
 	GetMesh()->AddTickPrerequisiteActor(this);
 	// al bezeten (zie ApplyControllerRole): de rol opnieuw toepassen nu de tickfuncties geregistreerd zijn
 	if (GetController())

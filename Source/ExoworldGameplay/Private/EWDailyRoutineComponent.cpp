@@ -134,6 +134,8 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		bArrived = false;
 		FailedAttempts = 0;
 		PartialArrivals = 0;
+		Stalls = 0;
+		SetWideNav(false);
 		RetryTimer = 0.f;
 		MoveToActiveStop();
 		return;
@@ -156,10 +158,32 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	// Waakhond: geen beweging actief en niets gepland (melding gemist, controller pas later toegewezen, iemand anders
 	// stopte de beweging): opnieuw beginnen.
 	const APawn* Pawn = Cast<APawn>(GetOwner());
-	const AAIController* AI = Pawn ? Cast<AAIController>(Pawn->GetController()) : nullptr;
+	AAIController* AI = Pawn ? Cast<AAIController>(Pawn->GetController()) : nullptr;
 	if (!AI || AI->GetMoveStatus() == EPathFollowingStatus::Idle)
 	{
+		StuckTime = 0.f;
 		MoveToActiveStop();
+		return;
+	}
+	// Waakhond 2: de padvolging zegt "lopen", maar hij komt al ~6 s niet van zijn plek (test 2026-11-07: boer bleef op de
+	// terugweg minutenlang met status Moving en snelheid 0 staan nadat de navmesh rond hem vergroot was). Beweging
+	// afbreken en opnieuw beginnen; telt als vastlopen (volgende tussendoel in een andere richting).
+	const FVector Here = GetOwner()->GetActorLocation();
+	if (AI->GetMoveStatus() != EPathFollowingStatus::Moving || FVector::Dist2D(Here, StuckCheckPos) > 100.f)
+	{
+		StuckCheckPos = Here;
+		StuckTime = 0.f;
+		return;
+	}
+	StuckTime += DeltaTime;
+	if (StuckTime >= 6.f)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: staat stil tijdens het lopen (%.0f s), nieuw pad"), *GetOwner()->GetName(), StuckTime);
+		StuckTime = 0.f;
+		MoveRequestID = MAX_uint32;   // de melding van de afgebroken beweging negeren
+		AI->StopMovement();
+		RegisterStall();
+		ScheduleRetry(1.f);
 	}
 }
 
@@ -168,11 +192,42 @@ void UEWDailyRoutineComponent::ScheduleRetry(float Seconds)
 	RetryTimer = FMath::Max(Seconds, 0.1f);
 }
 
+void UEWDailyRoutineComponent::SetWideNav(bool bWide)
+{
+	GoodLegs = 0;
+	if (bWide == bWideNav)
+	{
+		return;
+	}
+	bWideNav = bWide;
+	if (UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()))
+	{
+		// opnieuw registreren werkt de straal bij (Invokers.FindOrAdd)
+		const float Gen = GetNavRadius();
+		Nav->RegisterInvoker(*GetOwner(), Gen, Gen + (NavRemovalRadius - NavGenerationRadius), FNavAgentSelector(), ENavigationInvokerPriority::Default);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: navmesh %s (%.0f m)"), *GetOwner()->GetName(),
+		bWide ? TEXT("tijdelijk groter, zoekt een omweg") : TEXT("weer normaal"), GetNavRadius() / 100.f);
+}
+
+bool UEWDailyRoutineComponent::RegisterStall()
+{
+	++Stalls;
+	if (Stalls >= 3 && !bWideNav)
+	{
+		SetWideNav(true);
+		return true;
+	}
+	return false;
+}
+
 void UEWDailyRoutineComponent::Arrive()
 {
 	bArrived = true;
 	FailedAttempts = 0;
 	PartialArrivals = 0;
+	Stalls = 0;
+	SetWideNav(false);
 	RetryTimer = 0.f;
 	if (!bDoingActivity)
 	{
@@ -260,25 +315,38 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 	}
 	BindMoveFinished(AI);
 	const FEWRoutineStop& Stop = Stops[ActiveStop];
-	// stops liggen vaak bij/in een gebouw (geen navmesh): naar de dichtstbijzijnde begaanbare plek binnen 10 m
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const FVector From = GetOwner()->GetActorLocation();
+	const float DistToStop = FVector::Dist2D(From, Stop.Location);
+	const float Radius = GetNavRadius();
+	// stops liggen vaak bij/in een gebouw (geen navmesh): naar de dichtstbijzijnde begaanbare plek binnen 10 m.
+	// Alleen als einddoel als de stop binnen de navmesh rond deze NPC kan liggen: anders zou hij de stop op de navmesh
+	// van een andere NPC (bv. op de Markt) vinden en een los eiland als einddoel nemen -> gedeeltelijk pad, "aangekomen"
+	// midden in het veld.
 	FVector Goal = Stop.Location;
-	const bool bOnNav = ProjectStop(ActiveStop, Goal);
-	// De navmesh bestaat alleen rond invokers (NavGenerationRadius): ligt het doel daarbuiten, dan eerst een tussendoel
-	// aan de rand ervan, richting het doel. Na dat been is de navmesh met de NPC meegeschoven.
-	if (!bOnNav)
+	const bool bOnNav = DistToStop <= Radius + 1000.f && ProjectStop(ActiveStop, Goal);
+	// De navmesh bestaat alleen rond invokers (straal Radius): ligt het doel daarbuiten, dan eerst een tussendoel binnen
+	// die straal, richting het doel. Na dat been is de navmesh met de NPC meegeschoven. Liep het vorige been vast, dan
+	// eerst een richting schuin ervan (40 / 80 graden links/rechts), zodat hij langs een obstakel zoekt.
+	if (!bOnNav && Nav)
 	{
-		if (const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()))
+		static const float Angles[] = { 0.f, 40.f, -40.f, 80.f, -80.f };
+		constexpr int32 NumAngles = UE_ARRAY_COUNT(Angles);
+		const FVector Dir = (Stop.Location - From).GetSafeNormal2D();
+		const float Step = FMath::Min(DistToStop, Radius * 0.7f);
+		for (int32 k = 0; k < NumAngles; ++k)
 		{
-			const FVector From = GetOwner()->GetActorLocation();
-			const FVector Dir = (Stop.Location - From).GetSafeNormal2D();
-			const float Step = FMath::Min(FVector::Dist2D(From, Stop.Location), NavGenerationRadius * 0.7f);
+			const float Angle = Angles[(Stalls + k) % NumAngles];
 			FNavLocation Mid;
-			if (Nav->ProjectPointToNavigation(From + Dir * Step, Mid, FVector(800.f, 800.f, 500.f)))
+			if (Nav->ProjectPointToNavigation(From + Dir.RotateAngleAxis(Angle, FVector::UpVector) * Step, Mid, FVector(800.f, 800.f, 500.f))
+				&& FVector::Dist2D(Mid.Location, From) > 300.f)
 			{
 				Goal = Mid.Location;
+				break;
 			}
 		}
 	}
+	LegStartDist = DistToStop;
 	bFinalLeg = bOnNav;
 	CurrentGoal = Goal;
 
@@ -300,12 +368,18 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		}
 		else
 		{
+			RegisterStall();
 			ScheduleRetry(2.f);   // aan de rand van de navmesh: even wachten tot die met de NPC meegeschoven is
 		}
 		break;
 	default:
 		MoveRequestID = MAX_uint32;
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen pad naar %s (navmesh nog niet klaar?)"), *GetOwner()->GetName(), *Stop.Location.ToCompactString());
+		// staat hij zelf al op de navmesh, dan ligt het niet aan een nog niet gebouwde navmesh: telt als vastlopen
+		if (FNavLocation Here; Nav && Nav->ProjectPointToNavigation(From, Here, FVector(50.f, 50.f, 250.f)))
+		{
+			RegisterStall();
+		}
 		ScheduleRetry(3.f);
 		break;
 	}
@@ -329,7 +403,25 @@ void UEWDailyRoutineComponent::OnMoveFinished(FAIRequestID RequestID, const FPat
 		FailedAttempts = 0;
 		if (!bFinalLeg)
 		{
-			MoveToActiveStop();   // tussendoel gehaald: meteen het volgende been, zonder stil te staan
+			// tussendoel gehaald: voortgang naar de stop? Zo niet (muur, water, doodlopend), dan telt het als vastlopen
+			const float Progress = LegStartDist - FVector::Dist2D(GetOwner()->GetActorLocation(), Stops[ActiveStop].Location);
+			if (Progress < 200.f)
+			{
+				if (RegisterStall())
+				{
+					ScheduleRetry(3.f);   // de grotere navmesh even laten bouwen
+					return;
+				}
+			}
+			else
+			{
+				Stalls = 0;
+				if (bWideNav && ++GoodLegs >= 2)
+				{
+					SetWideNav(false);
+				}
+			}
+			MoveToActiveStop();   // meteen het volgende been, zonder stil te staan
 			return;
 		}
 		// Een gedeeltelijk pad (doel nog buiten de navmesh) meldt ook "gelukt" aan het eind van het stuk: dan verder lopen,
@@ -338,6 +430,15 @@ void UEWDailyRoutineComponent::OnMoveFinished(FAIRequestID RequestID, const FPat
 		{
 			++PartialArrivals;
 			MoveToActiveStop();
+			return;
+		}
+		// nog ver weg en steeds een gedeeltelijk pad: eerst met een grotere navmesh een omweg zoeken
+		if (DistToGoal > 600.f && !bWideNav)
+		{
+			PartialArrivals = 0;
+			Stalls = 3;
+			SetWideNav(true);
+			ScheduleRetry(3.f);
 			return;
 		}
 		Arrive();

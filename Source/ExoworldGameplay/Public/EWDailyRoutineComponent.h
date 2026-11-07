@@ -69,6 +69,15 @@ public:
 	float NavRemovalRadius = 5000.f;
 
 	/**
+	 * Lange afstand (boer-NPC, 2026-11-07): loopt hij onderweg vast (drie benen zonder voortgang, bv. voor een muur of
+	 * water waarvan de doorgang buiten de gewone navmesh ligt), dan wordt de navmesh rond hem tijdelijk zo groot, zodat
+	 * de padzoeker de omweg (poort, brug) kan zien. Na twee benen met voortgang of bij aankomst weer de gewone straal.
+	 * Kost eenmalig het bouwen van meer navmesh-tegels (achtergrondtaken); alleen bij vastlopen.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0))
+	float NavWideRadius = 10000.f;
+
+	/**
 	 * Gemiddelde voortgang (cm per spelseconde, omwegen meegerekend) om na het terugkomen in te schatten of de NPC zijn
 	 * stop intussen bereikt zou hebben; zo ja, dan staat hij er meteen.
 	 */
@@ -101,6 +110,11 @@ private:
 	bool ProjectStop(int32 StopIndex, FVector& OutGoal) const;
 	void Arrive();
 	void ScheduleRetry(float Seconds);
+	/** Tijdelijk grotere navmesh rond deze NPC (zie NavWideRadius), of terug naar de gewone straal. */
+	void SetWideNav(bool bWide);
+	/** Een been zonder voortgang (of mislukt): tellen, en na drie keer de navmesh tijdelijk vergroten. True = vergroot. */
+	bool RegisterStall();
+	float GetNavRadius() const { return bWideNav ? NavWideRadius : NavGenerationRadius; }
 
 	void StartActivity();
 	void StopActivity();
@@ -127,6 +141,17 @@ private:
 	float StartWait = 0.f;
 	int32 FailedAttempts = 0;
 	int32 PartialArrivals = 0;
+	/** Benen op rij zonder voortgang naar de stop (lange afstand); kiest ook de richting van het volgende tussendoel. */
+	int32 Stalls = 0;
+	/** Benen met voortgang sinds de navmesh vergroot werd. */
+	int32 GoodLegs = 0;
+	bool bWideNav = false;
+	/** Afstand (2D) tot de stop aan het begin van het lopende been. */
+	float LegStartDist = 0.f;
+	/** Waakhond: plek en tijd zonder beweging terwijl de padvolging "lopen" meldt (bv. wachten op een nieuw pad terwijl
+	 *  de navmesh herbouwd wordt, of klem tegen iets zonder dat de blokkadedetectie afgaat). */
+	FVector StuckCheckPos = FVector::ZeroVector;
+	float StuckTime = 0.f;
 	FVector CurrentGoal = FVector::ZeroVector;
 	uint32 MoveRequestID = MAX_uint32;
 	TWeakObjectPtr<UPathFollowingComponent> BoundPathFollowing;

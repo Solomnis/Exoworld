@@ -329,9 +329,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Additief kan niet in Nanite: Nanite uit op SM_Prop_Fakkel/SM_Prop_Lantaarn (of de vlam als losse niet-Nanite mesh).
       *(2026-11-07: `props_1535.py` `done(nanite=False)` voor fakkel en lantaarn; opname bij de Dijkpoort om 22 uur: gele vlam,
       geen waarschuwing meer)*
-- [ ] *(toegevoegd 2026-11-07, reden: test programmer-agent)* **Boer-NPC:** zijn erf ligt ~500 m west van de Markt; hij laadt
+- [x] *(toegevoegd 2026-11-07, reden: test programmer-agent)* **Boer-NPC:** zijn erf ligt ~500 m west van de Markt; hij laadt
       pas als de speler in de buurt komt, vindt dan geen pad naar de Markt (tussendoelen nodig) en geeft elke frame
       'CharMoveComp ... would form a cycle' (movement base?).
+      *(2026-11-07: tick-cyclus zat bij alle personages (AddTickPrerequisiteActor + bTickBeforeOwner) -> opgelost;
+      lange paden: einddoel alleen binnen de navmesh-straal, uitwijken, tijdelijk 100 m navmesh bij vastlopen, waakhond
+      bij stilstand. Test: erf -> Markt 7 min, terug 12 min via de Slotpoort.)*
+- [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **NPC's altijd geladen** (`is_spatially_loaded = False` in
+      `setup_npcs.py`), anders verdwijnen ze als hun WP-cel uitlaadt; later populatie 'op papier' bij veel NPC's.
+- [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **Geen navmesh in het water** (NavModifier NavArea_Null op de
+      watervlakken in `setup_hattem_water.py`): de boer waadt nu door de slotgracht; evt. `Via`-punten (poorten) per stop.
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
