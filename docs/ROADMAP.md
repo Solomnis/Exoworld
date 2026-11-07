@@ -289,6 +289,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Dorppoort dicht, `open_spaces` in blockout.json, landmasker binnen de muur (erven = tuin/gras), generators
       `erf_1535.py` + `doelen_1535.py`, scatter-categorie `tuin`, `build/setup_hattem_erven.py`, NPC-routines.
 - [ ] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
+      *(2026-11-07: vis plat op zijn zij + visplank (gecontroleerd, naar Feedback/klaar); gras op paden weg (alle grassoorten 0
+      bij pad-A 0,15-0,35); boom: windsnelheid sprong 4x/s in de DynamicWind-shader (Time*Speed) -> vaste snelheid,
+      vlagen via amplitude (gebruiker beoordeelt in beweging); huis onbereikbaar = SM_Huis_005824 e.a. (39 huizen met
+      onbereikbare voorgevel) -> bij de huizen-agent.)*
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
