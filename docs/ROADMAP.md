@@ -325,6 +325,20 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Doel: niets meer recht of "uit een doos": scheve, doorgezakte en uitgesleten lijnen, onregelmatige stenen en
       planken, afgeronde randen, gebruiks- en ouderdomssporen, meer variatie per exemplaar. Bouwt voort op
       "Gebouwen realistischer (v2)" en "Rekwisieten realistischer (v2)" verderop; per model een voor/na-opname.
+      *Werkwijze v3 (afgesproken met de gebruiker 2026-11-08, "wat zou een AAA-artist zeggen"):*
+      1. **Lookdev-scène eerst:** vaste belichting en camerahoeken, referentiefoto's van echte Hattemse huizen
+         ernaast; elke wijziging daar renderen en vergelijken (Claude verbetert op beeld, niet op gevoel).
+      2. **Modulaire kit i.p.v. losse huizen:** 50-100 goed afgewerkte onderdelen (gevelstukken, vakwerk, kozijnen,
+         dakranden, schoorstenen, trapgevels, deuren); huizen worden daaruit samengesteld. Proef: één huistype.
+      3. **Middelste detailniveau:** dikke muren met ramen 15-25 cm diep, uitstekende balken, dakoverstek, riet
+         30-40 cm dik aan de rand, dorpels/lateien, afgeronde randen, iets doorgezakte nok, scheve deurposten.
+      4. **Materialen:** trim sheet voor randen/lijsten/balken, gescande tegelbare materialen, vertex paint per huis
+         (vuil, mos, vocht) en decals (scheuren, regenstrepen, roet).
+      5. **Nanite-displacement** voor baksteen (diepe voegen) en riet (bundels).
+      6. **Set dressing** rond elk huis (regenton, brandhout, bankje, uithangbord, onkruid langs de voet, modder bij
+         de deur) -> samen met "Rekwisieten realistischer".
+      7. **Detail naar de hoofdgebouwen** (Markt, kerk, herberg, hoofdroute); achterstraten variatie op de kit.
+      8. Laatste 10% te weinig? -> een middeleeuwse kit van Fab laten samenstellen/aanpassen, of handwerk.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
