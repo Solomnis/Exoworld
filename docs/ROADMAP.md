@@ -276,23 +276,31 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 
 #### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
-- [ ] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar
+- [x] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar
       1/2, meshes lopen in elkaar over, dit huis klipt door de muur, Ik snap dit gebouw nog niet)
-- [ ] **Door huizen heen kijken** (Ik kan door dit huis kijken 1-3, door de zijkant, Ik kijk door de objecten heen 1-2,
+- [x] **Door huizen heen kijken** (Ik kan door dit huis kijken 1-3, door de zijkant, Ik kijk door de objecten heen 1-2,
       raam loopt door huis): o.a. open strook onder de uitkraging
-- [ ] **Huizen mooier:** te simpel huis, lelijke zijkant -> tuin bij zulke zijkanten
-- [ ] **Stadsmuren en torens v2:** mooiere muren; toren: dak zonder texture, scherpe hoeken, later betreedbaar
-- [ ] **Bruggen 1535** (2 plekken) en **natuurlijkere gracht** bij de spawn
+- [x] **Huizen mooier:** te simpel huis, lelijke zijkant -> tuin bij zulke zijkanten
+- [x] **Stadsmuren en torens v2:** mooiere muren; toren: dak zonder texture, scherpe hoeken, later betreedbaar
+- [x] **Bruggen 1535** (2 plekken) en **natuurlijkere gracht** bij de spawn
 - [ ] **Open ruimtes invullen** (2 plekken, 'wat komt hier'): ontwerpvoorstel klaar (`docs/research/OPEN_RUIMTES_1535.md`):
       stadswerf bij de Waterpoort, stadshof met boomgaard/bijen/varkenshof in de zuidoosthoek, schuttersdoelen tussen de
       grachten bij de Dorppoort, erfregel voor kale zijgevels. Uitvoeren (na de lopende huizen-/maskerfixes): kuilen
       Dorppoort dicht, `open_spaces` in blockout.json, landmasker binnen de muur (erven = tuin/gras), generators
       `erf_1535.py` + `doelen_1535.py`, scatter-categorie `tuin`, `build/setup_hattem_erven.py`, NPC-routines.
-- [ ] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
+- [x] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
       *(2026-11-07: vis plat op zijn zij + visplank (gecontroleerd, naar Feedback/klaar); gras op paden weg (alle grassoorten 0
       bij pad-A 0,15-0,35); boom: windsnelheid sprong 4x/s in de DynamicWind-shader (Time*Speed) -> vaste snelheid,
       vlagen via amplitude (gebruiker beoordeelt in beweging); huis onbereikbaar = SM_Huis_005824 e.a. (39 huizen met
       onbereikbare voorgevel) -> bij de huizen-agent.)*
+- *(2026-11-08: huizen v2.1 (258 huizen; 13 weggelaten wegens overlap/muur; voorgevels naar de straat, 52 tuinen),
+  stadsmuur v2 + 10 holle ronde torens, 5 jukbruggen + 2 sluisbruggen, natuurlijke grachtoevers, PlayerStart op de wal.
+  10 punten in het spel gecontroleerd -> `Feedback/klaar/`; stand per punt in `Feedback/7-11-2026/_STATUS.txt`.)*
+- [ ] *(toegevoegd 2026-11-08, reden: feedback-opnames)* **Poorten v2** (de 6 stadspoorten zijn nog blokmodel; Dorppoort =
+      kale doos), **kasteel v2** ('Ik snap dit gebouw'), Hoenwaardsche hoektorentjes
+- [ ] *(toegevoegd 2026-11-08)* **Beschoeiing** oogt als losse balken op de oever -> echte palen + planken in de oever;
+      pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
+- [ ] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen

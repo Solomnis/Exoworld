@@ -4,6 +4,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-08 — Sessie 15 (vervolg): feedback van de gebruiker (31 screenshots)
+- Gebruiker vulde `Feedback/7-11-2026/` met screenshots; naam = uitleg. Verdeeld over 5 agents (huizen, muren/bruggen,
+  ontwerp, programmer, materialen). Feedback-map niet in git (66 MB), wel de punten in de roadmap.
+- Boom 1 fps: DynamicWind-shader rekent Time*WindSpeed, dus elke snelheidswijziging = sprong; wij zetten 4x/s een nieuwe
+  snelheid met vlagen -> vaste snelheid per weertype, vlagen via amplitude op wereldtijd, elke frame.
+- Onbereikbare huizen: floodfill op blockout.json (`Tools/Terrain/check_hattem_reach.py [--v2]`): 39 -> 8 (hofjes).
+- Huizen v2.1 (258) opnieuw in delen geimporteerd (9 runs, ~5 min, vrij geheugen ~9 GB). Muren/bruggen: eigen
+  plaatsingsscript `setup_hattem_walls.py`; `setup_hattem_blockout.py` slaat muur/torens over als SM_Muur_Recht_10 bestaat.
+- Volgorde terrein na de grachtwijziging: update_hattem_heights -> setup_hattem_water -> setup_landscape_material ->
+  setup_hattem_scatter (elk een eigen run, ~1-2 min). PlayerStart verzet met `move_hattem_playerstart.py`.
+- Opnames: spawn (muur + toren), Dijkpoort-brug met ophaalvak, Dorppoort-brug, westmuur uit de lucht, straat.
+
 ## 2026-11-07 — Sessie 15: biodiversiteit, markt, code-review-fixes (met drie agents tegelijk)
 - Drie agents parallel (general-purpose met de ew-rolbestanden): techart biodiversiteit, techart markt, programmer
   code-review top-10. Hoofdsessie: editor dicht, bouwen, scripts draaien, opnames, docs.

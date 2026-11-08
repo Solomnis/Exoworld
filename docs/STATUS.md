@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-07 (sessie 15)
+**Laatst bijgewerkt:** 2026-11-08 (sessie 15)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -103,6 +103,7 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-08) Feedback 7-11: zie `Feedback/7-11-2026/_STATUS.txt` (8 punten opgelost maar graag zelf controleren; 10 al in `Feedback/klaar`).
 - (2026-11-07) Beeld in beweging na de prestatie-instellingen (TSR High i.p.v. Episch): flikkeren dakpannen, vakwerk of bladeren nu meer?
 - (2026-11-07) **Nieuwe huizen** in Hattem: loop door de straten en over de Markt. Zeg wat te nep, te vies, te schoon
   of te groen is. De boer loopt nu ook 's ochtends van zijn erf naar de Markt (west van de stad).
