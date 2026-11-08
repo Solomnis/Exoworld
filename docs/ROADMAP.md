@@ -667,6 +667,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
 - [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie
+      *(aanpak, afgesproken met de gebruiker 2026-11-08):*
+      1. patroon: platte lappen in Blender op maat van kleding uit 1535 (script);
+      2. naaien en laten vallen: Blender-cloth naait de lappen om een MetaHuman-lichaam -> echte plooien en spanning;
+      3. detail: naden, zomen, knopen, veters, stofdikte; fijn detail bakken naar een normal map;
+      4. stof: gescande stoftexturen (Fab/Poly Haven) + gebruikssporen (vuil aan de zoom, slijtplekken);
+      5. Unreal: Chaos Cloth voor mantel/schort/rokken, passend maken voor de MetaHuman-lichaamstypes.
+      Eerst één outfit (de marktvrouw) als proef naast een MetaHuman; gebruiker beoordeelt. Niet goed genoeg ->
+      Marvelous Designer (gebruiker bedient, kost geld) of middeleeuwse kleding van Fab aanpassen naar 1535.
 - [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
 - [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
 - [ ] *(toegevoegd 2026-11-08, wens gebruiker)* **Marktdag leeft:** marktlieden komen 's ochtends met kar of
