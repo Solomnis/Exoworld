@@ -669,6 +669,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie
 - [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
 - [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
+- [ ] *(toegevoegd 2026-11-08, wens gebruiker)* **Marktdag leeft:** marktlieden komen 's ochtends met kar of
+      draagjuk naar de Markt, zetten hun kraam op (schragen, planken, luifel) en stallen waren uit; overdag verkopen;
+      's avonds pakken ze in, breken de kraam af en gaan naar huis, zodat de Markt 's nachts leeg is.
+      Kramen als Smart Objects met fasen (leeg -> opbouw -> open -> afbouw), animaties voor dragen, opzetten en
+      inpakken; marktdagen volgens de kalender van 1535 (niet elke dag).
 - [ ] StateTree-dagritmes + Smart Objects (werken, eten, kerk, markt, slapen) (**bezig**)
       - [x] v1 (2026-11-06): `UEWDailyRoutineComponent` (stops met uur/plek/activiteit, AIController.MoveToLocation,
             wandeltempo), `BP_EW_NPC` (kind van de speler-BP, AI-gestuurd; interactie en camera-rig uit), navmesh alleen
