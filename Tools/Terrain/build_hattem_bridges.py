@@ -1,0 +1,160 @@
+"""
+Bruggen en beschoeiing rond de stadsgracht van Hattem 1535: Art/Terrain/Hattem_1535/bridges.json.
+
+Waarom (feedback gebruiker 2026-11-07, `Feedback/7-11-2026/`): "maak hier een brug" (bij de Dorppoort: de weg naar het westen
+loopt dood op de binnengracht) en "dit stuk grond moet veranderd worden, maak hier een brug 1535 stijl" (de ronde dam
+tussen gracht en Streng bij de Dijkpoort). Sinds de gracht in 1535-breedte gegraven is (2026-11-04) liep geen enkele
+poortweg meer over het water.
+
+Bronnen (docs/research/REFERENTIEBOEK_1500.md §2.1 en §5.1):
+- de stadsrekeningen noemen de **Hoenwaardse brug** en de **Nieuwstadbrug**; in 1519 bouwde Hattem een brug van **60 voet**
+  over de Streng/Voorgang [27]; "den dam in den Streng buten der Dijckpoirt" en sluizen [21];
+- hout (wagenschot = eiken, elzenhout) staat veel in de rekeningen; in de IJsselsteden waren grachtbruggen bij de poorten
+  meestal houten jukbruggen (palen met een kesp) met een **ophaalbrug** (val-/wipbrug) bij de poort ❓ (Hattem zelf: geen
+  afbeelding gevonden). Stenen boogbruggen werden in de 16e eeuw vooral binnen steden gebouwd.
+Keuze: houten jukbruggen; bij de drie hoofdpoorten (Dijkpoort, Nieuwstadpoort, Hoenwaardsche poort) met een ophaalbrug
+(galg met balans) aan de stadskant; de twee overgangen gracht -> Streng worden **sluisbruggen** van baksteen (dam met een
+doorvaart van 6 m en schotbalken, zie SLUICES in build_hattem_heightmap.py), met een weg erover.
+
+Werkwijze: per brug een punt bij de gracht (RD) en het kanaal; de as staat haaks op de middenlijn van het kanaal; vanaf het
+water naar buiten lopen tot het maaiveld >= peil + 1,0 m (oever), plus 1,2 m landhoofd. Het grondprofiel langs de as gaat
+mee (paallengtes). Beschoeiing: stukken van 4 m langs beide oevers naast elke houten brug, op de waterlijn.
+
+Gebruik:  python Tools/Terrain/build_hattem_bridges.py      (na build_hattem_heightmap.py)
+Daarna:   blender -b --factory-startup -P Tools/Blender/generators/hattem_bridges.py ; export ; setup_hattem_walls.py
+"""
+import json
+import math
+import struct
+from pathlib import Path
+
+import build_hattem_heightmap as hm
+
+REPO = Path(__file__).resolve().parents[2]
+TERRAIN = REPO / "Art/Terrain/Hattem_1535"
+
+# (id, soort, kanaal, punt bij de oversteek (RD), stadskant: punt binnen de stad om te bepalen aan welke kant de poort is)
+BRIDGES = [
+    ("Brug_Dijkpoort", "ophaal", "binnengracht", (201381, 498906), (201381, 498874)),
+    ("Brug_Dorppoort", "hout", "binnengracht", (201132, 498800), (201168, 498800)),
+    ("Brug_Dorppoort_Buiten", "hout", "buitengracht", (201053, 498805), (201168, 498800)),
+    ("Brug_Nieuwstadpoort", "ophaal", "binnengracht", (201392, 498579), (201392, 498606)),
+    ("Brug_Hoenwaard", "ophaal", "Streng", (201560, 498770), (201524, 498768)),
+]
+REVET_RANGE = 14.0          # m langs het kanaal aan weerszijden van een houten brug
+REVET_LEN = 4.0
+
+meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
+raw = (TERRAIN / f"heightmap_{meta['width_px']}x{meta['height_px']}.r16").read_bytes()
+
+
+def ground(x, y):
+    fx, fy = x - meta["rd_top_left"][0], meta["rd_top_left"][1] - y
+    c0, r0 = int(math.floor(fx)), int(math.floor(fy))
+    tx, ty = fx - c0, fy - r0
+
+    def px(c, r):
+        v = struct.unpack_from("<H", raw, (r * meta["width_px"] + c) * 2)[0]
+        return (v - 32768) / 128.0 * meta["zscale_cm"] / 100.0
+    return ((px(c0, r0) * (1 - tx) + px(c0 + 1, r0) * tx) * (1 - ty) +
+            (px(c0, r0 + 1) * (1 - tx) + px(c0 + 1, r0 + 1) * tx) * ty)
+
+
+CH = {name: (pts, width, level) for name, kind, pts, width, level, dep in hm.CHANNELS}
+
+
+def nearest_on(pts, p):
+    best = None
+    for a, b in zip(pts, pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L2 = dx * dx + dy * dy
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2))
+        q = (a[0] + dx * t, a[1] + dy * t)
+        d = math.hypot(p[0] - q[0], p[1] - q[1])
+        if best is None or d < best[0]:
+            best = (d, q, math.atan2(dy, dx))
+    return best[1], best[2]
+
+
+def walk_out(c, ux, uy, level, extra=1.0, start=2.0, max_d=40.0):
+    """Vanaf het kanaalmidden langs (ux, uy) naar buiten: eerst tot het maaiveld >= peil + 0,45 m (droge oever), dan
+    verder zolang de oever nog oploopt tot peil + 1,3 m (max. 6 m; stopt eerder op een kruin); + extra (landhoofd)."""
+    d = start
+    while d < max_d and ground(c[0] + ux * d, c[1] + uy * d) < level + 0.45:
+        d += 0.25
+    d0, z = d, ground(c[0] + ux * d, c[1] + uy * d)
+    while d < d0 + 6.0:
+        zn = ground(c[0] + ux * (d + 0.5), c[1] + uy * (d + 0.5))
+        if zn < z + 0.04 or z >= level + 1.3:               # kruin, of hoog genoeg (dek ~1,3 m boven het water)
+            break
+        d, z = d + 0.5, zn
+    return d + extra
+
+
+bridges, revets = [], []
+for bid, kind, chan, near, city in BRIDGES:
+    pts, width, level = CH[chan]
+    c, tang = nearest_on(pts, near)
+    ax = tang + math.pi / 2                                 # brugas haaks op het kanaal
+    ux, uy = math.cos(ax), math.sin(ax)
+    # kant A = -X (lokaal) moet de stadskant zijn: de as zo draaien dat +X van de stad af wijst
+    if (city[0] - c[0]) * ux + (city[1] - c[1]) * uy > 0:
+        ax += math.pi
+        ux, uy = -ux, -uy
+    da = walk_out(c, -ux, -uy, level)                      # stadskant
+    db = walk_out(c, ux, uy, level)
+    mid_off = (db - da) / 2                                 # midden van de brug t.o.v. het kanaalmidden
+    L = da + db
+    cx, cy = c[0] + ux * mid_off, c[1] + uy * mid_off
+    za, zb = ground(c[0] - ux * da, c[1] - uy * da), ground(c[0] + ux * db, c[1] + uy * db)
+    zm = (za + zb) / 2
+    prof = []
+    x = -L / 2
+    while x <= L / 2 + 1e-6:
+        prof.append([round(x, 2), round(ground(cx + ux * x, cy + uy * x) - zm, 3)])
+        x += 0.5
+    bridges.append({"id": bid, "kind": kind, "asset": f"SM_{bid}", "channel": chan, "rd": [round(cx, 3), round(cy, 3)],
+                    "z": round(zm, 3), "yaw_rd": round(math.degrees(ax), 3), "length": round(L, 2),
+                    "z_a": round(za - zm, 3), "z_b": round(zb - zm, 3), "level": round(level - zm, 3),
+                    "city_end": "A", "profile": prof})
+    print(f"  {bid:24s} {kind:7s} lengte {L:5.1f} m, dek {za:+.2f} .. {zb:+.2f} m NAP, peil {level:+.2f}")
+    # beschoeiing langs beide oevers, naast de brug
+    tx, ty = math.cos(tang), math.sin(tang)
+    for side in (-1, 1):                                    # -1 = stadsoever, +1 = overkant
+        for k in range(int(2 * REVET_RANGE / REVET_LEN)):
+            t = -REVET_RANGE + REVET_LEN / 2 + k * REVET_LEN
+            if abs(t) < 2.0 + REVET_LEN / 2:                # onder/naast de brug zelf niet (landhoofd van de brug)
+                continue
+            # het kanaal kan krom zijn: punt op de middenlijn opnieuw zoeken
+            q, tg = nearest_on(pts, (c[0] + tx * t, c[1] + ty * t))
+            nx, ny = -math.sin(tg), math.cos(tg)
+            if (nx * ux + ny * uy) * side < 0:
+                nx, ny = -nx, -ny
+            d = 1.0
+            while d < 25 and ground(q[0] + nx * d, q[1] + ny * d) < level + 0.2:
+                d += 0.2
+            px, py = q[0] + nx * (d - 0.15), q[1] + ny * (d - 0.15)
+            # lokaal +Y = waterkant: X langs de oever zo kiezen dat links (+Y) naar het water wijst
+            yaw = math.degrees(math.atan2(nx, -ny))         # lokaal +Y = (-sin, cos)(yaw) = -n: naar het water
+            revets.append({"asset": "SM_Beschoeiing_4m", "rd": [round(px, 3), round(py, 3)], "z": round(level, 3),
+                           "yaw_rd": round(yaw, 2), "bridge": bid})
+
+# sluisbruggen (zelfde getallen als SLUICES in build_hattem_heightmap.py)
+sl_decks = json.loads((TERRAIN / "sluices.json").read_text(encoding="utf-8"))      # dekhoogtes uit de hoogtekaart
+for i, ((x, y), flow, up, down) in enumerate(hm.SLUICES):
+    name = "Sluis_Dijkpoort" if i == 0 else "Sluis_Zuidoost"
+    za, zb = sl_decks[i]["z_a"], sl_decks[i]["z_b"]
+    zm = (za + zb) / 2
+    bridges.append({"id": name, "kind": "sluis", "asset": f"SM_{name}", "rd": [x, y], "z": round(zm, 3),
+                    "z_a": round(za - zm, 3), "z_b": round(zb - zm, 3),
+                    "yaw_rd": round(flow + 90.0, 3), "length": 2 * hm.SLUICE_ACROSS,
+                    "pass_half": hm.SLUICE_PASS, "half_len": hm.SLUICE_HALF_LEN, "sill_half": hm.SLUICE_SILL,
+                    "sill_z": round(hm.SLUICE_SILL_Z - zm, 3),
+                    "level_up": round(CH[up][2] - zm, 3), "level_down": round(CH[down][2] - zm, 3),
+                    "note": "lokaal X = dek (dwars op de stroom), +Y = bovenstrooms (gracht), -Y = Streng"})
+    print(f"  {name:24s} sluis   lengte {2 * hm.SLUICE_ACROSS:.0f} m, dek {za:+.2f} .. {zb:+.2f} m NAP")
+
+out = {"source": "Tools/Terrain/build_hattem_bridges.py", "frame": "zie walls.json (RD, yaw_rd, z m NAP)",
+       "bridges": bridges, "revetments": revets}
+(TERRAIN / "bridges.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+print(f"[EW] {len(bridges)} bruggen, {len(revets)} stukken beschoeiing -> {TERRAIN / 'bridges.json'}")

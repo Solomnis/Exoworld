@@ -1,0 +1,8315 @@
+{
+ "bron": "Tools/Blender/generators/hattem_houses.py (plan_footprints)",
+ "weggelaten": [
+  "005804",
+  "005877",
+  "005912",
+  "005918",
+  "006035",
+  "006228",
+  "006369",
+  "006659",
+  "006703",
+  "006785",
+  "008466",
+  "008866",
+  "014392"
+ ],
+ "panden": {
+  "005824": {
+   "box": [
+    -4.915,
+    5.83,
+    -4.66,
+    4.428
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 005845 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.95,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005829": {
+   "box": [
+    -5.755,
+    5.895,
+    -2.387,
+    2.475
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005811 -> b",
+    "huis 005815 -> r",
+    "huis 008215 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005832": {
+   "box": [
+    -5.357,
+    5.585,
+    -4.41,
+    4.41
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 005846 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.75,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -5.307,
+      -0.107,
+      4.46,
+      7.857
+     ]
+    }
+   ]
+  },
+  "005833": {
+   "box": [
+    -10.19,
+    10.19,
+    -8.089,
+    8.154
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005816 -> r",
+    "huis 008466 -> l"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.75,
+    "r": 0.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005835": {
+   "box": [
+    -3.692,
+    5.48,
+    -3.435,
+    3.435
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 008215 -> b"
+   ],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.85
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -3.642,
+      1.558,
+      3.485,
+      7.335
+     ]
+    }
+   ]
+  },
+  "006338": {
+   "box": [
+    -5.227,
+    5.59,
+    -5.145,
+    5.145
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 006324 -> b",
+    "huis 006371 -> f"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "006344": {
+   "box": [
+    -2.62,
+    2.62,
+    -1.98,
+    1.98
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005845": {
+   "box": [
+    -7.12,
+    7.12,
+    -3.095,
+    2.863
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005824 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 2.85
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -11.02,
+      -7.17,
+      -2.895,
+      2.663
+     ]
+    }
+   ]
+  },
+  "005846": {
+   "box": [
+    -5.87,
+    5.87,
+    -2.785,
+    2.557
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005832 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006352": {
+   "box": [
+    -9.805,
+    10.03,
+    -4.635,
+    2.586
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006354 -> r",
+    "huis 006392 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.35,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005849": {
+   "box": [
+    -3.04,
+    3.04,
+    -2.12,
+    2.12
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -6.94,
+      -3.09,
+      -1.92,
+      1.92
+     ]
+    },
+    {
+     "wand": "y0",
+     "rect": [
+      -2.99,
+      1.216,
+      2.17,
+      5.973
+     ]
+    }
+   ]
+  },
+  "006354": {
+   "box": [
+    -6.375,
+    6.375,
+    -3.094,
+    2.809
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006352 -> l",
+    "huis 006359 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.85,
+    "b": 1.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006356": {
+   "box": [
+    -6.961,
+    7.235,
+    -4.455,
+    4.455
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006411 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006359": {
+   "box": [
+    -5.215,
+    5.215,
+    -2.145,
+    4.8
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006354 -> l",
+    "huis 006388 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 0.65,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005857": {
+   "box": [
+    -8.805,
+    8.805,
+    -5.611,
+    8.215
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 005867 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.05,
+    "f": 3.35
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006365": {
+   "box": [
+    -10.73,
+    10.73,
+    -5.057,
+    5.061
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006355 -> r",
+    "huis 006375 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 1.65,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006369": {
+   "box": [
+    -7.145,
+    7.145,
+    -2.595,
+    2.595
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 006365 (dubbel)"
+   ]
+  },
+  "005863": {
+   "box": [
+    -0.126,
+    4.42,
+    -3.675,
+    1.358
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "muur -> b",
+    "toren -> r"
+   ],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.05,
+    "r": 0.25,
+    "b": 0.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006370": {
+   "box": [
+    -5.202,
+    5.49,
+    -3.985,
+    3.985
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006415 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006371": {
+   "box": [
+    -4.8,
+    4.8,
+    -4.155,
+    3.341
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006338 -> l",
+    "huis 006395 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005864": {
+   "box": [
+    -13.75,
+    13.75,
+    -2.385,
+    2.294
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005871 -> l",
+    "huis 008215 -> r"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006375": {
+   "box": [
+    -11.345,
+    11.345,
+    -2.942,
+    4.427
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006365 -> r",
+    "huis 006379 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 2.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005867": {
+   "box": [
+    -10.451,
+    13.055,
+    -2.659,
+    3.345
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 005857 -> b",
+    "huis 008466 -> l"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.75,
+    "r": 0.75,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006379": {
+   "box": [
+    -6.216,
+    6.445,
+    -2.812,
+    1.254
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006375 -> r",
+    "huis 006383 -> l",
+    "huis 008256 -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005871": {
+   "box": [
+    -13.725,
+    13.725,
+    -3.41,
+    3.375
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005864 -> r",
+    "huis 005882 -> l",
+    "huis 005883 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -17.625,
+      -13.775,
+      -3.21,
+      3.175
+     ]
+    }
+   ]
+  },
+  "005877": {
+   "box": [
+    -5.365,
+    5.365,
+    4.432,
+    4.645
+   ],
+   "drop": true,
+   "trims": "l",
+   "oorzaak": [
+    "muur -> l"
+   ]
+  },
+  "005878": {
+   "box": [
+    -5.36,
+    5.36,
+    -3.475,
+    3.423
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005879 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.55,
+    "r": 0.15,
+    "b": 0.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005879": {
+   "box": [
+    -5.36,
+    5.36,
+    -3.62,
+    3.568
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005878 -> r"
+   ],
+   "bereikbaar": "b",
+   "flip": true,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 3.15
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006383": {
+   "box": [
+    -6.777,
+    7.005,
+    -4.35,
+    4.317
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006379 -> r",
+    "huis 008256 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.85,
+    "r": 0.15,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005880": {
+   "box": [
+    -7.615,
+    7.615,
+    -4.8,
+    4.679
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005893 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.75,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -11.515,
+      -7.665,
+      -4.6,
+      4.479
+     ]
+    }
+   ]
+  },
+  "005881": {
+   "box": [
+    -3.344,
+    3.395,
+    -3.34,
+    3.34
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 005882 -> b"
+   ],
+   "bereikbaar": "r",
+   "flip": false,
+   "zijdeur": "r",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.05
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -3.294,
+      1.373,
+      -7.002,
+      -3.39
+     ]
+    }
+   ]
+  },
+  "005882": {
+   "box": [
+    -9.944,
+    9.995,
+    -3.826,
+    3.777
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005871 -> r",
+    "huis 005881 -> b",
+    "huis 005897 -> l"
+   ],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.45,
+    "b": 0.15,
+    "f": 2.95
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006388": {
+   "box": [
+    -6.905,
+    6.905,
+    -4.075,
+    3.885
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006359 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.85,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005883": {
+   "box": [
+    -6.96,
+    6.96,
+    -4.204,
+    4.084
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005871 -> r",
+    "huis 005897 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 2.95,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005886": {
+   "box": [
+    -8.99,
+    8.99,
+    -3.115,
+    3.115
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.35,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006392": {
+   "box": [
+    -5.5,
+    5.274,
+    -2.83,
+    2.83
+   ],
+   "drop": false,
+   "trims": "f",
+   "oorzaak": [
+    "huis 006352 -> f"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.05,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -5.45,
+      -0.25,
+      2.88,
+      6.73
+     ]
+    }
+   ]
+  },
+  "006395": {
+   "box": [
+    -7.057,
+    7.96,
+    -4.87,
+    4.87
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006371 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006398": {
+   "box": [
+    1.402,
+    5.025,
+    -2.92,
+    2.92
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "muur -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.25,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 3.95
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005893": {
+   "box": [
+    -6.5,
+    6.5,
+    -5.041,
+    5.614
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005880 -> r",
+    "huis 005919 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.35,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005897": {
+   "box": [
+    -12.83,
+    12.83,
+    -3.508,
+    4.299
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005882 -> r",
+    "huis 005883 -> r",
+    "huis 005903 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -16.73,
+      -12.88,
+      -3.308,
+      4.099
+     ]
+    }
+   ]
+  },
+  "005898": {
+   "box": [
+    -6.804,
+    8.625,
+    -3.15,
+    3.15
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "muur -> b"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.25,
+    "r": 0.45,
+    "b": 0.35,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005902": {
+   "box": [
+    -8.638,
+    8.865,
+    -5.083,
+    5.595
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 005914 -> b",
+    "huis 005938 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006411": {
+   "box": [
+    -3.225,
+    3.225,
+    -2.747,
+    2.894
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006356 -> l",
+    "huis 006430 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -7.125,
+      -3.275,
+      -2.547,
+      2.694
+     ]
+    }
+   ]
+  },
+  "005903": {
+   "box": [
+    -15.246,
+    15.335,
+    -9.006,
+    8.899
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005897 -> r",
+    "huis 005965 -> l",
+    "huis 010655 -> b",
+    "huis 014517 -> l",
+    "huis 014518 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.45,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006414": {
+   "box": [
+    -6.201,
+    6.4,
+    -3.67,
+    3.67
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 010141 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.65,
+    "r": 0.75,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005907": {
+   "box": [
+    -3.175,
+    3.175,
+    -2.725,
+    2.725
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006415": {
+   "box": [
+    -4.77,
+    4.597,
+    -3.91,
+    3.665
+   ],
+   "drop": false,
+   "trims": "bfr",
+   "oorzaak": [
+    "huis 006370 -> f",
+    "huis 006444 -> b",
+    "huis 010536 -> r"
+   ],
+   "bereikbaar": "l",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 0.95,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "005912": {
+   "box": [
+    -8.155,
+    8.155,
+    -2.875,
+    2.875
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 005903 (dubbel)"
+   ]
+  },
+  "005914": {
+   "box": [
+    -6.498,
+    6.725,
+    -4.765,
+    4.765
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 005902 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.65,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005918": {
+   "box": [
+    -5.74,
+    5.74,
+    -2.665,
+    2.665
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 005902 (dubbel)"
+   ]
+  },
+  "006430": {
+   "box": [
+    -3.324,
+    3.022,
+    -3.02,
+    3.02
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 006411 -> b",
+    "huis 006447 -> f"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -3.274,
+      1.118,
+      3.07,
+      6.92
+     ]
+    }
+   ]
+  },
+  "006431": {
+   "box": [
+    -6.19,
+    6.19,
+    -1.937,
+    2.12
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006438 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.85,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005919": {
+   "box": [
+    -6.035,
+    6.035,
+    -4.441,
+    3.899
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005893 -> r",
+    "huis 005937 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006438": {
+   "box": [
+    -6.265,
+    6.265,
+    -1.749,
+    1.897
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006431 -> r",
+    "huis 006441 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005926": {
+   "box": [
+    -9.803,
+    9.87,
+    -4.08,
+    3.565
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 005938 -> b",
+    "huis 005943 -> r"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.65,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006441": {
+   "box": [
+    -6.894,
+    7.225,
+    -6.395,
+    3.894
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006438 -> b",
+    "huis 006469 -> r"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.45,
+    "b": 0.35,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006442": {
+   "box": [
+    -8.565,
+    8.565,
+    -3.735,
+    3.623
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006457 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.65,
+    "r": 0.15,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006443": {
+   "box": [
+    -8.616,
+    12.075,
+    -8.8,
+    8.8
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006493 -> b"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.95,
+    "r": 0.85,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006444": {
+   "box": [
+    -3.44,
+    4.36,
+    -3.115,
+    3.0
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006415 -> r",
+    "huis 010536 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.95,
+    "r": 0.15,
+    "b": 0.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006445": {
+   "box": [
+    -7.875,
+    7.875,
+    -4.225,
+    4.225
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 3.55
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006447": {
+   "box": [
+    -3.908,
+    4.18,
+    -4.39,
+    4.39
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 006430 -> f",
+    "huis 006463 -> b"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "005937": {
+   "box": [
+    -8.01,
+    8.01,
+    -3.535,
+    3.636
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005919 -> r",
+    "huis 005954 -> l",
+    "huis 005955 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006450": {
+   "box": [
+    -3.835,
+    3.835,
+    -2.83,
+    2.83
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -3.785,
+      1.415,
+      -6.73,
+      -2.88
+     ]
+    }
+   ]
+  },
+  "006451": {
+   "box": [
+    -5.286,
+    5.66,
+    -4.485,
+    3.839
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006461 -> b",
+    "huis 006481 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.45,
+    "b": 0.15,
+    "f": 3.05
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005938": {
+   "box": [
+    -7.243,
+    7.31,
+    -4.751,
+    4.352
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005902 -> r",
+    "huis 005926 -> b",
+    "huis 005948 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005939": {
+   "box": [
+    -5.987,
+    6.269,
+    -4.05,
+    4.05
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 005970 -> b",
+    "huis 009730 -> f"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 1.75,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "005941": {
+   "box": [
+    -2.635,
+    2.635,
+    -1.75,
+    1.75
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.75,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005943": {
+   "box": [
+    -5.995,
+    5.995,
+    -4.032,
+    3.857
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005926 -> l",
+    "huis 005958 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -9.895,
+      -6.045,
+      -3.832,
+      3.657
+     ]
+    }
+   ]
+  },
+  "006457": {
+   "box": [
+    -6.945,
+    6.945,
+    -3.51,
+    3.663
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006442 -> r",
+    "huis 006479 -> l"
+   ],
+   "bereikbaar": "b",
+   "flip": true,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x0",
+     "rect": [
+      6.995,
+      10.845,
+      -3.31,
+      3.463
+     ]
+    }
+   ]
+  },
+  "006858": {
+   "box": [
+    3.485,
+    10.8,
+    -5.645,
+    5.802
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006790 -> l",
+    "muur -> b",
+    "muur -> r",
+    "poort -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.55,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005948": {
+   "box": [
+    -7.72,
+    7.72,
+    -3.074,
+    3.436
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005938 -> r",
+    "huis 005962 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -11.62,
+      -7.77,
+      -2.874,
+      3.236
+     ]
+    }
+   ]
+  },
+  "006463": {
+   "box": [
+    -5.72,
+    5.72,
+    -3.152,
+    2.566
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006447 -> r",
+    "huis 006491 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006467": {
+   "box": [
+    -5.555,
+    5.555,
+    -3.335,
+    3.335
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 2.75,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006469": {
+   "box": [
+    -1.055,
+    4.42,
+    -1.263,
+    3.224
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006441 -> b",
+    "huis 006441 -> l",
+    "huis 006482 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 2.35,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005954": {
+   "box": [
+    -4.918,
+    5.105,
+    -3.952,
+    3.877
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005937 -> r",
+    "huis 005955 -> b",
+    "huis 005966 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005955": {
+   "box": [
+    -6.973,
+    7.16,
+    -3.456,
+    3.615
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 005937 -> l",
+    "huis 005954 -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.65,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005958": {
+   "box": [
+    -9.855,
+    9.855,
+    -8.61,
+    7.923
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005943 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.05,
+    "r": 0.35,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005962": {
+   "box": [
+    -6.305,
+    6.305,
+    -2.635,
+    3.11
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 005948 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 3.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005966": {
+   "box": [
+    -11.35,
+    11.35,
+    -4.1,
+    3.991
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005954 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.45,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006481": {
+   "box": [
+    -11.021,
+    11.185,
+    -2.65,
+    3.185
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006451 -> r",
+    "huis 006461 -> r",
+    "huis 006507 -> l",
+    "huis 009590 -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.45,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006482": {
+   "box": [
+    -4.445,
+    4.445,
+    -3.1,
+    3.037
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006469 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005970": {
+   "box": [
+    -4.877,
+    5.035,
+    -3.29,
+    2.923
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 005939 -> r",
+    "huis 005973 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.75,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005973": {
+   "box": [
+    -3.195,
+    3.195,
+    -2.62,
+    2.46
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 005970 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 3.75
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -7.095,
+      -3.245,
+      -2.42,
+      2.26
+     ]
+    },
+    {
+     "wand": "y1",
+     "rect": [
+      -3.145,
+      1.278,
+      -6.52,
+      -2.67
+     ]
+    }
+   ]
+  },
+  "005978": {
+   "box": [
+    -6.03,
+    6.03,
+    -4.02,
+    4.02
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.45,
+    "r": 3.35,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006491": {
+   "box": [
+    -6.015,
+    6.015,
+    -5.07,
+    5.012
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006463 -> r",
+    "huis 006553 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006493": {
+   "box": [
+    -8.97,
+    8.97,
+    -0.981,
+    3.902
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006443 -> l",
+    "huis 006518 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.55,
+    "r": 0.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005992": {
+   "box": [
+    -11.315,
+    11.315,
+    -2.915,
+    2.915
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 3.05,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006499": {
+   "box": [
+    -10.482,
+    11.235,
+    -10.6,
+    9.985
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006502 -> r",
+    "huis 006581 -> b"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.25,
+    "b": 0.15,
+    "f": 3.25
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005994": {
+   "box": [
+    -6.246,
+    6.295,
+    -5.005,
+    5.005
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 005995 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 3.75,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005995": {
+   "box": [
+    -17.411,
+    17.46,
+    -4.775,
+    4.257
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 005994 -> b",
+    "huis 006016 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.45,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006502": {
+   "box": [
+    -4.465,
+    4.465,
+    -3.185,
+    2.482
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006499 -> r"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.25,
+    "b": 0.65,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005998": {
+   "box": [
+    -8.061,
+    8.52,
+    -5.16,
+    5.008
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006006 -> b",
+    "huis 006022 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.15,
+    "r": 0.25,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006507": {
+   "box": [
+    -10.713,
+    10.92,
+    -3.153,
+    2.091
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006481 -> r",
+    "huis 006537 -> l",
+    "huis 009590 -> b"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.35,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006006": {
+   "box": [
+    -7.064,
+    6.861,
+    -5.265,
+    4.319
+   ],
+   "drop": false,
+   "trims": "bfr",
+   "oorzaak": [
+    "huis 005998 -> f",
+    "huis 006010 -> b",
+    "huis 006022 -> r",
+    "huis 008325 -> r"
+   ],
+   "bereikbaar": "l",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 3.25,
+    "r": 0.25,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "006010": {
+   "box": [
+    -4.495,
+    4.447,
+    -2.524,
+    2.58
+   ],
+   "drop": false,
+   "trims": "flr",
+   "oorzaak": [
+    "huis 006006 -> l",
+    "huis 006023 -> r",
+    "huis 008325 -> f",
+    "huis 008657 -> r"
+   ],
+   "bereikbaar": "b",
+   "flip": true,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 3.45,
+    "f": 0.85
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006011": {
+   "box": [
+    -6.351,
+    6.7,
+    -4.24,
+    1.15
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006043 -> b",
+    "huis 010890 -> r"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.35,
+    "b": 0.15,
+    "f": 0.45
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006518": {
+   "box": [
+    -5.775,
+    5.775,
+    -4.127,
+    3.552
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006493 -> l",
+    "huis 006548 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006016": {
+   "box": [
+    -10.08,
+    10.08,
+    -2.985,
+    2.553
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005995 -> r",
+    "huis 006031 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006520": {
+   "box": [
+    -3.175,
+    2.884,
+    -2.813,
+    2.815
+   ],
+   "drop": false,
+   "trims": "flr",
+   "oorzaak": [
+    "huis 006479 -> f",
+    "huis 006503 -> r",
+    "huis 006528 -> l"
+   ],
+   "bereikbaar": "b",
+   "flip": true,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 2.95,
+    "f": 0.75
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": false
+   },
+   "gardens": []
+  },
+  "006022": {
+   "box": [
+    -11.885,
+    12.345,
+    -7.45,
+    7.433
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005998 -> l",
+    "huis 006006 -> l",
+    "huis 006074 -> r",
+    "huis 008325 -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006023": {
+   "box": [
+    -3.648,
+    3.72,
+    -3.029,
+    2.792
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006010 -> b",
+    "huis 006040 -> l",
+    "huis 008657 -> r"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006025": {
+   "box": [
+    -6.56,
+    6.56,
+    -3.665,
+    3.665
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006528": {
+   "box": [
+    -3.718,
+    3.86,
+    -3.1,
+    2.887
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006479 -> r",
+    "huis 006520 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.25,
+    "r": 0.85,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006031": {
+   "box": [
+    -7.745,
+    7.745,
+    -3.03,
+    2.926
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006016 -> l",
+    "huis 006051 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006032": {
+   "box": [
+    -4.174,
+    4.535,
+    -3.365,
+    3.365
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006066 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006534": {
+   "box": [
+    -8.664,
+    9.215,
+    -5.425,
+    4.241
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006559 -> b",
+    "huis 006567 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.95,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006035": {
+   "box": [
+    -7.21,
+    7.21,
+    -2.87,
+    2.87
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 006022 (dubbel)"
+   ]
+  },
+  "006537": {
+   "box": [
+    -5.705,
+    5.705,
+    -2.962,
+    3.246
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006507 -> l",
+    "huis 006565 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006040": {
+   "box": [
+    -5.976,
+    6.26,
+    -3.16,
+    3.114
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006023 -> r",
+    "huis 008325 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006043": {
+   "box": [
+    -4.23,
+    4.23,
+    -3.212,
+    3.56
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006011 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.05,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006048": {
+   "box": [
+    -4.07,
+    4.07,
+    -3.765,
+    3.704
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006062 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 1.85
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -4.02,
+      1.18,
+      -7.049,
+      -3.815
+     ]
+    }
+   ]
+  },
+  "006051": {
+   "box": [
+    -6.94,
+    6.94,
+    -3.116,
+    3.305
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006031 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 1.65,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006052": {
+   "box": [
+    -16.12,
+    16.12,
+    -3.115,
+    3.115
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006548": {
+   "box": [
+    -7.785,
+    7.785,
+    -3.092,
+    3.915
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006518 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006553": {
+   "box": [
+    -6.315,
+    6.315,
+    -6.02,
+    6.065
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006491 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006056": {
+   "box": [
+    -3.785,
+    3.785,
+    -3.245,
+    3.245
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -3.735,
+      1.465,
+      -7.145,
+      -3.295
+     ]
+    }
+   ]
+  },
+  "006058": {
+   "box": [
+    -4.23,
+    4.23,
+    -3.56,
+    3.56
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.05,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006060": {
+   "box": [
+    -6.685,
+    6.685,
+    -3.245,
+    3.153
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006081 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006062": {
+   "box": [
+    -1.55,
+    4.065,
+    -3.755,
+    3.694
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006048 -> r",
+    "poort -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006556": {
+   "box": [
+    -6.065,
+    6.065,
+    -2.948,
+    3.015
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 012211 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006066": {
+   "box": [
+    -4.395,
+    4.395,
+    -4.15,
+    3.791
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006032 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 3.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006559": {
+   "box": [
+    -5.415,
+    5.68,
+    -2.167,
+    1.649
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006534 -> r",
+    "huis 006567 -> b",
+    "huis 008251 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 1.05,
+    "f": 2.95
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006072": {
+   "box": [
+    -4.33,
+    4.33,
+    -4.165,
+    4.165
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.55,
+    "r": 1.55,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006074": {
+   "box": [
+    -13.065,
+    13.065,
+    -4.763,
+    3.542
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006022 -> l",
+    "huis 006089 -> r"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006076": {
+   "box": [
+    -4.23,
+    4.23,
+    -3.56,
+    3.56
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.05,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006079": {
+   "box": [
+    -3.975,
+    3.975,
+    -2.39,
+    2.39
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.65,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006080": {
+   "box": [
+    -1.12,
+    4.055,
+    -3.76,
+    3.76
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "poort -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.05,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006565": {
+   "box": [
+    -4.745,
+    4.745,
+    -4.176,
+    3.54
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006537 -> l",
+    "huis 006593 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008865": {
+   "box": [
+    -6.12,
+    6.12,
+    -1.444,
+    2.548
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006266 -> l",
+    "huis 006280 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -9.695,
+      -6.17,
+      -1.244,
+      2.348
+     ]
+    }
+   ]
+  },
+  "008866": {
+   "box": [
+    -3.735,
+    3.735,
+    -0.461,
+    1.478
+   ],
+   "drop": true,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006217 -> l",
+    "huis 006243 -> r"
+   ]
+  },
+  "006081": {
+   "box": [
+    -7.875,
+    7.875,
+    -2.51,
+    2.418
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006060 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 1.65
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -11.775,
+      -7.925,
+      -2.31,
+      2.218
+     ]
+    }
+   ]
+  },
+  "006567": {
+   "box": [
+    -13.605,
+    14.565,
+    -2.726,
+    3.883
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006534 -> l",
+    "huis 006590 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006089": {
+   "box": [
+    -13.645,
+    13.645,
+    -3.485,
+    1.904
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006074 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006090": {
+   "box": [
+    -5.735,
+    5.735,
+    -4.235,
+    4.235
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 2.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006572": {
+   "box": [
+    -11.47,
+    11.47,
+    -4.977,
+    7.88
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006600 -> l"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.45,
+    "r": 9.0,
+    "b": 0.55,
+    "f": 0.45
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006097": {
+   "box": [
+    -14.13,
+    14.13,
+    -2.895,
+    2.689
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006112 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.55,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006098": {
+   "box": [
+    -6.405,
+    6.405,
+    -3.5,
+    3.237
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 009387 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -10.305,
+      -6.455,
+      -3.3,
+      3.037
+     ]
+    }
+   ]
+  },
+  "006100": {
+   "box": [
+    -4.23,
+    4.23,
+    -3.56,
+    3.56
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.05,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -8.13,
+      -4.28,
+      -3.36,
+      3.36
+     ]
+    }
+   ]
+  },
+  "006101": {
+   "box": [
+    -6.195,
+    6.195,
+    -2.94,
+    2.94
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 3.55,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "010890": {
+   "box": [
+    -2.057,
+    2.11,
+    -0.15,
+    4.4
+   ],
+   "drop": false,
+   "trims": "bfl",
+   "oorzaak": [
+    "huis 006011 -> f",
+    "huis 006011 -> l",
+    "muur -> b"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.45,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006581": {
+   "box": [
+    -4.61,
+    4.61,
+    -1.719,
+    2.175
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006499 -> l",
+    "huis 006613 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008466": {
+   "box": [
+    -5.46,
+    5.46,
+    -0.87,
+    1.374
+   ],
+   "drop": true,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005833 -> r",
+    "huis 005867 -> l"
+   ]
+  },
+  "006112": {
+   "box": [
+    -9.07,
+    9.07,
+    -3.715,
+    3.579
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006097 -> r",
+    "huis 008655 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006590": {
+   "box": [
+    -11.082,
+    11.765,
+    -8.008,
+    7.876
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006567 -> l",
+    "huis 006666 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006117": {
+   "box": [
+    -4.095,
+    4.095,
+    -3.81,
+    3.81
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 3.45,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006593": {
+   "box": [
+    -4.505,
+    4.505,
+    -3.166,
+    2.508
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006565 -> r",
+    "huis 006612 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006122": {
+   "box": [
+    -4.845,
+    4.845,
+    -3.22,
+    3.22
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.95,
+    "r": 2.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006123": {
+   "box": [
+    -4.23,
+    4.23,
+    -3.56,
+    3.529
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006147 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006127": {
+   "box": [
+    -4.095,
+    4.095,
+    -3.69,
+    3.655
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006142 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006600": {
+   "box": [
+    -13.575,
+    15.66,
+    -10.05,
+    8.286
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006572 -> b",
+    "huis 006606 -> l",
+    "huis 006688 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.55,
+    "r": 0.25,
+    "b": 2.85,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006129": {
+   "box": [
+    -9.33,
+    9.33,
+    -2.885,
+    2.58
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006151 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006606": {
+   "box": [
+    -3.275,
+    3.275,
+    -2.995,
+    2.85
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006600 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.25,
+    "b": 1.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "007929": {
+   "box": [
+    -11.32,
+    11.32,
+    -5.05,
+    10.375
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 007948 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "014080": {
+   "box": [
+    -2.995,
+    2.995,
+    -2.715,
+    2.715
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.55,
+    "r": 0.55,
+    "b": 3.95,
+    "f": 2.05
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006612": {
+   "box": [
+    -6.5,
+    6.5,
+    -3.461,
+    3.232
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006593 -> l",
+    "huis 006628 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006142": {
+   "box": [
+    -4.08,
+    4.08,
+    -3.88,
+    3.845
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006127 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.55,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006613": {
+   "box": [
+    -4.725,
+    4.725,
+    -2.204,
+    2.234
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006581 -> l",
+    "huis 006622 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006147": {
+   "box": [
+    -4.23,
+    4.23,
+    -3.469,
+    3.419
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006123 -> l",
+    "huis 006171 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 2.75
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006148": {
+   "box": [
+    -6.95,
+    6.95,
+    -3.085,
+    3.085
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.95,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -10.617,
+      -7.0,
+      -2.885,
+      2.885
+     ]
+    }
+   ]
+  },
+  "006622": {
+   "box": [
+    -8.063,
+    8.33,
+    -7.24,
+    7.24
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006613 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006151": {
+   "box": [
+    -10.05,
+    10.05,
+    -2.622,
+    2.376
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006129 -> r",
+    "huis 006160 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.25,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "011438": {
+   "box": [
+    -2.76,
+    2.76,
+    -1.92,
+    1.92
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 3.95,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -6.66,
+      -2.81,
+      -1.72,
+      1.72
+     ]
+    }
+   ]
+  },
+  "006628": {
+   "box": [
+    -5.285,
+    5.285,
+    -3.501,
+    3.176
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006612 -> l",
+    "huis 006638 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "007948": {
+   "box": [
+    -1.276,
+    14.08,
+    -4.47,
+    4.367
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006176 -> r",
+    "huis 007929 -> b"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.45,
+    "b": 0.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006160": {
+   "box": [
+    -13.375,
+    13.375,
+    -2.762,
+    2.639
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006151 -> l",
+    "huis 006186 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006638": {
+   "box": [
+    -5.547,
+    5.706,
+    -5.845,
+    5.845
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 006628 -> f",
+    "huis 006670 -> b"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": false
+   },
+   "gardens": []
+  },
+  "006164": {
+   "box": [
+    -7.615,
+    7.615,
+    -3.87,
+    3.628
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 008655 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.95,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 3.05
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006165": {
+   "box": [
+    -10.61,
+    10.61,
+    -6.975,
+    5.376
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006208 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006166": {
+   "box": [
+    -3.905,
+    3.905,
+    -2.17,
+    2.17
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 3.05,
+    "b": 1.35,
+    "f": 0.55
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -3.855,
+      1.345,
+      -6.07,
+      -2.22
+     ]
+    }
+   ]
+  },
+  "006168": {
+   "box": [
+    -8.15,
+    8.15,
+    -3.935,
+    2.944
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006199 -> r",
+    "huis 006205 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "014392": {
+   "box": [
+    -8.06,
+    8.06,
+    -0.771,
+    0.517
+   ],
+   "drop": true,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006195 -> l",
+    "huis 006209 -> r"
+   ]
+  },
+  "006171": {
+   "box": [
+    -5.444,
+    5.525,
+    -4.25,
+    4.25
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006147 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.75,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 3.05
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006176": {
+   "box": [
+    -14.49,
+    14.49,
+    -2.458,
+    2.099
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006202 -> r",
+    "huis 007929 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.45,
+    "r": 0.55,
+    "b": 3.55,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006659": {
+   "box": [
+    -4.02,
+    3.266,
+    -1.86,
+    1.86
+   ],
+   "drop": true,
+   "trims": "f",
+   "oorzaak": [
+    "huis 006590 (dubbel)",
+    "muur -> f"
+   ]
+  },
+  "006666": {
+   "box": [
+    -7.517,
+    12.3,
+    -9.507,
+    9.643
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006590 -> l",
+    "huis 006693 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006186": {
+   "box": [
+    -9.56,
+    9.56,
+    -2.524,
+    2.644
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006160 -> r",
+    "huis 006202 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -13.46,
+      -9.61,
+      -2.324,
+      2.444
+     ]
+    }
+   ]
+  },
+  "006670": {
+   "box": [
+    -9.65,
+    9.65,
+    -7.665,
+    6.85
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006638 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 3.35
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006188": {
+   "box": [
+    -4.86,
+    4.86,
+    -4.131,
+    4.4
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006190 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006190": {
+   "box": [
+    -5.116,
+    5.385,
+    -5.085,
+    0.037
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006188 -> b",
+    "huis 006209 -> r"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 0.35,
+    "f": 3.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006193": {
+   "box": [
+    -12.311,
+    12.57,
+    -3.55,
+    3.333
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006213 -> r",
+    "huis 006217 -> b"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.95,
+    "r": 0.15,
+    "b": 0.95,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006195": {
+   "box": [
+    -12.71,
+    12.71,
+    -4.28,
+    1.61
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006209 -> r",
+    "huis 014392 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 2.85,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006197": {
+   "box": [
+    -5.856,
+    6.165,
+    -3.925,
+    3.873
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006210 -> b",
+    "huis 006214 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.95,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006199": {
+   "box": [
+    -2.555,
+    2.635,
+    -1.81,
+    1.81
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006168 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 2.75,
+    "b": 1.05,
+    "f": 2.65
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -2.505,
+      1.078,
+      -5.71,
+      -1.86
+     ]
+    }
+   ]
+  },
+  "006688": {
+   "box": [
+    -5.61,
+    7.605,
+    -7.055,
+    5.367
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006600 -> b",
+    "huis 006698 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.85,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006202": {
+   "box": [
+    -9.985,
+    9.985,
+    -2.931,
+    3.414
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006176 -> l",
+    "huis 006186 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -13.885,
+      -10.035,
+      -2.731,
+      3.214
+     ]
+    }
+   ]
+  },
+  "006693": {
+   "box": [
+    -7.33,
+    9.865,
+    -6.463,
+    6.263
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006666 -> l",
+    "huis 006737 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.35,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006205": {
+   "box": [
+    -4.149,
+    5.1,
+    -4.89,
+    4.89
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006168 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.75,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 3.55
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "014517": {
+   "box": [
+    -2.732,
+    2.721,
+    -2.695,
+    2.607
+   ],
+   "drop": false,
+   "trims": "bfr",
+   "oorzaak": [
+    "huis 005903 -> r",
+    "huis 014518 -> b",
+    "huis 014522 -> f"
+   ],
+   "bereikbaar": "l",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 0.95,
+    "b": 0.15,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "006208": {
+   "box": [
+    -11.795,
+    11.795,
+    -3.728,
+    3.169
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006165 -> r",
+    "huis 006231 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.65,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "014518": {
+   "box": [
+    -2.592,
+    2.695,
+    -2.685,
+    2.652
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 005903 -> b",
+    "huis 014517 -> r"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 0.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "011753": {
+   "box": [
+    -7.525,
+    7.525,
+    -3.784,
+    3.84
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 013334 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 2.65,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "014519": {
+   "box": [
+    -2.695,
+    2.695,
+    -2.685,
+    2.685
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.05,
+    "b": 0.65,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006209": {
+   "box": [
+    -8.66,
+    13.675,
+    -2.812,
+    4.325
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006190 -> b",
+    "huis 006195 -> l",
+    "huis 006220 -> r",
+    "huis 014392 -> l"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.15,
+    "r": 0.15,
+    "b": 0.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006210": {
+   "box": [
+    -3.654,
+    6.681,
+    -4.19,
+    4.19
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 006197 -> f",
+    "huis 006235 -> b"
+   ],
+   "bereikbaar": "blr",
+   "flip": true,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.95,
+    "r": 9.0,
+    "b": 1.45,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": false
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      1.431,
+      6.631,
+      4.24,
+      8.09
+     ]
+    }
+   ]
+  },
+  "014520": {
+   "box": [
+    -2.745,
+    2.745,
+    -2.695,
+    2.695
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -2.695,
+      1.098,
+      -6.15,
+      -2.745
+     ]
+    }
+   ]
+  },
+  "006703": {
+   "box": [
+    -4.72,
+    4.72,
+    -3.715,
+    3.715
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 006698 (dubbel)"
+   ]
+  },
+  "014521": {
+   "box": [
+    -7.425,
+    7.425,
+    -4.115,
+    4.115
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 3.05,
+    "b": 2.65,
+    "f": 4.05
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "014522": {
+   "box": [
+    -2.647,
+    2.705,
+    -1.456,
+    1.5
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 005903 -> b",
+    "huis 014517 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 1.45,
+    "b": 0.95,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006213": {
+   "box": [
+    -11.847,
+    12.35,
+    -2.808,
+    3.025
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006193 -> l",
+    "huis 006217 -> b"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 2.55,
+    "b": 0.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006214": {
+   "box": [
+    -4.863,
+    3.5,
+    -4.0,
+    4.0
+   ],
+   "drop": false,
+   "trims": "bf",
+   "oorzaak": [
+    "huis 006197 -> b",
+    "huis 006238 -> f"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 3.95,
+    "b": 0.15,
+    "f": 0.25
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006216": {
+   "box": [
+    -15.325,
+    15.325,
+    -1.322,
+    4.255
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006217 -> l",
+    "huis 006279 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.35,
+    "b": 3.55,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006217": {
+   "box": [
+    -17.49,
+    17.49,
+    -4.888,
+    2.795
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006216 -> r",
+    "huis 008866 -> l"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.75,
+    "r": 0.55,
+    "b": 2.85,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006719": {
+   "box": [
+    -7.39,
+    11.885,
+    -7.851,
+    8.255
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006698 -> b",
+    "huis 006751 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006220": {
+   "box": [
+    -8.942,
+    9.86,
+    -2.092,
+    2.561
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006190 -> b",
+    "huis 006209 -> l",
+    "huis 006260 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -12.842,
+      -8.992,
+      -1.892,
+      2.361
+     ]
+    }
+   ]
+  },
+  "005790": {
+   "box": [
+    9.256,
+    12.93,
+    -6.225,
+    6.07
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 005816 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 0.65,
+    "f": 1.15
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006228": {
+   "box": [
+    -8.535,
+    8.535,
+    -2.545,
+    2.545
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 006275 (dubbel)"
+   ]
+  },
+  "006231": {
+   "box": [
+    -4.065,
+    4.175,
+    -3.265,
+    2.52
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006208 -> r",
+    "huis 006252 -> b",
+    "huis 006257 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.35,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005799": {
+   "box": [
+    -5.895,
+    5.895,
+    -4.013,
+    3.411
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005815 -> l",
+    "muur -> r"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 1.55,
+    "f": 2.05
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006235": {
+   "box": [
+    -6.778,
+    7.19,
+    -4.07,
+    -0.03
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006210 -> r",
+    "huis 006284 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.35,
+    "b": 0.15,
+    "f": 0.55
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006238": {
+   "box": [
+    -6.372,
+    7.69,
+    -3.995,
+    3.995
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006214 -> b"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005804": {
+   "box": [
+    3.358,
+    3.71,
+    -3.125,
+    2.189
+   ],
+   "drop": true,
+   "trims": "br",
+   "oorzaak": [
+    "muur -> b",
+    "toren -> r"
+   ]
+  },
+  "006737": {
+   "box": [
+    -5.318,
+    11.05,
+    -3.708,
+    3.945
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006693 -> l",
+    "muur -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.05,
+    "b": 0.15,
+    "f": 3.55
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006240": {
+   "box": [
+    -6.295,
+    6.295,
+    -3.78,
+    2.661
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006266 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.55,
+    "r": 0.15,
+    "b": 1.95,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006243": {
+   "box": [
+    -3.57,
+    3.57,
+    -3.22,
+    3.158
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 008866 -> r"
+   ],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.95,
+    "r": 2.15,
+    "b": 2.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006252": {
+   "box": [
+    -10.362,
+    10.715,
+    -2.265,
+    3.139
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006208 -> b",
+    "huis 006231 -> r",
+    "huis 006275 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.85,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005811": {
+   "box": [
+    -5.359,
+    5.485,
+    -3.67,
+    3.81
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 005829 -> l",
+    "huis 008215 -> b"
+   ],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -5.309,
+      -0.109,
+      3.86,
+      7.71
+     ]
+    }
+   ]
+  },
+  "006751": {
+   "box": [
+    -8.131,
+    8.535,
+    -8.445,
+    8.445
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006719 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 1.95,
+    "b": 0.15,
+    "f": 3.35
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006257": {
+   "box": [
+    -8.035,
+    8.31,
+    -4.454,
+    4.495
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006231 -> b",
+    "huis 006252 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005815": {
+   "box": [
+    -6.741,
+    6.795,
+    -2.521,
+    2.823
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005799 -> r",
+    "huis 005811 -> b",
+    "huis 005829 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005816": {
+   "box": [
+    -10.395,
+    10.395,
+    -3.294,
+    3.255
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 005790 -> r",
+    "huis 005833 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 3.55,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006260": {
+   "box": [
+    -7.83,
+    7.83,
+    -6.376,
+    6.79
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006220 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 2.45,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -11.73,
+      -7.88,
+      -6.176,
+      6.59
+     ]
+    }
+   ]
+  },
+  "006761": {
+   "box": [
+    -3.959,
+    11.025,
+    -4.24,
+    4.199
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006790 -> r",
+    "muur -> b"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.05,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006266": {
+   "box": [
+    -7.886,
+    9.005,
+    -4.915,
+    3.434
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006240 -> b",
+    "huis 008865 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.15,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "012211": {
+   "box": [
+    -3.11,
+    3.11,
+    -2.393,
+    2.46
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006556 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006272": {
+   "box": [
+    -7.71,
+    7.71,
+    -3.09,
+    2.008
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006297 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.05,
+    "r": 0.55,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006273": {
+   "box": [
+    -3.34,
+    3.34,
+    -1.7,
+    1.7
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.05,
+    "r": 9.0,
+    "b": 3.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -3.29,
+      1.336,
+      1.75,
+      5.319
+     ]
+    }
+   ]
+  },
+  "006275": {
+   "box": [
+    -10.046,
+    10.425,
+    -5.875,
+    4.877
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006208 -> b",
+    "huis 006252 -> r"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.45,
+    "r": 0.55,
+    "b": 0.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006279": {
+   "box": [
+    -7.51,
+    7.51,
+    -2.315,
+    2.279
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006216 -> l",
+    "huis 006290 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 2.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006280": {
+   "box": [
+    -6.045,
+    6.045,
+    -3.604,
+    3.708
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006217 -> l",
+    "huis 008865 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.75,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006785": {
+   "box": [
+    -6.235,
+    6.235,
+    -2.86,
+    2.86
+   ],
+   "drop": true,
+   "trims": "",
+   "oorzaak": [
+    "huis 006719 (dubbel)"
+   ]
+  },
+  "006284": {
+   "box": [
+    -4.153,
+    4.565,
+    -3.025,
+    3.025
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006235 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.15,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006290": {
+   "box": [
+    -6.67,
+    6.67,
+    -2.73,
+    2.454
+   ],
+   "drop": false,
+   "trims": "r",
+   "oorzaak": [
+    "huis 006279 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 3.25
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -10.304,
+      -6.72,
+      -2.53,
+      2.254
+     ]
+    }
+   ]
+  },
+  "006797": {
+   "box": [
+    -5.645,
+    5.645,
+    -3.31,
+    3.31
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.75,
+    "r": 9.0,
+    "b": 2.05,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006297": {
+   "box": [
+    -4.435,
+    4.435,
+    -2.783,
+    2.682
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006272 -> l",
+    "huis 006298 -> r"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.45,
+    "b": 9.0,
+    "f": 2.15
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006298": {
+   "box": [
+    -5.93,
+    5.93,
+    -2.654,
+    3.335
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006291 -> r",
+    "huis 006297 -> l"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008655": {
+   "box": [
+    -9.69,
+    9.69,
+    -3.57,
+    3.398
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006112 -> l",
+    "huis 006164 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -13.59,
+      -9.74,
+      -3.37,
+      3.198
+     ]
+    }
+   ]
+  },
+  "008657": {
+   "box": [
+    -3.571,
+    3.735,
+    -3.007,
+    3.29
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006010 -> b",
+    "huis 006023 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 3.45,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "009385": {
+   "box": [
+    -4.645,
+    4.645,
+    -1.627,
+    1.765
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 009386 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "009386": {
+   "box": [
+    -4.621,
+    4.68,
+    -1.737,
+    1.875
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 009385 -> l",
+    "huis 009387 -> b"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.35,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -4.571,
+      0.629,
+      1.925,
+      5.775
+     ]
+    }
+   ]
+  },
+  "009387": {
+   "box": [
+    -8.975,
+    8.975,
+    -2.122,
+    2.328
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006098 -> l",
+    "huis 009388 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -12.528,
+      -9.025,
+      -1.922,
+      2.128
+     ]
+    }
+   ]
+  },
+  "009388": {
+   "box": [
+    -7.345,
+    7.345,
+    -1.918,
+    1.975
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 009387 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -11.245,
+      -7.395,
+      -1.718,
+      1.775
+     ]
+    },
+    {
+     "wand": "y0",
+     "rect": [
+      -7.295,
+      -2.095,
+      2.025,
+      5.689
+     ]
+    }
+   ]
+  },
+  "008684": {
+   "box": [
+    -0.709,
+    3.085,
+    -1.51,
+    1.51
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "muur -> b"
+   ],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.85,
+    "r": 0.35,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "009590": {
+   "box": [
+    -2.563,
+    2.875,
+    -2.5,
+    2.5
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 006481 -> b",
+    "huis 006507 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.65,
+    "r": 3.55,
+    "b": 0.25,
+    "f": 1.95
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "009730": {
+   "box": [
+    -4.085,
+    4.085,
+    -1.499,
+    1.585
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 005939 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 2.35,
+    "b": 1.75,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "009856": {
+   "box": [
+    -4.03,
+    4.03,
+    -2.91,
+    2.91
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 2.25,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "015175": {
+   "box": [
+    -2.515,
+    2.515,
+    -1.865,
+    1.865
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 3.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -2.465,
+      1.006,
+      1.915,
+      5.329
+     ]
+    }
+   ]
+  },
+  "015191": {
+   "box": [
+    -2.5,
+    2.5,
+    -2.0,
+    2.0
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 3.85,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -6.4,
+      -2.55,
+      -1.8,
+      1.8
+     ]
+    },
+    {
+     "wand": "y1",
+     "rect": [
+      -2.45,
+      1.0,
+      -5.9,
+      -2.05
+     ]
+    }
+   ]
+  },
+  "010141": {
+   "box": [
+    -3.26,
+    3.26,
+    -1.736,
+    1.935
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006414 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 1.85,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -3.21,
+      1.304,
+      1.985,
+      4.521
+     ]
+    }
+   ]
+  },
+  "010536": {
+   "box": [
+    -5.795,
+    5.795,
+    -1.598,
+    2.645
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006415 -> l",
+    "huis 006444 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 9.0,
+    "b": 2.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "010655": {
+   "box": [
+    -3.416,
+    3.505,
+    -2.31,
+    2.31
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 005903 -> b"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 0.65,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y1",
+     "rect": [
+      -3.366,
+      1.429,
+      -6.21,
+      -2.36
+     ]
+    }
+   ]
+  },
+  "008215": {
+   "box": [
+    -14.108,
+    15.895,
+    -5.543,
+    5.501
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 005829 -> r",
+    "huis 005835 -> b",
+    "huis 005864 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008220": {
+   "box": [
+    -6.36,
+    6.36,
+    -2.605,
+    2.605
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 3.55,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -6.31,
+      -1.11,
+      2.655,
+      5.649
+     ]
+    }
+   ]
+  },
+  "008251": {
+   "box": [
+    -5.25,
+    5.25,
+    -2.973,
+    2.977
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006559 -> r",
+    "huis 008252 -> l"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 2.15,
+    "f": 3.25
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008252": {
+   "box": [
+    -5.245,
+    5.245,
+    -0.296,
+    3.693
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 008251 -> r",
+    "muur -> l"
+   ],
+   "bereikbaar": "fl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.25,
+    "r": 0.15,
+    "b": 0.75,
+    "f": 3.35
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008256": {
+   "box": [
+    -4.775,
+    4.935,
+    -1.653,
+    2.718
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006375 -> b",
+    "huis 006379 -> r",
+    "huis 006383 -> r",
+    "huis 008257 -> l"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.25,
+    "b": 1.65,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008257": {
+   "box": [
+    -3.925,
+    4.235,
+    -3.495,
+    2.088
+   ],
+   "drop": false,
+   "trims": "br",
+   "oorzaak": [
+    "huis 006375 -> b",
+    "huis 008256 -> r"
+   ],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.85,
+    "r": 0.15,
+    "b": 1.45,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "008325": {
+   "box": [
+    -4.865,
+    5.055,
+    -4.765,
+    3.936
+   ],
+   "drop": false,
+   "trims": "bfr",
+   "oorzaak": [
+    "huis 006006 -> r",
+    "huis 006022 -> b",
+    "huis 006040 -> f"
+   ],
+   "bereikbaar": "l",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 0.25,
+    "b": 0.45,
+    "f": 0.15
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "008326": {
+   "box": [
+    -3.5,
+    3.5,
+    -1.92,
+    1.92
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -7.4,
+      -3.55,
+      -1.72,
+      1.72
+     ]
+    }
+   ]
+  },
+  "008328": {
+   "box": [
+    -3.205,
+    3.205,
+    -1.335,
+    1.335
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fbl",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 3.75,
+    "r": 0.05,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -7.105,
+      -3.255,
+      -1.135,
+      1.135
+     ]
+    }
+   ]
+  },
+  "008350": {
+   "box": [
+    -3.525,
+    3.525,
+    -1.925,
+    1.925
+   ],
+   "drop": false,
+   "trims": "",
+   "oorzaak": [],
+   "bereikbaar": "fblr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "013334": {
+   "box": [
+    -3.431,
+    3.654,
+    -2.149,
+    2.225
+   ],
+   "drop": false,
+   "trims": "bfl",
+   "oorzaak": [
+    "huis 006474 -> l",
+    "huis 006479 -> b",
+    "huis 011753 -> f"
+   ],
+   "bereikbaar": "-",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.35,
+    "f": 0.15
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": [
+    {
+     "wand": "y0",
+     "rect": [
+      -3.381,
+      1.528,
+      2.275,
+      5.253
+     ]
+    }
+   ]
+  },
+  "006474": {
+   "box": [
+    -3.653,
+    3.404,
+    -3.459,
+    3.535
+   ],
+   "drop": false,
+   "trims": "bfl",
+   "oorzaak": [
+    "huis 006479 -> f",
+    "huis 011753 -> b",
+    "huis 013334 -> l"
+   ],
+   "bereikbaar": "r",
+   "flip": false,
+   "zijdeur": "r",
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 0.15,
+    "f": 0.35
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": false
+   },
+   "gardens": []
+  },
+  "006461": {
+   "box": [
+    -8.526,
+    8.9,
+    -4.737,
+    5.33
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006451 -> b",
+    "huis 006481 -> l"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.45,
+    "r": 3.05,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006355": {
+   "box": [
+    -10.195,
+    10.195,
+    -4.386,
+    4.485
+   ],
+   "drop": false,
+   "trims": "l",
+   "oorzaak": [
+    "huis 006365 -> l"
+   ],
+   "bereikbaar": "fbr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 9.0,
+    "b": 2.25,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006479": {
+   "box": [
+    -14.81,
+    14.81,
+    -2.535,
+    2.944
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006457 -> r",
+    "huis 006474 -> r",
+    "huis 006503 -> l",
+    "huis 006520 -> l",
+    "huis 006528 -> l",
+    "huis 013334 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 0.35,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -18.71,
+      -14.86,
+      -2.335,
+      2.744
+     ]
+    }
+   ]
+  },
+  "006790": {
+   "box": [
+    -2.218,
+    10.705,
+    -6.019,
+    5.049
+   ],
+   "drop": false,
+   "trims": "blr",
+   "oorzaak": [
+    "huis 006761 -> l",
+    "huis 006858 -> r",
+    "muur -> b",
+    "poort -> r"
+   ],
+   "bereikbaar": "f",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 0.35,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "005965": {
+   "box": [
+    -9.748,
+    10.56,
+    -8.27,
+    8.27
+   ],
+   "drop": false,
+   "trims": "b",
+   "oorzaak": [
+    "huis 005903 -> b"
+   ],
+   "bereikbaar": "flr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 1.45,
+    "r": 9.0,
+    "b": 0.25,
+    "f": 3.25
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006503": {
+   "box": [
+    -7.445,
+    7.59,
+    -2.425,
+    3.16
+   ],
+   "drop": false,
+   "trims": "bl",
+   "oorzaak": [
+    "huis 006479 -> l",
+    "huis 006520 -> b"
+   ],
+   "bereikbaar": "fr",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.35,
+    "r": 2.95,
+    "b": 0.15,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": true,
+    "b": false,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006324": {
+   "box": [
+    -4.92,
+    4.92,
+    -4.582,
+    4.187
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006291 -> l",
+    "huis 006338 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006291": {
+   "box": [
+    -4.7,
+    4.7,
+    -3.69,
+    4.197
+   ],
+   "drop": false,
+   "trims": "lr",
+   "oorzaak": [
+    "huis 006298 -> l",
+    "huis 006324 -> r"
+   ],
+   "bereikbaar": "fb",
+   "flip": false,
+   "zijdeur": null,
+   "gaps": {
+    "l": 0.15,
+    "r": 0.15,
+    "b": 9.0,
+    "f": 9.0
+   },
+   "free": {
+    "l": false,
+    "r": false,
+    "b": true,
+    "f": true
+   },
+   "gardens": []
+  },
+  "006698": {
+   "box": [
+    -9.909,
+    7.237,
+    -6.947,
+    -0.03
+   ],
+   "drop": false,
+   "trims": "bflr",
+   "oorzaak": [
+    "huis 006688 -> b",
+    "huis 006719 -> f",
+    "huis 006719 -> r",
+    "huis 006751 -> l"
+   ],
+   "bereikbaar": "lr",
+   "flip": false,
+   "zijdeur": "l",
+   "gaps": {
+    "l": 9.0,
+    "r": 9.0,
+    "b": 0.25,
+    "f": 0.45
+   },
+   "free": {
+    "l": true,
+    "r": true,
+    "b": true,
+    "f": false
+   },
+   "gardens": []
+  }
+ }
+}

@@ -321,16 +321,28 @@ def main():
     data["houses"] = [h for h in data["houses"] if h not in blocked]
     if blocked:
         unreal.log_warning(f"[EW] {len(blocked)} huizen weggelaten omdat ze een poortdoorgang blokkeren")
+    # panden die hattem_houses.py weglaat (dubbel in de BAG, of op de muurlijn): ook geen blokmodel plaatsen
+    plan_v2 = TERRAIN / "huizen_v2.json"
+    if plan_v2.exists():
+        weg = set(json.loads(plan_v2.read_text(encoding="utf-8")).get("weggelaten", []))
+        before = len(data["houses"])
+        data["houses"] = [h for h in data["houses"] if h["id"][-6:] not in weg]
+        unreal.log_warning(f"[EW] {before - len(data['houses'])} huizen weggelaten volgens huizen_v2.json (overlap/stadsmuur)")
     with unreal.ScopedSlowTask(len(data["houses"]) + 30, "Blokmodel Hattem") as task:
         task.make_dialog(False)
         for h in data["houses"]:
             house(h)
             task.enter_progress_frame(1)
-        walls = wall(data, data["gates"], data["towers"])
+        # muur + torens v2 (Tools/Unreal/setup_hattem_walls.py, 2026-11-07): blokmodel-muur/-torens alleen zonder die assets
+        walls_v2 = eal.does_asset_exist(f"{HOUSE_DIR}/SM_Muur_Recht_10")
+        walls = 0 if walls_v2 else wall(data, data["gates"], data["towers"])
         for g in data["gates"]:
             gate(g, data["ring"])
-        for t in data["towers"]:
-            tower(t)
+        if not walls_v2:
+            for t in data["towers"]:
+                tower(t)
+        else:
+            unreal.log_warning("[EW] muur en torens v2 bestaan: blokmodel-muur/-torens overgeslagen (setup_hattem_walls.py)")
         castle(data["castle"])
         if data.get("church"):
             church(data["church"])

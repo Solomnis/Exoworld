@@ -1,0 +1,22 @@
+[
+ {
+  "rd": [
+   201425,
+   498902
+  ],
+  "flow_deg": -15.0,
+  "z_a": 5.691,
+  "z_b": 5.213,
+  "note": "z_a = dek bij v = -ACROSS (lokaal -X van de brug), z_b bij +ACROSS"
+ },
+ {
+  "rd": [
+   201485,
+   498598
+  ],
+  "flow_deg": 23.0,
+  "z_a": 4.579,
+  "z_b": 2.55,
+  "note": "z_a = dek bij v = -ACROSS (lokaal -X van de brug), z_b bij +ACROSS"
+ }
+]

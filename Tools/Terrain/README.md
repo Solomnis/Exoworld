@@ -34,3 +34,16 @@ Gebouwtexturen: `Tools/Textures/download_building_textures.py` (fotoscans) en `T
    - `python build_hattem_water.py` + `setup_hattem_water.py --quit` (peilen en contouren);
    - `python build_hattem_scatter.py` + `setup_hattem_scatter.py --quit` (z per boom komt uit de r16);
    - alleen als er onder huizen/muur/poorten iets veranderde: `setup_hattem_blockout.py` (zet huizen op de r16-grondhoogte) en de PlayerStart (staat op grond + 1,2 m).
+
+## Stadsmuur, torens, bruggen en gracht v2 (2026-11-07)
+- `build_hattem_walls.py` -> `walls.json` (+ `walls_preview.png` met `--preview`): verdeelt de bestaande muurlijn (`ring` in
+  blockout.json, niet veranderd) in modulaire stukken (10/5/2,5 m, hoekstukken per 5 graden, eindpijlers bij poorten) en zet
+  de torens 1 m naar buiten; hoogte volgt een kruinlijn (geen sprongen meer). Meshes: `Tools/Blender/generators/hattem_walls.py`.
+- `build_hattem_heightmap.py`: natuurlijker gracht (breedte/as slingeren licht, plas-dras-strook, talud 1:2..1:3, zachte
+  overgang, oever gladgestreken), de AHN-kuilen 'stadsgracht' zijn weg (`KEEP_AHN_MOAT`), en de ronde dammen gracht/Streng zijn
+  sluisbruggen geworden (`SLUICES`; schrijft `sluices.json` met de dekhoogtes).
+- `build_hattem_bridges.py` (na de hoogtekaart) -> `bridges.json`: 5 houten jukbruggen (3 met ophaalbrug) bij de poorten,
+  2 sluisbruggen, 60 stukken beschoeiing. Meshes: `Tools/Blender/generators/hattem_bridges.py`.
+- Volgorde: heightmap -> water -> bridges -> walls -> landmask -> scatter -> Blender-generators + export -> in de editor
+  `update_hattem_heights.py`, `setup_hattem_water.py`, `setup_landscape_material.py`, `setup_hattem_scatter.py`,
+  `setup_hattem_walls.py` (vervangt de blokmodel-muur en -torens).

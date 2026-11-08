@@ -80,8 +80,21 @@ CHANNELS = [
     ("Voorgang-IJssel", "rivier", [(201782, 499214), (201778, 499242), (201772, 499275), (201773, 499305),
         (201775, 499335)], 12.0, 0.5, 1.5),
 ]
-# Dammen tussen gracht (+1,7) en Streng (+0,5): hier wordt niet gegraven (RD, straal m)
-DAMS = [((201425, 498902), 13.0), ((201485, 498598), 13.0)]   # straal > halve grachtbreedte (18 m), anders lekt het
+# Overgang gracht (+1,7) -> Streng (+0,5). Tot 2026-11-07 een ronde dam (straal 13 m, vlak op 2,2 m, steile wanden: "dit
+# stuk grond moet veranderd worden, maak hier een brug", feedback 7-11). Nu een **sluisbrug** (Tools/Blender/generators/
+# hattem_bridges.py): een bakstenen brug met een doorvaart van 6 m waarin schotbalken (sluis) het grachtpeil vasthouden.
+# De stadsrekeningen noemen "den dam in den Streng buten der Dijckpoirt" en sluizen bij de Nieuwstadmolen [21]: water werd
+# met dammen en sluizen geregeld. (midden RD, stroomrichting in graden tegen de klok in vanaf oost (gracht -> Streng),
+# bovenstrooms kanaal, benedenstrooms kanaal). Zelfde getallen in Tools/Terrain/build_hattem_bridges.py.
+SLUICES = [((201425, 498902), -15.0, "binnengracht", "Streng"),
+           ((201485, 498598), 23.0, "binnengracht", "Streng")]
+SLUICE_PASS = 3.0          # m: halve breedte van de doorvaart (6 m)
+SLUICE_SILL = 2.0          # m: halve lengte van de drempel (schotbalken) langs de stroom
+SLUICE_HALF_LEN = 2.6      # m: halve dikte van de landhoofden langs de stroom
+SLUICE_ACROSS = 17.0       # m: landhoofden/dam tot zo ver van de as
+SLUICE_ROAD = 3.3          # m NAP: bovenkant landhoofd = brugdek (boog over de doorvaart: aanzet 2,3, kruin 3,05)
+SLUICE_SILL_Z = 1.95       # m NAP: drempel boven het grachtpeil (1,7), zodat de watervlakken gescheiden blijven
+SLUICE_CLIP = 40.0         # m: binnen deze straal graaft elk kanaal alleen aan zijn eigen kant van de sluis
 # Molecatense beek 1535 (natuurlijke bronbeek, voorstel ew-designer ❓): RD x, y, waterpeil m NAP (aflopend)
 BEEK = [(200300, 497699, 9.4), (200318, 497735, 8.2), (200333, 497765, 7.3), (200355, 497799, 6.0), (200381, 497831, 5.9),
         (200405, 497861, 5.5), (200427, 497888, 5.3), (200489, 497878, 5.0), (200549, 497891, 4.9), (200605, 497908, 4.7),
@@ -92,7 +105,33 @@ BEEK = [(200300, 497699, 9.4), (200318, 497735, 8.2), (200333, 497765, 7.3), (20
 BEEK_WIDTH, BEEK_DEPTH = 2.0, 0.5
 # molenkolk bij de molen: centrum, halve assen (m), hoek van de lange as vanaf oost (graden), peil
 KOLK = ((200335, 497772), 12.0, 7.0, 54.0, 7.3)
-BANK_WIDTH = 12.0          # m: oever naast een gegraven gang loopt schuin af (1:2) naar net boven het peil
+BANK_WIDTH = 16.0          # m: zo ver van de waterlijn kan de oever het maaiveld nog verlagen
+# Natuurlijker gracht (feedback 7-11 "onnatuurlijk uitziende gracht bij waar de player spawnt", 2026-11-07):
+# - breedte +-12% en de as +-0,8 m laten slingeren (lage frequenties, vast zaadje per kanaal);
+# - oeverprofiel: ondiepe rand onder water -> plas-dras-strook net boven het peil (1,5-3 m, riet/pitrus via het landmasker)
+#   -> talud 1:2..1:3 (wisselend), met een zachte overgang (smooth-min) naar het maaiveld i.p.v. een knik;
+# - daarna de oeverzone licht gladstrijken (geen traptreden van 1 m-pixels);
+# - de AHN-stukjes 'stadsgracht' (moderne slootjes/vijvertjes met verticale wanden: de kuil bij de spawn) niet meer
+#   bewaren; de gegraven binnen-/buitengracht volgt de oude loop al.
+KEEP_AHN_MOAT = False
+BANK_EDGE = 0.30           # bodem aan de waterlijn = peil - 0,30 x diepte
+PLAS_DRAS = (0.12, 0.06)   # m boven het peil aan het begin van de strook, helling van de strook
+TALUD = (0.42, 0.10)       # helling van het talud (gemiddeld, +- variatie)
+
+
+def wave(s, seed, lengths=(37.0, 13.0, 5.3), amps=(0.55, 0.3, 0.15)):
+    """Zachte ruis -1..1 langs de booglengte s (som van sinussen met vaste fasen per kanaal)."""
+    rng = np.random.default_rng(seed)
+    out = 0.0
+    for L, a in zip(lengths, amps):
+        out = out + a * np.sin(2 * np.pi * s / L + rng.uniform(0, 2 * np.pi))
+    return out
+
+
+def smin(a, b, k):
+    """Zacht minimum (k = breedte van de overgang in m)."""
+    h = np.clip(k - np.abs(a - b), 0.0, None) / k
+    return np.minimum(a, b) - h * h * k * 0.25
 
 
 def rd_to_px(x, y):
@@ -195,7 +234,7 @@ def main():
     bx0, by0, bx1, by1 = MOAT_BOX
     c0, r0 = rd_to_px(bx0, by1); c1, r1 = rd_to_px(bx1, by0)
     moat_area = 0
-    for i, sl in enumerate(objs):
+    for i, sl in enumerate(objs if KEEP_AHN_MOAT else []):
         if sl is None or sl[0].start < r0 or sl[0].stop > r1 or sl[1].start < c0 or sl[1].stop > c1:
             continue
         comp = labels[sl] == i + 1
@@ -220,41 +259,114 @@ def main():
     # 3. waterbodem onder de oever
     final = np.where(water, filled - depth, filled)
 
-    # 4. watergangen van 1535 graven (na het opvullen): bodemprofiel, schuine oevers, dammen blijven staan
+    # 4. watergangen van 1535 graven (na het opvullen): natuurlijk bodem- en oeverprofiel, sluizen tussen gracht en Streng
     rr, cc = np.mgrid[0:H, 0:W]
-    dam = np.zeros((H, W), bool)
-    for (x, y), rad in DAMS:
+    # sluizen: lokale assen (u langs de stroom, v dwars) per sluis
+    sl_geo = []
+    for (x, y), ang, up, down in SLUICES:
         c, r = rd_to_px(x, y)
-        dam |= np.hypot(cc - c, rr - r) <= rad
+        a = np.radians(ang)
+        du, dv = (cc - c), -(rr - r)                  # rij omlaag = zuid -> RD-y omhoog
+        u = du * np.cos(a) + dv * np.sin(a)
+        v = -du * np.sin(a) + dv * np.cos(a)
+        near = np.hypot(du, dv) <= SLUICE_CLIP
+        sl_geo.append((u, v, near, up, down))
     seeds = [{"rd": list(KEEP_WATER[0][0]), "name": "IJssel", "kind": "rivier", "level": None},
              {"rd": list(KEEP_WATER[1][0]), "name": "Voorgang", "kind": "rivier", "level": None}]
-    for name, kind, pts, width, level, dep in CHANNELS:
-        half = width / 2.0
-        # afstand tot de middenlijn (alleen in de omhullende rekenen)
+    bank_zone = np.zeros((H, W), bool)
+    for ci, (name, kind, pts, width, level, dep) in enumerate(CHANNELS):
+        half0 = width / 2.0
+        # afstand (met teken) en booglengte tot de middenlijn, alleen in de omhullende rekenen
         d = np.full((H, W), np.inf)
+        sd = np.zeros((H, W))
+        sarc = np.zeros((H, W))
+        s_acc = 0.0
         for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
-            ca, ra = rd_to_px(xa, ya); cb, rb = rd_to_px(xb, yb)
-            m = half + BANK_WIDTH + 2
+            ca, ra = rd_to_px(xa, ya)
+            cb, rb = rd_to_px(xb, yb)
+            seg_len = float(np.hypot(cb - ca, rb - ra))
+            m = half0 * 1.2 + 1.0 + BANK_WIDTH + 2
             r0, r1 = int(max(0, min(ra, rb) - m)), int(min(H, max(ra, rb) + m))
             c0, c1 = int(max(0, min(ca, cb) - m)), int(min(W, max(ca, cb) + m))
             r, c = rr[r0:r1, c0:c1], cc[r0:r1, c0:c1]
             dx, dy = cb - ca, rb - ra
             t = np.clip(((c - ca) * dx + (r - ra) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
-            d[r0:r1, c0:c1] = np.minimum(d[r0:r1, c0:c1], np.hypot(c - (ca + t * dx), r - (ra + t * dy)))
-        chan = (d <= half) & ~dam
-        bank = (d > half) & (d <= half + BANK_WIDTH) & ~dam & ~water
-        bottom = level - dep * (0.35 + 0.65 * np.clip(1.0 - (d / half) ** 2, 0, 1))
+            dd = np.hypot(c - (ca + t * dx), r - (ra + t * dy))
+            sgn = np.sign((c - ca) * dy - (r - ra) * dx) * dd
+            closer = dd < d[r0:r1, c0:c1]
+            d[r0:r1, c0:c1] = np.where(closer, dd, d[r0:r1, c0:c1])
+            sd[r0:r1, c0:c1] = np.where(closer, sgn, sd[r0:r1, c0:c1])
+            sarc[r0:r1, c0:c1] = np.where(closer, s_acc + t * seg_len, sarc[r0:r1, c0:c1])
+            s_acc += seg_len
+        zone = np.isfinite(d)
+        seed = 1535 + ci * 17
+        half = half0 * (1.0 + 0.12 * wave(sarc, seed))                         # breedte +-12%
+        off = (0.8 if width >= 10 else 0.4) * wave(sarc, seed + 1, (53.0, 21.0, 8.0), (0.6, 0.3, 0.1))
+        de = np.where(zone, np.abs(sd - off), np.inf)                          # afstand tot de slingerende as
+        # alleen aan de eigen kant van een sluis graven (anders zakt de Streng-oever onder het grachtpeil weg)
+        allowed = np.ones((H, W), bool)
+        for u, v, near, up, down in sl_geo:
+            if name == down:
+                allowed &= ~(near & (u < SLUICE_HALF_LEN))
+            elif name == up:
+                allowed &= ~(near & (u > -SLUICE_HALF_LEN))
+        chan = (de <= half) & allowed
+        e = de - half                                                           # afstand buiten de waterlijn
+        bank = (e > 0) & (e <= BANK_WIDTH) & allowed & ~water
+        bottom = level - dep * (BANK_EDGE + (1 - BANK_EDGE) * np.clip(1.0 - (de / np.maximum(half, 1e-3)) ** 2, 0, 1))
         final = np.where(chan, np.minimum(final, bottom), final)
-        # oever begint op de bodemrand (anders een trede van ~0,8 m die je niet op kunt, 2026-11-04) en loopt 1:2 op
-        final = np.where(bank, np.minimum(final, level - dep * 0.35 + (d - half) * 0.5), final)
+        # oever: ondiepe rand -> plas-dras -> talud
+        berm = 1.5 + 0.75 * (1.0 + wave(sarc, seed + 2, (29.0, 11.0), (0.7, 0.3)))     # 1,5..3 m
+        slope = TALUD[0] + TALUD[1] * wave(sarc, seed + 3, (41.0, 17.0), (0.7, 0.3))
+        z_edge = level - dep * BANK_EDGE
+        rise = 1.4
+        z1 = level + PLAS_DRAS[0]
+        z2 = z1 + berm * PLAS_DRAS[1]
+        ee = np.where(np.isfinite(e), e, 0.0)
+        prof = np.where(ee < rise, z_edge + (z1 - z_edge) * np.clip(ee, 0, None) / rise,
+                        np.where(ee < rise + berm, z1 + (ee - rise) * PLAS_DRAS[1], z2 + (ee - rise - berm) * slope))
+        final = np.where(bank, smin(final, prof, 0.6), final)
+        bank_zone |= bank
         water |= chan
         seeds.append({"rd": list(pts[len(pts) // 2]), "name": name, "kind": kind, "level": level})
-        print(f"  gegraven: {name}, {chan.sum()} m2, peil {level:+.2f}, diepte {dep} m")
-    for (x, y), rad in DAMS:
-        c, r = rd_to_px(x, y)
-        sel = np.hypot(cc - c, rr - r) <= rad
-        final[sel] = np.maximum(final[sel], 2.2)          # dam boven het grachtpeil
-        water &= ~sel
+        print(f"  gegraven: {name}, {chan.sum()} m2, peil {level:+.2f}, diepte {dep} m (natuurlijke oever)")
+    # oeverzone licht gladstrijken (geen trapjes van 1 m-pixels); waterbodem en sluizen blijven zoals ze zijn
+    sm = ndimage.gaussian_filter(final, 1.1)
+    soft = bank_zone & ~water
+    final = np.where(soft, sm, final)
+    # sluizen: drempel in de doorvaart, landhoofden (dam met weg) aan weerszijden; de brug dekt de randen af.
+    # Het dek helt van maaiveld naar maaiveld (de oevers zijn niet even hoog: bij de Dijkpoort loopt de noordkant op naar
+    # de dijk); in het midden minstens SLUICE_ROAD (boog over de doorvaart). Rondom loopt het maaiveld met hoogstens
+    # 1:2,2 naar het dek toe (geen kuil en geen muur rond de weg). Deklijn -> sluices.json (voor build_hattem_bridges.py).
+    sluice_out = []
+    near_water = ndimage.binary_dilation(water, iterations=4)        # de natuurlijke oever bij de sluis niet optrekken
+    for (u, v, near, up, down), ((x, y), ang, _, _) in zip(sl_geo, SLUICES):
+        a = np.radians(ang)
+        ends = []
+        for sgn in (-1, 1):                       # maaiveld net buiten de uiteinden van het dek, langs v
+            pts = [(x + (-np.sin(a)) * sgn * (SLUICE_ACROSS + 2) + np.cos(a) * du_,
+                    y + np.cos(a) * sgn * (SLUICE_ACROSS + 2) + np.sin(a) * du_) for du_ in (-2.0, 0.0, 2.0)]
+            zs = [final[int(round(Y1 - py)), int(round(px - X0))] for px, py in pts]
+            ends.append(float(np.clip(np.median(zs), SLUICE_SILL_Z + 0.6, 6.0)))
+        za, zb = ends                              # za bij v = -ACROSS, zb bij v = +ACROSS
+        mid = (za + zb) / 2
+        if mid < SLUICE_ROAD:
+            za, zb = za + SLUICE_ROAD - mid, zb + SLUICE_ROAD - mid
+        deck = za + (zb - za) * (np.clip(v, -SLUICE_ACROSS, SLUICE_ACROSS) + SLUICE_ACROSS) / (2 * SLUICE_ACROSS)
+        sill = (np.abs(u) <= SLUICE_SILL) & (np.abs(v) <= SLUICE_PASS + 0.5)
+        abut = (np.abs(u) <= SLUICE_HALF_LEN) & (np.abs(v) > SLUICE_PASS) & (np.abs(v) <= SLUICE_ACROSS)
+        # rondom het dek: maaiveld naar de deklijn trekken, met een helling van hoogstens 0,45 (beide kanten op)
+        dist = np.maximum(np.abs(u) - SLUICE_HALF_LEN, 0) + np.maximum(np.abs(v) - SLUICE_ACROSS, 0)
+        zone = (dist > 0) & (dist <= 8.0) & ~(np.abs(v) <= SLUICE_PASS + 2.5) & ~near_water
+        lim = dist * 0.45
+        final = np.where(zone, deck + np.clip(final - deck, -lim, lim), final)
+        final[abut] = deck[abut]
+        final[sill] = SLUICE_SILL_Z
+        water &= ~(sill | abut)
+        sluice_out.append({"rd": [x, y], "flow_deg": ang, "z_a": round(za, 3), "z_b": round(zb, 3),
+                           "note": "z_a = dek bij v = -ACROSS (lokaal -X van de brug), z_b bij +ACROSS"})
+        print(f"  sluis bij {x},{y}: dek {za:+.2f} .. {zb:+.2f} m NAP")
+    (OUT / "sluices.json").write_text(json.dumps(sluice_out, indent=1), encoding="utf-8")
     # 5. beek (aflopend peil): smalle geul + lint voor build_hattem_water.py; niet in de vlakke waterlichamen
     beek = np.zeros((H, W), bool)
     half = BEEK_WIDTH / 2.0

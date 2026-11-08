@@ -51,10 +51,13 @@ from scale_refs import reset_scene, material, box_uv  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "Art/Terrain/Hattem_1535/blockout.json"
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Huizen.blend"
+PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetprints, weggelaten panden, tuinen
 
 T_WALL = 0.33            # anderhalfsteens muur
 PLINTH = -1.0            # muren lopen door tot onder het maaiveld (hellingen)
 OAK, REED, TILE, GLASS, LOAM, STONE = "MI_Eiken", "MI_Riet", "MI_Pannen", "MI_GlasInLood", "MI_Leem", "MI_Zandsteen"
+WATTLE = "MI_Vlechtwerk"  # vlechtheg (materiaal uit setup_hattem_market.py)
+WALL_CLEAR = 1.15         # vrije afstand tot de hartlijn van de stadsmuur (halve dikte 0,75 m + speling voor muren v2)
 IRON = "MI_IJzer"        # smeedijzer (hengsels, ankers, armen, tralies, aambeeld); materiaal uit setup_building_materials.py
 BRICKS = ("MI_Baksteen_Klein", "MI_Baksteen_Groot")
 ROOF_MATS = {REED, TILE}
@@ -64,7 +67,7 @@ VC_NAME = "Verwering"
 BEVEL = {"geen": 0.0, "klein": 0.006, "mid": 0.012, "groot": 0.02, "riet": 0.07}
 BEVEL_SEGS = {"klein": 1}  # kleine latjes/planken: 1 segment (driehoeksbudget); de rest 2
 DEFAULT_BEV = {"MI_Baksteen_Klein": "groot", "MI_Baksteen_Groot": "groot", OAK: "mid", STONE: "mid", LOAM: "klein",
-               REED: "riet", TILE: "klein", GLASS: "geen", IRON: "geen"}
+               REED: "riet", TILE: "klein", GLASS: "geen", IRON: "geen", WATTLE: "geen"}
 MATS = {}
 
 
@@ -251,34 +254,346 @@ class Plan:
     pass
 
 
-def footprint_contains(h, px, py, margin=0.0):
-    a = math.radians(h["yaw_deg"])
-    c, s = math.cos(a), math.sin(a)
-    dx, dy = px - h["center"][0], py - h["center"][1]
-    u, v = dx * c + dy * s, -dx * s + dy * c
-    return abs(u) <= h["length"] / 2 + margin and abs(v) <= h["width"] / 2 + margin
+# --- voetprints: overlap met buren en stadsmuur, vrije ruimte, tuinen ------------------------------------
+# De BAG-panden zijn als rechthoeken benaderd; die overlappen soms met de buren of steken door de muurlijn.
+# Per pand wordt de rechthoek aan één kant afgeknipt (de goedkoopste kant; de straatgevel het liefst niet).
+# Het kleinere pand wijkt voor het grotere; muur, torens, poorten, kasteel en kerk wijken nooit.
+def house_angle(h):
+    return h["yaw_deg"] + (180.0 if h.get("front", 1) < 0 else 0.0)
 
 
-def exposure(h, others):
-    """Welke gevels vrij staan (geen buurpand binnen 0,7 m): 'l' (-Y), 'r' (+Y), 'b' (achter, -X)."""
-    a = math.radians(h["yaw_deg"] + (180.0 if h.get("front", 1) < 0 else 0.0))
-    c, s = math.cos(a), math.sin(a)
+def rect_pts(cx, cy, L, W, ang):
+    a = math.radians(ang)
+    co, si = math.cos(a), math.sin(a)
+    return [(cx + u * co - v * si, cy + u * si + v * co) for u, v in ((-L / 2, -W / 2), (L / 2, -W / 2), (L / 2, W / 2), (-L / 2, W / 2))]
+
+
+def to_local(h, pts):
+    a = math.radians(house_angle(h))
+    co, si = math.cos(a), math.sin(a)
     cx, cy = h["center"]
-    L, W = h["length"], h["width"]
-    near = [o for o in others if o is not h and math.dist(o["center"], h["center"]) < 45.0]
+    return [((x - cx) * co + (y - cy) * si, -(x - cx) * si + (y - cy) * co) for x, y in pts]
 
-    def free(pts):
-        hits = 0
-        for u, v in pts:
-            px, py = cx + u * c - v * s, cy + u * s + v * c
-            if any(footprint_contains(o, px, py) for o in near):
-                hits += 1
-        return hits / len(pts) < 0.4
 
-    us = [-L / 2 + 0.5 + (L - 1.0) * (i + 0.5) / 5 for i in range(5)]
-    vs = [-W / 2 + W * (i + 0.5) / 3 for i in range(3)]
-    return {"l": free([(u, -W / 2 - 0.7) for u in us]), "r": free([(u, W / 2 + 0.7) for u in us]),
-            "b": free([(-L / 2 - 0.7, v) for v in vs])}
+def from_local(h, u, v):
+    a = math.radians(house_angle(h))
+    co, si = math.cos(a), math.sin(a)
+    cx, cy = h["center"]
+    return (cx + u * co - v * si, cy + u * si + v * co)
+
+
+def clip_rect(poly, x0, x1, y0, y1):
+    """Sutherland-Hodgman: convexe veelhoek bijsnijden tot de rechthoek."""
+    def clip(pts, inside, inter):
+        out = []
+        for i in range(len(pts)):
+            a, b = pts[i - 1], pts[i]
+            ia, ib = inside(a), inside(b)
+            if ib:
+                if not ia:
+                    out.append(inter(a, b))
+                out.append(b)
+            elif ia:
+                out.append(inter(a, b))
+        return out
+
+    def ix(xc):
+        return lambda a, b: (xc, a[1] + (b[1] - a[1]) * (xc - a[0]) / (b[0] - a[0]))
+
+    def iy(yc):
+        return lambda a, b: (a[0] + (b[0] - a[0]) * (yc - a[1]) / (b[1] - a[1]), yc)
+    pts = list(poly)
+    for inside, inter in ((lambda q: q[0] >= x0, ix(x0)), (lambda q: q[0] <= x1, ix(x1)),
+                          (lambda q: q[1] >= y0, iy(y0)), (lambda q: q[1] <= y1, iy(y1))):
+        if not pts:
+            break
+        pts = clip(pts, inside, inter)
+    return pts
+
+
+def poly_area(pts):
+    return abs(sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(len(pts)))) / 2
+
+
+def in_convex(poly, q):
+    sgn = 0
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i - 1], poly[i]
+        cr = (x2 - x1) * (q[1] - y1) - (y2 - y1) * (q[0] - x1)
+        if abs(cr) < 1e-12:
+            continue
+        if sgn == 0:
+            sgn = 1 if cr > 0 else -1
+        elif (cr > 0) != (sgn > 0):
+            return False
+    return True
+
+
+def static_obstacles(data):
+    """Stadsmuur (hartlijn +- WALL_CLEAR), torens, poorten, kasteel en kerk als convexe veelhoeken (RD)."""
+    obs = []
+    ring = data["ring"]
+    segs = list(zip(ring, ring[1:] + ring[:1]))
+    for (x1, y1), (x2, y2) in segs:
+        ln = math.hypot(x2 - x1, y2 - y1)
+        if ln < 0.01:
+            continue
+        ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        obs.append(("muur", rect_pts((x1 + x2) / 2, (y1 + y2) / 2, ln + 2 * WALL_CLEAR, 2 * WALL_CLEAR, ang)))
+    for t in data["towers"]:
+        x, y = t["pos"]
+        obs.append(("toren", [(x + 3.9 * math.cos(k * math.pi / 4), y + 3.9 * math.sin(k * math.pi / 4)) for k in range(8)]))
+
+    def wall_ang(x, y):
+        best = None
+        for (x1, y1), (x2, y2) in segs:
+            dx, dy = x2 - x1, y2 - y1
+            t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+            d = math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+            if best is None or d < best[0]:
+                best = (d, math.degrees(math.atan2(dy, dx)))
+        return best[1]
+    for g in data["gates"]:
+        x, y = g["pos"]
+        big = g["name"].startswith("Hoenwaard")
+        obs.append(("poort", rect_pts(x, y, 13.0 if big else 10.0, 13.0 if big else 11.0, wall_ang(x, y))))
+    c = data["castle"]
+    obs.append(("kasteel", rect_pts(*c["center"], c["size"][0] + 1.0, c["size"][1] + 1.0, c["yaw_deg"])))
+    ch = data.get("church", {})
+    if "rect" in ch:
+        cx, cy, L, W, ang = ch["rect"]
+        obs.append(("kerk", rect_pts(cx, cy, L + 0.6, W + 0.6, ang)))
+    return obs
+
+
+def reach_map(data, polys, res=0.25, margin=0.45):
+    """Loopbare ruimte binnen de muur (rooster van `res` m): niet in `polys` (+ `margin` voor de capsule) en
+    verbonden met de Markt. Zelfde opzet als Tools/Terrain/check_hattem_reach.py. Geeft reachable(x, y) terug."""
+    import numpy as np
+    ring = data["ring"]
+    xs, ys = [q[0] for q in ring], [q[1] for q in ring]
+    X0, Y0 = min(xs) - 5, min(ys) - 5
+    nx, ny = int((max(xs) + 5 - X0) / res), int((max(ys) + 5 - Y0) / res)
+    gx, gy = np.meshgrid(X0 + (np.arange(nx) + 0.5) * res, Y0 + (np.arange(ny) + 0.5) * res)
+
+    def pip(poly, gx, gy):
+        ins = np.zeros(gx.shape, bool)
+        for k in range(len(poly)):
+            (xa, ya), (xb, yb) = poly[k], poly[(k + 1) % len(poly)]
+            cond = (ya > gy) != (yb > gy)
+            xint = (xb - xa) * (gy - ya) / ((yb - ya) if yb != ya else 1e-9) + xa
+            ins ^= cond & (gx < xint)
+        return ins
+    free = pip(ring, gx, gy)
+    for poly in polys:                                         # convex: binnen alle (verschoven) randen
+        px, py = [q[0] for q in poly], [q[1] for q in poly]
+        i0, i1 = max(0, int((min(py) - margin - Y0) / res) - 1), min(ny, int((max(py) + margin - Y0) / res) + 2)
+        j0, j1 = max(0, int((min(px) - margin - X0) / res) - 1), min(nx, int((max(px) + margin - X0) / res) + 2)
+        if i1 <= i0 or j1 <= j0:
+            continue
+        sx, sy = gx[i0:i1, j0:j1], gy[i0:i1, j0:j1]
+        area2 = sum(poly[k - 1][0] * poly[k][1] - poly[k][0] * poly[k - 1][1] for k in range(len(poly)))
+        inside = np.ones(sx.shape, bool)
+        for k in range(len(poly)):
+            (xa, ya), (xb, yb) = poly[k - 1], poly[k]
+            ln = math.hypot(xb - xa, yb - ya) or 1e-9
+            d = ((xb - xa) * (sy - ya) - (yb - ya) * (sx - xa)) / ln * (1 if area2 > 0 else -1)
+            inside &= d >= -margin
+        free[i0:i1, j0:j1] &= ~inside
+    kr = [q["pos"] for q in data.get("props", []) if "Marktkraam" in q.get("model", "")]
+    mx, my = (sum(q[0] for q in kr) / len(kr), sum(q[1] for q in kr) / len(kr) - 6) if kr else (201330, 498760)
+    reach = np.zeros_like(free)
+    si, sj = int((my - Y0) / res), int((mx - X0) / res)
+    if not free[si, sj]:                                       # dichtstbijzijnde vrije cel als startpunt
+        ii, jj = np.nonzero(free)
+        k = np.argmin((ii - si) ** 2 + (jj - sj) ** 2)
+        si, sj = ii[k], jj[k]
+    reach[si, sj] = True
+    while True:
+        grow = reach.copy()
+        grow[1:, :] |= reach[:-1, :]
+        grow[:-1, :] |= reach[1:, :]
+        grow[:, 1:] |= reach[:, :-1]
+        grow[:, :-1] |= reach[:, 1:]
+        grow &= free
+        if (grow == reach).all():
+            break
+        reach = grow
+
+    def reachable(x, y):
+        i, j = int((y - Y0) / res), int((x - X0) / res)
+        return 0 <= i < ny and 0 <= j < nx and bool(reach[i, j])
+    return reachable
+
+
+def plan_footprints(data):
+    """Per pand: bijgesneden rechthoek (lokaal, straat = +X), weggelaten of niet, vrije ruimte per zijde en tuinen."""
+    houses = data["houses"]
+    static = static_obstacles(data)
+    rank = {h["id"]: i for i, h in enumerate(sorted(houses, key=lambda h: (h["length"] * h["width"], h["id"])))}
+    boxes = {h["id"]: [-h["length"] / 2, h["length"] / 2, -h["width"] / 2, h["width"] / 2] for h in houses}
+    trims = {h["id"]: [] for h in houses}
+    causes = {h["id"]: [] for h in houses}
+    drops = set()
+
+    def world_rect(o):
+        x0, x1, y0, y1 = boxes[o["id"]]
+        return [from_local(o, u, v) for u, v in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+
+    def trim(h, label, poly, share=1.0):
+        """Knip de rechthoek van h aan de goedkoopste kant tot buiten `poly` (share = 0,5: de helft van de overlap)."""
+        box = boxes[h["id"]]
+        cl = clip_rect(to_local(h, poly), *box)
+        if len(cl) < 3 or poly_area(cl) < 0.02:
+            return
+        us, vs = [q[0] for q in cl], [q[1] for q in cl]
+        x0, x1, y0, y1 = box
+        d = {"r": y1 - min(vs), "l": max(vs) - y0, "f": x1 - min(us), "b": max(us) - x0}
+        cost = {"r": d["r"] * (x1 - x0), "l": d["l"] * (x1 - x0), "f": 2.5 * d["f"] * (y1 - y0), "b": d["b"] * (y1 - y0)}
+        k = min(cost, key=cost.get)
+        dd = d[k] * share + 0.03
+        if k == "r":
+            box[3] -= dd
+        elif k == "l":
+            box[2] += dd
+        elif k == "f":
+            box[1] -= dd
+        else:
+            box[0] += dd
+        trims[h["id"]].append(k)
+        causes[h["id"]].append(f"{label} -> {k}")
+
+    near = {h["id"]: [o for o in houses if o is not h and math.dist(o["center"], h["center"]) < 45] for h in houses}
+    # 1) muur, torens, poorten, kasteel en kerk wijken nooit
+    for h in houses:
+        for _ in range(2):
+            for label, poly in static:
+                trim(h, label, poly)
+    # 2) dubbele panden (grotendeels binnen een groter pand) vervallen
+    for h in houses:
+        x0, x1, y0, y1 = boxes[h["id"]]
+        for o in near[h["id"]]:
+            if rank[o["id"]] > rank[h["id"]] and o["id"] not in drops:
+                cl = clip_rect(to_local(h, world_rect(o)), x0, x1, y0, y1)
+                if len(cl) >= 3 and poly_area(cl) > 0.6 * (x1 - x0) * (y1 - y0):
+                    drops.add(h["id"])
+                    causes[h["id"]].append(f"huis {o['id'][-6:]} (dubbel)")
+                    break
+    # 3) buren delen de overlap (ieder de helft, tegen de rechthoek van de buur na stap 1)
+    ref = {i: list(b) for i, b in boxes.items()}
+    for h in houses:
+        if h["id"] in drops:
+            continue
+        for o in near[h["id"]]:
+            if o["id"] in drops:
+                continue
+            x0, x1, y0, y1 = ref[o["id"]]
+            trim(h, "huis " + o["id"][-6:], [from_local(o, u, v) for u, v in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], 0.5)
+    # 4) wat dan nog overlapt (schuine buren): het kleinere pand wijkt helemaal
+    for h in sorted(houses, key=lambda h: rank[h["id"]]):
+        if h["id"] in drops:
+            continue
+        for o in near[h["id"]]:
+            if o["id"] not in drops and rank[o["id"]] > rank[h["id"]]:
+                trim(h, "huis " + o["id"][-6:], world_rect(o))
+    info = {}
+    for h in houses:
+        box = boxes[h["id"]]
+        drop = h["id"] in drops or box[1] - box[0] < 3.5 or box[3] - box[2] < 2.4
+        info[h["id"]] = {"box": [round(v, 3) for v in box], "drop": drop, "trims": "".join(sorted(set(trims[h["id"]]))),
+                         "oorzaak": sorted(set(causes[h["id"]]))}
+    # vrije ruimte per zijde, tegen de bijgesneden buren + muur/torens/poorten/kasteel/kerk
+    rects = {h["id"]: [from_local(h, u, v) for u, v in ((info[h["id"]]["box"][0], info[h["id"]]["box"][2]),
+                                                       (info[h["id"]]["box"][1], info[h["id"]]["box"][2]),
+                                                       (info[h["id"]]["box"][1], info[h["id"]]["box"][3]),
+                                                       (info[h["id"]]["box"][0], info[h["id"]]["box"][3]))]
+             for h in houses if not info[h["id"]]["drop"]}
+    # bereikbaarheid vanaf de Markt: staat de voorgevel aan een hofje dat je niet bereikt, dan wordt de
+    # bereikbare achterkant de voorgevel (huis 180 graden gedraaid in het model), of komt er een zijdeur
+    reachable = reach_map(data, [q for _, q in static] + list(rects.values()))
+    for h in houses:
+        inf = info[h["id"]]
+        if inf["drop"]:
+            continue
+        x0, x1, y0, y1 = inf["box"]
+        side_reach = {}
+        for k, (u, v, du, dv) in {"f": (x1, (y0 + y1) / 2, 1, 0), "b": (x0, (y0 + y1) / 2, -1, 0),
+                                  "l": ((x0 + x1) / 2, y0, 0, -1), "r": ((x0 + x1) / 2, y1, 0, 1)}.items():
+            ok = False
+            for t in (0.0,):                                          # midden van de gevel (zoals check_hattem_reach.py)
+                uu = u + (t * (x1 - x0) if du == 0 else 0.0)
+                vv = v + (t * (y1 - y0) if dv == 0 else 0.0)
+                if any(reachable(*from_local(h, uu + du * d, vv + dv * d)) for d in (0.8, 1.2, 1.8, 2.5)):
+                    ok = True
+            side_reach[k] = ok
+        inf["bereikbaar"] = "".join(k for k in "fblr" if side_reach[k]) or "-"
+        inf["flip"] = (not side_reach["f"]) and side_reach["b"]
+        inf["zijdeur"] = None
+        if not side_reach["f"] and not side_reach["b"]:
+            inf["zijdeur"] = "l" if side_reach["l"] else ("r" if side_reach["r"] else None)
+    for h in houses:
+        inf = info[h["id"]]
+        if inf["drop"]:
+            continue
+        x0, x1, y0, y1 = inf["box"]
+        obs = [to_local(h, q) for _, q in static] + [to_local(h, rects[o["id"]]) for o in houses
+                                                  if o is not h and o["id"] in rects and math.dist(o["center"], h["center"]) < 50]
+
+        def blocked(q):
+            return any(in_convex(o, q) for o in obs)
+
+        def side_gap(pts, d_out):
+            ds = []
+            for (u, v) in pts:
+                d = 9.0
+                for k in range(41):
+                    dd = 0.05 + 0.1 * k
+                    if blocked((u + d_out[0] * dd, v + d_out[1] * dd)):
+                        d = dd
+                        break
+                ds.append(d)
+            return ds
+        us = [x0 + 0.3 + (x1 - x0 - 0.6) * i / 4 for i in range(5)]
+        vs = [y0 + 0.3 + (y1 - y0 - 0.6) * i / 2 for i in range(3)]
+        gaps, free = {}, {}
+        for k, pts, dv in (("l", [(u, y0) for u in us], (0, -1)), ("r", [(u, y1) for u in us], (0, 1)),
+                           ("b", [(x0, v) for v in vs], (-1, 0)), ("f", [(x1, v) for v in vs], (1, 0))):
+            ds = side_gap(pts, dv)
+            gaps[k] = round(min(ds), 2)
+            free[k] = sum(d >= 1.0 for d in ds) / len(ds) >= 0.6
+
+        def enclosed(q):
+            """Erf (binnenterrein) i.p.v. straat: van de 16 stralen raken er >= 14 binnen 20 m een gebouw of de muur."""
+            hits = 0
+            for k in range(16):
+                a = 2 * math.pi * k / 16
+                for dd in range(1, 21):
+                    if blocked((q[0] + math.cos(a) * dd, q[1] + math.sin(a) * dd)):
+                        hits += 1
+                        break
+            return hits >= 14
+        rng = random.Random(h["seed"] * 7 + 3)
+        gardens = []
+        if h.get("role") is None:
+            flip = inf["flip"]
+            kb = "f" if flip else "b"                                  # achterkant van het (gedraaide) huis
+            d = min(gaps[kb] / 2 - 0.6, rng.uniform(3.5, 7.0))          # halve vrije ruimte min 0,6 m: steeg blijft open
+            xm = x1 + d / 2 if flip else x0 - d / 2
+            if d >= 2.0 and enclosed((xm, (y0 + y1) / 2)):
+                r = [x1 + 0.05, x1 + d] if flip else [x0 - d, x0 - 0.05]
+                gardens.append({"wand": "x0" if flip else "x1", "rect": [round(r[0], 3), round(r[1], 3), round(y0 + 0.2, 3), round(y1 - 0.2, 3)]})
+            for k, sgn in (("l", -1), ("r", 1)):
+                if inf["zijdeur"] == k:
+                    continue
+                d = min(gaps[k] / 2 - 0.6, rng.uniform(2.5, 5.0))
+                xl = min(x1 - x0, 7.5) * 0.7
+                xa, xb = (x1 - xl, x1 - 0.05) if flip else (x0 + 0.05, x0 + xl)
+                yw = y0 if sgn < 0 else y1
+                if d >= 2.0 and xl >= 3.0 and enclosed(((xa + xb) / 2, yw + sgn * d / 2)):
+                    ya, yb = sorted((yw + sgn * 0.05, yw + sgn * d))
+                    gardens.append({"wand": "y1" if sgn < 0 else "y0", "rect": [round(xa, 3), round(xb, 3), round(ya, 3), round(yb, 3)]})
+        inf.update(gaps=gaps, free=free, gardens=gardens)
+    return info
 
 
 def make_plan(h, expo):
@@ -352,6 +667,17 @@ def make_plan(h, expo):
     c.hip = c.roof == "riet" and rng.random() < 0.35 and c.L > 8
     c.over_side = rng.uniform(0.35, 0.6) if c.roof == "riet" else rng.uniform(0.18, 0.35)
     c.over_front = rng.uniform(0.25, 0.5)
+    # dakoverstek opzij/achter niet verder dan de halve vrije ruimte (anders snijden de daken van buren elkaar)
+    gap = expo.get("gap", {})
+
+    def ov(k, base):
+        return max(0.02, min(base, gap.get(k, 9.0) / 2 - 0.08))
+    c.over_l, c.over_r = ov("l", c.over_side), ov("r", c.over_side)
+    c.over_back = ov("b", 0.3 if c.roof == "riet" else 0.12)
+    rng2 = random.Random(h["seed"] * 104729 + 7)                 # nieuwe keuzes (v2.1), laat de oude reeks ongemoeid
+    c.rng2 = rng2
+    c.side_vakwerk = {s_: rng2.random() < 0.6 for s_ in (-1, 1)}
+    c.gable_niches = rng2.random() < 0.5
     c.ridge_cap = rng.random() < 0.5            # riet: dikke of smalle nok
     # achterhuis met lager dak
     c.annex = 0.0
@@ -519,6 +845,8 @@ def cellar(p, c, yc, brick_wall):
                bev="klein")
         yy = ya + 0.08 if s > 0 else yb - 0.08
         p.beam(IRON, (0.15, yy, 0.56), (0.7, yy, 0.19), 0.03, 0.012)
+        yw = yc + s * (w / 2 + 0.06)                                              # gemetselde wang onder het luik
+        p.hull(c.brick, [(x, yw + d, z) for d in (-0.06, 0.06) for x, z in ((0.0, 0.08), (0.86, 0.08), (0.0, 0.6), (0.86, 0.1))])
     if brick_wall:                                                                # kelderraam ernaast
         yk = yc + (w / 2 + 0.6) * (1 if yc < 0 else -1)
         p.box(STONE, -0.02, 0.06, yk - 0.4, yk + 0.4, 0.08, 0.14)
@@ -639,7 +967,7 @@ def timber_front(p, c):
         smithy_ground(p, c, xf)
     elif c.facade == "steen_vakwerk":
         p.frame = Matrix.Translation((xf, 0, 0))
-        p.box(c.brick, -0.04, 0.0, -hw, hw, PLINTH, c.gf)                       # (zijmuren lopen tot -4 cm door)
+        p.box(c.brick, -0.04, 0.0, -hw, hw, PLINTH, c.E if c.storeys == 1 else c.gf)   # (zijmuren lopen tot -4 cm door)
         dy, dw = ground_storey_openings(p, c, -hw, hw, brick=True)
         anchors(p, c, c.gf - 0.25, [-hw + 0.35, hw - 0.35])
     else:
@@ -650,7 +978,7 @@ def timber_front(p, c):
         keep = [y for i, y in enumerate(posts) if abs(y - dy) > dw / 2 + 0.18 or i in (0, len(posts) - 1)]
         zr = max(0.85, z0 + 0.6) - 0.07
         rails = [(a, b, zr) for a, b in zip(keep[:-1], keep[1:]) if not a < dy < b]
-        vakwerk_wall(p, c, -hw, hw, plinth, c.gf, keep, c.infill, rails)
+        vakwerk_wall(p, c, -hw, hw, plinth, c.E if c.storeys == 1 else c.gf, keep, c.infill, rails)   # 1 laag: tot de goot
         if c.steps:
             stoep(p, c, dy, dw, c.steps, STONE)
         door(p, c, dy, dw, dh, c.door_kind, z0)
@@ -685,12 +1013,15 @@ def timber_front(p, c):
                 y = -hw + 0.1 + (c.W - 0.2) * i / (bays * 2)
                 p.box(OAK, -0.1, dj + 0.1, y - 0.07, y + 0.07, z0 - 0.02, z0 + 0.16, bev="klein")
             p.box(OAK, -0.05, dj + 0.06, -hw - 0.02, hw + 0.02, z0 + 0.16, z0 + 0.3)
-            for s in (-1, 1):                                                   # zijkant van de uitkraging dicht
-                p.box(OAK, 0.0, dj, s * hw - 0.04, s * hw, z0, z1)
+            p.box(OAK, -0.08, dj - 0.03, -hw + 0.01, hw - 0.01, z0, z0 + 0.16, bev="klein")   # dicht achter de balkkoppen
+        if jx > 0.01:                                                           # zijkant van de uitkraging dicht (hele diepte)
+            p.frame = Matrix.Translation((xf, 0, 0))
+            for s in (-1, 1):
+                p.box(OAK, -0.04, jx, s * hw - 0.05 if s > 0 else s * hw, s * hw if s > 0 else s * hw + 0.05, z0 - 0.02, z1)
         p.frame = Matrix.Translation((xf + jx, 0, 0))
         zr = z0 + 0.3 + 0.62
         rails = [(a, b, zr) for a, b in zip(posts[:-1], posts[1:])]
-        vakwerk_wall(p, c, -hw, hw, z0 + 0.16, z1, posts, c.infill, rails)
+        vakwerk_wall(p, c, -hw, hw, z0 + (0.16 if dj > 0.05 else 0.0), z1, posts, c.infill, rails)
         pattern = rng.choice(["alle", "om", "alle"]) if bays > 2 else "alle"
         for i, (a, b) in enumerate(zip(posts[:-1], posts[1:])):
             mid = (a + b) / 2
@@ -820,15 +1151,38 @@ def brick_front(p, c):
                 continue
             window(p, c, y, z0 + 0.75, ww, min(1.5, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True)
     anchors(p, c, E - 0.2, [-hw + 0.3, hw - 0.3])
-    # topgevel
+    # topgevel: zandstenen band op de goothoogte, spaarnissen, vensters in 2-3 rijen, ankers
+    p.box(STONE, 0.0, 0.04, -hw, hw, E - 0.06, E + 0.08, bev="klein")
+    if c.gable_niches and c.facade != "trapgevel_lisenen":                    # spaarvelden: lisenen alleen in de top
+        n_n = max(2, int(round(c.W / 1.6)))
+        for i in range(1, n_n):
+            y = -hw + c.W * i / n_n
+            zmax = E + rh * (1 - abs(y) / hw) - 0.5
+            if zmax - E > 1.0:
+                p.box(c.brick, 0.0, 0.05, y - 0.13, y + 0.13, E + 0.08, zmax)
     if c.role == "pakhuis":
         door(p, c, 0.0, 1.0, 1.5, "staldeur", E + 0.4)
         hoist(p, c, top)
     else:
-        if c.W > 6.5:
-            for s in (-1, 1):
-                window(p, c, s * hw * 0.38, E + 0.45, 0.75, min(1.1, rh * 0.3), c.us, brick=True)
-        window(p, c, 0.0, E + rh * (0.45 if c.W > 6.5 else 0.2), 0.7, min(1.0, rh * 0.25), "enkel", brick=True)
+        z1r = E + 0.45
+        h1 = min(1.15, rh * 0.3)
+        half1 = hw * (1 - (z1r + h1 + 0.3 - E) / rh)                           # halve breedte van de top op die hoogte
+        if half1 >= 0.6:
+            n1 = max(1, min(4, int((2 * half1 - 0.4) / 1.5)))
+            for y in axes(-half1 + 0.2, half1 - 0.2, n1):
+                window(p, c, y, z1r, 0.75, h1, c.us, shutters=c.shut_up, brick=True)
+            anchors(p, c, z1r + h1 + 0.25, [-half1 + 0.15, half1 - 0.15] if half1 > 0.8 else [])
+        else:
+            window(p, c, 0.0, E + 0.3, 0.6, min(0.8, rh * 0.3), "enkel", brick=True)
+        if rh > 3.2:
+            z2r = E + rh * 0.5
+            h2 = min(0.95, rh * 0.2)
+            half2 = hw * (1 - (z2r + h2 + 0.25 - E) / rh)
+            n2 = 2 if half2 > 1.3 else 1
+            for y in axes(-half2 + 0.15, half2 - 0.15, n2):
+                window(p, c, y, z2r, 0.65, h2, "tweelicht" if n2 == 2 else "enkel", brick=True)
+        if rh > 5.0:
+            window(p, c, 0.0, E + rh * 0.76, 0.5, min(0.7, rh * 0.12), "enkel", brick=True, streak=False)
     p.frame = None
     return xf
 
@@ -840,28 +1194,54 @@ def side_frame(c, s):
 
 
 def side_openings(p, c, s, x0, x1):
-    """Vensters (en soms een zijdeur) in een vrije zijmuur."""
-    rng = c.rng
+    """Vrije zijmuur: vensters op elke laag, soms een zijdeur, ankers op balkhoogte; bij vakwerkhuizen vaak vakwerk
+    boven de begane grond (de bakstenen zijmuur stopt dan op de verdiepingsvloer, zie house_one)."""
+    rng, rng2 = c.rng, c.rng2
     L = x1 - x0
-    n = int((L - 1.5) / 3.2)
-    if n < 1:
+    n = max(1, int((L - 1.0) / 2.6))
+    if L < 2.5:
         return
     p.frame = side_frame(c, s)
-    xs = axes(x0 + 0.8, x1 - 0.8, n)
+    xs = axes(x0 + 0.6, x1 - 0.6, n)
     chim_x = c.chim[0] if c.chim and c.chim[1] * s > 0.1 else None
+    vak = c.side_vak_on.get(s, False)
     for i, x in enumerate(xs):
         if chim_x is not None and abs(x - chim_x) < 1.2:
             continue
         u = -s * x
+        room = min(x - x0, x1 - x) - 0.6                                         # ruimte voor een opengeklapt luik
+        op = 0.35 if room > 0.75 else 0.0
         for k in range(c.storeys):
             z0, z1 = c.floors[k]
+            if k == c.storeys - 1:
+                z1 = c.E
             if k == 0:
-                if i == 0 and L > 9 and rng.random() < 0.4:
+                if i == 0 and (c.expo.get("zijdeur") == ("l" if s < 0 else "r") or (L > 9 and rng.random() < 0.4)):
                     door(p, c, u, 0.9, min(2.0, c.gf - 0.4), rng.choice(["plank", "onderdeur"]))
                     continue
-                window(p, c, u, 0.95, 1.2, min(1.6, c.gf - 1.4), c.gs, shutters=True, brick=True)
-            elif rng.random() < 0.75:
-                window(p, c, u, z0 + 0.75, 0.95, min(1.3, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True)
+                window(p, c, u, 0.95, 1.1, min(1.6, c.gf - 1.4), c.gs, shutters=True, brick=True, open_p=op)
+            elif vak:
+                continue                                                         # vensters komen in het vakwerk
+            elif rng2.random() < 0.9:
+                window(p, c, u, z0 + 0.75, 0.95, min(1.3, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True, open_p=op)
+    if not vak:
+        for k in range(1, c.storeys):
+            anchors(p, c, c.floors[k][0] - 0.15, [-s * (x0 + 0.35), -s * (x1 - 0.35)])
+    else:                                                                        # vakwerk op de verdiepingen
+        u0, u1 = sorted((-s * x0, -s * x1))
+        nb = max(2, int(round((u1 - u0) / 1.3)))
+        posts = [u0 + (u1 - u0) * i / nb for i in range(nb + 1)]
+        for k in range(1, c.storeys):
+            z0, z1 = c.floors[k]
+            if k == c.storeys - 1:
+                z1 = c.E
+            zr = z0 + 0.9
+            vakwerk_wall(p, c, u0, u1, z0, z1, posts, c.infill, [(a, b, zr) for a, b in zip(posts[:-1], posts[1:])])
+            for j, (a, b) in enumerate(zip(posts[:-1], posts[1:])):
+                if j % 2 == (k % 2) and b - a > 0.8:
+                    window(p, c, (a + b) / 2, zr + 0.07, min(1.1, b - a - 0.3), min(1.3, z1 - zr - 0.45), c.us, shutters=c.shut_up)
+                elif rng2.random() < 0.5:
+                    p.beam(OAK, (0.04, a + 0.08, zr + 0.07), (0.04, b - 0.08, z1 - 0.2), 0.13, 0.15)
     p.frame = None
 
 
@@ -895,7 +1275,9 @@ def annex(p, c):
     p.box(c.brick, x0, x0 + T_WALL, -hw + T_WALL, hw - T_WALL, PLINTH, E2)
     p.poly_prism(c.brick, [(-hw, E2 - 0.01), (hw, E2 - 0.01), (0.0, E2 + rh2)], x0, x0 + T_WALL)
     kind = c.roof if c.rng.random() < 0.5 else "pannen"
-    roof_planes(p, c, x0 - (0.3 if kind == "riet" else 0.12), x1 + 0.2, E2, rh2, kind, 0.35 if kind == "riet" else 0.2, hip=False)
+    base = 0.35 if kind == "riet" else 0.2
+    roof_planes(p, c, x0 - min(0.3 if kind == "riet" else 0.12, c.over_back), x1 + 0.2, E2, rh2, kind,
+                (min(base, c.over_l), min(base, c.over_r)), hip=False)
     if c.expo["b"]:
         back_openings(p, c, x0, E2)
     for s, k in ((-1, "l"), (1, "r")):
@@ -907,20 +1289,24 @@ def annex(p, c):
 
 # --- dak ---------------------------------------------------------------------------------------------
 def roof_planes(p, c, x0, x1, E, rh, kind, over, hip):
+    """Zadeldak; `over` = overstek opzij, één getal of (links, rechts). Geeft (gy, gz) per zijde terug."""
     hw = c.hw
     mat = REED if kind == "riet" else TILE
     thick = 0.4 if kind == "riet" else 0.07
     slope = math.atan2(rh, hw)
-    gy, gz = hw + over * math.cos(slope), E - over * math.sin(slope)
+    ov = over if isinstance(over, tuple) else (over, over)
+    gys = {-1: hw + ov[0] * math.cos(slope), 1: hw + ov[1] * math.cos(slope)}
+    gzs = {-1: E - ov[0] * math.sin(slope), 1: E - ov[1] * math.sin(slope)}
     top = E + rh + thick * 0.5
     xr = x0
     if hip:                                                                     # schild (wolfseind) achter
-        xr = x0 + gy * 0.95
-        p.roof_plane(mat, [(x0, -gy, gz), (x0, gy, gz), (xr, 0.0, top)], thick)
+        xr = x0 + max(gys.values()) * 0.95
+        p.roof_plane(mat, [(x0, -gys[-1], gzs[-1]), (x0, gys[1], gzs[1]), (xr, 0.0, top)], thick)
         if kind == "riet":
             for s in (-1, 1):
-                p.cyl(REED, (x0 + 0.2, s * (gy - 0.2), gz + 0.12), (xr + 0.1, 0.0, top - 0.08), 0.2, segs=8)
+                p.cyl(REED, (x0 + 0.2, s * (gys[s] - 0.2), gzs[s] + 0.12), (xr + 0.1, 0.0, top - 0.08), 0.2, segs=8)
     for s in (-1, 1):
+        gy, gz = gys[s], gzs[s]
         pts = [(x0, s * gy, gz), (x1, s * gy, gz), (x1, 0.0, top), (xr, 0.0, top)] if hip else \
               [(x0, s * gy, gz), (x1, s * gy, gz), (x1, 0.0, top), (x0, 0.0, top)]
         p.roof_plane(mat, pts, thick)
@@ -929,12 +1315,13 @@ def roof_planes(p, c, x0, x1, E, rh, kind, over, hip):
         p.cyl(REED, (xr - 0.05, 0.0, top - r * 0.55), (x1 + 0.02, 0.0, top - r * 0.55), r, segs=12)
     else:
         p.cyl(TILE, (x0, 0.0, top - 0.02), (x1, 0.0, top - 0.02), 0.13, segs=10)
-    return gy, gz, top, thick
+    return gys, gzs, top, thick
 
 
-def verge(p, x, gy, gz, top, thick, h=0.28):
+def verge(p, x, gys, gzs, top, thick, h=0.28):
     """Windveren langs de gevelrand van een overstekend dak."""
     for s in (-1, 1):
+        gy, gz = gys[s], gzs[s]
         a = Vector((x, s * gy, gz - 0.02))
         b = Vector((x, 0.0, top - thick - 0.02))
         dz = Vector((0, 0, -h))
@@ -944,16 +1331,19 @@ def verge(p, x, gy, gz, top, thick, h=0.28):
 def roof_main(p, c, x_front, timber):
     hw = c.hw
     kind = c.roof
-    x0 = c.xb - (0.3 if kind == "riet" else 0.12)
+    x0 = c.xb - (c.over_back if c.annex == 0 else (0.3 if kind == "riet" else 0.12))
     x1 = x_front + c.over_front if timber else c.xf - T_WALL + 0.02
     c.rx0, c.rx1 = x0, x1
-    gy, gz, top, thick = roof_planes(p, c, x0, x1, c.E, c.rh, kind, c.over_side, c.hip)
+    gys, gzs, top, thick = roof_planes(p, c, x0, x1, c.E, c.rh, kind, (c.over_l, c.over_r), c.hip)
     if timber:
-        verge(p, x1 - 0.05, gy, gz, top, thick)
-    if not c.hip and kind == "riet" and c.annex == 0:
-        verge(p, x0 + 0.02, gy, gz, top, thick, 0.25)
+        verge(p, x1 - 0.05, gys, gzs, top, thick)
+    if not c.hip and kind == "riet" and c.annex == 0 and c.over_back > 0.15:
+        verge(p, x0 + 0.02, gys, gzs, top, thick, 0.25)
     if c.gutter:                                                                # houten bakgoot met spuwer
         for s in (-1, 1):
+            if (c.over_l if s < 0 else c.over_r) < 0.15:                        # geen ruimte (buurpand)
+                continue
+            gy, gz = gys[s], gzs[s]
             yo, yi = s * (gy + 0.04), s * (gy - 0.14)
             zb = gz - 0.2
             p.box(OAK, x0 + 0.05, x1 - 0.05, yi, yo, zb, zb + 0.03)
@@ -1087,29 +1477,124 @@ def inn_extras(p, c, xf, W, z_beam, door_y):
 
 
 # --- huis --------------------------------------------------------------------------------------------
-def house(h, expo):
-    """Eén BAG-pand. Een breed perceel (> 9,5 m, geen rol) wordt 2-3 smallere panden naast elkaar (dubbele kap):
-    een gevel van 10-20 m breed onder één zadeldak bestond in 1535 niet; elk deel krijgt een eigen plan."""
-    W = h["width"]
+def house(h, fp):
+    """Eén BAG-pand op zijn bijgesneden rechthoek `fp['box']` (lokaal; het draaipunt blijft het BAG-midden).
+    Een breed perceel (> 9,5 m, geen rol) wordt 2-3 smallere panden naast elkaar (dubbele kap): een gevel van
+    10-20 m breed onder één zadeldak bestond in 1535 niet; elk deel krijgt een eigen plan."""
+    x0, x1, y0, y1 = fp["box"]
+    gaps, free = dict(fp["gaps"]), dict(fp["free"])
+    flip = fp.get("flip", False)
+    zijdeur = fp.get("zijdeur")
+    if flip:                                    # bouwen in het gedraaide stelsel, daarna 180 graden terugdraaien
+        x0, x1, y0, y1 = -x1, -x0, -y1, -y0
+        gaps = {"l": gaps["r"], "r": gaps["l"], "b": gaps["f"], "f": gaps["b"]}
+        free = {"l": free["r"], "r": free["l"], "b": free["f"], "f": free["b"]}
+        zijdeur = {"l": "r", "r": "l"}.get(zijdeur)
+    L, W = x1 - x0, y1 - y0
+    dx, dy = (x0 + x1) / 2, (y0 + y1) / 2
     n = 1 if W <= 9.5 or h.get("role") else int(math.ceil(W / 8.5))
-    if n == 1:
-        p, c = house_one(h, expo)
-        return p, [(c, 0.0)]
     merged, plans = Part(), []
     for i in range(n):
-        hh = dict(h, width=W / n, seed=h["seed"] * 31 + i)
-        e = dict(expo, l=expo["l"] and i == 0, r=expo["r"] and i == n - 1)
+        hh = dict(h, length=L, width=W / n, seed=h["seed"] if n == 1 else h["seed"] * 31 + i)
+        if flip:
+            hh["front"] = -h.get("front", 1)                # voor de noordrichting (mos)
+        e = {"l": (free["l"] or zijdeur == "l") and i == 0, "r": (free["r"] or zijdeur == "r") and i == n - 1, "b": free["b"],
+             "gap": {"l": gaps["l"] if i == 0 else 0.0, "r": gaps["r"] if i == n - 1 else 0.0, "b": gaps["b"]},
+             "zijdeur": zijdeur if (zijdeur == "l" and i == 0) or (zijdeur == "r" and i == n - 1) else None}
         off = -W / 2 + W / n * (i + 0.5)
         p, c = house_one(hh, e)
         for key, bm in p.bms.items():
-            bmesh.ops.translate(bm, verts=bm.verts, vec=(0.0, off, 0.0))
+            bmesh.ops.translate(bm, verts=bm.verts, vec=(dx, dy + off, 0.0))
             me = bpy.data.meshes.new("tmp")
             bm.to_mesh(me)
             bm.free()
             merged.bm(*key).from_mesh(me)
             bpy.data.meshes.remove(me)
-        plans.append((c, off))
+        plans.append((c, (dx, dy + off)))
+    if flip:
+        for bm in merged.bms.values():
+            bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi, 3, "Z"))
+            bm.normal_update()
+        for c, _ in plans:
+            c.flip = True
+    for g in fp.get("gardens", []):
+        garden(merged, plans[0][0], g)
     return merged, plans
+
+
+def garden(p, c, g):
+    """Erf met vlechtheg (eiken staken + gevlochten wilgentenen) en moestuinbedden; rechthoek in huiscoördinaten
+    (BAG-midden). Wordt na de verwering van het huis toegevoegd: eigen eenvoudige verwering."""
+    rng = random.Random(int(c.id) * 13 + 5)
+    x0, x1, y0, y1 = g["rect"]
+    q = Part()
+    h_f = rng.uniform(0.9, 1.25)
+    # zijden van de heg: niet langs de gevel zelf ('wand')
+    edges = {"x0": ((x0, y0), (x0, y1)), "x1": ((x1, y0), (x1, y1)), "y0": ((x0, y0), (x1, y0)), "y1": ((x0, y1), (x1, y1))}
+    runs = [e for k, e in edges.items() if k != g["wand"]]
+    gate_run = rng.randrange(len(runs))
+    fences = []
+    for ri, ((ax, ay), (bx, by)) in enumerate(runs):
+        ln = math.hypot(bx - ax, by - ay)
+        if ln < 0.4:
+            continue
+        dxu, dyu = (bx - ax) / ln, (by - ay) / ln
+        pieces = [(0.0, ln)]
+        if ri == gate_run and ln > 2.4:                                          # hekje/opening van 1 m
+            t = rng.uniform(0.6, ln - 1.6)
+            pieces = [(0.0, t), (t + 1.0, ln)]
+            gx, gy = ax + dxu * (t + 0.5), ay + dyu * (t + 0.5)
+            q.frame = Matrix.Translation((gx, gy, 0)) @ Matrix.Rotation(math.atan2(dyu, dxu), 4, "Z")
+            p_open = rng.random() < 0.5
+            if p_open:                                                           # opengezet hekje
+                q.frame = q.frame @ Matrix.Translation((-0.5, 0, 0)) @ Matrix.Rotation(math.radians(70), 4, "Z") @ \
+                    Matrix.Translation((0.5, 0, 0))
+            for zz in (0.25, h_f - 0.15):
+                q.box(OAK, -0.48, 0.48, -0.025, 0.025, zz - 0.04, zz + 0.04, bev="klein")
+            for k in range(7):
+                xx = -0.45 + 0.15 * k
+                q.box(OAK, xx - 0.03, xx + 0.03, -0.035, 0.035, 0.08, h_f - 0.05, bev="klein")
+            q.frame = None
+        for a, b in pieces:
+            if b - a < 0.2:
+                continue
+            pa, pb = (ax + dxu * a, ay + dyu * a), (ax + dxu * b, ay + dyu * b)
+            q.frame = Matrix.Translation((pa[0], pa[1], 0)) @ Matrix.Rotation(math.atan2(dyu, dxu), 4, "Z")
+            seg = b - a
+            q.box(WATTLE, 0.0, seg, -0.035, 0.035, 0.05, h_f - 0.08)               # gevlochten wand
+            n_st = max(2, int(seg / 0.5) + 1)
+            for k in range(n_st):
+                xx = seg * k / (n_st - 1)
+                q.box(OAK, xx - 0.03, xx + 0.03, -0.05, 0.05, -0.6, h_f + rng.uniform(-0.05, 0.08), bev="klein")
+            q.box(WATTLE, 0.0, seg, -0.05, 0.05, h_f - 0.12, h_f - 0.02)            # dikke bovenrand
+            q.frame = None
+            fences.append((pa, pb))
+    # moestuin: bedden van ~1 m met paadjes, verhoogd met aarde (leem), langs de lange kant van het erf
+    long_x = (x1 - x0) >= (y1 - y0)
+    span0, span1 = (y0, y1) if long_x else (x0, x1)
+    nb = max(1, int((span1 - span0 - 0.4) / 1.5))
+    for k in range(nb):
+        a = span0 + 0.35 + k * 1.5
+        b = min(a + 1.0, span1 - 0.3)
+        if b - a < 0.5:
+            continue
+        if long_x:
+            q.box(LOAM, x0 + 0.4, x1 - 0.4, a, b, -0.2, 0.12 + rng.uniform(0, 0.04), bev="klein")
+        else:
+            q.box(LOAM, a, b, y0 + 0.4, y1 - 0.4, -0.2, 0.12 + rng.uniform(0, 0.04), bev="klein")
+    # eenvoudige verwering: vuil onderaan, wat mos, geen roet, ouderdom van het huis
+    for (mat, bev), bm in q.bms.items():
+        lay = bm.loops.layers.float_color.new(VC_NAME)
+        for f in bm.faces:
+            for loop in f.loops:
+                z = loop.vert.co.z
+                loop[lay] = (clamp(1.0 - smooth(-0.05, 0.6, z)), 0.15 * (1.0 - smooth(0.0, 0.5, z)), 0.0, c.age)
+        me = bpy.data.meshes.new("tmp")
+        bm.to_mesh(me)
+        bm.free()
+        p.bm(mat, bev).from_mesh(me)
+        bpy.data.meshes.remove(me)
+    c.fences = getattr(c, "fences", []) + fences
 
 
 def house_one(h, expo):
@@ -1117,8 +1602,11 @@ def house_one(h, expo):
     p = Part()
     hw, E = c.hw, c.E
     x_side_end = c.xf - (T_WALL if c.brick_front else 0.04)
+    c.side_vak_on = {s: (c.expo["l" if s < 0 else "r"] and not c.brick_front and c.storeys > 1 and c.side_vakwerk[s]
+                         and c.role is None) for s in (-1, 1)}
     for s in (-1, 1):                                                           # zijmuren
-        p.box(c.brick, c.xb, x_side_end, s * hw - (T_WALL if s > 0 else 0), s * hw + (0 if s > 0 else T_WALL), PLINTH, E)
+        top_s = c.gf if c.side_vak_on[s] else E
+        p.box(c.brick, c.xb, x_side_end, s * hw - (T_WALL if s > 0 else 0), s * hw + (0 if s > 0 else T_WALL), PLINTH, top_s)
     p.box(c.brick, c.xb, c.xb + T_WALL, -hw + T_WALL, hw - T_WALL, PLINTH, E)  # achtermuur (tussen de zijmuren)
     if not c.hip:
         if c.annex == 0 and c.expo["b"] and c.rng.random() < 0.3:                 # vakwerk achtergevel-top
@@ -1262,8 +1750,8 @@ def finalize(p, c):
         bm.normal_update()
 
 
-def collision(coll, c, off=0.0, start=0):
-    """Collision: romp en dak (en het achterhuis) als convexe vormen; `off` = verschuiving in Y (dubbele kap)."""
+def collision(coll, c, off=(0.0, 0.0), start=0):
+    """Collision: romp en dak (en het achterhuis) als convexe vormen, plus de vlechtheggen; `off` = verschuiving (x, y)."""
     hw, E = c.hw, c.E
     shapes = [[(x, y, z) for x in (c.xb, c.xf) for y in (-hw, hw) for z in (0.0, E)],
               [(x, y, z) for x in (c.xb, c.xf) for y, z in ((-hw, E), (hw, E), (0.0, E + c.rh))]]
@@ -1272,10 +1760,16 @@ def collision(coll, c, off=0.0, start=0):
         rh2 = hw * math.tan(math.radians(c.annex_pitch))
         shapes.append([(x, y, z) for x in (-c.L / 2, c.xb) for y in (-hw, hw) for z in (0.0, E2)])
         shapes.append([(x, y, z) for x in (-c.L / 2, c.xb) for y, z in ((-hw, E2), (hw, E2), (0.0, E2 + rh2))])
+    sg = -1.0 if getattr(c, "flip", False) else 1.0
+    shapes = [[(sg * (q[0] + off[0]), sg * (q[1] + off[1]), q[2]) for q in pts] for pts in shapes]
+    for (ax, ay), (bx, by) in getattr(c, "fences", []):                           # heggen staan al in huiscoördinaten
+        ln = math.hypot(bx - ax, by - ay)
+        nx, ny = -(by - ay) / ln * 0.06, (bx - ax) / ln * 0.06
+        shapes.append([(x + sx * nx, y + sx * ny, z) for x, y in ((ax, ay), (bx, by)) for sx in (-1, 1) for z in (-0.3, 1.2)])
     for i, pts in enumerate(shapes):
         bm = bmesh.new()
         for q in pts:
-            bm.verts.new((q[0], q[1] + off, q[2]))
+            bm.verts.new(q)
         bmesh.ops.convex_hull(bm, input=bm.verts)
         me = bpy.data.meshes.new(f"UCX_{coll.name}_{start + i:02d}")
         bm.to_mesh(me)
@@ -1293,32 +1787,43 @@ def build(max_n=None, only=None, out=OUT):
     for name, rgb in (("MI_Baksteen_Klein", (0.45, 0.2, 0.15)), ("MI_Baksteen_Groot", (0.42, 0.19, 0.14)),
                       ("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_Riet", (0.45, 0.4, 0.3)), ("MI_Pannen", (0.6, 0.25, 0.12)),
                       ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Leem", (0.6, 0.5, 0.35)),
-                      ("MI_Zandsteen", (0.62, 0.55, 0.42)), ("MI_IJzer", (0.1, 0.1, 0.11))):
+                      ("MI_Zandsteen", (0.62, 0.55, 0.42)), ("MI_IJzer", (0.1, 0.1, 0.11)),
+                      ("MI_Vlechtwerk", (0.35, 0.28, 0.18))):
         MATS[name] = material(name, rgb)
     data = json.loads(DATA.read_text(encoding="utf-8"))
     all_houses = data["houses"]
+    fps = plan_footprints(data)
+    if out == OUT:                                                                 # alleen bij de echte run vastleggen
+        PLAN_OUT.write_text(json.dumps({"bron": "Tools/Blender/generators/hattem_houses.py (plan_footprints)",
+                                        "weggelaten": sorted(i[-6:] for i, f in fps.items() if f["drop"]),
+                                        "panden": {i[-6:]: f for i, f in fps.items()}}, indent=1), encoding="utf-8")
     houses = all_houses[:max_n] if max_n else all_houses
     if only:
         houses = [h for h in all_houses if h["id"][-6:] in only]
+    dropped = [h["id"][-6:] for h in houses if fps[h["id"]]["drop"]]
+    houses = [h for h in houses if not fps[h["id"]]["drop"]]
+    print(f"[EW] voetprints: {sum(1 for f in fps.values() if f['trims'])} bijgesneden, weggelaten: {dropped}, "
+          f"tuinen: {sum(len(f.get('gardens', [])) for f in fps.values())}")
     stats = {}
     for h in houses:
         coll = bpy.data.collections.new(f"SM_Huis_{h['id'][-6:]}")
         bpy.context.scene.collection.children.link(coll)
         coll.instance_offset = (0, 0, 0)
-        p, plans = house(h, exposure(h, all_houses))
+        p, plans = house(h, fps[h["id"]])
         p.to_collection(coll)
         n_ucx = 0
         for c, off in plans:
             n_ucx += collision(coll, c, off, n_ucx)
             stats[c.facade] = stats.get(c.facade, 0) + 1
         coll["ew_plan"] = " + ".join(f"{c.facade}|{c.roof}|{c.storeys} lagen|{c.role or '-'}|deur={c.door_kind}|"
-                                     f"vrij={''.join(k for k, v in c.expo.items() if v)}|ouderdom={c.age}" for c, _ in plans)
+                                     f"vrij={''.join(k for k in 'lrb' if c.expo[k])}|ouderdom={c.age}" for c, _ in plans)
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
     print(f"[EW] {len(houses)} huizen -> {out} in {time.time() - t0:.0f} s; gevels: {stats}")
 
 
-argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-build(int(argv[argv.index("--max") + 1]) if "--max" in argv else None,
-      set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None,
-      Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT)
+if __name__ == "__main__":
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    build(int(argv[argv.index("--max") + 1]) if "--max" in argv else None,
+          set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None,
+          Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT)

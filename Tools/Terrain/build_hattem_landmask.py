@@ -157,6 +157,7 @@ def enk_en_heide(h, water, forest, sand, path, town, farms, X0, Y1, rng_seed=153
 GEVEL_STROOK_M = (0.30, 0.50)    # volle vuile strook langs de gevel (min..max, met ruis)
 GEVEL_UITLOOP_M = 0.45           # daarna in zoveel meter terug naar de bodem eromheen
 TOREN_DIAM_M = 7.0               # blokmodeltorens (setup_hattem_blockout.py: SM_Blockout_Tower 7 x 7 m)
+WALLS_V2_TOWER_R = 4.3           # ronde toren v2 op maaiveld (hattem_walls.py: straal 4,0 + tufstenen talud)
 
 
 def rect_poly(cx, cy, L, Wd, ang_deg):
@@ -190,13 +191,28 @@ def gevelstrook(blk, X0, Y1, W, H, size):
         d.polygon([p(*q) for q in rect_poly(*c["center"], *c["size"], c["yaw_deg"])], fill=255)
     if blk.get("church"):
         d.polygon([p(*q) for q in blk["church"]["footprint"]], fill=255)
-    r = TOREN_DIAM_M / 2
-    for t in blk.get("towers", []):
-        tx, ty = p(*t["pos"])
-        d.ellipse([tx - r / sx, ty - r / sy, tx + r / sx, ty + r / sy], fill=255)
-    ring = [p(*q) for q in blk["ring"]]
-    wall_px = max(1, int(round(blk["wall"]["thickness"] / ((sx + sy) / 2))))
-    d.line(ring + ring[:1], fill=255, width=wall_px, joint="curve")
+    walls_v2 = T / "walls.json"                                 # muur + torens v2 (build_hattem_walls.py, 2026-11-07)
+    if walls_v2.exists():
+        wv = json.loads(walls_v2.read_text(encoding="utf-8"))
+        # muur: binnenkant pijlers -0,75 m .. talud op maaiveld +1,9 m (buiten = links van de looprichting)
+        rg = blk["ring"]
+        for (x1, y1), (x2, y2) in zip(rg, rg[1:] + rg[:1]):
+            L = math.hypot(x2 - x1, y2 - y1)
+            nx, ny = -(y2 - y1) / L, (x2 - x1) / L
+            d.polygon([p(x1 + nx * o, y1 + ny * o) for o in (-0.75, 1.9)] +
+                      [p(x2 + nx * o, y2 + ny * o) for o in (1.9, -0.75)], fill=255)
+        r = WALLS_V2_TOWER_R
+        for t in wv["towers"]:
+            tx, ty = p(*t["rd"])
+            d.ellipse([tx - r / sx, ty - r / sy, tx + r / sx, ty + r / sy], fill=255)
+    else:
+        r = TOREN_DIAM_M / 2
+        for t in blk.get("towers", []):
+            tx, ty = p(*t["pos"])
+            d.ellipse([tx - r / sx, ty - r / sy, tx + r / sx, ty + r / sy], fill=255)
+        ring = [p(*q) for q in blk["ring"]]
+        wall_px = max(1, int(round(blk["wall"]["thickness"] / ((sx + sy) / 2))))
+        d.line(ring + ring[:1], fill=255, width=wall_px, joint="curve")
     foot = np.asarray(img) > 0
     dist = ndimage.distance_transform_edt(~foot, sampling=(sy, sx))      # meter tot de dichtstbijzijnde gevel
     w0 = GEVEL_STROOK_M[0] + (GEVEL_STROOK_M[1] - GEVEL_STROOK_M[0]) * smooth_noise((size, size), 6, 21)

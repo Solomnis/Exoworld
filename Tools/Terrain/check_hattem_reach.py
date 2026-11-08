@@ -2,6 +2,20 @@ import json,math,numpy as np,sys
 from scipy import ndimage
 b=json.load(open('Art/Terrain/Hattem_1535/blockout.json',encoding='utf-8'))
 ring=b['ring']; H=b['houses']
+# --v2: huizen zoals hattem_houses.py ze bouwt (huizen_v2.json: bijgesneden rechthoek, weggelaten, omgedraaid)
+V2=None
+if '--v2' in sys.argv:
+    V2=json.load(open('Art/Terrain/Hattem_1535/huizen_v2.json',encoding='utf-8'))['panden']
+    H2=[]
+    for h in H:
+        f=V2[h['id'][-6:]]
+        if f['drop']: continue
+        x0_,x1_,y0_,y1_=f['box']; ang=h['yaw_deg']+(180 if h.get('front',1)<0 else 0); a_=math.radians(ang)
+        u,v=(x0_+x1_)/2,(y0_+y1_)/2
+        h=dict(h,center=[h['center'][0]+u*math.cos(a_)-v*math.sin(a_),h['center'][1]+u*math.sin(a_)+v*math.cos(a_)],
+               length=x1_-x0_,width=y1_-y0_,yaw_deg=ang,front=(-1 if f.get('flip') else 1),zijdeur=f.get('zijdeur'))
+        H2.append(h)
+    H=H2
 xs=[p[0] for p in ring]; ys=[p[1] for p in ring]
 x0,x1,y0,y1=min(xs)-5,max(xs)+5,min(ys)-5,max(ys)+5
 res=0.25
@@ -41,7 +55,8 @@ for h in H:
         aa=math.radians(h['yaw_deg']+90*side); half=(h['length'] if side%2==0 else h['width'])/2
         sides.append(any(reach(cx+math.cos(aa)*(half+d),cy+math.sin(aa)*(half+d)) for d in (0.8,1.2,1.8,2.5)))
     fi=0 if h.get('front',1)>0 else 2
-    if not sides[fi]:
+    zd=h.get('zijdeur'); ok_side=zd is not None and sides[3 if zd=='l' else 1]
+    if not sides[fi] and not ok_side:
         bad.append((h['id'],h['facade'],h.get('roof'),h['eave'],"zijden bereikbaar:"+"".join("x" if s else "-" for s in sides),ue(cx,cy),h.get('role')))
 print(len(bad),"huizen: voorgevel niet bereikbaar")
 for x in bad: print(*x)

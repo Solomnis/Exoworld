@@ -50,6 +50,15 @@ Hoefer, *De rekeningen der stad Hattem 1460–1487* (1895), met zijn toelichting
   Dorppoort), cleyne toirnken, Knoekertstoren, Vryentoren, Zwanehansentoren, Strengtoren, Bourgondische toren,
   Bolwerkstoren, Lenartstoren, **Verkentoren** (zuidoosthoek), Nyentoren. De namen wisselden; de meeste plekken
   zijn geschat.
+- **Muurwerk (aanvulling 2026-11-07, muren v2):** de *Voorloopige lijst* (1915, Gelderland) noemt "overblijfselen der
+  oude ommuring (XV, verhoogd XVI d)" tussen de voormalige Hoenwaardsche poort en het kasteel, met een steen "1582":
+  een 15e-eeuwse bakstenen muur, in de 16e eeuw verhoogd ✅. Hoe de bovenbouw eruitzag (weergang, kantelen, overdekt?) en
+  hoe de torens eruitzagen is niet overgeleverd ❓. **Keuze** (naar Elburg, Zwolle, Kampen, Amersfoort ❓): baksteen op
+  een tufstenen voet met talud aan de grachtzijde, muurbogen tussen steunpijlers aan de stadszijde die een **open
+  weergang** dragen, borstwering met kantelen en schietsleuven; ronde halfuitspringende torens met een kegeldak van leien.
+  Grachtbruggen: houten jukbruggen met een ophaalbrug bij de hoofdpoorten; de overgang gracht -> Streng als (bakstenen)
+  sluisbrug ("den dam in den Streng buten der Dijckpoirt") ❓. Zie `Tools/Blender/generators/hattem_walls.py` en
+  `hattem_bridges.py`. Bron: https://dbnl.org/tekst/_voo016voor02_01/_voo016voor02_01_0053.php
 - **Water:** een **natte gracht** rondom, **dubbel** tussen de Nieuwstadpoort en de Dijkpoort (Van Deventer).
   Langs de oostmuur loopt de **Grift of Streng**. De **schuttersdoelen** liggen tussen de grachten.
 - **Kasteel (Huis des hertogs):** in de **zuidwesthoek**, binnen de muur, met een **eigen gracht**, gescheiden
