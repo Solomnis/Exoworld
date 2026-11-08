@@ -301,6 +301,21 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] *(toegevoegd 2026-11-08)* **Beschoeiing** oogt als losse balken op de oever -> echte palen + planken in de oever;
       pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
 - [ ] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
+#### Feedback gebruiker 2026-11-08 (`Feedback/8-11-2026/`, 13 screenshots + BugIt-posities in `Saved/BugIt/`)
+*Posities (BugItGo X Y Z) staan per screenshot in `Feedback/8-11-2026/_STATUS.txt`; daar ook de stand per punt.*
+- [ ] **Huizen onder water / half in de grond** (5 screenshots, westelijk deel van de stad rond X -9300..-400,
+      Y 2700..6700): water tussen de huizen en een huis boven een kuil. Vermoedelijk één oorzaak: maaiveld lager dan
+      het waterpeil sinds de grachtwijziging -> eerst onderzoeken, dan terrein/water-masker herstellen.
+- [ ] **Grond tegen de brug** loopt in scherpe driehoekige punten tegen het metselwerk (8219, -13191)
+- [ ] **Zweven met zwemanimatie** bij de brug: zwemzone en waterhoogte kloppen niet met elkaar (10626, -12989)
+- [ ] **Planten op hellingen** staan haaks op de helling i.p.v. recht omhoog (scatter: uitlijning op de normaal uit
+      voor riet/gras/bloemen; 10546, -12553)
+- [ ] **Spleet tussen twee muurstukken** van de stadsmuur (10022, -11119)
+- [ ] **Toren: belichting** in de deuropening overbelicht met twee felle lichtbollen; **het regent binnen** in de
+      holle toren (regen afschermen onder dak/binnen) (19278, 1507)
+- [ ] **Vast na klimmen:** aan de dakrand hangen zonder op te kunnen klimmen of los te laten (12530, 100)
+- [ ] **Meshes in elkaar** bij een fundering: balken, stoepjes en trapje door elkaar (-429, 4440)
+- [ ] **Melding "Missing Project Settings"** rechtsonder in beeld uitzoeken en oplossen
 - [ ] *(toegevoegd 2026-11-08, gebruiker)* **Zwemanimatie verfijnen:** benen bewegen nu mee; de zwemslag nog
       natuurlijker maken (armen en benen in één ritme, romp en hoofd mee, rustig drijven vs. snel zwemmen, overgang
       van lopen naar zwemmen en terug). Samen met het zweven boven het water bij de brug (feedback 8-11).
