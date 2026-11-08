@@ -301,6 +301,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] *(toegevoegd 2026-11-08)* **Beschoeiing** oogt als losse balken op de oever -> echte palen + planken in de oever;
       pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
 - [ ] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
+- [ ] *(toegevoegd 2026-11-08, gebruiker)* **Zwemanimatie verfijnen:** benen bewegen nu mee; de zwemslag nog
+      natuurlijker maken (armen en benen in één ritme, romp en hoofd mee, rustig drijven vs. snel zwemmen, overgang
+      van lopen naar zwemmen en terug). Samen met het zweven boven het water bij de brug (feedback 8-11).
 - [ ] *(toegevoegd 2026-11-08, wens gebruiker: "de nieuwe huizen zien er al mooi uit"; pas oppakken als de punten
       hierboven klaar zijn)* **Alle modellen v3: organischer en realistischer** — elk model nog een ronde: huizen,
       stadsmuur en torens, poorten, kasteel, bruggen, beschoeiing, rekwisieten (markt, put, kuipen), kerk en molen.
@@ -312,10 +315,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
 - [x] **Modder zonder schoenafdrukken:** Modder = Poly Haven `mud_forest` (blad, takjes, geen zolen) i.p.v. brown_mud_02
       (2026-11-06; opname buiten de Dijkpoort: geen afdrukken meer)
-- [ ] **Zwemmen: benen** bewegen niet (stijf naar beneden gestrekt), alleen de armen -> echte zwemslag met beenslag
+- [x] **Zwemmen: benen** bewegen niet (stijf naar beneden gestrekt), alleen de armen -> echte zwemslag met beenslag
       *(2026-11-06: de animatie heeft wel beenslag (kuit 50°, dij 20°); de GASP-graph overschrijft de benen na de slot ->
       UEWAnimInstance zet de beenbotten nu na de hele graph terug uit de zwemanimatie. Opnames in de IJssel: benen achter
       het lichaam en in beweging (beenslag). Gebruiker beoordeelt.)*
+      *(2026-11-08: gebruiker bevestigt dat de benen meebewegen; verfijning staat bij de feedbackpunten.)*
 - [ ] **NPC-loopanimatie:** NPC's lijken heel snel kleine stapjes te zetten -> natuurlijk lopen (motion matching/
       versnelling bij AI-paden) *(2026-11-06: bUseAccelerationForPaths + bRequestedMoveUseAcceleration aan; gebruiker beoordeelt)*
 - [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken (**bezig**)
