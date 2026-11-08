@@ -4,6 +4,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-08 — Sessie 16: roadmap-aanvulling
+- Gebruiker tevreden over de nieuwe huizen; vraagt een v3-ronde voor alle modellen (organischer, realistischer).
+  Alleen in de roadmap gezet (feedbacksectie fase 2, na de open punten); er is nog niets aan gebouwd.
+
 ## 2026-11-08 — Sessie 15 (vervolg): feedback van de gebruiker (31 screenshots)
 - Gebruiker vulde `Feedback/7-11-2026/` met screenshots; naam = uitleg. Verdeeld over 5 agents (huizen, muren/bruggen,
   ontwerp, programmer, materialen). Feedback-map niet in git (66 MB), wel de punten in de roadmap.

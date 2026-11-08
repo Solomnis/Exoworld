@@ -301,6 +301,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] *(toegevoegd 2026-11-08)* **Beschoeiing** oogt als losse balken op de oever -> echte palen + planken in de oever;
       pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
 - [ ] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
+- [ ] *(toegevoegd 2026-11-08, wens gebruiker: "de nieuwe huizen zien er al mooi uit"; pas oppakken als de punten
+      hierboven klaar zijn)* **Alle modellen v3: organischer en realistischer** — elk model nog een ronde: huizen,
+      stadsmuur en torens, poorten, kasteel, bruggen, beschoeiing, rekwisieten (markt, put, kuipen), kerk en molen.
+      Doel: niets meer recht of "uit een doos": scheve, doorgezakte en uitgesleten lijnen, onregelmatige stenen en
+      planken, afgeronde randen, gebruiks- en ouderdomssporen, meer variatie per exemplaar. Bouwt voort op
+      "Gebouwen realistischer (v2)" en "Rekwisieten realistischer (v2)" verderop; per model een voor/na-opname.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
