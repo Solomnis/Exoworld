@@ -662,16 +662,29 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 					FCollisionQueryParams Q(SCENE_QUERY_STAT(EWRainRoof), false, PC->GetPawn());
 					FHitResult Hit;
 					const bool bWasCovered = bCovered;
+					const bool bWasEnclosed = bEnclosed;
 					bCovered = GetWorld()->LineTraceSingleByChannel(Hit, CamLoc, CamLoc + FVector(0.f, 0.f, 3000.f), ECC_Visibility, Q);
-					if (bCovered != bWasCovered)
+					// binnen (feedback 8-11-2026: het regende in de holle toren): ook 2,5 m rondom een dak. Onder een luifel of
+					// in een poort is dat niet zo; daar blijft 10% van de druppels (de open lucht ernaast blijft zichtbaar nat).
+					bEnclosed = bCovered;
+					for (int32 i = 0; i < 4 && bEnclosed; ++i)
 					{
-						UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] regen: %s (camera %s%s)"), bCovered ? TEXT("overdekt") : TEXT("open lucht"),
+						// eerst opzij: staat daar een muur, dan is die kant dicht; anders daar recht omhoog naar een dak zoeken
+						const FVector Side = CamLoc + FRotator(0.f, 90.f * i, 0.f).Vector() * 250.f;
+						FHitResult SideHit;
+						bEnclosed = GetWorld()->LineTraceSingleByChannel(SideHit, CamLoc, Side, ECC_Visibility, Q)
+							|| GetWorld()->LineTraceSingleByChannel(SideHit, Side, Side + FVector(0.f, 0.f, 3000.f), ECC_Visibility, Q);
+					}
+					if (bCovered != bWasCovered || bEnclosed != bWasEnclosed)
+					{
+						UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] regen: %s (camera %s%s)"),
+							bEnclosed ? TEXT("binnen") : (bCovered ? TEXT("overdekt") : TEXT("open lucht")),
 							*CamLoc.ToCompactString(), bCovered ? *FString::Printf(TEXT(", dak %s"), *GetNameSafe(Hit.GetActor())) : TEXT(""));
 					}
 				}
-				RoofCover = FMath::FInterpTo(RoofCover, bCovered ? 1.f : 0.f, GetWorld()->GetDeltaSeconds(), 3.f);
+				RoofCover = FMath::FInterpTo(RoofCover, bEnclosed ? 1.f : (bCovered ? 0.9f : 0.f), GetWorld()->GetDeltaSeconds(), 3.f);
 				RainParticles->SetVariableFloat(FName(TEXT("SpawnRateMultiplyer")),
-					Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread() * (1.f - 0.9f * RoofCover));   // Regen = 1x, Storm = 1,25x
+					Current.Rain / 0.8f * CVarEWRainDensity.GetValueOnGameThread() * (1.f - RoofCover));   // Regen = 1x, Storm = 1,25x
 				if (!RainParticles->IsActive())
 				{
 					RainParticles->Activate(true);

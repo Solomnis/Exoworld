@@ -237,10 +237,13 @@ void AEWCharacter::DoJumpStart()
 	{
 		return;
 	}
-	// aan een richel: optrekken
+	// aan een richel: optrekken; kan dat niet (schuin dak, te weinig ruimte), dan loslaten zodat je nooit vastzit
 	if (Climb->IsClimbing())
 	{
-		Climb->TryClimbUp();
+		if (!Climb->TryClimbUp() && Climb->IsHanging())
+		{
+			Climb->Drop();
+		}
 		return;
 	}
 	// tijdens het uitlijnen of een oppak-animatie: niet springen (vecht met de uitlijning)

@@ -207,6 +207,11 @@ void UEWClimbComponent::HandleMoveInput(float Right, float Forward)
 	{
 		TryClimbUp();
 	}
+	// achteruit = loslaten (feedback 8-11-2026: onder een schuin dak kon je niet op en ook niet los, behalve met C)
+	else if (Forward < -0.6f && FMath::Abs(Right) < 0.5f)
+	{
+		Drop();
+	}
 	else if (FMath::Abs(Right) > 0.5f)
 	{
 		StartShimmy(FMath::Sign(Right));
@@ -285,13 +290,13 @@ void UEWClimbComponent::OnShimmyEnded(UAnimMontage* Montage, bool bInterrupted)
 	}
 }
 
-void UEWClimbComponent::TryClimbUp()
+bool UEWClimbComponent::TryClimbUp()
 {
 	ACharacter* Character = GetCharacter();
 	if (State != EEWClimbState::Hanging || !ClimbUp)
 	{
 		UE_LOG(LogExoworld, Log, TEXT("Optrekken kan niet: toestand %d"), static_cast<int32>(State));
-		return;
+		return false;
 	}
 
 	// past de staande capsule bovenop?
@@ -305,7 +310,7 @@ void UEWClimbComponent::TryClimbUp()
 	{
 		UE_LOG(LogExoworld, Log, TEXT("Optrekken kan niet: bovenop staat %s in de weg (plek %s)"),
 			Blocking.Num() > 0 ? *GetNameSafe(Blocking[0].GetActor()) : TEXT("iets"), *StandOnTop.ToCompactString());
-		return;
+		return false;
 	}
 
 	State = EEWClimbState::ClimbingUp;
@@ -322,6 +327,7 @@ void UEWClimbComponent::TryClimbUp()
 	{
 		OnClimbUpEnded(nullptr, true);
 	}
+	return true;
 }
 
 void UEWClimbComponent::OnClimbUpEnded(UAnimMontage* Montage, bool bInterrupted)

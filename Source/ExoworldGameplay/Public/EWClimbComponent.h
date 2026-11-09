@@ -89,6 +89,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Climb")
 	bool IsClimbing() const { return State != EEWClimbState::None; }
+	bool IsHanging() const { return State == EEWClimbState::Hanging; }
 
 	UFUNCTION(BlueprintPure, Category = "Climb")
 	EEWClimbState GetState() const { return State; }
@@ -100,11 +101,11 @@ public:
 	/** Grijpt de richel vóór het personage (120-190 cm boven de voeten) en trekt zich meteen op (bijv. bovenaan een ladder). */
 	bool GrabLedgeAndClimbUp();
 
-	/** Beweeginvoer tijdens het hangen: links/rechts = schuiven, vooruit = optrekken. */
+	/** Beweeginvoer tijdens het hangen: links/rechts = schuiven, vooruit = optrekken, achteruit = loslaten. */
 	void HandleMoveInput(float Right, float Forward);
 
 	UFUNCTION(BlueprintCallable, Category = "Climb")
-	void TryClimbUp();
+	bool TryClimbUp();
 
 	UFUNCTION(BlueprintCallable, Category = "Climb")
 	void Drop();

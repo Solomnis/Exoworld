@@ -4,6 +4,29 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-09 — Sessie 17: feedbackpunten 8-11 (gebruiker: "werk dat uit", met 13% weeklimiet)
+- **Huizen in de gracht:** de kasteelgracht loopt door BAG-percelen van na 1535. `build_hattem_blockout.py` laat nu huizen
+  weg waarvan de voetprint in het water (+4 m oever/talud) of onder 2,0 m NAP ligt -> 14 huizen rond het kasteel weg
+  (257 in blockout.json; 240 geplaatst). Daarna in de editor: blockout, markt `--no-import`, lichten. Gecontroleerd in -game.
+- **Planten op hellingen:** `align_to_surface` alleen nog voor Steentjes (`SURFACE_ALIGNED` in setup_landscape_material.py).
+- **Spleet muurhoek:** hoekstukken per 1 graad (was 5: tot 2,5 graden fout) + rechte stukken 5 cm in het hoekstuk
+  (`CORNER_STEP`, `CORNER_OVERLAP` in build_hattem_walls.py); 10 nieuwe SM_Muur_Hoek_*; walls opnieuw geplaatst.
+- **Doorkijk aardewerk/put:** `revolve()` (market_1535.py) en `lathe()` (props_1535.py) deden `recalc_face_normals`, wat open
+  schillen willekeurig omdraaide. Nu bepaalt de profielrichting de normaal (omhoog = buiten, omlaag = naar de as; lathe om
+  x/y is gespiegeld -> faces omdraaien). Potten kregen een echte binnenwand + binnenbodem, kuip/kaarsschaal dicht.
+  Meting met lijnen uit 26 richtingen per asset: props 62 -> 3 achterkanten (rest: onderkant, onzichtbaar).
+- **Regen binnen:** naast 'overdekt' nu 'binnen' (dak boven de camera én 2,5 m rondom, of een muur ertussen) -> geen druppels.
+- **Vast aan dakrand:** springen = optrekken of, als dat niet kan, loslaten; achteruit = loslaten (`TryClimbUp` geeft bool).
+  Gebouwd, nog NIET in het spel getest.
+- **Missing Project Settings:** de MetaHuman-assetrichtlijn eist ook `r.SkinCache.BlendUsingVertexColorForRecomputeTangents=2`
+  en `SkeletalMesh.UseExperimentalChunking=1` (uitgelezen via `unreal.AssetGuideline`) -> in DefaultEngine.ini. Melding nog
+  niet opnieuw bekeken in de editor.
+- **Les:** de editor crashte (GPU-paginafout) tijdens setup_landscape_material.py -> in -game een dambord-landschap.
+  Opnieuw draaien loste het op. Na een crash in een landschapsscript altijd even in -game kijken.
+- **Open:** lichtplekken in de donkere toren zitten op de armen van het personage (niet de toren) -> uitzoeken.
+  Niet gedaan (te groot voor deze sessie): zwemanimatie, zweven bij de brug, grond tegen de brug, meshes in elkaar bij
+  de fundering, poorten/kasteel v2, beschoeiing.
+
 ## 2026-11-08 — Sessie 16: roadmap-aanvulling
 - Gebruiker tevreden over de nieuwe huizen; vraagt een v3-ronde voor alle modellen (organischer, realistischer).
   Alleen in de roadmap gezet (feedbacksectie fase 2, na de open punten); er is nog niets aan gebouwd.

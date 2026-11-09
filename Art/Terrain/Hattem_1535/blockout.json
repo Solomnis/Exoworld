@@ -1150,25 +1150,6 @@
   },
   {
    "center": [
-    201215.82,
-    498718.75
-   ],
-   "length": 10.73,
-   "width": 9.29,
-   "yaw_deg": 177.03,
-   "eave": 5.5,
-   "pitch": 50.0,
-   "bouwjaar": 1989,
-   "area": 66.3,
-   "id": "0244100000005877",
-   "front": -1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 5877
-  },
-  {
-   "center": [
     201216.24,
     498726.86
    ],
@@ -1433,25 +1414,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 5897
-  },
-  {
-   "center": [
-    201229.59,
-    498716.67
-   ],
-   "length": 17.25,
-   "width": 6.3,
-   "yaw_deg": 85.49,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1980,
-   "area": 102.2,
-   "id": "0244100000005898",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 5898
   },
   {
    "center": [
@@ -2310,25 +2272,6 @@
   },
   {
    "center": [
-    201272.82,
-    498752.91
-   ],
-   "length": 22.63,
-   "width": 5.83,
-   "yaw_deg": 78.9,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1650,
-   "area": 126.8,
-   "id": "0244100000005992",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 5992
-  },
-  {
-   "center": [
     201435.86,
     498668.72
    ],
@@ -2481,25 +2424,6 @@
   },
   {
    "center": [
-    201281.46,
-    498683.58
-   ],
-   "length": 13.4,
-   "width": 8.48,
-   "yaw_deg": -179.1,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1991,
-   "area": 87.6,
-   "id": "0244100000006011",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 6011
-  },
-  {
-   "center": [
     201436.67,
     498757.85
    ],
@@ -2592,25 +2516,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 6023
-  },
-  {
-   "center": [
-    201287.83,
-    498700.09
-   ],
-   "length": 13.12,
-   "width": 7.33,
-   "yaw_deg": 70.91,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1850,
-   "area": 80.2,
-   "id": "0244100000006025",
-   "front": 1,
-   "facade": "trapgevel",
-   "roof": "pannen",
-   "chimney": false,
-   "seed": 6025
   },
   {
    "center": [
@@ -2747,25 +2652,6 @@
   },
   {
    "center": [
-    201291.38,
-    498684.12
-   ],
-   "length": 8.46,
-   "width": 7.12,
-   "yaw_deg": -84.73,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1991,
-   "area": 59.6,
-   "id": "0244100000006043",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 6043
-  },
-  {
-   "center": [
     201294.55,
     498669.68
    ],
@@ -2896,25 +2782,6 @@
    "roof": "pannen",
    "chimney": false,
    "seed": 6058
-  },
-  {
-   "center": [
-    201301.05,
-    498701.48
-   ],
-   "length": 13.37,
-   "width": 6.49,
-   "yaw_deg": -112.92,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1983,
-   "area": 70.7,
-   "id": "0244100000006060",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 6060
   },
   {
    "center": [
@@ -3314,25 +3181,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 6101
-  },
-  {
-   "center": [
-    201274.99,
-    498679.36
-   ],
-   "length": 8.87,
-   "width": 8.8,
-   "yaw_deg": 50.14,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1992,
-   "area": 75.6,
-   "id": "0244100000010890",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": false,
-   "seed": 10890
   },
   {
    "center": [
@@ -4229,25 +4077,6 @@
   },
   {
    "center": [
-    201248.76,
-    498747.02
-   ],
-   "length": 5.53,
-   "width": 5.39,
-   "yaw_deg": 82.81,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 2024,
-   "area": 29.7,
-   "id": "0244100000014517",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 14517
-  },
-  {
-   "center": [
     201344.89,
     498803.1
    ],
@@ -4267,25 +4096,6 @@
   },
   {
    "center": [
-    201248.07,
-    498741.62
-   ],
-   "length": 5.39,
-   "width": 5.37,
-   "yaw_deg": -7.19,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 2024,
-   "area": 28.9,
-   "id": "0244100000014518",
-   "front": 1,
-   "facade": "hout",
-   "roof": "pannen",
-   "chimney": false,
-   "seed": 14518
-  },
-  {
-   "center": [
     201415.83,
     498843.66
    ],
@@ -4302,25 +4112,6 @@
    "roof": "pannen",
    "chimney": false,
    "seed": 11753
-  },
-  {
-   "center": [
-    201247.4,
-    498736.29
-   ],
-   "length": 5.39,
-   "width": 5.37,
-   "yaw_deg": -7.19,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 2024,
-   "area": 29.0,
-   "id": "0244100000014519",
-   "front": 1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 14519
   },
   {
    "center": [
@@ -4362,25 +4153,6 @@
   },
   {
    "center": [
-    201246.72,
-    498730.9
-   ],
-   "length": 5.49,
-   "width": 5.39,
-   "yaw_deg": 82.82,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 2024,
-   "area": 29.6,
-   "id": "0244100000014520",
-   "front": -1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 14520
-  },
-  {
-   "center": [
     201482.88,
     498735.17
    ],
@@ -4397,25 +4169,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 6703
-  },
-  {
-   "center": [
-    201260.54,
-    498741.93
-   ],
-   "length": 14.85,
-   "width": 8.23,
-   "yaw_deg": 80.82,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 2024,
-   "area": 122.2,
-   "id": "0244100000014521",
-   "front": -1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 14521
   },
   {
    "center": [
@@ -5404,25 +5157,6 @@
    "roof": "riet",
    "chimney": true,
    "seed": 10536
-  },
-  {
-   "center": [
-    201242.17,
-    498739.79
-   ],
-   "length": 7.01,
-   "width": 4.62,
-   "yaw_deg": 83.95,
-   "eave": 6.0,
-   "pitch": 50.0,
-   "bouwjaar": 1917,
-   "area": 32.4,
-   "id": "0244100000010655",
-   "front": -1,
-   "facade": "hout",
-   "roof": "riet",
-   "chimney": true,
-   "seed": 10655
   },
   {
    "center": [

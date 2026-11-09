@@ -124,6 +124,8 @@ private:
 	float RoofCover = 0.f;
 	float RoofCheckTimer = 0.f;
 	bool bCovered = false;
+	/** Ook rondom (2,5 m) een dak: binnen (toren, huis). Dan helemaal geen druppels rond de camera. */
+	bool bEnclosed = false;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> WeatherMPC;
 	UPROPERTY(Transient) TObjectPtr<AActor> RainActor;
 	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> RainNear;

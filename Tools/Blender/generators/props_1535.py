@@ -60,7 +60,10 @@ def lathe(profile, seg=24, cap_top=False, cap_bottom=True, center=(0, 0, 0), axi
         bm.faces.new(list(reversed(rings[0])))
     if cap_top:
         bm.faces.new(rings[-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # Richting uit de opbouw (geen recalc_face_normals: die draaide open schillen willekeurig om -> doorkijk, feedback
+    # 7/8-11-2026): profiel omhoog = normaal naar buiten, omlaag = naar de as. Om de y- of x-as is de vorm gespiegeld.
+    if axis != "z":
+        bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
     return bm
 
 
@@ -117,7 +120,8 @@ def ton():
 def kuip():
     a = Asset("SM_Prop_Kuip")
     a.add("MI_Eiken", lathe([(0.32, 0.0), (0.35, 0.2), (0.37, 0.42)], seg=20), "keep")
-    a.add("MI_Eiken", lathe([(0.34, 0.42), (0.33, 0.06)], seg=20, cap_bottom=True), "keep")             # binnenkant
+    # bovenrand, binnenkant en binnenbodem in één profiel (de bodemschijf zat eerst bovenop de opening, naar onderen)
+    a.add("MI_Eiken", lathe([(0.37, 0.42), (0.34, 0.42), (0.33, 0.06), (0.0001, 0.06)], seg=20, cap_bottom=False), "keep")
     for z in (0.08, 0.32):
         r = 0.32 + 0.05 * z / 0.42 + 0.01
         a.add("MI_IJzer", lathe([(r, z - 0.02), (r, z + 0.02)], seg=20, cap_bottom=False), "keep")
@@ -200,8 +204,11 @@ def pottery_items():
     ):
         a = Asset(name)
         a.add("MI_Aardewerk", lathe(prof, seg=18), "keep")
-        inner = [(max(r - 0.008, 0.01), z) for r, z in reversed(prof)][:3]
-        a.add("MI_Aardewerk", lathe(list(reversed(inner)), seg=18, cap_bottom=True), "keep")
+        # binnenwand (8 mm) van de rand omlaag naar de binnenbodem: normalen naar binnen/boven, zodat je van boven in de
+        # pot kijkt in plaats van erdoorheen
+        floor = prof[0][1] + 0.012
+        inner = [(max(r - 0.008, 0.01), max(z, floor)) for r, z in reversed(prof)] + [(0.0001, floor)]
+        a.add("MI_Aardewerk", lathe(inner, seg=18, cap_bottom=False), "keep")
         top = prof[-1][1]
         if extra == "oor":                                # oor (lus) aan de zijkant
             r = prof[len(prof) // 2][0]
@@ -259,7 +266,8 @@ def gereedschap():
 
 def kaars():
     a = Asset("SM_Prop_Kaars")
-    a.add("MI_IJzer", lathe([(0.06, 0.0), (0.06, 0.012), (0.01, 0.02), (0.008, 0.12), (0.05, 0.13), (0.05, 0.14)], seg=12), "keep")
+    a.add("MI_IJzer", lathe([(0.06, 0.0), (0.06, 0.012), (0.01, 0.02), (0.008, 0.12), (0.05, 0.13), (0.05, 0.14),
+                                  (0.045, 0.14), (0.045, 0.132), (0.0001, 0.132)], seg=12), "keep")   # schaaltje dicht
     a.add("MI_Linnen", lathe([(0.012, 0.14), (0.012, 0.32)], seg=10, cap_top=True), "keep")
     a.ucx(bm_box(-0.06, 0.06, -0.06, 0.06, 0, 0.32))
     a.done()

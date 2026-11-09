@@ -196,6 +196,11 @@ for _k, _code in list(GRASS_WEIGHT.items()):
 GRASS_WEIGHT["Akkerrand"] = GRASS_WEIGHT["Akkerrand"].replace("abs(M.a - 0.25) / 0.15", "abs(M.a - 0.1) / 0.1")
 
 
+# Planten groeien recht omhoog, ook op een helling (feedback 8-11-2026: riet/gras/bloemen stonden haaks op het talud);
+# alleen wat op de grond ligt volgt de helling.
+SURFACE_ALIGNED = {"Steentjes"}
+
+
 def make_grass_types():
     out = {}
     tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -213,7 +218,7 @@ def make_grass_types():
             for prop, val in (("grass_density", unreal.PerPlatformFloat(default=dens)),
                               ("start_cull_distance", unreal.PerPlatformInt(default=int(cull * 0.55))),
                               ("end_cull_distance", unreal.PerPlatformInt(default=cull)),
-                              ("random_rotation", True), ("align_to_surface", True),
+                              ("random_rotation", True), ("align_to_surface", name in SURFACE_ALIGNED),
                               ("scaling", unreal.GrassScaling.UNIFORM),
                               ("scale_x", unreal.FloatInterval(min=smin, max=smax))):
                 try:

@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-08 (sessie 15)
+**Laatst bijgewerkt:** 2026-11-09 (sessie 17)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -134,6 +134,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-09 (sessie 17):** feedback 8-11 grotendeels verwerkt (zie SESSION_LOG). Graag testen door de gebruiker:
+klimmen aan een dakrand (Spatie = op of los, S = los), of de melding 'Missing Project Settings' weg is, en de muurhoek.
+Nog open uit 8-11: lichtplekken op de armen in de toren, zwemmen/zweven bij de brug, grond tegen de brug, meshes bij fundering.
 **Stand 2026-11-07 (sessie 15, eind):** huizen v2, biodiversiteit v2, markt, code-review, boer-NPC klaar.
 1. Prestatie-vervolg (roadmap): Markt nu 59 fps / GPU 15,4 ms na TSR High + wolkenschaduw 256 in DoelPC; de huizen
    kosten maar ~3 ms (Nanite). Nog meten in het weiland, wolkschaduw-extent, logspam van de GASP-AnimBP.

@@ -33,7 +33,8 @@ TERRAIN = REPO / "Art/Terrain/Hattem_1535"
 
 UNIT = 2.5                      # m: kleinste module; 10 = 4 eenheden, 5 = 2 eenheden
 CORNER_HALF = 1.25              # m: een hoekstuk is 2 x 1,25 m (geknikt in het midden)
-CORNER_STEP = 5                 # graden: hoekstukken in stappen van 5 graden
+CORNER_STEP = 1                 # graden: hoekstukken per graad (was 5: tot 2,5 graden fout gaf een spleet, feedback 8-11-2026)
+CORNER_OVERLAP = 0.05           # m: rechte stukken lopen zo ver in het hoekstuk door (geen kier bij de restfout)
 CORNER_MIN = 2.5                # graden: kleinere knikken krijgen geen hoekstuk (de stukken overlappen een paar cm)
 TOWER_OFFSET = 1.0              # m: torenmidden ligt zoveel buiten de muurlijn (zelfde als hattem_walls.py)
 TOWER_R_OUT, TOWER_R_IN = 4.0, 2.9
@@ -262,8 +263,8 @@ def skipped_knick(i):
 
 
 for seg, (a, b, h, L, s0) in enumerate(SEGS):
-    lo = s0 + (CORNER_HALF if seg in corners else 0.0)
-    hi = s0 + L - (CORNER_HALF if (seg + 1) % N in corners else 0.0)
+    lo = s0 + (CORNER_HALF - CORNER_OVERLAP if seg in corners else 0.0)
+    hi = s0 + L - (CORNER_HALF - CORNER_OVERLAP if (seg + 1) % N in corners else 0.0)
     # uitsparingen die dit segment raken, gesorteerd
     hits = []
     for c0, c1, kind, name in cuts:

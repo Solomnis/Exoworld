@@ -116,7 +116,10 @@ def revolve(profile, seg=20, cap_bottom=True, cap_top=False, radial=None, center
             f = bm.faces.new(ring)
             for loop in f.loops:
                 loop[uv].uv = (loop.vert.co.x, loop.vert.co.y)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # Geen recalc_face_normals: bij open schillen (kom, binnenwand put, kruikhals) raadt Blender de richting per stuk en
+    # draaide hij hele banden om -> doorkijk (feedback 7/8-11-2026). De richting volgt uit de opbouw: de normaal staat links
+    # van de profielrichting, dus een profiel omhoog = naar buiten, omlaag/naar binnen = naar de as/omhoog; bodem omlaag,
+    # deksel omhoog.
     return bm
 
 
@@ -896,8 +899,11 @@ def aardewerk_stapel():
     kom(a, (0.32, -0.15, z0), 0.12, 0.08)
     # grape (driepoot) achteraan links
     gx, gy = -0.3, 0.19
-    a.add("MI_Aardewerk", revolve([(0.06, 0.08), (0.12, 0.12), (0.14, 0.2), (0.13, 0.28), (0.11, 0.3), (0.12, 0.32)], seg=16,
-                                  center=(gx, gy, z0)), uv="keep")
+    gprof = [(0.06, 0.08), (0.12, 0.12), (0.14, 0.2), (0.13, 0.28), (0.11, 0.3), (0.12, 0.32)]
+    a.add("MI_Aardewerk", revolve(gprof, seg=16, center=(gx, gy, z0)), uv="keep")
+    # binnenwand + binnenbodem (8 mm wand): anders keek je van boven door de open pot heen (feedback 7-11-2026)
+    a.add("MI_Aardewerk", revolve([(r - 0.008, z) for r, z in reversed(gprof)] + [(0.0001, 0.088)], seg=16, cap_bottom=False,
+                                  center=(gx, gy, z0)), "zacht", uv="keep")
     for k in range(3):
         t = TAU * k / 3
         a.add("MI_Aardewerk", rod((gx + 0.09 * math.cos(t), gy + 0.09 * math.sin(t), z0 + 0.12), (gx + 0.1 * math.cos(t), gy + 0.1 * math.sin(t), z0), 0.014, 6), "zacht")

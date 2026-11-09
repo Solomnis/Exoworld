@@ -208,6 +208,36 @@ def assign_house_types(houses):
                 h["roof"] = "pannen"                   # geen riet boven een smidsvuur
 
 
+WET_MARGIN_M = 4       # zoveel meter rond het water telt ook als nat: oever + talud (1:2..1:3 bij ~1,5 m diepte)
+MIN_GROUND_M = 2.0     # grachtpeil 1,7 m + 0,3 m: lager onder de voetprint = in de kuil van de gracht
+
+
+def in_water(h):
+    """Voetprint (deels) in het water (+ marge) of in een grachtkuil? Feedback 8-11-2026: de kasteelgracht loopt door
+    BAG-percelen van na 1535 (in 1535 lag daar de gracht om het Huis des hertogs). Leest de hoogtekaart en het
+    watermasker van build_hattem_heightmap.py; draai dit script dus daarna."""
+    import numpy as np
+    global _TERR
+    if "_TERR" not in globals():
+        d = REPO / "Art/Terrain/Hattem_1535"
+        meta = json.loads((d / "heightmap.json").read_text(encoding="utf-8"))
+        w, hh = meta["width_px"], meta["height_px"]
+        z = (np.fromfile(d / f"heightmap_{w}x{hh}.r16", dtype="<u2").reshape(hh, w).astype("f8") - 32768) / 128 \
+            * meta["zscale_cm"] / 100
+        _TERR = (meta["rd_top_left"], z, np.load(d / "water_mask.npy"))
+    (x0, y1), z, wm = _TERR
+    (cx, cy), L, W = h["center"], h["length"], h["width"]
+    a = math.radians(h["yaw_deg"]); c, s = math.cos(a), math.sin(a)
+    for i in range(9):
+        for j in range(7):
+            u, v = -L / 2 + L * i / 8, -W / 2 + W * j / 6
+            col, row = int(cx + u * c - v * s - x0), int(y1 - (cy + u * s + v * c))
+            if z[row, col] < MIN_GROUND_M or wm[row - WET_MARGIN_M:row + WET_MARGIN_M + 1,
+                                                  col - WET_MARGIN_M:col + WET_MARGIN_M + 1].any():
+                return True
+    return False
+
+
 def main():
     if "--download" in sys.argv or not BAG.exists():
         RAW.mkdir(parents=True, exist_ok=True)
@@ -254,6 +284,10 @@ def main():
         houses = [h for h in houses if not overlaps(h)]
         print(f"{before - len(houses)} huizen in de kerk weggelaten")
     assign_house_types(houses)
+    # na de typetoewijzing, zodat de overige huizen hun type/rol houden
+    wet = [h for h in houses if in_water(h)]
+    houses = [h for h in houses if h not in wet]
+    print(f"{len(wet)} huizen in water/op een grachttalud weggelaten: {', '.join(h['id'][-6:] for h in wet)}")
     data = {"source": "BAG (PDOK) + stadsrekeningen Hattem 1460-1487; zie docs/research/REFERENTIEBOEK_1500.md",
             "ring": RING, "wall": {"height": 7.0, "thickness": 1.5},
             "gates": [{"name": n, "pos": p, "note": t, **GATE_MODELS.get(n, {})} for n, p, t in GATES],
