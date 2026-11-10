@@ -32,6 +32,7 @@ Details staan in `docs/WORLD.md`.
 | Project | `C:\Users\jerem\OneDrive\Documenten\oefenen games\ExoWorld` (git, LFS actief). Het `.uproject` staat in de root |
 | Engine | UE 5.8.4: `C:\Program Files (x86)\UE_5.8` |
 | Blender | 5.2: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (headless: `blender -b -P script.py`) |
+| ImageMagick | 7.1.2 Q16-HDRI: `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe` (staat in PATH als `magick`; in een oude sessie het volledige pad gebruiken) |
 | IDE | Visual Studio Community 2022 |
 | GitHub | `gh` ingelogd als `Solomnis` (nog geen remote; pushen alleen na toestemming) |
 | CPU | Intel i7-9700K (8 cores / 8 threads) |
@@ -77,6 +78,25 @@ Wanneer een agent inzetten (agents kosten extra tokens en beginnen zonder contex
 - Geef een agent een volledige opdracht (doel, bestanden, hoe te controleren); agents committen niet zelf.
 - Algemeen: gebruik de UE 5.8-API (opzoeken in de engine-bron bij twijfel, geen deprecated functies) en pas
   bestanden zelf aan in plaats van de gebruiker te laten kopiëren/plakken.
+
+## Texture-pipeline (Blender + ImageMagick) — afspraak 2026-11-10
+Taakverdeling: **Blender maakt de inhoud, ImageMagick doet de nabewerking.** Alles via scripts in `Tools/`,
+zodat elke texture opnieuw te maken is (bron in `Art/Textures/`, eindresultaat geïmporteerd in `Content/`).
+- **Blender (inhoud):** procedurele shader-nodes (Voronoi, Noise, Musgrave, AO, randslijtage via Pointiness/Bevel)
+  headless **baken** naar Albedo/Normal/Roughness/AO/Height. Voor textures die op een model passen altijd op de
+  UV's van dat model baken. Dit is de kwaliteitsroute voor props, architectuur en personages.
+- **ImageMagick (nabewerking en eenvoudige procedurele maps):**
+  - ORM-packing: AO→R, Roughness→G, Metallic→B (`magick ao.png rough.png metal.png -combine T_X_ORM.png`).
+  - Normal map uit een heightmap (via Sobel/`-morphology Convolve`, met DirectX-groen voor Unreal: G omdraaien).
+  - Naadloos maken (offset ½ + randen blenden), formaat naar machten van 2 (512–4096), 8-bit sRGB voor `_D`,
+    lineair voor `_N`/`_ORM`.
+  - Varianten in batch (kleur/vuil/vocht per tijdperk), detail-/macro-variatiemaps, decals, UI-iconen.
+  - Eenvoudige terrein- en exoplaneet-oppervlakken: gelaagde `plasma:`/`fractal`-noise + kleurcurves (`-clut`).
+  - Controle: `magick identify` op formaat/bitdiepte/kanalen vóór import.
+- **Niet voor:** fotorealistische detailtextures (gebruik dan gescande materialen, bijv. Megascans via Fab, en
+  verwerk/pack die met ImageMagick).
+- Naamgeving volgens de conventies hieronder (`T_<Naam>_D/_N/_ORM`); texturebudget: let op VRAM ≤ ~6,5 GB
+  (standaard 2K, 4K alleen voor hero-assets).
 
 ## Conventies
 - De projectmap staat in OneDrive. De Unreal-cachemappen (Binaries, Intermediate, Saved, DDC) synchroniseren
