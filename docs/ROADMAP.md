@@ -115,6 +115,15 @@ zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrij
 Iedere fase eindigt met een **mijlpaal**: iets speelbaars of zichtbaars, plus een
 prestatiemeting die in git wordt vastgelegd.
 
+### Betaalde tools — regel *(toegevoegd door de gebruiker 2026-11-10)*
+- **Tot het spel bijna af is: alleen gratis tools** (Unreal, Blender, ImageMagick, ffmpeg, gratis Fab/Megascans,
+  enz.). Geen betaalde apps of abonnementen tussendoor, ook niet voor korte tijd.
+- Reden: betaalde apps (bijv. ElevenLabs, Substance, beeldgeneratie) zijn maandlicenties. Die wil de gebruiker
+  **één maand volledig benutten** in plaats van meerdere maanden steeds een beetje.
+- Werkwijze tot dan: werk met gratis placeholders (procedureel, Blender-bakes, ImageMagick). Noteer elke taak die
+  later met een betaalde tool beter kan in de lijst **"Betaalde-tools-maand"** onder FASE 11, zodat die maand
+  goed voorbereid en zonder zoekwerk afgewerkt kan worden.
+
 ### AI-team (agents) — doorlopend *(toegevoegd door de gebruiker 2026-11-04, uitgewerkt door Claude)*
 Rollen en wanneer ze in te zetten: `CLAUDE.md` (sectie AI-team) en `.claude/agents/`. Mappen per rol worden in de
 agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; dat is alleen de Unreal-MCP).
@@ -854,6 +863,10 @@ Het technische hart van het spel.
 - [ ] Hoofdverhaal uitschrijven tot het einde
 - [ ] Packaging, installer, crash reporting
 - [ ] Eventueel: Steam-pagina, trailer
+- [ ] **Betaalde-tools-maand** (pas als het spel bijna af is; zie "Betaalde tools — regel" bovenaan sectie 4):
+      één maand licenties nemen en in die maand alles uit de lijst hieronder afwerken. Lijst vooraf compleet
+      maken, met per taak de bestanden/placeholders die vervangen moeten worden.
+  - *(nog leeg; vul aan zodra een taak met een betaalde tool beter kan, bijv. stemmen/SFX via ElevenLabs)*
 
 ---
 
