@@ -118,5 +118,30 @@
       0.132,
       0.0851
     ]
+  },
+  "Eikenbalk": {
+    "id": "eikenbalk",
+    "name": "Eiken balk (naadvrij, uit Old Planks 02)",
+    "size_m": 2.0,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven), bewerkt met Tools/Textures/gen_trim_1535.py",
+    "url": "https://polyhaven.com/a/old_planks_02",
+    "pair_uv": 0.25,
+    "use": "MI_Eikenbalk: balken, stijlen, regels (nerf in de lengte, V langs de balk)"
+  },
+  "Kalk": {
+    "id": "kalk",
+    "name": "Witgekalkt leem (uit White Rough Plaster)",
+    "size_m": 2.0,
+    "resolution": "2k",
+    "authors": [
+      "Poly Haven"
+    ],
+    "license": "CC0 (Poly Haven), bewerkt met Tools/Textures/gen_trim_1535.py",
+    "url": "https://polyhaven.com/a/white_rough_plaster",
+    "use": "MI_Kalk: gekalkte lemen vakken in vakwerk"
   }
 }

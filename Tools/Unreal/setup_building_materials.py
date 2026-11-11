@@ -5,7 +5,8 @@ instantie per oppervlak, en M_EW_GlasInLood (ruitjes van lood, procedureel).
 Bronnen:  Art/Textures/Era1500/<naam>/T_<naam>_D/N/ARM.png + tile.json  (Tools/Textures/gen_materials_1535.py)
           Art/Textures/Shared/Bouw/<id>/... + sources.json  (Tools/Textures/download_building_textures.py, Poly Haven CC0)
 Instanties (namen = materiaalslots in Blender): MI_Baksteen_Klein, MI_Baksteen_Groot, MI_Riet, MI_Pannen,
-MI_Tufsteen, MI_Leien, MI_Zandsteen, MI_Eiken, MI_Leem, MI_GlasInLood.  Meshes hebben UV's op wereldmaat (1 UV = 1 m).
+MI_Tufsteen, MI_Leien, MI_Zandsteen, MI_Eiken, MI_Leem, MI_GlasInLood, en sinds v3 MI_Eikenbalk en MI_Kalk
+(texturen: Tools/Textures/gen_trim_1535.py).  Meshes hebben UV's op wereldmaat (1 UV = 1 m).
 Weer: bestaat MF_EW_Nat (setup_weather_assets.py), dan hangt die in M_EW_Surface (parameters Natgevoeligheid, NatGlans).
 
 Texturen v2 (2026-11-07): fotoscans (Poly Haven, 2K) voor eiken, leem, riet, pannen, leien en zandsteen (sources.json,
@@ -82,7 +83,7 @@ def weer_lib():
 
 # natheid per oppervlak: (gevoeligheid = hoeveel donkerder, glans = hoeveel gladder); standaard (1, 1)
 NAT = {"Riet": (1.0, 0.25), "Linnen": (0.9, 0.15), "IJzer": (0.15, 0.9), "Leien": (0.6, 1.0), "Pannen": (0.9, 0.9),
-       "Eiken": (0.9, 0.6), "Leem": (1.0, 0.5)}
+       "Eiken": (0.9, 0.6), "Leem": (1.0, 0.5), "Eikenbalk": (0.9, 0.6), "Kalk": (1.0, 0.4)}
 
 
 # --- verwering (HLSL voor Custom-knopen; ingangen zie verwering()) -------------------------------------------------
@@ -480,6 +481,9 @@ PHOTO = {
     "Pannen": ((0.95, 0.65, 0.55), 2.6),
     "Leien": ((0.24, 0.30, 0.45), None),
     "Zandsteen": ((0.82, 1.03, 1.45), None),
+    # v3 (Tools/Textures/gen_trim_1535.py, ImageMagick): balken met de nerf in de lengte, witgekalkt leem
+    "Eikenbalk": ((0.9, 0.98, 1.1), None),
+    "Kalk": ((0.95, 0.93, 0.88), None),
 }
 GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",
              "Linnen")

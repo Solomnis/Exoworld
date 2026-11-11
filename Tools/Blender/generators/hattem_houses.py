@@ -30,6 +30,12 @@ v2 (2026-11-07, roadmap fase 2 "Alle huizen herzien" + vorm-kant van "Gebouwen r
   Waarden zijn de bedoelde 0..1; de export (ew_pipeline.py) schrijft vertexkleur als sRGB (standaard) en M_EW_Surface
   rekent dat terug met VerweringGamma = 2,2. Alle vier kanalen >= 0,985 betekent 'geen verwering' (A blijft <= 0,9).
 
+v3 (2026-11-11, roadmap "Alle modellen v3", eerste ronde; lookdev: Tools/Blender/lookdev_houses.py):
+- Balken, stijlen en regels zijn gehakte eiken balken (Part.timber): licht krom, taps, getordeerd, wisselende dikte, met de
+  nerf in de lengte (materiaal MI_Eikenbalk, texture uit Tools/Textures/gen_trim_1535.py); toognagels bij de verbindingen.
+- Lemen vakken zijn meestal witgekalkt (MI_Kalk). Het hele huis golft een paar cm (één vervormingsveld voor alle delen),
+  het rietdek heeft zachte bulten.
+
 Lokaal: X = lengte (straat bij +X), Y = breedte, Z = omhoog, draaipunt = midden op maaiveld. UV's op wereldmaat
 (1 UV = 1 m); daken: U langs de nok, V langs de helling. Materiaalslots = Unreal-instanties uit setup_building_materials.py:
 MI_Baksteen_Klein/_Groot, MI_Eiken, MI_Riet, MI_Pannen, MI_GlasInLood, MI_Leem, MI_Zandsteen, MI_IJzer.
@@ -60,15 +66,20 @@ PLINTH = -1.0            # muren lopen door tot onder het maaiveld (hellingen)
 OAK, REED, TILE, GLASS, LOAM, STONE = "MI_Eiken", "MI_Riet", "MI_Pannen", "MI_GlasInLood", "MI_Leem", "MI_Zandsteen"
 WATTLE = "MI_Vlechtwerk"  # vlechtheg (materiaal uit setup_hattem_market.py)
 WALL_CLEAR = 1.15         # vrije afstand tot de hartlijn van de stadsmuur (halve dikte 0,75 m + speling voor muren v2)
+BEAM = "MI_Eikenbalk"    # v3: balken/stijlen/regels, nerf in de lengte (Tools/Textures/gen_trim_1535.py)
+KALK = "MI_Kalk"         # v3: witgekalkt leem in de vakken (gen_trim_1535.py)
+REC = 0.17               # m: zo ver ligt een kozijn terug in een bakstenen muur (v3)
+BEAM_STRIP = 0.25        # m: breedte van één naadvrije plankstrook in de balktextuur (tegel 2 m, 8 stroken)
 IRON = "MI_IJzer"        # smeedijzer (hengsels, ankers, armen, tralies, aambeeld); materiaal uit setup_building_materials.py
 BRICKS = ("MI_Baksteen_Klein", "MI_Baksteen_Groot")
 ROOF_MATS = {REED, TILE}
-WALL_MATS = {*BRICKS, STONE, LOAM}
+WALL_MATS = {*BRICKS, STONE, LOAM, KALK}
 VC_NAME = "Verwering"
 # afschuining per klasse (m); 2 segmenten, alleen randen > 30 graden. 'riet' rondt de rietbundels aan de randen af.
-BEVEL = {"geen": 0.0, "klein": 0.006, "mid": 0.012, "groot": 0.02, "riet": 0.07}
+BEVEL = {"geen": 0.0, "klein": 0.006, "mid": 0.012, "groot": 0.02, "riet": 0.07, "balk": 0.016}
 BEVEL_SEGS = {"klein": 1}  # kleine latjes/planken: 1 segment (driehoeksbudget); de rest 2
 DEFAULT_BEV = {"MI_Baksteen_Klein": "groot", "MI_Baksteen_Groot": "groot", OAK: "mid", STONE: "mid", LOAM: "klein",
+               BEAM: "balk", KALK: "klein",
                REED: "riet", TILE: "klein", GLASS: "geen", IRON: "geen", WATTLE: "geen"}
 MATS = {}
 
@@ -91,9 +102,10 @@ def uvbox(bm):
 class Part:
     """Verzamelt geometrie per (materiaal, afschuiningsklasse); aan het eind één object per sleutel.
     `frame` (Matrix of None) plaatst alles wat erna komt in een gevelvlak: lokaal x = naar buiten, y = langs de gevel."""
-    def __init__(self):
+    def __init__(self, seed=0):
         self.bms = {}
         self.frame = None
+        self.rng = random.Random(seed * 2654435761 % (2 ** 31) + 17)   # eigen reeks voor de vorm van balken (v3)
 
     def bm(self, mat, bev=None):
         key = (mat, bev or DEFAULT_BEV.get(mat, "geen"))
@@ -119,6 +131,19 @@ class Part:
             y0, y1 = y1, y0
         if x1 - x0 < 1e-3 or y1 - y0 < 1e-3 or z1 - z0 < 1e-3:
             return
+        if mat == OAK:                                           # v3: een lange eiken balk wordt een gehakte balk
+            (s0, _), (s1, _), (ln, ax) = sorted(((x1 - x0, 0), (y1 - y0, 1), (z1 - z0, 2)))
+            if ln >= 0.7 and s0 >= 0.07 and s1 <= 0.42 and ln > 2.2 * s1:
+                c = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+                a, b = list(c), list(c)
+                a[ax], b[ax] = (x0, y0, z0)[ax], (x1, y1, z1)[ax]
+                if ax == 2:                                      # staand: w langs y, d langs x
+                    self.timber(a, b, y1 - y0, x1 - x0, up=(1, 0, 0), bev=bev)
+                elif ax == 0:                                    # langs x: w langs y, d langs z
+                    self.timber(a, b, y1 - y0, z1 - z0, bev=bev)
+                else:                                            # langs y: w langs x, d langs z
+                    self.timber(a, b, x1 - x0, z1 - z0, bev=bev)
+                return
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.transform(bm, verts=bm.verts, matrix=Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)) @
@@ -170,8 +195,66 @@ class Part:
         uvbox(bm)
         self._merge(mat, bm, bev)
 
+    def timber(self, a, b, w, d, up=None, bev=None):
+        """v3: gehakte eiken balk van a naar b, doorsnede w (langs s = t x up) x d. Niet recht: licht krom (meer in het
+        gevelvlak dan eruit), iets taps en getordeerd, dikte wisselt; de einden blijven op hun plek (verbindingen sluiten).
+        Materiaal BEAM; UV: V langs de balk (nerf), U binnen één naadvrije strook van de balktextuur."""
+        a, b = Vector(a), Vector(b)
+        ln = (b - a).length
+        if ln < 1e-3:
+            return
+        t = (b - a) / ln
+        upv = Vector(up) if up else (Vector((0, 0, 1)) if abs(t.z) < 0.95 else Vector((1, 0, 0)))
+        s = t.cross(upv).normalized()
+        u = s.cross(t).normalized()
+        rng = self.rng
+        n = max(1, int(round(ln / 0.45)))
+        horiz = abs(t.z) < 0.3
+
+        def amp(axis):                                           # uit het gevelvlak (lokale x) en verticaal bij liggers: klein
+            small = abs(axis.x) > 0.7 or (horiz and abs(axis.z) > 0.7)
+            return rng.uniform(-1, 1) * (min(0.008, 0.003 * ln) if small else min(0.03, 0.009 * ln))
+        bow_s, bow_u = amp(s), amp(u)
+        ph = [rng.uniform(0, 6.28) for _ in range(4)]
+        twist = rng.uniform(-1, 1) * 0.03
+        k_w, k_d, taper = rng.uniform(0.96, 1.04), rng.uniform(0.97, 1.03), rng.uniform(-0.04, 0.04)
+        bm = bmesh.new()
+        uvl = bm.loops.layers.uv.verify()
+        rings = []
+        for i in range(n + 1):
+            f = i / n
+            env = math.sin(math.pi * f)
+            cs = bow_s * env + 0.004 * math.sin(f * ln * 2.1 + ph[0]) * env
+            cu = bow_u * env + 0.0025 * math.sin(f * ln * 2.7 + ph[1]) * env
+            ww = w * k_w * (1 + taper * (f - 0.5)) * (1 + 0.035 * math.sin(f * ln * 1.7 + ph[2]) * env)
+            dd = d * k_d * (1 + 0.03 * math.sin(f * ln * 1.9 + ph[3]) * env)
+            ang = twist * (f - 0.5)
+            s2 = s * math.cos(ang) + u * math.sin(ang)
+            u2 = u * math.cos(ang) - s * math.sin(ang)
+            c0 = a + t * (ln * f) + s * cs + u * cu
+            rings.append([bm.verts.new(c0 + s2 * (i_ * ww / 2) + u2 * (j_ * dd / 2))
+                          for i_, j_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        v0 = rng.uniform(0.0, 2.0)
+        for k in range(4):                                       # vier zijden, elk in een eigen strook van de textuur
+            width = w if k % 2 == 0 else d
+            u0 = rng.randrange(8) * BEAM_STRIP + rng.uniform(0.0, max(0.0, BEAM_STRIP - width))
+            for i in range(n):
+                q = (rings[i][k], rings[i][(k + 1) % 4], rings[i + 1][(k + 1) % 4], rings[i + 1][k])
+                face = bm.faces.new(q)
+                for loop, (du, dv) in zip(face.loops, ((0, i), (1, i), (1, i + 1), (0, i + 1))):
+                    loop[uvl].uv = (u0 + du * width, v0 + dv * ln / n)
+        for ring in (rings[0], rings[-1]):                       # kopse kanten
+            face = bm.faces.new(ring)
+            for loop, (du, dv) in zip(face.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                loop[uvl].uv = (du * min(w, BEAM_STRIP), v0 + dv * d)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        self._merge(BEAM, bm, bev, uv=False)
+
     def beam(self, mat, a, b, w, d, bev=None):
         """Balk van punt a naar punt b, doorsnede w (haaks, zo horizontaal mogelijk) x d."""
+        if mat == OAK and (Vector(b) - Vector(a)).length >= 0.5:
+            self.timber(a, b, w, d, bev=bev)
+            return
         a, b = Vector(a), Vector(b)
         t = (b - a).normalized()
         up = Vector((0, 0, 1)) if abs(t.z) < 0.95 else Vector((1, 0, 0))
@@ -211,10 +294,13 @@ class Part:
         if sdir.z > 0:
             sdir = -sdir
         uvl = bm.loops.layers.uv.verify()
+        bm.normal_update()
         for f in bm.faces:
+            side = abs(f.normal.dot(n)) < 0.7                    # v3: randen van het pakket niet uitgerekt (riet: bundels)
+            tang = n.cross(f.normal).normalized() if side else None
             for loop in f.loops:
                 co = loop.vert.co
-                loop[uvl].uv = (co.dot(hdir), co.dot(sdir))
+                loop[uvl].uv = (co.dot(tang), co.dot(n)) if side else (co.dot(hdir), co.dot(sdir))
         saved, self.frame = self.frame, None
         self._merge(mat, bm, bev, uv=False)
         self.frame = saved
@@ -677,7 +763,7 @@ def make_plan(h, expo):
             c.facade = rng.choice(["vakwerk_leem", "vakwerk_steen"])
     c.brick_front = c.facade in ("trapgevel", "trapgevel_lisenen", "puntgevel")
     c.brick = "MI_Baksteen_Groot" if rng.random() < 0.22 else "MI_Baksteen_Klein"
-    c.infill = LOAM if c.facade == "vakwerk_leem" else c.brick
+    c.infill = LOAM if c.facade == "vakwerk_leem" else c.brick      # (v3: meestal gekalkt, zie rng3 hieronder)
     # uitkragingen (alleen vakwerk), per verdieping cumulatief
     j1 = rng.choice([0.0, 0.18, 0.28, 0.4]) if not c.brick_front and storeys > 1 else 0.0
     c.jets = [0.0]
@@ -713,6 +799,11 @@ def make_plan(h, expo):
     c.over_back = ov("b", 0.3 if c.roof == "riet" else 0.12)
     rng2 = random.Random(h["seed"] * 104729 + 7)                 # nieuwe keuzes (v2.1), laat de oude reeks ongemoeid
     c.rng2 = rng2
+    rng3 = random.Random(h["seed"] * 15485863 + 3)               # v3-keuzes, laat de oudere reeksen ongemoeid
+    c.rng3 = rng3
+    c.loam = KALK if rng3.random() < 0.6 else LOAM               # lemen vakken: meestal witgekalkt
+    if c.infill == LOAM:
+        c.infill = c.loam
     c.side_vakwerk = {s_: rng2.random() < 0.6 for s_ in (-1, 1)}
     c.gable_niches = rng2.random() < 0.5
     c.ridge_cap = rng.random() < 0.5            # riet: dikke of smalle nok
@@ -753,9 +844,12 @@ def make_plan(h, expo):
     c.lean_y = rng.uniform(-0.02, 0.02)
     c.eave_amp = 0.035 if c.roof == "riet" else 0.018
     c.eave_ph = [rng.uniform(0, 6.28) for _ in range(3)]
+    c.warp_amp = 0.012 + 0.022 * c.age                           # v3: het hele huis iets uit het lood (m), ouder = meer
+    c.warp_ph = [rng3.uniform(0, 6.28) for _ in range(8)]
     a = math.radians(h["yaw_deg"] + (180.0 if h.get("front", 1) < 0 else 0.0))
     c.north = (math.sin(a), math.cos(a))          # noorden (RD +Y) in lokale coördinaten
     c.streaks = []                                # (frame^-1, y0, y1, z_onder_dorpel, lengte)
+    c.openings = []                               # v3: (frame^-1, y0, y1, z0, z1, diepte) uitsparingen in baksteen
     c.soot = []                                   # (punt, straal, sterkte)
     c.xcuts = []
     return c
@@ -766,6 +860,10 @@ def frame_inv(p):
     return (p.frame or Matrix.Identity(4)).inverted()
 
 
+def frame_inv_of(frame):
+    return (frame if frame is not None else Matrix.Identity(4)).inverted()
+
+
 def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, streak=True):
     """Eiken kozijn (12 cm, 15 cm diep) met glas-in-lood ~10 cm terug; zandstenen onderdorpel en ontlastingsboog
     in baksteen; luiken voor de onderlichten (open tegen de gevel of dicht)."""
@@ -774,6 +872,13 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
     y0, y1 = yc - w / 2, yc + w / 2
     if w < 0.35 or h < 0.4:
         return
+    # v3: in een bakstenen muur ligt het kozijn REC m terug in een echte uitsparing (finalize snijdt het gat en zet
+    # de dagkanten); in vakwerk blijft het in het vlak van de stijlen. `rec` schuift alles wat op de gevel hangt terug.
+    base = p.frame
+    rec = REC if brick else 0.0
+    if brick:
+        p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-rec, 0, 0))
+        c.openings.append((frame_inv_of(base), y0, y1, z0, z0 + h, rec + 0.02))
     p.ring(OAK, -0.02, d, y0, y1, z0, z0 + h, f)
     mull = style in ("kruis", "tweelicht") and w > 0.7
     trans = style in ("kruis", "klooster") and h > 0.9
@@ -793,17 +898,19 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
                     ww = a1 - a0
                     left = (i == 0) if mull else (rng.random() < 0.5)
                     b0 = y0 - ww - 0.02 if left else y1 + 0.02
-                    p.box(OAK, 0.0, 0.035, b0, b0 + ww, z0 + f, zt - 0.045, bev="klein")
+                    p.box(OAK, rec, rec + 0.035, b0, b0 + ww, z0 + f, zt - 0.045, bev="klein")
                     for zz in (z0 + f + 0.08, zt - 0.13):                        # klampen
-                        p.box(OAK, 0.035, 0.055, b0 + 0.03, b0 + ww - 0.03, zz, zz + 0.06, bev="klein")
+                        p.box(OAK, rec + 0.035, rec + 0.055, b0 + 0.03, b0 + ww - 0.03, zz, zz + 0.06, bev="klein")
                     p.box(GLASS, gx0, gx1, a0, a1, z0 + f, zt - 0.045)
                 else:
                     p.box(OAK, 0.075, 0.11, a0 + 0.005, a1 - 0.005, z0 + f + 0.005, zt - 0.05, bev="klein")
+                    p.box(GLASS, gx0, gx1, a0, a1, z0 + f, zt - 0.045)             # donker achter de kieren
                     p.box(IRON, 0.11, 0.12, a0 + 0.02, a0 + (a1 - a0) * 0.7, z0 + f + 0.1, z0 + f + 0.13)
         else:
             p.box(GLASS, gx0, gx1, y0 + f, y1 - f, z0 + f, zt - 0.045)
+    p.frame = base
     if brick:
-        p.box(STONE, -0.03, d + 0.05, y0 - 0.05, y1 + 0.05, z0 - 0.09, z0 + 0.01, bev="klein")  # onderdorpel natuursteen
+        p.box(STONE, -rec - 0.03, 0.045, y0 - 0.05, y1 + 0.05, z0 - 0.09, z0 + 0.012, bev="klein")  # onderdorpel natuursteen
         p.box(c.brick, -0.01, 0.025, y0 - 0.12, y1 + 0.12, z0 + h, z0 + h + 0.2)   # ontlastingsboog (strek)
     if streak:
         c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
@@ -985,7 +1092,12 @@ def vakwerk_wall(p, c, ya, yb, z0, z1, posts, infill, rails=()):
     p.box(OAK, -0.04, 0.13, ya - 0.02, yb + 0.02, z1 - 0.18, z1)
     for i, y in enumerate(posts):
         hwp = 0.11 if i in (0, len(posts) - 1) else 0.085
-        p.box(OAK, -0.04, 0.12, y - hwp, y + hwp, z0 + 0.18, z1 - 0.18)
+        p.box(OAK, -0.04, 0.12, y - hwp, y + hwp, z0 + 0.16, z1 - 0.16)          # 2 cm in de regels (kromme balken sluiten)
+        for zz in (z0 + 0.1, z1 - 0.1):                                          # toognagels van de pen-gatverbinding
+            for dy in ((-0.035, 0.035) if hwp > 0.1 else (0.0,)):
+                r = 0.011 + 0.003 * p.rng.random()
+                yy, zp = y + dy + p.rng.uniform(-0.012, 0.012), zz + p.rng.uniform(-0.02, 0.02)
+                p.cyl(BEAM, (0.1, yy, zp), (0.136 + 0.012 * p.rng.random(), yy, zp), r, segs=6)
     for (a, b, z) in rails:
         p.box(OAK, -0.04, 0.11, a, b, z - 0.07, z + 0.07, bev="klein")
 
@@ -1190,13 +1302,7 @@ def brick_front(p, c):
     anchors(p, c, E - 0.2, [-hw + 0.3, hw - 0.3])
     # topgevel: zandstenen band op de goothoogte, spaarnissen, vensters in 2-3 rijen, ankers
     p.box(STONE, 0.0, 0.04, -hw, hw, E - 0.06, E + 0.08, bev="klein")
-    if c.gable_niches and c.facade != "trapgevel_lisenen":                    # spaarvelden: lisenen alleen in de top
-        n_n = max(2, int(round(c.W / 1.6)))
-        for i in range(1, n_n):
-            y = -hw + c.W * i / n_n
-            zmax = E + rh * (1 - abs(y) / hw) - 0.5
-            if zmax - E > 1.0:
-                p.box(c.brick, 0.0, 0.05, y - 0.13, y + 0.13, E + 0.08, zmax)
+    n_open0 = len(c.openings)
     if c.role == "pakhuis":
         door(p, c, 0.0, 1.0, 1.5, "staldeur", E + 0.4)
         hoist(p, c, top)
@@ -1220,6 +1326,20 @@ def brick_front(p, c):
                 window(p, c, y, z2r, 0.65, h2, "tweelicht" if n2 == 2 else "enkel", brick=True)
         if rh > 5.0:
             window(p, c, 0.0, E + rh * 0.76, 0.5, min(0.7, rh * 0.12), "enkel", brick=True, streak=False)
+    if c.gable_niches and c.facade != "trapgevel_lisenen":                    # spaarvelden: lisenen alleen in de top
+        n_n = max(2, int(round(c.W / 1.6)))                                   # (v3: onderbroken bij de vensters)
+        for i in range(1, n_n):
+            y = -hw + c.W * i / n_n
+            zmax = E + rh * (1 - abs(y) / hw) - 0.5
+            if zmax - E <= 1.0:
+                continue
+            blocks = sorted((oz0 - 0.15, oz1 + 0.25) for (_, oy0, oy1, oz0, oz1, _) in c.openings[n_open0:]
+                            if oy0 - 0.2 < y + 0.13 and oy1 + 0.2 > y - 0.13)
+            za = E + 0.08
+            for (b0, b1) in blocks + [(zmax, zmax)]:
+                if min(b0, zmax) - za > 0.4:
+                    p.box(c.brick, 0.0, 0.05, y - 0.13, y + 0.13, za, min(b0, zmax))
+                za = max(za, b1)
     p.frame = None
     return xf
 
@@ -1636,7 +1756,7 @@ def garden(p, c, g):
 
 def house_one(h, expo):
     c = make_plan(h, expo)
-    p = Part()
+    p = Part(h["seed"])
     hw, E = c.hw, c.E
     x_side_end = c.xf - (T_WALL if c.brick_front else 0.04)
     c.side_vak_on = {s: (c.expo["l" if s < 0 else "r"] and not c.brick_front and c.storeys > 1 and c.side_vakwerk[s]
@@ -1648,7 +1768,7 @@ def house_one(h, expo):
     if not c.hip:
         if c.annex == 0 and c.expo["b"] and c.rng.random() < 0.3:                 # vakwerk achtergevel-top
             p.frame = Matrix.Translation((c.xb, 0, 0)) @ Matrix.Rotation(math.pi, 4, "Z")
-            p.poly_prism(LOAM, [(-hw, E), (hw, E), (0.0, E + c.rh)], -0.08, 0.0, bev="klein")
+            p.poly_prism(c.loam, [(-hw, E), (hw, E), (0.0, E + c.rh)], -0.08, 0.0, bev="klein")
             p.box(OAK, -0.02, 0.12, -hw, hw, E, E + 0.2)
             p.box(OAK, -0.02, 0.1, -0.08, 0.08, E + 0.2, E + c.rh - 0.2)
             for s in (-1, 1):
@@ -1685,6 +1805,52 @@ def cut(bm, planes, face_filter=None):
         bmesh.ops.bisect_plane(bm, geom=verts + edges + faces, dist=1e-4, plane_co=co, plane_no=no)
 
 
+def cut_openings(bm, openings):
+    """Snijdt per venster een rechthoekig gat in het buitenvlak van de muur (framecoördinaten: vlak x = 0, buiten = +X)
+    en zet vier dagkanten van `depth` diep. Het kozijn (window()) sluit het gat achterin af."""
+    uvl = bm.loops.layers.uv.verify()
+    for (M, y0, y1, z0, z1, depth) in openings:
+        Mi = M.inverted()
+        R = Mi.to_3x3()
+        M3 = M.to_3x3()
+
+        def plane(f):                                                           # vlak evenwijdig aan de gevel, binnen de diepte
+            return abs((M3 @ f.normal).x) > 0.9 and -depth + 0.01 < (M @ f.calc_center_median()).x < 0.03
+
+        def front(f, pad):
+            q = M @ f.calc_center_median()
+            return plane(f) and y0 - pad < q.y < y1 + pad and z0 - pad < q.z < z1 + pad
+        bm.normal_update()
+        planes = [(Mi @ Vector((0, yy, 0)), R @ Vector((0, 1, 0))) for yy in (y0, y1)]
+        planes += [(Mi @ Vector((0, 0, zz)), R @ Vector((0, 0, 1))) for zz in (z0, z1)]
+        for co, no in planes:                                                   # alleen vlakken in het gevelvlak snijden
+            faces = [f for f in bm.faces if plane(f)]
+            if not faces:
+                break
+            geom = list({v for f in faces for v in f.verts}) + list({e for f in faces for e in f.edges}) + faces
+            bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-4, plane_co=co, plane_no=no)
+            bm.normal_update()
+        inside = [f for f in bm.faces if front(f, -0.002)]
+        if not inside:
+            continue
+        bmesh.ops.delete(bm, geom=inside, context="FACES")
+        ring = [(y0, z0), (y1, z0), (y1, z1), (y0, z1)]
+        mid = Mi @ Vector((-depth / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+        for i in range(4):                                                      # dagkanten (normaal naar het gat toe)
+            (ya, za), (yb, zb) = ring[i], ring[(i + 1) % 4]
+            quad = [Mi @ Vector(q) for q in ((0.0, ya, za), (-depth, ya, za), (-depth, yb, zb), (0.0, yb, zb))]
+            face = bm.faces.new([bm.verts.new(q) for q in quad])
+            face.normal_update()
+            if face.normal.dot(mid - face.calc_center_median()) < 0:           # naar het gat toe
+                face.normal_flip()
+            n = face.normal
+            ax = max(range(3), key=lambda k: abs(n[k]))
+            u_i, v_i = {0: (1, 2), 1: (0, 2), 2: (0, 1)}[ax]
+            for loop in face.loops:
+                loop[uvl].uv = (loop.vert.co[u_i], loop.vert.co[v_i])
+    bm.normal_update()
+
+
 def weather(c, co, n, mat):
     x, y, z = co
     # R: vuil, vocht, opspattend water + regenstrepen onder vensterbanken
@@ -1711,7 +1877,7 @@ def weather(c, co, n, mat):
     elif mat in WALL_MATS:
         g = clamp(northness) ** 0.8 * (1.0 - smooth(0.0, 0.9 + 0.5 * c.age, z)) * 0.9
         g += 0.12 * (1.0 - smooth(-0.2, 0.35, z))
-    elif mat == OAK:
+    elif mat in (OAK, BEAM):
         g = 0.3 * clamp(northness) * (1.0 - smooth(0.0, 1.0, z))
     else:
         g = 0.0
@@ -1730,8 +1896,11 @@ def finalize(p, c):
     nx = max(2, int(math.ceil((x1r - x0r) / 1.1)))
     xcuts = [x0r + (x1r - x0r) * i / nx for i in range(1, nx)] + c.xcuts
     zcuts = [0.0, 0.3, 0.65, 1.0, 1.5]
+    for (mat, bev), bm in p.bms.items():                                        # v3: vensteruitsparingen in baksteen
+        if mat in BRICKS and c.openings:
+            cut_openings(bm, c.openings)
     for (mat, bev), bm in p.bms.items():
-        if not (mat in BRICKS or mat == LOAM or mat in ROOF_MATS or mat == OAK):
+        if not (mat in BRICKS or mat in (LOAM, KALK) or mat in ROOF_MATS or mat == OAK):
             continue
         if mat == OAK:                                                          # hout: alleen grote vlakken, weinig sneden
             cut(bm, [((0, 0, z), (0, 0, 1)) for z in (0.3, 0.8)], lambda f: f.calc_area() > 0.15 and f.calc_center_median().z < 1.2)
@@ -1744,7 +1913,7 @@ def finalize(p, c):
         cut(bm, planes, lambda f: f.calc_area() > 0.04)
         cut(bm, [((x, 0, 0), (1, 0, 0)) for x in xcuts],
             lambda f: f.calc_area() > 0.08 and max(v.co.z for v in f.verts) > E - 0.8)
-        if mat in BRICKS or mat == LOAM:                                                   # regenstrepen: sneden langs de vensters
+        if mat in BRICKS or mat in (LOAM, KALK):                                           # regenstrepen: sneden langs de vensters
             for (M, y0, y1, zs, ln) in c.streaks:
                 Mi = M.inverted()
                 R = Mi.to_3x3()
@@ -1783,6 +1952,15 @@ def finalize(p, c):
                 ph = c.eave_ph
                 dz += c.eave_amp * k * (math.sin(x * 1.7 + ph[0]) * 0.6 + math.sin(x * 4.3 + ph[1]) * 0.3 +
                                         math.sin(y * 2.9 + ph[2]) * 0.3)
+            # v3: niets is recht. Eén vloeiend vervormingsveld voor alle onderdelen samen (muren, kozijnen en balken
+            # golven mee, er ontstaan geen kieren); de voet blijft staan (aansluiting op de grond en de buren).
+            a, ph = c.warp_amp, c.warp_ph
+            k = smooth(-0.2, 1.4, z)
+            dx += a * k * (0.6 * math.sin(y * 1.3 + z * 0.7 + ph[0]) + 0.4 * math.sin(z * 1.9 + ph[1]))
+            dy += a * k * (0.6 * math.sin(x * 1.1 + z * 0.8 + ph[2]) + 0.4 * math.sin(z * 2.3 + ph[3]))
+            dz += a * 0.5 * k * (0.5 * math.sin(x * 0.9 + ph[4]) + 0.5 * math.sin(y * 1.7 + ph[5]))
+            if mat == REED:                                                      # rietdek: zachte bulten en kuilen
+                dz += 0.04 * math.sin(x * 2.1 + ph[6]) * math.sin(z * 1.6 + y * 0.9 + ph[7])
             v.co = Vector((x + dx, y + dy, z + dz))
         bm.normal_update()
 
@@ -1825,7 +2003,8 @@ def build(max_n=None, only=None, out=OUT):
                       ("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_Riet", (0.45, 0.4, 0.3)), ("MI_Pannen", (0.6, 0.25, 0.12)),
                       ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Leem", (0.6, 0.5, 0.35)),
                       ("MI_Zandsteen", (0.62, 0.55, 0.42)), ("MI_IJzer", (0.1, 0.1, 0.11)),
-                      ("MI_Vlechtwerk", (0.35, 0.28, 0.18))):
+                      ("MI_Vlechtwerk", (0.35, 0.28, 0.18)), ("MI_Eikenbalk", (0.28, 0.21, 0.15)),
+                      ("MI_Kalk", (0.8, 0.77, 0.68))):
         MATS[name] = material(name, rgb)
     data = json.loads(DATA.read_text(encoding="utf-8"))
     all_houses = data["houses"]
