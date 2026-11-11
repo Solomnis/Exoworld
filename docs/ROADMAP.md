@@ -364,10 +364,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       - [x] **Ronde 1 in de generator** (2026-11-11, alle 245 huizen): gehakte eiken balken (krom, taps, nerf in de
             lengte, `MI_Eikenbalk`), toognagels, gekalkt leem (`MI_Kalk`), ramen 17 cm terug in baksteen met dagkanten,
             huis en rietdek golven licht, lisenen onderbroken bij vensters. Texturen: `Tools/Textures/gen_trim_1535.py`.
-      - [ ] **Ronde 2** (uit de vergelijking met de foto's): baksteen bonter en minder fel rood (kloostermop, elke steen
-            anders, herstelvlakken); minder en kleinere vensters in bakstenen gevels (meer dicht muurvlak); deuren ook
-            terug in de muur; eiken grijzer (zilvergrijs verweerd); leem met krimpscheuren; riet dikker en ronder aan de
-            dakvoet met meer overstek; veldkeien-voet; luik dat nu half voor een buurvenster hangt.
+      - [x] **Ronde 2** (2026-11-11, uit de vergelijking met de foto's): baksteen doffer en bonter (verzadiging gemeten:
+            0,35 -> 0,24; foto's 0,10-0,24; `gen_materials_1535.py`), deuren ook terug in de bakstenen muur, brede luiken
+            tweedelig (hingen half voor deur/buurvenster), riet steekt verder over (0,5-0,8 m), eiken balken grijzer.
+      - [ ] **Ronde 3:** leem met krimpscheuren en krimpnaad langs het hout; riet dikker en ronder aan de dakvoet;
+            veldkeien-voet onder de vakwerkhuizen; herstelvlakken in baksteen; golvende holle pannen; uitzoeken of
+            bakstenen voorgevels minder/kleinere vensters moeten (de foto's tonen vooral zij- en achtergevels).
       - [ ] **Stap 2, modulaire kit** (nog niet begonnen: ronde 1 zit in de generator, niet in losse onderdelen).
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
             set dressing rond de huizen.

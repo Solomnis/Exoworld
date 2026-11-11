@@ -31,7 +31,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Higgsfield:** niet gebruikt (geen koppeling in de sessie, betaalde dienst); staat nu in de lijst van de
   betaalde-tools-maand in de roadmap.
 - Les: patches met veel aanhalingstekens als .py-bestand schrijven (Write), niet in een bash-heredoc.
-- Les: de eigen baksteentextuur is naast een foto veel te fel en egaal rood: dat is nu het grootste 'nep'-punt.
+- **Ronde 2 (zelfde sessie):** gemiddelde kleur gemeten met `magick ... -resize 1x1!`: onze baksteen verzadiging 0,35,
+  foto's van kloostermoppen 0,10-0,24. Nieuw palet per steen in `gen_materials_1535.py` (doffer roodbruin + 13% geelbruin,
+  10% grijs verweerd, 7% paarsbruin) -> 0,24. Deuren in baksteen via dezelfde uitsparing als de vensters (`door(...,
+  brick=True)`), brede luiken zonder middenstijl tweedelig, rietoverstek 0,5-0,8 m, `MI_Eikenbalk` grijzer getint.
+- **Export duurt lang:** 245 huizen exporteren = 60 min (15 s per huis), importeren ~10 s per huis + opstarten. Daarom
+  wijzigingen aan de generator eerst bundelen en op de vier proefhuizen in de lookdev beoordelen, dan pas één keten:
+  generator -> export -> materialen -> import in delen -> opnames (`run_v3b.ps1` in de scratchpad van de sessie).
+  De importlus van ronde 1 is na 28 huizen gestopt om ronde 2 mee te nemen.
 
 ## 2026-11-11 — Sessie 18: feedback 8-11 vervolg (brug, zweven, fundering)
 - **Grond tegen de sluisbrug:** het landhoofd stond schuin op het 1 m-raster; de grond tot de gevel op dekhoogte + de
