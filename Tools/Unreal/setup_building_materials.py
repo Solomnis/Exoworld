@@ -482,7 +482,7 @@ PHOTO = {
     "Leien": ((0.24, 0.30, 0.45), None),
     "Zandsteen": ((0.82, 1.03, 1.45), None),
     # v3 (Tools/Textures/gen_trim_1535.py, ImageMagick): balken met de nerf in de lengte, witgekalkt leem
-    "Eikenbalk": ((0.9, 0.98, 1.1), None),
+    "Eikenbalk": ((1.0, 1.14, 1.34), None),          # grijzer: onbehandeld eiken verweert zilvergrijs (referentie)
     "Kalk": ((0.95, 0.93, 0.88), None),
 }
 GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",

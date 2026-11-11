@@ -36,7 +36,7 @@ SOURCES = {
     "MI_GlasInLood": ("vlak", (0.02, 0.03, 0.03), 0.12, 0.0), "MI_Vlechtwerk": ("vlak", (0.16, 0.11, 0.07), 0.9, 0.0),
     "MI_Kalk": ("scan", "Kalk"), "MI_Eikenbalk": ("scan", "Eikenbalk"),
 }
-TINT = {"MI_Eiken": (0.78, 0.72, 0.66), "MI_Eikenbalk": (0.78, 0.72, 0.66)}          # zelfde idee als de tint in setup_building_materials.py
+TINT = {"MI_Eiken": (0.78, 0.72, 0.66), "MI_Eikenbalk": (0.86, 0.84, 0.80)}          # zelfde idee als de tint in setup_building_materials.py
 
 
 def arg(name, default=None):

@@ -192,13 +192,17 @@ def bricks(name, L, W, H, joint, n_stretchers, n_pairs, seed, res=4096, out_res=
     base = {}
     for b in ids:
         r = rng.random()
-        if r < 0.03:
-            # overbakken, paarsbruin; v2: minder donker (review 2026-11-06: harde donkere 'accentstenen' lezen modern)
-            c = srgb_to_lin((114, 60, 48)) * rng.uniform(0.85, 1.05)
-        elif r < 0.045:
-            c = srgb_to_lin((152, 102, 72)) * rng.uniform(0.85, 1.0)     # ondergebakken, geler (v2: minder licht)
+        # v3 (2026-11-11, lookdev naast foto's van kloostermoppen: onze steen was 1,5-3x te verzadigd en te egaal).
+        # Doffer roodbruin als basis, en bonter: geelbruin (ondergebakken), paarsbruin (overbakken), grijs verweerd.
+        hue = np.array([1.0, rng.uniform(0.94, 1.08), rng.uniform(0.9, 1.12)])
+        if r < 0.07:
+            c = srgb_to_lin((104, 70, 62)) * rng.uniform(0.85, 1.05)       # overbakken, paarsbruin (niet hard donker)
+        elif r < 0.20:
+            c = srgb_to_lin((150, 116, 88)) * rng.uniform(0.85, 1.05)      # ondergebakken, geelbruin
+        elif r < 0.30:
+            c = srgb_to_lin((126, 104, 94)) * rng.uniform(0.85, 1.08)      # grijs verweerd
         else:
-            c = srgb_to_lin((142, 68, 50)) * rng.uniform(0.78, 1.15)   # v2: iets doffer rood-bruin * np.array([1, rng.uniform(0.9, 1.1), rng.uniform(0.85, 1.15)])
+            c = srgb_to_lin((136, 84, 66)) * rng.uniform(0.76, 1.14) * hue
         base[b] = c
     lut_keys = np.array(list(base.keys()))
     lut_vals = np.array(list(base.values()))

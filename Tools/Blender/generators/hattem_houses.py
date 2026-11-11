@@ -788,7 +788,7 @@ def make_plan(h, expo):
     c.sign = c.role is None and rng.random() < 0.08
     c.gutter = c.roof == "pannen" and rng.random() < 0.55
     c.hip = c.roof == "riet" and rng.random() < 0.35 and c.L > 8
-    c.over_side = rng.uniform(0.35, 0.6) if c.roof == "riet" else rng.uniform(0.18, 0.35)
+    c.over_side = rng.uniform(0.5, 0.8) if c.roof == "riet" else rng.uniform(0.18, 0.35)   # v3: riet steekt verder over
     c.over_front = rng.uniform(0.25, 0.5)
     # dakoverstek opzij/achter niet verder dan de halve vrije ruimte (anders snijden de daken van buren elkaar)
     gap = expo.get("gap", {})
@@ -897,10 +897,13 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
                 if is_open:                                                      # tegen de gevel geklapt
                     ww = a1 - a0
                     left = (i == 0) if mull else (rng.random() < 0.5)
-                    b0 = y0 - ww - 0.02 if left else y1 + 0.02
-                    p.box(OAK, rec, rec + 0.035, b0, b0 + ww, z0 + f, zt - 0.045, bev="klein")
-                    for zz in (z0 + f + 0.08, zt - 0.13):                        # klampen
-                        p.box(OAK, rec + 0.035, rec + 0.055, b0 + 0.03, b0 + ww - 0.03, zz, zz + 0.06, bev="klein")
+                    # v3: een breed luik zonder middenstijl is tweedelig (links en rechts een helft): hangt niet meer
+                    # half voor de deur of het buurvenster
+                    halves = [(y0 - ww / 2 - 0.02, ww / 2), (y1 + 0.02, ww / 2)] if (not mull and ww > 0.6) else                         [(y0 - ww - 0.02 if left else y1 + 0.02, ww)]
+                    for b0, bw in halves:
+                        p.box(OAK, rec, rec + 0.035, b0, b0 + bw, z0 + f, zt - 0.045, bev="klein")
+                        for zz in (z0 + f + 0.08, zt - 0.13):                    # klampen
+                            p.box(OAK, rec + 0.035, rec + 0.055, b0 + 0.03, b0 + bw - 0.03, zz, zz + 0.06, bev="klein")
                     p.box(GLASS, gx0, gx1, a0, a1, z0 + f, zt - 0.045)
                 else:
                     p.box(OAK, 0.075, 0.11, a0 + 0.005, a1 - 0.005, z0 + f + 0.005, zt - 0.05, bev="klein")
@@ -916,7 +919,17 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
         c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
 
 
-def door(p, c, yc, w, h, kind, z0=0.0):
+def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
+    """v3: in een bakstenen muur staat de deur REC m terug in een uitsparing (zoals de vensters)."""
+    base = p.frame
+    if brick:
+        p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-REC, 0, 0))
+        c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15, REC + 0.02))
+    _door(p, c, yc, w, h, kind, z0)
+    p.frame = base
+
+
+def _door(p, c, yc, w, h, kind, z0=0.0):
     """Deur in een dik eiken kozijn met natuurstenen dorpel; losse planken met naden, smeedijzeren hengsels."""
     rng = c.rng
     fw, fd = 0.15, 0.18
@@ -1072,7 +1085,7 @@ def ground_storey_openings(p, c, ya, yb, brick):
     dy, dw, dh, z0, wins, ww = ground_layout(c, ya, yb)
     if c.steps:
         stoep(p, c, dy, dw, c.steps, STONE if c.rng.random() < 0.6 else c.brick)
-    door(p, c, dy, dw, dh, c.door_kind, z0)
+    door(p, c, dy, dw, dh, c.door_kind, z0, brick=brick)
     if c.cellar:
         cellar(p, c, wins[0] if wins else dy + (1.4 if dy < 0 else -1.4), brick)
     wz = max(0.85, z0 + 0.6)
@@ -1296,7 +1309,7 @@ def brick_front(p, c):
         anchors(p, c, z0 - 0.15, [-hw + 0.3, hw - 0.3] + ([0.0] if c.W > 6 else []))
         for y in axs:
             if c.role == "pakhuis" and abs(y) < c.W / n_ax * 0.6:
-                door(p, c, y, 1.1, min(1.7, z1 - z0 - 0.9), "staldeur", z0 + 0.7)
+                door(p, c, y, 1.1, min(1.7, z1 - z0 - 0.9), "staldeur", z0 + 0.7, brick=True)
                 continue
             window(p, c, y, z0 + 0.75, ww, min(1.5, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True)
     anchors(p, c, E - 0.2, [-hw + 0.3, hw - 0.3])
@@ -1304,7 +1317,7 @@ def brick_front(p, c):
     p.box(STONE, 0.0, 0.04, -hw, hw, E - 0.06, E + 0.08, bev="klein")
     n_open0 = len(c.openings)
     if c.role == "pakhuis":
-        door(p, c, 0.0, 1.0, 1.5, "staldeur", E + 0.4)
+        door(p, c, 0.0, 1.0, 1.5, "staldeur", E + 0.4, brick=True)
         hoist(p, c, top)
     else:
         z1r = E + 0.45
@@ -1374,7 +1387,7 @@ def side_openings(p, c, s, x0, x1):
                 z1 = c.E
             if k == 0:
                 if i == 0 and (c.expo.get("zijdeur") == ("l" if s < 0 else "r") or (L > 9 and rng.random() < 0.4)):
-                    door(p, c, u, 0.9, min(2.0, c.gf - 0.4), rng.choice(["plank", "onderdeur"]))
+                    door(p, c, u, 0.9, min(2.0, c.gf - 0.4), rng.choice(["plank", "onderdeur"]), brick=True)
                     continue
                 window(p, c, u, 0.95, 1.1, min(1.6, c.gf - 1.4), c.gs, shutters=True, brick=True, open_p=op)
             elif vak:
@@ -1409,7 +1422,7 @@ def back_openings(p, c, xb, E):
     p.frame = Matrix.Translation((xb, 0, 0)) @ Matrix.Rotation(math.pi, 4, "Z")
     hgf = E if E < 4 else c.gf
     dy = rng.uniform(-hw + 0.9, hw - 0.9) if c.W > 2.2 else 0.0
-    door(p, c, dy, 0.9, min(2.0, hgf - 0.4), rng.choice(["plank", "onderdeur", "onderdeur"]))
+    door(p, c, dy, 0.9, min(2.0, hgf - 0.4), rng.choice(["plank", "onderdeur", "onderdeur"]), brick=True)
     for y in [y for y in axes(-hw, hw, max(1, int(c.W / 2.2))) if abs(y - dy) > 1.1]:
         window(p, c, y, 0.95, 0.95, min(1.4, hgf - 1.5), c.gs, shutters=True, brick=True)
     if E > 4:
