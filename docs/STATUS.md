@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-11 (sessie 18)
+**Laatst bijgewerkt:** 2026-11-11 (sessie 19)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -103,6 +103,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-11) **Huizen v3, ronde 1:** bekijk de voor/na-vellen in `docs/lookdev/` (links v2, rechts v3) en loop door
+  Hattem. Zeg wat nog nep oogt. Zelf een foto van een oud Hattems huis maken helpt: goede vrije foto's zijn schaars.
 - (2026-11-11) Sluisbrug bij de Dijkpoort: grond langs de gevel en zwemmen in de Streng (geen zweven meer). Fundering
   bij 009385: moestuin weg (pas na het importeren van de 23 huizen).
 - (2026-11-08) Feedback 7-11: zie `Feedback/7-11-2026/_STATUS.txt` (8 punten opgelost maar graag zelf controleren; 10 al in `Feedback/klaar`).
@@ -136,6 +138,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-11 (sessie 19): Huizen v3 begonnen** (roadmap: "Alle modellen v3", voortgangslijst daar).
+Lookdev: `blender -b <huizen.blend> --factory-startup -P Tools/Blender/lookdev_houses.py -- --houses <ids> --tag v3`,
+daarna `python Tools/Scripts/lookdev_compare.py Saved/Lookdev v2 v3`. Volgende: ronde 2 (baksteen bonter, minder
+vensters, deuren terug in de muur, grijzer eiken), daarna de modulaire kit. De editorketen van sessie 18 is afgemaakt
+(hoogtes, water, materiaal, scatter, 23 huizen).
 **Stand 2026-11-11 (sessie 18):** feedback 8-11: grond tegen de brug, zweven bij de brug en meshes bij de fundering opgelost.
 **Eerst afmaken in Unreal** (editorketen werd gestopt door geheugentekort): hoogtes/water/materiaal/scatter opnieuw
 (doorvaart sluis) en de 23 gewijzigde huizen importeren: 005832 005835 005845 005849 005897 005903 005943 005965 005973 006048

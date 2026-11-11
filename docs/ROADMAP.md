@@ -356,6 +356,21 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
          de deur) -> samen met "Rekwisieten realistischer".
       7. **Detail naar de hoofdgebouwen** (Markt, kerk, herberg, hoofdroute); achterstraten variatie op de kit.
       8. Laatste 10% te weinig? -> een middeleeuwse kit van Fab laten samenstellen/aanpassen, of handwerk.
+      *Voortgang Huizen v3 (gebruiker 2026-11-11: "ga bezig met Huizen v3", met ImageMagick als lokale beeldgenerator):*
+      - [x] **Stap 1, lookdev-scène** (2026-11-11): `Tools/Blender/lookdev_houses.py` (vaste zon en camera's, echte
+            texturen + verwering, figuur van 1,70 m), voor/na-vellen met `Tools/Scripts/lookdev_compare.py`,
+            14 referentiefoto's in `Art/Reference/Huizen_1535/` (niet in git) met observaties in
+            `docs/research/REFERENTIE_HUIZEN_1535.md`. Proefhuizen: 005835, 005824, 006370, 005886. Vellen: `docs/lookdev/`.
+      - [x] **Ronde 1 in de generator** (2026-11-11, alle 245 huizen): gehakte eiken balken (krom, taps, nerf in de
+            lengte, `MI_Eikenbalk`), toognagels, gekalkt leem (`MI_Kalk`), ramen 17 cm terug in baksteen met dagkanten,
+            huis en rietdek golven licht, lisenen onderbroken bij vensters. Texturen: `Tools/Textures/gen_trim_1535.py`.
+      - [ ] **Ronde 2** (uit de vergelijking met de foto's): baksteen bonter en minder fel rood (kloostermop, elke steen
+            anders, herstelvlakken); minder en kleinere vensters in bakstenen gevels (meer dicht muurvlak); deuren ook
+            terug in de muur; eiken grijzer (zilvergrijs verweerd); leem met krimpscheuren; riet dikker en ronder aan de
+            dakvoet met meer overstek; veldkeien-voet; luik dat nu half voor een buurvenster hangt.
+      - [ ] **Stap 2, modulaire kit** (nog niet begonnen: ronde 1 zit in de generator, niet in losse onderdelen).
+      - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
+            set dressing rond de huizen.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
@@ -874,7 +889,10 @@ Het technische hart van het spel.
 - [ ] **Betaalde-tools-maand** (pas als het spel bijna af is; zie "Betaalde tools — regel" bovenaan sectie 4):
       één maand licenties nemen en in die maand alles uit de lijst hieronder afwerken. Lijst vooraf compleet
       maken, met per taak de bestanden/placeholders die vervangen moeten worden.
-  - *(nog leeg; vul aan zodra een taak met een betaalde tool beter kan, bijv. stemmen/SFX via ElevenLabs)*
+  - *(vul aan zodra een taak met een betaalde tool beter kan, bijv. stemmen/SFX via ElevenLabs)*
+  - Higgsfield (beeld-/videogeneratie; wens gebruiker 2026-11-11 bij Huizen v3): conceptbeelden van straten en
+    huizen als lookdev-doel, en beelden voor de trailer. In sessie 19 niet gebruikt: geen koppeling/account in de
+    sessie, en het is een betaalde dienst (regel hierboven).
 
 ---
 

@@ -4,6 +4,35 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-11 — Sessie 19: Huizen v3, ronde 1 (lookdev, balken, kalk, ramen in de muur)
+- **Eerst afgemaakt:** de editorketen van sessie 18 (hoogtes, water, landschapsmateriaal, scatter, 23 huizen) als los
+  PowerShell-proces (`Start-Process`, niet als achtergrondtaak van Claude Code: die werd bij weinig geheugen gestopt).
+- **Lookdev (v3 stap 1):** `Tools/Blender/lookdev_houses.py` rendert huizen uit een huizen-.blend met Cycles (OptiX),
+  vaste zon (40 graden, links voor), blauwe koepel, camera's driekwart/front/detail/dakvoet/achter/boven, texturen uit
+  Art/Textures + verwering uit de vertexkleur (benadering van M_EW_Surface). ~10 s per beeld bij 40 samples.
+  `Tools/Scripts/lookdev_compare.py` zet twee tags naast elkaar. Een v2-.blend maken: `git stash` van de generator.
+- **Referentie:** designer-agent haalde 14 vrije foto's van Wikimedia Commons (`Art/Reference/Huizen_1535/`, niet in git)
+  en schreef `docs/research/REFERENTIE_HUIZEN_1535.md` (observaties + top 10). Vrij leemvakwerk uit Oost-Nederland is
+  er nauwelijks (foto's uit Westfalen/Nederrijn); Hattem zelf is mager.
+- **Wat de 'voor'-opnames lieten zien:** kaarsrechte balken; de plankenscan lag dwars op liggende balken (naden door het
+  hout); vlak oranje leem; kozijnen stonden 15 cm VOOR de bakstenen muur.
+- **Texturen met ImageMagick** (`Tools/Textures/gen_trim_1535.py`; de gebruiker: "ImageMagick is de lokale image gen"):
+  `eikenbalk` = 4 naadvrije plankstroken uit old_planks_02, elk met spiegelbeeld (rood kanaal van de normal omgedraaid),
+  `kalk` = white_rough_plaster naar gebroken wit met vochtvlekken/regenstrepen uit ruis. Rollen in sources.json.
+- **Generator (`hattem_houses.py`, v3):** `Part.timber` (lange eiken boxen en beams worden gehakte balken: krom, taps,
+  getordeerd, UV met V langs de balk binnen één strook van 25 cm), toognagels, `MI_Kalk` voor 60% van de lemen vakken,
+  `cut_openings` (snijdt per venster een gat in het buitenvlak van baksteen en zet dagkanten; kozijn `REC` 17 cm terug),
+  één vervormingsveld per huis (1-3 cm, ouder = meer) en bulten in het riet, UV van de rietrand niet meer uitgerekt.
+  Driehoeken per huis ~25k -> ~35-44k. Alle 245 huizen opnieuw gemaakt (291 s, 0 fouten).
+- **Gevonden door de ramen terug te leggen:** lisenen in de topgevel liepen dwars over de vensters (zat achter de
+  uitstekende kozijnen verstopt) -> onderbroken bij vensters.
+- **Unreal:** `setup_building_materials.py` maakt `MI_Eikenbalk` en `MI_Kalk`; daarna alle huizen opnieuw importeren
+  (`import_assets.py --filter SM_Huis_ --max 28`, herhalen tot 0). Stand: zie STATUS.
+- **Higgsfield:** niet gebruikt (geen koppeling in de sessie, betaalde dienst); staat nu in de lijst van de
+  betaalde-tools-maand in de roadmap.
+- Les: patches met veel aanhalingstekens als .py-bestand schrijven (Write), niet in een bash-heredoc.
+- Les: de eigen baksteentextuur is naast een foto veel te fel en egaal rood: dat is nu het grootste 'nep'-punt.
+
 ## 2026-11-11 — Sessie 18: feedback 8-11 vervolg (brug, zweven, fundering)
 - **Grond tegen de sluisbrug:** het landhoofd stond schuin op het 1 m-raster; de grond tot de gevel op dekhoogte + de
   AHN-dam binnen de gevel (3-5 m) gaf driehoekige punten door het metselwerk. `build_hattem_heightmap.py`: alleen de kern
