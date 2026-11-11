@@ -4,12 +4,23 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "EWWaterSubsystem.generated.h"
 
-/** Eén watervlak (setup_hattem_water.py): actor met tag EWWater, peil = actor-Z, omtrek = bounds (zonder botsing). */
+/**
+ * Eén watervlak (setup_hattem_water.py): actor met tag EWWater, peil = actor-Z. De omtrek is de echte vorm van de mesh,
+ * gerasterd op een rooster van MaskCell cm (bij het aanmelden). Alleen de bounds was te grof: de bounds van de IJssel/Streng
+ * (peil 0,5) bedekken de hele stad, die van de gracht (1,7) de Streng bij de sluis -> zwemmen boven het water (feedback 8-11).
+ */
 struct FEWWaterSurface
 {
 	TWeakObjectPtr<AActor> Actor;
 	FBox Bounds = FBox(ForceInit);
 	float Level = 0.f;
+	/** Rastermasker over Bounds (rij-voor-rij, X eerst); leeg = geen meshdata, dan geldt alleen de bounds. */
+	TBitArray<> Mask;
+	int32 MaskW = 0;
+	int32 MaskH = 0;
+
+	/** Ligt (X, Y) binnen het water (masker), of binnen de bounds als er geen masker is? */
+	bool ContainsXY(const FVector& P) const;
 };
 
 /**
@@ -39,9 +50,14 @@ public:
 	/** Tag van een watervlak-actor. */
 	static const FName WaterTag;
 
+	/** Celgrootte (cm) van het watermasker. */
+	static constexpr float MaskCell = 50.f;
+
 private:
 	void AddLevel(ULevel* Level);
 	void AddActor(AActor* Actor);
+	/** Rastert de driehoeken van de static mesh(es) van het watervlak in S.Mask; false = geen meshdata (alleen bounds). */
+	static bool BuildMask(FEWWaterSurface& S);
 	void HandleLevelAdded(ULevel* Level, UWorld* World);
 	void HandleLevelRemoved(ULevel* Level, UWorld* World);
 

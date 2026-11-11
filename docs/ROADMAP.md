@@ -315,15 +315,23 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] **Huizen onder water / half in de grond** (5 screenshots, westelijk deel van de stad rond X -9300..-400,
       Y 2700..6700): water tussen de huizen en een huis boven een kuil. Vermoedelijk één oorzaak: maaiveld lager dan
       het waterpeil sinds de grachtwijziging -> eerst onderzoeken, dan terrein/water-masker herstellen.
-- [ ] **Grond tegen de brug** loopt in scherpe driehoekige punten tegen het metselwerk (8219, -13191)
-- [ ] **Zweven met zwemanimatie** bij de brug: zwemzone en waterhoogte kloppen niet met elkaar (10626, -12989)
+- [x] **Grond tegen de brug** loopt in scherpe driehoekige punten tegen het metselwerk (8219, -13191)
+      *(2026-11-11: het landhoofd stond schuin op het 1 m-raster en de AHN-dam lag binnen de gevel nog 3-5 m hoog ->
+      `build_hattem_heightmap.py`: alleen de kern op dekhoogte, de rest binnen het metselwerk omlaag, doorvaart voor/achter
+      de drempel uitgegraven met water. Opname: gevel strak, geen punten meer.)*
+- [x] **Zweven met zwemanimatie** bij de brug: zwemzone en waterhoogte kloppen niet met elkaar (10626, -12989)
+      *(2026-11-11: `UEWWaterSubsystem` testte alleen de rechthoek rond een watervlak; de gracht (1,7) won zo van de Streng
+      (0,5). Nu een rastermasker van 50 cm uit de echte watermesh. Opname: speler staat in het water, zweeft niet.)*
 - [x] **Planten op hellingen** staan haaks op de helling i.p.v. recht omhoog (scatter: uitlijning op de normaal uit
       voor riet/gras/bloemen; 10546, -12553)
 - [x] **Spleet tussen twee muurstukken** van de stadsmuur (10022, -11119)
 - [ ] *(2026-11-09: regen binnen opgelost; de lichtplekken blijken op de armen van het personage te zitten -> nog uitzoeken)* **Toren: belichting** in de deuropening overbelicht met twee felle lichtbollen; **het regent binnen** in de
       holle toren (regen afschermen onder dak/binnen) (19278, 1507)
 - [x] **Vast na klimmen:** aan de dakrand hangen zonder op te kunnen klimmen of los te laten (12530, 100)
-- [ ] **Meshes in elkaar** bij een fundering: balken, stoepjes en trapje door elkaar (-429, 4440)
+- [x] **Meshes in elkaar** bij een fundering: balken, stoepjes en trapje door elkaar (-429, 4440)
+      *(2026-11-11: de moestuin (vlechtheg + bedden) van huis 009387 lag tegen de voorgevel en stoep van 009385. Tuinen
+      blijven nu buiten andere panden en 3 m vrij voor hun deur (`GARDEN_CLEAR`/`GARDEN_DOOR_CLEAR` in hattem_houses.py);
+      tuinen 48 -> 36, 23 huizen opnieuw geimporteerd.)*
 - [x] **Melding "Missing Project Settings"** rechtsonder in beeld uitzoeken en oplossen
 - [ ] *(toegevoegd 2026-11-08, gebruiker)* **Zwemanimatie verfijnen:** benen bewegen nu mee; de zwemslag nog
       natuurlijker maken (armen en benen in één ritme, romp en hoofd mee, rustig drijven vs. snel zwemmen, overgang

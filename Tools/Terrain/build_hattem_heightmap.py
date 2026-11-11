@@ -86,6 +86,7 @@ CHANNELS = [
 # De stadsrekeningen noemen "den dam in den Streng buten der Dijckpoirt" en sluizen bij de Nieuwstadmolen [21]: water werd
 # met dammen en sluizen geregeld. (midden RD, stroomrichting in graden tegen de klok in vanaf oost (gracht -> Streng),
 # bovenstrooms kanaal, benedenstrooms kanaal). Zelfde getallen in Tools/Terrain/build_hattem_bridges.py.
+CHANNEL_LEVEL = {c[0]: c[4] for c in CHANNELS}   # naam -> peil (m NAP)
 SLUICES = [((201425, 498902), -15.0, "binnengracht", "Streng"),
            ((201485, 498598), 23.0, "binnengracht", "Streng")]
 SLUICE_PASS = 3.0          # m: halve breedte van de doorvaart (6 m)
@@ -94,6 +95,11 @@ SLUICE_HALF_LEN = 2.6      # m: halve dikte van de landhoofden langs de stroom
 SLUICE_ACROSS = 17.0       # m: landhoofden/dam tot zo ver van de as
 SLUICE_ROAD = 3.3          # m NAP: bovenkant landhoofd = brugdek (boog over de doorvaart: aanzet 2,3, kruin 3,05)
 SLUICE_SILL_Z = 1.95       # m NAP: drempel boven het grachtpeil (1,7), zodat de watervlakken gescheiden blijven
+SLUICE_CORE_MARGIN = 1.5  # m: grond op dekhoogte alleen tot zo ver binnen de gevel van het landhoofd (raster 1 m, diagonaal 1,42)
+SLUICE_BRICK_END = 14.0   # m: metselwerk van het landhoofd loopt tot hier langs v (hattem_bridges.py: half_x - 3)
+SLUICE_HIDDEN_Z = 0.0     # m NAP: grond binnen de gevel (onder de onderkant van het baksteen, +0,1; de tufvoet gaat dieper)
+SLUICE_PASS_OUT = 4.0     # m: doorvaart zo ver buiten de gevel uitgraven (tot in het kanaal)
+SLUICE_PASS_DEPTH = 0.6   # m: bodem van de doorvaart onder het peil van die kant
 SLUICE_CLIP = 40.0         # m: binnen deze straal graaft elk kanaal alleen aan zijn eigen kant van de sluis
 # Molecatense beek 1535 (natuurlijke bronbeek, voorstel ew-designer ❓): RD x, y, waterpeil m NAP (aflopend)
 BEEK = [(200300, 497699, 9.4), (200318, 497735, 8.2), (200333, 497765, 7.3), (200355, 497799, 6.0), (200381, 497831, 5.9),
@@ -360,9 +366,25 @@ def main():
         zone = (dist > 0) & (dist <= 8.0) & ~(np.abs(v) <= SLUICE_PASS + 2.5) & ~near_water
         lim = dist * 0.45
         final = np.where(zone, deck + np.clip(final - deck, -lim, lim), final)
-        final[abut] = deck[abut]
+        # Alleen de kern van het landhoofd op dekhoogte. Het landhoofd staat schuin op het raster van 1 m; met het hele
+        # landhoofd (|u| <= 2,6 = de gevel van de brug) op dekhoogte lag de helling naar de grachtbodem buiten de gevel en
+        # staken er driehoekige grondpunten door het metselwerk (feedback 8-11 "grond loopt bijzonder tegen de brug aan").
+        # Een buurpixel van de kern ligt hoogstens 1,42 m verder, dus de helling blijft binnen de gevel (|u| < 2,6).
+        # De rest van het landhoofd (binnen de gevel, langs het metselwerk tot 1,5 m voor het einde) gaat omlaag tot onder de
+        # voet van het metselwerk; die pixels zijn onzichtbaar en trekken de grond buiten de gevel niet meer omhoog (de
+        # AHN-dam lag hier nog 3-5 m hoog). Aan de uiteinden (vleugels onder het dek) blijft het hele landhoofd op dekhoogte.
+        core = abut & ((np.abs(u) <= SLUICE_HALF_LEN - SLUICE_CORE_MARGIN) | (np.abs(v) > SLUICE_BRICK_END - SLUICE_CORE_MARGIN))
+        hidden = abut & ~core
+        final[core] = deck[core]
+        final[hidden] = np.minimum(final[hidden], SLUICE_HIDDEN_Z)
         final[sill] = SLUICE_SILL_Z
         water &= ~(sill | abut)
+        # doorvaart voor en achter de drempel uitgraven tot onder het peil van die kant, met water erin: daar lag nog de
+        # AHN-dam (aardhopen onder de boog, opname 2026-11-11). Bovenstrooms (-u) de gracht, benedenstrooms (+u) de Streng.
+        for sgn, lev in ((-1, CHANNEL_LEVEL[up]), (1, CHANNEL_LEVEL[down])):
+            gat = (np.abs(v) <= SLUICE_PASS - 0.1) & (sgn * u > SLUICE_SILL) & (sgn * u <= SLUICE_HALF_LEN + SLUICE_PASS_OUT)
+            final[gat] = np.minimum(final[gat], lev - SLUICE_PASS_DEPTH)
+            water |= gat
         sluice_out.append({"rd": [x, y], "flow_deg": ang, "z_a": round(za, 3), "z_b": round(zb, 3),
                            "note": "z_a = dek bij v = -ACROSS (lokaal -X van de brug), z_b bij +ACROSS"})
         print(f"  sluis bij {x},{y}: dek {za:+.2f} .. {zb:+.2f} m NAP")

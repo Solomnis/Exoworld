@@ -54,6 +54,8 @@ OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Huizen.blend"
 PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetprints, weggelaten panden, tuinen
 
 T_WALL = 0.33            # anderhalfsteens muur
+GARDEN_CLEAR = 0.1       # m: tuin (vlechtheg/bedden) niet over andere panden (rijhuizen: zijburen op 0,15 m)
+GARDEN_DOOR_CLEAR = 3.0  # m: en zo ver voor hun voordeur/zijdeur vrij
 PLINTH = -1.0            # muren lopen door tot onder het maaiveld (hellingen)
 OAK, REED, TILE, GLASS, LOAM, STONE = "MI_Eiken", "MI_Riet", "MI_Pannen", "MI_GlasInLood", "MI_Leem", "MI_Zandsteen"
 WATTLE = "MI_Vlechtwerk"  # vlechtheg (materiaal uit setup_hattem_market.py)
@@ -531,11 +533,41 @@ def plan_footprints(data):
         inf["zijdeur"] = None
         if not side_reach["f"] and not side_reach["b"]:
             inf["zijdeur"] = "l" if side_reach["l"] else ("r" if side_reach["r"] else None)
+    # Tuinen blijven uit de buurt van andere panden: 0,5 m rondom en 3 m voor de (echte) voordeur/zijdeur. Zonder deze
+    # controle kwam de moestuin van 009387 met vlechtheg en bedden pal voor de voorgevel en stoep van 009385 (feedback
+    # 8-11 "meshes in elkaar geklipt"): de vrije ruimte per zijde wordt met loodrechte stralen gemeten en mist schuine buren.
+    keepout = {}
+    for o in houses:
+        io = info[o["id"]]
+        if io["drop"]:
+            continue
+        x0, x1, y0, y1 = io["box"]
+        x0, x1, y0, y1 = x0 - GARDEN_CLEAR, x1 + GARDEN_CLEAR, y0 - GARDEN_CLEAR, y1 + GARDEN_CLEAR
+        if io["flip"]:
+            x0 -= GARDEN_DOOR_CLEAR
+        else:
+            x1 += GARDEN_DOOR_CLEAR
+        if io["zijdeur"] == "l":
+            y0 -= GARDEN_DOOR_CLEAR
+        elif io["zijdeur"] == "r":
+            y1 += GARDEN_DOOR_CLEAR
+        keepout[o["id"]] = [from_local(o, u, v) for u, v in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
     for h in houses:
         inf = info[h["id"]]
         if inf["drop"]:
             continue
         x0, x1, y0, y1 = inf["box"]
+        others = [q for i, q in keepout.items() if i != h["id"] and math.dist(q[0], from_local(h, 0, 0)) < 60]
+
+        def garden_free(ra, rb, rc, rd):
+            """Ligt de tuinrechthoek (lokaal u ra..rb, v rc..rd) overal buiten de keep-out van andere panden?"""
+            nu, nv = max(2, int((rb - ra) / 0.4) + 1), max(2, int((rd - rc) / 0.4) + 1)
+            for i in range(nu):
+                for j in range(nv):
+                    q = from_local(h, ra + (rb - ra) * i / (nu - 1), rc + (rd - rc) * j / (nv - 1))
+                    if any(in_convex(o, q) for o in others):
+                        return False
+            return True
         obs = [to_local(h, q) for _, q in static] + [to_local(h, rects[o["id"]]) for o in houses
                                                   if o is not h and o["id"] in rects and math.dist(o["center"], h["center"]) < 50]
 
@@ -579,6 +611,9 @@ def plan_footprints(data):
             kb = "f" if flip else "b"                                  # achterkant van het (gedraaide) huis
             d = min(gaps[kb] / 2 - 0.6, rng.uniform(3.5, 7.0))          # halve vrije ruimte min 0,6 m: steeg blijft open
             xm = x1 + d / 2 if flip else x0 - d / 2
+            while d >= 2.0 and not garden_free(*([x1 + 0.05, x1 + d] if flip else [x0 - d, x0 - 0.05]), y0 + 0.2, y1 - 0.2):
+                d -= 0.25
+            xm = x1 + d / 2 if flip else x0 - d / 2
             if d >= 2.0 and enclosed((xm, (y0 + y1) / 2)):
                 r = [x1 + 0.05, x1 + d] if flip else [x0 - d, x0 - 0.05]
                 gardens.append({"wand": "x0" if flip else "x1", "rect": [round(r[0], 3), round(r[1], 3), round(y0 + 0.2, 3), round(y1 - 0.2, 3)]})
@@ -589,6 +624,8 @@ def plan_footprints(data):
                 xl = min(x1 - x0, 7.5) * 0.7
                 xa, xb = (x1 - xl, x1 - 0.05) if flip else (x0 + 0.05, x0 + xl)
                 yw = y0 if sgn < 0 else y1
+                while d >= 2.0 and not garden_free(xa, xb, *sorted((yw + sgn * 0.05, yw + sgn * d))):
+                    d -= 0.25
                 if d >= 2.0 and xl >= 3.0 and enclosed(((xa + xb) / 2, yw + sgn * d / 2)):
                     ya, yb = sorted((yw + sgn * 0.05, yw + sgn * d))
                     gardens.append({"wand": "y1" if sgn < 0 else "y0", "rect": [round(xa, 3), round(xb, 3), round(ya, 3), round(yb, 3)]})

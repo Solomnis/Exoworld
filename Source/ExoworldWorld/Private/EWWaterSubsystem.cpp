@@ -1,8 +1,11 @@
 #include "EWWaterSubsystem.h"
 
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Level.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
+#include "StaticMeshResources.h"
 #include "HAL/IConsoleManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogEWWater, Log, All);
@@ -68,6 +71,107 @@ void UEWWaterSubsystem::AddActor(AActor* Actor)
 	Surface.Actor = Actor;
 	Surface.Bounds = Actor->GetComponentsBoundingBox(true);   // true: ook zonder botsing (het water heeft er geen)
 	Surface.Level = Actor->GetActorLocation().Z;
+	if (!BuildMask(Surface))
+	{
+		UE_LOG(LogEWWater, Warning, TEXT("[EW] water: %s zonder meshdata, alleen de bounds als omtrek"), *Actor->GetName());
+	}
+}
+
+bool FEWWaterSurface::ContainsXY(const FVector& P) const
+{
+	if (!Bounds.IsInsideXY(P))
+	{
+		return false;
+	}
+	if (MaskW <= 0 || MaskH <= 0)
+	{
+		return true;
+	}
+	const int32 X = FMath::Clamp(FMath::FloorToInt32((P.X - Bounds.Min.X) / UEWWaterSubsystem::MaskCell), 0, MaskW - 1);
+	const int32 Y = FMath::Clamp(FMath::FloorToInt32((P.Y - Bounds.Min.Y) / UEWWaterSubsystem::MaskCell), 0, MaskH - 1);
+	return Mask[Y * MaskW + X];
+}
+
+bool UEWWaterSubsystem::BuildMask(FEWWaterSurface& S)
+{
+	const AActor* Actor = S.Actor.Get();
+	if (!Actor || !S.Bounds.IsValid)
+	{
+		return false;
+	}
+	const int32 W = FMath::Max(1, FMath::CeilToInt32((S.Bounds.Max.X - S.Bounds.Min.X) / MaskCell));
+	const int32 H = FMath::Max(1, FMath::CeilToInt32((S.Bounds.Max.Y - S.Bounds.Min.Y) / MaskCell));
+	TBitArray<> Mask(false, W * H);
+	int32 Triangles = 0;
+	TInlineComponentArray<UStaticMeshComponent*> Components(Actor);
+	for (const UStaticMeshComponent* Component : Components)
+	{
+		const UStaticMesh* Mesh = Component ? Component->GetStaticMesh() : nullptr;
+		const FStaticMeshRenderData* RenderData = Mesh ? Mesh->GetRenderData() : nullptr;
+		if (!RenderData || RenderData->LODResources.Num() == 0)
+		{
+			continue;
+		}
+		// LOD 0: in de editor/PIE staat de CPU-kopie er altijd; gecookt alleen met bAllowCPUAccess (setup_hattem_water.py)
+		const FStaticMeshLODResources& LOD = RenderData->LODResources[0];
+		const FPositionVertexBuffer& Positions = LOD.VertexBuffers.PositionVertexBuffer;
+		const FIndexArrayView Indices = LOD.IndexBuffer.GetArrayView();
+		if (Positions.GetNumVertices() == 0 || !Positions.GetVertexData() || Indices.Num() < 3)
+		{
+			continue;
+		}
+		const FTransform Transform = Component->GetComponentTransform();
+		for (int32 I = 0; I + 2 < Indices.Num(); I += 3)
+		{
+			// driehoek in rastercoördinaten (cellen), dan elk celmidden in de driehoek aanzetten
+			FVector2D V[3];
+			for (int32 K = 0; K < 3; ++K)
+			{
+				const FVector P = Transform.TransformPosition(FVector(Positions.VertexPosition(Indices[I + K])));
+				V[K] = FVector2D((P.X - S.Bounds.Min.X) / MaskCell, (P.Y - S.Bounds.Min.Y) / MaskCell);
+			}
+			const double Area = (V[1].X - V[0].X) * (V[2].Y - V[0].Y) - (V[1].Y - V[0].Y) * (V[2].X - V[0].X);
+			if (FMath::Abs(Area) < UE_SMALL_NUMBER)
+			{
+				continue;
+			}
+			++Triangles;
+			const double Sign = Area > 0.0 ? 1.0 : -1.0;
+			const int32 X0 = FMath::Clamp(FMath::FloorToInt32(FMath::Min3(V[0].X, V[1].X, V[2].X)), 0, W - 1);
+			const int32 X1 = FMath::Clamp(FMath::CeilToInt32(FMath::Max3(V[0].X, V[1].X, V[2].X)), 0, W - 1);
+			const int32 Y0 = FMath::Clamp(FMath::FloorToInt32(FMath::Min3(V[0].Y, V[1].Y, V[2].Y)), 0, H - 1);
+			const int32 Y1 = FMath::Clamp(FMath::CeilToInt32(FMath::Max3(V[0].Y, V[1].Y, V[2].Y)), 0, H - 1);
+			for (int32 Y = Y0; Y <= Y1; ++Y)
+			{
+				for (int32 X = X0; X <= X1; ++X)
+				{
+					const FVector2D C(X + 0.5, Y + 0.5);
+					bool bInside = true;
+					for (int32 E = 0; E < 3 && bInside; ++E)
+					{
+						const FVector2D& A = V[E];
+						const FVector2D& B = V[(E + 1) % 3];
+						const double Edge = ((B.X - A.X) * (C.Y - A.Y) - (B.Y - A.Y) * (C.X - A.X)) * Sign;
+						bInside = Edge >= 0.0;
+					}
+					if (bInside)
+					{
+						Mask[Y * W + X] = true;
+					}
+				}
+			}
+		}
+	}
+	if (Triangles == 0)
+	{
+		return false;
+	}
+	S.Mask = MoveTemp(Mask);
+	S.MaskW = W;
+	S.MaskH = H;
+	UE_LOG(LogEWWater, Display, TEXT("[EW] water: %s masker %dx%d (%d driehoeken, %d wateren cellen)"), *Actor->GetName(), W, H,
+		Triangles, S.Mask.CountSetBits());
+	return true;
 }
 
 void UEWWaterSubsystem::HandleLevelAdded(ULevel* Level, UWorld* World)
@@ -112,7 +216,7 @@ float UEWWaterSubsystem::GetWaterDepth(const FVector& Feet, float GroundZ, float
 		{
 			continue;
 		}
-		if (S.Bounds.IsInsideXY(Feet) && S.Level - GroundZ > Depth)
+		if (S.Level - GroundZ > Depth && S.ContainsXY(Feet))
 		{
 			Depth = S.Level - GroundZ;
 			OutLevel = S.Level;

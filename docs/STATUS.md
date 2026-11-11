@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-09 (sessie 17)
+**Laatst bijgewerkt:** 2026-11-11 (sessie 18)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -103,6 +103,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-11) Sluisbrug bij de Dijkpoort: grond langs de gevel en zwemmen in de Streng (geen zweven meer). Fundering
+  bij 009385: moestuin weg (pas na het importeren van de 23 huizen).
 - (2026-11-08) Feedback 7-11: zie `Feedback/7-11-2026/_STATUS.txt` (8 punten opgelost maar graag zelf controleren; 10 al in `Feedback/klaar`).
 - (2026-11-07) Beeld in beweging na de prestatie-instellingen (TSR High i.p.v. Episch): flikkeren dakpannen, vakwerk of bladeren nu meer?
 - (2026-11-07) **Nieuwe huizen** in Hattem: loop door de straten en over de Markt. Zeg wat te nep, te vies, te schoon
@@ -134,6 +136,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-11 (sessie 18):** feedback 8-11: grond tegen de brug, zweven bij de brug en meshes bij de fundering opgelost.
+**Eerst afmaken in Unreal** (editorketen werd gestopt door geheugentekort): hoogtes/water/materiaal/scatter opnieuw
+(doorvaart sluis) en de 23 gewijzigde huizen importeren: 005832 005835 005845 005849 005897 005903 005943 005965 005973 006048
+006056 006058 006081 006202 006260 006392 006430 006450 006479 008328 008655 009387 014522 (zie SESSION_LOG sessie 18).
+Daarna: lichtbollen op de armen in de toren (testscript in SESSION_LOG), zwemanimatie verfijnen.
 **Stand 2026-11-09 (sessie 17):** feedback 8-11 grotendeels verwerkt (zie SESSION_LOG). Graag testen door de gebruiker:
 klimmen aan een dakrand (Spatie = op of los, S = los), of de melding 'Missing Project Settings' weg is, en de muurhoek.
 Nog open uit 8-11: lichtplekken op de armen in de toren, zwemmen/zweven bij de brug, grond tegen de brug, meshes bij fundering.

@@ -311,6 +311,8 @@ def make_mesh(body, mi):
             unreal.log_error(f"[EW] water: {path} maken mislukt")
             return None
     sm.set_material(0, mi)
+    # CPU-kopie van de driehoeken houden: UEWWaterSubsystem rastert hiermee de echte omtrek (ook in een gecookte build)
+    sm.set_editor_property("allow_cpu_access", True)
     # botsing = het vlak zelf (complex als simpel), alleen voor de waad-trace
     bs = sm.get_editor_property("body_setup")
     if bs:

@@ -4,6 +4,34 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-11 — Sessie 18: feedback 8-11 vervolg (brug, zweven, fundering)
+- **Grond tegen de sluisbrug:** het landhoofd stond schuin op het 1 m-raster; de grond tot de gevel op dekhoogte + de
+  AHN-dam binnen de gevel (3-5 m) gaf driehoekige punten door het metselwerk. `build_hattem_heightmap.py`: alleen de kern
+  (`SLUICE_CORE_MARGIN` 1,5 m binnen de gevel) op dekhoogte, de rest binnen het metselwerk naar `SLUICE_HIDDEN_Z` (0 m NAP);
+  meting langs de gevel met `sluice_prof`-script (scratch). In het spel gecontroleerd: gevel strak.
+- **Zweven bij de brug:** `UEWWaterSubsystem` gebruikte de bounds; die van de IJssel/Streng (0,5) bedekken de stad en die
+  van de gracht (1,7) de Streng bij de sluis -> 1,2 m boven het water zwemmen. Nu per watervlak een rastermasker (50 cm)
+  uit de driehoeken van LOD 0 (`BuildMask`, log `[EW] water: ... masker`); maskeroppervlak = wateroppervlak (+0,1%).
+  `setup_hattem_water.py` zet `allow_cpu_access` (voor een gecookte build). In het spel: speler staat in de Streng.
+- **Meshes in elkaar (-429, 4440):** geen dubbele actors en geen kuil (editor-traces + hoogtekaart). Oorzaak gevonden met een
+  Blender-reconstructie van de buurt (8 huizen op RD-plek, bovenaanzicht): de moestuin van **009387** (vlechtheg + bedden)
+  lag tegen de voorgevel en stoep van 009385. De 'tweede kelderluik' was een moestuinbed. `plan_footprints`: tuinen buiten
+  andere panden (`GARDEN_CLEAR` 0,1 m) en 3 m vrij voor hun voor-/zijdeur (`GARDEN_DOOR_CLEAR`); eerst 0,5 m geprobeerd ->
+  tuinen 48 -> 16 (zijburen in rijen), met 0,1 m: 36. 23 huizen gewijzigd (19 tuin, 4 nog van de grachtwijziging).
+  Hele huizen-.blend opnieuw gemaakt en geexporteerd (245, 0 fouten).
+- **Doorvaart sluis:** onder de boog lagen nog aardhopen (AHN-dam) -> doorvaart voor/achter de drempel uitgegraven tot
+  0,6 m onder het peil van die kant, met water (`SLUICE_PASS_OUT`, `CHANNEL_LEVEL`). water/landmask/scatter opnieuw gemaakt.
+- **Nog NIET in Unreal** (editorketen gestopt door Claude Code wegens geheugentekort, vóór de eerste stap): doorvaart (r16,
+  water) en de 23 huizen. Opnieuw draaien, elk een eigen editorrun: `update_hattem_heights.py --quit`, `setup_hattem_water.py
+  --quit`, `setup_landscape_material.py;QUIT_EDITOR`, `setup_hattem_scatter.py --quit`, daarna
+  `import_assets.py --filter SM_Huis_<id>` voor de 23 huizen in `git diff` van huizen_v2.json (lijst in STATUS).
+- Les: de FBX-export van de huizen is niet bit-gelijk, dus importeer na een volledige export alleen de gewijzigde huizen
+  met `--filter` (meerdere `py ...` achter elkaar in één `-EWExec="a;b;QUIT_EDITOR"`).
+- Les: BugItGo-coördinaten in de feedback zijn de spelerspositie; de camera hangt er 3-4 m achter (traces vanaf dat punt
+  raken alleen de grond).
+- Volgende: lichtbollen op de armen in de toren; testscript klaar (`ew.Time 10`, BugItGo 19277 1507 620, met/zonder bloom,
+  mannequin) -> vermoedelijk bloom van zonverlichte handen bij hoge belichting binnen.
+
 ## 2026-11-09 — Sessie 17: feedbackpunten 8-11 (gebruiker: "werk dat uit", met 13% weeklimiet)
 - **Huizen in de gracht:** de kasteelgracht loopt door BAG-percelen van na 1535. `build_hattem_blockout.py` laat nu huizen
   weg waarvan de voetprint in het water (+4 m oever/talud) of onder 2,0 m NAP ligt -> 14 huizen rond het kasteel weg
