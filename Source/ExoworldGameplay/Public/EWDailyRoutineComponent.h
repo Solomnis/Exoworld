@@ -32,6 +32,14 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	float AcceptRadius = 120.f;
 
+	/**
+	 * Tussenpunten op weg naar deze stop (brug, poort), in loopvolgorde. De padzoeker ziet alleen de navmesh rond de NPC
+	 * (30-100 m) en vindt een brug over de gracht dus niet vanzelf. Tussenpunten die verder van de stop liggen dan de
+	 * NPC zelf worden overgeslagen (hij is er dan al voorbij, of hoeft de stad niet in of uit).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	TArray<FVector> Via;
+
 	/** Animatie (lus in de DefaultSlot) zolang de NPC hier is; leeg = gewoon staan. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TObjectPtr<class UAnimSequenceBase> Animation = nullptr;
@@ -49,6 +57,10 @@ struct FEWRoutineStop
  *
  * Populatie (NPC-2): de plek en stop worden bij het uitladen van de WP-cel en bij opslaan bewaard (UEWPopulationSubsystem)
  * en bij het terugkomen of na ew.Load teruggezet. Console: ew.NPCInfo, ew.Population.
+ *
+ * Buiten het geladen gebied (2026-11-12): NPC's zijn altijd geladen, de grond ver van de speler niet. Zonder grond onder
+ * zich "loopt" de NPC niet echt: hij hangt stil (geen zwaartekracht) en schuift in een rechte lijn met OffWorldSpeed naar
+ * zijn stop. Komt er weer grond (de speler nadert), dan landt hij, stapt naar de dichtstbijzijnde navmesh en loopt echt.
  */
 UCLASS(ClassGroup = Exoworld, meta = (BlueprintSpawnableComponent))
 class EXOWORLDGAMEPLAY_API UEWDailyRoutineComponent : public UActorComponent
@@ -83,6 +95,14 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0))
 	float RestoreWalkSpeed = 120.f;
+
+	/** Snelheid (cm/s) waarmee de NPC buiten het geladen gebied (geen grond) in een rechte lijn naar zijn stop schuift. */
+	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0))
+	float OffWorldSpeed = 150.f;
+
+	/** Buiten het geladen gebied (geen grond onder de NPC)? */
+	UFUNCTION(BlueprintPure, Category = "Routine")
+	bool IsOffWorld() const { return bOffWorld; }
 
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	int32 GetActiveStop() const { return ActiveStop; }
@@ -126,6 +146,31 @@ private:
 	/** Plek uit het populatiesubsystem terugzetten (na uitladen/laden). True als er een record was. */
 	bool RestoreFromPopulation(float Hour, int32 Day);
 	void TeleportTo(const FVector& Location, const FRotator& Rotation);
+
+	/** Loopt hij nu naar een tussenpunt (Via) van de actieve stop? */
+	bool OnVia() const { return Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.IsValidIndex(ViaIndex); }
+	/** Waar hij nu heen loopt: het volgende tussenpunt of de stop zelf. */
+	FVector GetTarget() const { return OnVia() ? Stops[ActiveStop].Via[ViaIndex] : Stops[ActiveStop].Location; }
+	float GetTargetRadius() const { return OnVia() ? 250.f : Stops[ActiveStop].AcceptRadius; }
+	/** Tussenpunten overslaan die geen voortgang naar de stop zijn. */
+	void SkipUselessVia();
+	/** Begin van een nieuwe stop: bij het eerste zinvolle tussenpunt beginnen. */
+	void ResetVia();
+
+	int32 ViaIndex = 0;
+
+	void EnterOffWorld();
+	void LeaveOffWorld();
+	void TickOffWorld(float DeltaTime, int32 Wanted, float Hour);
+	/** Na het landen: staat hij niet op de navmesh (muur, water), dan naar het dichtstbijzijnde navmesh-punt. False = nog wachten. */
+	bool SnapToNav();
+
+	bool bOffWorld = false;
+	bool bSnapToNav = false;
+	int32 SnapTries = 0;
+	/** Hoogte van de laatste keer dat er grond onder hem was (bij het ingaan van de zweefstand terug naar deze hoogte). */
+	float LastGroundZ = 0.f;
+	bool bHasGroundZ = false;
 
 	int32 ActiveStop = INDEX_NONE;
 	/** > 0: zoveel seconden wachten en dan opnieuw MoveToActiveStop. */

@@ -87,6 +87,9 @@ def hattem_npcs():
 
     def home(i):
         return homes[min(i, len(homes) - 1)]["center"]
+    # De boerderij-positie is het midden van het gebouw: daar zat de boerin opgesloten (test 2026-11-12). Stop en
+    # startplek op het erf, 16 m naar de stad toe.
+    erf, erf2 = inside(farm, 16.0), inside(farm2, 16.0)
     dijk, hoen, water = inside(gates["Dijkpoort"]), inside(gates["Hoenwaardsche poort"]), inside(gates["Waterpoort"], 12.0)
     molen = inside(next(t["pos"] for t in b["towers"] if t["name"] == "Molentoren"), 14.0)     # perdemolen bij de Molentoren
     pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
@@ -100,8 +103,8 @@ def hattem_npcs():
                                (13.0, role["smidse"], "Werken"), (18.5, role["herberg"], "Drinken"), (21.0, homes[3]["center"], "Slapen"))),
         ("Marktvrouw", "Ada", stops((6.0, homes[8]["center"], "Thuis"), (8.0, markt, "Markt"), (12.0, homes[8]["center"], "Eten"),
                                     (14.0, markt, "Markt"), (17.0, kerk, "Kerk"), (18.0, homes[8]["center"], "Slapen"))),
-        ("Boer", "Taro", stops((5.0, farm, "Werken"), (9.0, markt, "Markt"), (11.0, farm, "Werken"), (19.0, role["herberg"], "Drinken"),
-                               (21.0, farm, "Slapen"))),
+        ("Boer", "Taro", stops((5.0, erf, "Werken"), (6.5, markt, "Markt"), (11.0, erf, "Werken"), (19.0, role["herberg"], "Drinken"),
+                               (21.0, erf, "Slapen"))),
         ("Koster", "Ada", stops((6.0, kerk, "Kerk"), (10.0, markt, "Markt"), (11.0, kerk, "Kerk"), (19.0, homes[14]["center"], "Slapen"))),
         # --- archetypes (roadmap fase 3, 2026-11-12): er zijn nog maar twee uiterlijken (Taro, Ada) en geen kleding van
         # 1535; de rollen verschillen dus alleen in hun dagritme. Kinderen ontbreken (geen kinderlichaam).
@@ -118,16 +121,32 @@ def hattem_npcs():
                                                  (21.5, home(30), "Slapen"))),
         ("Poortwachter_Hoenwaard", "Taro", stops((5.0, hoen, "Wacht"), (13.0, home(36), "Eten"), (13.75, hoen, "Wacht"),
                                                  (21.5, home(36), "Slapen"))),
-        ("Boerin", "Ada", stops((5.0, farm2, "Werken"), (7.5, markt, "Markt"), (11.5, farm2, "Eten"), (13.0, farm2, "Werken"),
-                                (17.5, kerk, "Kerk"), (18.5, farm2, "Thuis"), (21.0, farm2, "Slapen"))),
+        ("Boerin", "Ada", stops((5.0, erf2, "Werken"), (7.5, markt, "Markt"), (11.5, erf2, "Eten"), (13.0, erf2, "Werken"),
+                                (17.5, kerk, "Kerk"), (18.5, erf2, "Thuis"), (21.0, erf2, "Slapen"))),
         ("Smidsknecht", "Taro", stops((6.0, home(12), "Thuis"), (6.75, role["smidse"], "Werken"), (12.0, home(12), "Eten"),
                                       (13.0, role["smidse"], "Werken"), (17.5, water, "Werken"), (19.0, role["herberg"], "Drinken"),
                                       (22.0, home(12), "Slapen"))),
         ("Dienstmeid", "Ada", stops((5.5, role["herberg"], "Werken"), (8.0, markt, "Markt"), (9.0, role["herberg"], "Werken"),
                                     (16.0, kerk, "Kerk"), (17.0, role["herberg"], "Werken"), (22.5, home(5), "Slapen"))),
     ]
-    spawn = {"Boer": at(*farm), "Boerin": at(*farm2), "Poortwachter_Dijkpoort": at(*dijk), "Poortwachter_Hoenwaard": at(*hoen)}
-    return [(n, l, st, spawn.get(n, street)) for n, l, st in plan]
+    spawn = {"Boer": at(*erf), "Boerin": at(*erf2), "Poortwachter_Dijkpoort": at(*dijk), "Poortwachter_Hoenwaard": at(*hoen)}
+
+    # Tussenpunten voor wie buiten de stad woont (boer, boerin): de brug voor de Dorppoort en een punt net binnen de poort.
+    # De padzoeker ziet alleen de navmesh rond de NPC en vindt de brug over de gracht niet vanzelf (test 2026-11-12:
+    # sinds het water onbegaanbaar is liepen ze langs de gracht naar het zuiden en kwamen de stad niet in).
+    dorp_in = at(*inside(gates["Dorppoort"], 10.0))
+    dorp_out = at(201330.0 - 225.0, 498760.0 + 40.0)               # westelijk brughoofd, Unreal (-22500, -4000)
+    rural = {"Boer", "Boerin"}
+
+    def with_via(name, st):
+        if name not in rural:
+            return st
+        out = []
+        for hour, x, y, z, act in st:
+            outside = math.dist((x, y), street[:2]) > 25000.0
+            out.append((hour, x, y, z, act, [dorp_in, dorp_out] if outside else [dorp_out, dorp_in]))
+        return out
+    return [(n, l, with_via(n, st), spawn.get(n, street)) for n, l, st in plan]
 
 
 def log(msg):
@@ -208,10 +227,12 @@ def main():
         app.set_editor_property("default_appearance", names.index(look) if look in names else -1)
         routine = npc.get_component_by_class(unreal.EWDailyRoutineComponent)
         rs = []
-        for hour, sx, sy, sz, act in stops:
+        for hour, sx, sy, sz, act, *rest in stops:
             s = unreal.EWRoutineStop()
             s.set_editor_property("start_hour", hour)
             s.set_editor_property("location", unreal.Vector(sx, sy, sz))
+            if rest and rest[0]:
+                s.set_editor_property("via", [unreal.Vector(*q) for q in rest[0]])
             s.set_editor_property("activity", act)
             if act in ACTIVITY_ANIMS:
                 # direct laden: does_asset_exist geeft bij het opstarten (asset registry nog bezig) soms False

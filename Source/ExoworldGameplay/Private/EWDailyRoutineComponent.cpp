@@ -125,12 +125,39 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 
 	const int32 Wanted = FindStopForHour(Hour);
+
+	// Grond onder de voeten? Zo niet (World Partition: ver van de speler is het landschap niet geladen), dan de zweefstand.
+	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
+	{
+		FHitResult Ground;
+		const bool bGround = Character->FindGround(bOffWorld ? 20000.f : 200.f, Ground);
+		if (!bGround && !bOffWorld)
+		{
+			EnterOffWorld();
+		}
+		else if (bGround && bOffWorld)
+		{
+			LeaveOffWorld();
+		}
+		else if (bGround)
+		{
+			LastGroundZ = Character->GetActorLocation().Z;
+			bHasGroundZ = true;
+		}
+	}
+	if (bOffWorld)
+	{
+		TickOffWorld(DeltaTime, Wanted, Hour);
+		return;
+	}
+
 	if (Wanted != ActiveStop)
 	{
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %.1f uur -> %s (stop %d)"), *GetOwner()->GetName(), Hour,
 			*Stops[Wanted].Activity.ToString(), Wanted);
 		StopActivity();
 		ActiveStop = Wanted;
+		ResetVia();
 		bArrived = false;
 		FailedAttempts = 0;
 		PartialArrivals = 0;
@@ -187,6 +214,117 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 }
 
+void UEWDailyRoutineComponent::EnterOffWorld()
+{
+	bOffWorld = true;
+	AEWCharacter* Character = Cast<AEWCharacter>(GetOwner());
+	if (AAIController* AI = Character ? Cast<AAIController>(Character->GetController()) : nullptr)
+	{
+		MoveRequestID = MAX_uint32;   // de melding van de afgebroken beweging negeren
+		AI->StopMovement();
+	}
+	StopActivity();
+	RetryTimer = 0.f;
+	StuckTime = 0.f;
+	Stalls = 0;
+	SetWideNav(false);
+	if (Character)
+	{
+		Character->HoldWithoutGround();
+		Character->SetActorHiddenInGame(true);   // schuift zonder animatie: niet tonen
+		// tussen twee ticks kan hij al een stuk gevallen zijn: terug naar de hoogte waar nog grond was
+		if (bHasGroundZ)
+		{
+			FVector Here = Character->GetActorLocation();
+			Here.Z = LastGroundZ;
+			Character->SetActorLocation(Here, false, nullptr, ETeleportType::TeleportPhysics);
+		}
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen grond op %s, buiten het geladen gebied (zweefstand)"), *GetOwner()->GetName(),
+		*GetOwner()->GetActorLocation().ToCompactString());
+}
+
+void UEWDailyRoutineComponent::LeaveOffWorld()
+{
+	bOffWorld = false;
+	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
+	{
+		Character->WaitForGround(20000.f);   // op het landschap zetten, beweging weer aan
+		Character->SetActorHiddenInGame(false);
+	}
+	bSnapToNav = true;
+	SnapTries = 0;
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: weer grond op %s, %s"), *GetOwner()->GetName(),
+		*GetOwner()->GetActorLocation().ToCompactString(), bArrived ? TEXT("staat bij zijn stop") : TEXT("loopt verder"));
+	if (bArrived)
+	{
+		Arrive();
+	}
+	else
+	{
+		ScheduleRetry(1.f);   // de navmesh rond hem even laten bouwen
+	}
+}
+
+void UEWDailyRoutineComponent::TickOffWorld(float DeltaTime, int32 Wanted, float Hour)
+{
+	if (Wanted != ActiveStop)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %.1f uur -> %s (stop %d, buiten het geladen gebied)"), *GetOwner()->GetName(), Hour,
+			*Stops[Wanted].Activity.ToString(), Wanted);
+		ActiveStop = Wanted;
+		ResetVia();
+		bArrived = false;
+		FailedAttempts = 0;
+		PartialArrivals = 0;
+	}
+	if (bArrived || !Stops.IsValidIndex(ActiveStop))
+	{
+		return;
+	}
+	AActor* Owner = GetOwner();
+	const FEWRoutineStop& Stop = Stops[ActiveStop];
+	const FVector Here = Owner->GetActorLocation();
+	FVector Delta = GetTarget() - Here;
+	Delta.Z = 0.f;
+	const float Dist = Delta.Size();
+	const float Step = OffWorldSpeed * FMath::Min(DeltaTime, 5.f);
+	if (Dist <= FMath::Max(Step, GetTargetRadius()))
+	{
+		if (OnVia())
+		{
+			++ViaIndex;
+			SkipUselessVia();
+			return;
+		}
+		bArrived = true;   // de activiteit begint pas als er weer grond is (LeaveOffWorld)
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: bij %s (buiten het geladen gebied)"), *Owner->GetName(), *Stop.Activity.ToString());
+		return;
+	}
+	const FVector Dir = Delta / Dist;
+	Owner->SetActorLocationAndRotation(Here + Dir * Step, FRotator(0.f, Dir.Rotation().Yaw, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+}
+
+bool UEWDailyRoutineComponent::SnapToNav()
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	AActor* Owner = GetOwner();
+	const FVector From = Owner->GetActorLocation();
+	FNavLocation Here;
+	if (!Nav || Nav->ProjectPointToNavigation(From, Here, FVector(60.f, 60.f, 300.f)))
+	{
+		return true;   // staat al op de navmesh
+	}
+	if (Nav->ProjectPointToNavigation(From, Here, FVector(2000.f, 2000.f, 800.f)))
+	{
+		const FVector To = Here.Location + FVector(0.f, 0.f, Owner->GetSimpleCollisionHalfHeight() + 2.f);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: landde naast de navmesh, %.0f cm verplaatst"), *Owner->GetName(), FVector::Dist(From, To));
+		Owner->SetActorLocation(To, false, nullptr, ETeleportType::TeleportPhysics);
+		return true;
+	}
+	return ++SnapTries >= 10;   // navmesh nog niet gebouwd: hooguit ~20 s wachten
+}
+
 void UEWDailyRoutineComponent::ScheduleRetry(float Seconds)
 {
 	RetryTimer = FMath::Max(Seconds, 0.1f);
@@ -221,8 +359,43 @@ bool UEWDailyRoutineComponent::RegisterStall()
 	return false;
 }
 
+void UEWDailyRoutineComponent::SkipUselessVia()
+{
+	if (!Stops.IsValidIndex(ActiveStop))
+	{
+		return;
+	}
+	const FEWRoutineStop& Stop = Stops[ActiveStop];
+	const float Own = FVector::Dist2D(GetOwner()->GetActorLocation(), Stop.Location);
+	while (Stop.Via.IsValidIndex(ViaIndex) && FVector::Dist2D(Stop.Via[ViaIndex], Stop.Location) >= Own - 100.f)
+	{
+		++ViaIndex;
+	}
+}
+
+void UEWDailyRoutineComponent::ResetVia()
+{
+	ViaIndex = 0;
+	SkipUselessVia();
+}
+
 void UEWDailyRoutineComponent::Arrive()
 {
+	if (OnVia())
+	{
+		// een tussenpunt (brug, poort) gehaald: door naar het volgende of naar de stop
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: tussenpunt %d gehaald op weg naar %s"), *GetOwner()->GetName(), ViaIndex,
+			*Stops[ActiveStop].Activity.ToString());
+		++ViaIndex;
+		SkipUselessVia();
+		FailedAttempts = 0;
+		PartialArrivals = 0;
+		Stalls = 0;
+		SetWideNav(false);
+		RetryTimer = 0.f;
+		MoveToActiveStop();
+		return;
+	}
 	bArrived = true;
 	FailedAttempts = 0;
 	PartialArrivals = 0;
@@ -313,26 +486,54 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		ScheduleRetry(2.f);   // nog geen controller (wordt soms pas na BeginPlay toegewezen)
 		return;
 	}
+	if (bSnapToNav)
+	{
+		if (!SnapToNav())
+		{
+			ScheduleRetry(2.f);
+			return;
+		}
+		bSnapToNav = false;
+	}
 	BindMoveFinished(AI);
 	const FEWRoutineStop& Stop = Stops[ActiveStop];
 	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 	const FVector From = GetOwner()->GetActorLocation();
-	const float DistToStop = FVector::Dist2D(From, Stop.Location);
+	const FVector Target = GetTarget();
+	const float DistToStop = FVector::Dist2D(From, Target);
 	const float Radius = GetNavRadius();
 	// stops liggen vaak bij/in een gebouw (geen navmesh): naar de dichtstbijzijnde begaanbare plek binnen 10 m.
 	// Alleen als einddoel als de stop binnen de navmesh rond deze NPC kan liggen: anders zou hij de stop op de navmesh
 	// van een andere NPC (bv. op de Markt) vinden en een los eiland als einddoel nemen -> gedeeltelijk pad, "aangekomen"
 	// midden in het veld.
-	FVector Goal = Stop.Location;
-	const bool bOnNav = DistToStop <= Radius + 1000.f && ProjectStop(ActiveStop, Goal);
+	FVector Goal = Target;
+	FNavLocation Projected;
+	const bool bOnNav = DistToStop <= Radius + 1000.f && Nav && Nav->ProjectPointToNavigation(Target, Projected, FVector(1000.f, 1000.f, 500.f));
+	if (bOnNav)
+	{
+		Goal = Projected.Location;
+	}
 	// De navmesh bestaat alleen rond invokers (straal Radius): ligt het doel daarbuiten, dan eerst een tussendoel binnen
 	// die straal, richting het doel. Na dat been is de navmesh met de NPC meegeschoven. Liep het vorige been vast, dan
 	// eerst een richting schuin ervan (40 / 80 graden links/rechts), zodat hij langs een obstakel zoekt.
 	if (!bOnNav && Nav)
 	{
+		if (const AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
+		{
+			const FVector Ahead = From + (Target - From).GetSafeNormal2D() * FMath::Min(DistToStop, 800.f);
+			FHitResult Ground;
+			if (!Character->FindGroundAt(Ahead, 20000.f, Ground))
+			{
+				// 8 m verderop in de richting van de stop is geen landschap geladen: daarheen en verder in de zweefstand
+				GetOwner()->SetActorLocation(FVector(Ahead.X, Ahead.Y, From.Z), false, nullptr, ETeleportType::TeleportPhysics);
+				bHasGroundZ = false;
+				EnterOffWorld();
+				return;
+			}
+		}
 		static const float Angles[] = { 0.f, 40.f, -40.f, 80.f, -80.f };
 		constexpr int32 NumAngles = UE_ARRAY_COUNT(Angles);
-		const FVector Dir = (Stop.Location - From).GetSafeNormal2D();
+		const FVector Dir = (Target - From).GetSafeNormal2D();
 		const float Step = FMath::Min(DistToStop, Radius * 0.7f);
 		for (int32 k = 0; k < NumAngles; ++k)
 		{
@@ -351,7 +552,7 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 	CurrentGoal = Goal;
 
 	bRequestingMove = true;
-	const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Goal, bOnNav ? Stop.AcceptRadius : 50.f, true, true, false, false);
+	const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Goal, bOnNav ? GetTargetRadius() : 50.f, true, true, false, false);
 	bRequestingMove = false;
 
 	switch (Result)
@@ -374,7 +575,7 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		break;
 	default:
 		MoveRequestID = MAX_uint32;
-		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen pad naar %s (navmesh nog niet klaar?)"), *GetOwner()->GetName(), *Stop.Location.ToCompactString());
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen pad naar %s (navmesh nog niet klaar?)"), *GetOwner()->GetName(), *Target.ToCompactString());
 		// staat hij zelf al op de navmesh, dan ligt het niet aan een nog niet gebouwde navmesh: telt als vastlopen
 		if (FNavLocation Here; Nav && Nav->ProjectPointToNavigation(From, Here, FVector(50.f, 50.f, 250.f)))
 		{
@@ -404,7 +605,7 @@ void UEWDailyRoutineComponent::OnMoveFinished(FAIRequestID RequestID, const FPat
 		if (!bFinalLeg)
 		{
 			// tussendoel gehaald: voortgang naar de stop? Zo niet (muur, water, doodlopend), dan telt het als vastlopen
-			const float Progress = LegStartDist - FVector::Dist2D(GetOwner()->GetActorLocation(), Stops[ActiveStop].Location);
+			const float Progress = LegStartDist - FVector::Dist2D(GetOwner()->GetActorLocation(), GetTarget());
 			if (Progress < 200.f)
 			{
 				if (RegisterStall())
@@ -426,7 +627,7 @@ void UEWDailyRoutineComponent::OnMoveFinished(FAIRequestID RequestID, const FPat
 		}
 		// Een gedeeltelijk pad (doel nog buiten de navmesh) meldt ook "gelukt" aan het eind van het stuk: dan verder lopen,
 		// maar hooguit drie keer (anders staat hij eindeloos te proberen bij een doel dat niet te bereiken is).
-		if (DistToGoal > Stops[ActiveStop].AcceptRadius + 300.f && PartialArrivals < 3)
+		if (DistToGoal > GetTargetRadius() + 300.f && PartialArrivals < 3)
 		{
 			++PartialArrivals;
 			MoveToActiveStop();
@@ -515,6 +716,7 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 	if (Wanted == Record.ActiveStop && Record.bArrived)
 	{
 		ActiveStop = Wanted;
+		ViaIndex = Stops[Wanted].Via.Num();
 		Arrive();
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: terug op zijn plek (%s)"), *GetOwner()->GetName(), *GetActivity().ToString());
 		return true;
@@ -529,6 +731,7 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 	{
 		TeleportTo(Goal + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), Record.Rotation);
 		ActiveStop = Wanted;
+		ViaIndex = Stops[Wanted].Via.Num();
 		Arrive();
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: intussen bij %s (%.0f spelminuten weg)"), *GetOwner()->GetName(),
 			*GetActivity().ToString(), Elapsed / 60.0);
@@ -560,10 +763,11 @@ static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 			const FVector Target = R->Stops.IsValidIndex(S) ? R->Stops[S].Location : FVector::ZeroVector;
 			const AAIController* AI = Cast<AAIController>(It->GetController());
 			const UEWAppearanceComponent* Look = It->FindComponentByClass<UEWAppearanceComponent>();
-			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s, detail %d"), *It->GetName(),
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(),
 				*It->GetActorLocation().ToCompactString(), *R->GetActivity().ToString(), FVector::Dist2D(It->GetActorLocation(), Target),
 				It->GetVelocity().Size2D(), AI ? TEXT("ja") : TEXT("nee"), AI ? static_cast<int32>(AI->GetMoveStatus()) : -1,
-				R->HasArrived() ? TEXT("aangekomen") : TEXT("onderweg"), Look ? Look->GetAnimDetail() : -1);
+				R->HasArrived() ? TEXT("aangekomen") : TEXT("onderweg"), R->IsOffWorld() ? TEXT(", zweefstand") : TEXT(""),
+				Look ? Look->GetAnimDetail() : -1);
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] %d NPC's met dagritme"), N);
 	}));

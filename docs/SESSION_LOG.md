@@ -30,6 +30,25 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   met ruis, alleen in vlekken); eerste poging met alleen ImageMagick (rand van gedrempelde ruis) gaf gladde krullen.
 - **Werkwijze ketens:** per onderdeel een los PowerShell-script dat op de laatste regel ("klaar") van het vorige log
   wacht; zo draait er steeds maar één editor en kan Blender ondertussen doorwerken.
+- **Uitkomst ketens:** huizen 265 assets (0 mislukt), muren 135 stukken/torens, kasteel op maaiveld 4,10 m, 13 NPC's,
+  kalktextuur. 18 opnames bekeken: goed. Veldkeien en krimpscheuren vallen op de gekozen standpunten niet op.
+- **Gevonden: boer en boerin vielen door de wereld.** Sinds `is_spatially_loaded = False` zijn NPC's altijd geladen,
+  maar het landschap bij hun erf (500 m van de speler) niet; `WaitForGround` geeft na 30 s op en zet vallen weer aan
+  (Z = -780 km na 4 minuten). Opgelost met een **zweefstand** in `UEWDailyRoutineComponent`: elke tick `FindGround`
+  (nieuw in `AEWCharacter`, uit `TryPlaceOnGround` gehaald); geen grond -> `HoldWithoutGround`, onzichtbaar, in een
+  rechte lijn met `OffWorldSpeed` (150 cm/s) naar het doel; weer grond -> landen (`WaitForGround(20000)`), naar het
+  dichtstbijzijnde navmesh-punt (`SnapToNav`) en echt lopen. Loopt hij naar de rand van het geladen gebied (8 m verderop
+  geen landschap), dan gaat hij meteen de zweefstand in (anders dwaalde hij langs de rand).
+- **Gevonden: sinds het water onbegaanbaar is vonden ze de brug niet** (liepen 180 m langs de gracht naar het zuiden).
+  De padzoeker ziet alleen de navmesh rond de NPC (30-100 m). Opgelost met **tussenpunten**: `FEWRoutineStop.Via`
+  (brughoofd en punt binnen de poort), `GetTarget()` kiest tussenpunt of stop, tussenpunten die geen voortgang zijn
+  worden overgeslagen. `setup_npcs.py` zet ze voor boer en boerin (Dorppoort). Test: boer erf -> brug -> poort ->
+  Markt ("begint met Markt") en terug over beide tussenpunten.
+- **Gevonden: de boerin zat opgesloten in haar boerderij** (stop = midden van het gebouw, navmesh-eilandje binnen).
+  Erf-stops nu 16 m naar de stad toe (`erf`, `erf2`). Boer vertrekt om 6.30 uur (525 m lopen kost ~2,5 speluur).
+  Laatste test: beide over de brug en door de poort; daarna gestopt door geheugentekort (geen fout van het spel).
+- **Les:** patchscripts met `assert count == 1` zijn niet opnieuw te draaien als de vervanging de oude tekst als begin
+  heeft (dubbele regels in de header); bij een halve patch eerst `git checkout` van de al gewijzigde bestanden.
 
 ## 2026-11-11 — Sessie 19: Huizen v3, ronde 1 (lookdev, balken, kalk, ramen in de muur)
 - **Eerst afgemaakt:** de editorketen van sessie 18 (hoogtes, water, landschapsmateriaal, scatter, 23 huizen) als los

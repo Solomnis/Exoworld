@@ -396,33 +396,50 @@ void AEWCharacter::WaitForGround(float SearchAbove)
 	TryPlaceOnGround(SearchAbove, 0);
 }
 
-void AEWCharacter::TryPlaceOnGround(float SearchAbove, int32 Attempt)
+void AEWCharacter::HoldWithoutGround()
 {
+	GetWorldTimerManager().ClearTimer(GroundWaitTimer);
 	UCharacterMovementComponent* Movement = GetCharacterMovement();
-	const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-	const FVector Here = GetActorLocation();
+	Movement->StopMovementImmediately();
+	Movement->DisableMovement();
+}
+
+bool AEWCharacter::FindGround(float SearchAbove, FHitResult& OutHit) const
+{
+	return FindGroundAt(GetActorLocation(), SearchAbove, OutHit);
+}
+
+bool AEWCharacter::FindGroundAt(const FVector& Here, float SearchAbove, FHitResult& OutHit) const
+{
 	const FVector From = Here + FVector(0.f, 0.f, SearchAbove);
 	const FVector To = Here - FVector(0.f, 0.f, 20000.f);
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWWaitForGround), false, this);
 
 	// bij zoeken van boven: alleen het landschap (anders landt hij op een dak); anders de eerste vaste grond.
 	// Een multi-trace stopt bij de eerste blokkerende hit (dak, boom), dus herhaald tracen en die negeren.
-	const FHitResult* Ground = nullptr;
-	FHitResult Hit;
 	for (int32 Step = 0; Step < 16; ++Step)
 	{
-		if (!GetWorld()->LineTraceSingleByChannel(Hit, From, To, ECC_Visibility, Params))
+		if (!GetWorld()->LineTraceSingleByChannel(OutHit, From, To, ECC_Visibility, Params))
 		{
 			break;
 		}
-		const bool bLandscape = Hit.GetComponent() && Hit.GetComponent()->GetClass()->GetName().Contains(TEXT("Landscape"));
+		const bool bLandscape = OutHit.GetComponent() && OutHit.GetComponent()->GetClass()->GetName().Contains(TEXT("Landscape"));
 		if (SearchAbove <= 200.f || bLandscape)
 		{
-			Ground = &Hit;
-			break;
+			return true;
 		}
-		Params.AddIgnoredComponent(Hit.GetComponent());
+		Params.AddIgnoredComponent(OutHit.GetComponent());
 	}
+	return false;
+}
+
+void AEWCharacter::TryPlaceOnGround(float SearchAbove, int32 Attempt)
+{
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	const FVector Here = GetActorLocation();
+	FHitResult Hit;
+	const FHitResult* Ground = FindGround(SearchAbove, Hit) ? &Hit : nullptr;
 
 	if (Ground)
 	{

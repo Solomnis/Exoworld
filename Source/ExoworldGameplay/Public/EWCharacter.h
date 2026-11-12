@@ -146,6 +146,20 @@ public:
 	 */
 	void WaitForGround(float SearchAbove = 200.f);
 
+	/**
+	 * Is er (geladen) grond onder het personage? Zelfde zoekregels als WaitForGround: tot 200 cm erboven telt de eerste
+	 * vaste grond, bij hoger zoeken alleen het landschap.
+	 */
+	bool FindGround(float SearchAbove, FHitResult& OutHit) const;
+	/** Als FindGround, maar op een willekeurige plek (bv. een stuk verderop in de looprichting). */
+	bool FindGroundAt(const FVector& Here, float SearchAbove, FHitResult& OutHit) const;
+
+	/**
+	 * Blijf hangen zonder te vallen en zonder zelf naar grond te zoeken (NPC buiten het geladen gebied: het dagritme
+	 * verplaatst hem dan zelf en roept WaitForGround aan zodra er weer grond is).
+	 */
+	void HoldWithoutGround();
+
 	/** De zwemanimatie die nu speelt (null = niet zwemmen); de AnimInstance neemt hier de benen uit over. */
 	const UAnimSequenceBase* GetCurrentSwimAnimation() const { return bSwimming ? CurrentSwimAnimation.Get() : nullptr; }
 

@@ -103,10 +103,13 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
-- (2026-11-12) **Nog te controleren in het spel (sessie 20):** de ketens huizen ronde 3 -> muren/torens v3 -> kasteel
-  -> 13 NPC's -> kalktextuur liepen nog toen de sessie stopte. Klaar = laatste regel "klaar" in `t3_log.txt` (scratchpad
-  van de sessie). Daarna de opnames in `Saved/Screenshots/WindowsEditor` bekijken: sluiten de muurvarianten aan, staat
-  het kasteel goed op het maaiveld en in zijn gracht, lopen de 13 NPC's hun ritme, loopt de boer om het water heen.
+- (2026-11-12) **In het spel bekeken (sessie 20, door Claude):** huizen ronde 3 (265 assets, 0 mislukt), muurvarianten
+  (135 stukken en torens, sluiten aan; één dunne naad tussen twee stukken gezien), kasteel (op maaiveld 4,10 m, in zijn
+  gracht), 13 NPC's. Loop zelf langs: de westmuur bij de Dorppoort, het kasteel (Tinneplein), en volg de boer
+  (`ew.Time 6.6`, hij loopt van zijn erf over de brug door de Dorppoort naar de Markt).
+- (2026-11-12) **Nog niet gezien:** de krimpscheuren in de kalk vallen op loopafstand niet op (van dichtbij bekijken);
+  een volledige dag van alle 13 NPC's; de laatste speltest (boerin vanaf het erf) werd na 6 minuten gestopt door
+  geheugentekort, tot dan toe goed (beide over de brug en door de poort).
 - (2026-11-12) **Beoordelen:** `docs/lookdev/` (huizen ronde 3, muur/toren v2 boven en v3 onder, kasteel, kalk met
   krimpscheuren). Het kasteel is grotendeels een keuze: alleen twee grote torens, 1404 en de dikke muren zijn bekend.
 - (2026-11-11) **Huizen v3, ronde 1:** bekijk de voor/na-vellen in `docs/lookdev/` (links v2, rechts v3) en loop door
@@ -144,6 +147,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-12 (sessie 20, vervolg):** alle vijf ketens zijn klaar en bekeken. NPC's: zweefstand buiten het geladen
+gebied, tussenpunten (Via) per stop, erf-stops buiten het gebouw. Volgende NPC-punten: werk-animaties en Smart Objects,
+uiterlijk per rol (wacht op kleding), poortwachters die de poort sluiten; daarna poorten/bruggen/kerk/molen v3.
 **Stand 2026-11-12 (sessie 20):** huizen v3 ronde 3, stadsmuur v3 (varianten), torens v3 (3 varianten), een echt
 kasteel (`hattem_castle.py`) en 13 NPC's met dagritme zijn gemaakt en gecommit. Unreal: vier ketens achter elkaar
 (huizen -> muren -> kasteel -> NPC's), logs in de scratchpad van de sessie (`v3c_log.txt`, `m3_log.txt`, `k3_log.txt`,

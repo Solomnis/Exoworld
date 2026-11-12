@@ -395,6 +395,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             Alleen de twee grote torens, het bouwjaar 1404 en de dikke muren zijn overgeleverd; de rest is een keuze (❓).
             Nog: brug over de kasteelgracht, valhek, trap naar de weergang, interieur.
       - [ ] Lookdev-vellen: `docs/lookdev/muur_v2_boven_v3_onder_*.jpg`, `docs/lookdev/kasteel_v3.jpg`; gebruiker beoordeelt.
+      - [x] In Unreal gezet en in het spel bekeken (2026-11-12): muurvarianten sluiten aan, kasteel staat op het
+            maaiveld in zijn gracht. Kasteelvensters zijn nog vlak; brug/valhek/weergangtrap ontbreken.
       - [ ] Poorten v3 (5 van de 6 nog blokmodel), bruggen, beschoeiing, rekwisieten, kerk en molen: na de NPC's.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
@@ -470,13 +472,20 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       beoordelen; CloudShadowExtent 150 -> 30-50 km in `EWTimeWeatherSubsystem`; GASP-AnimBP-logspam ('Failed to find
       console variable DDCvar.*', ~20/frame) weg; MetaHuman-CPU (groom/LOD, ~2,3 ms game thread); A/B-meetscript
       (`ab_run.ps1`/`ab_analyze.py`) in `Tools/Scripts/` opnemen.
-- [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **Geen navmesh in het water** (NavModifier NavArea_Null op de
+- [x] *(toegevoegd 2026-11-07, reden: boer-test)* **Geen navmesh in het water** (NavModifier NavArea_Null op de
       watervlakken in `setup_hattem_water.py`): de boer waadt nu door de slotgracht; evt. `Via`-punten (poorten) per stop.
-      *(2026-11-12, **bezig**: anders opgelost dan gepland, in C++: `UEWWaterNavComponent` (ExoworldWorld). Het
+      *(2026-11-12: anders opgelost dan gepland, in C++: `UEWWaterNavComponent` (ExoworldWorld). Het
       watersubsysteem hangt bij het aanmelden van elk watervlak een lijst dozen (samengevoegde cellen van het watermasker,
       rooster 2 m, tot 15 cm boven het peil zodat bruggen vrij blijven) als NavArea_Null aan de water-actor. Console
       `ew.WaterNav 0/1`. Gebouwd en in het spel gestart: IJssel 641 dozen, grachten 216 + 179, molenkolk 10; de beek
-      (aflopend peil) slaat over. Nog niet gezien: een NPC die echt omloopt -> test met de boer van erf naar Markt.)*
+      (aflopend peil) slaat over.)*
+      *(2026-11-12, getest: de NPC's blijven uit het water, maar vonden daardoor de brug niet meer -> tussenpunten
+      (`FEWRoutineStop.Via`: brughoofd + punt binnen de Dorppoort) voor boer en boerin. Test: erf -> brug -> poort ->
+      Markt en terug. Open: tussenpunten voor de andere poorten zodra daar NPC's doorheen moeten.)*
+- [x] *(toegevoegd 2026-11-12, reden: test 13 NPC's)* **NPC's buiten het geladen gebied:** altijd geladen NPC's vielen
+      door de wereld waar het landschap niet geladen is. Zweefstand in `UEWDailyRoutineComponent` (geen grond ->
+      onzichtbaar in een rechte lijn naar het doel; weer grond -> landen op de navmesh en echt lopen). Erf-stops buiten
+      het gebouw gelegd.
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling
