@@ -147,6 +147,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-12 (sessie 20, vervolg 4):** Motifect-animaties omgezet (26 stuks, `AS_MF_*`); markt: vijf
+praatgebaren; dienstmeid veegt 9-11 uur voor de herberg (zonder bezem, alleen van ver gezien). Volgende: rekwisiet in
+de hand (bezem, hamer), eigen textuur voor de aangestampte grond, poorten v3. Gezien in een opname: zandkleurige vlakke
+platen (omheining?) in de straat bij de herberg rond (5700, -9900) -> uitzoeken.
 **Stand 2026-11-12 (sessie 20, vervolg 3):** nieuwe animaties (TavernAnims: waard/dienstmeid tappen, praten op de
 markt) en **grond v2** (straatkeien op Markt en hoofdstraten, karrensporen op alle wegen, rafelige padranden). Bekeken
 in het spel: markt, zijstraat, weg buiten de Dorppoort. Nog niet: sporen bij regen, de Motifect-animaties (eerst

@@ -824,8 +824,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             gemaakt met `setup_anim_packs.py`, dat ook per animatie de houding meet -> `Saved/anim_houding.txt`):
             waard en dienstmeid tappen (`AS_Bartender*`), op de markt wordt gepraat (`AS_TalkAtTheBar3`). In het spel
             gezien. **Motifect Daily Life / Emotes** (vegen, eten, dragen, groeten): 58 animaties met elk een eigen
-            skelet met andere botnamen -> eerst retargeten (nog niet gedaan). Zittende TavernAnims (kaarten, praten
-            aan tafel) wachten op een tafel voor de bank.
+            skelet met andere botnamen -> eerst retargeten. Zittende TavernAnims (kaarten, praten aan tafel) wachten
+            op een tafel voor de bank.
+      - [x] *(2026-11-12)* **Motifect omgezet** naar ons skelet: `setup_motifect_retarget.py` (IK-rig
+            `IK_EW_Motifect`, retargeter naar `IK_EW_UEFN`, 26 animaties -> `/Game/Exoworld/Shared/Animations/Motifect/
+            AS_MF_*`). Gebruikt: vijf verschillende praatgebaren op de markt (om de beurt per NPC), de dienstmeid
+            veegt van 9 tot 11 uur voor de herberg (`AS_MF_sweep_floor`). In het spel gezien: de marktgebaren; het
+            vegen alleen van ver. Niet bruikbaar: de zittende (eten met vork, zitten): heup blijft op stahoogte.
+      - [ ] Rekwisiet in de hand tijdens een activiteit (bezem bij het vegen, hamer bij de smid, kroes bij drinken):
+            `FEWRoutineStop` krijgt een mesh + handsocket.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
             bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de
             vaste lijst; banken en krukken bij meer huizen; zittend eten/drinken (nu alleen zitten).

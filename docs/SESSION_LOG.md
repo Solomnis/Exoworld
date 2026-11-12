@@ -67,6 +67,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `setup_landscape_material.py` (laag Keien, `PAD_RAND`, `PAD_KLEUR`, `SPOOR_*`: de dwarsrichting van de weg komt uit
   het verschil van de hartlijnkaart één texel verderop). Eerste opname: keien van twee maten door elkaar, door de
   anti-herhalingsmenging met een 1,6x grotere kopie -> voor Keien uitgezet.
+- **Motifect retarget:** `setup_motifect_retarget.py`. De automatische herkenning (`apply_auto_generated_retarget_
+  definition`) kent het skelet (Hips/Spine1/LeftArm...), `auto_align_all_bones(TARGET)` trekt de rusthouding gelijk,
+  `IKRetargetBatchOperation.duplicate_and_retarget` met per animatie haar eigen mesh als bron. Les: een IK-rig
+  weggooien waar een retargeter naar verwijst lukt niet (er kwam `IK_EW_Motifect1`), en het weggooien van de
+  retargeter liet de editor 20 minuten hangen -> rig en retargeter hergebruiken (`--rebuild` alleen bewust).
+  Houdingsmeting: `Saved/anim_houding_motifect.txt` (zittende animaties: heup 95, voeten 47 = onbruikbaar).
 - **Les:** patchscripts met `assert count == 1` zijn niet opnieuw te draaien als de vervanging de oude tekst als begin
   heeft (dubbele regels in de header); bij een halve patch eerst `git checkout` van de al gewijzigde bestanden.
 

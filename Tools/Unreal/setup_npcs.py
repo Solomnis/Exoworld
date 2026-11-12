@@ -33,6 +33,18 @@ ACTIVITY_ANIMS = {
 # Werken in de herberg: tap-animaties (staand, handen op tapkasthoogte); per NPC een andere (TavernAnims, 2026-11-12;
 # gemeten met setup_anim_packs.py: heup 94-95 cm = staand). De zittende TavernAnims (AtTheTable, PlayingCards) wachten
 # op een tafel voor de bank.
+# Markt: per NPC een ander praatgebaar (om de beurt uit deze lijst). AS_MF_* = Motifect, omgezet naar ons skelet met
+# setup_motifect_retarget.py (2026-11-12).
+MF = "/Game/Exoworld/Shared/Animations/Motifect"
+MARKT_ANIMS = [
+    f"{MF}/AS_MF_talk_animate_hands",
+    "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",
+    f"{MF}/AS_MF_explain_wide_gesture",
+    f"{MF}/AS_MF_arms_crossed_defiant",
+    f"{MF}/AS_MF_laugh_body",
+]
+VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
+VEGEN_UUR = 9.0          # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
 TAVERN_WORK = {
     "Waard": "/Game/TavernAnims/Animations/AS_Bartender2",
     "Dienstmeid": "/Game/TavernAnims/Animations/AS_Bartender",
@@ -138,7 +150,7 @@ def hattem_npcs():
                                       (13.0, role["smidse"], "Werken"), (17.5, water, "Werken"), (19.0, role["herberg"], "Drinken"),
                                       (22.0, home(12), "Slapen"))),
         ("Dienstmeid", "Ada", stops((5.5, role["herberg"], "Werken"), (8.0, markt, "Markt"), (9.0, role["herberg"], "Werken"),
-                                    (16.0, kerk, "Kerk"), (17.0, role["herberg"], "Werken"), (22.5, home(5), "Slapen"))),
+                                    (11.0, role["herberg"], "Werken"), (16.0, kerk, "Kerk"), (17.0, role["herberg"], "Werken"), (22.5, home(5), "Slapen"))),
     ]
     spawn = {"Boer": at(*erf), "Boerin": at(*erf2), "Poortwachter_Dijkpoort": at(*dijk), "Poortwachter_Hoenwaard": at(*hoen)}
 
@@ -179,6 +191,8 @@ def hattem_npcs():
     look = (anvil[0], anvil[1], anvil[2] + 70.0)
     smidse_xy, herberg_xy = at(*role["smidse"])[:2], at(*role["herberg"])[:2]
     work = {"Smid": smid_spot, "Smidsknecht": knecht_spot}
+    veeg_spot = at(*front(herberg, 2.4, 0.0)[0])                   # voor de deur, voorbij de banken
+    order = [n for n, _, _ in plan]
 
     def finish(name, st):
         """Per stop: (uur, x, y, z, activiteit, tussenpunten, opties). Opties: seat (zitten op een bank), look (kijkpunt)."""
@@ -192,6 +206,12 @@ def hattem_npcs():
                 opts["seat"] = True
             if (x, y) == herberg_xy and act == "Werken" and name in TAVERN_WORK:
                 opts["anim"] = TAVERN_WORK[name]
+            if name == "Dienstmeid" and (x, y) == herberg_xy and hour == VEGEN_UUR:
+                x, y, z = veeg_spot
+                act = "Vegen"
+                opts["anim"] = VEGEN_ANIM
+            if act == "Markt":
+                opts["anim"] = MARKT_ANIMS[order.index(name) % len(MARKT_ANIMS)]
             if (x, y) == smidse_xy and act == "Werken" and name in work:
                 x, y, z = work[name]
                 opts["look"] = look
