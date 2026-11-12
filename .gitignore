@@ -58,6 +58,9 @@ Art/Terrain/**/*.npy
 Art/Textures/Shared/Landscape/*/
 Art/Terrain/**/landmask_4096.png
 Art/Terrain/**/landmask2_4096.png
+# grond v2: opnieuw te maken met Tools/Terrain/build_hattem_groundmask3.py
+Art/Terrain/**/landmask3_4096.png
+Art/Terrain/**/landlat_4096.png
 # verspreiding: opnieuw te maken met Tools/Terrain/build_hattem_scatter.py
 Art/Terrain/**/scatter.json
 
