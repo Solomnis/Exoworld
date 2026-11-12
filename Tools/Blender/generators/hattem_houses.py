@@ -802,6 +802,9 @@ def make_plan(h, expo):
     rng3 = random.Random(h["seed"] * 15485863 + 3)               # v3-keuzes, laat de oudere reeksen ongemoeid
     c.rng3 = rng3
     c.loam = KALK if rng3.random() < 0.6 else LOAM               # lemen vakken: meestal witgekalkt
+    # ronde 3: veldkeien onder de houten voorgevel; minder vensters in baksteen (meer dicht muurvlak, zie de foto's)
+    c.veldkei = (not c.brick_front) and c.facade != "steen_vakwerk" and not c.cellar and rng3.random() < 0.6
+    c.win_keep = rng3.uniform(0.5, 0.75)
     if c.infill == LOAM:
         c.infill = c.loam
     c.side_vakwerk = {s_: rng2.random() < 0.6 for s_ in (-1, 1)}
@@ -1115,6 +1118,32 @@ def vakwerk_wall(p, c, ya, yb, z0, z1, posts, infill, rails=()):
         p.box(OAK, -0.04, 0.11, a, b, z - 0.07, z + 0.07, bev="klein")
 
 
+def fieldstones(p, c, ya, yb, top, door_y, door_hw):
+    """v3: rij(en) veldkeien tegen de gemetselde voet van een vakwerkgevel (bolle zwerfkeien, elk anders)."""
+    r = c.rng3
+    rows = 2 if top > 0.42 else 1
+    zc = 0.02
+    for row in range(rows):
+        hgt = min(r.uniform(0.26, 0.4), top - zc + 0.02)
+        y = ya + (0.12 if row else 0.0)
+        while y < yb - 0.2:
+            w = min(r.uniform(0.26, 0.55), yb - y)
+            h = hgt * r.uniform(0.8, 1.0)
+            yc = y + w / 2
+            y += w * 0.94
+            if abs(yc - door_y) < door_hw + w / 2:
+                continue
+            rx, cx = r.uniform(0.09, 0.14), 0.085 + r.uniform(-0.01, 0.02)
+            pts = []
+            for i in range(18):                                                  # punten op een bobbelige ellipsoïde
+                u, t = r.uniform(-1, 1), r.uniform(0, 2 * math.pi)
+                q = math.sqrt(1 - u * u)
+                k = r.uniform(0.84, 1.0)
+                pts.append((cx + rx * k * q * math.cos(t), yc + w / 2 * k * q * math.sin(t), zc + h / 2 + h / 2 * k * u))
+            p.hull(STONE, pts, bev="klein")
+        zc += hgt * 0.86
+
+
 def timber_front(p, c):
     """Vakwerk- of baksteen/vakwerkvoorgevel met uitkragende verdiepingen, korbelen en een vakwerk-topgevel."""
     rng = c.rng
@@ -1137,6 +1166,8 @@ def timber_front(p, c):
         plinth = rng.uniform(0.3, 0.55)
         p.box(c.brick, -0.04, 0.1, -hw, hw, PLINTH, plinth)                    # gemetselde voet
         dy, dw, dh, z0, wins, ww = ground_layout(c, -hw + 0.1, hw - 0.1)
+        if c.veldkei:
+            fieldstones(p, c, -hw + 0.04, hw - 0.04, plinth, dy, dw / 2 + (0.45 if c.steps else 0.12))
         keep = [y for i, y in enumerate(posts) if abs(y - dy) > dw / 2 + 0.18 or i in (0, len(posts) - 1)]
         zr = max(0.85, z0 + 0.6) - 0.07
         rails = [(a, b, zr) for a, b in zip(keep[:-1], keep[1:]) if not a < dy < b]
@@ -1278,6 +1309,7 @@ def brick_front(p, c):
             hh = hw / steps
             p.hull(STONE, [(x, y, zt) for x in (-T_WALL, 0.0) for y in (-hh * 0.5, hh * 0.5)] + [(-T_WALL / 2, 0.0, zt + 0.8)])
     n_ax = max(1, int(round(c.W / rng.uniform(1.7, 2.3))))
+    n_win = max(1, min(n_ax, int(round(c.W / 2.7))))                           # ronde 3: minder vensterassen dan lisenen
     if c.facade == "trapgevel_lisenen":                                       # lisenen (spaarvelden) tot in de top
         z_l0 = c.gf if rng.random() < 0.6 else 0.3
         for i in range(n_ax + 1):
@@ -1300,18 +1332,18 @@ def brick_front(p, c):
     if c.sign:
         sign(p, c, dy + (0.9 if dy < 0 else -0.9), c.gf + 0.55)
     # verdiepingen
-    axs = axes(-hw, hw, n_ax)
-    ww = min(1.3, c.W / n_ax - 0.65)
+    axs = axes(-hw, hw, n_win)
+    ww = min(1.15, c.W / n_win - 0.9)
     for k in range(1, c.storeys):
         z0, z1 = c.floors[k]
         if k == c.storeys - 1:
             z1 = c.E
         anchors(p, c, z0 - 0.15, [-hw + 0.3, hw - 0.3] + ([0.0] if c.W > 6 else []))
         for y in axs:
-            if c.role == "pakhuis" and abs(y) < c.W / n_ax * 0.6:
+            if c.role == "pakhuis" and abs(y) < c.W / n_win * 0.6:
                 door(p, c, y, 1.1, min(1.7, z1 - z0 - 0.9), "staldeur", z0 + 0.7, brick=True)
                 continue
-            window(p, c, y, z0 + 0.75, ww, min(1.5, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True)
+            window(p, c, y, z0 + 0.8, ww, min(1.35, z1 - z0 - 1.2), c.us, shutters=c.shut_up, brick=True)
     anchors(p, c, E - 0.2, [-hw + 0.3, hw - 0.3])
     # topgevel: zandstenen band op de goothoogte, spaarnissen, vensters in 2-3 rijen, ankers
     p.box(STONE, 0.0, 0.04, -hw, hw, E - 0.06, E + 0.08, bev="klein")
@@ -1324,7 +1356,7 @@ def brick_front(p, c):
         h1 = min(1.15, rh * 0.3)
         half1 = hw * (1 - (z1r + h1 + 0.3 - E) / rh)                           # halve breedte van de top op die hoogte
         if half1 >= 0.6:
-            n1 = max(1, min(4, int((2 * half1 - 0.4) / 1.5)))
+            n1 = max(1, min(2, int((2 * half1 - 0.4) / 2.2)))
             for y in axes(-half1 + 0.2, half1 - 0.2, n1):
                 window(p, c, y, z1r, 0.75, h1, c.us, shutters=c.shut_up, brick=True)
             anchors(p, c, z1r + h1 + 0.25, [-half1 + 0.15, half1 - 0.15] if half1 > 0.8 else [])
@@ -1389,10 +1421,12 @@ def side_openings(p, c, s, x0, x1):
                 if i == 0 and (c.expo.get("zijdeur") == ("l" if s < 0 else "r") or (L > 9 and rng.random() < 0.4)):
                     door(p, c, u, 0.9, min(2.0, c.gf - 0.4), rng.choice(["plank", "onderdeur"]), brick=True)
                     continue
-                window(p, c, u, 0.95, 1.1, min(1.6, c.gf - 1.4), c.gs, shutters=True, brick=True, open_p=op)
+                if len(xs) > 1 and c.rng3.random() > c.win_keep + 0.2:           # ronde 3: ook dichte muurvakken
+                    continue
+                window(p, c, u, 0.95, 1.0, min(1.45, c.gf - 1.4), c.gs, shutters=True, brick=True, open_p=op)
             elif vak:
                 continue                                                         # vensters komen in het vakwerk
-            elif rng2.random() < 0.9:
+            elif rng2.random() < c.win_keep:
                 window(p, c, u, z0 + 0.75, 0.95, min(1.3, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True, open_p=op)
     if not vak:
         for k in range(1, c.storeys):
@@ -1429,7 +1463,7 @@ def back_openings(p, c, xb, E):
         for k in range(1, c.storeys):
             z0, z1 = c.floors[k]
             for y in axes(-hw, hw, max(1, int(c.W / 2.6))):
-                if rng.random() < 0.7:
+                if rng.random() < c.win_keep - 0.1:
                     window(p, c, y, z0 + 0.75, 0.9, min(1.25, z1 - z0 - 1.15), c.us, brick=True)
     p.frame = None
 
@@ -1480,6 +1514,10 @@ def roof_planes(p, c, x0, x1, E, rh, kind, over, hip):
         pts = [(x0, s * gy, gz), (x1, s * gy, gz), (x1, 0.0, top), (xr, 0.0, top)] if hip else \
               [(x0, s * gy, gz), (x1, s * gy, gz), (x1, 0.0, top), (x0, 0.0, top)]
         p.roof_plane(mat, pts, thick)
+        if kind == "riet":                                                      # v3 ronde 3: bolle, dikke dakvoet
+            cs, sn = math.cos(slope), math.sin(slope)
+            cy, cz = gy - 0.1 * cs - 0.2 * sn, gz + 0.1 * sn - 0.2 * cs
+            p.cyl(REED, (x0 + 0.03, s * cy, cz), (x1 - 0.03, s * cy, cz), 0.245, segs=10)
     if kind == "riet":
         r = 0.34 if c.ridge_cap else 0.26
         p.cyl(REED, (xr - 0.05, 0.0, top - r * 0.55), (x1 + 0.02, 0.0, top - r * 0.55), r, segs=12)
