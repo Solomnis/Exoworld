@@ -356,6 +356,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
          de deur) -> samen met "Rekwisieten realistischer".
       7. **Detail naar de hoofdgebouwen** (Markt, kerk, herberg, hoofdroute); achterstraten variatie op de kit.
       8. Laatste 10% te weinig? -> een middeleeuwse kit van Fab laten samenstellen/aanpassen, of handwerk.
+      *Volgorde (gebruiker 2026-11-12: "wanneer je klaar bent met huizen, muren, torens, kastelen, ga verder met
+      npc's"):* huizen v3 -> stadsmuur v3 -> torens v3 -> kasteel (v2 en v3 in één keer; staat hierboven nog als
+      blokmodel) -> daarna de NPC-punten (loopanimatie, altijd geladen, archetypes, dagritmes). Poorten, bruggen,
+      beschoeiing, rekwisieten, kerk en molen v3 komen daarna.
       *Voortgang Huizen v3 (gebruiker 2026-11-11: "ga bezig met Huizen v3", met ImageMagick als lokale beeldgenerator):*
       - [x] **Stap 1, lookdev-scène** (2026-11-11): `Tools/Blender/lookdev_houses.py` (vaste zon en camera's, echte
             texturen + verwering, figuur van 1,70 m), voor/na-vellen met `Tools/Scripts/lookdev_compare.py`,
@@ -367,6 +371,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       - [x] **Ronde 2** (2026-11-11, uit de vergelijking met de foto's): baksteen doffer en bonter (verzadiging gemeten:
             0,35 -> 0,24; foto's 0,10-0,24; `gen_materials_1535.py`), deuren ook terug in de bakstenen muur, brede luiken
             tweedelig (hingen half voor deur/buurvenster), riet steekt verder over (0,5-0,8 m), eiken balken grijzer.
+            *In Unreal (2026-11-11 23:08): alle 245 huizen opnieuw geïmporteerd, 0 mislukt; 5 opnames in het spel
+            bekeken: balken met nerf in de lengte, gekalkte en lemen vakken, ramen en deuren terug in de bakstenen muur,
+            geen gaten of doorkijk gezien.*
       - [ ] **Ronde 3:** leem met krimpscheuren en krimpnaad langs het hout; riet dikker en ronder aan de dakvoet;
             veldkeien-voet onder de vakwerkhuizen; herstelvlakken in baksteen; golvende holle pannen; uitzoeken of
             bakstenen voorgevels minder/kleinere vensters moeten (de foto's tonen vooral zij- en achtergevels).

@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-11 (sessie 19)
+**Laatst bijgewerkt:** 2026-11-12 (sessie 20)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -138,6 +138,8 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-12 (sessie 20):** ronde 1+2 van Huizen v3 staan in Unreal (245 huizen, 0 mislukt, in het spel
+bekeken). Opdracht gebruiker: eerst huizen, muren, torens en kasteel afmaken (v3), daarna NPC's (volgorde in de roadmap).
 **Stand 2026-11-11 (sessie 19): Huizen v3 begonnen** (roadmap: "Alle modellen v3", voortgangslijst daar).
 Lookdev: `blender -b <huizen.blend> --factory-startup -P Tools/Blender/lookdev_houses.py -- --houses <ids> --tag v3`,
 daarna `python Tools/Scripts/lookdev_compare.py Saved/Lookdev v2 v3`. Volgende: ronde 2 (baksteen bonter, minder

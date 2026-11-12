@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-12 — Sessie 20: Huizen v3 ronde 3, daarna muren/torens/kasteel v3
+- **Keten van sessie 19 afgerond** (23:08): 9 importrondes van 28, 245 huizen, 0 mislukt. Opnames in het spel
+  (`HighresScreenshot00499-503`): v3-balken, kalk/leem, ramen en deuren in de muur zien er goed uit; geen doorkijk.
+- **Nieuwe volgorde van de gebruiker:** huizen -> muren -> torens -> kasteel -> NPC's (in de roadmap gezet).
+
 ## 2026-11-11 — Sessie 19: Huizen v3, ronde 1 (lookdev, balken, kalk, ramen in de muur)
 - **Eerst afgemaakt:** de editorketen van sessie 18 (hoogtes, water, landschapsmateriaal, scatter, 23 huizen) als los
   PowerShell-proces (`Start-Process`, niet als achtergrondtaak van Claude Code: die werd bij weinig geheugen gestopt).
