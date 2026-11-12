@@ -840,6 +840,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             wortelbot stond op heuphoogte (het bronskelet heeft geen wortelbot). Op 'Root Motion' uit de retargeter
             gehaald, hulpbotten (ik_foot/ik_hand) naar de rusthouding; alle 26 opnieuw omgezet. Ook: de oude
             drink-animatie was zittend (NPC zat in de lucht) -> nu `AS_MF_drink_from_cup` (staand).
+      - [x] *(2026-11-12, gemeld door de gebruiker: "NPC's op de testkaart zitten in een vlieg-animatie")* Met Play
+            in de editor was de vloer een tel later geladen dan de NPC's: zweefstand in, en er nooit meer uit omdat
+            alleen naar landschap werd gezocht (de testkaart heeft een gewone vloer). Nu eerst de grond vlak onder de
+            voeten, dan pas het landschap; het uiterlijk (aangehangen MetaHuman) verbergt nu mee in de zweefstand.
+            Nagespeeld en gecontroleerd met het nieuwe `Tools/Unreal/pie_test.py` (start Play vanuit een script).
       - [ ] Smid: slaan met de hamer (animatie ontbreekt nog); kroes van dichtbij controleren; rekwisiet ook voor de
             speler.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,

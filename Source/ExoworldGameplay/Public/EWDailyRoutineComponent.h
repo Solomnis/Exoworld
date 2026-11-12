@@ -198,7 +198,8 @@ private:
 	int32 ViaIndex = 0;
 
 	void EnterOffWorld();
-	void LeaveOffWorld();
+	/** SearchAbove: 200 = de grond vlak onder hem (vloer, straat), 20000 = van hoog zoeken naar het landschap. */
+	void LeaveOffWorld(float SearchAbove);
 	void TickOffWorld(float DeltaTime, int32 Wanted, float Hour);
 	/** Na het landen: staat hij niet op de navmesh (muur, water), dan naar het dichtstbijzijnde navmesh-punt. False = nog wachten. */
 	bool SnapToNav();

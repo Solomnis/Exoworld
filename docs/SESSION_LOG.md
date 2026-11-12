@@ -81,6 +81,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `duplicate_and_retarget(..., target_path, use_source_path, include_referenced, overwrite_existing_files)` overschrijft
   bestaande animaties zonder ze weg te gooien; zoek-en-vervang in de naam is niet hoofdlettergevoelig
   (`talk_animate_hands` werd `talkate_hands`).
+- **Les (Play in de editor is niet hetzelfde als -game):** mijn tests met `-game` waren goed, de gebruiker zag met
+  Play zwevende NPC's. `Tools/Unreal/pie_test.py` start Play vanuit een script (`editor_request_begin_play`, daarna
+  een slate-tick die na N seconden `ew.NPCInfo` draait en de editor sluit). Gebruik dit voor alles wat de gebruiker
+  met Play test. Het log van de gebruiker (`Saved/Logs/ExoWorld.log`) liet de oorzaak direct zien ("geen grond").
 - **Les:** patchscripts met `assert count == 1` zijn niet opnieuw te draaien als de vervanging de oude tekst als begin
   heeft (dubbele regels in de header); bij een halve patch eerst `git checkout` van de al gewijzigde bestanden.
 

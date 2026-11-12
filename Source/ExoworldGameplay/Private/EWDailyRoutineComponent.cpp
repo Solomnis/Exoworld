@@ -133,14 +133,30 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
 	{
 		FHitResult Ground;
-		const bool bGround = Character->FindGround(bOffWorld ? 20000.f : 200.f, Ground);
+		// Eerst vlak onder de voeten (vloer, straat, landschap). In de zweefstand daarna ook van hoog naar het landschap
+		// zoeken (hij kan onder of boven het maaiveld hangen). Alleen naar landschap zoeken ging mis op de testkaart
+		// (vloer zonder landschap): bij het starten in de editor was de vloer een tel te laat geladen, de NPC ging de
+		// zweefstand in en kwam er nooit meer uit (gemeld door de gebruiker, 2026-11-12).
+		float Search = 200.f;
+		bool bGround = Character->FindGround(Search, Ground);
+		if (bGround && bOffWorld)
+		{
+			// een dak ver onder hem telt niet: de grond moet binnen 3 m onder zijn voeten liggen
+			const float Feet = Character->GetActorLocation().Z - Character->GetSimpleCollisionHalfHeight();
+			bGround = Ground.ImpactPoint.Z > Feet - 300.f;
+		}
+		if (!bGround && bOffWorld)
+		{
+			Search = 20000.f;
+			bGround = Character->FindGround(Search, Ground);
+		}
 		if (!bGround && !bOffWorld)
 		{
 			EnterOffWorld();
 		}
 		else if (bGround && bOffWorld)
 		{
-			LeaveOffWorld();
+			LeaveOffWorld(Search);
 		}
 		else if (bGround)
 		{
@@ -224,6 +240,17 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 }
 
+/** Het uiterlijk (MetaHuman) is een aangehangen actor: die verbergt niet vanzelf mee met de NPC. */
+static void SetAttachedHidden(const AActor* Owner, bool bHidden)
+{
+	TArray<AActor*> Attached;
+	Owner->GetAttachedActors(Attached, true, true);
+	for (AActor* Actor : Attached)
+	{
+		Actor->SetActorHiddenInGame(bHidden);
+	}
+}
+
 void UEWDailyRoutineComponent::EnterOffWorld()
 {
 	bOffWorld = true;
@@ -242,6 +269,7 @@ void UEWDailyRoutineComponent::EnterOffWorld()
 	{
 		Character->HoldWithoutGround();
 		Character->SetActorHiddenInGame(true);   // schuift zonder animatie: niet tonen
+		SetAttachedHidden(Character, true);
 		// tussen twee ticks kan hij al een stuk gevallen zijn: terug naar de hoogte waar nog grond was
 		if (bHasGroundZ)
 		{
@@ -254,13 +282,14 @@ void UEWDailyRoutineComponent::EnterOffWorld()
 		*GetOwner()->GetActorLocation().ToCompactString());
 }
 
-void UEWDailyRoutineComponent::LeaveOffWorld()
+void UEWDailyRoutineComponent::LeaveOffWorld(float SearchAbove)
 {
 	bOffWorld = false;
 	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
 	{
-		Character->WaitForGround(20000.f);   // op het landschap zetten, beweging weer aan
+		Character->WaitForGround(SearchAbove);   // op de grond zetten, beweging weer aan
 		Character->SetActorHiddenInGame(false);
+		SetAttachedHidden(Character, false);
 	}
 	bSnapToNav = true;
 	SnapTries = 0;
