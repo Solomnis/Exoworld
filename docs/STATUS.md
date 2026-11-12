@@ -138,8 +138,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-12 (sessie 20):** ronde 1+2 van Huizen v3 staan in Unreal (245 huizen, 0 mislukt, in het spel
-bekeken). Opdracht gebruiker: eerst huizen, muren, torens en kasteel afmaken (v3), daarna NPC's (volgorde in de roadmap).
+**Stand 2026-11-12 (sessie 20):** huizen v3 ronde 3, stadsmuur v3 (varianten), torens v3 (3 varianten), een echt
+kasteel (`hattem_castle.py`) en 13 NPC's met dagritme zijn gemaakt en gecommit. Unreal: vier ketens achter elkaar
+(huizen -> muren -> kasteel -> NPC's), logs in de scratchpad van de sessie (`v3c_log.txt`, `m3_log.txt`, `k3_log.txt`,
+`n3_log.txt`); uitkomst in SESSION_LOG sessie 20. Handmatig opnieuw: `import_assets.py --filter SM_Huis_ --max 28`
+(herhalen tot 0), `setup_hattem_walls.py --walls-only`, `setup_hattem_castle.py`, `setup_npcs.py --map hattem`.
+Ronde 1+2 van Huizen v3 staan in Unreal (245 huizen, 0 mislukt, in het spel bekeken). Opdracht gebruiker: eerst huizen, muren, torens en kasteel afmaken (v3), daarna NPC's (volgorde in de roadmap).
 **Stand 2026-11-11 (sessie 19): Huizen v3 begonnen** (roadmap: "Alle modellen v3", voortgangslijst daar).
 Lookdev: `blender -b <huizen.blend> --factory-startup -P Tools/Blender/lookdev_houses.py -- --houses <ids> --tag v3`,
 daarna `python Tools/Scripts/lookdev_compare.py Saved/Lookdev v2 v3`. Volgende: ronde 2 (baksteen bonter, minder

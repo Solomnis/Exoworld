@@ -77,6 +77,19 @@ def hattem_npcs():
         kerk = (rect[0] - off * math.cos(side), rect[1] - off * math.sin(side))
     homes = sorted((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], markt))
     farm = b["farms"][0]["pos"]
+    farm2 = b["farms"][1]["pos"] if len(b["farms"]) > 1 else farm
+    gates = {g["name"]: g["pos"] for g in b["gates"]}
+
+    def inside(pos, d=7.0):
+        """Punt d meter binnen de poort/toren (richting de Markt): daar staat de wacht, niet in de doorgang."""
+        k = d / max(math.dist(pos, markt), 1.0)
+        return (pos[0] + (markt[0] - pos[0]) * k, pos[1] + (markt[1] - pos[1]) * k)
+
+    def home(i):
+        return homes[min(i, len(homes) - 1)]["center"]
+    dijk, hoen, water = inside(gates["Dijkpoort"]), inside(gates["Hoenwaardsche poort"]), inside(gates["Waterpoort"], 12.0)
+    molen = inside(next(t["pos"] for t in b["towers"] if t["name"] == "Molentoren"), 14.0)     # perdemolen bij de Molentoren
+    pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
 
     def stops(*items):
         return [(hour, *at(*pos), act) for hour, pos, act in items]
@@ -90,8 +103,31 @@ def hattem_npcs():
         ("Boer", "Taro", stops((5.0, farm, "Werken"), (9.0, markt, "Markt"), (11.0, farm, "Werken"), (19.0, role["herberg"], "Drinken"),
                                (21.0, farm, "Slapen"))),
         ("Koster", "Ada", stops((6.0, kerk, "Kerk"), (10.0, markt, "Markt"), (11.0, kerk, "Kerk"), (19.0, homes[14]["center"], "Slapen"))),
+        # --- archetypes (roadmap fase 3, 2026-11-12): er zijn nog maar twee uiterlijken (Taro, Ada) en geen kleding van
+        # 1535; de rollen verschillen dus alleen in hun dagritme. Kinderen ontbreken (geen kinderlichaam).
+        ("Waard", "Taro", stops((5.5, role["herberg"], "Werken"), (9.5, markt, "Markt"), (10.5, role["herberg"], "Werken"),
+                                (23.0, role["herberg"], "Slapen"))),
+        ("Pastoor", "Taro", stops((5.5, kerk, "Kerk"), (8.5, pastorie, "Thuis"), (11.0, markt, "Markt"), (12.0, pastorie, "Eten"),
+                                  (15.0, kerk, "Kerk"), (17.0, dijk, "Wandelen"), (18.0, kerk, "Kerk"), (20.0, pastorie, "Slapen"))),
+        ("Koopman", "Taro", stops((6.5, home(1), "Thuis"), (8.0, markt, "Markt"), (12.0, role["herberg"], "Eten"),
+                                  (13.5, water, "Werken"), (16.5, markt, "Markt"), (19.0, role["herberg"], "Drinken"),
+                                  (21.5, home(1), "Slapen"))),
+        ("Molenaar", "Taro", stops((5.5, home(22), "Thuis"), (6.5, molen, "Werken"), (12.0, home(22), "Eten"), (13.0, molen, "Werken"),
+                                   (18.0, markt, "Markt"), (19.0, role["herberg"], "Drinken"), (21.0, home(22), "Slapen"))),
+        ("Poortwachter_Dijkpoort", "Taro", stops((5.0, dijk, "Wacht"), (12.0, role["herberg"], "Eten"), (12.75, dijk, "Wacht"),
+                                                 (21.5, home(30), "Slapen"))),
+        ("Poortwachter_Hoenwaard", "Taro", stops((5.0, hoen, "Wacht"), (13.0, home(36), "Eten"), (13.75, hoen, "Wacht"),
+                                                 (21.5, home(36), "Slapen"))),
+        ("Boerin", "Ada", stops((5.0, farm2, "Werken"), (7.5, markt, "Markt"), (11.5, farm2, "Eten"), (13.0, farm2, "Werken"),
+                                (17.5, kerk, "Kerk"), (18.5, farm2, "Thuis"), (21.0, farm2, "Slapen"))),
+        ("Smidsknecht", "Taro", stops((6.0, home(12), "Thuis"), (6.75, role["smidse"], "Werken"), (12.0, home(12), "Eten"),
+                                      (13.0, role["smidse"], "Werken"), (17.5, water, "Werken"), (19.0, role["herberg"], "Drinken"),
+                                      (22.0, home(12), "Slapen"))),
+        ("Dienstmeid", "Ada", stops((5.5, role["herberg"], "Werken"), (8.0, markt, "Markt"), (9.0, role["herberg"], "Werken"),
+                                    (16.0, kerk, "Kerk"), (17.0, role["herberg"], "Werken"), (22.5, home(5), "Slapen"))),
     ]
-    return [(n, l, st, at(*farm) if n == "Boer" else street) for n, l, st in plan]
+    spawn = {"Boer": at(*farm), "Boerin": at(*farm2), "Poortwachter_Dijkpoort": at(*dijk), "Poortwachter_Hoenwaard": at(*hoen)}
+    return [(n, l, st, spawn.get(n, street)) for n, l, st in plan]
 
 
 def log(msg):
@@ -157,10 +193,15 @@ def main():
     for entry in plan:
         name, look, stops = entry[:3]
         x, y, z = entry[3] if len(entry) > 3 else (stops[0][1], stops[0][2], stops[0][3])
-        x += n * 150.0   # niet allemaal op dezelfde plek
+        x += (n % 4) * 150.0   # niet allemaal op dezelfde plek
+        y += (n // 4) * 150.0
         npc = actors_ss.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x, y, z + 100))
         npc.set_actor_label(f"{LABEL}{name}")
         npc.set_folder_path("NPC")
+        try:                                                      # World Partition: NPC's altijd geladen, anders
+            npc.set_editor_property("is_spatially_loaded", False)  # verdwijnen ze als hun cel uitlaadt (boer-test 7-11)
+        except Exception as e:  # noqa: BLE001
+            log(f"is_spatially_loaded niet te zetten op {name}: {e}")
         app = npc.get_editor_property("appearance")
         if names is None:
             names = [str(a.get_editor_property("name")) for a in app.get_editor_property("appearances")]

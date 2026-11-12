@@ -8,6 +8,22 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Keten van sessie 19 afgerond** (23:08): 9 importrondes van 28, 245 huizen, 0 mislukt. Opnames in het spel
   (`HighresScreenshot00499-503`): v3-balken, kalk/leem, ramen en deuren in de muur zien er goed uit; geen doorkijk.
 - **Nieuwe volgorde van de gebruiker:** huizen -> muren -> torens -> kasteel -> NPC's (in de roadmap gezet).
+- **Huizen ronde 3** (`hattem_houses.py`): `fieldstones` (bolle keien als convexe omhullende van 18 punten op een
+  ellipsoïde, tegen de gemetselde voet), rietrol langs de dakvoet, `c.win_keep` (0,5-0,75) voor vensters in baksteen,
+  `n_win` vensterassen in de voorgevel los van het aantal lisenen. Nieuwe keuzes via `rng3` (oude reeksen ongemoeid).
+- **Lookdev ook voor muren/torens/kasteel:** `lookdev_houses.py --prefix SM_ --houses Muur_Recht_10,Toren_Rond`
+  met de beelden veld, stad, kantelen, voet, hoog; materialen MI_Tufsteen en MI_Leien toegevoegd.
+- **Muren/torens v3** (`hattem_walls.py`): `build_wall(..., seed)` + `organic()` (vervorming met venster sin^2 zodat de
+  kopse kanten niet bewegen), `finish(..., cuts_x, mid_cut)`, `tower_deform`, regenstrepen in de verweringsfuncties.
+  Varianten achteraan in de jobs-lijst gezet, zodat de plek van bestaande assets in het .blend gelijk blijft.
+  10 m muur: 3,9k -> 8,4k driehoeken; toren 27k -> 32k.
+- **Kasteel** (`hattem_castle.py`, hergebruikt Part/finish/revolve uit hattem_walls): deelgeometrie in een eigen
+  assenstelsel bouwen en met `merge(p, q, M)` plaatsen. Ringmuren met de klok mee (buiten = links). 100k driehoeken,
+  68 UCX. Bron: alleen 1404, de bijnaam, muren van 6-7 m en twee grote torens (omtrek in de bestrating van het
+  Tinneplein) zijn overgeleverd; de rest is een keuze. Torens zijn massief (sleuven zijn donkere nissen).
+- **NPC's:** `setup_npcs.py` van 4 naar 13 dorpelingen, `is_spatially_loaded = False` per NPC.
+- **Werkwijze ketens:** per onderdeel een los PowerShell-script dat op de laatste regel ("klaar") van het vorige log
+  wacht; zo draait er steeds maar één editor en kan Blender ondertussen doorwerken.
 
 ## 2026-11-11 — Sessie 19: Huizen v3, ronde 1 (lookdev, balken, kalk, ramen in de muur)
 - **Eerst afgemaakt:** de editorketen van sessie 18 (hoogtes, water, landschapsmateriaal, scatter, 23 huizen) als los

@@ -374,12 +374,28 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             *In Unreal (2026-11-11 23:08): alle 245 huizen opnieuw geïmporteerd, 0 mislukt; 5 opnames in het spel
             bekeken: balken met nerf in de lengte, gekalkte en lemen vakken, ramen en deuren terug in de bakstenen muur,
             geen gaten of doorkijk gezien.*
-      - [ ] **Ronde 3:** leem met krimpscheuren en krimpnaad langs het hout; riet dikker en ronder aan de dakvoet;
-            veldkeien-voet onder de vakwerkhuizen; herstelvlakken in baksteen; golvende holle pannen; uitzoeken of
-            bakstenen voorgevels minder/kleinere vensters moeten (de foto's tonen vooral zij- en achtergevels).
+      - [x] **Ronde 3** (2026-11-12): veldkeien-voet onder 60% van de vakwerkgevels (`fieldstones`), bolle dikke
+            rietrand aan de dakvoet, minder en kleinere vensters in baksteen (zij-/achtergevels met dichte vakken,
+            voorgevel met minder vensterassen, topgevel max. 2 per rij). Vellen: `docs/lookdev/vergelijk_r3_*.jpg`.
+            Doorgeschoven naar stap 4 (decals/texturen): krimpscheuren in leem, herstelvlakken in baksteen; naar stap 5
+            (displacement): golvende holle pannen.
       - [ ] **Stap 2, modulaire kit** (nog niet begonnen: ronde 1 zit in de generator, niet in losse onderdelen).
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
             set dressing rond de huizen.
+      *Voortgang muren, torens en kasteel v3 (2026-11-12):*
+      - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
+            (`setup_hattem_walls.py` wisselt ze af), kantelen ongelijk hoog en ~1 op 6 half afgebrokkeld, scheve
+            dekplaten, ruwe tufblokken in het talud, regenstrepen onder de schietgaten, vlekkerige verwering, buik en
+            zakking per stuk (nul aan de kopse kanten: de stukken sluiten nog aan). Hoek- en eindstukken: alleen kantelen.
+      - [x] **Torens v3:** `SM_Toren_Rond/_B/_C` (dakhoogte 8,0 / 6,4 / 9,6 m), niet meer zuiver rond (2-4 cm), dak
+            iets uit het lood, golvende dakvoet, tufblokken, regenstrepen onder sleuven en vensters.
+      - [x] **Kasteel v2+v3** (`hattem_castle.py` -> `SM_Kasteel_DikkeTinne`, `setup_hattem_castle.py`): vervangt de
+            blokkendoos. Ringmuur met weergang en kantelen, twee grote ronde torens ("dikke tinnen", doorsnede 14 m)
+            aan de veldzijde, twee kleine hoektorens en een poortgebouw aan de stadszijde, zaalbouw met trapgevels.
+            Alleen de twee grote torens, het bouwjaar 1404 en de dikke muren zijn overgeleverd; de rest is een keuze (❓).
+            Nog: brug over de kasteelgracht, valhek, trap naar de weergang, interieur.
+      - [ ] Lookdev-vellen: `docs/lookdev/muur_v2_boven_v3_onder_*.jpg`, `docs/lookdev/kasteel_v3.jpg`; gebruiker beoordeelt.
+      - [ ] Poorten v3 (5 van de 6 nog blokmodel), bruggen, beschoeiing, rekwisieten, kerk en molen: na de NPC's.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
@@ -447,7 +463,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       *(2026-11-07: tick-cyclus zat bij alle personages (AddTickPrerequisiteActor + bTickBeforeOwner) -> opgelost;
       lange paden: einddoel alleen binnen de navmesh-straal, uitwijken, tijdelijk 100 m navmesh bij vastlopen, waakhond
       bij stilstand. Test: erf -> Markt 7 min, terug 12 min via de Slotpoort.)*
-- [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **NPC's altijd geladen** (`is_spatially_loaded = False` in
+- [x] *(toegevoegd 2026-11-07, reden: boer-test; gedaan 2026-11-12 in `setup_npcs.py`)* **NPC's altijd geladen** (`is_spatially_loaded = False` in
       `setup_npcs.py`), anders verdwijnen ze als hun WP-cel uitlaadt; later populatie 'op papier' bij veel NPC's.
 - [ ] *(toegevoegd 2026-11-07, reden: GPU-analyse Markt, `docs/perf/2026-11-07_markt_analyse.md`)* **Prestatie-vervolg:**
       DoelPC nu TSR High + wolkenschaduw 256 (Markt 43 -> 59 fps). Nog: TSR/wolkschaduw in beweging en in het weiland
@@ -746,7 +762,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       Eerst één outfit (de marktvrouw) als proef naast een MetaHuman; gebruiker beoordeelt. Niet goed genoeg ->
       Marvelous Designer (gebruiker bedient, kost geld) of middeleeuwse kleding van Fab aanpassen naar 1535.
 - [ ] Textiel-materialen: linnen, wol, leer, bont, met realistische weefstructuur en vuil
-- [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat
+- [ ] NPC-archetypes (8–12): boer, molenaar, smid, pastoor, koopman, waard, kinderen, soldaat (**bezig**)
+      *(2026-11-12: `setup_npcs.py --map hattem` plaatst nu 13 dorpelingen met een eigen dagritme: smid, smidsknecht,
+      marktvrouw, boer, boerin, koster, pastoor, waard, dienstmeid, koopman, molenaar (perdemolen bij de Molentoren) en
+      twee poortwachters (Dijkpoort, Hoenwaardsche poort). Nog: eigen uiterlijk per rol (er zijn maar twee lichamen,
+      Taro en Ada, in moderne kleding -> wacht op het kledingpakket), kinderen (geen kinderlichaam), werk-animaties.)*
 - [ ] *(toegevoegd 2026-11-08, wens gebruiker)* **Marktdag leeft:** marktlieden komen 's ochtends met kar of
       draagjuk naar de Markt, zetten hun kraam op (schragen, planken, luifel) en stallen waren uit; overdag verkopen;
       's avonds pakken ze in, breken de kraam af en gaan naar huis, zodat de Markt 's nachts leeg is.
