@@ -343,7 +343,10 @@ def main():
                 tower(t)
         else:
             unreal.log_warning("[EW] muur en torens v2 bestaan: blokmodel-muur/-torens overgeslagen (setup_hattem_walls.py)")
-        castle(data["castle"])
+        if eal.does_asset_exist(f"{HOUSE_DIR}/SM_Kasteel_DikkeTinne"):     # kasteel v3: setup_hattem_castle.py
+            unreal.log_warning("[EW] kasteel v3 bestaat: blokkendoos overgeslagen (setup_hattem_castle.py)")
+        else:
+            castle(data["castle"])
         if data.get("church"):
             church(data["church"])
         n_props = 0
