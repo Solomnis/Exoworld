@@ -103,6 +103,12 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-12) **Nog te controleren in het spel (sessie 20):** de ketens huizen ronde 3 -> muren/torens v3 -> kasteel
+  -> 13 NPC's -> kalktextuur liepen nog toen de sessie stopte. Klaar = laatste regel "klaar" in `t3_log.txt` (scratchpad
+  van de sessie). Daarna de opnames in `Saved/Screenshots/WindowsEditor` bekijken: sluiten de muurvarianten aan, staat
+  het kasteel goed op het maaiveld en in zijn gracht, lopen de 13 NPC's hun ritme, loopt de boer om het water heen.
+- (2026-11-12) **Beoordelen:** `docs/lookdev/` (huizen ronde 3, muur/toren v2 boven en v3 onder, kasteel, kalk met
+  krimpscheuren). Het kasteel is grotendeels een keuze: alleen twee grote torens, 1404 en de dikke muren zijn bekend.
 - (2026-11-11) **Huizen v3, ronde 1:** bekijk de voor/na-vellen in `docs/lookdev/` (links v2, rechts v3) en loop door
   Hattem. Zeg wat nog nep oogt. Zelf een foto van een oud Hattems huis maken helpt: goede vrije foto's zijn schaars.
 - (2026-11-11) Sluisbrug bij de Dijkpoort: grond langs de gevel en zwemmen in de Streng (geen zweven meer). Fundering
