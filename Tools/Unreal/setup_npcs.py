@@ -27,7 +27,8 @@ FURNITURE = []
 # Werken/Slapen/Thuis: nog geen passende animatie -> gewoon staan.
 ACTIVITY_ANIMS = {
     "Kerk": "/Game/CombatMagicAnims/Animations/AS_ChantingPrayer",
-    "Drinken": "/Game/FreeAnimationsPack2/Animations/AS_DrinkingWineFromGlass",
+    # was AS_DrinkingWineFromGlass: dat is een zittende animatie (NPC zat in de lucht, gezien op de testkaart 2026-11-12)
+    "Drinken": "/Game/Exoworld/Shared/Animations/Motifect/AS_MF_drink_from_cup",      # staand, drinkt met links
     "Markt": "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",          # staand praten met handgebaren
 }
 # Werken in de herberg: tap-animaties (staand, handen op tapkasthoogte); per NPC een andere (TavernAnims, 2026-11-12;
@@ -37,13 +38,19 @@ ACTIVITY_ANIMS = {
 # setup_motifect_retarget.py (2026-11-12).
 MF = "/Game/Exoworld/Shared/Animations/Motifect"
 MARKT_ANIMS = [
-    f"{MF}/AS_MF_talk_animate_hands",
+    f"{MF}/AS_MF_talk_animate_hands_Anim",
     "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",
     f"{MF}/AS_MF_explain_wide_gesture",
     f"{MF}/AS_MF_arms_crossed_defiant",
     f"{MF}/AS_MF_laugh_body",
 ]
 VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
+# Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None). Zie UEWHeldPropComponent.
+HELD = {
+    "Vegen": ("SM_Prop_Bezem", "hand_l", "hand_r"),          # onderste hand links, steel naar de rechterhand
+    "Smeden": ("SM_Prop_Smidshamer", "hand_r", None),
+    "Drinken": ("SM_Prop_Kroes", "hand_l", None),           # AS_MF_drink_from_cup brengt de linkerhand naar de mond
+}
 VEGEN_UUR = 9.0          # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
 TAVERN_WORK = {
     "Waard": "/Game/TavernAnims/Animations/AS_Bartender2",
@@ -59,10 +66,12 @@ sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 # Per kaart: (naam, uiterlijk (naam in de Appearance-lijst of -1), [(uur, x, y, z, activiteit), ...]) in cm.
 NPCS = {
     "proving": [
-        ("Testboer", "Taro", [(6.0, 1500, 1500, 100, "Werken"), (12.0, -1500, 1500, 100, "Eten"),
+        # met rekwisieten in de hand (hamer, kroes, bezem): hier is van dichtbij te zien of de greep klopt
+        ("Testboer", "Taro", [(6.0, 1500, 1500, 100, "Werken", [], {"held": HELD["Smeden"]}),
+                              (12.0, -1500, 1500, 100, "Drinken", [], {"held": HELD["Drinken"]}),
                               (13.0, 1500, -1500, 100, "Werken"), (19.0, -1500, -1500, 100, "Slapen")]),
-        ("Testvrouw", "Ada", [(7.0, -1500, -1500, 100, "Markt"), (11.0, 1500, 1500, 100, "Kerk"),
-                              (15.0, -1500, 1500, 100, "Thuis")]),
+        ("Testvrouw", "Ada", [(7.0, -1500, -1500, 100, "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
+                              (11.0, 1500, 1500, 100, "Kerk"), (15.0, -1500, 1500, 100, "Thuis")]),
     ],
 }
 
@@ -215,6 +224,10 @@ def hattem_npcs():
             if (x, y) == smidse_xy and act == "Werken" and name in work:
                 x, y, z = work[name]
                 opts["look"] = look
+            if act == "Werken" and name == "Smid" and "look" in opts:
+                opts["held"] = HELD["Smeden"]
+            elif act in HELD:
+                opts["held"] = HELD[act]
             out.append((hour, x, y, z, act, via, opts))
         return out
     return [(n, l, finish(n, st), spawn.get(n, street)) for n, l, st in plan]
@@ -309,6 +322,16 @@ def main():
                 s.set_editor_property("use_seat", True)
             if opts.get("look"):
                 s.set_editor_property("look_at", unreal.Vector(*opts["look"]))
+            if opts.get("held"):
+                mesh_name, hand, other = opts["held"]
+                prop = unreal.load_asset(f"{PROPS}/{mesh_name}")
+                if prop:
+                    s.set_editor_property("prop_mesh", prop)
+                    s.set_editor_property("prop_socket", hand)
+                    if other:
+                        s.set_editor_property("prop_aim_socket", other)
+                else:
+                    log(f"{mesh_name} niet gevonden (eerst import_assets.py --filter SM_Prop_)")
             s.set_editor_property("activity", act)
             anim_path = opts.get("anim") or ACTIVITY_ANIMS.get(act)
             if anim_path:

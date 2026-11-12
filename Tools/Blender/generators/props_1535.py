@@ -13,6 +13,8 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Kaars        kaars op een ijzeren pin met druppelschaal
   SM_Prop_Bank         eiken schragenbank, 1,6 m lang (langs Y), zithoogte 45 cm; voor AEWSeat (NPC's en speler zitten erop)
   SM_Prop_Aambeeld     ijzeren aambeeld met hoorn (+X) op een eiken blok, baan op 72 cm
+  SM_Prop_Bezem, SM_Prop_Smidshamer, SM_Prop_Kroes   in de hand van een NPC (UEWHeldPropComponent): steel langs +Z,
+                       oorsprong op de plek van de (onderste) hand
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
   SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
 Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py).
@@ -295,6 +297,30 @@ def aambeeld():
     a.done()
 
 
+def handwerk():
+    """Rekwisieten voor in de hand: oorsprong = greep, steel langs +Z (kop aan de duimkant)."""
+    a = Asset("SM_Prop_Bezem")                            # bezem van berkentwijgen; onderste hand 62 cm boven de bundel
+    a.add("MI_Eiken", lathe([(0.016, -0.70), (0.015, 0.75)], seg=8, cap_top=True), "keep")
+    a.add("MI_Eiken", lathe([(0.028, -0.58), (0.05, -0.72), (0.075, -0.9), (0.10, -1.08)], seg=10), "keep")   # twijgen
+    for z in (-0.62, -0.7):
+        a.add("MI_Linnen", lathe([(0.04 + (-0.58 - z) * 0.16, z - 0.012), (0.042 + (-0.58 - z) * 0.16, z + 0.012)], seg=10,
+                                 cap_bottom=False), "keep")                                            # wilgentenen band
+    a.ucx(bm_box(-0.03, 0.03, -0.03, 0.03, -1.08, 0.75))
+    a.done()
+    a = Asset("SM_Prop_Smidshamer")                       # voorhamer voor één hand: steel 32 cm, kop 11 cm
+    a.add("MI_Eiken", lathe([(0.013, -0.09), (0.015, 0.22)], seg=8, cap_top=True), "keep")
+    a.add("MI_IJzer", bm_box(-0.06, 0.05, -0.02, 0.02, 0.17, 0.215))
+    a.add("MI_IJzer", bm_hull([(0.05, y, z) for y in (-0.02, 0.02) for z in (0.17, 0.215)] +
+                              [(0.075, y, z) for y in (-0.006, 0.006) for z in (0.185, 0.2)]))           # pen
+    a.ucx(bm_box(-0.06, 0.075, -0.02, 0.02, -0.09, 0.22))
+    a.done()
+    a = Asset("SM_Prop_Kroes")                            # aardewerken drinkkroes, de hand om de buik
+    a.add("MI_Aardewerk", lathe([(0.032, -0.06), (0.042, -0.02), (0.04, 0.03), (0.034, 0.06), (0.03, 0.06), (0.036, 0.03),
+                                  (0.038, -0.02), (0.028, -0.052), (0.0001, -0.052)], seg=14), "keep")
+    a.ucx(bm_box(-0.042, 0.042, -0.042, 0.042, -0.06, 0.06))
+    a.done()
+
+
 def kaars():
     a = Asset("SM_Prop_Kaars")
     a.add("MI_IJzer", lathe([(0.06, 0.0), (0.06, 0.012), (0.01, 0.02), (0.008, 0.12), (0.05, 0.13), (0.05, 0.14),
@@ -350,7 +376,8 @@ def build():
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1))):
         hc.MATS[nm] = material(nm, rgb)
-    for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld):
+    for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
+               handwerk):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

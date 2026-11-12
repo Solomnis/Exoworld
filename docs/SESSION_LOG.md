@@ -73,6 +73,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   weggooien waar een retargeter naar verwijst lukt niet (er kwam `IK_EW_Motifect1`), en het weggooien van de
   retargeter liet de editor 20 minuten hangen -> rig en retargeter hergebruiken (`--rebuild` alleen bewust).
   Houdingsmeting: `Saved/anim_houding_motifect.txt` (zittende animaties: heup 95, voeten 47 = onbruikbaar).
+- **Rekwisiet in de hand:** `UEWHeldPropComponent` (StaticMeshComponent, tick na de animatie, absolute plek). De greep
+  komt uit de botten (pols -> knokkel middelvinger, pink -> wijsvinger, duim voor de palmkant), dus geen gedoe met
+  gespiegelde botassen en het werkt ook op het MetaHuman-lichaam ("Body" van het aangehangen uiterlijk).
+- **Les (testkaart):** een animatie in Hattem van 8 m hoogte bekijken zegt niets; op `L_Proving_Flat` van dichtbij was
+  meteen te zien dat de veger knielde. Oorzaak via een meting van `root`/`ik_foot_l` (z 96 en 104 in plaats van 0 en 9).
+  `duplicate_and_retarget(..., target_path, use_source_path, include_referenced, overwrite_existing_files)` overschrijft
+  bestaande animaties zonder ze weg te gooien; zoek-en-vervang in de naam is niet hoofdlettergevoelig
+  (`talk_animate_hands` werd `talkate_hands`).
 - **Les:** patchscripts met `assert count == 1` zijn niet opnieuw te draaien als de vervanging de oude tekst als begin
   heeft (dubbele regels in de header); bij een halve patch eerst `git checkout` van de al gewijzigde bestanden.
 

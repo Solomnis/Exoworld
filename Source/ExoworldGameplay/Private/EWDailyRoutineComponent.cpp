@@ -9,6 +9,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EWAppearanceComponent.h"
 #include "EWCharacter.h"
+#include "EWHeldPropComponent.h"
 #include "EWPopulationSubsystem.h"
 #include "EWSaveGame.h"
 #include "EWSaveSubsystem.h"
@@ -505,6 +506,17 @@ void UEWDailyRoutineComponent::StartActivity()
 	{
 		Anim->PlaySlotAnimationAsDynamicMontage(Seq, TEXT("DefaultSlot"), 0.4f, 0.4f, 1.f, 10000);
 	}
+	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh)
+	{
+		const FEWRoutineStop& Stop = Stops[ActiveStop];
+		UEWHeldPropComponent* Prop = GetOwner()->FindComponentByClass<UEWHeldPropComponent>();
+		if (!Prop)
+		{
+			Prop = NewObject<UEWHeldPropComponent>(GetOwner(), TEXT("Rekwisiet"));
+			Prop->RegisterComponent();
+		}
+		Prop->Hold(Stop.PropMesh, Stop.PropSocket, Stop.PropAimSocket, Stop.PropOffset);
+	}
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint met %s%s"), *GetOwner()->GetName(), *GetActivity().ToString(),
 		Seq ? *FString::Printf(TEXT(" (%s)"), *Seq->GetName()) : TEXT(""));
 }
@@ -516,6 +528,10 @@ bool UEWDailyRoutineComponent::StopActivity()
 	{
 		Sitter->GetSit()->StandUp();
 		bWasSeated = true;
+	}
+	if (UEWHeldPropComponent* Prop = GetOwner()->FindComponentByClass<UEWHeldPropComponent>())
+	{
+		Prop->Release();
 	}
 	if (!bDoingActivity)
 	{

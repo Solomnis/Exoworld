@@ -147,6 +147,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-12 (sessie 20, vervolg 5):** rekwisiet in de hand (`UEWHeldPropComponent`: bezem, hamer, kroes);
+Motifect-animaties hersteld (wortelbot) en opnieuw omgezet; drinken staand. Testkaart `L_Proving_Flat` heeft twee
+test-NPC's met rekwisieten (`ew.Time 8` vegen en hamer, `ew.Time 12.05` drinken). Volgende: eigen textuur voor de
+aangestampte grond, slaan-animatie voor de smid, poorten v3.
 **Stand 2026-11-12 (sessie 20, vervolg 4):** Motifect-animaties omgezet (26 stuks, `AS_MF_*`); markt: vijf
 praatgebaren; dienstmeid veegt 9-11 uur voor de herberg (zonder bezem, alleen van ver gezien). Volgende: rekwisiet in
 de hand (bezem, hamer), eigen textuur voor de aangestampte grond, poorten v3. Gezien in een opname: zandkleurige vlakke

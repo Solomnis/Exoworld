@@ -831,8 +831,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             AS_MF_*`). Gebruikt: vijf verschillende praatgebaren op de markt (om de beurt per NPC), de dienstmeid
             veegt van 9 tot 11 uur voor de herberg (`AS_MF_sweep_floor`). In het spel gezien: de marktgebaren; het
             vegen alleen van ver. Niet bruikbaar: de zittende (eten met vork, zitten): heup blijft op stahoogte.
-      - [ ] Rekwisiet in de hand tijdens een activiteit (bezem bij het vegen, hamer bij de smid, kroes bij drinken):
-            `FEWRoutineStop` krijgt een mesh + handsocket.
+      - [x] *(2026-11-12)* **Rekwisiet in de hand** tijdens een activiteit: `UEWHeldPropComponent` (greep elke frame
+            uit de handbotten berekend; één hand of steel door twee handen), `FEWRoutineStop.PropMesh/PropSocket/
+            PropAimSocket`, modellen `SM_Prop_Bezem`, `SM_Prop_Smidshamer`, `SM_Prop_Kroes` (`props_1535.py`).
+            Dienstmeid veegt met bezem, smid houdt een hamer vast, drinkers een kroes. Op de testkaart van dichtbij
+            gezien: bezem en hamer goed; de kroes niet duidelijk in beeld gehad.
+      - [x] *(2026-11-12, fout gevonden op de testkaart)* De omgezette Motifect-animaties lieten de NPC knielen: het
+            wortelbot stond op heuphoogte (het bronskelet heeft geen wortelbot). Op 'Root Motion' uit de retargeter
+            gehaald, hulpbotten (ik_foot/ik_hand) naar de rusthouding; alle 26 opnieuw omgezet. Ook: de oude
+            drink-animatie was zittend (NPC zat in de lucht) -> nu `AS_MF_drink_from_cup` (staand).
+      - [ ] Smid: slaan met de hamer (animatie ontbreekt nog); kroes van dichtbij controleren; rekwisiet ook voor de
+            speler.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
             bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de
             vaste lijst; banken en krukken bij meer huizen; zittend eten/drinken (nu alleen zitten).

@@ -52,6 +52,22 @@ struct FEWRoutineStop
 	/** Animatie (lus in de DefaultSlot) zolang de NPC hier is; leeg = gewoon staan. Niet als hij zit. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TObjectPtr<class UAnimSequenceBase> Animation = nullptr;
+
+	/** Rekwisiet in de hand zolang de NPC hier bezig is (bezem, hamer, kroes); leeg = niets. Zie UEWHeldPropComponent. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
+	TObjectPtr<class UStaticMesh> PropMesh = nullptr;
+
+	/** Bot van de hand die het rekwisiet vasthoudt. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
+	FName PropSocket = TEXT("hand_r");
+
+	/** Tweede hand: de steel (+Z van het model) wijst van PropSocket naar dit bot. Leeg = vast aan PropSocket. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
+	FName PropAimSocket = NAME_None;
+
+	/** Bijstellen van de greep: verschuiving in de assen van het model (alleen de plek telt). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
+	FTransform PropOffset = FTransform::Identity;
 };
 
 /**

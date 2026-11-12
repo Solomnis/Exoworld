@@ -104,15 +104,36 @@ def make_retargeter(src_rig, tgt_rig, src_mesh, tgt_mesh):
     return rtg
 
 
+def fix_root_op(rtg):
+    """Het Motifect-skelet heeft geen wortelbot (Hips is de wortel). De standaard-op 'root motion' zette daardoor ons
+    wortelbot op heuphoogte (z 96); in het spel trok de voet-IK de NPC dan op de knieën (gezien 2026-11-12). Zonder die
+    op blijft de wortel op de grond en zet de bekken-op de heup op de goede plek."""
+    c = unreal.IKRetargeterController.get_controller(rtg)
+    names = [str(c.get_op_name(i)) for i in range(c.get_num_retarget_ops())]
+    log(f"ops in de retargeter: {names}")
+    for i in reversed(range(len(names))):
+        if "root" in names[i].lower():
+            c.remove_retarget_op(i)
+            log(f"op verwijderd: {names[i]}")
+            eal.save_loaded_asset(rtg)
+
+
+def clean_ik_bones(seq):
+    """Hulpbotten (ik_foot_*, ik_hand_*) terug naar de rusthouding, zoals in de andere pakketten."""
+    for bone in ("ik_foot_root", "ik_hand_root"):
+        unreal.AnimationLibrary.remove_bone_animation(seq, bone, True, False)
+    unreal.AnimationLibrary.finalize_bone_animation(seq)
+
+
 def measure(paths):
     opt = unreal.AnimPoseEvaluationOptions()
-    lines = ["animatie\tlengte\theup_z min..max\theup_xy max\thand_r_z min..max\thand_l_z min..max\tvoet_l_z min..max"]
+    lines = ["animatie\tlengte\theup_z min..max\theup_xy max\thand_r_z min..max\thand_l_z min..max\tvoet_l_z min..max\twortel_z\tik_voet_l_z"]
     for p in paths:
         seq = eal.load_asset(p)
         if not seq:
             continue
         length = seq.get_play_length()
-        acc = {b: [] for b in ("pelvis", "hand_r", "hand_l", "foot_l")}
+        acc = {b: [] for b in ("pelvis", "hand_r", "hand_l", "foot_l", "root", "ik_foot_l")}
         xy = []
         for i in range(13):
             pose = unreal.AnimPoseExtensions.get_anim_pose_at_time(seq, length * i / 12, opt)
@@ -122,7 +143,7 @@ def measure(paths):
                 if b == "pelvis":
                     xy.append((t.x ** 2 + t.y ** 2) ** 0.5)
         r = lambda b: f"{min(acc[b]):.0f}..{max(acc[b]):.0f}"
-        lines.append(f"{p.rsplit('/', 1)[1]}\t{length:.1f}\t{r('pelvis')}\t{max(xy):.0f}\t{r('hand_r')}\t{r('hand_l')}\t{r('foot_l')}")
+        lines.append(f"{p.rsplit('/', 1)[1]}\t{length:.1f}\t{r('pelvis')}\t{max(xy):.0f}\t{r('hand_r')}\t{r('hand_l')}\t{r('foot_l')}\t{r('root')}\t{r('ik_foot_l')}")
     out = unreal.Paths.project_saved_dir() + "anim_houding_motifect.txt"
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -154,6 +175,7 @@ def main():
     if not src_rig or not rtg:
         src_rig = make_source_rig(first_mesh, target_chains)
         rtg = make_retargeter(src_rig, tgt_rig, first_mesh, tgt_mesh)
+    fix_root_op(rtg)
 
     done = []
     for name in names:
@@ -161,14 +183,18 @@ def main():
         if not anim:
             log(f"{name}: niet gevonden")
             continue
-        dest = f"{OUT_DIR}/AS_MF_{name}"
+        # "_Anim" uit de naam halen gaat met zoek-en-vervang zonder hoofdlettergevoeligheid: bij talk_animate_hands
+        # verdween daardoor ook "_anim" middenin. Zulke namen houden hun _Anim.
+        strip = "anim" not in name.lower()
+        dest = f"{OUT_DIR}/AS_MF_{name}" + ("" if strip else "_Anim")
         if eal.does_asset_exist(dest) and "--force" not in sys.argv:
             done.append(dest)
             continue
-        fresh(dest)
+        # niet weggooien maar overschrijven: de kaarten verwijzen naar deze animaties (weggooien = dialoog = hangen)
         try:
             res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(
-                [unreal.AssetRegistryHelpers.create_asset_data(anim)], mesh, tgt_mesh, rtg, "", "", "", "_UEFN")
+                [unreal.AssetRegistryHelpers.create_asset_data(anim)], mesh, tgt_mesh, rtg, "_Anim" if strip else "", "", "AS_MF_", "",
+                OUT_DIR, False, False, True)
         except Exception as exc:  # noqa: BLE001
             log(f"{name}: omzetten mislukt ({exc})")
             continue
@@ -176,9 +202,10 @@ def main():
             log(f"{name}: geen uitvoer")
             continue
         new_path = str(res[0].package_name)
-        if not eal.rename_asset(new_path, dest):
-            log(f"{name}: verplaatsen naar {dest} mislukt (staat in {new_path})")
+        if new_path != dest:
+            log(f"{name}: staat in {new_path} (verwacht {dest})")
             dest = new_path
+        clean_ik_bones(eal.load_asset(dest))
         eal.save_asset(dest, only_if_is_dirty=False)
         done.append(dest)
     log(f"{len(done)} van {len(names)} omgezet -> {OUT_DIR}")
