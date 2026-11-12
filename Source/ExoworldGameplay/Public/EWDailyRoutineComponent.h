@@ -5,6 +5,7 @@
 #include "EWDailyRoutineComponent.generated.h"
 
 class AAIController;
+class AEWSeat;
 class UPathFollowingComponent;
 struct FAIRequestID;
 struct FEWSavedNPC;
@@ -40,7 +41,15 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TArray<FVector> Via;
 
-	/** Animatie (lus in de DefaultSlot) zolang de NPC hier is; leeg = gewoon staan. */
+	/** Zoekt bij aankomst een vrije zitplek (AEWSeat) binnen SeatSearchRadius van de stop en gaat daar zitten. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	bool bUseSeat = false;
+
+	/** Bij aankomst hierheen kijken (werkstuk, aambeeld, kraam); nul = niet draaien. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	FVector LookAt = FVector::ZeroVector;
+
+	/** Animatie (lus in de DefaultSlot) zolang de NPC hier is; leeg = gewoon staan. Niet als hij zit. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TObjectPtr<class UAnimSequenceBase> Animation = nullptr;
 };
@@ -96,6 +105,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0))
 	float RestoreWalkSpeed = 120.f;
 
+	/** Zo ver van de stop zoekt de NPC een vrije zitplek (stops met bUseSeat). */
+	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0, Units = "cm"))
+	float SeatSearchRadius = 1500.f;
+
 	/** Snelheid (cm/s) waarmee de NPC buiten het geladen gebied (geen grond) in een rechte lijn naar zijn stop schuift. */
 	UPROPERTY(EditAnywhere, Category = "Routine", meta = (ClampMin = 0))
 	float OffWorldSpeed = 150.f;
@@ -137,7 +150,8 @@ private:
 	float GetNavRadius() const { return bWideNav ? NavWideRadius : NavGenerationRadius; }
 
 	void StartActivity();
-	void StopActivity();
+	/** True als hij zat en nu opstaat (dan pas na een tel gaan lopen). */
+	bool StopActivity();
 
 	void BindMoveFinished(AAIController* AI);
 	void UnbindMoveFinished();
@@ -150,8 +164,16 @@ private:
 	/** Loopt hij nu naar een tussenpunt (Via) van de actieve stop? */
 	bool OnVia() const { return Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.IsValidIndex(ViaIndex); }
 	/** Waar hij nu heen loopt: het volgende tussenpunt of de stop zelf. */
-	FVector GetTarget() const { return OnVia() ? Stops[ActiveStop].Via[ViaIndex] : Stops[ActiveStop].Location; }
-	float GetTargetRadius() const { return OnVia() ? 250.f : Stops[ActiveStop].AcceptRadius; }
+	FVector GetTarget() const;
+	float GetTargetRadius() const { return OnVia() ? 250.f : SeatGoal.IsValid() ? 60.f : Stops[ActiveStop].AcceptRadius; }
+	/** Vrije bank bij de actieve stop, of null. */
+	AEWSeat* FindSeat() const;
+	bool IsSeated() const;
+
+	/** De bank waar hij nu heen loopt (na aankomst bij de stop). */
+	TWeakObjectPtr<AEWSeat> SeatGoal;
+	/** Voor deze stop is al een zitplek gezocht (gevonden of niet). */
+	bool bSeatTried = false;
 	/** Tussenpunten overslaan die geen voortgang naar de stop zijn. */
 	void SkipUselessVia();
 	/** Begin van een nieuwe stop: bij het eerste zinvolle tussenpunt beginnen. */

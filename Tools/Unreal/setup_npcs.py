@@ -20,6 +20,9 @@ NPC_BP = f"{NPC_DIR}/BP_EW_NPC"
 PARENT_BP = "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter"
 MAPS = {"proving": "/Game/Exoworld/Maps/Debug/L_Proving_Flat", "hattem": "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"}
 LABEL = "EWNPC_"
+PROPS = "/Game/Exoworld/Era1500/Props"
+# Meubels bij de NPC-stops (gevuld door hattem_npcs): ("bank" | "aambeeld", x, y, z, yaw) in cm / graden (Unreal).
+FURNITURE = []
 # Activiteit -> animatie (lus) op de plek; uit de animatiepakketten (compatibel skelet, zie setup_motion_matching.py).
 # Werken/Slapen/Thuis: nog geen passende animatie -> gewoon staan.
 ACTIVITY_ANIMS = {
@@ -138,15 +141,53 @@ def hattem_npcs():
     dorp_out = at(201330.0 - 225.0, 498760.0 + 40.0)               # westelijk brughoofd, Unreal (-22500, -4000)
     rural = {"Boer", "Boerin"}
 
-    def with_via(name, st):
-        if name not in rural:
-            return st
+    # Meubels: twee banken tegen de voorgevel van de herberg (links en rechts van de deur) en een aambeeld voor de smidse.
+    houses = {h["role"]: h for h in b["houses"] if h.get("role")}
+
+    def front(h, out, lat):
+        """Punt (RD) vóór de voorgevel: out m naar buiten, lat m opzij; plus de richting naar buiten (graden RD)."""
+        ang = h["yaw_deg"] + (180.0 if h.get("front", 1) < 0 else 0.0)
+        a = math.radians(ang)
+        cx, cy = h["center"]
+        d = h["length"] / 2 + out
+        return (cx + d * math.cos(a) - lat * math.sin(a), cy + d * math.sin(a) + lat * math.cos(a)), ang
+
+    def floor(pos):
+        x, y, z = at(*pos)
+        return x, y, z - 100.0                                    # at() geeft 1 m boven de grond (spawnhoogte)
+
+    FURNITURE.clear()
+    herberg = houses["herberg"]
+    for lat in (-(herberg["width"] / 2 - 1.3), herberg["width"] / 2 - 1.3):
+        pos, ang = front(herberg, 0.75, lat)
+        FURNITURE.append(("bank", *floor(pos), -ang))             # +X van de bank (benen) wijst van de gevel af
+    smidse = houses["smidse"]
+    anvil_rd, ang = front(smidse, 2.2, smidse["width"] / 2 - 1.2)
+    anvil = floor(anvil_rd)
+    FURNITURE.append(("aambeeld", *anvil, -ang + 90.0))
+    # werkplekken: de smid staat aan de straatkant van het aambeeld, de knecht opzij; beiden kijken ernaar
+    smid_spot = at(*front(smidse, 3.0, smidse["width"] / 2 - 1.2)[0])
+    knecht_spot = at(*front(smidse, 2.2, smidse["width"] / 2 - 2.3)[0])
+    look = (anvil[0], anvil[1], anvil[2] + 70.0)
+    smidse_xy, herberg_xy = at(*role["smidse"])[:2], at(*role["herberg"])[:2]
+    work = {"Smid": smid_spot, "Smidsknecht": knecht_spot}
+
+    def finish(name, st):
+        """Per stop: (uur, x, y, z, activiteit, tussenpunten, opties). Opties: seat (zitten op een bank), look (kijkpunt)."""
         out = []
         for hour, x, y, z, act in st:
-            outside = math.dist((x, y), street[:2]) > 25000.0
-            out.append((hour, x, y, z, act, [dorp_in, dorp_out] if outside else [dorp_out, dorp_in]))
+            via, opts = [], {}
+            if name in rural:
+                outside = math.dist((x, y), street[:2]) > 25000.0
+                via = [dorp_in, dorp_out] if outside else [dorp_out, dorp_in]
+            if (x, y) == herberg_xy and act in ("Eten", "Drinken"):
+                opts["seat"] = True
+            if (x, y) == smidse_xy and act == "Werken" and name in work:
+                x, y, z = work[name]
+                opts["look"] = look
+            out.append((hour, x, y, z, act, via, opts))
         return out
-    return [(n, l, with_via(n, st), spawn.get(n, street)) for n, l, st in plan]
+    return [(n, l, finish(n, st), spawn.get(n, street)) for n, l, st in plan]
 
 
 def log(msg):
@@ -233,6 +274,11 @@ def main():
             s.set_editor_property("location", unreal.Vector(sx, sy, sz))
             if rest and rest[0]:
                 s.set_editor_property("via", [unreal.Vector(*q) for q in rest[0]])
+            opts = rest[1] if len(rest) > 1 else {}
+            if opts.get("seat"):
+                s.set_editor_property("use_seat", True)
+            if opts.get("look"):
+                s.set_editor_property("look_at", unreal.Vector(*opts["look"]))
             s.set_editor_property("activity", act)
             if act in ACTIVITY_ANIMS:
                 # direct laden: does_asset_exist geeft bij het opstarten (asset registry nog bezig) soms False
@@ -244,7 +290,28 @@ def main():
             rs.append(s)
         routine.set_editor_property("stops", rs)
         n += 1
+    nf = 0
+    if key == "hattem":
+        bank, anvil = unreal.load_asset(f"{PROPS}/SM_Prop_Bank"), unreal.load_asset(f"{PROPS}/SM_Prop_Aambeeld")
+        for i, (kind, x, y, z, yaw) in enumerate(FURNITURE):
+            rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)
+            if kind == "bank":
+                a = actors_ss.spawn_actor_from_class(unreal.EWSeat, unreal.Vector(x, y, z), rot)
+                if bank:
+                    a.set_editor_property("bench_mesh", bank)
+                else:
+                    log("SM_Prop_Bank niet gevonden: bank van blokken (eerst import_assets.py --filter SM_Prop_)")
+            else:
+                if not anvil:
+                    log("SM_Prop_Aambeeld niet gevonden (eerst import_assets.py --filter SM_Prop_)")
+                    continue
+                a = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, y, z), rot)
+                a.static_mesh_component.set_static_mesh(anvil)
+            a.set_actor_label(f"{LABEL}{kind.capitalize()}_{i}")
+            a.set_folder_path("NPC/Meubels")
+            nf += 1
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"{key}: {nf} meubels (banken, aambeeld)")
     log(f"{key}: {n} NPC's geplaatst, navmesh-volume gezet, {len(old)} oude verwijderd (uiterlijken: {names})")
 
 

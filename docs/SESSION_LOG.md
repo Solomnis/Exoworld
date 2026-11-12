@@ -47,6 +47,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Gevonden: de boerin zat opgesloten in haar boerderij** (stop = midden van het gebouw, navmesh-eilandje binnen).
   Erf-stops nu 16 m naar de stad toe (`erf`, `erf2`). Boer vertrekt om 6.30 uur (525 m lopen kost ~2,5 speluur).
   Laatste test: beide over de brug en door de poort; daarna gestopt door geheugentekort (geen fout van het spel).
+- **NPC's zitten:** `AEWSeat` uitgebreid (BenchMesh, zitplekken per 60 cm, `TrySit`, `GetApproachPoint`),
+  `FEWRoutineStop.bUseSeat` en `.LookAt`; in `Arrive()` eerst een vrije bank zoeken (`FindSeat`), ervoor gaan staan
+  (`SeatGoal` als doel in `GetTarget`) en dan `TrySit`. Opstaan in `StopActivity` (geeft terug of hij zat; dan 1,5 s
+  wachten met lopen). Nieuwe rekwisieten `SM_Prop_Bank` en `SM_Prop_Aambeeld` (`props_1535.py`), neergezet door
+  `setup_npcs.py` (`FURNITURE`, `front()` = punt voor de voorgevel van een huis). Test: 2 van de 3 gasten gingen
+  zitten, de derde strandde te ver van de bank en bleef staan. De bank staat ~1 m van de gevel (kan dichterbij).
+  Camera-les: `BugItGo` in een smalle straat zet de camera in het hemd van de speler; van bovenaf (pitch -50 of -89
+  vanaf 6-9 m hoogte) werkt wel.
 - **Les:** patchscripts met `assert count == 1` zijn niet opnieuw te draaien als de vervanging de oude tekst als begin
   heeft (dubbele regels in de header); bij een halve patch eerst `git checkout` van de al gewijzigde bestanden.
 

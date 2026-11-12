@@ -799,7 +799,16 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [x] Animatie per stop (`FEWRoutineStop::Animation`, lus in de DefaultSlot bij aankomst): Kerk = AS_ChantingPrayer
             (opname: koster bidt staand bij de kerk), Drinken = AS_DrinkingWineFromGlass. Zittende animaties (Bench-
             Conversation, Eats) gaven NPC's die in de lucht zitten -> weggelaten tot er banken/stoelen (Smart Objects) zijn.
-      - [ ] Smart Objects (bank, stoel, aambeeld), werk-animaties (smid, boer), StateTree i.p.v. de vaste lijst, meer NPC's
+      - [x] *(afwijking 2026-11-12: eerst eigen zitplekken in plaats van de Smart Objects-plugin; die komt samen met
+            StateTree)* **NPC's zitten op banken:** `AEWSeat` (bestond al voor de speler) heeft nu een echt model
+            (`BenchMesh` = `SM_Prop_Bank`), meerdere zitplekken en `TrySit`; een stop met `bUseSeat` zoekt bij aankomst een
+            vrije bank binnen 15 m, loopt ervoor en gaat zitten; bij de volgende stop staat de NPC eerst op. Stops hebben
+            ook `LookAt` (kijken naar het werkstuk). `setup_npcs.py` zet twee banken tegen de voorgevel van de herberg en
+            een aambeeld (`SM_Prop_Aambeeld`) voor de smidse; eten en drinken bij de herberg = zitten. Opname: twee NPC's
+            naast elkaar op de bank.
+      - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
+            bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de
+            vaste lijst; banken en krukken bij meer huizen; zittend eten/drinken (nu alleen zitten).
 - [ ] **Kroegen en herbergen als ontmoetingsplek:** in 1535 meerdere herbergen, tapperijen en bierhuizen (bier was het
       dagelijkse drinken) waar dorpelingen 's avonds en op marktdagen samenkomen: drinken, eten, dobbelen, roddelen,
       muziek, ruzie; de waard schenkt, gasten zitten aan tafels en op banken. Betreedbaar met interieur (tapkast, vaten,

@@ -50,7 +50,70 @@ AEWSeat::AEWSeat()
 void AEWSeat::OnConstruction(const FTransform& Transform)
 {
 	Super::OnConstruction(Transform);
+	ApplyShape();
+}
 
+int32 AEWSeat::GetNumSlots() const
+{
+	return FMath::Max(1, FMath::FloorToInt32((Length - 2.f * EndMargin) / 60.f) + 1);
+}
+
+float AEWSeat::SlotY(int32 Slot) const
+{
+	const int32 Num = GetNumSlots();
+	const float HalfRange = FMath::Max(Length * 0.5f - EndMargin, 0.f);
+	return Num > 1 ? FMath::Lerp(-HalfRange, HalfRange, static_cast<float>(Slot) / (Num - 1)) : 0.f;
+}
+
+int32 AEWSeat::NearestFreeSlot(const FVector& From) const
+{
+	const float Y = GetActorTransform().InverseTransformPosition(From).Y;
+	int32 Best = INDEX_NONE;
+	float BestDist = TNumericLimits<float>::Max();
+	for (int32 i = 0; i < GetNumSlots(); ++i)
+	{
+		if (Sitters.IsValidIndex(i) && Sitters[i].IsValid())
+		{
+			continue;
+		}
+		const float Dist = FMath::Abs(SlotY(i) - Y);
+		if (Dist < BestDist)
+		{
+			Best = i;
+			BestDist = Dist;
+		}
+	}
+	return Best;
+}
+
+bool AEWSeat::HasFreeSlot() const
+{
+	return NearestFreeSlot(GetActorLocation()) != INDEX_NONE;
+}
+
+FVector AEWSeat::GetApproachPoint(const FVector& From) const
+{
+	const int32 Slot = NearestFreeSlot(From);
+	return GetActorTransform().TransformPosition(FVector(70.f, Slot != INDEX_NONE ? SlotY(Slot) : 0.f, 0.f));
+}
+
+void AEWSeat::ApplyShape()
+{
+	if (BenchMesh)
+	{
+		// echt model: de plank-component toont het, de pootblokken verdwijnen
+		Plank->SetStaticMesh(BenchMesh);
+		Plank->EmptyOverrideMaterials();
+		Plank->SetRelativeLocation(FVector::ZeroVector);
+		Plank->SetRelativeScale3D(FVector::OneVector);
+		for (UStaticMeshComponent* Leg : { LegLeft.Get(), LegRight.Get() })
+		{
+			Leg->SetVisibility(false);
+			Leg->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		}
+		Interactable->SetRelativeLocation(FVector(0.f, 0.f, SeatHeight));
+		return;
+	}
 	// de engine-kubus is 100 cm en gecentreerd
 	Plank->SetRelativeLocation(FVector(0.f, 0.f, SeatHeight - PlankThickness * 0.5f));
 	Plank->SetRelativeScale3D(FVector(SeatDepth, Length, PlankThickness) / 100.f);
@@ -68,47 +131,58 @@ void AEWSeat::OnConstruction(const FTransform& Transform)
 void AEWSeat::BeginPlay()
 {
 	Super::BeginPlay();
+	ApplyShape();
+	Sitters.SetNum(GetNumSlots());
 	Interactable->OnInteracted.AddDynamic(this, &AEWSeat::HandleInteracted);
 }
 
 void AEWSeat::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
 {
-	UEWSitComponent* Sit = InteractingActor ? InteractingActor->FindComponentByClass<UEWSitComponent>() : nullptr;
-	if (!Sit)
-	{
-		return;
-	}
-
-	// de plek langs de bank die het dichtst bij de speler is, vooraan op het zitvlak
-	const float HalfRange = FMath::Max(Length * 0.5f - EndMargin, 0.f);
-	const float Along = FMath::Clamp(GetActorTransform().InverseTransformPosition(InteractingActor->GetActorLocation()).Y, -HalfRange, HalfRange);
-	const FVector SeatLocation = GetActorTransform().TransformPosition(FVector(0.f, Along, SeatHeight));
-	const FTransform SeatPoint(FRotator(0.f, GetActorRotation().Yaw, 0.f), SeatLocation);
-
-	if (Sit->SitOn(SeatPoint, this))
-	{
-		// bezet tot de speler weer opstaat (één persoon per bank, voorlopig)
-		Interactable->bEnabled = false;
-		SetFootTracesBlocked(false);
-		Sitter = Sit;
-		Sit->OnLeftSeat.AddUObject(this, &AEWSeat::HandleLeftSeat);
-	}
+	TrySit(InteractingActor);
 }
 
-void AEWSeat::HandleLeftSeat(AActor* LeftSeat)
+bool AEWSeat::TrySit(AActor* Who)
 {
-	if (LeftSeat != this)
+	UEWSitComponent* Sit = Who ? Who->FindComponentByClass<UEWSitComponent>() : nullptr;
+	const int32 Slot = Who ? NearestFreeSlot(Who->GetActorLocation()) : INDEX_NONE;
+	if (!Sit || Slot == INDEX_NONE)
+	{
+		return false;
+	}
+	Sitters.SetNum(GetNumSlots());
+
+	// de vrije zitplek die het dichtst bij hem is; het bekken komt midden op het zitvlak
+	const FVector SeatLocation = GetActorTransform().TransformPosition(FVector(0.f, SlotY(Slot), SeatHeight));
+	const FTransform SeatPoint(FRotator(0.f, GetActorRotation().Yaw, 0.f), SeatLocation);
+	if (!Sit->SitOn(SeatPoint, this))
+	{
+		return false;
+	}
+	Sitters[Slot] = Sit;
+	Interactable->bEnabled = NearestFreeSlot(GetActorLocation()) != INDEX_NONE;   // vol = niet meer aan te wijzen
+	SetFootTracesBlocked(false);
+	Sit->OnLeftSeat.AddUObject(this, &AEWSeat::HandleLeftSeat, Slot);
+	return true;
+}
+
+void AEWSeat::HandleLeftSeat(AActor* LeftSeat, int32 Slot)
+{
+	if (LeftSeat != this || !Sitters.IsValidIndex(Slot))
 	{
 		return;
 	}
-	Interactable->bEnabled = true;
-	SetFootTracesBlocked(true);
-	// de speler kan later een andere stoel kiezen; deze hoeft niet meer te luisteren
-	if (UEWSitComponent* Sit = Sitter.Get())
+	// hij kan later een andere stoel kiezen; deze hoeft niet meer te luisteren
+	if (UEWSitComponent* Sit = Sitters[Slot].Get())
 	{
 		Sit->OnLeftSeat.RemoveAll(this);
 	}
-	Sitter.Reset();
+	Sitters[Slot].Reset();
+	Interactable->bEnabled = true;
+	const bool bEmpty = !Sitters.ContainsByPredicate([](const TWeakObjectPtr<UEWSitComponent>& S) { return S.IsValid(); });
+	if (bEmpty)
+	{
+		SetFootTracesBlocked(true);
+	}
 }
 
 void AEWSeat::SetFootTracesBlocked(bool bBlocked)

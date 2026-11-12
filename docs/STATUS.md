@@ -147,6 +147,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-12 (sessie 20, vervolg 2):** NPC's zitten op banken bij de herberg (`AEWSeat` + `bUseSeat`), aambeeld
+voor de smidse, smid en knecht staan ernaar gekeerd. Nog niet bekeken: de smid aan het aambeeld (opname was te vroeg),
+opstaan en weglopen, de tweede bank. Volgende: werk-animaties (ontbreken in de pakketten), poortwachters.
 **Stand 2026-11-12 (sessie 20, vervolg):** alle vijf ketens zijn klaar en bekeken. NPC's: zweefstand buiten het geladen
 gebied, tussenpunten (Via) per stop, erf-stops buiten het gebouw. Volgende NPC-punten: werk-animaties en Smart Objects,
 uiterlijk per rol (wacht op kleding), poortwachters die de poort sluiten; daarna poorten/bruggen/kerk/molen v3.

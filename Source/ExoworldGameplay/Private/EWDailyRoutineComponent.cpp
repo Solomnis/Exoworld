@@ -12,6 +12,8 @@
 #include "EWPopulationSubsystem.h"
 #include "EWSaveGame.h"
 #include "EWSaveSubsystem.h"
+#include "EWSeat.h"
+#include "EWSitComponent.h"
 #include "EWTimeWeatherSubsystem.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -155,7 +157,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	{
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %.1f uur -> %s (stop %d)"), *GetOwner()->GetName(), Hour,
 			*Stops[Wanted].Activity.ToString(), Wanted);
-		StopActivity();
+		const bool bWasSeated = StopActivity();
 		ActiveStop = Wanted;
 		ResetVia();
 		bArrived = false;
@@ -164,7 +166,14 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		Stalls = 0;
 		SetWideNav(false);
 		RetryTimer = 0.f;
-		MoveToActiveStop();
+		if (bWasSeated)
+		{
+			ScheduleRetry(1.5f);   // eerst opstaan
+		}
+		else
+		{
+			MoveToActiveStop();
+		}
 		return;
 	}
 	if (bArrived)
@@ -377,6 +386,49 @@ void UEWDailyRoutineComponent::ResetVia()
 {
 	ViaIndex = 0;
 	SkipUselessVia();
+	SeatGoal.Reset();
+	bSeatTried = false;
+}
+
+FVector UEWDailyRoutineComponent::GetTarget() const
+{
+	if (OnVia())
+	{
+		return Stops[ActiveStop].Via[ViaIndex];
+	}
+	if (const AEWSeat* Seat = SeatGoal.Get())
+	{
+		return Seat->GetApproachPoint(GetOwner()->GetActorLocation());
+	}
+	return Stops[ActiveStop].Location;
+}
+
+AEWSeat* UEWDailyRoutineComponent::FindSeat() const
+{
+	const FVector Stop = Stops[ActiveStop].Location;
+	const FVector Here = GetOwner()->GetActorLocation();
+	AEWSeat* Best = nullptr;
+	float BestDist = TNumericLimits<float>::Max();
+	for (TActorIterator<AEWSeat> It(GetWorld()); It; ++It)
+	{
+		if (FVector::Dist2D(It->GetActorLocation(), Stop) > SeatSearchRadius || !It->HasFreeSlot())
+		{
+			continue;
+		}
+		const float Dist = FVector::Dist2D(It->GetActorLocation(), Here);
+		if (Dist < BestDist)
+		{
+			Best = *It;
+			BestDist = Dist;
+		}
+	}
+	return Best;
+}
+
+bool UEWDailyRoutineComponent::IsSeated() const
+{
+	const AEWCharacter* Character = Cast<AEWCharacter>(GetOwner());
+	return Character && Character->GetSit() && Character->GetSit()->IsSeated();
 }
 
 void UEWDailyRoutineComponent::Arrive()
@@ -396,6 +448,31 @@ void UEWDailyRoutineComponent::Arrive()
 		MoveToActiveStop();
 		return;
 	}
+	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].bUseSeat && !bOffWorld)
+	{
+		if (!bSeatTried)
+		{
+			// bij de stop aangekomen: is er een vrije bank, dan daar nog heen
+			bSeatTried = true;
+			SeatGoal = FindSeat();
+			if (SeatGoal.IsValid())
+			{
+				FailedAttempts = 0;
+				PartialArrivals = 0;
+				Stalls = 0;
+				MoveToActiveStop();
+				return;
+			}
+		}
+		else if (AEWSeat* Seat = SeatGoal.Get())
+		{
+			// vóór de bank: gaan zitten (lukt niet als hij te ver weg strandde of de plek intussen bezet is)
+			const bool bNear = FVector::Dist2D(GetOwner()->GetActorLocation(), Seat->GetApproachPoint(GetOwner()->GetActorLocation())) < 250.f;
+			const bool bSat = bNear && Seat->TrySit(GetOwner());
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %s"), *GetOwner()->GetName(), bSat ? TEXT("gaat zitten") : TEXT("bank niet bereikt, blijft staan"));
+			SeatGoal.Reset();
+		}
+	}
 	bArrived = true;
 	FailedAttempts = 0;
 	PartialArrivals = 0;
@@ -413,7 +490,17 @@ void UEWDailyRoutineComponent::StartActivity()
 	bDoingActivity = true;
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
 	UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
-	UAnimSequenceBase* Seq = Stops.IsValidIndex(ActiveStop) ? Stops[ActiveStop].Animation.Get() : nullptr;
+	const bool bSeated = IsSeated();
+	UAnimSequenceBase* Seq = Stops.IsValidIndex(ActiveStop) && !bSeated ? Stops[ActiveStop].Animation.Get() : nullptr;
+	if (!bSeated && Stops.IsValidIndex(ActiveStop) && !Stops[ActiveStop].LookAt.IsZero())
+	{
+		// naar het werkstuk kijken
+		const FVector Dir = (Stops[ActiveStop].LookAt - GetOwner()->GetActorLocation()).GetSafeNormal2D();
+		if (!Dir.IsNearlyZero())
+		{
+			GetOwner()->SetActorRotation(FRotator(0.f, Dir.Rotation().Yaw, 0.f));
+		}
+	}
 	if (Anim && Seq)
 	{
 		Anim->PlaySlotAnimationAsDynamicMontage(Seq, TEXT("DefaultSlot"), 0.4f, 0.4f, 1.f, 10000);
@@ -422,11 +509,17 @@ void UEWDailyRoutineComponent::StartActivity()
 		Seq ? *FString::Printf(TEXT(" (%s)"), *Seq->GetName()) : TEXT(""));
 }
 
-void UEWDailyRoutineComponent::StopActivity()
+bool UEWDailyRoutineComponent::StopActivity()
 {
+	bool bWasSeated = false;
+	if (const AEWCharacter* Sitter = Cast<AEWCharacter>(GetOwner()); Sitter && Sitter->GetSit() && Sitter->GetSit()->IsSeated())
+	{
+		Sitter->GetSit()->StandUp();
+		bWasSeated = true;
+	}
 	if (!bDoingActivity)
 	{
-		return;
+		return bWasSeated;
 	}
 	bDoingActivity = false;
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
@@ -434,6 +527,7 @@ void UEWDailyRoutineComponent::StopActivity()
 	{
 		Anim->StopSlotAnimation(0.4f, TEXT("DefaultSlot"));
 	}
+	return bWasSeated;
 }
 
 bool UEWDailyRoutineComponent::ProjectStop(int32 StopIndex, FVector& OutGoal) const
