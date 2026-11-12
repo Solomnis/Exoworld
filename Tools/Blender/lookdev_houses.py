@@ -35,6 +35,7 @@ SOURCES = {
     "MI_Pannen": ("scan", "Pannen"), "MI_Zandsteen": ("scan", "Zandsteen"), "MI_IJzer": ("gen", "IJzer"),
     "MI_GlasInLood": ("vlak", (0.02, 0.03, 0.03), 0.12, 0.0), "MI_Vlechtwerk": ("vlak", (0.16, 0.11, 0.07), 0.9, 0.0),
     "MI_Kalk": ("scan", "Kalk"), "MI_Eikenbalk": ("scan", "Eikenbalk"),
+    "MI_Tufsteen": ("gen", "Tufsteen"), "MI_Leien": ("scan", "Leien"),
 }
 TINT = {"MI_Eiken": (0.78, 0.72, 0.66), "MI_Eikenbalk": (0.86, 0.84, 0.80)}          # zelfde idee als de tint in setup_building_materials.py
 
@@ -256,6 +257,8 @@ def views_for(mn, mx):
     xf, w, h = mx.x, mx.y - mn.y, mx.z
     cy = (mn.y + mx.y) / 2
     d = max(w, h) * 1.25 + 4.0
+    cx = (mn.x + mx.x) / 2
+    dw = max(mx.x - mn.x, h) * 1.15 + 4.0
     return {
         "driekwart": ((xf + d * 0.8, cy - d * 0.62, 1.65), (xf - 1.0, cy + 0.3, h * 0.43), 30),
         "front": ((xf + d * 1.05, cy, 1.65), (xf, cy, h * 0.45), 32),
@@ -263,6 +266,12 @@ def views_for(mn, mx):
         "dakvoet": ((xf + 3.2, mn.y - 2.6, 1.6), (xf - 2.0, mn.y + 0.6, h * 0.62), 35),
         "achter": ((mn.x - d * 0.75, cy + d * 0.6, 1.65), (mn.x + 1.0, cy, h * 0.42), 30),
         "boven": ((xf + d * 0.7, cy - d * 0.7, h + 7.0), (0.0, cy, h * 0.5), 35),
+        # muren en torens (veldzijde = +Y, stad = -Y); cx = midden van het stuk
+        "veld": ((cx + dw * 0.55, mx.y + dw * 0.95, 1.65), (cx, cy, h * 0.42), 30),
+        "stad": ((cx - dw * 0.5, mn.y - dw * 0.9, 1.65), (cx, cy, h * 0.42), 30),
+        "kantelen": ((cx + 3.5, mx.y + 5.0, h * 0.7), (cx - 0.5, cy, h * 0.8), 40),
+        "voet": ((cx + 2.5, mx.y + 4.0, 1.6), (cx - 0.5, mx.y - 0.4, 1.0), 30),
+        "hoog": ((cx + dw * 0.5, mx.y + dw * 0.8, h + 5.0), (cx, cy, h * 0.55), 32),
     }
 
 
@@ -277,12 +286,13 @@ def main():
     for m in bpy.data.materials:
         if m.name.startswith("MI_"):
             build_material(m)
-    colls = {c.name: c for c in bpy.data.collections if c.name.startswith("SM_Huis_")}
+    prefix = arg("--prefix", "SM_Huis_")                 # muren/torens: --prefix SM_ --houses Muur_Recht_10,Toren_Rond
+    colls = {c.name: c for c in bpy.data.collections if c.name.startswith(prefix)}
     for c in colls.values():
         for o in c.objects:
             o.hide_render = True
     for hid in houses:
-        coll = colls.get(f"SM_Huis_{hid}")
+        coll = colls.get(f"{prefix}{hid}")
         if coll is None:
             print(f"[EW] lookdev: huis {hid} niet in dit bestand")
             continue
@@ -301,7 +311,7 @@ def main():
             bb += [o.matrix_world @ Vector(c) for c in o.bound_box]
         mn = Vector([min(v[i] for v in bb) for i in range(3)])
         mx = Vector([max(v[i] for v in bb) for i in range(3)])
-        fig = person(sc, mx.x + 0.9, mn.y + 0.6)
+        fig = person(sc, mx.x + 0.9, mn.y + 0.6) if prefix == "SM_Huis_" else person(sc, (mn.x + mx.x) / 2 + 1.0, mx.y + 0.8)
         vw = views_for(mn, mx)
         files = []
         for name in views:

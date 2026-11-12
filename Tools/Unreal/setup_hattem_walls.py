@@ -28,6 +28,9 @@ ARCH = "/Game/Exoworld/Era1500/Architecture"
 ORIGIN_RD = (201330.0, 498760.0)          # zelfde als setup_hattem_map.py / setup_hattem_blockout.py
 FOLDER = "Muren"
 OLD_FOLDERS = ("Blockout/Muur", "Blockout/Torens")
+VARIANTS = {"SM_Muur_Recht_10": ("SM_Muur_Recht_10", "SM_Muur_Recht_10_B", "SM_Muur_Recht_10_C"),   # hattem_walls.py v3
+            "SM_Muur_Recht_5": ("SM_Muur_Recht_5", "SM_Muur_Recht_5_B"),
+            "SM_Toren_Rond": ("SM_Toren_Rond", "SM_Toren_Rond_B", "SM_Toren_Rond_C")}
 
 eal = unreal.EditorAssetLibrary
 actors_ss = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -107,11 +110,18 @@ def place_walls():
     n = 0
     for i, p in enumerate(data["pieces"]):
         kind = "Hoeken" if "Hoek" in p["asset"] else "Muur"
-        if spawn(p["asset"], p["rd"], p["z"], p["yaw_rd"], f"Muur_{i:03d}_{p['asset'][8:]}", kind,
+        asset = p["asset"]
+        opts = VARIANTS.get(asset)                      # v3: varianten afwisselen (vast per plek, geen twee gelijke naast elkaar)
+        if opts:
+            pick = opts[(i * 7 + i // 3) % len(opts)]
+            asset = pick if mesh(pick) else asset
+        if spawn(asset, p["rd"], p["z"], p["yaw_rd"], f"Muur_{i:03d}_{asset[8:]}", kind,
                  p.get("pitch", 0.0), p.get("scale_x", 1.0)):
             n += 1
-    for t in data["towers"]:
-        if spawn("SM_Toren_Rond", t["rd"], t["z"], t["yaw_rd"], t["name"].replace(" ", ""), "Torens"):
+    for k, t in enumerate(data["towers"]):
+        opts = VARIANTS["SM_Toren_Rond"]
+        asset = opts[(k * 2 + k // 3) % len(opts)]
+        if spawn(asset if mesh(asset) else "SM_Toren_Rond", t["rd"], t["z"], t["yaw_rd"], t["name"].replace(" ", ""), "Torens"):
             n += 1
     log(f"{n} muurstukken en torens geplaatst ({len(data['pieces'])} stukken, {len(data['towers'])} torens in walls.json)")
 
