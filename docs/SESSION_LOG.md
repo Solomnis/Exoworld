@@ -22,6 +22,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   68 UCX. Bron: alleen 1404, de bijnaam, muren van 6-7 m en twee grote torens (omtrek in de bestrating van het
   Tinneplein) zijn overgeleverd; de rest is een keuze. Torens zijn massief (sleuven zijn donkere nissen).
 - **NPC's:** `setup_npcs.py` van 4 naar 13 dorpelingen, `is_spatially_loaded = False` per NPC.
+- **Water onbegaanbaar voor NPC's:** `UEWWaterNavComponent` (afgeleid van `UNavRelevantComponent`, eigen plek in de
+  nav-octree via `bAttachToOwnersRoot = false`); `UEWWaterSubsystem::BuildNavBlocker` maakt dozen uit het masker (reeksen
+  per rij, gelijke reeksen in opeenvolgende rijen samengevoegd). Gebouwd terwijl Blender exporteerde (editor dicht),
+  speltest van 90 s: geen crash, blokkades aangemeld. `ExoworldWorld` hangt nu af van `NavigationSystem`.
+- **Kalk met krimpscheuren:** `gen_trim_1535.py` `crack_mask` (Voronoi-randen via scipy cKDTree, coördinaten vervormd
+  met ruis, alleen in vlekken); eerste poging met alleen ImageMagick (rand van gedrempelde ruis) gaf gladde krullen.
 - **Werkwijze ketens:** per onderdeel een los PowerShell-script dat op de laatste regel ("klaar") van het vorige log
   wacht; zo draait er steeds maar één editor en kan Blender ondertussen doorwerken.
 

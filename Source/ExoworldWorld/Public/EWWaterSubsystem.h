@@ -58,6 +58,8 @@ private:
 	void AddActor(AActor* Actor);
 	/** Rastert de driehoeken van de static mesh(es) van het watervlak in S.Mask; false = geen meshdata (alleen bounds). */
 	static bool BuildMask(FEWWaterSurface& S);
+	/** Hangt een UEWWaterNavComponent aan het watervlak: de navmesh loopt niet meer door het water (NPC's). */
+	static void BuildNavBlocker(const FEWWaterSurface& S);
 	void HandleLevelAdded(ULevel* Level, UWorld* World);
 	void HandleLevelRemoved(ULevel* Level, UWorld* World);
 

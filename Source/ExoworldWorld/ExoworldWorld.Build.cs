@@ -11,7 +11,8 @@ public class ExoworldWorld : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"ExoworldCore"
+			"ExoworldCore",
+			"NavigationSystem"      // UEWWaterNavComponent: water onbegaanbaar voor de navmesh
 		});
 
 		// tijd/weer stuurt de wind van de PVE-bomen aan (plugin DynamicWind)

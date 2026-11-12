@@ -472,6 +472,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       (`ab_run.ps1`/`ab_analyze.py`) in `Tools/Scripts/` opnemen.
 - [ ] *(toegevoegd 2026-11-07, reden: boer-test)* **Geen navmesh in het water** (NavModifier NavArea_Null op de
       watervlakken in `setup_hattem_water.py`): de boer waadt nu door de slotgracht; evt. `Via`-punten (poorten) per stop.
+      *(2026-11-12, **bezig**: anders opgelost dan gepland, in C++: `UEWWaterNavComponent` (ExoworldWorld). Het
+      watersubsysteem hangt bij het aanmelden van elk watervlak een lijst dozen (samengevoegde cellen van het watermasker,
+      rooster 2 m, tot 15 cm boven het peil zodat bruggen vrij blijven) als NavArea_Null aan de water-actor. Console
+      `ew.WaterNav 0/1`. Gebouwd en in het spel gestart: IJssel 641 dozen, grachten 216 + 179, molenkolk 10; de beek
+      (aflopend peil) slaat over. Nog niet gezien: een NPC die echt omloopt -> test met de boer van erf naar Markt.)*
 De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] Onderzoek & referentieboek: architectuur, materialen, landschap en dorpsindeling

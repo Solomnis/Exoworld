@@ -1,5 +1,7 @@
 #include "EWWaterSubsystem.h"
 
+#include "EWWaterNavComponent.h"
+
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Level.h"
 #include "Engine/StaticMesh.h"
@@ -75,6 +77,115 @@ void UEWWaterSubsystem::AddActor(AActor* Actor)
 	{
 		UE_LOG(LogEWWater, Warning, TEXT("[EW] water: %s zonder meshdata, alleen de bounds als omtrek"), *Actor->GetName());
 	}
+	else
+	{
+		BuildNavBlocker(Surface);
+	}
+}
+
+static TAutoConsoleVariable<int32> CVarEWWaterNav(
+	TEXT("ew.WaterNav"), 1,
+	TEXT("1 = watervlakken zijn onbegaanbaar voor de navmesh (NPC's lopen om het water heen of over de brug); 0 = uit. ")
+	TEXT("Geldt voor watervlakken die daarna worden aangemeld (kaart opnieuw laden)."));
+
+void UEWWaterSubsystem::BuildNavBlocker(const FEWWaterSurface& S)
+{
+	AActor* Actor = S.Actor.Get();
+	if (!Actor || CVarEWWaterNav.GetValueOnGameThread() == 0 || S.MaskW <= 0 || S.MaskH <= 0)
+	{
+		return;
+	}
+	// Aflopend water (de beek, peil per punt): één doos per kolom zou ook de bruggetjes erboven afsluiten -> overslaan.
+	if (S.Bounds.Max.Z - S.Bounds.Min.Z > 50.0)
+	{
+		UE_LOG(LogEWWater, Display, TEXT("[EW] water: %s loopt af (%.0f cm verval), geen navmesh-blokkade"), *Actor->GetName(),
+			S.Bounds.Max.Z - S.Bounds.Min.Z);
+		return;
+	}
+	if (Actor->FindComponentByClass<UEWWaterNavComponent>())
+	{
+		return;
+	}
+	// Grof rooster van Block x Block maskercellen (2 m): nat als minstens de helft van de cellen water is. Per rij de
+	// natte reeksen; gelijke reeksen in opeenvolgende rijen worden één doos.
+	constexpr int32 Block = 4;
+	const int32 W = FMath::DivideAndRoundUp(S.MaskW, Block);
+	const int32 H = FMath::DivideAndRoundUp(S.MaskH, Block);
+	auto IsWet = [&S, Block](int32 BX, int32 BY)
+	{
+		int32 Wet = 0;
+		int32 Total = 0;
+		for (int32 Y = BY * Block; Y < FMath::Min((BY + 1) * Block, S.MaskH); ++Y)
+		{
+			for (int32 X = BX * Block; X < FMath::Min((BX + 1) * Block, S.MaskW); ++X)
+			{
+				++Total;
+				Wet += S.Mask[Y * S.MaskW + X] ? 1 : 0;
+			}
+		}
+		return Total > 0 && Wet * 2 >= Total;
+	};
+	struct FRun { int32 X0; int32 X1; int32 Y0; };
+	const double Cell = MaskCell * Block;
+	const double ZMin = S.Level - 800.0;
+	const double ZMax = S.Level + 15.0;      // tot vlak boven het peil: brugdekken blijven begaanbaar
+	TArray<FBox> Boxes;
+	TArray<FRun> Open;
+	auto Close = [&](const FRun& R, int32 YEnd)
+	{
+		Boxes.Emplace(FVector(S.Bounds.Min.X + R.X0 * Cell, S.Bounds.Min.Y + R.Y0 * Cell, ZMin),
+			FVector(S.Bounds.Min.X + R.X1 * Cell, S.Bounds.Min.Y + YEnd * Cell, ZMax));
+	};
+	for (int32 Y = 0; Y <= H; ++Y)
+	{
+		TArray<FRun> Row;
+		if (Y < H)
+		{
+			for (int32 X = 0; X < W; ++X)
+			{
+				if (!IsWet(X, Y))
+				{
+					continue;
+				}
+				const int32 Start = X;
+				while (X < W && IsWet(X, Y))
+				{
+					++X;
+				}
+				Row.Add({ Start, X, Y });
+			}
+		}
+		TArray<FRun> Next;
+		for (const FRun& R : Open)
+		{
+			const bool bContinues = Row.ContainsByPredicate([&R](const FRun& N) { return N.X0 == R.X0 && N.X1 == R.X1; });
+			if (bContinues)
+			{
+				Next.Add(R);
+			}
+			else
+			{
+				Close(R, Y);
+			}
+		}
+		for (const FRun& N : Row)
+		{
+			if (!Next.ContainsByPredicate([&N](const FRun& R) { return N.X0 == R.X0 && N.X1 == R.X1; }))
+			{
+				Next.Add(N);
+			}
+		}
+		Open = MoveTemp(Next);
+	}
+	if (Boxes.Num() == 0)
+	{
+		return;
+	}
+	UEWWaterNavComponent* Nav = NewObject<UEWWaterNavComponent>(Actor, TEXT("EWWaterNav"), RF_Transient);
+	const int32 Num = Boxes.Num();
+	Nav->SetBoxes(MoveTemp(Boxes));
+	Nav->RegisterComponent();
+	UE_LOG(LogEWWater, Display, TEXT("[EW] water: %s onbegaanbaar voor de navmesh (%d dozen)"), *Actor->GetName(), Num);
 }
 
 bool FEWWaterSurface::ContainsXY(const FVector& P) const
