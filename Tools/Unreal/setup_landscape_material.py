@@ -6,6 +6,9 @@ Bronnen:  Art/Textures/Shared/Landscape/<id>/*  (Tools/Terrain/download_ground_t
 Masker:   R = modder, G = zand, B = bosgrond, A = pad; gras = de rest.
 Masker 2: Art/Terrain/Hattem_1535/landmask2_4096.png: R = heide, G = akker (enk), B = ploegrichting, A = akkerrand
           (2026-11-07). Heide = bosgrond met een donkere paarsbruine tint; akker = eigen laag (forest_ground_06) met voren.
+Masker 3: Art/Terrain/Hattem_1535/landmask3_4096.png: R = keien, G = karrenspoor, B = weg buiten de stad; plus
+          landlat_4096.png (grijs): afstand tot de hartlijn van de weg met teken (build_hattem_groundmask3.py,
+          grond v2, 2026-11-12). Keien = eigen textuur (Tools/Textures/gen_ground_1535.py).
 Gras:     Landscape Grass Output met GT_Weide/Bloemen/Bosrand/Onkruid (meshes uit setup_vegetation.py), gewicht uit het masker.
 Uitvoer:  /Game/Exoworld/Shared/Textures/Landscape/..., /Game/Exoworld/Era1500/Materials/M_Landscape_Hattem
           (parameters: Tegelmaat_<laag> in m, Natheid 0..1), toegewezen aan het landschap.
@@ -23,6 +26,10 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "Art/Textures/Shared/Landscape"
 MASK = REPO / "Art/Terrain/Hattem_1535/landmask_4096.png"
 MASK2 = REPO / "Art/Terrain/Hattem_1535/landmask2_4096.png"
+MASK3 = REPO / "Art/Terrain/Hattem_1535/landmask3_4096.png"
+LATERAL = REPO / "Art/Terrain/Hattem_1535/landlat_4096.png"
+LATERAL_RANGE_M = 4.0            # zelfde als RANGE_M in build_hattem_groundmask3.py
+MASK_PX = 4096
 TEX_DIR = "/Game/Exoworld/Shared/Textures/Landscape"
 MAT_DIR = "/Game/Exoworld/Era1500/Materials"
 MAT_NAME = "M_Landscape_Hattem"
@@ -49,7 +56,7 @@ def import_texture(path, dest, kind):
     asset_path = f"{dest}/{name}"
     # Het masker altijd opnieuw importeren: het wordt door build_hattem_landmask.py vaak opnieuw gemaakt, en een bestaande
     # textuur werd overgeslagen (nieuw masker kwam niet in Unreal, gevonden 2026-11-04). Bodemtexturen veranderen niet.
-    if kind == "mask_rgba" or not eal.does_asset_exist(asset_path):
+    if kind in ("mask_rgba", "gray") or not eal.does_asset_exist(asset_path):
         task = unreal.AssetImportTask()
         task.filename = str(path)
         task.destination_path = dest
@@ -66,6 +73,9 @@ def import_texture(path, dest, kind):
         tex.set_editor_property("srgb", False)
     elif kind == "mask_rgba":
         tex.set_editor_property("compression_settings", TS.TC_BC7)
+        tex.set_editor_property("srgb", False)
+    elif kind == "gray":
+        tex.set_editor_property("compression_settings", TS.TC_GRAYSCALE)      # ongecomprimeerd, 8 bit
         tex.set_editor_property("srgb", False)
     eal.save_loaded_asset(tex)
     return tex
@@ -283,7 +293,34 @@ VOOR_KLEUR = VOOR_CODE + " float r = 0.5 + 0.5 * sin(t * 6.2831853); return C * 
 VOOR_NORMAAL = VOOR_CODE + " float s = 0.2 * cos(t * 6.2831853) * k; return normalize(float3(T.xy - p * s, T.z));"
 
 
-def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=None):
+# ---- grond v2 (2026-11-12) -------------------------------------------------------------------------------------------
+# Rand van het pad: geen vage overgang van een meter maar een rafelige rand (ruis op 3,7 m verschuift de drempel).
+PAD_RAND = "return saturate((A - 0.5) * 2.4 + 0.5 + (R - 0.5) * 0.8);"
+# Aangestampte grond: minder oranje, en in vlekken donker en vochtig (ruis op 9 m).
+PAD_KLEUR = "float v = saturate(R * 1.9 - 0.5); return C * T.rgb * lerp(0.6, 1.0, v);"
+# Keien: waar de ruis (23 m) hoog is ligt er aarde overheen; de rest volgt het masker.
+KEIEN_ALFA = "float cover = saturate((R - 0.62) * 4.0) * 0.9; return saturate(K * 1.15) * (1 - cover);"
+# Karrenspoor. L = afstand tot de hartlijn (0..1, 0.5 = hartlijn), Lx/Ly = dezelfde kaart 1 texel verder (voor de
+# richting dwars op de weg), M3 = masker 3, R = ruis op 7 m (slingert het spoor), D = diepte (vervaagt 60 -> 150 m).
+SPOOR_CODE = ("float lat = (L - 0.5) * %(range).2f;"
+              " float w = lat + (R.r - 0.5) * 0.30 + (R.g - 0.5) * 0.14;"
+              " float a = abs(w);"
+              " float k = saturate(M3.g * 1.2) * saturate(1 - (D - 6000) / 9000);"
+              " float tri = saturate(1 - abs(a - 0.72) / 0.19);"
+              " float g = tri * tri * (3 - 2 * tri);"
+              " float mid = saturate(1 - a / 0.45) * saturate(M3.b * 1.3) * k * saturate(R.b * 2.4 - 0.35);")
+SPOOR_KLEUR = SPOOR_CODE + (" float3 c = lerp(C, C * float3(0.55, 0.52, 0.48), g * k * 0.85);"
+                            " return lerp(c, G, mid * 0.8);")
+SPOOR_NORMAAL = SPOOR_CODE + (" float2 gr = float2((Lx - L) / %(mx).4f, (Ly - L) / %(my).4f);"
+                              " float2 p = gr / max(length(gr), 1e-5);"
+                              " float dg = (abs(a - 0.72) < 0.19) ? ((a < 0.72) ? 1.0 : -1.0) : 0.0;"
+                              " float s = -0.07 * 6 * tri * (1 - tri) * dg / 0.19 * sign(w) * k;"
+                              " return normalize(float3(T.xy - p * s, T.z));")
+SPOOR_RUW = SPOOR_CODE + " return lerp(Ro, 0.5, g * k * 0.45);"
+SPOOR_PLAS = SPOOR_CODE + " return max(P, g * k);"
+
+
+def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=None, mask3_tex=None, lat_tex=None):
     path = f"{MAT_DIR}/{MAT_NAME}"
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
@@ -298,6 +335,8 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
     mel.connect_material_expressions(land, "", div, "B")
     mask = sampler(mat, mask_tex, div, -2000, 100, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
     mask2 = sampler(mat, mask2_tex, div, -2000, 250, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR) if mask2_tex is not None else None
+    v2 = mask3_tex is not None and lat_tex is not None and "Keien" in textures
+    mask3 = sampler(mat, mask3_tex, div, -2000, 1000, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR) if v2 else None
 
     # ruis (Tools/Textures/gen_materials_1535.py, geïmporteerd door setup_building_materials.py)
     ruis_tex = eal.load_asset("/Game/Exoworld/Era1500/Textures/Bouw/Ruis/T_Ruis")
@@ -308,6 +347,9 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         return sampler(mat, ruis_tex, d, x, y_, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)   # T_Ruis is als masker (lineair) geïmporteerd
     mix_mask = ruis_at(23.0, -2000, 400)          # waar de tweede laag doorkomt
     macro_ruis = ruis_at(61.0, -2000, 600)        # vlekken op grote schaal
+    rand_ruis = ruis_at(3.7, -2000, 1200) if v2 else None       # rafelrand van het pad
+    vlek_ruis = ruis_at(9.0, -2000, 1400) if v2 else None       # vochtige plekken op aangestampte grond
+    spoor_ruis = ruis_at(7.0, -2000, 1600) if v2 else None      # slingeren van het karrenspoor
 
     # vervaging op afstand voor alle lagen behalve gras (dat heeft een eigen, verdere overgang)
     depth_all = expr(mat, unreal.MaterialExpressionPixelDepth, -2400, 800)
@@ -322,7 +364,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
 
     layers = {}
     y = -1600
-    for name in ORDER + (["Akker"] if mask2 is not None and "Akker" in textures else []):
+    for name in ORDER + (["Akker"] if mask2 is not None and "Akker" in textures else []) + (["Keien"] if v2 else []):
         tex = textures[name]
         tile = scalar(mat, f"Tegelmaat_{name}", sizes[name], -2400, y)
         uv = expr(mat, unreal.MaterialExpressionDivide, -2200, y)
@@ -336,7 +378,8 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         ci = unreal.CustomInput(); ci.set_editor_property("input_name", "UV"); rot.set_editor_property("inputs", [ci])
         mel.connect_material_expressions(uv, "", rot, "UV")
         diff_b = sampler(mat, tex["diff"], rot, -1900, y + 120, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
-        diff = lerp(mat, diff_a, diff_b, mix_mask, -1750, y, alpha_out="G")
+        # keien niet mengen met de gedraaide, grotere kopie: dat geeft keien van twee maten door elkaar (opname 2026-11-12)
+        diff = diff_a if name == "Keien" else lerp(mat, diff_a, diff_b, mix_mask, -1750, y, alpha_out="G")
         nor = sampler(mat, tex["nor_dx"], uv, -1900, y + 220, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
         arm = sampler(mat, tex["arm"], uv, -1900, y + 440, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
         color = diff
@@ -390,6 +433,13 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
             tz.set_editor_property("default_value", unreal.LinearColor(0.78, 0.78, 0.82, 1))
             tz.set_editor_property("group", "Bodem")
             color = mul(mat, color, tz, -1000, y + 50)
+        if name == "Pad" and v2:
+            tp = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 300)
+            tp.set_editor_property("parameter_name", "Tint_Pad")
+            tp.set_editor_property("default_value", unreal.LinearColor(0.74, 0.80, 0.86, 1))
+            tp.set_editor_property("group", "Bodem")
+            color = custom(mat, PAD_KLEUR, [("C", color, ""), ("R", vlek_ruis, "G"), ("T", tp, "")],
+                           unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y + 50)
         if name == "Akker":
             # voren in kleur (ruggen licht, voren donker) en reliëf, alleen op de geploegde stroken
             vd = expr(mat, unreal.MaterialExpressionPixelDepth, -1150, y + 500)
@@ -423,6 +473,16 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
     x = -1200
     chain = [(n, mask2, MASK2_CHANNEL[n]) for n in ("Heide", "Akker") if n in layers]
     chain += [(n, mask, MASK_CHANNEL[n]) for n in ORDER[1:]]
+    if v2:
+        f1 = unreal.CustomMaterialOutputType.CMOT_FLOAT1
+        pad_alfa = custom(mat, PAD_RAND, [("A", mask, "A"), ("R", rand_ruis, "R")], f1, -1500, -700)
+        kei_alfa = custom(mat, KEIEN_ALFA, [("K", mask3, "R"), ("R", mix_mask, "R")], f1, -1500, -600)
+        out = []
+        for n, msk, ch in chain:
+            out.append((n, pad_alfa, "") if n == "Pad" else (n, msk, ch))
+            if n == "Pad":
+                out.append(("Keien", kei_alfa, ""))        # keien liggen op het pad, modder (natte laagtes) eroverheen
+        chain = out
     for name, msk, ch in chain:
         c, n, a = layers[name]
         base = lerp(mat, base, c, msk, x, -400, alpha_out=ch)
@@ -432,6 +492,29 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         rough_src, ao_src = (rough, ""), (ao, "")
         x += 220
 
+    plas_extra = None
+    if v2:
+        # karrensporen: twee geulen op 0,72 m van de hartlijn, buiten de stad met een grasstrook ertussen
+        def lat_at(du, dv, yy):
+            k = expr(mat, unreal.MaterialExpressionConstant2Vector, -1700, yy + 60)
+            k.set_editor_property("r", du); k.set_editor_property("g", dv)
+            a = expr(mat, unreal.MaterialExpressionAdd, -1550, yy)
+            mel.connect_material_expressions(div, "", a, "A"); mel.connect_material_expressions(k, "", a, "B")
+            return sampler(mat, lat_tex, a, -1400, yy, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
+        l0 = lat_at(0.0, 0.0, 2000)
+        lx = lat_at(1.0 / MASK_PX, 0.0, 2200)
+        ly = lat_at(0.0, 1.0 / MASK_PX, 2400)
+        sd = expr(mat, unreal.MaterialExpressionPixelDepth, -1400, 2600)
+        d = {"range": LATERAL_RANGE_M * 2, "mx": LAND_SIZE_M[0] / MASK_PX / (LATERAL_RANGE_M * 2),
+             "my": LAND_SIZE_M[1] / MASK_PX / (LATERAL_RANGE_M * 2)}
+        common = [("L", l0, "R"), ("M3", mask3, "RGBA"), ("R", spoor_ruis, "RGB"), ("D", sd, "")]
+        f3 = unreal.CustomMaterialOutputType.CMOT_FLOAT3
+        f1 = unreal.CustomMaterialOutputType.CMOT_FLOAT1
+        base = custom(mat, SPOOR_KLEUR % d, common + [("C", base, ""), ("G", layers["Gras"][0], "")], f3, -200, 2000)
+        normal = custom(mat, SPOOR_NORMAAL % d, common + [("Lx", lx, "R"), ("Ly", ly, "R"), ("T", normal, "")], f3, -200, 2200)
+        rough_src = (custom(mat, SPOOR_RUW % d, common + [("Ro", rough_src[0], rough_src[1])], f1, -200, 2400), "")
+        plas_extra = common
+
     # natheid: donkerder en gladder, vooral op modder en paden (plassen waar het masker sterk modder is)
     wet = scalar(mat, "Natheid", 0.0, -400, 1000, "Weer")      # handmatig; het weer zelf komt uit MPC_EW_Weer.Nat
     wet_w = expr(mat, unreal.MaterialExpressionAdd, -400, 1150)
@@ -439,6 +522,9 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
     mel.connect_material_expressions(mask, "A", wet_w, "B")
     sat = expr(mat, unreal.MaterialExpressionSaturate, -250, 1150)
     mel.connect_material_expressions(wet_w, "", sat, "")
+    plas = sat
+    if plas_extra:
+        plas = custom(mat, SPOOR_PLAS % d, plas_extra + [("P", sat, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -100, 1250)
     soak = expr(mat, unreal.MaterialExpressionLinearInterpolate, -100, 1100)
     k03 = expr(mat, unreal.MaterialExpressionConstant, -250, 1250); k03.set_editor_property("r", 0.3)
     k1 = expr(mat, unreal.MaterialExpressionConstant, -250, 1300); k1.set_editor_property("r", 1.0)
@@ -458,7 +544,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
         mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
         mel.connect_material_property(rough_src[0], rough_src[1], unreal.MaterialProperty.MP_ROUGHNESS)
-        weer["nat_aansluiten"](mat, {"Gevoeligheid": (soak, ""), "Glans": (soak, ""), "Plassen": (sat, ""),
+        weer["nat_aansluiten"](mat, {"Gevoeligheid": (soak, ""), "Glans": (soak, ""), "Plassen": (plas, ""),
                                      "NatExtra": (wet, "")}, 500, 0)
     else:
         # zonder weer-assets: alleen de handmatige parameter Natheid
@@ -499,9 +585,13 @@ def main():
     mask2_tex = import_texture(MASK2, "/Game/Exoworld/Era1500/Textures", "mask_rgba") if MASK2.exists() else None
     if mask2_tex is None:
         unreal.log_warning("[EW] landmask2_4096.png ontbreekt (build_hattem_landmask.py): geen heide/akker")
+    mask3_tex = import_texture(MASK3, "/Game/Exoworld/Era1500/Textures", "mask_rgba") if MASK3.exists() else None
+    lat_tex = import_texture(LATERAL, "/Game/Exoworld/Era1500/Textures", "gray") if LATERAL.exists() else None
+    if mask3_tex is None or lat_tex is None:
+        unreal.log_warning("[EW] landmask3/landlat ontbreekt (build_hattem_groundmask3.py): grond v1 (geen keien/sporen)")
     avgs = {layer: info.get("avg_lin", (0.2, 0.15, 0.1)) for layer, info in sources.items()}
     grass_types = make_grass_types() if eal.does_asset_exist(f"{VEG}/SM_Veg_GrassMedium01_01") else None
-    mat = build_material(textures, mask_tex, sizes, avgs, grass_types, mask2_tex)
+    mat = build_material(textures, mask_tex, sizes, avgs, grass_types, mask2_tex, mask3_tex, lat_tex)
 
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

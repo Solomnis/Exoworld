@@ -517,6 +517,20 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       straten binnen de muur, 19 oude routes uit het NWB). Gras: tint, macrovariatie, egaal in de verte.
       Parameter Natheid (donkerder/gladder op modder en paden). Nog niet: runtime virtual texturing,
       hoogte-gemengde overgangen, echte plassen, minder herhaling op paden; dat volgt bij de optimalisatie/M2)*
+- [ ] *(toegevoegd 2026-11-12, wens gebruiker: "een v2 van de grond, nu je ook ImageMagick kan gebruiken")* **Grond v2:**
+      de markt en de straten zijn nu één egaal oranjebruin vlak, de wegen buiten de stad een vage lichte band.
+      - [x] Eigen textuur **straatkeien** (veldkeien in aarde; numpy + ImageMagick, `Tools/Textures/gen_ground_1535.py`)
+            op de Markt en de hoofdstraten (Kerkstraat, Kruisstraat, Ridderstraat, Kerkhofstraat).
+      - [x] Derde masker (`Tools/Terrain/build_hattem_groundmask3.py`): R = keien, G = karrenspoor, B = weg buiten de
+            stad; de afstand tot de hartlijn van de weg (met teken) staat in een eigen grijs bestand `landlat_4096.png`
+            (ongecomprimeerd, anders worden de geulen hoekig).
+      - [x] Materiaal (`setup_landscape_material.py`): karrensporen (twee geulen op 1,44 m, gras ertussen buiten de
+            stad) in kleur, reliëf, ruwheid en plassen; rafelige rand pad/gras; donkere vochtige plekken en minder
+            oranje op de aangestampte grond (`Tint_Pad`); aarde in vlekken over de keien.
+      - [x] In het spel bekeken (voor/na-vel in `docs/lookdev/grond_v2.jpg`); gebruiker beoordeelt.
+      - [ ] Rest: de aangestampte grond in de zijstraten herhaalt zichtbaar (het hoefafdruk-patroon van de Poly Haven-
+            textuur) -> eigen textuur "aangestampte aarde met stro en mest"; sporen bij regen (plassen) nog niet
+            bekeken; goot/afwatering in de straten; keien rond kerk en kasteel naar bron controleren.
 - [x] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
       *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen
@@ -806,6 +820,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             ook `LookAt` (kijken naar het werkstuk). `setup_npcs.py` zet twee banken tegen de voorgevel van de herberg en
             een aambeeld (`SM_Prop_Aambeeld`) voor de smidse; eten en drinken bij de herberg = zitten. Opname: twee NPC's
             naast elkaar op de bank.
+      - [x] *(2026-11-12)* Nieuwe pakketten van de gebruiker (Fab): **TavernAnims** (UE5-mannequinskelet, compatibel
+            gemaakt met `setup_anim_packs.py`, dat ook per animatie de houding meet -> `Saved/anim_houding.txt`):
+            waard en dienstmeid tappen (`AS_Bartender*`), op de markt wordt gepraat (`AS_TalkAtTheBar3`). In het spel
+            gezien. **Motifect Daily Life / Emotes** (vegen, eten, dragen, groeten): 58 animaties met elk een eigen
+            skelet met andere botnamen -> eerst retargeten (nog niet gedaan). Zittende TavernAnims (kaarten, praten
+            aan tafel) wachten op een tafel voor de bank.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
             bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de
             vaste lijst; banken en krukken bij meer huizen; zittend eten/drinken (nu alleen zitten).

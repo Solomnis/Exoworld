@@ -88,5 +88,20 @@
       0.0549,
       0.0241
     ]
+  },
+  "Keien": {
+    "id": "straatkeien",
+    "name": "Straatkeien (veldkeien in aarde)",
+    "size_m": 1.6,
+    "authors": [
+      "Exoworld (Tools/Textures/gen_ground_1535.py)"
+    ],
+    "license": "eigen werk",
+    "url": "",
+    "avg_lin": [
+      0.1084,
+      0.0914,
+      0.075
+    ]
   }
 }

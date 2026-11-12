@@ -28,6 +28,14 @@ FURNITURE = []
 ACTIVITY_ANIMS = {
     "Kerk": "/Game/CombatMagicAnims/Animations/AS_ChantingPrayer",
     "Drinken": "/Game/FreeAnimationsPack2/Animations/AS_DrinkingWineFromGlass",
+    "Markt": "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",          # staand praten met handgebaren
+}
+# Werken in de herberg: tap-animaties (staand, handen op tapkasthoogte); per NPC een andere (TavernAnims, 2026-11-12;
+# gemeten met setup_anim_packs.py: heup 94-95 cm = staand). De zittende TavernAnims (AtTheTable, PlayingCards) wachten
+# op een tafel voor de bank.
+TAVERN_WORK = {
+    "Waard": "/Game/TavernAnims/Animations/AS_Bartender2",
+    "Dienstmeid": "/Game/TavernAnims/Animations/AS_Bartender",
 }
 # Niet gebruiken: AS_AS_BenchConversation3 en (waarschijnlijk) AS_Eats zijn zittend -> NPC "zit" in de lucht (2026-11-06).
 # Zitten bij eten/praten komt met Smart Objects (bank/stoel) of eigen staande animaties.
@@ -182,6 +190,8 @@ def hattem_npcs():
                 via = [dorp_in, dorp_out] if outside else [dorp_out, dorp_in]
             if (x, y) == herberg_xy and act in ("Eten", "Drinken"):
                 opts["seat"] = True
+            if (x, y) == herberg_xy and act == "Werken" and name in TAVERN_WORK:
+                opts["anim"] = TAVERN_WORK[name]
             if (x, y) == smidse_xy and act == "Werken" and name in work:
                 x, y, z = work[name]
                 opts["look"] = look
@@ -280,13 +290,14 @@ def main():
             if opts.get("look"):
                 s.set_editor_property("look_at", unreal.Vector(*opts["look"]))
             s.set_editor_property("activity", act)
-            if act in ACTIVITY_ANIMS:
+            anim_path = opts.get("anim") or ACTIVITY_ANIMS.get(act)
+            if anim_path:
                 # direct laden: does_asset_exist geeft bij het opstarten (asset registry nog bezig) soms False
-                anim = unreal.load_asset(ACTIVITY_ANIMS[act])
+                anim = unreal.load_asset(anim_path)
                 if anim:
                     s.set_editor_property("animation", anim)
                 else:
-                    log(f"animatie voor {act} niet gevonden: {ACTIVITY_ANIMS[act]}")
+                    log(f"animatie voor {act} niet gevonden: {anim_path}")
             rs.append(s)
         routine.set_editor_property("stops", rs)
         n += 1

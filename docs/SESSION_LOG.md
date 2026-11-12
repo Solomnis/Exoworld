@@ -55,6 +55,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   zitten, de derde strandde te ver van de bank en bleef staan. De bank staat ~1 m van de gevel (kan dichterbij).
   Camera-les: `BugItGo` in een smalle straat zet de camera in het hemd van de speler; van bovenaf (pitch -50 of -89
   vanaf 6-9 m hoogte) werkt wel.
+- **Animaties van de gebruiker (Fab):** `TavernAnims` (48 stuks, UE5-mannequinskelet) compatibel gemaakt met
+  `Tools/Unreal/setup_anim_packs.py`; dat script meet ook per animatie heuphoogte en handhoogte
+  (`Saved/anim_houding.txt`), zo is zonder kijken te zien of iets staand (heup ~95) of zittend (~57) is.
+  `setup_npcs.py`: `TAVERN_WORK` (waard `AS_Bartender2`, dienstmeid `AS_Bartender`), Markt = `AS_TalkAtTheBar3`.
+  Motifect Daily Life/Emotes: 58 animaties met elk een eigen skelet (Hips/Spine1/LeftArm...), niet bruikbaar zonder
+  retarget. `Tools/Unreal/inspect_anims.py` geeft het overzicht (skelet, lengte) -> `Saved/anim_overzicht.txt`.
+- **Grond v2:** `gen_ground_1535.py` (keien: periodieke Voronoi met afgeronde hoeken via de afstand tot de twee
+  dichtstbijzijnde celgrenzen, per kei kleur/hoogte/helling; ImageMagick voor omgevingsschaduw, vuil en uitvoer),
+  `build_hattem_groundmask3.py` (hartlijnen uit het NWB bemonsterd per 25 cm, KD-boom, afstand met teken),
+  `setup_landscape_material.py` (laag Keien, `PAD_RAND`, `PAD_KLEUR`, `SPOOR_*`: de dwarsrichting van de weg komt uit
+  het verschil van de hartlijnkaart één texel verderop). Eerste opname: keien van twee maten door elkaar, door de
+  anti-herhalingsmenging met een 1,6x grotere kopie -> voor Keien uitgezet.
 - **Les:** patchscripts met `assert count == 1` zijn niet opnieuw te draaien als de vervanging de oude tekst als begin
   heeft (dubbele regels in de header); bij een halve patch eerst `git checkout` van de al gewijzigde bestanden.
 

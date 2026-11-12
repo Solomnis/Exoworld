@@ -147,6 +147,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-12 (sessie 20, vervolg 3):** nieuwe animaties (TavernAnims: waard/dienstmeid tappen, praten op de
+markt) en **grond v2** (straatkeien op Markt en hoofdstraten, karrensporen op alle wegen, rafelige padranden). Bekeken
+in het spel: markt, zijstraat, weg buiten de Dorppoort. Nog niet: sporen bij regen, de Motifect-animaties (eerst
+retargeten), zittende herberg-animaties (tafel nodig). Volgende: eigen textuur voor de aangestampte grond, poorten v3.
 **Stand 2026-11-12 (sessie 20, vervolg 2):** NPC's zitten op banken bij de herberg (`AEWSeat` + `bUseSeat`), aambeeld
 voor de smidse, smid en knecht staan ernaar gekeerd. Nog niet bekeken: de smid aan het aambeeld (opname was te vroeg),
 opstaan en weglopen, de tweede bank. Volgende: werk-animaties (ontbreken in de pakketten), poortwachters.
