@@ -881,6 +881,16 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       en doen ze 's ochtends weer open; 's nachts kom je alleen binnen met een reden/omkoping of via een andere weg.
       Poortdeuren en valhek worden daarvoor beweegbaar (nu staan ze vast open)
       *(toegevoegd 2026-11-01, wens gebruiker; hangt af van tijd van de dag (fase 2) en de dagritmes hierboven)*
+      - [x] *(2026-11-13)* **Beweegbare poorten:** deuren (eiken planken, ijzeren gehengen, spijkerrijen; spitsboogtop voor
+            de Dijkpoort, recht voor de blokmodel-poorten) en valhekken als losse modellen (`gate_parts_1535.py`; vast
+            valhek en deuren uit `hattem_dijkpoort.py` gehaald). `AEWGate` (C++): om 21.30 deuren dicht en dan het valhek
+            neer, om 6 uur andersom; bewaakte poorten (Dijkpoort, Hoenwaard) alleen als de wacht er twee keer achter elkaar
+            gezien is; bij laden meteen in de stand van het uur. NPC's met dagritme lopen erdoor, de speler niet.
+            `setup_hattem_gates.py` zet alle zes poorten neer; wachters blijven tot 22 uur. Getest: dicht/open op de klok,
+            bewaakte poort blijft open zonder wacht, speler 's nachts tegengehouden en overdag erdoor.
+            Console `ew.Gates`, cvar `ew.GateForce`. Opnames: `docs/lookdev/poort_dijkpoort_dicht.jpg`.
+      - [ ] Wachters doen nog niets zichtbaars bij het sluiten (geen duw-/hijs-animatie, geen hellebaard); 's nachts
+            binnenkomen met een reden/omkoping (dialoog, fase 6); wachters voor de andere vier poorten.
 - [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
 - [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
 - [ ] **MotionBricks (NVIDIA) uitproberen** voor extra/betere animaties

@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken
+## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken, stadspoorten
 - **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
   ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
   steentjes, deels onder de aarde) en 620 strohalmen (PIL, getekend op dubbele maat en negen keer verschoven, zodat
@@ -43,8 +43,19 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `UEWSitComponent::SetSeatedLoop(anim, shift)` (na het gaan zitten de zit-loop vervangen en de actor naar voren schuiven;
   opstaan rekent vanaf de gewone zitplek), `FEWRoutineStop.SeatedAnimation/SeatedForwardShift/SeatedPropSocket`.
   Testkaart: bank bij de drinkplek van de Testboer; zij-opname: zit op de bank, kroes rechts, rand bij de mond.
+- **Stadspoorten:** `gate_parts_1535.py` (deurvleugels als planken met convexe omhullende per plank, de top volgt de
+  spitsboog; binnenplanken worden hoger in de boog korter), `AEWGate` (ExoworldGameplay) met drie mesh-componenten;
+  hun plek in de editor = dichte stand, open = deur om het eigen scharnier gedraaid / valhek omhoog.
+  `setup_hattem_gates.py`: richting naar buiten = loodrecht op de muur, van het midden van de ring af (Dijkpoort: yaw uit
+  blockout.json).
+- **Les: Blender +Y = Unreal -Y.** De FBX-import spiegelt Y; de linkerdeur liep eerst van het scharnier naar buiten en
+  draaide de stad in. Gevonden door `ew.Gates` de echte plek en maat (bounds) van elk deel te laten loggen. In de
+  generator nu L langs -Y (Blender).
+- **Les: tijdsprong en dagritme.** Direct na `ew.Time` staat het dagritme van een NPC nog een tel op de oude stop; de
+  poort zag de wacht nog en ging dicht. Nu moet de wacht twee keer (1 s ertussen) gezien worden.
 - Unreal-runs: `setup_landscape_material.py`, `import_assets.py`/`make_smith_anim.py`/`setup_npcs.py` (proving en
-  hattem), `setup_metahuman_hands.py`, `measure_seated_anims.py`. Logs in de scratchpad van de sessie.
+  hattem), `setup_metahuman_hands.py`, `measure_seated_anims.py`, `import_assets.py --filter SM_Poort_`,
+  `setup_hattem_gates.py`. Logs in de scratchpad van de sessie.
 
 ---
 

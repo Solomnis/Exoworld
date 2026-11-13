@@ -165,10 +165,11 @@ def hattem_npcs():
                                   (21.5, home(1), "Slapen"))),
         ("Molenaar", "Taro", stops((5.5, home(22), "Thuis"), (6.5, molen, "Werken"), (12.0, home(22), "Eten"), (13.0, molen, "Werken"),
                                    (18.0, markt, "Markt"), (19.0, role["herberg"], "Drinken"), (21.0, home(22), "Slapen"))),
+        # wachters blijven tot 22 uur: de poort (AEWGate) sluit om 21.30 alleen als de wacht erbij staat
         ("Poortwachter_Dijkpoort", "Taro", stops((5.0, dijk, "Wacht"), (12.0, role["herberg"], "Eten"), (12.75, dijk, "Wacht"),
-                                                 (21.5, home(30), "Slapen"))),
+                                                 (22.0, home(30), "Slapen"))),
         ("Poortwachter_Hoenwaard", "Taro", stops((5.0, hoen, "Wacht"), (13.0, home(36), "Eten"), (13.75, hoen, "Wacht"),
-                                                 (21.5, home(36), "Slapen"))),
+                                                 (22.0, home(36), "Slapen"))),
         ("Boerin", "Ada", stops((5.0, erf2, "Werken"), (7.5, markt, "Markt"), (11.5, erf2, "Eten"), (13.0, erf2, "Werken"),
                                 (17.5, kerk, "Kerk"), (18.5, erf2, "Thuis"), (21.0, erf2, "Slapen"))),
         ("Smidsknecht", "Taro", stops((6.0, home(12), "Thuis"), (6.75, role["smidse"], "Werken"), (12.0, home(12), "Eten"),

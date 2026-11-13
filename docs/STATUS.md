@@ -107,6 +107,9 @@
 ## Wacht op de gebruiker
 - (2026-11-13) **Zijstraten:** nieuwe aangestampte aarde (grijsbruin met stro, geen hoefpatroon meer). Loop door een
   zijstraat bij de herberg en zeg of het te licht/droog is (`Tint_Pad` in het materiaal). Zie `docs/lookdev/grond_aangestampt.jpg`.
+- (2026-11-13) **Stadspoorten 's nachts dicht:** `ew.Time 21.4 20` bij de Dijkpoort (stadszijde): de deuren draaien dicht,
+  daarna valt het valhek. `ew.GateForce 1`/`0` om het meteen te zien, `ew.Gates` voor de stand. Kijk of het tempo goed voelt
+  (deuren 6 s, valhek 8 s) en of de deuren niet te schoon zijn.
 - (2026-11-13) **Drinken bij de herberg:** NPC's zitten nu te drinken en te proosten op de bank (vanaf ~18.30 uur, smid en
   knecht). In Hattem nog niet door Claude bekeken; op de testkaart: `ew.Time 12.5`, bank bij (-1500, 1650).
 - (2026-11-13) **Smid:** `ew.Time 7.5` in Hattem bij de smidse of `ew.Time 6.5` op `L_Proving_Flat` (Testboer). Bekend:
@@ -160,7 +163,9 @@
 bekeken; **smid hamert** op het aambeeld (`AS_EW_Smid_Hameren`, `make_smith_anim.py`); nieuw testcommando `ew.Cam x y z
 pitch yaw [fov]` (losse camera, speler verborgen) voor opnames. **Handen op het MetaHuman-lichaam** staan nu op de plek
 van de mannequin-handen (`setup_metahuman_hands.py`): de hamer komt op het aambeeld, ook met Taro. **Zittend drinken**
-op de bank (proosten en drinken met een kroes, `SeatedAnimation` per stop). Volgende: poortwachters / poorten v3.
+op de bank (proosten en drinken met een kroes, `SeatedAnimation` per stop). **Stadspoorten gaan 's avonds dicht**
+(`AEWGate`, `setup_hattem_gates.py`): deuren en valhek, bij Dijkpoort en Hoenwaard alleen als de wacht er staat.
+Volgende: wachters zichtbaar laten sluiten (animatie, hellebaard), daarna poorten v3.
 **Stand 2026-11-12 (sessie 20, vervolg 5):** rekwisiet in de hand (`UEWHeldPropComponent`: bezem, hamer, kroes);
 Motifect-animaties hersteld (wortelbot) en opnieuw omgezet; drinken staand. Testkaart `L_Proving_Flat` heeft twee
 test-NPC's met rekwisieten (`ew.Time 8` vegen en hamer, `ew.Time 12.05` drinken). Volgende: eigen textuur voor de

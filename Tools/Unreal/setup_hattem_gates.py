@@ -1,0 +1,124 @@
+"""Beweegbare stadspoorten op L_Hattem_1535 (roadmap "Poortwachters", 2026-11-13).
+
+Per poort uit Art/Terrain/Hattem_1535/blockout.json een AEWGate (C++) met deuren en valhek uit
+Tools/Blender/generators/gate_parts_1535.py (eerst importeren: import_assets.py --filter SM_Poort_). De poortgebouwen
+zelf blijven van setup_hattem_blockout.py (Dijkpoort = echt model, de rest blokmodel).
+
+Maten (zelfde getallen als de generators):
+  Dijkpoort   (hattem_dijkpoort.py): doorgang 3,2 m, deuren aan de stadszijde op x = -3,3 m, valhek in de sleuf x = 2,6 m
+  blokmodel   (setup_hattem_blockout.py gate()): doorgang 3,6 x 4,5 m, diepte 10 m (Hoenwaard 12 m)
+Met een wachter (setup_npcs.py, activiteit "Wacht"): Dijkpoort en Hoenwaardsche poort; de rest gaat op de klok dicht.
+
+Gebruik (editor):  py "<repo>/Tools/Unreal/setup_hattem_gates.py"
+"""
+import json
+import math
+import struct
+from pathlib import Path
+
+import unreal
+
+REPO = Path(__file__).resolve().parents[2]
+TERRAIN = REPO / "Art/Terrain/Hattem_1535"
+MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
+ARCH = "/Game/Exoworld/Era1500/Architecture"
+ORIGIN_RD = (201330.0, 498760.0)
+LABEL = "EWGate_"
+GUARDED = {"Dijkpoort", "Hoenwaardsche poort"}
+
+eal = unreal.EditorAssetLibrary
+actors_ss = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
+raw = (TERRAIN / f"heightmap_{meta['width_px']}x{meta['height_px']}.r16").read_bytes()
+
+
+def log(msg):
+    unreal.log_warning(f"[EW] poorten: {msg}")
+
+
+def ground(x, y):
+    col = min(max(int(round(x - meta["rd_top_left"][0])), 0), meta["width_px"] - 1)
+    row = min(max(int(round(meta["rd_top_left"][1] - y)), 0), meta["height_px"] - 1)
+    v = struct.unpack_from("<H", raw, (row * meta["width_px"] + col) * 2)[0]
+    return (v - 32768) / 128.0 * meta["zscale_cm"] / 100.0
+
+
+def world(x, y, z):
+    return unreal.Vector((x - ORIGIN_RD[0]) * 100.0, (ORIGIN_RD[1] - y) * 100.0, z * 100.0)
+
+
+def wall_angle_at(ring, x, y):
+    best = None
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+        dx, dy = x2 - x1, y2 - y1
+        t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+        d = math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+        if best is None or d < best[0]:
+            best = (d, math.degrees(math.atan2(dy, dx)))
+    return best[1]
+
+
+def outward_angle(g, ring):
+    """RD-hoek (tegen de klok in vanaf oost) van de richting naar buiten door de poort."""
+    if g.get("model"):
+        return g["yaw_deg"]                                    # echt model: lokale +X = naar buiten
+    x, y = g["pos"]
+    cx, cy = sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
+    a = wall_angle_at(ring, x, y)
+    for cand in (a + 90.0, a - 90.0):
+        r = math.radians(cand)
+        if math.cos(r) * (x - cx) + math.sin(r) * (y - cy) > 0:
+            return cand
+    return a + 90.0
+
+
+def part(gate, comp_name, mesh_path, loc_m):
+    mesh = eal.load_asset(mesh_path)
+    if not mesh:
+        log(f"{mesh_path} ontbreekt (eerst import_assets.py --filter SM_Poort_)")
+        return False
+    comp = gate.get_editor_property(comp_name)
+    comp.set_static_mesh(mesh)
+    comp.set_editor_property("relative_location", unreal.Vector(loc_m[0] * 100.0, loc_m[1] * 100.0, loc_m[2] * 100.0))
+    return True
+
+
+def main():
+    data = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    if not w or w.get_path_name().split(".")[0] != MAP_PATH:
+        levels.load_level(MAP_PATH)
+    old = [a for a in actors_ss.get_all_level_actors() if a.get_actor_label().startswith(LABEL)]
+    for a in old:
+        actors_ss.destroy_actor(a)
+    n = 0
+    for g in data["gates"]:
+        x, y = g["pos"]
+        out = outward_angle(g, data["ring"])
+        gate = actors_ss.spawn_actor_from_class(unreal.EWGate, world(x, y, ground(x, y)), unreal.Rotator(0, 0, -out))
+        gate.set_actor_label(LABEL + g["name"].replace(" ", ""))
+        gate.set_folder_path("Blockout/Poorten")
+        if g.get("model") == "SM_Poort_Dijkpoort":
+            half, door_x, slot_x, kind, lift = 1.6, -3.3, 2.6, "Spits", 440.0
+        else:
+            depth = 12.0 if g["name"].startswith("Hoenwaard") else 10.0
+            half, door_x, slot_x, kind, lift = 1.8, -depth / 2 + 0.8, depth / 2 - 1.2, "Recht", 420.0
+        ok = part(gate, "door_l", f"{ARCH}/SM_Poort_Deur_{kind}_L", (door_x, -half, 0.0))
+        ok &= part(gate, "door_r", f"{ARCH}/SM_Poort_Deur_{kind}_R", (door_x, half, 0.0))
+        ok &= part(gate, "portcullis", f"{ARCH}/SM_Poort_Valhek_{kind}", (slot_x, 0.0, 0.0))
+        # deuren draaien naar de veldzijde de doorgang in (tegen de dagkanten): L (loopt langs +Y) met -90
+        gate.set_editor_property("door_open_angle", -92.0)
+        gate.set_editor_property("portcullis_lift", lift)
+        gate.set_editor_property("needs_guard", g["name"] in GUARDED)
+        n += 1
+        log(f"{g['name']}: naar buiten {out:.1f} graden, {kind}, wachter {g['name'] in GUARDED}, delen {'ok' if ok else 'ONVOLLEDIG'}")
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"{n} poorten geplaatst, {len(old)} oude verwijderd")
+
+
+try:
+    main()
+except Exception as e:  # noqa: BLE001
+    import traceback
+    unreal.log_error(f"[EW] poorten mislukt: {e}\n{traceback.format_exc()}")

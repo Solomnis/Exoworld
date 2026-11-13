@@ -55,19 +55,8 @@ def build():
         arc_bar(g, fr, ring, 0.06, -0.02, 0.25, "MI_Zandsteen")
     # sleuf van het valhek in de zijwanden en de boog, en het (opgehaalde) valhek zelf
     op._cutter(bm_box(SLOT_X - 0.15, SLOT_X + 0.15, -PW / 2 - 0.25, PW / 2 + 0.25, -0.5, PSPRING + PW * 0.87 + 0.3), "MI_Baksteen_Groot")
-    zl = 4.4                                      # onderkant van het opgehaalde valhek
-    for k in range(9):                            # staande balken met ijzeren punten
-        y = -PW / 2 - 0.15 + k * (PW + 0.3) / 8
-        g.add("MI_Eiken", bm_box(SLOT_X - 0.07, SLOT_X + 0.07, y - 0.06, y + 0.06, zl, 7.0))
-        g.add("MI_Eiken", bm_hull([(SLOT_X + dx, y + dy, zl) for dx in (-0.05, 0.05) for dy in (-0.05, 0.05)] + [(SLOT_X, y, zl - 0.22)]))
-    for z in (zl + 0.25, zl + 0.85, zl + 1.45, zl + 2.05):
-        g.add("MI_Eiken", bm_box(SLOT_X - 0.09, SLOT_X + 0.09, -PW / 2 - 0.2, PW / 2 + 0.2, z, z + 0.12))
-    # poortdeuren aan de stadszijde, opengedraaid tegen de wanden van de doorgang
-    for side in (-1, 1):
-        y0 = side * (PW / 2 - 0.02)
-        g.add("MI_Eiken", bm_box(-HX + 0.6, -HX + 0.6 + PW / 2, *sorted((y0, y0 - side * 0.12)), 0.02, PSPRING + 0.6))
-        for z in (0.5, 1.8, 3.1):                 # ijzeren gehengen (donker eiken als benadering)
-            g.add("MI_Eiken", bm_box(-HX + 0.6, -HX + 0.6 + PW / 2 - 0.1, *sorted((y0 - side * 0.12, y0 - side * 0.16)), z, z + 0.08))
+    # valhek en poortdeuren zijn losse, beweegbare modellen (gate_parts_1535.py, geplaatst door AEWGate via
+    # setup_hattem_gates.py; 2026-11-13): het valhek hangt in deze sleuf (x = SLOT_X), de deuren aan de stadszijde.
 
     # vensters: schietsleuven aan de veldzijde, kleine spitsboogvensters aan de stadszijde, sleuven opzij
     for t in (-2.0, 2.0):
