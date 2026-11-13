@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam
+## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman
 - **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
   ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
   steentjes, deels onder de aarde) en 620 strohalmen (PIL, getekend op dubbele maat en negen keer verschoven, zodat
@@ -27,8 +27,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Gevonden:** op de mannequin (`setup_npcs.py --map proving --mannequin`) raakt de hamer het aambeeld en ligt de
   linkerhand erop; met Taro (MetaHuman) hangen beide handen 15-20 cm hoger. Oorzaak: de runtime-omzetting naar het
   MetaHuman-lichaam. Roadmappunt toegevoegd.
+- **Handen MetaHuman opgelost:** in UE 5.8 maakt `add_default_ops()` alleen Pelvis Motion, FK Chains, Run IK Rig, Root
+  Motion en Remap Curves; Run IK Rig krijgt dan doelen uit de FK-houding (doet niets). `setup_metahuman_hands.py` voegt
+  `/Script/IKRig.IKRetargetBlendToSourceOp` toe, hangt hem onder Run IK Rig (`set_parent_op_by_name`, daarna
+  `run_op_initial_setup`: dan staan de ketens LeftArm/RightArm/LeftLeg/RightLeg in de instellingen) en zet de armen op
+  BlendToSource 1 en RotationAlpha 1. Gecontroleerd met opnames: hameren (hand op het aambeeld, hamer tot vlak boven het
+  werkvlak), vegen, lopen en rennen van de speler: geen uitgerekte armen.
+- **Les (opnames van lopende NPC's):** `ew.Time` springen zet NPC's direct op hun stop, en de klok loopt tijdens het
+  laden (~18 s) al door; een NPC onderweg vastleggen lukt zo niet. Voor armen tijdens het lopen: `ew.TestWalk` met de
+  speler (zelfde lichaam).
 - Unreal-runs: `setup_landscape_material.py`, `import_assets.py`/`make_smith_anim.py`/`setup_npcs.py` (proving en
-  hattem). Logs in de scratchpad van de sessie.
+  hattem), `setup_metahuman_hands.py`. Logs in de scratchpad van de sessie.
 
 ---
 

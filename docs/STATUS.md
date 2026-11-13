@@ -108,7 +108,8 @@
 - (2026-11-13) **Zijstraten:** nieuwe aangestampte aarde (grijsbruin met stro, geen hoefpatroon meer). Loop door een
   zijstraat bij de herberg en zeg of het te licht/droog is (`Tint_Pad` in het materiaal). Zie `docs/lookdev/grond_aangestampt.jpg`.
 - (2026-11-13) **Smid:** `ew.Time 7.5` in Hattem bij de smidse of `ew.Time 6.5` op `L_Proving_Flat` (Testboer). Bekend:
-  met Taro komt de hamer nog niet op het aambeeld (wordt aan gewerkt).
+  ook met Taro komt de hamer nu op het aambeeld. Let bij lopen/klimmen/zitten op vreemde armen: de handen volgen sinds
+  vandaag de mannequin (`setup_metahuman_hands.py --off` zet het terug).
 - (2026-11-12) **In het spel bekeken (sessie 20, door Claude):** huizen ronde 3 (265 assets, 0 mislukt), muurvarianten
   (135 stukken en torens, sluiten aan; één dunne naad tussen twee stukken gezien), kasteel (op maaiveld 4,10 m, in zijn
   gracht), 13 NPC's. Loop zelf langs: de westmuur bij de Dorppoort, het kasteel (Tinneplein), en volg de boer
@@ -155,8 +156,9 @@
 ## Eerstvolgende stappen (fase 2)
 **Stand 2026-11-13 (sessie 21):** eigen textuur **aangestampte aarde** (stro, mest, grind) in de zijstraten, in het spel
 bekeken; **smid hamert** op het aambeeld (`AS_EW_Smid_Hameren`, `make_smith_anim.py`); nieuw testcommando `ew.Cam x y z
-pitch yaw [fov]` (losse camera, speler verborgen) voor opnames. Gevonden: op het MetaHuman-lichaam wijken de handen
-15-20 cm af (roadmappunt). Volgende: dat uitzoeken, daarna poortwachters / poorten v3.
+pitch yaw [fov]` (losse camera, speler verborgen) voor opnames. **Handen op het MetaHuman-lichaam** staan nu op de plek
+van de mannequin-handen (`setup_metahuman_hands.py`): de hamer komt op het aambeeld, ook met Taro. Volgende: kroes van
+dichtbij, poortwachters / poorten v3.
 **Stand 2026-11-12 (sessie 20, vervolg 5):** rekwisiet in de hand (`UEWHeldPropComponent`: bezem, hamer, kroes);
 Motifect-animaties hersteld (wortelbot) en opnieuw omgezet; drinken staand. Testkaart `L_Proving_Flat` heeft twee
 test-NPC's met rekwisieten (`ew.Time 8` vegen en hamer, `ew.Time 12.05` drinken). Volgende: eigen textuur voor de

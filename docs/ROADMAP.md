@@ -853,11 +853,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             `UEWHeldPropComponent`; 9 slagen per 10 s, de hamer rust even op het werkstuk, linkerhand op het aambeeld).
             Smid staat 50 cm van het aambeeld (`SMID_AFSTAND`). Hamerkop gedraaid (`props_1535.py`): sloeg eerst opzij.
             Op de mannequin gecontroleerd met een vertraagde reeks (`slomo 0.1`): `docs/lookdev/smid_hameren_mannequin.jpg`.
-      - [ ] *(toegevoegd 2026-11-13, reden: gevonden bij het hameren)* **Handen op het MetaHuman-lichaam wijken af:**
-            met Taro als uiterlijk komt de hamer ~15-20 cm boven het aambeeld uit en hangt de linkerhand ernaast (op de
-            mannequin klopt het). De runtime-omzetting naar het MetaHuman-lichaam houdt de handplek niet vast. Oplossing
-            uitzoeken: IK-doelen voor de handen in die omzetting, of een handcorrectie na de animatie; geldt voor al het
-            handwerk (bezem, kroes, tappen, bank).
+      - [x] *(toegevoegd 2026-11-13, reden: gevonden bij het hameren)* **Handen op het MetaHuman-lichaam wijken af:**
+            met Taro kwam de hamer ~15-20 cm boven het aambeeld uit en hing de linkerhand ernaast (op de mannequin
+            klopte het). Oorzaak: de retargeter UEFN -> MetaHuman zette de armen alleen als FK over (eigen armlengtes).
+            Opgelost met `setup_metahuman_hands.py`: stap "Blend To Source" onder "Run IK Rig", armketens op 1 (plek en
+            stand van de hand), in alle drie de retargeters (ook aangeroepen door `setup_player_metahuman_link.py`).
+            Gecontroleerd: hameren op Taro (`docs/lookdev/smid_hameren_taro.jpg`), vegen, lopen en rennen.
       - [ ] Kroes van dichtbij controleren; rekwisiet ook voor de speler.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
             bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de

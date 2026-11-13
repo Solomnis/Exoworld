@@ -88,6 +88,10 @@ def make_retargeter(name, src_rig, tgt_rig, src_mesh, tgt_mesh):
     c.assign_ik_rig_to_all_ops(unreal.RetargetSourceOrTarget.SOURCE, src_rig)
     c.assign_ik_rig_to_all_ops(unreal.RetargetSourceOrTarget.TARGET, tgt_rig)
     c.auto_map_chains(unreal.AutoMapChainType.EXACT, True)
+    # handen op de plek van de mannequin-handen (anders 15-20 cm ernaast door andere armlengtes; 2026-11-13)
+    import runpy
+    from pathlib import Path
+    runpy.run_path(str(Path(__file__).with_name("setup_metahuman_hands.py")), run_name="ew_handen")["hands_to_source"](rtg)
     return rtg
 
 
