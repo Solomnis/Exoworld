@@ -1,4 +1,7 @@
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
 #include "Containers/Ticker.h"
+#include "GameFramework/Pawn.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -45,4 +48,60 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAfterCommand(
 			}
 			return false;
 		}), Delay);
+	}));
+
+/**
+ * ew.Cam <x> <y> <z> <pitch> <yaw> [fov] - zet het beeld op een losse camera en verbergt de speler (voor opnames:
+ * met BugItGo hangt de derdepersoonscamera achter de speler, die dan in beeld staat of in een smalle straat in een
+ * gevel zit). ew.Cam zonder argumenten: terug naar de speler.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
+	TEXT("ew.Cam"),
+	TEXT("ew.Cam <x> <y> <z> <pitch> <yaw> [fov] - losse camera, speler verborgen; zonder argumenten terug naar de speler."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		if (!PC)
+		{
+			return;
+		}
+		static TWeakObjectPtr<ACameraActor> Camera;
+		APawn* Pawn = PC->GetPawn();
+		if (Args.Num() < 5)
+		{
+			if (Pawn)
+			{
+				Pawn->SetActorHiddenInGame(false);
+				PC->SetViewTargetWithBlend(Pawn);
+			}
+			return;
+		}
+		if (!Camera.IsValid() || Camera->GetWorld() != World)
+		{
+			FActorSpawnParameters Params;
+			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			Camera = World->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator, Params);
+		}
+		if (!Camera.IsValid())
+		{
+			return;
+		}
+		const FVector Location(FCString::Atod(*Args[0]), FCString::Atod(*Args[1]), FCString::Atod(*Args[2]));
+		const FRotator Rotation(FCString::Atod(*Args[3]), FCString::Atod(*Args[4]), 0.0);
+		Camera->SetActorLocationAndRotation(Location, Rotation);
+		UCameraComponent* Cam = Camera->GetCameraComponent();
+		Cam->SetConstraintAspectRatio(false);
+		Cam->SetFieldOfView(Args.Num() > 5 ? FCString::Atof(*Args[5]) : 70.f);
+		if (Pawn)
+		{
+			Pawn->SetActorHiddenInGame(true);          // ook aangehangen actors (MetaHuman-uiterlijk) via de wortel
+			TArray<AActor*> Attached;
+			Pawn->GetAttachedActors(Attached, true, true);
+			for (AActor* Actor : Attached)
+			{
+				Actor->SetActorHiddenInGame(true);
+			}
+		}
+		PC->SetViewTarget(Camera.Get());
+		UE_LOG(LogExoworld, Display, TEXT("ew.Cam: %s %s"), *Location.ToString(), *Rotation.ToString());
 	}));

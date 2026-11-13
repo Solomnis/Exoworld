@@ -309,10 +309,12 @@ def handwerk():
     a.done()
     a = Asset("SM_Prop_Smidshamer")                       # voorhamer voor één hand: steel 32 cm, kop 11 cm
     a.add("MI_Eiken", lathe([(0.013, -0.09), (0.015, 0.22)], seg=8, cap_top=True), "keep")
-    a.add("MI_IJzer", bm_box(-0.06, 0.05, -0.02, 0.02, 0.17, 0.215))
-    a.add("MI_IJzer", bm_hull([(0.05, y, z) for y in (-0.02, 0.02) for z in (0.17, 0.215)] +
-                              [(0.075, y, z) for y in (-0.006, 0.006) for z in (0.185, 0.2)]))           # pen
-    a.ucx(bm_box(-0.06, 0.075, -0.02, 0.02, -0.09, 0.22))
+    # kop langs Y, baan (slagvlak) op -Y: in de hand (UEWHeldPropComponent: Z = steel, X = -handpalm) wijst -Y naar
+    # de knokkels, dus bij een slag naar beneden. Was langs X (= handpalm-as): dan sloeg de kop opzij (2026-11-13).
+    a.add("MI_IJzer", bm_box(-0.02, 0.02, -0.06, 0.05, 0.17, 0.215))
+    a.add("MI_IJzer", bm_hull([(x, 0.05, z) for x in (-0.02, 0.02) for z in (0.17, 0.215)] +
+                              [(x, 0.075, z) for x in (-0.006, 0.006) for z in (0.185, 0.2)]))           # pen
+    a.ucx(bm_box(-0.02, 0.02, -0.06, 0.075, -0.09, 0.22))
     a.done()
     a = Asset("SM_Prop_Kroes")                            # aardewerken drinkkroes, de hand om de buik
     a.add("MI_Aardewerk", lathe([(0.032, -0.06), (0.042, -0.02), (0.04, 0.03), (0.034, 0.06), (0.03, 0.06), (0.036, 0.03),

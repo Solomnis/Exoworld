@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-12 (sessie 20)
+**Laatst bijgewerkt:** 2026-11-13 (sessie 21)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -82,6 +82,8 @@
   65 fps (M0: 71), GPU 13,8 ms, game thread 3,9 ms; de kaart heeft 2x zoveel actors. Nog binnen budget, minder marge.
 - **Neergelegde voorwerpen worden opgeslagen** (2026-10-31): gespawnde actors gaan als klasse + plek + SaveGame-velden
   in de save (versie 2) en worden bij laden teruggezet. Headless getest, beide richtingen.
+- **`ew.Cam <x> <y> <z> <pitch> <yaw> [fov]`** (2026-11-13): losse camera voor opnames, speler verborgen; `ew.Cam` zonder
+  argumenten = terug. Met `slomo 0.1` en een reeks `HighResShot` is een beweging beeld voor beeld te volgen.
 - **Testcommando's** (zonder toetsen, in een spelvenster; zie SESSION_LOG sessie 9): `ew.TestInteract <naam> [updown]`,
   `ew.TestClimb <x> <y> <yaw>`, `ew.TestWalk <x> <y> <yaw> <s> [walk|run]`, `ew.TestPutDown <itempad>`, `ew.ListPickups`, `ew.After <s> <commando>` (wacht, ook over laden heen; om tests
   achter elkaar te zetten in -ExecCmds), met
@@ -103,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-13) **Zijstraten:** nieuwe aangestampte aarde (grijsbruin met stro, geen hoefpatroon meer). Loop door een
+  zijstraat bij de herberg en zeg of het te licht/droog is (`Tint_Pad` in het materiaal). Zie `docs/lookdev/grond_aangestampt.jpg`.
+- (2026-11-13) **Smid:** `ew.Time 7.5` in Hattem bij de smidse of `ew.Time 6.5` op `L_Proving_Flat` (Testboer). Bekend:
+  met Taro komt de hamer nog niet op het aambeeld (wordt aan gewerkt).
 - (2026-11-12) **In het spel bekeken (sessie 20, door Claude):** huizen ronde 3 (265 assets, 0 mislukt), muurvarianten
   (135 stukken en torens, sluiten aan; één dunne naad tussen twee stukken gezien), kasteel (op maaiveld 4,10 m, in zijn
   gracht), 13 NPC's. Loop zelf langs: de westmuur bij de Dorppoort, het kasteel (Tinneplein), en volg de boer
@@ -147,6 +153,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-13 (sessie 21):** eigen textuur **aangestampte aarde** (stro, mest, grind) in de zijstraten, in het spel
+bekeken; **smid hamert** op het aambeeld (`AS_EW_Smid_Hameren`, `make_smith_anim.py`); nieuw testcommando `ew.Cam x y z
+pitch yaw [fov]` (losse camera, speler verborgen) voor opnames. Gevonden: op het MetaHuman-lichaam wijken de handen
+15-20 cm af (roadmappunt). Volgende: dat uitzoeken, daarna poortwachters / poorten v3.
 **Stand 2026-11-12 (sessie 20, vervolg 5):** rekwisiet in de hand (`UEWHeldPropComponent`: bezem, hamer, kroes);
 Motifect-animaties hersteld (wortelbot) en opnieuw omgezet; drinken staand. Testkaart `L_Proving_Flat` heeft twee
 test-NPC's met rekwisieten (`ew.Time 8` vegen en hamer, `ew.Time 12.05` drinken). Volgende: eigen textuur voor de

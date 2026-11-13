@@ -45,6 +45,7 @@ TINT_HEIDE = (0.31, 0.19, 0.42)
 TINT_HEIDE_MOS = (0.26, 0.27, 0.30)
 # voren op de akker: afstand tussen de ruggen (m)
 VOOR_AFSTAND_M = 0.8
+PAD_EIGEN = False                # True als de rol 'Pad' de eigen textuur aangestampte_aarde is (gen_ground_1535.py)
 
 eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
@@ -379,7 +380,15 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         mel.connect_material_expressions(uv, "", rot, "UV")
         diff_b = sampler(mat, tex["diff"], rot, -1900, y + 120, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
         # keien niet mengen met de gedraaide, grotere kopie: dat geeft keien van twee maten door elkaar (opname 2026-11-12)
-        diff = diff_a if name == "Keien" else lerp(mat, diff_a, diff_b, mix_mask, -1750, y, alpha_out="G")
+        if name == "Keien":
+            diff = diff_a
+        elif name == "Pad" and PAD_EIGEN:
+            # eigen textuur met stro en steentjes: half gemengd geeft doorschijnende halmen -> scherpe overgang
+            alfa = custom(mat, "return saturate((R - 0.5) * 6.0 + 0.5);", [("R", mix_mask, "G")],
+                          unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1850, y + 60)
+            diff = lerp(mat, diff_a, diff_b, alfa, -1750, y)
+        else:
+            diff = lerp(mat, diff_a, diff_b, mix_mask, -1750, y, alpha_out="G")
         nor = sampler(mat, tex["nor_dx"], uv, -1900, y + 220, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
         arm = sampler(mat, tex["arm"], uv, -1900, y + 440, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
         color = diff
@@ -436,7 +445,9 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         if name == "Pad" and v2:
             tp = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 300)
             tp.set_editor_property("parameter_name", "Tint_Pad")
-            tp.set_editor_property("default_value", unreal.LinearColor(0.74, 0.80, 0.86, 1))
+            # brown_mud_dry (Poly Haven) was te oranje; de eigen textuur heeft al de goede kleur (iets lichter)
+            tp.set_editor_property("default_value", unreal.LinearColor(1.15, 1.15, 1.15, 1) if PAD_EIGEN
+                                   else unreal.LinearColor(0.74, 0.80, 0.86, 1))
             tp.set_editor_property("group", "Bodem")
             color = custom(mat, PAD_KLEUR, [("C", color, ""), ("R", vlek_ruis, "G"), ("T", tp, "")],
                            unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y + 50)
@@ -570,7 +581,9 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
 
 
 def main():
+    global PAD_EIGEN
     sources = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
+    PAD_EIGEN = sources.get("Pad", {}).get("id") == "aangestampte_aarde"
     textures, sizes = {}, {}
     for layer, info in sources.items():
         folder = SRC / info["id"]

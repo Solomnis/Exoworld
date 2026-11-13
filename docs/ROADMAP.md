@@ -528,9 +528,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             stad) in kleur, reliëf, ruwheid en plassen; rafelige rand pad/gras; donkere vochtige plekken en minder
             oranje op de aangestampte grond (`Tint_Pad`); aarde in vlekken over de keien.
       - [x] In het spel bekeken (voor/na-vel in `docs/lookdev/grond_v2.jpg`); gebruiker beoordeelt.
-      - [ ] Rest: de aangestampte grond in de zijstraten herhaalt zichtbaar (het hoefafdruk-patroon van de Poly Haven-
-            textuur) -> eigen textuur "aangestampte aarde met stro en mest"; sporen bij regen (plassen) nog niet
-            bekeken; goot/afwatering in de straten; keien rond kerk en kasteel naar bron controleren.
+      - [x] *(2026-11-13)* Eigen textuur **aangestampte aarde** (stro ingetrapt, mestvlekken, grind half in de grond,
+            kluitjes; `gen_ground_1535.py aarde`) vervangt `brown_mud_dry` in de rol 'Pad'; geen opvallende losse vormen,
+            dus geen zichtbare herhaling meer. Materiaal: scherpe menging met de gedraaide kopie (anders doorschijnende
+            halmen), `Tint_Pad` 1,15. In het spel bekeken: `docs/lookdev/grond_aangestampt.jpg`.
+      - [ ] Rest: sporen bij regen (plassen) nog niet bekeken; goot/afwatering in de straten; keien rond kerk en kasteel
+            naar bron controleren.
 - [x] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
       *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen
@@ -845,8 +848,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             alleen naar landschap werd gezocht (de testkaart heeft een gewone vloer). Nu eerst de grond vlak onder de
             voeten, dan pas het landschap; het uiterlijk (aangehangen MetaHuman) verbergt nu mee in de zweefstand.
             Nagespeeld en gecontroleerd met het nieuwe `Tools/Unreal/pie_test.py` (start Play vanuit een script).
-      - [ ] Smid: slaan met de hamer (animatie ontbreekt nog); kroes van dichtbij controleren; rekwisiet ook voor de
-            speler.
+      - [x] *(2026-11-13)* **Smid slaat met de hamer:** eigen animatie `AS_EW_Smid_Hameren` (`make_smith_anim.py`:
+            sta-animatie + per beeld rug/armen/vingers met eigen twee-botten-IK; de greep uit dezelfde botten als
+            `UEWHeldPropComponent`; 9 slagen per 10 s, de hamer rust even op het werkstuk, linkerhand op het aambeeld).
+            Smid staat 50 cm van het aambeeld (`SMID_AFSTAND`). Hamerkop gedraaid (`props_1535.py`): sloeg eerst opzij.
+            Op de mannequin gecontroleerd met een vertraagde reeks (`slomo 0.1`): `docs/lookdev/smid_hameren_mannequin.jpg`.
+      - [ ] *(toegevoegd 2026-11-13, reden: gevonden bij het hameren)* **Handen op het MetaHuman-lichaam wijken af:**
+            met Taro als uiterlijk komt de hamer ~15-20 cm boven het aambeeld uit en hangt de linkerhand ernaast (op de
+            mannequin klopt het). De runtime-omzetting naar het MetaHuman-lichaam houdt de handplek niet vast. Oplossing
+            uitzoeken: IK-doelen voor de handen in die omzetting, of een handcorrectie na de animatie; geldt voor al het
+            handwerk (bezem, kroes, tappen, bank).
+      - [ ] Kroes van dichtbij controleren; rekwisiet ook voor de speler.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
             bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de
             vaste lijst; banken en krukken bij meer huizen; zittend eten/drinken (nu alleen zitten).

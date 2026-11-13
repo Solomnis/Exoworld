@@ -60,18 +60,18 @@
     ]
   },
   "Pad": {
-    "id": "brown_mud_dry",
-    "name": "Brown Mud Dry",
-    "size_m": 1.3,
+    "id": "aangestampte_aarde",
+    "name": "Aangestampte aarde met stro en mest",
+    "size_m": 2.0,
     "authors": [
-      "Rob Tuytel"
+      "Exoworld (Tools/Textures/gen_ground_1535.py)"
     ],
-    "license": "CC0 (Poly Haven)",
-    "url": "https://polyhaven.com/a/brown_mud_dry",
+    "license": "eigen werk",
+    "url": "",
     "avg_lin": [
-      0.1836,
-      0.1096,
-      0.0482
+      0.0808,
+      0.0604,
+      0.0397
     ]
   },
   "Akker": {

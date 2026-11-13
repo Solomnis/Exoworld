@@ -162,6 +162,127 @@ def afwerken(tmp, out):
     magick(tmp / "h.png", "-quality", "94", out / f"{name}_disp_2k.jpg")
 
 
+AARDE_TILE_M = 3.0
+AARDE_BASIS = (0.37, 0.32, 0.255)   # aangestampte aarde, vochtig (november): grijsbruin, niet oranje
+STRO = (0.64, 0.56, 0.38)
+MEST = (0.17, 0.135, 0.09)
+
+
+def _tegel_tekenen(draw, pts, size, **kw):
+    """Teken een veelhoek/lijn negen keer (verschoven over de tegel), zodat hij over de rand doorloopt."""
+    for oy in (-size, 0, size):
+        for ox in (-size, 0, size):
+            q = [(x + ox, y + oy) for x, y in pts]
+            if "width" in kw:
+                draw.line(q, **kw)
+            else:
+                draw.polygon(q, **kw)
+
+
+def aangestampte_aarde(tmp):
+    """Aangestampte aarde met ingetrapt stro, mestvlekken en grind (zijstraten en wegen). Geen opvallende losse
+    vormen (hoefafdrukken, grote stenen): alles is gelijkmatig verdeeld, zodat de herhaling niet opvalt."""
+    from PIL import ImageDraw
+    from scipy.ndimage import gaussian_filter
+
+    rng = np.random.default_rng(SEED + 1)
+    px_cm = N / (AARDE_TILE_M * 100)
+    S = 2                                                            # tekenen op dubbele maat, daarna verkleinen
+    grof, midden, klein = noise(rng, 110), noise(rng, 28), noise(rng, 7)
+    fijn, korrel = noise(rng, 1.0), noise(rng, 0.6)
+    warm = noise(rng, 50)
+
+    # mest en natte plekken: de hoogste 9% van een ruisveld (vlekken van 10-30 cm met een rafelrand)
+    f = noise(rng, 30) * 0.7 + noise(rng, 6) * 0.3
+    t = np.quantile(f, 0.94)
+    mest = smooth(f, t - 0.03, t + 0.05) * (0.55 + 0.45 * noise(rng, 2.5))
+    # kluitjes en putjes: de aarde is korrelig, niet glad
+    kluit = np.abs(noise(rng, 3.5) - 0.5) * 2 * 0.6 + np.abs(noise(rng, 1.6) - 0.5) * 2 * 0.4
+    kluit = (kluit - kluit.min()) / (kluit.max() - kluit.min())
+    put = 1 - smooth(noise(rng, 1.8), 0.22, 0.34)                    # kleine donkere putjes
+
+    # grind: steentjes van 0,5-3 cm, half in de grond
+    m_img = Image.new("L", (N * S, N * S), 0)
+    t_img = Image.new("L", (N * S, N * S), 128)
+    dm, dt = ImageDraw.Draw(m_img), ImageDraw.Draw(t_img)
+    for _ in range(1500):
+        cx, cy = rng.uniform(0, N * S, 2)
+        r = np.clip(rng.lognormal(np.log(0.45), 0.55), 0.25, 1.6) * px_cm * S
+        ax = rng.uniform(0.6, 1.0)
+        rot = rng.uniform(0, np.pi)
+        k = 9
+        ang = np.linspace(0, 2 * np.pi, k, endpoint=False) + rng.uniform(0, 1)
+        rr = r * rng.uniform(0.8, 1.1, k)
+        ex, ey = rr * np.cos(ang), rr * np.sin(ang) * ax
+        pts = [(cx + x * np.cos(rot) - y * np.sin(rot), cy + x * np.sin(rot) + y * np.cos(rot)) for x, y in zip(ex, ey)]
+        _tegel_tekenen(dm, pts, N * S, fill=int(rng.uniform(150, 255)))
+        _tegel_tekenen(dt, pts, N * S, fill=int(rng.uniform(70, 215)))
+    steen = np.asarray(m_img.resize((N, N), Image.LANCZOS), dtype="f8") / 255
+    steen_toon = np.asarray(t_img.resize((N, N), Image.LANCZOS), dtype="f8") / 255
+    steen = gaussian_filter(steen, 0.8, mode="wrap")
+    bol = gaussian_filter(steen, 3.0, mode="wrap")                   # hoog in het midden van een steentje
+    steen *= 0.35 + 0.65 * smooth(noise(rng, 9), 0.3, 0.6)           # deels onder de aarde
+
+    # stro: halmen van 4-16 cm, 1,5-3 mm breed, licht gebogen, ingetrapt (deels onder de aarde); meer waar een ruisveld
+    # hoog is, maar nergens een losse pluk
+    s_img = Image.new("L", (N * S, N * S), 0)
+    st_img = Image.new("L", (N * S, N * S), 128)
+    ds, dst = ImageDraw.Draw(s_img), ImageDraw.Draw(st_img)
+    dichtheid = noise(rng, 45)
+    n_stro = 0
+    while n_stro < 620:
+        cx, cy = rng.uniform(0, N, 2)
+        if rng.random() > 0.25 + 0.75 * smooth(dichtheid[int(cy), int(cx)], 0.35, 0.65):
+            continue
+        n_stro += 1
+        ln = rng.uniform(4, 16) * px_cm * S
+        a = rng.uniform(0, np.pi)
+        bocht = rng.uniform(-0.12, 0.12) * ln
+        d = np.array([np.cos(a), np.sin(a)])
+        nrm_ = np.array([-d[1], d[0]])
+        c = np.array([cx, cy]) * S
+        pts = [tuple(c + d * ln * u + nrm_ * bocht * (1 - (2 * u) ** 2)) for u in (-0.5, -0.17, 0.17, 0.5)]
+        w = int(round(rng.uniform(0.15, 0.3) * px_cm * S))
+        _tegel_tekenen(ds, pts, N * S, fill=int(rng.uniform(90, 235)), width=max(w, 2))
+        _tegel_tekenen(dst, pts, N * S, fill=int(rng.uniform(80, 220)), width=max(w, 2) + 2)
+    stro = np.asarray(s_img.resize((N, N), Image.LANCZOS), dtype="f8") / 255
+    stro_toon = np.asarray(st_img.resize((N, N), Image.LANCZOS), dtype="f8") / 255
+    # aarde over de halmen: in vlekken half bedekt, en niet zichtbaar in de mest
+    stro *= (0.45 + 0.55 * smooth(klein, 0.35, 0.6)) * (1 - 0.6 * mest)
+
+    h = (0.5 + 0.30 * (grof - 0.5) + 0.24 * (midden - 0.5) + 0.12 * (klein - 0.5) + 0.05 * (fijn - 0.5)
+         + 0.10 * (kluit - 0.5) - 0.07 * put + 0.16 * steen * (0.4 + bol) + 0.03 * stro - 0.03 * mest)
+    h = (h - h.min()) / (h.max() - h.min())
+
+    toon = (1 + 0.26 * (grof - 0.5) + 0.34 * (midden - 0.5) + 0.30 * (klein - 0.5) + 0.40 * (korrel - 0.5)
+            + 0.38 * (kluit - 0.5) + 0.30 * (fijn - 0.5) - 0.30 * put)
+    c = np.array(AARDE_BASIS) * toon[..., None]
+    c = c * (1 + (warm[..., None] - 0.5) * np.array([0.16, 0.0, -0.22]))
+    c += smooth(noise(rng, 0.8), 0.70, 0.78)[..., None] * np.array([0.10, 0.09, 0.07])          # zandkorrels
+    ma = (mest * 0.62)[..., None]
+    c = c * (1 - ma) + np.array(MEST) * (0.7 + 0.5 * klein[..., None] + 0.5 * (korrel[..., None] - 0.5)) * ma
+    # steentjes: grijs tot bruin, rand vuil (donkerder), korrelig
+    grijs = (np.array([0.44, 0.42, 0.39]) * (0.7 + 0.6 * steen_toon[..., None])
+             * (1 + (warm[..., None] - 0.5) * np.array([0.2, 0.0, -0.25])) * (0.85 + 0.3 * korrel[..., None]))
+    sa = (np.clip(steen, 0, 1) ** 1.6 * 0.85)[..., None]
+    c = c * (1 - sa) + grijs * sa
+    geel = np.array(STRO) * (0.6 + 0.75 * stro_toon[..., None])
+    c = c * (1 - stro[..., None]) + geel * stro[..., None]
+
+    rough = 0.93 - 0.12 * mest - 0.14 * steen - 0.05 * stro + 0.06 * (korrel - 0.5)
+
+    relief_px = 1.6 * px_cm                                          # reliëf ~1,6 cm over het hele hoogtebereik
+    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.5 * relief_px
+    dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 0.5 * relief_px
+    nrm = np.stack([-dx, -dy, np.ones_like(h)], -1)
+    nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+
+    save(c, tmp / "diff0.png")
+    save(h, tmp / "h.png")
+    save(rough, tmp / "rough.png")
+    save(nrm * 0.5 + 0.5, tmp / "nor.png")
+
+
 def gemiddelde_lineair(path):
     a = np.asarray(Image.open(path).convert("RGB"), dtype="f8") / 255.0
     lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
@@ -169,13 +290,31 @@ def gemiddelde_lineair(path):
 
 
 def main():
+    wat = sys.argv[1:] or ["keien", "aarde"]
+    src = LAND / "sources.json"
+    sources = json.loads(src.read_text(encoding="utf-8"))
+    if "aarde" in wat:
+        out = LAND / "aangestampte_aarde"
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            aangestampte_aarde(tmp)
+            afwerken(tmp, out)
+        # vervangt brown_mud_dry (Poly Haven) in de rol 'Pad': dat hoefafdruk-patroon herhaalde zichtbaar
+        sources["Pad"] = {
+            "id": "aangestampte_aarde", "name": "Aangestampte aarde met stro en mest",
+            "size_m": round(AARDE_TILE_M / 1.5, 3),
+            "authors": ["Exoworld (Tools/Textures/gen_ground_1535.py)"], "license": "eigen werk",
+            "url": "", "avg_lin": gemiddelde_lineair(out / "aangestampte_aarde_diff_2k.jpg"),
+        }
+        print("aangestampte aarde klaar:", sources["Pad"]["avg_lin"])
+    if "keien" not in wat:
+        src.write_text(json.dumps(sources, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return
     out = LAND / "straatkeien"
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         keien(tmp)
         afwerken(tmp, out)
-    src = LAND / "sources.json"
-    sources = json.loads(src.read_text(encoding="utf-8"))
     sources["Keien"] = {
         # setup_landscape_material.py tegelt alle lagen 1,5x groter dan size_m; hier teruggerekend zodat de tegel
         # echt TILE_M meter is (keien van ~11 cm)

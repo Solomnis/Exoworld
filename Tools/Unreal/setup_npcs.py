@@ -45,6 +45,10 @@ MARKT_ANIMS = [
     f"{MF}/AS_MF_laugh_body",
 ]
 VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
+# Smid slaat met de hamer op het aambeeld: eigen animatie (make_smith_anim.py, 2026-11-13). Hij moet op SMID_AFSTAND
+# van het midden van het aambeeld staan (zelfde getal als STA_AFSTAND in make_smith_anim.py), ernaar gekeerd.
+SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
+SMID_AFSTAND = 50.0
 # Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None). Zie UEWHeldPropComponent.
 HELD = {
     "Vegen": ("SM_Prop_Bezem", "hand_l", "hand_r"),          # onderste hand links, steel naar de rechterhand
@@ -64,10 +68,12 @@ sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 
 # Per kaart: (naam, uiterlijk (naam in de Appearance-lijst of -1), [(uur, x, y, z, activiteit), ...]) in cm.
+TESTBOER_LOOK = "Mannequin" if "--mannequin" in ARGS else "Taro"     # --mannequin: zonder MetaHuman (vergelijken)
 NPCS = {
     "proving": [
         # met rekwisieten in de hand (hamer, kroes, bezem): hier is van dichtbij te zien of de greep klopt
-        ("Testboer", "Taro", [(6.0, 1500, 1500, 100, "Werken", [], {"held": HELD["Smeden"]}),
+        ("Testboer", TESTBOER_LOOK, [(6.0, 1500 - SMID_AFSTAND, 1500, 100, "Werken", [],
+                               {"held": HELD["Smeden"], "anim": SMID_ANIM, "look": (1500, 1500, 70)}),
                               (12.0, -1500, 1500, 100, "Drinken", [], {"held": HELD["Drinken"]}),
                               (13.0, 1500, -1500, 100, "Werken"), (19.0, -1500, -1500, 100, "Slapen")]),
         ("Testvrouw", "Ada", [(7.0, -1500, -1500, 100, "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
@@ -195,7 +201,7 @@ def hattem_npcs():
     anvil = floor(anvil_rd)
     FURNITURE.append(("aambeeld", *anvil, -ang + 90.0))
     # werkplekken: de smid staat aan de straatkant van het aambeeld, de knecht opzij; beiden kijken ernaar
-    smid_spot = at(*front(smidse, 3.0, smidse["width"] / 2 - 1.2)[0])
+    smid_spot = at(*front(smidse, 2.2 + SMID_AFSTAND / 100.0, smidse["width"] / 2 - 1.2)[0])
     knecht_spot = at(*front(smidse, 2.2, smidse["width"] / 2 - 2.3)[0])
     look = (anvil[0], anvil[1], anvil[2] + 70.0)
     smidse_xy, herberg_xy = at(*role["smidse"])[:2], at(*role["herberg"])[:2]
@@ -226,6 +232,7 @@ def hattem_npcs():
                 opts["look"] = look
             if act == "Werken" and name == "Smid" and "look" in opts:
                 opts["held"] = HELD["Smeden"]
+                opts["anim"] = SMID_ANIM
             elif act in HELD:
                 opts["held"] = HELD[act]
             out.append((hour, x, y, z, act, via, opts))
@@ -293,6 +300,8 @@ def main():
     names = None
     n = 0
     plan = hattem_npcs() if key == "hattem" else NPCS.get(key, [])
+    if key == "proving":
+        FURNITURE[:] = [("aambeeld", 1500.0, 1500.0, 0.0, 0.0)]     # aambeeld voor de Testboer (hameren van dichtbij)
     for entry in plan:
         name, look, stops = entry[:3]
         x, y, z = entry[3] if len(entry) > 3 else (stops[0][1], stops[0][2], stops[0][3])
@@ -345,7 +354,7 @@ def main():
         routine.set_editor_property("stops", rs)
         n += 1
     nf = 0
-    if key == "hattem":
+    if FURNITURE:
         bank, anvil = unreal.load_asset(f"{PROPS}/SM_Prop_Bank"), unreal.load_asset(f"{PROPS}/SM_Prop_Aambeeld")
         for i, (kind, x, y, z, yaw) in enumerate(FURNITURE):
             rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw)

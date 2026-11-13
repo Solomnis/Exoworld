@@ -4,6 +4,34 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam
+- **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
+  ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
+  steentjes, deels onder de aarde) en 620 strohalmen (PIL, getekend op dubbele maat en negen keer verschoven, zodat
+  ze over de tegelrand doorlopen). Eerste versie had opvallende zwarte mestvlekken: in een tegelbeeld van 3x2 zag je
+  meteen het patroon -> zachter en kleiner. `sources.json` rol 'Pad' = `aangestampte_aarde` (tegel 3 m).
+  `setup_landscape_material.py`: `PAD_EIGEN` -> scherpe menging met de gedraaide kopie, `Tint_Pad` 1,15.
+- **Les:** een tegelbare textuur altijd als 3x2-tegelvel bekijken voor het importeren; losse opvallende vormen
+  (vlekken, hoefafdrukken) verraden de herhaling, gelijkmatige korrel niet.
+- **`ew.Cam`** (ExoworldCore, `EWTestCommands.cpp`): CameraActor + `SetViewTarget`, speler en aangehangen actors
+  verborgen. Lost het oude probleem op dat `BugItGo` de camera achter de speler hangt (speler in beeld, of camera in een
+  gevel). `HighResShot` vlak na elkaar: alleen ~1 op 2 komt door; `slomo 0.1` + één opname per seconde werkt goed.
+- **Smid hamert:** `Tools/Unreal/make_smith_anim.py` maakt `/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren`
+  uit `M_Neutral_Stand_Idle_Loop` (AnimDataController `set_bone_track_keys`, via `get_editor_property("controller")`
+  en `"data_model_interface"`). Eigen quaternion-rekenwerk; richtingen van het model gemeten (voor = tenen, rechts =
+  rechterhand), tekens van buigen/draaien getest i.p.v. aangenomen. Slagpunt opgelost met 8 iteraties van de pols.
+  Meetwaarden in `Saved/anim_smid.txt`. Het script overschrijft de animatie (niet weggooien: de NPC's in de kaarten
+  verwijzen ernaar).
+- **Hamerkop** (`props_1535.py`) stond langs de handpalm-as: bij een slag wees de kop opzij. Nu langs Y, baan op -Y
+  (= richting van de knokkels). Opnieuw geëxporteerd en geïmporteerd (`import_assets.py --filter SM_Prop_Smidshamer`).
+- **Gevonden:** op de mannequin (`setup_npcs.py --map proving --mannequin`) raakt de hamer het aambeeld en ligt de
+  linkerhand erop; met Taro (MetaHuman) hangen beide handen 15-20 cm hoger. Oorzaak: de runtime-omzetting naar het
+  MetaHuman-lichaam. Roadmappunt toegevoegd.
+- Unreal-runs: `setup_landscape_material.py`, `import_assets.py`/`make_smith_anim.py`/`setup_npcs.py` (proving en
+  hattem). Logs in de scratchpad van de sessie.
+
+---
+
 ## 2026-11-12 — Sessie 20: Huizen v3 ronde 3, daarna muren/torens/kasteel v3
 - **Keten van sessie 19 afgerond** (23:08): 9 importrondes van 28, 245 huizen, 0 mislukt. Opnames in het spel
   (`HighresScreenshot00499-503`): v3-balken, kalk/leem, ramen en deuren in de muur zien er goed uit; geen doorkijk.
