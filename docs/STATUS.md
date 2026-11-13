@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-13) **Prestatie:** druk op Play (start nu als apart venster) of dubbelklik `Speel Exoworld.bat` in de projectmap
+  (zonder editor = snelst). Hoeveel fps heb je nu? Gemeten los: ~48 fps op 1440p op de Markt; in de editor-viewport was
+  het ~10 fps. Wil je toch in de editor spelen: kies dat via het pijltje naast Play.
 - (2026-11-13) **Zijstraten:** nieuwe aangestampte aarde (grijsbruin met stro, geen hoefpatroon meer). Loop door een
   zijstraat bij de herberg en zeg of het te licht/droog is (`Tint_Pad` in het materiaal). Zie `docs/lookdev/grond_aangestampt.jpg`.
 - (2026-11-13) **Stadspoorten 's nachts dicht:** `ew.Time 21.4 20` bij de Dijkpoort (stadszijde): de deuren draaien dicht,
@@ -159,6 +162,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-13 (sessie 21, prestatie):** de ~10 fps kwamen van spelen in de editor (GPU 35 ms, VRAM 7,3/8 GB); Play start
+nu het spel als apart proces, plus `Speel Exoworld.bat`. Los: 48-50 fps (7-11: 59). Volgende: lichtere NPC-AnimBP, Mass,
+wolken, VRAM (`docs/perf/2026-11-13_noodstop_10fps.md`), daarna poorten v3.
 **Stand 2026-11-13 (sessie 21):** eigen textuur **aangestampte aarde** (stro, mest, grind) in de zijstraten, in het spel
 bekeken; **smid hamert** op het aambeeld (`AS_EW_Smid_Hameren`, `make_smith_anim.py`); nieuw testcommando `ew.Cam x y z
 pitch yaw [fov]` (losse camera, speler verborgen) voor opnames. **Handen op het MetaHuman-lichaam** staan nu op de plek

@@ -284,6 +284,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
 ### FASE 2 — De wereld van 1500  ·  *Mijlpaal M2: "Een dorp bij dageraad"*
 
+#### Prestatie-noodstop 2026-11-13 — vóór al het andere *(toegevoegd 2026-11-13, gebruiker: "ik speel het spel op misschien 10 fps, ik denk dat we moeten kijken naar optimalisatie")*
+- [x] **Meten** (verslag `docs/perf/2026-11-13_noodstop_10fps.md`): los (-game) 48-50 fps (7-11: 59); in de editor (Play)
+      GPU 35 ms, game thread 29 ms, VRAM 7,3 van 8 GB -> de ~10 fps komen van spelen in de editor. NPC's kosten los 6 ms
+      game thread; gras en begroeiing nauwelijks.
+- [x] **Play start het spel als apart proces** (Standalone, `Config/DefaultEditorPerProjectUserSettings.ini`) en
+      `Speel Exoworld.bat` start Hattem zonder editor. Gebruiker bevestigt nog de fps.
+- [ ] **Terug naar 60 fps los:** NPC's een lichtere AnimBP dan GASP-motion-matching (2,7 ms); Mass (1,1 ms) uitzoeken;
+      wolken 2,9 ms GPU (met de gebruiker afwegen); VRAM onder 6 GB. *Geprobeerd en teruggedraaid:* NPC-MetaHumans op
+      gedwongen lagere LOD (44 i.p.v. 48 fps).
+
 #### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
 - [x] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar
       1/2, meshes lopen in elkaar over, dit huis klipt door de muur, Ik snap dit gebouw nog niet)

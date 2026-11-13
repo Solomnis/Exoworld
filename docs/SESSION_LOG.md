@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken, stadspoorten, poortwachters
+## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken, stadspoorten, poortwachters, prestatie
 - **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
   ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
   steentjes, deels onder de aarde) en 620 strohalmen (PIL, getekend op dubbele maat en negen keer verschoven, zodat
@@ -62,6 +62,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   hokje hoorde bij `SM_Huis_006290`. De tuincontrole keek alleen naar gebouwen ("omsloten" = 14/16 stralen raken een
   gebouw, en voor de poort is dat zo). Nu ook afstand tot de NWB-hartlijnen en de poorten; `huizen_v2.json` voor/na
   vergeleken: 3 huizen anders, alleen die geimporteerd. Speler loopt nu van de stad door de Dijkpoort.
+- **Prestatie-noodstop** (gebruiker: "misschien 10 fps"): verslag `docs/perf/2026-11-13_noodstop_10fps.md`. Los 48-50 fps;
+  in de editor GPU 35 ms en VRAM 7,3/8 GB -> Play nu als apart proces + `Speel Exoworld.bat`. Gereedschap: `pie_test.py
+  --atfile` (getimede commando's; `py` splitst argumenten op spaties, ook binnen quotes), Unreal Insights zonder venster:
+  `-trace=cpu,gpu,frame -statnamedevents -tracefile=...` en daarna `UnrealInsights.exe -OpenTraceFile=... -NoUI -AutoQuit
+  -ExecOnAnalysisCompleteCmd="TimingInsights.ExportTimerStatistics <csv> -threads=GameThread -startTime=55 -endTime=65"`
+  (de tijd telt vanaf de start van het programma; spelen begon rond 55 s).
+- **Les:** een editor op de achtergrond tekent 3 beelden per seconde (frametijd vast op 333 ms) — dat is geen meting.
+- **Les:** NPC-MetaHumans op een gedwongen lagere LOD maakten het duurder (44 i.p.v. 48 fps, aan/uit met dezelfde build
+  gemeten); teruggedraaid. Altijd A/B meten, ook als het "zeker" helpt.
 - Unreal-runs: `setup_landscape_material.py`, `import_assets.py`/`make_smith_anim.py`/`setup_npcs.py` (proving en
   hattem), `setup_metahuman_hands.py`, `measure_seated_anims.py`, `import_assets.py --filter SM_Poort_`,
   `setup_hattem_gates.py`. Logs in de scratchpad van de sessie.
