@@ -68,6 +68,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `-trace=cpu,gpu,frame -statnamedevents -tracefile=...` en daarna `UnrealInsights.exe -OpenTraceFile=... -NoUI -AutoQuit
   -ExecOnAnalysisCompleteCmd="TimingInsights.ExportTimerStatistics <csv> -threads=GameThread -startTime=55 -endTime=65"`
   (de tijd telt vanaf de start van het programma; spelen begon rond 55 s).
+- **Prestatie stap 1:** A/B-reeks (zie verslag): NPC-haar als kaarten (`SetUseCards`, alleen met dagritme), NPC-LOD
+  12/30 m, MassGameplay/MassAI uit (`ExoWorld.uproject`; editor en Hattem laden zonder fouten). Los 54-55 fps, VRAM 5,2 GB.
+  Wolken kosten ~3 ms GPU maar goedkopere instellingen (kwart resolutie, minder stappen, AO 256) gaven niets.
 - **Les:** een editor op de achtergrond tekent 3 beelden per seconde (frametijd vast op 333 ms) — dat is geen meting.
 - **Les:** NPC-MetaHumans op een gedwongen lagere LOD maakten het duurder (44 i.p.v. 48 fps, aan/uit met dezelfde build
   gemeten); teruggedraaid. Altijd A/B meten, ook als het "zeker" helpt.

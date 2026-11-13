@@ -290,9 +290,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       game thread; gras en begroeiing nauwelijks.
 - [x] **Play start het spel als apart proces** (Standalone, `Config/DefaultEditorPerProjectUserSettings.ini`) en
       `Speel Exoworld.bat` start Hattem zonder editor. Gebruiker bevestigt nog de fps.
-- [ ] **Terug naar 60 fps los:** NPC's een lichtere AnimBP dan GASP-motion-matching (2,7 ms); Mass (1,1 ms) uitzoeken;
-      wolken 2,9 ms GPU (met de gebruiker afwegen); VRAM onder 6 GB. *Geprobeerd en teruggedraaid:* NPC-MetaHumans op
-      gedwongen lagere LOD (44 i.p.v. 48 fps).
+- [x] *(2026-11-13)* **Stap 1 naar 60 fps los: 48-50 -> 54-55 fps, VRAM 6,7 -> 5,2 GB:** NPC-haar als kaarten, NPC-animatie
+      volle detail tot 12 m, Mass-plugins uit (0,7 ms voor niets). *Teruggedraaid:* NPC-MetaHumans op gedwongen lagere LOD
+      (44 i.p.v. 48 fps). Zie het verslag voor alle A/B-metingen.
+- [ ] **Stap 2 naar 60 fps los:** render thread ~18 ms (wacht op zichtbaarheid: uitzoeken welke objecten), wolkenmateriaal
+      goedkoper (wolken kosten ~3 ms GPU), eventueel een lichtere NPC-AnimBP dan GASP-motion-matching.
 
 #### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
 - [x] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar

@@ -2,6 +2,8 @@
 
 #include "Animation/AnimInstance.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "EWDailyRoutineComponent.h"
+#include "GroomComponent.h"
 #include "Engine/AssetManager.h"
 #include "Engine/StreamableManager.h"
 #include "Engine/World.h"
@@ -228,6 +230,16 @@ bool UEWAppearanceComponent::SetAppearance(int32 Index)
 	// Mannequin onzichtbaar (alleen zichzelf, niet het uiterlijk eronder), maar de pose blijft altijd berekend.
 	Mesh->SetVisibility(false, false);
 	Mesh->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	// NPC's (met dagritme): haar als kaarten i.p.v. strands. Gemeten op de Markt (2026-11-13): strands uit = GPU en render
+	// thread elk ~1 ms minder voor 13 NPC's. De speler houdt strands (close-ups).
+	if (GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>())
+	{
+		TInlineComponentArray<UGroomComponent*> Grooms(NewActor);
+		for (UGroomComponent* Groom : Grooms)
+		{
+			Groom->SetUseCards(true);
+		}
+	}
 	Current = Index;
 	ApplyAnimDetail();
 	UE_LOG(LogExoworld, Display, TEXT("[EW] uiterlijk: %s (%d)"), *Appearance.Name.ToString(), Index);

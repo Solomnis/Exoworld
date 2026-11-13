@@ -37,9 +37,10 @@
 static TAutoConsoleVariable<bool> CVarEWWaterDebug(TEXT("ew.WaterDebug"), false, TEXT("Waterdiepte en waadsnelheid in beeld tonen."));
 static TAutoConsoleVariable<bool> CVarEWNPCLOD(TEXT("ew.NPCLOD"), true,
 	TEXT("Animatiedetail van NPC's naar afstand en zichtbaarheid (1) of altijd volledig (0)."));
-static TAutoConsoleVariable<float> CVarEWNPCLODNear(TEXT("ew.NPCLODNear"), 2500.f,
+// 2026-11-13: 2500/6000 -> 1200/3000 (Markt: game thread -1,3 ms; 30 Hz vanaf 12 m valt op loopafstand niet op)
+static TAutoConsoleVariable<float> CVarEWNPCLODNear(TEXT("ew.NPCLODNear"), 1200.f,
 	TEXT("NPC-LOD: tot deze afstand (cm) tot de camera volledig animatiedetail, daarna 30 Hz."));
-static TAutoConsoleVariable<float> CVarEWNPCLODFar(TEXT("ew.NPCLODFar"), 6000.f,
+static TAutoConsoleVariable<float> CVarEWNPCLODFar(TEXT("ew.NPCLODFar"), 3000.f,
 	TEXT("NPC-LOD: vanaf deze afstand (cm) tot de camera 15 Hz. Niet in beeld: 4 Hz."));
 
 AEWCharacter::AEWCharacter()

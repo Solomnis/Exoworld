@@ -52,3 +52,29 @@ A/B-metingen (-game, Markt):
 - Uitzoeken wat Mass doet (1,1 ms) en het zo nodig uitzetten.
 - Wolken: 2,9 ms GPU — met de gebruiker afwegen (wolkenschaduw is zichtbaar).
 - VRAM onder 6 GB houden (texture pool, MetaHuman-texturen van NPC's).
+
+## Vervolg (zelfde dag): los van 48-50 naar 54-55 fps
+
+A/B op de Markt (basis 52-53 fps; ruis ~1 fps):
+
+| Variant | fps | Opmerking |
+|---|---:|---|
+| `ew.NPCLODNear 1000`, `ew.NPCLODFar 2500` | 52 | game thread -1,3 ms, maar het beeld wacht op render thread/GPU |
+| `r.HairStrands.Enable 0` | 56 | GPU en render thread elk ~1 ms minder |
+| `ShowFlag.Particles 0` | 52 | geen winst |
+| `r.VolumetricCloud 0` | 61 | GPU -3,2 ms; alleen ter vergelijking (wolken blijven) |
+| `r.VolumetricRenderTarget.Mode 2` | 46 | slechter |
+| minder wolkenstappen (view 384, reflectie 32) | 53 | geen winst |
+| wolken-AO 256 (+ schaduwstappen 32) | 53-54 | marginaal, niet ingevoerd |
+
+Ingevoerd:
+- NPC-haar als kaarten (`UGroomComponent::SetUseCards`, alleen personages met een dagritme; de speler houdt strands).
+  Close-up: `docs/lookdev/npc_haar_kaarten.jpg` — vol haar, baard en wenkbrauwen.
+- NPC-animatie: volle detail tot 12 m (was 25), 15 Hz vanaf 30 m (was 60).
+- Plugins MassGameplay en MassAI uit (draaiden zonder entiteiten: 0,7 ms); weer aanzetten bij de Mass-menigte.
+
+Resultaat (twee metingen): **54 en 55 fps**, game thread 10 ms, render thread 18 ms, GPU 16,8-17,3 ms,
+**VRAM-piek 5,2 GB** (was 6,7 GB: het strands-haar van 13 NPC's).
+
+Nog over: render thread ~18 ms (wacht op zichtbaarheid), wolken ~3 ms GPU (alleen goedkoper met een ander
+wolkenmateriaal), TSR 2,7 ms.

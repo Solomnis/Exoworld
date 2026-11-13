@@ -90,11 +90,11 @@
 		},
 		{
 			"Name": "MassGameplay",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "MassAI",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "ChaosCloth",
