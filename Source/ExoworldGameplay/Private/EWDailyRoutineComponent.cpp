@@ -535,19 +535,29 @@ void UEWDailyRoutineComponent::StartActivity()
 	{
 		Anim->PlaySlotAnimationAsDynamicMontage(Seq, TEXT("DefaultSlot"), 0.4f, 0.4f, 1.f, 10000);
 	}
+	if (bSeated && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].SeatedAnimation)
+	{
+		// zittend bezig (drinken aan de bank): de zit-loop vervangen zodra hij echt zit
+		if (const AEWCharacter* Sitter = Cast<AEWCharacter>(GetOwner()); Sitter && Sitter->GetSit())
+		{
+			Sitter->GetSit()->SetSeatedLoop(Stops[ActiveStop].SeatedAnimation, Stops[ActiveStop].SeatedForwardShift);
+		}
+	}
 	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh)
 	{
 		const FEWRoutineStop& Stop = Stops[ActiveStop];
+		const FName Hand = bSeated && !Stop.SeatedPropSocket.IsNone() ? Stop.SeatedPropSocket : Stop.PropSocket;
 		UEWHeldPropComponent* Prop = GetOwner()->FindComponentByClass<UEWHeldPropComponent>();
 		if (!Prop)
 		{
 			Prop = NewObject<UEWHeldPropComponent>(GetOwner(), TEXT("Rekwisiet"));
 			Prop->RegisterComponent();
 		}
-		Prop->Hold(Stop.PropMesh, Stop.PropSocket, Stop.PropAimSocket, Stop.PropOffset);
+		Prop->Hold(Stop.PropMesh, Hand, Stop.PropAimSocket, Stop.PropOffset);
 	}
-	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint met %s%s"), *GetOwner()->GetName(), *GetActivity().ToString(),
-		Seq ? *FString::Printf(TEXT(" (%s)"), *Seq->GetName()) : TEXT(""));
+	const UAnimSequenceBase* Shown = Seq ? Seq : (bSeated && Stops.IsValidIndex(ActiveStop) ? Stops[ActiveStop].SeatedAnimation.Get() : nullptr);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint met %s%s%s"), *GetOwner()->GetName(), *GetActivity().ToString(),
+		bSeated ? TEXT(" (zittend)") : TEXT(""), Shown ? *FString::Printf(TEXT(" (%s)"), *Shown->GetName()) : TEXT(""));
 }
 
 bool UEWDailyRoutineComponent::StopActivity()

@@ -92,7 +92,44 @@ void UEWSitComponent::BeginSitDown()
 	GetWorld()->GetTimerManager().SetTimer(PhaseTimer, FTimerDelegate::CreateWeakLambda(this, [this]()
 	{
 		Phase = EPhase::Seated;
+		if (CustomSeated)
+		{
+			ApplySeatedLoop();
+		}
 	}), FMath::Max(SitDownEnd, KINDA_SMALL_NUMBER), false);
+}
+
+void UEWSitComponent::SetSeatedLoop(UAnimSequenceBase* Animation, float ForwardShift)
+{
+	CustomSeated = Animation;
+	CustomShift = Animation ? ForwardShift : 0.f;
+	if (Phase == EPhase::Seated)
+	{
+		ApplySeatedLoop();
+	}
+}
+
+void UEWSitComponent::ApplySeatedLoop()
+{
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	UAnimSequenceBase* Loop = CustomSeated ? CustomSeated.Get() : SeatedAnimation.Get();
+	if (!Character || !Loop)
+	{
+		return;
+	}
+	const FEWMontagePart Parts[] = { { Loop, 0.f, 0.f, 1000 } };
+	if (UAnimInstance* Anim = Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr)
+	{
+		Anim->Montage_Play(EWMontage::Build(Parts, 0.5f, BlendTime));
+	}
+	// naar voren schuiven terwijl de animaties in elkaar overvloeien: het bekken blijft op de zitplek
+	MoveFrom = Character->GetActorLocation();
+	MoveTo = SeatedLocation + SeatedRotation.GetForwardVector() * CustomShift;
+	TurnFrom = SeatedRotation;
+	MoveDuration = 0.5f;
+	MoveElapsed = 0.f;
+	AppliedShift = CustomShift;
+	SetComponentTickEnabled(true);
 }
 
 void UEWSitComponent::StandUp()
@@ -118,8 +155,11 @@ void UEWSitComponent::StandUp()
 		Anim->Montage_Stop(BlendTime);
 	}
 
-	// een kleine stap naar voren terwijl het lichaam omhoog komt
-	MoveFrom = Character->GetActorLocation();
+	// een kleine stap naar voren terwijl het lichaam omhoog komt (vanaf de gewone zitplek, ook na een eigen zit-loop)
+	MoveFrom = Character->GetActorLocation() - SeatedRotation.GetForwardVector() * AppliedShift;
+	AppliedShift = 0.f;
+	CustomSeated = nullptr;
+	CustomShift = 0.f;
 	MoveTo = MoveFrom + SeatedRotation.GetForwardVector() * StandUpStep;
 	TurnFrom = SeatedRotation;
 	MoveDuration = 0.6f * Length;

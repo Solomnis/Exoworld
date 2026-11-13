@@ -74,6 +74,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Sit")
 	void StandUp();
 
+	/**
+	 * Vervangt de zit-loop door een eigen zittende animatie (drinken, praten aan tafel) zodra het personage zit.
+	 * ForwardShift: zoveel cm schuift de actor naar voren, voor een animatie waarin het bekken verder achter de voeten
+	 * zit dan in de gewone zit-loop (PelvisBehindRoot). Leeg = terug naar de gewone zit-loop.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Sit")
+	void SetSeatedLoop(UAnimSequenceBase* Animation, float ForwardShift = 0.f);
+
 	/** True van het begin van gaan zitten tot het einde van opstaan. */
 	UFUNCTION(BlueprintPure, Category = "Sit")
 	bool IsSeated() const { return Phase != EPhase::Idle; }
@@ -94,6 +102,13 @@ private:
 
 	void BeginSitDown();
 	void FinishStandUp();
+	void ApplySeatedLoop();
+
+	/** Eigen zit-loop (SetSeatedLoop) en hoe ver de actor daarvoor naar voren staat. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> CustomSeated;
+	float CustomShift = 0.f;
+	float AppliedShift = 0.f;
 	void SetMoveInputIgnored(bool bIgnored) const;
 	/** Zet de actor op een plek in het horizontale vlak (hoogte blijft) met een richting. */
 	void PlaceActor(const FVector& Location, const FQuat& Rotation) const;

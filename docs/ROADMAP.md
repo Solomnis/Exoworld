@@ -859,7 +859,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             Opgelost met `setup_metahuman_hands.py`: stap "Blend To Source" onder "Run IK Rig", armketens op 1 (plek en
             stand van de hand), in alle drie de retargeters (ook aangeroepen door `setup_player_metahuman_link.py`).
             Gecontroleerd: hameren op Taro (`docs/lookdev/smid_hameren_taro.jpg`), vegen, lopen en rennen.
-      - [ ] Kroes van dichtbij controleren; rekwisiet ook voor de speler.
+      - [x] *(2026-11-13)* **Kroes van dichtbij + zittend drinken:** staand (`AS_MF_drink_from_cup`) zat de kroes in het
+            gezicht (palm vlak voor de mond; kroes nu 4,5 cm naar de pinkkant, helpt maar half). Zittend drinken op de
+            bank is nu de gewone manier: `FEWRoutineStop.SeatedAnimation/SeatedForwardShift/SeatedPropSocket`,
+            `UEWSitComponent::SetSeatedLoop` (vervangt de zit-loop zodra hij zit en schuift de actor naar voren, want het
+            bekken zit in de TavernAnims 33,5 cm achter de voeten i.p.v. 16,7; gemeten met `measure_seated_anims.py`).
+            Bij de herberg: `AS_CheersAndDrink`/`2`, kroes rechts. Testkaart: zij-opname goed
+            (`docs/lookdev/npc_zittend_drinken.jpg`). Hattem nog niet in het spel bekeken.
+      - [ ] Staand drinken (geen bank vrij): kroes past niet tussen palm en mond in `AS_MF_drink_from_cup` -> kleinere
+            beker of een andere staande drink-animatie; rekwisiet ook voor de speler.
       - [ ] Werk-animaties (smid, boer): er is geen hamer-, zaai- of hak-animatie in de pakketten (alleen zitten, slapen,
             bidden, drinken, speer-idle) -> eigen animaties of een pakket; StateTree + Smart Objects-plugin i.p.v. de
             vaste lijst; banken en krukken bij meer huizen; zittend eten/drinken (nu alleen zitten).

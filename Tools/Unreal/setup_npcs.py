@@ -49,12 +49,21 @@ VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
 # van het midden van het aambeeld staan (zelfde getal als STA_AFSTAND in make_smith_anim.py), ernaar gekeerd.
 SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
 SMID_AFSTAND = 50.0
-# Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None). Zie UEWHeldPropComponent.
+# Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None[, verschuiving (x, y, z) cm]). Verschuiving in
+# het assenstelsel van het model (Z = steel/duimkant, X = van de handpalm af). Zie UEWHeldPropComponent.
 HELD = {
     "Vegen": ("SM_Prop_Bezem", "hand_l", "hand_r"),          # onderste hand links, steel naar de rechterhand
     "Smeden": ("SM_Prop_Smidshamer", "hand_r", None),
-    "Drinken": ("SM_Prop_Kroes", "hand_l", None),           # AS_MF_drink_from_cup brengt de linkerhand naar de mond
+    # AS_MF_drink_from_cup brengt de linkerhand naar de mond; de kroes 4,5 cm naar de pinkkant, zodat de rand (niet de
+    # buik) bij de lippen komt (opname 2026-11-13: de kroes zat midden in het gezicht)
+    "Drinken": ("SM_Prop_Kroes", "hand_l", None, (0.0, 0.0, -4.5)),
 }
+# Zittend drinken op de bank (TavernAnims, gemeten met measure_seated_anims.py -> Saved/anim_zitten.txt): het bekken zit
+# 33,5-34,4 cm achter de voeten, in de gewone zit-loop (AS_Sit_01) 16,7 cm -> zoveel verder naar voren. Drinkt rechts.
+ZIT_DRINKEN = [
+    ("/Game/TavernAnims/Animations/AS_CheersAndDrink", 16.8, "hand_r"),
+    ("/Game/TavernAnims/Animations/AS_CheersAndDrink2", 17.7, "hand_r"),
+]
 VEGEN_UUR = 9.0          # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
 TAVERN_WORK = {
     "Waard": "/Game/TavernAnims/Animations/AS_Bartender2",
@@ -74,7 +83,8 @@ NPCS = {
         # met rekwisieten in de hand (hamer, kroes, bezem): hier is van dichtbij te zien of de greep klopt
         ("Testboer", TESTBOER_LOOK, [(6.0, 1500 - SMID_AFSTAND, 1500, 100, "Werken", [],
                                {"held": HELD["Smeden"], "anim": SMID_ANIM, "look": (1500, 1500, 70)}),
-                              (12.0, -1500, 1500, 100, "Drinken", [], {"held": HELD["Drinken"]}),
+                              (12.0, -1500, 1500, 100, "Drinken", [],
+                               {"held": HELD["Drinken"], "seat": True, "seated": ZIT_DRINKEN[0]}),
                               (13.0, 1500, -1500, 100, "Werken"), (19.0, -1500, -1500, 100, "Slapen")]),
         ("Testvrouw", "Ada", [(7.0, -1500, -1500, 100, "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
                               (11.0, 1500, 1500, 100, "Kerk"), (15.0, -1500, 1500, 100, "Thuis")]),
@@ -219,6 +229,8 @@ def hattem_npcs():
                 via = [dorp_in, dorp_out] if outside else [dorp_out, dorp_in]
             if (x, y) == herberg_xy and act in ("Eten", "Drinken"):
                 opts["seat"] = True
+                if act == "Drinken":
+                    opts["seated"] = ZIT_DRINKEN[order.index(name) % len(ZIT_DRINKEN)]
             if (x, y) == herberg_xy and act == "Werken" and name in TAVERN_WORK:
                 opts["anim"] = TAVERN_WORK[name]
             if name == "Dienstmeid" and (x, y) == herberg_xy and hour == VEGEN_UUR:
@@ -301,7 +313,8 @@ def main():
     n = 0
     plan = hattem_npcs() if key == "hattem" else NPCS.get(key, [])
     if key == "proving":
-        FURNITURE[:] = [("aambeeld", 1500.0, 1500.0, 0.0, 0.0)]     # aambeeld voor de Testboer (hameren van dichtbij)
+        FURNITURE[:] = [("aambeeld", 1500.0, 1500.0, 0.0, 0.0),    # aambeeld voor de Testboer (hameren van dichtbij)
+                        ("bank", -1500.0, 1650.0, 0.0, -90.0)]     # bank bij zijn drinkplek (zittend drinken)
     for entry in plan:
         name, look, stops = entry[:3]
         x, y, z = entry[3] if len(entry) > 3 else (stops[0][1], stops[0][2], stops[0][3])
@@ -329,16 +342,28 @@ def main():
             opts = rest[1] if len(rest) > 1 else {}
             if opts.get("seat"):
                 s.set_editor_property("use_seat", True)
+            if opts.get("seated"):
+                sa_path, shift, sock = opts["seated"]
+                sa = unreal.load_asset(sa_path)
+                if sa:
+                    s.set_editor_property("seated_animation", sa)
+                    s.set_editor_property("seated_forward_shift", shift)
+                    s.set_editor_property("seated_prop_socket", sock)
+                else:
+                    log(f"zittende animatie niet gevonden: {sa_path}")
             if opts.get("look"):
                 s.set_editor_property("look_at", unreal.Vector(*opts["look"]))
             if opts.get("held"):
-                mesh_name, hand, other = opts["held"]
+                mesh_name, hand, other = opts["held"][:3]
+                shift = opts["held"][3] if len(opts["held"]) > 3 else None
                 prop = unreal.load_asset(f"{PROPS}/{mesh_name}")
                 if prop:
                     s.set_editor_property("prop_mesh", prop)
                     s.set_editor_property("prop_socket", hand)
                     if other:
                         s.set_editor_property("prop_aim_socket", other)
+                    if shift:
+                        s.set_editor_property("prop_offset", unreal.Transform(location=unreal.Vector(*shift)))
                 else:
                     log(f"{mesh_name} niet gevonden (eerst import_assets.py --filter SM_Prop_)")
             s.set_editor_property("activity", act)

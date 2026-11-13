@@ -53,6 +53,18 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TObjectPtr<class UAnimSequenceBase> Animation = nullptr;
 
+	/** Animatie (lus) als de NPC hier op een bank zit (bijv. drinken aan tafel); leeg = de gewone zit-loop. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	TObjectPtr<class UAnimSequenceBase> SeatedAnimation = nullptr;
+
+	/** Zoveel cm verder naar voren dan de gewone zit-loop (het bekken van SeatedAnimation zit verder achter de voeten). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine", meta = (Units = "cm"))
+	float SeatedForwardShift = 0.f;
+
+	/** Hand voor het rekwisiet als de NPC zit (zittende animaties gebruiken soms de andere hand); leeg = PropSocket. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
+	FName SeatedPropSocket = NAME_None;
+
 	/** Rekwisiet in de hand zolang de NPC hier bezig is (bezem, hamer, kroes); leeg = niets. Zie UEWHeldPropComponent. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
 	TObjectPtr<class UStaticMesh> PropMesh = nullptr;

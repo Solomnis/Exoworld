@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman
+## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken
 - **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
   ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
   steentjes, deels onder de aarde) en 620 strohalmen (PIL, getekend op dubbele maat en negen keer verschoven, zodat
@@ -36,8 +36,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Les (opnames van lopende NPC's):** `ew.Time` springen zet NPC's direct op hun stop, en de klok loopt tijdens het
   laden (~18 s) al door; een NPC onderweg vastleggen lukt zo niet. Voor armen tijdens het lopen: `ew.TestWalk` met de
   speler (zelfde lichaam).
+- **Kroes:** staand drinken (`AS_MF_drink_from_cup`) houdt de palm vlak voor de mond; een kroes van 8 cm past daar niet
+  (zit in het gezicht, ook met 4,5 cm verschuiving via `PropOffset`, nu als 4e veld in `HELD`). Daarom **zittend drinken**:
+  `measure_seated_anims.py` (bekken/voeten/handen t.o.v. de wortel -> `Saved/anim_zitten.txt`) liet zien dat de
+  TavernAnims-drinkers op dezelfde zithoogte zitten (57 vs 55 cm) maar 17 cm verder achter de voeten. Nieuw:
+  `UEWSitComponent::SetSeatedLoop(anim, shift)` (na het gaan zitten de zit-loop vervangen en de actor naar voren schuiven;
+  opstaan rekent vanaf de gewone zitplek), `FEWRoutineStop.SeatedAnimation/SeatedForwardShift/SeatedPropSocket`.
+  Testkaart: bank bij de drinkplek van de Testboer; zij-opname: zit op de bank, kroes rechts, rand bij de mond.
 - Unreal-runs: `setup_landscape_material.py`, `import_assets.py`/`make_smith_anim.py`/`setup_npcs.py` (proving en
-  hattem), `setup_metahuman_hands.py`. Logs in de scratchpad van de sessie.
+  hattem), `setup_metahuman_hands.py`, `measure_seated_anims.py`. Logs in de scratchpad van de sessie.
 
 ---
 
