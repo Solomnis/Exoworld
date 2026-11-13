@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken, stadspoorten
+## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken, stadspoorten, poortwachters
 - **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
   ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
   steentjes, deels onder de aarde) en 620 strohalmen (PIL, getekend op dubbele maat en negen keer verschoven, zodat
@@ -53,6 +53,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   generator nu L langs -Y (Blender).
 - **Les: tijdsprong en dagritme.** Direct na `ew.Time` staat het dagritme van een NPC nog een tel op de oude stop; de
   poort zag de wacht nog en ging dicht. Nu moet de wacht twee keer (1 s ertussen) gezien worden.
+- **Poortwachters:** `AS_Spear_Idle` gemeten (`measure_seated_anims.py --anims ... --out`): benen 68 cm uit elkaar,
+  bekken op 81 cm, handen 80 cm uit elkaar = gevechtshouding. Eigen houding `make_guard_anim.py` (laadt de functies van
+  `make_smith_anim.py` met runpy, run_name "ew_lib"). Steel volgde eerst 14 graden achterover en het blad wees naar achteren
+  (beide uit een zij-opname gecorrigeerd: `STEEL_VOOROVER`, blad naar +Y in Blender); voet van de steel met
+  `PropOffset` -23 cm op de grond gezet (twee grondopnames). Testwacht op de testkaart bij (-1000, -1000).
+- **Moestuin op straat:** `list_actors_near.py` (actors rond een punt, ook World Partition) vond geen los object: het
+  hokje hoorde bij `SM_Huis_006290`. De tuincontrole keek alleen naar gebouwen ("omsloten" = 14/16 stralen raken een
+  gebouw, en voor de poort is dat zo). Nu ook afstand tot de NWB-hartlijnen en de poorten; `huizen_v2.json` voor/na
+  vergeleken: 3 huizen anders, alleen die geimporteerd. Speler loopt nu van de stad door de Dijkpoort.
 - Unreal-runs: `setup_landscape_material.py`, `import_assets.py`/`make_smith_anim.py`/`setup_npcs.py` (proving en
   hattem), `setup_metahuman_hands.py`, `measure_seated_anims.py`, `import_assets.py --filter SM_Poort_`,
   `setup_hattem_gates.py`. Logs in de scratchpad van de sessie.

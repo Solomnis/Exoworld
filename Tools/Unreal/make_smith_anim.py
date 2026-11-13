@@ -403,8 +403,10 @@ def main():
         unreal.log_warning(f"[EW] hameren: {line}")
 
 
-try:
-    main()
-except Exception as e:  # noqa: BLE001
-    import traceback
-    unreal.log_error(f"[EW] hameren mislukt: {e}\n{traceback.format_exc()}")
+# make_guard_anim.py laadt dit bestand met runpy (run_name "ew_lib") voor de reken- en skeletfuncties
+if __name__ != "ew_lib":
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        unreal.log_error(f"[EW] hameren mislukt: {e}\n{traceback.format_exc()}")

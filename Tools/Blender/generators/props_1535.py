@@ -13,6 +13,7 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Kaars        kaars op een ijzeren pin met druppelschaal
   SM_Prop_Bank         eiken schragenbank, 1,6 m lang (langs Y), zithoogte 45 cm; voor AEWSeat (NPC's en speler zitten erop)
   SM_Prop_Aambeeld     ijzeren aambeeld met hoorn (+X) op een eiken blok, baan op 72 cm
+  SM_Prop_Hellebaard   hellebaard van een poortwachter, greep in de oorsprong (steel langs +Z, blad naar +Y)
   SM_Prop_Bezem, SM_Prop_Smidshamer, SM_Prop_Kroes   in de hand van een NPC (UEWHeldPropComponent): steel langs +Z,
                        oorsprong op de plek van de (onderste) hand
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
@@ -34,6 +35,7 @@ from scale_refs import reset_scene, material  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Props/Props_1535.blend"
+HELLEBAARD_ONDER = 1.08          # m steel onder de greep (= hoogte van de greep in AS_EW_Wacht_Hellebaard)
 
 
 def bm_box(x0, x1, y0, y1, z0, z1):
@@ -323,6 +325,36 @@ def handwerk():
     a.done()
 
 
+def hellebaard():
+    """Hellebaard van een poortwachter (Zwitsers/Duits type rond 1500): essen steel van 2,2 m, ijzeren voet, kop met
+    bijlblad, achterpunt (haak) en steekpunt, langetten langs de steel. Oorsprong = de greep (rechterhand van de wacht,
+    AS_EW_Wacht_Hellebaard): de steel loopt langs +Z, de voet staat op HELLEBAARD_ONDER onder de greep. Het blad wijst
+    naar +Y (Blender): in de hand naar voren."""
+    a = Asset("SM_Prop_Hellebaard")
+    lo, hi = -HELLEBAARD_ONDER, 2.2 - HELLEBAARD_ONDER
+    k0 = hi - 0.42                                         # onderkant van de kop
+    a.add("MI_Eiken", lathe([(0.016, lo + 0.06), (0.017, 0.0), (0.016, k0 + 0.2)], seg=8, cap_top=True), "keep")
+    a.add("MI_IJzer", lathe([(0.019, lo), (0.021, lo + 0.07)], seg=8, cap_top=True), "keep")             # voet (dop)
+    a.add("MI_IJzer", lathe([(0.021, k0 + 0.1), (0.02, k0 + 0.22)], seg=8, cap_top=True), "keep")         # huls
+    for sx in (-1, 1):                                                                              # langetten
+        a.add("MI_IJzer", bm_box(sx * 0.016, sx * 0.02, -0.006, 0.006, k0 - 0.25, k0 + 0.12))
+    # bijlblad naar +Y (Blender) = naar voren in de hand van de wacht (gezien op de testkaart 2026-11-13: met -Y wees
+    # het blad naar achteren); breed en iets hol naar de snede (drie convexe stukken)
+    blade = [((0.02, 0.07), (k0 + 0.12, k0 + 0.3), (k0 + 0.1, k0 + 0.32)),
+             ((0.07, 0.13), (k0 + 0.1, k0 + 0.32), (k0 + 0.06, k0 + 0.33)),
+             ((0.13, 0.19), (k0 + 0.06, k0 + 0.33), (k0 + 0.02, k0 + 0.36))]
+    for (y0, y1), (za0, za1), (zb0, zb1) in blade:
+        a.add("MI_IJzer", bm_hull([(x, y0, z) for x in (-0.004, 0.004) for z in (za0, za1)] +
+                                  [(x, y1, z) for x in (-0.003, 0.003) for z in (zb0, zb1)]))
+    # achterpunt (haak), naar achteren (-Y) en iets omlaag
+    a.add("MI_IJzer", bm_hull([(x, -0.02, z) for x in (-0.006, 0.006) for z in (k0 + 0.18, k0 + 0.25)] +
+                              [(0.0, -0.17, k0 + 0.15)]))
+    # steekpunt: vierkant, taps
+    a.add("MI_IJzer", bm_hull([(x, y, k0 + 0.22) for x in (-0.012, 0.012) for y in (-0.012, 0.012)] + [(0.0, 0.0, hi)]))
+    a.ucx(bm_box(-0.02, 0.02, -0.02, 0.02, lo, hi))
+    a.done()
+
+
 def kaars():
     a = Asset("SM_Prop_Kaars")
     a.add("MI_IJzer", lathe([(0.06, 0.0), (0.06, 0.012), (0.01, 0.02), (0.008, 0.12), (0.05, 0.13), (0.05, 0.14),
@@ -379,7 +411,7 @@ def build():
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
-               handwerk):
+               handwerk, hellebaard):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

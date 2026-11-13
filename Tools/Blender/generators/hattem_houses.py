@@ -58,6 +58,11 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "Art/Terrain/Hattem_1535/blockout.json"
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Huizen.blend"
 PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetprints, weggelaten panden, tuinen
+NWB = ROOT / "Art/Terrain/Hattem_raw/nwb.json"                # straat-hartlijnen (Tools/Terrain/build_hattem_landmask.py)
+# Tuinen niet op straat (2026-11-13: de moestuin van 006290 stond midden in de straat voor de Dijkpoort en hield de
+# speler en de poortwachter tegen): afstand tot de hartlijn van een straat binnen de muur, en vrij voor elke poort.
+GARDEN_STREET_CLEAR = 2.8
+GARDEN_GATE_CLEAR = 14.0
 
 T_WALL = 0.33            # anderhalfsteens muur
 GARDEN_CLEAR = 0.1       # m: tuin (vlechtheg/bedden) niet over andere panden (rijhuizen: zijburen op 0,15 m)
@@ -514,10 +519,43 @@ def reach_map(data, polys, res=0.25, margin=0.45):
     return reachable
 
 
+def street_segments(data):
+    """Stukken (a, b) van de straat-hartlijnen binnen de stadsmuur (NWB); leeg als het bestand er niet is."""
+    if not NWB.exists():
+        print("[EW] waarschuwing: geen nwb.json, tuinen alleen op afstand van gebouwen")
+        return []
+    ring = data["ring"]
+
+    def inside(x, y):
+        c = False
+        for k in range(len(ring)):
+            (xa, ya), (xb, yb) = ring[k], ring[(k + 1) % len(ring)]
+            if (ya > y) != (yb > y) and x < xa + (y - ya) * (xb - xa) / (yb - ya):
+                c = not c
+        return c
+    segs = []
+    for f in json.loads(NWB.read_text(encoding="utf-8"))["features"]:
+        g = f["geometry"]
+        for line in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]):
+            pts = [(q[0], q[1]) for q in line]
+            if sum(inside(*q) for q in pts) >= max(1, len(pts) // 2):
+                segs += list(zip(pts, pts[1:]))
+    return segs
+
+
+def seg_dist(q, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 < 1e-9 else max(0.0, min(1.0, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / L2))
+    return math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy)
+
+
 def plan_footprints(data):
     """Per pand: bijgesneden rechthoek (lokaal, straat = +X), weggelaten of niet, vrije ruimte per zijde en tuinen."""
     houses = data["houses"]
     static = static_obstacles(data)
+    streets = street_segments(data)
+    gate_pts = [g["pos"] for g in data["gates"]]
     rank = {h["id"]: i for i, h in enumerate(sorted(houses, key=lambda h: (h["length"] * h["width"], h["id"])))}
     boxes = {h["id"]: [-h["length"] / 2, h["length"] / 2, -h["width"] / 2, h["width"] / 2] for h in houses}
     trims = {h["id"]: [] for h in houses}
@@ -644,14 +682,22 @@ def plan_footprints(data):
             continue
         x0, x1, y0, y1 = inf["box"]
         others = [q for i, q in keepout.items() if i != h["id"] and math.dist(q[0], from_local(h, 0, 0)) < 60]
+        hc = from_local(h, 0, 0)
+        near_segs = [sg for sg in streets if seg_dist(hc, *sg) < 40.0]
+        near_gate = any(math.dist(hc, gp) < GARDEN_GATE_CLEAR + 30.0 for gp in gate_pts)
 
         def garden_free(ra, rb, rc, rd):
-            """Ligt de tuinrechthoek (lokaal u ra..rb, v rc..rd) overal buiten de keep-out van andere panden?"""
+            """Ligt de tuinrechthoek (lokaal u ra..rb, v rc..rd) overal buiten de keep-out van andere panden, van de
+            straten en van de ruimte voor de poorten?"""
             nu, nv = max(2, int((rb - ra) / 0.4) + 1), max(2, int((rd - rc) / 0.4) + 1)
             for i in range(nu):
                 for j in range(nv):
                     q = from_local(h, ra + (rb - ra) * i / (nu - 1), rc + (rd - rc) * j / (nv - 1))
                     if any(in_convex(o, q) for o in others):
+                        return False
+                    if any(seg_dist(q, *sg) < GARDEN_STREET_CLEAR for sg in near_segs):
+                        return False
+                    if near_gate and any(math.dist(q, gp) < GARDEN_GATE_CLEAR for gp in gate_pts):
                         return False
             return True
         obs = [to_local(h, q) for _, q in static] + [to_local(h, rects[o["id"]]) for o in houses

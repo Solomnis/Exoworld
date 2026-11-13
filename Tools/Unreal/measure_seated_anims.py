@@ -2,8 +2,10 @@
 t.o.v. de wortel, in de ruimte van de animatie (cm), gemiddeld en min/max over 24 beelden.
 Doel: weten of een zittende animatie op dezelfde zitplek past (zelfde bekkenhoogte en -afstand achter de voeten).
 
-Gebruik (editor): py "<repo>/Tools/Unreal/measure_seated_anims.py"   -> Saved/anim_zitten.txt
+Gebruik (editor): py "<repo>/Tools/Unreal/measure_seated_anims.py" [--anims pad1,pad2 --out naam.txt]
+                  -> Saved/anim_zitten.txt (of Saved/<naam>); werkt voor elke animatie (ook staand)
 """
+import sys
 from pathlib import Path
 
 import unreal
@@ -15,7 +17,10 @@ ANIMS = [
     "/Game/TavernAnims/Animations/AS_CheersAndDrink2",
     "/Game/TavernAnims/Animations/AS_CheersAndDrink3",
 ]
-BONES = ["pelvis", "foot_l", "foot_r", "hand_l", "hand_r", "head"]
+if "--anims" in sys.argv:
+    ANIMS = sys.argv[sys.argv.index("--anims") + 1].split(",")
+OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "anim_zitten.txt"
+BONES = ["pelvis", "foot_l", "foot_r", "hand_l", "hand_r", "head", "middle_01_l", "middle_01_r"]
 APE = unreal.AnimPoseExtensions
 
 
@@ -43,8 +48,8 @@ def main():
             hi = [max(p[k] for p in pts) for k in range(3)]
             lines.append(f"  {b:8s} gem ({mean[0]:6.1f},{mean[1]:6.1f},{mean[2]:6.1f})  "
                          f"min ({lo[0]:6.1f},{lo[1]:6.1f},{lo[2]:6.1f})  max ({hi[0]:6.1f},{hi[1]:6.1f},{hi[2]:6.1f})")
-    (REPO / "Saved/anim_zitten.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    unreal.log_warning("[EW] zitmeting klaar: Saved/anim_zitten.txt")
+    (REPO / "Saved" / OUT).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    unreal.log_warning(f"[EW] animatiemeting klaar: Saved/{OUT}")
 
 
 main()

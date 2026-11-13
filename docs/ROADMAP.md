@@ -889,8 +889,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             `setup_hattem_gates.py` zet alle zes poorten neer; wachters blijven tot 22 uur. Getest: dicht/open op de klok,
             bewaakte poort blijft open zonder wacht, speler 's nachts tegengehouden en overdag erdoor.
             Console `ew.Gates`, cvar `ew.GateForce`. Opnames: `docs/lookdev/poort_dijkpoort_dicht.jpg`.
-      - [ ] Wachters doen nog niets zichtbaars bij het sluiten (geen duw-/hijs-animatie, geen hellebaard); 's nachts
-            binnenkomen met een reden/omkoping (dialoog, fase 6); wachters voor de andere vier poorten.
+      - [x] *(2026-11-13)* **Wachters met hellebaard:** `SM_Prop_Hellebaard` (`props_1535.py`: essen steel 2,2 m, bijlblad,
+            haak, steekpunt, langetten) en een eigen wachthouding `AS_EW_Wacht_Hellebaard` (`make_guard_anim.py`, op de
+            rekenfuncties van `make_smith_anim.py`; `AS_Spear_Idle` bleek een gevechtshouding). Steel rechtop naast het
+            lichaam, voet op de grond (gemeten met grondopnames), blad naar voren. Wachtpost 5 m binnen de poort en 2,2 m
+            opzij van de weg, kijkt naar de poortopening. Opname: `docs/lookdev/poortwachter_hellebaard.jpg`.
+      - [x] *(2026-11-13, gevonden bij de wachters)* **Moestuin midden in de straat voor de Dijkpoort** (de "zandkleurige
+            platen" uit STATUS 12-11 = moestuinbedden met vlechtheg van huis 006290): hield de speler en de wacht tegen.
+            `hattem_houses.py`: tuinen ook 2,8 m van elke straat-hartlijn (NWB) en 14 m van elke poort; 3 huizen verloren
+            hun tuin (005832, 006290, 006479), opnieuw geïmporteerd. Speler loopt nu van de stad door de Dijkpoort.
+      - [ ] Wachters doen nog niets zichtbaars bij het sluiten (duwen/hijsen); 's nachts binnenkomen met een
+            reden/omkoping (dialoog, fase 6); wachters voor de andere vier poorten.
 - [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
 - [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
 - [ ] **MotionBricks (NVIDIA) uitproberen** voor extra/betere animaties

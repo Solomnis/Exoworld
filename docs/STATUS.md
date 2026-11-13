@@ -165,14 +165,15 @@ pitch yaw [fov]` (losse camera, speler verborgen) voor opnames. **Handen op het 
 van de mannequin-handen (`setup_metahuman_hands.py`): de hamer komt op het aambeeld, ook met Taro. **Zittend drinken**
 op de bank (proosten en drinken met een kroes, `SeatedAnimation` per stop). **Stadspoorten gaan 's avonds dicht**
 (`AEWGate`, `setup_hattem_gates.py`): deuren en valhek, bij Dijkpoort en Hoenwaard alleen als de wacht er staat.
-Volgende: wachters zichtbaar laten sluiten (animatie, hellebaard), daarna poorten v3.
+**Poortwachters** staan met een hellebaard opzij van de weg; de moestuin die de straat voor de Dijkpoort blokkeerde
+is weg (tuinen blijven nu van straten en poorten af). Volgende: poorten v3 (5 blokmodel-poorten echt bouwen).
 **Stand 2026-11-12 (sessie 20, vervolg 5):** rekwisiet in de hand (`UEWHeldPropComponent`: bezem, hamer, kroes);
 Motifect-animaties hersteld (wortelbot) en opnieuw omgezet; drinken staand. Testkaart `L_Proving_Flat` heeft twee
 test-NPC's met rekwisieten (`ew.Time 8` vegen en hamer, `ew.Time 12.05` drinken). Volgende: eigen textuur voor de
 aangestampte grond, slaan-animatie voor de smid, poorten v3.
 **Stand 2026-11-12 (sessie 20, vervolg 4):** Motifect-animaties omgezet (26 stuks, `AS_MF_*`); markt: vijf
 praatgebaren; dienstmeid veegt 9-11 uur voor de herberg (zonder bezem, alleen van ver gezien). Volgende: rekwisiet in
-de hand (bezem, hamer), eigen textuur voor de aangestampte grond, poorten v3. Gezien in een opname: zandkleurige vlakke
+de hand (bezem, hamer), eigen textuur voor de aangestampte grond, poorten v3. (Opgelost 2026-11-13: moestuin op straat.) Gezien in een opname: zandkleurige vlakke
 platen (omheining?) in de straat bij de herberg rond (5700, -9900) -> uitzoeken.
 **Stand 2026-11-12 (sessie 20, vervolg 3):** nieuwe animaties (TavernAnims: waard/dienstmeid tappen, praten op de
 markt) en **grond v2** (straatkeien op Markt en hoofdstraten, karrensporen op alle wegen, rafelige padranden). Bekeken

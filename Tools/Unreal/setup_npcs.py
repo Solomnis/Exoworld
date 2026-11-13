@@ -30,6 +30,8 @@ ACTIVITY_ANIMS = {
     # was AS_DrinkingWineFromGlass: dat is een zittende animatie (NPC zat in de lucht, gezien op de testkaart 2026-11-12)
     "Drinken": "/Game/Exoworld/Shared/Animations/Motifect/AS_MF_drink_from_cup",      # staand, drinkt met links
     "Markt": "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",          # staand praten met handgebaren
+    # poortwachter: rechtop met de hellebaard rechtop in de rechterhand (eigen animatie, make_guard_anim.py, 2026-11-13)
+    "Wacht": "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Wacht_Hellebaard",
 }
 # Werken in de herberg: tap-animaties (staand, handen op tapkasthoogte); per NPC een andere (TavernAnims, 2026-11-12;
 # gemeten met setup_anim_packs.py: heup 94-95 cm = staand). De zittende TavernAnims (AtTheTable, PlayingCards) wachten
@@ -54,6 +56,9 @@ SMID_AFSTAND = 50.0
 HELD = {
     "Vegen": ("SM_Prop_Bezem", "hand_l", "hand_r"),          # onderste hand links, steel naar de rechterhand
     "Smeden": ("SM_Prop_Smidshamer", "hand_r", None),
+    # hellebaard: de voet van de steel moet op de grond staan; de greep zit in AS_EW_Wacht_Hellebaard op de hoogte uit
+    # Saved/anim_wacht.txt, de steel in props_1535.py is HELLEBAARD_ONDER lang onder de greep -> verschil hier (cm, +Z = omhoog)
+    "Wacht": ("SM_Prop_Hellebaard", "hand_r", None, (0.0, 0.0, -23.0)),   # greep 117,5 cm, steel 108 cm; op het lichaam ~13 cm lager (grondopnames)
     # AS_MF_drink_from_cup brengt de linkerhand naar de mond; de kroes 4,5 cm naar de pinkkant, zodat de rand (niet de
     # buik) bij de lippen komt (opname 2026-11-13: de kroes zat midden in het gezicht)
     "Drinken": ("SM_Prop_Kroes", "hand_l", None, (0.0, 0.0, -4.5)),
@@ -86,6 +91,7 @@ NPCS = {
                               (12.0, -1500, 1500, 100, "Drinken", [],
                                {"held": HELD["Drinken"], "seat": True, "seated": ZIT_DRINKEN[0]}),
                               (13.0, 1500, -1500, 100, "Werken"), (19.0, -1500, -1500, 100, "Slapen")]),
+        ("Testwacht", "Taro", [(0.0, -1150, -1000, 100, "Wacht", [], {"held": HELD["Wacht"]})]),
         ("Testvrouw", "Ada", [(7.0, -1500, -1500, 100, "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
                               (11.0, 1500, 1500, 100, "Kerk"), (15.0, -1500, 1500, 100, "Thuis")]),
     ],
@@ -140,6 +146,15 @@ def hattem_npcs():
     erf, erf2 = inside(farm, 16.0), inside(farm2, 16.0)
     dijk, hoen, water = inside(gates["Dijkpoort"]), inside(gates["Hoenwaardsche poort"]), inside(gates["Waterpoort"], 12.0)
     molen = inside(next(t["pos"] for t in b["towers"] if t["name"] == "Molentoren"), 14.0)     # perdemolen bij de Molentoren
+
+    def post(gate_name, d=5.0, side=2.2):
+        """Wachtpost: d m binnen de poort en `side` m opzij van de weg; de wacht kijkt naar de poortopening."""
+        g = gates[gate_name]
+        c = inside(g, d)
+        ux, uy = (c[0] - g[0]) / d, (c[1] - g[1]) / d
+        return (c[0] - uy * side, c[1] + ux * side)
+    wacht_dijk, wacht_hoen = post("Dijkpoort"), post("Hoenwaardsche poort")
+    guard_gate = {"Poortwachter_Dijkpoort": "Dijkpoort", "Poortwachter_Hoenwaard": "Hoenwaardsche poort"}
     pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
 
     def stops(*items):
@@ -166,9 +181,9 @@ def hattem_npcs():
         ("Molenaar", "Taro", stops((5.5, home(22), "Thuis"), (6.5, molen, "Werken"), (12.0, home(22), "Eten"), (13.0, molen, "Werken"),
                                    (18.0, markt, "Markt"), (19.0, role["herberg"], "Drinken"), (21.0, home(22), "Slapen"))),
         # wachters blijven tot 22 uur: de poort (AEWGate) sluit om 21.30 alleen als de wacht erbij staat
-        ("Poortwachter_Dijkpoort", "Taro", stops((5.0, dijk, "Wacht"), (12.0, role["herberg"], "Eten"), (12.75, dijk, "Wacht"),
+        ("Poortwachter_Dijkpoort", "Taro", stops((5.0, wacht_dijk, "Wacht"), (12.0, role["herberg"], "Eten"), (12.75, wacht_dijk, "Wacht"),
                                                  (22.0, home(30), "Slapen"))),
-        ("Poortwachter_Hoenwaard", "Taro", stops((5.0, hoen, "Wacht"), (13.0, home(36), "Eten"), (13.75, hoen, "Wacht"),
+        ("Poortwachter_Hoenwaard", "Taro", stops((5.0, wacht_hoen, "Wacht"), (13.0, home(36), "Eten"), (13.75, wacht_hoen, "Wacht"),
                                                  (22.0, home(36), "Slapen"))),
         ("Boerin", "Ada", stops((5.0, erf2, "Werken"), (7.5, markt, "Markt"), (11.5, erf2, "Eten"), (13.0, erf2, "Werken"),
                                 (17.5, kerk, "Kerk"), (18.5, erf2, "Thuis"), (21.0, erf2, "Slapen"))),
@@ -178,7 +193,7 @@ def hattem_npcs():
         ("Dienstmeid", "Ada", stops((5.5, role["herberg"], "Werken"), (8.0, markt, "Markt"), (9.0, role["herberg"], "Werken"),
                                     (11.0, role["herberg"], "Werken"), (16.0, kerk, "Kerk"), (17.0, role["herberg"], "Werken"), (22.5, home(5), "Slapen"))),
     ]
-    spawn = {"Boer": at(*erf), "Boerin": at(*erf2), "Poortwachter_Dijkpoort": at(*dijk), "Poortwachter_Hoenwaard": at(*hoen)}
+    spawn = {"Boer": at(*erf), "Boerin": at(*erf2), "Poortwachter_Dijkpoort": at(*wacht_dijk), "Poortwachter_Hoenwaard": at(*wacht_hoen)}
 
     # Tussenpunten voor wie buiten de stad woont (boer, boerin): de brug voor de Dorppoort en een punt net binnen de poort.
     # De padzoeker ziet alleen de navmesh rond de NPC en vindt de brug over de gracht niet vanzelf (test 2026-11-12:
@@ -238,6 +253,9 @@ def hattem_npcs():
                 x, y, z = veeg_spot
                 act = "Vegen"
                 opts["anim"] = VEGEN_ANIM
+            if act == "Wacht" and name in guard_gate:
+                gx, gy, gz = at(*gates[guard_gate[name]])
+                opts["look"] = (gx, gy, gz)
             if act == "Markt":
                 opts["anim"] = MARKT_ANIMS[order.index(name) % len(MARKT_ANIMS)]
             if (x, y) == smidse_xy and act == "Werken" and name in work:
