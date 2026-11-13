@@ -78,3 +78,13 @@ Resultaat (twee metingen): **54 en 55 fps**, game thread 10 ms, render thread 18
 
 Nog over: render thread ~18 ms (wacht op zichtbaarheid), wolken ~3 ms GPU (alleen goedkoper met een ander
 wolkenmateriaal), TSR 2,7 ms.
+
+## Stap 2 (zelfde avond): GPU per stap en wolkenschaduw 128
+
+`r.GPUCsvStatsEnabled 1` + `Tools/Scripts/csv_top.py --prefix GPU/` (Markt, 1440p): TSR 2,5 · Lumen-probes 1,5 ·
+wolkenschaduw 1,5 · wolken 1,2 · basepass/Nanite 2,6 · schaduwen 1,6 · Niagara 0,5 ms. De render thread (18 ms) wacht
+vooral op de GPU (werkthreads doen bijna niets); 1080p gaf hetzelfde (55 fps).
+
+- Pakket Lumen-probes 32 (geen effect), wolkenschaduw 128, bewegingsonscherpte uit: 58 fps, wolkenschaduw van 1,5 naar
+  < 0,7 ms. Ingevoerd: alleen **wolkenschaduw 128** in DoelPC (`Config/DefaultGame.ini`); bewegingsonscherpte blijft.
+- Controle met het profiel: **57 fps**, GPU 16,2 ms, VRAM-piek 5,1 GB. Opname bij bewolkt weer: geen artefacten.

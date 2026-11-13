@@ -106,7 +106,7 @@
 
 ## Wacht op de gebruiker
 - (2026-11-13) **Prestatie:** druk op Play (start nu als apart venster) of dubbelklik `Speel Exoworld.bat` in de projectmap
-  (zonder editor = snelst). Hoeveel fps heb je nu? Gemeten los: 54-55 fps op 1440p op de Markt (videogeheugen 5,2 GB);
+  (zonder editor = snelst). Hoeveel fps heb je nu? Gemeten los: 57-58 fps op 1440p op de Markt (videogeheugen 5,1 GB);
   in de editor-viewport was het ~10 fps. NPC-haar is nu 'kaarten' i.p.v. losse haren: zie je verschil? Wil je toch in de editor spelen: kies dat via het pijltje naast Play.
 - (2026-11-13) **Zijstraten:** nieuwe aangestampte aarde (grijsbruin met stro, geen hoefpatroon meer). Loop door een
   zijstraat bij de herberg en zeg of het te licht/droog is (`Tint_Pad` in het materiaal). Zie `docs/lookdev/grond_aangestampt.jpg`.

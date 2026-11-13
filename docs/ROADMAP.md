@@ -293,8 +293,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] *(2026-11-13)* **Stap 1 naar 60 fps los: 48-50 -> 54-55 fps, VRAM 6,7 -> 5,2 GB:** NPC-haar als kaarten, NPC-animatie
       volle detail tot 12 m, Mass-plugins uit (0,7 ms voor niets). *Teruggedraaid:* NPC-MetaHumans op gedwongen lagere LOD
       (44 i.p.v. 48 fps). Zie het verslag voor alle A/B-metingen.
-- [ ] **Stap 2 naar 60 fps los:** render thread ~18 ms (wacht op zichtbaarheid: uitzoeken welke objecten), wolkenmateriaal
-      goedkoper (wolken kosten ~3 ms GPU), eventueel een lichtere NPC-AnimBP dan GASP-motion-matching.
+- [x] *(2026-11-13)* **Stap 2:** wolkenschaduw 256 -> 128 in DoelPC: Markt **57-58 fps**. De render thread wacht op de GPU.
+- [ ] **Stap 3 naar 60 fps los:** TSR (2,5 ms), Lumen-probes (1,5 ms), wolken (1,2 ms) — elk met een voor/na-opname
+      beoordelen; 1% low (~37 fps) verbeteren; eventueel een lichtere NPC-AnimBP.
 
 #### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
 - [x] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar
