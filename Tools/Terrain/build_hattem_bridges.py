@@ -76,10 +76,15 @@ def nearest_on(pts, p):
     return best[1], best[2]
 
 
-def walk_out(c, ux, uy, level, extra=1.0, start=2.0, max_d=40.0):
+def walk_out(c, ux, uy, level, extra=1.0, start=2.0, max_d=40.0, quay=False):
     """Vanaf het kanaalmidden langs (ux, uy) naar buiten: eerst tot het maaiveld >= peil + 0,45 m (droge oever), dan
-    verder zolang de oever nog oploopt tot peil + 1,3 m (max. 6 m; stopt eerder op een kruin); + extra (landhoofd)."""
+    verder zolang de oever nog oploopt tot peil + 1,3 m (max. 6 m; stopt eerder op een kruin); + extra (landhoofd).
+    quay=True: tot de waterlijn van de kade (>= peil + 0,1, stap 0,1 m) en niet verder klimmen."""
     d = start
+    if quay:
+        while d < max_d and ground(c[0] + ux * d, c[1] + uy * d) < level + 0.1:
+            d += 0.1
+        return d - 0.05 + extra
     while d < max_d and ground(c[0] + ux * d, c[1] + uy * d) < level + 0.45:
         d += 0.25
     d0, z = d, ground(c[0] + ux * d, c[1] + uy * d)
@@ -101,8 +106,10 @@ for bid, kind, chan, near, city in BRIDGES:
     if (city[0] - c[0]) * ux + (city[1] - c[1]) * uy > 0:
         ax += math.pi
         ux, uy = -ux, -uy
-    da = walk_out(c, -ux, -uy, level)                      # stadskant
-    db = walk_out(c, ux, uy, level)
+    # sinds de kades (2026-11-14) staat het landhoofd (0,6 m binnen het brugeinde) precies op de kaderand, in lijn met de
+    # beschoeiing: oever = eerste punt >= peil + 0,1, niet verder klimmen (de kade is vlak), + 0,6 m
+    da = walk_out(c, -ux, -uy, level, extra=0.6, quay=True)    # stadskant
+    db = walk_out(c, ux, uy, level, extra=0.6, quay=True)
     mid_off = (db - da) / 2                                 # midden van de brug t.o.v. het kanaalmidden
     L = da + db
     cx, cy = c[0] + ux * mid_off, c[1] + uy * mid_off
@@ -121,19 +128,21 @@ for bid, kind, chan, near, city in BRIDGES:
     # beschoeiing langs beide oevers, naast de brug
     tx, ty = math.cos(tang), math.sin(tang)
     for side in (-1, 1):                                    # -1 = stadsoever, +1 = overkant
-        for k in range(int(2 * REVET_RANGE / REVET_LEN)):
-            t = -REVET_RANGE + REVET_LEN / 2 + k * REVET_LEN
-            if abs(t) < 2.0 + REVET_LEN / 2:                # onder/naast de brug zelf niet (landhoofd van de brug)
-                continue
+        # aansluitend op het landhoofd van de brug (planken tot +-2,05 m van de as; 2026-11-14: eerst begon de
+        # beschoeiing pas op 4 m en zat er een gat met losse grond naast de brug)
+        n_side = int((REVET_RANGE - 2.0) / REVET_LEN)
+        for t in [s * (2.0 + REVET_LEN / 2 + k * REVET_LEN) for s in (-1, 1) for k in range(n_side)]:
             # het kanaal kan krom zijn: punt op de middenlijn opnieuw zoeken
             q, tg = nearest_on(pts, (c[0] + tx * t, c[1] + ty * t))
             nx, ny = -math.sin(tg), math.cos(tg)
             if (nx * ux + ny * uy) * side < 0:
                 nx, ny = -nx, -ny
             d = 1.0
-            while d < 25 and ground(q[0] + nx * d, q[1] + ny * d) < level + 0.2:
-                d += 0.2
-            px, py = q[0] + nx * (d - 0.15), q[1] + ny * (d - 0.15)
+            # waterlijn van de kade (build_hattem_heightmap.py QUAY_*): de grond springt hier binnen ~1 m van peil - 0,7
+            # naar peil + 0,75; de palen net op de waterlijn zetten, zodat er geen grondrand voor de planken zichtbaar is
+            while d < 25 and ground(q[0] + nx * d, q[1] + ny * d) < level + 0.1:
+                d += 0.1
+            px, py = q[0] + nx * (d - 0.05), q[1] + ny * (d - 0.05)
             # lokaal +Y = waterkant: X langs de oever zo kiezen dat links (+Y) naar het water wijst
             yaw = math.degrees(math.atan2(nx, -ny))         # lokaal +Y = (-sin, cos)(yaw) = -n: naar het water
             revets.append({"asset": "SM_Beschoeiing_4m", "rd": [round(px, 3), round(py, 3)], "z": round(level, 3),

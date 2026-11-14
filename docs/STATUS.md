@@ -111,6 +111,9 @@
 - (2026-11-14) **Nieuwe stadspoorten:** loop langs de Hoenwaardsche poort (oost), Waterpoort, Nieuwstadpoort (zuid),
   Slotpoort (bij het kasteel) en Dorppoort (west). Zie ook `docs/lookdev/poorten_v3_veldzijde.jpg` en `_stadszijde.jpg`.
   Wat oogt nep of te nieuw? (Ze zijn nog strak: geen verwering zoals de muur v3.)
+- (2026-11-14) **Bruggen en kades:** loop over een poortbrug (bv. Dorppoort, west). De bruggen zijn korter en lager
+  (dek 0,75 m boven het water) en lopen van kade tot kade. Is het hoogteverschil van de kade naar de weg goed te lopen?
+  NPC's (boer/boerin) gebruiken de Dorppoortbrug: let op of ze er nog netjes overheen lopen.
 - (2026-11-13) **Prestatie:** druk op Play (start nu als apart venster) of dubbelklik `Speel Exoworld.bat` in de projectmap
   (zonder editor = snelst). Hoeveel fps heb je nu? Gemeten los: 57-58 fps op 1440p op de Markt (videogeheugen 5,1 GB);
   in de editor-viewport was het ~10 fps. NPC-haar is nu 'kaarten' i.p.v. losse haren: zie je verschil? Wil je toch in de editor spelen: kies dat via het pijltje naast Play.
@@ -175,7 +178,11 @@ Daarna **poorten v3**: de vijf blokmodel-poorten zijn echte modellen (`hattem_ga
 gezet en van beide kanten bekeken (`docs/lookdev/poorten_v3_*.jpg`; op het veldzijde-vel heeft de Waterpoort nog een
 valhek, dat is daarna weggehaald). Opnieuw: generator -> `Export-BlenderAssets.ps1` -> `import_assets.py --filter SM_Poort_`
 -> `setup_hattem_blockout.py --gates-only` -> `setup_hattem_walls.py --walls-only` -> `setup_hattem_gates.py`.
-Volgende: bruggen/beschoeiing/kerk/molen v3; 60 fps los alleen nog met een goedkoper wolkenmateriaal.
+Daarna **kades en beschoeiing** bij de vijf houten bruggen (hoogtekaart + hogere beschoeiing, bruggen korter en op
+kadehoogte; voor/na `docs/lookdev/beschoeiing_kade_voor_na.jpg`). Unreal-keten gedraaid: `update_hattem_heights.py`,
+`setup_hattem_water.py`, `setup_landscape_material.py`, `setup_hattem_scatter.py`, `setup_hattem_walls.py --bridges-only`
+(elk in een eigen run: in één run gaf het landschapsmateriaal een GPU-hang).
+Volgende: pad brug -> poort, kerk/molen v3; 60 fps los alleen nog met een goedkoper wolkenmateriaal.
 **Stand 2026-11-13 (sessie 21, prestatie):** de ~10 fps kwamen van spelen in de editor (GPU 35 ms, VRAM 7,3/8 GB); Play start
 nu het spel als apart proces, plus `Speel Exoworld.bat`. Los: 48-50 fps (7-11: 59). Volgende: lichtere NPC-AnimBP, Mass,
 wolken, VRAM (`docs/perf/2026-11-13_noodstop_10fps.md`), daarna poorten v3.

@@ -259,19 +259,23 @@ def revetment(offset):
     coll = new_asset("SM_Beschoeiing_4m", offset)
     p = Part()
     L = 4.0
+    # 2026-11-14: bovenkant van 0,4 naar 0,8 m boven het peil; de kade erachter (build_hattem_heightmap.py, QUAY_TOP 0,75)
+    # ligt nu tot vlak onder de gording, dus de planken houden echt grond tegen (was: losse balken op een glooiende oever)
+    top = 0.8
     for k in range(5):
-        x = -L / 2 + 0.05 + (L - 0.1) * k / 4
-        cyl(p, OAK, (x, 0.0, -1.4), (x, 0.0, 0.42), 0.085, 7)
+        x = -L / 2 + 0.05 + (L - 0.1) * k / 4 + (0.03 if k % 2 else -0.02)
+        h = top + 0.02 + 0.04 * ((k * 7) % 3) / 2                    # palen niet allemaal even hoog
+        cyl(p, OAK, (x, 0.0, -1.6), (x, 0.0, h), 0.085, 7)
         bm = bmesh.new()                                     # afgeschuinde paalkop
         bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=0.085, radius2=0.03, depth=0.08)
-        bmesh.ops.translate(bm, verts=bm.verts, vec=Vector((x, 0.0, 0.46)))
+        bmesh.ops.translate(bm, verts=bm.verts, vec=Vector((x, 0.0, h + 0.04)))
         p.add(OAK, bm)
-    z = -0.95
-    while z < 0.3:
-        p.box(OAK, -L / 2, L / 2, -0.13, -0.085, z, min(z + 0.21, 0.32))
+    z = -1.15
+    while z < top - 0.1:
+        p.box(OAK, -L / 2, L / 2, -0.13, -0.085, z, min(z + 0.21, top - 0.08))
         z += 0.22
-    p.box(OAK, -L / 2, L / 2, -0.14, -0.02, 0.32, 0.4)                                  # gording
-    p.ucx.append([(x, y, z) for x in (-L / 2, L / 2) for y in (-0.15, 0.09) for z in (-1.4, 0.45)])
+    p.box(OAK, -L / 2, L / 2, -0.14, -0.02, top - 0.08, top)                            # gording
+    p.ucx.append([(x, y, z) for x in (-L / 2, L / 2) for y in (-0.15, 0.09) for z in (-1.6, top + 0.05)])
     finish(p, coll, bridge_weather(0.0, 0.6), (-0.3, 0.0, 0.3), offset=offset)
     return coll
 

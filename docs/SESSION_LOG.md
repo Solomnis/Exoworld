@@ -25,6 +25,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Fout gevonden:** `setup_hattem_gates.py` vond poort-actors in niet-geladen World Partition-cellen niet ("0 oude
   verwijderd") -> laadt nu eerst alle EWGate-descs. **Les:** elk opruim-script op een WP-kaart moet eerst laden.
 - **Waterpoort:** een opgetrokken valhek (6,8 m) stak boven de 7,4 m hoge poort uit -> geen valhek (`portcullis: False`).
+- **Kades en beschoeiing:** oorzaak "losse balken": een beschoeiing van 40 cm op een natuurlijk glooiende oever (talud
+  1:2..1:3). Nu in `build_hattem_heightmap.py` per houten brug (`QUAY_SITES`, zelfde punten als `BRIDGES`) langs het
+  kanaal binnen 15 m (+3 m uitloop): voor de waterlijn peil - 0,7, erachter 2,5 m vlak op peil + 0,75, dan 1:4 terug;
+  toegepast **na** het gladstrijken van de oever. 1730 hoekpunten veranderd. `SM_Beschoeiing_4m` bovenkant 0,8 m,
+  palen niet allemaal even hoog. `build_hattem_bridges.py`: beschoeiing op de waterlijn (peil + 0,1) en aansluitend op
+  het landhoofd; `walk_out(quay=True)` zet het landhoofd op de kaderand (eerst stond het 0,9 m terug: hoek met losse grond).
+- **Les:** `setup_landscape_material.py` in dezelfde editor-run als water + scatter gaf `DXGI_ERROR_DEVICE_HUNG`; los
+  gedraaid ging het goed. Zware Unreal-stappen elk in een eigen run.
 - Bekend, niet nieuw: sockets van `SM_Toren_Rond_B/_C` ontbreken bij de import (namen met `.001` in Blender).
 - `Config/DefaultEditor.ini` heeft een niet-gecommitte wijziging van de editor zelf (voorbeeldscène-profiel): bewust
   niet meegenomen.

@@ -323,8 +323,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
   stadsmuur v2 + 10 holle ronde torens, 5 jukbruggen + 2 sluisbruggen, natuurlijke grachtoevers, PlayerStart op de wal.
   10 punten in het spel gecontroleerd -> `Feedback/klaar/`; stand per punt in `Feedback/7-11-2026/_STATUS.txt`.)*
 - [ ] *(toegevoegd 2026-11-08, reden: feedback-opnames)* ~~**Poorten v2**~~ (klaar als poorten v3, 2026-11-14), **kasteel v2** ('Ik snap dit gebouw'), Hoenwaardsche hoektorentjes
-- [ ] *(toegevoegd 2026-11-08)* **Beschoeiing** oogt als losse balken op de oever -> echte palen + planken in de oever;
-      pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
+- [x] *(toegevoegd 2026-11-08; klaar 2026-11-14)* **Beschoeiing** oogt als losse balken op de oever -> **kades** bij de
+      vijf houten bruggen (`QUAY_*` in `build_hattem_heightmap.py`: water tot de waterlijn, kade op peil + 0,75 m) en een
+      hogere beschoeiing (bovenkant peil + 0,8); bruggen lopen nu van kaderand tot kaderand (18-20 m i.p.v. 33 m, dek op
+      kadehoogte). Voor/na: `docs/lookdev/beschoeiing_kade_voor_na.jpg`. Rest: bij Brug_Dorppoort_Buiten staan op de kromme
+      oever twee stukken niet in lijn (losse grond ertussen).
+- [ ] Pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
 - [x] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
 #### Feedback gebruiker 2026-11-08 (`Feedback/8-11-2026/`, 13 screenshots + BugIt-posities in `Saved/BugIt/`)
 *Posities (BugItGo X Y Z) staan per screenshot in `Feedback/8-11-2026/_STATUS.txt`; daar ook de stand per punt.*

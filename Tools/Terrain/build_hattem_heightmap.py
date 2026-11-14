@@ -123,6 +123,14 @@ KEEP_AHN_MOAT = False
 BANK_EDGE = 0.30           # bodem aan de waterlijn = peil - 0,30 x diepte
 PLAS_DRAS = (0.12, 0.06)   # m boven het peil aan het begin van de strook, helling van de strook
 TALUD = (0.42, 0.10)       # helling van het talud (gemiddeld, +- variatie)
+# Kades bij de houten bruggen (feedback 8-11: "beschoeiing oogt als losse balken op de oever", 2026-11-14): de beschoeiing
+# (SM_Beschoeiing_4m, bovenkant peil + 0,8) staat nu tegen een rechte oever. Langs het kanaal binnen QUAY_RANGE van de brug
+# (+ QUAY_FADE uitloop): water tot de waterlijn op peil - QUAY_DEPTH, daarachter QUAY_WIDTH m vlak op peil + QUAY_TOP,
+# dan met hoogstens 1:4 terug naar het maaiveld. Zelfde brugpunten als BRIDGES in build_hattem_bridges.py.
+QUAY_SITES = [("binnengracht", (201381, 498906)), ("binnengracht", (201132, 498800)), ("buitengracht", (201053, 498805)),
+              ("binnengracht", (201392, 498579)), ("Streng", (201560, 498770))]
+QUAY_RANGE, QUAY_FADE = 15.0, 3.0
+QUAY_TOP, QUAY_WIDTH, QUAY_DEPTH = 0.75, 2.5, 0.7
 
 
 def wave(s, seed, lengths=(37.0, 13.0, 5.3), amps=(0.55, 0.3, 0.15)):
@@ -280,6 +288,7 @@ def main():
     seeds = [{"rd": list(KEEP_WATER[0][0]), "name": "IJssel", "kind": "rivier", "level": None},
              {"rd": list(KEEP_WATER[1][0]), "name": "Voorgang", "kind": "rivier", "level": None}]
     bank_zone = np.zeros((H, W), bool)
+    quays = []
     for ci, (name, kind, pts, width, level, dep) in enumerate(CHANNELS):
         half0 = width / 2.0
         # afstand (met teken) en booglengte tot de middenlijn, alleen in de omhullende rekenen
@@ -333,6 +342,12 @@ def main():
                         np.where(ee < rise + berm, z1 + (ee - rise) * PLAS_DRAS[1], z2 + (ee - rise - berm) * slope))
         final = np.where(bank, smin(final, prof, 0.6), final)
         bank_zone |= bank
+        for qc, (qx, qy) in QUAY_SITES:                 # kades: pas na het gladstrijken toepassen (zie onder)
+            if qc == name:
+                qcol, qrow = rd_to_px(qx, qy)
+                s_site = sarc[int(round(qrow)), int(round(qcol))]
+                wq = np.clip((QUAY_RANGE + QUAY_FADE - np.abs(sarc - s_site)) / QUAY_FADE, 0, 1) * zone * allowed
+                quays.append((np.where(np.isfinite(e), e, np.inf), wq, level))
         water |= chan
         seeds.append({"rd": list(pts[len(pts) // 2]), "name": name, "kind": kind, "level": level})
         print(f"  gegraven: {name}, {chan.sum()} m2, peil {level:+.2f}, diepte {dep} m (natuurlijke oever)")
@@ -340,6 +355,16 @@ def main():
     sm = ndimage.gaussian_filter(final, 1.1)
     soft = bank_zone & ~water
     final = np.where(soft, sm, final)
+    # kades bij de houten bruggen (na het gladstrijken, anders vervaagt de rechte oever)
+    for e, wq, level in quays:
+        front = (e > -1.8) & (e <= 0.0) & (wq > 0)
+        final = np.where(front, final + wq * (np.minimum(final, level - QUAY_DEPTH) - final), final)
+        target = np.where(e <= QUAY_WIDTH, level + QUAY_TOP, level + QUAY_TOP - (e - QUAY_WIDTH) * 0.25)
+        top = (e > 0.0) & (e <= QUAY_WIDTH + 4 * QUAY_TOP + 2.0) & (wq > 0)
+        final = np.where(top, final + wq * (np.maximum(final, target) - final), final)
+        flat = (e > 0.0) & (e <= QUAY_WIDTH) & (wq > 0)     # kade zelf vlak, ook waar het maaiveld hoger lag
+        final = np.where(flat, final + wq * (target - final), final)
+        print(f"  kade: {int((wq >= 1).sum())} m2 volle sterkte, peil {level:+.2f} -> kade {level + QUAY_TOP:+.2f}")
     # sluizen: drempel in de doorvaart, landhoofden (dam met weg) aan weerszijden; de brug dekt de randen af.
     # Het dek helt van maaiveld naar maaiveld (de oevers zijn niet even hoog: bij de Dijkpoort loopt de noordkant op naar
     # de dijk); in het midden minstens SLUICE_ROAD (boog over de doorvaart). Rondom loopt het maaiveld met hoogstens
