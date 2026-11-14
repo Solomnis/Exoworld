@@ -105,9 +105,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
-- (2026-11-14) **Keuze TSR 58%:** typ in het spel (tilde-toets ~) `r.ScreenPercentage 58` en loop/draai rond; terug met
-  `r.ScreenPercentage 67`. 58% geeft lopend ~4 fps meer (52 -> 56). Zie je het beeld onscherper of korreliger worden,
-  vooral bij bladeren en dakpannen in beweging? Zeg "58 is goed" of "laat op 67".
+- (2026-11-14) **Scherpte (TSR):** op advies van een agent (`docs/perf/2026-11-14_tsr_advies.md`) kiest het spel nu zelf
+  tussen 58% en 67% (alleen in het losse spel). Zie je in de stad korrel of glinstering bij gras/bladeren in beweging? Zeg het.
 - (2026-11-14) **Nieuwe stadspoorten:** loop langs de Hoenwaardsche poort (oost), Waterpoort, Nieuwstadpoort (zuid),
   Slotpoort (bij het kasteel) en Dorppoort (west). Zie ook `docs/lookdev/poorten_v3_veldzijde.jpg` en `_stadszijde.jpg`.
   Wat oogt nep of te nieuw? (Ze zijn nog strak: geen verwering zoals de muur v3.)
