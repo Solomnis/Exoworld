@@ -328,7 +328,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       hogere beschoeiing (bovenkant peil + 0,8); bruggen lopen nu van kaderand tot kaderand (18-20 m i.p.v. 33 m, dek op
       kadehoogte). Voor/na: `docs/lookdev/beschoeiing_kade_voor_na.jpg`. Rest: bij Brug_Dorppoort_Buiten staan op de kromme
       oever twee stukken niet in lijn (losse grond ertussen).
-- [ ] Pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
+- [x] *(2026-11-14)* Pad van de brug naar de poort (padmasker, `build_hattem_landmask.py`): strook van 4 m door elke poort,
+      over de brug(gen) en 15 m het veld in (was: ronde vlek van 18 m voor elke poort); Waterpoort/Slotpoort: pad tot het
+      dichtstbijzijnde water.
+- [ ] Trap/ladder naar de weergang; trap van de Waterpoort naar de Streng
 - [x] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
 #### Feedback gebruiker 2026-11-08 (`Feedback/8-11-2026/`, 13 screenshots + BugIt-posities in `Saved/BugIt/`)
 *Posities (BugItGo X Y Z) staan per screenshot in `Feedback/8-11-2026/_STATUS.txt`; daar ook de stand per punt.*

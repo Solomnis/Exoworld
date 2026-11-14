@@ -31,6 +31,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   toegepast **na** het gladstrijken van de oever. 1730 hoekpunten veranderd. `SM_Beschoeiing_4m` bovenkant 0,8 m,
   palen niet allemaal even hoog. `build_hattem_bridges.py`: beschoeiing op de waterlijn (peil + 0,1) en aansluitend op
   het landhoofd; `walk_out(quay=True)` zet het landhoofd op de kaderand (eerst stond het 0,9 m terug: hoek met losse grond).
+- **Pad poort -> brug** (`build_hattem_landmask.py`): de ronde vlek van 18 m per poort is vervangen door een strook van
+  4 m door de poort en over de brugeinden (`bridges.json`) heen; zonder brug naar het dichtstbijzijnde water.
+- **NPC-test na de kortere bruggen:** `-game`, `ew.Time 6.55`, `ew.NPCInfo` elke 30 s, 9 min: de boer haalt beide
+  tussenpunten (brughoofden) en de Markt. Tip: zoek de NPC op zijn UAID-achtervoegsel in het log.
 - **Les:** `setup_landscape_material.py` in dezelfde editor-run als water + scatter gaf `DXGI_ERROR_DEVICE_HUNG`; los
   gedraaid ging het goed. Zware Unreal-stappen elk in een eigen run.
 - Bekend, niet nieuw: sockets van `SM_Toren_Rond_B/_C` ontbreken bij de import (namen met `.001` in Blender).

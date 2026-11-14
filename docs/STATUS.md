@@ -113,7 +113,8 @@
   Wat oogt nep of te nieuw? (Ze zijn nog strak: geen verwering zoals de muur v3.)
 - (2026-11-14) **Bruggen en kades:** loop over een poortbrug (bv. Dorppoort, west). De bruggen zijn korter en lager
   (dek 0,75 m boven het water) en lopen van kade tot kade. Is het hoogteverschil van de kade naar de weg goed te lopen?
-  NPC's (boer/boerin) gebruiken de Dorppoortbrug: let op of ze er nog netjes overheen lopen.
+  (Door Claude getest: de boer loopt om 6.6 uur van zijn erf over beide Dorppoortbruggen naar de Markt, 9 min spel.)
+  Ook nieuw: een pad van elke poort over de brug het veld in (de ronde vlekken voor de poorten zijn weg).
 - (2026-11-13) **Prestatie:** druk op Play (start nu als apart venster) of dubbelklik `Speel Exoworld.bat` in de projectmap
   (zonder editor = snelst). Hoeveel fps heb je nu? Gemeten los: 57-58 fps op 1440p op de Markt (videogeheugen 5,1 GB);
   in de editor-viewport was het ~10 fps. NPC-haar is nu 'kaarten' i.p.v. losse haren: zie je verschil? Wil je toch in de editor spelen: kies dat via het pijltje naast Play.
