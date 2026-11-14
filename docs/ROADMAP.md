@@ -427,6 +427,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             deuren/valhekken passen. Muur sluit aan (nieuw hoekstuk R21). Opnames: `docs/lookdev/poorten_v3_*.jpg`.
             Nog: trap van de Waterpoort naar de Streng, interieur/trap naar de weergang. Alles behalve de Dijkpoort-
             herkomst en "naar de Sassenpoort" is een keuze (❓).
+      - [ ] *(toegevoegd 2026-11-14, gebruiker: "laat een agent vergelijkingen maken met echte stadspoorten ... kritisch
+            als game designer")* **Poorten v4** volgens `docs/research/POORTEN_1535_VERGELIJKING.md` (top-5):
+            1. verwering zoals muur v3 + tufstenen voet i.p.v. dunne zandstenen plint;
+            2. Hoenwaard echt naar de Sassenpoort (veldtorens rond -> achtkant op boogfries, hangtorentjes aan de
+               stadszijde, mezekouw, beeldnissen, vergulde vanen; kantelen weg: die zijn van 1898);
+            3. Nieuwstadpoort anders dan de Dijkpoort (dak, hoekblokken alleen onder, bolwerk + huisje ervoor ✅);
+            4. omgeving: waakhuis, slagboom ("hamei"), schampstenen, bank, kanon, keien met karrensporen; fakkelpalen weg;
+            5. doorgang om te beleven: ribgewelf, deur naar de trap, schietgaten, nis met bank (schuilen, wacht spreken).
+            Verder: Waterpoort trap + steiger + smaller, Slotpoort nok langs de muur + wapensteen, Dorppoort trapgevel alleen
+            stadszijde, Dijkpoort voorpoort.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
