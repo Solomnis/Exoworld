@@ -739,7 +739,7 @@ void AEWCharacter::UpdateStamina(float DeltaSeconds)
 
 static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 	TEXT("ew.TestWalk"),
-	TEXT("ew.TestWalk <x> <y> <yaw> <seconden> [walk|run] - zet de speler neer en laat hem zo lang rechtdoor lopen; logt waar hij en de duwbare voorwerpen eindigen."),
+	TEXT("ew.TestWalk <x> <y> <yaw> <seconden> [walk|run] [noshot] - zet de speler neer en laat hem zo lang rechtdoor lopen; logt waar hij en de duwbare voorwerpen eindigen."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -769,7 +769,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 		TWeakObjectPtr<APlayerController> WeakPC = PC;
 		TSharedRef<float> Elapsed = MakeShared<float>(0.f);
 		TSharedRef<FTimerHandle> Timer = MakeShared<FTimerHandle>();
-		World->GetTimerManager().SetTimer(*Timer, FTimerDelegate::CreateLambda([WeakCharacter, WeakPC, Elapsed, Timer, World, Duration, Start, Facing]()
+		// "noshot": geen opnames halverwege en aan het eind (een HighResShot bevriest het beeld ~2 s; storend bij prestatiemetingen)
+		const bool bNoShot = Args.Contains(TEXT("noshot"));
+		World->GetTimerManager().SetTimer(*Timer, FTimerDelegate::CreateLambda([WeakCharacter, WeakPC, Elapsed, Timer, World, Duration, Start, Facing, bNoShot]()
 		{
 			const float Before = *Elapsed;
 			*Elapsed += 0.005f;
@@ -785,7 +787,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 			}
 			for (const float ShotTime : { Duration * 0.5f, Duration })
 			{
-				if (Before < ShotTime && *Elapsed >= ShotTime && WeakPC.IsValid())
+				if (!bNoShot && Before < ShotTime && *Elapsed >= ShotTime && WeakPC.IsValid())
 				{
 					WeakPC->ConsoleCommand(TEXT("HighResShot 1"));
 				}

@@ -88,3 +88,46 @@ vooral op de GPU (werkthreads doen bijna niets); 1080p gaf hetzelfde (55 fps).
 - Pakket Lumen-probes 32 (geen effect), wolkenschaduw 128, bewegingsonscherpte uit: 58 fps, wolkenschaduw van 1,5 naar
   < 0,7 ms. Ingevoerd: alleen **wolkenschaduw 128** in DoelPC (`Config/DefaultGame.ini`); bewegingsonscherpte blijft.
 - Controle met het profiel: **57 fps**, GPU 16,2 ms, VRAM-piek 5,1 GB. Opname bij bewolkt weer: geen artefacten.
+
+## Stap 3a (2026-11-14): lopen door de stad, logspam van de GASP-AnimBP weg
+
+Nieuwe meting tijdens het lopen (haperingen voel je vooral in beweging): `-game`, 1440p, Hattem 10 uur,
+`ew.After 18 ew.TestWalk 5205 -12600 87 22 run noshot` (rennen van buiten de Dijkpoort tot voorbij de Markt),
+`csvprofile` van 19 tot 40 s. Analyse: `Tools/Scripts/csv_hitches.py` (welke onderdelen kosten meer in de trage beelden).
+
+- De eerste "1% low 5 fps" was een **HighResShot** die `ew.TestWalk` halverwege maakt (1,9 s bevroren beeld). Nu
+  `noshot` als extra argument.
+- Het log kreeg **71.000 waarschuwingen in 2 minuten**: `Failed to find console variable 'DDCvar.*'` (8 namen, per
+  AnimBP per beeld). In het Game Animation Sample komen die uit de plugin DataDrivenCVars, die UE 5.8 niet heeft.
+  Nu zelf geregistreerd in `Source/ExoworldCore/Private/EWGaspCVars.cpp`, met waarde 0 (= wat de AnimBP al kreeg,
+  dus geen gedragsverschil).
+
+| Lopen Dijkpoort -> Markt | gem. fps | 1% low | game thread | GPU | beelden > 25 ms |
+|---|---:|---:|---:|---:|---:|
+| voor (zonder de opname) | 57,6 | 33 | 11,2 ms | 15,8 ms | 11 |
+| na | 58,4 | **41** | **9,6 ms** | 15,8 ms | 4 |
+
+De overgebleven trage beelden zijn losse pieken (cellen die laden: AddToWorld, EndOfFrameUpdates). Het beeld wacht nu
+vooral op de GPU: verder alleen met GPU-winst (TSR, Lumen, wolken; elk met een voor/na-opname).
+
+**Let op, meetruis:** dezelfde loopmeting gaf in latere runs 51-52 fps en game thread ~11 ms (zie 3b). Twee losse runs
+met gelijke instellingen verschillen tot 7 fps. De logspam-fix is sowieso juist (71.000 logregels), maar de winst in
+de tabel hierboven is waarschijnlijk deels ruis. **Les:** varianten altijd binnen één run vergelijken (A-B-A), niet
+tussen runs.
+
+## Stap 3b (2026-11-14): GPU-varianten A/B binnen één run
+
+Vaste camera Markt (`ew.Cam 5000 -3600 850 -4 90`, van boven) en op ooghoogte (`ew.Cam 5000 -3000 700 -8 90`), 8 s
+per variant, met een HighResShot per variant (uitsneden vergeleken op dakplanken, keien en schaduwranden):
+
+| Variant | GPU-winst | Beeld |
+|---|---:|---|
+| `r.ScreenPercentage 58` (TSR "Balanced") | **-3 ms** stilstaand, -1,6 ms lopend (+4 fps: 52 -> 56) | stilstaand geen verschil; in beweging nog te beoordelen |
+| `r.Shadow.Virtual.ResolutionLodBiasDirectional` | binnen ruis | staat met `sg.ShadowQuality 2` al op 0 (alleen Episch = -1,5) |
+| `r.Nanite.MaxPixelsPerEdge 2` | -1 ms van boven, 0 op ooghoogte | geen verschil |
+| `r.Lumen.ScreenProbeGather.DownsampleFactor 24` | binnen ruis | - |
+| `r.VolumetricCloud.SampleMinCount 0` | geen | - |
+
+Niets ingevoerd. TSR 58% is de enige echte winst; dat is een keuze voor de gebruiker (scherpte in beweging).
+Lopend wacht het beeld op de GPU (~17 ms = ~58 fps max); 60 fps los vraagt een ander wolkenmateriaal of minder
+resolutie.

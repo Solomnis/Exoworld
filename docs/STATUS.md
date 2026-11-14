@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-13 (sessie 21)
+**Laatst bijgewerkt:** 2026-11-14 (sessie 22)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-14) **Keuze TSR 58%:** typ in het spel (tilde-toets ~) `r.ScreenPercentage 58` en loop/draai rond; terug met
+  `r.ScreenPercentage 67`. 58% geeft lopend ~4 fps meer (52 -> 56). Zie je het beeld onscherper of korreliger worden,
+  vooral bij bladeren en dakpannen in beweging? Zeg "58 is goed" of "laat op 67".
 - (2026-11-13) **Prestatie:** druk op Play (start nu als apart venster) of dubbelklik `Speel Exoworld.bat` in de projectmap
   (zonder editor = snelst). Hoeveel fps heb je nu? Gemeten los: 57-58 fps op 1440p op de Markt (videogeheugen 5,1 GB);
   in de editor-viewport was het ~10 fps. NPC-haar is nu 'kaarten' i.p.v. losse haren: zie je verschil? Wil je toch in de editor spelen: kies dat via het pijltje naast Play.
@@ -162,6 +165,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-14 (sessie 22, prestatie stap 3):** loopmeting door de stad (`ew.TestWalk ... noshot`); de logspam van de
+GASP-AnimBP (71.000 regels `DDCvar.*` in 2 min) is weg (`EWGaspCVars.cpp`). GPU-varianten getest: alleen TSR 58% helpt
+(keuze gebruiker). Lopend ~52-58 fps, GPU-begrensd (~17 ms). Meetruis tussen runs tot 7 fps: altijd A-B-A in één run.
+Volgende: poorten v3 (5 blokmodel-poorten echt bouwen); 60 fps los alleen nog met een goedkoper wolkenmateriaal.
 **Stand 2026-11-13 (sessie 21, prestatie):** de ~10 fps kwamen van spelen in de editor (GPU 35 ms, VRAM 7,3/8 GB); Play start
 nu het spel als apart proces, plus `Speel Exoworld.bat`. Los: 48-50 fps (7-11: 59). Volgende: lichtere NPC-AnimBP, Mass,
 wolken, VRAM (`docs/perf/2026-11-13_noodstop_10fps.md`), daarna poorten v3.

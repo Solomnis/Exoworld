@@ -294,6 +294,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       volle detail tot 12 m, Mass-plugins uit (0,7 ms voor niets). *Teruggedraaid:* NPC-MetaHumans op gedwongen lagere LOD
       (44 i.p.v. 48 fps). Zie het verslag voor alle A/B-metingen.
 - [x] *(2026-11-13)* **Stap 2:** wolkenschaduw 256 -> 128 in DoelPC: Markt **57-58 fps**. De render thread wacht op de GPU.
+- [x] *(2026-11-14)* **Stap 3a:** loopmeting door de stad; logspam van de GASP-AnimBP (71.000 regels in 2 min, DDCvar.*)
+      weg via `EWGaspCVars.cpp` (winst deels meetruis: runs verschillen tot 7 fps, nu A-B-A binnen één run).
+- [x] *(2026-11-14)* **Stap 3b:** GPU-varianten A/B (VSM-bias, Nanite, Lumen-probes, wolkenstappen): binnen de ruis.
+      Alleen TSR 58% helpt (lopend 52 -> 56 fps) -> **keuze gebruiker** (scherpte in beweging).
 - [ ] **Stap 3 naar 60 fps los:** TSR (2,5 ms), Lumen-probes (1,5 ms), wolken (1,2 ms) — elk met een voor/na-opname
       beoordelen; 1% low (~37 fps) verbeteren; eventueel een lichtere NPC-AnimBP.
 

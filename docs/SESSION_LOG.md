@@ -4,6 +4,22 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-14 — Sessie 22: prestatie stap 3 (loopmeting, logspam, GPU-A/B)
+- **Loopmeting** in `-game` (1440p, Hattem 10 uur): `ew.After 18 ew.TestWalk 5205 -12600 87 22 run noshot` + `csvprofile`
+  van 19 tot 40 s. Analyse met `Tools/Scripts/csv_hitches.py` (nieuw; trage vs. normale beelden per onderdeel).
+- De eerste meting had "1% low 5 fps": dat was de HighResShot van `ew.TestWalk` zelf (1,9 s). Nieuw argument `noshot`.
+- **Logspam:** 71.000 van de 74.000 logregels waren `Failed to find console variable 'DDCvar.*'` (8 namen, per AnimBP per
+  beeld). In het Game Animation Sample levert de plugin DataDrivenCVars ze; die bestaat niet in UE 5.8. Nu geregistreerd in
+  `Source/ExoworldCore/Private/EWGaspCVars.cpp` met waarde 0 (= wat de AnimBP al kreeg). Log nu 3.100 regels.
+- **GPU-A/B** (vaste camera's, HighResShot per variant): zie `docs/perf/2026-11-13_noodstop_10fps.md` stap 3b. Alleen
+  TSR 58% helpt; niets ingevoerd, keuze bij de gebruiker.
+- **Les:** `sg.ShadowQuality 2` zet `r.Shadow.Virtual.ResolutionLodBiasDirectional` al op 0 (BaseScalability.ini);
+  eerst de echte startwaarde in het log opzoeken (`Set CVar [[...]]`) voor je een "basis" aanneemt.
+- **Les:** twee runs met dezelfde instellingen verschilden 51 vs 58 fps. Varianten alleen binnen één proces vergelijken
+  (A-B-A met `ew.After`), en de eerste ~20 beelden na een teleport weglaten.
+- `Config/DefaultEditor.ini` heeft een niet-gecommitte wijziging van de editor zelf (voorbeeldscène-profiel): bewust
+  niet meegenomen.
+
 ## 2026-11-13 — Sessie 21: aangestampte aarde, smid hamert, ew.Cam, handen MetaHuman, zittend drinken, stadspoorten, poortwachters, prestatie
 - **Aangestampte aarde** (`Tools/Textures/gen_ground_1535.py aarde`; zonder argument maakt het script keien én aarde):
   ruis voor de grondtoon, kluitjes en putjes, mestvlekken (bovenste 6% van een ruisveld, met rafelrand), grind (1500
