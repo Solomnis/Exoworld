@@ -298,7 +298,10 @@ def main():
     # --gates-only: alleen de poortgebouwen vervangen (poorten v3, 2026-11-14); de rest van het blokmodel blijft staan
     gates_only = "--gates-only" in sys.argv
     prefix = f"{FOLDER}/Poorten" if gates_only else FOLDER
-    old = [a for a in actors_ss.get_all_level_actors() if str(a.get_folder_path()).startswith(prefix)]
+    # alleen statische meshes: in Blockout/Poorten staan ook de beweegbare poorten (AEWGate, setup_hattem_gates.py);
+    # die werden op 2026-11-14 door --gates-only meegewist
+    old = [a for a in actors_ss.get_all_level_actors()
+           if str(a.get_folder_path()).startswith(prefix) and isinstance(a, unreal.StaticMeshActor)]
     if old:
         actors_ss.destroy_actors(old)
         unreal.log_warning(f"[EW] {len(old)} oude blokmodel-actors verwijderd ({prefix})")

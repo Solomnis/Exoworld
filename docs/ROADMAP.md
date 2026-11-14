@@ -429,9 +429,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             herkomst en "naar de Sassenpoort" is een keuze (❓).
       - [ ] *(toegevoegd 2026-11-14, gebruiker: "laat een agent vergelijkingen maken met echte stadspoorten ... kritisch
             als game designer")* **Poorten v4** volgens `docs/research/POORTEN_1535_VERGELIJKING.md` (top-5):
-            1. verwering zoals muur v3 + tufstenen voet i.p.v. dunne zandstenen plint;
-            2. Hoenwaard echt naar de Sassenpoort (veldtorens rond -> achtkant op boogfries, hangtorentjes aan de
-               stadszijde, mezekouw, beeldnissen, vergulde vanen; kantelen weg: die zijn van 1898);
+            1. [x] *(2026-11-14)* verwering zoals muur v3 (vertexkleur 'Verwering', Bevel/WeightedNormal), tufstenen
+               voet, schampstenen in de doorgang, ongelijke/afgebrokkelde kantelen;
+            2. [x] *(2026-11-14)* Hoenwaard naar de Sassenpoort: veldtorens rond -> achtkant op boogfries, hangtorentjes
+               aan de stadszijde, mezekouw met werpgaten, beeldnissen met beeld, windvanen (ijzer; verguld materiaal
+               ontbreekt nog); kantelen weg. Opnames: `docs/lookdev/poorten_v4_*.jpg`;
             3. Nieuwstadpoort anders dan de Dijkpoort (dak, hoekblokken alleen onder, bolwerk + huisje ervoor ✅);
             4. omgeving: waakhuis, slagboom ("hamei"), schampstenen, bank, kanon, keien met karrensporen; fakkelpalen weg;
             5. doorgang om te beleven: ribgewelf, deur naar de trap, schietgaten, nis met bank (schuilen, wacht spreken).

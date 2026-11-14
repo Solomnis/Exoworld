@@ -35,6 +35,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   4 m door de poort en over de brugeinden (`bridges.json`) heen; zonder brug naar het dichtstbijzijnde water.
 - **NPC-test na de kortere bruggen:** `-game`, `ew.Time 6.55`, `ew.NPCInfo` elke 30 s, 9 min: de boer haalt beide
   tussenpunten (brughoofden) en de Markt. Tip: zoek de NPC op zijn UAID-achtervoegsel in het log.
+- **Poorten v4 (punt 1+2):** `hattem_gates_1535.py` `weather_and_finish()` (snedes in grote vlakken, vertexkleur
+  'Verwering', Bevel + Weighted Normal), tufstenen voet, schampstenen, ongelijke kantelen; Hoenwaard: `sassen_tower()`,
+  `hanging_turret()`, `machicolation()`, `niche_with_statue()`, `vane()`.
+- **Fout gevonden en hersteld:** `setup_hattem_blockout.py --gates-only` wiste ook de AEWGate-actors (zelfde map
+  Blockout/Poorten); `ew.Gates` vond niets meer. Nu ruimt het alleen StaticMeshActors op; `setup_hattem_gates.py`
+  opnieuw gedraaid. **Les:** na elke plaatsingsrun `ew.Gates`/het laadlog controleren.
 - **Les:** `setup_landscape_material.py` in dezelfde editor-run als water + scatter gaf `DXGI_ERROR_DEVICE_HUNG`; los
   gedraaid ging het goed. Zware Unreal-stappen elk in een eigen run.
 - Bekend, niet nieuw: sockets van `SM_Toren_Rond_B/_C` ontbreken bij de import (namen met `.001` in Blender).
