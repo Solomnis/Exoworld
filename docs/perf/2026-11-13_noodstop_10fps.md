@@ -131,3 +131,8 @@ per variant, met een HighResShot per variant (uitsneden vergeleken op dakplanken
 Niets ingevoerd. TSR 58% is de enige echte winst; dat is een keuze voor de gebruiker (scherpte in beweging).
 Lopend wacht het beeld op de GPU (~17 ms = ~58 fps max); 60 fps los vraagt een ander wolkenmateriaal of minder
 resolutie.
+
+## Stap 3c (2026-11-14): dynamische resolutie 58-67% (advies `docs/perf/2026-11-14_tsr_advies.md`)
+
+Lopend door de stad, A-B-A in één run: uit 59,3 fps / **automatisch 60,0 fps (gemiddeld 65%)** / uit 57,3 fps; GPU
+15,6 / 15,4 / 16,0 ms. Ingevoerd in DoelPC (`r.DynamicRes.*`, controle: OperationMode 2 bij het opstarten van `-game`).
