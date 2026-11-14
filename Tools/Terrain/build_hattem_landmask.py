@@ -272,9 +272,66 @@ def main():
         g = f["geometry"]
         for line in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]):
             rd.line([px(p[0], p[1]) for p in line], fill=255, width=int(round(OLD_ROADS[name])))
-    for g in blk["gates"]:                                     # doorgang en aanloop van elke poort
-        gx, gy = px(*g["pos"])
-        rd.ellipse([gx - 9, gy - 9, gx + 9, gy + 9], fill=255)
+    # Doorgang en aanloop van elke poort (2026-11-14, roadmap "pad van de brug naar de poort"): eerst een ronde vlek van
+    # 18 m (donkere cirkels voor de poorten). Nu een strook van 4 m: 10 m binnen de poort, door de poort, naar het
+    # stadseinde (A) van elke brug die in het verlengde ligt, en vanaf het andere einde (B) nog 15 m het veld in.
+    bridges = json.loads((T / "bridges.json").read_text(encoding="utf-8"))["bridges"] if (T / "bridges.json").exists() else []
+    ends = []
+    for b in bridges:
+        if b["kind"] == "sluis":
+            continue
+        a = math.radians(b["yaw_rd"])
+        ux, uy = math.cos(a), math.sin(a)                       # lokaal +X = van de stad af (A = -X)
+        cx, cy = b["rd"]
+        L = b["length"] / 2
+        ends.append(((cx - ux * L, cy - uy * L), (cx + ux * L, cy + uy * L), (ux, uy)))
+    for g in blk["gates"]:
+        x, y = g["pos"]
+        if "yaw_deg" in g:
+            oa = math.radians(g["yaw_deg"])
+            ox, oy = math.cos(oa), math.sin(oa)
+        else:
+            ox, oy = 0.0, 0.0
+        line = [(x - ox * 10, y - oy * 10), (x, y)]
+        cur, used_b = (x, y), set()
+        while True:
+            best = None
+            for k, (A, B, u) in enumerate(ends):
+                dx, dy = A[0] - cur[0], A[1] - cur[1]
+                dist = math.hypot(dx, dy)
+                if k in used_b or dist > 45 or (dx * ox + dy * oy) < 0.3 * dist:
+                    continue
+                if best is None or dist < best[0]:
+                    best = (dist, k)
+            if best is None:
+                break
+            A, B, u = ends[best[1]]
+            used_b.add(best[1])
+            line += [A, B]
+            cur, (ox, oy) = B, u
+        if used_b:
+            line.append((cur[0] + ox * 15, cur[1] + oy * 15))
+        else:
+            # geen brug (Waterpoort, Slotpoort): pad tot aan het water (Streng / kasteelgracht), anders hield het na
+            # 15 m midden in het gras op
+            # eerst 6 m rechtdoor uit de poort, dan naar het dichtstbijzijnde water (vóór de poort, binnen 60 m)
+            sx, sy = cur[0] + ox * 6, cur[1] + oy * 6
+            c0, r0 = int(round(sx - X0)), int(round(Y1 - sy))
+            win = water[max(0, r0 - 60):r0 + 61, max(0, c0 - 60):c0 + 61]
+            rr_, cc_ = np.nonzero(win)
+            best = None
+            for r_, c_ in zip(rr_ + max(0, r0 - 60), cc_ + max(0, c0 - 60)):
+                wx, wy = c_ + X0, Y1 - r_
+                if (wx - x) * ox + (wy - y) * oy <= 0:              # niet achter de poort (stadskant)
+                    continue
+                dist = math.hypot(wx - sx, wy - sy)
+                if best is None or dist < best[0]:
+                    best = (dist, wx, wy)
+            line.append((sx, sy))
+            if best:
+                line.append((best[1], best[2]))
+            print(f"  pad {g['name']}: geen brug, {best[0] if best else 0:.0f} m van de poort naar het water")
+        rd.line([px(*p) for p in line], fill=255, width=4, joint="curve")
     road = np.asarray(roads, dtype="f8") / 255.0
     road = ndimage.gaussian_filter(road, 1.2)                  # zachte rand: karrensporen lopen uit in gras
     path = np.clip(np.maximum(road * 1.3, town.astype("f8")), 0, 1)
