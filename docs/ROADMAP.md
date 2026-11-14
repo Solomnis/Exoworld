@@ -322,8 +322,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - *(2026-11-08: huizen v2.1 (258 huizen; 13 weggelaten wegens overlap/muur; voorgevels naar de straat, 52 tuinen),
   stadsmuur v2 + 10 holle ronde torens, 5 jukbruggen + 2 sluisbruggen, natuurlijke grachtoevers, PlayerStart op de wal.
   10 punten in het spel gecontroleerd -> `Feedback/klaar/`; stand per punt in `Feedback/7-11-2026/_STATUS.txt`.)*
-- [ ] *(toegevoegd 2026-11-08, reden: feedback-opnames)* **Poorten v2** (de 6 stadspoorten zijn nog blokmodel; Dorppoort =
-      kale doos), **kasteel v2** ('Ik snap dit gebouw'), Hoenwaardsche hoektorentjes
+- [ ] *(toegevoegd 2026-11-08, reden: feedback-opnames)* ~~**Poorten v2**~~ (klaar als poorten v3, 2026-11-14), **kasteel v2** ('Ik snap dit gebouw'), Hoenwaardsche hoektorentjes
 - [ ] *(toegevoegd 2026-11-08)* **Beschoeiing** oogt als losse balken op de oever -> echte palen + planken in de oever;
       pad van de brug naar de poort (padmasker); trap/ladder naar de weergang
 - [x] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
@@ -414,7 +413,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       - [ ] Lookdev-vellen: `docs/lookdev/muur_v2_boven_v3_onder_*.jpg`, `docs/lookdev/kasteel_v3.jpg`; gebruiker beoordeelt.
       - [x] In Unreal gezet en in het spel bekeken (2026-11-12): muurvarianten sluiten aan, kasteel staat op het
             maaiveld in zijn gracht. Kasteelvensters zijn nog vlak; brug/valhek/weergangtrap ontbreken.
-      - [ ] Poorten v3 (5 van de 6 nog blokmodel), bruggen, beschoeiing, rekwisieten, kerk en molen: na de NPC's.
+      - [x] *(2026-11-14)* **Poorten v3:** de vijf blokmodel-poorten zijn echte modellen (`hattem_gates_1535.py`):
+            Hoenwaardsche poort naar de Sassenpoort (vier achtkante hoektorens met spitsen, schilddak met dakruiter),
+            Nieuwstadpoort (poorttoren met hakesteen-hoeken, kantelen, tentdak), Dorppoort (trapgevels), Slotpoort
+            (zadeldak), Waterpoort (op muurhoogte met weergang, geen valhek). Zelfde doorgang als de Dijkpoort, dus de
+            deuren/valhekken passen. Muur sluit aan (nieuw hoekstuk R21). Opnames: `docs/lookdev/poorten_v3_*.jpg`.
+            Nog: trap van de Waterpoort naar de Streng, interieur/trap naar de weergang. Alles behalve de Dijkpoort-
+            herkomst en "naar de Sassenpoort" is een keuze (❓).
+      - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen

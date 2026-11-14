@@ -6,6 +6,7 @@ zelf blijven van setup_hattem_blockout.py (Dijkpoort = echt model, de rest blokm
 
 Maten (zelfde getallen als de generators):
   Dijkpoort   (hattem_dijkpoort.py): doorgang 3,2 m, deuren aan de stadszijde op x = -3,3 m, valhek in de sleuf x = 2,6 m
+  poorten v3  (hattem_gates_1535.py): zelfde doorgang; door_x/slot_x per poort in blockout.json
   blokmodel   (setup_hattem_blockout.py gate()): doorgang 3,6 x 4,5 m, diepte 10 m (Hoenwaard 12 m)
 Met een wachter (setup_npcs.py, activiteit "Wacht"): Dijkpoort en Hoenwaardsche poort; de rest gaat op de klok dicht.
 
@@ -89,6 +90,18 @@ def main():
     w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     if not w or w.get_path_name().split(".")[0] != MAP_PATH:
         levels.load_level(MAP_PATH)
+    # World Partition: poorten in niet-geladen cellen staan niet in get_all_level_actors -> eerst laden, anders blijven
+    # de oude staan en komen er dubbele bij (2026-11-14: "0 oude verwijderd" na poorten v3)
+    wpl = getattr(unreal, "WorldPartitionBlueprintLibrary", None)
+    if wpl:
+        try:
+            guids = [d.guid for d in wpl.get_actor_descs()
+                     if "EWGate" in str(getattr(d, "native_class", "")) or "EWGate" in str(getattr(d, "actor_class", ""))]
+            if guids:
+                wpl.load_actors(guids)
+            log(f"{len(guids)} poort-actors uit World Partition geladen")
+        except Exception as exc:   # noqa: BLE001
+            log(f"laden uit World Partition mislukt: {exc}")
     old = [a for a in actors_ss.get_all_level_actors() if a.get_actor_label().startswith(LABEL)]
     for a in old:
         actors_ss.destroy_actor(a)
@@ -99,14 +112,15 @@ def main():
         gate = actors_ss.spawn_actor_from_class(unreal.EWGate, world(x, y, ground(x, y)), unreal.Rotator(0, 0, -out))
         gate.set_actor_label(LABEL + g["name"].replace(" ", ""))
         gate.set_folder_path("Blockout/Poorten")
-        if g.get("model") == "SM_Poort_Dijkpoort":
-            half, door_x, slot_x, kind, lift = 1.6, -3.3, 2.6, "Spits", 440.0
+        if g.get("model"):          # echt model (Dijkpoort, poorten v3): spitsboog 3,2 m, plekken uit blockout.json
+            half, door_x, slot_x, kind, lift = 1.6, g.get("door_x", -3.3), g.get("slot_x", 2.6), "Spits", 440.0
         else:
             depth = 12.0 if g["name"].startswith("Hoenwaard") else 10.0
             half, door_x, slot_x, kind, lift = 1.8, -depth / 2 + 0.8, depth / 2 - 1.2, "Recht", 420.0
         ok = part(gate, "door_l", f"{ARCH}/SM_Poort_Deur_{kind}_L", (door_x, -half, 0.0))
         ok &= part(gate, "door_r", f"{ARCH}/SM_Poort_Deur_{kind}_R", (door_x, half, 0.0))
-        ok &= part(gate, "portcullis", f"{ARCH}/SM_Poort_Valhek_{kind}", (slot_x, 0.0, 0.0))
+        if g.get("portcullis", True):     # Waterpoort: geen valhek (te laag gebouw)
+            ok &= part(gate, "portcullis", f"{ARCH}/SM_Poort_Valhek_{kind}", (slot_x, 0.0, 0.0))
         # deuren draaien naar de veldzijde de doorgang in (tegen de dagkanten): L (loopt langs +Y) met -90
         gate.set_editor_property("door_open_angle", -92.0)
         gate.set_editor_property("portcullis_lift", lift)

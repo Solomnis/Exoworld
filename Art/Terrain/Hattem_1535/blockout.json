@@ -104,7 +104,9 @@
    "note": "noord, naar de IJsseldijk; staat er nog (binnenpoort, BAG-pand 6333)",
    "model": "SM_Poort_Dijkpoort",
    "yaw_deg": 93.1,
-   "half_width": 3.0
+   "half_width": 3.0,
+   "door_x": -3.3,
+   "slot_x": 2.6
   },
   {
    "name": "Hoenwaardsche poort",
@@ -112,7 +114,12 @@
     201524,
     498768
    ],
-   "note": "oost, naar de Hoenwaard; naar het voorbeeld van de Sassenpoort"
+   "note": "oost, naar de Hoenwaard; naar het voorbeeld van de Sassenpoort",
+   "model": "SM_Poort_Hoenwaard",
+   "yaw_deg": 42.9,
+   "half_width": 4.0,
+   "door_x": -4.9,
+   "slot_x": 4.2
   },
   {
    "name": "Waterpoort",
@@ -120,7 +127,13 @@
     201519,
     498705
    ],
-   "note": "oost, trap naar de Streng"
+   "note": "oost, trap naar de Streng",
+   "model": "SM_Poort_Waterpoort",
+   "yaw_deg": 345.1,
+   "half_width": 2.7,
+   "door_x": -2.4,
+   "slot_x": 1.7,
+   "portcullis": false
   },
   {
    "name": "Nieuwstadpoort",
@@ -128,7 +141,12 @@
     201392,
     498606
    ],
-   "note": "zuid, naar de Nieuwe Stad"
+   "note": "zuid, naar de Nieuwe Stad",
+   "model": "SM_Poort_Nieuwstad",
+   "yaw_deg": 253.3,
+   "half_width": 3.4,
+   "door_x": -3.6,
+   "slot_x": 2.9
   },
   {
    "name": "Slotpoort",
@@ -136,7 +154,12 @@
     201300,
     498656
    ],
-   "note": "zuidwest, tussen kasteel en stad"
+   "note": "zuidwest, tussen kasteel en stad",
+   "model": "SM_Poort_Slotpoort",
+   "yaw_deg": 233.7,
+   "half_width": 2.8,
+   "door_x": -2.8,
+   "slot_x": 2.1
   },
   {
    "name": "Dorppoort",
@@ -144,7 +167,12 @@
     201168,
     498800
    ],
-   "note": "west, naar het oude dorp en de Veluwe"
+   "note": "west, naar het oude dorp en de Veluwe",
+   "model": "SM_Poort_Dorppoort",
+   "yaw_deg": 188.4,
+   "half_width": 3.2,
+   "door_x": -3.4,
+   "slot_x": 2.7
   }
  ],
  "towers": [

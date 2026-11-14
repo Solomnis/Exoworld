@@ -295,12 +295,21 @@ def main():
             unreal.log_warning(f"[EW] {len(guids)} van {len(descs)} World Partition-actors geladen om op te ruimen")
         except Exception as exc:   # noqa: BLE001
             unreal.log_error(f"[EW] laden van niet-geladen actors mislukt: {exc}")
-    old = [a for a in actors_ss.get_all_level_actors() if str(a.get_folder_path()).startswith(FOLDER)]
+    # --gates-only: alleen de poortgebouwen vervangen (poorten v3, 2026-11-14); de rest van het blokmodel blijft staan
+    gates_only = "--gates-only" in sys.argv
+    prefix = f"{FOLDER}/Poorten" if gates_only else FOLDER
+    old = [a for a in actors_ss.get_all_level_actors() if str(a.get_folder_path()).startswith(prefix)]
     if old:
         actors_ss.destroy_actors(old)
-        unreal.log_warning(f"[EW] {len(old)} oude blokmodel-actors verwijderd")
+        unreal.log_warning(f"[EW] {len(old)} oude blokmodel-actors verwijderd ({prefix})")
 
     data = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    if gates_only:
+        for g in data["gates"]:
+            gate(g, data["ring"])
+        unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+        unreal.log_warning(f"[EW] blokmodel Hattem: {len(data['gates'])} poorten vervangen (--gates-only)")
+        return
     # huizen die in de doorgang van een poort staan (binnen 15 m in/uit de stad) weglaten
     def blocks_gate(h):
         cx, cy = h["center"]

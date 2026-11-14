@@ -38,7 +38,18 @@ GATES = [("Dijkpoort", (201381.4, 498874.0), "noord, naar de IJsseldijk; staat e
 
 # Poorten met een eigen model (Tools/Blender/generators/hattem_<naam>.py): model, richting van de doorgang naar buiten
 # (RD-hoek), halve breedte waarover de muur wordt weggeknipt (binnen het poortgebouw, zodat de muur erop aansluit)
-GATE_MODELS = {"Dijkpoort": {"model": "SM_Poort_Dijkpoort", "yaw_deg": 93.1, "half_width": 3.0}}
+# door_x / slot_x: plek van de deuren (stadszijde) en de valheksleuf (veldzijde) langs lokaal X, voor setup_hattem_gates.py
+# (zelfde getallen als de generators). De vijf andere poorten: hattem_gates_1535.py (poorten v3, 2026-11-14); yaw =
+# loodrecht op het dichtstbijzijnde muursegment, naar buiten; half_width = halve gevelbreedte - 0,6 m.
+GATE_MODELS = {
+    "Dijkpoort": {"model": "SM_Poort_Dijkpoort", "yaw_deg": 93.1, "half_width": 3.0, "door_x": -3.3, "slot_x": 2.6},
+    "Hoenwaardsche poort": {"model": "SM_Poort_Hoenwaard", "yaw_deg": 42.9, "half_width": 4.0, "door_x": -4.9, "slot_x": 4.2},
+    "Waterpoort": {"model": "SM_Poort_Waterpoort", "yaw_deg": 345.1, "half_width": 2.7, "door_x": -2.4, "slot_x": 1.7,
+                   "portcullis": False},   # te laag: een opgetrokken valhek stak boven de borstwering uit
+    "Nieuwstadpoort": {"model": "SM_Poort_Nieuwstad", "yaw_deg": 253.3, "half_width": 3.4, "door_x": -3.6, "slot_x": 2.9},
+    "Slotpoort": {"model": "SM_Poort_Slotpoort", "yaw_deg": 233.7, "half_width": 2.8, "door_x": -2.8, "slot_x": 2.1},
+    "Dorppoort": {"model": "SM_Poort_Dorppoort", "yaw_deg": 188.4, "half_width": 3.2, "door_x": -3.4, "slot_x": 2.7},
+}
 # BAG-panden die geen huis worden: 6333 = de Dijkpoort zelf; 6364 = 17e-eeuws pandje tegen de poort, op de muurlijn
 SKIP_PANDEN = {"0244100000006333", "0244100000006364"}
 # Panden met een bijzondere functie (kernpanden, roadmap fase 2): herberg en smidse vlak binnen de Dijkpoort, aan de

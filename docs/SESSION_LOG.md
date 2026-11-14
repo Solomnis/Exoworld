@@ -17,6 +17,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   eerst de echte startwaarde in het log opzoeken (`Set CVar [[...]]`) voor je een "basis" aanneemt.
 - **Les:** twee runs met dezelfde instellingen verschilden 51 vs 58 fps. Varianten alleen binnen één proces vergelijken
   (A-B-A met `ew.After`), en de eerste ~20 beelden na een teleport weglaten.
+- **Poorten v3:** `Tools/Blender/generators/hattem_gates_1535.py` (vijf poorten in `Hattem_Poorten_1535.blend`, bouwstenen
+  van `hattem_church.py`/`hattem_dijkpoort.py`; stijlen sassen/kantelen/trapgevel/zadeldak/weergang). `GATE_MODELS` in
+  `build_hattem_blockout.py` heeft nu per poort model, yaw (loodrecht op het muursegment), half_width (gevel - 0,6 m),
+  door_x, slot_x en optioneel `portcullis: False`. `setup_hattem_blockout.py --gates-only` vervangt alleen de
+  poortgebouwen. Muur: `build_hattem_walls.py` -> nieuw hoekstuk `SM_Muur_Hoek_R21` -> `hattem_walls.py` -> export.
+- **Fout gevonden:** `setup_hattem_gates.py` vond poort-actors in niet-geladen World Partition-cellen niet ("0 oude
+  verwijderd") -> laadt nu eerst alle EWGate-descs. **Les:** elk opruim-script op een WP-kaart moet eerst laden.
+- **Waterpoort:** een opgetrokken valhek (6,8 m) stak boven de 7,4 m hoge poort uit -> geen valhek (`portcullis: False`).
+- Bekend, niet nieuw: sockets van `SM_Toren_Rond_B/_C` ontbreken bij de import (namen met `.001` in Blender).
 - `Config/DefaultEditor.ini` heeft een niet-gecommitte wijziging van de editor zelf (voorbeeldscène-profiel): bewust
   niet meegenomen.
 
