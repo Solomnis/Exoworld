@@ -439,7 +439,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                wimpel, hakesteen alleen onderaan, bussengat; **bolwerk** (`SM_Poort_Nieuwstad_Bolwerk`: bakstenen
                wal met aarden kruin en palissade, toegang met open deuren, huisje, slagboom, bus) op de strook tussen
                binnen- en buitengracht, geplaatst via `bridges.json` "outworks";
-            4. omgeving: waakhuis, slagboom ("hamei"), schampstenen, bank, kanon, keien met karrensporen; fakkelpalen weg;
+            4. [x] *(2026-11-14)* omgeving (`gate_surrounds_1535.py`): houten waakhuis met bank, brandhout en lantaarn
+               aan het veldeinde van de brug bij Dorppoort, Hoenwaard en Dijkpoort (vlakste droge plek), open slagboom
+               ernaast, schampstenen aan beide brugeinden (5 bruggen), keien door elke poort (14 m binnen, 6 m buiten;
+               `build_hattem_groundmask3.py`), fakkelpalen weg -> lantaarns aan de waakhuizen en het bolwerkhuisje;
+               bolwerk: grasmat (`MI_Graszode`, `setup_gate_materials.py`), kleiner afdak, slagboom 30°. Kanon:
+               alleen in het bolwerk. Opnames: `docs/lookdev/poorten_v4_omgeving.jpg`;
             5. doorgang om te beleven: ribgewelf, deur naar de trap, schietgaten, nis met bank (schuilen, wacht spreken).
             Verder: Waterpoort trap + steiger + smaller, Slotpoort nok langs de muur + wapensteen, Dorppoort trapgevel alleen
             stadszijde, Dijkpoort voorpoort.

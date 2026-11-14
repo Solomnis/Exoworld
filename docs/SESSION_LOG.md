@@ -35,6 +35,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   4 m door de poort en over de brugeinden (`bridges.json`) heen; zonder brug naar het dichtstbijzijnde water.
 - **NPC-test na de kortere bruggen:** `-game`, `ew.Time 6.55`, `ew.NPCInfo` elke 30 s, 9 min: de boer haalt beide
   tussenpunten (brughoofden) en de Markt. Tip: zoek de NPC op zijn UAID-achtervoegsel in het log.
+- **Poorten v4 punt 4 (omgeving):** nieuwe generator `gate_surrounds_1535.py` (`SM_Poort_Waakhuis`, `_Slagboom`,
+  `_Schampsteen`). `OUTWORKS` in `build_hattem_bridges.py` heeft nu per regel einde A/B, dx/dy, draaiing en
+  monsterpunten; `flattest_site()` kiest per waakhuis de vlakste droge plek (eerste poging: half in de dijk bij
+  Hoenwaard, maaiveld 1,0..2,1 m; nu hoogstens 0,4 m verschil). `setup_hattem_lights.py`: fakkelpalen weg, lantaarns
+  op de haak van elk waakhuis/bolwerkhuisje, laadt eerst de WP-actors (99 oude weg). Keien: poortstrook in
+  `build_hattem_groundmask3.py`, daarna `setup_landscape_material.py` in een eigen run (ging goed). Nieuw materiaal
+  `MI_Graszode` (`setup_gate_materials.py`, leafy_grass, geen verwering) vóór de import draaien.
+- **Les (Blender -> Unreal):** de import spiegelt Y in Unreal-coördinaten, maar omdat `world()` RD-y ook omdraait,
+  komt lokaal Blender (x, y) in RD precies uit als een gewone draaiing over yaw_rd. Rekenen in RD dus zonder spiegelen.
+- **Les:** `hattem_gates_1535.py --only X` bewaart een .blend met alleen X erin: daarna altijd zonder `--only` opnieuw.
 - **Poorten v4 punt 3 (Nieuwstadpoort + bolwerk):** stijl `"hourd"` in `hattem_gates_1535.py` (hx 4,0 / hy 5,0 / top
   11,5): nok langs de muur, topgevels (in `walls`, zodat de vensters erin snijden), houten weergang, traptoren
   (stadszijde, -Y), hijsluik, vanen + wimpel (`MI_Laken_Rood`), hakesteen tot ~4,4 m, bussengat. `build_bolwerk()` ->

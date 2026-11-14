@@ -1424,7 +1424,401 @@
    ],
    "z": 2.571,
    "yaw_rd": -81.87,
-   "note": "lokaal +X = van de stad af (as van de brug), oorsprong = veldeinde brug"
+   "bridge": "Brug_Nieuwstadpoort",
+   "ground_range": [
+    2.18,
+    2.68
+   ]
+  },
+  {
+   "id": "Waakhuis_Dorppoort",
+   "asset": "SM_Poort_Waakhuis",
+   "rd": [
+    201043.263,
+    498806.52
+   ],
+   "z": 2.449,
+   "yaw_rd": 371.31,
+   "bridge": "Brug_Dorppoort_Buiten",
+   "ground_range": [
+    2.22,
+    2.64
+   ]
+  },
+  {
+   "id": "Slagboom_Dorppoort",
+   "asset": "SM_Poort_Slagboom",
+   "rd": [
+    201045.813,
+    498800.911
+   ],
+   "z": 2.409,
+   "yaw_rd": 371.31,
+   "bridge": "Brug_Dorppoort_Buiten",
+   "ground_range": [
+    2.41,
+    2.41
+   ]
+  },
+  {
+   "id": "Waakhuis_Hoenwaard",
+   "asset": "SM_Poort_Waakhuis",
+   "rd": [
+    201568.917,
+    498771.563
+   ],
+   "z": 1.241,
+   "yaw_rd": 212.005,
+   "bridge": "Brug_Hoenwaard",
+   "ground_range": [
+    1.05,
+    1.45
+   ]
+  },
+  {
+   "id": "Slagboom_Hoenwaard",
+   "asset": "SM_Poort_Slagboom",
+   "rd": [
+    201564.549,
+    498775.909
+   ],
+   "z": 1.191,
+   "yaw_rd": 212.005,
+   "bridge": "Brug_Hoenwaard",
+   "ground_range": [
+    1.19,
+    1.19
+   ]
+  },
+  {
+   "id": "Waakhuis_Dijkpoort",
+   "asset": "SM_Poort_Waakhuis",
+   "rd": [
+    201378.261,
+    498918.316
+   ],
+   "z": 2.321,
+   "yaw_rd": 86.906,
+   "bridge": "Brug_Dijkpoort",
+   "ground_range": [
+    2.21,
+    2.45
+   ]
+  },
+  {
+   "id": "Slagboom_Dijkpoort",
+   "asset": "SM_Poort_Slagboom",
+   "rd": [
+    201384.176,
+    498916.594
+   ],
+   "z": 2.447,
+   "yaw_rd": 86.906,
+   "bridge": "Brug_Dijkpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dijkpoort_AR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201382.615,
+    498896.048
+   ],
+   "z": 2.449,
+   "yaw_rd": 86.906,
+   "bridge": "Brug_Dijkpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dijkpoort_AL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201378.321,
+    498896.28
+   ],
+   "z": 2.173,
+   "yaw_rd": 86.906,
+   "bridge": "Brug_Dijkpoort",
+   "ground_range": [
+    2.17,
+    2.17
+   ]
+  },
+  {
+   "id": "Schampsteen_Dijkpoort_BR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201383.679,
+    498915.72
+   ],
+   "z": 2.449,
+   "yaw_rd": 86.906,
+   "bridge": "Brug_Dijkpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dijkpoort_BL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201379.385,
+    498915.952
+   ],
+   "z": 2.449,
+   "yaw_rd": 86.906,
+   "bridge": "Brug_Dijkpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_AR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201139.85,
+    498802.15
+   ],
+   "z": 2.449,
+   "yaw_rd": 180.0,
+   "bridge": "Brug_Dorppoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_AL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201139.85,
+    498797.85
+   ],
+   "z": 2.232,
+   "yaw_rd": 180.0,
+   "bridge": "Brug_Dorppoort",
+   "ground_range": [
+    2.23,
+    2.23
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_BR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201119.15,
+    498802.15
+   ],
+   "z": 2.449,
+   "yaw_rd": 180.0,
+   "bridge": "Brug_Dorppoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_BL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201119.15,
+    498797.85
+   ],
+   "z": 2.232,
+   "yaw_rd": 180.0,
+   "bridge": "Brug_Dorppoort",
+   "ground_range": [
+    2.23,
+    2.23
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_Buiten_AR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201058.413,
+    498808.275
+   ],
+   "z": 2.449,
+   "yaw_rd": 191.31,
+   "bridge": "Brug_Dorppoort_Buiten",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_Buiten_AL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201059.256,
+    498804.059
+   ],
+   "z": 2.449,
+   "yaw_rd": 191.31,
+   "bridge": "Brug_Dorppoort_Buiten",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_Buiten_BR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201045.764,
+    498805.745
+   ],
+   "z": 2.449,
+   "yaw_rd": 191.31,
+   "bridge": "Brug_Dorppoort_Buiten",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Dorppoort_Buiten_BL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201046.607,
+    498801.529
+   ],
+   "z": 2.449,
+   "yaw_rd": 191.31,
+   "bridge": "Brug_Dorppoort_Buiten",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Nieuwstadpoort_AR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201388.604,
+    498587.566
+   ],
+   "z": 2.449,
+   "yaw_rd": -81.87,
+   "bridge": "Brug_Nieuwstadpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Nieuwstadpoort_AL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201392.861,
+    498588.174
+   ],
+   "z": 2.449,
+   "yaw_rd": -81.87,
+   "bridge": "Brug_Nieuwstadpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Nieuwstadpoort_BR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201391.701,
+    498565.886
+   ],
+   "z": 2.443,
+   "yaw_rd": -81.87,
+   "bridge": "Brug_Nieuwstadpoort",
+   "ground_range": [
+    2.44,
+    2.44
+   ]
+  },
+  {
+   "id": "Schampsteen_Nieuwstadpoort_BL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201395.958,
+    498566.494
+   ],
+   "z": 2.449,
+   "yaw_rd": -81.87,
+   "bridge": "Brug_Nieuwstadpoort",
+   "ground_range": [
+    2.45,
+    2.45
+   ]
+  },
+  {
+   "id": "Schampsteen_Hoenwaard_AR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201554.177,
+    498763.825
+   ],
+   "z": 1.25,
+   "yaw_rd": 32.005,
+   "bridge": "Brug_Hoenwaard",
+   "ground_range": [
+    1.25,
+    1.25
+   ]
+  },
+  {
+   "id": "Schampsteen_Hoenwaard_AL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201551.898,
+    498767.472
+   ],
+   "z": 1.247,
+   "yaw_rd": 32.005,
+   "bridge": "Brug_Hoenwaard",
+   "ground_range": [
+    1.25,
+    1.25
+   ]
+  },
+  {
+   "id": "Schampsteen_Hoenwaard_BR",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201566.304,
+    498771.404
+   ],
+   "z": 1.25,
+   "yaw_rd": 32.005,
+   "bridge": "Brug_Hoenwaard",
+   "ground_range": [
+    1.25,
+    1.25
+   ]
+  },
+  {
+   "id": "Schampsteen_Hoenwaard_BL",
+   "asset": "SM_Poort_Schampsteen",
+   "rd": [
+    201564.025,
+    498775.051
+   ],
+   "z": 1.25,
+   "yaw_rd": 32.005,
+   "bridge": "Brug_Hoenwaard",
+   "ground_range": [
+    1.25,
+    1.25
+   ]
   }
  ]
 }

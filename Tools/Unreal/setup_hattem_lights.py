@@ -1,6 +1,6 @@
 """Vuurlicht op L_Hattem_1535 (AEWFireLight met UEWFlickerLightComponent; brandt alleen als het donker wordt).
 
-- Fakkels aan beide kanten van elke stadspoort, aan de veld- en de stadszijde (4 per poort, 2,6 m hoog).
+- Lantaarns aan de waakhuizen bij de poorten en aan het huisje in het bolwerk (sinds poorten v4 geen fakkelpalen meer).
 - Smidsvuur in de smidse (blockout.json: huis met role "smidse"): sterker, met schaduw.
 Uit Art/Terrain/Hattem_1535/blockout.json; alles in de outlinermap "Licht" en bij opnieuw draaien eerst verwijderd.
 
@@ -91,29 +91,39 @@ def main():
     world_now = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     if not world_now or world_now.get_path_name().split(".")[0] != MAP_PATH:
         levels.load_level(MAP_PATH)
+    # World Partition: lichten en palen in niet-geladen cellen eerst laden, anders blijven de oude staan
+    wpl = getattr(unreal, "WorldPartitionBlueprintLibrary", None)
+    if wpl:
+        try:
+            guids = [d.guid for d in wpl.get_actor_descs()
+                     if any(k in str(getattr(d, "native_class", "")) + str(getattr(d, "actor_class", ""))
+                            for k in ("EWFireLight", "StaticMeshActor"))]
+            if guids:
+                wpl.load_actors(guids)
+        except Exception as exc:   # noqa: BLE001
+            log(f"laden uit World Partition mislukt: {exc}")
     old = [a for a in actors_ss.get_all_level_actors() if a.get_actor_label().startswith(LABEL)]
     for a in old:
         actors_ss.destroy_actor(a)
 
     data = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
-    ring = [tuple(p) for p in data["ring"]]
     n = 0
-    for g in data["gates"]:
-        x, y = g["pos"]
-        along = wall_angle(ring, x, y)
-        a = math.radians(along)
-        ux, uy = math.cos(a), math.sin(a)             # langs de muur
-        vx, vy = -uy, ux                               # dwars (door de poort)
-        half = g.get("half_width", 3.0) + 0.7
-        depth = 6.0
-        for s_along in (-1, 1):
-            for s_across in (-1, 1):
-                px = x + s_along * half * ux + s_across * depth * vx
-                py = y + s_along * half * uy + s_across * depth * vy
-                label = f"{g['name'].replace(' ', '')}_{n % 4}"
-                torch(label, px, py)
-                spawn(label, px, py, ground(px, py) + 2.75, 12.0, 0.3, 650.0)
-                n += 1
+    # Poorten v4 punt 4 (2026-11-14): geen fakkelpalen meer bij elke poort (openbare verlichting bestond in 1535 niet ❓);
+    # wel één lantaarn aan elk waakhuis en aan het huisje in het bolwerk (bridges.json "outworks", zelfde stelsel als
+    # gate_surrounds_1535.py LANTERN_AT en hattem_gates_1535.py build_bolwerk: haak op (4,6, 2,55, 2,0)).
+    LAMPS = {"SM_Poort_Waakhuis": (0.2, -0.5, 1.95), "SM_Poort_Nieuwstad_Bolwerk": (4.62, 2.55, 1.75)}
+    bpath = TERRAIN / "bridges.json"
+    works = json.loads(bpath.read_text(encoding="utf-8")).get("outworks", []) if bpath.exists() else []
+    for o in works:
+        lamp = LAMPS.get(o["asset"])
+        if not lamp:
+            continue
+        a = math.radians(o["yaw_rd"])
+        lx, ly, lz = lamp
+        px = o["rd"][0] + lx * math.cos(a) - ly * math.sin(a)
+        py = o["rd"][1] + lx * math.sin(a) + ly * math.cos(a)
+        spawn(f"{o['id']}_Lantaarn", px, py, o["z"] + lz, 9.0, 0.15, 750.0, jitter=1.0)
+        n += 1
     smithy = next((h for h in data["houses"] if h.get("role") == "smidse"), None)
     if smithy:
         sx, sy = smithy["center"]
@@ -151,7 +161,7 @@ def main():
         spawn(f"{label}_Lantaarn", px + 0.5 * math.cos(a), py + 0.5 * math.sin(a), gz + 2.62, 8.0, 0.12, 700.0, jitter=1.0)
         n += 1
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    log(f"{n} vuurlichten geplaatst ({len(data['gates'])} poorten x 4 fakkels{', smidsvuur' if smithy else ''}, "
+    log(f"{n} vuurlichten geplaatst (lantaarns bij de poorten{', smidsvuur' if smithy else ''}, "
         f"{len(spots)} lantaarns), {len(old)} oude verwijderd")
 
 

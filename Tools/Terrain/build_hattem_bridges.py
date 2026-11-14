@@ -166,19 +166,72 @@ for i, ((x, y), flow, up, down) in enumerate(hm.SLUICES):
 # Voorwerken aan het veldeinde (B) van een brug, zelfde as (poorten v4, A4; POORTEN_1535_VERGELIJKING.md §3.2):
 # "dat bolwerck buten der Nyerstatpoirte" ✅ -> SM_Poort_Nieuwstad_Bolwerk (hattem_gates_1535.py), op de strook tussen
 # binnen- en buitengracht. z = maaiveld bij het begin van het binnenplein (de meshes hebben een rok tot 1,4 m diep).
-OUTWORKS = [("Bolwerk_Nieuwstadpoort", "Brug_Nieuwstadpoort", "SM_Poort_Nieuwstad_Bolwerk")]
+# Poorten v4 punt 4 (gate_surrounds_1535.py): waakhuis ("waeckhuys" bij de Hoenwaardsche poort en buiten de Dorppoort ✅,
+# bij de Dijkpoort ❓) met slagboom (hamei/ronneboem ⚠️) aan het veldeinde van de brug, en schampstenen aan beide
+# brugeinden. Per regel: (id, brug, asset, einde A/B, dx, dy, extra draaiing in graden, monsterpunten (dx, dy) voor z).
+# dx/dy in het brugstelsel: +X = van de stad af, +Y = links daarvan. Het waakhuis staat met zijn voorgevel naar de weg.
+WAAK = [(x, y) for x in (-1.5, 0.0, 1.5) for y in (0.3, 1.6, 3.0)]
+OUTWORKS = [("Bolwerk_Nieuwstadpoort", "Brug_Nieuwstadpoort", "SM_Poort_Nieuwstad_Bolwerk", "B", 0.0, 0.0, 0.0,
+             [(d, s) for d in (2, 5, 8) for s in (-4, 0, 4)])]
+def flattest_site(bid):
+    """Kies voor het waakhuis de vlakste plek naast de weg (links of rechts, 3-9 m voorbij de brug) die droog ligt:
+    (dx, dy, draaiing). Rechts (-Y) betekent 180 graden gedraaid, zodat de voorgevel naar de weg blijft kijken."""
+    b = next((x for x in bridges if x["id"] == bid), None)
+    if b is None:
+        return 4.5, 3.4, 0.0
+    a = math.radians(b["yaw_rd"])
+    ux, uy = math.cos(a), math.sin(a)
+    ex, ey = b["rd"][0] + ux * b["length"] / 2, b["rd"][1] + uy * b["length"] / 2
+    level = CH[b["channel"]][2] if b["channel"] in CH else 0.5
+    best = None
+    for dx in (3.0, 4.5, 6.0, 7.5, 9.0):
+        for side in (1, -1):
+            dy = side * 3.4
+            zs = []
+            for px_, py_ in WAAK:
+                lx, ly = dx + side * px_, dy + side * py_
+                zs.append(ground(ex + ux * lx - uy * ly, ey + uy * lx + ux * ly))
+            spread = max(zs) - min(zs)
+            if min(zs) < level + 0.4:                       # te dicht bij of in het water
+                continue
+            score = spread + 0.05 * dx
+            if best is None or score < best[0]:
+                best = (score, dx, dy, 0.0 if side > 0 else 180.0)
+    return best[1:] if best else (4.5, 3.4, 0.0)
+
+
+for bid, tag in (("Brug_Dorppoort_Buiten", "Dorppoort"), ("Brug_Hoenwaard", "Hoenwaard"), ("Brug_Dijkpoort", "Dijkpoort")):
+    wdx, wdy, wrot = flattest_site(bid)
+    probe = WAAK if wrot == 0.0 else [(-x, -y) for x, y in WAAK]
+    OUTWORKS += [(f"Waakhuis_{tag}", bid, "SM_Poort_Waakhuis", "B", wdx, wdy, wrot, probe),
+                 (f"Slagboom_{tag}", bid, "SM_Poort_Slagboom", "B", 1.6, -2.6 if wdy > 0 else 2.6, 0.0 if wdy > 0 else 180.0,
+                  [(0, 0)])]
+for bid in ("Brug_Dijkpoort", "Brug_Dorppoort", "Brug_Dorppoort_Buiten", "Brug_Nieuwstadpoort", "Brug_Hoenwaard"):
+    for end, dx in (("A", -0.7), ("B", 0.7)):
+        for s in (-1, 1):
+            OUTWORKS.append((f"Schampsteen_{bid[5:]}_{end}{'L' if s > 0 else 'R'}", bid, "SM_Poort_Schampsteen", end,
+                             dx, s * 2.15, 0.0, [(0, 0)]))
 outworks = []
-for oid, bid, asset in OUTWORKS:
+for oid, bid, asset, end, dx, dy, dyaw, probe in OUTWORKS:
     b = next((x for x in bridges if x["id"] == bid), None)
     if b is None:
         continue
     a = math.radians(b["yaw_rd"])
     ux, uy = math.cos(a), math.sin(a)
-    bx, by = b["rd"][0] + ux * b["length"] / 2, b["rd"][1] + uy * b["length"] / 2
-    zs = sorted(ground(bx + ux * d - uy * s, by + uy * d + ux * s) for d in (2, 5, 8) for s in (-4, 0, 4))
-    outworks.append({"id": oid, "asset": asset, "rd": [round(bx, 3), round(by, 3)], "z": round(zs[len(zs) // 2], 3),
-                     "yaw_rd": b["yaw_rd"], "note": "lokaal +X = van de stad af (as van de brug), oorsprong = veldeinde brug"})
-    print(f"  {oid:24s} voorwerk bij {bid}, z {outworks[-1]['z']:+.2f} m NAP")
+    sgn = 1 if end == "B" else -1
+    ex, ey = b["rd"][0] + sgn * ux * b["length"] / 2, b["rd"][1] + sgn * uy * b["length"] / 2
+    ox, oy = ex + ux * dx - uy * dy, ey + uy * dx + ux * dy
+
+    def at(px_, py_):
+        return ground(ox + ux * px_ - uy * py_, oy + uy * px_ + ux * py_)
+    zs = sorted(at(px_, py_) for px_, py_ in probe)
+    z = zs[len(zs) // 2]
+    outworks.append({"id": oid, "asset": asset, "rd": [round(ox, 3), round(oy, 3)], "z": round(z, 3),
+                     "yaw_rd": round(b["yaw_rd"] + dyaw, 3), "bridge": bid,
+                     "ground_range": [round(zs[0], 2), round(zs[-1], 2)]})
+    if asset != "SM_Poort_Schampsteen":
+        print(f"  {oid:24s} {asset} bij {bid} ({end}), z {z:+.2f} m NAP, maaiveld {zs[0]:+.2f} .. {zs[-1]:+.2f}")
+print(f"  {len(outworks)} voorwerken")
 
 out = {"source": "Tools/Terrain/build_hattem_bridges.py", "frame": "zie walls.json (RD, yaw_rd, z m NAP)",
        "bridges": bridges, "revetments": revets, "outworks": outworks}

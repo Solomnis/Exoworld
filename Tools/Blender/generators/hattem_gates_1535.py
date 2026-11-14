@@ -632,7 +632,7 @@ def rampart(g, ucx, a, b, center, rng, gap_at=None, ext=(0.6, 0.6)):
     g.add("MI_Tufsteen", bm_hull([P(t, d, z) for t in (t0 - 0.05, t1 + 0.05)
                                   for d, z in ((0.42, -1.4), (0.36, 0.25), (0.1, 0.5), (-0.2, 0.5), (-0.2, -1.4))]))
     g.add("MI_Zandsteen", bm_hull([P(t, d, z) for t in (t0, t1) for d, z in ((0.08, 1.22), (0.08, 1.34), (-0.4, 1.34), (-0.4, 1.22))]))
-    g.add("MI_Leem", bm_hull([P(t, d, z) for t in (t0 + 0.2, t1 - 0.2)
+    g.add("MI_Graszode", bm_hull([P(t, d, z) for t in (t0 + 0.2, t1 - 0.2)        # aarden wal met gras (v4 punt 4)
                               for d, z in ((-0.05, 1.3), (-0.3, 2.0), (-1.7, 2.1), (-3.3, -0.5), (-0.6, -0.5))]))
     ucx.append(bm_hull([P(t, d, z) for t in (t0, t1) for d, z in ((0.3, -1.4), (0.0, 3.3), (-1.0, 3.3), (-3.2, -0.5))]))
     # palissade: gepunte eiken palen, niet allemaal even hoog of recht, met een regel aan de binnenkant
@@ -700,8 +700,8 @@ def build_bolwerk():
             g.add("MI_IJzer", bm_box(BW_FRONT - 2.4, BW_FRONT - 0.7, s * (BW_GAP - 0.25) - 0.06, s * (BW_GAP - 0.25) + 0.06, zz, zz + 0.07))
         ucx.append(bm_box(BW_FRONT - 0.55, BW_FRONT - 0.15, s * BW_GAP - 0.2, s * BW_GAP + 0.2, -0.6, 4.2))
     g.add("MI_Eiken", bm_box(BW_FRONT - 0.6, BW_FRONT - 0.1, -BW_GAP - 0.5, BW_GAP + 0.5, 3.85, 4.2))
-    g.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (-BW_GAP - 0.45, BW_GAP + 0.45)
-                                   for x, z in ((BW_FRONT + 0.3, 4.15), (BW_FRONT - 0.8, 4.6), (BW_FRONT - 0.8, 4.7), (BW_FRONT + 0.3, 4.25))]))
+    g.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (-BW_GAP - 0.3, BW_GAP + 0.3)
+                                   for x, z in ((BW_FRONT + 0.2, 4.18), (BW_FRONT - 0.6, 4.45), (BW_FRONT - 0.6, 4.53), (BW_FRONT + 0.2, 4.26))]))
     # huisje (waak-/tolhuisje) tegen de oostwal: bakstenen muurtjes, rieten zadeldak, deur naar de weg, schoorsteen
     hx0, hx1, hy0, hy1, eave, rid = 2.2, 6.4, 3.0, 6.3, 2.3, 5.1
     g.add("MI_Baksteen_Klein", bm_box(hx0, hx1, hy0, hy1, -0.8, eave))
@@ -719,14 +719,19 @@ def build_bolwerk():
     g.add("MI_Eiken", bm_box(2.4, 3.3, hy0 - 0.55, hy0 - 0.2, 0.42, 0.5))                          # bank bij de deur
     for xb in (2.5, 3.2):
         g.add("MI_Eiken", bm_box(xb - 0.05, xb + 0.05, hy0 - 0.5, hy0 - 0.25, 0.0, 0.42))
-    g.add("MI_IJzer", bm_box(4.6, 4.64, hy0 - 0.45, hy0, 2.0, 2.04))                               # haak voor een lantaarn
+    g.add("MI_IJzer", bm_box(4.6, 4.64, hy0 - 0.45, hy0, 2.0, 2.04))                               # haak met lantaarn
+    lx, ly, lz = 4.62, hy0 - 0.45, 1.75                    # zelfde punt als LAMPS in setup_hattem_lights.py
+    g.add("MI_IJzer", bm_box(lx - 0.005, lx + 0.005, ly - 0.005, ly + 0.005, lz + 0.16, 2.0))
+    g.add("MI_IJzer", bm_hull([(lx + dx, ly + dy, lz + 0.16) for dx in (-0.09, 0.09) for dy in (-0.09, 0.09)] + [(lx, ly, lz + 0.24)]))
+    g.add("MI_Linnen", bm_box(lx - 0.075, lx + 0.075, ly - 0.075, ly + 0.075, lz - 0.1, lz + 0.15))
+    g.add("MI_IJzer", bm_box(lx - 0.09, lx + 0.09, ly - 0.09, ly + 0.09, lz - 0.13, lz - 0.1))
     ucx.append(bm_box(hx0, hx1, hy0, hy1, -0.8, eave))
     ucx.append(bm_hull([(x, y, z) for x in (hx0 - 0.2, hx1 + 0.2) for y, z in ((hy0 - 0.45, eave - 0.3), (hy1 + 0.45, eave - 0.3),
                                                                              ((hy0 + hy1) / 2, rid))]))
     # slagboom (ronneboem ⚠️) bij de brug, open: draaipaal met een tegengewicht, boom schuin omhoog langs de weg
     px_, py_ = 1.6, -2.6
     g.add("MI_Eiken", bm_box(px_ - 0.15, px_ + 0.15, py_ - 0.15, py_ + 0.15, -0.5, 1.15))
-    ang = math.radians(68)
+    ang = math.radians(30)
     g.add("MI_Eiken", bm_hull([(px_ + dx, py_ + dy, 1.15 + rr * math.sin(ang) + dz)
                                for rr in (-1.2, 4.6) for dx, dz in ((rr * math.cos(ang) - 0.07, 0), (rr * math.cos(ang) + 0.07, 0.12))
                                for dy in (-0.07, 0.07)]))
@@ -750,7 +755,7 @@ def build():
     for nm, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
                     ("MI_Leien", (0.18, 0.19, 0.22)), ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Eiken", (0.3, 0.22, 0.15)),
                     ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_IJzer", (0.1, 0.1, 0.11)), ("MI_HoutGrijs", (0.35, 0.33, 0.3)),
-                    ("MI_Laken_Rood", (0.5, 0.08, 0.06)), ("MI_Leem", (0.45, 0.38, 0.28)), ("MI_Baksteen_Klein", (0.5, 0.24, 0.17)),
+                    ("MI_Laken_Rood", (0.5, 0.08, 0.06)), ("MI_Graszode", (0.25, 0.32, 0.12)), ("MI_Linnen", (0.7, 0.62, 0.45)), ("MI_Baksteen_Klein", (0.5, 0.24, 0.17)),
                     ("MI_Riet", (0.45, 0.38, 0.22))):
         hc.MATS[nm] = material(nm, rgb)
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None

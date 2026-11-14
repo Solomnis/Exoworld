@@ -105,6 +105,11 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-14) **Rond de poorten** (zie `docs/lookdev/poorten_v4_omgeving.jpg`): waakhuisjes met lantaarn bij de
+  Dorppoort (buitenste brug), Hoenwaard en Dijkpoort, slagbomen, schampstenen bij de bruggen, keien door de poorten,
+  geen fakkelpalen meer. Kijk ook 's nachts (`ew.Time 22`): is één lantaarn per poort genoeg licht?
+  Open punt: in één nachtopname vanuit het bolwerk stond een rooster boven het dak van de Nieuwstadpoort; de meting
+  (`ew.Gates`) zegt dat het valhek goed onderin staat en van opzij was het niet te zien. Zie je het zelf? Zeg het.
 - (2026-11-14) **Nieuwstadpoort v4 + bolwerk** (zuid): loop vanaf het veld over het bolwerk en de brug de stad in.
   Zie `docs/lookdev/poorten_v4_nieuwstad_bolwerk.jpg` (spel) en `_nieuwstad_blender.jpg` (stadszijde met traptoren).
   Bekend: de aarden kruin van het bolwerk (`MI_Leem`) oogt nog te glad en grijs (moet gras/aarde worden), het afdak

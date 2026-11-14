@@ -15,6 +15,7 @@ Uitvoer: Art/Terrain/Hattem_1535/landmask3_4096.png, landlat_4096.png (+ landmas
 Gebruik:  python Tools/Terrain/build_hattem_groundmask3.py     (daarna setup_landscape_material.py in de editor)
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -120,6 +121,18 @@ def main():
     markt = ramp(MARKT_R + 4 - np.hypot(rdx - mx, rdy - my), 0, 8)
     kei = np.maximum(np.asarray(kei_img, dtype="f8") / 255.0, markt)
     kei = ndimage.gaussian_filter(kei, 2.0) * town
+    # Poorten v4 punt 4 (2026-11-14): keien door elke poort, van 14 m binnen de poort tot 6 m erbuiten (tot de brug),
+    # 5 m breed; ook buiten de muur (de poortweg werd het eerst bestraat ⚠️). Daar geen karrensporen (spoor * (1 - kei)).
+    gate_img = Image.new("L", (SIZE, SIZE), 0)
+    gd = ImageDraw.Draw(gate_img)
+    for g in blk["gates"]:
+        if "yaw_deg" not in g:
+            continue
+        gx, gy = g["pos"]
+        oa = math.radians(g["yaw_deg"])
+        ox, oy = math.cos(oa), math.sin(oa)
+        gd.line([px(gx - ox * 14, gy - oy * 14), px(gx + ox * 6, gy + oy * 6)], fill=255, width=int(round(5.0 * sx)))
+    kei = np.maximum(kei, ndimage.gaussian_filter(np.asarray(gate_img, dtype="f8") / 255.0, 2.0))
     rag = smooth_noise((SIZE, SIZE), 6, 11)
     kei = np.clip((kei - 0.5) * 2.2 + 0.5 + (rag - 0.5) * 0.9, 0, 1)
 
