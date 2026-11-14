@@ -46,7 +46,7 @@ GATE_MODELS = {
     "Hoenwaardsche poort": {"model": "SM_Poort_Hoenwaard", "yaw_deg": 42.9, "half_width": 4.0, "door_x": -4.9, "slot_x": 4.2},
     "Waterpoort": {"model": "SM_Poort_Waterpoort", "yaw_deg": 345.1, "half_width": 2.7, "door_x": -2.4, "slot_x": 1.7,
                    "portcullis": False},   # te laag: een opgetrokken valhek stak boven de borstwering uit
-    "Nieuwstadpoort": {"model": "SM_Poort_Nieuwstad", "yaw_deg": 253.3, "half_width": 3.4, "door_x": -3.6, "slot_x": 2.9},
+    "Nieuwstadpoort": {"model": "SM_Poort_Nieuwstad", "yaw_deg": 253.3, "half_width": 4.4, "door_x": -3.4, "slot_x": 2.7},   # v4: 10 m breed
     "Slotpoort": {"model": "SM_Poort_Slotpoort", "yaw_deg": 233.7, "half_width": 2.8, "door_x": -2.8, "slot_x": 2.1},
     "Dorppoort": {"model": "SM_Poort_Dorppoort", "yaw_deg": 188.4, "half_width": 3.2, "door_x": -3.4, "slot_x": 2.7},
 }

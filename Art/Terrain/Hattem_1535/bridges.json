@@ -1413,5 +1413,18 @@
    "yaw_rd": 104.04,
    "bridge": "Brug_Hoenwaard"
   }
+ ],
+ "outworks": [
+  {
+   "id": "Bolwerk_Nieuwstadpoort",
+   "asset": "SM_Poort_Nieuwstad_Bolwerk",
+   "rd": [
+    201393.731,
+    498566.883
+   ],
+   "z": 2.571,
+   "yaw_rd": -81.87,
+   "note": "lokaal +X = van de stad af (as van de brug), oorsprong = veldeinde brug"
+  }
  ]
 }

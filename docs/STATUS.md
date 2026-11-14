@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-14) **Nieuwstadpoort v4 + bolwerk** (zuid): loop vanaf het veld over het bolwerk en de brug de stad in.
+  Zie `docs/lookdev/poorten_v4_nieuwstad_bolwerk.jpg` (spel) en `_nieuwstad_blender.jpg` (stadszijde met traptoren).
+  Bekend: de aarden kruin van het bolwerk (`MI_Leem`) oogt nog te glad en grijs (moet gras/aarde worden), het afdak
+  boven de toegang is fors en de slagboom staat bijna rechtop. Vind je de houten weergang en het huisje passend?
 - (2026-11-14) **Scherpte (TSR):** op advies van een agent (`docs/perf/2026-11-14_tsr_advies.md`) kiest het spel nu zelf
   tussen 58% en 67% (alleen in het losse spel). Zie je in de stad korrel of glinstering bij gras/bladeren in beweging? Zeg het.
 - (2026-11-14) **Nieuwe stadspoorten:** loop langs de Hoenwaardsche poort (oost), Waterpoort, Nieuwstadpoort (zuid),

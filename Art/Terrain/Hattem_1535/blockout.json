@@ -144,9 +144,9 @@
    "note": "zuid, naar de Nieuwe Stad",
    "model": "SM_Poort_Nieuwstad",
    "yaw_deg": 253.3,
-   "half_width": 3.4,
-   "door_x": -3.6,
-   "slot_x": 2.9
+   "half_width": 4.4,
+   "door_x": -3.4,
+   "slot_x": 2.7
   },
   {
    "name": "Slotpoort",

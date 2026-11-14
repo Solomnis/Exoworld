@@ -35,6 +35,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   4 m door de poort en over de brugeinden (`bridges.json`) heen; zonder brug naar het dichtstbijzijnde water.
 - **NPC-test na de kortere bruggen:** `-game`, `ew.Time 6.55`, `ew.NPCInfo` elke 30 s, 9 min: de boer haalt beide
   tussenpunten (brughoofden) en de Markt. Tip: zoek de NPC op zijn UAID-achtervoegsel in het log.
+- **Poorten v4 punt 3 (Nieuwstadpoort + bolwerk):** stijl `"hourd"` in `hattem_gates_1535.py` (hx 4,0 / hy 5,0 / top
+  11,5): nok langs de muur, topgevels (in `walls`, zodat de vensters erin snijden), houten weergang, traptoren
+  (stadszijde, -Y), hijsluik, vanen + wimpel (`MI_Laken_Rood`), hakesteen tot ~4,4 m, bussengat. `build_bolwerk()` ->
+  `SM_Poort_Nieuwstad_Bolwerk` (oorsprong = veldeinde van de brug). Plaatsing: `build_hattem_bridges.py` schrijft
+  `outworks` in `bridges.json`, `setup_hattem_walls.py` zet ze in `Muren/Voorwerken`. `GATE_MODELS` Nieuwstad:
+  half_width 4,4, door_x -3,4, slot_x 2,7 -> blockout.json en walls.json opnieuw (128 stukken). Unreal in één run:
+  import `SM_Poort_`, `--gates-only`, walls `--no-import`, gates: alles ok, 6 poorten. Opnames in `-game`.
+- **Les:** `import build_hattem_bridges` in een los Python-commando voert het hele script uit (schrijft bridges.json);
+  voor alleen `ground()` de hoogtekaart zelf lezen. Opnames aan de stadszijde van de Nieuwstadpoort lukken met
+  `ew.Cam` slecht (huizen en rook staan dicht op de poort).
 - **Poorten v4 (punt 1+2):** `hattem_gates_1535.py` `weather_and_finish()` (snedes in grote vlakken, vertexkleur
   'Verwering', Bevel + Weighted Normal), tufstenen voet, schampstenen, ongelijke kantelen; Hoenwaard: `sassen_tower()`,
   `hanging_turret()`, `machicolation()`, `niche_with_statue()`, `vane()`.

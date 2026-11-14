@@ -163,7 +163,24 @@ for i, ((x, y), flow, up, down) in enumerate(hm.SLUICES):
                     "note": "lokaal X = dek (dwars op de stroom), +Y = bovenstrooms (gracht), -Y = Streng"})
     print(f"  {name:24s} sluis   lengte {2 * hm.SLUICE_ACROSS:.0f} m, dek {za:+.2f} .. {zb:+.2f} m NAP")
 
+# Voorwerken aan het veldeinde (B) van een brug, zelfde as (poorten v4, A4; POORTEN_1535_VERGELIJKING.md §3.2):
+# "dat bolwerck buten der Nyerstatpoirte" ✅ -> SM_Poort_Nieuwstad_Bolwerk (hattem_gates_1535.py), op de strook tussen
+# binnen- en buitengracht. z = maaiveld bij het begin van het binnenplein (de meshes hebben een rok tot 1,4 m diep).
+OUTWORKS = [("Bolwerk_Nieuwstadpoort", "Brug_Nieuwstadpoort", "SM_Poort_Nieuwstad_Bolwerk")]
+outworks = []
+for oid, bid, asset in OUTWORKS:
+    b = next((x for x in bridges if x["id"] == bid), None)
+    if b is None:
+        continue
+    a = math.radians(b["yaw_rd"])
+    ux, uy = math.cos(a), math.sin(a)
+    bx, by = b["rd"][0] + ux * b["length"] / 2, b["rd"][1] + uy * b["length"] / 2
+    zs = sorted(ground(bx + ux * d - uy * s, by + uy * d + ux * s) for d in (2, 5, 8) for s in (-4, 0, 4))
+    outworks.append({"id": oid, "asset": asset, "rd": [round(bx, 3), round(by, 3)], "z": round(zs[len(zs) // 2], 3),
+                     "yaw_rd": b["yaw_rd"], "note": "lokaal +X = van de stad af (as van de brug), oorsprong = veldeinde brug"})
+    print(f"  {oid:24s} voorwerk bij {bid}, z {outworks[-1]['z']:+.2f} m NAP")
+
 out = {"source": "Tools/Terrain/build_hattem_bridges.py", "frame": "zie walls.json (RD, yaw_rd, z m NAP)",
-       "bridges": bridges, "revetments": revets}
+       "bridges": bridges, "revetments": revets, "outworks": outworks}
 (TERRAIN / "bridges.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 print(f"[EW] {len(bridges)} bruggen, {len(revets)} stukken beschoeiing -> {TERRAIN / 'bridges.json'}")

@@ -39,7 +39,8 @@ ARCH_TOP = PSPRING + PW * 0.87       # top van de spitsboog
 # hx = halve diepte (doorgang), hy = halve breedte (langs de muur), top = bovenkant van de muren
 GATES = {
     "SM_Poort_Hoenwaard":   dict(hx=5.5, hy=4.6, top=12.0, style="sassen"),
-    "SM_Poort_Nieuwstad":   dict(hx=4.2, hy=4.0, top=12.5, style="kantelen"),
+    # v4 (A4): breder langs de muur (nok langs de muur, topgevels opzij) zodat hij niet meer op de Dijkpoort lijkt
+    "SM_Poort_Nieuwstad":   dict(hx=4.0, hy=5.0, top=11.5, style="hourd"),
     "SM_Poort_Dorppoort":   dict(hx=4.0, hy=3.8, top=10.0, style="trapgevel"),
     "SM_Poort_Slotpoort":   dict(hx=3.4, hy=3.4, top=8.0, style="zadeldak"),
     "SM_Poort_Waterpoort":  dict(hx=3.0, hy=3.3, top=7.4, style="weergang"),
@@ -368,7 +369,7 @@ def build_gate(name, p):
     bpy.context.scene.collection.children.link(coll)
     coll.instance_offset = (0, 0, 0)
     g, op = Group(), Openings()
-    body_top = top + (0.0 if style in ("trapgevel", "zadeldak") else 0.6)
+    body_top = top + (0.0 if style in ("trapgevel", "zadeldak", "hourd") else 0.6)
     walls = [(bm_box(-hx, hx, -hy, hy, PLINTH, body_top), "MI_Baksteen_Groot")]
     ucx = [bm_box(-hx, hx, PW / 2, hy, PLINTH, top), bm_box(-hx, hx, -hy, -PW / 2, PLINTH, top),
            bm_box(-hx, hx, -PW / 2, PW / 2, ARCH_TOP, top)]
@@ -380,7 +381,7 @@ def build_gate(name, p):
         ring = arch_profile(PW + 0.26, 0.0, PSPRING, "spits", 12)[2:]
         arc_bar(g, wall_frame((xf, 0.0), n), ring, 0.06, -0.02, 0.25, "MI_Zandsteen")
         # tweede, bredere boog als omlijsting (spaarnis) bij de grotere poorten
-        if style in ("sassen", "kantelen"):
+        if style == "sassen" or (style == "hourd" and xf > 0):
             ring2 = arch_profile(PW + 1.0, 0.0, PSPRING + 0.2, "spits", 12)[2:]
             arc_bar(g, wall_frame((xf, 0.0), n), ring2, 0.04, -0.03, 0.18, "MI_Baksteen_Groot")
     op._cutter(bm_box(p["slot_x"] - 0.15, p["slot_x"] + 0.15, -PW / 2 - 0.25, PW / 2 + 0.25, -0.5, ARCH_TOP + 0.3),
@@ -405,8 +406,14 @@ def build_gate(name, p):
                 q = fx(t, 0, 0)
                 op.window(g, (q.x, q.y), (1, 0), 0.22, upper, upper + 1.2, kind="rond", depth=0.5, mullion=False)
             q = fx(0, 0, 0)
-            op.window(g, (q.x, q.y), (1, 0), 0.7, upper + 1.0, upper + 2.0, kind="spits", depth=0.45, mullion=False)
-        for t in ((-hy * 0.45, hy * 0.45) if hy > 3.5 else (0.0,)):
+            if style == "hourd":                  # Nieuwstad: bussengat (geschut bij de poort ✅ [P1]) boven de boog
+                op.window(g, (q.x, q.y), (1, 0), 0.5, ARCH_TOP + 1.0, ARCH_TOP + 1.3, kind="rond", depth=0.6, mullion=False)
+            else:
+                op.window(g, (q.x, q.y), (1, 0), 0.7, upper + 1.0, upper + 2.0, kind="spits", depth=0.45, mullion=False)
+        city_ts = (-hy * 0.45, hy * 0.45) if hy > 3.5 else (0.0,)
+        if style == "hourd":                      # traptoren op de -Y-helft van de stadsgevel, venster op +Y (t < 0)
+            city_ts = (-hy * 0.45,)
+        for t in city_ts:
             q = cx_(t, 0, 0)
             op.window(g, (q.x, q.y), (-1, 0), 0.9, upper, upper + 1.3, kind="spits", depth=0.45, mullion=False)
         for y, n in ((hy, (0, 1)), (-hy, (0, -1))):
@@ -416,22 +423,100 @@ def build_gate(name, p):
             q = fx(t, 0, 0)
             op.window(g, (q.x, q.y), (1, 0), 0.2, ARCH_TOP - 1.0, ARCH_TOP + 0.2, kind="rond", depth=0.5, mullion=False)
 
-    if style == "kantelen":
-        # Nieuwstadpoort: hakesteen (natuursteen) op de hoeken, tandlijst, borstwering met kantelen, tentdak
+    if style == "hourd":
+        # Nieuwstadpoort v4 (POORTEN_1535_VERGELIJKING.md §3.2, A4): breed poortgebouw met de nok langs de muur en
+        # topgevels opzij, een houten weergang (hourd ❓) aan de veldzijde onder de lange goot, hakesteen ✅ alleen in
+        # de voet (15e eeuw ⚠️), een traptoren aan de stadszijde (asymmetrie), een hijsluik in het dak en een vaan
+        # met wimpel ❓. Zo is hij van ver anders dan de Dijkpoort (vierkant, kantelen, tentdak).
         for sx in (-1, 1):
             for sy in (-1, 1):
-                for k in range(int(top / 0.5)):           # om en om lang langs X en langs Y, 2 cm uit de gevel
+                for k in range(8):                        # om en om lang langs X en langs Y, tot ~4,4 m
                     lx, ly = (0.7, 0.35) if k % 2 == 0 else (0.35, 0.7)
                     xa, xb = sorted((sx * (hx + 0.02), sx * (hx - lx)))
                     ya, yb = sorted((sy * (hy + 0.02), sy * (hy - ly)))
-                    g.add("MI_Zandsteen", bm_box(xa, xb, ya, yb, k * 0.5 + 0.02, k * 0.5 + 0.48))
-        for fr, length in faces(hx, hy):
-            dentil_band(g, fr, length, top)
-            battlements(g, fr, length, top, 0.2)
-        g.add("MI_Leien", bm_hull([(x, y, top + 0.9) for x in (-hx + 0.4, hx - 0.4) for y in (-hy + 0.4, hy - 0.4)] + [(0, 0, top + 7.5)]),
-              uv="roof")
-        g.add("MI_Eiken", bm_box(-0.04, 0.04, -0.04, 0.04, top + 7.4, top + 8.6))
-        ucx.append(bm_hull([(x, y, z) for x in (-hx - 0.2, hx + 0.2) for y in (-hy - 0.2, hy + 0.2) for z in (top, top + 2.2)] + [(0, 0, top + 7.5)]))
+                    z0 = 0.85 + k * 0.45 + RNG.uniform(-0.02, 0.02)
+                    g.add("MI_Zandsteen", bm_box(xa, xb, ya, yb, z0 + 0.02, z0 + 0.43))
+        for fr, length in faces(hx, hy):                  # zandstenen lijst onder de goot (geen tandlijst meer)
+            g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-length / 2 - 0.1, length / 2 + 0.1)
+                                           for d in (-0.05, 0.13) for z in (top - 0.2, top)]))
+        # dak: twee dakvlakken, de goot aan de veldzijde ver uit (over de weergang), aan de stadszijde gewoon
+        he = 1.0                                          # weergang steekt zo ver uit
+        ridge = top + 6.2
+        xe_f, ez_f = hx + he + 0.35, top + 1.75
+        xe_c, ez_c = -hx - 0.4, top - 0.2
+        ry = hy - 0.12
+
+        def roof_z(x):                                    # bovenkant dakvlak
+            if x >= 0:
+                return ridge - (ridge - ez_f) * x / xe_f
+            return ridge - (ridge - ez_c) * x / xe_c
+        for xe, ez in ((xe_f, ez_f), (xe_c, ez_c)):
+            g.add("MI_Leien", bm_hull([(x, yy, z) for yy in (-ry, ry)
+                                       for x, z in ((xe, ez), (xe, ez - 0.22), (0.0, ridge), (0.0, ridge - 0.25))]), uv="roof")
+        # topgevels in de vlakken y = +-hy, 0,2 m boven het dak, met zandstenen afdekking, schouderstukken en vaan
+        for s in (-1, 1):
+            y0, y1 = sorted((s * hy, s * (hy - 0.45)))
+            prof = [(-hx, top - 0.3), (-hx, roof_z(-hx) + 0.2), (0.0, ridge + 0.2), (hx, roof_z(hx) + 0.2), (hx, top - 0.3)]
+            walls.append((bm_hull([(x, y, z) for x, z in prof for y in (y0, y1)]), "MI_Baksteen_Groot"))
+            for (xa, za), (xb, zb) in (((-hx - 0.08, roof_z(-hx) + 0.2), (0.0, ridge + 0.2)),
+                                       ((0.0, ridge + 0.2), (hx + 0.08, roof_z(hx) + 0.2))):
+                g.add("MI_Zandsteen", bm_hull([(x, y, z + dz) for x, z in ((xa, za), (xb, zb)) for dz in (0.0, 0.12)
+                                               for y in (y0 - 0.06, y1 + 0.06)]))
+            for xs in (-hx, hx):                          # schouderstukken onderaan de afdekking
+                xa, xb = sorted((xs, xs - math.copysign(0.55, xs)))
+                g.add("MI_Zandsteen", bm_box(xa - 0.05, xb + 0.05, y0 - 0.06, y1 + 0.06, roof_z(xs) - 0.2, roof_z(xs) + 0.38))
+            op.window(g, (0.0, s * hy), (0, s), 0.55, top + 1.1, top + 2.0, kind="spits", depth=0.4, mullion=False)
+            vane(g, 0.0, s * (hy - 0.22), ridge + 0.3, 1.5)
+        # wimpel aan de vaan aan de -Y-kant (zichtbaar van ver; kleur van de stad ❓)
+        g.add("MI_Laken_Rood", bm_hull([(0.04, -(hy - 0.22) + d, ridge + 0.3 + z) for d in (-0.01, 0.01)
+                                        for z in (1.15, 1.45)] + [(1.3, -(hy - 0.22), ridge + 1.38), (1.3, -(hy - 0.24), ridge + 1.36)]))
+        # houten weergang aan de veldzijde: balken met korbelen, vloer, plankwand met schietgaten, zijwanden tot het dak
+        fz = top - 0.3
+        n_b = int(2 * ry / 1.1)
+        for k in range(n_b + 1):
+            y = -ry + 0.15 + k * (2 * ry - 0.3) / n_b
+            g.add("MI_Eiken", bm_box(hx - 0.25, hx + he + 0.12, y - 0.11, y + 0.11, fz - 0.28, fz))
+            g.add("MI_Eiken", bm_hull([(x, y + d, z) for d in (-0.08, 0.08)
+                                       for x, z in ((hx, fz - 1.5), (hx, fz - 1.25), (hx + he * 0.8, fz - 0.28), (hx + he * 0.6, fz - 0.28))]))
+            g.add("MI_Eiken", bm_box(hx + he - 0.14, hx + he + 0.02, y - 0.08, y + 0.08, fz, roof_z(hx + he) - 0.2))
+        g.add("MI_HoutGrijs", bm_box(hx - 0.05, hx + he + 0.05, -ry, ry, fz, fz + 0.08))
+        g.add("MI_HoutGrijs", bm_box(hx + he - 0.08, hx + he - 0.02, -ry, ry, fz + 0.08, roof_z(hx + he) - 0.2))
+        for s in (-1, 1):
+            ya, yb = sorted((s * ry, s * (ry - 0.06)))
+            g.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (ya, yb)
+                                           for x, z in ((hx, fz), (hx + he, fz), (hx + he, roof_z(hx + he) - 0.2), (hx, roof_z(hx) - 0.2))]))
+        for k in range(int(2 * ry / 1.4)):                # schietgaten: smalle donkere sleuven in de plankwand
+            y = -ry + 0.7 + k * 1.4 + RNG.uniform(-0.1, 0.1)
+            g.add("MI_GlasInLood", bm_box(hx + he - 0.01, hx + he + 0.005, y - 0.05, y + 0.05, fz + 0.55, fz + 1.25))
+        # traptoren aan de stadszijde (achtkant, met spits) met deurtje en klimmende sleufjes
+        tcx, tcy, tr = -hx - 0.55, -(hy - 1.7), 1.1
+        tz = top + 2.0                                    # boven het dakvlak uit, de spits staat vrij
+        g.add("MI_Baksteen_Groot", bm_prism(octagon(tcx, tcy, tr), PLINTH, tz))
+        g.add("MI_Tufsteen", bm_hull([(x, y, z) for z, rr in ((PLINTH, tr + 0.16), (0.55, tr + 0.16), (0.85, tr))
+                                      for x, y in octagon(tcx, tcy, rr)]))
+        g.add("MI_Zandsteen", bm_prism(octagon(tcx, tcy, tr + 0.1), tz - 0.22, tz))
+        g.add("MI_Leien", bm_hull([(x, y, tz) for x, y in octagon(tcx, tcy, tr + 0.25)] + [(tcx, tcy, tz + 3.4)]), uv="roof")
+        g.add("MI_IJzer", bm_box(tcx - 0.02, tcx + 0.02, tcy - 0.02, tcy + 0.02, tz + 3.2, tz + 3.9))
+        ap = tr * math.cos(math.pi / 8)
+        dfr = wall_frame((tcx - ap, tcy), (-1, 0))
+        g.add("MI_Eiken", bm_hull([dfr(t, d, z) for t in (-0.38, 0.38) for d in (-0.06, 0.03) for z in (0.0, 1.85)]))
+        g.add("MI_Zandsteen", bm_hull([dfr(t, d, z) for t in (-0.5, 0.5) for d in (-0.02, 0.08) for z in (1.85, 2.1)]))
+        for k, z0 in enumerate((2.9, 5.3, 7.7, 10.1)):    # sleufjes klimmen met de trap mee rond de toren
+            a = math.pi + (k - 1.5) * 0.45
+            fr = wall_frame((tcx + ap * 0.98 * math.cos(a), tcy + ap * 0.98 * math.sin(a)), (math.cos(a), math.sin(a)))
+            g.add("MI_GlasInLood", bm_hull([fr(t, d, z) for t in (-0.08, 0.08) for d in (-0.02, 0.06) for z in (z0, z0 + 0.75)]))
+            g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.18, 0.18) for d in (-0.02, 0.1) for z in (z0 - 0.1, z0)]))
+        ucx.append(bm_prism(octagon(tcx, tcy, tr + 0.1), PLINTH, tz))
+        # hijsluik (dakkapel met hijsbalk) aan de stadszijde, uit het midden
+        dx0, dx1, dy = -hx + 1.0, -1.0, (1.2, 2.6)
+        dz0, dz1 = roof_z(dx0) - 0.3, roof_z(dx0) + 1.5
+        g.add("MI_HoutGrijs", bm_box(dx0, dx1, dy[0], dy[1], dz0, dz1))
+        g.add("MI_Eiken", bm_box(dx0 - 0.05, dx0 + 0.02, dy[0] + 0.2, dy[1] - 0.2, dz0 + 0.4, dz1 - 0.15))
+        g.add("MI_Leien", bm_hull([(x, y, z) for x in (dx0 - 0.25, dx1) for y, z in ((dy[0] - 0.2, dz1 - 0.1), (dy[1] + 0.2, dz1 - 0.1),
+                                                                                     ((dy[0] + dy[1]) / 2, dz1 + 0.75))]), uv="roof")
+        g.add("MI_Eiken", bm_box(dx0 - 0.9, dx0 + 0.5, (dy[0] + dy[1]) / 2 - 0.09, (dy[0] + dy[1]) / 2 + 0.09, dz1 + 0.1, dz1 + 0.28))
+        ucx.append(bm_hull([(x, y, z) for y in (-hy, hy) for x, z in ((xe_c, ez_c), (xe_c, top - 0.5), (hx + he, top - 0.5),
+                                                                       (xe_f, ez_f), (0.0, ridge + 0.2))]))
 
     elif style == "weergang":
         # Waterpoort: op muurhoogte, uitkragende borstwering met kantelen rondom (de weergang loopt erover)
@@ -517,16 +602,163 @@ def build_gate(name, p):
     print(f"[EW] {name}: {tris} driehoeken, deuren x={p['door_x']}, valhek x={p['slot_x']}, breedte {2 * hy} m")
 
 
+# --- Bolwerk voor de Nieuwstadpoort (v4, A4) -------------------------------------------------------------------------
+# Rekeningen 1460-1487 ✅ [P1]: "dat bolwerck buten der Nyerstatpoirte gemaict", "dat huysken voir die Nijerstatpoirte",
+# een bus bij de poort en een ronneboem ⚠️ (slagboom?). Vorm ❓: een vroeg bolwerk was een aarden wal met een palissade,
+# hier met een bakstenen bekleding aan de buitenkant en een tufstenen voet zoals de muur. Het ligt op de strook tussen
+# de binnen- en de buitengracht, direct na de Nieuwstadbrug. Lokaal: oorsprong = het veldeinde van de brug (B) op
+# maaiveld, +X = van de stad af (zelfde as als de brug), Y langs de gracht. Geplaatst via bridges.json ("outworks").
+BOLWERK = "SM_Poort_Nieuwstad_Bolwerk"
+BW_SIDE, BW_FRONT, BW_GAP = 8.8, 13.5, 2.1     # halve breedte, voorkant (X), halve breedte van de toegang
+
+
+def rampart(g, ucx, a, b, center, rng, gap_at=None, ext=(0.6, 0.6)):
+    """Wal van a naar b (2D, lokaal): bakstenen bekleding buiten met talud en tufstenen voet, aarden kruin en binnentalud,
+    palissade op de buitenrand. gap_at = afstand langs de wal waar een opening in de palissade zit (voor de bus);
+    ext = hoe ver de wal voorbij a en b doorloopt (overlap in de hoeken, 0 aan de toegang)."""
+    ax, ay = a
+    bx, by = b
+    L = math.hypot(bx - ax, by - ay)
+    tx, ty = (bx - ax) / L, (by - ay) / L
+    nx, ny = -ty, tx
+    mx, my = (ax + bx) / 2, (ay + by) / 2
+    if (mx - center[0]) * nx + (my - center[1]) * ny < 0:
+        nx, ny = -nx, -ny                                   # normaal naar buiten
+
+    def P(t, d, z):                                         # t langs de wal (0..L), d naar buiten (0 = buitengevel)
+        return (ax + tx * t + nx * d, ay + ty * t + ny * d, z)
+    t0, t1 = -ext[0], L + ext[1]
+    g.add("MI_Baksteen_Groot", bm_hull([P(t, d, z) for t in (t0, t1) for d, z in ((0.3, -1.4), (0.0, 1.3), (-0.9, 1.3), (-0.9, -1.4))]))
+    g.add("MI_Tufsteen", bm_hull([P(t, d, z) for t in (t0 - 0.05, t1 + 0.05)
+                                  for d, z in ((0.42, -1.4), (0.36, 0.25), (0.1, 0.5), (-0.2, 0.5), (-0.2, -1.4))]))
+    g.add("MI_Zandsteen", bm_hull([P(t, d, z) for t in (t0, t1) for d, z in ((0.08, 1.22), (0.08, 1.34), (-0.4, 1.34), (-0.4, 1.22))]))
+    g.add("MI_Leem", bm_hull([P(t, d, z) for t in (t0 + 0.2, t1 - 0.2)
+                              for d, z in ((-0.05, 1.3), (-0.3, 2.0), (-1.7, 2.1), (-3.3, -0.5), (-0.6, -0.5))]))
+    ucx.append(bm_hull([P(t, d, z) for t in (t0, t1) for d, z in ((0.3, -1.4), (0.0, 3.3), (-1.0, 3.3), (-3.2, -0.5))]))
+    # palissade: gepunte eiken palen, niet allemaal even hoog of recht, met een regel aan de binnenkant
+    k, t = 0, 0.12
+    while t < L - 0.1:
+        if gap_at is None or abs(t - gap_at) > 0.55:
+            h = 1.45 + rng.uniform(-0.15, 0.12)
+            lean = rng.uniform(-0.04, 0.04)
+            r = 0.1 + rng.uniform(-0.015, 0.015)
+            base = [P(t + r * math.cos(q), -0.35 + r * math.sin(q), 1.75) for q in (0.4, 2.0, 3.6, 5.2)]
+            top_ = [P(t + r * math.cos(q) + lean * h, -0.35 + r * math.sin(q), 1.75 + h) for q in (0.4, 2.0, 3.6, 5.2)]
+            tip = P(t + lean * (h + 0.25), -0.35, 1.75 + h + 0.28)
+            g.add("MI_HoutGrijs" if k % 5 == 3 else "MI_Eiken", bm_hull(base + top_ + [tip]))
+        k += 1
+        t += 0.23 + rng.uniform(-0.01, 0.02)
+    for zz in (2.25, 2.95):
+        g.add("MI_Eiken", bm_hull([P(tt, d, z) for tt in (0.0, L) for d in (-0.47, -0.55) for z in (zz, zz + 0.12)]))
+    return P, L
+
+
+def bus(g, x, y, yaw):
+    """Bus (licht geschut) op een houten affuit met twee wielen; yaw in radialen (0 = +X)."""
+    c, s = math.cos(yaw), math.sin(yaw)
+
+    def R(u, v, z):
+        return (x + c * u - s * v, y + s * u + c * v, z)
+    g.add("MI_Eiken", bm_hull([R(u, v, z) for u, v, z in ((-1.4, -0.25, 0.15), (-1.4, 0.25, 0.15), (0.6, -0.3, 0.55), (0.6, 0.3, 0.55),
+                                                         (0.6, -0.3, 0.8), (0.6, 0.3, 0.8), (-1.4, -0.25, 0.3), (-1.4, 0.25, 0.3))]))
+    for sv in (-1, 1):                                      # wielen
+        pts = []
+        for k in range(10):
+            q = 2 * math.pi * k / 10
+            for v in (sv * 0.38, sv * 0.5):
+                pts.append(R(0.25 + 0.42 * math.cos(q), v, 0.42 + 0.42 * math.sin(q)))
+        g.add("MI_Eiken", bm_hull(pts))
+    g.add("MI_IJzer", bm_box(*sorted((R(0.25, -0.5, 0)[0], R(0.25, 0.5, 0)[0])), *sorted((R(0.25, -0.5, 0)[1], R(0.25, 0.5, 0)[1])),
+                             0.38, 0.46))
+    pts = []                                               # loop: taps toelopend, met een monding iets dikker
+    for u, rr in ((-0.6, 0.17), (1.3, 0.11), (1.45, 0.13)):
+        for k in range(10):
+            q = 2 * math.pi * k / 10
+            pts.append(R(u, rr * math.cos(q), 0.9 + rr * math.sin(q) + 0.05 * u))
+    g.add("MI_IJzer", bm_hull(pts))
+
+
+def build_bolwerk():
+    rng = random.Random(1468)
+    RNG.seed(1468)
+    coll = bpy.data.collections.new(BOLWERK)
+    bpy.context.scene.collection.children.link(coll)
+    g, ucx = Group(), []
+    center = (7.0, 0.0)
+    corners = [(1.0, -BW_SIDE), (11.5, -BW_SIDE), (BW_FRONT, -4.5), (BW_FRONT, -BW_GAP)]
+    for i in range(3):
+        ext = (0.3, 0.0) if i == 2 else (0.0 if i == 0 else 0.3, 0.3)   # niet de gracht in, niet de toegang in
+        a, b = corners[i], corners[i + 1]
+        rampart(g, ucx, a, b, center, rng, ext=ext)
+        rampart(g, ucx, (a[0], -a[1]), (b[0], -b[1]), center, rng, ext=ext)
+    # toegang: twee eiken stijlen met een bovenregel en een afdakje; de deuren staan overdag open (naar binnen gedraaid)
+    for s in (-1, 1):
+        g.add("MI_Eiken", bm_box(BW_FRONT - 0.55, BW_FRONT - 0.15, s * BW_GAP - 0.2, s * BW_GAP + 0.2, -0.6, 4.2))
+        g.add("MI_Eiken", bm_box(BW_FRONT - 0.5 - 0.06 - 1.95, BW_FRONT - 0.5 - 0.06, s * (BW_GAP - 0.25) - 0.04,
+                                 s * (BW_GAP - 0.25) + 0.04, 0.12, 3.0))
+        for zz in (0.5, 1.5, 2.5):                          # klampen op de deur
+            g.add("MI_IJzer", bm_box(BW_FRONT - 2.4, BW_FRONT - 0.7, s * (BW_GAP - 0.25) - 0.06, s * (BW_GAP - 0.25) + 0.06, zz, zz + 0.07))
+        ucx.append(bm_box(BW_FRONT - 0.55, BW_FRONT - 0.15, s * BW_GAP - 0.2, s * BW_GAP + 0.2, -0.6, 4.2))
+    g.add("MI_Eiken", bm_box(BW_FRONT - 0.6, BW_FRONT - 0.1, -BW_GAP - 0.5, BW_GAP + 0.5, 3.85, 4.2))
+    g.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (-BW_GAP - 0.45, BW_GAP + 0.45)
+                                   for x, z in ((BW_FRONT + 0.3, 4.15), (BW_FRONT - 0.8, 4.6), (BW_FRONT - 0.8, 4.7), (BW_FRONT + 0.3, 4.25))]))
+    # huisje (waak-/tolhuisje) tegen de oostwal: bakstenen muurtjes, rieten zadeldak, deur naar de weg, schoorsteen
+    hx0, hx1, hy0, hy1, eave, rid = 2.2, 6.4, 3.0, 6.3, 2.3, 5.1
+    g.add("MI_Baksteen_Klein", bm_box(hx0, hx1, hy0, hy1, -0.8, eave))
+    g.add("MI_Tufsteen", bm_box(hx0 - 0.06, hx1 + 0.06, hy0 - 0.06, hy1 + 0.06, -0.8, 0.3))
+    for xg in (hx0, hx1 - 0.3):
+        gable_wall(g, xg, xg + 0.3, hy0, hy1, eave, rid - 0.1, mat="MI_Baksteen_Klein")
+    saddle_roof(g, hx0 - 0.2, hx1 + 0.2, hy0, hy1, eave, rid, over=0.45, gable_over=0.0, mat="MI_Riet")
+    g.add("MI_Eiken", bm_box(3.5, 4.4, hy0 - 0.06, hy0 + 0.02, 0.05, 1.9))                       # deur
+    g.add("MI_Zandsteen", bm_box(3.35, 4.55, hy0 - 0.08, hy0 + 0.05, 1.9, 2.05))
+    g.add("MI_GlasInLood", bm_box(5.0, 5.7, hy0 - 0.03, hy0 + 0.02, 1.0, 1.7))                    # venstertje + luik
+    g.add("MI_Eiken", bm_box(5.72, 5.78, hy0 - 0.75, hy0 - 0.03, 1.0, 1.7))
+    g.add("MI_Eiken", bm_box(5.0, 5.7, hy0 - 0.16, hy0 - 0.04, 0.92, 1.0))
+    g.add("MI_Baksteen_Klein", bm_box(5.6, 6.1, 4.4, 5.0, 2.0, rid + 0.9))                     # schoorsteen
+    g.add("MI_Zandsteen", bm_box(5.55, 6.15, 4.35, 5.05, rid + 0.9, rid + 1.0))
+    g.add("MI_Eiken", bm_box(2.4, 3.3, hy0 - 0.55, hy0 - 0.2, 0.42, 0.5))                          # bank bij de deur
+    for xb in (2.5, 3.2):
+        g.add("MI_Eiken", bm_box(xb - 0.05, xb + 0.05, hy0 - 0.5, hy0 - 0.25, 0.0, 0.42))
+    g.add("MI_IJzer", bm_box(4.6, 4.64, hy0 - 0.45, hy0, 2.0, 2.04))                               # haak voor een lantaarn
+    ucx.append(bm_box(hx0, hx1, hy0, hy1, -0.8, eave))
+    ucx.append(bm_hull([(x, y, z) for x in (hx0 - 0.2, hx1 + 0.2) for y, z in ((hy0 - 0.45, eave - 0.3), (hy1 + 0.45, eave - 0.3),
+                                                                             ((hy0 + hy1) / 2, rid))]))
+    # slagboom (ronneboem ⚠️) bij de brug, open: draaipaal met een tegengewicht, boom schuin omhoog langs de weg
+    px_, py_ = 1.6, -2.6
+    g.add("MI_Eiken", bm_box(px_ - 0.15, px_ + 0.15, py_ - 0.15, py_ + 0.15, -0.5, 1.15))
+    ang = math.radians(68)
+    g.add("MI_Eiken", bm_hull([(px_ + dx, py_ + dy, 1.15 + rr * math.sin(ang) + dz)
+                               for rr in (-1.2, 4.6) for dx, dz in ((rr * math.cos(ang) - 0.07, 0), (rr * math.cos(ang) + 0.07, 0.12))
+                               for dy in (-0.07, 0.07)]))
+    cw = (px_ - 1.2 * math.cos(ang), 1.15 - 1.2 * math.sin(ang))
+    g.add("MI_Tufsteen", bm_box(cw[0] - 0.25, cw[0] + 0.25, py_ - 0.2, py_ + 0.2, cw[1] - 0.15, cw[1] + 0.25))
+    g.add("MI_Eiken", bm_box(px_ - 0.12, px_ + 0.12, -py_ - 0.12, -py_ + 0.12, -0.5, 1.05))       # rustpaal aan de overkant
+    # bus achter de toegang, gericht op de opening (verdediging van binnenuit)
+    bus(g, 9.0, -4.3, math.radians(18))
+    g.to_objects(coll, BOLWERK)
+    weather_and_finish(coll, dict(hx=7.0, hy=BW_SIDE, top=2.4), 1468)
+    for i, bm in enumerate(ucx):
+        ob = bm_to_object(bm, f"UCX_{BOLWERK}_{i:02d}", None, coll)
+        ob.display_type = "WIRE"
+        ob.hide_render = True
+    tris = sum(sum(len(pl.vertices) - 2 for pl in o.data.polygons) for o in coll.objects if not o.name.startswith("UCX_"))
+    print(f"[EW] {BOLWERK}: {tris} driehoeken")
+
+
 def build():
     reset_scene()
     for nm, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
                     ("MI_Leien", (0.18, 0.19, 0.22)), ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Eiken", (0.3, 0.22, 0.15)),
-                    ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_IJzer", (0.1, 0.1, 0.11))):
+                    ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_IJzer", (0.1, 0.1, 0.11)), ("MI_HoutGrijs", (0.35, 0.33, 0.3)),
+                    ("MI_Laken_Rood", (0.5, 0.08, 0.06)), ("MI_Leem", (0.45, 0.38, 0.28)), ("MI_Baksteen_Klein", (0.5, 0.24, 0.17)),
+                    ("MI_Riet", (0.45, 0.38, 0.22))):
         hc.MATS[nm] = material(nm, rgb)
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     for name, p in GATES.items():
         if not only or name in only:
             build_gate(name, p)
+    if not only or BOLWERK in only:
+        build_bolwerk()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
     print(f"[EW] poorten -> {OUT}")

@@ -434,7 +434,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             2. [x] *(2026-11-14)* Hoenwaard naar de Sassenpoort: veldtorens rond -> achtkant op boogfries, hangtorentjes
                aan de stadszijde, mezekouw met werpgaten, beeldnissen met beeld, windvanen (ijzer; verguld materiaal
                ontbreekt nog); kantelen weg. Opnames: `docs/lookdev/poorten_v4_*.jpg`;
-            3. Nieuwstadpoort anders dan de Dijkpoort (dak, hoekblokken alleen onder, bolwerk + huisje ervoor ✅);
+            3. [x] *(2026-11-14)* Nieuwstadpoort anders dan de Dijkpoort: 10 m breed, zadeldak met de nok langs de muur
+               en topgevels opzij, houten weergang aan de veldzijde, traptoren aan de stadszijde, hijsluik, vanen +
+               wimpel, hakesteen alleen onderaan, bussengat; **bolwerk** (`SM_Poort_Nieuwstad_Bolwerk`: bakstenen
+               wal met aarden kruin en palissade, toegang met open deuren, huisje, slagboom, bus) op de strook tussen
+               binnen- en buitengracht, geplaatst via `bridges.json` "outworks";
             4. omgeving: waakhuis, slagboom ("hamei"), schampstenen, bank, kanon, keien met karrensporen; fakkelpalen weg;
             5. doorgang om te beleven: ribgewelf, deur naar de trap, schietgaten, nis met bank (schuilen, wacht spreken).
             Verder: Waterpoort trap + steiger + smaller, Slotpoort nok langs de muur + wapensteen, Dorppoort trapgevel alleen

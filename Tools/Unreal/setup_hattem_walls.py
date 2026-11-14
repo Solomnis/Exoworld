@@ -141,7 +141,11 @@ def place_bridges():
         if spawn(s["asset"], s["rd"], s["z"], s["yaw_rd"], f"Beschoeiing_{k:03d}", "Beschoeiing", s.get("pitch", 0.0),
                  s.get("scale_x", 1.0)):
             m += 1
-    log(f"{n} bruggen en {m} stukken beschoeiing geplaatst")
+    k = 0
+    for o in data.get("outworks", []):                     # bolwerk e.d. (poorten v4)
+        if spawn(o["asset"], o["rd"], o["z"], o["yaw_rd"], o["id"], "Voorwerken"):
+            k += 1
+    log(f"{n} bruggen, {m} stukken beschoeiing en {k} voorwerken geplaatst")
 
 
 def main():
@@ -161,7 +165,7 @@ def main():
         log(f"{remove(OLD_FOLDERS + (FOLDER + '/Muur', FOLDER + '/Hoeken', FOLDER + '/Torens'))} oude muur/torens verwijderd")
         place_walls()
     if "--walls-only" not in args:
-        log(f"{remove((FOLDER + '/Bruggen', FOLDER + '/Beschoeiing'))} oude bruggen/beschoeiing verwijderd")
+        log(f"{remove((FOLDER + '/Bruggen', FOLDER + '/Beschoeiing', FOLDER + '/Voorwerken'))} oude bruggen/beschoeiing/voorwerken verwijderd")
         place_bridges()
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log("klaar en opgeslagen")
