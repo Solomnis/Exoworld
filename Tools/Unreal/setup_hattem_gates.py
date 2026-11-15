@@ -114,6 +114,8 @@ def main():
         gate.set_folder_path("Blockout/Poorten")
         if g.get("model"):          # echt model (Dijkpoort, poorten v3): spitsboog 3,2 m, plekken uit blockout.json
             half, door_x, slot_x, kind, lift = 1.6, g.get("door_x", -3.3), g.get("slot_x", 2.6), "Spits", 440.0
+            if g.get("pw", 3.2) < 3.0:   # smalle doorgang (Waterpoort, 2026-11-15): deuren SpitsSmal
+                half, kind = g["pw"] / 2, "SpitsSmal"
         else:
             depth = 12.0 if g["name"].startswith("Hoenwaard") else 10.0
             half, door_x, slot_x, kind, lift = 1.8, -depth / 2 + 0.8, depth / 2 - 1.2, "Recht", 420.0

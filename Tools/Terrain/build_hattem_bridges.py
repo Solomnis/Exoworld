@@ -231,6 +231,52 @@ for oid, bid, asset, end, dx, dy, dyaw, probe in OUTWORKS:
                      "ground_range": [round(zs[0], 2), round(zs[-1], 2)]})
     if asset != "SM_Poort_Schampsteen":
         print(f"  {oid:24s} {asset} bij {bid} ({end}), z {z:+.2f} m NAP, maaiveld {zs[0]:+.2f} .. {zs[-1]:+.2f}")
+
+
+# --- Waterpoort: stenen trap de oever af naar een steiger in de Streng (2026-11-15, roadmap Poorten v4 "Verder") ------
+# "de Waterpoort gaf via een trap toegang tot de Streng" ✅ [21]; vorm, maten en steiger ❓. De poort staat op de dijk
+# (~4,9 m NAP), 30 m vlak, dan zakt de oever in ~12 m naar het Strengpeil (0,5). De trap volgt dat profiel: per trede
+# de hoogste grond onder de trede + 6 cm (nooit onder het maaiveld), hoogstens 24 cm per trede, onderaan een steiger.
+STAIR_RUN, STAIR_HALF, STAIR_MAXRISE = 0.42, 1.0, 0.24
+
+
+def water_stair():
+    bo = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    g = next(x for x in bo["gates"] if x["name"] == "Waterpoort")
+    a = math.radians(g["yaw_deg"])
+    sx, sy = g["pos"][0] + math.cos(a) * 6.0, g["pos"][1] + math.sin(a) * 6.0     # zoals het pad in de landmask
+    pts, _width, level = CH["Streng"]
+    q, _ = nearest_on(pts, (sx, sy))
+    ln = math.hypot(q[0] - sx, q[1] - sy)
+    ux, uy = (q[0] - sx) / ln, (q[1] - sy) / ln
+
+    def gz(d, s):
+        return ground(sx + ux * d - uy * s, sy + uy * d + ux * s)
+    # kruin: waar de oever steiler wordt dan 1:8 (gemeten over 2 m); de trap begint 0,5 m daarvoor
+    crest = next(d / 4 for d in range(0, int(ln * 4)) if gz(d / 4, 0) - gz(d / 4 + 2.0, 0) > 0.25) - 0.5
+    cx, cy = sx + ux * crest, sy + uy * crest
+    z0 = max(gz(crest, s) for s in (-STAIR_HALF, 0, STAIR_HALF))
+    deck = level + 0.45
+    tops, lows, prev = [], [], z0
+    for i in range(80):
+        d0 = crest + i * STAIR_RUN
+        samples = [gz(d0 + k * STAIR_RUN / 3, s) for k in range(4) for s in (-STAIR_HALF - 0.4, 0, STAIR_HALF + 0.4)]
+        t = min(prev, max(max(samples) + 0.06, prev - STAIR_MAXRISE)) if i else z0
+        if t <= deck + 0.12:
+            break
+        tops.append(round(t - z0, 3))
+        lows.append(round(min(samples) - z0, 3))
+        prev = t
+    foot = len(tops) * STAIR_RUN
+    print(f"  Watertrap: kruin {crest:.1f} m voorbij het pad, {len(tops)} treden over {foot:.1f} m, "
+          f"van {z0:+.2f} naar {z0 + tops[-1]:+.2f} m NAP, steiger op {deck:+.2f}")
+    return {"id": "Watertrap_Waterpoort", "asset": "SM_Poort_Waterpoort_Trap", "rd": [round(cx, 3), round(cy, 3)],
+            "z": round(z0, 3), "yaw_rd": round(math.degrees(math.atan2(uy, ux)), 3), "bridge": None,
+            "stair": {"run": STAIR_RUN, "half": STAIR_HALF, "tops": tops, "lows": lows,
+                      "deck": round(deck - z0, 3), "bottom": round(level - 1.5 - z0, 3)}}
+
+
+outworks.append(water_stair())
 print(f"  {len(outworks)} voorwerken")
 
 out = {"source": "Tools/Terrain/build_hattem_bridges.py", "frame": "zie walls.json (RD, yaw_rd, z m NAP)",

@@ -451,8 +451,10 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                en eiken zitplank (collision met inham, je kunt erin staan), uitgeschuinde schietgaten. Alles tussen de
                opengedraaide deuren en de valheksleuf. Waterpoort: alleen ribben + schietgaten (te kort). Opnames:
                `docs/lookdev/poorten_v4_doorgang.jpg`. Nog niet: zitten op de bank (interactie), haardje, goot.
-            Verder: Waterpoort trap + steiger + smaller, Slotpoort nok langs de muur + wapensteen, Dorppoort trapgevel alleen
-            stadszijde, Dijkpoort voorpoort.
+            Verder: [x] *(2026-11-15)* Waterpoort trap + steiger + smaller (doorgang 2,0 m met deuren `SpitsSmal`; tufstenen
+            trap tussen bakstenen wangen die het oeverprofiel volgt, eiken steiger met meerpalen, pad over de trap; opnames
+            `docs/lookdev/waterpoort_trap_steiger.jpg`; nog niet: kraanbalk, houten mezekouw, schuit aan de steiger),
+            [ ] Slotpoort nok langs de muur + wapensteen, [ ] Dorppoort trapgevel alleen stadszijde, [ ] Dijkpoort voorpoort.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 

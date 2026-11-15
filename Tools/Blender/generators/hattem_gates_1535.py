@@ -44,7 +44,9 @@ GATES = {
     "SM_Poort_Nieuwstad":   dict(hx=4.0, hy=5.0, top=11.5, style="hourd"),
     "SM_Poort_Dorppoort":   dict(hx=4.0, hy=3.8, top=10.0, style="trapgevel"),
     "SM_Poort_Slotpoort":   dict(hx=3.4, hy=3.4, top=8.0, style="zadeldak"),
-    "SM_Poort_Waterpoort":  dict(hx=3.0, hy=3.3, top=7.4, style="weergang"),
+    # Waterpoort (2026-11-15, B1): smalle doorgang (2,0 m, alleen voetgangers en kruiwagens naar de trap aan de Streng ✅),
+    # geen valhek; deuren SM_Poort_Deur_SpitsSmal_* (gate_parts_1535.py)
+    "SM_Poort_Waterpoort":  dict(hx=3.0, hy=3.3, top=7.4, style="weergang", pw=2.0, spring=3.0, portcullis=False),
 }
 for _p in GATES.values():
     _p["door_x"] = round(-_p["hx"] + 0.6, 2)
@@ -69,6 +71,7 @@ def gate_weather(p, seed):
     """Vertexkleur per poort: opspattend vuil onderaan, vuil in de doorgang (wagens, vee), mos op de tufstenen voet en
     op alles wat horizontaal ligt, regenstrepen vanaf de bovenrand, vlekkerig (niet elke gevel even oud)."""
     rng = random.Random(seed)
+    PW, ARCH_TOP = p.get("pw", 3.2), p.get("spring", 3.4) + p.get("pw", 3.2) * 0.87
     ph = [rng.uniform(0, 6.28) for _ in range(5)]
     hx, hy, top = p["hx"], p["hy"], p["top"]
     age = rng.uniform(0.55, 0.8)
@@ -364,6 +367,9 @@ def hip_roof(g, hx, hy, eave, pitch_h, over=0.35):
 
 def build_gate(name, p):
     hx, hy, top, style = p["hx"], p["hy"], p["top"], p["style"]
+    PW, PSPRING = p.get("pw", 3.2), p.get("spring", 3.4)          # doorgang van deze poort
+    ARCH_TOP = PSPRING + PW * 0.87
+    portcullis = p.get("portcullis", True)
     seed = sum(ord(c) for c in name) * 7 + 1535
     RNG.seed(seed)
     coll = bpy.data.collections.new(name)
@@ -384,8 +390,9 @@ def build_gate(name, p):
         if style == "sassen" or (style == "hourd" and xf > 0):
             ring2 = arch_profile(PW + 1.0, 0.0, PSPRING + 0.2, "spits", 12)[2:]
             arc_bar(g, wall_frame((xf, 0.0), n), ring2, 0.04, -0.03, 0.18, "MI_Baksteen_Groot")
-    op._cutter(bm_box(p["slot_x"] - 0.15, p["slot_x"] + 0.15, -PW / 2 - 0.25, PW / 2 + 0.25, -0.5, ARCH_TOP + 0.3),
-               "MI_Baksteen_Groot")
+    if portcullis:
+        op._cutter(bm_box(p["slot_x"] - 0.15, p["slot_x"] + 0.15, -PW / 2 - 0.25, PW / 2 + 0.25, -0.5, ARCH_TOP + 0.3),
+                   "MI_Baksteen_Groot")
     # v4: tufstenen voet met een schuine bovenkant (zoals het talud van de muur v3), i.p.v. een dunne zandstenen rand;
     # niet in de doorgang (daar staan de deuren)
     for fr, length in faces(hx, hy):
@@ -399,7 +406,8 @@ def build_gate(name, p):
 
     # v4 punt 5: gewelfribben, trapdeur, nis met bank en schietgaten in de doorgang (gate_passage.py); de trap zit aan
     # de kant van de traptoren (Nieuwstad: -Y), anders +Y
-    side_ucx, feats = gate_passage.build_passage(g, op, p["door_x"], p["slot_x"], hx, hy, PW, PSPRING, top,
+    side_ucx, feats = gate_passage.build_passage(g, op, p["door_x"], p["slot_x"] if portcullis else hx - 0.1 + gate_passage.SLOT_CLEAR,
+                                                 hx, hy, PW, PSPRING, top,
                                                  stair_side=-1 if style == "hourd" else 1, plinth=PLINTH)
     ucx += side_ucx
     print(f"[EW] {name}: doorgang {[(k, s, round(x, 2)) for k, s, x in feats]}")
@@ -757,6 +765,75 @@ def build_bolwerk():
     print(f"[EW] {BOLWERK}: {tris} driehoeken")
 
 
+# --- Watertrap bij de Waterpoort (2026-11-15) ------------------------------------------------------------------------
+# "de Waterpoort gaf via een trap toegang tot de Streng" ✅ [R]; vorm ❓: tufstenen treden tussen bakstenen wangen met
+# een zandstenen afdekking, onderaan een eiken steiger op palen met twee meerpalen. De treden komen uit bridges.json
+# (Tools/Terrain/build_hattem_bridges.py, water_stair(): per trede de grond eronder), dus eerst dat script draaien.
+# Lokaal: oorsprong = bovenste trede (kruin van de oever) op maaiveld, +X = de trap af naar het water, Y = langs de oever.
+WATERTRAP = "SM_Poort_Waterpoort_Trap"
+BRIDGES_JSON = ROOT / "Art/Terrain/Hattem_1535/bridges.json"
+
+
+def build_watertrap():
+    import json
+    data = json.loads(BRIDGES_JSON.read_text(encoding="utf-8"))
+    st = next(o for o in data["outworks"] if o["asset"] == WATERTRAP)["stair"]
+    run, half, tops, lows = st["run"], st["half"], st["tops"], st["lows"]
+    deck, bottom = st["deck"], st["bottom"]
+    rng = random.Random(1535)
+    coll = bpy.data.collections.new(WATERTRAP)
+    bpy.context.scene.collection.children.link(coll)
+    g, ucx = Group(), []
+    n = len(tops)
+    foot = n * run
+    for i, (t, lo) in enumerate(zip(tops, lows)):
+        x0, x1 = i * run, (i + 1) * run
+        base = min(lo, t) - 0.5
+        # trede: tufsteen, iets ongelijk (versleten), met een neus die 3 cm uitsteekt
+        dz = rng.uniform(-0.012, 0.0)
+        g.add("MI_Tufsteen", bm_hull([(x, y, z) for x in (x0 - 0.03, x1) for y in (-half, half)
+                                      for z in (t - 0.14 + dz, t + dz)]))
+        g.add("MI_Baksteen_Groot", bm_box(x0, x1, -half, half, base, t - 0.14))
+        ucx.append(bm_box(x0, x1, -half, half, base, t))
+    # wangen: bakstenen muurtjes langs beide kanten, 0,45 boven de treden, zandstenen afdekking, schuin mee
+    prof = [(i * run, t) for i, t in enumerate(tops)] + [(foot, deck)]
+    for sgn in (-1, 1):
+        y0, y1 = sorted((sgn * half, sgn * (half + 0.36)))
+        for i in range(len(prof) - 1):
+            (xa, za), (xb, zb) = prof[i], prof[i + 1]
+            lo = min(lows[min(i, n - 1)], zb) - 0.5
+            g.add("MI_Baksteen_Groot", bm_hull([(x, y, z) for x, zt in ((xa, za), (xb, zb)) for y in (y0, y1)
+                                                for z in (lo, zt + 0.38)]))
+            g.add("MI_Zandsteen", bm_hull([(x, y, z) for x, zt in ((xa, za), (xb, zb)) for y in (y0 - 0.04, y1 + 0.04)
+                                           for z in (zt + 0.38, zt + 0.46)]))
+        for k in range(0, len(prof) - 1, 4):                     # collision per 4 treden
+            seg = prof[k:k + 5]
+            ucx.append(bm_hull([(x, y, z) for x, zt in seg for y in (y0, y1) for z in (zt - 0.6, zt + 0.46)]))
+    # steiger: eiken dek op palen, 3 m het water in en 8 m langs de oever
+    dx0, dx1, hy_ = foot - 0.2, foot + 3.0, 4.0
+    for k in range(int((dx1 - dx0) / 0.24)):                     # planken dwars op de trap
+        xa = dx0 + k * 0.24
+        g.add("MI_Eiken", bm_box(xa + 0.01, xa + 0.23, -hy_ + rng.uniform(-0.05, 0.05), hy_ + rng.uniform(-0.05, 0.05),
+                                 deck - 0.06 + rng.uniform(-0.01, 0.0), deck))
+    for y in (-hy_ + 0.3, -1.3, 1.3, hy_ - 0.3):                 # balken onder het dek
+        g.add("MI_Eiken", bm_box(dx0, dx1, y - 0.1, y + 0.1, deck - 0.26, deck - 0.06))
+    for x in (dx0 + 0.15, (dx0 + dx1) / 2, dx1 - 0.15):
+        for y in (-hy_ + 0.3, -1.3, 1.3, hy_ - 0.3):
+            g.add("MI_Eiken", bm_prism(ngon(x, y, 0.13, 8), bottom, deck - 0.06))
+    for y in (-hy_ + 0.3, hy_ - 0.3):                            # meerpalen boven het dek uit
+        g.add("MI_Eiken", bm_prism(ngon(dx1 - 0.15, y, 0.14, 8), deck, deck + 0.85))
+        g.add("MI_IJzer", bm_prism(ngon(dx1 - 0.15, y, 0.15, 8), deck + 0.6, deck + 0.66))
+    ucx.append(bm_box(dx0, dx1, -hy_, hy_, deck - 0.3, deck))
+    g.to_objects(coll, WATERTRAP)
+    weather_and_finish(coll, dict(hx=-1.0, hy=4.0, top=0.4), 1535)   # hx < 0: geen 'doorgang'-vuil
+    for i, bm in enumerate(ucx):
+        ob = bm_to_object(bm, f"UCX_{WATERTRAP}_{i:02d}", None, coll)
+        ob.display_type = "WIRE"
+        ob.hide_render = True
+    tris = sum(sum(len(pl.vertices) - 2 for pl in o.data.polygons) for o in coll.objects if not o.name.startswith("UCX_"))
+    print(f"[EW] {WATERTRAP}: {n} treden, {tris} driehoeken, {len(ucx)} collision-blokken")
+
+
 def build():
     reset_scene()
     for nm, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
@@ -771,6 +848,8 @@ def build():
             build_gate(name, p)
     if not only or BOLWERK in only:
         build_bolwerk()
+    if not only or WATERTRAP in only:
+        build_watertrap()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
     print(f"[EW] poorten -> {OUT}")

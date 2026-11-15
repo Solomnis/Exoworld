@@ -275,7 +275,10 @@ def main():
     # Doorgang en aanloop van elke poort (2026-11-14, roadmap "pad van de brug naar de poort"): eerst een ronde vlek van
     # 18 m (donkere cirkels voor de poorten). Nu een strook van 4 m: 10 m binnen de poort, door de poort, naar het
     # stadseinde (A) van elke brug die in het verlengde ligt, en vanaf het andere einde (B) nog 15 m het veld in.
-    bridges = json.loads((T / "bridges.json").read_text(encoding="utf-8"))["bridges"] if (T / "bridges.json").exists() else []
+    bjson = json.loads((T / "bridges.json").read_text(encoding="utf-8")) if (T / "bridges.json").exists() else {}
+    bridges = bjson.get("bridges", [])
+    # Waterpoort (2026-11-15): het pad loopt over de watertrap (bridges.json, outwork met "stair") tot op de steiger
+    stair = next((o for o in bjson.get("outworks", []) if "stair" in o), None)
     ends = []
     for b in bridges:
         if b["kind"] == "sluis":
@@ -316,6 +319,15 @@ def main():
             # 15 m midden in het gras op
             # eerst 6 m rechtdoor uit de poort, dan naar het dichtstbijzijnde water (vóór de poort, binnen 60 m)
             sx, sy = cur[0] + ox * 6, cur[1] + oy * 6
+            if stair and g["name"] == "Waterpoort":
+                sa = math.radians(stair["yaw_rd"])
+                foot = len(stair["stair"]["tops"]) * stair["stair"]["run"] + 1.5
+                cx_, cy_ = stair["rd"]
+                line += [(sx, sy), (cx_ - math.cos(sa) * 1.0, cy_ - math.sin(sa) * 1.0),
+                         (cx_ + math.cos(sa) * foot, cy_ + math.sin(sa) * foot)]
+                rd.line([px(*p) for p in line], fill=255, width=4, joint="curve")
+                print(f"  pad Waterpoort: over de watertrap naar de steiger")
+                continue
             c0, r0 = int(round(sx - X0)), int(round(Y1 - sy))
             win = water[max(0, r0 - 60):r0 + 61, max(0, c0 - 60):c0 + 61]
             rr_, cc_ = np.nonzero(win)

@@ -7,6 +7,7 @@ Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/gate_parts_15
 Assets (draaipunt = scharnier of onderkant midden, op de vloer van de doorgang):
   SM_Poort_Deur_Spits_L / _R   deurvleugel voor de Dijkpoort (doorgang 3,2 m, spitsboog vanaf 3,4 m): L loopt in Unreal
                                van het scharnier langs +Y, R langs -Y (in Blender andersom: de import spiegelt Y)
+  SM_Poort_Deur_SpitsSmal_L/_R deurvleugel voor de Waterpoort (doorgang 2,0 m, spitsboog vanaf 3,0 m)
   SM_Poort_Deur_Recht_L / _R   deurvleugel voor de blokmodel-poorten (doorgang 3,6 x 4,5 m), rechthoekig
   SM_Poort_Valhek_Spits        valhek voor de Dijkpoort, 3,7 x 6,8 m (in de sleuf; boven de boog verdwijnt het in de muur)
   SM_Poort_Valhek_Recht        valhek voor de blokmodel-poorten, 4,0 x 5,2 m
@@ -34,6 +35,7 @@ OUT = ROOT / "Art/Blender/Era1500/Architecture/Poortdelen_1535.blend"
 
 # Dijkpoort (zelfde getallen als hattem_dijkpoort.py)
 PW, PSPRING = 3.2, 3.4
+SW, SSPRING = 2.0, 3.0       # smalle doorgang (Waterpoort)
 # blokmodel-poorten (setup_hattem_blockout.py: passage_w, passage_h)
 RW, RH = 3.6, 4.5
 T = 0.11                     # dikte van de deur
@@ -128,6 +130,9 @@ def build():
     # Blender +Y = Unreal -Y (de FBX-import spiegelt Y): L moet in Unreal langs +Y lopen, dus hier langs -Y
     door("SM_Poort_Deur_Spits_L", half, lambda t: spits_top(t), -1, 11)
     door("SM_Poort_Deur_Spits_R", half, lambda t: spits_top(t), 1, 12)
+    # Waterpoort (2026-11-15): smalle doorgang 2,0 m, spitsboog vanaf 3,0 m (zelfde getallen als GATES in hattem_gates_1535.py)
+    door("SM_Poort_Deur_SpitsSmal_L", SW / 2, lambda t: spits_top(t, SW, SSPRING), -1, 13)
+    door("SM_Poort_Deur_SpitsSmal_R", SW / 2, lambda t: spits_top(t, SW, SSPRING), 1, 14)
     door("SM_Poort_Deur_Recht_L", RW / 2, lambda t: RH, -1, 21)
     door("SM_Poort_Deur_Recht_R", RW / 2, lambda t: RH, 1, 22)
     valhek("SM_Poort_Valhek_Spits", PW + 0.5, 6.8, 31)

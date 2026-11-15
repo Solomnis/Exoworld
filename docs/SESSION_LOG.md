@@ -4,7 +4,23 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven)
+## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven) + Waterpoort trap en steiger
+- **Waterpoort smaller:** `GATES` in `hattem_gates_1535.py` kan per poort `pw`, `spring` en `portcullis` hebben (Waterpoort
+  2,0 / 3,0 / geen sleuf). Deuren `SM_Poort_Deur_SpitsSmal_L/R` (`gate_parts_1535.py`), `setup_hattem_gates.py` kiest
+  ze als `pw` < 3 in blockout.json staat (`GATE_MODELS` in `build_hattem_blockout.py`). `gate_passage.py`: vrije ruimte
+  achter de deuren = pw/2 + 0,1, nisbreedte volgt uit de gewelfaanzet (`niche_size()`), consoles en ribben schalen mee.
+- **Watertrap + steiger** (`SM_Poort_Waterpoort_Trap`): `build_hattem_bridges.py` `water_stair()` legt de as van 6 m
+  voor de poort naar het dichtste punt van de Streng, zoekt de kruin (oever steiler dan 1:8 over 2 m) en zet per trede
+  (0,42 m) de hoogste grond eronder + 6 cm, hoogstens 24 cm lager dan de vorige; schrijft `stair` in het outwork in
+  bridges.json. `build_watertrap()` in `hattem_gates_1535.py` leest dat (dus eerst het bridges-script). 24 treden van
+  4,38 naar 1,12 m NAP, steiger op 0,95 (Strengpeil + 0,45). Eerste kruin-regel ("0,3 m onder het pad") begon 20 m te
+  vroeg op vlak land.
+- **Pad:** `build_hattem_landmask.py` laat het Waterpoortpad over de trap lopen (las eerst naar het dichtste water, 2-3 m
+  ernaast) -> landmask + scatter opnieuw, `setup_landscape_material.py` en `setup_hattem_scatter.py` elk in een eigen
+  editorrun (`-ExecutePythonScript=<wrapper>`; sluit de editor zelf), daarvoor `setup_hattem_gates.py` +
+  `setup_hattem_walls.py --no-import --bridges-only` in één run (94 oude weg, 7 bruggen + 60 beschoeiing + 28 voorwerken).
+- Validator: `SM_Poort_Waterpoort` heeft ~1800 vlakjes met bijna nul oppervlak (dunne ribben + bevel); alleen een
+  waarschuwing, in beeld niets te zien.
 - Nieuwe module `Tools/Blender/generators/gate_passage.py`, gebruikt door `hattem_gates_1535.py` en
   `hattem_dijkpoort.py`: `build_passage()` zet gordelbogen + kruisribben (rib langs punten op het spitsboog-
   tongewelf, `vault_point()`), consoles, sluitstenen, trapdeur, nis met bank en schietgaten in de doorgang, en geeft

@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-15) **Waterpoort** (oost, zie `docs/lookdev/waterpoort_trap_steiger.jpg`): smallere doorgang (2,0 m) met
+  eigen deurtjes, daarachter een pad naar een stenen trap de oever af en een steiger in de Streng. Loop de trap af tot
+  op de steiger: lopen de treden prettig (24 treden, tot 21 cm hoog)? Is de steiger groot genoeg (3 x 8 m)?
 - (2026-11-15) **Poortdoorgangen** (zie `docs/lookdev/poorten_v4_doorgang.jpg`): loop door de Dijkpoort en de
   Hoenwaardsche poort. Nieuw: gewelf met zandstenen kruisribben en sluitsteen, een deur naar de trap, een nis met een
   bank en schietgaten in de zijwanden. Voelt de doorgang nu als een plek waar je even blijft staan? Zijn de consoles

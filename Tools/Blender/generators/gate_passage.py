@@ -39,12 +39,12 @@ def rib(g, pts, nrms, lats, w, h, mat="MI_Zandsteen"):
 
 
 def _console(g, x, side, pw, spring):
-    """Console (kraagsteen) onder de aanzet van de ribben, tegen de zijwand."""
-    y = side * pw / 2
-    g.add("MI_Zandsteen", bm_hull([(x + a * 0.2, y, spring + 0.08) for a in (-1, 1)] +
-                                  [(x + a * 0.2, y - side * 0.24, spring + 0.08) for a in (-1, 1)] +
-                                  [(x + a * 0.14, y - side * 0.2, spring - 0.25) for a in (-1, 1)] +
-                                  [(x + a * 0.1, y, spring - 0.55) for a in (-1, 1)]))
+    """Console (kraagsteen) onder de aanzet van de ribben, tegen de zijwand; kleiner in een smalle doorgang."""
+    y, k = side * pw / 2, min(1.0, pw / 3.2)
+    g.add("MI_Zandsteen", bm_hull([(x + a * 0.2 * k, y, spring + 0.08) for a in (-1, 1)] +
+                                  [(x + a * 0.2 * k, y - side * 0.24 * k, spring + 0.08) for a in (-1, 1)] +
+                                  [(x + a * 0.14 * k, y - side * 0.2 * k, spring - 0.25 * k) for a in (-1, 1)] +
+                                  [(x + a * 0.1 * k, y, spring - 0.55 * k) for a in (-1, 1)]))
 
 
 def _keystone(g, x, pw, spring):
@@ -92,11 +92,17 @@ def _slit(g, op, side, x, pw, z0=1.15, z1=2.15, splay=0.4, depth=1.0):
                                     for z in (z0 - 0.02, z1 + 0.02)]))       # donker: de schacht loopt verder
 
 
-def _niche(g, op, side, x, pw):
+def niche_size(spring):
+    """Breedte en aanzet van de nis: de spitsboog van de nis moet onder de aanzet van het gewelf blijven."""
+    ns = min(1.75, spring - 1.4)
+    return min(NICHE_W, (spring - 0.15 - ns) / 0.866), ns
+
+
+def _niche(g, op, side, x, pw, spring):
     """Nis met een stenen bank en een eiken zitplank; geeft de collision-blokken van de bank terug."""
     f = _wall(side, x, pw)
-    w, d = NICHE_W, NICHE_D
-    op._cutter(profile_prism(f, arch_profile(w, 0.0, 1.75, "spits", 10), 0.3, -d), "MI_Baksteen_Groot")
+    (w, ns), d = niche_size(spring), NICHE_D
+    op._cutter(profile_prism(f, arch_profile(w, 0.0, ns, "spits", 10), 0.3, -d), "MI_Baksteen_Groot")
     bench = [f(t, dd, z) for t in (-w / 2, w / 2) for dd in (-d, 0.08) for z in (0.0, 0.4)]
     g.add("MI_Zandsteen", bm_hull(bench))
     g.add("MI_Eiken", bm_hull([f(t, dd, z) for t in (-w / 2 + 0.04, w / 2 - 0.04) for dd in (-d + 0.04, 0.12)
@@ -104,18 +110,19 @@ def _niche(g, op, side, x, pw):
     return [bm_hull([f(t, dd, z) for t in (-w / 2, w / 2) for dd in (-d, 0.12) for z in (0.0, 0.46)])]
 
 
-def plan(door_x, slot_x):
-    """Welke onderdelen er in de doorgang passen, met de x-posities."""
-    x_lo, x_hi = door_x + DOOR_CLEAR, slot_x - SLOT_CLEAR
+def plan(door_x, slot_x, pw=3.2, nw=NICHE_W):
+    """Welke onderdelen er in de doorgang passen, met de x-posities. Een deurvleugel is pw/2 breed en draait de
+    doorgang in, dus de vrije ruimte begint pw/2 + 0,1 achter de deuren."""
+    x_lo, x_hi = door_x + min(DOOR_CLEAR, pw / 2 + 0.1), slot_x - SLOT_CLEAR
     span = x_hi - x_lo
     bays = max(1, round(span / 2.6))
     edges = [x_lo + span * i / bays for i in range(bays + 1)]
     feats = []                     # (soort, kant, x); kant = +1/-1, de trap komt op stair_side
     if span >= 3.6:                # deur naar de trap, nis met bank tegenover, schietgaten ernaast
-        feats += [("door", 1, x_lo + 0.75), ("niche", -1, x_lo + 0.25 + NICHE_W / 2), ("slit", 1, x_hi - 0.5),
+        feats += [("door", 1, x_lo + 0.75), ("niche", -1, x_lo + 0.25 + nw / 2), ("slit", 1, x_hi - 0.5),
                   ("slit", -1, x_hi - 0.5)]
         if span >= 6.0:
-            feats += [("slit", 1, (x_lo + x_hi) / 2 + 0.6), ("niche", -1, x_hi - 1.6 - NICHE_W / 2)]
+            feats += [("slit", 1, (x_lo + x_hi) / 2 + 0.6), ("niche", -1, x_hi - 1.6 - nw / 2)]
     elif span >= 2.4:
         feats += [("door", 1, x_lo + 0.6), ("niche", -1, (x_lo + x_hi) / 2)]
     else:
@@ -126,12 +133,14 @@ def plan(door_x, slot_x):
 def build_passage(g, op, door_x, slot_x, hx, hy, pw, spring, z_top, stair_side=1, plinth=0.0):
     """Zet ribben, consoles, sluitstenen, trapdeur, nis(sen) en schietgaten in de doorgang.
     Geeft de collision van de twee zijmuren terug (gesplitst rond de nissen) plus die van de banken."""
-    edges, feats = plan(door_x, slot_x)
+    nw, ns = niche_size(spring)
+    edges, feats = plan(door_x, slot_x, pw, nw)
     n = 24
     # gordelbogen op de traveegrenzen, kruisribben per travee
     for x in edges:
         pts, nrms = zip(*[vault_point(pw, spring, x, -pw / 2 + pw * i / n) for i in range(n + 1)])
-        rib(g, pts, nrms, [(1, 0, 0)] * len(pts), 0.26, 0.17)
+        k = min(1.0, pw / 3.2)
+        rib(g, pts, nrms, [(1, 0, 0)] * len(pts), 0.26 * k, 0.17 * k)
         for side in (-1, 1):
             _console(g, x, side, pw, spring)
     for x0, x1 in zip(edges, edges[1:]):
@@ -144,7 +153,7 @@ def build_passage(g, op, door_x, slot_x, hx, hy, pw, spring, z_top, stair_side=1
                 s = i / n
                 p, nr = vault_point(pw, spring, x0 + dx * s, y0 + dy * s)
                 pts.append(p), nrms.append(nr), lats.append(lat)
-            rib(g, pts, nrms, lats, 0.18, 0.13)
+            rib(g, pts, nrms, lats, 0.18 * k, 0.13 * k)
         _keystone(g, (x0 + x1) / 2, pw, spring)
 
     extra, recess = [], {1: [], -1: []}
@@ -155,8 +164,8 @@ def build_passage(g, op, door_x, slot_x, hx, hy, pw, spring, z_top, stair_side=1
         elif kind == "slit":
             _slit(g, op, side, x, pw)
         else:
-            extra += _niche(g, op, side, x, pw)
-            recess[side].append((x - NICHE_W / 2, x + NICHE_W / 2))
+            extra += _niche(g, op, side, x, pw, spring)
+            recess[side].append((x - nw / 2, x + nw / 2))
 
     ucx = []
     for side in (1, -1):                                   # zijmuur, met een inham waar een nis zit (zitten kan)
@@ -166,5 +175,5 @@ def build_passage(g, op, door_x, slot_x, hx, hy, pw, spring, z_top, stair_side=1
             ucx.append(bm_box(xs[i], xs[i + 1], *sorted((y_in, y_out)), plinth, z_top))
         for a, b in sorted(recess[side]):
             ucx.append(bm_box(a, b, *sorted((y_in + side * NICHE_D, y_out)), plinth, z_top))
-            ucx.append(bm_box(a, b, *sorted((y_in, y_in + side * NICHE_D)), 1.75 + 0.9, z_top))   # boven de nis
+            ucx.append(bm_box(a, b, *sorted((y_in, y_in + side * NICHE_D)), ns + 0.5 * nw, z_top))   # boven de nis
     return ucx + extra, feats

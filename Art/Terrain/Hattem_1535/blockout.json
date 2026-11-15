@@ -133,7 +133,8 @@
    "half_width": 2.7,
    "door_x": -2.4,
    "slot_x": 1.7,
-   "portcullis": false
+   "portcullis": false,
+   "pw": 2.0
   },
   {
    "name": "Nieuwstadpoort",
