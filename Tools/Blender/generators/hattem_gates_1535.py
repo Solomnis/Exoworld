@@ -27,6 +27,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hattem_church as hc  # noqa: E402
+import gate_passage  # noqa: E402
 from hattem_church import (Group, Openings, bm_box, bm_hull, bm_prism, bm_to_object, cut_object, wall_frame,  # noqa: E402
                            arch_profile, profile_prism, arc_bar, saddle_roof, gable_wall, PLINTH)
 from scale_refs import reset_scene, material, box_uv  # noqa: E402
@@ -371,8 +372,7 @@ def build_gate(name, p):
     g, op = Group(), Openings()
     body_top = top + (0.0 if style in ("trapgevel", "zadeldak", "hourd") else 0.6)
     walls = [(bm_box(-hx, hx, -hy, hy, PLINTH, body_top), "MI_Baksteen_Groot")]
-    ucx = [bm_box(-hx, hx, PW / 2, hy, PLINTH, top), bm_box(-hx, hx, -hy, -PW / 2, PLINTH, top),
-           bm_box(-hx, hx, -PW / 2, PW / 2, ARCH_TOP, top)]
+    ucx = [bm_box(-hx, hx, -PW / 2, PW / 2, ARCH_TOP, top)]   # zijmuren: zie gate_passage hieronder
 
     # doorgang (spitsboog) dwars door het gebouw, zandstenen boogranden aan beide kanten
     f = wall_frame((-hx - 2.0, 0.0), (-1, 0))
@@ -396,6 +396,13 @@ def build_gate(name, p):
             cx, cy = sx * (hx - 0.35), sy * (PW / 2 - 0.12)
             g.add("MI_Zandsteen", bm_hull([(cx + a * 0.18, cy + b * 0.12 * (1 - zz / 0.75), zz)
                                            for a in (-1, 1) for b in (-1, 1) for zz in (0.0, 0.75)] + [(cx, cy, 0.85)]))
+
+    # v4 punt 5: gewelfribben, trapdeur, nis met bank en schietgaten in de doorgang (gate_passage.py); de trap zit aan
+    # de kant van de traptoren (Nieuwstad: -Y), anders +Y
+    side_ucx, feats = gate_passage.build_passage(g, op, p["door_x"], p["slot_x"], hx, hy, PW, PSPRING, top,
+                                                 stair_side=-1 if style == "hourd" else 1, plinth=PLINTH)
+    ucx += side_ucx
+    print(f"[EW] {name}: doorgang {[(k, s, round(x, 2)) for k, s, x in feats]}")
 
     # vensters: schietsleuven aan de veldzijde, spitsboogvensters aan de stadszijde, sleuven opzij
     upper = max(ARCH_TOP + 1.2, top - 3.6)

@@ -4,6 +4,27 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven)
+- Nieuwe module `Tools/Blender/generators/gate_passage.py`, gebruikt door `hattem_gates_1535.py` en
+  `hattem_dijkpoort.py`: `build_passage()` zet gordelbogen + kruisribben (rib langs punten op het spitsboog-
+  tongewelf, `vault_point()`), consoles, sluitstenen, trapdeur, nis met bank en schietgaten in de doorgang, en geeft
+  de collision van de zijmuren terug (gesplitst rond de nissen; bank heeft een eigen blok).
+- Ruimte: vanaf `door_x + 1,7` (de deurvleugels draaien de doorgang in en liggen dan van door_x tot ~door_x + 1,5 tegen
+  de muur, gemeten met `ew.Gates`) tot `slot_x - 0,35`. Indeling per poort in `plan()`: >= 3,6 m deur + nis + 2
+  schietgaten (Hoenwaard >= 6 m: tweede nis + extra schietgat), 2,4-3,6 m deur + nis (Slotpoort), korter alleen
+  schietgaten (Waterpoort).
+- Schietgat v1 (brede ondiepe kast) oogde als een lege nis -> v2: smalle hoge inham die overgaat in een sleuf van
+  1 m diep met een donker vlak achterin. Van opzij zie je de sleuf nog weinig.
+- Unreal: export (`Export-BlenderAssets.ps1 -Path ...Poorten/Dijkpoort.blend`), headless import
+  (`UnrealEditor-Cmd ... -run=pythonscript -script="import_assets.py --filter SM_Poort_"`): 7 geimporteerd, 0 mislukt.
+  De actors hoeven niet opnieuw geplaatst (zelfde assets). Opnames in `-game` met `ew.Cam`, `ew.Time 12 0`.
+- **Tip camera in een poort:** actor-positie uit `ew.Gates`; vooruit (lokaal +X, naar het veld) = (cos(-yaw_deg),
+  sin(-yaw_deg)) met yaw_deg uit blockout.json; lokale Blender +Y komt in Unreal op lokaal -Y (import spiegelt Y).
+- Nieuwstadpoort stond niet in `ew.Gates` (5 poorten): zijn EWGate-actor zat waarschijnlijk in een niet-geladen
+  WP-cel. Niet verder bekeken.
+
+---
+
 ## 2026-11-14 — Sessie 22: prestatie stap 3 (loopmeting, logspam, GPU-A/B)
 - **Loopmeting** in `-game` (1440p, Hattem 10 uur): `ew.After 18 ew.TestWalk 5205 -12600 87 22 run noshot` + `csvprofile`
   van 19 tot 40 s. Analyse met `Tools/Scripts/csv_hitches.py` (nieuw; trage vs. normale beelden per onderdeel).

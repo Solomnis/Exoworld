@@ -20,6 +20,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hattem_church as hc  # noqa: E402
+import gate_passage  # noqa: E402
 from hattem_church import (Group, Openings, bm_box, bm_hull, bm_to_object, cut_object, wall_frame,  # noqa: E402
                            arch_profile, profile_prism, arc_bar, PLINTH)
 from scale_refs import reset_scene, material, box_uv  # noqa: E402
@@ -32,12 +33,14 @@ TOP = 11.0                   # bovenkant muur, daarboven de uitkraging
 JUT = 0.45                   # hoe ver de borstwering uitkraagt
 PW, PSPRING = 3.2, 3.4       # doorgang: breedte en aanzet van de spitsboog
 SLOT_X = 2.6                 # valhek aan de veldzijde
+DOOR_X = -HX + 0.6           # deuren aan de stadszijde (zelfde als GATE_MODELS in build_hattem_blockout.py)
 
 
 def build():
     reset_scene()
     for name, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
-                      ("MI_Leien", (0.18, 0.19, 0.22)), ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Eiken", (0.3, 0.22, 0.15))):
+                      ("MI_Leien", (0.18, 0.19, 0.22)), ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Eiken", (0.3, 0.22, 0.15)),
+                      ("MI_IJzer", (0.1, 0.1, 0.11))):
         hc.MATS[name] = material(name, rgb)
     coll = bpy.data.collections.new(NAME)
     bpy.context.scene.collection.children.link(coll)
@@ -101,6 +104,10 @@ def build():
     g.add("MI_Leien", bm_hull([(x, y, TOP + 1.0) for x in (-HX - ins, HX + ins) for y in (-HY - ins, HY + ins)] + [(0, 0, TOP + 8.0)]), uv="roof")
     g.add("MI_Eiken", bm_box(-0.04, 0.04, -0.04, 0.04, TOP + 7.9, TOP + 9.2))
 
+    # v4 punt 5 (2026-11-15): gewelfribben, deur naar de trap in de muurdikte ✅ [P5], nis met bank, schietgaten
+    side_ucx, feats = gate_passage.build_passage(g, op, DOOR_X, SLOT_X, HX, HY, PW, PSPRING, TOP, plinth=PLINTH)
+    print(f"[EW] Dijkpoort: doorgang {[(k, s, round(x, 2)) for k, s, x in feats]}")
+
     # boolean en objecten
     cut_me = bpy.data.meshes.new("cutters")
     op.cut.to_mesh(cut_me)
@@ -121,10 +128,11 @@ def build():
         ob = bm_to_object(bm, f"UCX_{NAME}_{i:02d}", None, coll)
         ob.display_type = "WIRE"
         ob.hide_render = True
-    ucx(0, bm_box(-HX, HX, PW / 2, HY, PLINTH, TOP))
-    ucx(1, bm_box(-HX, HX, -HY, -PW / 2, PLINTH, TOP))
-    ucx(2, bm_box(-HX, HX, -PW / 2, PW / 2, PSPRING + PW * 0.87, TOP))
-    ucx(3, bm_hull([(x, y, z) for x in (-HX - JUT, HX + JUT) for y in (-HY - JUT, HY + JUT) for z in (TOP, TOP + 2.3)] + [(0, 0, TOP + 8.0)]))
+    ucx(0, bm_box(-HX, HX, -PW / 2, PW / 2, PSPRING + PW * 0.87, TOP))
+    ucx(1, bm_hull([(x, y, z) for x in (-HX - JUT, HX + JUT) for y in (-HY - JUT, HY + JUT) for z in (TOP, TOP + 2.3)] + [(0, 0, TOP + 8.0)]))
+
+    for i, bm in enumerate(side_ucx):
+        ucx(2 + i, bm)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

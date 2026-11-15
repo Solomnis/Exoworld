@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-14 (sessie 22)
+**Laatst bijgewerkt:** 2026-11-15 (sessie 23)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-15) **Poortdoorgangen** (zie `docs/lookdev/poorten_v4_doorgang.jpg`): loop door de Dijkpoort en de
+  Hoenwaardsche poort. Nieuw: gewelf met zandstenen kruisribben en sluitsteen, een deur naar de trap, een nis met een
+  bank en schietgaten in de zijwanden. Voelt de doorgang nu als een plek waar je even blijft staan? Zijn de consoles
+  (de stenen blokken onder de ribben) niet te groot? De deur naar de trap gaat nog niet open.
 - (2026-11-14) **Rond de poorten** (zie `docs/lookdev/poorten_v4_omgeving.jpg`): waakhuisjes met lantaarn bij de
   Dorppoort (buitenste brug), Hoenwaard en Dijkpoort, slagbomen, schampstenen bij de bruggen, keien door de poorten,
   geen fakkelpalen meer. Kijk ook 's nachts (`ew.Time 22`): is één lantaarn per poort genoeg licht?

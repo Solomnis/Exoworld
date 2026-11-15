@@ -445,7 +445,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                `build_hattem_groundmask3.py`), fakkelpalen weg -> lantaarns aan de waakhuizen en het bolwerkhuisje;
                bolwerk: grasmat (`MI_Graszode`, `setup_gate_materials.py`), kleiner afdak, slagboom 30°. Kanon:
                alleen in het bolwerk. Opnames: `docs/lookdev/poorten_v4_omgeving.jpg`;
-            5. doorgang om te beleven: ribgewelf, deur naar de trap, schietgaten, nis met bank (schuilen, wacht spreken).
+            5. [x] *(2026-11-15)* doorgang om te beleven (`gate_passage.py`, alle zes poorten incl. de Dijkpoort):
+               zandstenen gordelbogen en kruisribben op consoles met sluitsteen per travee, deur naar de trap
+               (eiken, gehengen, zandstenen omlijsting; Nieuwstad aan de kant van de traptoren), nis met stenen bank
+               en eiken zitplank (collision met inham, je kunt erin staan), uitgeschuinde schietgaten. Alles tussen de
+               opengedraaide deuren en de valheksleuf. Waterpoort: alleen ribben + schietgaten (te kort). Opnames:
+               `docs/lookdev/poorten_v4_doorgang.jpg`. Nog niet: zitten op de bank (interactie), haardje, goot.
             Verder: Waterpoort trap + steiger + smaller, Slotpoort nok langs de muur + wapensteen, Dorppoort trapgevel alleen
             stadszijde, Dijkpoort voorpoort.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
