@@ -323,9 +323,11 @@ def main():
                 sa = math.radians(stair["yaw_rd"])
                 foot = len(stair["stair"]["tops"]) * stair["stair"]["run"] + 1.5
                 cx_, cy_ = stair["rd"]
-                line += [(sx, sy), (cx_ - math.cos(sa) * 1.0, cy_ - math.sin(sa) * 1.0),
-                         (cx_ + math.cos(sa) * foot, cy_ + math.sin(sa) * foot)]
+                top_ = (cx_ - math.cos(sa) * 1.0, cy_ - math.sin(sa) * 1.0)
+                line += [(sx, sy), top_]
                 rd.line([px(*p) for p in line], fill=255, width=4, joint="curve")
+                # over de trap zelf breder (treden + wangen, 2,7 m): anders groeide er riet door de treden
+                rd.line([px(*top_), px(cx_ + math.cos(sa) * foot, cy_ + math.sin(sa) * foot)], fill=255, width=8)
                 print(f"  pad Waterpoort: over de watertrap naar de steiger")
                 continue
             c0, r0 = int(round(sx - X0)), int(round(Y1 - sy))

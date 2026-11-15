@@ -9,7 +9,7 @@ Nieuwstadpoort; vier poortwachters. Vorm en maten zijn een keuze ❓.
 
 Assets (lokaal: X = langs de weg, van de stad af; Y = dwars; draaipunt op maaiveld):
   SM_Poort_Waakhuis     houten wachthuisje 3,6 x 3,2 m, voorgevel (deur, bank, lantaarn) op y = 0, huis naar +Y
-  SM_Poort_Slagboom     draaipaal op (0, 0) met een open boom schuin omhoog langs +X, rustpaal op (0, 5,2)
+  SM_Poort_Slagboom     draaiboom: paal op (0, 0), open boom horizontaal langs +X, rustpaal met gaffel op (0, 5,2)
   SM_Poort_Schampsteen  zandstenen schampsteen (beschermt hoeken en leuningen tegen wielen)
 De lantaarn van het waakhuis hangt op (0,2, -0,5, 1,95): daar zet setup_hattem_lights.py het licht.
 Plaatsing: Tools/Terrain/build_hattem_bridges.py (OUTWORKS -> bridges.json) en setup_hattem_walls.py.
@@ -23,7 +23,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hattem_church as hc  # noqa: E402
-from hattem_church import bm_box, bm_hull, saddle_roof, gable_wall  # noqa: E402
+from hattem_church import bm_box, bm_hull, bm_prism, saddle_roof, gable_wall  # noqa: E402
 from props_1535 import Asset  # noqa: E402
 from scale_refs import reset_scene, material  # noqa: E402
 from hattem_gates_1535 import weather_and_finish  # noqa: E402
@@ -96,21 +96,26 @@ def waakhuis():
     return a
 
 
-def slagboom(angle_deg=30.0):
+def slagboom():
+    """Draaiboom (hamei ⚠️): een liggende boom op een staande pen bovenop de draaipaal. Open ligt hij langs de berm
+    (+X, van de stad af), dicht zwaait hij over de weg (+Y) in de gaffel van de rustpaal op (0, 5,2). Het korte eind
+    (-X) draagt een tegengewicht. (Tot 2026-11-15 stond de boom schuin omhoog op een liggende as, als een ophaalboom,
+    terwijl de rustpaal over de weg stond: dat paste niet bij elkaar.)"""
     a = Asset("SM_Poort_Slagboom")
-    a.add("MI_Eiken", bm_box(-0.15, 0.15, -0.15, 0.15, -0.5, 1.15))
-    a.add("MI_IJzer", bm_box(-0.16, 0.16, -0.16, 0.16, 1.0, 1.06))
-    ang = math.radians(angle_deg)
-    a.add("MI_Eiken", bm_hull([(rr * math.cos(ang) + dx, dy, 1.2 + rr * math.sin(ang) + dz)
-                               for rr in (-1.2, 4.8) for dx, dz in ((-0.06, 0.0), (0.06, 0.13)) for dy in (-0.07, 0.07)]))
-    a.add("MI_IJzer", bm_box(-0.05, 0.05, -0.2, 0.2, 1.12, 1.28))                # as
-    cx, cz = -1.2 * math.cos(ang), 1.2 - 1.2 * math.sin(ang)
-    a.add("MI_Tufsteen", bm_box(cx - 0.25, cx + 0.25, -0.2, 0.2, cz - 0.15, cz + 0.25))   # tegengewicht
-    a.add("MI_Eiken", bm_box(-0.12, 0.12, 5.08, 5.32, -0.5, 1.05))               # rustpaal met een gaffel
+    zb = 1.15                                                                    # hartlijn van de boom (gaffelhoogte)
+    a.add("MI_Eiken", bm_box(-0.15, 0.15, -0.15, 0.15, -0.5, zb - 0.09))         # draaipaal
+    a.add("MI_IJzer", bm_box(-0.16, 0.16, -0.16, 0.16, zb - 0.15, zb - 0.09))    # band
+    a.add("MI_IJzer", bm_prism([(0.035 * math.cos(k * math.pi / 4), 0.035 * math.sin(k * math.pi / 4)) for k in range(8)],
+                               zb - 0.12, zb + 0.16))                            # staande pen
+    a.add("MI_Eiken", bm_hull([(x, y, zb + dz) for x, h in ((-1.0, 0.09), (5.4, 0.06)) for y in (-h, h)
+                               for dz in (-h, h)]))                             # boom, naar de punt dunner
+    a.add("MI_IJzer", bm_box(-0.13, 0.13, -0.11, 0.11, zb - 0.1, zb + 0.1))      # beslag om de pen
+    a.add("MI_Tufsteen", bm_box(-1.0, -0.6, -0.17, 0.17, zb - 0.32, zb + 0.08))  # tegengewicht onder het korte eind
+    a.add("MI_Eiken", bm_box(-0.12, 0.12, 5.08, 5.32, -0.5, zb - 0.1))           # rustpaal met een gaffel
     for dy in (-0.1, 0.1):
-        a.add("MI_Eiken", bm_box(-0.04, 0.04, 5.2 + dy - 0.03, 5.2 + dy + 0.03, 1.05, 1.3))
-    a.ucx(bm_box(-0.15, 0.15, -0.15, 0.15, -0.5, 1.2))
-    a.ucx(bm_box(-0.12, 0.12, 5.08, 5.32, -0.5, 1.05))
+        a.add("MI_Eiken", bm_box(-0.04, 0.04, 5.2 + dy - 0.03, 5.2 + dy + 0.03, zb - 0.1, zb + 0.15))
+    a.ucx(bm_box(-0.15, 0.15, -0.15, 0.15, -0.5, zb + 0.1))
+    a.ucx(bm_box(-0.12, 0.12, 5.08, 5.32, -0.5, zb + 0.15))
     a.done()
     return a
 

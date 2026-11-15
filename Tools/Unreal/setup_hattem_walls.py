@@ -143,8 +143,20 @@ def place_bridges():
             m += 1
     k = 0
     for o in data.get("outworks", []):                     # bolwerk e.d. (poorten v4)
-        if spawn(o["asset"], o["rd"], o["z"], o["yaw_rd"], o["id"], "Voorwerken"):
+        actor = spawn(o["asset"], o["rd"], o["z"], o["yaw_rd"], o["id"], "Voorwerken")
+        if actor:
             k += 1
+        if actor and "stair" in o:
+            # trap (CLAUDE.md): de treden laten de capsule door maar blijven zichtbaar voor de voet-IK (Visibility);
+            # een onzichtbare helling door de neuzen (profiel InvisibleWall) draagt de speler
+            actor.static_mesh_component.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN,
+                                                                          unreal.CollisionResponseType.ECR_IGNORE)
+            ramp = spawn(o["asset"] + "_Helling", o["rd"], o["z"], o["yaw_rd"], o["id"] + "_Helling", "Voorwerken")
+            if ramp:
+                ramp.static_mesh_component.set_collision_profile_name("InvisibleWall")
+                ramp.set_actor_hidden_in_game(True)
+                ramp.static_mesh_component.set_editor_property("cast_shadow", False)
+                log(f"{o['id']}: treden laten Pawn door, helling {o['id']}_Helling (InvisibleWall) geplaatst")
     log(f"{n} bruggen, {m} stukken beschoeiing en {k} voorwerken geplaatst")
 
 

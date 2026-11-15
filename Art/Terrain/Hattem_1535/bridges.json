@@ -1449,15 +1449,15 @@
    "id": "Slagboom_Dorppoort",
    "asset": "SM_Poort_Slagboom",
    "rd": [
-    201045.813,
-    498800.911
+    201040.321,
+    498799.813
    ],
-   "z": 2.409,
+   "z": 3.535,
    "yaw_rd": 371.31,
    "bridge": "Brug_Dorppoort_Buiten",
    "ground_range": [
-    2.41,
-    2.41
+    3.54,
+    3.54
    ]
   },
   {
@@ -1479,15 +1479,15 @@
    "id": "Slagboom_Hoenwaard",
    "asset": "SM_Poort_Slagboom",
    "rd": [
-    201564.549,
-    498775.909
+    201569.298,
+    498778.877
    ],
-   "z": 1.191,
+   "z": 2.479,
    "yaw_rd": 212.005,
    "bridge": "Brug_Hoenwaard",
    "ground_range": [
-    1.19,
-    1.19
+    2.48,
+    2.48
    ]
   },
   {

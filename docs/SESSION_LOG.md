@@ -5,6 +5,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 ---
 
 ## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven) + Waterpoort trap en steiger
+- **Feedback gebruiker (BugIt):** (1) slagboom "beide onderdelen verkeerd georiënteerd": de boom stond schuin omhoog
+  op een liggende as (ophaalboom) terwijl de rustpaal met gaffel over de weg stond -> draaiboom: staande pen, boom
+  horizontaal op 1,15 m, open langs +X, tegengewicht op het korte eind. Bij 180 graden gedraaide slagbomen (waakhuis
+  rechts: Hoenwaard, Dorppoort) wijst +X naar de stad -> paal op dx 7,2 i.p.v. 1,6 (anders lag de boom over de brug).
+  (2) "bij traplopen loopt de speler niet menselijk omhoog": de watertrap had alleen trede-collision, de CLAUDE.md-regel
+  (helling door de neuzen, InvisibleWall) was vergeten. Nu `SM_Poort_Waterpoort_Trap_Helling` (helling + wangen +
+  steigerdek), `setup_hattem_walls.py` zet de trap op Pawn = Ignore en de helling op InvisibleWall, verborgen.
+  `ew.TestWalk 23223 6309 -170.07 13 walk`: van de steiger tot boven in 13 s, voet op de trede halverwege. (3) riet
+  door de treden: het pad over de trap is in de landmask nu 8 m breed (was 4).
+- **Les:** een BugIt bewaart alleen de laatste afbeelding (`Saved/BugIt/WindowsEditor.png`); de posities van eerdere
+  staan in `Saved/BugIt/WindowsEditor/_00000-backup-*.txt` -> met `ew.Cam` op die plek opnieuw opnemen.
 - **Slotpoort** (stijl `zadeldak`): dak met `saddle_roof` op een losse `Group` met u = Y gebouwd en daarna X <-> Y
   gespiegeld (+ `reverse_faces`), topgevels opzij, wapensteen + vlaggenstok. **Fout gezien in de opname:** het
   opgetrokken valhek (6,8 m + 4,4 m lift = 11,2 m) stak door het dak (bij de sleuf x = 2,1 m is het dakvlak 9,7 m hoog).

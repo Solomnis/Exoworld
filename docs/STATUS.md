@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-15) **Feedback slagboom + traplopen verwerkt** (zie `docs/lookdev/feedback_slagboom_watertrap.jpg`): de
+  slagboom is nu een draaiboom (horizontaal langs de berm, dicht in de gaffel aan de overkant); bij de Hoenwaardsche
+  poort en de Dorppoort lag hij eerst naar de stad/over de brug. De watertrap heeft nu een onzichtbare helling: loop
+  hem op en af en zeg of het nu menselijk oogt. Er groeit geen riet meer op de treden.
 - (2026-11-15) **Slotpoort en Dorppoort** (zie `docs/lookdev/poorten_v4_slot_dorp.jpg`): de Slotpoort heeft de nok nu
   langs de muur, een wapensteen boven de boog en een vlaggetje; het valhek is weg (stak door het lagere dak). De
   Dorppoort heeft de trapgevel alleen nog aan de stadszijde; aan de veldzijde een borstwering met kantelen. Leest de

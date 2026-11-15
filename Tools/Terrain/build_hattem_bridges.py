@@ -204,8 +204,10 @@ for bid, tag in (("Brug_Dorppoort_Buiten", "Dorppoort"), ("Brug_Hoenwaard", "Hoe
     wdx, wdy, wrot = flattest_site(bid)
     probe = WAAK if wrot == 0.0 else [(-x, -y) for x, y in WAAK]
     OUTWORKS += [(f"Waakhuis_{tag}", bid, "SM_Poort_Waakhuis", "B", wdx, wdy, wrot, probe),
-                 (f"Slagboom_{tag}", bid, "SM_Poort_Slagboom", "B", 1.6, -2.6 if wdy > 0 else 2.6, 0.0 if wdy > 0 else 180.0,
-                  [(0, 0)])]
+                 # draaiboom (gate_surrounds_1535.py): open ligt de boom langs +X van de paal af. Gedraaid (180 graden,
+                 # waakhuis rechts) wijst +X naar de stad: dan de paal 7,2 m het veld in, anders lag de boom over de brug
+                 (f"Slagboom_{tag}", bid, "SM_Poort_Slagboom", "B", 1.6 if wdy > 0 else 7.2, -2.6 if wdy > 0 else 2.6,
+                  0.0 if wdy > 0 else 180.0, [(0, 0)])]
 for bid in ("Brug_Dijkpoort", "Brug_Dorppoort", "Brug_Dorppoort_Buiten", "Brug_Nieuwstadpoort", "Brug_Hoenwaard"):
     for end, dx in (("A", -0.7), ("B", 0.7)):
         for s in (-1, 1):

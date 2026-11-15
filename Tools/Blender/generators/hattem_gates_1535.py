@@ -836,7 +836,7 @@ def build_watertrap():
         g.add("MI_Tufsteen", bm_hull([(x, y, z) for x in (x0 - 0.03, x1) for y in (-half, half)
                                       for z in (t - 0.14 + dz, t + dz)]))
         g.add("MI_Baksteen_Groot", bm_box(x0, x1, -half, half, base, t - 0.14))
-        ucx.append(bm_box(x0, x1, -half, half, base, t))
+        ucx.append(bm_box(x0, x1, -half, half, base, t))         # treden: voor de voet-IK (Visibility), niet de capsule
     # wangen: bakstenen muurtjes langs beide kanten, 0,45 boven de treden, zandstenen afdekking, schuin mee
     prof = [(i * run, t) for i, t in enumerate(tops)] + [(foot, deck)]
     for sgn in (-1, 1):
@@ -868,12 +868,45 @@ def build_watertrap():
     ucx.append(bm_box(dx0, dx1, -hy_, hy_, deck - 0.3, deck))
     g.to_objects(coll, WATERTRAP)
     weather_and_finish(coll, dict(hx=-1.0, hy=4.0, top=0.4), 1535)   # hx < 0: geen 'doorgang'-vuil
+    build_watertrap_helling(st, prof, dx0, dx1, hy_)
     for i, bm in enumerate(ucx):
         ob = bm_to_object(bm, f"UCX_{WATERTRAP}_{i:02d}", None, coll)
         ob.display_type = "WIRE"
         ob.hide_render = True
     tris = sum(sum(len(pl.vertices) - 2 for pl in o.data.polygons) for o in coll.objects if not o.name.startswith("UCX_"))
     print(f"[EW] {WATERTRAP}: {n} treden, {tris} driehoeken, {len(ucx)} collision-blokken")
+
+
+def build_watertrap_helling(st, prof, dx0, dx1, hy_):
+    """Onzichtbare helling voor de capsule (CLAUDE.md: trappen = echte treden + helling door de neuzen, profiel
+    InvisibleWall). De treden in SM_Poort_Waterpoort_Trap laten Pawn door (setup_hattem_walls.py); deze helling,
+    de wangen en het steigerdek houden de speler tegen. Zonder: de capsule stapt per trede en de speler hupt omhoog."""
+    run, half, tops = st["run"], st["half"], st["tops"]
+    name = WATERTRAP + "_Helling"
+    coll = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(coll)
+    nose = [(0.0, tops[0])] + [((i + 1) * run, t) for i, t in enumerate(tops)] + [(dx0 + 0.6, st["deck"])]
+    ucx = []
+    for (xa, za), (xb, zb) in zip(nose, nose[1:]):
+        if xb - xa < 1e-3:
+            continue
+        pts = [(x, y, z) for x, zt in ((xa, za), (xb, zb)) for y in (-half, half) for z in (zt - 0.35, zt)]
+        ucx.append(bm_hull(pts))
+    for sgn in (-1, 1):                                          # wangen
+        y0, y1 = sorted((sgn * half, sgn * (half + 0.36)))
+        for k in range(0, len(prof) - 1, 4):
+            seg = prof[k:k + 5]
+            ucx.append(bm_hull([(x, y, z) for x, zt in seg for y in (y0, y1) for z in (zt - 0.6, zt + 0.46)]))
+    ucx.append(bm_box(dx0, dx1, -hy_, hy_, st["deck"] - 0.3, st["deck"]))
+    # render-mesh: een dun vlak op de helling (onzichtbaar in het spel; de pipeline wil een mesh met UV en materiaal)
+    g = Group()
+    g.add("MI_Tufsteen", bm_hull([(x, y, z) for x, zt in (nose[0], nose[-1]) for y in (-0.05, 0.05) for z in (zt - 0.02, zt)]))
+    g.to_objects(coll, name)
+    for i, bm in enumerate(ucx):
+        ob = bm_to_object(bm, f"UCX_{name}_{i:02d}", None, coll)
+        ob.display_type = "WIRE"
+        ob.hide_render = True
+    print(f"[EW] {name}: {len(ucx)} collision-blokken (helling, wangen, steiger)")
 
 
 def build():
