@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-15) **Slotpoort en Dorppoort** (zie `docs/lookdev/poorten_v4_slot_dorp.jpg`): de Slotpoort heeft de nok nu
+  langs de muur, een wapensteen boven de boog en een vlaggetje; het valhek is weg (stak door het lagere dak). De
+  Dorppoort heeft de trapgevel alleen nog aan de stadszijde; aan de veldzijde een borstwering met kantelen. Leest de
+  Slotpoort nu als poort (en niet als kapel)? Mis je het valhek daar?
 - (2026-11-15) **Waterpoort** (oost, zie `docs/lookdev/waterpoort_trap_steiger.jpg`): smallere doorgang (2,0 m) met
   eigen deurtjes, daarachter een pad naar een stenen trap de oever af en een steiger in de Streng. Loop de trap af tot
   op de steiger: lopen de treden prettig (24 treden, tot 21 cm hoog)? Is de steiger groot genoeg (3 x 8 m)?

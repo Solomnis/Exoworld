@@ -160,7 +160,8 @@
    "yaw_deg": 233.7,
    "half_width": 2.8,
    "door_x": -2.8,
-   "slot_x": 2.1
+   "slot_x": 2.1,
+   "portcullis": false
   },
   {
    "name": "Dorppoort",

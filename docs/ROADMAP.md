@@ -454,7 +454,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             Verder: [x] *(2026-11-15)* Waterpoort trap + steiger + smaller (doorgang 2,0 m met deuren `SpitsSmal`; tufstenen
             trap tussen bakstenen wangen die het oeverprofiel volgt, eiken steiger met meerpalen, pad over de trap; opnames
             `docs/lookdev/waterpoort_trap_steiger.jpg`; nog niet: kraanbalk, houten mezekouw, schuit aan de steiger),
-            [ ] Slotpoort nok langs de muur + wapensteen, [ ] Dorppoort trapgevel alleen stadszijde, [ ] Dijkpoort voorpoort.
+            [x] *(2026-11-15)* Slotpoort nok langs de muur + wapensteen (topgevels opzij met luikje, schild in een
+            zandstenen plaat boven de boog, vlaggenstok met vaantje; het wapen zelf nog als decal; **geen valhek meer**:
+            het stak door het lagere dak), [x] *(2026-11-15)* Dorppoort trapgevel alleen stadszijde (veldzijde:
+            uitgekraagde borstwering met kantelen, schild achter de borstwering, bussengat), [ ] Dijkpoort voorpoort.
+            Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 

@@ -43,7 +43,8 @@ GATES = {
     # v4 (A4): breder langs de muur (nok langs de muur, topgevels opzij) zodat hij niet meer op de Dijkpoort lijkt
     "SM_Poort_Nieuwstad":   dict(hx=4.0, hy=5.0, top=11.5, style="hourd"),
     "SM_Poort_Dorppoort":   dict(hx=4.0, hy=3.8, top=10.0, style="trapgevel"),
-    "SM_Poort_Slotpoort":   dict(hx=3.4, hy=3.4, top=8.0, style="zadeldak"),
+    # Slotpoort (2026-11-15): geen valhek meer; met de nok langs de muur stak het opgetrokken valhek door het dak
+    "SM_Poort_Slotpoort":   dict(hx=3.4, hy=3.4, top=8.0, style="zadeldak", portcullis=False),
     # Waterpoort (2026-11-15, B1): smalle doorgang (2,0 m, alleen voetgangers en kruiwagens naar de trap aan de Streng ✅),
     # geen valhek; deuren SM_Poort_Deur_SpitsSmal_* (gate_parts_1535.py)
     "SM_Poort_Waterpoort":  dict(hx=3.0, hy=3.3, top=7.4, style="weergang", pw=2.0, spring=3.0, portcullis=False),
@@ -421,7 +422,7 @@ def build_gate(name, p):
                 q = fx(t, 0, 0)
                 op.window(g, (q.x, q.y), (1, 0), 0.22, upper, upper + 1.2, kind="rond", depth=0.5, mullion=False)
             q = fx(0, 0, 0)
-            if style == "hourd":                  # Nieuwstad: bussengat (geschut bij de poort ✅ [P1]) boven de boog
+            if style in ("hourd", "trapgevel"):   # Nieuwstad/Dorppoort: bussengat (geschut bij de poort ✅ [P1]) boven de boog
                 op.window(g, (q.x, q.y), (1, 0), 0.5, ARCH_TOP + 1.0, ARCH_TOP + 1.3, kind="rond", depth=0.6, mullion=False)
             else:
                 op.window(g, (q.x, q.y), (1, 0), 0.7, upper + 1.0, upper + 2.0, kind="spits", depth=0.45, mullion=False)
@@ -541,32 +542,73 @@ def build_gate(name, p):
         ucx.append(bm_hull([(x, y, z) for x in (-hx - 0.3, hx + 0.3) for y in (-hy - 0.3, hy + 0.3) for z in (top, top + 2.1)]))
 
     elif style == "trapgevel":
-        # Dorppoort: zadeldak met de nok langs de doorgang, trapgevels naar het veld en de stad
+        # Dorppoort v4 (POORTEN_1535_VERGELIJKING.md §3.3, B4): de trapgevel alleen aan de stadszijde (boven de daken van
+        # de stad); aan de veldzijde een schild (afgewolfd dak) achter een uitgekraagde borstwering met kantelen en een
+        # bussengat ✅ [P1] boven de boog. Eerst trapgevels aan beide kanten: van het veld af leek hij een koopmanshuis.
         ridge = top + hy * 1.5
         th = 0.45
-        for xf, s in ((hx, 1), (-hx, -1)):
-            stepped_gable(g, xf, s, hy, top, ridge, steps=5, th=th)
-            fr = wall_frame((xf, 0.0), (s, 0))
-            op.window(g, (xf, 0.0), (s, 0), 0.6, top + 1.0, top + 2.0, kind="spits", depth=0.4, mullion=False)
+        stepped_gable(g, -hx, -1, hy, top, ridge, steps=5, th=th)
+        op.window(g, (-hx, 0.0), (-1, 0), 0.6, top + 1.0, top + 2.0, kind="spits", depth=0.4, mullion=False)
         dentil = wall_frame((0.0, hy), (0, 1)), wall_frame((0.0, -hy), (0, -1))
         for fr in dentil:
             dentil_band(g, fr, 2 * hx, top)
-        saddle_roof(g, -hx + th, hx - th, -hy, hy, top, ridge, over=0.35, gable_over=0.0)
-        ucx.append(bm_hull([(x, y, z) for x in (-hx, hx) for y, z in ((-hy - 0.35, top), (hy + 0.35, top), (0.0, ridge + 0.6))]))
+        ffr = wall_frame((hx, 0.0), (1, 0))
+        corbel_frieze(g, ffr, 2 * hy, top, 0.3)
+        battlements(g, ffr, 2 * hy, top, 0.3)
+        # dak: zadeldak vanaf de trapgevel, aan de veldkant een schild met dezelfde helling als de zijvlakken
+        over = 0.35
+        slope = (ridge - top) / hy
+        ez = top - over * slope
+        xc, xf = -hx + th, hx - 0.05
+        xr = xf - (hy + over)                                   # einde van de nok, begin van het schild
+        g.add("MI_Leien", bm_hull([(xc, s_ * (hy + over), ez) for s_ in (-1, 1)] + [(xf, s_ * (hy + over), ez) for s_ in (-1, 1)] +
+                                  [(xc, 0.0, ridge), (xr, 0.0, ridge)]), uv="roof")
+        ucx.append(bm_hull([(xc, s_ * (hy + over), ez) for s_ in (-1, 1)] + [(xf, s_ * (hy + over), ez) for s_ in (-1, 1)] +
+                           [(xc, 0.0, ridge + 0.6), (xr, 0.0, ridge)]))
+        ucx.append(bm_box(hx - 0.2, hx + 0.3, -hy - 0.3, hy + 0.3, top, top + 2.1))
 
     elif style == "zadeldak":
-        # Slotpoort: lager poortgebouw, zadeldak met de nok langs de doorgang, eenvoudige topgevels met een luik
-        ridge = top + hy * 1.3
-        for xf, s in ((hx, 1), (-hx, -1)):
-            x0, x1 = sorted((xf, xf - s * 0.45))
-            gable_wall(g, x0, x1, -hy, hy, top, ridge)
-            fr = wall_frame((xf, 0.0), (s, 0))
-            g.add("MI_Eiken", bm_hull([fr(t, d, z) for t in (-0.45, 0.45) for d in (0.0, 0.05) for z in (top + 0.7, top + 1.7)]))
-            g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.6, 0.6) for d in (0.0, 0.12) for z in (top + 0.55, top + 0.68)]))
-        for fr in (wall_frame((0.0, hy), (0, 1)), wall_frame((0.0, -hy), (0, -1))):
-            g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-hx - 0.1, hx + 0.1) for d in (-0.05, 0.15) for z in (top - 0.15, top)]))
-        saddle_roof(g, -hx, hx, -hy, hy, top, ridge, over=0.45, gable_over=0.25)
-        ucx.append(bm_hull([(x, y, z) for x in (-hx - 0.25, hx + 0.25) for y, z in ((-hy - 0.45, top), (hy + 0.45, top), (0.0, ridge + 0.4))]))
+        # Slotpoort v4 (POORTEN_1535_VERGELIJKING.md §3.4, B3): de nok evenwijdig aan de muur (eerst langs de doorgang:
+        # met de puntgevel naar voren las hij als kapel of schuur), topgevels opzij boven de weergang, een wapensteen
+        # boven de boog aan de kasteelzijde (Gelderse leeuw ⚠️; het wapen zelf komt later als decal) en een vlaggenstok.
+        ridge = top + hx * 1.3
+        for sy in (-1, 1):                                       # topgevels aan de muurkant, met een luikje
+            y0, y1 = sorted((sy * hy, sy * (hy - 0.45)))
+            g.add("MI_Baksteen_Groot", bm_hull([(x, y, z) for y in (y0, y1) for x, z in ((-hx, top), (hx, top), (0.0, ridge))]))
+            fr = wall_frame((0.0, sy * hy), (0, sy))
+            g.add("MI_Eiken", bm_hull([fr(t, d, z) for t in (-0.35, 0.35) for d in (0.0, 0.05) for z in (top + 0.6, top + 1.5)]))
+            g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.5, 0.5) for d in (0.0, 0.12) for z in (top + 0.45, top + 0.58)]))
+        for fr in (wall_frame((hx, 0.0), (1, 0)), wall_frame((-hx, 0.0), (-1, 0))):   # goot aan veld- en stadszijde
+            g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-hy - 0.1, hy + 0.1) for d in (-0.05, 0.15) for z in (top - 0.15, top)]))
+        # dak: saddle_roof legt de nok langs u; bouw hem met u = Y en spiegel X <-> Y terug
+        tg = Group()
+        saddle_roof(tg, -hy, hy, -hx, hx, top, ridge, over=0.45, gable_over=0.25)
+        for mat, bm in tg.parts.items():
+            for v in bm.verts:
+                v.co.x, v.co.y = v.co.y, v.co.x
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+            me = bpy.data.meshes.new("tmp")
+            bm.to_mesh(me)
+            bm.free()
+            g.parts.setdefault(mat, bmesh.new()).from_mesh(me)
+            bpy.data.meshes.remove(me)
+        # wapensteen boven de boog (veldzijde = naar het kasteel): zandstenen plaat met lijst, schild in reliëf
+        fr = wall_frame((hx, 0.0), (1, 0))
+        z0, z1 = ARCH_TOP + 0.35, top - 0.3
+        g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.7, 0.7) for d in (0.0, 0.1) for z in (z0, z1)]))
+        g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.8, 0.8) for d in (0.0, 0.16) for z in (z0 - 0.12, z0)]))
+        g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.8, 0.8) for d in (0.0, 0.16) for z in (z1, z1 + 0.12)]))
+        sh_w, sh_t, sh_b = 0.45, z1 - 0.15, z0 + 0.12               # schild: rechte bovenkant, gebogen naar een punt
+        shield = [(-sh_w, sh_t), (sh_w, sh_t)] + [(sh_w * math.cos(a * math.pi / 16), sh_b + (sh_t - sh_b) * 0.55 * (1 - math.sin(a * math.pi / 16)))
+                                                  for a in range(1, 9)]
+        shield += [(-t, z) for t, z in reversed(shield[2:-1])] + [(0.0, sh_b)]
+        g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t, z in shield for d in (0.1, 0.17)]))
+        g.add("MI_Zandsteen", bm_hull([fr(t, d, z) for t in (-0.55, 0.55) for d in (0.1, 0.2) for z in (sh_t, sh_t + 0.12)]))   # helmband
+        # vlaggenstok op de nok, met een vaantje (rood laken ❓; Gelre was blauw met een gouden leeuw)
+        g.add("MI_IJzer", bm_prism(ngon(0.0, hy - 0.6, 0.04, 8), ridge - 0.2, ridge + 3.2))
+        g.add("MI_Laken_Rood", bm_hull([(x, hy - 0.6 + dy, z) for x, dy, z in ((0.0, 0.0, ridge + 3.1), (0.0, 0.0, ridge + 2.3),
+                                                                               (1.4, 0.03, ridge + 2.75), (1.4, -0.03, ridge + 2.68))]))
+        ucx.append(bm_hull([(x, y, z) for y in (-hy - 0.25, hy + 0.25) for x, z in ((-hx - 0.45, top - 0.4), (hx + 0.45, top - 0.4), (0.0, ridge + 0.4))]))
 
     elif style == "sassen":
         # Hoenwaardsche poort naar de Sassenpoort: vier achtkante hoektorens (de twee aan de veldzijde groter en

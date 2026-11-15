@@ -47,7 +47,7 @@ GATE_MODELS = {
     "Waterpoort": {"model": "SM_Poort_Waterpoort", "yaw_deg": 345.1, "half_width": 2.7, "door_x": -2.4, "slot_x": 1.7,
                    "portcullis": False, "pw": 2.0},   # geen valhek: te laag (stak boven de borstwering uit); 2026-11-15 smalle doorgang (deuren SpitsSmal)
     "Nieuwstadpoort": {"model": "SM_Poort_Nieuwstad", "yaw_deg": 253.3, "half_width": 4.4, "door_x": -3.4, "slot_x": 2.7},   # v4: 10 m breed
-    "Slotpoort": {"model": "SM_Poort_Slotpoort", "yaw_deg": 233.7, "half_width": 2.8, "door_x": -2.8, "slot_x": 2.1},
+    "Slotpoort": {"model": "SM_Poort_Slotpoort", "yaw_deg": 233.7, "half_width": 2.8, "door_x": -2.8, "slot_x": 2.1, "portcullis": False},
     "Dorppoort": {"model": "SM_Poort_Dorppoort", "yaw_deg": 188.4, "half_width": 3.2, "door_x": -3.4, "slot_x": 2.7},
 }
 # BAG-panden die geen huis worden: 6333 = de Dijkpoort zelf; 6364 = 17e-eeuws pandje tegen de poort, op de muurlijn

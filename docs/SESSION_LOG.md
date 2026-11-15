@@ -5,6 +5,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 ---
 
 ## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven) + Waterpoort trap en steiger
+- **Slotpoort** (stijl `zadeldak`): dak met `saddle_roof` op een losse `Group` met u = Y gebouwd en daarna X <-> Y
+  gespiegeld (+ `reverse_faces`), topgevels opzij, wapensteen + vlaggenstok. **Fout gezien in de opname:** het
+  opgetrokken valhek (6,8 m + 4,4 m lift = 11,2 m) stak door het dak (bij de sleuf x = 2,1 m is het dakvlak 9,7 m hoog).
+  Korter optrekken kan niet (punten op 2,6 m) -> `portcullis: False` (Blender `GATES` en `GATE_MODELS`). **Les:** bij
+  een ander dak altijd nagaan of het opgetrokken valhek eronder blijft (top = 4,4 + 6,8 m).
+- **Dorppoort** (stijl `trapgevel`): `stepped_gable` alleen aan de stadszijde, veldzijde `corbel_frieze` + `battlements`,
+  dak als hull: zadeldak vanaf de trapgevel, schild aan de veldkant (nok eindigt op xf - (hy + over)); bussengat.
+- `-game` startte twee keer ~6 min traag (shaders/DDC na nieuwe assets); `WaitForExit` langer zetten of op de achtergrond.
 - **Waterpoort smaller:** `GATES` in `hattem_gates_1535.py` kan per poort `pw`, `spring` en `portcullis` hebben (Waterpoort
   2,0 / 3,0 / geen sleuf). Deuren `SM_Poort_Deur_SpitsSmal_L/R` (`gate_parts_1535.py`), `setup_hattem_gates.py` kiest
   ze als `pw` < 3 in blockout.json staat (`GATE_MODELS` in `build_hattem_blockout.py`). `gate_passage.py`: vrije ruimte
