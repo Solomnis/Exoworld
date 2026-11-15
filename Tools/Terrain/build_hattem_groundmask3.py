@@ -132,6 +132,11 @@ def main():
         oa = math.radians(g["yaw_deg"])
         ox, oy = math.cos(oa), math.sin(oa)
         gd.line([px(gx - ox * 14, gy - oy * 14), px(gx + ox * 6, gy + oy * 6)], fill=255, width=int(round(5.0 * sx)))
+        if g["name"] == "Dijkpoort":    # 2026-11-15: hofje + voorpoort (SM_Poort_Dijkpoort_Voorpoort): keien tot de brug
+            gd.line([px(gx + ox * 6, gy + oy * 6), px(gx + ox * 22, gy + oy * 22)], fill=255, width=int(round(5.0 * sx)))
+            # het hof zelf (x 3,9..11,0, y ±7,5 in het stelsel van de poort; +Y = links van naar buiten) bestraat
+            hof = [(xl, yl) for xl, yl in ((3.9, -7.0), (11.0, -7.0), (11.0, 7.0), (3.9, 7.0))]
+            gd.polygon([px(gx + ox * xl - oy * yl, gy + oy * xl + ox * yl) for xl, yl in hof], fill=255)
     kei = np.maximum(kei, ndimage.gaussian_filter(np.asarray(gate_img, dtype="f8") / 255.0, 2.0))
     rag = smooth_noise((SIZE, SIZE), 6, 11)
     kei = np.clip((kei - 0.5) * 2.2 + 0.5 + (rag - 0.5) * 0.9, 0, 1)

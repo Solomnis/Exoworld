@@ -111,7 +111,9 @@ def main():
     # Poorten v4 punt 4 (2026-11-14): geen fakkelpalen meer bij elke poort (openbare verlichting bestond in 1535 niet ❓);
     # wel één lantaarn aan elk waakhuis en aan het huisje in het bolwerk (bridges.json "outworks", zelfde stelsel als
     # gate_surrounds_1535.py LANTERN_AT en hattem_gates_1535.py build_bolwerk: haak op (4,6, 2,55, 2,0)).
-    LAMPS = {"SM_Poort_Waakhuis": (0.2, -0.5, 1.95), "SM_Poort_Nieuwstad_Bolwerk": (4.62, 2.55, 1.75)}
+    LAMPS = {"SM_Poort_Waakhuis": (0.2, -0.5, 1.95), "SM_Poort_Nieuwstad_Bolwerk": (4.62, 2.55, 1.75),
+             # 2026-11-15: haak aan de hofkant van de voorpoort (dijkpoort_voorpoort.py, SOCKET_Lantaarn)
+             "SM_Poort_Dijkpoort_Voorpoort": (9.67, -2.51, 2.88)}
     bpath = TERRAIN / "bridges.json"
     works = json.loads(bpath.read_text(encoding="utf-8")).get("outworks", []) if bpath.exists() else []
     for o in works:

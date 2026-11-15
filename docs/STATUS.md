@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-15) **Voorpoort van de Dijkpoort** (zie `docs/lookdev/dijkpoort_voorpoort_spel.jpg` en `_blender.jpg`): kom
+  vanaf de brug binnen: twee ronde torens, een hofje met keien, trappen naar de weergangen (oost en NW), lantaarn.
+  Getest door Claude: van de brug tot in de stad (14 s lopen) en de oosttrap op tot de weergang (4,5 m). Klopt de maat
+  van het hofje, en vind je de torens niet te hoog/dik naast de Dijkpoort? Het talud naar de brug is nog steil.
 - (2026-11-15) **Feedback slagboom + traplopen verwerkt** (zie `docs/lookdev/feedback_slagboom_watertrap.jpg`): de
   slagboom is nu een draaiboom (horizontaal langs de berm, dicht in de gaffel aan de overkant); bij de Hoenwaardsche
   poort en de Dorppoort lag hij eerst naar de stad/over de brug. De watertrap heeft nu een onzichtbare helling: loop

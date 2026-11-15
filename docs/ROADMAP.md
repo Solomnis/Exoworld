@@ -457,7 +457,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             [x] *(2026-11-15)* Slotpoort nok langs de muur + wapensteen (topgevels opzij met luikje, schild in een
             zandstenen plaat boven de boog, vlaggenstok met vaantje; het wapen zelf nog als decal; **geen valhek meer**:
             het stak door het lagere dak), [x] *(2026-11-15)* Dorppoort trapgevel alleen stadszijde (veldzijde:
-            uitgekraagde borstwering met kantelen, schild achter de borstwering, bussengat), [ ] Dijkpoort voorpoort.
+            uitgekraagde borstwering met kantelen, schild achter de borstwering, bussengat), [x] *(2026-11-15)* Dijkpoort
+            voorpoort (`dijkpoort_voorpoort.py`, ontwerp `docs/research/DIJKPOORT_VOORPOORT_ONTWERP.md`: twee ronde torens ✅
+            [Kouwenhoven 2019], poortmuur met open weergang, hofje 7,1 x 15 m met keien, verbindingsmuren met weergang op
+            4,5 m, NW-muur met sleutelgatschietgaten ✅, trappen <= 35 graden, lantaarn; opnames
+            `docs/lookdev/dijkpoort_voorpoort_spel.jpg`).
+      - [ ] *(toegevoegd 2026-11-15, uit het voorpoort-ontwerp)* Dijkpoort vervolg: (a) het talud voorpoort -> brughoofd
+            is ~36 % (te steil voor karren): oprit met keermuurtjes, brughoofd/brug in `bridges.json` mee aanpassen;
+            (b) halfrond bolwerk met kanonkelders buiten de Dijkpoort (Kouwenhoven: 1500-1525 ⚠️) op x 15..22;
+            (c) gameplay hofje: tolgaarder (*wechgelt* ✅), poortwachter die bezoekers controleert (Münster 1535),
+            plakkaat tegen de wederdopers, 's nachts dicht (beweegbare deuren via AEWGate, scharnieren op x 13,05).
             Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.

@@ -279,6 +279,27 @@ def water_stair():
 
 
 outworks.append(water_stair())
+
+
+# --- Dijkpoort: voorpoort met verbindingsmuren en hofje (2026-11-15, roadmap Poorten v4 "Verder", B2; ✅ er was een
+# voorpoort met een verbindingsmuur aan de NW-zijde [P5]). Het asset staat in hetzelfde lokale stelsel als de Dijkpoort
+# (oorsprong = midden van de poort op maaiveld, +X = naar buiten/noord, +Y = langs de muur naar het westen) en krijgt
+# een hoogteraster mee (1 m, maaiveld - z), zodat de generator de funderingen op het talud kan laten aansluiten.
+def dijk_voorpoort():
+    bo = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    g = next(x for x in bo["gates"] if x["name"] == "Dijkpoort")
+    gx, gy = g["pos"]
+    a = math.radians(g["yaw_deg"])
+    ux, uy = math.cos(a), math.sin(a)
+    z0 = ground(gx, gy)
+    xs, ys = list(range(-2, 27)), list(range(-16, 17))
+    grid = [[round(ground(gx + ux * x - uy * y, gy + uy * x + ux * y) - z0, 3) for y in ys] for x in xs]
+    return {"id": "Voorpoort_Dijkpoort", "asset": "SM_Poort_Dijkpoort_Voorpoort", "rd": [gx, gy], "z": round(z0, 3),
+            "yaw_rd": g["yaw_deg"], "bridge": None,
+            "grid": {"x0": xs[0], "y0": ys[0], "step": 1.0, "nx": len(xs), "ny": len(ys), "dz": grid}}
+
+
+outworks.append(dijk_voorpoort())
 print(f"  {len(outworks)} voorwerken")
 
 out = {"source": "Tools/Terrain/build_hattem_bridges.py", "frame": "zie walls.json (RD, yaw_rd, z m NAP)",

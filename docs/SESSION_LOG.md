@@ -5,6 +5,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 ---
 
 ## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven) + Waterpoort trap en steiger
+- **Dijkpoort-voorpoort met agents:** opdracht `docs/research/DIJKPOORT_VOORPOORT_OPDRACHT.md` (hoofdsessie, met
+  gemeten terrein), tegelijk een designer-agent (review -> `DIJKPOORT_VOORPOORT_ONTWERP.md`: volgens Kouwenhoven 2019
+  / Wikipedia had de voorpoort **twee ronde torens**; NW-muur met schietgaten) en een techart-agent (generator
+  `Tools/Blender/generators/dijkpoort_voorpoort.py`, leest het hoogteraster uit bridges.json `Voorpoort_Dijkpoort` en
+  de muuraansluiting uit walls.json). Het designadvies is midden in het bouwen aan de techart-agent doorgegeven.
+  Eerste versie: trap 47 graden (capsule kan max ~45) -> teruggestuurd: nu twee trappen met bordessen (34,6 / 34,0 /
+  32,8 graden), poortmuurweergang bereikbaar. Asset in hetzelfde stelsel als de Dijkpoort, geplaatst als outwork;
+  keien via `build_hattem_groundmask3.py` (strook tot de brug + het hof), lantaarn in `setup_hattem_lights.py` LAMPS.
+  Tests in -game: `ew.TestWalk 5027 -13497 86.9 14 walk` (brug -> stad) en `ew.TestWalk 5785 -11795 -93.1 7 walk`
+  (oosttrap: eindigt op 10,0 m NAP = weergang 4,5 boven het hof).
+- **Les (agents):** de techart-agent kende de code na de eerste ronde; een correctie via een vervolgbericht was
+  sneller dan zelf aanpassen. Tussentijds: hoofdsessie deed terrein, grondmasker en Unreal-plaatsing.
 - **Feedback gebruiker (BugIt):** (1) slagboom "beide onderdelen verkeerd georiënteerd": de boom stond schuin omhoog
   op een liggende as (ophaalboom) terwijl de rustpaal met gaffel over de weg stond -> draaiboom: staande pen, boom
   horizontaal op 1,15 m, open langs +X, tegengewicht op het korte eind. Bij 180 graden gedraaide slagbomen (waakhuis
