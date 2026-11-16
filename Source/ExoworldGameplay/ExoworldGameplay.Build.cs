@@ -25,7 +25,9 @@ public class ExoworldGameplay : ModuleRules
 			"MotionWarping",
 			"AIModule",
 			"NavigationSystem",
-			"HairStrandsCore"
+			"HairStrandsCore",
+			"Json",
+			"InputCore"
 		});
 	}
 }

@@ -129,8 +129,65 @@ def main():
         gate.set_editor_property("needs_guard", g["name"] in GUARDED)
         n += 1
         log(f"{g['name']}: naar buiten {out:.1f} graden, {kind}, wachter {g['name'] in GUARDED}, delen {'ok' if ok else 'ONVOLLEDIG'}")
+    n += voorpoort(data)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"{n} poorten geplaatst, {len(old)} oude verwijderd")
+
+
+def dijk_point(data, lx, ly, lz):
+    """Lokaal stelsel van de Dijkpoort (m; +X naar buiten, +Y links; z t.o.v. het maaiveld midden poort) -> Unreal."""
+    g = next(x for x in data["gates"] if x["name"] == "Dijkpoort")
+    a = math.radians(g["yaw_deg"])
+    x = g["pos"][0] + lx * math.cos(a) - ly * math.sin(a)
+    y = g["pos"][1] + lx * math.sin(a) + ly * math.cos(a)
+    vp = next(o for o in json.loads((TERRAIN / "bridges.json").read_text(encoding="utf-8"))["outworks"]
+              if o["id"] == "Voorpoort_Dijkpoort")
+    return world(x, y, vp["z"] + lz), g["yaw_deg"]
+
+
+def voorpoort(data):
+    """Dijkpoort vervolg c1 (2026-11-16): deuren van de voorpoort (dijkpoort_voorpoort.py, scharnieren op x 13,05,
+    y +-1,6) als AEWGate zonder valhek. Ze draaien naar de hofkant open (andersom dan de Dijkpoort zelf: +92), en sluiten
+    alleen met de wacht erbij (setup_npcs.py zet de wacht in het hof). Plekken uit dijkpoort_hof.json."""
+    hof_path = TERRAIN / "dijkpoort_hof.json"
+    if not hof_path.exists():
+        log("dijkpoort_hof.json ontbreekt (eerst dijkpoort_voorpoort.py): geen voorpoortdeuren")
+        return 0
+    hof = json.loads(hof_path.read_text(encoding="utf-8"))
+    gd = hof["gate"]
+    # 7 cm boven de bestrating (de vloer loopt naar de hofkant 14 cm op: anders schuurt de open vleugel erdoor)
+    loc, yaw = dijk_point(data, gd["x"], 0.0, gd["z"] + 0.03 + 0.07)
+    gate = actors_ss.spawn_actor_from_class(unreal.EWGate, loc, unreal.Rotator(0, 0, -yaw))
+    gate.set_actor_label(LABEL + "DijkpoortVoorpoort")
+    gate.set_folder_path("Blockout/Poorten")
+    ok = part(gate, "door_l", f"{ARCH}/SM_Poort_Deur_Spits_L", (0.0, -gd["half"], 0.0))
+    ok &= part(gate, "door_r", f"{ARCH}/SM_Poort_Deur_Spits_R", (0.0, gd["half"], 0.0))
+    gate.set_editor_property("door_open_angle", 92.0)
+    gate.set_editor_property("needs_guard", True)
+    log(f"Dijkpoort-voorpoort: deuren {'ok' if ok else 'ONVOLLEDIG'}, open naar de hofkant")
+    readable(data, hof)
+    return 1
+
+
+def readable(data, hof):
+    """Dijkpoort vervolg c4: het plakkaat tegen de wederdopers als AEWReadable (tekst in Config/EWGesprekken.json)."""
+    cls = getattr(unreal, "EWReadable", None)
+    mesh = eal.load_asset(f"{ARCH}/SM_Prop_Plakkaat_Dijkpoort")
+    if cls is None or mesh is None:
+        log(f"plakkaat overgeslagen (klasse {cls is not None}, mesh {mesh is not None})")
+        return
+    for a in actors_ss.get_all_level_actors():
+        if a.get_actor_label() == "EWRead_Plakkaat_Dijkpoort":
+            actors_ss.destroy_actor(a)
+    loc, yaw = dijk_point(data, *hof["plakkaat"])
+    act = actors_ss.spawn_actor_from_class(cls, loc, unreal.Rotator(0, 0, -yaw))
+    act.set_actor_label("EWRead_Plakkaat_Dijkpoort")
+    act.set_folder_path("Blockout/Poorten")
+    act.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(mesh)
+    act.set_editor_property("text_key", "Plakkaat_Dijkpoort")
+    log("plakkaat geplaatst (EWRead_Plakkaat_Dijkpoort)")
+
+
 
 
 try:

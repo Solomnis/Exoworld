@@ -45,3 +45,16 @@
   In de save als `NPCs` (save-versie 5; oudere saves blijven leesbaar).
 - **Water centraal** in `UEWWaterSubsystem`: een keer zoeken + per geladen/ontladen cel bijwerken, i.p.v. dat elk
   personage de wereld afzoekt.
+
+## 2026-11-16 — Dialoog-v0: eenvoudig, data-gedreven via JSON (fase 6 vervangt/breidt uit)
+- **Waarom nu al iets:** de Dijkpoort (roadmap "Dijkpoort vervolg (c)") heeft een poortwachter, tolgaarder en plakkaat
+  nodig die iets zeggen of te lezen geven. Het echte dialoogsysteem (keuzes, bomen, stemmen) staat pas in fase 6.
+- **Keuze:** klein en data-gedreven: `Config/EWGesprekken.json` met per profiel naam, prompttekst, groet-instellingen en
+  lijsten `greet`/`talk` met regels (`if_fact`/`if_value`/`set_fact` op de wereldfeiten van `UEWSaveSubsystem`);
+  plus `readables` voor teksten (plakkaat). Code: `FEWConversationData` (lezen + regelkeuze), `UEWTalkComponent`
+  (default subobject "Talk" op `AEWCharacter`, maakt zelf de interactie aan als het profiel bestaat), `AEWReadable`
+  (leespaneel), `UEWSubtitleSubsystem` (ondertitels). Widgets in C++ opgebouwd, zoals de interactie-prompt.
+- **Niet gekozen:** DataTables/DataAssets (Content staat niet in git; JSON in `Config/` wel, en is met de hand en per
+  script te schrijven) en een dialoog-plugin (te vroeg; past pas bij het ontwerp van fase 6).
+- **Fase 6** vervangt dit of neemt het op: de profielnamen en de feitvoorwaarden blijven bruikbaar als invoer. Teksten zijn
+  nu `FText::FromString` (niet vertaalbaar); bij packaging moet `EWGesprekken.json` mee gestaged worden (nog regelen).

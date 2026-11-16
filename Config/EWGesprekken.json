@@ -1,0 +1,75 @@
+{
+  "_opmerking": "Dialoog-v0 (2026-11-16). Opbouw en regels: zie Source/ExoworldGameplay/Public/EWConversationData.h. Fase 6 (dialoogsysteem) vervangt of breidt dit uit. Na wijzigen: ew.ReloadGesprekken.",
+  "profiles": {
+    "Poortwachter_Dijkpoort": {
+      "name": "Poortwachter",
+      "action": "Praten",
+      "greet_radius_m": 6,
+      "greet_cooldown_s": 120,
+      "greet_activity": "Wacht",
+      "greet": [
+        {
+          "text": "Halt, vreemdeling. Waar komt gij vandaan? Eerst het weggeld bij de tolgaarder, dan moogt gij de stad in.",
+          "if_fact": "TolBetaald_Dijkpoort",
+          "if_value": 0
+        },
+        {
+          "text": "Goede dag. Gij hebt betaald, ga uws weegs.",
+          "if_fact": "TolBetaald_Dijkpoort",
+          "if_value": 1
+        }
+      ],
+      "talk": [
+        {
+          "text": "Halt. Eerst het weggeld bij de tolgaarder, eer gij de poort doorgaat.",
+          "if_fact": "TolBetaald_Dijkpoort",
+          "if_value": 0
+        },
+        {
+          "text": "Sinds Münster laten wij geen wederdopers binnen. Het plakkaat hangt bij de poort."
+        },
+        {
+          "text": "Om half tien gaat de poort dicht. Wie dan nog buiten staat, slaapt maar in de schuur aan de dijk."
+        },
+        {
+          "text": "Houd uw ogen open in de stad. Vreemd volk dat 's nachts samenkomt, dat meldt gij aan de schout."
+        }
+      ]
+    },
+    "Tolgaarder_Dijkpoort": {
+      "name": "Tolgaarder",
+      "action": "Tol betalen",
+      "greet_radius_m": 0,
+      "greet_cooldown_s": 120,
+      "greet": [],
+      "talk": [
+        {
+          "text": "Een duit weggeld voor voetvolk, een stuiver voor een kar. Dank u. Gij moogt door.",
+          "if_fact": "TolBetaald_Dijkpoort",
+          "if_value": 0,
+          "set_fact": "TolBetaald_Dijkpoort"
+        },
+        {
+          "text": "Gij hebt al betaald. Goede dag.",
+          "if_fact": "TolBetaald_Dijkpoort",
+          "if_value": 1
+        }
+      ]
+    }
+  },
+  "readables": {
+    "Plakkaat_Dijkpoort": {
+      "_opmerking": "⚠️ Vrije navertelling in de geest van de keizerlijke plakkaten tegen de wederdopers (1535); geen echte brontekst.",
+      "name": "Plakkaat",
+      "title": "Plakkaat tegen de herdopers",
+      "body": [
+        "Van wegen de Keizerlijke Majesteit, als heer van deze landen, en van schout en schepenen deser stad wordt eenieder geboden en verboden als volgt.",
+        "Niemand, wie hij ook zij, zal zich laten herdopen, noch een ander herdopen, noch zulks aanraden, op verbeurte van lijf en goed.",
+        "Niemand zal heimelijke vergaderingen of conventikels houden of bijwonen, binnen of buiten de stad, om daar te prediken of de Schrift uit te leggen.",
+        "Niemand zal herdopers of hun predikanten huisvesten, spijzigen of verbergen, noch hun brieven of boeken bewaren of verspreiden, op dezelfde straf als de herdopers zelf.",
+        "Wie zulke lieden aanbrengt bij het gerecht, zal een derde deel van hun verbeurde goederen ontvangen, en zijn naam zal geheim gehouden worden. Wie berouw toont en hen binnen veertien dagen aangeeft, zal genade vinden.",
+        "Aldus gekondigd ter poort en ter kerke, opdat niemand onwetendheid voorwende."
+      ]
+    }
+  }
+}

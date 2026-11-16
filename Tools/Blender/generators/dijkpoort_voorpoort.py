@@ -591,9 +591,13 @@ def gate_wall(g, op, walls, ucx, rng):
         tuff_foot(g, (GW_X0 - 0.14, sy * GW_HALF), (GW_X1 + 0.14, sy * GW_HALF), (0, sy), z_f)
         tuff_foot(g, (LIP_X1, sy * (PW / 2 + 0.02)), (LIP_X1, sy * (LIP_HALF + 0.1)), (1, 0), z_f)
 
-    z_leaf = [door_leaf(g, s, z_pass, rng) for s in (-1, 1)]
-    print(f"[EW] deurvleugels open in de deurkamer (scharnier x = {HINGE_X:.2f}, onderkant {max(z_leaf):+.2f}), "
-          f"klinket in de -Y-vleugel")
+    # 2026-11-16 (Dijkpoort vervolg c1): de vleugels zijn niet meer statisch; een AEWGate (setup_hattem_gates.py,
+    # EWGate_DijkpoortVoorpoort) met SM_Poort_Deur_Spits_L/R draait ze 's avonds dicht. Alleen de duimen blijven hier.
+    for s_ in (-1, 1):
+        for zz in (z_pass + 0.5, z_pass + 3.2):
+            g.add("MI_IJzer", bm_box(HINGE_X - 0.06, HINGE_X + 0.04, *sorted((s_ * PW / 2, s_ * (PW / 2 + 0.04))),
+                                     zz - 0.05, zz + 0.12))
+    print(f"[EW] deurvleugels: AEWGate, scharnieren op x = {HINGE_X:.2f}, y = +-{PW / 2:.2f}")
 
     # haak met lantaarn naast de boog aan de hofkant (zelfde opbouw als bij het huisje van het bolwerk)
     # (2026-11-15: op de hofkant van de pijler onder het bovenbordes van de oosttrap, direct naast de boog)
@@ -655,6 +659,94 @@ def courtyard(g, ucx, arches, rng):
     g.add("MI_Zandsteen", bm_box(b0, b1, ys0, ys1, seat - 0.1, seat))
     ucx.append(bm_box(b0, b1, ys0, ys1, lo - 0.15, seat))
     print(f"[EW] hof: trog bij x = {x_trog:.2f} (tegen de oosttrap), bank x {x_bank:.2f}, y {BENCH_Y} (Dijkpoort)")
+    tol_table(g, ucx, rng)
+
+
+# --- tolgaarder (2026-11-16, Dijkpoort vervolg c3): *wechgelt* ✅ [V3]; tafel, geldkist, weegschaal, register ❓ ---------
+TOL_X, TOL_Y = (4.9, 6.5), (4.3, 5.0)          # tafelblad; de tolgaarder staat op TOL_SPOT en kijkt naar de weg (-Y)
+TOL_SPOT = (5.7, 5.55)
+
+
+def tol_table(g, ucx, rng):
+    (x0, x1), (y0, y1) = TOL_X, TOL_Y
+    lo, hi = ground_range(x0, x1, y0, y1)
+    top = hi + 0.76
+    for xx in (x0 + 0.08, x1 - 0.08):                             # schragen met een regel
+        for yy in (y0 + 0.08, y1 - 0.08):
+            g.add("MI_Eiken", bm_box(xx - 0.045, xx + 0.045, yy - 0.045, yy + 0.045, lo - 0.05, top - 0.05))
+        g.add("MI_Eiken", bm_box(xx - 0.04, xx + 0.04, y0 + 0.08, y1 - 0.08, lo + 0.2, lo + 0.28))
+    for k in range(3):                                            # blad van drie planken
+        ya, yb = y0 + k * (y1 - y0) / 3 + 0.003, y0 + (k + 1) * (y1 - y0) / 3 - 0.003
+        g.add("MI_Eiken", bm_box(x0 - 0.05, x1 + 0.05, ya, yb, top - 0.05 + rng.uniform(-0.004, 0.004), top))
+    ucx.append(bm_box(x0 - 0.05, x1 + 0.05, y0, y1, lo - 0.05, top))
+    # geldkist met ijzeren banden en slot
+    cx0, cx1, cy0, cy1 = x0 + 0.15, x0 + 0.6, y0 + 0.3, y0 + 0.62
+    g.add("MI_Eiken", bm_box(cx0, cx1, cy0, cy1, top, top + 0.24))
+    g.add("MI_Eiken", bm_hull([(x, y, top + 0.24) for x in (cx0, cx1) for y in (cy0, cy1)] +
+                              [(x, (cy0 + cy1) / 2, top + 0.31) for x in (cx0, cx1)]))
+    for xx in (cx0 + 0.06, cx1 - 0.09):
+        g.add("MI_IJzer", bm_box(xx, xx + 0.03, cy0 - 0.005, cy1 + 0.005, top - 0.002, top + 0.29))
+    g.add("MI_IJzer", bm_box((cx0 + cx1) / 2 - 0.04, (cx0 + cx1) / 2 + 0.04, cy0 - 0.012, cy0, top + 0.12, top + 0.2))
+    # weegschaal (balans) voor munten: voet, staander, juk, twee schaaltjes
+    wx, wy = x0 + 1.0, y0 + 0.42
+    g.add("MI_Eiken", bm_box(wx - 0.08, wx + 0.08, wy - 0.06, wy + 0.06, top, top + 0.03))
+    g.add("MI_IJzer", bm_box(wx - 0.008, wx + 0.008, wy - 0.008, wy + 0.008, top + 0.03, top + 0.3))
+    g.add("MI_IJzer", bm_box(wx - 0.16, wx + 0.16, wy - 0.006, wy + 0.006, top + 0.29, top + 0.305))
+    for sx in (-1, 1):
+        px = wx + sx * 0.15
+        g.add("MI_IJzer", bm_box(px - 0.002, px + 0.002, wy - 0.002, wy + 0.002, top + 0.12, top + 0.29))
+        g.add("MI_IJzer", bm_prism(ngon(px, wy, 0.055, 10), top + 0.11, top + 0.125))
+    # register (boek) en een stapeltje munten
+    g.add("MI_Linnen", bm_box(x1 - 0.42, x1 - 0.12, y0 + 0.12, y0 + 0.34, top, top + 0.035))
+    g.add("MI_Eiken", bm_box(x1 - 0.43, x1 - 0.11, y0 + 0.11, y0 + 0.35, top + 0.035, top + 0.045))
+    for k in range(4):
+        g.add("MI_IJzer", bm_prism(ngon(x1 - 0.6 + k * 0.006, y0 + 0.2, 0.012, 8), top + k * 0.003, top + (k + 1) * 0.003))
+    # kruk achter de tafel
+    kx, ky = TOL_SPOT[0] + 0.55, TOL_SPOT[1] + 0.25
+    kz = ground(kx, ky)
+    g.add("MI_Eiken", bm_prism(ngon(kx, ky, 0.17, 10), kz + 0.42, kz + 0.47))
+    for a in (0.5, 2.6, 4.7):
+        g.add("MI_Eiken", bm_box(kx + 0.11 * math.cos(a) - 0.02, kx + 0.11 * math.cos(a) + 0.02,
+                                 ky + 0.11 * math.sin(a) - 0.02, ky + 0.11 * math.sin(a) + 0.02, kz - 0.03, kz + 0.42))
+    ucx.append(bm_box(kx - 0.17, kx + 0.17, ky - 0.17, ky + 0.17, kz - 0.03, kz + 0.47))
+    print(f"[EW] tolgaarder: tafel x {x0}..{x1}, y {y0}..{y1}, blad op {top:+.2f}, staanplek {TOL_SPOT}")
+
+
+# --- plakkaat (2026-11-16, Dijkpoort vervolg c4): eigen asset (AEWReadable) naast de stadsboog op de veldgevel van de
+# Dijkpoort; draaipunt = midden van de voorkant van het papier, +X = de hof in. Tekst: Config/EWGesprekken.json ⚠️
+PLAKKAAT_NAME = "SM_Prop_Plakkaat_Dijkpoort"
+PLAKKAAT_AT = (3.97, 2.75)                     # x = voorkant van het papier (gevel x 3,9 = HX in hattem_dijkpoort.py)
+PLAKKAAT_W, PLAKKAAT_H, PLAKKAAT_Z = 0.62, 0.8, 1.55   # breedte, hoogte, onderkant boven het maaiveld
+
+
+def plakkaat(coll):
+    g = Group()
+    px, py = PLAKKAAT_AT
+    z0 = ground(px + 0.3, py) + PLAKKAAT_Z
+    w, h = PLAKKAAT_W, PLAKKAAT_H
+    g.add("MI_Eiken", bm_box(px - 0.05, px - 0.01, py - w / 2 - 0.08, py + w / 2 + 0.08, z0 - 0.08, z0 + h + 0.12))
+    g.add("MI_Eiken", bm_box(px - 0.05, px + 0.04, py - w / 2 - 0.1, py + w / 2 + 0.1, z0 + h + 0.12, z0 + h + 0.17))
+    g.add("MI_Linnen", bm_box(px - 0.01, px, py - w / 2, py + w / 2, z0, z0 + h))              # papier
+    for yy in (py - w / 2 + 0.03, py + w / 2 - 0.03):                                        # spijkers
+        for zz in (z0 + 0.03, z0 + h - 0.03):
+            g.add("MI_IJzer", bm_box(px, px + 0.008, yy - 0.008, yy + 0.008, zz - 0.008, zz + 0.008))
+    seal = bmesh.new()                                                                       # lakzegel onderaan
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        for dx in (0.0, 0.006):
+            seal.verts.new((px + dx, py + 0.035 * math.cos(a), z0 + 0.12 + 0.035 * math.sin(a)))
+    bmesh.ops.convex_hull(seal, input=seal.verts)
+    g.add("MI_Baksteen_Groot", seal)
+    g.to_objects(coll, PLAKKAAT_NAME)
+    zc = z0 + h / 2
+    for o in coll.objects:                                        # draaipunt = midden van het papier
+        o.data.transform(Matrix.Translation((-px, -py, -zc)))
+    ob = bm_to_object(bm_box(-0.06, 0.01, -w / 2 - 0.1, w / 2 + 0.1, -h / 2 - 0.08, h / 2 + 0.17),
+                      f"UCX_{PLAKKAAT_NAME}_00", None, coll)
+    ob.display_type = "WIRE"
+    ob.hide_render = True
+    print(f"[EW] plakkaat: midden van het papier op ({px:.2f}, {py:.2f}, {zc:+.2f}) in het stelsel van de Dijkpoort")
+    return (px, py, zc)
 
 
 # --- oprit naar de brug (2026-11-16, roadmap "Dijkpoort vervolg (a)") ----------------------------------------------------
@@ -881,6 +973,18 @@ def build():
     bpy.context.scene.collection.children.link(coll2)
     coll2.instance_offset = (0, 0, 0)
     oprit(coll2, rng)
+
+    coll3 = bpy.data.collections.new(PLAKKAAT_NAME)
+    bpy.context.scene.collection.children.link(coll3)
+    coll3.instance_offset = (0, 0, 0)
+    pk = plakkaat(coll3)
+    # plekken in het hof voor de Unreal-scripts (setup_hattem_gates.py: plakkaat + voorpoortdeuren; setup_npcs.py: wacht
+    # en tolgaarder); stelsel van de Dijkpoort, z t.o.v. de oorsprong (maaiveld midden Dijkpoort)
+    hof = {"source": "Tools/Blender/generators/dijkpoort_voorpoort.py", "frame": "lokaal Dijkpoort (m), zie bridges.json",
+           "plakkaat": [round(v, 3) for v in pk], "tol_spot": list(TOL_SPOT), "tol_look": [5.7, 3.0],
+           "wacht_spot": [9.3, -2.5], "wacht_look": [14.0, 0.0],
+           "gate": {"x": HINGE_X, "half": PW / 2, "z": round(ground(HINGE_X, 0.0), 3)}}
+    (ROOT / "Art/Terrain/Hattem_1535/dijkpoort_hof.json").write_text(json.dumps(hof, indent=1), encoding="utf-8")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

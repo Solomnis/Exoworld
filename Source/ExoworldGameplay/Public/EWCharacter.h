@@ -16,6 +16,7 @@ class UEWClimbComponent;
 class UEWSitComponent;
 class UEWLadderComponent;
 class UEWAppearanceComponent;
+class UEWTalkComponent;
 class UMotionWarpingComponent;
 class UInputAction;
 class USpringArmComponent;
@@ -60,6 +61,7 @@ public:
 	UEWClimbComponent* GetClimb() const { return Climb; }
 	UEWSitComponent* GetSit() const { return Sit; }
 	UEWLadderComponent* GetLadder() const { return Ladder; }
+	UEWTalkComponent* GetTalk() const { return Talk; }
 
 	/** True als het personage op dit moment echt sprint (knop vast, genoeg uithoudingsvermogen, in beweging). */
 	UFUNCTION(BlueprintPure, Category = "Movement")
@@ -391,6 +393,10 @@ private:
 	/** Zichtbaar uiterlijk (MetaHumans) bovenop het spelskelet; zie UEWAppearanceComponent. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWAppearanceComponent> Appearance;
+
+	/** Praten (dialoog-v0): alleen actief met een TalkProfile (NPC's); bij de speler leeg. Zie UEWTalkComponent. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWTalkComponent> Talk;
 
 	/** Zelfde naam als in het Game Animation Sample; de traversal-montages warpen hiermee naar de randen. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))

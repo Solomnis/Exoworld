@@ -69,7 +69,9 @@ ZIT_DRINKEN = [
     ("/Game/TavernAnims/Animations/AS_CheersAndDrink", 16.8, "hand_r"),
     ("/Game/TavernAnims/Animations/AS_CheersAndDrink2", 17.7, "hand_r"),
 ]
-VEGEN_UUR = 9.0          # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
+# NPC -> gespreksprofiel in Config/EWGesprekken.json (UEWTalkComponent op AEWCharacter; Dijkpoort vervolg c3)
+TALK_PROFILES = {"Poortwachter_Dijkpoort": "Poortwachter_Dijkpoort", "Tolgaarder": "Tolgaarder_Dijkpoort"}
+VEGEN_UUR = 9.0         # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
 TAVERN_WORK = {
     "Waard": "/Game/TavernAnims/Animations/AS_Bartender2",
     "Dienstmeid": "/Game/TavernAnims/Animations/AS_Bartender",
@@ -154,6 +156,22 @@ def hattem_npcs():
         ux, uy = (c[0] - g[0]) / d, (c[1] - g[1]) / d
         return (c[0] - uy * side, c[1] + ux * side)
     wacht_dijk, wacht_hoen = post("Dijkpoort"), post("Hoenwaardsche poort")
+    # Dijkpoort vervolg c3 (2026-11-16): de wacht staat in het hof van de voorpoort en kijkt naar de voorpoortboog; de
+    # tolgaarder staat achter zijn tafel (dijkpoort_voorpoort.py -> dijkpoort_hof.json, stelsel van de Dijkpoort)
+    hof_path = terrain / "dijkpoort_hof.json"
+    hof = json.loads(hof_path.read_text(encoding="utf-8")) if hof_path.exists() else None
+    dg = next(g for g in b["gates"] if g["name"] == "Dijkpoort")
+
+    def dijk(lx, ly):
+        a = math.radians(dg["yaw_deg"])
+        return (dg["pos"][0] + lx * math.cos(a) - ly * math.sin(a), dg["pos"][1] + lx * math.sin(a) + ly * math.cos(a))
+    tol_spot = dijk(*hof["tol_spot"]) if hof else inside(gates["Dijkpoort"], 3.0)
+    if hof:
+        wacht_dijk = dijk(*hof["wacht_spot"])
+    look_at = {}
+    if hof:
+        look_at[("Poortwachter_Dijkpoort", "Wacht")] = at(*dijk(*hof["wacht_look"]))
+        look_at[("Tolgaarder", "Tol")] = at(*dijk(*hof["tol_look"]))
     guard_gate = {"Poortwachter_Dijkpoort": "Dijkpoort", "Poortwachter_Hoenwaard": "Hoenwaardsche poort"}
     pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
 
@@ -185,6 +203,9 @@ def hattem_npcs():
                                                  (22.0, home(30), "Slapen"))),
         ("Poortwachter_Hoenwaard", "Taro", stops((5.0, wacht_hoen, "Wacht"), (13.0, home(36), "Eten"), (13.75, wacht_hoen, "Wacht"),
                                                  (22.0, home(36), "Slapen"))),
+        # tolgaarder (wechgelt ✅ Hoefer 1460-1487): achter de tafel in het hof van de voorpoort, tot de poort dichtgaat
+        ("Tolgaarder", "Taro", stops((6.0, tol_spot, "Tol"), (12.0, role["herberg"], "Eten"), (12.75, tol_spot, "Tol"),
+                                     (21.5, home(40), "Slapen"))),
         ("Boerin", "Ada", stops((5.0, erf2, "Werken"), (7.5, markt, "Markt"), (11.5, erf2, "Eten"), (13.0, erf2, "Werken"),
                                 (17.5, kerk, "Kerk"), (18.5, erf2, "Thuis"), (21.0, erf2, "Slapen"))),
         ("Smidsknecht", "Taro", stops((6.0, home(12), "Thuis"), (6.75, role["smidse"], "Werken"), (12.0, home(12), "Eten"),
@@ -253,9 +274,13 @@ def hattem_npcs():
                 x, y, z = veeg_spot
                 act = "Vegen"
                 opts["anim"] = VEGEN_ANIM
-            if act == "Wacht" and name in guard_gate:
+            if (name, act) in look_at:
+                opts["look"] = look_at[(name, act)]
+            elif act == "Wacht" and name in guard_gate:
                 gx, gy, gz = at(*gates[guard_gate[name]])
                 opts["look"] = (gx, gy, gz)
+            if act == "Tol":
+                opts["anim"] = MARKT_ANIMS[3]          # armen over elkaar; praten komt via UEWTalkComponent
             if act == "Markt":
                 opts["anim"] = MARKT_ANIMS[order.index(name) % len(MARKT_ANIMS)]
             if (x, y) == smidse_xy and act == "Werken" and name in work:
@@ -350,6 +375,9 @@ def main():
         if names is None:
             names = [str(a.get_editor_property("name")) for a in app.get_editor_property("appearances")]
         app.set_editor_property("default_appearance", names.index(look) if look in names else -1)
+        talk = npc.get_component_by_class(unreal.EWTalkComponent) if hasattr(unreal, "EWTalkComponent") else None
+        if talk and name in TALK_PROFILES:                        # praten (Config/EWGesprekken.json, 2026-11-16)
+            talk.set_editor_property("talk_profile", TALK_PROFILES[name])
         routine = npc.get_component_by_class(unreal.EWDailyRoutineComponent)
         rs = []
         for hour, sx, sy, sz, act, *rest in stops:

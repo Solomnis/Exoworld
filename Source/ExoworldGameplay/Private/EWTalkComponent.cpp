@@ -1,0 +1,302 @@
+#include "EWTalkComponent.h"
+
+#include "EngineUtils.h"
+#include "EWCharacter.h"
+#include "EWConversationData.h"
+#include "EWDailyRoutineComponent.h"
+#include "EWGameplayTags.h"
+#include "EWInteractableComponent.h"
+#include "EWSitComponent.h"
+#include "EWSubtitleSubsystem.h"
+#include "ExoworldCore.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+
+namespace
+{
+	/** Groeten: zo vaak kijken of de speler in de buurt is (s). */
+	constexpr float GreetCheckInterval = 0.25f;
+	/** Sneller dan dit (cm/s) = de NPC loopt; dan niet draaien (de beweging stuurt de richting). */
+	constexpr float StandStillSpeed = 20.f;
+}
+
+UEWTalkComponent::UEWTalkComponent()
+{
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
+}
+
+const FEWTalkProfile* UEWTalkComponent::FindProfile() const
+{
+	return TalkProfile.IsNone() ? nullptr : FEWConversationData::Get().FindProfile(TalkProfile);
+}
+
+void UEWTalkComponent::BeginPlay()
+{
+	Super::BeginPlay();
+
+	AActor* Owner = GetOwner();
+	const FEWTalkProfile* Profile = FindProfile();
+	if (!Owner || !Profile)
+	{
+		if (!TalkProfile.IsNone())
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("%s: gespreksprofiel '%s' niet in %s"), *GetNameSafe(Owner), *TalkProfile.ToString(),
+				*FEWConversationData::GetFilePath());
+		}
+		return;
+	}
+
+	// de interactie via het gewone systeem: prompt "[E]  Praten Poortwachter"
+	Interactable = NewObject<UEWInteractableComponent>(Owner, TEXT("TalkInteract"));
+	Interactable->InteractionType = EWTags::Interaction_Talk;
+	Interactable->ObjectName = Profile->Name;
+	Interactable->ActionText = Profile->Action;
+	Interactable->InteractionRange = InteractionRange;
+	Interactable->bApproachFromAnySide = true;
+	Interactable->SetupAttachment(Owner->GetRootComponent());
+	Interactable->SetRelativeLocation(FVector(0.f, 0.f, PromptHeight));
+	Owner->AddInstanceComponent(Interactable);
+	Interactable->RegisterComponent();
+	Interactable->OnInteracted.AddDynamic(this, &UEWTalkComponent::HandleInteracted);
+
+	if (Profile->GreetRadius > 0.f)
+	{
+		SetComponentTickInterval(GreetCheckInterval);
+		SetComponentTickEnabled(true);
+	}
+}
+
+void UEWTalkComponent::HandleInteracted(UEWInteractableComponent* Source, AActor* Instigator)
+{
+	Talk(Instigator);
+}
+
+bool UEWTalkComponent::Talk(AActor* Listener)
+{
+	const FEWTalkProfile* Profile = FindProfile();
+	if (!Profile || !SayFrom(Profile->Talk, TalkCounter, Listener, true))
+	{
+		return false;
+	}
+	// net gepraat: niet meteen daarna ook nog groeten
+	LastGreetTime = GetWorld()->GetTimeSeconds();
+	bGreetArmed = false;
+	return true;
+}
+
+bool UEWTalkComponent::Greet(AActor* Listener)
+{
+	const FEWTalkProfile* Profile = FindProfile();
+	if (!Profile || !SayFrom(Profile->Greet, GreetCounter, Listener, false))
+	{
+		return false;
+	}
+	LastGreetTime = GetWorld()->GetTimeSeconds();
+	bGreetArmed = false;
+	return true;
+}
+
+bool UEWTalkComponent::SayFrom(const TArray<FEWTalkLine>& Lines, int32& RotateCounter, AActor* Listener, bool bInterrupt)
+{
+	const int32 Index = FEWConversationData::PickLine(Lines, this, RotateCounter);
+	if (!Lines.IsValidIndex(Index))
+	{
+		return false;
+	}
+	const FEWTalkLine& Line = Lines[Index];
+	const FEWTalkProfile* Profile = FindProfile();
+	const FText Speaker = Profile ? Profile->Name : FText::GetEmpty();
+
+	if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+	{
+		Subtitles->ShowLine(Speaker, Line.Text, 0.f, bInterrupt);
+	}
+	else
+	{
+		UE_LOG(LogExoworld, Display, TEXT("%s: %s"), *Speaker.ToString(), *Line.Text.ToString());
+	}
+	FEWConversationData::ApplyLineFact(Line, this);
+
+	if (Listener)
+	{
+		StartFacing(Listener, FMath::Clamp(UEWSubtitleSubsystem::ComputeDuration(Line.Text), 2.f, 4.f));
+	}
+	return true;
+}
+
+void UEWTalkComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	UpdateFacing(DeltaTime);
+
+	GreetCheckTimer -= DeltaTime;
+	if (GreetCheckTimer <= 0.f)
+	{
+		GreetCheckTimer = GreetCheckInterval;
+		UpdateGreeting();
+	}
+}
+
+void UEWTalkComponent::UpdateGreeting()
+{
+	const FEWTalkProfile* Profile = FindProfile();
+	if (!Profile || Profile->GreetRadius <= 0.f || Profile->Greet.IsEmpty())
+	{
+		return;
+	}
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	APawn* Player = PC ? PC->GetPawn() : nullptr;
+	const AActor* Owner = GetOwner();
+	if (!Player || !Owner || Player == Owner)
+	{
+		return;
+	}
+
+	const bool bInside = FVector::DistSquared(Player->GetActorLocation(), Owner->GetActorLocation()) <= FMath::Square(Profile->GreetRadius);
+	if (!bInside)
+	{
+		bGreetArmed = true;
+		return;
+	}
+	if (!bGreetArmed || GetWorld()->GetTimeSeconds() - LastGreetTime < Profile->GreetCooldown)
+	{
+		return;
+	}
+	if (const UEWDailyRoutineComponent* Routine = Owner->FindComponentByClass<UEWDailyRoutineComponent>())
+	{
+		if (Routine->IsOffWorld())
+		{
+			return;
+		}
+		if (!Profile->GreetActivity.IsNone() && (!Routine->HasArrived() || Routine->GetActivity() != Profile->GreetActivity))
+		{
+			return;
+		}
+	}
+	else if (!Profile->GreetActivity.IsNone())
+	{
+		return;
+	}
+	Greet(Player);
+}
+
+bool UEWTalkComponent::CanTurn() const
+{
+	const AActor* Owner = GetOwner();
+	if (!Owner || Owner->GetVelocity().SizeSquared2D() > FMath::Square(StandStillSpeed))
+	{
+		return false;
+	}
+	const AEWCharacter* Character = Cast<AEWCharacter>(Owner);
+	return !(Character && Character->GetSit() && Character->GetSit()->IsSeated());
+}
+
+int32 UEWTalkComponent::GetRoutineStop() const
+{
+	const UEWDailyRoutineComponent* Routine = GetOwner() ? GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>() : nullptr;
+	return Routine ? Routine->GetActiveStop() : INDEX_NONE;
+}
+
+void UEWTalkComponent::StartFacing(AActor* Listener, float Seconds)
+{
+	if (!Listener || Listener == GetOwner() || !CanTurn())
+	{
+		return;
+	}
+	if (Facing == EFacing::None)
+	{
+		// richting van daarvoor onthouden (zo had het dagritme hem neergezet)
+		ReturnYaw = GetOwner()->GetActorRotation().Yaw;
+		FaceStop = GetRoutineStop();
+	}
+	Facing = EFacing::Facing;
+	FaceTarget = Listener;
+	FaceTimeLeft = Seconds;
+	// elke frame, voor een vloeiende draai
+	SetComponentTickInterval(0.f);
+	SetComponentTickEnabled(true);
+}
+
+void UEWTalkComponent::StopFacing()
+{
+	Facing = EFacing::None;
+	FaceTarget = nullptr;
+	const FEWTalkProfile* Profile = FindProfile();
+	const bool bGreets = Profile && Profile->GreetRadius > 0.f;
+	SetComponentTickInterval(GreetCheckInterval);
+	SetComponentTickEnabled(bGreets);
+}
+
+void UEWTalkComponent::UpdateFacing(float DeltaTime)
+{
+	if (Facing == EFacing::None)
+	{
+		return;
+	}
+	AActor* Owner = GetOwner();
+	// het dagritme gaat voor: loopt hij weer, zit hij, of is zijn stop gewisseld, dan niet (terug)draaien
+	if (!Owner || !CanTurn() || GetRoutineStop() != FaceStop)
+	{
+		StopFacing();
+		return;
+	}
+
+	float TargetYaw = ReturnYaw;
+	if (Facing == EFacing::Facing)
+	{
+		FaceTimeLeft -= DeltaTime;
+		const AActor* Target = FaceTarget.Get();
+		const FVector ToTarget = Target ? (Target->GetActorLocation() - Owner->GetActorLocation()).GetSafeNormal2D() : FVector::ZeroVector;
+		if (!ToTarget.IsNearlyZero())
+		{
+			TargetYaw = ToTarget.Rotation().Yaw;
+		}
+		if (FaceTimeLeft <= 0.f || !Target)
+		{
+			Facing = EFacing::Returning;
+			TargetYaw = ReturnYaw;
+		}
+	}
+
+	const float Yaw = Owner->GetActorRotation().Yaw;
+	const float Delta = FMath::FindDeltaAngleDegrees(Yaw, TargetYaw);
+	// zacht inzetten en uitlopen, begrensd op TurnSpeed
+	const float MaxStep = TurnSpeed * DeltaTime;
+	const float Step = FMath::Clamp(Delta * FMath::Min(1.f, 6.f * DeltaTime), -MaxStep, MaxStep);
+	Owner->SetActorRotation(FRotator(0.f, Yaw + Step, 0.f));
+
+	if (Facing == EFacing::Returning && FMath::Abs(Delta) < 1.f)
+	{
+		Owner->SetActorRotation(FRotator(0.f, ReturnYaw, 0.f));
+		StopFacing();
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWTalkCommand(
+	TEXT("ew.Talk"),
+	TEXT("ew.Talk <profiel> - laat de eerste NPC met dit gespreksprofiel praten alsof de speler met hem praat."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World || Args.Num() == 0)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.Talk: geef een profiel, bijv. ew.Talk Poortwachter_Dijkpoort"));
+			return;
+		}
+		const FName Profile(*Args[0]);
+		const APlayerController* PC = World->GetFirstPlayerController();
+		APawn* Player = PC ? PC->GetPawn() : nullptr;
+		for (TActorIterator<AActor> It(World); It; ++It)
+		{
+			UEWTalkComponent* Talk = It->FindComponentByClass<UEWTalkComponent>();
+			if (Talk && Talk->TalkProfile == Profile)
+			{
+				const bool bSaid = Talk->Talk(Player);
+				UE_LOG(LogExoworld, Display, TEXT("ew.Talk: %s (%s)%s"), *It->GetActorNameOrLabel(), *Args[0], bSaid ? TEXT("") : TEXT(" - niets te zeggen"));
+				return;
+			}
+		}
+		UE_LOG(LogExoworld, Warning, TEXT("ew.Talk: geen NPC met profiel '%s'"), *Args[0]);
+	}));

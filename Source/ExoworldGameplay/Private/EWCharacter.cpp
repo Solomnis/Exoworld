@@ -13,6 +13,8 @@
 #include "EWSitComponent.h"
 #include "EWLadderComponent.h"
 #include "EWAppearanceComponent.h"
+#include "EWReadable.h"
+#include "EWTalkComponent.h"
 #include "EWPushable.h"
 #include "EWWaterSubsystem.h"
 #include "Camera/PlayerCameraManager.h"
@@ -102,6 +104,7 @@ AEWCharacter::AEWCharacter()
 	Sit = CreateDefaultSubobject<UEWSitComponent>(TEXT("Sit"));
 	Ladder = CreateDefaultSubobject<UEWLadderComponent>(TEXT("Ladder"));
 	Appearance = CreateDefaultSubobject<UEWAppearanceComponent>(TEXT("Appearance"));
+	Talk = CreateDefaultSubobject<UEWTalkComponent>(TEXT("Talk"));
 	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
@@ -287,6 +290,11 @@ void AEWCharacter::DoSwapShoulder()
 
 void AEWCharacter::DoInteract()
 {
+	// leespaneel open: de interactietoets sluit het (en doet verder niets)
+	if (AEWReadable::CloseOpenReadable(GetWorld()))
+	{
+		return;
+	}
 	// zittend: E = opstaan
 	if (Sit->IsSeated())
 	{

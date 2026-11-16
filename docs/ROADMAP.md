@@ -476,6 +476,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             Opnames `docs/lookdev/dijkpoort_bolwerk_spel.jpg`, `_blender.jpg`. Nog: kogels/kruit in de kelder, bus bedienbaar;*
             (c) gameplay hofje: tolgaarder (*wechgelt* ✅), poortwachter die bezoekers controleert (Münster 1535),
             plakkaat tegen de wederdopers, 's nachts dicht (beweegbare deuren via AEWGate, scharnieren op x 13,05).
+            *Uitwerking (2026-11-16; het echte dialoogsysteem is fase 6, dit is een eerste versie die daarin opgaat):*
+            [ ] c1 voorpoortdeuren als losse vleugels + AEWGate (dicht 21.30-6.00 met de wacht erbij);
+            [ ] c2 ondertitels + `AEWReadable` (plakkaat lezen) + praten met NPC's (korte regels per rol, C++);
+            [ ] c3 wacht in het hofje spreekt je aan bij binnenkomst en kijkt naar je; tolgaarder aan tafel met geldkist,
+                "Tol betalen" zet het wereldfeit `TolBetaald_Dijkpoort` (de wacht reageert erop);
+            [ ] c4 plakkaat (plank met papier) naast de Dijkpoortboog, tekst naar het mandaat tegen de wederdopers ⚠️.
             Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
