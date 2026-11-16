@@ -162,16 +162,16 @@ def hattem_npcs():
     hof = json.loads(hof_path.read_text(encoding="utf-8")) if hof_path.exists() else None
     dg = next(g for g in b["gates"] if g["name"] == "Dijkpoort")
 
-    def dijk(lx, ly):
+    def dijk_local(lx, ly):
         a = math.radians(dg["yaw_deg"])
         return (dg["pos"][0] + lx * math.cos(a) - ly * math.sin(a), dg["pos"][1] + lx * math.sin(a) + ly * math.cos(a))
-    tol_spot = dijk(*hof["tol_spot"]) if hof else inside(gates["Dijkpoort"], 3.0)
+    tol_spot = dijk_local(*hof["tol_spot"]) if hof else inside(gates["Dijkpoort"], 3.0)
     if hof:
-        wacht_dijk = dijk(*hof["wacht_spot"])
+        wacht_dijk = dijk_local(*hof["wacht_spot"])
     look_at = {}
     if hof:
-        look_at[("Poortwachter_Dijkpoort", "Wacht")] = at(*dijk(*hof["wacht_look"]))
-        look_at[("Tolgaarder", "Tol")] = at(*dijk(*hof["tol_look"]))
+        look_at[("Poortwachter_Dijkpoort", "Wacht")] = at(*dijk_local(*hof["wacht_look"]))
+        look_at[("Tolgaarder", "Tol")] = at(*dijk_local(*hof["tol_look"]))
     guard_gate = {"Poortwachter_Dijkpoort": "Dijkpoort", "Poortwachter_Hoenwaard": "Hoenwaardsche poort"}
     pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
 

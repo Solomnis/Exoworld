@@ -462,7 +462,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             [Kouwenhoven 2019], poortmuur met open weergang, hofje 7,1 x 15 m met keien, verbindingsmuren met weergang op
             4,5 m, NW-muur met sleutelgatschietgaten ✅, trappen <= 35 graden, lantaarn; opnames
             `docs/lookdev/dijkpoort_voorpoort_spel.jpg`).
-      - [ ] *(toegevoegd 2026-11-15, uit het voorpoort-ontwerp)* Dijkpoort vervolg: (a) [x] *(2026-11-16)* het talud
+      - [x] *(toegevoegd 2026-11-15, uit het voorpoort-ontwerp; klaar 2026-11-16)* Dijkpoort vervolg: (a) [x] *(2026-11-16)* het talud
             voorpoort -> brughoofd was ~36 % (te steil voor karren): oprit met keermuurtjes, brughoofd/brug in `bridges.json`
             mee aanpassen. *Gedaan: `DIJK_RAMP` in `build_hattem_heightmap.py` (4,38 -> 3,38 m NAP, 8,4 %, alleen de kern
             |y| <= 1,6 m), brug begint aan de stadskant 0,9 m hoger (dek 3,37 -> 2,45, ~5 %), `SM_Poort_Dijkpoort_Oprit`
@@ -477,11 +477,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             (c) gameplay hofje: tolgaarder (*wechgelt* ✅), poortwachter die bezoekers controleert (Münster 1535),
             plakkaat tegen de wederdopers, 's nachts dicht (beweegbare deuren via AEWGate, scharnieren op x 13,05).
             *Uitwerking (2026-11-16; het echte dialoogsysteem is fase 6, dit is een eerste versie die daarin opgaat):*
-            [ ] c1 voorpoortdeuren als losse vleugels + AEWGate (dicht 21.30-6.00 met de wacht erbij);
-            [ ] c2 ondertitels + `AEWReadable` (plakkaat lezen) + praten met NPC's (korte regels per rol, C++);
-            [ ] c3 wacht in het hofje spreekt je aan bij binnenkomst en kijkt naar je; tolgaarder aan tafel met geldkist,
+            [x] c1 voorpoortdeuren als losse vleugels + AEWGate (dicht 21.30-6.00 met de wacht erbij);
+            [x] c2 ondertitels + `AEWReadable` (plakkaat lezen) + praten met NPC's (korte regels per rol, C++);
+            [x] c3 wacht in het hofje spreekt je aan bij binnenkomst en kijkt naar je; tolgaarder aan tafel met geldkist,
                 "Tol betalen" zet het wereldfeit `TolBetaald_Dijkpoort` (de wacht reageert erop);
-            [ ] c4 plakkaat (plank met papier) naast de Dijkpoortboog, tekst naar het mandaat tegen de wederdopers ⚠️.
+            [x] c4 plakkaat (plank met papier) naast de Dijkpoortboog, tekst naar het mandaat tegen de wederdopers ⚠️.
+            *Gedaan 2026-11-16, getest in -game (`docs/lookdev/dijkpoort_hof_gameplay.jpg`). Nog: betalen kost nog geen geld
+            (geen munten in de inventaris), het feit TolBetaald blijft voor altijd staan, de wacht houdt je niet echt tegen,
+            gesproken stemmen; de rest komt met het dialoogsysteem (fase 6).*
             Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.
       - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.

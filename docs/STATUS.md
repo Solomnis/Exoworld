@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-16) **Leven in het hofje van de Dijkpoort** (zie `docs/lookdev/dijkpoort_hof_gameplay.jpg`): loop overdag van de
+  brug naar binnen. De wacht spreekt je aan (ondertitel), met **E** praat je met hem of met de tolgaarder ("Tol betalen"),
+  en het plakkaat naast de stadsboog kun je lezen (E, sluiten met E/Esc). Om 21.30 uur gaan ook de deuren van de voorpoort
+  dicht. Zijn de teksten goed (toon, lengte)? Ze staan in `Config/EWGesprekken.json`, wijzigen mag (daarna `ew.ReloadGesprekken`).
 - (2026-11-16) **Bolwerk bij de Dijkpoort** (zie `docs/lookdev/dijkpoort_bolwerk_spel.jpg`): een halfrond bolwerk in de
   gracht naast de oprit. Ga op de oprit door het hekje links (oostkant), de trap op naar het dek met de bus, en via het
   huisje de keldertrap af naar de geschutkelder met drie schietgaten. Is het niet te groot naast de voorpoort, en is de
@@ -214,7 +218,7 @@ Gras-maps: `setup_landscape_material.py` bouwt ze nu zelf opnieuw (`RebuildLands
 (b) **bolwerk** ook klaar en in het spel getest (`dijkpoort_bolwerk.py`, `DIJK_BOLWERK` in de heightmap, kelderlantaarn). Opnieuw: `build_hattem_heightmap.py` -> `build_hattem_water.py` -> `build_hattem_bridges.py` -> landmask/groundmask3/
 scatter -> `dijkpoort_voorpoort.py` + `hattem_bridges.py` -> export -> editor: `setup_gate_materials.py`, `import_assets.py
 --filter SM_Poort_Dijkpoort`, `update_hattem_heights.py`, `setup_hattem_walls.py --bridges-only`, apart `setup_landscape_material.py`.
-Daarna (c) gameplay in het hof, dan "Bruggen, beschoeiing, rekwisieten, kerk en molen v3".
+(c) hofje ook klaar (dialoog-v0, voorpoortdeuren, tolgaarder, plakkaat). Volgende: "Bruggen, beschoeiing, rekwisieten, kerk en molen v3".
 **Stand 2026-11-14 (sessie 22, prestatie stap 3):** loopmeting door de stad (`ew.TestWalk ... noshot`); de logspam van de
 GASP-AnimBP (71.000 regels `DDCvar.*` in 2 min) is weg (`EWGaspCVars.cpp`). GPU-varianten getest: alleen TSR 58% helpt
 (keuze gebruiker). Lopend ~52-58 fps, GPU-begrensd (~17 ms). Meetruis tussen runs tot 7 fps: altijd A-B-A in één run.

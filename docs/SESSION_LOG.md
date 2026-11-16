@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-16 — Sessie 24: Dijkpoort vervolg (a) oprit + (b) bolwerk, gras-maps
+## 2026-11-16 — Sessie 24: Dijkpoort vervolg (a) oprit, (b) bolwerk, (c) hofje + dialoog-v0, gras-maps
 - **Oprit voorpoort -> brug** (roadmap Dijkpoort vervolg a): `DIJK_RAMP` in `build_hattem_heightmap.py` (stelsel van de
   Dijkpoort, x 11 -> 22,9, 4,38 -> 3,38 m NAP = 8,4 %; alleen de kern |y| <= 1,6 m op de helling, 43 pixels). Het
   bestrate dek en de keermuren zijn een mesh: `SM_Poort_Dijkpoort_Oprit` (tweede collectie in `dijkpoort_voorpoort.py`,
@@ -35,6 +35,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   in `build_hattem_heightmap.py` (39 pixels binnen de muren naar 1,93 m NAP). `setup_hattem_lights.py`: lantaarn in de
   kelder op `SOCKET_Lantaarn`, `only_when_dark = False` (kelder was overdag pikzwart). Test: `ew.TestWalk 5151 -13043 -3.1 8
   walk` (oprit -> hekje -> trap -> dek, eindigt op 5,34 m NAP; dek 5,28). Opnames `docs/lookdev/dijkpoort_bolwerk_spel.jpg`.
+- **Hofje (c), dialoog-v0:** programmer-agent bouwde `UEWSubtitleSubsystem` (ondertitels, `ew.Say`), `AEWReadable` (leespaneel,
+  `ew.TestRead`), `UEWTalkComponent` (default subobject `Talk` op AEWCharacter; profiel via `talk_profile`; groeten bij
+  `greet_activity`, praten via E, draait de NPC even naar de speler; `ew.Talk <profiel>`, `ew.ReloadGesprekken`) en
+  `Config/EWGesprekken.json` (Poortwachter_Dijkpoort, Tolgaarder_Dijkpoort, readable Plakkaat_Dijkpoort ⚠️ vrije navertelling).
+  Hoofdsessie: `dijkpoort_voorpoort.py` zonder vaste deurvleugels (alleen duimen), toltafel met geldkist/weegschaal/register/
+  kruk, `SM_Prop_Plakkaat_Dijkpoort` (eigen asset, draaipunt = papier) op de veldgevel van de Dijkpoort (x 3,97), plekken in
+  `Art/Terrain/Hattem_1535/dijkpoort_hof.json`; `setup_hattem_gates.py` zet `EWGate_DijkpoortVoorpoort` (Spits-deuren,
+  open +92 naar de hofkant, met wacht) en `EWRead_Plakkaat_Dijkpoort`; `setup_npcs.py`: wacht in het hof (kijkt naar de
+  voorpoortboog), nieuwe NPC Tolgaarder (activiteit "Tol"), `TALK_PROFILES`. Test in -game: binnenlopen -> groet van de
+  wacht, `ew.Talk Tolgaarder_Dijkpoort` (zet TolBetaald), `ew.Talk Poortwachter_Dijkpoort`, `ew.TestRead Plakkaat`,
+  `ew.GateForce 1` -> voorpoortdeuren dicht (`ew.Gates`). Opnames `docs/lookdev/dijkpoort_hof_gameplay.jpg`.
+  **Fout onderweg:** in `setup_npcs.py` overschreef een hulpfunctie `dijk` de bestaande variabele `dijk` (wandelplek pastoor).
 - Ook gezien: `SM_Brug_Hoenwaard`/`_Nieuwstadpoort` melden bij import "sockets ontbreken: Val.002/Val.001" (dubbele
   socketnaam in Hattem_Bruggen.blend); geen gevolg nu, nog niet opgelost.
 
