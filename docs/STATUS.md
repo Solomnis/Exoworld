@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-16 (sessie 24)
+**Laatst bijgewerkt:** 2026-11-16 (sessie 25)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-16) **Bruggen en beschoeiing v3** (zie `docs/lookdev/bruggen_v3_spel.jpg` en `bruggen_v3_voor_na.jpg`): loop
+  over de Dorppoortbrug en kijk langs de beschoeiing bij een brug. Planken zijn ongelijk met kieren en spijkers, het dek zakt
+  iets door, de leuning is niet meer strak, en de beschoeiing heeft drie varianten. Te rommelig of juist nog te netjes?
 - (2026-11-16) **Leven in het hofje van de Dijkpoort** (zie `docs/lookdev/dijkpoort_hof_gameplay.jpg`): loop overdag van de
   brug naar binnen. De wacht spreekt je aan (ondertitel), met **E** praat je met hem of met de tolgaarder ("Tol betalen"),
   en het plakkaat naast de stadsboog kun je lezen (E, sluiten met E/Esc). Om 21.30 uur gaan ook de deuren van de voorpoort
@@ -213,6 +216,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-16 (sessie 25):** "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" opgedeeld in 5 stappen; stap 1
+**bruggen v3** en stap 2 **beschoeiing v3** klaar en in het spel bekeken (SESSION_LOG sessie 25). Opnieuw:
+`hattem_bridges.py` -> `Export-BlenderAssets.ps1 -Path ...Hattem_Bruggen.blend` -> `setup_hattem_walls.py --bridges-only`.
+Volgende: stap 3 **rekwisieten v3** (`props_1535.py`, `market_1535.py`), dan kerk v3 en watermolen v3.
 **Stand 2026-11-16 (sessie 24):** Dijkpoort vervolg (a) **oprit** klaar en in het spel getest (SESSION_LOG sessie 24).
 Gras-maps: `setup_landscape_material.py` bouwt ze nu zelf opnieuw (`RebuildLandscapeGrassMaps`), maskers `never_stream`.
 (b) **bolwerk** ook klaar en in het spel getest (`dijkpoort_bolwerk.py`, `DIJK_BOLWERK` in de heightmap, kelderlantaarn). Opnieuw: `build_hattem_heightmap.py` -> `build_hattem_water.py` -> `build_hattem_bridges.py` -> landmask/groundmask3/

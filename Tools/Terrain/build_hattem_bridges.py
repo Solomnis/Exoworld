@@ -28,6 +28,9 @@ import math
 import struct
 from pathlib import Path
 
+# v3 (2026-11-16): drie varianten van de beschoeiing (hattem_bridges.py), afwisselend geplaatst zodat de rij niet herhaalt
+REVET_VARIANTS = ("SM_Beschoeiing_4m", "SM_Beschoeiing_4m_B", "SM_Beschoeiing_4m_C")
+
 import build_hattem_heightmap as hm
 
 REPO = Path(__file__).resolve().parents[2]
@@ -158,7 +161,7 @@ for bid, kind, chan, near, city in BRIDGES:
             px, py = q[0] + nx * (d - 0.05), q[1] + ny * (d - 0.05)
             # lokaal +Y = waterkant: X langs de oever zo kiezen dat links (+Y) naar het water wijst
             yaw = math.degrees(math.atan2(nx, -ny))         # lokaal +Y = (-sin, cos)(yaw) = -n: naar het water
-            revets.append({"asset": "SM_Beschoeiing_4m", "rd": [round(px, 3), round(py, 3)], "z": round(level, 3),
+            revets.append({"asset": REVET_VARIANTS[(len(revets) * 5 + len(revets) // 3) % 3], "rd": [round(px, 3), round(py, 3)], "z": round(level, 3),
                            "yaw_rd": round(yaw, 2), "bridge": bid})
 
 # sluisbruggen (zelfde getallen als SLUICES in build_hattem_heightmap.py)

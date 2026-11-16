@@ -4,6 +4,31 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-16 — Sessie 25: bruggen en beschoeiing v3
+- Roadmappunt "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" opgedeeld in vijf stappen (bruggen, beschoeiing,
+  rekwisieten, kerk, watermolen); stap 1 en 2 klaar.
+- **`hattem_bridges.py` v3:** nieuwe helpers `hewn()` (gehakte balk, licht krom/taps/getordeerd, UV in één strook van
+  `MI_Eikenbalk` zoals huizen v3), `pile()` (ronde paal, golvende straal, schuine kop), `nail()`. Houten bruggen: liggers
+  per vak van juk tot juk die 2-4 cm doorzakken, dekplanken 20-26 cm met kieren en uitstekende einden, spijkers op de
+  buitenste liggers, scheve palen, kesp met ijzeren beugels, leuningregels per vak (staanders hangen iets naar buiten),
+  kettingschakels, kist met banden; rijsporen + mos langs de randen in de verwering. Collision blijft op de rechte deklijn
+  (1 cm eronder). Sluis: zandstenen dekplaat in blokken van 0,8-1,2 m, borstwering zakt/gevels bollen een paar cm
+  (`deform` + `cuts_x` in `finish`). Zaad per asset (`zlib.crc32` van de naam), dus herhaalbaar.
+- **Beschoeiing:** drie varianten (`_4m`, `_4m_B` losgeraakte plank, `_4m_C` schoorpaal + minder verweerd);
+  `build_hattem_bridges.py` wisselt ze af (`REVET_VARIANTS`, 20/20/20); bridges.json verder identiek (gecontroleerd).
+- **Lookdev:** `Tools/Blender/lookdev_bridges.py -- --tag v2|v3` (vaste camera's per brug, effen kleur + ruis/nerf);
+  vellen `docs/lookdev/bruggen_v3_voor_na.jpg` en in het spel `bruggen_v3_spel.jpg` (Dorppoort dek/zij, Dijkpoort, onder
+  de brug). Eerste versie had de planken van beschoeiing en landhoofd plat (breedte/dikte verwisseld) -> op beeld gezien en
+  hersteld.
+- Unreal: `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Bruggen.blend`, daarna editor met
+  `-EWExec="py @Tools/Unreal/setup_hattem_walls.py --bridges-only --quit"`: 10 geïmporteerd, 0 mislukt, 7 bruggen +
+  60 beschoeiing + 29 voorwerken geplaatst. Validator: SM_Sluis_Zuidoost heeft ~2500 bijna-nul-vlakjes in het zandsteen
+  (sneden door de dekblokken), alleen een waarschuwing. Bekend (al ouder): sockets `Val.001/.002` bij Nieuwstad/Hoenwaard
+  (Blender hernoemt dubbele `SOCKET_Val`).
+- Volgende: stap 3, rekwisieten v3 (`props_1535.py`, `market_1535.py`).
+
+---
+
 ## 2026-11-16 — Sessie 24: Dijkpoort vervolg (a) oprit, (b) bolwerk, (c) hofje + dialoog-v0, gras-maps
 - **Oprit voorpoort -> brug** (roadmap Dijkpoort vervolg a): `DIJK_RAMP` in `build_hattem_heightmap.py` (stelsel van de
   Dijkpoort, x 11 -> 22,9, 4,38 -> 3,38 m NAP = 8,4 %; alleen de kern |y| <= 1,6 m op de helling, 43 pixels). Het

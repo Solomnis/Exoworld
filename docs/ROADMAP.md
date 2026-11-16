@@ -486,7 +486,25 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             (geen munten in de inventaris), het feit TolBetaald blijft voor altijd staan, de wacht houdt je niet echt tegen,
             gesproken stemmen; de rest komt met het dialoogsysteem (fase 6).*
             Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.
-      - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3.
+      - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3. *(opgedeeld 2026-11-16, in deze volgorde; per stap een
+            voor/na-vel in `docs/lookdev/`)*
+            1. [x] **Bruggen v3** (`hattem_bridges.py`): gehakte, kromme eiken balken met nerf (`MI_Eikenbalk`), palen
+               scheef en ongelijk, dekplanken ongelijk breed/dik met kieren, dek zakt tussen de jukken, uitgesleten
+               rijspoor (verwering), ijzerbeslag/spijkers, leuning niet strak; sluisbrug: borstwering zakt, uitgesleten
+               dekplaat. Voor/na-render met een vast lookdev-script.
+               *Gedaan 2026-11-16: `hewn()`/`pile()`/`nail()` in de generator, dek zakt 2-4 cm per vak (collision op de
+               rechte lijn), leuningregels per vak, ketting met schakels, kist met ijzeren banden, rijsporen in de
+               verwering; sluis: dekplaat in losse zandstenen blokken, borstwering/gevels licht vervormd. Lookdev:
+               `Tools/Blender/lookdev_bridges.py` (vellen `docs/lookdev/bruggen_v3_voor_na.jpg`, in het spel
+               `bruggen_v3_spel.jpg`). 45-70k driehoeken per brug (Nanite). Nog niet: gebroken/ontbrekende planken,
+               mos/algen als eigen decal, de klep kan nog niet omhoog.*
+            2. [x] **Beschoeiing v3** (`SM_Beschoeiing_4m`): palen scheef/ongelijk, kromgetrokken planken, een
+               losgeraakte plank, 2-3 varianten zodat de rij niet herhaalt.
+               *Gedaan 2026-11-16: `SM_Beschoeiing_4m` / `_B` (losgeraakte plank) / `_C` (schoorpaal, minder verweerd),
+               afwisselend geplaatst door `build_hattem_bridges.py` (20/20/20).*
+            3. [ ] **Rekwisieten v3** (`props_1535.py`, `market_1535.py`): put, kuipen, kramen, manden.
+            4. [ ] **Kerk v3** (`hattem_church.py`).
+            5. [ ] **Watermolen v3** (`hattem_watermill.py`).
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen
