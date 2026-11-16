@@ -502,7 +502,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                losgeraakte plank, 2-3 varianten zodat de rij niet herhaalt.
                *Gedaan 2026-11-16: `SM_Beschoeiing_4m` / `_B` (losgeraakte plank) / `_C` (schoorpaal, minder verweerd),
                afwisselend geplaatst door `build_hattem_bridges.py` (20/20/20).*
-            3. [ ] **Rekwisieten v3** (`props_1535.py`, `market_1535.py`): put, kuipen, kramen, manden.
+            3. [x] **Rekwisieten v3** (`props_1535.py`, `market_1535.py`): put, kuipen, kramen, manden.
+               *Gedaan 2026-11-16: nieuwe module `organic_1535.py` (gehakte balk, ronde paal, losse duigen, scheve
+               hoepel, planken bodem, getwijnd touw, vlechtwerk, spijker). Ton/kuip/haringvat/emmer uit duigen; put met
+               scheve, bollende schacht, losse zandstenen randblokken, gehakte stijlen, opgewonden touw, plankendak met
+               latten; kramen met kromme palen, gehakte schragen, ongelijke planken met spijkers, ongelijk bollende luifel;
+               manden met rijen om en om, ovaal/scheef, getwijnde rand en hengsel. Lookdev `Tools/Blender/lookdev_props.py`;
+               vellen `docs/lookdev/rekwisieten_v3_voor_na.jpg`, `rekwisieten_v3_spel.jpg`. Maten en collision gelijk.*
+            3b. [ ] **Texture streaming bij nieuw geïmporteerde Nanite-meshes** *(toegevoegd 2026-11-16 bij rekwisieten
+               v3: de bakstenen put bleef in `-game` op de laagste mip (roze vlek); met `r.Streaming.FullyLoadUsedTextures 1`
+               scherp. Uitzoeken: streamingdata bouwen (Build Texture Streaming) of de import/het materiaal aanpassen,
+               zodat dit niet per asset opnieuw opduikt.)*
             4. [ ] **Kerk v3** (`hattem_church.py`).
             5. [ ] **Watermolen v3** (`hattem_watermill.py`).
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.

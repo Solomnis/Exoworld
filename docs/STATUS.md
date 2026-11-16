@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-16 (sessie 25)
+**Laatst bijgewerkt:** 2026-11-16 (sessie 26)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-16) **Rekwisieten v3 op de Markt** (zie `docs/lookdev/rekwisieten_v3_spel.jpg` en `_voor_na.jpg`): de put
+  (scheve bakstenen schacht, losse zandstenen rand, touw op de windas, plankendak met latten), tonnen/kuipen/haringvaten
+  uit losse duigen, kramen met kromme palen en ongelijke planken met spijkers, manden met vlechtwerk. Loop over de Markt:
+  te rommelig of juist goed? Let op: de put kan de eerste seconden wazig/roze zijn (texture streaming, roadmap 3b).
 - (2026-11-16) **Bruggen en beschoeiing v3** (zie `docs/lookdev/bruggen_v3_spel.jpg` en `bruggen_v3_voor_na.jpg`): loop
   over de Dorppoortbrug en kijk langs de beschoeiing bij een brug. Planken zijn ongelijk met kieren en spijkers, het dek zakt
   iets door, de leuning is niet meer strak, en de beschoeiing heeft drie varianten. Te rommelig of juist nog te netjes?
@@ -216,6 +220,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-16 (sessie 26):** stap 3 **rekwisieten v3** klaar en in het spel bekeken (SESSION_LOG sessie 26).
+Opnieuw: `props_1535.py` + `market_1535.py` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Props\<bestand>.blend`
+-> editor `-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Prop_;py @Tools/Unreal/setup_hattem_market.py --quit"`.
+Volgende: roadmap 3b (texture streaming bij nieuwe meshes), dan stap 4 **kerk v3** (`hattem_church.py`) en 5 watermolen v3.
 **Stand 2026-11-16 (sessie 25):** "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" opgedeeld in 5 stappen; stap 1
 **bruggen v3** en stap 2 **beschoeiing v3** klaar en in het spel bekeken (SESSION_LOG sessie 25). Opnieuw:
 `hattem_bridges.py` -> `Export-BlenderAssets.ps1 -Path ...Hattem_Bruggen.blend` -> `setup_hattem_walls.py --bridges-only`.

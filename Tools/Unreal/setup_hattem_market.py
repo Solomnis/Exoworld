@@ -95,6 +95,7 @@ def ground(x, y):
 # naam: (bron-instantie, tint, ruwheid (factor op ARM.G), tegelfactor)
 MATERIALS = {
     "MI_HoutGrijs": ("MI_Eiken", (0.95, 0.92, 0.88), 1.1, 1.0),        # verweerd, grijzig eiken (palen, schragen)
+    "MI_EikenbalkGrijs": ("MI_Eikenbalk", (0.95, 0.92, 0.88), 1.1, 1.0),  # v3: gehakt, verweerd eiken (put-dak, palen)
     "MI_Zeildoek": ("MI_Linnen", (1.0, 0.80, 0.52), 1.0, 1.0),         # okergeel getaand zeildoek
     "MI_Laken_Rood": ("MI_Linnen", (0.78, 0.20, 0.14), 1.0, 0.6),      # meekrap
     "MI_Laken_Blauw": ("MI_Linnen", (0.30, 0.40, 0.68), 1.0, 0.6),     # wede

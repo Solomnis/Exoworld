@@ -24,6 +24,12 @@ Materiaalslots (Unreal koppelt op naam; nieuwe instanties maakt Tools/Unreal/set
   bestaand: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Baksteen_Groot, MI_Zandsteen
   nieuw:    MI_HoutGrijs, MI_Zeildoek, MI_Vlechtwerk, MI_Kaas, MI_Brood, MI_Kool, MI_Raap, MI_Ui, MI_Vis, MI_VisRug,
             MI_Pekel, MI_Laken_Rood, MI_Laken_Blauw, MI_Koper, MI_Glazuur
+v3 (2026-11-16, rekwisieten "organischer"; bouwstenen in organic_1535.py): gehakte schragen en tafelbladen van ongelijke
+planken met kieren en spijkers, kromme ronde palen en latten, luifels die onregelmatig bollen; de put met een licht
+scheve, bollende bakstenen schacht, een rand van losse zandstenen blokken, gehakte stijlen, een windas met opgewonden
+touw, een duigen-emmer en een dak van ongelijke planken met latten over de kieren; manden met echt vlechtwerk (rijen om
+en om voor/achter de staken, licht ovaal en scheef, getwijnde rand en hengsel); haringvat uit losse duigen.
+Hout met nerf: MI_Eikenbalk (en MI_EikenbalkGrijs, verweerd; setup_hattem_market.py maakt die instantie).
 Realisme: harde delen krijgen een Bevel (2 segmenten, alleen randen > 40 graden) + Weighted Normal; doek een Solidify;
 eten en vlechtwerk zijn zacht gearceerd. UV's op wereldmaat (1 UV = 1 m). Collision (UCX_) alleen waar je ertegen loopt.
 """
@@ -38,6 +44,7 @@ from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scale_refs import reset_scene, box_uv  # noqa: E402
+import organic_1535 as og  # noqa: E402
 from hattem_church import bm_hull, bm_box as _bm_box  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -176,6 +183,7 @@ class Asset:
         self.coll.instance_offset = (0, 0, 0)
         self.parts = {}
         self.n_ucx = 0
+        self.rng = og.rng_for(name)
 
     def add(self, mat, bm, kind="hard", uv="box"):
         if kind == "hard" and bm.verts:          # dunne staafjes/banden: geen bevel (die klapt dan in elkaar)
@@ -211,7 +219,7 @@ class Asset:
             bm.free()
             me.materials.append(MATS[mat])
             for p in me.polygons:
-                p.use_smooth = True
+                p.use_smooth = kind != "plat"          # plat: duigen, hoepels, planken (geen kussentjes)
             ob = bpy.data.objects.new(me.name, me)
             self.coll.objects.link(ob)
             if kind == "hard":
@@ -237,6 +245,8 @@ MAT_DEFS = {
     # naam: (kleur 1, kleur 2, ruwheid min-max, metaal, ruisschaal, bobbel)
     "MI_Eiken": ((0.36, 0.26, 0.17), (0.50, 0.38, 0.26), (0.55, 0.85), 0.0, 9.0, 0.25),
     "MI_HoutGrijs": ((0.36, 0.33, 0.29), (0.50, 0.46, 0.40), (0.7, 0.95), 0.0, 9.0, 0.3),
+    "MI_Eikenbalk": ((0.36, 0.30, 0.23), (0.46, 0.39, 0.30), (0.6, 0.9), 0.0, 9.0, 0.25),
+    "MI_EikenbalkGrijs": ((0.38, 0.35, 0.31), (0.50, 0.47, 0.42), (0.7, 0.95), 0.0, 9.0, 0.3),
     "MI_IJzer": ((0.20, 0.20, 0.21), (0.36, 0.32, 0.28), (0.45, 0.8), 0.9, 14.0, 0.15),
     "MI_Koper": ((0.78, 0.58, 0.32), (0.60, 0.42, 0.25), (0.3, 0.6), 1.0, 10.0, 0.1),
     "MI_Aardewerk": ((0.66, 0.36, 0.22), (0.76, 0.46, 0.30), (0.6, 0.85), 0.0, 12.0, 0.15),
@@ -301,42 +311,69 @@ def pbr(name, c1, c2, rough, metal, scale, bump):
 
 
 # --- bouwstenen ----------------------------------------------------------------------------------
+WOOD = {"MI_Eiken": og.BEAM, "MI_HoutGrijs": "MI_EikenbalkGrijs"}      # vlak eiken -> gehakt eiken met nerf
+
+
+def balk(a, p0, p1, w, d, mat="MI_Eiken", sag=0.0, wob=1.0, up=None):
+    a.add(WOOD.get(mat, mat), og.hewn(a.rng, p0, p1, w, d, sag=sag, wob=wob, up=up), uv="keep")
+
+
+def stok(a, p0, p1, r, sides=8, mat="MI_Eiken"):
+    """Ronde lat/paal: licht krom en ongelijk (vervangt rod() voor hout in v3)."""
+    a.add(WOOD.get(mat, mat), og.pole(a.rng, p0, p1, r, segs=max(sides, 6), taper=0.05, cut=0.015, bow=0.012), uv="keep")
+
+
 def schraag(a, x, D, H, mat="MI_Eiken"):
-    """Bok onder een tafelblad: dwarsbalk langs Y en vier gespreide poten."""
+    """Bok onder een tafelblad: gehakte dwarsbalk langs Y en vier gespreide, ongelijke poten."""
+    rng = a.rng
     top = H - 0.035
-    a.add(mat, bm_box(x - 0.04, x + 0.04, -D / 2 + 0.06, D / 2 - 0.06, top - 0.07, top))
+    balk(a, (x, -D / 2 + 0.06, top - 0.035), (x, D / 2 - 0.06, top - 0.035), 0.08, 0.07, mat, wob=0.6, up=(0, 0, 1))
     for sy in (-1, 1):
         y = sy * (D / 2 - 0.14)
         for sx in (-1, 1):
-            a.add(mat, rod((x, y, top - 0.04), (x + sx * 0.13, y + sy * 0.10, 0.0), 0.022, 4))
-    # dwarslat tussen de poten (stevigheid)
-    a.add(mat, rod((x, -D / 2 + 0.2, 0.32), (x, D / 2 - 0.2, 0.32), 0.015, 4))
+            foot = (x + sx * rng.uniform(0.11, 0.15), y + sy * rng.uniform(0.08, 0.12), 0.0)
+            balk(a, (x + sx * 0.01, y, top - 0.04), foot, 0.045, 0.045, mat, wob=1.2)
+    balk(a, (x, -D / 2 + 0.2, 0.32), (x, D / 2 - 0.2, 0.32 + rng.uniform(-0.02, 0.02)), 0.03, 0.03, mat, wob=1.5)
 
 
-def tafelblad(a, L, D, H, mat="MI_Eiken", rng=None, n=3):
-    """Blad van n planken met kieren en kleine hoogteverschillen."""
-    rng = rng or random.Random(1)
-    w = D / n
+def tafelblad(a, L, D, H, mat="MI_Eiken", rng=None, n=3, nails_x=()):
+    """Blad van n ongelijke, licht kromme planken met kieren; spijkers boven de schragen. Bovenkant blijft op H (+-4 mm),
+    zodat waren uit setup_hattem_market.py (TABLE_H) blijven staan."""
+    rng = rng or a.rng
+    ws = [rng.uniform(0.8, 1.2) for _ in range(n)]
+    gaps = [rng.uniform(0.003, 0.008) for _ in range(n)]
+    k_ = (D - sum(gaps)) / sum(ws)
+    y = -D / 2
+    t = 0.035
     for k in range(n):
-        y0 = -D / 2 + k * w + 0.002
+        w = ws[k] * k_
+        yc = y + gaps[k] / 2 + w / 2
+        y += w + gaps[k]
+        x0, x1 = -L / 2 + rng.uniform(-0.04, 0.03), L / 2 + rng.uniform(-0.03, 0.04)
         dz = rng.uniform(-0.002, 0.002)
-        dx = rng.uniform(-0.03, 0.03)
-        a.add(mat, bm_box(-L / 2 + dx, L / 2 + dx, y0, y0 + w - 0.004, H - 0.035 + dz, H + dz))
+        balk(a, (x0, yc, H - t / 2 + dz), (x1, yc + rng.uniform(-0.006, 0.006), H - t / 2 + dz), w, t, mat, wob=0.5,
+             up=(0, 0, 1))
+        for xn in nails_x:
+            for dy in (-w / 4, w / 4):
+                a.add("MI_IJzer", og.nail(rng, (xn + rng.uniform(-0.02, 0.02), yc + dy, H + dz + 0.002)), "zacht", uv="keep")
 
 
 def tafel(a, L, D, H, mat="MI_Eiken", seed=1, collide=True):
-    for x in (-L / 2 + 0.3, L / 2 - 0.3):
+    xs = (-L / 2 + 0.3, L / 2 - 0.3)
+    for x in xs:
         schraag(a, x, D, H, mat)
-    tafelblad(a, L, D, H, mat, random.Random(seed))
+    tafelblad(a, L, D, H, mat, random.Random(seed), nails_x=xs)
     if collide:
         a.ucx_box(-L / 2, L / 2, -D / 2, D / 2, 0.0, H)
 
 
 def paal(a, x, y, h, r=0.045, foot=True):
-    a.add("MI_Eiken", rod((x, y, 0.0), (x, y, h), r, 10))
-    if foot:   # paalvoet: kruis van twee korte balkjes, zodat de paal los kan staan
-        a.add("MI_HoutGrijs", bm_box(x - 0.22, x + 0.22, y - 0.045, y + 0.045, 0.0, 0.07))
-        a.add("MI_HoutGrijs", bm_box(x - 0.045, x + 0.045, y - 0.22, y + 0.22, 0.0, 0.07))
+    rng = a.rng
+    top = (x + rng.uniform(-0.015, 0.015), y + rng.uniform(-0.015, 0.015), h + rng.uniform(-0.02, 0.01))
+    stok(a, (x, y, 0.0), top, r, 10)
+    if foot:   # paalvoet: kruis van twee korte gehakte balkjes, zodat de paal los kan staan
+        balk(a, (x - 0.22, y, 0.035), (x + 0.22, y, 0.035), 0.09, 0.07, "MI_HoutGrijs", wob=0.8, up=(0, 0, 1))
+        balk(a, (x, y - 0.22, 0.035), (x, y + 0.22, 0.036), 0.09, 0.07, "MI_HoutGrijs", wob=0.8, up=(0, 0, 1))
     a.ucx(rod((x, y, 0.0), (x, y, min(h, 2.0)), r + 0.01, 4))
 
 
@@ -355,13 +392,14 @@ def luifel_grid(xs, profile, sag_fn, fold_fn=None):
         row = []
         for j, (y, z) in enumerate(profile):
             s = i / (nx - 1)
-            dz = -sag_fn(s, j)
+            sg = sag_fn(s, j)
+            dz = -sg * (1.0 + 0.5 * noise.noise(Vector((x * 1.3, y * 1.3, 5.1))))        # v3: bolt ongelijk
             dy = 0.0
             if fold_fn:
                 fy, fz = fold_fn(x, j)
                 dy += fy
                 dz += fz
-            dz += 0.01 * noise.noise(Vector((x * 2.3, y * 2.3, 7.7)))     # kreukels
+            dz += 0.01 * noise.noise(Vector((x * 2.3, y * 2.3, 7.7))) + 0.004 * noise.noise(Vector((x * 9.0, y * 9.0, 2.2)))  # kreukels
             row.append((x, y + dy, z + dz))
         grid.append(row)
     return grid
@@ -378,11 +416,11 @@ def kraam_a():
     for x in (-xp, xp):
         paal(a, x, yf, hf + 0.04)
         paal(a, x, yb, hb + 0.04)
-        a.add("MI_Eiken", rod((x, yf, hf), (x, yb, hb), 0.03, 6))                                          # zijlat schuin
+        stok(a, (x, yf, hf), (x, yb, hb), 0.03, 6)                                          # zijlat schuin
         touwknoop(a, x, yf, hf - 0.05)
         touwknoop(a, x, yb, hb - 0.05)
     for y, h in ((yf, hf), (yb, hb)):
-        a.add("MI_Eiken", rod((-xp - 0.08, y, h), (xp + 0.08, y, h), 0.03, 6))                             # dwarslatten
+        stok(a, (-xp - 0.08, y, h), (xp + 0.08, y, h), 0.03, 6)                             # dwarslatten
     # luifel: van achter (iets over de lat) naar voor, dan een valletje van 0,24 m met plooien
     xs = [-xp - 0.18 + (2 * xp + 0.36) * k / 16 for k in range(17)]
     prof = []
@@ -412,10 +450,10 @@ def kraam_b():
         paal(a, x, 0.0, ridge + 0.03, r=0.05)
         touwknoop(a, x, 0.0, ridge - 0.06)
         for y in (-yc, yc):
-            a.add("MI_Eiken", rod((x, y, hc), (x, 0.0, ridge), 0.028, 6))                                    # spant
-    a.add("MI_Eiken", rod((-xp - 0.1, 0.0, ridge), (xp + 0.1, 0.0, ridge), 0.04, 8))                         # nokpaal
+            stok(a, (x, y, hc), (x, 0.0, ridge), 0.028, 6)                                    # spant
+    stok(a, (-xp - 0.1, 0.0, ridge), (xp + 0.1, 0.0, ridge), 0.04, 8)                         # nokpaal
     for y in (-yc, yc):
-        a.add("MI_Eiken", rod((-xp - 0.08, y, hc), (xp + 0.08, y, hc), 0.028, 6))
+        stok(a, (-xp - 0.08, y, hc), (xp + 0.08, y, hc), 0.028, 6)
     # zeildoek in zadelvorm, 0,22 m over de voor- en achterlat
     xs = [-xp - 0.2 + (2 * xp + 0.4) * k / 18 for k in range(19)]
     prof = []
@@ -443,12 +481,12 @@ def kraam_c():
     yf, hf = -(D / 2 + 0.38), 2.16
     for x in (-xp, xp):
         paal(a, x, yb, hb + 0.04, r=0.055)
-        a.add("MI_Eiken", rod((x, yb + 0.05, hb - 0.02), (x, yf, hf), 0.032, 6))                             # arm
-        a.add("MI_Eiken", rod((x, yb, 1.62), (x, yb - 0.75, hb - 0.02 - (hb - hf) * 0.75 / (yb - yf + 0.05)), 0.026, 6))   # schoor
+        stok(a, (x, yb + 0.05, hb - 0.02), (x, yf, hf), 0.032, 6)                             # arm
+        stok(a, (x, yb, 1.62), (x, yb - 0.75, hb - 0.02 - (hb - hf) * 0.75 / (yb - yf + 0.05)), 0.026, 6)   # schoor
         touwknoop(a, x, yb, 1.62, 0.062)
         a.add("MI_IJzer", bm_box(x - 0.04, x + 0.04, yf - 0.02, yf + 0.04, hf - 0.06, hf + 0.03))           # beslag kop
-    a.add("MI_Eiken", rod((-xp - 0.06, yf, hf), (xp + 0.06, yf, hf), 0.03, 6))
-    a.add("MI_Eiken", rod((-xp - 0.06, yb, hb), (xp + 0.06, yb, hb), 0.03, 6))
+    stok(a, (-xp - 0.06, yf, hf), (xp + 0.06, yf, hf), 0.03, 6)
+    stok(a, (-xp - 0.06, yb, hb), (xp + 0.06, yb, hb), 0.03, 6)
     xs = [-xp - 0.12 + (2 * xp + 0.24) * k / 14 for k in range(15)]
     prof = [(yb + 0.06 + (yf - 0.04 - yb - 0.06) * k / 8, hb + 0.05 + (hf + 0.035 - hb - 0.05) * k / 8) for k in range(9)]
     prof += [(yf - 0.06, hf - 0.06), (yf - 0.065, hf - 0.16)]
@@ -490,7 +528,8 @@ def kraam_open():
     a.ucx_box(-L / 2 + 0.03, L / 2 - 0.03, D / 2 + 0.01, D / 2 + 0.85, 0.0, 1.41)
     # kleed over de tafel, aan de voorkant overhangend
     xs = [-L / 2 + 0.15 + (L - 0.3) * k / 14 for k in range(15)]
-    prof = [(0.35 - 0.8 * k / 5, H + 0.004) for k in range(6)] + [(-D / 2 - 0.012, H - 0.05), (-D / 2 - 0.015, H - 0.22)]
+    # v3: 14 mm boven het blad, boven de spijkers en kromme planken
+    prof = [(0.35 - 0.8 * k / 5, H + 0.014) for k in range(6)] + [(-D / 2 - 0.012, H - 0.05), (-D / 2 - 0.015, H - 0.22)]
     folds = lambda x, j: (-0.012 * (1 + math.sin(x * 13.0)) if j >= 6 else 0.0, 0.0)
     a.add("MI_Laken_Blauw", sheet(luifel_grid(xs, prof, lambda s, j: 0.0, folds)), "doek", uv="keep")
     a.done()
@@ -504,67 +543,130 @@ def schragentafel():
 
 # --- vaste stukken -------------------------------------------------------------------------------
 def emmer(a, x, y, z, h=0.28, r=0.13):
-    """Houten emmer met twee ijzeren banden en hengsel; (x, y, z) = onderkant."""
-    a.add("MI_Eiken", revolve([(r * 0.88, 0.0), (r, h)], seg=16, center=(x, y, z)), uv="keep")
-    a.add("MI_Eiken", revolve([(r - 0.012, h), (r * 0.88 - 0.012, 0.02)], seg=16, cap_bottom=False, center=(x, y, z)), uv="keep")
-    a.add("MI_Eiken", revolve([(r * 0.88 - 0.012, 0.025), (0.0001, 0.025)], seg=16, cap_bottom=False, center=(x, y, z)), uv="keep")   # binnenbodem
+    """Houten emmer (v3: 12 duigen, planken bodem, twee scheve ijzeren banden) met hengsel; (x, y, z) = onderkant."""
+    rng = a.rng
+    rad = lambda zz: r * 0.88 + (r - r * 0.88) * zz / h
+    c = (x, y, z)
+    a.add(og.BEAM, og.staves(rng, rad, h, 12, t=0.012, top_jit=0.003, rows=3, center=c), "plat", uv="keep")
+    a.add(og.BEAM, og.board_disc(rng, rad(0.03) - 0.01, 0.03, 0.016, n=3, center=c), "plat", uv="keep")
     for zz in (0.05, h - 0.05):
-        rr = r * 0.88 + (r - r * 0.88) * zz / h + 0.004
-        a.add("MI_IJzer", revolve([(rr, zz - 0.015), (rr, zz + 0.015)], seg=16, cap_bottom=False, center=(x, y, z)), uv="keep")
-    a.add("MI_IJzer", tube([(x + (r + 0.006) * math.cos(t), y, z + h - 0.03 + 0.2 * math.sin(t)) for t in [math.pi * k / 10 for k in range(11)]],
+        a.add("MI_IJzer", og.hoop(rng, rad, zz, 0.028, th=0.003, tilt=rng.uniform(0.002, 0.006), seg=20, center=c), "plat", uv="keep")
+    for sx in (-1, 1):                                                               # oren voor het hengsel
+        a.add(og.BEAM, og.hewn(rng, (x + sx * (r + 0.004), y, z + h - 0.07), (x + sx * (r + 0.006), y, z + h + 0.025), 0.035, 0.014,
+                               wob=0.3), "zacht", uv="keep")
+    a.add("MI_IJzer", tube([(x + (r + 0.016) * math.cos(t), y, z + h + 0.005 + 0.19 * math.sin(t)) for t in [math.pi * k / 10 for k in range(11)]],
                            0.005, 5), "zacht")
 
 
 def waterput():
+    """v3: bakstenen schacht licht scheef en bollend (bovenrand niet waterpas), rand van acht losse zandstenen blokken,
+    gehakte stijlen/korbelen/regels, ronde windas met opgewonden touw, duigen-emmer, dak van ongelijke planken met
+    latten over de kieren en spijkers. Maten en collision gelijk aan v2."""
     a = Asset("SM_Markt_Waterput")
+    rng = a.rng
     ro, ri, h = 0.85, 0.62, 0.78
-    rib = lambda t, k: 0.0
-    a.add("MI_Baksteen_Groot", revolve([(ro, -0.05), (ro, h)], seg=28, cap_bottom=False, radial=rib), uv="keep")
-    # binnenwand tot net onder het water; het water staat 0,5 m onder de rand (het landschap heeft geen gat)
-    a.add("MI_Baksteen_Groot", revolve([(ri, h), (ri, 0.2)], seg=28, cap_bottom=False), uv="keep")
-    a.add("MI_Pekel", revolve([(ri + 0.005, 0.28), (0.0001, 0.28)], seg=28, cap_bottom=False), "zacht", uv="keep")   # water
-    # hardstenen rand (afgerond profiel)
-    a.add("MI_Zandsteen", revolve([(ro + 0.03, h), (ro + 0.04, h + 0.05), (ro + 0.02, h + 0.1), (ri - 0.01, h + 0.1),
-                                   (ri - 0.01, h - 0.02)], seg=28, cap_bottom=False), uv="keep")
-    # twee eiken stijlen op de rand, met voeten in de muur; windas op 1,3 m
-    for s in (-1, 1):
-        x = s * (ro - 0.06)
-        a.add("MI_Eiken", bm_box(x - 0.06, x + 0.06, -0.07, 0.07, h + 0.1, 2.32))
-        a.add("MI_Eiken", rod((x - s * 0.02, 0, 1.9), (x - s * 0.4, 0, 2.25), 0.03, 4))                     # korbeel
-        a.add("MI_Eiken", bm_box(x - 0.09, x + 0.09, -0.1, 0.1, h + 0.1, h + 0.16))                         # voetplaat
-    a.add("MI_Eiken", bm_box(-ro - 0.05, ro + 0.05, -0.08, 0.08, 2.24, 2.36))                                  # bovenregel
+    lx, ly = 0.006, -0.004                                        # schacht hangt iets over (m per m)
+    seed = rng.uniform(0, 50)
+
+    def bulge(t, z):
+        return (0.010 * noise.noise(Vector((math.cos(t) * 1.4, math.sin(t) * 1.4, z * 1.1 + seed)))
+                + 0.006 * math.sin(3 * t + 1.0) * z / h)
+
+    def ztop(t):
+        return h + 0.008 * math.sin(2 * t + 0.7) + 0.004 * math.sin(5 * t)
+
+    seg, nz = 72, 10
+
+    def wall(rbase, z0, inner):
+        def fn(i, j):
+            t = TAU * i / seg
+            z1 = ztop(t)
+            zz = z0 + (z1 - z0) * j / nz
+            flare = 0.025 * max(0.0, 1.0 - (zz + 0.05) / 0.3) if not inner else 0.0
+            rr = rbase + bulge(t, zz) + flare
+            return (rr * math.cos(t) + lx * zz, rr * math.sin(t) + ly * zz, zz)
+        circ = TAU * rbase
+        return og.grid_surface(fn, seg, nz, closed_u=True, flip=inner,
+                               uv=lambda i, j: (circ * i / seg, z0 + (h - z0) * j / nz))
+    a.add("MI_Baksteen_Groot", wall(ro, -0.05, False), "zacht", uv="keep")
+    a.add("MI_Baksteen_Groot", wall(ri, 0.2, True), "zacht", uv="keep")
+    a.add("MI_Pekel", revolve([(ri + 0.02, 0.28), (0.0001, 0.28)], seg=28, cap_bottom=False, center=(lx * 0.28, ly * 0.28, 0)), "zacht", uv="keep")
+    # rand: acht losse zandstenen blokken met voegen, elk iets verzakt/gekanteld en afgesleten
+    prof = [(ri - 0.012, -0.03), (ro + 0.03, -0.03), (ro + 0.045, 0.03), (ro + 0.035, 0.075), (ro + 0.01, 0.1),
+            (ri + 0.01, 0.1), (ri - 0.012, 0.08)]
+    n_blk = 8
+    edges = [TAU * (k + rng.uniform(-0.12, 0.12)) / n_blk for k in range(n_blk)]
+    for k in range(n_blk):
+        a0 = edges[k] + 0.006
+        a1 = edges[(k + 1) % n_blk] + (TAU if k == n_blk - 1 else 0.0) - 0.006
+        am = (a0 + a1) / 2
+        zc = ztop(am)
+        a.add("MI_Zandsteen", og.sweep_block(rng, prof, a0, a1, steps=6, center=(lx * zc, ly * zc, zc), wear=0.004,
+                                             dz=rng.uniform(-0.006, 0.004), dr=rng.uniform(-0.006, 0.006)))
+    # twee gehakte stijlen op de rand (licht uit het lood), voetplaten, korbelen, bovenregel
+    for s_ in (-1, 1):
+        x = s_ * (ro - 0.06)
+        zb = h + 0.1
+        top = (x + rng.uniform(-0.02, 0.02), rng.uniform(-0.015, 0.015), 2.32)
+        balk(a, (x, 0.0, zb), top, 0.12, 0.14, wob=0.7)
+        balk(a, (x, -0.11, zb + 0.03), (x, 0.11, zb + 0.03), 0.17, 0.06, wob=0.5, up=(0, 0, 1))
+        balk(a, (x - s_ * 0.05, 0.0, 1.88), (x - s_ * 0.42, 0.0, 2.26), 0.06, 0.06, wob=1.0)
+        for zn in (1.9, 2.2):                                                       # toognagels
+            a.add("MI_Eiken", og.pole(rng, (x - s_ * 0.03, -0.065, zn), (x - s_ * 0.03, -0.085, zn), 0.012, segs=6), "zacht", uv="keep")
+    balk(a, (-ro - 0.05, 0.0, 2.30), (ro + 0.05, 0.0, 2.30), 0.16, 0.12, sag=0.008, wob=0.6, up=(0, 0, 1))
     zw = 1.32
-    # windas: draaivorm langs Z, gedraaid naar de X-as
-    as_bm = revolve([(0.075, -ro + 0.02), (0.075, ro - 0.02)], seg=12, cap_top=True)
-    xf(as_bm, (0, 0, zw), ry=math.pi / 2)
-    a.add("MI_HoutGrijs", as_bm, uv="keep")
-    touw = revolve([(0.088, -0.25), (0.092, -0.2), (0.092, 0.2), (0.088, 0.25)], seg=12, cap_bottom=False)
-    xf(touw, (0.05, 0, zw), ry=math.pi / 2)
-    a.add("MI_Linnen", touw, "zacht", uv="keep")
-    a.add("MI_Linnen", rod((0.05, -0.09, zw), (0.05, -0.12, 1.12), 0.009, 6), "zacht")                       # touw naar de emmer
+    # windas: ronde, licht kromme stam; daarop een laag opgewonden touw
+    a.add("MI_EikenbalkGrijs", og.pole(rng, (-ro + 0.02, 0.0, zw), (ro - 0.02, 0.0, zw), 0.075, segs=9, taper=0.03, cut=0.0, bow=0.008),
+          uv="keep")
+    coil = []
+    turns, x0c, x1c = 22, -0.21, 0.25                         # spoed 2,1 cm = touw tegen touw
+    for k in range(turns * 14 + 1):
+        ph = TAU * k / 14
+        xx = x0c + (x1c - x0c) * k / (turns * 14)
+        coil.append((xx, 0.087 * math.cos(ph), zw + 0.087 * math.sin(ph)))
+    a.add("MI_Linnen", og.rope(coil, 0.011, strands=3, twist=210.0, sides=6), "zacht", uv="keep")
+    hang = [(x1c, -0.087, zw), (x1c - 0.03, -0.1, 1.24), (0.05, -0.12, 1.12)]
+    a.add("MI_Linnen", og.rope(hang, 0.009, strands=3, twist=200.0, sides=6), "zacht", uv="keep")
     emmer(a, 0.05, -0.12, 0.66, h=0.28)                                                                          # emmer hangt in de put
-    # zwengel (ijzer) aan de +X-kant
+    # zwengel (ijzer) aan de +X-kant met houten greep
     a.add("MI_IJzer", rod((ro, 0, zw), (ro + 0.16, 0, zw), 0.016, 6))
     a.add("MI_IJzer", rod((ro + 0.14, 0, zw), (ro + 0.14, 0, zw + 0.32), 0.016, 6))
-    a.add("MI_Eiken", rod((ro + 0.14, 0, zw + 0.3), (ro + 0.30, 0, zw + 0.3), 0.022, 8))
-    # dak van planken (zadeldak langs X), nok op 2,85 m
+    stok(a, (ro + 0.14, 0, zw + 0.3), (ro + 0.30, 0, zw + 0.3), 0.022, 8)
+    # dak: ongelijke planken van nok naar goot, kieren gedekt met latten, spijkers op de gordingen; nok op ~2,86 m
     eave_y, eave_z, ridge_z = 0.72, 2.32, 2.86
-    for s in (-1, 1):
-        for i in range(7):
-            x0 = -ro - 0.2 + i * (2 * ro + 0.4) / 7
-            pts = [(x, y, z) for x in (x0 + 0.004, x0 + (2 * ro + 0.4) / 7 - 0.004)
-                   for y, z in ((0.0, ridge_z), (s * eave_y, eave_z)) for _ in (0,)]
-            pts += [(p[0], p[1], p[2] + 0.025) for p in pts]
-            a.add("MI_HoutGrijs", bm_hull(pts))
-        # gording onder het dak, op de korbelen
-        a.add("MI_Eiken", bm_box(-ro - 0.1, ro + 0.1, s * 0.38 - 0.04, s * 0.38 + 0.04,
-                                 2.36, eave_z + (ridge_z - eave_z) * (1 - 0.38 / eave_y) - 0.005))
-    a.add("MI_Eiken", bm_box(-ro - 0.24, ro + 0.24, -0.05, 0.05, ridge_z - 0.02, ridge_z + 0.06))              # nokplank
+    span = 2 * ro + 0.4
+    for s_ in (-1, 1):
+        gy = s_ * 0.38
+        gz = eave_z + (ridge_z - eave_z) * (1 - 0.38 / eave_y) - 0.03
+        balk(a, (-ro - 0.1, gy, gz), (ro + 0.1, gy, gz), 0.08, 0.07, wob=0.8, up=(0, 0, 1))         # gording
+        ws = [rng.uniform(0.75, 1.25) for _ in range(7)]
+        k_ = (span - 6 * 0.012) / sum(ws)
+        x = -ro - 0.2
+        seams = []
+        for i, w_ in enumerate(ws):
+            w = w_ * k_
+            xc = x + w / 2
+            dy = rng.uniform(-0.03, 0.03)
+            pa = (xc + rng.uniform(-0.01, 0.01), s_ * rng.uniform(0.0, 0.02), ridge_z + 0.012)
+            pb = (xc + rng.uniform(-0.015, 0.015), s_ * (eave_y + dy), eave_z + 0.012 - (0.54 / 0.72) * dy)
+            balk(a, pa, pb, w - 0.004, 0.024, "MI_HoutGrijs", wob=0.6, up=(0, 0, 1))
+            f = 0.38 / eave_y                                                                         # spijkers op de gording
+            pz = ridge_z + 0.026 + (eave_z - ridge_z) * f
+            for dx in (-w / 4, w / 4):
+                a.add("MI_IJzer", og.nail(rng, (xc + dx, s_ * eave_y * f, pz), (0, s_ * 0.6, 1)), "zacht", uv="keep")
+            x += w + 0.012
+            if i < 6:
+                seams.append(x - 0.006)
+        for xs_ in seams:                                                                          # latten over de kieren
+            yb = s_ * (eave_y + rng.uniform(-0.02, 0.0))
+            balk(a, (xs_, s_ * 0.02, ridge_z + 0.05), (xs_ + rng.uniform(-0.01, 0.01), yb, eave_z + 0.05), 0.05, 0.016,
+                 "MI_HoutGrijs", wob=0.8, up=(0, 0, 1))
+    balk(a, (-ro - 0.24, 0.0, ridge_z + 0.03), (ro + 0.24, 0.0, ridge_z + 0.035), 0.1, 0.08, wob=0.6, up=(0, 0, 1))  # nokplank
     # collision: achthoek rond de put + stijlen
     a.ucx(bm_hull([((ro + 0.04) * math.cos(t), (ro + 0.04) * math.sin(t), z) for t in [TAU * k / 8 for k in range(8)]
                    for z in (0.0, h + 0.1)]))
-    for s in (-1, 1):
-        a.ucx_box(s * (ro - 0.06) - 0.06, s * (ro - 0.06) + 0.06, -0.07, 0.07, h + 0.1, 2.32)
+    for s_ in (-1, 1):
+        a.ucx_box(s_ * (ro - 0.06) - 0.06, s_ * (ro - 0.06) + 0.06, -0.07, 0.07, h + 0.1, 2.32)
     a.done()
 
 
@@ -622,19 +724,22 @@ def waagbalk():
 
 # --- manden, vaten, kisten, waren ----------------------------------------------------------------
 def mand(a, x=0.0, y=0.0, r0=0.19, r1=0.25, h=0.28, seed=0, handle=True):
-    """Wilgentenen mand: geribde wand (staken) met vlechtrijen, rand van gedraaide teen, hengsel."""
-    rows = 9
-    prof = [(r0 + (r1 - r0) * (k / rows) ** 0.8, h * k / rows) for k in range(rows + 1)]
-    weave = lambda t, k: 0.006 * math.cos(16 * t + k * math.pi) + 0.004 * math.cos(16 * t)
-    a.add("MI_Vlechtwerk", revolve(prof, seg=32, radial=weave, center=(x, y, 0)), "zacht", uv="keep")
-    inner = [(r - 0.014, z) for r, z in reversed(prof)]
-    a.add("MI_Vlechtwerk", revolve(inner + [(r0 - 0.014, 0.018)], seg=32, cap_bottom=False, cap_top=False, center=(x, y, 0)), "zacht", uv="keep")
-    a.add("MI_Vlechtwerk", revolve([(r0 - 0.014, 0.018), (0.0001, 0.018)], seg=32, cap_bottom=False, center=(x, y, 0)), "zacht", uv="keep")
-    rim = [(r1 - 0.007 + 0.016 * math.cos(t), h + 0.016 * math.sin(t)) for t in [TAU * k / 8 - math.pi / 2 for k in range(9)]]
-    a.add("MI_Vlechtwerk", revolve(rim, seg=32, cap_bottom=False, center=(x, y, 0)), "zacht", uv="keep")
+    """Wilgentenen mand (v3): rijen teen om en om voor/achter 16 staken, licht ovaal en scheef, getwijnde rand en
+    hengsel van drie tenen (organic_1535.wicker_wall/rope). Geeft de randhoogte terug."""
+    rng = og.rng_for(a.name, seed)
+    out, inn, rim_r, pos = og.wicker_wall(rng, r0, r1, h, center=(x, y, 0))
+    a.add("MI_Vlechtwerk", out, "zacht", uv="keep")
+    a.add("MI_Vlechtwerk", inn, "zacht", uv="keep")
+    rim = [Vector(pos(TAU * k / 48, h + 0.004, rim_r(TAU * k / 48) - 0.007)) for k in range(48)]
+    a.add("MI_Vlechtwerk", og.rope(rim, 0.016, strands=3, twist=70.0, sides=8, closed=True), "zacht", uv="keep")
     if handle:
-        pts = [(x + (r1 - 0.01) * math.cos(t), y, h - 0.04 + 0.29 * math.sin(t)) for t in [math.pi * k / 14 for k in range(15)]]
-        a.add("MI_Vlechtwerk", tube(pts, 0.014, 6), "zacht")
+        ph = rng.uniform(-0.15, 0.15)
+        ends = [Vector(pos(t, h, rim_r(t) - 0.008)) for t in (ph, ph + math.pi)]
+        mid = (ends[0] + ends[1]) / 2
+        half = (ends[1] - ends[0]) / 2
+        pts = [mid + half * -math.cos(math.pi * k / 16) + Vector((0, 0, -0.045 + 0.30 * math.sin(math.pi * k / 16)))
+               for k in range(17)]
+        a.add("MI_Vlechtwerk", og.rope(pts, 0.013, strands=3, twist=60.0, sides=7), "zacht", uv="keep")
     return h
 
 
@@ -766,14 +871,15 @@ def haringvat():
     rng = random.Random(1535)
     h, re, rm = 0.6, 0.19, 0.225
     prof = [(re + (rm - re) * math.sin(math.pi * i / 8), h * i / 8) for i in range(9)]
-    staves = lambda t, k: 0.002 * (1 if int(t / TAU * 24) % 2 else -1)
-    a.add("MI_Eiken", revolve(prof, seg=24, radial=staves), uv="keep")
+    rad = lambda z: re + (rm - re) * math.sin(math.pi * z / h)
+    rv = og.rng_for(a.name, "duigen")
+    a.add(og.BEAM, og.staves(rv, rad, h, 20, t=0.015, top_jit=0.003, rows=8), "plat", uv="keep")     # v3: losse duigen
     pz = h - 0.07                                      # pekelspiegel
-    a.add("MI_Eiken", revolve([(re - 0.015, h), (re - 0.015, pz - 0.01)], seg=24, cap_bottom=False), uv="keep")
-    a.add("MI_Pekel", revolve([(re - 0.015, pz), (0.0001, pz)], seg=24, cap_bottom=False), "zacht", uv="keep")
+    a.add("MI_Pekel", revolve([(rad(pz) - 0.013, pz), (0.0001, pz)], seg=24, cap_bottom=False), "zacht", uv="keep")
     for z in (0.05, 0.14, h - 0.14, h - 0.05):        # houten hoepels (wilgen) en ijzer
-        r = re + (rm - re) * math.sin(math.pi * z / h) + 0.006
-        a.add("MI_Vlechtwerk" if z in (0.14, h - 0.14) else "MI_IJzer", revolve([(r, z - 0.02), (r, z + 0.02)], seg=24, cap_bottom=False), uv="keep")
+        wil = z in (0.14, h - 0.14)
+        a.add("MI_Vlechtwerk" if wil else "MI_IJzer", og.hoop(rv, rad, z, 0.04 if wil else 0.03, th=0.006 if wil else 0.004,
+                                                              tilt=rv.uniform(0.003, 0.01), seg=24), "plat", uv="keep")
     # kransen (straal van het midden van de vis, aantal, schaal); vis + staart ~0,21 m bij s = 0,8
     for R, n, s, z0 in ((0.135, 5, 0.76, 0.006), (0.075, 3, 0.6, 0.003)):
         off = rng.uniform(0, TAU)

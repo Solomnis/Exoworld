@@ -18,7 +18,9 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
                        oorsprong op de plek van de (onderste) hand
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
   SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
-Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py).
+Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py), MI_Eikenbalk.
+v3 (2026-11-16, rekwisieten "organischer"): ton en kuip uit losse duigen met scheve hoepels en planken bodems
+(bouwstenen in organic_1535.py, hout MI_Eikenbalk met nerf langs de duig).
 """
 import math
 import sys
@@ -32,6 +34,7 @@ import hattem_church as hc  # noqa: E402
 from hattem_church import Group, bm_hull, bm_to_object  # noqa: E402
 from hattem_church import bm_box as _bm_box  # noqa: E402
 from scale_refs import reset_scene, material  # noqa: E402
+import organic_1535 as og  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Props/Props_1535.blend"
@@ -109,30 +112,39 @@ def barrel_profile(r_end, r_mid, h, n=9):
 
 
 def ton():
+    """v3: 22 losse duigen (ongelijk breed, bovenkant ongelijk), bodem en deksel van vier planken iets verzonken,
+    hoepels die scheef liggen, een spon (stop) in de buik."""
     a = Asset("SM_Prop_Ton")
+    rng = og.rng_for(a.name)
     h, re, rm = 0.9, 0.26, 0.31
-    a.add("MI_Eiken", lathe(barrel_profile(re, rm, h), seg=20, cap_top=True), "keep")
-    a.add("MI_Eiken", lathe([(re - 0.02, h - 0.03), (re - 0.02, h - 0.01)], seg=20, cap_top=True), "keep")   # deksel iets lager
-    for z in (0.06, 0.18, h - 0.18, h - 0.06):
-        r = re + (rm - re) * math.sin(math.pi * z / h) + 0.008
-        a.add("MI_IJzer", lathe([(r, z - 0.025), (r, z + 0.025)], seg=20, cap_bottom=False), "keep")
-    for z in (0.36, h - 0.36):
-        r = re + (rm - re) * math.sin(math.pi * z / h) + 0.008
-        a.add("MI_IJzer", lathe([(r, z - 0.02), (r, z + 0.02)], seg=20, cap_bottom=False), "keep")
+    rad = lambda z: re + (rm - re) * math.sin(math.pi * z / h)
+    a.add(og.BEAM, og.staves(rng, rad, h, 22, t=0.022, top_jit=0.003, rows=10), "keep")
+    for z in (0.03, h - 0.03):                                                       # bodem/deksel in de kroos
+        a.add(og.BEAM, og.board_disc(rng, rad(z) - 0.019, z, 0.024, n=4), "keep")
+    for z, w in ((0.05, 0.045), (0.16, 0.04), (0.36, 0.035), (h - 0.36, 0.035), (h - 0.16, 0.04), (h - 0.05, 0.045)):
+        a.add("MI_IJzer", og.hoop(rng, rad, z + rng.uniform(-0.01, 0.01), w, th=0.004, tilt=rng.uniform(0.003, 0.012)), "keep")
+    a.add("MI_Eiken", og.pole(rng, (rm - 0.015, 0.0, h / 2), (rm + 0.014, 0.0, h / 2), 0.022, segs=8, taper=0.15), "keep")  # spon
     a.ucx(bm_hull([(rm * math.cos(t), rm * math.sin(t), z) for t in [k * math.pi / 4 for k in range(8)] for z in (0, h)]))
     a.done()
 
 
 def kuip():
+    """v3: 18 duigen met ongelijke bovenrand, twee doorlopende oren (duigen tot 0,58 m met een gat voor de draagstok),
+    planken bodem, twee scheve ijzeren hoepels."""
     a = Asset("SM_Prop_Kuip")
-    a.add("MI_Eiken", lathe([(0.32, 0.0), (0.35, 0.2), (0.37, 0.42)], seg=20), "keep")
-    # bovenrand, binnenkant en binnenbodem in één profiel (de bodemschijf zat eerst bovenop de opening, naar onderen)
-    a.add("MI_Eiken", lathe([(0.37, 0.42), (0.34, 0.42), (0.33, 0.06), (0.0001, 0.06)], seg=20, cap_bottom=False), "keep")
+    rng = og.rng_for(a.name)
+    h = 0.42
+    rad = lambda z: 0.32 + 0.05 * z / h
+    a.add(og.BEAM, og.staves(rng, rad, h, 18, t=0.02, top_jit=0.006, rows=5), "keep")
+    a.add(og.BEAM, og.board_disc(rng, rad(0.06) - 0.017, 0.06, 0.025, n=4), "keep")
     for z in (0.08, 0.32):
-        r = 0.32 + 0.05 * z / 0.42 + 0.01
-        a.add("MI_IJzer", lathe([(r, z - 0.02), (r, z + 0.02)], seg=20, cap_bottom=False), "keep")
-    for s in (-1, 1):                                                                                  # oren
-        a.add("MI_Eiken", bm_box(s * 0.34, s * 0.45, -0.05, 0.05, 0.3, 0.55))
+        a.add("MI_IJzer", og.hoop(rng, rad, z, 0.035, th=0.004, tilt=rng.uniform(0.004, 0.012)), "keep")
+    for sx in (-1, 1):                                                               # oren met gat
+        x0, x1 = sx * (rad(0.3) - 0.008), sx * (rad(h) + 0.006)
+        for y0, y1 in ((-0.055, -0.02), (0.02, 0.055)):
+            a.add(og.BEAM, og.hewn(rng, ((x0 + x1) / 2, (y0 + y1) / 2, 0.28), ((x0 + x1) / 2, (y0 + y1) / 2, 0.58),
+                                   abs(y1 - y0), 0.024, wob=0.4), "keep")
+        a.add(og.BEAM, og.hewn(rng, ((x0 + x1) / 2, 0.0, 0.535), ((x0 + x1) / 2, 0.0, 0.585), 0.05, 0.024, wob=0.2), "keep")
     a.ucx(bm_box(-0.37, 0.37, -0.37, 0.37, 0, 0.42))
     a.done()
 
@@ -408,7 +420,7 @@ def lantaarn():
 def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
-                    ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1))):
+                    ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
                handwerk, hellebaard):

@@ -4,6 +4,32 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-16 — Sessie 26: rekwisieten v3 (stap 3 van 5)
+- **`Tools/Blender/generators/organic_1535.py`** (nieuw, gedeeld): `hewn` (gehakte balk/plank, MI_Eikenbalk-stroken),
+  `pole` (ronde, kromme paal), `staves` (losse duigen: breedte +-15 %, ongelijke kop, kieren), `hoop` (scheve band),
+  `board_disc` (bodem van planken), `rope` (getwijnd, ook gesloten ring), `wicker_wall` (vlechtwerk: rijen om en om
+  voor/achter 16 staken, ovaal en scheef), `grid_surface`, `sweep_block` (steen langs een boog), `nail`. Zaad per asset.
+- **`props_1535.py`:** SM_Prop_Ton (22 duigen, planken bodem/deksel in de kroos, 6 scheve hoepels, spon) en
+  SM_Prop_Kuip (18 duigen, oren met gat voor de draagstok, planken bodem).
+- **`market_1535.py`:** schragen/tafelbladen gehakt met ongelijke planken, kieren en spijkers boven de schragen (bovenkant
+  blijft op TABLE_H +-4 mm); palen en latten krom (`stok`, `paal`); luifels bollen ongelijk (ruis op de doorhang). Put:
+  schacht licht scheef en bollend met voetverbreding, bovenrand niet waterpas, 8 losse zandstenen randblokken met voegen,
+  gehakte stijlen/voetplaten/korbelen met toognagels, windas met 22 windingen touw, duigen-emmer, dak van 7 ongelijke
+  planken per kant met latten over de kieren en spijkers. Manden via `wicker_wall` + getwijnde rand/hengsel; haringvat
+  uit duigen. Nieuw soort 'plat' (geen gladde shading: duigen leken kussentjes). Kraam_Open: kleed 14 mm boven het blad
+  (spijkers staken erdoor). Nieuw materiaal `MI_EikenbalkGrijs` (setup_hattem_market.py).
+- **Lookdev:** `Tools/Blender/lookdev_props.py -- --tag v2|v3` (camera's uit de omhullende); vel
+  `docs/lookdev/rekwisieten_v3_voor_na.jpg`. Unreal: 21 + 15 geïmporteerd, 0 mislukt; 75 marktstukken opnieuw geplaatst.
+  Tri's: put 18k, manden 12-17k, kramen 4-13k (Nanite).
+- **Gevonden:** in `-game` bleef de bakstenen schacht een roze vlek. UV's gecontroleerd (ook in de FBX: goed);
+  `r.TextureStreaming 0` maakt alles wazig (geen test), `r.Streaming.FullyLoadUsedTextures 1` geeft scherpe stenen ->
+  texture streaming kiest de laagste mip voor deze nieuwe mesh. Opnames `rekwisieten_v3_spel.jpg` zijn met die
+  instelling gemaakt. Op de roadmap gezet als 3b. **Les:** wazig/egaal materiaal op een nieuw asset eerst testen met
+  `r.Streaming.FullyLoadUsedTextures 1` voordat je UV's gaat zoeken.
+- Volgende: 3b texture streaming, daarna stap 4 kerk v3.
+
+---
+
 ## 2026-11-16 — Sessie 25: bruggen en beschoeiing v3
 - Roadmappunt "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" opgedeeld in vijf stappen (bruggen, beschoeiing,
   rekwisieten, kerk, watermolen); stap 1 en 2 klaar.
