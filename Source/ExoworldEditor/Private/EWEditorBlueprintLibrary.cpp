@@ -25,6 +25,7 @@
 #include "LandscapeInfo.h"
 #include "LandscapeProxy.h"
 #include "LandscapeSubsystem.h"
+#include "EngineUtils.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/FileHelper.h"
 
@@ -107,6 +108,27 @@ ALandscape* UEWEditorBlueprintLibrary::CreateLandscapeFromRaw(const FString& Raw
 	UE_LOG(LogExoworld, Display, TEXT("Landschap %s: %dx%d hoekpunten, %d x %d componenten"), *Landscape->GetActorLabel(), SizeX, SizeY,
 		(SizeX - 1) / QuadsPerComponent, (SizeY - 1) / QuadsPerComponent);
 	return Landscape;
+}
+
+int32 UEWEditorBlueprintLibrary::RebuildLandscapeGrassMaps()
+{
+	UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
+	ULandscapeSubsystem* Subsystem = World ? World->GetSubsystem<ULandscapeSubsystem>() : nullptr;
+	if (!Subsystem)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("RebuildLandscapeGrassMaps: geen editorwereld of LandscapeSubsystem"));
+		return -1;
+	}
+	int32 NumProxies = 0;
+	for (TActorIterator<ALandscapeProxy> It(World); It; ++It)
+	{
+		It->MarkPackageDirty();
+		++NumProxies;
+	}
+	Subsystem->MarkModifiedLandscapesAsDirty(UE::Landscape::EBuildFlags::WriteFinalLog);
+	Subsystem->BuildGrassMaps(UE::Landscape::EBuildFlags::ForceRebuild | UE::Landscape::EBuildFlags::WriteFinalLog);
+	UE_LOG(LogExoworld, Display, TEXT("RebuildLandscapeGrassMaps: grass maps opnieuw gebouwd (%d proxies)"), NumProxies);
+	return NumProxies;
 }
 
 int32 UEWEditorBlueprintLibrary::ReplaceLandscapeHeightsFromRaw(ALandscape* Landscape, const FString& RawFile, int32 SizeX, int32 SizeY,

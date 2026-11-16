@@ -4,6 +4,37 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-16 — Sessie 24: Dijkpoort vervolg (a) oprit, gras-maps, bolwerk (b) ontwerp
+- **Oprit voorpoort -> brug** (roadmap Dijkpoort vervolg a): `DIJK_RAMP` in `build_hattem_heightmap.py` (stelsel van de
+  Dijkpoort, x 11 -> 22,9, 4,38 -> 3,38 m NAP = 8,4 %; alleen de kern |y| <= 1,6 m op de helling, 43 pixels). Het
+  bestrate dek en de keermuren zijn een mesh: `SM_Poort_Dijkpoort_Oprit` (tweede collectie in `dijkpoort_voorpoort.py`,
+  `oprit()`): dek `MI_Straatkeien` 3 cm boven de helling, keermuren |y| 2,3..2,85 met zandstenen deklaag 0,6 m boven de
+  weg en tufvoet, eindpijlers, bakstenen brughoofd tot onder het water; 18 UCX. Buiten de muren ligt het oude talud
+  (geen grondwig tegen de muur). `build_hattem_bridges.py`: `Brug_Dijkpoort` begint aan de stadskant op de helling
+  (dek 3,37 -> 2,45, ~5 %), nieuw outwork `Oprit_Dijkpoort` met `ramp` (x0, z0, x1, z1, brugeinde in het poortstelsel);
+  schampstenen aan de stadskant van die brug vervallen (daar staan de eindpijlers). Nieuw materiaal `MI_Straatkeien`
+  (`setup_gate_materials.py`, keientextuur van het landschap). Landmask: oprit + voorpoortdoorgang volledig pad.
+- Unreal-keten (één run): `setup_gate_materials.py`, `import_assets.py --filter SM_Poort_Dijkpoort`,
+  `update_hattem_heights.py` (43 punten), `setup_hattem_walls.py --bridges-only` (7 bruggen, 60 beschoeiing, 28 voorwerken).
+  Daarna apart `setup_landscape_material.py`.
+- **Tests in -game:** `ew.TestWalk 5021 -13597 86.9 12 walk` (oprit -> in de Dijkpoort-doorgang) en
+  `ew.TestWalk 5097 -12199 -93.1 22 walk` (hof -> oprit -> brug -> 11 m het veld in), geen val of zwemmen.
+  Een eerste test vanaf x 30 (midden op de brug) begon in het water: de teleport van TestWalk traceert op Visibility en
+  vond het brugdek niet -> start voortaan op land. Opnames: `docs/lookdev/dijkpoort_oprit_spel.jpg`, `_blender.jpg`.
+- **Riet door de keien:** niet het nieuwe masker zelf (`grass.Enable 0` liet het staan, `grass.FlushCache` haalde het
+  weg). Oorzaak: het landschapsgras werd bij het laden gemaakt met een lage mip van het gestreamde masker (vaag: de
+  grachtmodder liep over de smalle oprit) en bleef in de cache. Oplossing: maskers `never_stream` in
+  `setup_landscape_material.py` (geldt voor de hele kaart), en nieuwe C++-functie
+  `UEWEditorBlueprintLibrary::RebuildLandscapeGrassMaps()` (BuildGrassMaps ForceRebuild) die het script aan het eind aanroept.
+  **Les:** gras dat na `grass.FlushCache` verdwijnt = cache/streaming, niet het masker.
+- **Bolwerk (b):** ontwerp door een designer-agent: `docs/research/DIJKPOORT_BOLWERK_ONTWERP.md` (barbacane ✅ volgens
+  Kouwenhoven; D-vorm Ø 10,8 m aan de oostkant naast de oprit, kelder met drie geschutnissen, open dek met bus, toegang
+  via een hekje in de oostelijke keermuur). Generator door een techart-agent (`dijkpoort_bolwerk.py`).
+- Ook gezien: `SM_Brug_Hoenwaard`/`_Nieuwstadpoort` melden bij import "sockets ontbreken: Val.002/Val.001" (dubbele
+  socketnaam in Hattem_Bruggen.blend); geen gevolg nu, nog niet opgelost.
+
+---
+
 ## 2026-11-15 — Sessie 23: Poorten v4 punt 5 (doorgang om te beleven) + Waterpoort trap en steiger
 - **Dijkpoort-voorpoort met agents:** opdracht `docs/research/DIJKPOORT_VOORPOORT_OPDRACHT.md` (hoofdsessie, met
   gemeten terrein), tegelijk een designer-agent (review -> `DIJKPOORT_VOORPOORT_ONTWERP.md`: volgens Kouwenhoven 2019

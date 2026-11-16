@@ -78,6 +78,11 @@ def import_texture(path, dest, kind):
     elif kind == "gray":
         tex.set_editor_property("compression_settings", TS.TC_GRAYSCALE)      # ongecomprimeerd, 8 bit
         tex.set_editor_property("srgb", False)
+    if kind in ("mask_rgba", "gray"):
+        # maskers altijd volledig in het geheugen (2026-11-16): bij het laden werd het landschapsgras gemaakt met een lage
+        # mip van het masker (vaag: de grachtmodder liep over de 4 m brede oprit bij de Dijkpoort -> riet door de keien) en
+        # dat gras bleef in de cache staan. Eén masker dekt de hele kaart, dus streamen bespaart in het spel toch niets.
+        tex.set_editor_property("never_stream", True)
     eal.save_loaded_asset(tex)
     return tex
 
@@ -627,6 +632,10 @@ def main():
     for proxy in proxies:
         if not isinstance(proxy, unreal.Landscape):
             proxy.set_editor_property("landscape_material", None)
+    # gebakken grass maps opnieuw (2026-11-16: anders bleef in het spel het gras van het oude masker staan, bv. riet door de
+    # oprit bij de Dijkpoort; pas na grass.FlushCache was het weg)
+    n = unreal.EWEditorBlueprintLibrary.rebuild_landscape_grass_maps()
+    unreal.log_warning(f"[EW] grass maps opnieuw gebouwd ({n} proxies)")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     unreal.log_warning(f"[EW] landschapsmateriaal {MAT_NAME} klaar en toegewezen aan {len(lands)} landschap(pen)")
 

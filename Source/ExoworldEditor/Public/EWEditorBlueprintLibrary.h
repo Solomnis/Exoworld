@@ -69,6 +69,14 @@ public:
 		int32 EditLayerIndex = 0, bool bBuildAll = true);
 
 	/**
+	 * Bouwt grass maps (en fysieke materialen/Nanite) van alle landschappen in de editorwereld opnieuw en markeert de
+	 * proxies dirty (2026-11-16: na een nieuw bodemmasker bleef in het spel het oude gebakken gras staan, bv. riet door
+	 * de oprit bij de Dijkpoort). Roep daarna save_dirty_packages aan. @return aantal landschapsproxies, -1 bij een fout.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Landscape")
+	static int32 RebuildLandscapeGrassMaps();
+
+	/**
 	 * Maakt een AnimBlueprint (skelet Skeleton) met alleen een "Retarget Pose From Mesh"-node (bron = de skeletal mesh
 	 * waaraan dit component hangt) naar de uitvoer. Zo volgt bv. een MetaHuman-lichaam de verborgen speler-mannequin,
 	 * met de eigen lichaamsverhoudingen. Bestaat het asset al, dan wordt het vervangen. Compileert en geeft het asset terug.

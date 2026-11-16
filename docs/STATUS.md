@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-15 (sessie 23)
+**Laatst bijgewerkt:** 2026-11-16 (sessie 24)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,12 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-16) **Oprit bij de Dijkpoort** (zie `docs/lookdev/dijkpoort_oprit_spel.jpg`): de steile helling (36 %) van de
+  voorpoort naar de brug is nu een bestrate oprit van 8 % tussen bakstenen keermuurtjes; de brug begint aan de stadskant
+  0,9 m hoger en loopt flauw af naar het veld. Loop van het veld over de brug de stad in: voelt de overgang brug -> keien
+  goed, en zijn de muurtjes niet te hoog (0,6 m)? Door Claude getest: hof -> brug -> veld en terug, geen haperingen.
+  Ook nieuw: het bodemmasker wordt nu altijd volledig geladen; daardoor groeit er geen riet meer op plekken waar het
+  niet hoort (zag je ergens riet/gras op een pad? Kijk of het nu weg is).
 - (2026-11-15) **Voorpoort van de Dijkpoort** (zie `docs/lookdev/dijkpoort_voorpoort_spel.jpg` en `_blender.jpg`): kom
   vanaf de brug binnen: twee ronde torens, een hofje met keien, trappen naar de weergangen (oost en NW), lantaarn.
   Getest door Claude: van de brug tot in de stad (14 s lopen) en de oosttrap op tot de weergang (4,5 m). Klopt de maat
@@ -199,6 +205,13 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-16 (sessie 24):** Dijkpoort vervolg (a) **oprit** klaar en in het spel getest (SESSION_LOG sessie 24).
+Gras-maps: `setup_landscape_material.py` bouwt ze nu zelf opnieuw (`RebuildLandscapeGrassMaps`), maskers `never_stream`.
+Bezig: (b) **bolwerk** (ontwerp `docs/research/DIJKPOORT_BOLWERK_ONTWERP.md`, generator `dijkpoort_bolwerk.py` door een
+agent). Opnieuw: `build_hattem_heightmap.py` -> `build_hattem_water.py` -> `build_hattem_bridges.py` -> landmask/groundmask3/
+scatter -> `dijkpoort_voorpoort.py` + `hattem_bridges.py` -> export -> editor: `setup_gate_materials.py`, `import_assets.py
+--filter SM_Poort_Dijkpoort`, `update_hattem_heights.py`, `setup_hattem_walls.py --bridges-only`, apart `setup_landscape_material.py`.
+Daarna (c) gameplay in het hof, dan "Bruggen, beschoeiing, rekwisieten, kerk en molen v3".
 **Stand 2026-11-14 (sessie 22, prestatie stap 3):** loopmeting door de stad (`ew.TestWalk ... noshot`); de logspam van de
 GASP-AnimBP (71.000 regels `DDCvar.*` in 2 min) is weg (`EWGaspCVars.cpp`). GPU-varianten getest: alleen TSR 58% helpt
 (keuze gebruiker). Lopend ~52-58 fps, GPU-begrensd (~17 ms). Meetruis tussen runs tot 7 fps: altijd A-B-A in één run.

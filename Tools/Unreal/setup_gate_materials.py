@@ -1,4 +1,4 @@
-"""Materiaalinstanties voor de poorten v4 (punt 4): MI_Graszode (aarden wal van het bolwerk met gras), als kind van
+"""Materiaalinstanties voor de poorten v4 (punt 4): MI_Graszode, MI_Straatkeien (oprit Dijkpoort) (aarden wal van het bolwerk met gras), als kind van
 M_EW_Surface met de grastextuur van het landschap (Poly Haven leafy_grass, CC0). Bestaat de instantie al, dan worden
 alleen de parameters bijgewerkt. Vereist: setup_building_materials.py en setup_landscape_material.py zijn ooit gedraaid.
 
@@ -13,7 +13,9 @@ mel = unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
 # naam -> (textuurmap, bestandsvoorvoegsel, tegelmaat m, tint lineair, ruwheid)
-MATS = {"MI_Graszode": ("leafy_grass", "leafy_grass", 2.0, (0.78, 0.86, 0.62), 1.0)}
+MATS = {"MI_Graszode": ("leafy_grass", "leafy_grass", 2.0, (0.78, 0.86, 0.62), 1.0),
+        # 2026-11-16: bestrating van de oprit bij de Dijkpoort (SM_Poort_Dijkpoort_Oprit), eigen keientextuur van het landschap
+        "MI_Straatkeien": ("straatkeien", "straatkeien", 2.0, (1.0, 1.0, 1.0), 1.0)}
 
 
 def main():

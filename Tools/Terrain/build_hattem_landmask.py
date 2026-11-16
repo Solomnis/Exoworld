@@ -353,6 +353,18 @@ def main():
     # in de stad: modder in de straten waar het laag/nat is; elders paden boven alles
     mud = mud * (1 - path * 0.6)
     sand *= (1 - path); forest *= (1 - path)
+    # oprit Dijkpoort (2026-11-16): bestraat dek (SM_Poort_Dijkpoort_Oprit) ligt 3 cm boven het landschap; de modder
+    # langs de gracht gaf er riet dat door de keien groeide -> onder de voorpoortdoorgang en de oprit volledig pad
+    dg = next(x for x in blk["gates"] if x["name"] == "Dijkpoort")
+    da = math.radians(dg["yaw_deg"])
+    corners = [(lx_, ly_) for lx_, ly_ in ((10.5, -3.4), (23.6, -3.4), (23.6, 3.4), (10.5, 3.4))]
+    op_img = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(op_img).polygon([px(dg["pos"][0] + math.cos(da) * a_ - math.sin(da) * b_,
+                                       dg["pos"][1] + math.sin(da) * a_ + math.cos(da) * b_) for a_, b_ in corners],
+                                   fill=1)
+    op = np.asarray(op_img, bool)
+    path = np.where(op, 1.0, path)
+    mud = np.where(op, 0.0, mud); sand = np.where(op, 0.0, sand); forest = np.where(op, 0.0, forest)
 
     # water: rivierbodem = modder, anders telt het als gras (leeg masker) en groeit er gras in de IJssel (2026-11-04)
     mud = np.where(water, 1.0, mud)

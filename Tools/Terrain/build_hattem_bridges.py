@@ -96,6 +96,17 @@ def walk_out(c, ux, uy, level, extra=1.0, start=2.0, max_d=40.0, quay=False):
     return d + extra
 
 
+_BO = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+_DIJK = next(x for x in _BO["gates"] if x["name"] == "Dijkpoort")
+
+
+def dijk_local(x, y):
+    """RD -> lokaal stelsel van de Dijkpoort (+X = naar buiten, +Y = links)."""
+    a = math.radians(_DIJK["yaw_deg"])
+    dx, dy = x - _DIJK["pos"][0], y - _DIJK["pos"][1]
+    return dx * math.cos(a) + dy * math.sin(a), -dx * math.sin(a) + dy * math.cos(a)
+
+
 bridges, revets = [], []
 for bid, kind, chan, near, city in BRIDGES:
     pts, width, level = CH[chan]
@@ -114,6 +125,8 @@ for bid, kind, chan, near, city in BRIDGES:
     L = da + db
     cx, cy = c[0] + ux * mid_off, c[1] + uy * mid_off
     za, zb = ground(c[0] - ux * da, c[1] - uy * da), ground(c[0] + ux * db, c[1] + uy * db)
+    if bid == "Brug_Dijkpoort":                             # stadskant op de oprit (hm.DIJK_RAMP), niet op de kaderand
+        za = hm.dijk_ramp_z(dijk_local(c[0] - ux * da, c[1] - uy * da)[0])
     zm = (za + zb) / 2
     prof = []
     x = -L / 2
@@ -210,6 +223,8 @@ for bid, tag in (("Brug_Dorppoort_Buiten", "Dorppoort"), ("Brug_Hoenwaard", "Hoe
                   0.0 if wdy > 0 else 180.0, [(0, 0)])]
 for bid in ("Brug_Dijkpoort", "Brug_Dorppoort", "Brug_Dorppoort_Buiten", "Brug_Nieuwstadpoort", "Brug_Hoenwaard"):
     for end, dx in (("A", -0.7), ("B", 0.7)):
+        if bid == "Brug_Dijkpoort" and end == "A":       # daar staan nu de eindpijlers van de oprit (2026-11-16)
+            continue
         for s in (-1, 1):
             OUTWORKS.append((f"Schampsteen_{bid[5:]}_{end}{'L' if s > 0 else 'R'}", bid, "SM_Poort_Schampsteen", end,
                              dx, s * 2.15, 0.0, [(0, 0)]))
@@ -300,6 +315,41 @@ def dijk_voorpoort():
 
 
 outworks.append(dijk_voorpoort())
+
+
+# --- Dijkpoort: oprit voorpoort -> brug (2026-11-16, roadmap "Dijkpoort vervolg (a)"): bestraat dek met keermuren,
+# SM_Poort_Dijkpoort_Oprit (dijkpoort_voorpoort.py), zelfde draaipunt als de voorpoort. De hellinglijn staat in
+# build_hattem_heightmap.py (DIJK_RAMP); hier komt het brugeinde (stadskant) in het stelsel van de poort bij.
+def dijk_oprit():
+    vp = next(o for o in outworks if o["id"] == "Voorpoort_Dijkpoort")
+    b = next(x for x in bridges if x["id"] == "Brug_Dijkpoort")
+    a = math.radians(b["yaw_rd"])
+    ex, ey = b["rd"][0] - math.cos(a) * b["length"] / 2, b["rd"][1] - math.sin(a) * b["length"] / 2
+    lx, ly = dijk_local(ex, ey)
+    z0 = vp["z"]
+    x0, za, x1, zb = hm.DIJK_RAMP
+    print(f"  Oprit_Dijkpoort: x {x0} .. {lx:.2f} (brugeinde y {ly:+.2f}), {za - z0:+.2f} .. "
+          f"{hm.dijk_ramp_z(lx) - z0:+.2f} m t.o.v. de poort ({(za - zb) / (x1 - x0) * 100:.1f} %)")
+    return {"id": "Oprit_Dijkpoort", "asset": "SM_Poort_Dijkpoort_Oprit", "rd": vp["rd"], "z": z0,
+            "yaw_rd": vp["yaw_rd"], "bridge": "Brug_Dijkpoort",
+            "ramp": {"x0": x0, "z0": round(za - z0, 3), "x1": x1, "z1": round(zb - z0, 3),
+                     "bridge_x": round(lx, 3), "bridge_y": round(ly, 3),
+                     "bridge_yaw": round(b["yaw_rd"] - vp["yaw_rd"], 3)}}
+
+
+outworks.append(dijk_oprit())
+
+
+# --- Dijkpoort: halfrond bolwerk (barbacane) met geschutkelder aan de oostkant van de oprit (2026-11-16, roadmap
+# "Dijkpoort vervolg (b)", docs/research/DIJKPOORT_BOLWERK_ONTWERP.md). SM_Poort_Dijkpoort_Bolwerk
+# (Tools/Blender/generators/dijkpoort_bolwerk.py) staat in hetzelfde stelsel als de voorpoort en leest diens raster.
+def dijk_bolwerk():
+    vp = next(o for o in outworks if o["id"] == "Voorpoort_Dijkpoort")
+    return {"id": "Bolwerk_Dijkpoort", "asset": "SM_Poort_Dijkpoort_Bolwerk", "rd": vp["rd"], "z": vp["z"],
+            "yaw_rd": vp["yaw_rd"], "bridge": None}
+
+
+outworks.append(dijk_bolwerk())
 print(f"  {len(outworks)} voorwerken")
 
 out = {"source": "Tools/Terrain/build_hattem_bridges.py", "frame": "zie walls.json (RD, yaw_rd, z m NAP)",

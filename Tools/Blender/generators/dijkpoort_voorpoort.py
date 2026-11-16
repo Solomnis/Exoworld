@@ -657,6 +657,152 @@ def courtyard(g, ucx, arches, rng):
     print(f"[EW] hof: trog bij x = {x_trog:.2f} (tegen de oosttrap), bank x {x_bank:.2f}, y {BENCH_Y} (Dijkpoort)")
 
 
+# --- oprit naar de brug (2026-11-16, roadmap "Dijkpoort vervolg (a)") ----------------------------------------------------
+# Eigen asset SM_Poort_Dijkpoort_Oprit, zelfde draaipunt. Hellinglijn uit bridges.json (outwork Oprit_Dijkpoort, gemaakt
+# door build_hattem_bridges.py uit DIJK_RAMP in build_hattem_heightmap.py): ~8 % van het hof (x 11) tot het brugeinde.
+# Bestraat dek (MI_Straatkeien) tussen bakstenen keermuren met een zandstenen deklaag 0,6 m boven de weg ❓ (ONTWERP §3
+# punt 3); aan de waterkant een bakstenen brughoofd onder het brugdek. Het terrein ligt alleen onder de kern op de
+# hellinglijn, de rest is het oude talud: de muren gaan tot onder het laagste maaiveld ernaast.
+OPRIT_NAME = "SM_Poort_Dijkpoort_Oprit"
+RAMP_HALF = 2.3                 # binnenkant keermuren (brugdek 3,2 m tussen de leuningen, schampstenen op 2,15)
+RAMP_WALL_T = 0.55
+RAMP_PARAPET = 0.6              # bovenkant keermuur boven de weg
+RAMP_WALL_X0 = LIP_X1           # muren beginnen bij de veldboog (lopen de torens in)
+RAMP_SEG = 1.5
+BOLWERK_GAP = (15.9, 16.9)      # opening in de oostelijke keermuur naar de trap van het bolwerk (dijkpoort_bolwerk.py,
+                                # ACCESS_X; ONTWERP bolwerk §3.8)
+
+
+def bolwerk_gap(g, ucx, zr):
+    """Toegang naar het bolwerk (2026-11-16): de oostelijke keermuur is bij BOLWERK_GAP open (zie de lus in oprit());
+    twee kleine bakstenen pijlers met een zandstenen dekplaat, een zandstenen drempel op wegniveau en een half hoog
+    eiken hekje dat open staat, aan de wegkant plat tegen de muur (scharnier aan de pijler bij de brugkant)."""
+    yi, yo = -RAMP_HALF, -(RAMP_HALF + RAMP_WALL_T)
+    ga, gb = BOLWERK_GAP
+    for x0p, x1p in ((ga - 0.3, ga), (gb, gb + 0.3)):
+        xm = (x0p + x1p) / 2
+        lo, _ = ground_range(x0p, x1p, yo - 1.2, yo)
+        top = zr(xm) + RAMP_PARAPET + 0.2
+        pts = [(x, y, z) for x in (x0p, x1p) for y in (yi + 0.02, yo) for z in (min(lo, zr(x1p)) - FOUND, top)]
+        g.add("MI_Baksteen_Groot", bm_hull(pts))
+        ucx.append(bm_hull(pts))
+        g.add("MI_Zandsteen", bm_hull([(x, y, top + dz) for x in (x0p - 0.04, x1p + 0.04)
+                                        for y in (yi + 0.06, yo - 0.03) for dz in (0.0, 0.1)]))
+    # drempel: van de rand van het dek tot het begin van de trap (y -2,9), bovenkant gelijk aan de weg
+    zt = zr((ga + gb) / 2) + 0.03
+    sill = [(x, y, z) for x in (ga, gb) for y in (yi + 0.05, -2.9) for z in (zt - 0.3, zt)]
+    g.add("MI_Zandsteen", bm_hull(sill))
+    ucx.append(bm_hull(sill))
+    # hekje: twee stijlen, twee regels, vijf spijlen en een schoor, open gedraaid tegen de binnenkant van de muur
+    yh0, yh1 = yi + 0.03, yi + 0.08
+    zh = zr(gb + 0.5) + 0.06
+    x_h0, x_h1 = gb + 0.03, gb + 0.03 + (gb - ga) - 0.06
+    for xs_ in (x_h0, x_h1 - 0.08):
+        g.add("MI_Eiken", bm_box(xs_, xs_ + 0.08, yh0, yh1, zh, zh + 1.0))
+    for zz in (zh + 0.12, zh + 0.82):
+        g.add("MI_Eiken", bm_box(x_h0, x_h1, yh0, yh1, zz, zz + 0.08))
+    for k in range(1, 6):
+        xx = x_h0 + (x_h1 - x_h0) * k / 6
+        g.add("MI_Eiken", bm_box(xx - 0.02, xx + 0.02, yh0 + 0.01, yh1 - 0.01, zh + 0.12, zh + 0.9))
+    g.add("MI_Eiken", bm_hull([(x, y, z) for y in (yh0 + 0.01, yh1 - 0.01)
+                               for x, z in ((x_h0 + 0.08, zh + 0.2), (x_h0 + 0.16, zh + 0.2),
+                                            (x_h1 - 0.16, zh + 0.82), (x_h1 - 0.08, zh + 0.82))]))
+    for zz in (zh + 0.15, zh + 0.8):                                      # gehengen aan de pijler
+        g.add("MI_IJzer", bm_box(gb - 0.02, x_h0 + 0.25, yh0 - 0.01, yh0 + 0.005, zz, zz + 0.04))
+    print(f"[EW] oprit: opening naar het bolwerk in de oostelijke keermuur, x {ga} .. {gb}, drempel {zt:+.2f}")
+
+
+def load_ramp():
+    data = json.loads(BRIDGES_JSON.read_text(encoding="utf-8"))
+    ow = next((o for o in data["outworks"] if o.get("id") == "Oprit_Dijkpoort"), None)
+    br = next((b for b in data["bridges"] if b["id"] == "Brug_Dijkpoort"), None)
+    return (ow["ramp"] if ow else None), br
+
+
+def oprit(coll, rng):
+    rp, br = load_ramp()
+    if rp is None:
+        print("[EW] oprit: geen Oprit_Dijkpoort in bridges.json (eerst build_hattem_bridges.py)")
+        return 0
+    g, ucx = Group(), []
+    x0, z0, x1, z1 = rp["x0"], rp["z0"], rp["x1"], rp["z1"]
+    xb, yb, th = rp["bridge_x"], rp["bridge_y"], math.radians(rp["bridge_yaw"])
+
+    def zr(x):
+        return z0 + (z1 - z0) * (x - x0) / (x1 - x0)
+
+    def x_end(y):                                   # einde haaks op de brugas (de brug staat 6 graden anders)
+        return xb - (y - yb) * math.tan(th)
+    level = (br["z"] + br["level"]) - OW["z"] if br else -2.88      # grachtpeil t.o.v. de poort
+    # dek: één helling (convex), bovenkant 3 cm boven de hellinglijn (het terrein eronder ligt er precies op)
+    xs = x0 - 0.3
+    H = RAMP_HALF + 0.05
+    top = [(xs, -H, zr(xs) + 0.03), (x_end(-H), -H, zr(x_end(-H)) + 0.03),
+           (x_end(H), H, zr(x_end(H)) + 0.03), (xs, H, zr(xs) + 0.03)]
+    slab = top + [(x, y, z - 0.45) for x, y, z in top]
+    g.add("MI_Straatkeien", bm_hull(slab))
+    ucx.append(bm_hull(slab))
+    # keermuren in stukken van ~1,5 m: bovenkant volgt de helling, onderkant onder het laagste maaiveld ernaast
+    for s in (1, -1):
+        yi, yo = s * RAMP_HALF, s * (RAMP_HALF + RAMP_WALL_T)
+        xe = min(x_end(yi), x_end(yo))
+        n = max(1, int(math.ceil((xe - RAMP_WALL_X0) / RAMP_SEG)))
+        spans = []
+        for i in range(n):
+            a, b = RAMP_WALL_X0 + (xe - RAMP_WALL_X0) * i / n, RAMP_WALL_X0 + (xe - RAMP_WALL_X0) * (i + 1) / n
+            if s < 0:                   # oostmuur: opening naar het bolwerk overslaan (muur, deklaag, voet en UCX)
+                spans += [(a2, b2) for a2, b2 in ((a, min(b, BOLWERK_GAP[0])), (max(a, BOLWERK_GAP[1]), b))
+                          if b2 - a2 > 0.01]
+            else:
+                spans.append((a, b))
+        for a, b in spans:
+            lo, _ = ground_range(a, b, yo, yo + s * 1.2)
+            zb_ = min(lo, zr(b)) - FOUND
+            pts = [(x, y, z) for x in (a, b) for y in (yi, yo) for z in (zb_, zr(x) + RAMP_PARAPET - 0.1)]
+            g.add("MI_Baksteen_Groot", bm_hull(pts))
+            ucx.append(bm_hull(pts))
+            # zandstenen deklaag (rollaag), steekt 3 cm uit
+            cap = [(x, y, zr(x) + RAMP_PARAPET + dz) for x in (a, b) for y in (yi - s * 0.03, yo + s * 0.03)
+                   for dz in (-0.1, 0.0)]
+            g.add("MI_Zandsteen", bm_hull(cap))
+            # tufstenen voet aan de buitenkant tot 0,4 m boven het maaiveld
+            ga_, gb_ = ground(a, yo), ground(b, yo)
+            g.add("MI_Tufsteen", bm_hull([(a, yo, zb_), (b, yo, zb_), (a, yo + s * 0.12, zb_), (b, yo + s * 0.12, zb_),
+                                          (a, yo, ga_ + 0.4), (b, yo, gb_ + 0.4),
+                                          (a, yo + s * 0.12, ga_ + 0.25), (b, yo + s * 0.12, gb_ + 0.25)]))
+        # eindpijler bij de brug, iets hoger en breder
+        pe = [(x, y, z) for x in (xe - 0.6, xe) for y in (yi, yo + s * 0.1)
+              for z in (min(ground(xe, yo), level) - FOUND, zr(xe) + RAMP_PARAPET + 0.2)]
+        g.add("MI_Baksteen_Groot", bm_hull(pe))
+        ucx.append(bm_hull(pe))
+        g.add("MI_Zandsteen", bm_hull([(x, y, zr(xe) + RAMP_PARAPET + 0.2 + dz) for x in (xe - 0.65, xe + 0.05)
+                                        for y in (yi - s * 0.05, yo + s * 0.15) for dz in (0.0, 0.12)]))
+    bolwerk_gap(g, ucx, zr)
+    # brughoofd: bakstenen kopmuur onder het brugeinde tot onder het water, tufstenen voet op de waterlijn
+    xf = [(x_end(y), y) for y in (-H - RAMP_WALL_T, H + RAMP_WALL_T)]
+    front = [(x + dx, y, z) for x, y in xf for dx in (-0.4, 0.0) for z in (level - 1.0, zr(x) - 0.42)]
+    g.add("MI_Baksteen_Groot", bm_hull(front))
+    g.add("MI_Tufsteen", bm_hull([(x + dx, y, z) for x, y in xf for dx in (-0.4, 0.06)
+                                  for z in (level - 1.0, level + 0.35)]))
+    ucx.append(bm_hull(front))
+    g.to_objects(coll, OPRIT_NAME)
+    xm = (RAMP_WALL_X0 + xb) / 2
+    shift = Matrix.Translation((-xm, 0.0, 0.0))
+    obs = [o for o in coll.objects if o.type == "MESH"]
+    for o in obs:
+        o.data.transform(shift)
+    weather_and_finish(coll, dict(hx=(xb - RAMP_WALL_X0) / 2, hy=H + RAMP_WALL_T, top=2.0), SEED + 1)
+    for o in obs:
+        o.data.transform(shift.inverted())
+    for i, bm in enumerate(ucx):
+        ob = bm_to_object(bm, f"UCX_{OPRIT_NAME}_{i:02d}", None, coll)
+        ob.display_type = "WIRE"
+        ob.hide_render = True
+    print(f"[EW] oprit: x {xs:.2f} .. {xb:.2f}, {zr(xs):+.2f} .. {zr(xb):+.2f} m ({(z0 - z1) / (x1 - x0) * 100:.1f} %), "
+          f"grachtpeil {level:+.2f}, {len(ucx)} collision-blokken")
+    return len(ucx)
+
+
 # --- afwerking ------------------------------------------------------------------------------------------------------------
 def pre_cuts(coll):
     """Extra snedes in de lange muren (om de 1,5 m langs X en Y), zodat de vertexkleur van weather_and_finish langs de
@@ -678,7 +824,8 @@ def build():
     reset_scene()
     for nm, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
                     ("MI_Leien", (0.18, 0.19, 0.22)), ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Eiken", (0.3, 0.22, 0.15)),
-                    ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_IJzer", (0.1, 0.1, 0.11)), ("MI_Linnen", (0.7, 0.62, 0.45))):
+                    ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_IJzer", (0.1, 0.1, 0.11)), ("MI_Linnen", (0.7, 0.62, 0.45)),
+                    ("MI_Straatkeien", (0.4, 0.37, 0.33))):
         hc.MATS[nm] = material(nm, rgb)
     hg.RNG.seed(SEED)
     rng = random.Random(SEED)
@@ -729,6 +876,11 @@ def build():
     coll.objects.link(e)
     print(f"[EW] trappen: hellingen {[round(a, 1) for a in angles]} graden")
     print(f"[EW] SOCKET_Lantaarn op ({lantern[0]:.2f}, {lantern[1]:.2f}, {lantern[2]:.2f})")
+
+    coll2 = bpy.data.collections.new(OPRIT_NAME)
+    bpy.context.scene.collection.children.link(coll2)
+    coll2.instance_offset = (0, 0, 0)
+    oprit(coll2, rng)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

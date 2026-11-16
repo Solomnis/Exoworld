@@ -131,6 +131,19 @@ QUAY_SITES = [("binnengracht", (201381, 498906)), ("binnengracht", (201132, 4988
               ("binnengracht", (201392, 498579)), ("Streng", (201560, 498770))]
 QUAY_RANGE, QUAY_FADE = 15.0, 3.0
 QUAY_TOP, QUAY_WIDTH, QUAY_DEPTH = 0.75, 2.5, 0.7
+# Oprit van de Dijkpoort-voorpoort naar de brug (2026-11-16, roadmap "Dijkpoort vervolg (a)"): het talud tussen de
+# voorpoort (x 11) en het brughoofd (x ~22,9) was ~36 % (te steil voor karren). Nu een rechte helling van 4,38 naar
+# 3,38 m NAP (~8 %) in het stelsel van de Dijkpoort (blockout.json: +X = naar buiten, +Y = links); de brug begint aan de
+# stadskant dus ~0,9 m hoger dan de kade en helt ~5 % naar het veld. Alleen de kern (|y| <= DIJK_RAMP_CORE) gaat op
+# hoogte: het bestrate dek en de keermuren zijn een mesh (SM_Poort_Dijkpoort_Oprit, dijkpoort_voorpoort.py) die de
+# rand bedekt; zo ligt buiten de keermuren het oude talud en is er geen grondwig tegen de muur.
+DIJK_RAMP = (11.0, 4.38, 22.9, 3.38)     # (x0, z0 m NAP, x1, z1 m NAP), lokaal stelsel Dijkpoort
+DIJK_RAMP_CORE = 1.6
+
+
+def dijk_ramp_z(x_local):
+    x0, z0, x1, z1 = DIJK_RAMP
+    return z0 + (z1 - z0) * (x_local - x0) / (x1 - x0)
 
 
 def wave(s, seed, lengths=(37.0, 13.0, 5.3), amps=(0.55, 0.3, 0.15)):
@@ -414,6 +427,17 @@ def main():
                            "note": "z_a = dek bij v = -ACROSS (lokaal -X van de brug), z_b bij +ACROSS"})
         print(f"  sluis bij {x},{y}: dek {za:+.2f} .. {zb:+.2f} m NAP")
     (OUT / "sluices.json").write_text(json.dumps(sluice_out, indent=1), encoding="utf-8")
+    # 4c. oprit Dijkpoort (zie DIJK_RAMP): kern op de hellinglijn, niet in het water of op de lage kaderand
+    g = next(x for x in blk["gates"] if x["name"] == "Dijkpoort")
+    ga = np.radians(g["yaw_deg"])
+    gc, gr = rd_to_px(*g["pos"])
+    du, dv = cc - gc, -(rr - gr)                  # rij omlaag = zuid -> RD-y omhoog
+    lx = du * np.cos(ga) + dv * np.sin(ga)
+    ly = -du * np.sin(ga) + dv * np.cos(ga)
+    oprit = ((lx >= DIJK_RAMP[0] - 0.5) & (lx <= DIJK_RAMP[2] + 0.5) & (np.abs(ly) <= DIJK_RAMP_CORE) & ~water &
+             (final >= CHANNEL_LEVEL["binnengracht"] + 0.1))
+    final[oprit] = dijk_ramp_z(lx[oprit])
+    print(f"  oprit Dijkpoort: {int(oprit.sum())} pixels, {DIJK_RAMP[1]:.2f} -> {DIJK_RAMP[3]:.2f} m NAP")
     # 5. beek (aflopend peil): smalle geul + lint voor build_hattem_water.py; niet in de vlakke waterlichamen
     beek = np.zeros((H, W), bool)
     half = BEEK_WIDTH / 2.0
