@@ -4,7 +4,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
-## 2026-11-16 — Sessie 24: Dijkpoort vervolg (a) oprit, gras-maps, bolwerk (b) ontwerp
+## 2026-11-16 — Sessie 24: Dijkpoort vervolg (a) oprit + (b) bolwerk, gras-maps
 - **Oprit voorpoort -> brug** (roadmap Dijkpoort vervolg a): `DIJK_RAMP` in `build_hattem_heightmap.py` (stelsel van de
   Dijkpoort, x 11 -> 22,9, 4,38 -> 3,38 m NAP = 8,4 %; alleen de kern |y| <= 1,6 m op de helling, 43 pixels). Het
   bestrate dek en de keermuren zijn een mesh: `SM_Poort_Dijkpoort_Oprit` (tweede collectie in `dijkpoort_voorpoort.py`,
@@ -30,6 +30,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Bolwerk (b):** ontwerp door een designer-agent: `docs/research/DIJKPOORT_BOLWERK_ONTWERP.md` (barbacane ✅ volgens
   Kouwenhoven; D-vorm Ø 10,8 m aan de oostkant naast de oprit, kelder met drie geschutnissen, open dek met bus, toegang
   via een hekje in de oostelijke keermuur). Generator door een techart-agent (`dijkpoort_bolwerk.py`).
+- **Bolwerk in Unreal:** generator `dijkpoort_bolwerk.py` (techart-agent; 13.160 driehoeken in Blender, 46.960 na de
+  Bevel in Unreal, 55 UCX), outwork `Bolwerk_Dijkpoort` (29 voorwerken). Het maaiveld stak de kelder in -> `DIJK_BOLWERK`
+  in `build_hattem_heightmap.py` (39 pixels binnen de muren naar 1,93 m NAP). `setup_hattem_lights.py`: lantaarn in de
+  kelder op `SOCKET_Lantaarn`, `only_when_dark = False` (kelder was overdag pikzwart). Test: `ew.TestWalk 5151 -13043 -3.1 8
+  walk` (oprit -> hekje -> trap -> dek, eindigt op 5,34 m NAP; dek 5,28). Opnames `docs/lookdev/dijkpoort_bolwerk_spel.jpg`.
 - Ook gezien: `SM_Brug_Hoenwaard`/`_Nieuwstadpoort` melden bij import "sockets ontbreken: Val.002/Val.001" (dubbele
   socketnaam in Hattem_Bruggen.blend); geen gevolg nu, nog niet opgelost.
 

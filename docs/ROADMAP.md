@@ -468,7 +468,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             |y| <= 1,6 m), brug begint aan de stadskant 0,9 m hoger (dek 3,37 -> 2,45, ~5 %), `SM_Poort_Dijkpoort_Oprit`
             (`dijkpoort_voorpoort.py`: bestraat dek `MI_Straatkeien`, bakstenen keermuren 0,6 m boven de weg met zandstenen
             deklaag en tufvoet, eindpijlers, bakstenen brughoofd); schampstenen aan de stadskant van die brug vervallen.*
-            (b) halfrond bolwerk met kanonkelders buiten de Dijkpoort (Kouwenhoven: 1500-1525 ⚠️) op x 15..22;
+            (b) [x] *(2026-11-16)* halfrond bolwerk met kanonkelders buiten de Dijkpoort (Kouwenhoven: 1500-1525 ⚠️) op x 15..22.
+            *Gedaan: ontwerp `docs/research/DIJKPOORT_BOLWERK_ONTWERP.md` (barbacane ✅, D-vorm Ø 10,8 m aan de oostkant naast
+            de oprit ❓), `dijkpoort_bolwerk.py` -> `SM_Poort_Dijkpoort_Bolwerk` (kelder met 3 geschutnissen en sleutelgaten,
+            open dek met bus en huisje met keldertrap, toegang via een hekje in de oostelijke keermuur van de oprit), maaiveld
+            binnen de muren onder de keldervloer (`DIJK_BOLWERK` in de heightmap), lantaarn in de kelder (brandt ook overdag).
+            Opnames `docs/lookdev/dijkpoort_bolwerk_spel.jpg`, `_blender.jpg`. Nog: kogels/kruit in de kelder, bus bedienbaar;*
             (c) gameplay hofje: tolgaarder (*wechgelt* ✅), poortwachter die bezoekers controleert (Münster 1535),
             plakkaat tegen de wederdopers, 's nachts dicht (beweegbare deuren via AEWGate, scharnieren op x 13,05).
             Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.

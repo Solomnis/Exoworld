@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-16) **Bolwerk bij de Dijkpoort** (zie `docs/lookdev/dijkpoort_bolwerk_spel.jpg`): een halfrond bolwerk in de
+  gracht naast de oprit. Ga op de oprit door het hekje links (oostkant), de trap op naar het dek met de bus, en via het
+  huisje de keldertrap af naar de geschutkelder met drie schietgaten. Is het niet te groot naast de voorpoort, en is de
+  kelder licht genoeg (één lantaarn)?
 - (2026-11-16) **Oprit bij de Dijkpoort** (zie `docs/lookdev/dijkpoort_oprit_spel.jpg`): de steile helling (36 %) van de
   voorpoort naar de brug is nu een bestrate oprit van 8 % tussen bakstenen keermuurtjes; de brug begint aan de stadskant
   0,9 m hoger en loopt flauw af naar het veld. Loop van het veld over de brug de stad in: voelt de overgang brug -> keien
@@ -207,8 +211,7 @@
 ## Eerstvolgende stappen (fase 2)
 **Stand 2026-11-16 (sessie 24):** Dijkpoort vervolg (a) **oprit** klaar en in het spel getest (SESSION_LOG sessie 24).
 Gras-maps: `setup_landscape_material.py` bouwt ze nu zelf opnieuw (`RebuildLandscapeGrassMaps`), maskers `never_stream`.
-Bezig: (b) **bolwerk** (ontwerp `docs/research/DIJKPOORT_BOLWERK_ONTWERP.md`, generator `dijkpoort_bolwerk.py` door een
-agent). Opnieuw: `build_hattem_heightmap.py` -> `build_hattem_water.py` -> `build_hattem_bridges.py` -> landmask/groundmask3/
+(b) **bolwerk** ook klaar en in het spel getest (`dijkpoort_bolwerk.py`, `DIJK_BOLWERK` in de heightmap, kelderlantaarn). Opnieuw: `build_hattem_heightmap.py` -> `build_hattem_water.py` -> `build_hattem_bridges.py` -> landmask/groundmask3/
 scatter -> `dijkpoort_voorpoort.py` + `hattem_bridges.py` -> export -> editor: `setup_gate_materials.py`, `import_assets.py
 --filter SM_Poort_Dijkpoort`, `update_hattem_heights.py`, `setup_hattem_walls.py --bridges-only`, apart `setup_landscape_material.py`.
 Daarna (c) gameplay in het hof, dan "Bruggen, beschoeiing, rekwisieten, kerk en molen v3".

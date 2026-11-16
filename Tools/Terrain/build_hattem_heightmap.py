@@ -139,6 +139,10 @@ QUAY_TOP, QUAY_WIDTH, QUAY_DEPTH = 0.75, 2.5, 0.7
 # rand bedekt; zo ligt buiten de keermuren het oude talud en is er geen grondwig tegen de muur.
 DIJK_RAMP = (11.0, 4.38, 22.9, 3.38)     # (x0, z0 m NAP, x1, z1 m NAP), lokaal stelsel Dijkpoort
 DIJK_RAMP_CORE = 1.6
+# Bolwerk (barbacane) bij de Dijkpoort, zelfde stelsel: keel op x 15,4, flanken y -14,2 .. -3,4, halve cirkel om
+# (17,2; -8,8) met straal 5,4 (dijkpoort_bolwerk.py). Keldervloer 2,43 m NAP -> maaiveld binnen de muren op 1,93.
+DIJK_BOLWERK = (15.4, -14.2, -3.4, 17.2, -8.8, 5.4)
+DIJK_BOLWERK_SINK = 1.93
 
 
 def dijk_ramp_z(x_local):
@@ -438,6 +442,14 @@ def main():
              (final >= CHANNEL_LEVEL["binnengracht"] + 0.1))
     final[oprit] = dijk_ramp_z(lx[oprit])
     print(f"  oprit Dijkpoort: {int(oprit.sum())} pixels, {DIJK_RAMP[1]:.2f} -> {DIJK_RAMP[3]:.2f} m NAP")
+    # 4d. bolwerk Dijkpoort (SM_Poort_Dijkpoort_Bolwerk, docs/research/DIJKPOORT_BOLWERK_ONTWERP.md): binnen de muren
+    # (1 m van de buitenkant; de muur is 2,6 m dik) het maaiveld onder de keldervloer, anders steekt het in de kelder
+    (bx0, bfy0, bfy1, bcx, bcy, br), bz = DIJK_BOLWERK, DIJK_BOLWERK_SINK
+    inset = 1.0
+    d_in = (((lx >= bx0 + inset) & (lx <= bcx) & (ly >= bfy0 + inset) & (ly <= bfy1 - inset)) |
+            ((lx > bcx) & (np.hypot(lx - bcx, ly - bcy) <= br - inset)))
+    final[d_in] = np.minimum(final[d_in], bz)
+    print(f"  bolwerk Dijkpoort: {int(d_in.sum())} pixels onder {bz:.2f} m NAP")
     # 5. beek (aflopend peil): smalle geul + lint voor build_hattem_water.py; niet in de vlakke waterlichamen
     beek = np.zeros((H, W), bool)
     half = BEEK_WIDTH / 2.0

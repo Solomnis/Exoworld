@@ -113,7 +113,10 @@ def main():
     # gate_surrounds_1535.py LANTERN_AT en hattem_gates_1535.py build_bolwerk: haak op (4,6, 2,55, 2,0)).
     LAMPS = {"SM_Poort_Waakhuis": (0.2, -0.5, 1.95), "SM_Poort_Nieuwstad_Bolwerk": (4.62, 2.55, 1.75),
              # 2026-11-15: haak aan de hofkant van de voorpoort (dijkpoort_voorpoort.py, SOCKET_Lantaarn)
-             "SM_Poort_Dijkpoort_Voorpoort": (9.67, -2.51, 2.88)}
+             "SM_Poort_Dijkpoort_Voorpoort": (9.67, -2.51, 2.88),
+             # 2026-11-16: lantaarn in de kelder van het bolwerk (dijkpoort_bolwerk.py, SOCKET_Lantaarn (17,6; -8,8; -0,62));
+             # zonder dit licht was de kelder pikzwart op de schietgaten na
+             "SM_Poort_Dijkpoort_Bolwerk": (17.60, -8.80, -0.67)}
     bpath = TERRAIN / "bridges.json"
     works = json.loads(bpath.read_text(encoding="utf-8")).get("outworks", []) if bpath.exists() else []
     for o in works:
@@ -124,7 +127,9 @@ def main():
         lx, ly, lz = lamp
         px = o["rd"][0] + lx * math.cos(a) - ly * math.sin(a)
         py = o["rd"][1] + lx * math.sin(a) + ly * math.cos(a)
-        spawn(f"{o['id']}_Lantaarn", px, py, o["z"] + lz, 9.0, 0.15, 750.0, jitter=1.0)
+        act = spawn(f"{o['id']}_Lantaarn", px, py, o["z"] + lz, 9.0, 0.15, 750.0, jitter=1.0)
+        if lz < 0:                                          # onder het maaiveld (kelder): ook overdag aan
+            act.get_editor_property("light").set_editor_property("only_when_dark", False)
         n += 1
     smithy = next((h for h in data["houses"] if h.get("role") == "smidse"), None)
     if smithy:
