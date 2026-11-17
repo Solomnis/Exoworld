@@ -4,6 +4,34 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-17 — Sessie 27: texture streaming (roadmap 3b)
+- **Symptoom:** de bakstenen put op de Markt bleef in `-game` een roze/wazige vlek. `InvestigateTexture T_Baksteen_Groot_D`
+  bij de put: gewenst 64x64 (mip 7), en de put stond niet bij de verwijzingen (alleen het plakkaat bij de Dijkpoort).
+- **Uitgesloten:** UV-dichtheid van de mesh (100 = 1 UV per m, goed), materiaal, mesh die nog compileert, de cache van
+  materiaal-textures (`r.Streaming.EnableTexturesSamplingStreamingCache` staat standaard uit).
+- **Nieuw testcommando `ew.StreamDebug <meshnaam-deel> [refresh]`** (`EWTestCommands.cpp`): per component statisch/dynamisch,
+  compileert, en welke textures (texelfactor) hij aanmeldt; `refresh` = `NotifyPrimitiveUpdated`. De put meldde de baksteen
+  vanaf de eerste seconde wél, en met `refresh` werd hij meteen 256x256.
+- **Oorzaak (engine, UE 5.8):** `FRenderAssetStreamingManager` zet per texture één keer per level `LevelIndexUsage` als de
+  statische data van een level klaar is (StreamingManagerTexture.cpp); een texture die dan nog niet in de streamer zit (in een
+  editor-build laden textures asynchroon), wordt overgeslagen. Statische verwijzingen van dat level tellen daarna nooit mee.
+  Een eerste, gerichte controle (per component `GetAssetComponents`) liet zien dat het breed is: huizen misten 12-15 van
+  28-32 textures, muren 9 van 12, ook het water. Die controle crashte wel: `GetAssetComponents` heeft een `check()` die faalt
+  voor textures die nog in de wachtrij van de streamer staan.
+- **Oplossing:** `Source/ExoworldCore/Private/EWStreamingAudit.cpp`: 6 s nadat een level zichtbaar is, worden zijn statische
+  meshcomponenten opnieuw aangemeld (gaan als dynamisch verder), in stukjes van ~1 ms per beeld. Cvar `ew.StreamAudit`
+  (1 = aan). Bij het laden van Hattem ~600 componenten in 12 cellen.
+- **Gemeten** (loopmeting 1440p DoelPC, 4 runs om en om): uit 72,7 / 76,1 fps, aan 74,3 / 73,6 fps; game thread 10,5-11,1 ms
+  in beide; streaming-pool ~10 MB voller (scherpere mips). Voor/na: `docs/lookdev/streaming_put_voor_na.jpg`.
+- Ook: `FCoreDelegates::OnPostEngineInit` (deprecated) vervangen door `GetOnPostEngineInit()`.
+- **Les:** wazig materiaal op één object terwijl andere objecten met dezelfde texture scherp zijn: `InvestigateTexture
+  <naam>` en kijk of het object bij de verwijzingen staat; `ew.StreamDebug <mesh> refresh` bewijst of het aan de aanmelding ligt.
+- **Les:** na een crash in `-game` blijft `CrashReportClientEditor.exe` de DLL vasthouden (link faalt, daarna "Incompatible
+  or missing module" bij starten). Eerst dat proces sluiten.
+- Volgende: stap 4 kerk v3.
+
+---
+
 ## 2026-11-16 — Sessie 26: rekwisieten v3 (stap 3 van 5)
 - **`Tools/Blender/generators/organic_1535.py`** (nieuw, gedeeld): `hewn` (gehakte balk/plank, MI_Eikenbalk-stroken),
   `pole` (ronde, kromme paal), `staves` (losse duigen: breedte +-15 %, ongelijke kop, kieren), `hoop` (scheve band),

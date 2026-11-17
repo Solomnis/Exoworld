@@ -8,6 +8,13 @@
 #include "GameFramework/PlayerController.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
+#include "EngineUtils.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/Texture.h"
+#include "Engine/TextureStreamingTypes.h"
+#include "ContentStreaming.h"
+#include "Streaming/RenderAssetOwnerStreamingState.h"
 
 /**
  * ew.After <seconden> <commando...> - voert een consolecommando later uit. Gebruikt de kern-ticker
@@ -104,4 +111,49 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 		}
 		PC->SetViewTarget(Camera.Get());
 		UE_LOG(LogExoworld, Display, TEXT("ew.Cam: %s %s"), *Location.ToString(), *Rotation.ToString());
+	}));
+
+/**
+ * ew.StreamDebug <meshnaam-deel> [refresh] - texture streaming per mesh (roadmap 3b): laat per StaticMeshComponent met
+ * die mesh zien of het streaming-systeem hem als statisch/dynamisch kent, of de mesh nog compileert, en welke textures
+ * (met texelfactor) hij nu zou aanmelden. Met 'refresh' wordt de component opnieuw aangemeld (NotifyPrimitiveUpdated).
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWStreamDebugCommand(
+	TEXT("ew.StreamDebug"),
+	TEXT("ew.StreamDebug <meshnaam-deel> [refresh] - toont hoe texture streaming deze meshes ziet; refresh = opnieuw aanmelden."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (Args.Num() < 1 || !World)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.StreamDebug <meshnaam-deel> [refresh]"));
+			return;
+		}
+		const bool bRefresh = Args.Num() > 1 && Args[1].Equals(TEXT("refresh"), ESearchCase::IgnoreCase);
+		int32 Count = 0;
+		for (TObjectIterator<UStaticMeshComponent> It; It; ++It)
+		{
+			UStaticMeshComponent* Comp = *It;
+			if (Comp->GetWorld() != World || !Comp->GetStaticMesh() || !Comp->GetStaticMesh()->GetName().Contains(Args[0]))
+			{
+				continue;
+			}
+			++Count;
+			const FRenderAssetOwnerStreamingState& State = Comp->GetStreamingState();
+			UE_LOG(LogExoworld, Display, TEXT("ew.StreamDebug: %s (%s) mobiliteit=%d geregistreerd=%d renderstate=%d compileert=%d statisch=%d dynamisch=%d level=%s"),
+				*Comp->GetStaticMesh()->GetName(), *GetNameSafe(Comp->GetOwner()), (int32)Comp->Mobility.GetValue(), Comp->IsRegistered(),
+				Comp->IsRenderStateCreated(), Comp->GetStaticMesh()->IsCompiling(), State.IsAttachedToStreamingManagerAsStatic(),
+				State.IsHandledByStreamingManagerAsDynamic(), *GetNameSafe(Comp->GetComponentLevel()));
+			FStreamingTextureLevelContext Context(EMaterialQualityLevel::Num, Comp);
+			TArray<FStreamingRenderAssetPrimitiveInfo> Infos;
+			Comp->GetStreamingRenderAssetInfo(Context, Infos);
+			for (const FStreamingRenderAssetPrimitiveInfo& Info : Infos)
+			{
+				UE_LOG(LogExoworld, Display, TEXT("ew.StreamDebug:    %s texel=%.1f"), *GetNameSafe(Info.RenderAsset), Info.TexelFactor);
+			}
+			if (bRefresh)
+			{
+				IStreamingManager::Get().NotifyPrimitiveUpdated(Comp);
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("ew.StreamDebug: %d componenten%s"), Count, bRefresh ? TEXT(", opnieuw aangemeld") : TEXT(""));
 	}));

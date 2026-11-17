@@ -509,10 +509,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                latten; kramen met kromme palen, gehakte schragen, ongelijke planken met spijkers, ongelijk bollende luifel;
                manden met rijen om en om, ovaal/scheef, getwijnde rand en hengsel. Lookdev `Tools/Blender/lookdev_props.py`;
                vellen `docs/lookdev/rekwisieten_v3_voor_na.jpg`, `rekwisieten_v3_spel.jpg`. Maten en collision gelijk.*
-            3b. [ ] **Texture streaming bij nieuw geïmporteerde Nanite-meshes** *(toegevoegd 2026-11-16 bij rekwisieten
+            3b. [x] **Texture streaming bij nieuw geïmporteerde Nanite-meshes** *(toegevoegd 2026-11-16 bij rekwisieten
                v3: de bakstenen put bleef in `-game` op de laagste mip (roze vlek); met `r.Streaming.FullyLoadUsedTextures 1`
                scherp. Uitzoeken: streamingdata bouwen (Build Texture Streaming) of de import/het materiaal aanpassen,
                zodat dit niet per asset opnieuw opduikt.)*
+               *Gedaan 2026-11-17: geen asset-probleem maar een engine-fout (UE 5.8): bij het laden van een World
+               Partition-cel noteert de streamer één keer welke textures dat level gebruikt; textures die dan nog niet
+               klaar zijn, tellen daarna nooit meer mee voor de statische meshes in die cel. Dat gold niet alleen voor de
+               put: in een meting misten huizen en muren tot de helft van hun textures. Oplossing in C++:
+               `EWStreamingAudit.cpp` meldt de statische meshes van een cel 6 s na het laden opnieuw aan (`ew.StreamAudit`,
+               standaard 1). Put nu 256x256 i.p.v. 64x64 (`docs/lookdev/streaming_put_voor_na.jpg`); geen meetbaar
+               fps-verschil (4 runs om en om). Diagnose-commando: `ew.StreamDebug <meshnaam> [refresh]`.*
             4. [ ] **Kerk v3** (`hattem_church.py`).
             5. [ ] **Watermolen v3** (`hattem_watermill.py`).
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.

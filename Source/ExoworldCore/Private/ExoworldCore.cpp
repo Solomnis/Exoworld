@@ -1,6 +1,7 @@
 #include "ExoworldCore.h"
 
 #include "EWRenderProfileSettings.h"
+#include "EWStreamingAudit.h"
 #include "Misc/CoreDelegates.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
@@ -11,8 +12,10 @@ DEFINE_LOG_CATEGORY(LogExoworld);
 
 void FExoworldCoreModule::StartupModule()
 {
+	EWStreamingAudit::Startup();
+
 	// Profielen pas na de engine-init toepassen: dan bestaan alle render-cvars.
-	PostEngineInitHandle = FCoreDelegates::OnPostEngineInit.AddLambda([]()
+	PostEngineInitHandle = FCoreDelegates::GetOnPostEngineInit().AddLambda([]()
 	{
 		FString FromCommandLine;
 		if (FParse::Value(FCommandLine::Get(), TEXT("EWRenderProfile="), FromCommandLine))
@@ -38,7 +41,8 @@ void FExoworldCoreModule::StartupModule()
 
 void FExoworldCoreModule::ShutdownModule()
 {
-	FCoreDelegates::OnPostEngineInit.Remove(PostEngineInitHandle);
+	EWStreamingAudit::Shutdown();
+	FCoreDelegates::GetOnPostEngineInit().Remove(PostEngineInitHandle);
 	FWorldDelegates::OnPostWorldInitialization.Remove(PostWorldInitHandle);
 }
 
