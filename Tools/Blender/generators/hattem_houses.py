@@ -3,6 +3,7 @@
 
 Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/hattem_houses.py [-- --max N] [--only 005824,006379]
           [--out pad.blend]   (--only/--out voor proefjes; zonder --out wordt het echte bestand overschreven)
+          [--kit all | id,id | -]   (bouwset op deze huizen; standaard KIT_HOUSES; '-' = geen)
 
 v2 (2026-11-07, roadmap fase 2 "Alle huizen herzien" + vorm-kant van "Gebouwen realistischer (v2)"):
 - Per perceel een eigen plan (seed uit de BAG-id): aantal bouwlagen (1-3, pakhuis 3), hoogte begane grond en verdiepingen,
@@ -53,11 +54,16 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scale_refs import reset_scene, material, box_uv  # noqa: E402
+import kit_houses_1535 as kit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "Art/Terrain/Hattem_1535/blockout.json"
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Huizen.blend"
 PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetprints, weggelaten panden, tuinen
+KIT_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_kit.json"   # bouwset: per huis de plekken van kozijnen/luiken/deuren
+# Huizen met de bouwset (proef 2026-11-18, vakwerk met leem; zie docs/DECISIONS.md). '--kit all' of '--kit id,id' overschrijft.
+KIT_HOUSES = {"005835", "005886", "005829", "005939"}
+KIT_LOG = bool(__import__("os").environ.get("EW_KIT_LOG"))   # gevraagde maten loggen (voor de catalogus in kit_houses_1535)
 NWB = ROOT / "Art/Terrain/Hattem_raw/nwb.json"                # straat-hartlijnen (Tools/Terrain/build_hattem_landmask.py)
 # Tuinen niet op straat (2026-11-13: de moestuin van 006290 stond midden in de straat voor de Dijkpoort en hield de
 # speler en de poortwachter tegen): afstand tot de hartlijn van een straat binnen de muur, en vrij voor elke poort.
@@ -918,9 +924,12 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
     in baksteen; luiken voor de onderlichten (open tegen de gevel of dicht)."""
     rng = c.rng
     f, d = 0.12, 0.15
-    y0, y1 = yc - w / 2, yc + w / 2
     if w < 0.35 or h < 0.4:
         return
+    if KIT_LOG:
+        print(f"[KITREQ] venster {style} {w:.2f} {h:.2f}")
+    kit_pick = kit.pick_window(style, w, h) if c.kit_on else None             # bouwset: (onderdeel, sy, sz)
+    y0, y1 = yc - w / 2, yc + w / 2
     # v3: in een bakstenen muur ligt het kozijn REC m terug in een echte uitsparing (finalize snijdt het gat en zet
     # de dagkanten); in vakwerk blijft het in het vlak van de stijlen. `rec` schuift alles wat op de gevel hangt terug.
     base = p.frame
@@ -928,6 +937,64 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
     if brick:
         p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-rec, 0, 0))
         c.openings.append((frame_inv_of(base), y0, y1, z0, z0 + h, rec + 0.02))
+    if kit_pick:
+        kit_window(p, c, kit_pick, yc, z0, w, shutters, brick, rec, open_p)
+    else:
+        _window_geometry(p, c, yc, z0, w, h, style, shutters, rec, open_p, y0, y1, f, d)
+    p.frame = base
+    if brick:
+        p.box(STONE, -rec - 0.03, 0.045, y0 - 0.05, y1 + 0.05, z0 - 0.09, z0 + 0.012, bev="klein")  # onderdorpel natuursteen
+        p.box(c.brick, -0.01, 0.025, y0 - 0.12, y1 + 0.12, z0 + h, z0 + h + 0.2)   # ontlastingsboog (strek)
+    if streak:
+        c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
+
+
+def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
+    """Bouwset: kozijn als plaatsing (c.kit: onderdeel, matrix, schaal (sy, sz)) i.p.v. geometrie; luiken voor de
+    onderlichten dicht of open tegen de gevel, met dezelfde schaal. Zelfde gebruik van de random-reeks als de gewone
+    versie (één trekking voor open/dicht, één per licht voor links)."""
+    rng = c.rng
+    name, sy, sz = pick
+    F = p.frame if p.frame is not None else Matrix.Identity(4)
+    c.kit.append((name, F @ Matrix.Translation((0.0, yc, z0)), (sy, sz)))
+    size = kit.luik_size(name)
+    if not (shutters and size):
+        return
+    style, kw, kh = kit.WINDOWS[name]
+    mull = style in ("kruis", "tweelicht") and kw > 0.7
+    low = [l for l in kit.lights(style, kw, kh) if l[4]]
+    is_open = rng.random() < open_p
+    rx, rz = Matrix.Rotation(math.pi, 4, "X"), Matrix.Rotation(math.pi, 4, "Z")
+    xo = rec + 0.035 if brick else 0.155                                         # open: tegen de gevel (vakwerk: voor de stijlen)
+    if kit.luik_halves(name):                                                    # tweedelig: elke helft naar zijn eigen kant
+        ly0, ly1, lz0, lz1, _ = low[0]
+        rng.random()                                                             # (zelfde trekking als de gewone versie)
+        zc = z0 + (lz0 + lz1) / 2 * sz
+        hw_ = (size[0] - 0.004) / 2 * sy
+        for side in (-1, 1):
+            R = Matrix.Identity(4) if side < 0 else rx                           # hengsels aan de buitenkant
+            if is_open:
+                M = Matrix.Translation((xo, yc + side * (w / 2 + 0.02 + hw_ / 2), zc)) @ rz @ R
+            else:
+                M = Matrix.Translation((0.075, yc + side * (hw_ / 2 + 0.002 * sy), zc)) @ R
+            c.kit.append((kit.luik_name(name) + "_Half", F @ M, (sy, sz)))
+        return
+    lw = size[0] * sy
+    for i, (ly0, ly1, lz0, lz1, _) in enumerate(low):
+        left = (i == 0) if mull else (rng.random() < 0.5)
+        zc = z0 + (lz0 + lz1) / 2 * sz
+        if is_open:
+            if left:
+                M = Matrix.Translation((xo, yc - w / 2 - 0.02 - lw / 2, zc)) @ rz
+            else:
+                M = Matrix.Translation((xo, yc + w / 2 + 0.02 + lw / 2, zc)) @ rz @ rx
+        else:                                                                    # dicht, in het licht
+            M = Matrix.Translation((0.075, yc + (ly0 + ly1) / 2 * sy, zc)) @ (Matrix.Identity(4) if left else rx)
+        c.kit.append((kit.luik_name(name), F @ M, (sy, sz)))
+
+
+def _window_geometry(p, c, yc, z0, w, h, style, shutters, rec, open_p, y0, y1, f, d):
+    rng = c.rng
     p.ring(OAK, -0.02, d, y0, y1, z0, z0 + h, f)
     mull = style in ("kruis", "tweelicht") and w > 0.7
     trans = style in ("kruis", "klooster") and h > 0.9
@@ -960,17 +1027,15 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
                     p.box(IRON, 0.11, 0.12, a0 + 0.02, a0 + (a1 - a0) * 0.7, z0 + f + 0.1, z0 + f + 0.13)
         else:
             p.box(GLASS, gx0, gx1, y0 + f, y1 - f, z0 + f, zt - 0.045)
-    p.frame = base
-    if brick:
-        p.box(STONE, -rec - 0.03, 0.045, y0 - 0.05, y1 + 0.05, z0 - 0.09, z0 + 0.012, bev="klein")  # onderdorpel natuursteen
-        p.box(c.brick, -0.01, 0.025, y0 - 0.12, y1 + 0.12, z0 + h, z0 + h + 0.2)   # ontlastingsboog (strek)
-    if streak:
-        c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
 
 
 def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
-    """v3: in een bakstenen muur staat de deur REC m terug in een uitsparing (zoals de vensters)."""
+    """v3: in een bakstenen muur staat de deur REC m terug in een uitsparing (zoals de vensters).
+    Bouwset: als er een passende deur is (hoogstens 15 % rek), wordt het een plaatsing (c.kit) met schaal."""
     base = p.frame
+    if KIT_LOG:
+        print(f"[KITREQ] deur {kind} {w:.2f} {h:.2f}")
+    c.kit_door = kit.pick_door(kind, w, h) if c.kit_on else None
     if brick:
         p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-REC, 0, 0))
         c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15, REC + 0.02))
@@ -981,6 +1046,14 @@ def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
 def _door(p, c, yc, w, h, kind, z0=0.0):
     """Deur in een dik eiken kozijn met natuurstenen dorpel; losse planken met naden, smeedijzeren hengsels."""
     rng = c.rng
+    pick = getattr(c, "kit_door", None)
+    if pick:
+        name, sy, sz = pick
+        hinge_left = rng.random() < 0.5
+        F = p.frame if p.frame is not None else Matrix.Identity(4)
+        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", F @ Matrix.Translation((0.0, yc, z0)), (sy, sz)))
+        c.kit_door = None
+        return
     fw, fd = 0.15, 0.18
     p.box(OAK, -0.02, fd, yc - w / 2 - fw, yc - w / 2, z0, z0 + h)
     p.box(OAK, -0.02, fd, yc + w / 2, yc + w / 2 + fw, z0, z0 + h)
@@ -1765,12 +1838,14 @@ def house(h, fp):
             merged.bm(*key).from_mesh(me)
             bpy.data.meshes.remove(me)
         plans.append((c, (dx, dy + off)))
+        c.kit = [(nm, Matrix.Translation((dx, dy + off, 0.0)) @ M, sc) for nm, M, sc in c.kit]
     if flip:
         for bm in merged.bms.values():
             bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi, 3, "Z"))
             bm.normal_update()
         for c, _ in plans:
             c.flip = True
+            c.kit = [(nm, Matrix.Rotation(math.pi, 4, "Z") @ M, sc) for nm, M, sc in c.kit]
     for g in fp.get("gardens", []):
         garden(merged, plans[0][0], g)
     return merged, plans
@@ -1853,6 +1928,8 @@ def garden(p, c, g):
 
 def house_one(h, expo):
     c = make_plan(h, expo)
+    c.kit_on = h["id"][-6:] in KIT_HOUSES or "all" in KIT_HOUSES
+    c.kit = []                                       # bouwset: (onderdeel, Matrix) in huiscoördinaten
     p = Part(h["seed"])
     hw, E = c.hw, c.E
     x_side_end = c.xf - (T_WALL if c.brick_front else 0.04)
@@ -2033,33 +2110,52 @@ def finalize(p, c):
                 loop[lay] = weather(c, loop.vert.co, n, mat)
     # vervorming: doorgezakte/scheve nok, gevel op vlucht, scheef huis, ongelijke dakvoet
     span = max(x1r - x0r, 1.0)
-    for (mat, bev), bm in p.bms.items():
+
+    def warp(co, mat=OAK):
         roofish = mat in ROOF_MATS
+        x, y, z = co
+        t = clamp((x - x0r) / span)
+        up = smooth(E - 0.8, E, z)
+        hr = clamp((z - E) / rh)
+        s = math.sin(math.pi * t)
+        dz = -c.sag * s * up * (0.35 + 0.65 * hr)
+        dy = c.ridge_y * s * hr * up + c.lean_y * max(z, 0.0) / (E + rh)
+        dx = c.vlucht * smooth(c.xf - 1.2, c.xf - 0.1, x) * clamp(z / E)
+        if roofish and z < E + 0.4:
+            k = 1.0 - smooth(E - 0.9, E + 0.4, z)
+            ph = c.eave_ph
+            dz += c.eave_amp * k * (math.sin(x * 1.7 + ph[0]) * 0.6 + math.sin(x * 4.3 + ph[1]) * 0.3 +
+                                    math.sin(y * 2.9 + ph[2]) * 0.3)
+        # v3: niets is recht. Eén vloeiend vervormingsveld voor alle onderdelen samen (muren, kozijnen en balken
+        # golven mee, er ontstaan geen kieren); de voet blijft staan (aansluiting op de grond en de buren).
+        a, ph = c.warp_amp, c.warp_ph
+        k = smooth(-0.2, 1.4, z)
+        dx += a * k * (0.6 * math.sin(y * 1.3 + z * 0.7 + ph[0]) + 0.4 * math.sin(z * 1.9 + ph[1]))
+        dy += a * k * (0.6 * math.sin(x * 1.1 + z * 0.8 + ph[2]) + 0.4 * math.sin(z * 2.3 + ph[3]))
+        dz += a * 0.5 * k * (0.5 * math.sin(x * 0.9 + ph[4]) + 0.5 * math.sin(y * 1.7 + ph[5]))
+        if mat == REED:                                                      # rietdek: zachte bulten en kuilen
+            dz += 0.04 * math.sin(x * 2.1 + ph[6]) * math.sin(z * 1.6 + y * 0.9 + ph[7])
+        return Vector((x + dx, y + dy, z + dz))
+
+    for (mat, bev), bm in p.bms.items():
         for v in bm.verts:
-            x, y, z = v.co
-            t = clamp((x - x0r) / span)
-            up = smooth(E - 0.8, E, z)
-            hr = clamp((z - E) / rh)
-            s = math.sin(math.pi * t)
-            dz = -c.sag * s * up * (0.35 + 0.65 * hr)
-            dy = c.ridge_y * s * hr * up + c.lean_y * max(z, 0.0) / (E + rh)
-            dx = c.vlucht * smooth(c.xf - 1.2, c.xf - 0.1, x) * clamp(z / E)
-            if roofish and z < E + 0.4:
-                k = 1.0 - smooth(E - 0.9, E + 0.4, z)
-                ph = c.eave_ph
-                dz += c.eave_amp * k * (math.sin(x * 1.7 + ph[0]) * 0.6 + math.sin(x * 4.3 + ph[1]) * 0.3 +
-                                        math.sin(y * 2.9 + ph[2]) * 0.3)
-            # v3: niets is recht. Eén vloeiend vervormingsveld voor alle onderdelen samen (muren, kozijnen en balken
-            # golven mee, er ontstaan geen kieren); de voet blijft staan (aansluiting op de grond en de buren).
-            a, ph = c.warp_amp, c.warp_ph
-            k = smooth(-0.2, 1.4, z)
-            dx += a * k * (0.6 * math.sin(y * 1.3 + z * 0.7 + ph[0]) + 0.4 * math.sin(z * 1.9 + ph[1]))
-            dy += a * k * (0.6 * math.sin(x * 1.1 + z * 0.8 + ph[2]) + 0.4 * math.sin(z * 2.3 + ph[3]))
-            dz += a * 0.5 * k * (0.5 * math.sin(x * 0.9 + ph[4]) + 0.5 * math.sin(y * 1.7 + ph[5]))
-            if mat == REED:                                                      # rietdek: zachte bulten en kuilen
-                dz += 0.04 * math.sin(x * 2.1 + ph[6]) * math.sin(z * 1.6 + y * 0.9 + ph[7])
-            v.co = Vector((x + dx, y + dy, z + dz))
+            v.co = warp(v.co, mat)
         bm.normal_update()
+    # bouwset: elke plaatsing volgt het vervormingsveld (positie + draaiing uit twee korte assen)
+    moved = []
+    for name, M, sc in c.kit:
+        o = M.translation.copy()
+        R = M.to_3x3()
+        do = warp(o)
+        ex = warp(o + R @ Vector((0.3, 0.0, 0.0))) - do
+        ez = warp(o + R @ Vector((0.0, 0.0, 0.3))) - do
+        X = ex.normalized()
+        Z = (ez - X * ez.dot(X)).normalized()
+        Y = Z.cross(X)
+        Mn = Matrix((X, Y, Z)).transposed().to_4x4()
+        Mn.translation = do
+        moved.append((name, Mn, sc))
+    c.kit = moved
 
 
 def collision(coll, c, off=(0.0, 0.0), start=0):
@@ -2118,6 +2214,8 @@ def build(max_n=None, only=None, out=OUT):
     print(f"[EW] voetprints: {sum(1 for f in fps.values() if f['trims'])} bijgesneden, weggelaten: {dropped}, "
           f"tuinen: {sum(len(f.get('gardens', [])) for f in fps.values())}")
     stats = {}
+    kit_data = json.loads(KIT_JSON.read_text(encoding="utf-8")) if KIT_JSON.exists() else {}
+    kit_data.pop("_uitleg", None)
     for h in houses:
         coll = bpy.data.collections.new(f"SM_Huis_{h['id'][-6:]}")
         bpy.context.scene.collection.children.link(coll)
@@ -2128,8 +2226,21 @@ def build(max_n=None, only=None, out=OUT):
         for c, off in plans:
             n_ucx += collision(coll, c, off, n_ucx)
             stats[c.facade] = stats.get(c.facade, 0) + 1
+        pieces = [{"m": f"SM_Kit_{nm}", "t": [round(v, 4) for v in M.translation],
+                   "x": [round(v, 5) for v in M.col[0][:3]], "z": [round(v, 5) for v in M.col[2][:3]],
+                   "s": [round(sc[0], 4), round(sc[1], 4)]}
+                  for c, _ in plans for nm, M, sc in c.kit]
+        if pieces:
+            kit_data[coll.name] = pieces
+        else:
+            kit_data.pop(coll.name, None)
         coll["ew_plan"] = " + ".join(f"{c.facade}|{c.roof}|{c.storeys} lagen|{c.role or '-'}|deur={c.door_kind}|"
                                      f"vrij={''.join(k for k in 'lrb' if c.expo[k])}|ouderdom={c.age}" for c, _ in plans)
+    KIT_JSON.write_text(json.dumps({"_uitleg": "hattem_houses.py: per huis de bouwset-onderdelen (kit_houses_1535.py); "
+                                    "t = plek (m, huiscoördinaten Blender: X straat, Y, Z), x/z = assen van het onderdeel, "
+                                    "s = schaal langs de eigen y en z (rek naar de echte maat)",
+                                    **dict(sorted(kit_data.items()))}, indent=0), encoding="utf-8")
+    print(f"[EW] bouwset: {sum(len(v) for v in kit_data.values())} onderdelen op {len(kit_data)} huizen -> {KIT_JSON}")
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
     print(f"[EW] {len(houses)} huizen -> {out} in {time.time() - t0:.0f} s; gevels: {stats}")
@@ -2137,6 +2248,9 @@ def build(max_n=None, only=None, out=OUT):
 
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--kit" in argv:
+        KIT_HOUSES.clear()
+        KIT_HOUSES.update(argv[argv.index("--kit") + 1].split(","))
     build(int(argv[argv.index("--max") + 1]) if "--max" in argv else None,
           set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None,
           Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT)

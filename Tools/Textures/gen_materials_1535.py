@@ -7,7 +7,7 @@ Genereert historische oppervlakken voor 1535 als PBR-texturen (naadloos herhalen
   Tufsteen         romaanse kerktoren: grijsbeige blokken in onregelmatige lagen
   Leien            rechthoekige leien (kerkdaken)
   Zandsteen        Bentheimer zandsteen (omlijstingen, afdekkingen)
-  IJzer, Aardewerk, Linnen   rekwisieten; Ruis = T_Ruis (variatie op grote schaal)
+  IJzer, Lood, Aardewerk, Linnen   rekwisieten / glas-in-lood (bouwset huizen); Ruis = T_Ruis (variatie op grote schaal)
 Riet, Pannen, Leien en Zandsteen zijn sinds v2 (2026-11-07) vervangen door fotoscans
 (Tools/Textures/download_building_textures.py); de versies hier blijven de terugval als een fotoscan ontbreekt.
 
@@ -493,6 +493,22 @@ def iron(seed=61):
     save("IJzer", col, height, rough, [size, size], 1.0, metal=np.clip(1.0 - rust_m * 1.2, 0, 1))
 
 
+def lead(seed=65):
+    """Lood (glas-in-lood, 2026-11-18 bouwset huizen): dof blauwgrijs, wit uitgeslagen (loodcarbonaat) in vlekken en
+    randjes, fijne krasjes; nauwelijks metaalglans (geoxideerd). Tegel 0,25 m: de strips zijn maar 7 mm breed."""
+    rng = np.random.default_rng(seed)
+    size = 0.25
+    fine = tile_noise((RES, RES), 2, rng)
+    blot = np.clip((tile_noise((RES, RES), 25, rng) - 0.55) * 2.5, 0, 1)
+    white = np.clip((tile_noise((RES, RES), 6, rng) - 0.62) * 4.0, 0, 1) * (0.4 + 0.6 * blot)
+    base = srgb_to_lin((88, 92, 98)) * (0.85 + 0.25 * fine[..., None])
+    oxide = srgb_to_lin((168, 170, 166)) * (0.9 + 0.2 * fine[..., None])
+    col = base * (1 - white[..., None]) + oxide * white[..., None]
+    height = (fine * 0.5 + white * 0.5) * (RES / 100) * 0.25
+    rough = 0.62 + 0.25 * white + 0.08 * fine
+    save("Lood", col, height, rough, [size, size], 1.0, metal=np.clip(0.35 - white * 0.3, 0, 1))
+
+
 def pottery(seed=71):
     """Roodbakkend aardewerk met (deels) loodglazuur: oranjebruin, glanzende geelgroene glazuurvlekken, gebruikssporen."""
     rng = np.random.default_rng(seed)
@@ -521,6 +537,7 @@ def linen(seed=81):
 
 MAKERS = {
     "IJzer": iron,
+    "Lood": lead,
     "Aardewerk": pottery,
     "Linnen": linen,
     "Tufsteen": tuff,

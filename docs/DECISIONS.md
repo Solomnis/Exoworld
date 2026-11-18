@@ -58,3 +58,24 @@
   script te schrijven) en een dialoog-plugin (te vroeg; past pas bij het ontwerp van fase 6).
 - **Fase 6** vervangt dit of neemt het op: de profielnamen en de feitvoorwaarden blijven bruikbaar als invoer. Teksten zijn
   nu `FText::FromString` (niet vertaalbaar); bij packaging moet `EWGesprekken.json` mee gestaged worden (nog regelen).
+
+## 2026-11-18 — Huizen half-modulair: bouwset (kit) + instanties, muren en daken blijven per huis
+- **Vraag gebruiker:** "huizen modulair maken zodat je beter kan focussen op de details? ... ieder huis een eigen
+  bestand?" Prioriteit van de gebruiker: **hoog realisme**.
+- **Keuze:** terugkerende onderdelen (kozijnen met glas-in-lood, luiken, deuren; later korbelen, schoorstenen,
+  dakkapellen, muurankers ...) worden één keer heel gedetailleerd gemaakt in een bouwset
+  (`Tools/Blender/generators/kit_houses_1535.py` -> `Art/Blender/Era1500/Architecture/Kit_Huizen_1535.blend`, elk onderdeel
+  een eigen asset `SM_Kit_*`, 3-5 varianten). Muren, vakwerk en daken blijven per huis gegenereerd (eigen maat,
+  doorzakking, scheefstand). `hattem_houses.py` zet bij kit-huizen geen eigen kozijnen/deuren meer neer maar schrijft per
+  huis een plaatsingslijst (`Art/Terrain/Hattem_1535/huizen_kit.json`), waarbij elke plek de vervorming van het huis volgt
+  (positie + draaiing uit het vervormingsveld). In Unreal: `AEWModularBuilding` (ExoworldWorld) met per onderdeel een
+  InstancedStaticMeshComponent, vastgemaakt aan het huis-actor.
+- **Eén bestand per huis?** Niet nodig: in Unreal is elk huis al een eigen asset (`SM_Huis_*`), de .blend is alleen
+  scriptuitvoer. De winst zit in hergebruik: één kozijn in het geheugen, honderden keren getoond -> meer detail per
+  onderdeel voor hetzelfde budget (nu 472 MB aan unieke huismeshes).
+- **Niet gekozen:** Packed Level Actors (eerst voorgesteld): een eigen actor met lijsten past beter bij onze
+  scriptgedreven opzet (zelfde patroon als `AEWScatterCell`, lijsten opslaan, componenten bij het bouwen/BeginPlay maken)
+  en vraagt geen level-asset per huis. Ook niet: alles in Blender samenvoegen (geen geheugenwinst).
+- **Proef eerst** op vakwerkhuizen met leem (005835, 005886, 005829, 005939); pas daarna alle huizen.
+  Bekend nadeel: de verwering (vertexkleur, ouderdom per huis) is per onderdeel gelijk -> later per instantie
+  (PerInstanceCustomData) als het opvalt.

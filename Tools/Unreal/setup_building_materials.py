@@ -486,9 +486,9 @@ PHOTO = {
     "Kalk": ((0.95, 0.93, 0.88), None),
 }
 GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",
-             "Linnen")
+             "Linnen", "Lood")
 # rekwisieten: geen verwering (static switch uit)
-ZONDER_VERWERING = {"IJzer", "Aardewerk", "Linnen"}
+ZONDER_VERWERING = {"IJzer", "Aardewerk", "Linnen", "Lood"}
 
 
 def photo_textures(sources):
@@ -529,7 +529,7 @@ def main():
     # (alleen voor de gegenereerde texturen; fotoscans schuiven vrij)
     modules = {"Baksteen_Klein": (0.24, 0.12), "Baksteen_Groot": (0.30, 0.18), "Pannen": (0.20, 0.28), "Riet": (0.0, 0.0),
                "Tufsteen": (0.0, 0.0), "Leien": (0.0, 2.0 / 14), "Zandsteen": (0.0, 0.0),
-               "IJzer": (0.0, 0.0), "Aardewerk": (0.0, 0.0), "Linnen": (0.0, 0.0)}
+               "IJzer": (0.0, 0.0), "Aardewerk": (0.0, 0.0), "Linnen": (0.0, 0.0), "Lood": (0.0, 0.0)}
     for name, (tex, size) in gen.items():
         instance(f"MI_{name}", master, tex, size, module=modules[name], nat=NAT.get(name, (1.0, 1.0)),
                  verwering=name not in ZONDER_VERWERING)

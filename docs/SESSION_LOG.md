@@ -4,6 +4,35 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-18 — Sessie 30: huizen half-modulair (bouwset), proef op 4 vakwerkhuizen
+- Gebruiker: fps voor later; "huizen modulair ... ieder huis een eigen bestand?"; "hoge realisme het belangrijkst".
+  Keuze en redenen in DECISIONS.md (bouwset + instanties, muren/daken per huis; geen bestand per huis nodig).
+- **`kit_houses_1535.py`** -> `Art/Blender/Era1500/Architecture/Kit/Kit_Huizen_1535.blend`, 60 onderdelen `SM_Kit_*`:
+  kozijnen als verstek-loft van een profiel (sponning, fases), middenstijl/kalf, toognagels, duimen; glas-in-lood met
+  losse ruitjes (9,5 x 13,5 cm, tot 1,2 graad scheef) en loodstrips als geometrie, brugstaven; luiken (breed -> `_Half`);
+  deuren L/R met V-naden, hengsels, spijkerrijen, ring, sleutelschild, drempel. Hout MI_Eikenbalk (nerf langs het stuk).
+- **Glas-truc:** M_EW_GlasInLood tekent lood uit de UV's; kit-glas heeft alle UV's op (0,0636; 0) = midden van een ruit,
+  dus geen getekend lood (het lood is geometrie) en de kaarsgloed blijft. **Nieuw `MI_Lood`** (gen_materials_1535.py
+  `lead`, setup_building_materials.py): dof blauwgrijs met witte uitslag (MI_IJzer roestte).
+- **Maten:** eerst vaste maten -> vensters te klein in de vakken. `EW_KIT_LOG=1 hattem_houses.py --kit -` logt alle
+  gevraagde maten (4934); catalogus = basismaten waarmee elke vraag met hoogstens 15 % rek past (STRETCH); het huis
+  plaatst met schaal (1, sy, sz). Kruis 10, klooster 10, tweelicht 9, enkel 5 maten; deuren 4.
+- **`hattem_houses.py`:** `KIT_HOUSES`/`--kit`; window()/door() maken bij kit-huizen een plaatsing (matrix + schaal);
+  finalize: de vervorming als functie `warp`, elke plaatsing volgt het veld (positie + assen); schrijft
+  `Art/Terrain/Hattem_1535/huizen_kit.json`. Gewone huizen bit-gelijk nagerekend (005824, 006370).
+- **Unreal:** `AEWModularBuilding` (ExoworldWorld, ISM per onderdeel, geen botsing, patroon AEWScatterCell),
+  `Tools/Unreal/setup_hattem_kit.py` (HuisKit_<id> op de plek van Huis_<id>; Blender -> UE: y spiegelen, x100,
+  `make_rot_from_xz`). Lookdev: `Tools/Blender/lookdev_kit.py`, `lookdev_houses.py --kit <kit.blend>`.
+- **Gevonden:** (1) open luik van een breed licht hing voor het buurvenster -> tweedelig zoals de oude code.
+  (2) import `--filter SM_Huis_` importeerde 242 huizen: hun FBX in Art/Export was nieuwer dan Unreal (oude export nooit
+  geïmporteerd); nu gelijk met de bron. (3) 6 oude assets `SM_Kit_Luik_Klooster_*` (zonder _Half) zijn wees in Content.
+- Proef in het spel (Hattem 10 uur): onderdelen op hun plek, glas weerspiegelt per ruitje anders. Huis-meshes 17-31 %
+  minder driehoeken, bouwset 15 MB eenmalig.
+- **Les:** opnames in smalle straten: camera op 2,5-4,5 m van de gevel met groothoek (fov 90), anders sta je in het buurhuis.
+- Volgende: gebruiker beoordeelt; daarna alle huizen en de volgende onderdelen.
+
+---
+
 ## 2026-11-18 — Sessie 29: watermolen v3 (stap 5 van 5)
 - **Gevonden:** `hattem_watermill.py` v1 startte niet meer sinds kerk v3 (`bm_to_object` en `Group()` zonder Part zijn weg).
   Dat geldt ook voor 6 andere generators -> nieuw roadmappunt "Generators repareren na kerk v3" (volgende stap).

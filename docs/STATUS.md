@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-18 (sessie 29)
+**Laatst bijgewerkt:** 2026-11-18 (sessie 30)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -227,6 +227,13 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-18 (sessie 30):** fps uitgesteld (gebruiker). **Huizen half-modulair, proef klaar** (DECISIONS 2026-11-18):
+bouwset `kit_houses_1535.py` (60 onderdelen) -> proefhuizen 005835/005886/005829/005939 met `AEWModularBuilding`
+(`HuisKit_<id>`) in L_Hattem_1535, in het spel bekeken. Opnieuw: `kit_houses_1535.py` -> `hattem_houses.py --only <ids> --out
+Art/Blender/Era1500/Architecture/Hattem_Huizen_KitProef.blend` -> `Export-BlenderAssets.ps1` (beide .blend) -> editor
+`-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Kit_;py @Tools/Unreal/import_assets.py --filter SM_Huis_;py
+@Tools/Unreal/setup_hattem_kit.py;QUIT_EDITOR"`. **Volgende:** gebruiker beoordeelt de proef; daarna alle huizen met de
+bouwset (`hattem_houses.py --kit all`) en de volgende onderdelen (korbelen, schoorstenen, dakkapellen ...).
 **Stand 2026-11-18 (sessie 29):** stap 5 **watermolen v3** klaar en in het spel bekeken (SESSION_LOG sessie 29); daarmee is
 het blok "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" af. Opnieuw: `hattem_watermill.py` ->
 `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Watermolen.blend` -> editor

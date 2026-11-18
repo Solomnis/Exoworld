@@ -298,7 +298,8 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       weg via `EWGaspCVars.cpp` (winst deels meetruis: runs verschillen tot 7 fps, nu A-B-A binnen één run).
 - [x] *(2026-11-14)* **Stap 3b:** GPU-varianten A/B (VSM-bias, Nanite, Lumen-probes, wolkenstappen): binnen de ruis.
       Alleen TSR 58% helpt (lopend 52 -> 56 fps) -> **keuze gebruiker** (scherpte in beweging).
-- [ ] **Stap 3 naar 60 fps los:** TSR (2,5 ms), Lumen-probes (1,5 ms), wolken (1,2 ms) — elk met een voor/na-opname
+- [ ] *(2026-11-18, gebruiker: "laat de fps nu maar voor later" -> uitgesteld tot na de modulaire huizen; samen met de
+      prestatiemeting M2)* **Stap 3 naar 60 fps los:** TSR (2,5 ms), Lumen-probes (1,5 ms), wolken (1,2 ms) — elk met een voor/na-opname
       beoordelen; 1% low (~37 fps) verbeteren; eventueel een lichtere NPC-AnimBP.
 
 #### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
@@ -402,7 +403,24 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             voorgevel met minder vensterassen, topgevel max. 2 per rij). Vellen: `docs/lookdev/vergelijk_r3_*.jpg`.
             Doorgeschoven naar stap 4 (decals/texturen): krimpscheuren in leem, herstelvlakken in baksteen; naar stap 5
             (displacement): golvende holle pannen.
-      - [ ] **Stap 2, modulaire kit** (nog niet begonnen: ronde 1 zit in de generator, niet in losse onderdelen).
+      - [ ] **Stap 2, modulaire kit** (**bezig**, gebruiker 2026-11-18: "was het ook niet een idee om huizen modulair te
+            maken ... voor mij is hoge realisme het belangrijkst"; keuze in DECISIONS.md: half-modulair).
+            1. [x] *(2026-11-18)* Bouwset v1 `kit_houses_1535.py` -> `Kit/Kit_Huizen_1535.blend`: 34 kozijnen (kruis,
+               klooster, tweelicht, enkel; basismaten uit alle gevraagde maten van de stad, hoogstens 15 % rek), 18 luiken
+               (brede luiken zonder middenstijl tweedelig, `_Half`), 8 deuren (plank, bovenlicht, onderdeur; L/R). Gefaseerde kozijnen met sponning, toognagels, duimen;
+               glas-in-lood met losse, iets scheve ruitjes en loodstrips als geometrie (nieuw `MI_Lood`), brugstaven;
+               deuren met V-naden, hengsels, spijkerrijen, ring, sleutelschild, uitgesleten drempel.
+               Lookdev `Tools/Blender/lookdev_kit.py`; `lookdev_houses.py --kit` toont de onderdelen op de huizen.
+            2. [x] *(2026-11-18)* `hattem_houses.py`: kit-huizen (`KIT_HOUSES`, `--kit`) schrijven plaatsingen naar
+               `huizen_kit.json` (volgen de vervorming van het huis, schaal = rek); gewone huizen bleven bit-gelijk.
+               C++ `AEWModularBuilding` (instanties), `Tools/Unreal/setup_hattem_kit.py`.
+            3. [x] *(2026-11-18)* Proef in het spel bekeken (005835, 005886, 005829; 155 onderdelen): alles op zijn plek,
+               glas-in-lood weerspiegelt per ruitje anders. Vellen `docs/lookdev/huizen_kit_v1.jpg`,
+               `huizen_kit_proef_oud_nieuw.jpg`, `huizen_kit_proef_spel.jpg`. Huis-meshes 17-31 % minder driehoeken; bouwset
+               15 MB (één keer). Echte geheugenmeting volgt bij alle huizen.
+            3b. [ ] Gebruiker beoordeelt de proef.
+            4. [ ] Daarna: alle huizen met de bouwset; volgende onderdelen (korbelen, balkkoppen, schoorstenen, dakkapellen,
+               muurankers, luifels); verwering per instantie (ouderdom per huis) als het opvalt.
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
             set dressing rond de huizen.
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*

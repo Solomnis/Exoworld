@@ -8,6 +8,7 @@ en naast de referentiefoto's in Art/Reference/Huizen_1535/ gelegd.
 Gebruik:
   blender -b <huizen.blend> --factory-startup -P Tools/Blender/lookdev_houses.py -- --houses 005835,005824
           --out <map> [--tag v2] [--views driekwart,front,detail,dakvoet,achter] [--samples 48] [--res 1280x860] [--cpu]
+          [--kit Art/Blender/Era1500/Architecture/Kit/Kit_Huizen_1535.blend]   (bouwset-onderdelen erbij, huizen_kit.json)
 Uitvoer: <map>/<tag>_<huis>_<view>.png en per huis een contactvel <map>/<tag>_<huis>_vel.jpg (ImageMagick `magick montage`).
 Vergelijken (voor/na naast elkaar):  python Tools/Scripts/lookdev_compare.py <map> v2 v3
 
@@ -21,7 +22,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 GEN = ROOT / "Art/Textures/Era1500"
@@ -32,7 +33,7 @@ VC = "Verwering"
 SOURCES = {
     "MI_Baksteen_Klein": ("gen", "Baksteen_Klein"), "MI_Baksteen_Groot": ("gen", "Baksteen_Groot"),
     "MI_Eiken": ("scan", "Eiken"), "MI_Leem": ("scan", "Leem"), "MI_Riet": ("scan", "Riet"),
-    "MI_Pannen": ("scan", "Pannen"), "MI_Zandsteen": ("scan", "Zandsteen"), "MI_IJzer": ("gen", "IJzer"),
+    "MI_Pannen": ("scan", "Pannen"), "MI_Zandsteen": ("scan", "Zandsteen"), "MI_IJzer": ("gen", "IJzer"), "MI_Lood": ("gen", "Lood"),
     "MI_GlasInLood": ("vlak", (0.02, 0.03, 0.03), 0.12, 0.0), "MI_Vlechtwerk": ("vlak", (0.16, 0.11, 0.07), 0.9, 0.0),
     "MI_Kalk": ("scan", "Kalk"), "MI_Eikenbalk": ("scan", "Eikenbalk"),
     "MI_Tufsteen": ("gen", "Tufsteen"), "MI_Leien": ("scan", "Leien"),
@@ -275,6 +276,25 @@ def views_for(mn, mx):
     }
 
 
+def load_kit(kit_blend):
+    """--kit <Kit_Huizen_1535.blend>: haalt de bouwset-onderdelen erbij (materialen naar die van dit bestand) en geeft de
+    plaatsingen per huis uit Art/Terrain/Hattem_1535/huizen_kit.json terug."""
+    import json
+    place = json.loads((ROOT / "Art/Terrain/Hattem_1535/huizen_kit.json").read_text(encoding="utf-8"))
+    place.pop("_uitleg", None)
+    need = sorted({pc["m"] for v in place.values() for pc in v})
+    with bpy.data.libraries.load(str(Path(kit_blend).resolve()), link=False) as (src, dst):
+        dst.collections = [n for n in src.collections if n in need]
+    for c in dst.collections:
+        for o in c.all_objects:
+            for slot in o.material_slots:
+                base = slot.material.name.split(".")[0] if slot.material else None
+                if base and base != slot.material.name and base in bpy.data.materials:
+                    slot.material = bpy.data.materials[base]
+    print(f"[EW] lookdev: bouwset {len(dst.collections)} onderdelen geladen")
+    return place
+
+
 def main():
     houses = arg("--houses", "").split(",")
     out = Path(arg("--out", str(ROOT / "Saved/Lookdev"))).resolve()
@@ -283,6 +303,7 @@ def main():
     res = tuple(int(v) for v in arg("--res", "1280x860").split("x"))
     out.mkdir(parents=True, exist_ok=True)
     sc, cam = setup_scene(int(arg("--samples", "48")), res, flag("--cpu"))
+    kit_place = load_kit(arg("--kit")) if arg("--kit") else {}
     for m in bpy.data.materials:
         if m.name.startswith("MI_"):
             build_material(m)
@@ -299,6 +320,18 @@ def main():
         parts = [o for o in coll.objects if o.type == "MESH" and not o.name.startswith("UCX")]
         for o in parts:
             o.hide_render = False
+        kit_objs = []
+        for pc in kit_place.get(coll.name, []):                  # bouwset-onderdelen als collectie-instanties
+            e = bpy.data.objects.new("kit", None)
+            e.instance_type = "COLLECTION"
+            e.instance_collection = bpy.data.collections[pc["m"]]
+            X, Z = Vector(pc["x"]), Vector(pc["z"])
+            sy, sz = pc.get("s", (1.0, 1.0))
+            M = Matrix((X, Z.cross(X) * sy, Z * sz)).transposed().to_4x4()
+            M.translation = Vector(pc["t"])
+            e.matrix_world = M
+            sc.collection.objects.link(e)
+            kit_objs.append(e)
         dg = bpy.context.evaluated_depsgraph_get()
         tris = 0
         bb = []
@@ -322,6 +355,8 @@ def main():
             files.append(sc.render.filepath)
         print(f"[EW] lookdev: {hid} {tag}: {tris} driehoeken (na modifiers), {coll.get('ew_plan')}")
         bpy.data.objects.remove(fig)
+        for e in kit_objs:
+            bpy.data.objects.remove(e)
         for o in parts:
             o.hide_render = True
         try:
