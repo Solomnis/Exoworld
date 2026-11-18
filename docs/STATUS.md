@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-17 (sessie 27)
+**Laatst bijgewerkt:** 2026-11-18 (sessie 28)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-18) **Kerk v3** (zie `docs/lookdev/kerk_v3_voor_na.jpg` en `kerk_v3_spel.jpg`): loop om de Sint-Andreaskerk.
+  Nieuw: plint, gootlijst, schuine vensterdagkanten met ijzeren staven, plankendeuren met hengsels, ruwe tufsteen en
+  steigergaten in de toren, galmborden, een dakruiter met klokje op het schip, kruisen en een haan. Past de dakruiter
+  (een aanname, niet uit een bron), en is de toren niet te 'pokdalig' door de uitstekende tufblokken?
 - (2026-11-17) **Scherpere textures in de hele stad** (zie `docs/lookdev/streaming_put_voor_na.jpg`): een engine-fout liet
   textures van huizen, muren en rekwisieten soms op een lage resolutie staan (de roze put op de Markt). Opgelost met
   `ew.StreamAudit`. Merk je dat gevels of daken nu scherper zijn, of zie je ergens nog een wazige vlek? Zeg waar.
@@ -223,6 +227,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-18 (sessie 28):** stap 4 **kerk v3** klaar en in het spel bekeken (SESSION_LOG sessie 28). Opnieuw:
+`hattem_church.py` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Kerk.blend` -> editor
+`-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Kerk_;QUIT_EDITOR"` (de actor blijft staan). Volgende: stap 5
+**watermolen v3** (`hattem_watermill.py`).
 **Stand 2026-11-17 (sessie 27):** roadmap 3b **texture streaming** klaar (engine-fout, oplossing `EWStreamingAudit.cpp`,
 zie SESSION_LOG sessie 27). Volgende: stap 4 **kerk v3** (`hattem_church.py`), dan 5 watermolen v3.
 **Stand 2026-11-16 (sessie 26):** stap 3 **rekwisieten v3** klaar en in het spel bekeken (SESSION_LOG sessie 26).

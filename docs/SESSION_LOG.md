@@ -4,6 +4,27 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-18 — Sessie 28: kerk v3 (stap 4 van 5)
+- **`hattem_church.py` v3** gebruikt nu `hattem_walls.Part` + `finish` (zoals het kasteel): Bevel/Weighted Normal, vertexkleur
+  'Verwering' (vuil onderaan, mos op dorpels en aan de noordkant, zwarte korst op tufsteen, leien met mosvlekken), een
+  vloeiende vervorming (4,5 cm) en doorgezakte nokken (`ROOF_SAG`: schip 11 cm, toren 5, Mariakapel 6; lessenaarsdaken
+  zakken tussen de spanten). Maten, draaipunt en de 6 grote UCX-vormen zijn gelijk aan v1 (nu 111 UCX met plintstukken).
+- Nieuw: plint met waterlijst (open bij de deuren; de tufsteen torenplint blokkeerde in v1 het westportaal), gootlijst met
+  klossen, schuine dagkanten (extra snijvorm), brugstaven, oculus, plankendeuren met hengsels/ring/drempel, tufblokken en
+  steigergaten in de toren, galmborden, dakruiter (aanname), kruisen, haan, loden nokken.
+- **Lookdev:** `Tools/Blender/lookdev_church.py -- --tag v1|v3` (5 vaste camera's); v1 bewaard als
+  `Saved/Lookdev/Kerk/Hattem_Kerk_v1.blend` (lokaal). Vellen `docs/lookdev/kerk_v3_voor_na.jpg`, `kerk_v3_spel.jpg`.
+- **Gevonden en opgelost:** (1) muren verdwenen na de boolean: de schuine dagkant overlapt de rechte snijvorm -> EXACT met
+  `use_self`. (2) schaduwvegen op de bakstenen toren: lange dunne driehoeken rond de steigergaten, na de vervorming niet vlak
+  -> snijraster in x, y en z (1,5 m). (3) 60k nul-vlakjes in zandsteen door het raster door maaswerk -> alleen baksteen/tuf/
+  leien in drie richtingen, zandsteen alleen horizontaal (dagkanten moeten met de baksteen meebuigen), hout/ijzer/glas niet.
+  De resterende nul-vlakjes (validator-waarschuwing) komen van de afschuining op kleine stukjes; Nanite laat ze vallen.
+  (4) in het spel: een zandstenen zuiltje tussen de galmgaten lag in het muurvlak (lichte streep) -> weg.
+- Unreal: 1 geïmporteerd, 0 mislukt, 356k driehoeken; opnames in `-game` met `ew.Cam` (Hattem 10 uur).
+- Volgende: stap 5 watermolen v3.
+
+---
+
 ## 2026-11-17 — Sessie 27: texture streaming (roadmap 3b)
 - **Symptoom:** de bakstenen put op de Markt bleef in `-game` een roze/wazige vlek. `InvestigateTexture T_Baksteen_Groot_D`
   bij de put: gewenst 64x64 (mip 7), en de put stond niet bij de verwijzingen (alleen het plakkaat bij de Dijkpoort).

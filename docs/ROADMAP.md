@@ -520,7 +520,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                `EWStreamingAudit.cpp` meldt de statische meshes van een cel 6 s na het laden opnieuw aan (`ew.StreamAudit`,
                standaard 1). Put nu 256x256 i.p.v. 64x64 (`docs/lookdev/streaming_put_voor_na.jpg`); geen meetbaar
                fps-verschil (4 runs om en om). Diagnose-commando: `ew.StreamDebug <meshnaam> [refresh]`.*
-            4. [ ] **Kerk v3** (`hattem_church.py`).
+            4. [x] **Kerk v3** (`hattem_church.py`).
+               *Gedaan 2026-11-18: zelfde maten, draaipunt en collision; afwerking zoals muren/kasteel (Bevel, Weighted
+               Normal, vertexkleur 'Verwering', vloeiende vervorming, doorgezakte nokken van schip, toren en Mariakapel).
+               Nieuw: zandstenen plint met waterlijst (open bij de deuren), gootlijst met klossen (niet boven de vensters),
+               schuine dagkanten, ijzeren brugstaven, oculus in het maaswerk, scheve lekdorpels; deuren van losse eiken
+               planken met hengsels, ring en uitgesleten drempel; toren met ruwe tufblokken, steigergaten, galmborden,
+               kruis en haan; dakruiter met klokje en haan op het schip (aanname), kruisen op koor en Mariakapel, loden
+               nokken. Lookdev `Tools/Blender/lookdev_church.py`; vellen `docs/lookdev/kerk_v3_voor_na.jpg` en
+               `kerk_v3_spel.jpg`. 356k driehoeken (Nanite). Nog niet: glas-in-lood (eigen roadmappunt), interieur.*
             5. [ ] **Watermolen v3** (`hattem_watermill.py`).
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
