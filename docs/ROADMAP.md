@@ -486,7 +486,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             (geen munten in de inventaris), het feit TolBetaald blijft voor altijd staan, de wacht houdt je niet echt tegen,
             gesproken stemmen; de rest komt met het dialoogsysteem (fase 6).*
             Opnames: `docs/lookdev/poorten_v4_slot_dorp.jpg`.
-      - [ ] Bruggen, beschoeiing, rekwisieten, kerk en molen v3. *(opgedeeld 2026-11-16, in deze volgorde; per stap een
+      - [x] Bruggen, beschoeiing, rekwisieten, kerk en molen v3. *(alle 5 stappen klaar 2026-11-18; opgedeeld 2026-11-16, in deze volgorde; per stap een
             voor/na-vel in `docs/lookdev/`)*
             1. [x] **Bruggen v3** (`hattem_bridges.py`): gehakte, kromme eiken balken met nerf (`MI_Eikenbalk`), palen
                scheef en ongelijk, dekplanken ongelijk breed/dik met kieren, dek zakt tussen de jukken, uitgesleten
@@ -529,7 +529,24 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                kruis en haan; dakruiter met klokje en haan op het schip (aanname), kruisen op koor en Mariakapel, loden
                nokken. Lookdev `Tools/Blender/lookdev_church.py`; vellen `docs/lookdev/kerk_v3_voor_na.jpg` en
                `kerk_v3_spel.jpg`. 356k driehoeken (Nanite). Nog niet: glas-in-lood (eigen roadmappunt), interieur.*
-            5. [ ] **Watermolen v3** (`hattem_watermill.py`).
+            5. [x] **Watermolen v3** (`hattem_watermill.py`).
+               *Gedaan 2026-11-18: zelfde maten, draaipunt en drie grote UCX-vormen (nu 25 UCX met jukken, lager,
+               drempel, molensteen); afwerking via `hattem_walls.finish`. Rietdak als pakket van 35 cm met bulten, golvende
+               dakvoet en doorzakkende nok, nok van graszoden, eiken windveren; muur als één romp (geen naad bij de
+               topgevel); plint van veldkeien in kalkmortel; plankendeur, schuine dagkanten, lekdorpels, muurankers,
+               hijsbalk met katrol/touw/haak, schoorsteen met kop. Rad: velgen uit overlappende velgstukken met bouten,
+               gehakte armen, 32 schoepen + bodemplanken, achtkante as met banden, lagerpijler. Goot: losse planken met
+               kieren en spijkers, U-klampen, jukken van ronde palen met schoren, kopschoren, schuif met heugel. Spatzone
+               (nat/groen) op de noordgevel. Oude molensteen tegen de zuidgevel. Lookdev `Tools/Blender/lookdev_mill.py`;
+               vellen `docs/lookdev/molen_v3_voor_na.jpg`, `molen_v3_spel.jpg`. 149k driehoeken (Nanite).
+               Nog niet: water in de goot / over het rad (roadmappunt Water), draaiend rad, interieur.*
+      - [ ] *(toegevoegd 2026-11-18, reden: gevonden bij molen v3)* **Generators repareren na kerk v3:** `hattem_church.py`
+            v3 heeft `bm_to_object` en de oude `Group()` (zonder Part) verwijderd; daardoor starten `props_1535.py`,
+            `hattem_gates_1535.py`, `hattem_dijkpoort.py`, `dijkpoort_voorpoort.py`, `dijkpoort_bolwerk.py` en
+            `hattem_farm.py` niet meer (de assets in Unreal zijn in orde, alleen opnieuw maken lukt niet). Ook veranderen
+            `Openings.window/door` (schuine dagkant, brugstaven, plankendeur) en `saddle_roof` (loden nok) de uitkomst.
+            Aanpak: oude API terugzetten in `hattem_church.py` (of een klein compat-module), elke generator naar een
+            testpad draaien en vergelijken met de huidige .blend, pas daarna overschrijven.
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen

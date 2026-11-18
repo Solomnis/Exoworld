@@ -4,6 +4,29 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-18 — Sessie 29: watermolen v3 (stap 5 van 5)
+- **Gevonden:** `hattem_watermill.py` v1 startte niet meer sinds kerk v3 (`bm_to_object` en `Group()` zonder Part zijn weg).
+  Dat geldt ook voor 6 andere generators -> nieuw roadmappunt "Generators repareren na kerk v3" (volgende stap).
+- **`hattem_watermill.py` v3** herschreven op `hattem_walls.Part` + `finish` en de helpers van de kerk (`Openings`,
+  `cut_object`, `absorb`) en `organic_1535` (`hewn`, `pole`, `nail`, `rope`). Drie Parts: riet (raster 0,5 m, eigen
+  vervorming: bulten tot 8 cm, golvende dakvoet, nok zakt 9 cm), muren (raster 1,1-1,2 m, golft 3 cm) en kleine stukken
+  (hout, ijzer, keien, mortel; geen raster). Rad/goot/lager (y > 3,7 m) worden niet vervormd, zodat het rad rond blijft.
+- Nieuwe materiaalslots: MI_Graszode (nok), MI_Eikenbalk (gehakt hout), MI_Tufsteen (veldkeien, molensteen),
+  MI_Kalk (mortel), MI_IJzer, MI_Linnen (touw). Alle bestonden al in Unreal.
+- **Lookdev:** `Tools/Blender/lookdev_mill.py -- --tag v1|v3` (camera's overzicht/rad/goot/erf/oost); v1 bewaard als
+  `Saved/Lookdev/Molen/Hattem_Watermolen_v1.blend` (lokaal). Vellen `docs/lookdev/molen_v3_voor_na.jpg`, `molen_v3_spel.jpg`.
+- **Gevonden en opgelost:** (1) veldkeien zagen eruit als losse scherven: punten van de convexe vorm lagen te diep in de
+  muur -> 22 punten dicht bij de schil, drie rijen dicht op elkaar, mortelband (MI_Kalk) erachter. (2) roze vlekken door het
+  riet: de muurtop lag bij de goot maar 3 cm onder het rietoppervlak -> schuine bovenkant van de romp 30-45 cm lager (midden
+  in het pakket). (3) naad op de topgevel tussen muurdoos en gevelprisma -> één gesloten vijfhoekige romp. (4) schoren van de
+  goot zweefden naast de schuine palen -> y van de schoor volgt de paal.
+- Unreal: 1 geïmporteerd, 0 mislukt, 148.680 driehoeken. Opnames in `-game` (Hattem 10 uur) met `ew.Cam`.
+- **Les:** `-EWExec` werkt alleen in de editor (plugin EWVegetationTools); in `-game` is het `-ExecCmds="a,b,c"` (komma's).
+  Molen in Unreal: actor op (-95900, 94800), yaw -51; lokaal (lx, ly) -> UE (lx, -ly) x 100, dan draaien.
+- Volgende: generators repareren na kerk v3.
+
+---
+
 ## 2026-11-18 — Sessie 28: kerk v3 (stap 4 van 5)
 - **`hattem_church.py` v3** gebruikt nu `hattem_walls.Part` + `finish` (zoals het kasteel): Bevel/Weighted Normal, vertexkleur
   'Verwering' (vuil onderaan, mos op dorpels en aan de noordkant, zwarte korst op tufsteen, leien met mosvlekken), een

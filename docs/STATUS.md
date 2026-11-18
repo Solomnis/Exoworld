@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-18 (sessie 28)
+**Laatst bijgewerkt:** 2026-11-18 (sessie 29)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -227,6 +227,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-18 (sessie 29):** stap 5 **watermolen v3** klaar en in het spel bekeken (SESSION_LOG sessie 29); daarmee is
+het blok "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" af. Opnieuw: `hattem_watermill.py` ->
+`Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Watermolen.blend` -> editor
+`-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Watermolen_;QUIT_EDITOR"`. **Volgende:** roadmap-punt
+**generators repareren na kerk v3** (6 generators starten niet meer, zie ROADMAP).
 **Stand 2026-11-18 (sessie 28):** stap 4 **kerk v3** klaar en in het spel bekeken (SESSION_LOG sessie 28). Opnieuw:
 `hattem_church.py` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Kerk.blend` -> editor
 `-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Kerk_;QUIT_EDITOR"` (de actor blijft staan). Volgende: stap 5
