@@ -418,7 +418,21 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                glas-in-lood weerspiegelt per ruitje anders. Vellen `docs/lookdev/huizen_kit_v1.jpg`,
                `huizen_kit_proef_oud_nieuw.jpg`, `huizen_kit_proef_spel.jpg`. Huis-meshes 17-31 % minder driehoeken; bouwset
                15 MB (één keer). Echte geheugenmeting volgt bij alle huizen.
-            3b. [ ] Gebruiker beoordeelt de proef.
+            3b. [x] Gebruiker beoordeelt de proef *(2026-11-18: "ik vind het er mooi uit zien en je mag ook verder")*.
+            3c. [x] *(2026-11-18)* Alle huizen met de bouwset: 9302 onderdelen op 245 huizen (240 in de kaart; 5 huizen staan
+               niet in L_Hattem_1535: 005832, 006062, 006080, 006797, 006858), 9083 instanties geplaatst.
+            3d. [ ] *(toegevoegd 2026-11-18, gebruiker: "dat de bakstenen meer 3d zijn in plaats van dat je ziet dat het een
+               getekend texture is ... alsof iedere steen een eigen mesh is ... diepte en 3d")* **3D-baksteen:**
+               Nanite-displacement (tessellation) in M_EW_Surface met de hoogtekaart `T_Baksteen_*_H` (stenen naar voren,
+               voegen diep, afgeronde randen); proef op één muur, voor/na-opname + GPU-tijd, daarna alle baksteen (ook
+               muren, kerk, poorten) en eventueel tufsteen/zandsteen/leien.
+               *Gedaan 2026-11-18: `Tools/Textures/make_displacement.py` (ImageMagick: hoogtekaart licht vervaagd ->
+               `T_Baksteen_*_Disp`, ongecomprimeerd grijs), M_EW_Surface: parameters Hoogte/Diepte, tessellation aan,
+               1,6 cm, center 0,85 (steenkop blijft op het muurvlak), displacement-fade; `DISP_DIEPTE` 2 (voegen ~2,7 cm).
+               Geldt voor alle baksteen (huizen, stadsmuur, kerk, poorten). Python kan MP_Displacement niet aansluiten ->
+               C++ `UEWEditorBlueprintLibrary::ConnectMaterialDisplacement`. GPU: 14,81 ms (aan) vs 14,87 ms (uit), geen
+               verschil (`docs/perf/2026-11-18_2348/2349_*.md`). Vellen `docs/lookdev/baksteen_3d_uit_aan.jpg`,
+               `baksteen_3d_spel.jpg`. Nog: tufsteen/zandsteen/leien/pannen, gebruiker beoordeelt.*
             4. [ ] Daarna: alle huizen met de bouwset; volgende onderdelen (korbelen, balkkoppen, schoorstenen, dakkapellen,
                muurankers, luifels); verwering per instantie (ouderdom per huis) als het opvalt.
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,

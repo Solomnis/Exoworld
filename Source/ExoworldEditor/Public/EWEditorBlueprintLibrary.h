@@ -6,6 +6,8 @@
 #include "EWEditorBlueprintLibrary.generated.h"
 
 class UBlueprint;
+class UMaterial;
+class UMaterialExpression;
 class UMaterialInterface;
 class ALandscape;
 class UMetaHumanCharacter;
@@ -84,4 +86,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Animation")
 	static UAnimBlueprint* CreateRetargetAnimBlueprint(const FString& PackagePath, const FString& AssetName, USkeleton* Skeleton,
 		UIKRetargeter* Retargeter);
+
+	/**
+	 * Sluit een expressie aan op de Displacement-ingang van een materiaal (Nanite-tessellation). MP_Displacement is in
+	 * Python verborgen (UMETA(Hidden)), dus MaterialEditingLibrary.connect_material_property kan dit niet
+	 * (2026-11-18, 3D-baksteen in M_EW_Surface; Tools/Unreal/setup_building_materials.py).
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Material")
+	static bool ConnectMaterialDisplacement(UMaterial* Material, UMaterialExpression* Expression, int32 OutputIndex = 0);
 };

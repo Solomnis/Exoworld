@@ -4,6 +4,24 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-18 — Sessie 31: bouwset op alle huizen, 3D-baksteen (Nanite-displacement)
+- Gebruiker: "mooi ... je mag ook verder" + bakstenen "meer 3d ... alsof iedere steen een eigen mesh is".
+- **Alle huizen:** `KIT_HOUSES = {"all"}`; build 177 s, 9302 onderdelen; export 245, import 242 (+23 ongewijzigd);
+  `setup_hattem_kit.py`: 240 huizen, 9083 instanties. 5 huizen hebben geen actor in de kaart (nooit geplaatst).
+  Bakstenen huizen gecontroleerd in Blender (kozijnen in de uitsparing, natuurstenen dorpels, luiken).
+- **3D-baksteen:** `make_displacement.py` (ImageMagick) -> `T_Baksteen_*_Disp`; M_EW_Surface: Hoogte (grijs, geen
+  blokcompressie) + Diepte (standaard 0 = plat), tessellation, 1,6 cm, center 0,85, fade; Diepte 2 voor baksteen.
+- **Gevonden:** (1) `unreal.MaterialProperty` heeft geen MP_DISPLACEMENT (UMETA(Hidden)); `cast`/constructor werken niet ->
+  C++ `ConnectMaterialDisplacement` (ExoworldEditor). (2) Het materialenscript liep eerst halverwege vast; editor meteen
+  gestopt vóór `setup_hattem_kit.py` alle vuile pakketten opsloeg (M_EW_Surface op schijf bleef de oude). Les: materialen
+  apart draaien. (3) 70 meldingen "Custom missing input" bij het opbouwen zijn tussentijds (stonden ook in de goede run).
+  (4) Diepte 1 (voeg 1,4 cm) was in het spel nauwelijks te zien; test met Diepte 8 bewees dat het werkt; gekozen 2.
+- **Meting** (L_Hattem_1535, 1440p DoelPC, vaste camera bij 005824): GPU mediaan 14,81 ms (aan) / 14,87 ms (uit).
+- Claude Code stopte een wachtscript wegens geheugendruk (Unreal 7+ GB tijdens de import); niets mis met het script.
+- Volgende: gebruiker beoordeelt; 3D voor tufsteen/zandsteen/pannen; volgende bouwset-onderdelen.
+
+---
+
 ## 2026-11-18 — Sessie 30: huizen half-modulair (bouwset), proef op 4 vakwerkhuizen
 - Gebruiker: fps voor later; "huizen modulair ... ieder huis een eigen bestand?"; "hoge realisme het belangrijkst".
   Keuze en redenen in DECISIONS.md (bouwset + instanties, muren/daken per huis; geen bestand per huis nodig).

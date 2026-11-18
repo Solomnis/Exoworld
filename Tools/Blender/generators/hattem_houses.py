@@ -62,7 +62,7 @@ OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Huizen.blend"
 PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetprints, weggelaten panden, tuinen
 KIT_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_kit.json"   # bouwset: per huis de plekken van kozijnen/luiken/deuren
 # Huizen met de bouwset (proef 2026-11-18, vakwerk met leem; zie docs/DECISIONS.md). '--kit all' of '--kit id,id' overschrijft.
-KIT_HOUSES = {"005835", "005886", "005829", "005939"}
+KIT_HOUSES = {"all"}                          # proef was 005835, 005886, 005829, 005939
 KIT_LOG = bool(__import__("os").environ.get("EW_KIT_LOG"))   # gevraagde maten loggen (voor de catalogus in kit_houses_1535)
 NWB = ROOT / "Art/Terrain/Hattem_raw/nwb.json"                # straat-hartlijnen (Tools/Terrain/build_hattem_landmask.py)
 # Tuinen niet op straat (2026-11-13: de moestuin van 006290 stond midden in de straat voor de Dijkpoort en hield de

@@ -1,4 +1,6 @@
 #include "EWEditorBlueprintLibrary.h"
+#include "Materials/Material.h"
+#include "Materials/MaterialExpression.h"
 #include "Editor.h"
 #include "MetaHumanCharacter.h"
 #include "MetaHumanCharacterEditorSubsystem.h"
@@ -404,4 +406,17 @@ UAnimBlueprint* UEWEditorBlueprintLibrary::CreateRetargetAnimBlueprint(const FSt
 	FKismetEditorUtilities::CompileBlueprint(AnimBP);
 	UE_LOG(LogTemp, Display, TEXT("[EW] CreateRetargetAnimBlueprint: %s (verbonden: %s)"), *ObjectPath, (Out && In) ? TEXT("ja") : TEXT("nee"));
 	return AnimBP;
+}
+
+bool UEWEditorBlueprintLibrary::ConnectMaterialDisplacement(UMaterial* Material, UMaterialExpression* Expression, int32 OutputIndex)
+{
+	if (!Material || !Expression || !Material->GetEditorOnlyData())
+	{
+		return false;
+	}
+	Material->PreEditChange(nullptr);
+	Material->GetEditorOnlyData()->Displacement.Connect(OutputIndex, Expression);
+	Material->PostEditChange();
+	Material->MarkPackageDirty();
+	return true;
 }

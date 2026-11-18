@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-18 (sessie 30)
+**Laatst bijgewerkt:** 2026-11-18 (sessie 31)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -227,6 +227,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-18 (sessie 31):** bouwset op **alle huizen** (9083 onderdelen, `KIT_HOUSES = {"all"}`) en **3D-baksteen**
+(Nanite-displacement in M_EW_Surface, Diepte 2) voor alle baksteen; in het spel bekeken, geen GPU-kosten gemeten. Opnieuw:
+`python Tools/Textures/make_displacement.py` -> editor `py @Tools/Unreal/setup_building_materials.py` (eerst alleen dit,
+dan de rest: een fout halverwege laat anders een half materiaal achter dat later wordt opgeslagen). **Volgende:**
+gebruiker beoordeelt; daarna 3D voor tufsteen/zandsteen/pannen en de volgende bouwset-onderdelen.
 **Stand 2026-11-18 (sessie 30):** fps uitgesteld (gebruiker). **Huizen half-modulair, proef klaar** (DECISIONS 2026-11-18):
 bouwset `kit_houses_1535.py` (60 onderdelen) -> proefhuizen 005835/005886/005829/005939 met `AEWModularBuilding`
 (`HuisKit_<id>`) in L_Hattem_1535, in het spel bekeken. Opnieuw: `kit_houses_1535.py` -> `hattem_houses.py --only <ids> --out

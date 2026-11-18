@@ -59,6 +59,8 @@ def import_texture(path, dest, kind):
         tex.set_editor_property("compression_settings", TS.TC_NORMALMAP); tex.set_editor_property("srgb", False)
     elif kind == "masks":
         tex.set_editor_property("compression_settings", TS.TC_MASKS); tex.set_editor_property("srgb", False)
+    elif kind == "disp":                       # displacement: grijs zonder blokcompressie (geen traptreden)
+        tex.set_editor_property("compression_settings", TS.TC_GRAYSCALE); tex.set_editor_property("srgb", False)
     eal.save_loaded_asset(tex)
     return tex
 
@@ -302,9 +304,39 @@ def master_surface(defaults, ruis):
         w_gev = custom_node(mat, VERWERING_NAT, CT.CMOT_FLOAT1, [("G", gev, "")] + w_in, -300, 2000, "verwering nat")
         gev_sw = static_switch(mat, w_gev, gev, -100, 1300)
         weer["nat_aansluiten"](mat, {"Gevoeligheid": (gev_sw, ""), "Glans": (glans, "")}, 200, 0)
+    # 3D-oppervlak (2026-11-18, gebruiker: bakstenen "meer 3d ... alsof iedere steen een eigen mesh is"): Nanite-
+    # tessellation met displacement uit 'Hoogte' (T_<naam>_Disp, Tools/Textures/make_displacement.py). 'Diepte' 0 = plat
+    # (standaard; alle instanties zonder hoogtekaart blijven zoals ze waren), 1 = volle diepte. Center DISP_CENTER ligt op de
+    # steenkop: stenen blijven op de muur, alleen de voegen en putjes gaan naar binnen (tot ~DISP_CM).
+    hs = expr(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, 2300)
+    hs.set_editor_property("parameter_name", "Hoogte")
+    hs.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
+    hs.set_editor_property("texture", defaults["H"])                     # grijswaarde-texture (sampler moet passen)
+    mel.connect_material_expressions(div, "", hs, "UVs")
+    diepte = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2550)
+    diepte.set_editor_property("parameter_name", "Diepte"); diepte.set_editor_property("default_value", 0.0)
+    cen = expr(mat, unreal.MaterialExpressionConstant, -900, 2650); cen.set_editor_property("r", DISP_CENTER)
+    disp = expr(mat, unreal.MaterialExpressionLinearInterpolate, -500, 2400)
+    mel.connect_material_expressions(cen, "", disp, "A"); mel.connect_material_expressions(hs, "R", disp, "B")
+    mel.connect_material_expressions(diepte, "", disp, "Alpha")
+    # MP_Displacement is in Python verborgen -> C++-hulp in ExoworldEditor
+    if not unreal.EWEditorBlueprintLibrary.connect_material_displacement(mat, disp, 0):
+        unreal.log_error("[EW] M_EW_Surface: displacement niet aangesloten")
+    mat.set_editor_property("enable_tessellation", True)
+    sc = unreal.DisplacementScaling(); sc.set_editor_property("magnitude", DISP_CM); sc.set_editor_property("center", DISP_CENTER)
+    mat.set_editor_property("displacement_scaling", sc)
+    mat.set_editor_property("enable_displacement_fade", True)   # ver weg (klein in beeld) plat: kost dan niets
     mat.set_editor_property("used_with_nanite", True)
     mel.recompile_material(mat); eal.save_loaded_asset(mat)
     return mat
+
+
+DISP_CM = 1.6          # cm: volle diepte van displacement (voeg ~1,2 cm diep)
+DISP_CENTER = 0.85     # waarde in de hoogtekaart die op het muurvlak blijft (steenkop)
+DISP_NAMES = ("Baksteen_Klein", "Baksteen_Groot")   # instanties met 3D-oppervlak
+# Diepte per instantie (2026-11-18, getest in het spel: 1 = voegen 1,4 cm, nauwelijks te zien; 8 = 11 cm, veel te veel;
+# 2 = voegen ~2,7 cm diep en de steenkop ~0,5 cm oneffen: elke steen leest als een eigen blok)
+DISP_DIEPTE = 2.0
 
 
 def glass_lead():
@@ -446,6 +478,7 @@ def world_brick(gen_entry):
 
 
 def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0), verwering=True):
+    """tex: D/N/ARM (+ 'H' = displacement-kaart: dan Diepte 1, 3D-oppervlak via Nanite-tessellation)."""
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
     # static switch: verwering uit de vertexkleur (gebouwen aan, rekwisieten uit); werkt de instantie zelf bij
@@ -462,6 +495,9 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
     mel.set_material_instance_scalar_parameter_value(mi, "ModuleX", module[0])
     mel.set_material_instance_scalar_parameter_value(mi, "ModuleY", module[1])
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1))
+    if "H" in tex:
+        mel.set_material_instance_texture_parameter_value(mi, "Hoogte", tex["H"])
+        mel.set_material_instance_scalar_parameter_value(mi, "Diepte", DISP_DIEPTE)
     # bestaan alleen als MF_EW_Nat in het hoofdmateriaal hangt; anders geeft dit stil False
     mel.set_material_instance_scalar_parameter_value(mi, "Natgevoeligheid", nat[0])
     mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", nat[1])
@@ -522,6 +558,8 @@ def main():
         folder = GEN / name
         tex = {k: import_texture(folder / f"T_{name}_{k}.png", f"{TEX_DIR}/{name}", kind)
                for k, kind in (("D", "color"), ("N", "normal"), ("ARM", "masks"))}
+        if name in DISP_NAMES and (folder / f"T_{name}_Disp.png").exists():
+            tex["H"] = import_texture(folder / f"T_{name}_Disp.png", f"{TEX_DIR}/{name}", "disp")
         gen[name] = (tex, json.loads((folder / "tile.json").read_text(encoding="utf-8"))["size_m"])
     ruis = import_texture(GEN / "Ruis" / "T_Ruis.png", f"{TEX_DIR}/Ruis", "masks")
     master = master_surface(gen["Baksteen_Klein"][0], ruis)
