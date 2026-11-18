@@ -23,7 +23,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Unreal: 1 geïmporteerd, 0 mislukt, 148.680 driehoeken. Opnames in `-game` (Hattem 10 uur) met `ew.Cam`.
 - **Les:** `-EWExec` werkt alleen in de editor (plugin EWVegetationTools); in `-game` is het `-ExecCmds="a,b,c"` (komma's).
   Molen in Unreal: actor op (-95900, 94800), yaw -51; lokaal (lx, ly) -> UE (lx, -ly) x 100, dan draaien.
-- Volgende: generators repareren na kerk v3.
+- **Generators gerepareerd na kerk v3:** `Tools/Blender/generators/church_kit_v1.py` = de v1-versie van `hattem_church.py`
+  (git `8c597d8^`) zonder build; props, poorten, poortdelen, poortomgeving, gate_passage, Dijkpoort, voorpoort, bolwerk en
+  boerderijen importeren daaruit (`import church_kit_v1 as hc`). Nieuw: `Tools/Scripts/regen_compare.py` (`blender -b
+  --factory-startup -P Tools/Scripts/regen_compare.py -- <module> <testmap>`): build naar een testmap, vergelijkt per collectie
+  objecten/hoekpunten/vlakken/coördinaat-vingerafdruk met de bestaande .blend. Alles gelijk, behalve de Dijkpoort (cm's): die
+  .blend was al ouder dan de laatste wijziging aan `gate_passage.py`. Niets overschreven.
+- **Les:** wie een gedeelde module (hattem_church) ombouwt, moet eerst `grep` doen op alle importeurs en die met
+  `regen_compare.py` nalopen.
+- Volgende: keuze gebruiker (60 fps stap 3, of v3 stap 2 modulaire kit).
 
 ---
 

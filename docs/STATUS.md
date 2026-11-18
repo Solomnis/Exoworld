@@ -230,8 +230,10 @@
 **Stand 2026-11-18 (sessie 29):** stap 5 **watermolen v3** klaar en in het spel bekeken (SESSION_LOG sessie 29); daarmee is
 het blok "Bruggen, beschoeiing, rekwisieten, kerk en molen v3" af. Opnieuw: `hattem_watermill.py` ->
 `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Watermolen.blend` -> editor
-`-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Watermolen_;QUIT_EDITOR"`. **Volgende:** roadmap-punt
-**generators repareren na kerk v3** (6 generators starten niet meer, zie ROADMAP).
+`-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Watermolen_;QUIT_EDITOR"`.
+Daarna **generators gerepareerd na kerk v3**: oudere generators importeren `church_kit_v1.py` (bevroren v1-bouwdoos) i.p.v.
+`hattem_church.py`; nagerekend met `Tools/Scripts/regen_compare.py` (alles gelijk). **Volgende:** keuze van de gebruiker
+tussen het eerste open punt van fase 2 ("Stap 3 naar 60 fps los", prestatie-noodstop) en de v3-reeks (stap 2 modulaire kit).
 **Stand 2026-11-18 (sessie 28):** stap 4 **kerk v3** klaar en in het spel bekeken (SESSION_LOG sessie 28). Opnieuw:
 `hattem_church.py` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Kerk.blend` -> editor
 `-EWExec="py @Tools/Unreal/import_assets.py --filter SM_Kerk_;QUIT_EDITOR"` (de actor blijft staan). Volgende: stap 5

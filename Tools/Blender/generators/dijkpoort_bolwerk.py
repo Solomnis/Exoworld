@@ -40,10 +40,10 @@ import bpy
 from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hattem_church as hc  # noqa: E402
+import church_kit_v1 as hc  # noqa: E402
 import hattem_gates_1535 as hg  # noqa: E402
 import dijkpoort_voorpoort as vp  # noqa: E402  (raster, trap- en sleutelgathulpjes; bouwt niets bij import)
-from hattem_church import (Group, Openings, bm_box, bm_hull, bm_prism, bm_to_object, cut_object, wall_frame,  # noqa: E402
+from church_kit_v1 import (Group, Openings, bm_box, bm_hull, bm_prism, bm_to_object, cut_object, wall_frame,  # noqa: E402
                            profile_prism, saddle_roof, gable_wall)
 from hattem_gates_1535 import weather_and_finish, ngon, bus  # noqa: E402
 from scale_refs import reset_scene, material, box_uv  # noqa: E402

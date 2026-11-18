@@ -26,9 +26,9 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hattem_church as hc  # noqa: E402
+import church_kit_v1 as hc  # noqa: E402
 import gate_passage  # noqa: E402
-from hattem_church import (Group, Openings, bm_box, bm_hull, bm_prism, bm_to_object, cut_object, wall_frame,  # noqa: E402
+from church_kit_v1 import (Group, Openings, bm_box, bm_hull, bm_prism, bm_to_object, cut_object, wall_frame,  # noqa: E402
                            arch_profile, profile_prism, arc_bar, saddle_roof, gable_wall, PLINTH)
 from scale_refs import reset_scene, material, box_uv  # noqa: E402
 

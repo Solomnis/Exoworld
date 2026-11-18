@@ -13,7 +13,7 @@ Lokaal: X = de doorgang naar buiten, Y = langs de muur, Z = omhoog (zoals de poo
 """
 import math
 
-from hattem_church import arch_profile, bm_box, bm_hull, profile_prism, wall_frame
+from church_kit_v1 import arch_profile, bm_box, bm_hull, profile_prism, wall_frame
 
 DOOR_CLEAR = 1.7      # vrije ruimte achter de deuren (een vleugel is 1,6 m breed)
 SLOT_CLEAR = 0.35     # vrije ruimte voor de valheksleuf

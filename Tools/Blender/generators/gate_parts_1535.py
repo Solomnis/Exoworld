@@ -26,7 +26,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hattem_church as hc  # noqa: E402
+import church_kit_v1 as hc  # noqa: E402
 from props_1535 import Asset, bm_box, bm_hull  # noqa: E402
 from scale_refs import reset_scene, material  # noqa: E402
 

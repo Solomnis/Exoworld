@@ -30,9 +30,9 @@ import bmesh
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hattem_church as hc  # noqa: E402
-from hattem_church import Group, bm_hull, bm_to_object  # noqa: E402
-from hattem_church import bm_box as _bm_box  # noqa: E402
+import church_kit_v1 as hc  # noqa: E402
+from church_kit_v1 import Group, bm_hull, bm_to_object  # noqa: E402
+from church_kit_v1 import bm_box as _bm_box  # noqa: E402
 from scale_refs import reset_scene, material  # noqa: E402
 import organic_1535 as og  # noqa: E402
 

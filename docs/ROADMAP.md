@@ -540,13 +540,20 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                (nat/groen) op de noordgevel. Oude molensteen tegen de zuidgevel. Lookdev `Tools/Blender/lookdev_mill.py`;
                vellen `docs/lookdev/molen_v3_voor_na.jpg`, `molen_v3_spel.jpg`. 149k driehoeken (Nanite).
                Nog niet: water in de goot / over het rad (roadmappunt Water), draaiend rad, interieur.*
-      - [ ] *(toegevoegd 2026-11-18, reden: gevonden bij molen v3)* **Generators repareren na kerk v3:** `hattem_church.py`
+      - [x] *(toegevoegd 2026-11-18, reden: gevonden bij molen v3)* **Generators repareren na kerk v3:** `hattem_church.py`
             v3 heeft `bm_to_object` en de oude `Group()` (zonder Part) verwijderd; daardoor starten `props_1535.py`,
             `hattem_gates_1535.py`, `hattem_dijkpoort.py`, `dijkpoort_voorpoort.py`, `dijkpoort_bolwerk.py` en
             `hattem_farm.py` niet meer (de assets in Unreal zijn in orde, alleen opnieuw maken lukt niet). Ook veranderen
             `Openings.window/door` (schuine dagkant, brugstaven, plankendeur) en `saddle_roof` (loden nok) de uitkomst.
             Aanpak: oude API terugzetten in `hattem_church.py` (of een klein compat-module), elke generator naar een
             testpad draaien en vergelijken met de huidige .blend, pas daarna overschrijven.
+            *Gedaan 2026-11-18: bevroren kopie van de v1-bouwdoos `Tools/Blender/generators/church_kit_v1.py` (zonder
+            build); de 9 oudere generators (ook `gate_parts_1535`, `gate_passage`, `gate_surrounds_1535`) importeren
+            daaruit. Testscript `Tools/Scripts/regen_compare.py` (build naar een testmap, vergelijking per collectie):
+            props 21/21, boerderijen 3/3, poortdelen 8/8, poortomgeving 3/3, poorten 8/8, voorpoort 3/3, bolwerk 1/1,
+            markt 15/15 gelijk. Dijkpoort: zelfde aantallen, coördinaten wijken cm's af omdat de .blend (15-11 18:33)
+            ouder is dan de laatste wijziging van `gate_passage.py` (19:40, kleinere nis/consoles); niet door deze fix,
+            .blend niet overschreven.*
 - Werkwijze: afgehandelde screenshots naar `Feedback/klaar/` met een opname van na de fix ernaast.
 
 #### Prioriteit (gebruiker 2026-11-06) — eerst doen, vóór nieuwe onderdelen

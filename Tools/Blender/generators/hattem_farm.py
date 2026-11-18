@@ -18,9 +18,9 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hattem_church as hc  # noqa: E402
-from hattem_church import Group, bm_hull, bm_to_object  # noqa: E402
-from hattem_church import bm_box as _bm_box  # noqa: E402
+import church_kit_v1 as hc  # noqa: E402
+from church_kit_v1 import Group, bm_hull, bm_to_object  # noqa: E402
+from church_kit_v1 import bm_box as _bm_box  # noqa: E402
 
 
 def bm_box(x0, x1, y0, y1, z0, z1):
