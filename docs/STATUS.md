@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-18 (sessie 31)
+**Laatst bijgewerkt:** 2026-11-19 (sessie 32)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -227,6 +227,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-19 (sessie 32):** 3D ook voor tufsteen, zandsteen, pannen en leien (M_EW_Surface: DiepteMidden/
+DiepteMinNz/DiepteMaxNz, zie DISP in setup_building_materials.py). **Volgende (opdracht gebruiker, in volgorde):**
+bouwset-onderdelen (roadmap 3f), daarna shaders verbeteren (3g), daarna het volgende roadmappunt.
 **Stand 2026-11-18 (sessie 31):** bouwset op **alle huizen** (9083 onderdelen, `KIT_HOUSES = {"all"}`) en **3D-baksteen**
 (Nanite-displacement in M_EW_Surface, Diepte 2) voor alle baksteen; in het spel bekeken, geen GPU-kosten gemeten. Opnieuw:
 `python Tools/Textures/make_displacement.py` -> editor `py @Tools/Unreal/setup_building_materials.py` (eerst alleen dit,

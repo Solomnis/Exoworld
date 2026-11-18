@@ -4,6 +4,22 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-19 — Sessie 32: 3D voor tufsteen, zandsteen, pannen en leien
+- Gebruiker: eerst 3D voor tufsteen/zandsteen/pannen, dan de volgende bouwset-onderdelen, dan shaders verbeteren, dan
+  het volgende roadmappunt.
+- Hoogtekaarten: fotoscans hebben al een Poly Haven-disp (roof_09, worn_rock_natural_01, roof_slates_02); verdeling
+  (min/gemiddeld/sd): pannen 0/0,50/0,20, zandsteen 0/0,64/0,13, leien 0,04/0,49/0,13, tufsteen 0/0,82/0,24 -> Midden.
+- M_EW_Surface: displacement = 0,85 + (H - DiepteMidden) * Diepte * masker (Custom-knoop met VertexNormalWS).
+- **Gevonden:** (1) een golvend wit lint langs een dakrand in een opname van bovenaf. Eerst gedacht: de zijkant van het
+  pannenpakket -> DiepteMinNz 0,3 en daarna 0,45 hielp niet. Test met baksteen op Diepte 0: rand recht -> het is de
+  bakstenen gevel van het buurhuis. DiepteMaxNz 0,4 (alleen verticale muurvlakken) houdt bovenvlakken plat; het
+  silhouet van de gevelrand blijft van bovenaf licht golven (uitstekende stenen; vanaf de straat onzichtbaar).
+  (2) Zwevende camera's (BugItGo z 900 + ew.Cam) zijn nodig voor daken in smalle straten.
+- Meting (zelfde plek als sessie 31): GPU mediaan 14,95 ms, 60 fps, 1% low 47 (`docs/perf/2026-11-19_0022_*.md`).
+- Volgende: bouwset-onderdelen (korbelen, schoorstenen, dakkapellen, muurankers, luifels).
+
+---
+
 ## 2026-11-18 — Sessie 31: bouwset op alle huizen, 3D-baksteen (Nanite-displacement)
 - Gebruiker: "mooi ... je mag ook verder" + bakstenen "meer 3d ... alsof iedere steen een eigen mesh is".
 - **Alle huizen:** `KIT_HOUSES = {"all"}`; build 177 s, 9302 onderdelen; export 245, import 242 (+23 ongewijzigd);

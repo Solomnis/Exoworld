@@ -315,10 +315,25 @@ def master_surface(defaults, ruis):
     mel.connect_material_expressions(div, "", hs, "UVs")
     diepte = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2550)
     diepte.set_editor_property("parameter_name", "Diepte"); diepte.set_editor_property("default_value", 0.0)
-    cen = expr(mat, unreal.MaterialExpressionConstant, -900, 2650); cen.set_editor_property("r", DISP_CENTER)
-    disp = expr(mat, unreal.MaterialExpressionLinearInterpolate, -500, 2400)
-    mel.connect_material_expressions(cen, "", disp, "A"); mel.connect_material_expressions(hs, "R", disp, "B")
-    mel.connect_material_expressions(diepte, "", disp, "Alpha")
+    # uit = DISP_CENTER + (Hoogte - Midden) * Diepte: 'Midden' = de waarde in de hoogtekaart die op het muurvlak blijft
+    # (per materiaal anders: steenkop bij baksteen, gemiddelde bij zandsteen, pannenrug bij pannen)
+    mid = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2650)
+    mid.set_editor_property("parameter_name", "DiepteMidden"); mid.set_editor_property("default_value", DISP_CENTER)
+    # DiepteMinNz: alleen verplaatsen waar de normaal minstens zo veel omhoog wijst (daken: niet de zijkanten van het
+    # pakket, anders golft de dakrand; gezien 2026-11-19 bij de pannen). -1 = overal (muren).
+    minnz = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2750)
+    minnz.set_editor_property("parameter_name", "DiepteMinNz"); minnz.set_editor_property("default_value", -1.0)
+    # DiepteMaxNz: alleen waar de normaal hoogstens zo veel omhoog/omlaag wijst (muren: niet de bovenkant van een
+    # topgevel of muur, daar golfde de uitgerekte baksteenkaart als een wit lint; gezien 2026-11-19). 2 = overal.
+    maxnz = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2950)
+    maxnz.set_editor_property("parameter_name", "DiepteMaxNz"); maxnz.set_editor_property("default_value", 2.0)
+    nrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -900, 2850)
+    disp = custom_node(mat, " ".join([
+        "float m = MinNz <= -0.99 ? 1.0 : saturate((N.z - MinNz) * 20.0);",
+        "m *= MaxNz >= 1.5 ? 1.0 : saturate((MaxNz - abs(N.z)) * 20.0);",
+        f"return {DISP_CENTER} + (H - Mid) * D * m;"]), unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+        [("H", hs, "R"), ("Mid", mid, ""), ("D", diepte, ""), ("N", nrm, ""), ("MinNz", minnz, ""),
+         ("MaxNz", maxnz, "")], -550, 2450, "displacement")
     # MP_Displacement is in Python verborgen -> C++-hulp in ExoworldEditor
     if not unreal.EWEditorBlueprintLibrary.connect_material_displacement(mat, disp, 0):
         unreal.log_error("[EW] M_EW_Surface: displacement niet aangesloten")
@@ -333,10 +348,18 @@ def master_surface(defaults, ruis):
 
 DISP_CM = 1.6          # cm: volle diepte van displacement (voeg ~1,2 cm diep)
 DISP_CENTER = 0.85     # waarde in de hoogtekaart die op het muurvlak blijft (steenkop)
-DISP_NAMES = ("Baksteen_Klein", "Baksteen_Groot")   # instanties met 3D-oppervlak
-# Diepte per instantie (2026-11-18, getest in het spel: 1 = voegen 1,4 cm, nauwelijks te zien; 8 = 11 cm, veel te veel;
-# 2 = voegen ~2,7 cm diep en de steenkop ~0,5 cm oneffen: elke steen leest als een eigen blok)
-DISP_DIEPTE = 2.0
+# 3D-oppervlak per instantie: naam -> (Midden, Diepte). Uitslag = (hoogte - Midden) * Diepte * DISP_CM.
+# Baksteen (2026-11-18, getest in het spel: Diepte 1 = voegen 1,4 cm, nauwelijks te zien; 8 = 11 cm, veel te veel;
+# 2 = voegen ~2,7 cm diep, steenkop ~0,5 cm oneffen). Tufsteen/zandsteen/pannen/leien: verdeling van de hoogtekaart
+# (zie SESSION_LOG sessie 32). Gegenereerde texturen: T_<naam>_Disp.png (make_displacement.py); fotoscans: <id>_disp_2k.jpg.
+DISP = {"Baksteen_Klein": (0.85, 2.0), "Baksteen_Groot": (0.85, 2.0), "Tufsteen": (0.88, 2.0),
+        "Zandsteen": (0.64, 0.8), "Pannen": (0.65, 2.0), "Leien": (0.55, 0.8)}
+# daken: alleen de dakvlakken (normaal-z >= MinNz + 0,05; dakhelling 46-60 graden -> 0,5-0,69), niet de afschuining en de
+# zijkant van het pakket (met 0,3 golfde de dakrand mee, 2026-11-19)
+DISP_MIN_NZ = {"Pannen": 0.45, "Leien": 0.45}
+# muren: alleen (bijna) verticale vlakken (|normaal-z| <= MaxNz - 0,05), niet de bovenkant van muren en topgevels
+DISP_MAX_NZ = {"Baksteen_Klein": 0.4, "Baksteen_Groot": 0.4, "Tufsteen": 0.4}
+DISP_NAMES = tuple(DISP)
 
 
 def glass_lead():
@@ -478,7 +501,7 @@ def world_brick(gen_entry):
 
 
 def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.0), nat=(1.0, 1.0), verwering=True):
-    """tex: D/N/ARM (+ 'H' = displacement-kaart: dan Diepte 1, 3D-oppervlak via Nanite-tessellation)."""
+    """tex: D/N/ARM (+ 'H' = displacement-kaart: dan 3D-oppervlak via Nanite-tessellation met DISP[naam])."""
     mi = recreate(name, unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
     mel.set_material_instance_parent(mi, parent)
     # static switch: verwering uit de vertexkleur (gebouwen aan, rekwisieten uit); werkt de instantie zelf bij
@@ -497,7 +520,11 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1))
     if "H" in tex:
         mel.set_material_instance_texture_parameter_value(mi, "Hoogte", tex["H"])
-        mel.set_material_instance_scalar_parameter_value(mi, "Diepte", DISP_DIEPTE)
+        mid_v, diepte_v = DISP[name[3:]]
+        mel.set_material_instance_scalar_parameter_value(mi, "DiepteMidden", mid_v)
+        mel.set_material_instance_scalar_parameter_value(mi, "Diepte", diepte_v)
+        mel.set_material_instance_scalar_parameter_value(mi, "DiepteMinNz", DISP_MIN_NZ.get(name[3:], -1.0))
+        mel.set_material_instance_scalar_parameter_value(mi, "DiepteMaxNz", DISP_MAX_NZ.get(name[3:], 2.0))
     # bestaan alleen als MF_EW_Nat in het hoofdmateriaal hangt; anders geeft dit stil False
     mel.set_material_instance_scalar_parameter_value(mi, "Natgevoeligheid", nat[0])
     mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", nat[1])
@@ -542,6 +569,9 @@ def photo_textures(sources):
             continue
         tex = {k: import_texture(files[k], f"{TEX_DIR}/{layer}", kind)
                for k, kind in (("D", "color"), ("N", "normal"), ("ARM", "masks"))}
+        disp = folder / f"{info['id']}_disp_2k.jpg"
+        if layer in DISP and disp.exists():
+            tex["H"] = import_texture(disp, f"{TEX_DIR}/{layer}", "disp")
         size = float(size_override or info["size_m"])
         out[layer] = (tex, (size, size), tint)
     return out

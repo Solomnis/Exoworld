@@ -432,7 +432,19 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                Geldt voor alle baksteen (huizen, stadsmuur, kerk, poorten). Python kan MP_Displacement niet aansluiten ->
                C++ `UEWEditorBlueprintLibrary::ConnectMaterialDisplacement`. GPU: 14,81 ms (aan) vs 14,87 ms (uit), geen
                verschil (`docs/perf/2026-11-18_2348/2349_*.md`). Vellen `docs/lookdev/baksteen_3d_uit_aan.jpg`,
-               `baksteen_3d_spel.jpg`. Nog: tufsteen/zandsteen/leien/pannen, gebruiker beoordeelt.*
+               `baksteen_3d_spel.jpg`. Gebruiker 2026-11-18: "ik vind het er voor nu goed uitzien".*
+            3e. [x] *(toegevoegd 2026-11-18, gebruiker, in deze volgorde)* **3D voor tufsteen, zandsteen (lijsten en dorpels)
+               en dakpannen** (+ leien), zelfde aanpak; per materiaal eigen diepte en middenwaarde.
+               *Gedaan 2026-11-19: M_EW_Surface: DiepteMidden (per instantie), DiepteMinNz (daken: alleen dakvlakken),
+               DiepteMaxNz (muren: alleen (bijna) verticale vlakken); displacement in één Custom-knoop. Fotoscans gebruiken
+               hun Poly Haven-disp (`<id>_disp_2k.jpg`), tufsteen `T_Tufsteen_Disp` (make_displacement.py). Waarden
+               (Midden, Diepte): tufsteen 0,88/2, zandsteen 0,64/0,8, pannen 0,65/2, leien 0,55/0,8. In het spel bekeken
+               (`docs/lookdev/pannen_tufsteen_3d_uit_aan.jpg`); GPU 14,95 ms (was 14,81 met alleen baksteen).
+               Bekend: van bovenaf golft het silhouet van een bakstenen gevelrand (uitstekende stenen); vanaf de straat niet
+               te zien.*
+            3f. [ ] **Volgende bouwset-onderdelen:** korbelen/balkkoppen, schoorstenen, dakkapellen, muurankers, luifels.
+            3g. [ ] *(toegevoegd 2026-11-18, gebruiker: "ga als je hiermee compleet klaar ben bezig met het verbeteren van de
+               shaders")* **Shaders verbeteren** (M_EW_Surface en verwante materialen); daarna het volgende roadmappunt.
             4. [ ] Daarna: alle huizen met de bouwset; volgende onderdelen (korbelen, balkkoppen, schoorstenen, dakkapellen,
                muurankers, luifels); verwering per instantie (ouderdom per huis) als het opvalt.
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
