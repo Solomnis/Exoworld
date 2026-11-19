@@ -43,6 +43,8 @@ OUT = ROOT / "Art/Blender/Era1500/Architecture/Kit/Kit_Huizen_1535.blend"
 BEAM, GLASS, IRON, STONE = "MI_Eikenbalk", "MI_GlasInLood", "MI_IJzer", "MI_Zandsteen"
 BRICKS = ("MI_Baksteen_Klein", "MI_Baksteen_Groot")
 LEAD = "MI_Lood"
+DECAL_REGEN = "MI_Decal_Regen"     # mesh-decal (Tools/Unreal/setup_decals.py, texture Tools/Textures/make_decals.py)
+DECAL_CELLS = 4                    # varianten naast elkaar in de atlas
 VC = "Verwering"
 AGE = 0.55
 GLASS_UV = (0.0636, 0.0)          # midden van een ruit in het procedurele loodpatroon van M_EW_GlasInLood
@@ -699,6 +701,28 @@ def build_luifel_plank(seed):
     return to_collection(k, "Luifel_Plank", dirt_h=0.0)
 
 
+def build_decal(name, mat, cell):
+    """Mesh-decal (decals v1, 2026-11-19): plat vlak in het gevelvlak (x = 0, normaal +x), 1 x 1 m, nulpunt boven in het
+    midden (y -0,5..0,5, z -1..0); de plaatsing schaalt y (breedte) en z (lengte) en zet het 1,5 cm voor de gevel.
+    UV: cel 'cell' van de atlas (bovenkant van het vlak = bovenkant van de texture). Geen Nanite (decal-materiaal)."""
+    me = bpy.data.meshes.new(f"SM_Kit_{name}_{mat}")
+    u0, u1 = cell / DECAL_CELLS, (cell + 1) / DECAL_CELLS
+    me.from_pydata([(0.0, -0.5, -1.0), (0.0, 0.5, -1.0), (0.0, 0.5, 0.0), (0.0, -0.5, 0.0)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name="UVMap")
+    for li, (uu, vv) in enumerate(((u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0))):
+        uv.data[li].uv = (uu, vv)
+    me.materials.append(MATS[mat])
+    me.update()
+    coll = bpy.data.collections.new(f"SM_Kit_{name}")
+    bpy.context.scene.collection.children.link(coll)
+    coll["ew_nanite"] = False
+    ob = bpy.data.objects.new(me.name, me)
+    coll.objects.link(ob)
+    if me.polygons[0].normal.x < 0:
+        me.flip_normals()
+    return coll, 2
+
+
 MATS = {}
 
 
@@ -706,7 +730,7 @@ def build(out=OUT):
     reset_scene()
     for nm, rgb in ((BEAM, (0.28, 0.21, 0.15)), (GLASS, (0.05, 0.07, 0.06)), (IRON, (0.1, 0.1, 0.11)),
                     (STONE, (0.62, 0.55, 0.42)), (LEAD, (0.11, 0.115, 0.12)),
-                    (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14))):
+                    (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14)), (DECAL_REGEN, (0.12, 0.1, 0.08))):
         MATS[nm] = material(nm, rgb)
     parts = []
     for i, kind in enumerate(("Lelie", "S", "Staaf")):
@@ -719,6 +743,8 @@ def build(out=OUT):
             parts.append(build_chimney_cap(nm, brick, hood, 420 + 2 * i + int(hood)))
     parts.append(build_luifel_schoor(430))
     parts.append(build_luifel_plank(431))
+    for i in range(DECAL_CELLS):
+        parts.append(build_decal(f"Decal_Regen_{'ABCD'[i]}", DECAL_REGEN, i))
     report = [(c.name, t) for c, t in parts]
     for i, (name, (style, w, h)) in enumerate(WINDOWS.items()):
         coll, tris = build_window(name, style, w, h, 100 + i)

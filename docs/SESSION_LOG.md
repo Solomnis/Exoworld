@@ -17,7 +17,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Les / gereedschap:** in Blender met Workbench + `show_backface_culling` renderen toont wat Unreal wegfiltert (Cycles
   tekent achterkanten gewoon). Raycast vanuit de camera vond het vlak bij een pixel.
 - Kerk en watermolen opnieuw gebouwd, geëxporteerd, geïmporteerd (0 mislukt); in het spel op de BugIt-plekken bekeken.
-- Volgende: roadmap stap 4-6 huizen.
+- **Decals v1 (roadmap 4a):** regenstrepen onder de dorpels als vlakjes in de bouwset (`SM_Kit_Decal_Regen_A..D`, 1 x 1 m,
+  nulpunt boven, schaal = breedte/lengte, 1,5 cm voor de gevel; variant uit het huis-id, geen rng -> huizen bit-gelijk).
+  4135 plaatsingen, 18.608 onderdelen totaal. Texture `make_decals.py` (numpy/scipy), materiaal `setup_decals.py`.
+- **Gevonden (veel rondes):** (1) Deferred Decal gaf eerst "Failed to compile" (tussentijds, blend nog Opaque); daarna
+  compileerde het (363 instructies) maar niets was te zien, ook geen projectie-DecalActor of losse mesh-decal-actor ->
+  overgestapt op Modulate (onverlicht). (2) Een uitgang "RGBA" van de texture-knoop bestaat niet: los "RGB" en "A"
+  aansluiten. (3) Vooral: de texture was te zwak (onder de bovenste 4 cm gemiddeld < 0,16 dekking); sterker gemaakt
+  (gemiddeld 0,35-0,5 in de bovenste 30 cm). Diagnose met tijdelijke shadercode (UV als kleur, alfa als kleur, vaste
+  waarde) via `Saved/ew_check.py`; witte testmaterialen lieten zien dat de vlakjes goed staan.
+- Proefobjecten `EW_DecalTest_*` weer uit de kaart (setup_decals.py ruimt ze op).
+- Meting: GPU 14,94 ms (was 14,83), 60 fps, 1% low 45 (`docs/perf/2026-11-19_1034_*.md`).
+- Volgende: roadmap 4b/4c/6.
 
 ---
 

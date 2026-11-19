@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-19) **Regenstrepen onder de vensters** (zie `docs/lookdev/regenstrepen_v1_voor_na.jpg`): onder elke vensterdorpel
+  loopt nu een vuile streep met druiplijnen over de gevel (4135 stuks). Op baksteen subtiel, op witte kalk duidelijker.
+  Te zwak, te sterk of goed? (sterkte: `DECALS` in `Tools/Unreal/setup_decals.py`).
 - (2026-11-19) **Kerk: BugIt-fouten gerepareerd** (zie `docs/lookdev/kerk_bugit_voor_na.jpg`): de vensters en het portaal
   hadden onzichtbare zijkanten (je keek de kerk in) en de steunberen een losse schuine strook. Kijk op je twee BugIt-plekken
   of het nu goed is, en maak gerust nieuwe BugIts als je meer ziet.
@@ -234,6 +237,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-19 (sessie 34):** kerkfouten uit BugIt gerepareerd; **decals v1** (regenstrepen, roadmap 4a) in het spel.
+Opnieuw: `python Tools/Textures/make_decals.py` -> editor `py @Tools/Unreal/setup_decals.py` (vóór de bouwset-import) ->
+`kit_houses_1535.py` -> `hattem_houses.py` -> export bouwset -> `import_assets.py --filter SM_Kit_` + `setup_hattem_kit.py`.
+**Volgende:** roadmap 4b (roet, vochtrand, herstelvlakken), 4c (trim sheet), 6 (set dressing).
 **Stand 2026-11-19 (sessie 33):** bouwset ronde 2 (muurankers, korbelen, balkkoppen, schoorsteenkoppen, luifels; 14.556
 instanties) en shaders v2 (holtes uit de hoogtekaart, glas per ruit) in het spel; GPU gelijk. Roadmap 3f/3g/4 klaar.
 Opnieuw: `kit_houses_1535.py` -> `hattem_houses.py --kit all` -> `Export-BlenderAssets.ps1` -> editor `import_assets.py

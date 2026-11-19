@@ -461,7 +461,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             watermolen). (2) afdekking van de steunbeer-trappen was een wig die van opzij als losse schuine plank uitstak ->
             even dikke dekplaat, 2 cm overstek, onderste trap tot de bovenste. Vel `docs/lookdev/kerk_bugit_voor_na.jpg`.
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
-            set dressing rond de huizen.
+            set dressing rond de huizen. *(Nanite-displacement klaar, zie 3d/3e; kalk heeft al tegelbare krimpscheuren.)*
+            4a. [x] *(2026-11-19)* **Decals v1: regenstrepen onder de dorpels** als vlakjes in de bouwset (1,5 cm voor de
+                gevel, geen Nanite): `Tools/Textures/make_decals.py` (numpy: vier varianten met vuilrand, banen en
+                druiplijnen) -> `Tools/Unreal/setup_decals.py` (M_EW_MeshDecal, MI_Decal_Regen) -> `SM_Kit_Decal_Regen_A..D`
+                -> 4135 plaatsingen uit `c.streaks` in `huizen_kit.json`.
+                *Gedaan: echte decals (Deferred Decal, ook een projectie-decal-actor) waren in dit project nergens te zien
+                (Substrate/Nanite; niet verder uitgezocht) -> materiaal **Modulate** (onverlicht, maakt alleen donkerder).
+                Subtiel op baksteen, duidelijker op kalk. GPU 14,94 ms (was 14,83). Vel `docs/lookdev/regenstrepen_v1_voor_na.jpg`.*
+            4b. [ ] Decals v2: roet (smidse/herberg, boven deuren), vochtrand aan de voet, herstelvlakken in baksteen.
+            4c. [ ] Trim sheet voor lijsten/dorpels/balkranden.
+            6.  [ ] Set dressing rond de huizen (regenton, brandhout, bankje, uithangbord, onkruid, modder bij de deur).
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
             (`setup_hattem_walls.py` wisselt ze af), kantelen ongelijk hoog en ~1 op 6 half afgebrokkeld, scheve

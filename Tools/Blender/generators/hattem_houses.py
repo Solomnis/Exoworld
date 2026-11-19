@@ -947,6 +947,11 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
         p.box(c.brick, -0.01, 0.025, y0 - 0.12, y1 + 0.12, z0 + h, z0 + h + 0.2)   # ontlastingsboog (strek)
     if streak:
         c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
+        if c.kit_on:                                  # decals v1: regenstreep als mesh-decal (variant zonder rng)
+            _, sy0, sy1, zs, ln = c.streaks[-1]
+            var = "ABCD"[(int(c.id) * 7 + len(c.streaks)) % 4]
+            c.kit.append((f"Decal_Regen_{var}", kit_frame(p) @ Matrix.Translation((0.015, (sy0 + sy1) / 2, zs)),
+                          (1.0, sy1 - sy0 + 0.1, ln)))
 
 
 def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
