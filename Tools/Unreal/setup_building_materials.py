@@ -116,6 +116,15 @@ VERWERING_KLEUR = VERWERING_BASIS + "\n" + "\n".join([
     "c *= 1.0 - 0.22 * cavh * (1.0 - wit);                                  // diepe voegen vangen minder licht",
     "c = lerp(c, MK.rgb * (0.65 + 0.7 * Nf.g), mos);",
     "c = lerp(c, RK.rgb * (0.75 + 0.5 * Nf.r), roet);",
+    "// vochtrand (roadmap 4b, 2026-11-19): opstijgend vocht tot een grillige lijn (vuil-kanaal R van de voet; strepen",
+    "// onder vensters komen niet boven 0,45), daaronder donkerder, net erboven een vlekkerige witte zoutrand. Alleen muren.",
+    "float muur = saturate(1.0 - abs(Nw.z) * 3.0) * k * Kd;",
+    "float lijn = 0.6 + (Nf.r - 0.5) * 0.3 + (Ns.b - 0.5) * 0.08;",
+    "float dv = v.r - lijn;",
+    "float nat = saturate(dv * 14.0) * muur;",
+    "float zout = saturate(1.0 - abs(dv + 0.035) * 30.0) * saturate((Ns.g - 0.3) * 2.5) * muur;",
+    "c *= 1.0 - 0.3 * nat;",
+    "c = lerp(c, float3(0.50, 0.49, 0.45), zout * 0.55);",
     "return max(c, 0.0);",
 ])
 VERWERING_RUWHEID = VERWERING_BASIS + "\n" + "\n".join([
@@ -125,8 +134,8 @@ VERWERING_RUWHEID = VERWERING_BASIS + "\n" + "\n".join([
     "r = lerp(r, 0.93, roet);",
     "return saturate(r + 0.04 * oud);",
 ])
-VERWERING_NAT = VERWERING_BASIS + "\nreturn G * (1.0 + 0.6 * vuil + 0.4 * mos);"
-VERWERING_INGANGEN = ("VC", "VA", "AO", "Nw", "Nf", "Ns", "S", "Kv", "Km", "Kr", "Gam", "MK", "RK", "Hh", "Hm", "Hd")
+VERWERING_NAT = VERWERING_BASIS + "\nreturn G * (1.0 + 0.6 * vuil + 0.4 * mos + 0.5 * Kd * k * saturate((v.r - 0.6) * 10.0));"
+VERWERING_INGANGEN = ("VC", "VA", "AO", "Nw", "Nf", "Ns", "S", "Kv", "Km", "Kr", "Gam", "MK", "RK", "Hh", "Hm", "Hd", "Kd")
 # AO met de holtes uit de hoogtekaart (zonder verwering-switch: geldt ook voor rekwisieten met een hoogtekaart)
 AO_HOLTE = "return AO * (Hd > 0.01 ? 1.0 - 0.35 * saturate((Hm - Hh) * 3.5) : 1.0);"
 
@@ -196,7 +205,9 @@ def verwering(mat, uv, ao_src, ruis):
             ("Ns", ns, "RGB"), ("S", sp("Verwering", 1.0, 2100), ""), ("Kv", sp("Verwering_Vuil", 1.0, 2170), ""),
             ("Km", sp("Verwering_Mos", 1.0, 2240), ""), ("Kr", sp("Verwering_Roet", 1.0, 2310), ""),
             ("Gam", sp("VerweringGamma", 2.2, 2380), ""), ("MK", vp("MosKleur", (0.045, 0.062, 0.022), 2450), ""),
-            ("RK", vp("RoetKleur", (0.018, 0.016, 0.015), 2550), "")]
+            ("RK", vp("RoetKleur", (0.018, 0.016, 0.015), 2550), ""),
+            # vochtrand: standaard uit, aan op de muurinstanties (VOCHT)
+            ("Kd", sp("Verwering_Vocht", 0.0, 2650), "")]
 
 
 def recreate(name, factory, cls):
@@ -554,6 +565,7 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
         mel.set_material_instance_scalar_parameter_value(mi, "Diepte", diepte_v)
         mel.set_material_instance_scalar_parameter_value(mi, "DiepteMinNz", DISP_MIN_NZ.get(name[3:], -1.0))
         mel.set_material_instance_scalar_parameter_value(mi, "DiepteMaxNz", DISP_MAX_NZ.get(name[3:], 2.0))
+    mel.set_material_instance_scalar_parameter_value(mi, "Verwering_Vocht", VOCHT.get(name[3:], 0.0))
     # bestaan alleen als MF_EW_Nat in het hoofdmateriaal hangt; anders geeft dit stil False
     mel.set_material_instance_scalar_parameter_value(mi, "Natgevoeligheid", nat[0])
     mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", nat[1])
@@ -579,6 +591,8 @@ PHOTO = {
 }
 GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",
              "Linnen", "Lood")
+# vochtrand aan de voet (roadmap 4b): alleen gemetselde/gepleisterde muren (niet hout of daken)
+VOCHT = {"Baksteen_Klein": 1.0, "Baksteen_Groot": 1.0, "Tufsteen": 0.8, "Zandsteen": 0.7, "Leem": 0.8, "Kalk": 1.0}
 # rekwisieten: geen verwering (static switch uit)
 ZONDER_VERWERING = {"IJzer", "Aardewerk", "Linnen", "Lood"}
 

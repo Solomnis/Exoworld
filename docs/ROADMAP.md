@@ -469,7 +469,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 *Gedaan: echte decals (Deferred Decal, ook een projectie-decal-actor) waren in dit project nergens te zien
                 (Substrate/Nanite; niet verder uitgezocht) -> materiaal **Modulate** (onverlicht, maakt alleen donkerder).
                 Subtiel op baksteen, duidelijker op kalk. GPU 14,94 ms (was 14,83). Vel `docs/lookdev/regenstrepen_v1_voor_na.jpg`.*
-            4b. [ ] Decals v2: roet (smidse/herberg, boven deuren), vochtrand aan de voet, herstelvlakken in baksteen.
+            4b. [x] Decals v2: roet (smidse/herberg, boven deuren), vochtrand aan de voet, herstelvlakken in baksteen.
+                *Gedaan 2026-11-19. Afwijking: de **vochtrand** zit in de shader (M_EW_Surface, `Verwering_Vocht` per
+                muurinstantie) i.p.v. als vlakjes: hij geldt zo voor alle muren (ook zij- en achtergevels), een grillige
+                lijn op ~30-45 cm (uit het vuil-kanaal R van de voet) met een vlekkerige witte zoutrand erboven.
+                **Roet** boven deuren op de begane grond (altijd bij herberg/smidse (zware varianten C/D), verder bij ~30 %,
+                161 stuks) en **herstelplekken** boven de strek van bakstenen vensters (getrapte rand, donkerder/roder,
+                459 stuks) als vlakjes (`SM_Kit_Decal_Roet_A..D`, `_Herstel_A..D`); geen rng (huizen verder bit-gelijk).
+                Gevonden: de 3D-baksteen en de gevelvervorming staken door vlakjes op 1,5 cm -> M_EW_MeshDecal schuift ze
+                6 cm langs de kijkrichting naar de camera (`NaarCamera`); daardoor zijn ook de regenstrepen op baksteen nu
+                goed te zien. Bij vakwerk valt het roet grotendeels achter de bovenregel (de haard-roet in de vertexkleur
+                blijft). GPU 15,00 ms (was 14,94). Vel `docs/lookdev/decals_v2_spel.jpg`.*
             4c. [ ] Trim sheet voor lijsten/dorpels/balkranden.
             6.  [ ] Set dressing rond de huizen (regenton, brandhout, bankje, uithangbord, onkruid, modder bij de deur).
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*

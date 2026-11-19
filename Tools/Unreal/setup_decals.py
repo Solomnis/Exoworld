@@ -29,7 +29,10 @@ mel = unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
 # (instantie, texture-bestand, texture-naam, Sterkte, (ongebruikt))
-DECALS = [("MI_Decal_Regen", "regen_atlas.png", "T_Decal_Regen", 1.0, 0.82)]
+DECALS = [("MI_Decal_Regen", "regen_atlas.png", "T_Decal_Regen", 1.0, 0.82),
+          # decals v2 (2026-11-19, roadmap 4b): roet boven deuren, herstelplekken in baksteen
+          ("MI_Decal_Roet", "roet_atlas.png", "T_Decal_Roet", 1.0, 0.0),
+          ("MI_Decal_Herstel", "herstel_atlas.png", "T_Decal_Herstel", 1.0, 0.0)]
 
 
 def import_texture(src, name):
@@ -59,7 +62,8 @@ def scalar(mat, name, val, x, y):
 
 
 def master(tex):
-    """Vlakje dat de gevel erachter donkerder maakt (Modulate, onverlicht): kleur = lerp(1, Kleur * tex.rgb * 2, a * Sterkte).
+    """Vlakje dat de gevel erachter donkerder maakt (Modulate, onverlicht): kleur = lerp(1, Kleur * tex.rgb * 2, a * Sterkte)
+    (tot 2: een herstelplek mag ook iets lichter/roder maken, 2026-11-19).
     Eerst als Deferred Decal gebouwd (mesh-decal), maar decals verschenen in dit project nergens (ook geen projectie-
     decal-actor; Substrate + Nanite, 2026-11-19). Modulate werkt altijd en past bij vuil: alleen donkerder, nooit lichter."""
     path = f"{MAT_DIR}/M_EW_MeshDecal"
@@ -80,7 +84,7 @@ def master(tex):
     kleur.set_editor_property("parameter_name", "Kleur"); kleur.set_editor_property("default_value", unreal.LinearColor(1, 1, 1, 1))
     sterkte = scalar(mat, "Sterkte", 1.0, -900, 250)
     cu = expr(mat, unreal.MaterialExpressionCustom, -500, 0)
-    cu.set_editor_property("code", "float a = saturate(A * S); float3 c = pow(saturate(T), 2.2); return lerp(float3(1, 1, 1), saturate(c * K * 2.0), a);")
+    cu.set_editor_property("code", "float a = saturate(A * S); float3 c = pow(saturate(T), 2.2); return lerp(float3(1, 1, 1), clamp(c * K * 2.0, 0.0, 2.0), a);")
     cu.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     ins = []
     for n in ("T", "A", "K", "S"):
@@ -92,6 +96,21 @@ def master(tex):
     mel.connect_material_expressions(kleur, "RGB", cu, "K")
     mel.connect_material_expressions(sterkte, "", cu, "S")
     mel.connect_material_property(cu, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    # naar de camera toe schuiven langs de kijkrichting (beeldpositie blijft gelijk): 3D-baksteen (Nanite-displacement)
+    # en de vervorming van de gevel staken op 1,5 cm door het vlakje heen -> roet/regen alleen tussen de stenen (2026-11-19)
+    # (CameraVectorWS compileerde niet in de WPO: zelf richting = normalize(camera - punt))
+    campos = expr(mat, unreal.MaterialExpressionCameraPositionWS, -800, 300)
+    wpos = expr(mat, unreal.MaterialExpressionWorldPosition, -800, 380)
+    dif = expr(mat, unreal.MaterialExpressionSubtract, -650, 300)
+    mel.connect_material_expressions(campos, "", dif, "A")
+    mel.connect_material_expressions(wpos, "", dif, "B")
+    cam = expr(mat, unreal.MaterialExpressionNormalize, -500, 300)
+    mel.connect_material_expressions(dif, "", cam, "")
+    naar = scalar(mat, "NaarCamera", 6.0, -500, 400)
+    wpo = expr(mat, unreal.MaterialExpressionMultiply, -250, 300)
+    mel.connect_material_expressions(cam, "", wpo, "A")
+    mel.connect_material_expressions(naar, "", wpo, "B")
+    mel.connect_material_property(wpo, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat)
     st = mel.get_statistics(mat)

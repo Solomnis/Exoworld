@@ -105,6 +105,11 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-19) **Roet, vochtrand en herstelplekken** (zie `docs/lookdev/decals_v2_spel.jpg`): roet boven deuren
+  (herberg en smidse zwaar, verder bij ~1 op 3 huizen), een vochtrand met witte zoutuitslag aan de voet van alle muren, en
+  donkerdere herstelplekken boven bakstenen vensters. De regenstrepen op baksteen zijn nu ook beter zichtbaar (ze zakten
+  weg achter de 3D-baksteen). Te sterk, te zwak of goed? (sterktes: `Verwering_Vocht` in setup_building_materials.py,
+  texturen in `Tools/Textures/make_decals.py`).
 - (2026-11-19) **Regenstrepen onder de vensters** (zie `docs/lookdev/regenstrepen_v1_voor_na.jpg`): onder elke vensterdorpel
   loopt nu een vuile streep met druiplijnen over de gevel (4135 stuks). Op baksteen subtiel, op witte kalk duidelijker.
   Te zwak, te sterk of goed? (sterkte: `DECALS` in `Tools/Unreal/setup_decals.py`).
@@ -237,6 +242,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-19 (sessie 35):** **decals v2** (roadmap 4b): roet boven deuren en herstelplekken als vlakjes, vochtrand
+in de muur-shader; M_EW_MeshDecal schuift vlakjes 6 cm naar de camera (3D-baksteen stak erdoorheen). GPU 15,00 ms.
+Opnieuw: `python Tools/Textures/make_decals.py` -> editor `py @Tools/Unreal/setup_building_materials.py` (apart) ->
+`py @Tools/Unreal/setup_decals.py` -> `kit_houses_1535.py` -> `hattem_houses.py --kit all` -> export bouwset ->
+`import_assets.py --filter SM_Kit_` + `setup_hattem_kit.py` (19.220 onderdelen).
+**Volgende:** roadmap 4c (trim sheet voor lijsten/dorpels/balkranden), daarna 6 (set dressing rond de huizen).
 **Stand 2026-11-19 (sessie 34):** kerkfouten uit BugIt gerepareerd; **decals v1** (regenstrepen, roadmap 4a) in het spel.
 Opnieuw: `python Tools/Textures/make_decals.py` -> editor `py @Tools/Unreal/setup_decals.py` (vóór de bouwset-import) ->
 `kit_houses_1535.py` -> `hattem_houses.py` -> export bouwset -> `import_assets.py --filter SM_Kit_` + `setup_hattem_kit.py`.

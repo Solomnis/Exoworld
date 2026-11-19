@@ -44,6 +44,8 @@ BEAM, GLASS, IRON, STONE = "MI_Eikenbalk", "MI_GlasInLood", "MI_IJzer", "MI_Zand
 BRICKS = ("MI_Baksteen_Klein", "MI_Baksteen_Groot")
 LEAD = "MI_Lood"
 DECAL_REGEN = "MI_Decal_Regen"     # mesh-decal (Tools/Unreal/setup_decals.py, texture Tools/Textures/make_decals.py)
+DECAL_ROET = "MI_Decal_Roet"       # decals v2 (2026-11-19): roet boven deuren (A/B licht, C/D zwaar)
+DECAL_HERSTEL = "MI_Decal_Herstel" # decals v2: herstelplek in baksteen (vlek in de bovenste HERSTEL_H van de cel)
 DECAL_CELLS = 4                    # varianten naast elkaar in de atlas
 VC = "Verwering"
 AGE = 0.55
@@ -730,7 +732,8 @@ def build(out=OUT):
     reset_scene()
     for nm, rgb in ((BEAM, (0.28, 0.21, 0.15)), (GLASS, (0.05, 0.07, 0.06)), (IRON, (0.1, 0.1, 0.11)),
                     (STONE, (0.62, 0.55, 0.42)), (LEAD, (0.11, 0.115, 0.12)),
-                    (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14)), (DECAL_REGEN, (0.12, 0.1, 0.08))):
+                    (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14)), (DECAL_REGEN, (0.12, 0.1, 0.08)),
+                    (DECAL_ROET, (0.03, 0.03, 0.03)), (DECAL_HERSTEL, (0.5, 0.25, 0.2))):
         MATS[nm] = material(nm, rgb)
     parts = []
     for i, kind in enumerate(("Lelie", "S", "Staaf")):
@@ -745,6 +748,8 @@ def build(out=OUT):
     parts.append(build_luifel_plank(431))
     for i in range(DECAL_CELLS):
         parts.append(build_decal(f"Decal_Regen_{'ABCD'[i]}", DECAL_REGEN, i))
+        parts.append(build_decal(f"Decal_Roet_{'ABCD'[i]}", DECAL_ROET, i))
+        parts.append(build_decal(f"Decal_Herstel_{'ABCD'[i]}", DECAL_HERSTEL, i))
     report = [(c.name, t) for c, t in parts]
     for i, (name, (style, w, h)) in enumerate(WINDOWS.items()):
         coll, tris = build_window(name, style, w, h, 100 + i)

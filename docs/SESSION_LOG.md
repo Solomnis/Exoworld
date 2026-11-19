@@ -4,6 +4,29 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-19 — Sessie 35: decals v2 (roet, vochtrand, herstelplekken)
+- Gebruiker: "ga verder" -> roadmap 4b.
+- **Vochtrand in de shader** (afwijking, in de roadmap gezet): VERWERING_KLEUR in `setup_building_materials.py` krijgt een
+  lijn waar het vuil-kanaal R (lineair) ~0,6 is, gerafeld met de ruis; eronder 30 % donkerder en natter, erboven een
+  zoutrand (Ns-strepen). Regenstrepen komen niet boven 0,45, dus geen valse lijnen; daken hebben R*0,3. Parameter
+  `Verwering_Vocht` (standaard 0; baksteen/kalk 1, leem/tufsteen 0,8, zandsteen 0,7). M_EW_Surface 290 PS-instructies.
+  De "Failed to compile" van M_EW_Surface tijdens het script zijn tussentijds (nagerekend met `Saved/ew_check.py`).
+- **Roet/herstel als vlakjes:** `make_decals.py` -> `roet_atlas.png`, `herstel_atlas.png`; `kit_houses_1535.py`
+  `SM_Kit_Decal_Roet_A..D`, `_Herstel_A..D` (83 onderdelen); `hattem_houses.py`: `door()` (begane grond) en `window()`
+  (bakstenen, ~30 %) zetten kandidaten in `c.herstel`; `resolve_herstel` laat alleen die toe die geen opening in dezelfde
+  gevel raken en onder de goot blijven. 161 roet, 459 herstel; regenstrepen gelijk (4135) = huizen verder ongewijzigd.
+- **Gevonden:** eerste opnames lieten bijna niets zien. Crop: losse bakstenen staken door het roetvlak (Nanite-
+  displacement + gevelvervorming > 1,5 cm). Oplossing: WPO in M_EW_MeshDecal = normalize(camera - punt) * 6 cm (beeld-
+  positie blijft gelijk). `CameraVectorWS` in de WPO compileerde niet (grijs standaardmateriaal, 0 PS-instructies); met
+  CameraPositionWS - WorldPosition wel. Ook de regenstrepen op baksteen zijn nu duidelijk.
+- Herstelplekken: lichter/roder viel weg tegen de bonte baksteen (een vermenigvuldiger maakt de stenen niet gelijker) ->
+  donkerder en roder (x1,0/0,76/0,68).
+- Camera's bij decals: `Saved/ew_cams.py` (editor) rekent uit huizen_kit.json + huis-actor een camerastand uit.
+- Meting: GPU 15,00 ms (was 14,94), 60 fps, 1% low 43 (`docs/perf/2026-11-19_1658_*.md`). Vel `docs/lookdev/decals_v2_spel.jpg`.
+- Volgende: roadmap 4c (trim sheet), 6 (set dressing).
+
+---
+
 ## 2026-11-19 — Sessie 34: kerkfouten uit BugIt
 - Gebruiker: "check bugit, er zitten fouten in de kerk model, ga daarna verder met de roadmap".
 - BugIt-bestanden: `Saved/BugIt/WindowsEditor/_00000*.txt` (plek + draaiing) en `Saved/BugIt/WindowsEditor.png` (alleen de

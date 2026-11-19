@@ -10,6 +10,7 @@ RGB = kleur van de streep (donker grijsbruin .. groengrijs), A = dekking (max ~0
 
 Gebruik:  python Tools/Textures/make_decals.py
 Uitvoer:  Art/Textures/Shared/Bouw/decals/regen_atlas.png  (Unreal: Tools/Unreal/setup_decals.py -> T_Decal_Regen)
+          decals v2 (2026-11-19): roet_atlas.png (roet boven deuren) en herstel_atlas.png (herstelplekken in baksteen)
 """
 from pathlib import Path
 
@@ -92,14 +93,98 @@ def cell(seed):
     return np.dstack([np.clip(rgb, 0, 1), a])
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    atlas = np.concatenate([cell(1535 + 17 * i) for i in range(CELLS)], axis=1)
+def roet_cell(seed, heavy):
+    """Roet boven een deur (decals v2): rook die uit de deur trekt, zwart tegen de latei en naar boven waaierend en
+    uitdovend. Onderkant van de cel = bovenkant van de deuropening. Cel 512 x 1024 (placement: breedte deur + 0,6 m,
+    lengte 0,4-1,9 m). heavy: herberg/smidse (donkerder, hoger, breder)."""
+    rng = np.random.default_rng(seed)
+
+    def noise(sigma, shape=(CH, CW)):
+        n = ndimage.gaussian_filter(rng.standard_normal(shape), sigma, mode="reflect")
+        return n / (np.abs(n).max() + 1e-6)
+
+    yy, xx = np.mgrid[0:CH, 0:CW].astype(np.float32)
+    h = 1.0 - yy / CH                              # 0 = latei (onderkant), 1 = boven
+    u = xx / CW - 0.5
+    # pluim: smal bij de latei (deurbreedte ~ 60 % van de cel), waaiert uit en golft
+    sway = 0.04 * noise(90, (CH, 1)) + 0.02 * np.sin(h * 7 + rng.uniform(0, 6))
+    half = 0.30 + 0.16 * h ** 0.8 + 0.05 * noise(40)
+    side = smoothstep(half, half * 0.45, np.abs(u - sway * h))
+    rise = (1.0 - smoothstep(0.0, 1.0 if heavy else 0.85, h)) ** (0.8 if heavy else 1.0)   # v2: voller (spel 2026-11-19)
+    tong = np.zeros((CH, CW), np.float32)           # rooktongen: donkere banen omhoog
+    for _ in range(rng.integers(3, 7)):
+        x0 = rng.uniform(-0.25, 0.25)
+        xc = x0 + 0.03 * noise(70, (CH, 1)) + x0 * 0.5 * h
+        w = rng.uniform(0.04, 0.09) * (1 + h)
+        ln = rng.uniform(0.4, 1.0)
+        tong = np.maximum(tong, np.exp(-((u - xc) / w) ** 2) * (1 - smoothstep(0, ln, h)) * rng.uniform(0.5, 0.9))
+    lip = smoothstep(0.08, 0.0, h) * smoothstep(0.5, 0.3, np.abs(u))          # zwart direct tegen de latei
+    breakup = np.clip(0.8 + 0.12 * noise(4) + 0.35 * noise(22), 0, 1)
+    a = (np.maximum(side * rise * (1.0 if heavy else 0.8), tong * rise) + lip * 0.35) * breakup
+    a = np.clip(a, 0, 0.92 if heavy else 0.7)
+    rgb = np.array([0.020, 0.018, 0.016]) * (0.8 + 0.4 * (0.5 + 0.5 * noise(12)))[..., None]
+    rgb = rgb + np.array([0.03, 0.022, 0.012]) * smoothstep(0.3, 0.9, h)[..., None]   # uitlopend: bruiner
+    return np.dstack([np.clip(rgb, 0, 1), a])
+
+
+def herstel_cell(seed):
+    """Herstelplek in baksteen (decals v2): later vervangen metselwerk boven een strek. De vlek beslaat de bovenste
+    HERSTEL_H (0,42) van een cel van 1 x 1 m (512 x 512): rand getrapt per laag (6,5 cm) en per halve steen (11 cm),
+    binnenin iets roder en schoner (vermenigvuldiger ~1,1 op rood), een lichte nieuwe voeg langs de rand.
+    Modulate: kleur = 2 * rgb (0,5 = onveranderd)."""
+    S = 512
+    rng = np.random.default_rng(seed)
+
+    def noise(sigma, shape=(S, S)):
+        n = ndimage.gaussian_filter(rng.standard_normal(shape), sigma, mode="reflect")
+        return n / (np.abs(n).max() + 1e-6)
+
+    course, half = 0.065 * S, 0.11 * S
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    row = np.floor(yy / course)
+    # per laag een linker- en rechtergrens, in halve stenen, kronkelend
+    rows = int(S / course) + 1
+    hl = 0.42 * S
+    nrow = int(hl / course)
+    left = np.zeros(rows); right = np.zeros(rows)
+    lw = rng.uniform(0.06, 0.14); rw = rng.uniform(0.86, 0.94)
+    for r in range(rows):
+        lw = np.clip(lw + rng.choice([-1, 0, 0, 1]) * 0.11 * 0.5, 0.02, 0.3)
+        rw = np.clip(rw + rng.choice([-1, 0, 0, 1]) * 0.11 * 0.5, 0.7, 0.98)
+        left[r], right[r] = lw * S, rw * S
+    # bovenrand ook getrapt: per halve steen een of twee lagen lager
+    ncol = int(S / half) + 1
+    top = np.array([rng.choice([0, 0, 1, 2]) for _ in range(ncol)]) * course
+    col = np.clip((xx / half).astype(int), 0, ncol - 1)
+    ri = np.clip(row.astype(int), 0, rows - 1)
+    inside = (xx >= left[ri]) & (xx <= right[ri]) & (yy >= top[col]) & (row < nrow)
+    m = ndimage.gaussian_filter(inside.astype(np.float32), 1.2)
+    edge = np.clip(m * (1 - m) * 4, 0, 1)
+    # binnen: roder/schoner (minder vuil) met vlekken per ~10 cm; rand: lichte nieuwe voeg
+    # v1 was te licht en roze (blok): nu iets roder en donkerder, vlekkerig, zodat het als ander metselwerk leest
+    # v4: lichter/roder viel in het spel weg tegen de bonte baksteen -> donkerder en roder (x1,0/0,76/0,68)
+    tint = (np.array([0.50, 0.38, 0.34]) + np.array([0.04, 0.03, 0.03]) * noise(9)[..., None]
+            + np.array([0.03, 0.005, -0.01]) * noise(30)[..., None])
+    rim = np.array([0.66, 0.63, 0.58])
+    rgb = tint * (1 - edge[..., None]) + rim * edge[..., None]
+    a = np.clip(m * (0.75 + 0.15 * noise(8)), 0, 0.9)
+    return np.dstack([np.clip(rgb, 0, 1), a])
+
+
+def save_atlas(atlas, name):
     lin = atlas[..., :3]
     srgb = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - 0.055)
     img = np.dstack([srgb, atlas[..., 3]])
-    Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGBA").save(OUT / "regen_atlas.png")
-    print(f"[EW] decals -> {OUT / 'regen_atlas.png'} ({CW * CELLS}x{CH}, {CELLS} varianten)")
+    Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGBA").save(OUT / name)
+    print(f"[EW] decals -> {OUT / name} ({atlas.shape[1]}x{atlas.shape[0]}, {CELLS} varianten)")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    save_atlas(np.concatenate([cell(1535 + 17 * i) for i in range(CELLS)], axis=1), "regen_atlas.png")
+    # decals v2 (2026-11-19): A/B licht (gewone huizen), C/D zwaar (herberg, smidse)
+    save_atlas(np.concatenate([roet_cell(2535 + 17 * i, i >= 2) for i in range(CELLS)], axis=1), "roet_atlas.png")
+    save_atlas(np.concatenate([herstel_cell(3535 + 17 * i) for i in range(CELLS)], axis=1), "herstel_atlas.png")
 
 
 if __name__ == "__main__":

@@ -79,6 +79,7 @@ WATTLE = "MI_Vlechtwerk"  # vlechtheg (materiaal uit setup_hattem_market.py)
 WALL_CLEAR = 1.15         # vrije afstand tot de hartlijn van de stadsmuur (halve dikte 0,75 m + speling voor muren v2)
 BEAM = "MI_Eikenbalk"    # v3: balken/stijlen/regels, nerf in de lengte (Tools/Textures/gen_trim_1535.py)
 KALK = "MI_Kalk"         # v3: witgekalkt leem in de vakken (gen_trim_1535.py)
+HERSTEL_H = 0.42         # decals v2: de herstelvlek beslaat de bovenste 42 % van zijn cel (texture make_decals.py)
 REC = 0.17               # m: zo ver ligt een kozijn terug in een bakstenen muur (v3)
 BEAM_STRIP = 0.25        # m: breedte van één naadvrije plankstrook in de balktextuur (tegel 2 m, 8 stroken)
 IRON = "MI_IJzer"        # smeedijzer (hengsels, ankers, armen, tralies, aambeeld); materiaal uit setup_building_materials.py
@@ -906,6 +907,7 @@ def make_plan(h, expo):
     c.streaks = []                                # (frame^-1, y0, y1, z_onder_dorpel, lengte)
     c.openings = []                               # v3: (frame^-1, y0, y1, z0, z1, diepte) uitsparingen in baksteen
     c.soot = []                                   # (punt, straal, sterkte)
+    c.herstel = []                                # decals v2: kandidaat-herstelplekken (zie resolve_herstel)
     c.xcuts = []
     return c
 
@@ -945,6 +947,12 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
     if brick:
         p.box(STONE, -rec - 0.03, 0.045, y0 - 0.05, y1 + 0.05, z0 - 0.09, z0 + 0.012, bev="klein")  # onderdorpel natuursteen
         p.box(c.brick, -0.01, 0.025, y0 - 0.12, y1 + 0.12, z0 + h, z0 + h + 0.2)   # ontlastingsboog (strek)
+    if brick and c.kit_on and (int(c.id) * 31 + len(c.openings) * 17) % 100 < 30:
+        hs = min(w + 0.45, 1.5)                       # decals v2: herstelplek boven de strek (geen rng: huizen gelijk)
+        zb, zt = z0 + h + 0.21, z0 + h + 0.21 + HERSTEL_H * hs
+        c.herstel.append((frame_inv(p), f"Decal_Herstel_{'ABCD'[(int(c.id) + len(c.openings)) % 4]}",
+                          kit_frame(p) @ Matrix.Translation((0.015, yc, zt)), (1.0, hs, hs),
+                          yc - hs / 2, yc + hs / 2, zb, zt, 0.05))
     if streak:
         c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
         if c.kit_on:                                  # decals v1: regenstreep als mesh-decal (variant zonder rng)
@@ -1046,6 +1054,17 @@ def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
         c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15, REC + 0.02))
     _door(p, c, yc, w, h, kind, z0)
     p.frame = base
+    if c.kit_on and z0 < 0.6:                         # decals v2: roet boven deuren op de begane grond (geen rng)
+        hh = (int(c.id) * 37 + len(c.kit) * 11) % 100
+        strong = c.role in ("herberg", "smidse")
+        if strong or hh < 30:
+            zt = z0 + h + (0.17 if brick else 0.06)
+            ln = min(1.9 if strong else 1.2, getattr(c, "gf", 3.0) - zt - 0.05)
+            if ln > 0.4:
+                var = ("CD" if strong else "AB")[hh % 2]
+                c.herstel.append((frame_inv(p), f"Decal_Roet_{var}",
+                                  kit_frame(p) @ Matrix.Translation((0.015, yc, zt + ln)), (1.0, w + 0.6, ln),
+                                  yc - w / 2 - 0.25, yc + w / 2 + 0.25, zt, zt + ln, -0.01))
 
 
 def _door(p, c, yc, w, h, kind, z0=0.0):
@@ -2011,8 +2030,25 @@ def house_one(h, expo):
         back_openings(p, c, c.xb, E)
     elif c.expo["b"]:
         back_openings(p, c, c.xb, min(E, c.gf + 0.5))
+    resolve_herstel(c)
     finalize(p, c)
     return p, c
+
+
+def _same_frame(a, b):
+    return max(abs(a[i][j] - b[i][j]) for i in range(4) for j in range(4)) < 1e-3
+
+
+def resolve_herstel(c):
+    """Decals v2 (herstelplekken, roet): alleen waar ze geen opening (venster, deur) in dezelfde gevel raken (marge m) en
+    onder de goot blijven (een vlakje voor een uitsparing of buiten een topgevel zou zweven)."""
+    for (Mi, name, M, sc, y0, y1, zb, zt, m) in c.herstel:
+        if zt > c.E - 0.15:
+            continue
+        if any(_same_frame(Mi, Mo) and oy0 < y1 + m and oy1 > y0 - m and oz0 < zt + m and oz1 > zb - m
+               for (Mo, oy0, oy1, oz0, oz1, _) in c.openings):
+            continue
+        c.kit.append((name, M, sc))
 
 
 # --- afwerking: sneden, verwering, vervorming -----------------------------------------------------
