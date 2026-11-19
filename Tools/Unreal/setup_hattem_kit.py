@@ -5,7 +5,7 @@ Tools/Blender/generators/kit_houses_1535.py. Per huis met onderdelen een actor A
 label HuisKit_<id>, op dezelfde plek en draaiing als het huis-actor Huis_<id>. Oude HuisKit_*-actors worden eerst
 verwijderd (ook van huizen die geen onderdelen meer hebben).
 Omrekening Blender -> Unreal (zoals de FBX-export: Blender +X == Unreal +X, Y gespiegeld, m -> cm):
-    plek (x, y, z) m -> (100x, -100y, 100z) cm; assen x/z van het onderdeel idem gespiegeld; schaal (1, sy, sz).
+    plek (x, y, z) m -> (100x, -100y, 100z) cm; assen x/z van het onderdeel idem gespiegeld; schaal (sx, sy, sz).
 Draaien (editor dicht):
     UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_hattem_kit.py;QUIT_EDITOR"
 """
@@ -64,10 +64,11 @@ def main():
             if meshes[path] is None:
                 continue
             t, x, z = pc["t"], pc["x"], pc["z"]
-            sy, sz = pc.get("s", (1.0, 1.0))
+            sc = pc.get("s", (1.0, 1.0))
+            sx, sy, sz = sc if len(sc) == 3 else (1.0, *sc)
             rot = unreal.MathLibrary.make_rot_from_xz(unreal.Vector(x[0], -x[1], x[2]), unreal.Vector(z[0], -z[1], z[2]))
             batches[path].append(unreal.Transform(unreal.Vector(t[0] * 100, -t[1] * 100, t[2] * 100), rot,
-                                                  unreal.Vector(1.0, sy, sz)))
+                                                  unreal.Vector(sx, sy, sz)))
         actor = eas.spawn_actor_from_class(unreal.EWModularBuilding, house.get_actor_location(), house.get_actor_rotation())
         actor.set_actor_location_and_rotation(house.get_actor_location(), house.get_actor_rotation(), False, False)
         actor.set_actor_label(f"{PREFIX}{hid}")

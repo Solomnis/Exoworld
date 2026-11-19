@@ -403,7 +403,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             voorgevel met minder vensterassen, topgevel max. 2 per rij). Vellen: `docs/lookdev/vergelijk_r3_*.jpg`.
             Doorgeschoven naar stap 4 (decals/texturen): krimpscheuren in leem, herstelvlakken in baksteen; naar stap 5
             (displacement): golvende holle pannen.
-      - [ ] **Stap 2, modulaire kit** (**bezig**, gebruiker 2026-11-18: "was het ook niet een idee om huizen modulair te
+      - [x] **Stap 2, modulaire kit** (klaar 2026-11-19; gebruiker 2026-11-18: "was het ook niet een idee om huizen modulair te
             maken ... voor mij is hoge realisme het belangrijkst"; keuze in DECISIONS.md: half-modulair).
             1. [x] *(2026-11-18)* Bouwset v1 `kit_houses_1535.py` -> `Kit/Kit_Huizen_1535.blend`: 34 kozijnen (kruis,
                klooster, tweelicht, enkel; basismaten uit alle gevraagde maten van de stad, hoogstens 15 % rek), 18 luiken
@@ -442,10 +442,18 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                (`docs/lookdev/pannen_tufsteen_3d_uit_aan.jpg`); GPU 14,95 ms (was 14,81 met alleen baksteen).
                Bekend: van bovenaf golft het silhouet van een bakstenen gevelrand (uitstekende stenen); vanaf de straat niet
                te zien.*
-            3f. [ ] **Volgende bouwset-onderdelen:** korbelen/balkkoppen, schoorstenen, dakkapellen, muurankers, luifels.
-            3g. [ ] *(toegevoegd 2026-11-18, gebruiker: "ga als je hiermee compleet klaar ben bezig met het verbeteren van de
+            3f. [x] **Volgende bouwset-onderdelen:** korbelen/balkkoppen, schoorstenen, dakkapellen, muurankers, luifels.
+               *Gedaan 2026-11-19 (ronde 2 van `kit_houses_1535.py`): muurankers (lelie, S, staaf; één soort per huis),
+               karnis-korbelen met toognagels, afgeronde balkkoppen (schaal naar lengte), schoorsteenkoppen (rollagen +
+               zandstenen afdekplaat, met/zonder kapje), luifels uit losse planken met schoren. Dakkapellen zaten al in de
+               huis-meshes (geen bouwset nodig). 71 onderdelen in Unreal, 14.556 instanties op 240 huizen (was 9083).
+               In het spel bekeken (`docs/lookdev/bouwset_v2_shaders_v2_spel.jpg`).*
+            3g. [x] *(toegevoegd 2026-11-18, gebruiker: "ga als je hiermee compleet klaar ben bezig met het verbeteren van de
                shaders")* **Shaders verbeteren** (M_EW_Surface en verwante materialen); daarna het volgende roadmappunt.
-            4. [ ] Daarna: alle huizen met de bouwset; volgende onderdelen (korbelen, balkkoppen, schoorstenen, dakkapellen,
+               *Gedaan 2026-11-19 (shaders v2): holtes uit de displacement-hoogtekaart sturen vuil, mos, donkerte en AO in
+               voegen en pannendalen (alleen waar Diepte > 0); glas-in-lood krijgt per ruit (cel ~9 cm) een eigen kleurzweem
+               en glans, zoals handgeblazen glas. GPU 14,83 ms (was 14,95; `docs/perf/2026-11-19_0841_*.md`).*
+            4. [x] *(2026-11-19, zie 3c/3f)* Daarna: alle huizen met de bouwset; volgende onderdelen (korbelen, balkkoppen, schoorstenen, dakkapellen,
                muurankers, luifels); verwering per instantie (ouderdom per huis) als het opvalt.
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
             set dressing rond de huizen.

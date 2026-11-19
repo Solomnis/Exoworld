@@ -41,6 +41,7 @@ from scale_refs import reset_scene, material, box_uv  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Kit/Kit_Huizen_1535.blend"
 BEAM, GLASS, IRON, STONE = "MI_Eikenbalk", "MI_GlasInLood", "MI_IJzer", "MI_Zandsteen"
+BRICKS = ("MI_Baksteen_Klein", "MI_Baksteen_Groot")
 LEAD = "MI_Lood"
 VC = "Verwering"
 AGE = 0.55
@@ -174,12 +175,36 @@ class Kit:
     def nailhead(self, p, n, size=0.011):
         self.add(IRON, nail(self.rng, p, n=n, size=size))
 
-    def peg(self, x0, x1, y, z, r=0.011):
+    def peg(self, x0, x1, y, z, r=0.011, axis="X"):
+        """Toognagel (houten pen) langs x (of langs y met axis='Y': dan zijn x0/x1 de y-grenzen en y de x-plek)."""
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=r, radius2=r * 0.92, depth=x1 - x0)
-        bmesh.ops.transform(bm, verts=bm.verts, matrix=Matrix.Translation(((x0 + x1) / 2, y, z)) @
-                            Matrix.Rotation(math.pi / 2, 4, "Y"))
+        if axis == "X":
+            M = Matrix.Translation(((x0 + x1) / 2, y, z)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
+        else:
+            M = Matrix.Translation((y, (x0 + x1) / 2, z)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+        bmesh.ops.transform(bm, verts=bm.verts, matrix=M)
         self.add(BEAM, bm, uv="box")
+
+    def prism_xz(self, mat, poly, y0, y1):
+        """Veelhoek in het XZ-vlak (mag hol zijn), uitgerekt van y0 tot y1."""
+        bm = bmesh.new()
+        a = [bm.verts.new((x, y0, z)) for x, z in poly]
+        b = [bm.verts.new((x, y1, z)) for x, z in poly]
+        bm.faces.new(a)
+        bm.faces.new(list(reversed(b)))
+        for i in range(len(poly)):
+            j = (i + 1) % len(poly)
+            bm.faces.new((a[i], b[i], b[j], a[j]))
+        self.add(mat, bm, uv="box")
+
+    def strip(self, mat, pts, w, t, x0=0.0):
+        """Plat smeedijzer langs een lijn [(y, z)] op de gevel: w breed (in het vlak), t dik (x0 .. x0 + t)."""
+        for (ya, za), (yb, zb) in zip(pts, pts[1:]):
+            ln = math.hypot(yb - ya, zb - za) or 1.0
+            ny, nz = -(zb - za) / ln * w / 2, (yb - ya) / ln * w / 2
+            self.hull(mat, [(x, y + sg * ny, z + sg * nz) for x in (x0, x0 + t) for (y, z) in ((ya, za), (yb, zb))
+                            for sg in (-1, 1)])
 
 
 def frame_loft(k, y0, y1, z0, z1, profile, sides=(0, 1, 2, 3)):
@@ -550,15 +575,151 @@ def build_door(name, kind, w, h, seed, mirror):
     return to_collection(k, name, dirt_h=0.5, mirror=mirror)
 
 
+# --- ronde 2 (2026-11-19): muurankers, korbelen, balkkoppen, schoorsteenkoppen, luifels -----------------------------------
+# Ankerpunten (gevelframe: x uit de gevel, y langs, z omhoog):
+#   Anker_*:            midden van het anker op het gevelvlak (x = 0).
+#   Korbeel:            bovenhoek tegen de stijl (x = 0, z = 0 = onderkant van de uitkragende balklaag), 0,42 x 0,75 m,
+#                       schaal (dj + 0,02) / 0,42 in x.
+#   Balkkop:            kop van een moerbalk: x = -0,1 (in de muur) .. 0,4, onderkant z = 0; schaal in x naar de lengte.
+#   Schoorsteenkop_*:   midden van de schacht, z = 0 = begin van de uitkraging; schacht 0,6 x 0,6 m (schaal x/y).
+#   Luifel_Schoor:      tegen de gevel (x = 0) op de hoogte z = 0 = bovenkant van de luifel bij de muur.
+#   Luifel_Plank:       één dakplank van de luifel (0,2 m breed), zelfde nulpunt.
+KOR_D, KOR_H, KOR_W = 0.42, 0.75, 0.16
+BK_L = 0.5
+SCH = 0.3                  # halve maat van de schacht waarop de schoorsteenkop gemaakt is
+
+
+def build_anchor(name, kind, seed):
+    k = Kit(seed)
+    rng = k.rng
+    h = 0.56
+    if kind == "Lelie":                                       # staaf met lelie-einden
+        k.strip(IRON, [(rng.uniform(-0.004, 0.004), z) for z in (-h / 2 + 0.06, -0.1, 0.0, 0.1, h / 2 - 0.06)], 0.032, 0.014)
+        for sz in (-1, 1):
+            zt = sz * (h / 2 - 0.06)
+            k.strip(IRON, [(0.0, zt), (0.0, zt + sz * 0.07)], 0.02, 0.013)                    # middenblad
+            for sy in (-1, 1):                                                                  # krullen
+                pts = [(sy * (0.012 + 0.045 * math.sin(a)), zt + sz * (0.045 * (1 - math.cos(a)) - 0.005))
+                       for a in [i * math.pi / 8 for i in range(9)]]
+                k.strip(IRON, pts, 0.014, 0.012)
+    elif kind == "S":                                         # S-anker
+        pts = [(0.07 * math.sin(a), -h / 2 + h * (a / (2 * math.pi))) for a in [i * 2 * math.pi / 24 for i in range(25)]]
+        k.strip(IRON, pts, 0.03, 0.014)
+    else:                                                     # rechte staaf met gespleten, omgekrulde einden
+        k.strip(IRON, [(0.0, -h / 2 + 0.05), (0.002, 0.0), (0.0, h / 2 - 0.05)], 0.034, 0.014)
+        for sz in (-1, 1):
+            for sy in (-1, 1):
+                pts = [(sy * 0.035 * (1 - math.cos(a)), sz * (h / 2 - 0.05 + 0.035 * math.sin(a))) for a in
+                       [i * math.pi / 10 for i in range(11)]]
+                k.strip(IRON, pts, 0.014, 0.012)
+    k.box(IRON, 0.0, 0.012, -0.045, 0.045, -0.05, 0.05)                                         # plaat
+    k.hull(IRON, [(x, 0.018 * math.cos(a), 0.018 * math.sin(a)) for x in (0.012, 0.03)       # boutkop / spieijzer
+                  for a in [i * math.pi / 3 for i in range(6)]])
+    return to_collection(k, name, dirt_h=0.0)
+
+
+def build_korbeel(seed):
+    """Korbeel onder een uitkraging: karnisvormige onderkant, toognagels in stijl en balk."""
+    k = Kit(seed)
+    prof = [(0.0, 0.0), (KOR_D, 0.0), (KOR_D, -0.16)]
+    for i in range(1, 15):                                   # karnis (S-bocht) van de voorkant naar de stijl
+        t = i / 14
+        x = KOR_D - 0.05 - (KOR_D - 0.13) * t
+        z = -0.16 - (KOR_H - 0.28) * (0.5 - 0.5 * math.cos(math.pi * t)) - 0.04 * math.sin(2 * math.pi * t)
+        prof.append((x, z))
+    prof += [(0.08, -KOR_H + 0.06), (0.04, -KOR_H), (0.0, -KOR_H)]
+    k.prism_xz(BEAM, list(reversed(prof)), -KOR_W / 2, KOR_W / 2)
+    for (x, z) in ((0.06, -KOR_H + 0.12), (0.06, -0.08), (KOR_D - 0.08, -0.07)):
+        k.peg(-KOR_W / 2 - 0.004, KOR_W / 2 + 0.004, x, z, axis="Y")
+    return to_collection(k, "Korbeel", dirt_h=0.0)
+
+
+def build_balkkop(seed):
+    """Kop van een moerbalk: onderkant met een kwartrond afgerond, randen gefaseerd, een toognagel."""
+    k = Kit(seed)
+    w, h = 0.14, 0.18
+    prof = [(-0.1, 0.0), (BK_L - 0.1 - 0.08, 0.0)]
+    for i in range(1, 7):                                    # kwartrond onder de kop
+        a = math.pi / 2 * i / 6
+        prof.append((BK_L - 0.1 - 0.08 + 0.08 * math.sin(a), 0.08 - 0.08 * math.cos(a)))
+    prof += [(BK_L - 0.1, h - 0.015), (BK_L - 0.1 - 0.015, h), (-0.1, h)]
+    k.prism_xz(BEAM, list(reversed(prof)), -w / 2, w / 2)
+    k.peg(-w / 2 - 0.004, w / 2 + 0.004, 0.06, h / 2, axis="Y")
+    return to_collection(k, "Balkkop", dirt_h=0.0)
+
+
+def build_chimney_cap(name, brick, hood, seed):
+    """Schoorsteenkop: drie uitkragende rollagen, twee lagen recht, zandstenen afdekplaat; met kapje (hood) twee
+    gemetselde pijlertjes en een zandstenen plaat. Voegen en diepte komen uit de 3D-baksteen (M_EW_Surface)."""
+    k = Kit(seed)
+    s = SCH
+    z = 0.0
+    for out, hh in ((0.03, 0.07), (0.065, 0.07), (0.03, 0.07), (0.0, 0.075), (0.0, 0.075)):
+        e = s + out
+        k.box(brick, -e, e, -e, e, z, z + hh)
+        z += hh
+    top = z
+    k.box(IRON, -s + 0.11, s - 0.11, -s + 0.11, s - 0.11, top - 0.25, top + 0.002)    # rookgat (roet, donker)
+    if hood:
+        for sx in (-1, 1):
+            k.box(brick, sx * (s - 0.12) - 0.06, sx * (s - 0.12) + 0.06, -s + 0.02, s - 0.02, top, top + 0.3)
+        k.hull(STONE, [(x, y, zz) for x in (-s - 0.06, s + 0.06) for y in (-s - 0.06, s + 0.06)
+                       for zz in (top + 0.3, top + 0.37)] + [(0.0, 0.0, top + 0.41)])
+    else:
+        k.hull(STONE, [(x, y, zz) for x in (-s - 0.05, s + 0.05) for y in (-s - 0.05, s + 0.05) for zz in (top, top + 0.05)]
+               + [(x, y, top + 0.07) for x in (-s + 0.12, s - 0.12) for y in (-s + 0.12, s - 0.12)])
+        k.box(IRON, -s + 0.11, s - 0.11, -s + 0.11, s - 0.11, top + 0.05, top + 0.075)
+    return to_collection(k, name, dirt_h=0.0)
+
+
+def build_luifel_schoor(seed):
+    """Schoor van een luifel: muurstijl, licht gebogen schoor (met toognagels) naar de voorste regel."""
+    k = Kit(seed)
+    k.plank((0.03, 0.0, -0.85), (0.03, 0.0, 0.0), 0.1, 0.06, (1, 0, 0), wob=0.4)             # muurstijl
+    pts = [(0.03 + 0.8 * t, -0.72 + 0.34 * t + 0.05 * math.sin(math.pi * t)) for t in [i / 8 for i in range(9)]]
+    for (xa, za), (xb, zb) in zip(pts, pts[1:]):
+        k.hull(BEAM, [(x, y, z + dz) for x, z in ((xa, za), (xb, zb)) for y in (-0.035, 0.035) for dz in (-0.04, 0.04)])
+    k.peg(-0.04, 0.04, 0.06, -0.7, axis="Y")
+    k.peg(-0.04, 0.04, 0.78, -0.4, axis="Y")
+    k.hull(IRON, [(x, y, z) for x in (0.06, 0.07) for y in (-0.03, 0.03) for z in (-0.06, 0.02)])
+    return to_collection(k, "Luifel_Schoor", dirt_h=0.0)
+
+
+def build_luifel_plank(seed):
+    """Eén dakplank van een luifel: van de muur (z = 0) schuin naar voren (0,95 m, 0,36 m lager), met spijkers."""
+    k = Kit(seed)
+    a, b = Vector((0.0, 0.0, 0.03)), Vector((0.95, 0.0, -0.33))
+    k.add(BEAM, hewn(k.rng, a, b, 0.196, 0.03, up=(0, 0, 1), wob=0.6))
+    t = (b - a).normalized()
+    up = Vector((-t.z, 0.0, t.x))
+    for f in (0.42, 0.9):
+        q = a + (b - a) * f + up * 0.016
+        for y in (-0.05, 0.05):
+            k.nailhead(q + Vector((0.0, y, 0.0)), tuple(up), size=0.008)
+    return to_collection(k, "Luifel_Plank", dirt_h=0.0)
+
+
 MATS = {}
 
 
 def build(out=OUT):
     reset_scene()
     for nm, rgb in ((BEAM, (0.28, 0.21, 0.15)), (GLASS, (0.05, 0.07, 0.06)), (IRON, (0.1, 0.1, 0.11)),
-                    (STONE, (0.62, 0.55, 0.42)), (LEAD, (0.11, 0.115, 0.12))):
+                    (STONE, (0.62, 0.55, 0.42)), (LEAD, (0.11, 0.115, 0.12)),
+                    (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14))):
         MATS[nm] = material(nm, rgb)
-    report = []
+    parts = []
+    for i, kind in enumerate(("Lelie", "S", "Staaf")):
+        parts.append(build_anchor(f"Anker_{kind}", kind, 400 + i))
+    parts.append(build_korbeel(410))
+    parts.append(build_balkkop(411))
+    for i, brick in enumerate(BRICKS):
+        for hood in (False, True):
+            nm = "Schoorsteenkop_" + brick.split("_")[-1] + ("_Kap" if hood else "_Plaat")
+            parts.append(build_chimney_cap(nm, brick, hood, 420 + 2 * i + int(hood)))
+    parts.append(build_luifel_schoor(430))
+    parts.append(build_luifel_plank(431))
+    report = [(c.name, t) for c, t in parts]
     for i, (name, (style, w, h)) in enumerate(WINDOWS.items()):
         coll, tris = build_window(name, style, w, h, 100 + i)
         report.append((coll.name, tris))

@@ -956,7 +956,7 @@ def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
     rng = c.rng
     name, sy, sz = pick
     F = p.frame if p.frame is not None else Matrix.Identity(4)
-    c.kit.append((name, F @ Matrix.Translation((0.0, yc, z0)), (sy, sz)))
+    c.kit.append((name, F @ Matrix.Translation((0.0, yc, z0)), (1.0, sy, sz)))
     size = kit.luik_size(name)
     if not (shutters and size):
         return
@@ -977,7 +977,7 @@ def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
                 M = Matrix.Translation((xo, yc + side * (w / 2 + 0.02 + hw_ / 2), zc)) @ rz @ R
             else:
                 M = Matrix.Translation((0.075, yc + side * (hw_ / 2 + 0.002 * sy), zc)) @ R
-            c.kit.append((kit.luik_name(name) + "_Half", F @ M, (sy, sz)))
+            c.kit.append((kit.luik_name(name) + "_Half", F @ M, (1.0, sy, sz)))
         return
     lw = size[0] * sy
     for i, (ly0, ly1, lz0, lz1, _) in enumerate(low):
@@ -990,7 +990,7 @@ def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
                 M = Matrix.Translation((xo, yc + w / 2 + 0.02 + lw / 2, zc)) @ rz @ rx
         else:                                                                    # dicht, in het licht
             M = Matrix.Translation((0.075, yc + (ly0 + ly1) / 2 * sy, zc)) @ (Matrix.Identity(4) if left else rx)
-        c.kit.append((kit.luik_name(name), F @ M, (sy, sz)))
+        c.kit.append((kit.luik_name(name), F @ M, (1.0, sy, sz)))
 
 
 def _window_geometry(p, c, yc, z0, w, h, style, shutters, rec, open_p, y0, y1, f, d):
@@ -1051,7 +1051,7 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
         name, sy, sz = pick
         hinge_left = rng.random() < 0.5
         F = p.frame if p.frame is not None else Matrix.Identity(4)
-        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", F @ Matrix.Translation((0.0, yc, z0)), (sy, sz)))
+        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", F @ Matrix.Translation((0.0, yc, z0)), (1.0, sy, sz)))
         c.kit_door = None
         return
     fw, fd = 0.15, 0.18
@@ -1138,6 +1138,22 @@ def cellar(p, c, yc, brick_wall):
 def luifel(p, c, ya, yb, z):
     """Luifel boven de begane grond: planken op schoren (soms met pannen gedekt)."""
     mat = TILE if c.rng.random() < 0.4 else OAK
+    if c.kit_on:                                                                # bouwset: losse planken + schoren
+        if mat == TILE:
+            p.hull(mat, [(x, y, zz) for y in (ya, yb) for x, zz in ((0.0, z + 0.06), (0.0, z), (0.95, z - 0.36),
+                                                                      (0.95, z - 0.42))], bev="klein")
+        else:
+            n_pl = max(1, int(round((yb - ya) / 0.2)))
+            pw = (yb - ya) / n_pl
+            for i in range(n_pl):
+                c.kit.append(("Luifel_Plank", kit_frame(p) @ Matrix.Translation((0.0, ya + pw * (i + 0.5), z)),
+                              (1.0, pw / 0.2, 1.0)))
+        p.box(OAK, 0.88, 0.97, ya, yb, z - 0.48, z - 0.38, bev="klein")
+        n = max(2, int((yb - ya) / 1.8) + 1)
+        for i in range(n):
+            y = ya + 0.1 + (yb - ya - 0.2) * i / (n - 1)
+            c.kit.append(("Luifel_Schoor", kit_frame(p) @ Matrix.Translation((0.0, y, z)), (1.0, 1.0, 1.0)))
+        return
     p.hull(mat, [(x, y, zz) for y in (ya, yb) for x, zz in ((0.0, z + 0.06), (0.0, z), (0.95, z - 0.36), (0.95, z - 0.42))],
            bev="klein")
     p.box(OAK, 0.88, 0.97, ya, yb, z - 0.48, z - 0.38, bev="klein")
@@ -1157,8 +1173,17 @@ def sign(p, c, y, z):
     p.box(OAK, 0.38, 0.97, y - 0.02, y + 0.02, z - 0.62, z - 0.14, bev="klein")
 
 
+def kit_frame(p):
+    return p.frame if p.frame is not None else Matrix.Identity(4)
+
+
 def anchors(p, c, z, ys):
-    """Smeedijzeren muurankers (vertikaal 'I'-anker) op balkhoogte."""
+    """Smeedijzeren muurankers (vertikaal 'I'-anker) op balkhoogte. Bouwset: één soort per huis (lelie, S of staaf)."""
+    if c.kit_on:
+        kind = ("Lelie", "S", "Staaf")[int(c.id) % 3]
+        for y in ys:
+            c.kit.append((f"Anker_{kind}", kit_frame(p) @ Matrix.Translation((0.0, y, z)), (1.0, 1.0, 1.0)))
+        return
     for y in ys:
         p.box(IRON, 0.0, 0.035, y - 0.025, y + 0.025, z - 0.28, z + 0.28)
         p.box(IRON, 0.0, 0.04, y - 0.04, y + 0.04, z - 0.03, z + 0.03)
@@ -1318,12 +1343,22 @@ def timber_front(p, c):
         dj = jx - c.jets[k - 1]
         if dj > 0.05:                                                           # uitkraging: balkkoppen + korbelen
             p.frame = Matrix.Translation((xf + c.jets[k - 1], 0, 0))
-            for y in posts:
-                p.hull(OAK, [(x, y + s * 0.08, z) for s in (-1, 1) for x, z in ((0.0, z0 - 0.75), (0.1, z0 - 0.75), (0.0, z0),
-                                                                               (dj + 0.02, z0), (dj + 0.02, z0 - 0.18))])
-            for i in range(bays * 2 + 1):
-                y = -hw + 0.1 + (c.W - 0.2) * i / (bays * 2)
-                p.box(OAK, -0.1, dj + 0.1, y - 0.07, y + 0.07, z0 - 0.02, z0 + 0.16, bev="klein")
+            if c.kit_on:                                                        # bouwset: karnis-korbelen, afgeronde koppen
+                for y in posts:
+                    c.kit.append(("Korbeel", kit_frame(p) @ Matrix.Translation((0.0, y, z0)),
+                                  ((dj + 0.02) / kit.KOR_D, 1.0, 1.0)))
+                for i in range(bays * 2 + 1):
+                    y = -hw + 0.1 + (c.W - 0.2) * i / (bays * 2)
+                    c.kit.append(("Balkkop", kit_frame(p) @ Matrix.Translation((0.0, y, z0 - 0.02)),
+                                  ((dj + 0.2) / kit.BK_L, 1.0, 1.0)))
+            else:
+                for y in posts:
+                    p.hull(OAK, [(x, y + s * 0.08, z) for s in (-1, 1) for x, z in ((0.0, z0 - 0.75), (0.1, z0 - 0.75),
+                                                                                   (0.0, z0), (dj + 0.02, z0),
+                                                                                   (dj + 0.02, z0 - 0.18))])
+                for i in range(bays * 2 + 1):
+                    y = -hw + 0.1 + (c.W - 0.2) * i / (bays * 2)
+                    p.box(OAK, -0.1, dj + 0.1, y - 0.07, y + 0.07, z0 - 0.02, z0 + 0.16, bev="klein")
             p.box(OAK, -0.05, dj + 0.06, -hw - 0.02, hw + 0.02, z0 + 0.16, z0 + 0.3)
             p.box(OAK, -0.08, dj - 0.03, -hw + 0.01, hw - 0.01, z0, z0 + 0.16, bev="klein")   # dicht achter de balkkoppen
         if jx > 0.01:                                                           # zijkant van de uitkraging dicht (hele diepte)
@@ -1694,6 +1729,13 @@ def roof_main(p, c, x_front, timber):
 
 def chimney(p, c, cx, cy, sx, sy, z0, topc):
     p.box(c.brick, cx - sx, cx + sx, cy - sy, cy + sy, z0, topc - 0.32)
+    if c.kit_on:                                                                # bouwset: kop met rollagen en afdekplaat
+        hood = c.rng.random() < 0.35
+        nm = "Schoorsteenkop_" + c.brick.split("_")[-1] + ("_Kap" if hood else "_Plaat")
+        c.kit.append((nm, kit_frame(p) @ Matrix.Translation((cx, cy, topc - 0.32)), (sx / kit.SCH, sy / kit.SCH, 1.0)))
+        c.soot.append((Vector((cx, cy, topc + 0.1)), 1.5 + (0.6 if c.role in ("herberg", "smidse") else 0.0), 1.0))
+        c.xcuts += [cx - sx - 0.5, cx + sx + 0.5]
+        return
     p.box(c.brick, cx - sx - 0.06, cx + sx + 0.06, cy - sy - 0.06, cy + sy + 0.06, topc - 0.32, topc - 0.18)
     p.box(c.brick, cx - sx - 0.03, cx + sx + 0.03, cy - sy - 0.03, cy + sy + 0.03, topc - 0.18, topc)
     if c.rng.random() < 0.35:                                                   # kapje tegen inregenen
@@ -2228,7 +2270,7 @@ def build(max_n=None, only=None, out=OUT):
             stats[c.facade] = stats.get(c.facade, 0) + 1
         pieces = [{"m": f"SM_Kit_{nm}", "t": [round(v, 4) for v in M.translation],
                    "x": [round(v, 5) for v in M.col[0][:3]], "z": [round(v, 5) for v in M.col[2][:3]],
-                   "s": [round(sc[0], 4), round(sc[1], 4)]}
+                   "s": [round(v, 4) for v in sc]}
                   for c, _ in plans for nm, M, sc in c.kit]
         if pieces:
             kit_data[coll.name] = pieces
@@ -2238,7 +2280,7 @@ def build(max_n=None, only=None, out=OUT):
                                      f"vrij={''.join(k for k in 'lrb' if c.expo[k])}|ouderdom={c.age}" for c, _ in plans)
     KIT_JSON.write_text(json.dumps({"_uitleg": "hattem_houses.py: per huis de bouwset-onderdelen (kit_houses_1535.py); "
                                     "t = plek (m, huiscoördinaten Blender: X straat, Y, Z), x/z = assen van het onderdeel, "
-                                    "s = schaal langs de eigen y en z (rek naar de echte maat)",
+                                    "s = schaal langs de eigen x, y en z (rek naar de echte maat)",
                                     **dict(sorted(kit_data.items()))}, indent=0), encoding="utf-8")
     print(f"[EW] bouwset: {sum(len(v) for v in kit_data.values())} onderdelen op {len(kit_data)} huizen -> {KIT_JSON}")
     out.parent.mkdir(parents=True, exist_ok=True)

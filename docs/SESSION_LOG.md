@@ -4,6 +4,21 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-19 — Sessie 33: bouwset ronde 2 en shaders v2 in het spel
+- Vervolg van sessie 32 (export was klaar; de wachttaak werd door Claude Code gestopt wegens geheugendruk).
+- Unreal los gestart (Start-Process zonder wachten, aparte wachter): import bouwset 71 / 6 ongewijzigd / 0 mislukt, huizen
+  245 / 20 / 0; `setup_hattem_kit.py`: 240 huizen, 14.556 onderdelen, 0 meshes ontbreken (5 huizen niet in de kaart, bekend).
+- `setup_building_materials.py` apart: klaar. 19 meldingen "Failed to compile ... missing input 1 (UV)" bij
+  M_EW_GlasInLood zijn tussentijds (vorige goede run had er 14; nu meer knopen); in het spel klopt het glas.
+- Opnames: `docs/lookdev/bouwset_v2_shaders_v2_spel.jpg`. Een oude dakcamera (cams4 #2, z 1505) staat nu tegen een dak;
+  nieuwe overzichtscamera's: `-12600 -9300 2600 -30 -10 55` en `-14600 -2600 1900 -28 80 55`.
+- Meting (vaste camera bij 005824): GPU mediaan 14,83 ms, 61 fps, 1% low 48 (`docs/perf/2026-11-19_0841_*.md`).
+- **Les:** in PowerShell zijn variabelen hoofdletterongevoelig (`$S` overschreef `$s` in de opnamelus).
+- `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` als gebruikersvariabele gezet (gebruiker); werkt vanaf een nieuwe sessie.
+- Volgende: roadmap stap 4-6 huizen (trim sheet, decals, set dressing).
+
+---
+
 ## 2026-11-19 — Sessie 32: 3D voor tufsteen, zandsteen, pannen en leien
 - Gebruiker: eerst 3D voor tufsteen/zandsteen/pannen, dan de volgende bouwset-onderdelen, dan shaders verbeteren, dan
   het volgende roadmappunt.

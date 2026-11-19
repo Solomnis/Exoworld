@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-19 (sessie 32)
+**Laatst bijgewerkt:** 2026-11-19 (sessie 33)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-19) **Bouwset ronde 2 en shaders v2** (zie `docs/lookdev/bouwset_v2_shaders_v2_spel.jpg`): loop door een
+  straat met vakwerkhuizen. Nieuw: muurankers, korbelen onder de uitkragingen, balkkoppen, schoorsteenkoppen met
+  afdekplaat, luifels met schoren; voegen en pannendalen zijn donkerder/vuiler, en het glas verschilt per ruitje. Te veel
+  of juist goed?
 - (2026-11-18) **Kerk v3** (zie `docs/lookdev/kerk_v3_voor_na.jpg` en `kerk_v3_spel.jpg`): loop om de Sint-Andreaskerk.
   Nieuw: plint, gootlijst, schuine vensterdagkanten met ijzeren staven, plankendeuren met hengsels, ruwe tufsteen en
   steigergaten in de toren, galmborden, een dakruiter met klokje op het schip, kruisen en een haan. Past de dakruiter
@@ -227,6 +231,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-19 (sessie 33):** bouwset ronde 2 (muurankers, korbelen, balkkoppen, schoorsteenkoppen, luifels; 14.556
+instanties) en shaders v2 (holtes uit de hoogtekaart, glas per ruit) in het spel; GPU gelijk. Roadmap 3f/3g/4 klaar.
+Opnieuw: `kit_houses_1535.py` -> `hattem_houses.py --kit all` -> `Export-BlenderAssets.ps1` -> editor `import_assets.py
+--filter SM_Kit_` + `--filter SM_Huis_` + `setup_hattem_kit.py`; daarna apart `setup_building_materials.py`.
+**Volgende:** roadmap stap 4-6 van de huizen (trim sheet voor lijsten, decals: scheuren, regenstrepen, roet; set dressing).
 **Stand 2026-11-19 (sessie 32):** 3D ook voor tufsteen, zandsteen, pannen en leien (M_EW_Surface: DiepteMidden/
 DiepteMinNz/DiepteMaxNz, zie DISP in setup_building_materials.py). **Volgende (opdracht gebruiker, in volgorde):**
 bouwset-onderdelen (roadmap 3f), daarna shaders verbeteren (3g), daarna het volgende roadmappunt.

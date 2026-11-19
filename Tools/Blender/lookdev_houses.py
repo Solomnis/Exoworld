@@ -326,8 +326,9 @@ def main():
             e.instance_type = "COLLECTION"
             e.instance_collection = bpy.data.collections[pc["m"]]
             X, Z = Vector(pc["x"]), Vector(pc["z"])
-            sy, sz = pc.get("s", (1.0, 1.0))
-            M = Matrix((X, Z.cross(X) * sy, Z * sz)).transposed().to_4x4()
+            scl = pc.get("s", (1.0, 1.0))
+            sx, sy, sz = scl if len(scl) == 3 else (1.0, *scl)
+            M = Matrix((X * sx, Z.cross(X) * sy, Z * sz)).transposed().to_4x4()
             M.translation = Vector(pc["t"])
             e.matrix_world = M
             sc.collection.objects.link(e)

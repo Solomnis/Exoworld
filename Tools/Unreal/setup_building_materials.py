@@ -97,9 +97,11 @@ VERWERING_BASIS = "\n".join([
     "float wit = step(0.985, min(min(v.r, v.g), min(v.b, v.a)));",
     "float k = (1.0 - wit) * S;",
     "v = exp2(Gam * log2(max(saturate(v), 1e-5)));",
-    "float cav = saturate((1.0 - AO) * 2.5);",
+    "// shaders v2 (2026-11-19): holte uit de displacement-hoogtekaart (voegen, pannendalen): alleen waar Diepte > 0",
+    "float cavh = Hd > 0.01 ? saturate((Hm - Hh) * 3.5) : 0.0;",
+    "float cav = max(saturate((1.0 - AO) * 2.5), cavh);",
     "float up = saturate(Nw.z);",
-    "float vuil = saturate((v.r * (0.7 + 0.6 * Ns.r) - (1.0 - Nf.g) * 0.2) * 1.5) * k * Kv;",
+    "float vuil = saturate((v.r * (0.7 + 0.6 * Ns.r) - (1.0 - Nf.g) * 0.2) * 1.5 + cavh * (0.25 + 0.35 * v.a)) * k * Kv;",
     "// mos vlekkerig en hooguit ~60%: eerste versie maakte hele noordelijke dakvlakken helgroen (opname 2026-11-07)",
     "float mos = saturate((v.g * (0.25 + 0.9 * cav + 0.15 * up) - (1.0 - Nf.r) * 0.75) * 1.8) * 0.6 * k * Km;",
     "float roet = saturate((v.b * (0.75 + 0.5 * Nf.g) - 0.08) * 1.5) * k * Kr;",
@@ -111,6 +113,7 @@ VERWERING_KLEUR = VERWERING_BASIS + "\n" + "\n".join([
     "c = lerp(c, l * float3(1.04, 1.0, 0.92), saturate(oud * 0.4));      // ontkleuring",
     "c *= 1.0 + (Nf.b - 0.5) * 0.4 * oud;                                   // vlekkerig",
     "c = lerp(c, c * float3(0.40, 0.34, 0.27) + float3(0.020, 0.016, 0.011), vuil);   // donkerder, bruiner (modder)",
+    "c *= 1.0 - 0.22 * cavh * (1.0 - wit);                                  // diepe voegen vangen minder licht",
     "c = lerp(c, MK.rgb * (0.65 + 0.7 * Nf.g), mos);",
     "c = lerp(c, RK.rgb * (0.75 + 0.5 * Nf.r), roet);",
     "return max(c, 0.0);",
@@ -123,7 +126,9 @@ VERWERING_RUWHEID = VERWERING_BASIS + "\n" + "\n".join([
     "return saturate(r + 0.04 * oud);",
 ])
 VERWERING_NAT = VERWERING_BASIS + "\nreturn G * (1.0 + 0.6 * vuil + 0.4 * mos);"
-VERWERING_INGANGEN = ("VC", "VA", "AO", "Nw", "Nf", "Ns", "S", "Kv", "Km", "Kr", "Gam", "MK", "RK")
+VERWERING_INGANGEN = ("VC", "VA", "AO", "Nw", "Nf", "Ns", "S", "Kv", "Km", "Kr", "Gam", "MK", "RK", "Hh", "Hm", "Hd")
+# AO met de holtes uit de hoogtekaart (zonder verwering-switch: geldt ook voor rekwisieten met een hoogtekaart)
+AO_HOLTE = "return AO * (Hd > 0.01 ? 1.0 - 0.35 * saturate((Hm - Hh) * 3.5) : 1.0);"
 
 
 def custom_node(mat, code, out_type, inputs, x, y, desc=""):
@@ -280,30 +285,6 @@ def master_surface(defaults, ruis):
     # verwering uit de vertexkleur (zie de kop van dit bestand); achter een static switch, zodat instanties zonder
     # verwering (rekwisieten) precies het oude, goedkopere materiaal houden
     CT = unreal.CustomMaterialOutputType
-    w_in = verwering(mat, uv, (samples["ARM"], "R"), ruis)
-    w_col = custom_node(mat, VERWERING_KLEUR, CT.CMOT_FLOAT3, [("C", col, "")] + w_in, -300, 1600, "verwering kleur")
-    w_rough = custom_node(mat, VERWERING_RUWHEID, CT.CMOT_FLOAT1, [("R", rough, "")] + w_in, -300, 1800,
-                          "verwering ruwheid")
-    col = static_switch(mat, w_col, col, -100, -300)
-    rough = static_switch(mat, w_rough, rough, -100, 200)
-    mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    mel.connect_material_property(samples["Normal"], "RGB", unreal.MaterialProperty.MP_NORMAL)
-    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
-    mel.connect_material_property(samples["ARM"], "R", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
-    mel.connect_material_property(samples["ARM"], "B", unreal.MaterialProperty.MP_METALLIC)     # metaal (ijzer); anders 0
-    # natte oppervlakken (MPC_EW_Weer.Nat): MF_EW_Nat tussen kleur/ruwheid/normal en de uitgangen
-    weer = weer_lib()
-    if weer and weer["mf_bestaat"]():
-        gev = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1300)
-        gev.set_editor_property("parameter_name", "Natgevoeligheid"); gev.set_editor_property("default_value", 1.0)
-        gev.set_editor_property("group", "Weer")
-        glans = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1380)
-        glans.set_editor_property("parameter_name", "NatGlans"); glans.set_editor_property("default_value", 1.0)
-        glans.set_editor_property("group", "Weer")
-        # met verwering: vuile/bemoste delen worden sneller nat (alleen als GebruikVerwering aan staat)
-        w_gev = custom_node(mat, VERWERING_NAT, CT.CMOT_FLOAT1, [("G", gev, "")] + w_in, -300, 2000, "verwering nat")
-        gev_sw = static_switch(mat, w_gev, gev, -100, 1300)
-        weer["nat_aansluiten"](mat, {"Gevoeligheid": (gev_sw, ""), "Glans": (glans, "")}, 200, 0)
     # 3D-oppervlak (2026-11-18, gebruiker: bakstenen "meer 3d ... alsof iedere steen een eigen mesh is"): Nanite-
     # tessellation met displacement uit 'Hoogte' (T_<naam>_Disp, Tools/Textures/make_displacement.py). 'Diepte' 0 = plat
     # (standaard; alle instanties zonder hoogtekaart blijven zoals ze waren), 1 = volle diepte. Center DISP_CENTER ligt op de
@@ -319,6 +300,32 @@ def master_surface(defaults, ruis):
     # (per materiaal anders: steenkop bij baksteen, gemiddelde bij zandsteen, pannenrug bij pannen)
     mid = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2650)
     mid.set_editor_property("parameter_name", "DiepteMidden"); mid.set_editor_property("default_value", DISP_CENTER)
+    w_in = verwering(mat, uv, (samples["ARM"], "R"), ruis) + [("Hh", hs, "R"), ("Hm", mid, ""), ("Hd", diepte, "")]
+    w_col = custom_node(mat, VERWERING_KLEUR, CT.CMOT_FLOAT3, [("C", col, "")] + w_in, -300, 1600, "verwering kleur")
+    w_rough = custom_node(mat, VERWERING_RUWHEID, CT.CMOT_FLOAT1, [("R", rough, "")] + w_in, -300, 1800,
+                          "verwering ruwheid")
+    col = static_switch(mat, w_col, col, -100, -300)
+    rough = static_switch(mat, w_rough, rough, -100, 200)
+    mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(samples["Normal"], "RGB", unreal.MaterialProperty.MP_NORMAL)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    ao = custom_node(mat, AO_HOLTE, CT.CMOT_FLOAT1, [("AO", samples["ARM"], "R"), ("Hh", hs, "R"), ("Hm", mid, ""),
+                                                      ("Hd", diepte, "")], -300, 2200, "AO met holtes")
+    mel.connect_material_property(ao, "", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
+    mel.connect_material_property(samples["ARM"], "B", unreal.MaterialProperty.MP_METALLIC)     # metaal (ijzer); anders 0
+    # natte oppervlakken (MPC_EW_Weer.Nat): MF_EW_Nat tussen kleur/ruwheid/normal en de uitgangen
+    weer = weer_lib()
+    if weer and weer["mf_bestaat"]():
+        gev = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1300)
+        gev.set_editor_property("parameter_name", "Natgevoeligheid"); gev.set_editor_property("default_value", 1.0)
+        gev.set_editor_property("group", "Weer")
+        glans = expr(mat, unreal.MaterialExpressionScalarParameter, -200, 1380)
+        glans.set_editor_property("parameter_name", "NatGlans"); glans.set_editor_property("default_value", 1.0)
+        glans.set_editor_property("group", "Weer")
+        # met verwering: vuile/bemoste delen worden sneller nat (alleen als GebruikVerwering aan staat)
+        w_gev = custom_node(mat, VERWERING_NAT, CT.CMOT_FLOAT1, [("G", gev, "")] + w_in, -300, 2000, "verwering nat")
+        gev_sw = static_switch(mat, w_gev, gev, -100, 1300)
+        weer["nat_aansluiten"](mat, {"Gevoeligheid": (gev_sw, ""), "Glans": (glans, "")}, 200, 0)
     # DiepteMinNz: alleen verplaatsen waar de normaal minstens zo veel omhoog wijst (daken: niet de zijkanten van het
     # pakket, anders golft de dakrand; gezien 2026-11-19 bij de pannen). -1 = overal (muren).
     minnz = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 2750)
@@ -378,13 +385,35 @@ def glass_lead():
     rot.set_editor_property("inputs", [ci])
     mel.connect_material_expressions(uv, "", rot, "UV")
     glass = expr(mat, unreal.MaterialExpressionConstant3Vector, -700, -200); glass.set_editor_property("constant", unreal.LinearColor(0.05, 0.07, 0.06, 1))
+    # shaders v2 (2026-11-19): per ruit (cel van ~9 cm in wereldruimte) een eigen kleurzweem (groen/geel/grijs) en glans
+    # (0,03-0,2): de weerspiegeling breekt vlekkerig zoals bij handgeblazen glas. h.x/h.y = toeval per cel.
+    gwp = expr(mat, unreal.MaterialExpressionWorldPosition, -1200, -350)
+    gvar = expr(mat, unreal.MaterialExpressionCustom, -950, -330)
+    gvar.set_editor_property("code", " ".join([
+        "float3 cell = floor(P / 9.0);",
+        "float2 h = frac(sin(float2(dot(cell, float3(12.9898, 78.233, 37.719)), dot(cell, float3(39.346, 11.135, 83.155))))"
+        " * 43758.5453);",
+        "float3 tint = lerp(float3(0.85, 1.05, 0.9), float3(1.12, 1.08, 0.82), h.x) * lerp(0.8, 1.2, h.y);",
+        "return float4(G * tint, lerp(0.03, 0.2, h.y * h.y));"]))
+    gvar.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT4)
+    gins = []
+    for n in ("P", "G"):
+        ci0 = unreal.CustomInput(); ci0.set_editor_property("input_name", n); gins.append(ci0)
+    gvar.set_editor_property("inputs", gins)
+    mel.connect_material_expressions(gwp, "", gvar, "P"); mel.connect_material_expressions(glass, "", gvar, "G")
+    gcol = expr(mat, unreal.MaterialExpressionComponentMask, -780, -330)
+    gcol.set_editor_property("r", True); gcol.set_editor_property("g", True); gcol.set_editor_property("b", True)
+    mel.connect_material_expressions(gvar, "", gcol, "")
+    grgh = expr(mat, unreal.MaterialExpressionComponentMask, -780, 60)
+    grgh.set_editor_property("a", True)
+    mel.connect_material_expressions(gvar, "", grgh, "")
     lead = expr(mat, unreal.MaterialExpressionConstant3Vector, -700, -100); lead.set_editor_property("constant", unreal.LinearColor(0.035, 0.035, 0.04, 1))
     col = expr(mat, unreal.MaterialExpressionLinearInterpolate, -400, -150)
-    mel.connect_material_expressions(glass, "", col, "A"); mel.connect_material_expressions(lead, "", col, "B"); mel.connect_material_expressions(rot, "", col, "Alpha")
+    mel.connect_material_expressions(gcol, "", col, "A"); mel.connect_material_expressions(lead, "", col, "B"); mel.connect_material_expressions(rot, "", col, "Alpha")
     r_g = expr(mat, unreal.MaterialExpressionConstant, -700, 100); r_g.set_editor_property("r", 0.05)
     r_l = expr(mat, unreal.MaterialExpressionConstant, -700, 180); r_l.set_editor_property("r", 0.55)
     rough = expr(mat, unreal.MaterialExpressionLinearInterpolate, -400, 120)
-    mel.connect_material_expressions(r_g, "", rough, "A"); mel.connect_material_expressions(r_l, "", rough, "B"); mel.connect_material_expressions(rot, "", rough, "Alpha")
+    mel.connect_material_expressions(grgh, "", rough, "A"); mel.connect_material_expressions(r_l, "", rough, "B"); mel.connect_material_expressions(rot, "", rough, "Alpha")
     spec = expr(mat, unreal.MaterialExpressionConstant, -400, 260); spec.set_editor_property("r", 0.9)
     # 's nachts kaarslicht achter een deel van de vensters (per cel van 2,5 m willekeurig aan/uit), licht flikkerend.
     # MPC_EW_Weer.Daglicht: 0,06 's nachts .. 1 overdag (UEWTimeWeatherSubsystem).
