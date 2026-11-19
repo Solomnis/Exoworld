@@ -24,6 +24,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Camera's bij decals: `Saved/ew_cams.py` (editor) rekent uit huizen_kit.json + huis-actor een camerastand uit.
 - Meting: GPU 15,00 ms (was 14,94), 60 fps, 1% low 43 (`docs/perf/2026-11-19_1658_*.md`). Vel `docs/lookdev/decals_v2_spel.jpg`.
 - Volgende: roadmap 4c (trim sheet), 6 (set dressing).
+- **4c (begonnen):** zandsteen-trim-sheet `gen_trim_steen.py` (numpy, uit worn_rock_natural_01; indeling in sources.json
+  rol ZandsteenTrim: strips/joints), `trim_uv` in hattem_houses.py (U langs de balk in m met vaste verschuiving uit de plek,
+  V over het hele vlak in de best passende strook), MI_ZandsteenTrim met Module = 2 m. Bouwset-json bleef gelijk.
+  De import van 245 huizen werd na 51 door Claude Code gestopt (geheugendruk, editor mee dicht).
 
 ---
 

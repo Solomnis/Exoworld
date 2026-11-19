@@ -242,6 +242,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-19 (sessie 35, vervolg):** roadmap 4c half: zandsteen-trim-sheet (`gen_trim_steen.py`) en trim-UV voor
+stenen balken in `hattem_houses.py`; huizen gebouwd + geëxporteerd, `setup_building_materials.py` gedraaid (MI_ZandsteenTrim).
+**Import van de huizen gestopt na 51/245** (Claude Code stopte de taak wegens geheugendruk). Verder: editor
+`py @Tools/Unreal/import_assets.py --filter SM_Huis_` (slaat ongewijzigde over), dan in het spel de dorpels bekijken.
 **Stand 2026-11-19 (sessie 35):** **decals v2** (roadmap 4b): roet boven deuren en herstelplekken als vlakjes, vochtrand
 in de muur-shader; M_EW_MeshDecal schuift vlakjes 6 cm naar de camera (3D-baksteen stak erdoorheen). GPU 15,00 ms.
 Opnieuw: `python Tools/Textures/make_decals.py` -> editor `py @Tools/Unreal/setup_building_materials.py` (apart) ->

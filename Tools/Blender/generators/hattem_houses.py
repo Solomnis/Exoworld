@@ -75,6 +75,9 @@ GARDEN_CLEAR = 0.1       # m: tuin (vlechtheg/bedden) niet over andere panden (r
 GARDEN_DOOR_CLEAR = 3.0  # m: en zo ver voor hun voordeur/zijdeur vrij
 PLINTH = -1.0            # muren lopen door tot onder het maaiveld (hellingen)
 OAK, REED, TILE, GLASS, LOAM, STONE = "MI_Eiken", "MI_Riet", "MI_Pannen", "MI_GlasInLood", "MI_Leem", "MI_Zandsteen"
+STONE_TRIM = "MI_ZandsteenTrim"  # 4c (2026-11-19): stenen balken (dorpels, lijsten, plinten) op de trim sheet
+#                                (Tools/Textures/gen_trim_steen.py; stroken en voegen uit sources.json, rol ZandsteenTrim)
+TRIM_MAX = 0.75          # m: een stenen blok met een middelste maat hierboven (trede, plaat) blijft MI_Zandsteen
 WATTLE = "MI_Vlechtwerk"  # vlechtheg (materiaal uit setup_hattem_market.py)
 WALL_CLEAR = 1.15         # vrije afstand tot de hartlijn van de stadsmuur (halve dikte 0,75 m + speling voor muren v2)
 BEAM = "MI_Eikenbalk"    # v3: balken/stijlen/regels, nerf in de lengte (Tools/Textures/gen_trim_1535.py)
@@ -85,15 +88,48 @@ BEAM_STRIP = 0.25        # m: breedte van één naadvrije plankstrook in de balk
 IRON = "MI_IJzer"        # smeedijzer (hengsels, ankers, armen, tralies, aambeeld); materiaal uit setup_building_materials.py
 BRICKS = ("MI_Baksteen_Klein", "MI_Baksteen_Groot")
 ROOF_MATS = {REED, TILE}
-WALL_MATS = {*BRICKS, STONE, LOAM, KALK}
+WALL_MATS = {*BRICKS, STONE, STONE_TRIM, LOAM, KALK}
 VC_NAME = "Verwering"
 # afschuining per klasse (m); 2 segmenten, alleen randen > 30 graden. 'riet' rondt de rietbundels aan de randen af.
 BEVEL = {"geen": 0.0, "klein": 0.006, "mid": 0.012, "groot": 0.02, "riet": 0.07, "balk": 0.016}
 BEVEL_SEGS = {"klein": 1}  # kleine latjes/planken: 1 segment (driehoeksbudget); de rest 2
-DEFAULT_BEV = {"MI_Baksteen_Klein": "groot", "MI_Baksteen_Groot": "groot", OAK: "mid", STONE: "mid", LOAM: "klein",
+DEFAULT_BEV = {"MI_Baksteen_Klein": "groot", "MI_Baksteen_Groot": "groot", OAK: "mid", STONE: "mid", STONE_TRIM: "mid",
+               LOAM: "klein",
                BEAM: "balk", KALK: "klein",
                REED: "riet", TILE: "klein", GLASS: "geen", IRON: "geen", WATTLE: "geen"}
 MATS = {}
+
+
+def _load_trim():
+    try:
+        src = json.loads((ROOT / "Art/Textures/Shared/Bouw/sources.json").read_text(encoding="utf-8"))["ZandsteenTrim"]
+        return [tuple(x) for x in src["strips"]]
+    except (OSError, KeyError, ValueError):
+        print("[EW] geen ZandsteenTrim in sources.json (Tools/Textures/gen_trim_steen.py): stenen balken zonder trim sheet")
+        return None
+
+
+TRIM = _load_trim()
+
+
+def trim_uv(bm, lo, ext):
+    """4c: UV van een stenen balk op de trim sheet. Per vlak: U langs de langste as van de balk (of de langste as in het
+    vlak) in meters, met een vaste verschuiving uit de plek (geen rng); V dwars over het hele vlak in de strook die het best
+    bij de breedte past (de afgesleten ribbe van de strook valt zo op de echte rand)."""
+    uvl = bm.loops.layers.uv.verify()
+    long_ax = max(range(3), key=lambda k: ext[k])
+    u_off = ((lo[0] * 7.31 + lo[1] * 3.17 + lo[2] * 5.03) % 1.0) * 2.0
+    bm.normal_update()
+    for f in bm.faces:
+        ax = max(range(3), key=lambda k: abs(f.normal[k]))
+        inplane = [k for k in range(3) if k != ax]
+        ua = long_ax if long_ax in inplane else max(inplane, key=lambda k: ext[k])
+        va = inplane[0] if inplane[1] == ua else inplane[1]
+        wv = max(ext[va], 1e-4)
+        v0, w = min(TRIM, key=lambda s: abs(math.log(wv / s[1])))
+        for loop in f.loops:
+            co = loop.vert.co
+            loop[uvl].uv = (co[ua] - lo[ua] + u_off, v0 + (co[va] - lo[va]) / wv * w)
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -160,6 +196,10 @@ class Part:
         bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.transform(bm, verts=bm.verts, matrix=Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)) @
                             Matrix.Diagonal((x1 - x0, y1 - y0, z1 - z0, 1)))
+        if mat == STONE and TRIM and sorted((x1 - x0, y1 - y0, z1 - z0))[1] <= TRIM_MAX:
+            trim_uv(bm, (x0, y0, z0), (x1 - x0, y1 - y0, z1 - z0))            # 4c: trim sheet (UV vóór het frame)
+            self._merge(STONE_TRIM, bm, bev if bev else DEFAULT_BEV[STONE], uv=False)
+            return
         uvbox(bm)
         self._merge(mat, bm, bev)
 
@@ -2279,6 +2319,7 @@ def build(max_n=None, only=None, out=OUT):
                       ("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_Riet", (0.45, 0.4, 0.3)), ("MI_Pannen", (0.6, 0.25, 0.12)),
                       ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Leem", (0.6, 0.5, 0.35)),
                       ("MI_Zandsteen", (0.62, 0.55, 0.42)), ("MI_IJzer", (0.1, 0.1, 0.11)),
+                      (STONE_TRIM, (0.62, 0.55, 0.42)),
                       ("MI_Vlechtwerk", (0.35, 0.28, 0.18)), ("MI_Eikenbalk", (0.28, 0.21, 0.15)),
                       ("MI_Kalk", (0.8, 0.77, 0.68))):
         MATS[name] = material(name, rgb)

@@ -371,7 +371,7 @@ DISP_CENTER = 0.85     # waarde in de hoogtekaart die op het muurvlak blijft (st
 # 2 = voegen ~2,7 cm diep, steenkop ~0,5 cm oneffen). Tufsteen/zandsteen/pannen/leien: verdeling van de hoogtekaart
 # (zie SESSION_LOG sessie 32). Gegenereerde texturen: T_<naam>_Disp.png (make_displacement.py); fotoscans: <id>_disp_2k.jpg.
 DISP = {"Baksteen_Klein": (0.85, 2.0), "Baksteen_Groot": (0.85, 2.0), "Tufsteen": (0.88, 2.0),
-        "Zandsteen": (0.64, 0.8), "Pannen": (0.65, 2.0), "Leien": (0.55, 0.8)}
+        "Zandsteen": (0.64, 0.8), "ZandsteenTrim": (0.64, 0.8), "Pannen": (0.65, 2.0), "Leien": (0.55, 0.8)}
 # daken: alleen de dakvlakken (normaal-z >= MinNz + 0,05; dakhelling 46-60 graden -> 0,5-0,69), niet de afschuining en de
 # zijkant van het pakket (met 0,3 golfde de dakrand mee, 2026-11-19)
 DISP_MIN_NZ = {"Pannen": 0.45, "Leien": 0.45}
@@ -585,6 +585,8 @@ PHOTO = {
     "Pannen": ((0.95, 0.65, 0.55), 2.6),
     "Leien": ((0.24, 0.30, 0.45), None),
     "Zandsteen": ((0.82, 1.03, 1.45), None),
+    # 4c (2026-11-19, Tools/Textures/gen_trim_steen.py): trim sheet uit dezelfde scan voor dorpels/lijsten/plinten
+    "ZandsteenTrim": ((0.82, 1.03, 1.45), None),
     # v3 (Tools/Textures/gen_trim_1535.py, ImageMagick): balken met de nerf in de lengte, witgekalkt leem
     "Eikenbalk": ((1.0, 1.14, 1.34), None),          # grijzer: onbehandeld eiken verweert zilvergrijs (referentie)
     "Kalk": ((0.95, 0.93, 0.88), None),
@@ -592,7 +594,7 @@ PHOTO = {
 GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",
              "Linnen", "Lood")
 # vochtrand aan de voet (roadmap 4b): alleen gemetselde/gepleisterde muren (niet hout of daken)
-VOCHT = {"Baksteen_Klein": 1.0, "Baksteen_Groot": 1.0, "Tufsteen": 0.8, "Zandsteen": 0.7, "Leem": 0.8, "Kalk": 1.0}
+VOCHT = {"Baksteen_Klein": 1.0, "Baksteen_Groot": 1.0, "Tufsteen": 0.8, "Zandsteen": 0.7, "ZandsteenTrim": 0.7, "Leem": 0.8, "Kalk": 1.0}
 # rekwisieten: geen verwering (static switch uit)
 ZONDER_VERWERING = {"IJzer", "Aardewerk", "Linnen", "Lood"}
 
@@ -645,7 +647,9 @@ def main():
         instance(f"MI_{name}", master, tex, size, module=modules[name], nat=NAT.get(name, (1.0, 1.0)),
                  verwering=name not in ZONDER_VERWERING)
     for layer, (tex, size, tint) in photo.items():
-        instance(f"MI_{layer}", master, tex, size, tint, nat=NAT.get(layer, (1.0, 1.0)))
+        # trim sheet: verschuiving per huis alleen in hele bladen (Module = blad), anders schuiven de stroken
+        instance(f"MI_{layer}", master, tex, size, tint, nat=NAT.get(layer, (1.0, 1.0)),
+                 module=size if layer == "ZandsteenTrim" else (0.0, 0.0))
     if "Eiken" not in photo or "Leem" not in photo:
         unreal.log_error("[EW] MI_Eiken/MI_Leem hebben geen texture: draai Tools/Textures/download_building_textures.py")
     unreal.log_warning(f"[EW] fotoscans: {sorted(photo)}; gegenereerd: {sorted(gen)}")
