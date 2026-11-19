@@ -355,7 +355,7 @@ def absorb(ob, part):
             continue
         for f in bm.faces:
             f.material_index = 0
-        part.add(m.name.split(".")[0], bm, uv=True)
+        part.add(m.name.split(".")[0], bm, uv=True, recalc=False)    # boolean-normalen kloppen al (dagkanten!)
     bpy.data.objects.remove(ob, do_unlink=True)
     bpy.data.meshes.remove(me)
 
@@ -370,19 +370,27 @@ def buttress(g, p, n, h, width=0.9, depth=1.1, mat=BRICK):
     h = h + RNG.uniform(-0.15, 0.1)
     h1 = h * RNG.uniform(0.52, 0.58)
     w = width / 2
-    lower = [f(t, d, z) for t in (-w, w) for d, z in ((-0.3, PLINTH), (depth, PLINTH), (depth, h1), (-0.3, h1 + 0.55 * depth))]
-    g.hull(mat, lower)
     d2 = depth * 0.65
+    # schuine kant alleen voor de bovenste trap (tot d2), daarachter vlak onder de bovenste trap: liep eerst tot de muur
+    # door, zodat de afdekking als losse schuine strook naast de bovenste trap omhoog stak (BugIt kerk 2026-11-19)
+    hs = h1 + 0.55 * (depth - d2)
+    lower = [f(t, d, z) for t in (-w, w) for d, z in ((-0.3, PLINTH), (depth, PLINTH), (depth, h1), (d2, hs), (-0.3, hs))]
+    g.hull(mat, lower)
     upper = [f(t, d, z) for t in (-w * 0.9, w * 0.9) for d, z in ((-0.3, h1), (d2, h1), (d2, h), (-0.3, h + 0.9 * d2))]
     g.hull(mat, upper)
     EXTRA_UCX.append(lower)     # beer apart in de collision (anders loop je erdoorheen)
     EXTRA_UCX.append(upper)
-    for (dd, zz) in ((depth, h1), (d2, h)):          # zandstenen afdekking op de schuine kant (in twee blokken)
-        top = zz + 0.55 * dd + 0.02 + (0.35 * dd if dd == d2 else 0)
-        for t0, t1 in ((-w - 0.03, 0.002), (0.002, w + 0.03)):
+    # zandstenen afdekking op de schuine kant (twee blokken per trap), overal even dik: was een wig die naar achteren
+    # tot nul dikte uitliep en 3 cm buiten de beer stak -> van opzij een losse schuine plank (BugIt kerk 2026-11-19)
+    for (dd, zz, w_, slope, d_end) in ((depth, h1, w, 0.55, d2 - 0.02),
+                                       (d2, h, w * 0.9, 0.9 * d2 / (d2 + 0.3), -0.25)):
+        def zt(d):
+            return zz + slope * (dd - d)
+        for t0, t1 in ((-w_ - 0.02, 0.002), (0.002, w_ + 0.02)):
             tl = RNG.uniform(-0.01, 0.01)
             g.hull(STONE, [f(t, d, z + tl) for t in (t0, t1)
-                           for d, z in ((dd + 0.05, zz - 0.05), (dd + 0.05, zz + 0.02), (-0.25, top))])
+                           for d, z in ((dd + 0.05, zt(dd) - 0.07), (dd + 0.05, zt(dd) + 0.06),
+                                        (d_end, zt(d_end) + 0.06), (d_end, zt(d_end) - 0.02))])
     # plint om de beer (waterlijst)
     plinth_piece(g, f, -w - 0.1, w + 0.1, STONE, dmax=depth + 0.1, d0=depth - 0.2)
 

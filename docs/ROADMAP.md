@@ -455,6 +455,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                en glans, zoals handgeblazen glas. GPU 14,83 ms (was 14,95; `docs/perf/2026-11-19_0841_*.md`).*
             4. [x] *(2026-11-19, zie 3c/3f)* Daarna: alle huizen met de bouwset; volgende onderdelen (korbelen, balkkoppen, schoorstenen, dakkapellen,
                muurankers, luifels); verwering per instantie (ouderdom per huis) als het opvalt.
+      - [x] *(toegevoegd 2026-11-19, gebruiker: "check bugit, er zitten fouten in de kerk model")* **Kerk: BugIt-fouten.**
+            (1) dagkanten van vensters en portalen onzichtbaar (doorkijk de kerk in, zwarte stroken): `Part.add` herberekende
+            de normalen van de losse dagkant-stroken na de boolean en keerde ze om -> `recalc=False` in `absorb` (ook de
+            watermolen). (2) afdekking van de steunbeer-trappen was een wig die van opzij als losse schuine plank uitstak ->
+            even dikke dekplaat, 2 cm overstek, onderste trap tot de bovenste. Vel `docs/lookdev/kerk_bugit_voor_na.jpg`.
       - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
             set dressing rond de huizen.
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*

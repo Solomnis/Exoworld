@@ -4,6 +4,23 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-19 — Sessie 34: kerkfouten uit BugIt
+- Gebruiker: "check bugit, er zitten fouten in de kerk model, ga daarna verder met de roadmap".
+- BugIt-bestanden: `Saved/BugIt/WindowsEditor/_00000*.txt` (plek + draaiing) en `Saved/BugIt/WindowsEditor.png` (alleen de
+  laatste opname). Twee plekken bij de kerk: 7416 3905 622 (zuidportaal) en 6334 958 624 (vensters en steunberen).
+- **Oorzaak 1:** dagkanten (vensters, portalen) waren onzichtbaar: `hattem_walls.Part.add` doet `recalc_face_normals`; op de
+  losse, open dagkant-stroken die `absorb` na de boolean per materiaal afsplitst, gokt dat de richting -> omgekeerd -> in
+  Unreal weggefilterd (doorkijk de kerk in, zwart). Oplossing `Part.add(recalc=False)` vanuit `absorb` (hattem_church; de
+  watermolen gebruikt dezelfde functie). Poorten gebruiken het boolean-object direct en hadden dit niet.
+- **Oorzaak 2:** steunbeer-afdekking was een wig (naar achteren nul dik, 3 cm overstek) -> van opzij een losse schuine
+  plank. Nu een even dikke dekplaat; de onderste trap is achter de bovenste vlak (liep eerst tot de muur schuin door).
+- **Les / gereedschap:** in Blender met Workbench + `show_backface_culling` renderen toont wat Unreal wegfiltert (Cycles
+  tekent achterkanten gewoon). Raycast vanuit de camera vond het vlak bij een pixel.
+- Kerk en watermolen opnieuw gebouwd, geëxporteerd, geïmporteerd (0 mislukt); in het spel op de BugIt-plekken bekeken.
+- Volgende: roadmap stap 4-6 huizen.
+
+---
+
 ## 2026-11-19 — Sessie 33: bouwset ronde 2 en shaders v2 in het spel
 - Vervolg van sessie 32 (export was klaar; de wachttaak werd door Claude Code gestopt wegens geheugendruk).
 - Unreal los gestart (Start-Process zonder wachten, aparte wachter): import bouwset 71 / 6 ongewijzigd / 0 mislukt, huizen

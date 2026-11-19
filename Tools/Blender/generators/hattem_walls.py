@@ -106,8 +106,11 @@ class Part:
             self.bms[mat] = bmesh.new()
         return self.bms[mat]
 
-    def add(self, mat, src, uv=True):
-        bmesh.ops.recalc_face_normals(src, faces=src.faces)
+    def add(self, mat, src, uv=True, recalc=True):
+        # recalc=False voor open stukken met al goede normalen (bv. uit een boolean): op losse open stroken (dagkanten)
+        # gokt recalc_face_normals de richting en keerde ze om -> in Unreal onzichtbaar (BugIt kerk 2026-11-19)
+        if recalc:
+            bmesh.ops.recalc_face_normals(src, faces=src.faces)
         src.normal_update()
         if uv:
             box_uv(src)

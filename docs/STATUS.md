@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-19) **Kerk: BugIt-fouten gerepareerd** (zie `docs/lookdev/kerk_bugit_voor_na.jpg`): de vensters en het portaal
+  hadden onzichtbare zijkanten (je keek de kerk in) en de steunberen een losse schuine strook. Kijk op je twee BugIt-plekken
+  of het nu goed is, en maak gerust nieuwe BugIts als je meer ziet.
 - (2026-11-19) **Bouwset ronde 2 en shaders v2** (zie `docs/lookdev/bouwset_v2_shaders_v2_spel.jpg`): loop door een
   straat met vakwerkhuizen. Nieuw: muurankers, korbelen onder de uitkragingen, balkkoppen, schoorsteenkoppen met
   afdekplaat, luifels met schoren; voegen en pannendalen zijn donkerder/vuiler, en het glas verschilt per ruitje. Te veel
