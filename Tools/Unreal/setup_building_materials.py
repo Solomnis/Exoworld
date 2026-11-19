@@ -122,9 +122,9 @@ VERWERING_KLEUR = VERWERING_BASIS + "\n" + "\n".join([
     "float lijn = 0.6 + (Nf.r - 0.5) * 0.3 + (Ns.b - 0.5) * 0.08;",
     "float dv = v.r - lijn;",
     "float nat = saturate(dv * 14.0) * muur;",
-    "float zout = saturate(1.0 - abs(dv + 0.035) * 30.0) * saturate((Ns.g - 0.3) * 2.5) * muur;",
+    "float zout = saturate(1.0 - abs(dv + 0.035) * 22.0) * saturate((Ns.g - 0.3) * 1.5) * muur;",
     "c *= 1.0 - 0.3 * nat;",
-    "c = lerp(c, float3(0.50, 0.49, 0.45), zout * 0.55);",
+    "c = lerp(c, float3(0.42, 0.41, 0.38), zout * 0.3);   // v2: 0,55 was van dichtbij witte krabbels (spel)",
     "return max(c, 0.0);",
 ])
 VERWERING_RUWHEID = VERWERING_BASIS + "\n" + "\n".join([
@@ -238,13 +238,16 @@ def master_surface(defaults, ruis):
         "float2 off;",
         "off.x = MX > 0 ? floor(r.x * 16.0) * MX / TX : r.x * 7.0;",
         "off.y = MY > 0 ? floor(r.y * 16.0) * MY / TY : r.y * 7.0;",
-        "return UV + off;"]))
+        "return UV + off + float2(0.0, SV);"]))
     shift.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT2)
     ins = []
-    for n in ("UV", "P", "MX", "MY", "TX", "TY"):
+    # VerschuifV (in UV-eenheden): de FBX-import keert V om als 1 - v in meters, dus een trim sheet van 2 m schuift een
+    # half blad; MI_ZandsteenTrim zet 0,5 terug (2026-11-19, roadmap 4c)
+    sv = expr(mat, unreal.MaterialExpressionScalarParameter, -1400, 520); sv.set_editor_property("parameter_name", "VerschuifV"); sv.set_editor_property("default_value", 0.0)
+    for n in ("UV", "P", "MX", "MY", "TX", "TY", "SV"):
         ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
     shift.set_editor_property("inputs", ins)
-    for src, n in ((div0, "UV"), (obj, "P"), (mx, "MX"), (my, "MY"), (tx, "TX"), (ty, "TY")):
+    for src, n in ((div0, "UV"), (obj, "P"), (mx, "MX"), (my, "MY"), (tx, "TX"), (ty, "TY"), (sv, "SV")):
         mel.connect_material_expressions(src, "", shift, n)
     div = shift
     samples = {}
@@ -566,6 +569,7 @@ def instance(name, parent, tex, size, tint=(1, 1, 1), rough=1.0, module=(0.0, 0.
         mel.set_material_instance_scalar_parameter_value(mi, "DiepteMinNz", DISP_MIN_NZ.get(name[3:], -1.0))
         mel.set_material_instance_scalar_parameter_value(mi, "DiepteMaxNz", DISP_MAX_NZ.get(name[3:], 2.0))
     mel.set_material_instance_scalar_parameter_value(mi, "Verwering_Vocht", VOCHT.get(name[3:], 0.0))
+    mel.set_material_instance_scalar_parameter_value(mi, "VerschuifV", 0.5 if name == "MI_ZandsteenTrim" else 0.0)
     # bestaan alleen als MF_EW_Nat in het hoofdmateriaal hangt; anders geeft dit stil False
     mel.set_material_instance_scalar_parameter_value(mi, "Natgevoeligheid", nat[0])
     mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", nat[1])

@@ -28,6 +28,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   rol ZandsteenTrim: strips/joints), `trim_uv` in hattem_houses.py (U langs de balk in m met vaste verschuiving uit de plek,
   V over het hele vlak in de best passende strook), MI_ZandsteenTrim met Module = 2 m. Bouwset-json bleef gelijk.
   De import van 245 huizen werd na 51 door Claude Code gestopt (geheugendruk, editor mee dicht).
+- Variabele CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP staat als gebruikersvariabele, maar deze sessie startte zonder;
+  daarom Unreal via WMI (`Invoke-CimMethod Win32_Process Create`) los van de shell gestart: import 194 + 71 ongewijzigd, 0
+  mislukt (de editor bleef na QUIT_EDITOR nog lang hangen).
+- **Gevonden:** blokkerige onderrand op de dorpels = verkeerde strook. Unreal keert bij FBX de V om als 1 - v in de ruwe
+  UV (hier meters); met TegelY 2 m schuift dat een half blad. Opgelost met parameter `VerschuifV` (0,5 op
+  MI_ZandsteenTrim) in de shift-knoop van M_EW_Surface, zonder de huizen opnieuw te importeren. Les: bij een trim sheet met UV in
+  meters de V-omkering van de FBX-import meenemen. Zoutrand v2: 0,3 i.p.v. 0,55 en breder/zachter.
+- Meting: GPU 15,58 en 15,16 ms (twee runs; was 15,00) -> binnen de ruis (`docs/perf/2026-11-19_2348/2350_*.md`).
+- Volgende: roadmap 6 (set dressing rond de huizen).
 
 ---
 

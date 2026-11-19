@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-19) **Stenen dorpels en plinten** (zie `docs/lookdev/trim_steen_spel.jpg`): de zandstenen dorpels bestaan nu uit
+  blokken met voegen en afgesleten, hier en daar geschilferde randen. Ook de zoutrand onderaan de muren is rustiger
+  gemaakt. Goed zo, of moeten de schilfers/voegen sterker of zwakker?
 - (2026-11-19) **Roet, vochtrand en herstelplekken** (zie `docs/lookdev/decals_v2_spel.jpg`): roet boven deuren
   (herberg en smidse zwaar, verder bij ~1 op 3 huizen), een vochtrand met witte zoutuitslag aan de voet van alle muren, en
   donkerdere herstelplekken boven bakstenen vensters. De regenstrepen op baksteen zijn nu ook beter zichtbaar (ze zakten
@@ -242,10 +245,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
-**Stand 2026-11-19 (sessie 35, vervolg):** roadmap 4c half: zandsteen-trim-sheet (`gen_trim_steen.py`) en trim-UV voor
-stenen balken in `hattem_houses.py`; huizen gebouwd + geëxporteerd, `setup_building_materials.py` gedraaid (MI_ZandsteenTrim).
-**Import van de huizen gestopt na 51/245** (Claude Code stopte de taak wegens geheugendruk). Verder: editor
-`py @Tools/Unreal/import_assets.py --filter SM_Huis_` (slaat ongewijzigde over), dan in het spel de dorpels bekijken.
+**Stand 2026-11-19 (sessie 35, vervolg):** roadmap 4c klaar: zandsteen-trim-sheet (`gen_trim_steen.py`) op dorpels,
+plinten en afdekplaten (`trim_uv` in hattem_houses.py, MI_ZandsteenTrim, `VerschuifV` 0,5 tegen de V-omkering van de FBX).
+Opnieuw: `python Tools/Textures/gen_trim_steen.py` -> editor `setup_building_materials.py` -> `hattem_houses.py --kit all`
+-> export -> `import_assets.py --filter SM_Huis_`. Unreal start ik nu via WMI (los van de shell; Claude Code stopte bij
+geheugendruk anders ook de editor). **Volgende:** roadmap 6 (set dressing rond de huizen).
 **Stand 2026-11-19 (sessie 35):** **decals v2** (roadmap 4b): roet boven deuren en herstelplekken als vlakjes, vochtrand
 in de muur-shader; M_EW_MeshDecal schuift vlakjes 6 cm naar de camera (3D-baksteen stak erdoorheen). GPU 15,00 ms.
 Opnieuw: `python Tools/Textures/make_decals.py` -> editor `py @Tools/Unreal/setup_building_materials.py` (apart) ->

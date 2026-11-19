@@ -480,13 +480,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 6 cm langs de kijkrichting naar de camera (`NaarCamera`); daardoor zijn ook de regenstrepen op baksteen nu
                 goed te zien. Bij vakwerk valt het roet grotendeels achter de bovenregel (de haard-roet in de vertexkleur
                 blijft). GPU 15,00 ms (was 14,94). Vel `docs/lookdev/decals_v2_spel.jpg`.*
-            4c. [ ] Trim sheet voor lijsten/dorpels/balkranden.
-                *Bezig 2026-11-19: balken hadden al een strokentextuur (MI_Eikenbalk). Nieuw: zandsteen-trim-sheet
+            4c. [x] Trim sheet voor lijsten/dorpels/balkranden.
+                *Gedaan 2026-11-19: balken hadden al een strokentextuur (MI_Eikenbalk). Nieuw: zandsteen-trim-sheet
                 (`Tools/Textures/gen_trim_steen.py`: 8 stroken 3-60 cm met afgesleten/geschilferde ribben en stootvoegen
                 elke ~0,7 m) -> MI_ZandsteenTrim (Module = blad, geen schuiven per huis). `hattem_houses.py` Part.box:
-                stenen balken (middelste maat <= 0,75 m) krijgen per vlak de passende strook (`trim_uv`). Huizen gebouwd
-                en geëxporteerd, materiaal in Unreal; de import van de huizen werd na 51/245 gestopt (geheugen). Nog:
-                import afmaken, in het spel bekijken, meten.*
+                stenen balken (middelste maat <= 0,75 m: dorpels, plinten, afdekplaten) krijgen per vlak de passende
+                strook (`trim_uv`). Gevonden: de FBX-import keert V om als 1 - v in meters -> een blad van 2 m schoof een
+                half blad (vlakken op de verkeerde strook); `VerschuifV` 0,5 in M_EW_Surface (alleen MI_ZandsteenTrim).
+                Ook de zoutrand van de vochtrand rustiger (was van dichtbij witte krabbels). GPU 15,16-15,58 ms (was
+                15,00; spreiding tussen twee runs 0,4 ms). Vel `docs/lookdev/trim_steen_spel.jpg`.*
             6.  [ ] Set dressing rond de huizen (regenton, brandhout, bankje, uithangbord, onkruid, modder bij de deur).
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`

@@ -6,6 +6,7 @@ afgeschilferde ribbe (lichter vers steen, ruwer, lager in de hoogtekaart -> echt
 over de hele hoogte van het blad dezelfde stootvoegen (JOINTS, in m langs U): blokken van ~0,6-0,75 m met een donkere
 mortelvoeg. Tussen de stroken zit een rand die de buurregel herhaalt (geen kleurlekken bij mipmaps).
 
+Let op: de FBX-import keert V om (1 - v in meters) -> MI_ZandsteenTrim heeft VerschuifV 0,5 (setup_building_materials.py).
 De generator (Tools/Blender/generators/hattem_houses.py, Part.box met MI_Zandsteen) legt per vlak van een stenen balk de
 strook die het best bij de breedte van dat vlak past (V dwars, 0..1 over de hele breedte -> de ribbe valt op de echte
 rand) en U langs de balk in meters (voor- en bovenvlak delen dus dezelfde voegen). De indeling staat ook in
