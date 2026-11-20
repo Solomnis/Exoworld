@@ -4,6 +4,30 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-20 — Sessie 37: open ruimtes (werf, hof, varkenshof, wal, schuttersdoelen)
+- Gebruiker: "ga verder" -> roadmap "Open ruimtes invullen" (ontwerp `docs/research/OPEN_RUIMTES_1535.md`).
+- **Terrein:** de kuilen bij de Dorppoort waren al weg (`KEEP_AHN_MOAT = False`). Nieuw `OPEN_FILL` in
+  build_hattem_heightmap.py: geul + kuil achter de Waterpoort binnen de muurring opnieuw ingevuld, alleen vanuit grond binnen
+  de ring (2555 m2, gemiddeld 4,0 -> 4,9 m). Onder huizen alleen 006797 sterk veranderd (staat niet in de kaart).
+- **Vormen:** `OPEN_SPACES` + `OPEN_PATHS` in build_hattem_blockout.py (blockout.json: alleen toevoegingen). Plattegrond met
+  6 m-walgang en hellingen gecontroleerd met een eigen kaartscript (scratchpad).
+- **Maskers:** werf eerst 35-75 % modder -> las in het spel als gras -> nu vooral pad met modder in vlekken; varkenshof modder;
+  boomgaard/wal/moestuin gras; moestuin = akkerkanaal met bedrichting (masker 2); banen: strook van 3 m half pad (kort gras);
+  groundmask3: geen keien/sporen in de open ruimtes.
+- **Modellen (agents):** `erf_1535.py` (27 SM_Erf_, 0 fouten; daken planken want riet wil >= 45 graden) en `doelen_1535.py`
+  (10 SM_Doelen_). Doelheuvel las in het spel als een donkere houtstapel -> 35-70 % van de plaggen helemaal gras.
+- **Appelboom:** soort Appel in make_leaves.py / twigs_1535.py / setup_trees_pve.py (achteraan in de lijsten, zodat de zaadjes
+  van de andere soorten gelijk blijven). Eerste versie ~8 m en ijl als een berk -> minder topgroei, zwaardere zijtakken, dichter
+  blad, in de scatter schaal 0,62-0,78. Scatter `tuin`: rijen van 5,6 x 5 m met `keep_free` rond put/bijen/kippen/bank.
+- **Plaatsing:** `setup_hattem_erven.py` (89 stukken). **Fout gevonden:** de props_1535-stukken kregen label `Prop_*` en werden
+  niet opgeruimd (dubbel na een tweede run) -> nu `Erf_Prop_*`; telling via World Partition-descs: 89, geen dubbele.
+- **Les:** `update_hattem_heights.py;setup_landscape_material.py;...` in één editorsessie gaf 2x een GPU-crash
+  (DXGI_ERROR_DEVICE_HUNG) in setup_landscape_material; de crashmelder **herstart de editor met dezelfde opdracht**
+  (`-RespawnedInstance`), waardoor er even twee editors tegelijk liepen. Elk script in een eigen editorsessie ging goed;
+  CrashReportClientEditor na een crash meteen stoppen.
+- Meting: GPU 15,13 ms mediaan, 60 fps, 1% low 53 (`docs/perf/2026-11-20_1712_*.md`). Vel `docs/lookdev/open_ruimtes_spel.jpg`.
+- Volgende: roadmap "Erfregel" (toegevoegd als rest van dit punt), daarna NPC-routines open ruimtes.
+
 ## 2026-11-20 — Sessie 36: set dressing klaar, houtstapel v2
 - Gebruiker: "ga verder" -> de open run van roadmap 6.
 - Editor via WMI: `setup_decals.py;setup_hattem_deco.py`: 237 actors + 3135 instanties, 161 overgeslagen (geen grond/te

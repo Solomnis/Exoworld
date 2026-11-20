@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-20 (sessie 36)
+**Laatst bijgewerkt:** 2026-11-20 (sessie 37)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -101,10 +101,19 @@
   654 keien, struiken bij erven/beek/houtwallen; wilde flora in juiste kleur (sRGB-vertexkleur).
 - **Huizen van Hattem v2** (2026-11-07): 271 huizen met variatie (vakwerk, trapgevels, uitkraging, stoepjes, luifels,
   kelderluiken, goten), fotoscan-texturen en verwering (vuil, mos, roet, ouderdom); geen grasrand meer langs gevels.
+- **Open ruimtes 1535** (2026-11-20): stadswerf achter de Waterpoort (loods, balken, baksteen, leien, kalk, kraan, steiger
+  tegen de Bourgondische toren), stadshof bij de Verkentoren (boomgaard met 7 appelbomen, moestuin met vlechtheg, putwip,
+  bijenschans, kippenren), varkenshof en wal, schuttersdoelen tussen de grachten bij de Dorppoort (2 banen, doelheuvels,
+  keet, papegaaistang). Scripts: zie "Eerstvolgende stappen".
 - **NPC/wereld-techniek** (2026-11-07): NPC-LOD, `UEWWaterSubsystem`, `UEWPopulationSubsystem` (NPC's onthouden hun plek,
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Open ruimtes** (zie `docs/lookdev/open_ruimtes_spel.jpg`): de kale zandvlakte in de zuidoosthoek is nu
+  een **stadswerf** (achter de Waterpoort), een **boomgaard + moestuin** met put en bijen, een **varkenshof** en de aarden
+  **wal** bij de Verkentoren. Tussen de grachten bij de Dorppoort liggen de **schuttersdoelen** (twee schietbanen met
+  doelheuvels, keet met bogen, papegaaistang, bier op schragen). Loop er eens langs: klopt de sfeer? Twee dingen die ik
+  zelf nog niet perfect vind: de appelbomen hebben wat ijl blad, en de doelheuvels (plaggen) zijn vrij donker gestreept.
 - (2026-11-20) **Keuze fps (roadmap "Stap 3 naar 60 fps los"):** lopend door de stad nu **57 fps** (was 53-55), stilstaand
   60. De 3D-baksteen is goedkoper gemaakt zonder zichtbaar verschil. Verder kan het alleen met een kleinere minimum-
   resolutie (58 -> 50 %, iets zachter beeld in beweging), met DLSS (moet nog gedownload worden), of we accepteren 57.
@@ -293,6 +302,13 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 **Stand 2026-11-20 (sessie 36, vervolg 5):** **7d kerkhof** klaar; daarmee is stap 7 af. Opnieuw: `python
 Tools/Terrain/build_hattem_blockout.py` -> `build_hattem_landmask.py` + `build_hattem_groundmask3.py` -> `kerkhof_1535.py` ->
 export Kerkhof_1535.blend -> editor apart `setup_landscape_material.py`, dan `setup_hattem_kerkhof.py --quit`.
+**Stand 2026-11-20 (sessie 37):** **Open ruimtes invullen** klaar (roadmap). Opnieuw, in volgorde: `python
+Tools/Terrain/build_hattem_heightmap.py` (OPEN_FILL) -> `build_hattem_blockout.py` (OPEN_SPACES/OPEN_PATHS) ->
+`build_hattem_landmask.py` + `build_hattem_groundmask3.py` -> `build_hattem_scatter.py` (categorie tuin) -> Blender
+`erf_1535.py` + `doelen_1535.py` -> export Erf_1535.blend / Doelen_1535.blend -> appelboom: `make_leaves.py`, `twigs_1535.py`
++ export, editor `setup_trees_pve.py --only SK_Appel_A,SK_Appel_B --quit` -> editor **elk apart**:
+`update_hattem_heights.py`, `setup_landscape_material.py`, `setup_hattem_scatter.py`, `setup_hattem_erven.py` (maakt ook
+MI_Moppen/Lei/Mest/Verf_*). **Volgende:** roadmap "Erfregel" (rest van open ruimtes), daarna de NPC-routines.
 **Stand 2026-11-20 (sessie 36, vervolg 6):** fps stap 3d: Nanite-instellingen in DoelPC, lopend 57 fps; rest is een keuze
 (zie Wacht op de gebruiker). Gereedschap: `Tools/Scripts/Run-ABTest.ps1` + `csv_segments.py`.
 **Volgende (eerder):** roadmap stap 8 van de huizen ("laatste 10 %": Fab-kit of handwerk) is een keuze; het eerstvolgende open

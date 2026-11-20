@@ -148,6 +148,14 @@ def main():
         ImageDraw.Draw(kimg).polygon([px(*q) for q in blk["kerkhof"]["poly"]], fill=255)
         kh_mask = ndimage.gaussian_filter(np.asarray(kimg, dtype="f8") / 255.0, 1.5)
         kei = kei * (1 - kh_mask)
+    # open ruimtes (2026-11-20): geen keien en geen karrensporen op werf, hof, boomgaard, varkenshof en wal
+    if blk.get("open_spaces"):
+        oimg = Image.new("L", (SIZE, SIZE), 0)
+        for osp in blk["open_spaces"]:
+            ImageDraw.Draw(oimg).polygon([px(*q) for q in osp["poly"]], fill=255)
+        os_mask = ndimage.gaussian_filter(np.asarray(oimg, dtype="f8") / 255.0, 1.5)
+        kei = kei * (1 - os_mask)
+        kh_mask = np.maximum(kh_mask, os_mask)
 
     # --- sporen: binnen de wegbreedte, uitlopend aan de rand; niet op de keien, niet in het water
     spoor = ramp(half + 0.6 - d_abs, 0, 0.6)

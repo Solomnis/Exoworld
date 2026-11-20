@@ -39,6 +39,8 @@ SPECIES = {
     "Berk": dict(twig=0.36, leaf=0.055, n=15, mode="tweerijig", angle=55, droop=0.12, radius=0.0022, color=(0.30, 0.20, 0.14)),
     "Hazelaar": dict(twig=0.38, leaf=0.10, n=9, mode="tweerijig", angle=58, droop=0.03, radius=0.004, color=(0.40, 0.30, 0.22)),
     "Meidoorn": dict(step=2, twig=0.26, leaf=0.045, n=20, mode="groepjes", angle=50, droop=0.0, radius=0.003, color=(0.30, 0.24, 0.20)),
+    # Appel: bladeren in groepjes op de kortloten (spoorhoutjes), grijsbruin twijgje
+    "Appel": dict(step=2, twig=0.28, leaf=0.075, n=14, mode="groepjes", angle=48, droop=0.03, radius=0.0035, color=(0.36, 0.28, 0.24)),
 }
 
 

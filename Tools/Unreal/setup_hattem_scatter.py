@@ -28,10 +28,10 @@ WIND_DST = f"{VEG}/DA_EW_Wind_Bomen"
 CELL = 12800.0   # cm
 
 PVE = {"Eik_A", "Eik_B", "Eik_C", "Beuk_A", "Beuk_B", "Berk_A", "Berk_B",
-       "Hazelaar_A", "Hazelaar_B", "Meidoorn_A", "Meidoorn_B"}
+       "Hazelaar_A", "Hazelaar_B", "Meidoorn_A", "Meidoorn_B", "Appel_A", "Appel_B"}
 # Stambotsing (onzichtbare cilinder, AEWScatterCell): straal in cm bij schaal 1, hoogte in cm. Gemeten 2026-11-06 op
 # SM_<soort> (mediaan van de hoekpunten tussen 30 en 80 cm hoogte); struiken: alleen een kern, zodat je er niet doorheen loopt.
-TRUNK = {"Eik": (42, 400), "Beuk": (33, 400), "Berk": (18, 400), "Hazelaar": (40, 200), "Meidoorn": (40, 200)}
+TRUNK = {"Eik": (42, 400), "Beuk": (33, 400), "Berk": (18, 400), "Hazelaar": (40, 200), "Meidoorn": (40, 200), "Appel": (22, 250)}
 # Poly Haven-sleutel -> (SM_Veg-basis, aantal varianten, botsing)
 POLY = {
     "nettle_plant": ("NettlePlant", 6, False), "fern_02": ("Fern02", 4, False),

@@ -108,6 +108,41 @@ KERKHOF = {
     "path_w": 1.4,
 }
 
+# Open ruimtes in de zuidoosthoek (roadmap "Open ruimtes invullen", 2026-11-20; ontwerp docs/research/OPEN_RUIMTES_1535.md):
+# stadswerf achter de Waterpoort, boomgaard en moestuin (stadshof, verpacht), varkenshof en de aarden wal bij de
+# Verkentoren. Grenzen: >= 1,5 m van de huizen, niets op de walgang (6 m langs de binnenkant van de muur), behalve de wal
+# zelf (gras + pad omhoog naar de toren). Grond: Tools/Terrain/build_hattem_landmask.py (werf/varkenshof modder, boomgaard/
+# wal gras, hof = moestuinbedden via het akkerkanaal), props: Tools/Unreal/setup_hattem_erven.py.
+OPEN_SPACES = [
+    {"name": "Werf_Waterpoort", "type": "werf",
+     "poly": [[201477, 498687], [201498, 498683], [201504, 498693], [201508, 498702], [201502, 498708], [201491, 498708],
+              [201477, 498701]]},
+    {"name": "Boomgaard", "type": "boomgaard",
+     # vrij van bomen (x, y, straal): putwip, bijenschans, kippenren, bank (setup_hattem_erven.py LAYOUT)
+     "keep_free": [[201467.9, 498659.2, 3.6], [201471.6, 498655.4, 2.4], [201480.6, 498681.0, 3.0], [201477.6, 498673.8, 1.3]],
+     "poly": [[201466, 498650], [201470, 498649], [201489, 498668], [201497, 498679], [201477, 498685], [201476, 498667],
+              [201467, 498664]]},
+    {"name": "Moestuin", "type": "hof", "bed_yaw_deg": 95.0,
+     "poly": [[201450, 498650], [201464, 498650], [201465, 498664], [201449, 498662]]},
+    {"name": "Varkenshof", "type": "varkenshof",
+     "poly": [[201437, 498629], [201450, 498631], [201450, 498639.5], [201437, 498639]]},
+    # §3 schuttersdoelen tussen binnen- en buitengracht, ten zuiden van de Dorpsweg bij de Dorppoort ("Tusschen deze
+    # grachten lagen de doelen der schutters" [21]): twee evenwijdige banen van 75 m (oude schutters: kruisboog, jonge
+    # schutters: handboog/haakbus), schietlijn bij de Dorpsweg, doelheuvels naar het zuidzuidoosten. Kort gras.
+    {"name": "Doelen_Dorppoort", "type": "doelen",
+     "lanes": [[[201093.96, 498785.03], [201126.83, 498717.62]], [[201102.04, 498788.97], [201134.92, 498721.56]]],
+     "poly": [[201082, 498794], [201110, 498797], [201118, 498783], [201136, 498735], [201143, 498712], [201128, 498706],
+              [201112, 498722], [201090, 498765], [201080, 498780]]},
+    {"name": "Wal_Verkentoren", "type": "wal",
+     "poly": [[201450, 498629], [201460, 498634], [201472, 498647], [201466, 498650], [201451, 498648], [201451, 498641]]},
+]
+OPEN_PATHS = {"w": 1.8, "lines": [
+    [[201515, 498704], [201500, 498701], [201488, 498697], [201474, 498695]],          # Waterpoort -> werf -> straat
+    [[201477, 498686], [201472, 498668], [201467, 498655], [201462, 498642], [201465, 498635]],  # boomgaard -> wal -> toren
+    [[201097, 498799], [201096, 498791], [201090, 498786]],                                     # Dorpsweg -> keet
+]}
+
+
 def _rel(cx, cy, ang_deg, items):
     a = math.radians(ang_deg); c, s = math.cos(a), math.sin(a)
     out = []
@@ -322,7 +357,8 @@ def main():
             "castle": CASTLE, "church": church, "houses": houses,
             "farms": [{"model": f"SM_Boerderij_{v}", "pos": p, "yaw_deg": a} for v, p, a in FARMS]
                      + [{"model": m, "pos": p, "yaw_deg": a} for m, p, a in LANDMARKS],
-            "props": build_props(houses), "kerkhof": KERKHOF}
+            "props": build_props(houses), "kerkhof": KERKHOF,
+            "open_spaces": OPEN_SPACES, "open_paths": OPEN_PATHS}
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     old = sum(1 for h in houses if h["bouwjaar"] < 1700)
     print(f"{len(houses)} huizen ({old} van voor 1700), kerk {'gevonden' if church else 'NIET gevonden'}, "

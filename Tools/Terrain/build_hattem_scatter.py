@@ -44,7 +44,7 @@ NWB = REPO / "Art/Terrain/Hattem_raw/nwb.json"
 ORIGIN_RD = (201330.0, 498760.0)
 SEED = 1535
 
-TREES = {"Eik_A", "Eik_B", "Eik_C", "Beuk_A", "Beuk_B", "Berk_A", "Berk_B"}
+TREES = {"Eik_A", "Eik_B", "Eik_C", "Beuk_A", "Beuk_B", "Berk_A", "Berk_B", "Appel_A", "Appel_B"}
 SHRUBS = {"Hazelaar_A", "Hazelaar_B", "Meidoorn_A", "Meidoorn_B"}
 WIND_DIST = 60.0          # m: bomen/struiken dichterbij pad, erf, huis of muur bewegen in de wind
 WATER_MARGIN = 4.0        # m van het water
@@ -247,7 +247,7 @@ def hedge_shrub():
     return pick([("Meidoorn_A", 0.3), ("Meidoorn_B", 0.3), ("Hazelaar_A", 0.2), ("Hazelaar_B", 0.2)])
 
 
-SCALE = {"Eik": (0.85, 1.25), "Beuk": (0.85, 1.2), "Berk": (0.8, 1.15), "Hazelaar": (0.7, 1.25),
+SCALE = {"Appel": (0.62, 0.78), "Eik": (0.85, 1.25), "Beuk": (0.85, 1.2), "Berk": (0.8, 1.15), "Hazelaar": (0.7, 1.25),
          "Meidoorn": (0.7, 1.25), "rock_moss_set_01": (0.6, 1.6), "stone_01": (0.6, 1.6)}
 
 
@@ -748,10 +748,70 @@ def build_stad_bomen(masks, max_n=10):
     return out
 
 
+# --- 7. open ruimtes (roadmap "Open ruimtes invullen", 2026-11-20) -------------------------------------------------------
+def in_poly(x, y, poly):
+    inside = False
+    for (xa, ya), (xb, yb) in zip(poly, poly[1:] + poly[:1]):
+        if (ya > y) != (yb > y) and x < xa + (y - ya) * (xb - xa) / (yb - ya):
+            inside = not inside
+    return inside
+
+
+def poly_dist(x, y, poly):
+    best = 1e9
+    for (xa, ya), (xb, yb) in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = xb - xa, yb - ya
+        t = max(0.0, min(1.0, ((x - xa) * dx + (y - ya) * dy) / max(dx * dx + dy * dy, 1e-9)))
+        best = min(best, math.hypot(x - xa - t * dx, y - ya - t * dy))
+    return best
+
+
+def build_tuin(masks):
+    """Boomgaard: appelbomen in losse rijen (5,6 x 5 m, scheef op de lange as van het perceel); werf/varkenshof: brandnetels
+    en een vlierstruik in de hoeken. Na alle andere categorieen (de volgorde van de toevalsgetallen blijft gelijk)."""
+    out, sp = [], Spacing(2.0)
+    for osp in BLK.get("open_spaces", []):
+        poly = osp["poly"]
+        if osp["type"] == "boomgaard":
+            (xa, ya), (xb, yb) = max(((a, b) for a in poly for b in poly), key=lambda ab: math.dist(*ab))
+            ang = math.atan2(yb - ya, xb - xa); ca, sa = math.cos(ang), math.sin(ang)
+            cx = sum(q[0] for q in poly) / len(poly); cy = sum(q[1] for q in poly) / len(poly)
+            for i in range(-6, 7):
+                for j in range(-4, 5):
+                    u = i * 5.6 + (2.8 if j % 2 else 0.0) + rng.normal(0, 0.6)
+                    v = j * 5.0 + rng.normal(0, 0.5)
+                    x, y = cx + u * ca - v * sa, cy + u * sa + v * ca
+                    if not in_poly(x, y, poly) or poly_dist(x, y, poly) < 1.8:
+                        continue
+                    if any(math.dist((x, y), (fx, fy)) < fr for fx, fy, fr in osp.get("keep_free", [])):
+                        continue
+                    if not free(x, y, masks, True) or not sp.ok(x, y, 4.2):
+                        continue
+                    sp.add(x, y)
+                    it = item(pick([("Appel_A", 1), ("Appel_B", 1)]), x, y, masks)
+                    it["wind"] = True
+                    out.append(it)
+        elif osp["type"] in ("werf", "varkenshof"):
+            for k, (qx, qy) in enumerate(poly):
+                if rng.random() < 0.5:
+                    continue
+                cx = sum(q[0] for q in poly) / len(poly); cy = sum(q[1] for q in poly) / len(poly)
+                x, y = qx + (cx - qx) * 0.12, qy + (cy - qy) * 0.12            # net binnen de hoek
+                nettle_cluster(x, y, int(rng.integers(3, 7)), 0.9, masks, sp, out, town_ok=True)
+                if osp["type"] == "werf" and k % 3 == 0 and free(x, y, masks, True) and sp.ok(x, y, 1.5):
+                    sp.add(x, y); out.append(item("shrub_03", x, y, masks, rng.uniform(0.9, 1.2)))    # vlier
+    return out
+
+
+def drop_in_open_spaces(items, types=("werf", "boomgaard", "hof", "varkenshof")):
+    polys = [o["poly"] for o in BLK.get("open_spaces", []) if o["type"] in types]
+    return [it for it in items if not any(in_poly(*it["_rd"], pl) for pl in polys)]
+
+
 # --- voorbeeldplaatje -------------------------------------------------------------------------------------------------
 COLORS = {"hagen": (255, 215, 60), "bos": (20, 90, 30), "bosrand_onder": (150, 230, 90), "solitair": (255, 60, 200),
           "keien": (235, 235, 245), "erf": (255, 120, 20), "stad_bomen": (0, 230, 255), "erf_struiken": (255, 40, 40),
-          "oever": (60, 200, 255), "enk_houtwal": (190, 120, 255)}
+          "oever": (60, 200, 255), "enk_houtwal": (190, 120, 255), "tuin": (255, 255, 0)}
 
 
 def preview(cats, forest, sand, path, out_png, width=2048, heath=None, akker=None):
@@ -776,7 +836,7 @@ def preview(cats, forest, sand, path, out_png, width=2048, heath=None, akker=Non
     for x, y, a, L, Wd, _ in FARMS:
         d.polygon([P(*p) for p in rect_poly(x, y, L, Wd, a)], fill=(120, 60, 40), outline=(0, 0, 0))
     order = ["bosrand_onder", "erf", "hagen", "enk_houtwal", "oever", "erf_struiken", "keien", "bos", "solitair",
-             "stad_bomen"]
+             "stad_bomen", "tuin"]
     for cat in order:
         col = COLORS[cat]
         for it in cats.get(cat, []):
@@ -812,14 +872,18 @@ def main():
     oever = build_oever(masks, taken)
     enk_houtwal = build_enk_houtwal(masks, enk, taken)
     stad = build_stad_bomen(masks)
+    tuin = build_tuin(masks)
+    erf, stad = drop_in_open_spaces(erf), drop_in_open_spaces(stad)
+    hagen, bos, onder, solitair, keien, erf_struiken, oever, enk_houtwal = (
+        drop_in_open_spaces(c, ("doelen",)) for c in (hagen, bos, onder, solitair, keien, erf_struiken, oever, enk_houtwal))
     cats = {"hagen": hagen, "bos": bos, "bosrand_onder": onder, "solitair": solitair, "keien": keien, "erf": erf,
-            "erf_struiken": erf_struiken, "oever": oever, "enk_houtwal": enk_houtwal, "stad_bomen": stad}
+            "erf_struiken": erf_struiken, "oever": oever, "enk_houtwal": enk_houtwal, "stad_bomen": stad, "tuin": tuin}
 
     # controle: niets binnen de muur behalve erf/stad_bomen, niets in water/gebouwen
     for cat, items in cats.items():
         for it in items:
             assert not sample(masks["blocked"], *it["_rd"]), (cat, it)
-            if cat not in ("erf", "stad_bomen"):
+            if cat not in ("erf", "stad_bomen", "tuin"):
                 assert not sample(masks["town"], *it["_rd"]), (cat, it)
 
     preview(cats, forest, sand, path, T / "scatter_preview.png", heath=heath, akker=np.clip(akker + rand, 0, 1))

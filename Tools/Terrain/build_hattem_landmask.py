@@ -379,6 +379,41 @@ def main():
         path = path * (1 - kgrass) + kpath * kgrass
         mud = mud * (1 - kgrass); sand = sand * (1 - kgrass); forest = forest * (1 - kgrass)
 
+    # open ruimtes (roadmap "Open ruimtes invullen", 2026-11-20): binnen de muur was alles wat geen huis is 'pad' (kaal
+    # zand). Werf = vertrapte grond met modder, varkenshof = modder, boomgaard/wal/moestuin = gras (de moestuin krijgt in
+    # masker 2 het akkerkanaal), met looppaden (open_paths).
+    os_masks = {}
+    for osp in blk.get("open_spaces", []):
+        oimg = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(oimg).polygon([px(*q) for q in osp["poly"]], fill=255)
+        om = ndimage.gaussian_filter(np.asarray(oimg, dtype="f8") / 255.0, 0.8)
+        os_masks.setdefault(osp["type"], []).append((om, osp))
+        rough = smooth_noise((H, W), 2.5, 77)
+        if osp["type"] == "werf":
+            # eerst 0,35-0,75 modder: in het spel las dat als gras met vlekken -> vooral vertrapte grond, modder in vlekken
+            mud = mud * (1 - om) + om * (0.05 + 0.45 * np.clip((rough - 0.45) * 2.5, 0, 1))
+            path = path * (1 - om) + om * (0.95 - 0.35 * np.clip((rough - 0.45) * 2.5, 0, 1))
+        elif osp["type"] == "varkenshof":
+            mud = mud * (1 - om) + om * 0.95
+            path = path * (1 - om)
+        else:
+            mud = mud * (1 - om); path = path * (1 - om)
+        sand = sand * (1 - om); forest = forest * (1 - om)
+        if osp.get("lanes"):        # schietbanen: kort, vertrapt gras (half pad -> geen hoge Weide-grassoort)
+            limg = Image.new("L", (W, H), 0)
+            for a_, b_ in osp["lanes"]:
+                ImageDraw.Draw(limg).line([px(*a_), px(*b_)], fill=255, width=3)
+            lane = ndimage.gaussian_filter(np.asarray(limg, dtype="f8") / 255.0, 0.8)
+            path = np.maximum(path, lane * (0.40 + 0.15 * rough))
+    if blk.get("open_paths"):
+        pimg = Image.new("L", (W, H), 0)
+        for line in blk["open_paths"]["lines"]:
+            ImageDraw.Draw(pimg).line([px(*q) for q in line], fill=255, width=max(1, int(round(blk["open_paths"]["w"]))),
+                                      joint="curve")
+        opath = ndimage.gaussian_filter(np.asarray(pimg, dtype="f8") / 255.0, 0.6)
+        path = np.maximum(path, opath * 0.9)
+        mud = mud * (1 - opath * 0.5)
+
     # water: rivierbodem = modder, anders telt het als gras (leeg masker) en groeit er gras in de IJssel (2026-11-04)
     mud = np.where(water, 1.0, mud)
     sand = np.where(water, 0.0, sand); forest = np.where(water, 0.0, forest); path = np.where(water, 0.0, path)
@@ -413,6 +448,11 @@ def main():
     heath = heath * grass_rest
     akker = akker * grass_rest
     rand = rand * grass_rest
+    # moestuin (open ruimte 'hof'): akkerkanaal met de bedrichting
+    for om, osp in os_masks.get("hof", []):
+        akker = akker * (1 - om) + om * 0.9
+        heath = heath * (1 - om); rand = rand * (1 - om)
+        angle = np.where(om > 0.3, max(1 / 255, (osp.get("bed_yaw_deg", 0.0) % 180.0) / 180.0), angle)
     m2 = [heath, akker, angle, rand]
     chans2 = [Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L").resize(
         (SIZE, SIZE), Image.NEAREST if i == 2 else Image.BILINEAR) for i, c in enumerate(m2)]   # hoek niet mengen

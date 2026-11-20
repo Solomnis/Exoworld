@@ -44,6 +44,7 @@ BARK = {
     "Berk": "berk_afgeleid",
     "Hazelaar": "sakura_bark",
     "Meidoorn": "trident_maple_bark",
+    "Appel": "japanese_hackberry_bark",     # grijsbruin, licht schilferend (2026-11-20, boomgaard)
 }
 SOORTEN = list(BARK)
 
@@ -76,6 +77,17 @@ SPECIES_TREE = {
              f"{G}.GravityParams.GravitationalForce=3.4", f"{CYC}=55", f"{G}.Phototropism.LightRequirement=0.30",
              f"{G}.TrunkGrowth.BranchTargetLength=4", f"{G}.TrunkGrowth.IncrementalRadius=0.0028"],
     # struiken (graaf van de voorbeeldstruik; beide groeiers): meidoorn was te ijl voor een haag (2026-11-02)
+    # Appel (2026-11-20, boomgaard bij de Verkentoren): hoogstam van ~6 m, korte stam (1,5-2 m), brede ronde kroon met
+    # schuin opgaande gesteltakken (gesnoeid), dicht blad; afgeleid van de eik, met minder groeicycli.
+    # 2026-11-20 na de eerste opname: ~8 m hoog, ijl, dunne stam (leek op een berk) -> lager (6 cycli minder groei,
+    # kortere doellengte), minder topgroei, zwaardere zijtakken die uitwaaieren, dichter blad; in de scatter schaal 0,6-0,8.
+    "Appel": [f"{G}.Phyllotaxy.AxilAngle=60", f"{G}.BranchPhyllotaxy.AxilAngle=60",
+              f"{G}.Phototropism.Apical=0.05", f"{G}.Phototropism.Axillary=0.30",
+              f"{G}.Bifurcation.SplitAngle=70", f"{G}.BranchBifurcation.SplitAngle=60",
+              f"{G}.GravityParams.GravitationalForce=4.5", f"{G}.TrunkGrowth.IncrementalRadius=0.0065",
+              f"{G}.TrunkGrowth.PlantTargetLength=6", f"{G}.TrunkGrowth.BranchTargetLength=0",
+              f"{G}.TrunkGrowth.BranchScale=1.5", f"{G}.Phototropism.LightRequirement=0.08", f"{CYC}=40",
+              "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.06"],
     "Meidoorn": ["PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.06",
                  "PVGrowerSettings.GrowerParams.Phototropism.LightRequirement=0.2"],
 }
@@ -89,6 +101,7 @@ VARIANTS = [
     ("SK_Berk_A", "Berk", "boom", 1535), ("SK_Berk_B", "Berk", "boom", 2026, [f"{CYC}=60", f"{G}.Phototropism.LightRequirement=0.25",
                                            f"{G}.TrunkGrowth.BranchTargetLength=5", "PVGravitySettings.GravitySettings.Gravity=0.5"]),
     ("SK_Hazelaar_A", "Hazelaar", "struik", 1535), ("SK_Hazelaar_B", "Hazelaar", "struik", 2026),
+    ("SK_Appel_A", "Appel", "boom", 1535), ("SK_Appel_B", "Appel", "boom", 2026, [f"{CYC}=38", f"{G}.Bifurcation.SplitAngle=70"]),
     ("SK_Meidoorn_A", "Meidoorn", "struik", 1535), ("SK_Meidoorn_B", "Meidoorn", "struik", 2026),
 ]
 

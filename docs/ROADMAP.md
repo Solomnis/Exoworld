@@ -315,11 +315,22 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] **Huizen mooier:** te simpel huis, lelijke zijkant -> tuin bij zulke zijkanten
 - [x] **Stadsmuren en torens v2:** mooiere muren; toren: dak zonder texture, scherpe hoeken, later betreedbaar
 - [x] **Bruggen 1535** (2 plekken) en **natuurlijkere gracht** bij de spawn
-- [ ] **Open ruimtes invullen** (2 plekken, 'wat komt hier'): ontwerpvoorstel klaar (`docs/research/OPEN_RUIMTES_1535.md`):
+- [x] **Open ruimtes invullen** (2 plekken, 'wat komt hier'): ontwerpvoorstel klaar (`docs/research/OPEN_RUIMTES_1535.md`):
       stadswerf bij de Waterpoort, stadshof met boomgaard/bijen/varkenshof in de zuidoosthoek, schuttersdoelen tussen de
       grachten bij de Dorppoort, erfregel voor kale zijgevels. Uitvoeren (na de lopende huizen-/maskerfixes): kuilen
       Dorppoort dicht, `open_spaces` in blockout.json, landmasker binnen de muur (erven = tuin/gras), generators
       `erf_1535.py` + `doelen_1535.py`, scatter-categorie `tuin`, `build/setup_hattem_erven.py`, NPC-routines.
+      *2026-11-20: de drie plekken staan in het spel (`docs/lookdev/open_ruimtes_spel.jpg`). Geul + kuil binnen de muur dicht
+      (`OPEN_FILL` in build_hattem_heightmap.py; de kuilen bij de Dorppoort waren al weg door `KEEP_AHN_MOAT`), `open_spaces`
+      in blockout.json (werf, boomgaard, moestuin, varkenshof, wal, doelen met twee banen), maskers (werf vertrapt + modder,
+      varkenshof modder, gras, moestuin = akkerkanaal, banen kort gras), `erf_1535.py` (27 SM_Erf_) en `doelen_1535.py`
+      (10 SM_Doelen_), appelboom in de PVE (SK_Appel_A/B), scatter `tuin` (7 appelbomen, brandnetels), plaatsing
+      `Tools/Unreal/setup_hattem_erven.py` (89 stukken). GPU gelijk (15,13 ms, 60 fps). Rest in de twee punten hieronder.*
+- [ ] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **Erfregel** (OPEN_RUIMTES_1535.md §4): per huis vrije zij-/achtergevels
+      aankleden (afdak, houtstapel, regenton, bank) en erven inrichten (vlechtheg, moestuinbedden, kippenren, waslijn, put per
+      3-6 erven) met `SM_Erf_*`; `build_hattem_erven.py` -> erven.json, maskers en scatter lezen mee.
+- [ ] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **NPC-routines open ruimtes:** metselaar/timmerman op de werf,
+      poortwachter Waterpoort, tuinvrouw + varkenshoeder, schutters op zondagmiddag op de doelen, praatplek bij de putwip.
 - [x] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
       *(2026-11-07: vis plat op zijn zij + visplank (gecontroleerd, naar Feedback/klaar); gras op paden weg (alle grassoorten 0
       bij pad-A 0,15-0,35); boom: windsnelheid sprong 4x/s in de DynamicWind-shader (Time*Speed) -> vaste snelheid,

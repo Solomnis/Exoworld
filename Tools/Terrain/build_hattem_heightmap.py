@@ -58,6 +58,12 @@ KEEP_WATER = [((202034, 499333), 3.5, "IJssel"),
 # Stadsgracht: smalle stukken water rond de binnenstad (de huidige gracht volgt grotendeels de oude loop).
 MOAT_BOX = (201060, 498540, 201580, 498980)
 MOAT_DEPTH = 1.2
+# Open ruimtes (roadmap "Open ruimtes invullen", 2026-11-20; docs/research/OPEN_RUIMTES_1535.md §1-2): de AHN heeft binnen
+# de muur in de zuidoosthoek een moderne geul (x ~201476-201492, 2-3 m diep) en een kuil achter de Waterpoort (bodem ~2,6 m).
+# Binnen deze vorm (en alleen binnen de muurring) wordt het maaiveld opnieuw ingevuld vanuit de omliggende grond binnen de
+# muur (niet vanuit de gracht erbuiten). De bult bij de Verkentoren (de wal) blijft staan.
+OPEN_FILL = [[(201472, 498608), (201497, 498608), (201497, 498680), (201515, 498680), (201515, 498724), (201474, 498724),
+              (201470, 498680)]]
 
 # Watergangen van 1535 die nu ontbreken (voorstel ew-designer, ❓ = aanname; zie WATER_1535_VOORSTEL.md).
 # (naam, soort, RD-middenlijn, breedte m, peil m NAP, diepte m). Graven gebeurt na het opvullen.
@@ -287,6 +293,23 @@ def main():
     soft = ndimage.binary_dilation(hole & ~water, iterations=3)
     sm = ndimage.gaussian_filter(filled, 2.0)
     filled[soft] = sm[soft]
+    # open ruimtes: geul/kuil binnen de muur dicht, alleen vanuit grond binnen de ring invullen
+    if OPEN_FILL:
+        oimg = Image.new("L", (W, H), 0)
+        for poly in OPEN_FILL:
+            ImageDraw.Draw(oimg).polygon([rd_to_px(x, y) for x, y in poly], fill=1)
+        ofill = np.asarray(oimg, bool) & inside_ring
+        r_, c_ = np.nonzero(ofill)
+        ra, rb, ca, cb = max(0, r_.min() - 30), r_.max() + 31, max(0, c_.min() - 30), c_.max() + 31
+        win = filled[ra:rb, ca:cb]
+        unknown = ofill[ra:rb, ca:cb] | ~inside_ring[ra:rb, ca:cb]
+        est = inpaint(win, unknown)
+        sm_ = ndimage.gaussian_filter(est, 1.5)
+        edge = ndimage.binary_dilation(ofill[ra:rb, ca:cb], iterations=2) & inside_ring[ra:rb, ca:cb]
+        before = win[ofill[ra:rb, ca:cb]].mean()
+        win[ofill[ra:rb, ca:cb]] = est[ofill[ra:rb, ca:cb]]
+        win[edge] = sm_[edge]
+        print(f"  open ruimtes: {int(ofill.sum())} m2 opgevuld, gemiddeld {before:.2f} -> {win[ofill[ra:rb, ca:cb]].mean():.2f} m")
     # 3. waterbodem onder de oever
     final = np.where(water, filled - depth, filled)
 

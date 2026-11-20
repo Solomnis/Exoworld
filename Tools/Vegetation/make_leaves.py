@@ -78,6 +78,13 @@ def shape_meidoorn(t, r):
     return 0.50 * env * np.maximum(lobes, 0.08 + 0.1 * (1 - t)) * saw
 
 
+def shape_appel(t, r):
+    env = np.sin(np.pi * np.clip(t, 1e-6, 1) ** (1.05 + 0.1 * r[0])) ** 0.75   # eirond, korte toegespitste top
+    tip = 1 - 0.35 * smoothstep(0.88, 1.0, t)
+    saw = 1 + 0.03 * (np.mod(t * 30 + r[1], 1) - 0.5)                    # fijn gezaagd
+    return 0.33 * env * tip * saw
+
+
 SPECIES = {
     # naam: vorm, steel (deel van de lengte), kleur (lineair-achtige sRGB 0-1), aderhoek, nervenparen
     "Eik": dict(shape=shape_eik, petiole=0.06, base=(0.20, 0.30, 0.10), tip=(0.26, 0.36, 0.12), slant=0.55, veins=6),
@@ -85,6 +92,8 @@ SPECIES = {
     "Berk": dict(shape=shape_berk, petiole=0.16, base=(0.30, 0.44, 0.14), tip=(0.36, 0.50, 0.16), slant=0.7, veins=6),
     "Hazelaar": dict(shape=shape_hazelaar, petiole=0.07, base=(0.24, 0.38, 0.12), tip=(0.30, 0.44, 0.14), slant=0.75, veins=6),
     "Meidoorn": dict(shape=shape_meidoorn, petiole=0.12, base=(0.18, 0.32, 0.10), tip=(0.22, 0.38, 0.12), slant=0.6, veins=4),
+    # Appel (2026-11-20, boomgaard): dof grijsgroen, viltige onderkant -> iets lichter/grijzer dan beuk
+    "Appel": dict(shape=shape_appel, petiole=0.14, base=(0.22, 0.34, 0.13), tip=(0.28, 0.40, 0.16), slant=0.7, veins=7),
 }
 
 
