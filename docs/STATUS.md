@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Markt voller** (zie `docs/lookdev/markt_7a_spel.jpg`): 19 kramen in vier rijen (ook een rij voor de kerk),
+  verkopers op een kleed op de grond, modderplekken rond put en paden, een tweede kar. Loop over de Markt: te vol of
+  juist nog te leeg? Gemeten op de Markt: 54 fps (eerste meting met deze camera, dus geen vergelijking).
 - (2026-11-20) **Set dressing rond de huizen** (zie `docs/lookdev/set_dressing_spel.jpg`): voor de huizen staan nu tonnen,
   bankjes, houtstapels (met hakblok), plukjes onkruid langs de voet en vertrapte modder voor de deur. De houtstapel heeft
   schors en kopse kanten met jaarringen en scheuren. Loop door een paar straten: te vol, te leeg, of goed? Zijn de kopse
@@ -255,6 +258,9 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 (Kit_Huizen_1535.blend, Props_1535.blend) -> editor `py @Tools/Unreal/setup_building_materials.py` (apart) -> `import_assets.py
 --filter SM_Kit_Brandhout` + `--filter SM_Prop_Hakblok` -> `setup_decals.py;setup_hattem_deco.py`. GPU 15,07 ms, 60 fps.
 **Volgende:** roadmap 7 (detail naar de hoofdgebouwen: Markt, kerk, herberg, hoofdroute).
+**Stand 2026-11-20 (sessie 36, vervolg):** stap 7 opgedeeld in 7a-7d; **7a Markt** klaar. Opnieuw: `market_1535.py` ->
+`Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Props\Market_1535.blend` -> editor `py @Tools/Unreal/setup_hattem_market.py
+--quit`. Opnames van de Markt op ooghoogte: `ew.Cam <x> <y> 700 -8 <yaw> 75` (maaiveld ~5,3 m). **Volgende:** 7b herberg.
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
 @Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames

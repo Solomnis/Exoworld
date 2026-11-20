@@ -21,6 +21,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   de kleur in de textuur zelf donkerder/bruiner gemaakt en de tint minder blauw.
 - Meting: GPU 15,07 ms mediaan (was 15,16), 60 fps, 1% low 53 (`docs/perf/2026-11-20_0934_*.md`).
 - Vel `docs/lookdev/set_dressing_spel.jpg`. Volgende: roadmap 7 (detail naar de hoofdgebouwen).
+- **Stap 7 opgedeeld (7a-7d) na opnames:** camera's bij de herberg vielen in de daken (dichte bebouwing; later met de
+  lijntest in de editor). De Markt bleek een kaal plein van ~45 x 55 m met kramen alleen in een strook aan de westkant
+  (plattegrond `Saved/markt_kaart.png` uit blockout.json, script in de scratchpad).
+- **7a Markt:** 19 kramen (vier rijen), `SM_Markt_Kleed`/`_Kleed_Groente` (kleed met hoopjes kool, rapen, uien),
+  modder-decals uit de bouwset via `asset_path("Kit_...")` met schaal, zonder botsing/schaduw, tweede kar. Kleed eerst
+  MI_Linnen -> wit papier op de keien -> `MI_Kleed` (grauw). Maaiveld op de Markt ~5,3 m: `ew.Cam` op z 420 zat onder
+  de grond, 700 = ooghoogte. Opname recht van boven: `ew.Cam x y 4500 -89 0 85` (beeld boven = oost).
+- Meting startplek GPU 15,10 ms / 60 fps; op de Markt 54 fps, GPU 15,84 ms, 1% low 26 (camera springt na 25 s; eerste
+  meting met deze camera). Vel `docs/lookdev/markt_7a_spel.jpg`. Volgende: 7b herberg.
 
 ---
 

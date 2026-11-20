@@ -113,6 +113,8 @@ MATERIALS = {
     "MI_Pekel": ("MI_Linnen", (0.09, 0.094, 0.106), 0.12, 1.0),
     "MI_Koper": ("MI_IJzer", (1.65, 1.10, 0.55), 0.6, 1.0),
     "MI_Glazuur": ("MI_Aardewerk", (0.95, 0.82, 0.38), 0.35, 1.0),
+    # kleed op de grond (stap 7a, 2026-11-20): MI_Linnen las als wit papier op de keien -> gebruikt, grauw grijsbruin
+    "MI_Kleed": ("MI_Linnen", (0.62, 0.55, 0.48), 1.0, 0.8),
 }
 
 
@@ -228,6 +230,38 @@ STALLS = [
     ("Kraam_B", 201389.5, 498787.5, -90.0, GROENTE),
     ("Kraam_A", 201389.5, 498782.7, -90.0, BROOD),
     ("Kraam_C", 201389.5, 498778.6, -90.0, AARDEWERK[:4]),
+    # stap 7a (2026-11-20): oost-rij naar het zuiden verlengd en een derde rij aan de oostkant (klant aan de westkant,
+    # ~4,5 m vrij tot de gevels); het plein was een kale keienvlakte (opnames sessie 36)
+    ("Schragentafel", 201389.5, 498774.4, -90.0, KAAS),
+    ("Kraam_A", 201389.5, 498769.8, -90.0, VIS),
+    ("Kraam_B", 201401.5, 498786.0, -90.0, LAKEN),
+    ("Kraam_C", 201401.5, 498781.6, -90.0, BROOD),
+    ("Kraam_Open", 201401.5, 498777.3, -90.0, AARDEWERK),
+    ("Kraam_A", 201401.5, 498772.9, -90.0, GROENTE),
+    # zuid-rij voor de kerk (klant aan de noordkant), links en rechts van de waag; ~5 m vrij tot de kerkmuur
+    ("Kraam_C", 201372.6, 498751.6, 180.0, KAAS),
+    ("Schragentafel", 201377.0, 498751.6, 180.0, GROENTE[:4]),
+    ("Kraam_B", 201390.2, 498751.4, 180.0, VIS),
+    ("Kraam_A", 201394.6, 498751.2, 180.0, BROOD),
+    ("Kraam_Open", 201399.0, 498751.0, 180.0, AARDEWERK),
+]
+# verkoop op een kleed op de grond (stap 7a): (kleed, RD x, RD y, RD-hoek, waren op het kleed als (asset, lx, ly, rot))
+KLEDEN = [
+    ("Kleed_Groente", 201374.6, 498758.6, 8.0, [("Mand_Leeg", 0.95, 0.55, 0)]),
+    ("Kleed_Groente", 201394.2, 498760.4, -18.0, [("Mand_Groente", -1.0, 0.5, 30), ("Prop_Zak", 1.05, 0.45, 60)]),
+    ("Kleed", 201397.6, 498757.9, 12.0, [("Prop_Kruik", -0.5, 0.2, 0), ("Prop_Kom", -0.1, -0.25, 0), ("Prop_Kom", 0.25, 0.1, 40),
+                                         ("Prop_Grape", 0.55, -0.2, 0), ("Prop_Kan", 0.6, 0.3, 20), ("Prop_Kruik", -0.2, 0.35, 70)]),
+    ("Kleed", 201377.9, 498761.2, -5.0, [("Mand_Brood", -0.4, 0.0, 0), ("Mand_Brood", 0.35, 0.1, 50)]),
+]
+# vertrapte modder (grondvlak uit de bouwset, Modulate): (variant A-D, RD x, RD y, RD-hoek, lengte, breedte in m)
+MODDER = [
+    ("A", 201380.5, 498772.0, 20.0, 5.0, 4.2),      # rond de put
+    ("C", 201380.6, 498781.0, 90.0, 7.0, 3.0),      # middenpad
+    ("B", 201383.4, 498756.2, 0.0, 3.6, 3.0),       # bij de waag
+    ("D", 201395.6, 498779.0, 90.0, 9.0, 2.6),      # pad tussen oost-rij en derde rij
+    ("B", 201399.5, 498765.8, 10.0, 4.0, 3.0),      # bij de tweede kar
+    ("C", 201375.0, 498766.0, -30.0, 4.0, 2.5),     # looppad kerk -> noordstraat
+    ("A", 201386.0, 498754.0, 0.0, 9.0, 3.0),       # voor de zuid-rij
 ]
 # losse stukken: (asset, RD x, RD y, RD-hoek)
 SINGLES = [
@@ -245,10 +279,17 @@ SINGLES = [
     ("Mand_Groente", 201376.2, 498764.6, 0.0), ("Mand_Groente", 201376.9, 498764.1, 40.0),
     ("Mand_Leeg", 201375.6, 498763.9, 0.0), ("Prop_Zak", 201376.6, 498765.4, 70.0),
     ("Haringvat", 201385.4, 498765.2, 0.0), ("Mand_Leeg", 201384.8, 498764.6, 0.0), ("Prop_Kuip", 201386.1, 498764.7, 0.0),
+    # stap 7a: tweede kar (uitgespannen, dissel op de grond) met tonnen en zakken ernaast, voorraad achter de derde rij
+    ("Prop_Kar", 201399.6, 498765.4, 105.0),
+    ("Prop_Ton", 201397.8, 498764.0, 0.0), ("Prop_Ton", 201398.4, 498763.3, 0.0), ("Prop_Zak", 201401.4, 498764.2, 30.0),
+    ("Prop_Ton", 201403.6, 498775.1, 0.0), ("Prop_Ton", 201403.9, 498775.9, 0.0), ("Haringvat", 201403.7, 498779.6, 0.0),
+    ("Mand_Leeg", 201403.4, 498784.0, 0.0), ("Prop_Zak", 201403.8, 498783.2, 45.0),
 ]
 
 
 def asset_path(name):
+    if name.startswith("Kit_"):
+        return f"/Game/Exoworld/Era1500/Architecture/SM_{name}"
     return f"{PROPS}/SM_{name}" if name.startswith("Prop_") else f"{PROPS}/SM_Markt_{name}"
 
 
@@ -256,7 +297,7 @@ meshes = {}
 counter = {}
 
 
-def spawn(name, x, y, z, ang_rd):
+def spawn(name, x, y, z, ang_rd, scale=None):
     path = asset_path(name)
     if path not in meshes:
         meshes[path] = eal.load_asset(path) if eal.does_asset_exist(path) else None
@@ -266,6 +307,11 @@ def spawn(name, x, y, z, ang_rd):
         return None
     actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, z), unreal.Rotator(0, 0, rd_yaw(ang_rd)))
     actor.static_mesh_component.set_static_mesh(meshes[path])
+    if scale:
+        actor.set_actor_scale3d(unreal.Vector(*scale))
+    if name.startswith("Kit_Decal"):
+        actor.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        actor.static_mesh_component.set_editor_property("cast_shadow", False)
     n = counter.get(name, 0)
     counter[name] = n + 1
     actor.set_actor_label(f"{LABEL}{name}_{n:02d}")
@@ -296,7 +342,16 @@ def place_all():
             plan.append((g, px, py, z, ang + lrot))
     for name, x, y, ang in SINGLES:
         plan.append((name, x, y, ground(x, y), ang))
-    n = sum(1 for name, x, y, z, ang in plan if spawn(name, x, y, z, ang))
+    for name, x, y, ang, goods in KLEDEN:
+        gz = ground(x, y)
+        plan.append((name, x, y, gz, ang))
+        for g, lx, ly, lrot in goods:
+            px, py = rel(x, y, ang, lx, ly)
+            plan.append((g, px, py, gz + 0.015, ang + lrot))
+    plan = [p + (None,) for p in plan]
+    for v, x, y, ang, ln, br in MODDER:
+        plan.append((f"Kit_Decal_Modder_{v}", x, y, ground(x, y), ang, (ln, br, 1.0)))
+    n = sum(1 for name, x, y, z, ang, sc in plan if spawn(name, x, y, z, ang, sc))
     return n
 
 

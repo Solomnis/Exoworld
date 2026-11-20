@@ -460,7 +460,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             de normalen van de losse dagkant-stroken na de boolean en keerde ze om -> `recalc=False` in `absorb` (ook de
             watermolen). (2) afdekking van de steunbeer-trappen was een wig die van opzij als losse schuine plank uitstak ->
             even dikke dekplaat, 2 cm overstek, onderste trap tot de bovenste. Vel `docs/lookdev/kerk_bugit_voor_na.jpg`.
-      - [ ] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
+      - [x] Stap 4-6: trim sheet voor lijsten, decals (scheuren, regenstrepen, roet) met ImageMagick, Nanite-displacement,
             set dressing rond de huizen. *(Nanite-displacement klaar, zie 3d/3e; kalk heeft al tegelbare krimpscheuren.)*
             4a. [x] *(2026-11-19)* **Decals v1: regenstrepen onder de dorpels** als vlakjes in de bouwset (1,5 cm voor de
                 gevel, geen Nanite): `Tools/Textures/make_decals.py` (numpy: vier varianten met vuilrand, banen en
@@ -506,6 +506,20 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 uiteinden; hakblok met schors en een kopshout-bovenvlak. Klaar en in het spel bekeken (eerste versie zalmroze
                 -> textuur donkerder/bruiner, tint met minder blauw). GPU 15,07 ms mediaan (was 15,16), 60 fps.
                 Vel `docs/lookdev/set_dressing_spel.jpg`.*
+      - [ ] **Stap 7: detail naar de hoofdgebouwen** (Markt, kerk, herberg, hoofdroute). *Opgedeeld 2026-11-20 na opnames
+            (de Markt is een groot kaal keienplein: kramen alleen in een strook aan de westkant):*
+            7a. [x] **Markt voller:** derde rij kramen (oost), oost-rij naar het zuiden, verkopers op de grond met een kleed
+                (`SM_Markt_Kleed`, market_1535.py) en manden, vertrapte modder rond kramen en put (modder-decals uit de
+                bouwset), tweede kar en tonnen (`setup_hattem_market.py`). Valt samen met "Markt mooier" verderop.
+                *Gedaan 2026-11-20: 19 kramen (was 8) in vier rijen (west, oost, derde rij oost, zuid-rij voor de kerk),
+                4 kleden (`SM_Markt_Kleed(_Groente)`, eigen `MI_Kleed`: MI_Linnen las als wit papier), 7 modderplekken,
+                tweede kar; 188 stukken (was 75). Meting startplek GPU 15,10 ms / 60 fps; op de Markt (nieuwe camera,
+                `ew.Cam 5500 1200 700 -8 -90`) 54 fps, GPU 15,84 ms. Vel `docs/lookdev/markt_7a_spel.jpg`.*
+            7b. [ ] **Herberg:** eigen voorkant (tafel en banken buiten, tonnen, paal met ring om een paard vast te zetten,
+                lantaarn bij de deur, groter uithangbord) — camera's via de editor-lijntest (opnames vielen in de daken).
+            7c. [ ] **Hoofdroute** Dijkpoort -> Markt -> kerk: huizen aan de route krijgen vaker luifels, uithangborden,
+                stoepen en set dressing; goot/afwatering langs de straat.
+            7d. [ ] **Kerk:** omgeving (kerkhof met grafzerken, muurtje/hek) — kerk zelf is v3.
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
             (`setup_hattem_walls.py` wisselt ze af), kantelen ongelijk hoog en ~1 op 6 half afgebrokkeld, scheve

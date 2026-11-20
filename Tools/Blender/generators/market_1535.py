@@ -251,6 +251,7 @@ MAT_DEFS = {
     "MI_Koper": ((0.78, 0.58, 0.32), (0.60, 0.42, 0.25), (0.3, 0.6), 1.0, 10.0, 0.1),
     "MI_Aardewerk": ((0.66, 0.36, 0.22), (0.76, 0.46, 0.30), (0.6, 0.85), 0.0, 12.0, 0.15),
     "MI_Glazuur": ((0.62, 0.45, 0.14), (0.50, 0.50, 0.20), (0.12, 0.3), 0.0, 6.0, 0.05),
+    "MI_Kleed": ((0.45, 0.40, 0.34), (0.38, 0.33, 0.28), (0.85, 0.95), 0.0, 6.0, 0.15),
     "MI_Linnen": ((0.70, 0.66, 0.57), (0.58, 0.54, 0.46), (0.8, 0.95), 0.0, 6.0, 0.15),
     "MI_Zeildoek": ((0.76, 0.62, 0.40), (0.68, 0.54, 0.34), (0.8, 0.95), 0.0, 5.0, 0.15),
     "MI_Laken_Rood": ((0.62, 0.20, 0.15), (0.52, 0.15, 0.12), (0.8, 0.95), 0.0, 8.0, 0.1),
@@ -1103,12 +1104,66 @@ def render(out_dir):
         print(f"[EW] render -> {out_dir / fname}")
 
 
+def kleed_grid(L, D, seed):
+    """Kleed op de grond (L x D m, midden op 0): rimpels, randen liggen plat, één hoek omgeslagen."""
+    rng = random.Random(seed)
+    nx, ny = 17, 13
+    ph = [rng.uniform(0, TAU) for _ in range(4)]
+    corner = rng.choice([(1, 1), (1, -1), (-1, 1), (-1, -1)])
+    grid = []
+    for i in range(nx):
+        row = []
+        for j in range(ny):
+            x, y = (i / (nx - 1) - 0.5) * L, (j / (ny - 1) - 0.5) * D
+            edge = min(L / 2 - abs(x), D / 2 - abs(y))
+            z = 0.012 + (0.01 * math.sin(x * 7 + ph[0]) * math.sin(y * 5 + ph[1]) + 0.006 * math.sin(x * 13 + y * 9 + ph[2]))                 * min(1.0, edge / 0.15)
+            # omgeslagen hoek: een driehoekje dat iets omhoog ligt (rimpel naar binnen)
+            cx, cy = corner[0] * L / 2, corner[1] * D / 2
+            dc = abs(x - cx) + abs(y - cy)
+            if dc < 0.28:
+                z += 0.02 * (1 - dc / 0.28)
+            row.append((x, y, max(0.004, z)))
+        grid.append(row)
+    return grid
+
+
+def kleed(name, goods, seed):
+    """Verkoop op de grond (Aertsen/Bruegel): een kleed van ongebleekt linnen met waren in hoopjes."""
+    a = Asset(name)
+    L, D = 1.7, 1.2
+    a.add("MI_Kleed", sheet(kleed_grid(L, D, seed)), "doek", uv="keep")
+    rng = random.Random(seed + 7)
+    if goods == "groente":
+        for k, (cx, cy) in enumerate(((-0.45, 0.15), (0.0, -0.2), (0.4, 0.2))):
+            kind = k % 3
+            for m in range(7 if kind else 5):
+                t, rr = rng.uniform(0, TAU), rng.uniform(0, 0.16)
+                px, py = cx + rr * math.cos(t), cy + rr * math.sin(t)
+                lift = 0.012 + (0.05 if rr < 0.07 and m > 2 else 0.0)
+                if kind == 0:
+                    kool(a, (px, py, lift + 0.08), rng.uniform(0.08, 0.1), rng.uniform(0, 9))
+                elif kind == 1:
+                    raap(a, (px, py, lift + 0.04), rng.uniform(0.04, 0.05), rng.uniform(0, 9))
+                else:
+                    ui(a, (px, py, lift + 0.03), rng.uniform(0.03, 0.04), rng.uniform(0, 9))
+    a.ucx(bm_box(-L / 2, L / 2, -D / 2, D / 2, 0.0, 0.05))
+    a.done()
+
+
+def kleed_groente():
+    kleed("SM_Markt_Kleed_Groente", "groente", 31)
+
+
+def kleed_leeg():
+    kleed("SM_Markt_Kleed", None, 32)
+
+
 def build():
     reset_scene()
     for name, d in MAT_DEFS.items():
         MATS[name] = pbr(name, *d)
     for fn in (kraam_a, kraam_b, kraam_c, kraam_open, schragentafel, waterput, waagbalk, mand_leeg, mand_groente,
-               mand_brood, haringvat, visplank, kist_laken, aardewerk_stapel, kaas_stapel):
+               mand_brood, haringvat, visplank, kist_laken, aardewerk_stapel, kaas_stapel, kleed_groente, kleed_leeg):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
