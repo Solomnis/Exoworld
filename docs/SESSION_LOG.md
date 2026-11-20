@@ -68,6 +68,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (voorwaarde te streng) -> vaste band. Droge test van de planning zonder Unreal (unittest.mock voor `unreal`).
   GPU 15,14 ms, 60 fps (`docs/perf/2026-11-20_1331_*.md`).
 - Volgende: stap 7 is af; volgende open punt: "Stap 3 naar 60 fps los" of stap 8 (keuze gebruiker).
+- **Fps stap 3d:** loopmeting 53-55 fps, dynres vast op 58 %; GPU-uitsplitsing (`r.GPUCsvStatsEnabled 1`):
+  NaniteVisBuffer 3,2 ms bovenaan. A/B binnen één run met nieuw `Run-ABTest.ps1` (markering `t.MaxFPS 20`) en
+  `csv_segments.py` (knipt op EVENTS; volledige kopregel onderaan het CSV bij `csvprofile start`; `-File` geeft geen
+  string-arrays door -> varianten met `|`; CSV van `csvprofile` landt in <project>/Saved/Profiling/CSV).
+  DicingRate 4 + MaxPixelsPerEdge 2 ingevoerd (geen zichtbaar verschil, ook recht voor een muur). Render thread wacht
+  6,5 ms op occlusieresultaten; zonder occlusiequeries +1,75 ms GPU. Haarfysica (StableRodsSystem op 2 Taro-NPC's,
+  gevonden met `fx.Niagara.DumpComponents`) maar 0,1-0,25 ms. Lopend nu 57 fps; rest is een keuze voor de gebruiker.
 
 ---
 

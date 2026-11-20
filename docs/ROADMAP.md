@@ -301,6 +301,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] *(2026-11-18, gebruiker: "laat de fps nu maar voor later" -> uitgesteld tot na de modulaire huizen; samen met de
       prestatiemeting M2)* **Stap 3 naar 60 fps los:** TSR (2,5 ms), Lumen-probes (1,5 ms), wolken (1,2 ms) — elk met een voor/na-opname
       beoordelen; 1% low (~37 fps) verbeteren; eventueel een lichtere NPC-AnimBP.
+      *2026-11-20 (na de modulaire huizen): A/B binnen één run (`Run-ABTest.ps1`, `csv_segments.py`). Nanite-tessellatie
+      van de 3D-baksteen kostte ~2,8 ms; `r.Nanite.DicingRate 4` + `MaxPixelsPerEdge 2` in DoelPC (-2,3 ms, geen zichtbaar
+      verschil). Lopend 53-55 -> 57 fps, 1% low 44 (was ~37). TSR, Lumen, wolken, occlusie en haarfysica: binnen de ruis of
+      slechter. Nog open (keuze gebruiker): minimum dynamische resolutie 58 -> 50 %, DLSS, of 57 lopend accepteren.
+      Verslag: `docs/perf/2026-11-13_noodstop_10fps.md` stap 3d.*
 
 #### Feedback gebruiker 2026-11-07 (`Feedback/7-11-2026/`, 31 screenshots) — vóór de rest van de roadmap
 - [x] **Huizen door de stadsmuur / in elkaar** (Huis loopt door statsmuur heen, ... stadsmuur 2/3/4/6, huis clipt in elkaar

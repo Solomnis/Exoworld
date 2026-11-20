@@ -136,3 +136,31 @@ resolutie.
 
 Lopend door de stad, A-B-A in één run: uit 59,3 fps / **automatisch 60,0 fps (gemiddeld 65%)** / uit 57,3 fps; GPU
 15,6 / 15,4 / 16,0 ms. Ingevoerd in DoelPC (`r.DynamicRes.*`, controle: OperationMode 2 bij het opstarten van `-game`).
+## Stap 3d (2026-11-20): na de modulaire huizen — Nanite-tessellatie, A/B binnen één run
+
+Nieuwe gereedschappen: `Tools/Scripts/Run-ABTest.ps1` (vaste camera, dynamische resolutie uit, varianten na elkaar
+met `t.MaxFPS 20` als markering) en `Tools/Scripts/csv_segments.py` (knipt het CSV op de commando-gebeurtenissen in
+de kolom EVENTS; let op: bij `csvprofile start` staat de volledige kopregel ONDERAAN het bestand).
+
+Loopmeting Dijkpoort -> Markt (zoals 3a) vooraf: **53-55 fps**, GPU 17,1 ms, dynamische resolutie de hele tijd op het
+minimum (58 %). Duurste GPU-onderdelen: NaniteVisBuffer 3,2 ms, TSR 2,0, Lumen screen probes 1,45, schaduwen 1,0,
+wolken + wolkenschaduw 1,1.
+
+| Variant (straatcamera `ew.Cam 5450 -9200 644 -6 88.2 75`, 58 %) | GPU | Beeld |
+|---|---:|---|
+| `r.Nanite.Tessellation 0` (alleen meten) | -2,8 ms | 3D-baksteen weg |
+| **`r.Nanite.DicingRate 4`** | **-1,6 ms** | geen verschil, ook recht voor een muur (2/3/4 vergeleken) |
+| **`r.Nanite.MaxPixelsPerEdge 2`** (bovenop dicing 4) | **-0,7 ms** | geen verschil |
+| TSR `UpdateQuality 1` | -0,1 | niet gedaan |
+| wolken 384/32 stappen | ruis | niet gedaan |
+| Lumen octaeder 4 | ruis | niet gedaan |
+| `r.NumBufferedOcclusionQueries 2` | ruis | niet gedaan |
+| `r.AllowOcclusionQueries 0` | +1,75 (render thread -3 ms) | slechter |
+| `r.HairStrands.Simulation 0` (haarfysica 2 NPC's) | -0,1..-0,25 | niet gedaan (spelerhaar beweegt dan niet) |
+
+Ingevoerd in DoelPC: `r.Nanite.DicingRate 4`, `r.Nanite.MaxPixelsPerEdge 2`. Loopmeting na: **57 fps**, GPU 15,8 ms
+(mediaan), 1% low 44. De render thread (17,4 ms) wacht 6,5 ms op zichtbaarheid = de occlusieresultaten van de GPU:
+het beeld volgt nog steeds de GPU (+~1,4 ms). Dynamische resolutie blijft op 58 %.
+
+Wat er nog kan (keuze gebruiker, beeld tegen snelheid): minimum dynamische resolutie 58 -> 50 % (TSR blijft 1440p),
+DLSS (zodra beschikbaar), of 57 fps lopend accepteren (stilstaand 60).

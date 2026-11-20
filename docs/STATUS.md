@@ -105,6 +105,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Keuze fps (roadmap "Stap 3 naar 60 fps los"):** lopend door de stad nu **57 fps** (was 53-55), stilstaand
+  60. De 3D-baksteen is goedkoper gemaakt zonder zichtbaar verschil. Verder kan het alleen met een kleinere minimum-
+  resolutie (58 -> 50 %, iets zachter beeld in beweging), met DLSS (moet nog gedownload worden), of we accepteren 57.
+  Wat kies je? Zie `docs/perf/2026-11-13_noodstop_10fps.md` stap 3d.
 - (2026-11-20) **Kerkhof** (zie `docs/lookdev/kerkhof_7d_spel.jpg`): rond de Sint-Andreaskerk ligt nu een kerkhof met gras,
   houten kruizen en grafplanken, verse graven, een paar zerken en een stenen kruis, een vlechthek en twee hekpoorten (aan
   de Markt en bij het zuidportaal). Een muur kwam pas rond 1600 (zie `docs/research/KERKHOF_1535.md`). Klopt het beeld?
@@ -289,7 +293,9 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 **Stand 2026-11-20 (sessie 36, vervolg 5):** **7d kerkhof** klaar; daarmee is stap 7 af. Opnieuw: `python
 Tools/Terrain/build_hattem_blockout.py` -> `build_hattem_landmask.py` + `build_hattem_groundmask3.py` -> `kerkhof_1535.py` ->
 export Kerkhof_1535.blend -> editor apart `setup_landscape_material.py`, dan `setup_hattem_kerkhof.py --quit`.
-**Volgende:** roadmap stap 8 van de huizen ("laatste 10 %": Fab-kit of handwerk) is een keuze; het eerstvolgende open
+**Stand 2026-11-20 (sessie 36, vervolg 6):** fps stap 3d: Nanite-instellingen in DoelPC, lopend 57 fps; rest is een keuze
+(zie Wacht op de gebruiker). Gereedschap: `Tools/Scripts/Run-ABTest.ps1` + `csv_segments.py`.
+**Volgende (eerder):** roadmap stap 8 van de huizen ("laatste 10 %": Fab-kit of handwerk) is een keuze; het eerstvolgende open
 punt bovenaan fase 2 is "Stap 3 naar 60 fps los" (uitgesteld tot na de modulaire huizen, die nu klaar zijn).
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
