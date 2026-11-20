@@ -282,7 +282,7 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 **Volgende:** 7d kerkomgeving (kerkhof).
 **Stand 2026-11-20 (sessie 36, vervolg 4):** feedback verwerkt: 7a3 regenstrepen v2 en 7a2 Markt diverser klaar. Opnieuw markt:
 `market_1535.py` -> export Market_1535.blend -> editor `setup_hattem_market.py --quit`. Snel een model bekijken zonder Unreal:
-Blender Workbench-render van één collectie (script in SESSION_LOG sessie 36). **Volgende:** 7d kerkomgeving.
+`Tools/Scripts/render_collection.py` (Blender Workbench-render van één collectie). **Volgende:** 7d kerkomgeving.
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
 @Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames
