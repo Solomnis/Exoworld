@@ -105,6 +105,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Hoofdroute** (zie `docs/lookdev/hoofdroute_7c_spel.jpg`): loop van de Dijkpoort naar de Markt. Huizen aan
+  die route en rond de Markt hebben vaker een luifel, uithangbord, stoep, ton, houtstapel of bank. Te druk of goed?
 - (2026-11-20) **Herberg** (zie `docs/lookdev/herberg_7b_spel.jpg`): voor de herberg staan nu tonnen, een tafel met twee
   banken, een drinkbak en een paal met ring voor paarden. Om ~19.30 uur zitten de smid, de knecht en een derde NPC er
   te drinken (`ew.Time 19.5`, ~1 minuut wachten). De kar van de smidse staat niet meer voor de herbergdeur. Goed zo?
@@ -269,6 +271,10 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 -> editor `setup_hattem_deco.py;setup_npcs.py --map hattem`; rekwisieten: `python Tools/Terrain/build_hattem_blockout.py`
 -> editor `setup_hattem_blockout.py --props-only;setup_hattem_market.py --no-import`. Camera's: `Saved/ew_cams_herberg.py`.
 **Volgende:** 7c hoofdroute.
+**Stand 2026-11-20 (sessie 36, vervolg 3):** **7c hoofdroute** klaar (`main_street()` in hattem_houses.py). Opnieuw:
+`hattem_houses.py --kit all` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Huizen.blend` (~16 min)
+-> editor `import_assets.py --filter SM_Huis_;setup_hattem_kit.py;setup_hattem_deco.py;setup_npcs.py --map hattem`.
+**Volgende:** 7d kerkomgeving (kerkhof).
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
 @Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames

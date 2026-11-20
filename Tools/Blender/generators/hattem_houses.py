@@ -813,6 +813,30 @@ def plan_footprints(data):
     return info
 
 
+# Hoofdroute en Markt (stap 7c, 2026-11-20): huizen met hun voorgevel aan de route Dijkpoort -> Markt -> kerk (binnen
+# MAIN_DIST m van de lijn) of naar de Markt gekeerd (voorgevel in MAIN_MARKT) krijgen vaker een luifel, uithangbord,
+# stoep en set dressing. Alleen drempels veranderen (zelfde aantal trekkingen): de andere huizen blijven bit-gelijk.
+MAIN_ROUTE = [(201381.4, 498874.0), (201384.0, 498860.0), (201386.0, 498830.0), (201386.0, 498800.0),
+              (201383.0, 498775.0), (201388.0, 498748.0)]
+MAIN_DIST = 8.0
+MAIN_MARKT = (201356.0, 201414.0, 498740.0, 498808.0, (201385.0, 498772.0))
+
+
+def main_street(h):
+    if "center" not in h or "yaw_deg" not in h:
+        return False
+    a = math.radians(h["yaw_deg"] + (180.0 if h.get("front", 1) < 0 else 0.0))
+    fx = h["center"][0] + h["length"] / 2 * math.cos(a)
+    fy = h["center"][1] + h["length"] / 2 * math.sin(a)
+    for (ax, ay), (bx, by) in zip(MAIN_ROUTE[:-1], MAIN_ROUTE[1:]):
+        dx, dy = bx - ax, by - ay
+        t = max(0.0, min(1.0, ((fx - ax) * dx + (fy - ay) * dy) / (dx * dx + dy * dy)))
+        if math.hypot(fx - ax - t * dx, fy - ay - t * dy) < MAIN_DIST:
+            return True
+    x0, x1, y0, y1, (mx, my) = MAIN_MARKT
+    return x0 <= fx <= x1 and y0 <= fy <= y1 and math.cos(a) * (mx - fx) + math.sin(a) * (my - fy) > 0
+
+
 def make_plan(h, expo):
     rng = random.Random(h["seed"] * 7919 + 11)
     c = Plan()
@@ -823,6 +847,7 @@ def make_plan(h, expo):
     c.xf = c.L / 2
     c.expo = expo
     c.role = h.get("role")
+    c.main = main_street(h)
     area = c.L * c.W
     if c.role is None and c.L >= 15 and c.W >= 6.0 and rng.random() < 0.4:
         c.role = "pakhuis"
@@ -874,12 +899,12 @@ def make_plan(h, expo):
     if c.role == "herberg":
         c.door_kind = "bovenlicht"
     c.door_side = rng.choice(["l", "r"]) if c.W < 7.5 else rng.choice(["l", "r", "m"])
-    c.steps = rng.choices([0, 1, 2], [0.45, 0.35, 0.2])[0] if c.role not in ("smidse", "pakhuis") else 0
+    c.steps = rng.choices([0, 1, 2], [0.2, 0.45, 0.35] if c.main else [0.45, 0.35, 0.2])[0] if c.role not in ("smidse", "pakhuis") else 0
     c.cellar = c.role != "smidse" and rng.random() < 0.3
     if c.cellar:
         c.steps = max(c.steps, 2)
-    c.luifel = c.role != "smidse" and rng.random() < 0.28
-    c.sign = c.role is None and rng.random() < 0.08
+    c.luifel = c.role != "smidse" and rng.random() < (0.6 if c.main else 0.28)
+    c.sign = c.role is None and rng.random() < (0.4 if c.main else 0.08)
     c.gutter = c.roof == "pannen" and rng.random() < 0.55
     c.hip = c.roof == "riet" and rng.random() < 0.35 and c.L > 8
     c.over_side = rng.uniform(0.5, 0.8) if c.roof == "riet" else rng.uniform(0.18, 0.35)   # v3: riet steekt verder over
@@ -2171,11 +2196,12 @@ def dress(c):
         if span(4.2, 6.0):
             put(f"{DECO_KIT}SM_Kit_Drinkbak", 0.45, yu(5.1))
             put(f"{DECO_KIT}SM_Kit_Paal_Ring", 1.45, yu(5.1), math.pi * (far < 0))
-    if hsh(2) < 0.35:                                                           # regenton
+    busy = 1.0 + 0.7 * c.main                 # hoofdroute/Markt: vaker ton, hout en bank (stap 7c)
+    if hsh(2) < 0.35 * busy:                                                    # regenton
         y = take(0.8, 3)
         if y is not None:
             put(f"{DECO_PROP}SM_Prop_Ton", 0.45, y, hsh(4) * 6.283)
-    if hsh(5) < 0.25:                                                           # houtstapel (+ hakblok)
+    if hsh(5) < 0.25 * busy:                                                    # houtstapel (+ hakblok)
         big = hsh(6) < 0.5
         y = take(1.45 if big else 1.05, 7)
         if y is not None:
@@ -2184,7 +2210,7 @@ def dress(c):
                 y2 = take(0.6, 9)
                 if y2 is not None:
                     put(f"{DECO_PROP}SM_Prop_Hakblok", 0.55, y2, hsh(11) * 6.283)
-    if c.role not in ("herberg", "pakhuis") and hsh(12) < 0.3:                  # bank tegen de gevel
+    if c.role not in ("herberg", "pakhuis") and hsh(12) < 0.3 * busy:           # bank tegen de gevel
         y = take(1.8, 13)
         if y is not None:
             put(f"{DECO_PROP}SM_Prop_Bank", 0.32, y)

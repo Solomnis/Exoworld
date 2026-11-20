@@ -40,7 +40,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   19.30: een zittende NPC zweefde op tafelhoogte (capsule tegen de tafel) -> tafel zonder botsing (instantie); twee NPC's
   bleven staan in de zijsteeg: het doel van eten/drinken was het midden van het huis -> punt 0,9 m voor de tafel.
   (4) buitenste bank keek van de tafel af -> 180 graden gedraaid. Nu zitten drie NPC's aan de tafel te drinken.
-- Volgende: 7c hoofdroute.
+- **7c hoofdroute:** `main_street(h)`: voorgevelpunt < 8 m van de lijn Dijkpoort -> Markt -> kerk, of in het Markt-vak en
+  naar het midden gekeerd. Hogere drempels voor luifel/uithangbord/stoep (zelfde aantal rng-trekkingen) en x1,7 voor
+  ton/hout/bank in dress(). huizen_kit.json: 10 huizen anders, rest gelijk (vergeleken). Export 245 huizen 16,5 min;
+  import 245 + 20 ongewijzigd, 0 mislukt; bouwset 19.429, deco 254 actors. Opnames langs de route; geen meting (13
+  stukken erbij). Les: een opname van een straat van 8 m breed met `ew.Cam` valt snel in een gevel; neem punten op de
+  routelijn zelf.
+- Volgende: 7d kerkomgeving.
 
 ---
 

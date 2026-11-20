@@ -524,8 +524,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 de tafel (setup_npcs.py leest de tafel uit huizen_deco.json, buitenste bank omgedraaid); eten/drinken ging
                 naar het midden van het huis -> NPC's bleven in de zijsteeg staan; nu een punt voor de tafel. Getest: om
                 19.30 uur zitten drie NPC's aan de tafel te drinken. Vel `docs/lookdev/herberg_7b_spel.jpg`.*
-            7c. [ ] **Hoofdroute** Dijkpoort -> Markt -> kerk: huizen aan de route krijgen vaker luifels, uithangborden,
+            7c. [x] **Hoofdroute** Dijkpoort -> Markt -> kerk: huizen aan de route krijgen vaker luifels, uithangborden,
                 stoepen en set dressing; goot/afwatering langs de straat.
+                *Gedaan 2026-11-20: `main_street()` in hattem_houses.py (voorgevel < 8 m van de route of naar de Markt
+                gekeerd): luifel 28 -> 60 %, uithangbord 8 -> 40 %, vaker een stoep, ton/hout/bank x1,7. Alleen drempels
+                veranderd: 10 huizen anders, de rest gelijk. Goot/afwatering blijft bij "Grond v2" (rest), want dat is
+                werk aan het grondmasker. Vel `docs/lookdev/hoofdroute_7c_spel.jpg`.*
             7d. [ ] **Kerk:** omgeving (kerkhof met grafzerken, muurtje/hek) — kerk zelf is v3.
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
