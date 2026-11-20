@@ -12,7 +12,7 @@ Voorwerpen met een 'rug' (afdak, houtstapel, steiger) hebben de rug aan lokaal -
 
 1. import SM_Erf_* (alleen gewijzigde, --no-import slaat over)
 2. opruimen: alle actors met label "Erf_"/"Doelen_" (ook in niet-geladen World Partition-cellen)
-3. plaatsen uit LAYOUT (vaste plekken) + moestuinbedden en vlechtheg langs de vorm 'hof' en de schuttersdoelen langs
+3. plaatsen uit LAYOUT (vaste plekken), daarna de erfregel uit erven.json (Tools/Terrain/build_hattem_erven.py) + moestuinbedden en vlechtheg langs de vorm 'hof' en de schuttersdoelen langs
    de banen van 'doelen' (berekend; modellen Tools/Blender/generators/doelen_1535.py, SM_Doelen_*)
 
 Gebruik (editor):  py "<repo>/Tools/Unreal/setup_hattem_erven.py" [--no-import] [--quit]
@@ -355,7 +355,15 @@ def main():
             items += plan_hof(osp)
         elif osp["type"] == "doelen":
             items += plan_doelen(osp)
+    n_open = len(items)
+    erven = TERRAIN / "erven.json"                      # erfregel (Tools/Terrain/build_hattem_erven.py)
+    if erven.exists():
+        for it in json.loads(erven.read_text(encoding="utf-8"))["items"]:
+            items.append((it["m"], it["x"], it["y"], it["yaw"], {"step": it["m"] in ("Erf_Houtstapel",)}))
+    else:
+        log("erven.json ontbreekt (python Tools/Terrain/build_hattem_erven.py): alleen de open ruimtes")
     n = sum(1 for nm, x, y, ang, ex in items if spawn(nm, x, y, ang, ex))
+    log(f"open ruimtes {n_open} stukken, erfregel {len(items) - n_open} stukken")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"{n}/{len(items)} stukken geplaatst, {removed} oude verwijderd; map '{FOLDER}'; per soort {counter}")
 

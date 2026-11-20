@@ -4,6 +4,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-20 — Sessie 37 (vervolg): erfregel
+- Gebruiker: "ga verder" -> roadmap "Erfregel". Bestond al: 33 tuinen bij open zijgevels (hattem_houses.py, in de huismesh)
+  en voorgevel-aankleding (dress()). Nieuw: `Tools/Terrain/build_hattem_erven.py` voor zij-/achtergevels en achtererven,
+  op huizen_v2.json (box, gaps, flip, tuinen) + huizen_kit.json (deuren/ramen per gevel) + NWB-straten.
+- **Gevonden (debug met tellers per afwijsreden):** eerste run 11 gevels: vaste kansen + 5 posities en 3 m straatafstand
+  overal. -> straatafstand per soort weg (stegen/voetpaden 1,3 m, wallen 2,0 m, straten 2,6 m), 1-2 dingen per vrije gevel
+  met posities om de 0,5 m. Toen 188 regentonnen (vulden alles op) -> regenton eigen kans 35 %. Achtererven liepen over
+  straten (88 huizen hebben ook achter een straat) -> erf ingekort tot de straat; 40 m2 haalden smalle huizen nooit -> 24 m2.
+- Resultaat: 101 gevels, 15 erven, 4 putten, 120 stukken; in het spel bekeken (houtstapels, tonnen, kippenren, putwip,
+  waslijn). Erven in landmask vertrapt gras. GPU 15,19 ms, 60 fps (`docs/perf/2026-11-20_1746_*.md`).
+- Volgende: NPC-routines open ruimtes.
+
 ## 2026-11-20 — Sessie 37: open ruimtes (werf, hof, varkenshof, wal, schuttersdoelen)
 - Gebruiker: "ga verder" -> roadmap "Open ruimtes invullen" (ontwerp `docs/research/OPEN_RUIMTES_1535.md`).
 - **Terrein:** de kuilen bij de Dorppoort waren al weg (`KEEP_AHN_MOAT = False`). Nieuw `OPEN_FILL` in

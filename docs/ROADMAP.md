@@ -326,9 +326,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       varkenshof modder, gras, moestuin = akkerkanaal, banen kort gras), `erf_1535.py` (27 SM_Erf_) en `doelen_1535.py`
       (10 SM_Doelen_), appelboom in de PVE (SK_Appel_A/B), scatter `tuin` (7 appelbomen, brandnetels), plaatsing
       `Tools/Unreal/setup_hattem_erven.py` (89 stukken). GPU gelijk (15,13 ms, 60 fps). Rest in de twee punten hieronder.*
-- [ ] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **Erfregel** (OPEN_RUIMTES_1535.md §4): per huis vrije zij-/achtergevels
+- [x] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **Erfregel** (OPEN_RUIMTES_1535.md §4): per huis vrije zij-/achtergevels
       aankleden (afdak, houtstapel, regenton, bank) en erven inrichten (vlechtheg, moestuinbedden, kippenren, waslijn, put per
       3-6 erven) met `SM_Erf_*`; `build_hattem_erven.py` -> erven.json, maskers en scatter lezen mee.
+      *2026-11-20: `Tools/Terrain/build_hattem_erven.py` -> erven.json: 101 gevels (52 houtstapels, 56 regentonnen), 15
+      achtererven (kippenren, waslijn, mesthoop), 4 putwippen; erven in het landmasker vertrapt gras; geplaatst door
+      setup_hattem_erven.py (209 stukken incl. open ruimtes). `docs/lookdev/erfregel_spel.jpg`, GPU 15,19 ms / 60 fps.
+      Weinig ruimte in het echte stratenplan: 88 huizen hebben ook achter een straat/steeg; afdakjes passen bijna nooit
+      (2,5 m diep + ramen) en fruitbomen op erven 0 -> eventueel later met kleinere varianten. De moestuinbedden per erf
+      bestaan al (33 tuinen uit hattem_houses.py).*
 - [ ] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **NPC-routines open ruimtes:** metselaar/timmerman op de werf,
       poortwachter Waterpoort, tuinvrouw + varkenshoeder, schutters op zondagmiddag op de doelen, praatplek bij de putwip.
 - [x] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar

@@ -405,6 +405,16 @@ def main():
                 ImageDraw.Draw(limg).line([px(*a_), px(*b_)], fill=255, width=3)
             lane = ndimage.gaussian_filter(np.asarray(limg, dtype="f8") / 255.0, 0.8)
             path = np.maximum(path, lane * (0.40 + 0.15 * rough))
+    # achtererven (erfregel, Tools/Terrain/build_hattem_erven.py -> erven.json): vertrapt gras i.p.v. kaal zand
+    ev = T / "erven.json"
+    if ev.exists():
+        eimg = Image.new("L", (W, H), 0)
+        for e in json.loads(ev.read_text(encoding="utf-8"))["erven"]:
+            ImageDraw.Draw(eimg).polygon([px(*q) for q in e["poly"]], fill=255)
+        em = ndimage.gaussian_filter(np.asarray(eimg, dtype="f8") / 255.0, 1.0)
+        rough_e = smooth_noise((H, W), 1.8, 78)
+        path = path * (1 - em) + em * path * (0.15 + 0.35 * rough_e)
+        mud = mud * (1 - em * 0.5)
     if blk.get("open_paths"):
         pimg = Image.new("L", (W, H), 0)
         for line in blk["open_paths"]["lines"]:

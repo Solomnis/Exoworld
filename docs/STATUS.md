@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Erven** (zie `docs/lookdev/erfregel_spel.jpg`): kale zij- en achtergevels hebben nu houtstapels en
+  regentonnen; 15 achtererven hebben een kippenren, waslijn of mesthoop, met hier en daar een putwip (4 in de stad). De
+  erven zijn vertrapt gras. Te veel, te weinig, of klopt het zo?
 - (2026-11-20) **Open ruimtes** (zie `docs/lookdev/open_ruimtes_spel.jpg`): de kale zandvlakte in de zuidoosthoek is nu
   een **stadswerf** (achter de Waterpoort), een **boomgaard + moestuin** met put en bijen, een **varkenshof** en de aarden
   **wal** bij de Verkentoren. Tussen de grachten bij de Dorppoort liggen de **schuttersdoelen** (twee schietbanen met
@@ -302,6 +305,9 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 **Stand 2026-11-20 (sessie 36, vervolg 5):** **7d kerkhof** klaar; daarmee is stap 7 af. Opnieuw: `python
 Tools/Terrain/build_hattem_blockout.py` -> `build_hattem_landmask.py` + `build_hattem_groundmask3.py` -> `kerkhof_1535.py` ->
 export Kerkhof_1535.blend -> editor apart `setup_landscape_material.py`, dan `setup_hattem_kerkhof.py --quit`.
+**Stand 2026-11-20 (sessie 37, vervolg):** **Erfregel** klaar. Opnieuw: `python Tools/Terrain/build_hattem_erven.py`
+(erven.json + erven_preview.png) -> `build_hattem_landmask.py` -> editor apart `setup_landscape_material.py`, dan
+`setup_hattem_erven.py --no-import`. **Volgende:** roadmap "NPC-routines open ruimtes".
 **Stand 2026-11-20 (sessie 37):** **Open ruimtes invullen** klaar (roadmap). Opnieuw, in volgorde: `python
 Tools/Terrain/build_hattem_heightmap.py` (OPEN_FILL) -> `build_hattem_blockout.py` (OPEN_SPACES/OPEN_PATHS) ->
 `build_hattem_landmask.py` + `build_hattem_groundmask3.py` -> `build_hattem_scatter.py` (categorie tuin) -> Blender
