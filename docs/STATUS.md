@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Smid aan het werk** (zie `docs/lookdev/smid_aambeeld_spel.jpg`): de smid bleef al een tijd op de Markt staan
+  (hij verscheen bovenop een marktkraam). Nu staat hij om 7 uur aan het aambeeld te slaan, met de knecht ernaast; het
+  aambeeld staat aan de andere kant van de werkplaats dan de hoefstal. Ook staan alle NPC's nu echt bij hun werk- of
+  praatplek in plaats van 1,5 m ervoor. `ew.Time 7.5` bij de smidse.
 - (2026-11-20) **Leven in de open ruimtes** (zie `docs/lookdev/npc_open_ruimtes_spel.jpg`): zes nieuwe NPC's. Op de **werf**
   mengt de metselaar mortel en pakt stenen, de timmerman slaat op de zaagbok, en de wachter van de **Waterpoort** opent de
   poort om 6 uur, staat overdag bij de kraan en sluit om 21.30 uur. Om 12 uur houden ze pauze bij de tonnen. In de
@@ -289,6 +293,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-20 (sessie 37, vervolg 3):** smid staat weer aan het aambeeld (Markt-punt, aankomststraal 20 cm voor
+werkplekken, aambeeld weg van de hoefstal). Opnieuw: editor `setup_npcs.py --map hattem`. Let op: E: is een trage HDD,
+zet daar geen Unreal-caches neer. **Volgende:** het eerstvolgende open punt van fase 2 in de roadmap.
 **Stand 2026-11-20 (sessie 37, vervolg 2):** **NPC-routines open ruimtes** klaar (C++: weekdagen + `Days` per stop,
 `ew.Weekday`). Opnieuw: build -> editor `setup_hattem_gates.py` (Waterpoort met wachter) en `setup_npcs.py --map hattem`.
 Droogtest zonder Unreal: zie SESSION_LOG (nep-`unreal` + `hattem_npcs()`). **Volgende:** roadmap "Smid vindt geen pad

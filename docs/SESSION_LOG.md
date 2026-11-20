@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-20 — Sessie 37 (vervolg 3): ruimte op C:, smid bij het aambeeld
+- Gebruiker vroeg C: op te ruimen zonder apps te verplaatsen (C: had 39,6 GB vrij). Gedaan: NVIDIA DXCache gewist (20 GB);
+  Epic VaultCache (57 GB) en Clipchamp LocalState (23 GB) naar `E:\Verplaatst_van_C` met junctions. De Unreal-DDC (27 GB)
+  ging eerst mee, maar E: blijkt een 5400-toeren-HDD: het spel wachtte 2+ min op de DDC bij afsluiten en twee editorruns
+  crashten bij QUIT (assert StaticMeshCompiler `AsyncTask->IsIdle()`, na het opslaan). Met toestemming teruggezet naar C:
+  (CrashReportClient hield één bestand vast). C: nu ~166 GB vrij. Ook: een losstaand editorproces zonder venster gestopt.
+- **Smid vindt geen pad** opgelost (roadmap): Markt-punt lag op Kraam_C; NPC's stopten ~1,5 m voor elke stop
+  (AcceptRadius 120 + capsule) -> 20 cm voor stops met kijkpunt (`accept` per stop, kraan 150); aambeeld weg van de
+  hoefstal en `can_ever_affect_navigation` uit. Eerst geprobeerd: alleen spiegelen (bleef 1,6 m ernaast). Vijf runs editor
+  + spel, laatste opname `docs/lookdev/smid_aambeeld_spel.jpg`.
+
 ## 2026-11-20 — Sessie 37 (vervolg 2): NPC-routines open ruimtes
 - Gebruiker: "ga verder" -> roadmap "NPC-routines open ruimtes".
 - **C++ (weekdagen):** `UEWTimeWeatherSubsystem::GetWeekday()` (0 = zondag; 1535 juliaans: 1 jan = vrijdag, dag 135 =

@@ -134,7 +134,10 @@ def hattem_npcs():
         return ((x - 201330.0) * 100.0, (498760.0 - y) * 100.0, ground(x, y) * 100.0 + 100.0)
 
     kramen = [p["pos"] for p in b["props"] if "Marktkraam" in p.get("model", "")]
-    markt = (sum(p[0] for p in kramen) / len(kramen), sum(p[1] for p in kramen) / len(kramen) - 6.0)   # voor de kramen
+    # 2026-11-20: vaste open plek midden op de Markt (ten zuiden van de put, buiten kramen en kleden; setup_hattem_market.py).
+    # Het gemiddelde van de kramen min 6 m viel sinds de Markt voller is (7a, 19 kramen) precies op Kraam_C van de zuidrij:
+    # de smid (eerste NPC, verschijnt op dat punt) stond bovenop de kraam en vond nooit een pad.
+    markt = (201383.5, 498764.0) if len(kramen) else (201380.0, 498770.0)
     role = {h["role"]: h["center"] for h in b["houses"] if h.get("role")}
     rect = b["church"]["rect"]
     # rect = [midden x, midden y, lengte, breedte, hoek van de as]; stop: 4 m buiten de zuidgevel (zuidportaal)
@@ -272,12 +275,17 @@ def hattem_npcs():
         pos, ang = front(herberg, out, lat)
         FURNITURE.append(("bank", *floor(pos), -ang + flip))      # +X van de bank (zitrichting) wijst van de gevel af
     smidse = houses["smidse"]
-    anvil_rd, ang = front(smidse, 2.2, smidse["width"] / 2 - 1.2)
+    # 2026-11-20: aambeeld aan de -Y-kant. Aan +Y staat de hoefstal (hattem_houses.py smithy_ground: x xf+1,6..xf+4,0,
+    # y W/2-0,7..W/2+0,3); in het spel viel het aambeeld daar half onder de stalbalken. Het aambeeld telt niet mee voor
+    # de navmesh (zie FURNITURE hieronder): anders lag de werkplek (50 cm ervan) in het navmesh-gat en stopte de smid
+    # 1,6-1,8 m ervoor.
+    ANVIL_LAT = -(smidse["width"] / 2 - 1.2)
+    anvil_rd, ang = front(smidse, 2.2, ANVIL_LAT)
     anvil = floor(anvil_rd)
     FURNITURE.append(("aambeeld", *anvil, -ang + 90.0))
     # werkplekken: de smid staat aan de straatkant van het aambeeld, de knecht opzij; beiden kijken ernaar
-    smid_spot = at(*front(smidse, 2.2 + SMID_AFSTAND / 100.0, smidse["width"] / 2 - 1.2)[0])
-    knecht_spot = at(*front(smidse, 2.2, smidse["width"] / 2 - 2.3)[0])
+    smid_spot = at(*front(smidse, 2.2 + SMID_AFSTAND / 100.0, ANVIL_LAT)[0])
+    knecht_spot = at(*front(smidse, 2.2, ANVIL_LAT + 1.1)[0])     # naast het aambeeld, naar het midden van de gevel
     look = (anvil[0], anvil[1], anvil[2] + 70.0)
     smidse_xy, herberg_xy = at(*role["smidse"])[:2], at(*role["herberg"])[:2]
     work = {"Smid": smid_spot, "Smidsknecht": knecht_spot}
@@ -410,7 +418,7 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     stenen = {**w, "anim": BUKKEN_ANIM, "look": look(steen, 0.4)}
     timmeren = {**w, "anim": SMID_ANIM, "held": HELD["Smeden"], "look": look(zaagbok, 0.7)}
     wacht = {"held": HELD["Wacht"], "look": look(gates["Waterpoort"], 1.6)}
-    kraan_kijk = {"anim": KIJKEN_ANIMS[1], "look": look(kraan, 2.0)}
+    kraan_kijk = {"anim": KIJKEN_ANIMS[1], "look": look(kraan, 2.0), "accept": 150.0}   # de plek zelf ligt in de kraan
     wieden = {"anim": BUKKEN_ANIM, "look": look(bed, 0.1)}
     voeren = {"anim": BUKKEN_ANIM, "look": look(kot_in, 0.4)}
     hoeden = {"anim": KIJKEN_ANIMS[1], "look": look(varkens_c, 0.5)}
@@ -561,6 +569,9 @@ def main():
                     log(f"zittende animatie niet gevonden: {sa_path}")
             if opts.get("look"):
                 s.set_editor_property("look_at", unreal.Vector(*opts["look"]))
+                # werkplek/praatplek: dichtbij aankomen. Met de standaard 120 cm (+ capsulestraal, MoveTo stopt bij
+                # overlap) stonden alle NPC's ~1,5 m voor hun plek; de smid sloeg 1,6 m naast het aambeeld (2026-11-20).
+                s.set_editor_property("accept_radius", opts.get("accept", 20.0))
             if opts.get("held"):
                 mesh_name, hand, other = opts["held"][:3]
                 shift = opts["held"][3] if len(opts["held"]) > 3 else None
@@ -605,6 +616,8 @@ def main():
                     continue
                 a = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, y, z), rot)
                 a.static_mesh_component.set_static_mesh(anvil)
+                # geen gat in de navmesh: de smid moet op 50 cm van het midden kunnen staan (2026-11-20)
+                a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
             a.set_actor_label(f"{LABEL}{kind.capitalize()}_{i}")
             a.set_folder_path("NPC/Meubels")
             nf += 1

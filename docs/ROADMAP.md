@@ -344,9 +344,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       hoeden, mest), buurvrouw; praatkring van drie bij de putwip achter het varkenshof (10 en 16 uur), middagpauze op de
       werf. Zondag: kerk, 13.30 metselaar + timmerman aan de schietpaal, smidsknecht + koopman kijken. 20 NPC's. Ontbreekt
       nog: echte schiet-, zaag- en wiedanimaties (nu bukken/wijzen/smidsslag) en varkens.*
-- [ ] *(toegevoegd 2026-11-20, gevonden bij de NPC-test)* **Smid vindt geen pad naar het aambeeld** (`geen pad naar
+- [x] *(toegevoegd 2026-11-20, gevonden bij de NPC-test)* **Smid vindt geen pad naar het aambeeld** (`geen pad naar
       (5391, -9129)` in elke run van vandaag, ook vóór de open ruimtes): blijft op de Markt staan. Uitzoeken (deco/erfregel op
       zijn werkplek?).
+      *2026-11-20: drie oorzaken. (1) Het Markt-punt (gemiddelde van de kramen - 6 m) viel sinds de vollere Markt op Kraam_C:
+      de smid verscheen bovenop de kraam. Nu een vaste open plek (201383,5; 498764). (2) Alle NPC's stopten ~1,5 m voor hun
+      stop (AcceptRadius 120 + capsule): werk- en praatplekken (stops met kijkpunt) krijgen nu 20 cm. (3) Het aambeeld stond
+      half onder de hoefstal: nu aan de andere kant van de gevel en zonder gat in de navmesh. In het spel: de smid slaat op
+      het aambeeld (`docs/lookdev/smid_aambeeld_spel.jpg`), werf/put/varkens op ~50 cm.*
 - [x] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
       *(2026-11-07: vis plat op zijn zij + visplank (gecontroleerd, naar Feedback/klaar); gras op paden weg (alle grassoorten 0
       bij pad-A 0,15-0,35); boom: windsnelheid sprong 4x/s in de DynamicWind-shader (Time*Speed) -> vaste snelheid,
