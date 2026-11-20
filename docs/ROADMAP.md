@@ -515,8 +515,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 4 kleden (`SM_Markt_Kleed(_Groente)`, eigen `MI_Kleed`: MI_Linnen las als wit papier), 7 modderplekken,
                 tweede kar; 188 stukken (was 75). Meting startplek GPU 15,10 ms / 60 fps; op de Markt (nieuwe camera,
                 `ew.Cam 5500 1200 700 -8 -90`) 54 fps, GPU 15,84 ms. Vel `docs/lookdev/markt_7a_spel.jpg`.*
-            7b. [ ] **Herberg:** eigen voorkant (tafel en banken buiten, tonnen, paal met ring om een paard vast te zetten,
+            7b. [x] **Herberg:** eigen voorkant (tafel en banken buiten, tonnen, paal met ring om een paard vast te zetten,
                 lantaarn bij de deur, groter uithangbord) — camera's via de editor-lijntest (opnames vielen in de daken).
+                *Gedaan 2026-11-20: dress() voor de herberg (tonnen, tafel zonder botsing, drinkbak `SM_Kit_Drinkbak` en
+                paal met ring `SM_Kit_Paal_Ring` uit de bouwset); lantaarn en uithangbord bestonden al. Gevonden en opgelost:
+                de kar van de smidse en twee oude tonnen stonden voor de herbergdeur (build_hattem_blockout.py HOUSE_PROPS,
+                nieuw `setup_hattem_blockout.py --props-only`); een NPC-bank stond pal voor de deur, de banken staan nu aan
+                de tafel (setup_npcs.py leest de tafel uit huizen_deco.json, buitenste bank omgedraaid); eten/drinken ging
+                naar het midden van het huis -> NPC's bleven in de zijsteeg staan; nu een punt voor de tafel. Getest: om
+                19.30 uur zitten drie NPC's aan de tafel te drinken. Vel `docs/lookdev/herberg_7b_spel.jpg`.*
             7c. [ ] **Hoofdroute** Dijkpoort -> Markt -> kerk: huizen aan de route krijgen vaker luifels, uithangborden,
                 stoepen en set dressing; goot/afwatering langs de straat.
             7d. [ ] **Kerk:** omgeving (kerkhof met grafzerken, muurtje/hek) — kerk zelf is v3.

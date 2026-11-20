@@ -268,6 +268,24 @@ def church(ch):
     place("SM_Blockout_Cone", tx, ty, g + 26.0, 0, (10.0, 10.0, 14.0), "Kerk_Torenspits", "Kerk")
 
 
+def place_props(data):
+    n_props = 0
+    for pr in data.get("props", []):
+        path = f"/Game/Exoworld/Era1500/Props/{pr['model']}"
+        if not eal.does_asset_exist(path):
+            continue
+        x, y = pr["pos"]
+        actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y) + pr.get("z", 0.0)),
+                                                 unreal.Rotator(0, 0, rd_yaw(pr["yaw_deg"])))
+        if path not in meshes:
+            meshes[path] = eal.load_asset(path)
+        actor.static_mesh_component.set_static_mesh(meshes[path])
+        actor.set_actor_label(pr["model"][8:])
+        actor.set_folder_path(f"{FOLDER}/Rekwisieten")
+        n_props += 1
+    return n_props
+
+
 def main():
     # kit importeren (alleen wat gewijzigd is)
     saved = sys.argv
@@ -297,7 +315,10 @@ def main():
             unreal.log_error(f"[EW] laden van niet-geladen actors mislukt: {exc}")
     # --gates-only: alleen de poortgebouwen vervangen (poorten v3, 2026-11-14); de rest van het blokmodel blijft staan
     gates_only = "--gates-only" in sys.argv
-    prefix = f"{FOLDER}/Poorten" if gates_only else FOLDER
+    # --props-only (2026-11-20): alleen de rekwisieten (blockout.json "props") opnieuw; daarna setup_hattem_market.py
+    # --no-import draaien (die ruimt de drie oude blokmodel-kramen weer op)
+    props_only = "--props-only" in sys.argv
+    prefix = f"{FOLDER}/Poorten" if gates_only else f"{FOLDER}/Rekwisieten" if props_only else FOLDER
     # alleen statische meshes: in Blockout/Poorten staan ook de beweegbare poorten (AEWGate, setup_hattem_gates.py);
     # die werden op 2026-11-14 door --gates-only meegewist
     old = [a for a in actors_ss.get_all_level_actors()
@@ -307,6 +328,11 @@ def main():
         unreal.log_warning(f"[EW] {len(old)} oude blokmodel-actors verwijderd ({prefix})")
 
     data = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
+    if props_only:
+        n = place_props(data)
+        unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+        unreal.log_warning(f"[EW] blokmodel Hattem: {n} rekwisieten opnieuw geplaatst (--props-only)")
+        return
     if gates_only:
         for g in data["gates"]:
             gate(g, data["ring"])
@@ -361,20 +387,7 @@ def main():
             castle(data["castle"])
         if data.get("church"):
             church(data["church"])
-        n_props = 0
-        for pr in data.get("props", []):
-            path = f"/Game/Exoworld/Era1500/Props/{pr['model']}"
-            if not eal.does_asset_exist(path):
-                continue
-            x, y = pr["pos"]
-            actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y) + pr.get("z", 0.0)),
-                                                     unreal.Rotator(0, 0, rd_yaw(pr["yaw_deg"])))
-            if path not in meshes:
-                meshes[path] = eal.load_asset(path)
-            actor.static_mesh_component.set_static_mesh(meshes[path])
-            actor.set_actor_label(pr["model"][8:])
-            actor.set_folder_path(f"{FOLDER}/Rekwisieten")
-            n_props += 1
+        n_props = place_props(data)
         unreal.log_warning(f"[EW] {n_props} rekwisieten geplaatst")
         for f in data.get("farms", []):
             path = f"{HOUSE_DIR}/{f['model']}"

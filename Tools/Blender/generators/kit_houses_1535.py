@@ -834,6 +834,62 @@ def build_brandhout(name, width, rows, seed):
     return to_collection(k, name, dirt_h=0.25)
 
 
+def torus_bm(center, R, r, axis_x=True, seg=14, sides=6):
+    """Ring (torus) rond de X-as (axis_x) of de Y-as, midden 'center'."""
+    bm = bmesh.new()
+    rings = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        ring = []
+        for j in range(sides):
+            b = 2 * math.pi * j / sides
+            rr = R + r * math.cos(b)
+            u, v, w = rr * math.cos(a), rr * math.sin(a), r * math.sin(b)
+            # vlak van de ring: (y, z) als de as X is, anders (x, z); w langs de as
+            p = (w, u, v) if axis_x else (u, w, v)
+            ring.append(bm.verts.new((center[0] + p[0], center[1] + p[1], center[2] + p[2])))
+        rings.append(ring)
+    for i in range(seg):
+        for j in range(sides):
+            bm.faces.new((rings[i][j], rings[(i + 1) % seg][j], rings[(i + 1) % seg][(j + 1) % sides], rings[i][(j + 1) % sides]))
+    return bm
+
+
+def build_paal_ring(seed):
+    """Paal met ijzeren ring om een paard vast te zetten (herberg, stap 7b 2026-11-20): gehakte eiken paal van 1,15 m
+    met afgeschuinde kop, een ijzeren oog met ring aan de straatkant (+X). Nulpunt op de grond, midden van de paal."""
+    k = Kit(seed)
+    k.plank((0.0, 0.0, -0.05), (0.0, 0.0, 1.12), 0.15, 0.15, up=(1, 0, 0), wob=0.5)
+    k.hull(BEAM, [(x, y, 1.12) for x in (-0.07, 0.07) for y in (-0.07, 0.07)] + [(x, y, 1.19) for x in (-0.03, 0.03) for y in (-0.03, 0.03)])
+    k.hull(IRON, [(x, y, z) for x in (0.07, 0.085) for y in (-0.04, 0.04) for z in (0.93, 1.01)])     # plaat
+    k.add(IRON, torus_bm((0.105, 0.0, 0.97), 0.022, 0.006, axis_x=False, seg=10, sides=5))           # oog
+    k.add(IRON, torus_bm((0.125, 0.0, 0.90), 0.05, 0.008, axis_x=False, seg=16, sides=6))             # ring (hangt)
+    k.nailhead((0.085, 0.025, 0.995), (1, 0, 0)); k.nailhead((0.085, -0.025, 0.945), (1, 0, 0))
+    return to_collection(k, "Paal_Ring", dirt_h=0.3)
+
+
+def build_drinkbak(seed):
+    """Drinkbak voor paarden (herberg, stap 7b): bak van dikke eiken planken (1,6 x 0,5 x 0,45 m) op twee klossen, met
+    donker water (MI_Lood, dof blauwgrijs) 8 cm onder de rand. Lengte langs Y, nulpunt op de grond in het midden."""
+    k = Kit(seed)
+    L, D, H, t = 1.6, 0.5, 0.45, 0.05
+    for y in (-L / 2 + 0.25, L / 2 - 0.25):                                    # klossen
+        k.plank((-D / 2 - 0.03, y, 0.06), (D / 2 + 0.03, y, 0.06), 0.12, 0.12, up=(0, 0, 1))
+    z0 = 0.12
+    k.plank((0.0, -L / 2, z0 + t / 2), (0.0, L / 2, z0 + t / 2), D, t, up=(0, 0, 1))                  # bodem
+    for sx in (-1, 1):                                                         # zijplanken (twee hoog)
+        for zz in (z0 + t + 0.08, z0 + t + 0.235):
+            k.plank((sx * (D / 2 - t / 2), -L / 2, zz), (sx * (D / 2 - t / 2), L / 2, zz), 0.16, t, up=(sx, 0, 0), wob=0.6)
+    for sy in (-1, 1):                                                         # kopschotten
+        k.plank((-D / 2 + t, sy * (L / 2 - t / 2), z0 + t + 0.155), (D / 2 - t, sy * (L / 2 - t / 2), z0 + t + 0.155),
+                0.31, t, up=(0, sy, 0), wob=0.4)
+    for sy in (-1, 1):                                                         # ijzeren banden om de kop
+        k.box(IRON, -D / 2 - 0.006, D / 2 + 0.006, sy * (L / 2 - 0.12) - 0.02, sy * (L / 2 - 0.12) + 0.02, z0, z0 + 0.36)
+    wz = z0 + t + 0.31 - 0.08
+    k.box(LEAD, -D / 2 + t + 0.002, D / 2 - t - 0.002, -L / 2 + t + 0.002, L / 2 - t - 0.002, wz - 0.01, wz)
+    return to_collection(k, "Drinkbak", dirt_h=0.3)
+
+
 MATS = {}
 
 
@@ -863,6 +919,8 @@ def build(out=OUT):
         parts.append(build_ground_decal(f"Decal_Modder_{'ABCD'[i]}", DECAL_MODDER, i))
     parts.append(build_brandhout("Brandhout_A", 1.3, 6, 440))           # set dressing: houtstapels tegen de gevel
     parts.append(build_brandhout("Brandhout_B", 0.9, 4, 441))
+    parts.append(build_paal_ring(450))                                  # herberg (stap 7b): paal met ring, drinkbak
+    parts.append(build_drinkbak(451))
     report = [(c.name, t) for c, t in parts]
     for i, (name, (style, w, h)) in enumerate(WINDOWS.items()):
         coll, tris = build_window(name, style, w, h, 100 + i)

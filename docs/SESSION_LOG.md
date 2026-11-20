@@ -30,6 +30,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   de grond, 700 = ooghoogte. Opname recht van boven: `ew.Cam x y 4500 -89 0 85` (beeld boven = oost).
 - Meting startplek GPU 15,10 ms / 60 fps; op de Markt 54 fps, GPU 15,84 ms, 1% low 26 (camera springt na 25 s; eerste
   meting met deze camera). Vel `docs/lookdev/markt_7a_spel.jpg`. Volgende: 7b herberg.
+- **7b herberg:** dress() krijgt een blok voor de rol herberg (vanaf de hoek het verst van de deur: tonnen, tafel,
+  drinkbak + paal); nieuwe bouwset-onderdelen `SM_Kit_Drinkbak` (water = MI_Lood) en `SM_Kit_Paal_Ring` (torus_bm).
+  Camera's: `Saved/ew_cams_herberg.py` rekent vanaf de drinkbak (9 m de straat over = in het huis aan de overkant).
+- **Gevonden (opnames):** (1) een kar pal voor de herbergdeur = de kar van de smidse (HOUSE_PROPS -W/2-1,5 = herbergkant)
+  -> +W/2; twee oude blokmodel-tonnen dubbel -> weg; `setup_hattem_blockout.py --props-only` (daarna setup_hattem_market.py
+  --no-import, die ruimt de 21 oude blokmodel-kramen op). (2) een bank pal voor de deur = NPC-bank uit setup_npcs.py
+  (+-(W/2-1,3), deur op +3,17) -> banken aan de tafel, positie uit huizen_deco.json, decoratiebanken weg. (3) proef om
+  19.30: een zittende NPC zweefde op tafelhoogte (capsule tegen de tafel) -> tafel zonder botsing (instantie); twee NPC's
+  bleven staan in de zijsteeg: het doel van eten/drinken was het midden van het huis -> punt 0,9 m voor de tafel.
+  (4) buitenste bank keek van de tafel af -> 180 graden gedraaid. Nu zitten drie NPC's aan de tafel te drinken.
+- Volgende: 7c hoofdroute.
 
 ---
 

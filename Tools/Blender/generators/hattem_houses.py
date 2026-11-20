@@ -2143,6 +2143,34 @@ def dress(c):
             cut(a, b)
     weed_free = list(free)                    # onkruid groeit ook rond ton/bank/hout, alleen niet voor deur en kelderluik
     edges = [yy for F, yc, w in c.doors_g if _same_frame(F, F0) for yy in (yc - w / 2 - 0.42, yc + w / 2 + 0.42)]
+    if c.role == "herberg":
+        # stap 7b (2026-11-20): de herberg krijgt een eigen voorkant. Vanaf de hoek die het verst van de deur ligt:
+        # twee tonnen, een bank tegen de gevel met een tafel (op zithoogte) en een tweede bank, een drinkbak met een
+        # paal met ring. Alleen waar de gevel vrij is (niet voor deur/stoep/kelderluik); de lantaarnpaal bij de deur
+        # zet setup_hattem_lights.py.
+        dys = [yc for F, yc, w in c.doors_g if _same_frame(F, F0)]
+        far = -1.0 if (dys and dys[0] > 0) else 1.0
+
+        def span(u0, u1):
+            ya, yb = sorted((far * (c.hw - u0), far * (c.hw - u1)))
+            for lo, hi in free:
+                if lo <= ya and yb <= hi:
+                    cut(ya, yb)
+                    return True
+            return False
+
+        def yu(u):
+            return far * (c.hw - u)
+        if span(0.2, 1.6):
+            put(f"{DECO_PROP}SM_Prop_Ton", 0.42, yu(0.6), hsh(50) * 6.283)
+            put(f"{DECO_PROP}SM_Prop_Ton", 0.45, yu(1.25), hsh(51) * 6.283)
+        if span(1.8, 4.0):
+            # de twee banken (zitplaatsen voor drinkende NPC's, AEWSeat) zet setup_npcs.py aan deze tafel
+            # zonder botsing: een zittende NPC (capsule) werd anders door de tafel omhoog geduwd (proef 2026-11-20)
+            put(f"{DECO_PROP}SM_Markt_Schragentafel", 0.98, yu(2.9), math.pi / 2, (1.0, 1.0, 0.88), collide=False)
+        if span(4.2, 6.0):
+            put(f"{DECO_KIT}SM_Kit_Drinkbak", 0.45, yu(5.1))
+            put(f"{DECO_KIT}SM_Kit_Paal_Ring", 1.45, yu(5.1), math.pi * (far < 0))
     if hsh(2) < 0.35:                                                           # regenton
         y = take(0.8, 3)
         if y is not None:

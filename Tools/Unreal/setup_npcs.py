@@ -240,9 +240,19 @@ def hattem_npcs():
 
     FURNITURE.clear()
     herberg = houses["herberg"]
-    for lat in (-(herberg["width"] / 2 - 1.3), herberg["width"] / 2 - 1.3):
-        pos, ang = front(herberg, 0.75, lat)
-        FURNITURE.append(("bank", *floor(pos), -ang))             # +X van de bank (benen) wijst van de gevel af
+    # 2026-11-20 (stap 7b): de banken staan aan weerszijden van de tafel die hattem_houses.py dress() voor de herberg zet
+    # (huizen_deco.json, model-x = naar buiten, y = lat). Eerst stonden ze op +-(W/2 - 1,3): één pal voor de deur.
+    seats = [(0.75, -(herberg["width"] / 2 - 1.3), 0.0), (0.75, herberg["width"] / 2 - 1.3, 0.0)]
+    deco_file = terrain / "huizen_deco.json"
+    if deco_file.exists():
+        deco = json.loads(deco_file.read_text(encoding="utf-8")).get(f"SM_Huis_{herberg['id'][-6:]}", [])
+        tafel = next((q for q in deco if q["m"].endswith("SM_Markt_Schragentafel")), None)
+        if tafel:
+            tx, ty = tafel["t"][0] - herberg["length"] / 2, tafel["t"][1]
+            seats = [(tx - 0.66, ty, 0.0), (tx + 0.70, ty, 180.0)]   # buitenste bank omgedraaid: gezicht naar de tafel
+    for out, lat, flip in seats:
+        pos, ang = front(herberg, out, lat)
+        FURNITURE.append(("bank", *floor(pos), -ang + flip))      # +X van de bank (zitrichting) wijst van de gevel af
     smidse = houses["smidse"]
     anvil_rd, ang = front(smidse, 2.2, smidse["width"] / 2 - 1.2)
     anvil = floor(anvil_rd)
@@ -254,6 +264,9 @@ def hattem_npcs():
     smidse_xy, herberg_xy = at(*role["smidse"])[:2], at(*role["herberg"])[:2]
     work = {"Smid": smid_spot, "Smidsknecht": knecht_spot}
     veeg_spot = at(*front(herberg, 2.4, 0.0)[0])                   # voor de deur, voorbij de banken
+    # 2026-11-20: eten/drinken bij de herberg ging naar het midden van het huis (binnen); de padzoeker koos dan het
+    # dichtstbijzijnde punt in de zijsteeg en daar bleven NPC's staan. Nu een punt 0,9 m voor de buitenste bank.
+    drink_spot = at(*front(herberg, max(q[0] for q in seats) + 0.9, seats[0][1])[0])
     order = [n for n, _, _ in plan]
 
     def finish(name, st):
@@ -268,6 +281,7 @@ def hattem_npcs():
                 opts["seat"] = True
                 if act == "Drinken":
                     opts["seated"] = ZIT_DRINKEN[order.index(name) % len(ZIT_DRINKEN)]
+                x, y, z = drink_spot
             if (x, y) == herberg_xy and act == "Werken" and name in TAVERN_WORK:
                 opts["anim"] = TAVERN_WORK[name]
             if name == "Dienstmeid" and (x, y) == herberg_xy and hour == VEGEN_UUR:

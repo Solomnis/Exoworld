@@ -79,10 +79,11 @@ def _farm_props(L, W):
             ("SM_Prop_Zak", -L / 2 - 0.8, -2.95, -15), ("SM_Prop_Ton", L / 2 - 3.4, hw + 0.6, 0),
             ("SM_Prop_Kuip", L / 2 - 4.3, hw + 0.7, 0), ("SM_Prop_Hakblok", L / 2 + 2.2, -hw + 1.2, 40)]
 HOUSE_PROPS = {
-    "herberg": lambda L, W: [("SM_Prop_Ton", L / 2 + 1.0, W / 2 - 0.5, 0), ("SM_Prop_Ton", L / 2 + 1.0, W / 2 - 1.2, 30),
-                             ("SM_Prop_Kan", L / 2 + 0.45, W / 2 - 2.2, 0, 0.48), ("SM_Prop_Kom", L / 2 + 0.45, W / 2 - 2.6, 0, 0.48)],
+    # 2026-11-20 (stap 7b): tonnen bij de herbergdeur weg (de voorkant komt nu uit dress() in hattem_houses.py); de kar
+    # van de smidse stond aan de herbergkant (-Y) pal voor de herbergdeur -> naar de andere kant (+Y)
+    "herberg": lambda L, W: [("SM_Prop_Kan", L / 2 + 0.45, W / 2 - 2.2, 0, 0.48), ("SM_Prop_Kom", L / 2 + 0.45, W / 2 - 2.6, 0, 0.48)],
     "smidse": lambda L, W: [("SM_Prop_Kuip", L / 2 - 1.6, -0.6, 0), ("SM_Prop_Ton", L / 2 + 0.5, -W / 2 + 0.45, 0),
-                            ("SM_Prop_Kar", L / 2 + 4.0, -W / 2 - 1.5, 200)],
+                            ("SM_Prop_Kar", L / 2 + 4.0, W / 2 + 1.5, 160)],
 }
 MILL_PROPS = [("SM_Prop_Zak", 0.2, -3.25 - 0.55, 0), ("SM_Prop_Zak", 0.8, -3.25 - 0.5, 25), ("SM_Prop_Zak", 0.5, -3.25 - 1.1, -10),
               ("SM_Prop_Kar", -6.0, -3.25 - 3.0, 20)]
