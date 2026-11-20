@@ -990,6 +990,28 @@ def frame_inv_of(frame):
     return (frame if frame is not None else Matrix.Identity(4)).inverted()
 
 
+def regen_pick(c, k):
+    """Regenstrepen v2 (2026-11-20, gebruiker: "overal hetzelfde"): per huis een verweringsgraad (beschut/schoon ..
+    verweerd/vochtig) en per raam een variant (make_decals.py REGEN_KINDS: A normaal, B zwak, C eenzijdig, D algen,
+    E normaal, F breed, G kalk, H zwak), lengte- en breedtefactor en een kleine verschuiving; soms geen streep.
+    Uit een hash van huis-id en raamnummer: de random-reeks van het huis blijft gelijk. Geeft None of (variant, fl, fw, dy)."""
+    hid = int(c.id)
+    deg = random.Random(hid * 104729 + 17).random()            # verweringsgraad van het huis
+    r = random.Random(hid * 7919 + k * 1009 + 3)
+    if r.random() < 0.35 - 0.3 * deg:                           # schone huizen: vaker geen streep
+        return None
+    if deg < 0.33:
+        var = r.choice("BBHHAEG")
+    elif deg < 0.7:
+        var = r.choice("AECGBHD")
+    else:
+        var = r.choice("DDFFACE")
+    fl = (0.5 + 0.5 * deg) * r.uniform(0.7, 1.35)               # lengte
+    fw = r.uniform(0.75, 1.15)                                  # breedte
+    dy = r.uniform(-0.08, 0.08)
+    return var, fl, fw, dy
+
+
 def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, streak=True):
     """Eiken kozijn (12 cm, 15 cm diep) met glas-in-lood ~10 cm terug; zandstenen onderdorpel en ontlastingsboog
     in baksteen; luiken voor de onderlichten (open tegen de gevel of dicht)."""
@@ -1024,11 +1046,13 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
                           yc - hs / 2, yc + hs / 2, zb, zt, 0.05))
     if streak:
         c.streaks.append((frame_inv(p), y0, y1, z0 - (0.09 if brick else 0.0), rng.uniform(0.9, 1.6)))
-        if c.kit_on:                                  # decals v1: regenstreep als mesh-decal (variant zonder rng)
+        if c.kit_on:                                  # decals: regenstreep als mesh-decal (keuzes zonder c.rng)
             _, sy0, sy1, zs, ln = c.streaks[-1]
-            var = "ABCD"[(int(c.id) * 7 + len(c.streaks)) % 4]
-            c.kit.append((f"Decal_Regen_{var}", kit_frame(p) @ Matrix.Translation((0.015, (sy0 + sy1) / 2, zs)),
-                          (1.0, sy1 - sy0 + 0.1, ln)))
+            pick = regen_pick(c, len(c.streaks))
+            if pick:
+                var, fl, fw, dy = pick
+                c.kit.append((f"Decal_Regen_{var}", kit_frame(p) @ Matrix.Translation((0.015, (sy0 + sy1) / 2 + dy, zs)),
+                              (1.0, (sy1 - sy0 + 0.1) * fw, ln * fl)))
 
 
 def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):

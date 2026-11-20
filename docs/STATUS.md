@@ -105,6 +105,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Regenstrepen v2** (zie `docs/lookdev/regenstrepen_v2_spel.jpg`): per raam anders (8 soorten: zwak, eenzijdig,
+  groen van algen, breed, witte kalkuitslag ...), per huis meer of minder verweerd, soms geen streep. Divers genoeg?
 - (2026-11-20) **Hoofdroute** (zie `docs/lookdev/hoofdroute_7c_spel.jpg`): loop van de Dijkpoort naar de Markt. Huizen aan
   die route en rond de Markt hebben vaker een luifel, uithangbord, stoep, ton, houtstapel of bank. Te druk of goed?
 - (2026-11-20) **Herberg** (zie `docs/lookdev/herberg_7b_spel.jpg`): voor de herberg staan nu tonnen, een tafel met twee

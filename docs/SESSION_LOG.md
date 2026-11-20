@@ -46,7 +46,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   import 245 + 20 ongewijzigd, 0 mislukt; bouwset 19.429, deco 254 actors. Opnames langs de route; geen meting (13
   stukken erbij). Les: een opname van een straat van 8 m breed met `ew.Cam` valt snel in een gevel; neem punten op de
   routelijn zelf.
-- Volgende: 7d kerkomgeving.
+- **Feedback gebruiker:** "markt ziet er goed uit, mag wel diverser"; "het water gedruip onder de ramen ziet er overal
+  het zelfde uit"; later meer diversiteit aan spullen/materialen bij huizen -> roadmap 7a2, 7a3, backlog.
+- **7a3 regenstrepen v2:** atlas 8 cellen (4096 x 1024), `build_decal(..., cells)`, `regen_pick()` (hash, geen c.rng ->
+  huismodellen gelijk, geen huizenexport nodig: alleen bouwset-export + `hattem_houses.py` voor huizen_kit.json ->
+  editor `setup_decals.py;import_assets.py --filter SM_Kit_Decal_Regen;setup_hattem_kit.py`). 18.591 onderdelen.
+- Volgende: 7a2 Markt diverser, dan 7d kerkomgeving.
 
 ---
 

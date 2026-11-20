@@ -50,6 +50,7 @@ DECAL_MODDER = "MI_Decal_Modder"   # set dressing (2026-11-19): vertrapte modder
 SCHORS, KOPS = "MI_Schors", "MI_Kopshout"   # brandhout (2026-11-20): eikenschors, kopse kanten (Tools/Textures/gen_kopshout.py)
 KOPS_DISC, KOPS_CELL = 0.2, 0.5             # m: straal van een schijf in de atlas, maat van een cel (blad 1 m, 2 x 2)
 DECAL_CELLS = 4                    # varianten naast elkaar in de atlas
+REGEN_CELLS = 8                    # regenstrepen v2 (2026-11-20): 8 varianten A..H (make_decals.py REGEN_KINDS)
 VC = "Verwering"
 AGE = 0.55
 GLASS_UV = (0.0636, 0.0)          # midden van een ruit in het procedurele loodpatroon van M_EW_GlasInLood
@@ -707,12 +708,12 @@ def build_luifel_plank(seed):
     return to_collection(k, "Luifel_Plank", dirt_h=0.0)
 
 
-def build_decal(name, mat, cell):
+def build_decal(name, mat, cell, cells=DECAL_CELLS):
     """Mesh-decal (decals v1, 2026-11-19): plat vlak in het gevelvlak (x = 0, normaal +x), 1 x 1 m, nulpunt boven in het
     midden (y -0,5..0,5, z -1..0); de plaatsing schaalt y (breedte) en z (lengte) en zet het 1,5 cm voor de gevel.
     UV: cel 'cell' van de atlas (bovenkant van het vlak = bovenkant van de texture). Geen Nanite (decal-materiaal)."""
     me = bpy.data.meshes.new(f"SM_Kit_{name}_{mat}")
-    u0, u1 = cell / DECAL_CELLS, (cell + 1) / DECAL_CELLS
+    u0, u1 = cell / cells, (cell + 1) / cells
     me.from_pydata([(0.0, -0.5, -1.0), (0.0, 0.5, -1.0), (0.0, 0.5, 0.0), (0.0, -0.5, 0.0)], [], [(0, 1, 2, 3)])
     uv = me.uv_layers.new(name="UVMap")
     for li, (uu, vv) in enumerate(((u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0))):
@@ -912,8 +913,9 @@ def build(out=OUT):
             parts.append(build_chimney_cap(nm, brick, hood, 420 + 2 * i + int(hood)))
     parts.append(build_luifel_schoor(430))
     parts.append(build_luifel_plank(431))
+    for i in range(REGEN_CELLS):
+        parts.append(build_decal(f"Decal_Regen_{'ABCDEFGH'[i]}", DECAL_REGEN, i, REGEN_CELLS))
     for i in range(DECAL_CELLS):
-        parts.append(build_decal(f"Decal_Regen_{'ABCD'[i]}", DECAL_REGEN, i))
         parts.append(build_decal(f"Decal_Roet_{'ABCD'[i]}", DECAL_ROET, i))
         parts.append(build_decal(f"Decal_Herstel_{'ABCD'[i]}", DECAL_HERSTEL, i))
         parts.append(build_ground_decal(f"Decal_Modder_{'ABCD'[i]}", DECAL_MODDER, i))

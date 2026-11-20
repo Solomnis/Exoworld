@@ -515,6 +515,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 4 kleden (`SM_Markt_Kleed(_Groente)`, eigen `MI_Kleed`: MI_Linnen las als wit papier), 7 modderplekken,
                 tweede kar; 188 stukken (was 75). Meting startplek GPU 15,10 ms / 60 fps; op de Markt (nieuwe camera,
                 `ew.Cam 5500 1200 700 -8 -90`) 54 fps, GPU 15,84 ms. Vel `docs/lookdev/markt_7a_spel.jpg`.*
+            7a2. [ ] *(toegevoegd 2026-11-20, gebruiker: "markt ziet er goed uit, mag wel diverser met verschillende soorten
+                kraampjes en dingen om te verkopen")* **Markt diverser:** meer soorten kramen en waren.
+            7a3. [x] *(toegevoegd 2026-11-20, gebruiker: "het water gedruip onder de ramen ziet er overal het zelfde uit")*
+                **Regenstrepen gevarieerder** (decals v1): meer varianten, lengte/breedte/sterkte per raam, soms geen.
+                *Gedaan 2026-11-20: 8 varianten (`REGEN_KINDS` in make_decals.py: normaal, zwak, eenzijdig, algen, breed,
+                kalk), `regen_pick()` in hattem_houses.py: verweringsgraad per huis, per raam variant/lengte/breedte/
+                verschuiving, 5-35 % zonder streep (3272 i.p.v. 4135). Vel `docs/lookdev/regenstrepen_v2_spel.jpg`.*
             7b. [x] **Herberg:** eigen voorkant (tafel en banken buiten, tonnen, paal met ring om een paard vast te zetten,
                 lantaarn bij de deur, groter uithangbord) — camera's via de editor-lijntest (opnames vielen in de daken).
                 *Gedaan 2026-11-20: dress() voor de herberg (tonnen, tafel zonder botsing, drinkbak `SM_Kit_Drinkbak` en
@@ -1375,6 +1382,8 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 | Realisme dat "bijna goed" is (uncanny) | MetaHuman + scan-data, en veel tijd steken in kleding en licht |
 
 ## 11. Backlog (ideeën voor later)
+- *(2026-11-20, gebruiker: "ook voor later om meer diversiteit bij huizen aan spullen en materialen")* **Huizen: meer
+  diversiteit** in spullen rond de huizen (set dressing) en in materialen (meer gevelmaterialen, kleuren, verwering).
 - Paarden en karren
 - Boekdrukkunst als kennisbron (pamfletten verspreiden invloed)
 - Meerdere scheuren met eigen "tijdsklimaat"
