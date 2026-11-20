@@ -93,6 +93,21 @@ STALL_GOODS = [("SM_Prop_Kruik", -0.8, 0.0, 0, 0.9), ("SM_Prop_Kruik", -0.5, 0.1
                ("SM_Prop_Kom", 0.25, 0.1, 0, 0.9), ("SM_Prop_Kom", 0.6, -0.15, 0, 0.9), ("SM_Prop_Grape", 0.95, 0.1, 0, 0.9)]
 
 
+# Kerkhof rond de Sint-Andreaskerk (stap 7d, 2026-11-20). Begraven werd rond de kerk (opgravingen: noord- en zuidkant,
+# Sidestone 9789088908330); de meeste graven buiten hadden een houten teken, stenen zerken lagen vooral in de kerk.
+# Een stenen kerkhofmuur komt in vergelijkbare stadjes pas rond 1600 voor ⚠️ -> in 1535 een vlechthek met twee
+# hekpoorten. Vorm: tussen kerk en huizen (>= 2,2 m van elk huis, nagerekend), sluit aan op de westgevel van het schip;
+# de noordkant laat de Markt vrij (zuid-rij kramen op ~2 m). Binnen de vorm: gras in plaats van keien/aarde
+# (build_hattem_landmask.py, build_hattem_groundmask3.py), graven en hek: Tools/Unreal/setup_hattem_kerkhof.py.
+KERKHOF = {
+    "poly": [[201393.8, 498744.2], [201393.8, 498749.0], [201428.0, 498749.0], [201441.5, 498745.8], [201446.0, 498740.0],
+             [201447.5, 498734.0], [201447.5, 498716.0], [201444.0, 498711.0], [201401.0, 498711.0], [201400.0, 498718.5],
+             [201392.2, 498721.0], [201392.2, 498724.4]],
+    "gates": [{"pos": [201410.5, 498749.0], "w": 2.0}, {"pos": [201405.0, 498711.0], "w": 2.0}],
+    "paths": [[[201410.5, 498749.5], [201410.5, 498745.0]], [[201405.0, 498710.5], [201404.4, 498721.0]]],
+    "path_w": 1.4,
+}
+
 def _rel(cx, cy, ang_deg, items):
     a = math.radians(ang_deg); c, s = math.cos(a), math.sin(a)
     out = []
@@ -307,7 +322,7 @@ def main():
             "castle": CASTLE, "church": church, "houses": houses,
             "farms": [{"model": f"SM_Boerderij_{v}", "pos": p, "yaw_deg": a} for v, p, a in FARMS]
                      + [{"model": m, "pos": p, "yaw_deg": a} for m, p, a in LANDMARKS],
-            "props": build_props(houses)}
+            "props": build_props(houses), "kerkhof": KERKHOF}
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     old = sum(1 for h in houses if h["bouwjaar"] < 1700)
     print(f"{len(houses)} huizen ({old} van voor 1700), kerk {'gevonden' if church else 'NIET gevonden'}, "

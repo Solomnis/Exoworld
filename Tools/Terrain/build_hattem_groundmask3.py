@@ -141,10 +141,19 @@ def main():
     rag = smooth_noise((SIZE, SIZE), 6, 11)
     kei = np.clip((kei - 0.5) * 2.2 + 0.5 + (rag - 0.5) * 0.9, 0, 1)
 
+    # kerkhof (stap 7d, 2026-11-20): gras, geen keien
+    kh_mask = np.zeros((SIZE, SIZE))
+    if blk.get("kerkhof"):
+        kimg = Image.new("L", (SIZE, SIZE), 0)
+        ImageDraw.Draw(kimg).polygon([px(*q) for q in blk["kerkhof"]["poly"]], fill=255)
+        kh_mask = ndimage.gaussian_filter(np.asarray(kimg, dtype="f8") / 255.0, 1.5)
+        kei = kei * (1 - kh_mask)
+
     # --- sporen: binnen de wegbreedte, uitlopend aan de rand; niet op de keien, niet in het water
     spoor = ramp(half + 0.6 - d_abs, 0, 0.6)
     spoor *= np.where(inside_px, STRAAT_SPOOR, 1.0)
     spoor *= (1 - kei)
+    spoor *= (1 - kh_mask)
     water_big = np.asarray(Image.fromarray(water.astype("u1") * 255, "L").resize((SIZE, SIZE), Image.NEAREST)) > 0
     spoor[water_big] = 0
     # af en toe is het spoor uitgewist (vertrapt, drooggevallen): lange vlekken langs de weg

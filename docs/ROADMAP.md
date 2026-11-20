@@ -506,7 +506,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 uiteinden; hakblok met schors en een kopshout-bovenvlak. Klaar en in het spel bekeken (eerste versie zalmroze
                 -> textuur donkerder/bruiner, tint met minder blauw). GPU 15,07 ms mediaan (was 15,16), 60 fps.
                 Vel `docs/lookdev/set_dressing_spel.jpg`.*
-      - [ ] **Stap 7: detail naar de hoofdgebouwen** (Markt, kerk, herberg, hoofdroute). *Opgedeeld 2026-11-20 na opnames
+      - [x] **Stap 7: detail naar de hoofdgebouwen** (Markt, kerk, herberg, hoofdroute). *Opgedeeld 2026-11-20 na opnames
             (de Markt is een groot kaal keienplein: kramen alleen in een strook aan de westkant):*
             7a. [x] **Markt voller:** derde rij kramen (oost), oost-rij naar het zuiden, verkopers op de grond met een kleed
                 (`SM_Markt_Kleed`, market_1535.py) en manden, vertrapte modder rond kramen en put (modder-decals uit de
@@ -542,7 +542,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 gekeerd): luifel 28 -> 60 %, uithangbord 8 -> 40 %, vaker een stoep, ton/hout/bank x1,7. Alleen drempels
                 veranderd: 10 huizen anders, de rest gelijk. Goot/afwatering blijft bij "Grond v2" (rest), want dat is
                 werk aan het grondmasker. Vel `docs/lookdev/hoofdroute_7c_spel.jpg`.*
-            7d. [ ] **Kerk:** omgeving (kerkhof met grafzerken, muurtje/hek) — kerk zelf is v3.
+            7d. [x] **Kerk:** omgeving (kerkhof met grafzerken, muurtje/hek) — kerk zelf is v3.
+                *Gedaan 2026-11-20 (onderzoek `docs/research/KERKHOF_1535.md`): kerkhofvorm in blockout.json (KERKHOF in
+                build_hattem_blockout.py), gras i.p.v. keien (landmask + groundmask3), `kerkhof_1535.py` (kruisen, grafplank,
+                stenen kruis, zerk, grafheuvels, vlechthek, hekpoort), `setup_hattem_kerkhof.py` (hek langs de vorm, 113
+                grafplekken uit een raster, hoofd west). GPU 15,14 ms, 60 fps. Vel `docs/lookdev/kerkhof_7d_spel.jpg`.*
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
             (`setup_hattem_walls.py` wisselt ze af), kantelen ongelijk hoog en ~1 op 6 half afgebrokkeld, scheve

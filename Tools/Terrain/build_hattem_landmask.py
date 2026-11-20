@@ -366,6 +366,19 @@ def main():
     path = np.where(op, 1.0, path)
     mud = np.where(op, 0.0, mud); sand = np.where(op, 0.0, sand); forest = np.where(op, 0.0, forest)
 
+    # kerkhof (stap 7d, 2026-11-20): gras binnen de kerkhofvorm, alleen de looppaden (hek -> kerkdeur) blijven pad
+    kh = blk.get("kerkhof")
+    if kh:
+        kimg = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(kimg).polygon([px(*q) for q in kh["poly"]], fill=255)
+        kgrass = ndimage.gaussian_filter(np.asarray(kimg, dtype="f8") / 255.0, 0.7)
+        pimg = Image.new("L", (W, H), 0)
+        for a_, b_ in kh["paths"]:
+            ImageDraw.Draw(pimg).line([px(*a_), px(*b_)], fill=255, width=max(1, int(round(kh["path_w"]))))
+        kpath = np.asarray(pimg, dtype="f8") / 255.0
+        path = path * (1 - kgrass) + kpath * kgrass
+        mud = mud * (1 - kgrass); sand = sand * (1 - kgrass); forest = forest * (1 - kgrass)
+
     # water: rivierbodem = modder, anders telt het als gras (leeg masker) en groeit er gras in de IJssel (2026-11-04)
     mud = np.where(water, 1.0, mud)
     sand = np.where(water, 0.0, sand); forest = np.where(water, 0.0, forest); path = np.where(water, 0.0, path)

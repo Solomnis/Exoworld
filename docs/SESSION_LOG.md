@@ -59,7 +59,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   het goed. Niet verder uitgezocht.
 - Les: heredocs met veel Python-quotes braken in Git Bash ("unexpected EOF"); patchscripts met de Write-tool in de
   scratchpad zetten.
-- Volgende: 7d kerkomgeving.
+- **7d kerkhof:** onderzoek (WebSearch): skeletten aan noord- en zuidkant van de kerk in Hattem, houten tekens buiten,
+  zerken in de kerk, kerkhofmuren pas ~1600 -> vlechthek. Vorm met een afstandscheck (>= 2,25 m van elk huis; eerste
+  versies raakten 3 huizen; de kerk ligt verder oost dan ik van de kaart aflas: altijd uit de footprint rekenen).
+  Maskers alleen rond de kerk veranderd (pixelvergelijking: landmask 4338 px, landmask3 3635 px, landmask2 0).
+  Assets eerst in Blender bekeken (`render_collection.py` met schaal): vlechthek te open -> 15 rijen; in het spel:
+  grafheuvels leken keien -> lager, kleinere kluiten, MI_Graf donkerder. Stenen kruizen kwamen er eerst niet uit
+  (voorwaarde te streng) -> vaste band. Droge test van de planning zonder Unreal (unittest.mock voor `unreal`).
+  GPU 15,14 ms, 60 fps (`docs/perf/2026-11-20_1331_*.md`).
+- Volgende: stap 7 is af; volgende open punt: "Stap 3 naar 60 fps los" of stap 8 (keuze gebruiker).
 
 ---
 

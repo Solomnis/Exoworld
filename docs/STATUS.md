@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Kerkhof** (zie `docs/lookdev/kerkhof_7d_spel.jpg`): rond de Sint-Andreaskerk ligt nu een kerkhof met gras,
+  houten kruizen en grafplanken, verse graven, een paar zerken en een stenen kruis, een vlechthek en twee hekpoorten (aan
+  de Markt en bij het zuidportaal). Een muur kwam pas rond 1600 (zie `docs/research/KERKHOF_1535.md`). Klopt het beeld?
 - (2026-11-20) **Markt diverser** (zie `docs/lookdev/markt_7a2_waren.jpg`): nieuw zijn een kruidenkraam (hangende kruiden,
   uienstrengen, koperen pannen), pluimvee (kippenkooien, manden eieren), fruit (appels, handkar), klompen, manden en touw.
   Genoeg variatie, of mis je nog iets (bv. vlees/worst, wol, ijzerwaren)?
@@ -283,6 +286,11 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 **Stand 2026-11-20 (sessie 36, vervolg 4):** feedback verwerkt: 7a3 regenstrepen v2 en 7a2 Markt diverser klaar. Opnieuw markt:
 `market_1535.py` -> export Market_1535.blend -> editor `setup_hattem_market.py --quit`. Snel een model bekijken zonder Unreal:
 `Tools/Scripts/render_collection.py` (Blender Workbench-render van één collectie). **Volgende:** 7d kerkomgeving.
+**Stand 2026-11-20 (sessie 36, vervolg 5):** **7d kerkhof** klaar; daarmee is stap 7 af. Opnieuw: `python
+Tools/Terrain/build_hattem_blockout.py` -> `build_hattem_landmask.py` + `build_hattem_groundmask3.py` -> `kerkhof_1535.py` ->
+export Kerkhof_1535.blend -> editor apart `setup_landscape_material.py`, dan `setup_hattem_kerkhof.py --quit`.
+**Volgende:** roadmap stap 8 van de huizen ("laatste 10 %": Fab-kit of handwerk) is een keuze; het eerstvolgende open
+punt bovenaan fase 2 is "Stap 3 naar 60 fps los" (uitgesteld tot na de modulaire huizen, die nu klaar zijn).
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
 @Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames
