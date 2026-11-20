@@ -46,6 +46,7 @@ LEAD = "MI_Lood"
 DECAL_REGEN = "MI_Decal_Regen"     # mesh-decal (Tools/Unreal/setup_decals.py, texture Tools/Textures/make_decals.py)
 DECAL_ROET = "MI_Decal_Roet"       # decals v2 (2026-11-19): roet boven deuren (A/B licht, C/D zwaar)
 DECAL_HERSTEL = "MI_Decal_Herstel" # decals v2: herstelplek in baksteen (vlek in de bovenste HERSTEL_H van de cel)
+DECAL_MODDER = "MI_Decal_Modder"   # set dressing (2026-11-19): vertrapte modder voor de deur (grondvlak)
 DECAL_CELLS = 4                    # varianten naast elkaar in de atlas
 VC = "Verwering"
 AGE = 0.55
@@ -725,6 +726,68 @@ def build_decal(name, mat, cell):
     return coll, 2
 
 
+def build_ground_decal(name, mat, cell):
+    """Grondvlak (set dressing, 2026-11-19): plat vlak z = 0 (normaal +z), 1 x 1 m, nulpunt in het midden; de plaatsing
+    schaalt x/y en zet het op de grond (setup_hattem_deco.py, lijntest). Materiaal Modulate met 'NaarCamera' (setup_decals)."""
+    me = bpy.data.meshes.new(f"SM_Kit_{name}_{mat}")
+    u0, u1 = cell / DECAL_CELLS, (cell + 1) / DECAL_CELLS
+    me.from_pydata([(-0.5, -0.5, 0.0), (0.5, -0.5, 0.0), (0.5, 0.5, 0.0), (-0.5, 0.5, 0.0)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name="UVMap")
+    for li, (uu, vv) in enumerate(((u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0))):
+        uv.data[li].uv = (uu, vv)
+    me.materials.append(MATS[mat])
+    me.update()
+    coll = bpy.data.collections.new(f"SM_Kit_{name}")
+    bpy.context.scene.collection.children.link(coll)
+    coll["ew_nanite"] = False
+    ob = bpy.data.objects.new(me.name, me)
+    coll.objects.link(ob)
+    if me.polygons[0].normal.z < 0:
+        me.flip_normals()
+    return coll, 2
+
+
+def build_brandhout(name, width, rows, seed):
+    """Houtstapel tegen de gevel (set dressing, 2026-11-19): gekloofde blokken (kwart, half, rond) liggend langs X met de
+    kopse kanten naar de straat, op twee onderleggers, tussen twee staken. Nulpunt: midden tegen de muur (x = 0), op de
+    grond; x 0 .. ~0,42, y -width/2 .. width/2, hoogte ~0,06 + rows x 0,14."""
+    k = Kit(seed)
+    rng = k.rng
+    for x in (0.08, 0.34):                                                     # onderleggers
+        k.plank((x, -width / 2, 0.035), (x, width / 2, 0.035), 0.07, 0.06, up=(0, 0, 1))
+    z = 0.065
+    for r in range(rows):
+        y = -width / 2 + 0.01
+        top = z
+        while y < width / 2 - 0.09:
+            rad = rng.uniform(0.05, 0.08)
+            a0 = rng.uniform(0, 2 * math.pi)
+            kind = rng.random()
+            if kind < 0.4:                                                     # kwart: wig met schors op de boog
+                sec = [(0.0, 0.0)] + [(1.5 * rad * math.cos(a0 + i * math.pi / 8), 1.5 * rad * math.sin(a0 + i * math.pi / 8))
+                                      for i in range(5)]
+            elif kind < 0.75:                                                  # half
+                sec = [(rad * 1.2 * math.cos(a0 + i * math.pi / 6), rad * 1.2 * math.sin(a0 + i * math.pi / 6)) for i in range(7)]
+            else:                                                              # rond
+                sec = [(rad * math.cos(a0 + i * math.pi / 4), rad * math.sin(a0 + i * math.pi / 4)) for i in range(8)]
+            ys = [q[0] for q in sec]
+            zs = [q[1] for q in sec]
+            dy, dz = y - min(ys), z - min(zs) + rng.uniform(-0.01, 0.0)
+            if dy + max(ys) > width / 2:
+                break
+            x0, x1 = rng.uniform(0.0, 0.03), rng.uniform(0.36, 0.43)
+            k.hull(BEAM, [(xx, yy + dy, zz + dz) for xx in (x0, x1) for yy, zz in sec])
+            y = dy + max(ys) + rng.uniform(0.003, 0.012)
+            top = max(top, dz + max(zs))
+        z = z + 0.135 + rng.uniform(-0.01, 0.01)
+    hgt = z + 0.08
+    for s in (-1, 1):                                                          # staken aan de zijkanten
+        yy = s * (width / 2 + 0.035)
+        for x in (0.06, 0.36):
+            k.plank((x, yy, -0.05), (x, yy, hgt), 0.05, 0.05, up=(1, 0, 0))
+    return to_collection(k, name, dirt_h=0.25)
+
+
 MATS = {}
 
 
@@ -733,7 +796,8 @@ def build(out=OUT):
     for nm, rgb in ((BEAM, (0.28, 0.21, 0.15)), (GLASS, (0.05, 0.07, 0.06)), (IRON, (0.1, 0.1, 0.11)),
                     (STONE, (0.62, 0.55, 0.42)), (LEAD, (0.11, 0.115, 0.12)),
                     (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14)), (DECAL_REGEN, (0.12, 0.1, 0.08)),
-                    (DECAL_ROET, (0.03, 0.03, 0.03)), (DECAL_HERSTEL, (0.5, 0.25, 0.2))):
+                    (DECAL_ROET, (0.03, 0.03, 0.03)), (DECAL_HERSTEL, (0.5, 0.25, 0.2)),
+                    (DECAL_MODDER, (0.1, 0.08, 0.05))):
         MATS[nm] = material(nm, rgb)
     parts = []
     for i, kind in enumerate(("Lelie", "S", "Staaf")):
@@ -750,6 +814,9 @@ def build(out=OUT):
         parts.append(build_decal(f"Decal_Regen_{'ABCD'[i]}", DECAL_REGEN, i))
         parts.append(build_decal(f"Decal_Roet_{'ABCD'[i]}", DECAL_ROET, i))
         parts.append(build_decal(f"Decal_Herstel_{'ABCD'[i]}", DECAL_HERSTEL, i))
+        parts.append(build_ground_decal(f"Decal_Modder_{'ABCD'[i]}", DECAL_MODDER, i))
+    parts.append(build_brandhout("Brandhout_A", 1.3, 6, 440))           # set dressing: houtstapels tegen de gevel
+    parts.append(build_brandhout("Brandhout_B", 0.9, 4, 441))
     report = [(c.name, t) for c, t in parts]
     for i, (name, (style, w, h)) in enumerate(WINDOWS.items()):
         coll, tris = build_window(name, style, w, h, 100 + i)

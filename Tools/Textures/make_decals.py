@@ -171,6 +171,44 @@ def herstel_cell(seed):
     return np.dstack([np.clip(rgb, 0, 1), a])
 
 
+def modder_cell(seed):
+    """Vertrapte modder voor een deur (set dressing, 2026-11-19): grondvlak 1 x 1 m (512 x 512), +y = langs de gevel.
+    Een onregelmatige vlek die naar de randen uitloopt, donkerder (natter) in het midden en in een paar plasjes,
+    met sleepsporen van voeten naar de straat (+x). Modulate: alleen donkerder."""
+    S = 512
+    rng = np.random.default_rng(seed)
+
+    def noise(sigma):
+        n = ndimage.gaussian_filter(rng.standard_normal((S, S)), sigma, mode="reflect")
+        return n / (np.abs(n).max() + 1e-6)
+
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    u, v = xx / S - 0.5, yy / S - 0.5
+    r = np.sqrt((u / 0.46) ** 2 + (v / 0.42) ** 2)
+    shape = smoothstep(1.0, 0.45, r + 0.25 * noise(30) + 0.1 * noise(8))
+    wet = smoothstep(0.75, 0.1, r + 0.3 * noise(22))
+    puddle = np.zeros((S, S), np.float32)
+    for _ in range(rng.integers(1, 4)):
+        cx, cy, rr = rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25), rng.uniform(0.04, 0.1)
+        d = np.sqrt((u - cx) ** 2 + ((v - cy) * 1.4) ** 2) / rr + 0.35 * noise(10)
+        puddle = np.maximum(puddle, smoothstep(1.0, 0.6, d))
+    tracks = np.zeros((S, S), np.float32)
+    for _ in range(rng.integers(3, 6)):                     # sleepsporen dwars op de gevel (langs u)
+        v0 = rng.uniform(-0.3, 0.3)
+        w = rng.uniform(0.02, 0.05)
+        vc = v0 + 0.04 * noise(60)[:, :1].T
+        tracks = np.maximum(tracks, np.exp(-((v - vc) / w) ** 2) * smoothstep(0.5, -0.2, u) * rng.uniform(0.4, 0.8))
+    breakup = np.clip(0.75 + 0.25 * noise(4) + 0.25 * noise(16), 0, 1)
+    # v2 (spel 2026-11-20: nauwelijks te zien): dekking en donkerte omhoog
+    a = np.clip(np.maximum(shape * (0.65 + 0.3 * wet), tracks * shape) * breakup + puddle * 0.25, 0, 0.92)
+    dry = np.array([0.24, 0.20, 0.15])              # vermenigvuldiger 0,48/0,4/0,3: bruiner, donkerder
+    wetc = np.array([0.13, 0.11, 0.08])
+    k = np.clip(wet * 0.7 + puddle, 0, 1)[..., None]
+    rgb = dry * (1 - k) + wetc * k
+    rgb = rgb * (0.85 + 0.3 * (0.5 + 0.5 * noise(6)))[..., None]
+    return np.dstack([np.clip(rgb, 0, 1), a])
+
+
 def save_atlas(atlas, name):
     lin = atlas[..., :3]
     srgb = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - 0.055)
@@ -185,6 +223,7 @@ def main():
     # decals v2 (2026-11-19): A/B licht (gewone huizen), C/D zwaar (herberg, smidse)
     save_atlas(np.concatenate([roet_cell(2535 + 17 * i, i >= 2) for i in range(CELLS)], axis=1), "roet_atlas.png")
     save_atlas(np.concatenate([herstel_cell(3535 + 17 * i) for i in range(CELLS)], axis=1), "herstel_atlas.png")
+    save_atlas(np.concatenate([modder_cell(4535 + 17 * i) for i in range(CELLS)], axis=1), "modder_atlas.png")
 
 
 if __name__ == "__main__":

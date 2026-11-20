@@ -32,7 +32,9 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 DECALS = [("MI_Decal_Regen", "regen_atlas.png", "T_Decal_Regen", 1.0, 0.82),
           # decals v2 (2026-11-19, roadmap 4b): roet boven deuren, herstelplekken in baksteen
           ("MI_Decal_Roet", "roet_atlas.png", "T_Decal_Roet", 1.0, 0.0),
-          ("MI_Decal_Herstel", "herstel_atlas.png", "T_Decal_Herstel", 1.0, 0.0)]
+          ("MI_Decal_Herstel", "herstel_atlas.png", "T_Decal_Herstel", 1.0, 0.0),
+          # set dressing (2026-11-19): vertrapte modder voor de deur (grondvlak, setup_hattem_deco.py)
+          ("MI_Decal_Modder", "modder_atlas.png", "T_Decal_Modder", 1.0, 0.0)]
 
 
 def import_texture(src, name):

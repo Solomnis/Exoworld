@@ -245,6 +245,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
+eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
+@Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames
+(`Saved/ew_cams_deco.py` -> `Saved/ew_cams_deco.txt`) en een meting. De vorige poging bleef hangen op "Waiting for
+ZenServer" (geheugendruk; Claude Code stopte de wachttaak).
 **Stand 2026-11-19 (sessie 35, vervolg):** roadmap 4c klaar: zandsteen-trim-sheet (`gen_trim_steen.py`) op dorpels,
 plinten en afdekplaten (`trim_uv` in hattem_houses.py, MI_ZandsteenTrim, `VerschuifV` 0,5 tegen de V-omkering van de FBX).
 Opnieuw: `python Tools/Textures/gen_trim_steen.py` -> editor `setup_building_materials.py` -> `hattem_houses.py --kit all`

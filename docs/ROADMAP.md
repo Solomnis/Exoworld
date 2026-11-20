@@ -490,6 +490,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 Ook de zoutrand van de vochtrand rustiger (was van dichtbij witte krabbels). GPU 15,16-15,58 ms (was
                 15,00; spreiding tussen twee runs 0,4 ms). Vel `docs/lookdev/trim_steen_spel.jpg`.*
             6.  [ ] Set dressing rond de huizen (regenton, brandhout, bankje, uithangbord, onkruid, modder bij de deur).
+                *Bezig 2026-11-20: `hattem_houses.py` dress() -> `huizen_deco.json` (voorgevel: modder voor elke deur, regenton
+                ~1/3, houtstapel ~1/4 (+ hakblok), bank ~0,3, plukjes onkruid (gras, paardenbloem, speenkruid) langs de voet;
+                niet voor deur/stoep/kelderluik; geen rng). Nieuw in de bouwset: `SM_Kit_Brandhout_A/B`,
+                `SM_Kit_Decal_Modder_A..D` (grondvlak, MI_Decal_Modder). `Tools/Unreal/setup_hattem_deco.py`: lijntest
+                naar de grond; ton/bank/hout als actors met botsing, onkruid/modder als instanties per huis
+                (AEWModularBuilding). Uithangborden bestonden al (c.sign, ~8 % + herberg). Eerste versie in het spel
+                bekeken (ton, bank, hout staan goed); onkruid was te klein en modder te zwak -> aangepast (3607 stuks),
+                die run nog niet gedraaid (geheugendruk).*
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
             (`setup_hattem_walls.py` wisselt ze af), kantelen ongelijk hoog en ~1 op 6 half afgebrokkeld, scheve

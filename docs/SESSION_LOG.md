@@ -37,6 +37,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   meters de V-omkering van de FBX-import meenemen. Zoutrand v2: 0,3 i.p.v. 0,55 en breder/zachter.
 - Meting: GPU 15,58 en 15,16 ms (twee runs; was 15,00) -> binnen de ruis (`docs/perf/2026-11-19_2348/2350_*.md`).
 - Volgende: roadmap 6 (set dressing rond de huizen).
+- **Set dressing (roadmap 6, begonnen 2026-11-20):** dress() in hattem_houses.py (eigen random.Random per keuze; een
+  lineaire hash koppelde opeenvolgende keuzes: alleen gras, nooit houtstapel B), `huizen_deco.json`, `setup_hattem_deco.py`
+  (lijntest; stukken > 0,5 m van het huisnulpunt vallen weg: 70 van 1194). Brandnetels zijn nooit geïmporteerd ->
+  GrassMedium01/Dandelion01/Celandine01; die meshes zijn maar ~14 cm hoog -> plukjes van 2-3 op schaal 1,2-2.
+  Eerste run: ton/bank/hout goed op de grond; modder te zwak. Tweede run hing op "Waiting for ZenServer" (geheugendruk);
+  mijn wachtlus (550 s) startte intussen de opnames al -> twee editors tegelijk. Les: wachten op het proces, niet op tijd.
 
 ---
 

@@ -60,6 +60,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "Art/Terrain/Hattem_1535/blockout.json"
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Huizen.blend"
 PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetprints, weggelaten panden, tuinen
+DECO_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_deco.json"  # set dressing per huis (Tools/Unreal/setup_hattem_deco.py)
 KIT_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_kit.json"   # bouwset: per huis de plekken van kozijnen/luiken/deuren
 # Huizen met de bouwset (proef 2026-11-18, vakwerk met leem; zie docs/DECISIONS.md). '--kit all' of '--kit id,id' overschrijft.
 KIT_HOUSES = {"all"}                          # proef was 005835, 005886, 005829, 005939
@@ -948,6 +949,9 @@ def make_plan(h, expo):
     c.openings = []                               # v3: (frame^-1, y0, y1, z0, z1, diepte) uitsparingen in baksteen
     c.soot = []                                   # (punt, straal, sterkte)
     c.herstel = []                                # decals v2: kandidaat-herstelplekken (zie resolve_herstel)
+    c.deco = []                                   # set dressing: (asset, Matrix, schaal, botsing) in huiscoördinaten
+    c.doors_g = []                                # deuren op de begane grond: (frame, y, breedte)
+    c.blocked = []                                # stukken gevel waar niets mag staan: (frame, y0, y1) (kelderluik)
     c.xcuts = []
     return c
 
@@ -1094,6 +1098,8 @@ def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
         c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15, REC + 0.02))
     _door(p, c, yc, w, h, kind, z0)
     p.frame = base
+    if z0 < 0.6:
+        c.doors_g.append((kit_frame(p).copy(), yc, w))
     if c.kit_on and z0 < 0.6:                         # decals v2: roet boven deuren op de begane grond (geen rng)
         hh = (int(c.id) * 37 + len(c.kit) * 11) % 100
         strong = c.role in ("herberg", "smidse")
@@ -1180,6 +1186,7 @@ def stoep(p, c, yc, w, steps, mat):
 
 def cellar(p, c, yc, brick_wall):
     """Kelderluik (twee schuine luiken tegen de gevel in een bakstenen rand) + kelderraampje met tralies."""
+    c.blocked.append((kit_frame(p).copy(), yc - 0.8, yc + 0.8))
     w = 1.0
     p.box(c.brick, 0.0, 0.9, yc - w / 2 - 0.12, yc + w / 2 + 0.12, -0.3, 0.08)
     for s in (-1, 1):
@@ -1945,6 +1952,7 @@ def house(h, fp):
             bpy.data.meshes.remove(me)
         plans.append((c, (dx, dy + off)))
         c.kit = [(nm, Matrix.Translation((dx, dy + off, 0.0)) @ M, sc) for nm, M, sc in c.kit]
+        c.deco = [(nm, Matrix.Translation((dx, dy + off, 0.0)) @ M, sc, cl) for nm, M, sc, cl in c.deco]
     if flip:
         for bm in merged.bms.values():
             bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi, 3, "Z"))
@@ -1952,6 +1960,7 @@ def house(h, fp):
         for c, _ in plans:
             c.flip = True
             c.kit = [(nm, Matrix.Rotation(math.pi, 4, "Z") @ M, sc) for nm, M, sc in c.kit]
+            c.deco = [(nm, Matrix.Rotation(math.pi, 4, "Z") @ M, sc, cl) for nm, M, sc, cl in c.deco]
     for g in fp.get("gardens", []):
         garden(merged, plans[0][0], g)
     return merged, plans
@@ -2071,8 +2080,113 @@ def house_one(h, expo):
     elif c.expo["b"]:
         back_openings(p, c, c.xb, min(E, c.gf + 0.5))
     resolve_herstel(c)
+    dress(c)
     finalize(p, c)
     return p, c
+
+
+DECO_PROP = "/Game/Exoworld/Era1500/Props/"
+DECO_KIT = "/Game/Exoworld/Era1500/Architecture/"
+DECO_VEG = "/Game/Exoworld/Shared/Vegetation/"
+
+
+def dress(c):
+    """Set dressing voor de voorgevel (roadmap 6, 2026-11-19): modder voor elke deur op de begane grond, en in de vrije
+    stukken langs de gevel (niet voor deur/stoep of kelderluik) een regenton, een houtstapel (met hakblok), een bank en
+    onkruid langs de voet. Keuzes uit een hash van het huis-id (geen rng: de huizen zelf blijven bit-gelijk). Hoogte en
+    botsing regelt Tools/Unreal/setup_hattem_deco.py (lijntest naar de grond)."""
+    if not c.kit_on or c.role == "smidse":
+        return
+    F0 = Matrix.Translation((c.xf, 0.0, 0.0))
+    hid = int(c.id)
+
+    def hsh(k):                       # eigen reeks per keuze (een lineaire hash koppelde opeenvolgende keuzes)
+        return random.Random(hid * 7919 + k * 104729).random()
+
+    def put(asset, x, y, yaw=0.0, sc=(1.0, 1.0, 1.0), collide=True):
+        c.deco.append((asset, F0 @ Matrix.Translation((x, y, 0.0)) @ Matrix.Rotation(yaw, 4, "Z"), sc, collide))
+
+    free = [(-c.hw + 0.2, c.hw - 0.2)]
+
+    def cut(a, b):
+        nonlocal free
+        out = []
+        for lo, hi in free:
+            if b <= lo or a >= hi:
+                out.append((lo, hi))
+                continue
+            if a > lo:
+                out.append((lo, a))
+            if b < hi:
+                out.append((b, hi))
+        free = [(lo, hi) for lo, hi in out if hi - lo > 0.05]
+
+    def take(length, k):
+        """Een stuk van 'length' m aan het eind van een vrij stuk (afwisselend links/rechts); geeft het midden of None."""
+        fits = [(lo, hi) for lo, hi in free if hi - lo >= length]
+        if not fits:
+            return None
+        lo, hi = fits[int(hsh(k) * len(fits)) % len(fits)]
+        y = lo + length / 2 if hsh(k + 1) < 0.5 else hi - length / 2
+        cut(y - length / 2, y + length / 2)
+        return y
+
+    for i, (F, yc, w) in enumerate(c.doors_g):
+        if not _same_frame(F, F0):
+            continue
+        cut(yc - w / 2 - 0.5, yc + w / 2 + 0.5)
+        sx = 1.0 + 0.4 * hsh(10 + i)
+        put(f"{DECO_KIT}SM_Kit_Decal_Modder_{'ABCD'[int(hsh(20 + i) * 4)]}", 0.35 + 0.38 * c.steps + sx / 2 - 0.3, yc,
+            math.pi * (hsh(30 + i) < 0.5), (sx, w + 0.7 + 0.4 * hsh(40 + i), 1.0), collide=False)
+    for F, a, b in c.blocked:
+        if _same_frame(F, F0):
+            cut(a, b)
+    weed_free = list(free)                    # onkruid groeit ook rond ton/bank/hout, alleen niet voor deur en kelderluik
+    edges = [yy for F, yc, w in c.doors_g if _same_frame(F, F0) for yy in (yc - w / 2 - 0.42, yc + w / 2 + 0.42)]
+    if hsh(2) < 0.35:                                                           # regenton
+        y = take(0.8, 3)
+        if y is not None:
+            put(f"{DECO_PROP}SM_Prop_Ton", 0.45, y, hsh(4) * 6.283)
+    if hsh(5) < 0.25:                                                           # houtstapel (+ hakblok)
+        big = hsh(6) < 0.5
+        y = take(1.45 if big else 1.05, 7)
+        if y is not None:
+            put(f"{DECO_KIT}SM_Kit_Brandhout_{'A' if big else 'B'}", 0.14, y)
+            if hsh(8) < 0.5:
+                y2 = take(0.6, 9)
+                if y2 is not None:
+                    put(f"{DECO_PROP}SM_Prop_Hakblok", 0.55, y2, hsh(11) * 6.283)
+    if c.role not in ("herberg", "pakhuis") and hsh(12) < 0.3:                  # bank tegen de gevel
+        y = take(1.8, 13)
+        if y is not None:
+            put(f"{DECO_PROP}SM_Prop_Bank", 0.32, y)
+    k = 100                                   # onkruid langs de voet: plukjes van 2-3 (de meshes zijn maar ~14 cm hoog)
+
+    def clump(y):
+        nonlocal k
+        for j in range(2 + int(hsh(k) * 2)):
+            k += 9
+            t = hsh(k + 1)
+            if t < 0.6:
+                asset = f"{DECO_VEG}SM_Veg_GrassMedium01_{1 + int(hsh(k + 2) * 16):02d}"
+            elif t < 0.85:
+                asset = f"{DECO_VEG}SM_Veg_Dandelion01_{1 + int(hsh(k + 2) * 5):02d}"
+            else:
+                asset = f"{DECO_VEG}SM_Veg_Celandine01_{1 + int(hsh(k + 2) * 5):02d}"
+            sc = 1.2 + 0.8 * hsh(k + 4)
+            put(asset, 0.1 + 0.14 * hsh(k + 5), y + (hsh(k + 3) - 0.5) * 0.25, hsh(k + 6) * 6.283, (sc, sc, sc),
+                collide=False)
+    for lo, hi in weed_free:
+        y = lo + 0.05 + 0.3 * hsh(k)
+        while y < hi - 0.05:
+            k += 31
+            if hsh(k) < 0.6:
+                clump(y)
+            y += 0.3 + 0.5 * hsh(k + 7)
+    for y in edges:                           # naast de stoep/deur
+        k += 31
+        if -c.hw + 0.2 < y < c.hw - 0.2 and hsh(k) < 0.7:
+            clump(y)
 
 
 def _same_frame(a, b):
@@ -2340,6 +2454,8 @@ def build(max_n=None, only=None, out=OUT):
     stats = {}
     kit_data = json.loads(KIT_JSON.read_text(encoding="utf-8")) if KIT_JSON.exists() else {}
     kit_data.pop("_uitleg", None)
+    deco_data = json.loads(DECO_JSON.read_text(encoding="utf-8")) if DECO_JSON.exists() else {}
+    deco_data.pop("_uitleg", None)
     for h in houses:
         coll = bpy.data.collections.new(f"SM_Huis_{h['id'][-6:]}")
         bpy.context.scene.collection.children.link(coll)
@@ -2358,6 +2474,13 @@ def build(max_n=None, only=None, out=OUT):
             kit_data[coll.name] = pieces
         else:
             kit_data.pop(coll.name, None)
+        deco = [{"m": nm, "t": [round(v, 4) for v in M.translation], "x": [round(v, 5) for v in M.col[0][:3]],
+                 "z": [round(v, 5) for v in M.col[2][:3]], "s": [round(v, 4) for v in sc], "c": int(cl)}
+                for c, _ in plans for nm, M, sc, cl in c.deco]
+        if deco:
+            deco_data[coll.name] = deco
+        else:
+            deco_data.pop(coll.name, None)
         coll["ew_plan"] = " + ".join(f"{c.facade}|{c.roof}|{c.storeys} lagen|{c.role or '-'}|deur={c.door_kind}|"
                                      f"vrij={''.join(k for k in 'lrb' if c.expo[k])}|ouderdom={c.age}" for c, _ in plans)
     KIT_JSON.write_text(json.dumps({"_uitleg": "hattem_houses.py: per huis de bouwset-onderdelen (kit_houses_1535.py); "
@@ -2365,6 +2488,11 @@ def build(max_n=None, only=None, out=OUT):
                                     "s = schaal langs de eigen x, y en z (rek naar de echte maat)",
                                     **dict(sorted(kit_data.items()))}, indent=0), encoding="utf-8")
     print(f"[EW] bouwset: {sum(len(v) for v in kit_data.values())} onderdelen op {len(kit_data)} huizen -> {KIT_JSON}")
+    DECO_JSON.write_text(json.dumps({"_uitleg": "hattem_houses.py dress(): set dressing per huis; m = Unreal-pad, t/x/z "
+                                     "zoals huizen_kit.json, s = schaal, c = botsing; hoogte via lijntest in "
+                                     "Tools/Unreal/setup_hattem_deco.py", **dict(sorted(deco_data.items()))}, indent=0),
+                         encoding="utf-8")
+    print(f"[EW] set dressing: {sum(len(v) for v in deco_data.values())} stuks bij {len(deco_data)} huizen -> {DECO_JSON}")
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
     print(f"[EW] {len(houses)} huizen -> {out} in {time.time() - t0:.0f} s; gevels: {stats}")
