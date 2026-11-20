@@ -85,7 +85,8 @@ def weer_lib():
 
 # natheid per oppervlak: (gevoeligheid = hoeveel donkerder, glans = hoeveel gladder); standaard (1, 1)
 NAT = {"Riet": (1.0, 0.25), "Linnen": (0.9, 0.15), "IJzer": (0.15, 0.9), "Leien": (0.6, 1.0), "Pannen": (0.9, 0.9),
-       "Eiken": (0.9, 0.6), "Leem": (1.0, 0.5), "Eikenbalk": (0.9, 0.6), "Kalk": (1.0, 0.4)}
+       "Eiken": (0.9, 0.6), "Leem": (1.0, 0.5), "Eikenbalk": (0.9, 0.6), "Kalk": (1.0, 0.4),
+       "Schors": (1.0, 0.4), "Kopshout": (1.0, 0.5)}
 
 
 # --- verwering (HLSL voor Custom-knopen; ingangen zie verwering()) -------------------------------------------------
@@ -594,6 +595,11 @@ PHOTO = {
     # v3 (Tools/Textures/gen_trim_1535.py, ImageMagick): balken met de nerf in de lengte, witgekalkt leem
     "Eikenbalk": ((1.0, 1.14, 1.34), None),          # grijzer: onbehandeld eiken verweert zilvergrijs (referentie)
     "Kalk": ((0.95, 0.93, 0.88), None),
+    # brandhout/hakblok (set dressing, 2026-11-20): eikenschors (Schors-map, sources 'dir') en de kopshout-atlas
+    # (Tools/Textures/gen_kopshout.py; UV per blok, verschuiving alleen in hele bladen)
+    # eerste versie in het spel (2026-11-20): kopse kanten te licht/zalm, schors te bleek en groen -> donkerder, grijzer
+    "Schors": ((0.5, 0.47, 0.44), None),
+    "Kopshout": ((0.9, 0.85, 0.72), None),         # minder blauw: tegen de roze zweem van de hemel
 }
 GEN_NAMES = ("Baksteen_Klein", "Baksteen_Groot", "Riet", "Pannen", "Tufsteen", "Leien", "Zandsteen", "IJzer", "Aardewerk",
              "Linnen", "Lood")
@@ -611,7 +617,7 @@ def photo_textures(sources):
         if not info:
             unreal.log_warning(f"[EW] fotoscan {layer} niet in sources.json (download_building_textures.py); gegenereerd")
             continue
-        folder = BOUW / info["id"]
+        folder = (BOUW / info["dir"]).resolve() if "dir" in info else BOUW / info["id"]
         files = {k: folder / f"{info['id']}_{short}_2k.jpg" for k, short in (("D", "diff"), ("N", "nor_dx"), ("ARM", "arm"))}
         if not all(f.exists() for f in files.values()):
             unreal.log_warning(f"[EW] fotoscan {info['id']} ontbreekt op schijf; {layer} gegenereerd")
@@ -653,7 +659,7 @@ def main():
     for layer, (tex, size, tint) in photo.items():
         # trim sheet: verschuiving per huis alleen in hele bladen (Module = blad), anders schuiven de stroken
         instance(f"MI_{layer}", master, tex, size, tint, nat=NAT.get(layer, (1.0, 1.0)),
-                 module=size if layer == "ZandsteenTrim" else (0.0, 0.0))
+                 module=size if layer in ("ZandsteenTrim", "Kopshout") else (0.0, 0.0))
     if "Eiken" not in photo or "Leem" not in photo:
         unreal.log_error("[EW] MI_Eiken/MI_Leem hebben geen texture: draai Tools/Textures/download_building_textures.py")
     unreal.log_warning(f"[EW] fotoscans: {sorted(photo)}; gegenereerd: {sorted(gen)}")

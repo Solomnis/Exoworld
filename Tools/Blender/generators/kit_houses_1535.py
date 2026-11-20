@@ -47,6 +47,8 @@ DECAL_REGEN = "MI_Decal_Regen"     # mesh-decal (Tools/Unreal/setup_decals.py, t
 DECAL_ROET = "MI_Decal_Roet"       # decals v2 (2026-11-19): roet boven deuren (A/B licht, C/D zwaar)
 DECAL_HERSTEL = "MI_Decal_Herstel" # decals v2: herstelplek in baksteen (vlek in de bovenste HERSTEL_H van de cel)
 DECAL_MODDER = "MI_Decal_Modder"   # set dressing (2026-11-19): vertrapte modder voor de deur (grondvlak)
+SCHORS, KOPS = "MI_Schors", "MI_Kopshout"   # brandhout (2026-11-20): eikenschors, kopse kanten (Tools/Textures/gen_kopshout.py)
+KOPS_DISC, KOPS_CELL = 0.2, 0.5             # m: straal van een schijf in de atlas, maat van een cel (blad 1 m, 2 x 2)
 DECAL_CELLS = 4                    # varianten naast elkaar in de atlas
 VC = "Verwering"
 AGE = 0.55
@@ -150,8 +152,9 @@ class Kit:
             self.bms[mat] = bmesh.new()
         return self.bms[mat]
 
-    def add(self, mat, src, uv=None):
-        bmesh.ops.recalc_face_normals(src, faces=src.faces)
+    def add(self, mat, src, uv=None, recalc=True):
+        if recalc:                                  # open stukken (los gezet per materiaal) houden hun eigen richting
+            bmesh.ops.recalc_face_normals(src, faces=src.faces)
         if uv == "box":
             src.normal_update()
             box_uv(src)
@@ -747,10 +750,39 @@ def build_ground_decal(name, mat, cell):
     return coll, 2
 
 
+def log_block(k, sec, bark, xa, xb, cell):
+    """Eén blok brandhout langs X. sec: [(y, z)] tegen de klok in, hart van de stam op (0, 0) (al verschoven: zie
+    build_brandhout); bark[i]: zijde sec[i] -> sec[i+1] is schors (anders splijtvlak). xa/xb(y, z): x van de twee kopse
+    kanten (schuin gezaagd/gehakt). cell: (cu, cv, s): UV-midden van de atlascel en schaal (hart -> midden, straal -> DISC)."""
+    n = len(sec)
+    pith_y, pith_z, cu, cv, sc = cell
+    groups = {SCHORS: bmesh.new(), BEAM: bmesh.new(), KOPS: bmesh.new()}
+    for i in range(n):
+        (y0, z0), (y1, z1) = sec[i], sec[(i + 1) % n]
+        bm = groups[SCHORS if bark[i] else BEAM]
+        vs = [bm.verts.new((xa(y0, z0), y0, z0)), bm.verts.new((xa(y1, z1), y1, z1)),
+              bm.verts.new((xb(y1, z1), y1, z1)), bm.verts.new((xb(y0, z0), y0, z0))]
+        bm.faces.new(vs)                                     # volgorde geeft de normaal naar buiten (sec tegen de klok in)
+    bm = groups[KOPS]
+    uv = bm.loops.layers.uv.verify()
+    for fx, order in ((xb, sec), (xa, list(reversed(sec)))):
+        f = bm.faces.new([bm.verts.new((fx(y, z), y, z)) for y, z in order])
+        for loop in f.loops:
+            co = loop.vert.co
+            loop[uv].uv = (cu + (co.y - pith_y) * sc, cv + (co.z - pith_z) * sc)
+    for mat, bm in groups.items():
+        if bm.faces:
+            k.add(mat, bm, uv=None if mat == KOPS else "box", recalc=False)
+        else:
+            bm.free()
+
+
 def build_brandhout(name, width, rows, seed):
-    """Houtstapel tegen de gevel (set dressing, 2026-11-19): gekloofde blokken (kwart, half, rond) liggend langs X met de
-    kopse kanten naar de straat, op twee onderleggers, tussen twee staken. Nulpunt: midden tegen de muur (x = 0), op de
-    grond; x 0 .. ~0,42, y -width/2 .. width/2, hoogte ~0,06 + rows x 0,14."""
+    """Houtstapel tegen de gevel (set dressing, 2026-11-19; v2 2026-11-20): gekloofde blokken (kwart, half, rond) liggend
+    langs X met de kopse kanten naar de straat, op twee onderleggers, tussen twee staken. v2: schors (MI_Schors) op de
+    bolle kant, splijtvlakken eiken, kopse kanten met jaarringen (MI_Kopshout, hart van het blok op het hart van een
+    schijf in de atlas), ronde kant uit 8-14 facetten met ruwe schors, schuin gehakte uiteinden.
+    Nulpunt: midden tegen de muur (x = 0), op de grond; x 0 .. ~0,43, y -width/2 .. width/2, hoogte ~0,06 + rows x 0,14."""
     k = Kit(seed)
     rng = k.rng
     for x in (0.08, 0.34):                                                     # onderleggers
@@ -758,27 +790,41 @@ def build_brandhout(name, width, rows, seed):
     z = 0.065
     for r in range(rows):
         y = -width / 2 + 0.01
-        top = z
         while y < width / 2 - 0.09:
             rad = rng.uniform(0.05, 0.08)
             a0 = rng.uniform(0, 2 * math.pi)
             kind = rng.random()
-            if kind < 0.4:                                                     # kwart: wig met schors op de boog
-                sec = [(0.0, 0.0)] + [(1.5 * rad * math.cos(a0 + i * math.pi / 8), 1.5 * rad * math.sin(a0 + i * math.pi / 8))
-                                      for i in range(5)]
-            elif kind < 0.75:                                                  # half
-                sec = [(rad * 1.2 * math.cos(a0 + i * math.pi / 6), rad * 1.2 * math.sin(a0 + i * math.pi / 6)) for i in range(7)]
+
+            def arc(r0, t0, t1, segs):
+                return [(r0 * (1 + rng.uniform(-0.035, 0.035)) * math.cos(t0 + (t1 - t0) * i / segs),
+                         r0 * (1 + rng.uniform(-0.035, 0.035)) * math.sin(t0 + (t1 - t0) * i / segs)) for i in range(segs + 1)]
+            if kind < 0.4:                                                     # kwart: wig, schors op de boog
+                R = 1.5 * rad
+                pts = arc(R, a0, a0 + math.pi / 2, 7)
+                sec = [(0.0, 0.0)] + pts
+                bark = [False] + [True] * 7 + [False]
+            elif kind < 0.75:                                                  # half: boog + splijtvlak door het hart
+                R = 1.2 * rad
+                sec = arc(R, a0, a0 + math.pi, 10)
+                bark = [True] * 10 + [False]
             else:                                                              # rond
-                sec = [(rad * math.cos(a0 + i * math.pi / 4), rad * math.sin(a0 + i * math.pi / 4)) for i in range(8)]
+                R = rad
+                sec = arc(R, a0, a0 + 2 * math.pi, 14)[:-1]
+                bark = [True] * 14
             ys = [q[0] for q in sec]
             zs = [q[1] for q in sec]
             dy, dz = y - min(ys), z - min(zs) + rng.uniform(-0.01, 0.0)
             if dy + max(ys) > width / 2:
                 break
+            sec = [(yy + dy, zz + dz) for yy, zz in sec]
             x0, x1 = rng.uniform(0.0, 0.03), rng.uniform(0.36, 0.43)
-            k.hull(BEAM, [(xx, yy + dy, zz + dz) for xx in (x0, x1) for yy, zz in sec])
+            ta, tb = (rng.uniform(-0.12, 0.12), rng.uniform(-0.12, 0.12)), (rng.uniform(-0.18, 0.18), rng.uniform(-0.18, 0.18))
+            c = rng.randrange(4)
+            cell = (dy, dz, (c % 2 + 0.5) * KOPS_CELL, (c // 2 + 0.5) * KOPS_CELL, KOPS_DISC / R)
+            log_block(k, sec, bark,
+                      lambda yy, zz, ta=ta, dy=dy, dz=dz, x0=x0: x0 + ta[0] * (yy - dy) + ta[1] * (zz - dz),
+                      lambda yy, zz, tb=tb, dy=dy, dz=dz, x1=x1: x1 + tb[0] * (yy - dy) + tb[1] * (zz - dz), cell)
             y = dy + max(ys) + rng.uniform(0.003, 0.012)
-            top = max(top, dz + max(zs))
         z = z + 0.135 + rng.uniform(-0.01, 0.01)
     hgt = z + 0.08
     for s in (-1, 1):                                                          # staken aan de zijkanten
@@ -797,7 +843,7 @@ def build(out=OUT):
                     (STONE, (0.62, 0.55, 0.42)), (LEAD, (0.11, 0.115, 0.12)),
                     (BRICKS[0], (0.45, 0.2, 0.15)), (BRICKS[1], (0.42, 0.19, 0.14)), (DECAL_REGEN, (0.12, 0.1, 0.08)),
                     (DECAL_ROET, (0.03, 0.03, 0.03)), (DECAL_HERSTEL, (0.5, 0.25, 0.2)),
-                    (DECAL_MODDER, (0.1, 0.08, 0.05))):
+                    (DECAL_MODDER, (0.1, 0.08, 0.05)), (SCHORS, (0.1, 0.08, 0.05)), (KOPS, (0.6, 0.45, 0.3))):
         MATS[nm] = material(nm, rgb)
     parts = []
     for i, kind in enumerate(("Lelie", "S", "Staaf")):

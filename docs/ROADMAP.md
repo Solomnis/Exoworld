@@ -489,7 +489,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 half blad (vlakken op de verkeerde strook); `VerschuifV` 0,5 in M_EW_Surface (alleen MI_ZandsteenTrim).
                 Ook de zoutrand van de vochtrand rustiger (was van dichtbij witte krabbels). GPU 15,16-15,58 ms (was
                 15,00; spreiding tussen twee runs 0,4 ms). Vel `docs/lookdev/trim_steen_spel.jpg`.*
-            6.  [ ] Set dressing rond de huizen (regenton, brandhout, bankje, uithangbord, onkruid, modder bij de deur).
+            6.  [x] Set dressing rond de huizen (regenton, brandhout, bankje, uithangbord, onkruid, modder bij de deur).
                 *Bezig 2026-11-20: `hattem_houses.py` dress() -> `huizen_deco.json` (voorgevel: modder voor elke deur, regenton
                 ~1/3, houtstapel ~1/4 (+ hakblok), bank ~0,3, plukjes onkruid (gras, paardenbloem, speenkruid) langs de voet;
                 niet voor deur/stoep/kelderluik; geen rng). Nieuw in de bouwset: `SM_Kit_Brandhout_A/B`,
@@ -498,6 +498,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 (AEWModularBuilding). Uithangborden bestonden al (c.sign, ~8 % + herberg). Eerste versie in het spel
                 bekeken (ton, bank, hout staan goed); onkruid was te klein en modder te zwak -> aangepast (3607 stuks),
                 die run nog niet gedraaid (geheugendruk).*
+                *2026-11-20: tweede run gedraaid (237 actors + 3135 instanties, 161 overgeslagen: geen grond/te steil) en
+                bekeken: onkruid en modder nu zichtbaar. **Afwijking (toegevoegd 2026-11-20):** de houtstapel en het
+                hakblok ogen nep (grijze zeskantige staven, kaal achtkant) -> houtstapel v2: schors op de bolle kant
+                (`MI_Schors`, eikenschors), kopse kanten met jaarringen en krimpscheuren (`MI_Kopshout`, atlas uit
+                `Tools/Textures/gen_kopshout.py`, hart van elk blok op het hart van een schijf), 8-14 facetten, schuine
+                uiteinden; hakblok met schors en een kopshout-bovenvlak. Klaar en in het spel bekeken (eerste versie zalmroze
+                -> textuur donkerder/bruiner, tint met minder blauw). GPU 15,07 ms mediaan (was 15,16), 60 fps.
+                Vel `docs/lookdev/set_dressing_spel.jpg`.*
       *Voortgang muren, torens en kasteel v3 (2026-11-12):*
       - [x] **Stadsmuur v3** (`hattem_walls.py`): varianten `SM_Muur_Recht_10/_10_B/_10_C` en `_5/_5_B`
             (`setup_hattem_walls.py` wisselt ze af), kantelen ongelijk hoog en ~1 op 6 half afgebrokkeld, scheve

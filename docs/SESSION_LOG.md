@@ -4,6 +4,26 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-20 — Sessie 36: set dressing klaar, houtstapel v2
+- Gebruiker: "ga verder" -> de open run van roadmap 6.
+- Editor via WMI: `setup_decals.py;setup_hattem_deco.py`: 237 actors + 3135 instanties, 161 overgeslagen (geen grond/te
+  steil), 1096 oude weg, 0 meshes ontbreken. 5 huizen niet in de kaart (bekend: 005832, 006062, 006080, 006797, 006858).
+- `Saved/ew_cams_deco.py` struikelde over de instantie-houders (`HuisDeco_*` zijn ook AEWModularBuilding) -> filter op
+  StaticMeshActor. De camerastanden van de eerste run klopten nog (actors staan op dezelfde plek).
+- Opnames (`-game` + `ew.Cam` + `HighResShot`): onkruid (gras, paardenbloem) en modder bij de deur nu zichtbaar.
+- **Houtstapel v2 (afwijking, in de roadmap):** blokken waren grijze zeskanten. Nu `log_block()` in kit_houses_1535.py:
+  schors (`MI_Schors`, jolcham_oak_bark_01 via een nieuwe sleutel `dir` in sources.json) op de bolle kant, splijtvlakken
+  MI_Eikenbalk, kopse kanten `MI_Kopshout` met UV per blok (hart -> midden van een atlascel, straal -> 0,2 m).
+  `Kit.add(recalc=False)`: de stukken zijn open per materiaal, de richting komt uit de opbouw (zie sessie 34).
+  Atlas `Tools/Textures/gen_kopshout.py` (2x2 schijven: onregelmatige jaarringen, krimpscheuren, hart, vergrijzing per cel).
+  Hakblok (props_1535.py) met schors en kopshout-bovenvlak.
+- **Gevonden:** eerste versie zalmroze in het spel; een tint van 0,66 gaf maar 5-9 % verschil (belichting compenseert) ->
+  de kleur in de textuur zelf donkerder/bruiner gemaakt en de tint minder blauw.
+- Meting: GPU 15,07 ms mediaan (was 15,16), 60 fps, 1% low 53 (`docs/perf/2026-11-20_0934_*.md`).
+- Vel `docs/lookdev/set_dressing_spel.jpg`. Volgende: roadmap 7 (detail naar de hoofdgebouwen).
+
+---
+
 ## 2026-11-19 — Sessie 35: decals v2 (roet, vochtrand, herstelplekken)
 - Gebruiker: "ga verder" -> roadmap 4b.
 - **Vochtrand in de shader** (afwijking, in de roadmap gezet): VERWERING_KLEUR in `setup_building_materials.py` krijgt een

@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-19 (sessie 33)
+**Laatst bijgewerkt:** 2026-11-20 (sessie 36)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -105,6 +105,11 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Set dressing rond de huizen** (zie `docs/lookdev/set_dressing_spel.jpg`): voor de huizen staan nu tonnen,
+  bankjes, houtstapels (met hakblok), plukjes onkruid langs de voet en vertrapte modder voor de deur. De houtstapel heeft
+  schors en kopse kanten met jaarringen en scheuren. Loop door een paar straten: te vol, te leeg, of goed? Zijn de kopse
+  kanten van het hout niet te licht? (kleur: `CELLS` in `Tools/Textures/gen_kopshout.py`, tint `Kopshout` in
+  setup_building_materials.py; hoeveelheden: `dress()` in hattem_houses.py)
 - (2026-11-19) **Stenen dorpels en plinten** (zie `docs/lookdev/trim_steen_spel.jpg`): de zandstenen dorpels bestaan nu uit
   blokken met voegen en afgesleten, hier en daar geschilferde randen. Ook de zoutrand onderaan de muren is rustiger
   gemaakt. Goed zo, of moeten de schilfers/voegen sterker of zwakker?
@@ -245,6 +250,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-20 (sessie 36):** roadmap 6 (set dressing) **klaar** en in het spel bekeken; houtstapel v2 (schors,
+kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses_1535.py` + `props_1535.py` -> export
+(Kit_Huizen_1535.blend, Props_1535.blend) -> editor `py @Tools/Unreal/setup_building_materials.py` (apart) -> `import_assets.py
+--filter SM_Kit_Brandhout` + `--filter SM_Prop_Hakblok` -> `setup_decals.py;setup_hattem_deco.py`. GPU 15,07 ms, 60 fps.
+**Volgende:** roadmap 7 (detail naar de hoofdgebouwen: Markt, kerk, herberg, hoofdroute).
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
 @Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames

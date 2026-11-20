@@ -143,5 +143,76 @@
     "license": "CC0 (Poly Haven), bewerkt met Tools/Textures/gen_trim_1535.py",
     "url": "https://polyhaven.com/a/white_rough_plaster",
     "use": "MI_Kalk: gekalkte lemen vakken in vakwerk"
+  },
+  "ZandsteenTrim": {
+    "id": "zandsteen_trim",
+    "name": "Zandsteen trim sheet (uit Worn Rock Natural 01)",
+    "size_m": 2.0,
+    "resolution": "2k",
+    "authors": [
+      "Rob Tuytel",
+      "Dimitrios Savva"
+    ],
+    "license": "CC0 (Poly Haven), bewerkt met Tools/Textures/gen_trim_steen.py",
+    "url": "https://polyhaven.com/a/worn_rock_natural_01",
+    "strips": [
+      [
+        0.024,
+        0.03
+      ],
+      [
+        0.078,
+        0.05
+      ],
+      [
+        0.152,
+        0.08
+      ],
+      [
+        0.256,
+        0.12
+      ],
+      [
+        0.4,
+        0.18
+      ],
+      [
+        0.604,
+        0.25
+      ],
+      [
+        0.878,
+        0.4
+      ],
+      [
+        1.302,
+        0.6
+      ]
+    ],
+    "joints": [
+      0.0,
+      0.71,
+      1.37
+    ],
+    "use": "MI_ZandsteenTrim: dorpels, lijsten, plinten, afdekplaten (strook per vlak, V dwars, U langs in m)"
+  },
+  "Kopshout": {
+    "id": "kopshout",
+    "name": "Kopshout-atlas (procedureel)",
+    "size_m": 1.0,
+    "resolution": "2k",
+    "license": "eigen werk, Tools/Textures/gen_kopshout.py",
+    "cells": 2,
+    "disc_m": 0.2,
+    "use": "MI_Kopshout: kopse kanten van brandhout (atlas 2x2, UV per blok in kit_houses_1535.py)"
+  },
+  "Schors": {
+    "id": "jolcham_oak_bark_01",
+    "dir": "../Schors/jolcham_oak_bark_01",
+    "name": "Jolcham Oak Bark 01",
+    "size_m": 1.0,
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/jolcham_oak_bark_01",
+    "use": "MI_Schors: schors op brandhout (Tools/Terrain/download_ground_textures.py --schors)"
   }
 }

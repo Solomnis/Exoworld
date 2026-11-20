@@ -273,7 +273,18 @@ def gereedschap():
     a.ucx(bm_box(-0.12, 0.12, -0.03, 0.03, 0, 1.35))
     a.done()
     a = Asset("SM_Prop_Hakblok")
-    a.add("MI_Eiken", lathe([(0.28, 0.0), (0.27, 0.5)], seg=14, cap_top=True), "keep")
+    # v2 (2026-11-20): schors rondom (MI_Schors), bovenvlak kopshout met jaarringen (MI_Kopshout, atlascel C: iets
+    # vergrijsd; gen_kopshout.py), met kerven van de bijl
+    seg = 20
+    a.add("MI_Schors", lathe([(0.285, 0.0), (0.28, 0.25), (0.27, 0.5)], seg=seg, cap_top=False), "keep")
+    top = bmesh.new()
+    uvl = top.loops.layers.uv.verify()
+    ring = [top.verts.new((0.27 * math.cos(2 * math.pi * k / seg), 0.27 * math.sin(2 * math.pi * k / seg), 0.5))
+            for k in range(seg)]
+    f = top.faces.new(ring)
+    for loop in f.loops:                         # atlascel C (u 0,25, v 0,25: onderste rij van het plaatje); straal 0,27 m -> schijf 0,2 m
+        loop[uvl].uv = (0.25 + loop.vert.co.x * 0.2 / 0.27, 0.25 + loop.vert.co.y * 0.2 / 0.27)
+    a.add("MI_Kopshout", top, "keep")
     # bijl schuin in het blok
     t = math.radians(35)
     a.add("MI_Eiken", bm_hull([(0.05 + 0.6 * math.sin(t) * k + dx, dy, 0.5 + 0.6 * math.cos(t) * k) for k in (0, 1) for dx in (-0.018, 0.018) for dy in (-0.018, 0.018)]))
@@ -420,7 +431,8 @@ def lantaarn():
 def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
-                    ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23))):
+                    ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
+                    ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
                handwerk, hellebaard):
