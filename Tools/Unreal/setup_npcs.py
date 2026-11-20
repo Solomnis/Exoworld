@@ -47,6 +47,16 @@ MARKT_ANIMS = [
     f"{MF}/AS_MF_laugh_body",
 ]
 VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
+# Open ruimtes (roadmap "NPC-routines open ruimtes", 2026-11-20): werk met wat er is (geen echte zaag-, schiet- of
+# wied-animaties): bukken = wieden/voeren/stenen pakken, vegen met een schop = mortel mengen/mest scheppen, de
+# smidsslag op de zaagbok = timmeren; schieten ontbreekt (kruisboog/handboog), de schutters wijzen en kijken.
+BUKKEN_ANIM = f"{MF}/AS_MF_pick_up_object_floor"
+TAFEL_ANIM = f"{MF}/AS_MF_pick_up_object_table"
+KIJKEN_ANIMS = [f"{MF}/AS_MF_point_at_opponent", f"{MF}/AS_MF_arms_crossed_defiant"]
+JUICHEN_ANIMS = [f"{MF}/AS_MF_clap_enthusiastic", f"{MF}/AS_MF_cheer_arms_raised"]
+PRAAT_ANIMS = [f"{MF}/AS_MF_talk_animate_hands_Anim", f"{MF}/AS_MF_nod_yes", f"{MF}/AS_MF_laugh_body"]
+# weekdagen (bit 0 = zondag): FEWRoutineStop.Days
+ZONDAG, WERKDAG = 1, 0b1111110
 # Smid slaat met de hamer op het aambeeld: eigen animatie (make_smith_anim.py, 2026-11-13). Hij moet op SMID_AFSTAND
 # van het midden van het aambeeld staan (zelfde getal als STA_AFSTAND in make_smith_anim.py), ernaar gekeerd.
 SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
@@ -56,6 +66,8 @@ SMID_AFSTAND = 50.0
 HELD = {
     "Vegen": ("SM_Prop_Bezem", "hand_l", "hand_r"),          # onderste hand links, steel naar de rechterhand
     "Smeden": ("SM_Prop_Smidshamer", "hand_r", None),
+    # schop met de veeg-animatie: onderste hand 75 cm boven de snede (oorsprong = onderkant blad, steel langs +Z)
+    "Scheppen": ("SM_Prop_Schop", "hand_l", "hand_r", (0.0, 0.0, -75.0)),
     # hellebaard: de voet van de steel moet op de grond staan; de greep zit in AS_EW_Wacht_Hellebaard op de hoogte uit
     # Saved/anim_wacht.txt, de steel in props_1535.py is HELLEBAARD_ONDER lang onder de greep -> verschil hier (cm, +Z = omhoog)
     "Wacht": ("SM_Prop_Hellebaard", "hand_r", None, (0.0, 0.0, -23.0)),   # greep 117,5 cm, steel 108 cm; op het lichaam ~13 cm lager (grondopnames)
@@ -176,7 +188,8 @@ def hattem_npcs():
     pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
 
     def stops(*items):
-        return [(hour, *at(*pos), act) for hour, pos, act in items]
+        """(uur, plek RD, activiteit[, extra]) -> (uur, x, y, z, activiteit[, extra]); extra: days/anim/look/held."""
+        return [(hour, *at(*pos), act, *rest) for hour, pos, act, *rest in items]
 
     street = at(*markt)   # verschijnen op straat (de Markt), niet in een huis (dan duwt de botsing ze op het dak)
     plan = [
@@ -214,6 +227,11 @@ def hattem_npcs():
         ("Dienstmeid", "Ada", stops((5.5, role["herberg"], "Werken"), (8.0, markt, "Markt"), (9.0, role["herberg"], "Werken"),
                                     (11.0, role["herberg"], "Werken"), (16.0, kerk, "Kerk"), (17.0, role["herberg"], "Werken"), (22.5, home(5), "Slapen"))),
     ]
+    extra_plan, extra_stops = open_space_npcs(b, at, ground, stops, kerk, markt, gates, post)
+    plan += extra_plan
+    for i, (n, l, st) in enumerate(plan):
+        if n in extra_stops:
+            plan[i] = (n, l, st + stops(extra_stops[n]))
     spawn = {"Boer": at(*erf), "Boerin": at(*erf2), "Poortwachter_Dijkpoort": at(*wacht_dijk), "Poortwachter_Hoenwaard": at(*wacht_hoen)}
 
     # Tussenpunten voor wie buiten de stad woont (boer, boerin): de brug voor de Dorppoort en een punt net binnen de poort.
@@ -272,7 +290,7 @@ def hattem_npcs():
     def finish(name, st):
         """Per stop: (uur, x, y, z, activiteit, tussenpunten, opties). Opties: seat (zitten op een bank), look (kijkpunt)."""
         out = []
-        for hour, x, y, z, act in st:
+        for hour, x, y, z, act, *ext in st:
             via, opts = [], {}
             if name in rural:
                 outside = math.dist((x, y), street[:2]) > 25000.0
@@ -305,9 +323,138 @@ def hattem_npcs():
                 opts["anim"] = SMID_ANIM
             elif act in HELD:
                 opts["held"] = HELD[act]
+            if ext:
+                opts.update(ext[0])
             out.append((hour, x, y, z, act, via, opts))
         return out
     return [(n, l, finish(n, st), spawn.get(n, street)) for n, l, st in plan]
+
+
+def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
+    """Roadmap "NPC-routines open ruimtes" (OPEN_RUIMTES_1535.md par. 1-3, NPC_GROEPSGEDRAG.md L2/L4): metselaar en
+    timmerman op de stadswerf, de wachter van de Waterpoort ("up ende toe" [21]), een tuinvrouw en een varkenshoeder in
+    de stadshof, een buurvrouw; praatplek bij de putwip achter de huizen bij het varkenshof; zondag na de kerk (12.30, ~350 m lopen: om ~13 uur bij de doelen) schieten de
+    metselaar en de timmerman op de doelen, met de smidsknecht en de koopman als toeschouwers (stop alleen op zondag).
+    Plekken van de rekwisieten: LAYOUT in setup_hattem_erven.py en erven.json (RD-meters).
+    Geeft (plan, extra stops per bestaande NPC)."""
+    import math
+
+    def toward(p, q, d):
+        """Punt d m van p in de richting van q."""
+        L = max(math.dist(p, q), 1e-6)
+        return (p[0] + (q[0] - p[0]) * d / L, p[1] + (q[1] - p[1]) * d / L)
+
+    def look(p, h):
+        """Kijkpunt (Unreal) op h m boven het maaiveld bij p."""
+        x, y, _ = at(*p)
+        return (x, y, ground(*p) * 100.0 + h * 100.0)
+
+    def near_home(p, skip=0):
+        hs = sorted((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], p))
+        return hs[skip]["center"]
+
+    def local(origin, yaw, lx, ly):
+        """Lokaal punt van een model (erf_1535.py: lokaal X/Y, yaw in graden RD) naar RD."""
+        a = math.radians(yaw)
+        return (origin[0] + lx * math.cos(a) - ly * math.sin(a), origin[1] + lx * math.sin(a) + ly * math.cos(a))
+
+    def ring(c, r, *angles):
+        return [(c[0] + r * math.cos(math.radians(t)), c[1] + r * math.sin(math.radians(t))) for t in angles]
+
+    def praat(i, other):
+        return {"anim": PRAAT_ANIMS[i % len(PRAAT_ANIMS)], "look": look(other, 1.6)}
+
+    # --- stadswerf (LAYOUT["werf"] in setup_hattem_erven.py) ---
+    werf_c = (201490.0, 498696.0)
+    mortel, steen, zaagbok = (201493.4, 498693.6), (201495.8, 498687.6), (201487.6, 498696.2)
+    balken, kraan = (201481.0, 498692.2), (201503.4, 498703.2)
+    pauze_a, pauze_b, pauze_c = (201485.0, 498694.2), (201486.2, 498693.4), (201485.4, 498692.9)   # tussen tonnen en kar
+    steen = (201494.6, 498689.4)                                   # de derde stapel, het dichtst bij de werf
+    metsel_spot, steen_spot = toward(mortel, werf_c, 1.0), toward(steen, werf_c, 1.6)   # stapel 1,2 x 0,9 m
+    # zaagbok: 3,2 m lang langs lokaal X (yaw 26,6), 0,76 m breed -> de timmerman staat opzij (lokaal -Y, naar de werf)
+    timmer_spot = local(zaagbok, 26.6, 0.0, -SMID_AFSTAND / 100.0)
+    balk_spot = local(balken, 14.0, 0.0, 1.35)                     # balkstapel 4,6 x 1,6 m: opzij, niet aan de kop
+    kraan_spot = toward(kraan, werf_c, 1.6)
+    w = {"days": WERKDAG}
+    # --- stadshof: moestuin (hekje aan de oostzijde), putwip, boomgaardbank, varkenshof ---
+    bed_spot, bed = (201463.9, 498657.0), (201461.5, 498657.0)
+    # putwip (erf_1535.py putwip()): oorsprong = de wippaal, de put zelf ligt op lokaal x = -2,6 m (rand 0,77 m)
+    hofput = local((201467.9, 498659.2), 95.0, -2.6, 0.0)
+    hofput_spot = ring(hofput, 1.25, 0.0)[0]
+    fruit_spot, fruitmand = (201479.2, 498673.2), (201478.4, 498672.4)
+    kot, mest, varkens_c = (201443.2, 498634.6), (201448.6, 498632.2), (201444.0, 498636.0)
+    # varkenskot (yaw 8): ren lokaal x -0,5..3,5, y -1,5..1,5, hek aan +X -> voeren bij het hek, buiten de ren
+    kot_spot, kot_in = local(kot, 8.0, 4.1, 0.6), local(kot, 8.0, 2.8, 0.6)
+    mest_spot, hoed_spot = toward(mest, varkens_c, 1.3), local(kot, 8.0, 4.9, 1.9)
+    # --- praatplek: putwip achter de huizen bij het varkenshof (erven.json) ---
+    putwip = local((201433.496, 498643.928), 229.91, -2.6, 0.0)       # de put (niet de wippaal)
+    kring = ring(putwip, 1.35, 30.0, 110.0, 180.0)                   # weg van de wippaal (ZW) en het huis (O)
+    # --- doelen (blockout open_spaces Doelen_Dorppoort): baan 0 = oude schutters (kruisboog), baan 1 = jonge ---
+    doelen = next(o for o in b["open_spaces"] if o["type"] == "doelen")
+    (a0, b0), (a1, b1) = [(tuple(p), tuple(q)) for p, q in doelen["lanes"]]
+    L0 = math.dist(a0, b0)
+    ux, uy = (b0[0] - a0[0]) / L0, (b0[1] - a0[1]) / L0
+    vx, vy = -uy, ux
+
+    def baan(u, v):
+        return (a0[0] + ux * u + vx * v, a0[1] + uy * u + vy * v)
+    schutter0 = (a0[0] - ux * 0.6 - vx * 0.8, a0[1] - uy * 0.6 - vy * 0.8)
+    schutter1 = (a1[0] - ux * 0.6 - vx * 0.8, a1[1] - uy * 0.6 - vy * 0.8)
+    kijk0, kijk1 = baan(-2.2, 3.4), baan(-2.4, 5.2)
+    doel_mid = ((b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2)
+    z = {"days": ZONDAG}
+    wacht_water = post("Waterpoort", 4.0, 1.6)
+    home_m, home_t, home_w = near_home(werf_c, 0), near_home(werf_c, 1), near_home(werf_c, 2)
+    home_tv, home_vh, home_bv = near_home(bed_spot, 0), near_home(kot, 1), near_home(putwip, 0)
+    metselen = {**w, "anim": VEGEN_ANIM, "held": HELD["Scheppen"], "look": look(mortel, 0.3)}
+    stenen = {**w, "anim": BUKKEN_ANIM, "look": look(steen, 0.4)}
+    timmeren = {**w, "anim": SMID_ANIM, "held": HELD["Smeden"], "look": look(zaagbok, 0.7)}
+    wacht = {"held": HELD["Wacht"], "look": look(gates["Waterpoort"], 1.6)}
+    kraan_kijk = {"anim": KIJKEN_ANIMS[1], "look": look(kraan, 2.0)}
+    wieden = {"anim": BUKKEN_ANIM, "look": look(bed, 0.1)}
+    voeren = {"anim": BUKKEN_ANIM, "look": look(kot_in, 0.4)}
+    hoeden = {"anim": KIJKEN_ANIMS[1], "look": look(varkens_c, 0.5)}
+    plan = [
+        ("Metselaar", "Taro", stops(
+            (5.5, home_m, "Thuis", w), (6.5, metsel_spot, "Metselen", metselen), (9.0, steen_spot, "Stenen", stenen),
+            (12.0, pauze_a, "Drinken", w), (12.75, metsel_spot, "Metselen", metselen), (15.0, steen_spot, "Stenen", stenen),
+            (18.0, home_m, "Slapen", w),
+            (8.0, kerk, "Kerk", z),
+            (12.5, schutter0, "Schieten", {**z, "anim": KIJKEN_ANIMS[0], "look": look(b0, 1.2)}),
+            (17.5, home_m, "Slapen", z))),
+        ("Timmerman", "Taro", stops(
+            (5.5, home_t, "Thuis", w), (6.5, timmer_spot, "Timmeren", timmeren),
+            (10.0, balk_spot, "Balken", {**w, "anim": BUKKEN_ANIM, "look": look(balken, 0.3)}),
+            (11.0, timmer_spot, "Timmeren", timmeren), (12.0, pauze_b, "Pauze", {**w, **praat(0, pauze_a)}),
+            (12.75, timmer_spot, "Timmeren", timmeren), (18.0, home_t, "Slapen", w),
+            (8.0, kerk, "Kerk", z),
+            (12.5, schutter1, "Schieten", {**z, "anim": KIJKEN_ANIMS[1], "look": look(b1, 1.2)}),
+            (17.5, home_t, "Slapen", z))),
+        # de poort gaat om 6.00 open en om 21.30 dicht, alleen als hij erbij staat (setup_hattem_gates.py GUARDED)
+        ("Poortwachter_Waterpoort", "Taro", stops(
+            (5.0, wacht_water, "Wacht", wacht), (6.5, kraan_spot, "Kraan", kraan_kijk),
+            (12.0, pauze_c, "Pauze", praat(1, pauze_b)), (13.0, kraan_spot, "Kraan", kraan_kijk),
+            (17.0, wacht_water, "Wacht", wacht), (22.0, home_w, "Slapen"))),
+        ("Tuinvrouw", "Ada", stops(
+            (5.5, home_tv, "Thuis"), (7.0, bed_spot, "Wieden", wieden),
+            (9.5, hofput_spot, "Water", {"anim": TAFEL_ANIM, "look": look(hofput, 0.8)}),
+            (10.0, kring[0], "Praten", praat(0, putwip)), (11.0, bed_spot, "Wieden", wieden), (12.0, home_tv, "Eten"),
+            (13.5, fruit_spot, "Fruit", {"anim": TAFEL_ANIM, "look": look(fruitmand, 0.4)}),
+            (16.0, kring[0], "Praten", praat(2, putwip)), (17.0, kerk, "Kerk"), (18.0, home_tv, "Slapen"))),
+        ("Varkenshoeder", "Taro", stops(
+            (5.5, home_vh, "Thuis"), (6.5, kot_spot, "Voeren", voeren), (7.5, hoed_spot, "Hoeden", hoeden),
+            (10.0, kring[2], "Praten", praat(1, putwip)), (10.75, hoed_spot, "Hoeden", hoeden), (12.0, home_vh, "Eten"),
+            (13.0, mest_spot, "Mest", {"anim": VEGEN_ANIM, "held": HELD["Scheppen"], "look": look(mest, 0.3)}),
+            (15.0, hoed_spot, "Hoeden", hoeden), (17.5, kot_spot, "Voeren", voeren), (18.5, home_vh, "Slapen"))),
+        ("Buurvrouw", "Ada", stops(
+            (5.5, home_bv, "Thuis"), (7.0, kring[1], "Water", {"anim": TAFEL_ANIM, "look": look(putwip, 0.8)}),
+            (7.5, home_bv, "Thuis"), (10.0, kring[1], "Praten", praat(2, putwip)), (11.0, markt, "Markt"),
+            (12.0, home_bv, "Eten"), (16.0, kring[1], "Praten", praat(0, putwip)), (17.0, kerk, "Kerk"),
+            (18.0, home_bv, "Slapen"))),
+    ]
+    extra = {"Smidsknecht": (12.5, kijk0, "Kijken", {**z, "anim": JUICHEN_ANIMS[0], "look": look(doel_mid, 1.0)}),
+             "Koopman": (12.5, kijk1, "Kijken", {**z, "anim": JUICHEN_ANIMS[1], "look": look(doel_mid, 1.0)})}
+    return plan, extra
 
 
 def log(msg):
@@ -427,6 +574,8 @@ def main():
                         s.set_editor_property("prop_offset", unreal.Transform(location=unreal.Vector(*shift)))
                 else:
                     log(f"{mesh_name} niet gevonden (eerst import_assets.py --filter SM_Prop_)")
+            if opts.get("days"):
+                s.set_editor_property("days", opts["days"])
             s.set_editor_property("activity", act)
             anim_path = opts.get("anim") or ACTIVITY_ANIMS.get(act)
             if anim_path:

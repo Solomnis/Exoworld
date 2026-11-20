@@ -763,6 +763,13 @@ void UEWTimeWeatherSubsystem::DebugCloudParam(FName Name, float Value)
 	}
 }
 
+const TCHAR* UEWTimeWeatherSubsystem::WeekdayName(int32 Weekday)
+{
+	static const TCHAR* Days[] = {TEXT("zondag"), TEXT("maandag"), TEXT("dinsdag"), TEXT("woensdag"), TEXT("donderdag"),
+		TEXT("vrijdag"), TEXT("zaterdag")};
+	return Days[((Weekday % 7) + 7) % 7];
+}
+
 FString UEWTimeWeatherSubsystem::Describe() const
 {
 	static const TCHAR* Names[] = {TEXT("Helder"), TEXT("Bewolkt"), TEXT("Mist"), TEXT("Regen"), TEXT("Storm")};
@@ -783,8 +790,8 @@ FString UEWTimeWeatherSubsystem::Describe() const
 	{
 		CloudMID->GetScalarParameterValue(FName(TEXT("Cloud_GlobalCoverage")), Coverage);
 	}
-	return FString::Printf(TEXT("dag %d, %02d:%02d, zon %.1f graden hoog (azimut %.0f), weer %s (wolken %.2f -> materiaal %.2f, mist %.3f, wind %.0f/%.2f, cvar-override amplitude %.2f (-1 = geen, dan geldt onze wind)), tempo x%.0f"),
-		DayOfYear, static_cast<int32>(TimeOfDay), static_cast<int32>(FMath::Fmod(TimeOfDay, 1.f) * 60.f), SunElevationDeg, SunAzimuthDeg,
+	return FString::Printf(TEXT("dag %d (%s), %02d:%02d, zon %.1f graden hoog (azimut %.0f), weer %s (wolken %.2f -> materiaal %.2f, mist %.3f, wind %.0f/%.2f, cvar-override amplitude %.2f (-1 = geen, dan geldt onze wind)), tempo x%.0f"),
+		DayOfYear, WeekdayName(GetWeekday()), static_cast<int32>(TimeOfDay), static_cast<int32>(FMath::Fmod(TimeOfDay, 1.f) * 60.f), SunElevationDeg, SunAzimuthDeg,
 		Names[static_cast<int32>(TargetWeather)], Current.CloudCoverage, Coverage, Current.FogDensity, Current.WindSpeed, Current.WindAmplitude, Blended, TimeScale);
 }
 
@@ -821,6 +828,42 @@ namespace EWTimeWeatherCommands
 				S->SetDayOfYear(FCString::Atoi(*Args[0]));
 				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] %s"), *S->Describe());
 			}
+		}));
+
+	static FAutoConsoleCommandWithWorldAndArgs WeekdayCmd(TEXT("ew.Weekday"),
+		TEXT("ew.Weekday [zondag..zaterdag | 0-6 (0 = zondag)]: naar die dag in dezelfde week (bv. ew.Weekday zondag voor de schutters); zonder argument: welke dag het is"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UEWTimeWeatherSubsystem* S = Get(World);
+			if (!S)
+			{
+				return;
+			}
+			if (Args.Num() > 0)
+			{
+				int32 Want = INDEX_NONE;
+				if (Args[0].IsNumeric())
+				{
+					Want = FCString::Atoi(*Args[0]) % 7;
+				}
+				for (int32 i = 0; i < 7 && Want == INDEX_NONE; ++i)
+				{
+					if (FString(UEWTimeWeatherSubsystem::WeekdayName(i)).StartsWith(Args[0], ESearchCase::IgnoreCase))
+					{
+						Want = i;
+					}
+				}
+				if (Want == INDEX_NONE)
+				{
+					UE_LOG(LogEWTimeWeather, Warning, TEXT("[EW] onbekende dag '%s'"), *Args[0]);
+					return;
+				}
+				int32 Day = S->GetDayOfYear() + (Want - S->GetWeekday());
+				if (Day < 1) Day += 7;
+				if (Day > 365) Day -= 7;
+				S->SetDayOfYear(Day);
+			}
+			UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] %s"), *S->Describe());
 		}));
 
 	static FAutoConsoleCommandWithWorldAndArgs WeatherCmd(TEXT("ew.Weather"),

@@ -88,6 +88,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Tijd") float GetTimeScale() const { return TimeScale; }
 	UFUNCTION(BlueprintPure, Category = "Tijd") int32 GetDayOfYear() const { return DayOfYear; }
 	UFUNCTION(BlueprintCallable, Category = "Tijd") void SetDayOfYear(int32 Day) { DayOfYear = FMath::Clamp(Day, 1, 365); }
+	/**
+	 * Weekdag (0 = zondag ... 6 = zaterdag) in 1535 (juliaanse kalender: 1 januari 1535 was een vrijdag; de standaarddag
+	 * 135 = 15 mei is een zaterdag).
+	 */
+	UFUNCTION(BlueprintPure, Category = "Tijd") int32 GetWeekday() const { return WeekdayOfDay(DayOfYear); }
+	static int32 WeekdayOfDay(int32 Day) { return (FMath::Max(Day, 1) - 1 + 5) % 7; }
+	static const TCHAR* WeekdayName(int32 Weekday);
 	UFUNCTION(BlueprintCallable, Category = "Weer") void SetWeather(EEWWeather Weather, float TransitionSeconds = 60.f);
 	UFUNCTION(BlueprintPure, Category = "Weer") EEWWeather GetWeather() const { return TargetWeather; }
 	/** Weer vanzelf laten wisselen (standaard aan; ew.Weather <naam> zet het uit). */

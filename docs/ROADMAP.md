@@ -335,8 +335,18 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       Weinig ruimte in het echte stratenplan: 88 huizen hebben ook achter een straat/steeg; afdakjes passen bijna nooit
       (2,5 m diep + ramen) en fruitbomen op erven 0 -> eventueel later met kleinere varianten. De moestuinbedden per erf
       bestaan al (33 tuinen uit hattem_houses.py).*
-- [ ] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **NPC-routines open ruimtes:** metselaar/timmerman op de werf,
+- [x] *(toegevoegd 2026-11-20, rest van "Open ruimtes")* **NPC-routines open ruimtes:** metselaar/timmerman op de werf,
       poortwachter Waterpoort, tuinvrouw + varkenshoeder, schutters op zondagmiddag op de doelen, praatplek bij de putwip.
+      *2026-11-20: weekdagen in de klok (`GetWeekday`, 1535 juliaans: 15 mei = zaterdag; `ew.Weekday zondag`) en per stop
+      `Days` (bitmasker) in `FEWRoutineStop`. Zes nieuwe NPC's in `open_space_npcs()` (setup_npcs.py): metselaar (mortel
+      mengen met schop, stenen pakken), timmerman (slaat op de zaagbok, balken), wachter Waterpoort (opent/sluit de poort:
+      `GUARDED` in setup_hattem_gates.py, overdag bij de kraan), tuinvrouw (wieden, water, fruit), varkenshoeder (voeren,
+      hoeden, mest), buurvrouw; praatkring van drie bij de putwip achter het varkenshof (10 en 16 uur), middagpauze op de
+      werf. Zondag: kerk, 13.30 metselaar + timmerman aan de schietpaal, smidsknecht + koopman kijken. 20 NPC's. Ontbreekt
+      nog: echte schiet-, zaag- en wiedanimaties (nu bukken/wijzen/smidsslag) en varkens.*
+- [ ] *(toegevoegd 2026-11-20, gevonden bij de NPC-test)* **Smid vindt geen pad naar het aambeeld** (`geen pad naar
+      (5391, -9129)` in elke run van vandaag, ook vóór de open ruimtes): blijft op de Markt staan. Uitzoeken (deco/erfregel op
+      zijn werkplek?).
 - [x] **Losse fouten:** boom beweegt 1 beeld per seconde, vis ligt onnatuurlijk, gras op looppaden weg, huis onbereikbaar
       *(2026-11-07: vis plat op zijn zij + visplank (gecontroleerd, naar Feedback/klaar); gras op paden weg (alle grassoorten 0
       bij pad-A 0,15-0,35); boom: windsnelheid sprong 4x/s in de DynamicWind-shader (Time*Speed) -> vaste snelheid,
@@ -1416,6 +1426,8 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 - *(2026-11-20, gebruiker: "ook voor later om meer diversiteit bij huizen aan spullen en materialen")* **Huizen: meer
   diversiteit** in spullen rond de huizen (set dressing) en in materialen (meer gevelmaterialen, kleuren, verwering).
 - Paarden en karren
+- *(2026-11-20, NPC-routines open ruimtes)* **Werkanimaties:** schieten met kruisboog/handboog (schutters), zagen,
+  wieden/schoffelen, mortel mengen; **varkens en kippen** als dieren in het varkenshof en de kippenren.
 - Boekdrukkunst als kennisbron (pamfletten verspreiden invloed)
 - Meerdere scheuren met eigen "tijdsklimaat"
 - Een NPC uit 2026 die de omgekeerde reis maakt

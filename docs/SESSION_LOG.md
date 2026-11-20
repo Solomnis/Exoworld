@@ -4,6 +4,27 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-20 — Sessie 37 (vervolg 2): NPC-routines open ruimtes
+- Gebruiker: "ga verder" -> roadmap "NPC-routines open ruimtes".
+- **C++ (weekdagen):** `UEWTimeWeatherSubsystem::GetWeekday()` (0 = zondag; 1535 juliaans: 1 jan = vrijdag, dag 135 =
+  15 mei = zaterdag), `WeekdayName`, weekdag in `Describe()`, commando `ew.Weekday [zondag|0-6]` (springt binnen de week).
+  `FEWRoutineStop::Days` (bitmasker, 0 = elke dag) + `RunsOn`; `FindStopForHour(Hour, Weekday)` kiest alleen stops die
+  vandaag gelden (vóór de eerste: de laatste van gisteren). Gebouwd met UBT, ging in één keer goed.
+- **setup_npcs.py `open_space_npcs()`:** metselaar, timmerman, poortwachter Waterpoort, tuinvrouw, varkenshoeder,
+  buurvrouw (20 NPC's). Stops kunnen nu een extra dict meegeven (days/anim/look/held). Animaties met wat er is: bukken
+  (`AS_MF_pick_up_object_floor`), veeg-animatie met de schop (`HELD["Scheppen"]`, -75 cm), smidsslag op de zaagbok,
+  wijzen/armen over elkaar/klappen/juichen. Waterpoort in `GUARDED` (setup_hattem_gates.py): de wacht opent/sluit hem.
+- **Fouten vóór Unreal gevonden met een droogtest** (nep-`unreal`, `hattem_npcs()` uitvoeren): de putwip-oorsprong is
+  de wippaal, de put ligt 2,6 m verder (lokaal -X); de drie praters stonden op één plek; de timmerman stond in de
+  lengterichting van de 3,2 m lange zaagbok; voerplek lag ín het varkenskot (ren x -0,5..3,5 m).
+- **Getest in `-game`:** zaterdag 10.06 uur: alle zes aangekomen (kraan, stenen, balken, drie praters bij de put). Zondag
+  14.12 uur: stops wisselen goed (`-> Schieten (stop 9)`), smidsknecht klapt bij de doelen, maar de schutters waren na
+  6 min nog ~160 m onderweg (vanaf de werf, ~400 m). -> zondag direct van de kerk naar de doelen, om 12.30.
+  Hertest (zondag 12.36 uur, klok stil): na 5 min alle vier aangekomen (twee schutters, twee toeschouwers).
+- **Gevonden (al ouder):** de smid vindt in elke run van vandaag geen pad naar zijn aambeeld (5391, -9129) en blijft op de
+  Markt. Roadmappunt toegevoegd.
+- Opnames: `docs/lookdev/npc_open_ruimtes_spel.jpg`.
+
 ## 2026-11-20 — Sessie 37 (vervolg): erfregel
 - Gebruiker: "ga verder" -> roadmap "Erfregel". Bestond al: 33 tuinen bij open zijgevels (hattem_houses.py, in de huismesh)
   en voorgevel-aankleding (dress()). Nieuw: `Tools/Terrain/build_hattem_erven.py` voor zij-/achtergevels en achtererven,

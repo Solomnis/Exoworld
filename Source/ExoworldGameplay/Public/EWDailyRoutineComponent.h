@@ -34,6 +34,15 @@ struct FEWRoutineStop
 	float AcceptRadius = 120.f;
 
 	/**
+	 * Op welke weekdagen deze stop geldt (bitmasker: bit 0 = zondag ... bit 6 = zaterdag); 0 = elke dag. Zo werkt de
+	 * metselaar door de week op de werf en staat hij zondagmiddag bij de doelen (2026-11-20).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	int32 Days = 0;
+
+	bool RunsOn(int32 Weekday) const { return Days == 0 || Weekday < 0 || (Days & (1 << (Weekday % 7))) != 0; }
+
+	/**
 	 * Tussenpunten op weg naar deze stop (brug, poort), in loopvolgorde. De padzoeker ziet alleen de navmesh rond de NPC
 	 * (30-100 m) en vindt een brug over de gracht dus niet vanzelf. Tussenpunten die verder van de stop liggen dan de
 	 * NPC zelf worden overgeslagen (hij is er dan al voorbij, of hoeft de stad niet in of uit).
@@ -155,8 +164,11 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	bool HasArrived() const { return bArrived; }
 
-	/** Index van de stop die bij dit uur hoort (de laatste met StartHour <= Hour; voor de eerste: de laatste van gisteren). */
-	int32 FindStopForHour(float Hour) const;
+	/**
+	 * Index van de stop die bij dit uur hoort (de laatste met StartHour <= Hour die vandaag geldt; voor de eerste: de
+	 * laatste van gisteren). Weekday 0 = zondag; -1 = weekdagen negeren.
+	 */
+	int32 FindStopForHour(float Hour, int32 Weekday = -1) const;
 
 	/** Huidige plek, stop en speltijd voor het populatiesubsystem (Key vult het subsystem zelf in). */
 	void CaptureRecord(FEWSavedNPC& Out) const;

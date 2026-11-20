@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-20 (sessie 37)
+**Laatst bijgewerkt:** 2026-11-20 (sessie 37, vervolg 2)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,13 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Leven in de open ruimtes** (zie `docs/lookdev/npc_open_ruimtes_spel.jpg`): zes nieuwe NPC's. Op de **werf**
+  mengt de metselaar mortel en pakt stenen, de timmerman slaat op de zaagbok, en de wachter van de **Waterpoort** opent de
+  poort om 6 uur, staat overdag bij de kraan en sluit om 21.30 uur. Om 12 uur houden ze pauze bij de tonnen. In de
+  **stadshof** wiedt de tuinvrouw en hoedt een man de varkens. Om **10 en 16 uur** praten ze met de buurvrouw bij de
+  putwip achter het varkenshof. Op **zondag** gaan de metselaar en de timmerman na de kerk naar de **schuttersdoelen**;
+  de smidsknecht en de koopman kijken toe. Probeer: `ew.Weekday zondag` + `ew.Time 12.5` (lopen duurt even), of door de
+  week `ew.Time 10`. Nog zonder echte schiet-, zaag- en wiedanimaties, en zonder varkens (staat in de backlog).
 - (2026-11-20) **Erven** (zie `docs/lookdev/erfregel_spel.jpg`): kale zij- en achtergevels hebben nu houtstapels en
   regentonnen; 15 achtererven hebben een kippenren, waslijn of mesthoop, met hier en daar een putwip (4 in de stad). De
   erven zijn vertrapt gras. Te veel, te weinig, of klopt het zo?
@@ -282,6 +289,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-20 (sessie 37, vervolg 2):** **NPC-routines open ruimtes** klaar (C++: weekdagen + `Days` per stop,
+`ew.Weekday`). Opnieuw: build -> editor `setup_hattem_gates.py` (Waterpoort met wachter) en `setup_npcs.py --map hattem`.
+Droogtest zonder Unreal: zie SESSION_LOG (nep-`unreal` + `hattem_npcs()`). **Volgende:** roadmap "Smid vindt geen pad
+naar het aambeeld", daarna het volgende open punt van fase 2.
 **Stand 2026-11-20 (sessie 36):** roadmap 6 (set dressing) **klaar** en in het spel bekeken; houtstapel v2 (schors,
 kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses_1535.py` + `props_1535.py` -> export
 (Kit_Huizen_1535.blend, Props_1535.blend) -> editor `py @Tools/Unreal/setup_building_materials.py` (apart) -> `import_assets.py

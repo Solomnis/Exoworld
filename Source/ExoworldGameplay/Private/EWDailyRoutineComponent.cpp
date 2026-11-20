@@ -79,27 +79,36 @@ void UEWDailyRoutineComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	Super::EndPlay(EndPlayReason);
 }
 
-int32 UEWDailyRoutineComponent::FindStopForHour(float Hour) const
+int32 UEWDailyRoutineComponent::FindStopForHour(float Hour, int32 Weekday) const
 {
+	const int32 Yesterday = Weekday < 0 ? -1 : (Weekday + 6) % 7;
 	int32 Best = INDEX_NONE;
 	float BestStart = -1.f;
 	int32 Latest = INDEX_NONE;
 	float LatestStart = -1.f;
+	int32 AnyLatest = INDEX_NONE;
+	float AnyLatestStart = -1.f;
 	for (int32 i = 0; i < Stops.Num(); ++i)
 	{
 		const float Start = Stops[i].StartHour;
-		if (Start <= Hour && Start > BestStart)
+		if (Start <= Hour && Start > BestStart && Stops[i].RunsOn(Weekday))
 		{
 			Best = i;
 			BestStart = Start;
 		}
-		if (Start > LatestStart)
+		if (Start > LatestStart && Stops[i].RunsOn(Yesterday))
 		{
 			Latest = i;
 			LatestStart = Start;
 		}
+		if (Start > AnyLatestStart)
+		{
+			AnyLatest = i;
+			AnyLatestStart = Start;
+		}
 	}
-	return Best != INDEX_NONE ? Best : Latest;   // vóór de eerste stop van de dag: nog bij de laatste van gisteren
+	// vóór de eerste stop van de dag: nog bij de laatste van gisteren
+	return Best != INDEX_NONE ? Best : Latest != INDEX_NONE ? Latest : AnyLatest;
 }
 
 void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -127,7 +136,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		RestoreFromPopulation(Hour, Day);
 	}
 
-	const int32 Wanted = FindStopForHour(Hour);
+	const int32 Wanted = FindStopForHour(Hour, TW ? TW->GetWeekday() : -1);
 
 	// Grond onder de voeten? Zo niet (World Partition: ver van de speler is het landschap niet geladen), dan de zweefstand.
 	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
@@ -846,7 +855,7 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 		return false;
 	}
 	const FEWSavedNPC Record = *Found;
-	const int32 Wanted = FindStopForHour(Hour);
+	const int32 Wanted = FindStopForHour(Hour, Day > 0 ? UEWTimeWeatherSubsystem::WeekdayOfDay(Day) : -1);
 
 	// verstreken spelseconden sinds het record (over de jaarwisseling heen)
 	double Elapsed = 0.0;

@@ -8,7 +8,8 @@ Maten (zelfde getallen als de generators):
   Dijkpoort   (hattem_dijkpoort.py): doorgang 3,2 m, deuren aan de stadszijde op x = -3,3 m, valhek in de sleuf x = 2,6 m
   poorten v3  (hattem_gates_1535.py): zelfde doorgang; door_x/slot_x per poort in blockout.json
   blokmodel   (setup_hattem_blockout.py gate()): doorgang 3,6 x 4,5 m, diepte 10 m (Hoenwaard 12 m)
-Met een wachter (setup_npcs.py, activiteit "Wacht"): Dijkpoort en Hoenwaardsche poort; de rest gaat op de klok dicht.
+Met een wachter (setup_npcs.py, activiteit "Wacht"): Dijkpoort, Hoenwaardsche poort en (2026-11-20) de Waterpoort; de rest
+gaat op de klok dicht.
 
 Gebruik (editor):  py "<repo>/Tools/Unreal/setup_hattem_gates.py"
 """
@@ -25,7 +26,7 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 ARCH = "/Game/Exoworld/Era1500/Architecture"
 ORIGIN_RD = (201330.0, 498760.0)
 LABEL = "EWGate_"
-GUARDED = {"Dijkpoort", "Hoenwaardsche poort"}
+GUARDED = {"Dijkpoort", "Hoenwaardsche poort", "Waterpoort"}   # Waterpoort: "up ende toe" door de poortwachter [21]
 
 eal = unreal.EditorAssetLibrary
 actors_ss = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
