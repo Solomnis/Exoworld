@@ -51,7 +51,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **7a3 regenstrepen v2:** atlas 8 cellen (4096 x 1024), `build_decal(..., cells)`, `regen_pick()` (hash, geen c.rng ->
   huismodellen gelijk, geen huizenexport nodig: alleen bouwset-export + `hattem_houses.py` voor huizen_kit.json ->
   editor `setup_decals.py;import_assets.py --filter SM_Kit_Decal_Regen;setup_hattem_kit.py`). 18.591 onderdelen.
-- Volgende: 7a2 Markt diverser, dan 7d kerkomgeving.
+- **7a2 Markt diverser:** acht nieuwe modellen en zes kramen anders ingericht (zie roadmap). Drie rondes op beeld:
+  appels -> deels geelgroen + steeltje, kippen MI_Riet-bruin, kruidenbossen als 9 stengels met blad, klompen opnieuw
+  gevormd (uv-bol vervormd: spitse opgewipte neus, hoge hiel, platte zool, opening MI_Pekel). Klompen eerst gecontroleerd
+  met een Blender Workbench-render van één collectie (UCX_ verbergen), dat is sneller dan een Unreal-ronde.
+- Eén `-game`-run crashte met DXGI_ERROR_DEVICE_REMOVED vlak na het laden (net na nieuwe materialen); opnieuw gestart ging
+  het goed. Niet verder uitgezocht.
+- Les: heredocs met veel Python-quotes braken in Git Bash ("unexpected EOF"); patchscripts met de Write-tool in de
+  scratchpad zetten.
+- Volgende: 7d kerkomgeving.
 
 ---
 

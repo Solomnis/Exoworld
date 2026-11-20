@@ -515,8 +515,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                 4 kleden (`SM_Markt_Kleed(_Groente)`, eigen `MI_Kleed`: MI_Linnen las als wit papier), 7 modderplekken,
                 tweede kar; 188 stukken (was 75). Meting startplek GPU 15,10 ms / 60 fps; op de Markt (nieuwe camera,
                 `ew.Cam 5500 1200 700 -8 -90`) 54 fps, GPU 15,84 ms. Vel `docs/lookdev/markt_7a_spel.jpg`.*
-            7a2. [ ] *(toegevoegd 2026-11-20, gebruiker: "markt ziet er goed uit, mag wel diverser met verschillende soorten
+            7a2. [x] *(toegevoegd 2026-11-20, gebruiker: "markt ziet er goed uit, mag wel diverser met verschillende soorten
                 kraampjes en dingen om te verkopen")* **Markt diverser:** meer soorten kramen en waren.
+                *Gedaan 2026-11-20 (market_1535.py): `SM_Markt_Kraam_Haken` (kruidenbossen, uienstrengen, koperen pannen),
+                `SM_Markt_Handkar` (appels), `Mand_Appels`, `Mand_Eieren`, `Kippenkooi`, `Klompen`, `Touw`, `Manden_Stapel`;
+                MI_Appel/AppelGeel/Ei/Kip/Stro/Kruid/Wilg. Zes kramen anders ingericht (fruit, pluimvee, kruiden, klompen,
+                manden, touw). Na de eerste opnames: appels deels geelgroen (leken tomaten), kippen bruin, kruiden als losse
+                stengels, klompen opnieuw gevormd (lazen als brood). Vel `docs/lookdev/markt_7a2_waren.jpg`.*
             7a3. [x] *(toegevoegd 2026-11-20, gebruiker: "het water gedruip onder de ramen ziet er overal het zelfde uit")*
                 **Regenstrepen gevarieerder** (decals v1): meer varianten, lengte/breedte/sterkte per raam, soms geen.
                 *Gedaan 2026-11-20: 8 varianten (`REGEN_KINDS` in make_decals.py: normaal, zwak, eenzijdig, algen, breed,

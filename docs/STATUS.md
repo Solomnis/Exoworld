@@ -105,6 +105,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-20) **Markt diverser** (zie `docs/lookdev/markt_7a2_waren.jpg`): nieuw zijn een kruidenkraam (hangende kruiden,
+  uienstrengen, koperen pannen), pluimvee (kippenkooien, manden eieren), fruit (appels, handkar), klompen, manden en touw.
+  Genoeg variatie, of mis je nog iets (bv. vlees/worst, wol, ijzerwaren)?
 - (2026-11-20) **Regenstrepen v2** (zie `docs/lookdev/regenstrepen_v2_spel.jpg`): per raam anders (8 soorten: zwak, eenzijdig,
   groen van algen, breed, witte kalkuitslag ...), per huis meer of minder verweerd, soms geen streep. Divers genoeg?
 - (2026-11-20) **Hoofdroute** (zie `docs/lookdev/hoofdroute_7c_spel.jpg`): loop van de Dijkpoort naar de Markt. Huizen aan
@@ -277,6 +280,9 @@ kopshout-atlas). Opnieuw: `python Tools/Textures/gen_kopshout.py` -> `kit_houses
 `hattem_houses.py --kit all` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Architecture\Hattem_Huizen.blend` (~16 min)
 -> editor `import_assets.py --filter SM_Huis_;setup_hattem_kit.py;setup_hattem_deco.py;setup_npcs.py --map hattem`.
 **Volgende:** 7d kerkomgeving (kerkhof).
+**Stand 2026-11-20 (sessie 36, vervolg 4):** feedback verwerkt: 7a3 regenstrepen v2 en 7a2 Markt diverser klaar. Opnieuw markt:
+`market_1535.py` -> export Market_1535.blend -> editor `setup_hattem_market.py --quit`. Snel een model bekijken zonder Unreal:
+Blender Workbench-render van één collectie (script in SESSION_LOG sessie 36). **Volgende:** 7d kerkomgeving.
 **Stand 2026-11-20 (sessie 35, vervolg):** roadmap 6 (set dressing) half: generator + `setup_hattem_deco.py` klaar,
 eerste plaatsing in het spel bekeken. **Nog draaien:** editor `py @Tools/Unreal/setup_decals.py;py
 @Tools/Unreal/setup_hattem_deco.py` (grotere onkruidplukjes, sterkere modder, onkruid als instanties), dan opnames

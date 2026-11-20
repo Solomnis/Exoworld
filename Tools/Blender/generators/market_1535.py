@@ -267,6 +267,14 @@ MAT_DEFS = {
     "MI_Pekel": ((0.20, 0.19, 0.15), (0.28, 0.26, 0.20), (0.05, 0.15), 0.0, 4.0, 0.0),
     "MI_Baksteen_Groot": ((0.62, 0.32, 0.22), (0.72, 0.42, 0.30), (0.75, 0.95), 0.0, 6.0, 0.3),
     "MI_Zandsteen": ((0.60, 0.60, 0.57), (0.70, 0.69, 0.65), (0.6, 0.85), 0.0, 8.0, 0.25),
+    # Markt diverser (stap 7a2, 2026-11-20)
+    "MI_Appel": ((0.62, 0.20, 0.10), (0.62, 0.55, 0.20), (0.3, 0.5), 0.0, 8.0, 0.05),
+    "MI_AppelGeel": ((0.66, 0.62, 0.22), (0.55, 0.60, 0.20), (0.3, 0.5), 0.0, 8.0, 0.05),
+    "MI_Ei": ((0.86, 0.78, 0.64), (0.80, 0.70, 0.55), (0.4, 0.6), 0.0, 10.0, 0.05),
+    "MI_Kip": ((0.62, 0.42, 0.22), (0.80, 0.74, 0.62), (0.8, 0.95), 0.0, 20.0, 0.3),
+    "MI_Stro": ((0.78, 0.66, 0.40), (0.62, 0.50, 0.28), (0.8, 0.95), 0.0, 30.0, 0.3),
+    "MI_Kruid": ((0.38, 0.40, 0.24), (0.50, 0.46, 0.30), (0.8, 0.95), 0.0, 25.0, 0.3),
+    "MI_Wilg": ((0.80, 0.70, 0.52), (0.70, 0.60, 0.44), (0.6, 0.85), 0.0, 9.0, 0.15),
 }
 
 
@@ -1158,12 +1166,227 @@ def kleed_leeg():
     kleed("SM_Markt_Kleed", None, 32)
 
 
+# --- Markt diverser (stap 7a2, 2026-11-20, gebruiker: "mag wel diverser met verschillende soorten kraampjes en
+# dingen om te verkopen"): kraam met haken (kruiden, uienstrengen, koperen pannen), handkar met appels, manden met
+# appels en eieren, kippenkooi, klompen, touw, mandenstapel. Beeldbron: Aertsen/Beuckelaer/Bruegel (MARKT_1535.md).
+def appel(a, c, r, seed):
+    """Appel: rood of geelgroen (eerste versie was overal rood -> leek op tomaten), met een steeltje."""
+    mat = "MI_Appel" if int(seed * 10) % 3 else "MI_AppelGeel"
+    a.add(mat, blob(c, r, r, r * 0.88, seg=10, rings=7, amp=0.07, seed=seed), "zacht")
+    a.add("MI_Eiken", rod((c[0], c[1], c[2] + r * 0.75), (c[0] + 0.004, c[1], c[2] + r * 0.75 + 0.014), 0.0025, 3), "zacht")
+
+
+def mand_appels():
+    a = Asset("SM_Markt_Mand_Appels")
+    h = mand(a, r0=0.2, r1=0.26, h=0.26, seed=7)
+    rng = random.Random(11)
+    for k in range(16):
+        t, rr = rng.uniform(0, TAU), 0.2 * math.sqrt(rng.random())
+        appel(a, (rr * math.cos(t), rr * math.sin(t), h - 0.02 + 0.06 * (1 - rr / 0.2) + rng.uniform(-0.01, 0.01)),
+              rng.uniform(0.035, 0.045), k * 1.9)
+    a.add("MI_Vlechtwerk", revolve([(0.25, h - 0.06), (0.0001, h - 0.06)], seg=24, cap_bottom=False), "zacht", uv="keep")
+    a.ucx(bm_hull([(0.26 * math.cos(t), 0.26 * math.sin(t), z) for t in [TAU * k / 8 for k in range(8)] for z in (0, 0.34)]))
+    a.done()
+
+
+def mand_eieren():
+    a = Asset("SM_Markt_Mand_Eieren")
+    h = mand(a, r0=0.2, r1=0.25, h=0.16, seed=8, handle=True)
+    rng = random.Random(12)
+    a.add("MI_Stro", blob((0, 0, h - 0.03), 0.23, 0.23, 0.035, seg=16, rings=6, amp=0.25, seed=3.0), "zacht")   # stro
+    for k in range(13):
+        t, rr = rng.uniform(0, TAU), 0.17 * math.sqrt(rng.random())
+        e = blob((0, 0, 0), 0.022, 0.022, 0.03, seg=10, rings=7, amp=0.02, seed=k, top_pull=0.15)
+        xf(e, (rr * math.cos(t), rr * math.sin(t), h + rng.uniform(0, 0.012)), rz=t, ry=rng.uniform(0.6, 1.4))
+        a.add("MI_Ei", e, "zacht")
+    a.ucx(bm_hull([(0.25 * math.cos(t), 0.25 * math.sin(t), z) for t in [TAU * k / 8 for k in range(8)] for z in (0, 0.2)]))
+    a.done()
+
+
+def kip(a, c, ang, seed):
+    """Zittende kip: lijf, hals en kop als bollen, staart als wig, rode kam (MI_Appel)."""
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def P(x, y, z):
+        return (c[0] + x * ca - y * sa, c[1] + x * sa + y * ca, c[2] + z)
+    body = blob((0, 0, 0), 0.15, 0.10, 0.10, seg=12, rings=8, amp=0.08, seed=seed)
+    xf(body, P(0, 0, 0.1), rz=ang)
+    a.add("MI_Kip", body, "zacht")
+    a.add("MI_Kip", blob(P(0.12, 0, 0.2), 0.045, 0.04, 0.06, seg=8, rings=6, seed=seed + 1), "zacht")     # hals/kop
+    a.add("MI_Appel", blob(P(0.135, 0, 0.27), 0.02, 0.008, 0.02, seg=6, rings=4), "zacht")                # kam
+    a.add("MI_Kaas", bm_hull([P(0.165, dy, 0.215) for dy in (-0.008, 0.008)] + [P(0.2, 0, 0.21)]), "zacht")  # snavel
+    a.add("MI_Kip", bm_hull([P(-0.12, dy, 0.12) for dy in (-0.05, 0.05)] + [P(-0.2, 0, 0.26), P(-0.16, 0, 0.1)]), "zacht")
+
+
+def kippenkooi():
+    """Ronde kooi van wilgentenen (open vlechtwerk: losse staken + drie ringen) met twee kippen."""
+    a = Asset("SM_Markt_Kippenkooi")
+    r, h = 0.4, 0.5
+    for k in range(18):                                            # staken, boven naar het midden gebogen
+        t = TAU * k / 18
+        pts = [(r * math.cos(t) * (1 - 0.65 * (z / h) ** 3), r * math.sin(t) * (1 - 0.65 * (z / h) ** 3), z)
+               for z in [h * i / 8 for i in range(9)]]
+        a.add("MI_Vlechtwerk", og.rope([Vector(q) for q in pts], 0.008, strands=2, twist=30.0, sides=5), "zacht", uv="keep")
+    for z in (0.03, h * 0.5, h * 0.85):
+        rr = r * (1 - 0.65 * (z / h) ** 3)
+        ring = [Vector((rr * math.cos(TAU * k / 36), rr * math.sin(TAU * k / 36), z)) for k in range(36)]
+        a.add("MI_Vlechtwerk", og.rope(ring, 0.013, strands=3, twist=60.0, sides=6, closed=True), "zacht", uv="keep")
+    a.add("MI_Stro", blob((0, 0, 0.02), r * 0.95, r * 0.95, 0.03, seg=16, rings=5, amp=0.3, seed=5.0), "zacht")
+    kip(a, (-0.12, 0.08, 0.02), 0.4, 1.0)
+    kip(a, (0.12, -0.08, 0.02), 3.3, 4.0)
+    a.ucx(bm_hull([(r * math.cos(t), r * math.sin(t), z) for t in [TAU * k / 8 for k in range(8)] for z in (0, h)]))
+    a.done()
+
+
+def klomp(a, c, ang, s=1.0):
+    """Klomp (wilg/populier, licht hout): spitse, opgewipte neus (+X), ronde hoge hiel, platte zool en een grote donkere
+    opening achter het midden (wand eromheen). v3 (2026-11-20): v1/v2 lazen als brood/aardappel."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co
+        X = 0.15 * x * (1.0 + 0.25 * max(0.0, x))                 # neus langer
+        Y = y * (0.052 - 0.034 * max(0.0, x) ** 1.5)             # neus spits
+        Z = z * (0.05 - 0.02 * max(0.0, x))
+        Z = max(Z, -0.035)                                       # platte zool
+        if x > 0.35:                                             # opgewipte neus
+            Z += 0.1 * (x - 0.35) ** 2
+        if x < -0.15 and z > 0:                                  # hiel hoger en rond
+            Z += 0.035 * (-x - 0.15)
+        v.co = Vector((X * s, Y * s, (Z + 0.035) * s))
+    xf(bm, c, rz=ang)
+    a.add("MI_Wilg", bm, "zacht")
+    # opening: donkere, iets verzonken ellips met een lichte rand
+    ca, sa = math.cos(ang), math.sin(ang)
+    hx = -0.04 * s
+    hole = blob((0, 0, 0), 0.075 * s, 0.034 * s, 0.012, seg=16, rings=5)
+    xf(hole, (c[0] + hx * ca, c[1] + hx * sa, c[2] + 0.082 * s), rz=ang)
+    a.add("MI_Pekel", hole, "zacht")
+
+
+def klompen():
+    """Plank met zes paar klompen: twee paar per rij, drie rijen, neuzen naar de klant (+X)."""
+    a = Asset("SM_Markt_Klompen")
+    rng = random.Random(21)
+    k = 0
+    for row, y in enumerate((-0.24, 0.0, 0.24)):
+        for x in (-0.2, 0.2):
+            for side in (-1, 1):
+                klomp(a, (x + rng.uniform(-0.02, 0.02), y + side * 0.058, 0.04), rng.uniform(-0.06, 0.06), 0.88 + 0.04 * (k % 3))
+                k += 1
+    a.add("MI_HoutGrijs", bm_box(-0.42, 0.42, -0.36, 0.36, 0.0, 0.04))
+    a.ucx_box(-0.42, 0.42, -0.36, 0.36, 0.0, 0.16)
+    a.done()
+
+
+def touw_rollen():
+    a = Asset("SM_Markt_Touw")
+    rng = random.Random(23)
+    for cx, cy, cz in ((-0.25, 0.0, 0.0), (0.22, 0.05, 0.0), (0.0, 0.02, 0.09)):
+        r = rng.uniform(0.16, 0.2)
+        pts = [Vector((cx + (r - 0.012 * (k // 30)) * math.cos(TAU * k / 30), cy + (r - 0.012 * (k // 30)) * math.sin(TAU * k / 30),
+                       cz + 0.02 + 0.022 * (k / 30))) for k in range(30 * 4)]
+        a.add("MI_Linnen", og.rope(pts, 0.012, strands=3, twist=120.0, sides=6), "zacht", uv="keep")
+    a.ucx_box(-0.45, 0.42, -0.22, 0.25, 0.0, 0.18)
+    a.done()
+
+
+def manden_stapel():
+    """Mandenmaker: drie manden in elkaar en een losse ernaast."""
+    a = Asset("SM_Markt_Manden_Stapel")
+    for i, (x, y, z, s) in enumerate(((0.0, 0.0, 0.0, 1.0), (0.0, 0.0, 0.1, 0.92), (0.0, 0.0, 0.2, 0.84), (0.55, 0.05, 0.0, 0.8))):
+        rng = og.rng_for(a.name, i)
+        out, inn, rim_r, pos = og.wicker_wall(rng, 0.19 * s, 0.25 * s, 0.28 * s, center=(x, y, z))
+        a.add("MI_Vlechtwerk", out, "zacht", uv="keep")
+        a.add("MI_Vlechtwerk", inn, "zacht", uv="keep")
+        rim = [Vector(pos(TAU * k / 40, 0.28 * s + 0.004, rim_r(TAU * k / 40) - 0.007)) for k in range(40)]
+        a.add("MI_Vlechtwerk", og.rope(rim, 0.015, strands=3, twist=70.0, sides=7, closed=True), "zacht", uv="keep")
+    a.ucx_box(-0.26, 0.8, -0.26, 0.26, 0.0, 0.5)
+    a.done()
+
+
+def kraam_haken():
+    """Kraam met een lat op twee palen boven de tafel: bossen gedroogde kruiden, uienstrengen en koperen pannen."""
+    a = Asset("SM_Markt_Kraam_Haken")
+    rng = random.Random(61)
+    L, D, H = 2.0, 0.8, 0.85
+    tafel(a, L, D, H, mat="MI_HoutGrijs", seed=62)
+    for x in (-L / 2 + 0.05, L / 2 - 0.05):
+        paal(a, x, D / 2 + 0.08, 2.05, foot=True)
+    stok(a, (-L / 2 - 0.05, D / 2 + 0.08, 1.95), (L / 2 + 0.05, D / 2 + 0.06, 1.96), 0.03)
+    x = -L / 2 + 0.25
+    k = 0
+    while x < L / 2 - 0.2:
+        kind = k % 3
+        if kind == 0:                                              # bos gedroogde kruiden, kop omlaag, uitwaaierend
+            y0 = D / 2 + 0.07
+            a.add("MI_Linnen", rod((x, y0, 1.95), (x, y0, 1.8), 0.006, 4), "zacht")
+            for j in range(9):                                     # stengels vanaf de knoop naar beneden en opzij
+                t = TAU * j / 9 + k
+                spread = rng.uniform(0.04, 0.09)
+                end = (x + spread * math.cos(t), y0 + spread * math.sin(t), 1.8 - rng.uniform(0.2, 0.32))
+                a.add("MI_Kruid", rod((x, y0, 1.8), end, 0.004, 3), "zacht")
+                leaf = blob((0, 0, 0), 0.022, 0.018, 0.06, seg=6, rings=4, amp=0.4, seed=k * 3.1 + j)
+                xf(leaf, (end[0] * 0.6 + x * 0.4, end[1] * 0.6 + y0 * 0.4, end[2] + 0.06))
+                a.add("MI_Kruid", leaf, "zacht")
+        elif kind == 1:                                            # uienstreng
+            for j in range(7):
+                ui(a, (x + 0.03 * math.sin(j * 2.1), D / 2 + 0.07 + 0.03 * math.cos(j * 1.7), 1.85 - j * 0.065), 0.035, k + j)
+            a.add("MI_Stro", rod((x, D / 2 + 0.07, 1.95), (x, D / 2 + 0.07, 1.42), 0.012, 5), "zacht")
+        else:                                                      # koperen pan aan een haak
+            r = rng.uniform(0.11, 0.15)
+            pan = revolve([(r * 0.8, 0.0), (r, 0.03), (r * 1.05, 0.11)], seg=18, cap_bottom=True)
+            xf(pan, (x, D / 2 + 0.09, 1.55), rx=math.pi / 2)
+            a.add("MI_Koper", pan, "hard", uv="keep")
+            a.add("MI_IJzer", rod((x, D / 2 + 0.08, 1.95), (x, D / 2 + 0.08, 1.67), 0.005, 4), "zacht")
+        x += rng.uniform(0.22, 0.3)
+        k += 1
+    a.done()
+
+
+def handkar():
+    """Handkar met twee wielen en een bak vol appels (verkoop vanaf de kar). Lengte langs X, handvatten naar -X."""
+    a = Asset("SM_Markt_Handkar")
+    rng = random.Random(71)
+    R = 0.45
+    for sy in (-1, 1):                                             # wielen: velg, naaf, spaken
+        y = sy * 0.52
+        rim = revolve([(R - 0.04, -0.03), (R, -0.03), (R, 0.03), (R - 0.04, 0.03)], seg=24, cap_bottom=False)
+        xf(rim, (0.0, y, R), rx=math.pi / 2)
+        a.add("MI_Eiken", rim, "hard", uv="keep")
+        hub = revolve([(0.06, -0.06), (0.07, 0.0), (0.06, 0.06)], seg=10, cap_bottom=True, cap_top=True)
+        xf(hub, (0.0, y, R), rx=math.pi / 2)
+        a.add("MI_Eiken", hub, "hard", uv="keep")
+        for k in range(8):
+            t = TAU * k / 8
+            stok(a, (0.0, y, R), ((R - 0.03) * math.cos(t), y, R + (R - 0.03) * math.sin(t)), 0.018, 6)
+    a.add("MI_IJzer", rod((0.0, -0.58, R), (0.0, 0.58, R), 0.02, 6), "zacht")          # as
+    for sy in (-1, 1):                                             # bomen/handvatten
+        balk(a, (0.75, sy * 0.38, R + 0.08), (-1.25, sy * 0.36, 0.75), 0.06, 0.07, "MI_HoutGrijs", up=(0, 0, 1))
+    balk(a, (-0.6, -0.42, 0.62), (-0.6, 0.42, 0.62), 0.05, 0.05, "MI_HoutGrijs", up=(0, 0, 1))
+    zb = R + 0.12
+    a.add("MI_HoutGrijs", bm_box(-0.55, 0.7, -0.42, 0.42, zb, zb + 0.04))                # bodem
+    for sy in (-1, 1):
+        a.add("MI_HoutGrijs", bm_box(-0.55, 0.7, sy * 0.42 - 0.02, sy * 0.42 + 0.02, zb, zb + 0.3))
+    for x in (-0.55, 0.7):
+        a.add("MI_HoutGrijs", bm_box(x - 0.02, x + 0.02, -0.42, 0.42, zb, zb + 0.28))
+    for sx in (-1, 1):                                             # steunpoten vooraan
+        stok(a, (0.62, sx * 0.3, zb), (0.66, sx * 0.3, 0.0), 0.025, 6)
+    for k in range(70):                                            # appels als een bolle hoop
+        x, y = rng.uniform(-0.5, 0.65), rng.uniform(-0.37, 0.37)
+        top = zb + 0.3 * (1 - (abs(x - 0.07) / 0.65) ** 2) * (1 - (abs(y) / 0.42) ** 2) + 0.05
+        appel(a, (x, y, top + rng.uniform(-0.06, 0.0)), rng.uniform(0.035, 0.045), k * 0.7)
+    a.ucx_box(-0.6, 0.75, -0.6, 0.6, 0.0, zb + 0.35)
+    a.done()
+
+
 def build():
     reset_scene()
     for name, d in MAT_DEFS.items():
         MATS[name] = pbr(name, *d)
     for fn in (kraam_a, kraam_b, kraam_c, kraam_open, schragentafel, waterput, waagbalk, mand_leeg, mand_groente,
-               mand_brood, haringvat, visplank, kist_laken, aardewerk_stapel, kaas_stapel, kleed_groente, kleed_leeg):
+               mand_brood, haringvat, visplank, kist_laken, aardewerk_stapel, kaas_stapel, kleed_groente, kleed_leeg,
+               mand_appels, mand_eieren, kippenkooi, klompen, touw_rollen, manden_stapel, kraam_haken, handkar):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
