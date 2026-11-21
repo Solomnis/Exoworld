@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-21 — Sessie 38 (vervolg 2): lichtbollen in de toren
+- Gebruiker: "ga verder" -> roadmap "Toren: belichting". A/B in de Knoekertstoren met `ew.Cam` (zelfde camera, 10 uur):
+  normaal / `r.VolumetricFog 0` / `ShowFlag.Bloom 0`. Bloom uit = geen lichtbollen; volumetrische mist uit = blauwe waas
+  binnen (gewone hoogtemist wordt niet door muren tegengehouden), dus mist blijft aan.
+- Oorzaak: de PostProcessVolume liet bloom op de engine-standaard (0,675, drempel -1); in een donkere toren zet de
+  histogram-belichting het beeld hoog en bloeien de zonnige deur en sleuven tot grote bollen. Bij 0,3 verscheen ook een
+  lensflare-cirkel. Nieuwe cvars `ew.BloomIntensity` (0,2), `ew.BloomThreshold` (-1), `ew.LensFlare` (0) in ApplyExposure.
+  A/B 0,675 / 0,3 / 0,15 in de toren en op de Markt (overdag geen verschil; 's nachts op de Markt te donker om fakkels te
+  beoordelen -> gebruiker kijkt).
+- Controle met de trap-route (`shots`): geen bollen meer. Wel: het haar van Taro glinstert wit in het donker -> roadmap.
+
 ## 2026-11-21 — Sessie 38 (vervolg): rond over de weergang
 - Gebruiker: "wat is het volgende punt" -> "Weergang rond lopen" -> "ga verder".
 - **Eerst op papier** (scratchpad-script over walls.json): geen kieren/opstapjes tussen muurstukken of bij hoeken; bij de

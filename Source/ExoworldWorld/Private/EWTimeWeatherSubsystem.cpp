@@ -45,6 +45,12 @@ namespace EWWeatherAssets
 
 static TAutoConsoleVariable<float> CVarEWExposureMinEV(TEXT("ew.ExposureMinEV"), -1.5f,
 	TEXT("Ondergrens automatische belichting (EV100). Lager = lichtere nachten; maanlicht 'juist' belicht is ~-6. Gekozen 2026-11-04: -1,5 (-3 te licht, 0 bijna zwart)."));
+static TAutoConsoleVariable<float> CVarEWBloomIntensity(TEXT("ew.BloomIntensity"), 0.2f,
+	TEXT("Sterkte van de bloom (engine-standaard 0,675). In een donkere ruimte zet de automatische belichting het beeld hoog en gaven zonnige openingen grote lichtbollen (roadmap 'Toren: belichting', 2026-11-21: A/B 0,675 / 0,3 / 0,15 in de toren, 0,2 gekozen; buiten geen verschil)."));
+static TAutoConsoleVariable<float> CVarEWLensFlare(TEXT("ew.LensFlare"), 0.f,
+	TEXT("Sterkte van de lensflares (engine-standaard 1). Uit: een oog ziet geen lensreflecties; in de toren gaven ze lichte cirkels."));
+static TAutoConsoleVariable<float> CVarEWBloomThreshold(TEXT("ew.BloomThreshold"), -1.f,
+	TEXT("Drempel voor bloom (-1 = engine-standaard, alles bloeit een beetje mee; > 0 = alleen pixels boven deze helderheid)."));
 static TAutoConsoleVariable<bool> CVarEWRainParticles(TEXT("ew.RainParticles"), true,
 	TEXT("Niagara-regen uit het regenpakket gebruiken (1) of alleen de regenkoker (0)."));
 static TAutoConsoleVariable<float> CVarEWRainDensity(TEXT("ew.RainDensity"), 3.0f,
@@ -491,6 +497,9 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 2.f;
 	S.bOverride_AutoExposureSpeedDown = true;   S.AutoExposureSpeedDown = 1.5f;
 	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = Current.ExposureOffset;   // < 0: somberder bij slecht weer
+	S.bOverride_BloomIntensity = true;          S.BloomIntensity = CVarEWBloomIntensity.GetValueOnGameThread();
+	S.bOverride_BloomThreshold = true;          S.BloomThreshold = CVarEWBloomThreshold.GetValueOnGameThread();
+	S.bOverride_LensFlareIntensity = true;      S.LensFlareIntensity = CVarEWLensFlare.GetValueOnGameThread();
 
 	// Nachtzicht: tussen -4 en -12 graden zonnestand verdwijnt de kleur grotendeels en krijgt het beeld een lichte
 	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.

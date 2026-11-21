@@ -418,8 +418,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] **Planten op hellingen** staan haaks op de helling i.p.v. recht omhoog (scatter: uitlijning op de normaal uit
       voor riet/gras/bloemen; 10546, -12553)
 - [x] **Spleet tussen twee muurstukken** van de stadsmuur (10022, -11119)
-- [ ] *(2026-11-09: regen binnen opgelost; de lichtplekken blijken op de armen van het personage te zitten -> nog uitzoeken)* **Toren: belichting** in de deuropening overbelicht met twee felle lichtbollen; **het regent binnen** in de
+- [x] *(2026-11-09: regen binnen opgelost; de lichtplekken blijken op de armen van het personage te zitten -> nog uitzoeken)* **Toren: belichting** in de deuropening overbelicht met twee felle lichtbollen; **het regent binnen** in de
       holle toren (regen afschermen onder dak/binnen) (19278, 1507)
+      *2026-11-21: A/B in de Knoekertstoren (`ew.Cam`): de lichtbollen zijn **bloom** (engine-standaard 0,675 zonder drempel;
+      binnen zet de automatische belichting het beeld hoog) plus **lensflares**. Volumetrische mist uit maakte het juist
+      blauw-wazig (hoogtemist kent geen muren). Nu `ew.BloomIntensity` 0,2 en `ew.LensFlare` 0 (EWTimeWeatherSubsystem); buiten
+      overdag geen verschil. Voor/na: `docs/lookdev/toren_bloom_voor_na.jpg`.*
+- [ ] *(toegevoegd 2026-11-21, gezien bij de torentest)* Haar van de speler (MetaHuman Taro) glinstert wit in donkere
+      ruimtes; samen met 'Protagonist: MetaHuman + eigen gezicht/haar' (fase 3) oppakken.
 - [x] **Vast na klimmen:** aan de dakrand hangen zonder op te kunnen klimmen of los te laten (12530, 100)
 - [x] **Meshes in elkaar** bij een fundering: balken, stoepjes en trapje door elkaar (-429, 4440)
       *(2026-11-11: de moestuin (vlechtheg + bedden) van huis 009387 lag tegen de voorgevel en stoep van 009385. Tuinen
