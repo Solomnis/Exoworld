@@ -121,9 +121,25 @@ def place_walls():
     for k, t in enumerate(data["towers"]):
         opts = VARIANTS["SM_Toren_Rond"]
         asset = opts[(k * 2 + k // 3) % len(opts)]
-        if spawn(asset if mesh(asset) else "SM_Toren_Rond", t["rd"], t["z"], t["yaw_rd"], t["name"].replace(" ", ""), "Torens"):
+        label = t["name"].replace(" ", "")
+        if spawn(asset if mesh(asset) else "SM_Toren_Rond", t["rd"], t["z"], t["yaw_rd"], label, "Torens"):
             n += 1
+            place_tower_stair(t, label)
     log(f"{n} muurstukken en torens geplaatst ({len(data['pieces'])} stukken, {len(data['towers'])} torens in walls.json)")
+
+
+def place_tower_stair(t, label):
+    """Torentrap (2026-11-21): treden laten Pawn door (voet-IK ziet ze via Visibility), de onzichtbare helling
+    (InvisibleWall) draagt de capsule; zelfde aanpak als de Waterpoorttrap hieronder."""
+    stair = spawn("SM_Toren_Trap", t["rd"], t["z"], t["yaw_rd"], label + "_Trap", "Torens")
+    if stair:
+        stair.static_mesh_component.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN,
+                                                                      unreal.CollisionResponseType.ECR_IGNORE)
+    ramp = spawn("SM_Toren_Trap_Helling", t["rd"], t["z"], t["yaw_rd"], label + "_Trap_Helling", "Torens")
+    if ramp:
+        ramp.static_mesh_component.set_collision_profile_name("InvisibleWall")
+        ramp.set_actor_hidden_in_game(True)
+        ramp.static_mesh_component.set_editor_property("cast_shadow", False)
 
 
 def place_bridges():
@@ -164,7 +180,7 @@ def main():
     if "--no-import" not in args:
         filters = []
         if "--bridges-only" not in args:
-            filters += ["SM_Muur_", "SM_Toren_Rond"]
+            filters += ["SM_Muur_", "SM_Toren_Rond", "SM_Toren_Trap"]
         if "--walls-only" not in args:
             filters += ["SM_Brug_", "SM_Sluis_", "SM_Beschoeiing_"]
         run_import(filters)

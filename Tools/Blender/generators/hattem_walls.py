@@ -25,6 +25,7 @@ Assets:
   SM_Muur_Hoek_R<g> / _L<g>   hoekstuk 2,5 m, in het midden geknikt (verstek), R = rechtsaf (met de klok mee)
   SM_Muur_Eind_L / _R         2,5 m met een eindpijler aan de -X- (L) of +X-kant (R), tegen een poort
   SM_Toren_Rond               ronde toren (straal 4,0 m, hol, binnenstraal 2,9 m), draaipunt = midden, 1,0 m buiten de lijn
+  SM_Toren_Trap (+ _Helling)  houten trap langs de binnenmuur naar de weergang (2026-11-21), zelfde draaipunt als de toren
 v3 (roadmap "Alle modellen v3", 2026-11-12): niets meer kaarsrecht of identiek. Rechte stukken in varianten
 (SM_Muur_Recht_10 / _10_B / _10_C, SM_Muur_Recht_5 / _5_B; setup_hattem_walls.py kiest per plek), kantelen van ongelijke
 hoogte en hier en daar een afgebrokkelde, ruwe tufsteenblokken in de voet, regenstrepen onder de schietgaten, en een
@@ -82,7 +83,20 @@ T_OFFSET = 1.0             # midden buiten de muurlijn (zelfde als build_hattem_
 T_TOP = 11.4               # bovenkant metselwerk = zoldervloer
 T_FLOORS = (Z_WALK, 8.6, T_TOP)
 T_SEGS = 48
-HOLE = (-1.3, 1.3, 0.95, 1.95)          # trapgat (x0, x1, y0, y1) in elke balklaag, aan de veldzijde
+HOLE = (-1.3, 1.3, 0.95, 1.95)          # trapgat (x0, x1, y0, y1) in de balklagen 8,6 / 11,4, aan de veldzijde
+# torentrap (2026-11-21, roadmap "Trap naar de weergang"): houten trap langs de binnenmuur van de begane grond naar de
+# balklaag op Z_WALK, met de klok mee omhoog. Hoeken in graden vanaf +X tegen de klok in (deur = -90, weergang = -10,8
+# en 190,8). Trede k loopt van ST_START - k*ST_DA tot ST_START - (k+1)*ST_DA en ligt op (k+1)*ST_RISE; de laatste
+# optrede stapt op de vloer bij ST_END. Hart van de trap ~33 graden, binnenrand 39, buitenrand 28 (capsule <= 44,8).
+ST_R0, ST_R1 = 1.85, 2.80               # binnen- en buitenrand van de treden (binnenmuur 2,9, golft 4 cm)
+ST_N = 27                               # optreden
+ST_RISE = Z_WALK / ST_N                 # 19,3 cm
+ST_DA = 7.6                             # graden per trede (aantrede op het hart 30 cm)
+ST_END = -135.0                         # rand van de vloer waar je bovenkomt (zuidwest, naast de deur)
+ST_START = ST_END + (ST_N - 1) * ST_DA  # 62,6: eerste trede (noordoost)
+ST_HOLE = (ST_END, ST_START - 13 * ST_DA, 1.78)   # trapgat in de balklaag op Z_WALK: (hoek0, hoek1, binnenstraal);
+#                                                   vanaf trede 13 is er >= 2 m hoofdruimte onder de balklaag
+ST_POSTS = (20.0, -25.0, -65.0)         # stijlen onder de binnenboom (niet voor de deur)
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -682,6 +696,159 @@ def plank_floor(p, z, hole, r=T_R_IN + 0.03):
             p.ucx.append([(x, y, zz) for x, y in g for zz in (z - 0.34, z)])
 
 
+def st_nose(a):
+    """Hoogte van de lijn door de trapneuzen bij hoek a (graden): RISE op de eerste neus, Z_WALK bij ST_END."""
+    return ST_RISE * (1.0 + (ST_START - a) / ST_DA)
+
+
+def polar(r, a, z):
+    t = math.radians(a)
+    return (r * math.cos(t), r * math.sin(t), z)
+
+
+def in_stair_hole(x, y):
+    a = math.degrees(math.atan2(y, x))
+    return math.hypot(x, y) >= ST_HOLE[2] and ST_HOLE[0] <= a <= ST_HOLE[1]
+
+
+def plank_floor_stair(p, z, r=T_R_IN + 0.03):
+    """Balklaag op Z_WALK met het gebogen trapgat van de torentrap: planken langs X die bij het gat ophouden (stap
+    2 cm), moerbalken buiten het gat, een gebogen raveelbalk langs de binnenrand en een leuning langs het gat (open
+    aan de kant waar je bovenkomt)."""
+    w, gap, step = 0.28, 0.02, 0.02
+    y = -r + 0.05
+    while y < r - 0.05:
+        y1 = min(y + w, r - 0.02)
+        if y1 - y < 0.08:
+            break
+        half = math.sqrt(max(r * r - max(abs(y), abs(y1)) ** 2, 0.0))
+        if half > 0.15:
+            n = int(2 * half / step)
+            free = [not any(in_stair_hole(-half + (i + 0.5) * step, yy) for yy in (y, (y + y1) / 2, y1))
+                    for i in range(n)]
+            i = 0
+            while i < n:
+                if not free[i]:
+                    i += 1
+                    continue
+                j = i
+                while j + 1 < n and free[j + 1]:
+                    j += 1
+                a, b = -half + i * step, -half + (j + 1) * step
+                if b - a > 0.1:
+                    p.box(OAK, a, b, y, y1, z - 0.06, z)
+                i = j + 1
+        y = y1 + gap
+    for yb in (-0.25, 1.45):                                          # moerbalken (buiten het gat)
+        half = math.sqrt(r * r - yb * yb) + 0.25
+        p.box(OAK, -half, half, yb - 0.12, yb + 0.12, z - 0.34, z - 0.06)
+    a0, a1, rh = ST_HOLE
+    k = 10
+    for i in range(k):                                                # gebogen raveelbalk langs de binnenrand
+        aa, ab = a0 + (a1 - a0) * i / k, a0 + (a1 - a0) * (i + 1) / k
+        p.hull(OAK, [polar(rr, a, zz) for a in (aa, ab) for rr in (rh - 0.13, rh) for zz in (z - 0.3, z - 0.06)])
+    for a, sgn in ((a0, -1), (a1, 1)):                                # raveelbalken langs de rechte randen
+        da = sgn * math.degrees(0.12 / 2.3)
+        p.hull(OAK, [polar(rr, aa, zz) for aa in (a, a + da) for rr in (rh - 0.13, r + 0.2)
+                     for zz in (z - 0.3, z - 0.06)])
+    # leuning: langs de binnenrand en langs de rechte rand bij a1; open bij a0 (daar kom je boven)
+    rl = rh - 0.05
+    n_seg = 5
+    rail = [polar(rl, a0 + (a1 - a0) * i / n_seg, 0.0) for i in range(n_seg + 1)]
+    rail += [polar((rl + T_R_IN) / 2, a1, 0.0), polar(T_R_IN - 0.05, a1, 0.0)]
+    for (xa, ya, _), (xb, yb, _) in zip(rail, rail[1:]):
+        p.beam(OAK, (xa, ya, z + 1.0), (xb, yb, z + 1.0), 0.09, 0.07)
+        p.beam(OAK, (xa, ya, z + 0.5), (xb, yb, z + 0.5), 0.06, 0.05)
+        p.ucx.append([(xx + dx, yy + dy, zz) for xx, yy in ((xa, ya), (xb, yb)) for dx in (-0.05, 0.05)
+                      for dy in (-0.05, 0.05) for zz in (z, z + 1.05)])
+    for xa, ya, _ in rail:
+        p.box(OAK, xa - 0.06, xa + 0.06, ya - 0.06, ya + 0.06, z, z + 1.08)
+    # collision: binnenschijf + ringstukken buiten het gat (elk <= 30 graden, convex)
+    p.ucx.append([(rh * math.cos(2 * math.pi * i / 32), rh * math.sin(2 * math.pi * i / 32), zz)
+                  for i in range(32) for zz in (z - 0.34, z)])
+    sweep = 360.0 - (a1 - a0)
+    m = math.ceil(sweep / 30.0)
+    for i in range(m):
+        aa, ab = a1 + sweep * i / m, a1 + sweep * (i + 1) / m
+        pts = [polar(rh, a, zz) for a in (aa, ab) for zz in (z - 0.34, z)]
+        pts += [polar(r, aa + (ab - aa) * t / 4, zz) for t in range(5) for zz in (z - 0.34, z)]
+        p.ucx.append(pts)
+
+
+def build_tower_stair(name, offset, seed=7):
+    """SM_Toren_Trap: treden, bomen, leuning en stijlen van de torentrap (eiken). Zelfde draaipunt als SM_Toren_Rond.
+    De UCX per trede is voor de voet-IK (Visibility); setup_hattem_walls.py laat Pawn erdoor en zet SM_Toren_Trap_Helling
+    (onzichtbaar, InvisibleWall) eronder, zodat de capsule over een gladde helling glijdt (CLAUDE.md: trappen)."""
+    coll = new_asset(name, offset)
+    p = Part()
+    rng = random.Random(seed)
+    nose_da = math.degrees(0.03 / ((ST_R0 + ST_R1) / 2))             # neus steekt 3 cm uit
+    for k in range(ST_N - 1):
+        a0, a1 = ST_START - k * ST_DA + nose_da, ST_START - (k + 1) * ST_DA
+        zt = (k + 1) * ST_RISE + rng.uniform(-0.01, 0.0)
+        p.hull(OAK, [polar(rr, a, zz) for a in (a0, a1) for rr in (ST_R0 + 0.06, ST_R1 - 0.06)
+                     for zz in (zt - 0.055, zt)])
+        p.ucx.append([polar(rr, a, zz) for a in (a0, a1) for rr in (ST_R0, ST_R1) for zz in (zt - 0.06, zt)])
+    # bomen (wangen): binnen en tegen de muur, 32 cm hoog onder de neuslijn, per halve trede een stuk
+    steps = 2 * ST_N
+    for r0, r1 in ((ST_R0 - 0.02, ST_R0 + 0.06), (ST_R1 - 0.06, ST_R1 + 0.02)):
+        for i in range(steps):
+            aa = ST_START + ST_DA - (ST_N * ST_DA) * i / steps
+            ab = ST_START + ST_DA - (ST_N * ST_DA) * (i + 1) / steps
+            pts = []
+            for a in (aa, ab):
+                zn = st_nose(a)
+                for rr in (r0, r1):
+                    pts += [polar(rr, a, max(zn - 0.32, 0.0)), polar(rr, a, max(zn + 0.03, 0.03))]
+            p.hull(OAK, pts)
+    # leuning aan de binnenkant: staanders om de 3 treden, handregel 0,92 boven de neuslijn
+    rr = ST_R0 + 0.02
+    a_rail0 = ST_START - 2 * ST_DA
+    n_r = 2 * (ST_N - 3)
+    prev = None
+    for i in range(n_r + 1):
+        a = a_rail0 + (ST_END - a_rail0) * i / n_r
+        cur = polar(rr, a, st_nose(a) + 0.92)
+        if prev:
+            p.beam(OAK, prev, cur, 0.07, 0.06)
+        prev = cur
+    for k in range(2, ST_N, 3):
+        a = max(ST_START - k * ST_DA - ST_DA / 2, ST_END)
+        x, y, _ = polar(rr, a, 0.0)
+        p.box(OAK, x - 0.04, x + 0.04, y - 0.04, y + 0.04, st_nose(a) - 0.3, st_nose(a) + 0.95)
+    # stijlen onder de binnenboom
+    for a in ST_POSTS:
+        x, y, _ = polar(ST_R0 + 0.02, a, 0.0)
+        p.box(OAK, x - 0.07, x + 0.07, y - 0.07, y + 0.07, 0.0, st_nose(a) - 0.3)
+    finish(p, coll, lambda co, n, mat: (0.3, 0.12 if co[2] < 1.0 else 0.04, 0.0, AGE_TOWER), offset=offset)
+    return coll
+
+
+def build_tower_stair_ramp(name, offset):
+    """SM_Toren_Trap_Helling: onzichtbare helling door de neuzen, een wand langs de binnenrand (niet van de trap
+    vallen) en de stijlen. Alleen collision; de render-mesh is een klein blokje (de pipeline wil een mesh)."""
+    coll = new_asset(name, offset)
+    p = Part()
+    a_ground = ST_START + ST_DA
+    m = ST_N
+    for i in range(m):
+        aa = a_ground - (a_ground - ST_END) * i / m
+        ab = a_ground - (a_ground - ST_END) * (i + 1) / m
+        p.ucx.append([polar(rr, a, zz) for a in (aa, ab) for rr in (ST_R0, ST_R1)
+                      for zz in (st_nose(a) - 0.35, st_nose(a))])
+    for k in range(3, ST_N - 1, 2):                                   # wand langs de binnenrand
+        aa, ab = ST_START - k * ST_DA, max(ST_START - (k + 2) * ST_DA, ST_END)
+        p.ucx.append([polar(rr, a, zz) for a in (aa, ab) for rr in (ST_R0 - 0.06, ST_R0)
+                      for zz in (st_nose(a) - 0.3, st_nose(a) + 1.0)])
+    for a in ST_POSTS:
+        x, y, _ = polar(ST_R0 + 0.02, a, 0.0)
+        p.collide_box(x - 0.08, x + 0.08, y - 0.08, y + 0.08, 0.0, st_nose(a) - 0.3)
+    x, y, _ = polar((ST_R0 + ST_R1) / 2, ST_START, 0.0)
+    p.box(OAK, x - 0.05, x + 0.05, y - 0.05, y + 0.05, 0.0, 0.02)
+    finish(p, coll, lambda co, n, mat: (0.0, 0.0, 0.0, 0.5), offset=offset)
+    return coll
+
+
 def tower_weather(co, n, mat, ops=(), ph=None):
     x, y, z = co
     r = 1.0 - smooth(-0.3, 1.4, z)
@@ -795,7 +962,10 @@ def build_tower(name, offset, seed=1, apex_h=8.0):
     p.hull(BRICK, [(T_R_IN * math.cos(t), T_R_IN * math.sin(t), z) for t in [2 * math.pi * i / 24 for i in range(24)]
                    for z in (-0.3, 0.0)])                                                # klinkervloer
     for z in T_FLOORS:
-        plank_floor(p, z, HOLE)
+        if z == Z_WALK:
+            plank_floor_stair(p, z)                    # 2026-11-21: gebogen trapgat voor de torentrap
+        else:
+            plank_floor(p, z, HOLE)
     p.ucx.append([(T_R_IN * math.cos(2 * math.pi * k / 16), T_R_IN * math.sin(2 * math.pi * k / 16), z)
                   for k in range(16) for z in (-0.4, 0.0)])                             # begane grond
     # consolefries + band onder de dakvoet
@@ -864,8 +1034,10 @@ def build_tower(name, offset, seed=1, apex_h=8.0):
     finish(p, coll, lambda co, n, mat: tower_weather(co, n, mat, ops, wph), (-0.3, 0.3, 1.0, 2.5), offset=offset,
            deform=tower_deform(rng, apex_h), mid_cut=False)
     # sockets voor later (betreedbaar maken)
-    for nm, loc in (("SOCKET_Deur", (0.0, -T_R_OUT - 0.5, 0.0)), ("SOCKET_Trap_1", (0.0, (HOLE[2] + HOLE[3]) / 2, 0.0)),
-                    ("SOCKET_Trap_2", (0.0, (HOLE[2] + HOLE[3]) / 2, Z_WALK)), ("SOCKET_Trap_3", (0.0, (HOLE[2] + HOLE[3]) / 2, 8.6))):
+    for nm, loc in (("SOCKET_Deur", (0.0, -T_R_OUT - 0.5, 0.0)),
+                    ("SOCKET_Trap_1", polar((ST_R0 + ST_R1) / 2, ST_START + ST_DA, 0.0)),
+                    ("SOCKET_Trap_2", polar((ST_R0 + ST_R1) / 2, ST_END - 4.0, Z_WALK)),
+                    ("SOCKET_Trap_3", (0.0, (HOLE[2] + HOLE[3]) / 2, 8.6))):
         e = bpy.data.objects.new(nm, None)
         e.location = Vector(loc) + offset
         e.empty_display_size = 0.3
@@ -893,7 +1065,9 @@ def build(out=OUT, only=None):
                 ("SM_Muur_Recht_10_C", lambda o: build_wall("SM_Muur_Recht_10_C", 10.0, o, seed=13)),   # plek van de
                 ("SM_Muur_Recht_5_B", lambda o: build_wall("SM_Muur_Recht_5_B", 5.0, o, seed=22)),      # oude blijft)
                 ("SM_Toren_Rond_B", lambda o: build_tower("SM_Toren_Rond_B", o, seed=2, apex_h=6.4)),
-                ("SM_Toren_Rond_C", lambda o: build_tower("SM_Toren_Rond_C", o, seed=3, apex_h=9.6))]
+                ("SM_Toren_Rond_C", lambda o: build_tower("SM_Toren_Rond_C", o, seed=3, apex_h=9.6)),
+                ("SM_Toren_Trap", lambda o: build_tower_stair("SM_Toren_Trap", o)),                    # 2026-11-21
+                ("SM_Toren_Trap_Helling", lambda o: build_tower_stair_ramp("SM_Toren_Trap_Helling", o))]
     for c in corners:
         deg = int(c[-2:]) * (1 if c[-3] == "L" else -1)
         jobs.append((c, lambda o, c=c, deg=deg: build_corner(c, deg, o)))

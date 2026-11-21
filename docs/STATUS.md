@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-20 (sessie 37, vervolg 2)
+**Laatst bijgewerkt:** 2026-11-21 (sessie 38)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-21) **Torentrap naar de weergang** (zie `docs/lookdev/torentrap_spel.jpg`): in elke muurtoren loopt nu een houten
+  trap langs de binnenmuur van de deur (stadskant) naar de balklaag op 5,2 m; daar ga je door een zijdeur de stadsmuur op.
+  Probeer de Knoekertstoren (noordmuur, achter de huizen bij de Markt): voelt de trap goed (hij is vrij steil, ~33 graden)?
+  Bekend: in de toren zweven nog felle witte vlekken (het oude punt "lichtplekken in de toren").
 - (2026-11-20) **Smid aan het werk** (zie `docs/lookdev/smid_aambeeld_spel.jpg`): de smid bleef al een tijd op de Markt staan
   (hij verscheen bovenop een marktkraam). Nu staat hij om 7 uur aan het aambeeld te slaan, met de knecht ernaast; het
   aambeeld staat aan de andere kant van de werkplaats dan de hoefstal. Ook staan alle NPC's nu echt bij hun werk- of
@@ -293,6 +297,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-21 (sessie 38):** **torentrap** klaar (roadmap "Trap naar de weergang"), plus torendeuren in de hoogtekaart.
+Opnieuw: `blender -b --factory-startup -P Tools/Blender/generators/hattem_walls.py` -> `Export-BlenderAssets.ps1 -Path
+Art\Blender\Era1500\Architecture\Hattem_Muren.blend` -> editor `setup_hattem_walls.py --walls-only --quit`; hoogtes:
+`python Tools/Terrain/build_hattem_heightmap.py` -> editor `update_hattem_heights.py --quit`. Nieuw testcommando
+`ew.TestRoute x0 y0 x1 y1 ... [walk] [shots]` (loopt langs punten, logt hoogte per punt; na `BugItGo` eerst `walk`, want
+BugItGo zet ghost aan). **Volgende:** roadmap "Weergang rond lopen" (van toren naar toren over de muur).
 **Stand 2026-11-20 (sessie 37, vervolg 3):** smid staat weer aan het aambeeld (Markt-punt, aankomststraal 20 cm voor
 werkplekken, aambeeld weg van de hoefstal). Opnieuw: editor `setup_npcs.py --map hattem`. Let op: E: is een trage HDD,
 zet daar geen Unreal-caches neer. **Volgende:** het eerstvolgende open punt van fase 2 in de roadmap.

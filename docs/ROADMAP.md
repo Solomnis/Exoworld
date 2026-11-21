@@ -360,7 +360,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - *(2026-11-08: huizen v2.1 (258 huizen; 13 weggelaten wegens overlap/muur; voorgevels naar de straat, 52 tuinen),
   stadsmuur v2 + 10 holle ronde torens, 5 jukbruggen + 2 sluisbruggen, natuurlijke grachtoevers, PlayerStart op de wal.
   10 punten in het spel gecontroleerd -> `Feedback/klaar/`; stand per punt in `Feedback/7-11-2026/_STATUS.txt`.)*
-- [ ] *(toegevoegd 2026-11-08, reden: feedback-opnames)* ~~**Poorten v2**~~ (klaar als poorten v3, 2026-11-14), **kasteel v2** ('Ik snap dit gebouw'), Hoenwaardsche hoektorentjes
+- [x] *(toegevoegd 2026-11-08, reden: feedback-opnames)* ~~**Poorten v2**~~ (klaar als poorten v3, 2026-11-14), **kasteel v2** ('Ik snap dit gebouw'), Hoenwaardsche hoektorentjes
+      *2026-11-21 afgevinkt: kasteel v2+v3 (`hattem_castle.py`, 2026-11-12) en de Hoenwaardsche poort met vier hoektorens
+      (poorten v3, 2026-11-14) zijn klaar; brug/valhek/weergangtrap van het kasteel staan bij "Trap naar de weergang".*
 - [x] *(toegevoegd 2026-11-08; klaar 2026-11-14)* **Beschoeiing** oogt als losse balken op de oever -> **kades** bij de
       vijf houten bruggen (`QUAY_*` in `build_hattem_heightmap.py`: water tot de waterlijn, kade op peil + 0,75 m) en een
       hogere beschoeiing (bovenkant peil + 0,8); bruggen lopen nu van kaderand tot kaderand (18-20 m i.p.v. 33 m, dek op
@@ -370,6 +372,23 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       over de brug(gen) en 15 m het veld in (was: ronde vlek van 18 m voor elke poort); Waterpoort/Slotpoort: pad tot het
       dichtstbijzijnde water.
 - [ ] Trap/ladder naar de weergang; trap van de Waterpoort naar de Streng
+      *2026-11-21: trap Waterpoort -> Streng klaar (2026-11-15), voorpoort Dijkpoort heeft trappen naar zijn weergangen.
+      Opgedeeld:*
+      - [x] **Torentrap:** in elke muurtoren een houten trap langs de binnenmuur van de deur naar de balklaag op 5,2 m
+            (= weergang), met gebogen trapgat, leuning en onzichtbare helling (`SM_Toren_Trap` + `_Helling` in
+            hattem_walls.py, geplaatst door setup_hattem_walls.py). Zo kom je vanuit de stad op de weergang.
+            *2026-11-21: 27 optreden van 19,3 cm, met de klok mee van noordoost naar zuidwest (hart ~33 graden),
+            leuning binnen, drie stijlen; balklaag 5,2 m met gebogen trapgat + leuning. In alle 10 torens. Getest met het
+            nieuwe `ew.TestRoute` (Knoekertstoren): deur -> trap op (+5,0 m in 4 s) -> westdeur -> 10 m over de weergang.
+            Opnames `docs/lookdev/torentrap_spel.jpg`, `torentrap_blender.jpg`.*
+      - [x] *(toegevoegd 2026-11-21, gevonden bij de trap-test)* **Torendeuren bereikbaar:** bij de Knoekertstoren ligt
+            het maaiveld 1,0 m boven de drempel (hoofd stoot tegen de latei), bij de Bolwerkstoren 1,1 m eronder; binnen
+            sommige torens steekt het landschap door de klinkervloer. -> stap 'torendeuren' in build_hattem_heightmap.py.
+            *2026-11-21: stap 4e (TOWER_*): maaiveld binnen r 3 m 15 cm onder de vloer, pad van 2 m breed van de drempel
+            naar het maaiveld (<= ~18 %, 3-8,5 m lang). Alle 10 drempels nu binnen 5 cm; 469 hoekpunten in Unreal.*
+      - [ ] Weergang rond lopen: controleren of je van toren naar toren over de muur kunt (hoekstukken, poorten).
+      - [ ] Later: ladder naar de bovenste balklagen (8,6 / 11,4 m; `AEWLadder` kan nu alleen van onderaf), kasteel:
+            brug, valhek en weergangtrap.
 - [x] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
 #### Feedback gebruiker 2026-11-08 (`Feedback/8-11-2026/`, 13 screenshots + BugIt-posities in `Saved/BugIt/`)
 *Posities (BugItGo X Y Z) staan per screenshot in `Feedback/8-11-2026/_STATUS.txt`; daar ook de stand per punt.*

@@ -816,6 +816,113 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 		}), 0.005f, true);
 	}));
 
+static FAutoConsoleCommandWithWorldAndArgs GEWTestRouteCommand(
+	TEXT("ew.TestRoute"),
+	TEXT("ew.TestRoute <x0> <y0> <x1> <y1> ... [walk] [shots] - zet de speler op het eerste punt (op de grond) en laat hem langs de volgende punten lopen (bv. een wenteltrap op); logt per punt de hoogte en waar hij vastloopt."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEWCharacter* Character = PC ? Cast<AEWCharacter>(PC->GetPawn()) : nullptr;
+		TSharedRef<TArray<FVector2D>> Points = MakeShared<TArray<FVector2D>>();
+		for (int32 i = 0; i + 1 < Args.Num() && Args[i].IsNumeric() && Args[i + 1].IsNumeric(); i += 2)
+		{
+			Points->Add(FVector2D(FCString::Atof(*Args[i]), FCString::Atof(*Args[i + 1])));
+		}
+		if (!Character || Points->Num() < 2)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.TestRoute: geen speler of minder dan twee punten"));
+			return;
+		}
+		const bool bShots = Args.Contains(TEXT("shots"));
+		Character->SetWantsToWalk(Args.Contains(TEXT("walk")));
+		const FVector2D P0 = (*Points)[0];
+		const FVector2D D0 = (*Points)[1] - P0;
+		const float Yaw0 = FMath::RadiansToDegrees(FMath::Atan2(D0.Y, D0.X));
+		// hoog boven de plek neerzetten en op de grond laten zakken (het eerste punt moet dus onder de open lucht liggen)
+		Character->SetActorLocationAndRotation(FVector(P0.X, P0.Y, Character->GetActorLocation().Z + 10000.f), FRotator(0.f, Yaw0, 0.f),
+			false, nullptr, ETeleportType::TeleportPhysics);
+		Character->WaitForGround(20000.f);
+		PC->SetControlRotation(FRotator(-15.f, Yaw0, 0.f));
+
+		struct FState { int32 Next = 1; float Elapsed = 0.f; float SinceProgress = 0.f; float Best = 1e9f; float MaxZ = -1e9f; float StartZ = 0.f; bool bStarted = false; };
+		TSharedRef<FState> State = MakeShared<FState>();
+		TWeakObjectPtr<AEWCharacter> WeakCharacter = Character;
+		TWeakObjectPtr<APlayerController> WeakPC = PC;
+		TSharedRef<FTimerHandle> Timer = MakeShared<FTimerHandle>();
+		constexpr float Step = 0.01f;
+		World->GetTimerManager().SetTimer(*Timer, FTimerDelegate::CreateLambda([WeakCharacter, WeakPC, State, Points, Timer, World, bShots]()
+		{
+			AEWCharacter* Walker = WeakCharacter.Get();
+			if (!Walker)
+			{
+				World->GetTimerManager().ClearTimer(*Timer);
+				return;
+			}
+			const float HalfHeight = Walker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+			const FVector Loc = Walker->GetActorLocation();
+			const float FeetZ = Loc.Z - HalfHeight;
+			State->Elapsed += Step;
+			if (State->Elapsed < 1.5f)                      // eerst neerkomen
+			{
+				return;
+			}
+			if (!State->bStarted)
+			{
+				State->bStarted = true;
+				State->StartZ = FeetZ;
+				UE_LOG(LogExoworld, Display, TEXT("ew.TestRoute start: voeten op %.0f cm (%s)"), FeetZ, *Loc.ToCompactString());
+			}
+			State->MaxZ = FMath::Max(State->MaxZ, FeetZ);
+			auto Finish = [&](const TCHAR* Why)
+			{
+				UE_LOG(LogExoworld, Display, TEXT("ew.TestRoute %s: punt %d van %d, speler op %s, voeten %.0f cm boven de start (hoogste %.0f), %.1f s"),
+					Why, State->Next, Points->Num() - 1, *Loc.ToCompactString(), FeetZ - State->StartZ, State->MaxZ - State->StartZ, State->Elapsed - 1.5f);
+				if (WeakPC.IsValid())
+				{
+					WeakPC->ConsoleCommand(TEXT("HighResShot 1"));
+				}
+				Walker->SetWantsToWalk(false);
+				World->GetTimerManager().ClearTimer(*Timer);
+			};
+			const FVector2D Target = (*Points)[State->Next];
+			const FVector2D Delta = Target - FVector2D(Loc);
+			const float Dist = Delta.Size();
+			if (Dist < 35.f)
+			{
+				UE_LOG(LogExoworld, Display, TEXT("ew.TestRoute punt %d bereikt: voeten %.0f cm boven de start, %.1f s"), State->Next,
+					FeetZ - State->StartZ, State->Elapsed - 1.5f);
+				if (bShots && WeakPC.IsValid())
+				{
+					WeakPC->ConsoleCommand(TEXT("HighResShot 1"));
+				}
+				if (++State->Next >= Points->Num())
+				{
+					Finish(TEXT("klaar"));
+					return;
+				}
+				State->Best = 1e9f;
+				State->SinceProgress = 0.f;
+				return;
+			}
+			if (Dist < State->Best - 10.f)
+			{
+				State->Best = Dist;
+				State->SinceProgress = 0.f;
+			}
+			else if ((State->SinceProgress += Step) > 4.f)
+			{
+				Finish(TEXT("VAST"));
+				return;
+			}
+			const FVector Dir(Delta.GetSafeNormal(), 0.f);
+			Walker->AddMovementInput(Dir, 1.f);
+			if (WeakPC.IsValid())
+			{
+				WeakPC->SetControlRotation(FRotator(-15.f, Dir.Rotation().Yaw, 0.f));
+			}
+		}), Step, true);
+	}));
+
 void AEWCharacter::UpdateNPCDetail()
 {
 	// Goedkoop (een afstand en een tijdstempel), daarom elke frame: een NPC die in beeld komt, krijgt meteen weer volledige

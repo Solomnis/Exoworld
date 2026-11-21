@@ -4,6 +4,23 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-21 — Sessie 38: torentrap naar de weergang, torendeuren
+- Gebruiker: "ga verder". Roadmap: punt "kasteel v2 / Hoenwaardsche hoektorentjes" afgevinkt (al klaar als v3); "Trap/ladder
+  naar de weergang" opgedeeld (torentrap, torendeuren, weergang rond lopen, later ladders en kasteel).
+- **Torentrap** (`hattem_walls.py`): `SM_Toren_Trap` (eiken treden, bomen, binnenleuning, stijlen; UCX per trede voor de
+  voet-IK) + `SM_Toren_Trap_Helling` (onzichtbare helling door de neuzen + wand langs de binnenrand). Balklaag 5,2 m
+  (`plank_floor_stair`) met gebogen trapgat, raveelbalken en leuning, collision in convexe ringstukken. Gekozen: trap langs
+  de muur i.p.v. `AEWLadder`, want de ladder kan alleen van onderaf bestegen worden (niet terug naar beneden).
+  Eerst in Blender bekeken met doorsnede-renders (camera-clip als snijvlak, scratchpad-script).
+- `setup_hattem_walls.py`: `place_tower_stair()` per toren (treden negeren Pawn, helling InvisibleWall + verborgen).
+- **`ew.TestRoute`** (EWCharacter.cpp): loopt langs een lijst punten, logt per punt de voethoogte en "VAST" na 4 s zonder
+  voortgang. **Les:** `BugItGo` zet de speler in ghost (vliegen zonder botsing): de eerste run "liep" door muren op vaste
+  hoogte. Daarna `walk` erachter.
+- **Gevonden:** Knoekertstoren-deur half ingegraven (maaiveld +1,0 m), Bolwerkstoren 1,1 m drop, landschap door de
+  klinkervloer in een paar torens -> stap 4e in `build_hattem_heightmap.py` (paden voor de deur, vloer vrij).
+- Test (Knoekertstoren, -game): deur -> trap +5,0 m -> westdeur -> 10 m over de weergang, nergens vast.
+  `docs/lookdev/torentrap_spel.jpg`. Niet opnieuw gedaan: scatter (469 hoekpunten veranderd, alleen bij de deuren).
+
 ## 2026-11-20 — Sessie 37 (vervolg 3): ruimte op C:, smid bij het aambeeld
 - Gebruiker vroeg C: op te ruimen zonder apps te verplaatsen (C: had 39,6 GB vrij). Gedaan: NVIDIA DXCache gewist (20 GB);
   Epic VaultCache (57 GB) en Clipchamp LocalState (23 GB) naar `E:\Verplaatst_van_C` met junctions. De Unreal-DDC (27 GB)

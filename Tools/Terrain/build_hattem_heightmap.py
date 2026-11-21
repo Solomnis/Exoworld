@@ -151,6 +151,18 @@ DIJK_BOLWERK = (15.4, -14.2, -3.4, 17.2, -8.8, 5.4)
 DIJK_BOLWERK_SINK = 1.93
 
 
+# torendeuren (2026-11-21, roadmap "Torendeuren bereikbaar"): binnen elke muurtoren het maaiveld onder de klinkervloer,
+# voor de deur (stadskant) een pad dat van de drempel geleidelijk naar het maaiveld loopt. Leest walls.json (torens:
+# midden, z = vloer, yaw; lokaal +X langs de muur, +Y naar buiten, deur op -Y). Let op: build_hattem_walls.py rekent de
+# torenhoogte uit dit maaiveld; opnieuw draaien kan de torens een paar cm verschuiven (de muur schuift dan mee).
+TOWER_FLOOR_R = 3.0          # m: binnen deze straal (binnenstraal 2,9) het maaiveld onder de vloer
+TOWER_FLOOR_SINK = 0.15      # m onder de vloer (klinkervloer is 0,3 dik)
+TOWER_DOOR_R = 4.0           # m: buitenkant toren = begin van het pad
+TOWER_PATH_HALF = (1.0, 2.5) # m: halve breedte volledig op het pad / tot hier overvloeien naar het maaiveld
+TOWER_PATH_SLOPE = 0.18      # gemiddelde helling van het pad (smoothstep: steilste stuk ~1,5x)
+TOWER_PATH_LEN = (3.0, 10.0) # m: min/max lengte van het pad
+
+
 def dijk_ramp_z(x_local):
     x0, z0, x1, z1 = DIJK_RAMP
     return z0 + (z1 - z0) * (x_local - x0) / (x1 - x0)
@@ -473,6 +485,41 @@ def main():
             ((lx > bcx) & (np.hypot(lx - bcx, ly - bcy) <= br - inset)))
     final[d_in] = np.minimum(final[d_in], bz)
     print(f"  bolwerk Dijkpoort: {int(d_in.sum())} pixels onder {bz:.2f} m NAP")
+    # 4e. torendeuren (zie TOWER_*): vloer vrij, pad van de drempel naar het maaiveld
+    walls_json = OUT / "walls.json"
+    if walls_json.exists():
+        for t in json.loads(walls_json.read_text(encoding="utf-8"))["towers"]:
+            tz, ta = t["z"], np.radians(t["yaw_rd"])
+            tc, tr = rd_to_px(*t["rd"])
+            r0_, r1_ = int(max(0, tr - 16)), int(min(H, tr + 17))
+            c0_, c1_ = int(max(0, tc - 16)), int(min(W, tc + 17))
+            du, dv = cc[r0_:r1_, c0_:c1_] - tc, -(rr[r0_:r1_, c0_:c1_] - tr)
+            lx = du * np.cos(ta) + dv * np.sin(ta)
+            ly = -du * np.sin(ta) + dv * np.cos(ta)
+            win = final[r0_:r1_, c0_:c1_]
+            wet = water[r0_:r1_, c0_:c1_]
+            inner = (np.hypot(lx, ly) <= TOWER_FLOOR_R) & ~wet
+            raised = int((win[inner] > tz - TOWER_FLOOR_SINK).sum())
+            win[inner] = np.minimum(win[inner], tz - TOWER_FLOOR_SINK)
+            # natuurlijk maaiveld langs de as van het pad (d = afstand vanaf de toren)
+            def axis(d):
+                rx = t["rd"][0] + (TOWER_DOOR_R + d) * np.sin(ta)
+                ry = t["rd"][1] - (TOWER_DOOR_R + d) * np.cos(ta)
+                c_, r_ = rd_to_px(rx, ry)
+                return float(ndimage.map_coordinates(final, [[r_], [c_]], order=1)[0])
+            length = TOWER_PATH_LEN[0]
+            while length < TOWER_PATH_LEN[1] and abs(axis(length) - tz) / length > TOWER_PATH_SLOPE:
+                length += 0.5
+            g_end = axis(length)
+            d = -ly - TOWER_DOOR_R
+            k = np.clip(d / length, 0.0, 1.0)
+            path_z = tz - 0.02 + (g_end - tz + 0.02) * k * k * (3 - 2 * k)
+            w = np.clip((TOWER_PATH_HALF[1] - np.abs(lx)) / (TOWER_PATH_HALF[1] - TOWER_PATH_HALF[0]), 0.0, 1.0)
+            w = w * np.clip((length + 2.0 - d) / 2.0, 0.0, 1.0)          # aan het eind overvloeien
+            zone = (d >= -0.6) & (w > 0) & ~wet
+            win[zone] = win[zone] * (1 - w[zone]) + path_z[zone] * w[zone]
+            print(f"  toren {t['name']}: vloer {tz:.2f}, {raised} px onder de vloer gezet, pad {length:.1f} m naar "
+                  f"{g_end:.2f} m NAP (drempel {axis(0.3) - tz:+.2f} -> {path_z[zone].min() - tz:+.2f}..{path_z[zone].max() - tz:+.2f})")
     # 5. beek (aflopend peil): smalle geul + lint voor build_hattem_water.py; niet in de vlakke waterlichamen
     beek = np.zeros((H, W), bool)
     half = BEEK_WIDTH / 2.0
