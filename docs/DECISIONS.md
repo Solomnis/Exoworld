@@ -79,3 +79,10 @@
 - **Proef eerst** op vakwerkhuizen met leem (005835, 005886, 005829, 005939); pas daarna alle huizen.
   Bekend nadeel: de verwering (vertexkleur, ouderdom per huis) is per onderdeel gelijk -> later per instantie
   (PerInstanceCustomData) als het opvalt.
+
+## 2026-11-21 — Wandeltempo NPC's ~140 cm/s
+NPC's wandelden op de wandelsnelheid van de speler (200 cm/s = 7,2 km/u, passen van 1 m). Gemeten met `ew.NPCGait`: bij
+~140 cm/s is de pas het natuurlijkst (1,6 stappen/s, ~86 cm) en glijden de voeten het minst; onder ~120 worden de passen
+korter en sneller. Standaard `ew.NPCWalkScale` 0,7 met +-7 % per NPC; de speler houdt 200 (gameplay). Gevolg: NPC's komen
+~30 % later op hun stop aan.
+

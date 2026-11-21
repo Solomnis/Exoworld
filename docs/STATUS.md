@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-21) **NPC's lopen rustiger:** ~140 cm/s (was 200, dat was 7,2 km/u) met passen van ~85 cm; elke NPC iets anders.
+  Kijk eens bij de Markt rond 7.30-8 uur. Te traag of te snel? Live aanpassen met `ew.NPCWalkScale` (nu 0,7; 1 = als de
+  speler). Trippelen is gemeten weg (`ew.NPCGait`).
 - (2026-11-21) **Uit het water komen:** zwem naar een oever en loop eruit (bijv. de Streng bij de Dijkpoort of de IJssel).
   Zwemmen stopt nu zodra je voeten de bodem raken, en steile randjes aan de waterlijn zijn flauwer gemaakt. Lukt het
   ergens niet, maak dan een BugIt-opname op die plek.
@@ -314,6 +317,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-21 (sessie 38, vervolg 5):** "Alle modellen v3" nagelopen: inhoudelijk klaar (Poorten v4 en 3D-baksteen
+afgevinkt; open zijn alleen beoordelingen door de gebruiker en stap 8 als keuze). **NPC-loopanimatie** klaar (alleen C++:
+`ew.NPCGait` in EWDailyRoutineComponent.cpp, `ew.NPCWalkScale` 0,7 in EWCharacter.cpp). **Volgende:** roadmap
+"Biodiversiteit" (bezig, rest: jeneverbes in groepjes, donkerdere heidebodem, knotwilg/vlier) of het nieuwe punt "NPC-animatie
+op afstand vloeiender"; daarna "Markt mooier" (vooral meer mensen).
 **Stand 2026-11-21 (sessie 38, vervolg 4):** **uit het water komen** klaar. C++ (EWCharacter: `SwimGroundContact`,
 `SwimStartDepth` 150) + hoogtekaart stap 4f (`BANK_LIMIT_*`). Opnieuw: `python Tools/Terrain/build_hattem_heightmap.py` ->
 `build_hattem_water.py` -> editor `update_hattem_heights.py --quit` en `setup_hattem_water.py --quit` (begroeiing hoeft niet:

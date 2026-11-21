@@ -21,7 +21,9 @@
 #include "ExoworldCore.h"
 #include "GameFramework/Pawn.h"
 #include "HAL/IConsoleManager.h"
+#include "GameFramework/PlayerController.h"
 #include "NavigationSystem.h"
+#include "TimerManager.h"
 #include "Navigation/PathFollowingComponent.h"
 
 UEWDailyRoutineComponent::UEWDailyRoutineComponent()
@@ -928,4 +930,129 @@ static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 				Look ? Look->GetAnimDetail() : -1);
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] %d NPC's met dagritme"), N);
+	}));
+
+// ew.NPCGait (2026-11-21, roadmap "NPC-loopanimatie": "NPC's lijken heel snel kleine stapjes te zetten"). Meet het looppatroon
+// in getallen: snelheid, pasfrequentie (stappen/s), paslengte, versnelling en hoe vaak hij stilvalt. Een stap = de voeten
+// wisselen van voor/achter langs de looprichting (teken van (voet_l - voet_r) . richting). Natuurlijk wandelen: ~1,7-2,0
+// stappen/s bij 0,65-0,8 m per stap; trippelen = hoge frequentie met korte passen.
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
+	TEXT("ew.NPCGait"),
+	TEXT("ew.NPCGait [naamdeel|speler] [seconden=8] - volgt een lopende NPC (zonder naam: de dichtstbijzijnde die loopt) en logt snelheid, pasfrequentie, paslengte en stilvallen."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+		const FString Wanted = Args.Num() > 0 ? Args[0] : FString();
+		const float Seconds = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 8.f;
+		ACharacter* Target = nullptr;
+		if (Wanted.Equals(TEXT("speler"), ESearchCase::IgnoreCase))
+		{
+			Target = Cast<ACharacter>(Player);
+		}
+		else
+		{
+			float Best = TNumericLimits<float>::Max();
+			for (TActorIterator<ACharacter> It(World); It; ++It)
+			{
+				if (*It == Player || !It->FindComponentByClass<UEWDailyRoutineComponent>())
+				{
+					continue;
+				}
+				if (!Wanted.IsEmpty() ? !It->GetName().Contains(Wanted) : It->GetVelocity().Size2D() < 50.f)
+				{
+					continue;
+				}
+				const float D = Player ? FVector::Dist(It->GetActorLocation(), Player->GetActorLocation()) : 0.f;
+				if (D < Best)
+				{
+					Best = D;
+					Target = *It;
+				}
+			}
+		}
+		USkeletalMeshComponent* Mesh = Target ? Target->GetMesh() : nullptr;
+		if (!Mesh || Mesh->GetBoneIndex(TEXT("foot_l")) == INDEX_NONE || Mesh->GetBoneIndex(TEXT("foot_r")) == INDEX_NONE)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("[EW] gang: geen (lopende) NPC '%s' met voetbotten gevonden"), *Wanted);
+			return;
+		}
+		struct FGait { float T = 0.f; float Dist = 0.f; float SpeedSum = 0.f; float SpeedSq = 0.f; float AccelSum = 0.f; int32 N = 0;
+			int32 Steps = 0; int32 Stops = 0; bool bMoving = true; float LastSign = 0.f; FVector Last = FVector::ZeroVector;
+			FVector FootL = FVector::ZeroVector; FVector FootR = FVector::ZeroVector; double FootTime = 0.0; float SlideSum = 0.f; int32 SlideN = 0; };
+		TSharedRef<FGait> G = MakeShared<FGait>();
+		G->Last = Target->GetActorLocation();
+		TWeakObjectPtr<ACharacter> Weak = Target;
+		TSharedRef<FTimerHandle> Timer = MakeShared<FTimerHandle>();
+		constexpr float Step = 0.02f;
+		UE_LOG(LogExoworld, Display, TEXT("[EW] gang: volg %s %.0f s (afstand tot de speler %.0f cm)"), *Target->GetName(), Seconds,
+			Player ? FVector::Dist(Target->GetActorLocation(), Player->GetActorLocation()) : 0.f);
+		World->GetTimerManager().SetTimer(*Timer, FTimerDelegate::CreateLambda([Weak, G, Timer, World, Seconds]()
+		{
+			ACharacter* C = Weak.Get();
+			if (!C)
+			{
+				World->GetTimerManager().ClearTimer(*Timer);
+				return;
+			}
+			const UCharacterMovementComponent* Move = C->GetCharacterMovement();
+			const FVector Loc = C->GetActorLocation();
+			const FVector Vel = C->GetVelocity();
+			const float Speed = Vel.Size2D();
+			G->T += Step;
+			G->Dist += FVector::Dist2D(Loc, G->Last);
+			G->Last = Loc;
+			G->SpeedSum += Speed;
+			G->SpeedSq += Speed * Speed;
+			G->AccelSum += Move ? Move->GetCurrentAcceleration().Size2D() : 0.f;
+			++G->N;
+			if (G->bMoving && Speed < 20.f)
+			{
+				++G->Stops;
+			}
+			G->bMoving = Speed >= 20.f;
+			if (Speed > 30.f)
+			{
+				const USkeletalMeshComponent* M = C->GetMesh();
+				const FVector Dir = Vel.GetSafeNormal2D();
+				// glijden: de stilste voet is de standvoet (hoort stil te staan); zijn horizontale snelheid in de wereld, over de
+				// echte tijd sinds de vorige botstand (de timer kan in één frame twee keer of een frame overslaan)
+				const FVector L = M->GetSocketLocation(TEXT("foot_l")), R = M->GetSocketLocation(TEXT("foot_r"));
+				const double Now = World->GetTimeSeconds();
+				const double Dt = Now - G->FootTime;
+				if (!G->FootL.IsZero() && Dt > 0.005 && Dt < 0.2)
+				{
+					const float VL = FVector::Dist2D(L, G->FootL) / Dt, VR = FVector::Dist2D(R, G->FootR) / Dt;
+					G->SlideSum += FMath::Min(VL, VR);
+					++G->SlideN;
+				}
+				if (Dt > 0.005 || G->FootL.IsZero())
+				{
+					G->FootL = L;
+					G->FootR = R;
+					G->FootTime = Now;
+				}
+				const float Ahead = FVector::DotProduct(M->GetSocketLocation(TEXT("foot_l")) - M->GetSocketLocation(TEXT("foot_r")), Dir);
+				const float Sign = Ahead > 3.f ? 1.f : (Ahead < -3.f ? -1.f : 0.f);   // 3 cm dode zone tegen ruis
+				if (Sign != 0.f)
+				{
+					if (G->LastSign != 0.f && Sign != G->LastSign)
+					{
+						++G->Steps;
+					}
+					G->LastSign = Sign;
+				}
+			}
+			if (G->T >= Seconds)
+			{
+				const float Mean = G->SpeedSum / FMath::Max(G->N, 1);
+				const float Sd = FMath::Sqrt(FMath::Max(G->SpeedSq / FMath::Max(G->N, 1) - Mean * Mean, 0.f));
+				const float Cadence = G->Steps / FMath::Max(G->T, 0.01f);
+				const float StepLen = G->Steps > 0 ? G->Dist / G->Steps : 0.f;
+				const UEWAppearanceComponent* Look = C->FindComponentByClass<UEWAppearanceComponent>();
+				UE_LOG(LogExoworld, Display, TEXT("[EW] gang %s: %.1f s, %.0f cm, snelheid %.0f +- %.0f cm/s (max wandel %.0f), versnelling %.0f, %d stappen = %.2f /s, paslengte %.0f cm, standvoet glijdt %.0f cm/s, %d keer stilgevallen, detail %d"),
+					*C->GetName(), G->T, G->Dist, Mean, Sd, C->GetCharacterMovement()->MaxWalkSpeed, G->AccelSum / FMath::Max(G->N, 1),
+					G->Steps, Cadence, StepLen, G->SlideSum / FMath::Max(G->SlideN, 1), G->Stops, Look ? Look->GetAnimDetail() : -1);
+				World->GetTimerManager().ClearTimer(*Timer);
+			}
+		}), Step, true);
 	}));

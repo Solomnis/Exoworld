@@ -515,7 +515,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             3b. [x] Gebruiker beoordeelt de proef *(2026-11-18: "ik vind het er mooi uit zien en je mag ook verder")*.
             3c. [x] *(2026-11-18)* Alle huizen met de bouwset: 9302 onderdelen op 245 huizen (240 in de kaart; 5 huizen staan
                niet in L_Hattem_1535: 005832, 006062, 006080, 006797, 006858), 9083 instanties geplaatst.
-            3d. [ ] *(toegevoegd 2026-11-18, gebruiker: "dat de bakstenen meer 3d zijn in plaats van dat je ziet dat het een
+            3d. [x] *(toegevoegd 2026-11-18, gebruiker: "dat de bakstenen meer 3d zijn in plaats van dat je ziet dat het een
                getekend texture is ... alsof iedere steen een eigen mesh is ... diepte en 3d")* **3D-baksteen:**
                Nanite-displacement (tessellation) in M_EW_Surface met de hoogtekaart `T_Baksteen_*_H` (stenen naar voren,
                voegen diep, afgeronde randen); proef op één muur, voor/na-opname + GPU-tijd, daarna alle baksteen (ook
@@ -663,7 +663,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             deuren/valhekken passen. Muur sluit aan (nieuw hoekstuk R21). Opnames: `docs/lookdev/poorten_v3_*.jpg`.
             Nog: trap van de Waterpoort naar de Streng, interieur/trap naar de weergang. Alles behalve de Dijkpoort-
             herkomst en "naar de Sassenpoort" is een keuze (❓).
-      - [ ] *(toegevoegd 2026-11-14, gebruiker: "laat een agent vergelijkingen maken met echte stadspoorten ... kritisch
+      - [x] *(toegevoegd 2026-11-14, gebruiker: "laat een agent vergelijkingen maken met echte stadspoorten ... kritisch
             als game designer")* **Poorten v4** volgens `docs/research/POORTEN_1535_VERGELIJKING.md` (top-5):
             1. [x] *(2026-11-14)* verwering zoals muur v3 (vertexkleur 'Verwering', Bevel/WeightedNormal), tufstenen
                voet, schampstenen in de doorgang, ongelijke/afgebrokkelde kantelen;
@@ -800,8 +800,19 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       UEWAnimInstance zet de beenbotten nu na de hele graph terug uit de zwemanimatie. Opnames in de IJssel: benen achter
       het lichaam en in beweging (beenslag). Gebruiker beoordeelt.)*
       *(2026-11-08: gebruiker bevestigt dat de benen meebewegen; verfijning staat bij de feedbackpunten.)*
-- [ ] **NPC-loopanimatie:** NPC's lijken heel snel kleine stapjes te zetten -> natuurlijk lopen (motion matching/
+- [x] **NPC-loopanimatie:** NPC's lijken heel snel kleine stapjes te zetten -> natuurlijk lopen (motion matching/
       versnelling bij AI-paden) *(2026-11-06: bUseAccelerationForPaths + bRequestedMoveUseAcceleration aan; gebruiker beoordeelt)*
+      *2026-11-21 gemeten met het nieuwe `ew.NPCGait [naam|speler] [s]` (snelheid, stappen/s, paslengte, glijden van de
+      standvoet, stilvallen): sinds 11-06 geen trippelen meer, NPC's liepen precies als de speler (200 cm/s, 2,0 stappen/s,
+      passen van 1 m, 0 keer stilgevallen). Maar 200 cm/s = 7,2 km/u, stevig doorstappen. A/B `ew.NPCWalkScale`: 170 / **140**
+      / 120 cm/s -> 140 heeft de rustigste pas (1,6/s, 86 cm) en glijdt het minst (17-19 cm/s; speler 27); bij 120 worden de
+      passen weer korter en sneller. Nu standaard 0,7 (~140 cm/s) met +-7 % per NPC. NPC's komen daardoor ~30 % later aan
+      (er is geen 'eerder vertrekken'). Gezien: buiten 12 m (animatie 30 / 15 Hz) schuift de standvoet tussen twee updates
+      ~2 cm mee en springt terug -> zie het punt hieronder.*
+- [ ] *(toegevoegd 2026-11-21, gezien bij de NPC-gangmeting)* **NPC-animatie op afstand vloeiender:** de lagere
+      animatiedetail (`AnimDetailIntervals` 30/15 Hz via tick-interval) interpoleert niet tussen updates; de voeten schuiven
+      kort mee met het lichaam. Proberen: URO met `bInterpolateSkippedFrames` i.p.v. tick-interval, A/B op game thread
+      (stap 1 van de prestatie-noodstop) en met `ew.NPCGait` (glijden bij detail 1-2).
 - [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken (**bezig**)
       *(2026-11-06: `wildflowers_1535.py` (tech-art-agent): 16 soorten x 3 (raaigras, kropaar, struisgras, zuring, pitrus,
       riet, boterbloem, madeliefje, rode/witte klaver, weegbree, duizendblad, klaproos, korenbloem, struikhei, jeneverbes),

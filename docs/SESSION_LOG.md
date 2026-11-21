@@ -4,6 +4,20 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-21 — Sessie 38 (vervolg 5): v3 nagelopen, NPC-loopanimatie gemeten
+- Gebruiker: "ga door". "Alle modellen v3": alle stappen klaar; vinkjes Poorten v4 en 3d (3D-baksteen) bijgezet. Volgens de
+  volgorde van de gebruiker (12-11) daarna de NPC-punten -> "NPC-loopanimatie" (wachtte sinds 11-06 op een oordeel).
+- Nieuw `ew.NPCGait [naam|speler] [s]`: volgt een NPC, telt stappen (teken van (voet_l - voet_r) langs de looprichting),
+  paslengte, gemiddelde snelheid, stilvallen, en het glijden van de standvoet (de langzaamste voet, over de echte tijd tussen
+  botstanden). Eerste versie van de glijmeting deelde door de vaste timerstap en nam de laagste voet -> onzin (130-300 cm/s).
+- Uitkomst: geen trippelen meer (NPC = speler: 200 cm/s, 2,0/s, 100 cm). A/B met `ew.NPCWalkScale` (NPC-LOD uit): 140 cm/s
+  het natuurlijkst; standaard 0,7 met +-7 % per NPC (hash van de naam). Met LOD aan: detail 1-3 geeft hoge glijwaarden, want de
+  mesh tikt op 30/15/4 Hz zonder interpolatie (voet schuift met de capsule mee) -> nieuw roadmappunt.
+- Testopzet: `-ExecCmds="ew.After 22 ew.Time 7.5 30,ew.After 24 ew.TestWalk 3500 1500 0 9 walk noshot,ew.After 25 ew.NPCGait
+  speler 7,ew.After 34 ew.NPCGait,..."` (om 7.30 lopen bijna alle NPC's naar hun werk).
+
+---
+
 ## 2026-11-21 — Sessie 38 (vervolg 4): uit het water komen
 - Gebruiker: "ga verder" -> roadmap "Uit het water komen bij steile oevers".
 - Hoogtekaart geanalyseerd (driehoekshelling zoals het landschap ze maakt, per pixel twee driehoeken): op de testplek

@@ -38,6 +38,11 @@
 #include "HAL/IConsoleManager.h"
 
 static TAutoConsoleVariable<bool> CVarEWWaterDebug(TEXT("ew.WaterDebug"), false, TEXT("Waterdiepte en waadsnelheid in beeld tonen."));
+// Wandeltempo NPC's (2026-11-21, roadmap "NPC-loopanimatie", gemeten met ew.NPCGait): 200 cm/s = 7,2 km/u met passen van 1 m
+// (stevig doorstappen); 140 = 1,6 stappen/s, passen 86 cm, standvoet glijdt het minst. Onder ~120 worden de passen weer
+// korter en sneller (begin van trippelen). Per NPC +-7 % (vast per naam).
+static TAutoConsoleVariable<float> CVarEWNPCWalkScale(TEXT("ew.NPCWalkScale"), 0.7f,
+	TEXT("Wandeltempo van NPC's t.o.v. de speler (WalkSpeeds, 200 cm/s); 0,7 = ~140 cm/s, per NPC +-7 %."));
 static TAutoConsoleVariable<bool> CVarEWNPCLOD(TEXT("ew.NPCLOD"), true,
 	TEXT("Animatiedetail van NPC's naar afstand en zichtbaarheid (1) of altijd volledig (0)."));
 // 2026-11-13: 2500/6000 -> 1200/3000 (Markt: game thread -1,3 ms; 30 Hz vanaf 12 m valt op loopafstand niet op)
@@ -568,6 +573,11 @@ float AEWCharacter::CalculateMaxSpeed() const
 		                      : FMath::GetMappedRangeValueClamped(FVector2D(90.f, 180.f), FVector2D(Speeds.Y, Speeds.Z), Angle);
 	}
 	Speed *= Inventory->IsOverburdened() ? OverburdenedSpeedScale : 1.f;
+	if (Gait == EEWGait::Walk && !IsPlayerControlled())
+	{
+		const float Personal = 0.93f + 0.14f * static_cast<float>(GetTypeHash(GetName()) % 1000u) / 999.f;
+		Speed *= CVarEWNPCWalkScale.GetValueOnGameThread() * Personal;
+	}
 	// waden: hoe dieper, hoe trager (zwemmen bestaat nog niet)
 	Speed *= FMath::Lerp(1.f, WadeMinSpeedScale, FMath::Clamp(WaterDepth / WadeFullDepth, 0.f, 1.f));
 	// tijdens het duwen loop je mee met het voorwerp
