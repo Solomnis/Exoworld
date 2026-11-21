@@ -156,7 +156,9 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		LastSwimAnim = SwimAnim;
 	}
-	SwimClock += DeltaSeconds;
+	// één ritme: de benen lezen dezelfde tijd als de armen (de montage); alleen bij uitvloeien/onbekend de eigen klok
+	const float ArmTime = Swimmer ? Swimmer->GetSwimAnimationTime() : -1.f;
+	SwimClock = ArmTime >= 0.f ? ArmTime : SwimClock + DeltaSeconds;
 	BodyLayer.SwimLegAnimation = SwimLegAlpha > 0.01f ? LastSwimAnim.Get() : nullptr;
 	BodyLayer.SwimTime = SwimClock;
 	BodyLayer.SwimLegAlpha = SwimLegAlpha;
@@ -368,6 +370,13 @@ bool FEWAnimInstanceProxy::Evaluate_WithRoot(FPoseContext& Output, FAnimNode_Bas
 	return true;
 }
 
+static TAutoConsoleVariable<float> CVarEWSwimLean(TEXT("ew.SwimLean"), 15.f,
+	TEXT("Zwemmen: extra voorover kantelen van het lichaam rond het bekken (graden). De zwemanimatie hangt zelf ~45 graden voorover; A/B 2026-11-21 van opzij: 0 = bovenlijf tot het middel boven water, 30 = voeten boven water, 45 = hoofd onder; 15 gekozen."));
+static TAutoConsoleVariable<float> CVarEWSwimLift(TEXT("ew.SwimLift"), -30.f,
+	TEXT("Zwemmen: het zichtbare lichaam zoveel cm hoger (negatief = lager) dan de animatie, zonder de capsule te verplaatsen (een lagere capsule raakte de bodem van de gracht). -30: hoofd net boven water."));
+static TAutoConsoleVariable<bool> CVarEWSwimFullBody(TEXT("ew.SwimFullBody"), true,
+	TEXT("Zwemmen: het hele lichaam volgt de zwemanimatie (1) of alleen de benen (0, zoals tot 2026-11-21)."));
+
 void FEWAnimInstanceProxy::ApplySwimLegs(FPoseContext& Output) const
 {
 	const UAnimSequence* Seq = Cast<UAnimSequence>(State.SwimLegAnimation);
@@ -387,6 +396,27 @@ void FEWAnimInstanceProxy::ApplySwimLegs(FPoseContext& Output) const
 	Seq->GetAnimationPose(PoseData, FAnimExtractContext(Time, false));
 
 	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+	// hele lichaam (2026-11-21): de GASP-graph liet het bekken en de rug rechtop staan (watertrappelen i.p.v. zwemmen) en
+	// de armen kwamen nauwelijks door; nu volgt alles behalve de root de zwemanimatie (rotaties + bekkenpositie)
+	if (CVarEWSwimFullBody.GetValueOnAnyThread())
+	{
+		const int32 PelvisMesh = Bones.GetPoseBoneIndexForBoneName(TEXT("pelvis"));
+		for (FCompactPoseBoneIndex Index(1); Index < Output.Pose.GetNumBones(); ++Index)
+		{
+			FTransform& Out = Output.Pose[Index];
+			Out.SetRotation(FQuat::Slerp(Out.GetRotation(), SwimPose[Index].GetRotation(), State.SwimLegAlpha));
+			if (Bones.MakeMeshPoseIndex(Index).GetInt() == PelvisMesh)
+			{
+				Out.SetTranslation(FMath::Lerp(Out.GetTranslation(), SwimPose[Index].GetTranslation(), State.SwimLegAlpha));
+				// in de animatie hangt het lichaam maar ~45 graden voorover (bekken -> hoofd); echt zwemmen ligt bijna plat.
+				// Extra kanteling rond het bekken (componentruimte, mannequin kijkt naar +Y: om -X kantelt +Z naar +Y)
+				Out.AddToTranslation(FVector(0.f, 0.f, CVarEWSwimLift.GetValueOnAnyThread() * State.SwimLegAlpha));
+				const float Lean = CVarEWSwimLean.GetValueOnAnyThread() * State.SwimLegAlpha;
+				Out.SetRotation(FQuat(FVector::XAxisVector, FMath::DegreesToRadians(-Lean)) * Out.GetRotation());
+			}
+		}
+		return;
+	}
 	static const FName LegBones[] = { TEXT("thigh_l"), TEXT("calf_l"), TEXT("foot_l"), TEXT("ball_l"),
 		TEXT("thigh_r"), TEXT("calf_r"), TEXT("foot_r"), TEXT("ball_r") };
 	for (const FName& Name : LegBones)

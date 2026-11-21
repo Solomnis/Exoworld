@@ -311,6 +311,15 @@ protected:
 	float SwimStopDepth = 115.f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
 	float SwimSpeed = 160.f;
+	/** Snel zwemmen (sprintknop vast), cm/s. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimSprintSpeed = 260.f;
+	/** Slagtempo t.o.v. de animatie bij SwimSpeed; de slag volgt de echte snelheid tussen deze grenzen. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	FVector2D SwimStrokeRateRange = FVector2D(0.6f, 1.6f);
+	/** Op en neer deinen met de slag (cm, halve slag); stil drijven deint rustiger. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimBobAmplitude = 2.5f;
 	/** Hoogte van het capsulemidden t.o.v. het wateroppervlak tijdens het zwemmen (cm; negatief = eronder). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
 	float SwimCenterOffset = -40.f;
@@ -351,6 +360,15 @@ private:
 	void UpdateSwimming(float DeltaSeconds);
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> CurrentSwimAnimation;
+	/** De dynamische montage van de huidige zwemanimatie (voor tempo en fase). */
+	UPROPERTY(Transient)
+	TObjectPtr<class UAnimMontage> CurrentSwimMontage;
+	float SwimStrokeRate = 1.f;
+	float SwimBobTime = 0.f;
+public:
+	/** Positie (s) in de zwemanimatie die de armen nu spelen; de benen lezen dezelfde tijd (één ritme). < 0 = onbekend. */
+	float GetSwimAnimationTime() const;
+private:
 
 	/**
 	 * NPC's (niet door een speler bestuurd): animatiedetail naar afstand tot de camera en zichtbaarheid (review top-2).

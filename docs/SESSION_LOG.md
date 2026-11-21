@@ -4,6 +4,23 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-21 — Sessie 38 (vervolg 3): zwemanimatie
+- Gebruiker: "ga verder" -> roadmap "Zwemanimatie verfijnen".
+- Gevonden: de benen (ApplySwimLegs) lazen de zwemanimatie op `SwimClock`, een klok sinds de start van het spel; de armen
+  (slot-montage) begonnen bij het te water gaan -> nooit in de maat. Nu `AEWCharacter::GetSwimAnimationTime()` (positie
+  van de dynamische montage modulo de lengte) voor de benen.
+- Testplek gezocht met een script over heightmap + water_mask (oever met >1,8 m diep water binnen 10 m, geen brug/sluis):
+  Streng bij RD (201523, 498981), richting 105 graden. Route: `ew.TestRoute 19340 -22100 19185 -22680 19029 -23259 18874
+  -23839 18719 -24418 ...`. Zijaanzicht: `ew.Cam 19357 -23968 140 -8 165 55 show` (nieuw: `show` laat de speler zien).
+- Les: in PowerShell tijden met `ToString("F1", InvariantCulture)` schrijven: "42,0" brak de komma-lijst van -ExecCmds
+  (slomo bleef aan, de route liep vast).
+- Van achteren leek het lichaam rechtop te hangen. Volle houding uit de animatie (`ew.SwimFullBody`) gaf weinig verschil;
+  probe in de editor (`Saved/ew_swim_probe.py`, ketting root..head): de animatie hangt zelf maar ~45 graden voorover.
+  A/B van opzij: extra kanteling 0/30/45, daarna 15/20/10 met verlaging. 15 graden en 30 cm lager gekozen; de verlaging
+  zit in het bekken (een lagere capsule raakte de bodem van de 1,7 m diepe gracht: "VAST").
+- Slagtempo volgt de snelheid, sprintknop = 260 cm/s, deinen +-2,5 cm in de fase van de slag.
+- Gezien: bij het terugwaden kwam de speler een 42-graden-oever niet op -> roadmap.
+
 ## 2026-11-21 — Sessie 38 (vervolg 2): lichtbollen in de toren
 - Gebruiker: "ga verder" -> roadmap "Toren: belichting". A/B in de Knoekertstoren met `ew.Cam` (zelfde camera, 10 uur):
   normaal / `r.VolumetricFog 0` / `ShowFlag.Bloom 0`. Bloom uit = geen lichtbollen; volumetrische mist uit = blauwe waas

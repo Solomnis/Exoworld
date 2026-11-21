@@ -58,13 +58,13 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAfterCommand(
 	}));
 
 /**
- * ew.Cam <x> <y> <z> <pitch> <yaw> [fov] - zet het beeld op een losse camera en verbergt de speler (voor opnames:
+ * ew.Cam <x> <y> <z> <pitch> <yaw> [fov] [show] - zet het beeld op een losse camera en verbergt de speler (voor opnames:
  * met BugItGo hangt de derdepersoonscamera achter de speler, die dan in beeld staat of in een smalle straat in een
  * gevel zit). ew.Cam zonder argumenten: terug naar de speler.
  */
 static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 	TEXT("ew.Cam"),
-	TEXT("ew.Cam <x> <y> <z> <pitch> <yaw> [fov] - losse camera, speler verborgen; zonder argumenten terug naar de speler."),
+	TEXT("ew.Cam <x> <y> <z> <pitch> <yaw> [fov] [show] - losse camera, speler verborgen (met 'show' zichtbaar, bv. om zwemmen van opzij te zien); zonder argumenten terug naar de speler."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -98,8 +98,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 		Camera->SetActorLocationAndRotation(Location, Rotation);
 		UCameraComponent* Cam = Camera->GetCameraComponent();
 		Cam->SetConstraintAspectRatio(false);
-		Cam->SetFieldOfView(Args.Num() > 5 ? FCString::Atof(*Args[5]) : 70.f);
-		if (Pawn)
+		Cam->SetFieldOfView(Args.Num() > 5 && Args[5].IsNumeric() ? FCString::Atof(*Args[5]) : 70.f);
+		const bool bShowPawn = Args.Contains(TEXT("show"));
+		if (Pawn && !bShowPawn)
 		{
 			Pawn->SetActorHiddenInGame(true);          // ook aangehangen actors (MetaHuman-uiterlijk) via de wortel
 			TArray<AActor*> Attached;

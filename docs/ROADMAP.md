@@ -432,9 +432,19 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       blijven nu buiten andere panden en 3 m vrij voor hun deur (`GARDEN_CLEAR`/`GARDEN_DOOR_CLEAR` in hattem_houses.py);
       tuinen 48 -> 36, 23 huizen opnieuw geimporteerd.)*
 - [x] **Melding "Missing Project Settings"** rechtsonder in beeld uitzoeken en oplossen
-- [ ] *(toegevoegd 2026-11-08, gebruiker)* **Zwemanimatie verfijnen:** benen bewegen nu mee; de zwemslag nog
+- [x] *(toegevoegd 2026-11-08, gebruiker)* **Zwemanimatie verfijnen:** benen bewegen nu mee; de zwemslag nog
       natuurlijker maken (armen en benen in één ritme, romp en hoofd mee, rustig drijven vs. snel zwemmen, overgang
       van lopen naar zwemmen en terug). Samen met het zweven boven het water bij de brug (feedback 8-11).
+      *2026-11-21: (1) armen en benen in één ritme: de benen lazen een eigen klok sinds de start van het spel, nu de positie
+      van de armmontage (`GetSwimAnimationTime`). (2) het hele lichaam volgt de zwemanimatie (de GASP-graph hield bekken en
+      rug rechtop; `ew.SwimFullBody`). (3) de animatie hangt zelf maar ~45 graden voorover: extra kanteling rond het bekken
+      `ew.SwimLean` 15 en het zichtbare lichaam 30 cm lager `ew.SwimLift` (A/B van opzij met `ew.Cam ... show`; 0 = bovenlijf
+      boven water, 30 = voeten eruit, 45 = hoofd onder; een lagere capsule raakte de bodem). (4) slagtempo volgt de snelheid
+      (0,6-1,6x), sprintknop = snel zwemmen (260 cm/s), deinen +-2,5 cm in de fase van de slag. Het zweven bij de brug was al
+      opgelost (11-11). Voor/na: `docs/lookdev/zwemmen_voor_na.jpg`.*
+- [ ] *(toegevoegd 2026-11-21, gezien bij de zwemtest)* **Uit het water komen bij steile oevers:** op een plek bij de
+      Streng (RD ~201519, 498985) is de oever 42 graden over 1,4 m; wadend kwam de speler er niet uit. Testen met springen
+      (GASP-klimmen) en zo nodig de oevers flauwer maken of een uitstapplek per gracht.
 - [ ] *(toegevoegd 2026-11-08, wens gebruiker: "de nieuwe huizen zien er al mooi uit"; pas oppakken als de punten
       hierboven klaar zijn)* **Alle modellen v3: organischer en realistischer** — elk model nog een ronde: huizen,
       stadsmuur en torens, poorten, kasteel, bruggen, beschoeiing, rekwisieten (markt, put, kuipen), kerk en molen.

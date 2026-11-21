@@ -30,6 +30,7 @@
 #include "KismetAnimationLibrary.h"
 #include "TimerManager.h"
 #include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
 #include "Animation/AnimSequenceBase.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Engine/Engine.h"
@@ -620,6 +621,7 @@ void AEWCharacter::UpdateSwimming(float DeltaSeconds)
 				Anim->StopSlotAnimation(0.2f, TEXT("DefaultSlot"));
 			}
 			CurrentSwimAnimation = nullptr;
+			CurrentSwimMontage = nullptr;
 		}
 		return;
 	}
@@ -635,6 +637,7 @@ void AEWCharacter::UpdateSwimming(float DeltaSeconds)
 			// Geen water-volume: vliegen zonder zwaartekracht en zelf op het oppervlak houden (zie hieronder)
 			Movement->SetMovementMode(MOVE_Flying);
 			CurrentSwimAnimation = nullptr;
+			CurrentSwimMontage = nullptr;
 			UE_LOG(LogExoworld, Display, TEXT("[EW] zwemmen: begint (diepte %.0f cm)"), WaterDepth);
 		}
 		return;
@@ -651,23 +654,50 @@ void AEWCharacter::UpdateSwimming(float DeltaSeconds)
 			Anim->StopSlotAnimation(0.3f, TEXT("DefaultSlot"));
 		}
 		CurrentSwimAnimation = nullptr;
+		CurrentSwimMontage = nullptr;
 		UE_LOG(LogExoworld, Display, TEXT("[EW] zwemmen: stopt (diepte %.0f cm)"), WaterDepth);
 		return;
 	}
-	// drijven: verticaal naar het oppervlak veren, horizontaal volgt de invoer (MaxFlySpeed)
-	Movement->MaxFlySpeed = SwimSpeed;
+	// drijven: verticaal naar het oppervlak veren, horizontaal volgt de invoer (MaxFlySpeed); sprintknop = snel zwemmen
+	Movement->MaxFlySpeed = WantsToSprint() ? SwimSprintSpeed : SwimSpeed;
 	Movement->BrakingDecelerationFlying = 300.f;
-	const float TargetZ = WaterLevel + SwimCenterOffset;
+	const float Speed2D = GetVelocity().Size2D();
+	// animatie: stil drijven of vooruit zwemmen
+	UAnimSequenceBase* Wanted = Speed2D > 40.f ? SwimForwardAnimation.Get() : SwimIdleAnimation.Get();
+	if (Anim && Wanted && Wanted != CurrentSwimAnimation)
+	{
+		CurrentSwimMontage = Anim->PlaySlotAnimationAsDynamicMontage(Wanted, TEXT("DefaultSlot"), 0.3f, 0.3f, 1.f, 1000);
+		CurrentSwimAnimation = Wanted;
+	}
+	// slagtempo volgt de snelheid (rustig zwemmen = trage slag, snel = vlugge slag); stil drijven op eigen tempo
+	const bool bStroking = Wanted == SwimForwardAnimation.Get();
+	const float WantedRate = bStroking ? FMath::Clamp(Speed2D / FMath::Max(SwimSpeed, 1.f), SwimStrokeRateRange.X, SwimStrokeRateRange.Y) : 1.f;
+	SwimStrokeRate = FMath::FInterpTo(SwimStrokeRate, WantedRate, DeltaSeconds, 3.f);
+	if (Anim && CurrentSwimMontage)
+	{
+		Anim->Montage_SetPlayRate(CurrentSwimMontage, SwimStrokeRate);
+	}
+	// deinen in de fase van de slag: twee keer per animatiecyclus (elke arm een keer), stil drijven half zo sterk
+	const float AnimTime = GetSwimAnimationTime();
+	const float Length = CurrentSwimAnimation ? FMath::Max(CurrentSwimAnimation->GetPlayLength(), 0.1f) : 1.f;
+	SwimBobTime += DeltaSeconds;
+	const float Phase = AnimTime >= 0.f ? AnimTime / Length : SwimBobTime / 2.5f;
+	const float Bob = SwimBobAmplitude * (bStroking ? 1.f : 0.5f) * FMath::Sin(2.f * UE_TWO_PI * Phase);
+	const float TargetZ = WaterLevel + SwimCenterOffset + Bob;
 	FVector Velocity = Movement->Velocity;
 	Velocity.Z = FMath::Clamp((TargetZ - GetActorLocation().Z) * 4.f, -150.f, 150.f);
 	Movement->Velocity = Velocity;
-	// animatie: stil drijven of vooruit zwemmen
-	UAnimSequenceBase* Wanted = GetVelocity().Size2D() > 40.f ? SwimForwardAnimation.Get() : SwimIdleAnimation.Get();
-	if (Anim && Wanted && Wanted != CurrentSwimAnimation)
+}
+
+float AEWCharacter::GetSwimAnimationTime() const
+{
+	const UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (!bSwimming || !Anim || !CurrentSwimMontage || !CurrentSwimAnimation || !Anim->Montage_IsPlaying(CurrentSwimMontage))
 	{
-		Anim->PlaySlotAnimationAsDynamicMontage(Wanted, TEXT("DefaultSlot"), 0.3f, 0.3f, 1.f, 1000);
-		CurrentSwimAnimation = Wanted;
+		return -1.f;
 	}
+	// de dynamische montage herhaalt het stuk 1000 keer achter elkaar: positie modulo de lengte = tijd in de animatie
+	return FMath::Fmod(Anim->Montage_GetPosition(CurrentSwimMontage), FMath::Max(CurrentSwimAnimation->GetPlayLength(), 0.01f));
 }
 
 void AEWCharacter::UpdatePushing()

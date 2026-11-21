@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-21 (sessie 38, vervolg 2)
+**Laatst bijgewerkt:** 2026-11-21 (sessie 38, vervolg 3)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-21) **Zwemmen v2** (zie `docs/lookdev/zwemmen_voor_na.jpg`, boven voor, onder na): je ligt nu lager en schuiner in
+  het water (hoofd net erboven), armen en benen slaan in hetzelfde ritme, met Shift zwem je sneller en de slag versnelt
+  mee. Probeer het in de gracht of de Streng. Te plat of te rechtop? Pas live aan met `ew.SwimLean` (nu 15) en
+  `ew.SwimLift` (nu -30). Let ook op: kom je bij een steile oever het water nog uit (springen)?
 - (2026-11-21) **Minder bloom** (zie `docs/lookdev/toren_bloom_voor_na.jpg`, boven voor, onder na): de felle lichtbollen in de
   torens waren bloom en lensflares. Bloom staat nu op 0,2 (was 0,675), lensflares uit. Kijk 's avonds of fakkels, het
   smidsvuur en kaarsen achter de ramen nog genoeg gloeien (`ew.Time 22`). Te vlak? Probeer `ew.BloomIntensity 0.4` in de
@@ -307,6 +311,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-21 (sessie 38, vervolg 3):** **zwemanimatie** klaar (alleen C++: EWCharacter, EWAnimInstance, `ew.Cam ... show`
+in EWTestCommands). Testplek: oever bij de Streng, route en camera's in SESSION_LOG. **Volgende:** roadmap "Uit het water
+komen bij steile oevers" (net toegevoegd), daarna "Alle modellen v3" (lopende reeks) / de rest van fase 2 in volgorde.
 **Stand 2026-11-21 (sessie 38, vervolg 2):** **Toren: belichting** klaar (`ew.BloomIntensity` 0,2, `ew.LensFlare` 0 in
 EWTimeWeatherSubsystem.cpp; alleen C++, geen assets). **Volgende:** roadmap "Zwemanimatie verfijnen".
 **Stand 2026-11-21 (sessie 38, vervolg):** **weergang rond** klaar. Opnieuw (volgorde!): `python Tools/Terrain/build_hattem_walls.py`
