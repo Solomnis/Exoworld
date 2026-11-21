@@ -587,6 +587,7 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 	// De lijst met watervlakken houdt UEWWaterSubsystem bij (één zoektocht bij de start, daarna per WP-cel).
 	const UEWWaterSubsystem* Water = GetWorld()->GetSubsystem<UEWWaterSubsystem>();
 	float Depth = 0.f;
+	WaterGroundGap = 1e6f;
 	if (Water && Water->GetNumSurfaces() > 0)
 	{
 		const FVector Feet = GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
@@ -595,6 +596,7 @@ void AEWCharacter::UpdateWater(float DeltaSeconds)
 		if (GetWorld()->LineTraceSingleByChannel(Ground, Feet + FVector(0.f, 0.f, 50.f), Feet - FVector(0.f, 0.f, 400.f), ECC_Visibility, Params))
 		{
 			Depth = Water->GetWaterDepth(Feet, Ground.ImpactPoint.Z, WaterLevel);
+			WaterGroundGap = Feet.Z - Ground.ImpactPoint.Z;
 		}
 	}
 	WaterDepth = Depth;
@@ -642,7 +644,10 @@ void AEWCharacter::UpdateSwimming(float DeltaSeconds)
 		}
 		return;
 	}
-	if (WaterDepth < SwimStopDepth || Movement->MovementMode != MOVE_Flying)
+	// uitstappen: ondiep genoeg, of de voeten raken de (oplopende) bodem; dan lopen/waden, de oever op. Alleen waar je ook
+	// staand niet weer zou gaan zwemmen (< SwimStartDepth): in diep water op de bodem (sprong, teleport) eerst opdrijven.
+	const bool bFeetOnBottom = WaterGroundGap < SwimGroundContact && WaterDepth < SwimStartDepth;
+	if (WaterDepth < SwimStopDepth || bFeetOnBottom || Movement->MovementMode != MOVE_Flying)
 	{
 		bSwimming = false;
 		if (Movement->MovementMode == MOVE_Flying)
@@ -655,7 +660,7 @@ void AEWCharacter::UpdateSwimming(float DeltaSeconds)
 		}
 		CurrentSwimAnimation = nullptr;
 		CurrentSwimMontage = nullptr;
-		UE_LOG(LogExoworld, Display, TEXT("[EW] zwemmen: stopt (diepte %.0f cm)"), WaterDepth);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] zwemmen: stopt (diepte %.0f cm%s)"), WaterDepth, bFeetOnBottom ? TEXT(", voeten op de bodem") : TEXT(""));
 		return;
 	}
 	// drijven: verticaal naar het oppervlak veren, horizontaal volgt de invoer (MaxFlySpeed); sprintknop = snel zwemmen

@@ -161,6 +161,14 @@ TOWER_DOOR_R = 4.0           # m: buitenkant toren = begin van het pad
 TOWER_PATH_HALF = (1.0, 2.5) # m: halve breedte volledig op het pad / tot hier overvloeien naar het maaiveld
 TOWER_PATH_SLOPE = 0.18      # gemiddelde helling van het pad (smoothstep: steilste stuk ~1,5x)
 TOWER_PATH_LEN = (3.0, 10.0) # m: min/max lengte van het pad
+# Uitstapbare oevers (roadmap "Uit het water komen bij steile oevers", 2026-11-21): bij de Streng (RD 201519, 498985)
+# grensde de bodem van de gegraven Voorgang-Streng (-0,1) direct aan de vlakke AHN-bodem van de bewaarde Voorgang (+1,06):
+# een wand van 1,1 m die je wadend niet op kwam. Langs IJssel/Voorgang (AHN-oevers) ~200 zulke randjes > 44 graden.
+# Binnen BANK_LIMIT_ZONE m van de waterlijn (beide kanten) mag de grond per pixel hoogstens BANK_LIMIT_SLOPE dalen:
+# alleen ophogen (lage kant), zodat er nergens nieuwe grond onder het peil komt. Driehoeken van het landschap: hoogstens
+# ~sqrt(2) x de pixelhelling (0,5 -> 35 graden; de capsule loopt tot 44,8). Kades, sluizen en de Dijkpoort blijven zoals ze zijn.
+BANK_LIMIT_SLOPE = 0.5
+BANK_LIMIT_ZONE = 5
 
 
 def dijk_ramp_z(x_local):
@@ -227,6 +235,31 @@ def inpaint(a, hole):
             sm = ndimage.uniform_filter(est, 3, mode='nearest')
             est[holes] = sm[holes]
     return est
+
+
+def limit_bank_slope(z, water, keep):
+    """Grond binnen BANK_LIMIT_ZONE px van de waterlijn en onder water: per buurpixel hoogstens BANK_LIMIT_SLOPE x afstand lager dan
+    de buur (alleen ophogen). Pixels buiten de zone of in `keep` veranderen niet, maar tellen wel als buur."""
+    edge = ndimage.binary_dilation(water, iterations=1) & ndimage.binary_dilation(~water, iterations=1)
+    # ook de hele waterbodem: twee watervlakken kunnen met een wand op elkaar aansluiten (Voorgang-Streng / Voorgang)
+    zone = (ndimage.binary_dilation(edge, iterations=BANK_LIMIT_ZONE) | water) & ~keep
+    r_, c_ = np.nonzero(zone)
+    r0, r1, c0, c1 = max(0, r_.min() - 1), r_.max() + 2, max(0, c_.min() - 1), c_.max() + 2
+    win, zw = z[r0:r1, c0:c1].copy(), zone[r0:r1, c0:c1]
+    before = win.copy()
+    s1, s2 = BANK_LIMIT_SLOPE, BANK_LIMIT_SLOPE * np.sqrt(2.0)
+    for _ in range(400):
+        p = np.pad(win, 1, mode='edge')
+        lim = np.maximum.reduce([p[:-2, 1:-1] - s1, p[2:, 1:-1] - s1, p[1:-1, :-2] - s1, p[1:-1, 2:] - s1,
+                                 p[:-2, :-2] - s2, p[:-2, 2:] - s2, p[2:, :-2] - s2, p[2:, 2:] - s2])
+        new = np.where(zw, np.maximum(win, lim), win)
+        if np.abs(new - win).max() < 1e-4:
+            win = new
+            break
+        win = new
+    out = z.copy()
+    out[r0:r1, c0:c1] = win
+    return out, int((win - before > 0.01).sum())
 
 
 def main():
@@ -408,7 +441,9 @@ def main():
     soft = bank_zone & ~water
     final = np.where(soft, sm, final)
     # kades bij de houten bruggen (na het gladstrijken, anders vervaagt de rechte oever)
+    keep_shape = np.zeros((H, W), bool)          # bewust steile vormen: niet door de oeverbegrenzing (4f) laten afvlakken
     for e, wq, level in quays:
+        keep_shape |= (e > -QUAY_DEPTH * 4 - 2.0) & (e <= QUAY_WIDTH + 4 * QUAY_TOP + 2.0) & (wq > 0)
         front = (e > -1.8) & (e <= 0.0) & (wq > 0)
         final = np.where(front, final + wq * (np.minimum(final, level - QUAY_DEPTH) - final), final)
         target = np.where(e <= QUAY_WIDTH, level + QUAY_TOP, level + QUAY_TOP - (e - QUAY_WIDTH) * 0.25)
@@ -455,6 +490,7 @@ def main():
         final[core] = deck[core]
         final[hidden] = np.minimum(final[hidden], SLUICE_HIDDEN_Z)
         final[sill] = SLUICE_SILL_Z
+        keep_shape |= (np.abs(u) <= SLUICE_HALF_LEN + 10.0) & (np.abs(v) <= SLUICE_ACROSS + 10.0)   # incl. de 8 m rondom het dek
         water &= ~(sill | abut)
         # doorvaart voor en achter de drempel uitgraven tot onder het peil van die kant, met water erin: daar lag nog de
         # AHN-dam (aardhopen onder de boog, opname 2026-11-11). Bovenstrooms (-u) de gracht, benedenstrooms (+u) de Streng.
@@ -476,6 +512,7 @@ def main():
     oprit = ((lx >= DIJK_RAMP[0] - 0.5) & (lx <= DIJK_RAMP[2] + 0.5) & (np.abs(ly) <= DIJK_RAMP_CORE) & ~water &
              (final >= CHANNEL_LEVEL["binnengracht"] + 0.1))
     final[oprit] = dijk_ramp_z(lx[oprit])
+    keep_shape |= ndimage.binary_dilation(oprit, iterations=2)
     print(f"  oprit Dijkpoort: {int(oprit.sum())} pixels, {DIJK_RAMP[1]:.2f} -> {DIJK_RAMP[3]:.2f} m NAP")
     # 4d. bolwerk Dijkpoort (SM_Poort_Dijkpoort_Bolwerk, docs/research/DIJKPOORT_BOLWERK_ONTWERP.md): binnen de muren
     # (1 m van de buitenkant; de muur is 2,6 m dik) het maaiveld onder de keldervloer, anders steekt het in de kelder
@@ -484,6 +521,7 @@ def main():
     d_in = (((lx >= bx0 + inset) & (lx <= bcx) & (ly >= bfy0 + inset) & (ly <= bfy1 - inset)) |
             ((lx > bcx) & (np.hypot(lx - bcx, ly - bcy) <= br - inset)))
     final[d_in] = np.minimum(final[d_in], bz)
+    keep_shape |= ndimage.binary_dilation(d_in, iterations=3)
     print(f"  bolwerk Dijkpoort: {int(d_in.sum())} pixels onder {bz:.2f} m NAP")
     # 4e. torendeuren (zie TOWER_*): vloer vrij, pad van de drempel naar het maaiveld
     walls_json = OUT / "walls.json"
@@ -520,6 +558,9 @@ def main():
             win[zone] = win[zone] * (1 - w[zone]) + path_z[zone] * w[zone]
             print(f"  toren {t['name']}: vloer {tz:.2f}, {raised} px onder de vloer gezet, pad {length:.1f} m naar "
                   f"{g_end:.2f} m NAP (drempel {axis(0.3) - tz:+.2f} -> {path_z[zone].min() - tz:+.2f}..{path_z[zone].max() - tz:+.2f})")
+    # 4f. uitstapbare oevers (zie BANK_LIMIT_*): helling rond de waterlijn begrenzen door de lage kant op te hogen
+    final, n_bank = limit_bank_slope(final, water, keep_shape)
+    print(f"  oevers: {n_bank} pixels opgehoogd (helling <= {BANK_LIMIT_SLOPE} binnen {BANK_LIMIT_ZONE} m van de waterlijn)")
     # 5. beek (aflopend peil): smalle geul + lint voor build_hattem_water.py; niet in de vlakke waterlichamen
     beek = np.zeros((H, W), bool)
     half = BEEK_WIDTH / 2.0

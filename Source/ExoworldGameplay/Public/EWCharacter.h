@@ -304,11 +304,16 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
 	float WadeNoSprintDepth = 40.f;
 
-	/** Zwemmen: dieper dan Start (cm) begint het, ondieper dan Stop houdt het op. */
+	/** Zwemmen: dieper dan Start (cm) begint het, ondieper dan Stop houdt het op. Start ligt boven de diepte waarop de voeten
+	 *  van een zwemmer hangen (~130 cm bij SwimCenterOffset -40), zodat 'voeten raken de bodem' niet meteen weer zwemmen wordt. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
-	float SwimStartDepth = 140.f;
+	float SwimStartDepth = 150.f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
 	float SwimStopDepth = 115.f;
+	/** Zwemmen houdt ook op als de voeten de bodem raken (grond hoogstens zoveel cm onder de capsule): anders schuurt de
+	 *  zwemmer bij een oplopende oever over de bodem op ~120 cm diepte en komt hij er nooit uit (2026-11-21). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
+	float SwimGroundContact = 10.f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Water")
 	float SwimSpeed = 160.f;
 	/** Snel zwemmen (sprintknop vast), cm/s. */
@@ -335,6 +340,8 @@ protected:
 	/** Waterdiepte bij de voeten (cm), 0 = droog. Uit de watervlakken met tag EWWater. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Movement|Water")
 	float WaterDepth = 0.f;
+	/** Afstand van de voeten tot de grond eronder (cm), voor het uitstappen uit het zwemmen. */
+	float WaterGroundGap = 1e6f;
 
 private:
 	/** Speler of NPC: speler-onderdelen (interactie, camera, klimmen) aan of uit; zie PossessedBy en BeginPlay. */

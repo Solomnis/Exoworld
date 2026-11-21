@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-21) **Uit het water komen:** zwem naar een oever en loop eruit (bijv. de Streng bij de Dijkpoort of de IJssel).
+  Zwemmen stopt nu zodra je voeten de bodem raken, en steile randjes aan de waterlijn zijn flauwer gemaakt. Lukt het
+  ergens niet, maak dan een BugIt-opname op die plek.
 - (2026-11-21) **Zwemmen v2** (zie `docs/lookdev/zwemmen_voor_na.jpg`, boven voor, onder na): je ligt nu lager en schuiner in
   het water (hoofd net erboven), armen en benen slaan in hetzelfde ritme, met Shift zwem je sneller en de slag versnelt
   mee. Probeer het in de gracht of de Streng. Te plat of te rechtop? Pas live aan met `ew.SwimLean` (nu 15) en
@@ -311,6 +314,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-21 (sessie 38, vervolg 4):** **uit het water komen** klaar. C++ (EWCharacter: `SwimGroundContact`,
+`SwimStartDepth` 150) + hoogtekaart stap 4f (`BANK_LIMIT_*`). Opnieuw: `python Tools/Terrain/build_hattem_heightmap.py` ->
+`build_hattem_water.py` -> editor `update_hattem_heights.py --quit` en `setup_hattem_water.py --quit` (begroeiing hoeft niet:
+geen exemplaar op opgehoogde grond). Test: zie SESSION_LOG (drie `ew.TestRoute`-routes). **Volgende:** roadmap "Alle
+modellen v3" (lopende reeks) / de rest van fase 2 in volgorde.
 **Stand 2026-11-21 (sessie 38, vervolg 3):** **zwemanimatie** klaar (alleen C++: EWCharacter, EWAnimInstance, `ew.Cam ... show`
 in EWTestCommands). Testplek: oever bij de Streng, route en camera's in SESSION_LOG. **Volgende:** roadmap "Uit het water
 komen bij steile oevers" (net toegevoegd), daarna "Alle modellen v3" (lopende reeks) / de rest van fase 2 in volgorde.

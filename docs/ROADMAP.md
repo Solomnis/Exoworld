@@ -442,9 +442,18 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       boven water, 30 = voeten eruit, 45 = hoofd onder; een lagere capsule raakte de bodem). (4) slagtempo volgt de snelheid
       (0,6-1,6x), sprintknop = snel zwemmen (260 cm/s), deinen +-2,5 cm in de fase van de slag. Het zweven bij de brug was al
       opgelost (11-11). Voor/na: `docs/lookdev/zwemmen_voor_na.jpg`.*
-- [ ] *(toegevoegd 2026-11-21, gezien bij de zwemtest)* **Uit het water komen bij steile oevers:** op een plek bij de
+- [x] *(toegevoegd 2026-11-21, gezien bij de zwemtest)* **Uit het water komen bij steile oevers:** op een plek bij de
       Streng (RD ~201519, 498985) is de oever 42 graden over 1,4 m; wadend kwam de speler er niet uit. Testen met springen
       (GASP-klimmen) en zo nodig de oevers flauwer maken of een uitstapplek per gracht.
+      *2026-11-21: twee oorzaken. (1) **Code:** een zwemmer hangt met de voeten ~120-130 cm onder water, zwemmen stopte pas
+      onder 115 cm -> bij een oplopende bodem schuurde de zwemcapsule op ~119 cm over de bodem en kwam niet verder (ook op
+      flauwe oevers). Nu stopt zwemmen ook als de voeten de bodem raken (`SwimGroundContact` 10 cm, alleen ondieper dan
+      `SwimStartDepth`); zwemmen begint pas vanaf 150 cm (was 140). (2) **Hoogtekaart:** bij de testplek grensde de bodem
+      van de gegraven Voorgang-Streng (-0,1) aan de vlakke AHN-bodem van de Voorgang (+1,06): een wand van 1,1 m; langs
+      IJssel/Voorgang ~1450 driehoeken > 44 graden aan de waterlijn. Stap 4f in build_hattem_heightmap.py
+      (`BANK_LIMIT_*`): binnen 5 m van de waterlijn en onder water hoogstens 0,5 m per m, alleen ophogen; kades, sluizen en
+      Dijkpoort blijven. 4968 pixels, steile waterlijn-driehoeken 1448 -> 687 (rest: kades/sluizen, bewust, en de molenkolk).
+      Getest met drie `ew.TestRoute`-routes van diep water de kant op (Streng, Voorgang-IJssel, IJssel): alle drie klaar.*
 - [ ] *(toegevoegd 2026-11-08, wens gebruiker: "de nieuwe huizen zien er al mooi uit"; pas oppakken als de punten
       hierboven klaar zijn)* **Alle modellen v3: organischer en realistischer** — elk model nog een ronde: huizen,
       stadsmuur en torens, poorten, kasteel, bruggen, beschoeiing, rekwisieten (markt, put, kuipen), kerk en molen.

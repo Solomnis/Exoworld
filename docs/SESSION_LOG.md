@@ -4,6 +4,28 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-21 — Sessie 38 (vervolg 4): uit het water komen
+- Gebruiker: "ga verder" -> roadmap "Uit het water komen bij steile oevers".
+- Hoogtekaart geanalyseerd (driehoekshelling zoals het landschap ze maakt, per pixel twee driehoeken): op de testplek
+  (RD 201519, 498985) een wand van 1,1 m tussen de bodem van de Voorgang-Streng (gegraven, -0,1) en de vlakke AHN-bodem
+  van de Voorgang (+1,06; beide in het watermasker, dus het oeverprofiel van de gegraven geul sloeg hem over). Langs
+  IJssel/Voorgang ~200 randjes > 44 graden. -> stap 4f `limit_bank_slope` (alleen ophogen, 0,5 per m, binnen 5 m van de
+  waterlijn en onder water; kades/sluizen (+10 m)/Dijkpoort uitgesloten). Ook losse gaten van 1 pixel (-1 m) in het land
+  zijn nu dicht. Watermasker ongewijzigd; water.json: IJssel -10 m2, binnengracht -3 m2.
+- Eerste speltest: alle drie de routes nog VAST, al in het water. Met `ew.WaterDebug 1`: de zwemmer bleef op ~119 cm diepte
+  hangen. Oorzaak in de code: de voeten van een zwemmer hangen ~130 cm diep, zwemmen stopte pas onder 115 cm -> de
+  vliegende capsule schuurt over de oplopende bodem. Nu: stoppen als de voeten de bodem raken (`WaterGroundGap` uit de
+  bestaande grondtrace in UpdateWater, `SwimGroundContact` 10 cm), zwemmen pas vanaf 150 cm.
+- Tweede test: route 3 (begint op de bodem in 2,4 m water) schakelde elke frame tussen zwemmen en lopen en liep over de
+  bodem. -> bodemcontact telt alleen ondieper dan `SwimStartDepth`. Derde test: alle drie klaar:
+  `ew.TestRoute 18900 -23700 18900 -23100 18900 -22500 18900 -21900 18900 -21300 walk` (Streng, +2,44 m),
+  `44971 -47181 44586 -47640 44200 -48100 43814 -48560 43429 -49019` (Voorgang-IJssel), `89089 -55541 89245 -56120 89400
+  -56700 89555 -57280 89711 -57859` (IJssel: zwemmen stopt op 135 cm, voeten op de bodem).
+- Les: in Git Bash wordt `/Game/...` als kaartargument omgezet naar `C:/Program Files/Git/Game/...` (verkeerde kaart, geen
+  fout). Gebruik `MSYS_NO_PATHCONV=1`. Build.bat werkt niet vanuit Git Bash (spatie in het pad) -> via PowerShell.
+
+---
+
 ## 2026-11-21 — Sessie 38 (vervolg 3): zwemanimatie
 - Gebruiker: "ga verder" -> roadmap "Zwemanimatie verfijnen".
 - Gevonden: de benen (ApplySwimLegs) lazen de zwemanimatie op `SwimClock`, een klok sinds de start van het spel; de armen
