@@ -484,6 +484,15 @@ def static_obstacles(data):
     for t in data["towers"]:
         x, y = t["pos"]
         obs.append(("toren", [(x + 3.9 * math.cos(k * math.pi / 4), y + 3.9 * math.sin(k * math.pi / 4)) for k in range(8)]))
+    # vrije strook voor elke torendeur (2026-11-21, roadmap "Weergang rond lopen"): huis 005863 stond 25 cm voor de deur
+    # van de Nyentoren. Deur aan toren-lokaal -Y (walls.json: midden + yaw); strook 2,4 m breed van 3,8 tot 7,4 m.
+    walls_json = PLAN_OUT.parent / "walls.json"
+    if walls_json.exists():
+        for t in json.loads(walls_json.read_text(encoding="utf-8"))["towers"]:
+            th = math.radians(t["yaw_rd"])
+            dx, dy = math.sin(th), -math.cos(th)
+            obs.append(("torendeur", rect_pts(t["rd"][0] + 5.6 * dx, t["rd"][1] + 5.6 * dy, 3.6, 2.4,
+                                              math.degrees(math.atan2(dy, dx)))))
 
     def wall_ang(x, y):
         best = None

@@ -97,6 +97,9 @@ ST_START = ST_END + (ST_N - 1) * ST_DA  # 62,6: eerste trede (noordoost)
 ST_HOLE = (ST_END, ST_START - 13 * ST_DA, 1.78)   # trapgat in de balklaag op Z_WALK: (hoek0, hoek1, binnenstraal);
 #                                                   vanaf trede 13 is er >= 2 m hoofdruimte onder de balklaag
 ST_POSTS = (20.0, -25.0, -65.0)         # stijlen onder de binnenboom (niet voor de deur)
+ST_HOLE_Y = -1.25                       # trapgat alleen ten zuiden van deze lijn: het looppad tussen de weergangdeuren
+#                                         (y = -0,75) blijft vrij van de leuning (capsule 0,42 + paal); de treden daar
+#                                         liggen <= 2,9 m hoog, dus de hoofdruimte blijft >= 1,92 m (2026-11-21)
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -708,7 +711,7 @@ def polar(r, a, z):
 
 def in_stair_hole(x, y):
     a = math.degrees(math.atan2(y, x))
-    return math.hypot(x, y) >= ST_HOLE[2] and ST_HOLE[0] <= a <= ST_HOLE[1]
+    return math.hypot(x, y) >= ST_HOLE[2] and ST_HOLE[0] <= a <= ST_HOLE[1] and y <= ST_HOLE_Y
 
 
 def plank_floor_stair(p, z, r=T_R_IN + 0.03):
@@ -743,19 +746,24 @@ def plank_floor_stair(p, z, r=T_R_IN + 0.03):
         half = math.sqrt(r * r - yb * yb) + 0.25
         p.box(OAK, -half, half, yb - 0.12, yb + 0.12, z - 0.34, z - 0.06)
     a0, a1, rh = ST_HOLE
+    yc = ST_HOLE_Y
+    a_cut = math.degrees(math.asin(yc / rh))                         # binnenrand raakt de lijn y = yc (~ -44,6)
+    x_wall = math.sqrt(r * r - yc * yc)
     k = 10
     for i in range(k):                                                # gebogen raveelbalk langs de binnenrand
-        aa, ab = a0 + (a1 - a0) * i / k, a0 + (a1 - a0) * (i + 1) / k
+        aa, ab = a0 + (a_cut - a0) * i / k, a0 + (a_cut - a0) * (i + 1) / k
         p.hull(OAK, [polar(rr, a, zz) for a in (aa, ab) for rr in (rh - 0.13, rh) for zz in (z - 0.3, z - 0.06)])
-    for a, sgn in ((a0, -1), (a1, 1)):                                # raveelbalken langs de rechte randen
-        da = sgn * math.degrees(0.12 / 2.3)
-        p.hull(OAK, [polar(rr, aa, zz) for aa in (a, a + da) for rr in (rh - 0.13, r + 0.2)
-                     for zz in (z - 0.3, z - 0.06)])
-    # leuning: langs de binnenrand en langs de rechte rand bij a1; open bij a0 (daar kom je boven)
-    rl = rh - 0.05
+    da = -math.degrees(0.12 / 2.3)                                    # raveelbalk langs de rechte rand bij a0
+    p.hull(OAK, [polar(rr, aa, zz) for aa in (a0, a0 + da) for rr in (rh - 0.13, r + 0.2) for zz in (z - 0.3, z - 0.06)])
+    x_cut = rh * math.cos(math.radians(a_cut))                        # raveelbalk langs y = yc (oostkant van het gat)
+    p.box(OAK, x_cut - 0.1, x_wall + 0.2, yc, yc + 0.13, z - 0.3, z - 0.06)
+    # leuning: langs de binnenrand en langs y = yc tot de muur; open bij a0 (daar kom je boven)
+    rl = rh - 0.03
+    a_rl = math.degrees(math.asin((yc + 0.02) / rl))
     n_seg = 5
-    rail = [polar(rl, a0 + (a1 - a0) * i / n_seg, 0.0) for i in range(n_seg + 1)]
-    rail += [polar((rl + T_R_IN) / 2, a1, 0.0), polar(T_R_IN - 0.05, a1, 0.0)]
+    rail = [polar(rl, a0 + (a_rl - a0) * i / n_seg, 0.0) for i in range(n_seg + 1)]
+    xr0 = rail[-1][0]
+    rail += [((xr0 + x_wall) / 2, yc + 0.02, 0.0), (math.sqrt((T_R_IN - 0.05) ** 2 - yc * yc), yc + 0.02, 0.0)]
     for (xa, ya, _), (xb, yb, _) in zip(rail, rail[1:]):
         p.beam(OAK, (xa, ya, z + 1.0), (xb, yb, z + 1.0), 0.09, 0.07)
         p.beam(OAK, (xa, ya, z + 0.5), (xb, yb, z + 0.5), 0.06, 0.05)
@@ -763,7 +771,7 @@ def plank_floor_stair(p, z, r=T_R_IN + 0.03):
                       for dy in (-0.05, 0.05) for zz in (z, z + 1.05)])
     for xa, ya, _ in rail:
         p.box(OAK, xa - 0.06, xa + 0.06, ya - 0.06, ya + 0.06, z, z + 1.08)
-    # collision: binnenschijf + ringstukken buiten het gat (elk <= 30 graden, convex)
+    # collision: binnenschijf + ringstukken buiten het gat (elk <= 30 graden, convex) + het stukje tussen boog en y = yc
     p.ucx.append([(rh * math.cos(2 * math.pi * i / 32), rh * math.sin(2 * math.pi * i / 32), zz)
                   for i in range(32) for zz in (z - 0.34, z)])
     sweep = 360.0 - (a1 - a0)
@@ -773,6 +781,9 @@ def plank_floor_stair(p, z, r=T_R_IN + 0.03):
         pts = [polar(rh, a, zz) for a in (aa, ab) for zz in (z - 0.34, z)]
         pts += [polar(r, aa + (ab - aa) * t / 4, zz) for t in range(5) for zz in (z - 0.34, z)]
         p.ucx.append(pts)
+    r_a1 = yc / math.sin(math.radians(a1))                            # straal waar de rand a1 de lijn y = yc snijdt
+    wedge = [polar(rh, a_cut + (a1 - a_cut) * t / 3, 0.0) for t in range(4)] + [polar(r_a1, a1, 0.0)]
+    p.ucx.append([(x, y, zz) for x, y, _ in wedge for zz in (z - 0.34, z)])
 
 
 def build_tower_stair(name, offset, seed=7):

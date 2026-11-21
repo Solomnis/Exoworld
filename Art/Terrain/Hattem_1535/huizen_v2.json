@@ -10,6 +10,7 @@
   "006659",
   "006703",
   "006785",
+  "008252",
   "008466",
   "008866",
   "014392"
@@ -28,11 +29,11 @@
     "huis 005845 -> r",
     "muur -> b"
    ],
-   "bereikbaar": "fbl",
+   "bereikbaar": "fb",
    "flip": false,
    "zijdeur": null,
    "gaps": {
-    "l": 0.95,
+    "l": 0.65,
     "r": 0.15,
     "b": 0.15,
     "f": 9.0
@@ -512,21 +513,22 @@
     -0.126,
     4.42,
     -3.675,
-    1.358
+    -1.228
    ],
    "drop": false,
    "trims": "br",
    "oorzaak": [
     "muur -> b",
-    "toren -> r"
+    "toren -> r",
+    "torendeur -> r"
    ],
    "bereikbaar": "-",
    "flip": false,
    "zijdeur": null,
    "gaps": {
     "l": 3.05,
-    "r": 0.25,
-    "b": 0.75,
+    "r": 0.45,
+    "b": 9.0,
     "f": 9.0
    },
    "free": {
@@ -535,7 +537,17 @@
     "b": true,
     "f": true
    },
-   "gardens": []
+   "gardens": [
+    {
+     "wand": "x1",
+     "rect": [
+      -3.892,
+      -0.176,
+      -3.475,
+      -1.428
+     ]
+    }
+   ]
   },
   "006370": {
    "box": [
@@ -3444,7 +3456,7 @@
     "huis 006567 -> b",
     "huis 008251 -> l"
    ],
-   "bereikbaar": "f",
+   "bereikbaar": "fb",
    "flip": false,
    "zijdeur": null,
    "gaps": {
@@ -4488,7 +4500,7 @@
     "l": 0.05,
     "r": 0.95,
     "b": 9.0,
-    "f": 9.0
+    "f": 3.75
    },
    "free": {
     "l": false,
@@ -4838,7 +4850,7 @@
    "gaps": {
     "l": 0.05,
     "r": 0.15,
-    "b": 9.0,
+    "b": 3.95,
     "f": 9.0
    },
    "free": {
@@ -6061,7 +6073,7 @@
    "zijdeur": null,
    "gaps": {
     "l": 9.0,
-    "r": 1.95,
+    "r": 1.65,
     "b": 0.15,
     "f": 3.35
    },
@@ -7151,17 +7163,17 @@
     "huis 006559 -> r",
     "huis 008252 -> l"
    ],
-   "bereikbaar": "f",
+   "bereikbaar": "fbl",
    "flip": false,
    "zijdeur": null,
    "gaps": {
-    "l": 0.15,
+    "l": 1.95,
     "r": 0.15,
     "b": 2.15,
     "f": 3.25
    },
    "free": {
-    "l": false,
+    "l": true,
     "r": false,
     "b": true,
     "f": true
@@ -7172,31 +7184,16 @@
    "box": [
     -5.245,
     5.245,
-    -0.296,
+    2.366,
     3.693
    ],
-   "drop": false,
+   "drop": true,
    "trims": "lr",
    "oorzaak": [
     "huis 008251 -> r",
-    "muur -> l"
-   ],
-   "bereikbaar": "fl",
-   "flip": false,
-   "zijdeur": null,
-   "gaps": {
-    "l": 0.25,
-    "r": 0.15,
-    "b": 0.75,
-    "f": 3.35
-   },
-   "free": {
-    "l": true,
-    "r": false,
-    "b": true,
-    "f": true
-   },
-   "gardens": []
+    "muur -> l",
+    "torendeur -> l"
+   ]
   },
   "008256": {
    "box": [

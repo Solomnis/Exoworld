@@ -143,6 +143,39 @@ for g in data["gates"]:
     cuts.append((s - hw, s + hw, "poort", g["name"]))
     gates_out.append({"name": g["name"], "s": round(s, 2), "half_width": hw})
 
+# kasteeltorens (2026-11-21, roadmap "Weergang rond lopen"): de ring liep op 3,3 m van het midden van de grote SW-toren
+# van het kasteel (hattem_castle.py: "dikke tinnen" op de veldhoeken, straal R_BIG) dwars door die toren heen; de
+# weergang botste daar op het metselwerk. Nu stopt de stadsmuur tegen het kasteel (eindpijlers, net als bij een poort)
+# vanaf waar de zichtbare doorsnede (WALL_Y_VISIBLE) binnen straal + marge van een tinne komt.
+CASTLE_R_BIG = 7.0              # zelfde als hattem_castle.py R_BIG
+CASTLE_MARGIN = 0.3
+castle_cuts = []
+c_ = data.get("castle")
+if c_:
+    ca = math.radians(c_["yaw_deg"])
+    hx, hy = c_["size"][0] / 2, c_["size"][1] / 2
+    for corner, (u, v) in (("SW", (-hx, -hy)), ("NW", (-hx, hy))):
+        tx = c_["center"][0] + u * math.cos(ca) - v * math.sin(ca)
+        ty = c_["center"][1] + u * math.sin(ca) + v * math.cos(ca)
+        hit = []
+        for i in range(int(PERIM * 10)):
+            s_ = i / 10.0
+            px_, py_ = at(s_)
+            seg_ = next(k for k, (a2, b2, h2, L2, s02) in enumerate(SEGS) if s02 <= s_ <= s02 + L2 + 1e-9)
+            ox_, oy_ = outward(SEGS[seg_][2])
+            if any(math.hypot(px_ + ox_ * yy - tx, py_ + oy_ * yy - ty) < CASTLE_R_BIG + CASTLE_MARGIN
+                   for yy in WALL_Y_VISIBLE):
+                hit.append(s_)
+        if hit:
+            castle_cuts.append((min(hit), max(hit), corner))
+    # tussen de twee tinnen ligt de westmuur van het kasteel op de ring: daar is het kasteel zelf de verdediging,
+    # dus één onderbreking van de eerste tot de laatste toren
+    if castle_cuts:
+        c0_, c1_ = min(c[0] for c in castle_cuts), max(c[1] for c in castle_cuts)
+        cuts.append((c0_, c1_, "poort", "Kasteel"))
+        print(f"  kasteel ({', '.join(c[2] for c in castle_cuts)}): stadsmuur onderbroken van s {c0_:.1f} tot {c1_:.1f}")
+        castle_cuts = [{"name": "Kasteel", "s": round((c0_ + c1_) / 2, 2), "half_width": round((c1_ - c0_) / 2, 2)}]
+
 towers_out = []
 for t in data["towers"]:
     s, d, i = project(t["pos"])
@@ -289,6 +322,46 @@ for i, (name, binned, h_in, turn) in corners.items():
                    "yaw_rd": round(h_in + turn / 2, 3), "pitch": 0.0, "scale_x": 1.0, "s": [round(s - CORNER_HALF, 2),
                    round(s + CORNER_HALF, 2)], "turn": round(turn, 2), "turn_binned": binned})
 
+# torenvloer = weergang van de buurstukken (2026-11-21, roadmap "Weergang rond lopen"): bij een steile muur (pitch begrensd
+# op MAX_PITCH) liggen de uiteinden van de stukken niet op de kruinlijn; bij de Bolwerkstoren lag de weergang zo links
+# 0,4 m hoger en rechts 0,4 m lager dan de torenvloer. Nu: de twee stukken die tegen een toren stoppen houden hun verre
+# uiteinde en hellen zo dat hun torenkant op de vloer uitkomt; de vloer zelf schuift zo nodig binnen het bereik waarin
+# beide stukken <= MAX_PITCH blijven (begin: gemiddelde van de oude uiteinden).
+def piece_end_z(pc, s):
+    sa, sb = pc["s"]
+    return pc["z"] + math.tan(math.radians(pc["pitch"])) * (s - (sa + sb) / 2)
+
+
+TAN_MAX = math.tan(math.radians(MAX_PITCH))
+for t in towers_out:
+    sides = []
+    for side in (-1, 1):
+        near = [(abs(pc["s"][1 if side < 0 else 0] - t["s"]), pc) for pc in pieces
+                if "Hoek" not in pc["asset"] and (pc["s"][1] <= t["s"] if side < 0 else pc["s"][0] >= t["s"])]
+        if near:
+            d_, pc = min(near, key=lambda q: q[0])
+            if d_ < TOWER_R_OUT + 1.0:
+                sides.append((side, pc))
+    if not sides:
+        continue
+    near_z = [piece_end_z(pc, pc["s"][1 if side < 0 else 0]) for side, pc in sides]
+    lo, hi = -1e9, 1e9
+    for side, pc in sides:
+        far_s = pc["s"][0] if side < 0 else pc["s"][1]
+        L = pc["s"][1] - pc["s"][0]
+        zf = piece_end_z(pc, far_s)
+        lo, hi = max(lo, zf - L * TAN_MAX), min(hi, zf + L * TAN_MAX)
+    z_t = min(max(sum(near_z) / len(near_z), lo), hi) if lo <= hi else sum(near_z) / len(near_z)
+    for side, pc in sides:
+        sa, sb = pc["s"]
+        za, zb = (piece_end_z(pc, sa), z_t) if side < 0 else (z_t, piece_end_z(pc, sb))
+        pc["pitch"] = round(max(-MAX_PITCH, min(MAX_PITCH, math.degrees(math.atan2(zb - za, sb - sa)))), 3)
+        pc["z"] = round((za + zb) / 2, 3)
+    if max(abs(z - t["z"]) for z in near_z) > 0.03 or abs(z_t - t["z"]) > 0.005:
+        print(f"  toren {t['name']}: vloer {t['z']:.3f} -> {z_t:.3f}; weergang ernaast was "
+              f"{', '.join(f'{z - z_t:+.2f}' for z in near_z)} t.o.v. de nieuwe vloer, nu 0")
+    t["z"] = round(z_t, 3)
+
 scales = [p["scale_x"] for p in pieces]
 assets = sorted({p["asset"] for p in pieces})
 out = {
@@ -301,6 +374,7 @@ out = {
     "pieces": pieces,
     "towers": towers_out,
     "gates": gates_out,
+    "castle_cuts": castle_cuts,
 }
 (TERRAIN / "walls.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 print(f"[EW] muur: {len(pieces)} stukken ({len(towers_out)} torens), omtrek {PERIM:.0f} m, "

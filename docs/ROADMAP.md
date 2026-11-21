@@ -386,7 +386,20 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             sommige torens steekt het landschap door de klinkervloer. -> stap 'torendeuren' in build_hattem_heightmap.py.
             *2026-11-21: stap 4e (TOWER_*): maaiveld binnen r 3 m 15 cm onder de vloer, pad van 2 m breed van de drempel
             naar het maaiveld (<= ~18 %, 3-8,5 m lang). Alle 10 drempels nu binnen 5 cm; 469 hoekpunten in Unreal.*
-      - [ ] Weergang rond lopen: controleren of je van toren naar toren over de muur kunt (hoekstukken, poorten).
+      - [x] Weergang rond lopen: controleren of je van toren naar toren over de muur kunt (hoekstukken, poorten).
+            *2026-11-21 gevonden (toegevoegd): (a) Bolwerkstoren: weergang links +0,57 / rechts -0,24 m t.o.v. de
+            torenvloer (stukken naast een toren hellen nu naar de vloer, build_hattem_walls.py); walls.json was sinds
+            de open ruimtes verouderd (muur bij Waterpoort-Verkentoren tot 1 m te laag). (b) leuning van het trapgat stond
+            in het looppad tussen de weergangdeuren (ST_HOLE_Y). (c) steiger van de werf stond voor de deur van de
+            Bourgondische toren. (d) huis 005863 stond 25 cm voor de deur van de Nyentoren (vrije strook voor torendeuren
+            in hattem_houses.py). (e) de weergang loopt dood tegen de poorten (zie hieronder).
+            (f) de ring liep dwars door de grote SW-toren van het kasteel en over de westmuur ervan: stadsmuur nu
+            onderbroken van s 834 tot 872 (eindpijlers tegen het kasteel, `castle_cuts` in walls.json).
+            Getest met `Tools/Scripts/weergang_routes.py` (6 routes, 1,05 km, via de torentrappen): alle muurdelen
+            van eind tot eind gelopen, elk punt binnen 25 cm van de verwachte hoogte. `docs/lookdev/weergang_rond_spel.jpg`.*
+      - [ ] Later: het muurdeel Slotpoort -> kasteel (s 791-834) heeft geen toren en is dus niet bereikbaar (trap of
+            toegang via het kasteel).
+      - [ ] Later: weergang door de poortgebouwen heen (deuren in de poorttorens), nu loopt hij daar dood.
       - [ ] Later: ladder naar de bovenste balklagen (8,6 / 11,4 m; `AEWLadder` kan nu alleen van onderaf), kasteel:
             brug, valhek en weergangtrap.
 - [x] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken

@@ -52,7 +52,9 @@ LAYOUT = {
         ("Erf_Mortelbak", 201493.4, 498693.6, 38.0, {}),
         ("Erf_Zaagbok", 201487.6, 498696.2, 26.6, {}),
         ("Erf_Kraan", 201503.4, 498703.2, 160.0, {}),                # bij de poort: vracht van de trap takelen
-        ("Erf_Steiger", 201501.6, 498685.4, 54.5, {}),               # rug (-Y, muurvlak y -0,75) tegen de Bourgondische toren
+        # rug (-Y, muurvlak y -0,75) tegen de stadsmuur naast de Bourgondische toren (2026-11-21: stond eerst tegen de
+        # toren, precies voor de torendeur; nu 6 m langs de muur richting de Waterpoort, toren-lokaal (-6, -2,5))
+        ("Erf_Steiger", 201507.17, 498688.82, 54.5, {}),
         ("Prop_Kar", 201489.8, 498689.6, 200.0, {}),
         ("Prop_Ton", 201482.6, 498695.6, 0.0, {}),
         ("Prop_Ton", 201483.3, 498696.3, 40.0, {}),

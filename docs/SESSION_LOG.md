@@ -4,6 +4,28 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-21 — Sessie 38 (vervolg): rond over de weergang
+- Gebruiker: "wat is het volgende punt" -> "Weergang rond lopen" -> "ga verder".
+- **Eerst op papier** (scratchpad-script over walls.json): geen kieren/opstapjes tussen muurstukken of bij hoeken; bij de
+  Bolwerkstoren lag de weergang +0,57 / -0,24 m naast de torenvloer (pitch van steile stukken begrensd op 10 graden).
+  -> `build_hattem_walls.py`: de stukken naast een toren hellen naar de vloer, de vloer schuift binnen het bereik waarin
+  beide stukken <= 10 graden blijven. **Gevonden:** walls.json was sinds de open ruimtes (OPEN_FILL) verouderd: bij
+  Waterpoort-Verkentoren nu tot 1 m hoger. Kringloop walls <-> hoogtekaart (deurpaden) na twee rondes stabiel (3 mm).
+- Leuning van het trapgat stond 27 cm van het looppad tussen de weergangdeuren -> trapgat alleen ten zuiden van
+  y = -1,25 (`ST_HOLE_Y`), rechte leuning daar; hoofdruimte blijft >= 1,92 m.
+- `Tools/Scripts/weergang_routes.py`: per muurdeel tussen poorten een `ew.TestRoute` (deur -> trap -> naar het ene eind
+  -> terug door de torens naar het andere eind) + `--check` (voethoogte per punt tegen walls.json).
+- Eerste test: 2 van 6 delen helemaal. **Gevonden:** steiger van de werf stond 5 m voor de deur van de Bourgondische toren
+  (-> 6 m langs de muur, setup_hattem_erven.py); huis 005863 stond 25 cm voor de Nyentoren-deur (-> vrije strook voor
+  torendeuren in hattem_houses.py: 005863 ingekort, 008252 bij de Vryentoren valt weg; `remove_dropped_houses.py`);
+  eindpunten bij de Dijkpoort te dicht bij de poort (marge 3 m).
+- Tweede test: 5 van 6. **Gevonden:** bij s 850 liep de ring 3,3 m langs het midden van de grote SW-toren van het
+  kasteel (straal 7) en daarna over de westmuur van het kasteel. -> stadsmuur onderbroken van s 834 tot 872
+  (`castle_cuts`), eindpijlers tegen het kasteel. Het stuk Slotpoort -> kasteel heeft nu geen toegang (roadmap).
+- Een run crashte bij de eindopname (D3D12-assert textuur 0 x 0, venster waarschijnlijk geminimaliseerd); een run hing op
+  "Waiting for ZenServer" (zenserver gestopt, opnieuw). Derde test: alle 6 delen van eind tot eind, alle punten op hoogte.
+- Bijwerking: alle 244 huizen opnieuw geimporteerd (de export schrijft alle FBX opnieuw, ~50 min editor).
+
 ## 2026-11-21 — Sessie 38: torentrap naar de weergang, torendeuren
 - Gebruiker: "ga verder". Roadmap: punt "kasteel v2 / Hoenwaardsche hoektorentjes" afgevinkt (al klaar als v3); "Trap/ladder
   naar de weergang" opgedeeld (torentrap, torendeuren, weergang rond lopen, later ladders en kasteel).

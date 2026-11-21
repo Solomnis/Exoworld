@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-21 (sessie 38)
+**Laatst bijgewerkt:** 2026-11-21 (sessie 38, vervolg)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,12 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-21) **Rond over de stadsmuur** (zie `docs/lookdev/weergang_rond_spel.jpg`): via elke torentrap kom je op de
+  weergang, en je kunt van poort tot poort lopen, door de torens heen. Bij de poorten en het kasteel houdt de weergang op
+  (eindpijler). Opgelost onderweg: de Bolwerkstoren lag 0,4 m naast de weergang, een steiger van de werf stond voor de
+  deur van de Bourgondische toren (nu 6 m verderop tegen de muur), een huisje stond tegen de deur van de Nyentoren (nu
+  kleiner) en een smal pand bij de Vryentoren is weg. De stadsmuur liep dwars door de grote kasteeltoren; nu stopt hij
+  tegen het kasteel. Loop eens een stuk: voelt het goed, en mis je een doorgang bij de poorten?
 - (2026-11-21) **Torentrap naar de weergang** (zie `docs/lookdev/torentrap_spel.jpg`): in elke muurtoren loopt nu een houten
   trap langs de binnenmuur van de deur (stadskant) naar de balklaag op 5,2 m; daar ga je door een zijdeur de stadsmuur op.
   Probeer de Knoekertstoren (noordmuur, achter de huizen bij de Markt): voelt de trap goed (hij is vrij steil, ~33 graden)?
@@ -297,6 +303,14 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-21 (sessie 38, vervolg):** **weergang rond** klaar. Opnieuw (volgorde!): `python Tools/Terrain/build_hattem_walls.py`
+(torenvloer = weergang, kasteelonderbreking) -> `build_hattem_heightmap.py` (deurpaden lezen de torenhoogte) -> nog eens
+`build_hattem_walls.py` (stabiel, < 1 cm) -> `hattem_walls.py` + export -> editor apart `update_hattem_heights.py --quit`
+en `setup_hattem_walls.py --walls-only --quit`. Huizen: `hattem_houses.py --kit all` -> export -> editor `import_assets.py
+--filter SM_Huis_;remove_dropped_houses.py;setup_hattem_kit.py;setup_hattem_deco.py;setup_hattem_erven.py
+--no-import;setup_npcs.py --map hattem`. Test: `python Tools/Scripts/weergang_routes.py --exec 35 40` -> `-game
+-ExecCmds="ew.After 22 walk,<Saved/ew_weergang_exec.txt>"` -> `--check <log>`. **Volgende:** roadmap "Toren: belichting"
+(witte lichtplekken in de toren), daarna zwemanimatie.
 **Stand 2026-11-21 (sessie 38):** **torentrap** klaar (roadmap "Trap naar de weergang"), plus torendeuren in de hoogtekaart.
 Opnieuw: `blender -b --factory-startup -P Tools/Blender/generators/hattem_walls.py` -> `Export-BlenderAssets.ps1 -Path
 Art\Blender\Era1500\Architecture\Hattem_Muren.blend` -> editor `setup_hattem_walls.py --walls-only --quit`; hoogtes:
