@@ -14,6 +14,8 @@ Soortkenmerken (bladstand en -maat):
   Berk      dunne hangende twijg, tweerijig, blad ~5,5 cm, lange bladsteel
   Hazelaar  tweerijig, groot rond blad ~10 cm
   Meidoorn  kort, veel kleine bladeren (~4,5 cm) in groepjes, met doorns
+  Wilg      lange rechte scheut, smalle bladeren (~9 cm) in een spiraal (knotwilg)
+  Vlier     geveerd blad: bladspil met 2 paar deelblaadjes (~8,5 cm) en een eindblaadje
 """
 import json
 import math
@@ -41,6 +43,10 @@ SPECIES = {
     "Meidoorn": dict(step=2, twig=0.26, leaf=0.045, n=20, mode="groepjes", angle=50, droop=0.0, radius=0.003, color=(0.30, 0.24, 0.20)),
     # Appel: bladeren in groepjes op de kortloten (spoorhoutjes), grijsbruin twijgje
     "Appel": dict(step=2, twig=0.28, leaf=0.075, n=14, mode="groepjes", angle=48, droop=0.03, radius=0.0035, color=(0.36, 0.28, 0.24)),
+    # Wilg (knotwilg, 2026-11-21): lange rechte scheut, smalle bladeren verspreid in een spiraal, schuin omhoog; olijfgele twijg
+    "Wilg": dict(twig=0.42, leaf=0.09, n=18, mode="spiraal", angle=32, droop=0.0, radius=0.003, color=(0.44, 0.38, 0.20)),
+    # Vlier (2026-11-21): elk takje is een geveerd blad (bladspil met 2 paar tegenoverstaande deelblaadjes + eindblaadje)
+    "Vlier": dict(twig=0.24, leaf=0.085, n=5, mode="geveerd", angle=62, droop=0.02, radius=0.0022, color=(0.28, 0.32, 0.16)),
 }
 
 
@@ -149,6 +155,17 @@ def leaf_positions(spec, rng):
             t = 0.2 + 0.78 * g / (groups - 1)
             for j in range(n // groups + (1 if g < n % groups else 0)):
                 out.append((min(t + rng.uniform(-0.02, 0.02), 0.99), g * 137 + j * 110 + rng.uniform(-25, 25)))
+    elif mode == "spiraal":
+        # wilg: afwisselend in een spiraal (2/5-stand), over bijna de hele scheut
+        for i in range(n):
+            t = 0.08 + 0.9 * (i + 0.5) / n + rng.uniform(-0.015, 0.015)
+            out.append((min(t, 0.99), i * 144 + rng.uniform(-15, 15)))
+    elif mode == "geveerd":
+        # vlier: paren tegenoverstaande deelblaadjes langs de bladspil, eindblaadje in het verlengde (hoek ~5 graden)
+        for k, t in enumerate((0.38, 0.70)):
+            for side in (0, 180):
+                out.append((t + rng.uniform(-0.02, 0.02), side + rng.uniform(-8, 8)))
+        out.append((0.99, rng.uniform(-10, 10), 5.0))
     else:
         for i in range(n):
             t = 0.15 + 0.85 * (i + 0.5) / n + rng.uniform(-0.02, 0.02)
@@ -164,12 +181,14 @@ def build_twig(name, soort, spec, outline, variant):
     add_tube(bm, pts, spec["radius"], spec["radius"] * 0.35, uvl)
     nleaves = 0
     scale_var = 1.0 + 0.1 * (variant - 2)
-    for t, rot in leaf_positions(spec, rng):
+    for pos in leaf_positions(spec, rng):
+        t, rot = pos[0], pos[1]
+        angle = pos[2] if len(pos) > 2 else spec["angle"]
         p, d = point_on(pts, t)
         rr = math.radians(rot)
         # richting: rond de twijg gedraaid, onder 'angle' van de twijg af; bladeren in een vlak naar het licht (+Y)
         out_dir = Vector((math.cos(rr), math.sin(rr) * 0.35, 0)).normalized()
-        a = math.radians(spec["angle"] + rng.uniform(-10, 10))
+        a = math.radians(angle + rng.uniform(-10, 10) * (angle > 10))
         axis = (d * math.cos(a) + out_dir * math.sin(a)).normalized()
         if spec["droop"] > 0.05:
             axis = (axis + Vector((0, 0, -0.4 * t))).normalized()

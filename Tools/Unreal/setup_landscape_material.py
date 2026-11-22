@@ -43,6 +43,7 @@ MASK2_CHANNEL = {"Heide": "R", "Akker": "G"}
 # Vermenigvuldigd met de bosgrondtextuur (gemiddeld lineair 0.29/0.25/0.115) -> ~0.09/0.048/0.048 en ~0.076/0.068/0.034
 TINT_HEIDE = (0.31, 0.19, 0.42)
 TINT_HEIDE_MOS = (0.26, 0.27, 0.30)
+TINT_HEIDE_VER = (0.075, 0.05, 0.055)   # donker paarsbruin = struikhei (M_EW_FoliageVC) gezien van ver; in het spel bijstellen
 # voren op de akker: afstand tussen de ruggen (m)
 VOOR_AFSTAND_M = 0.8
 PAD_EIGEN = False                # True als de rol 'Pad' de eigen textuur aangestampte_aarde is (gen_ground_1535.py)
@@ -155,7 +156,8 @@ GRASS = {
     # per m2 van 38-52 cm (x 0,9-1,45; ~70% dekking, zoals op de Veluwe). Goedkoper dan weide (~2000 instanties per 100 m2), dus netto winst.
     "Heide": (_wild("Struikhei"), 85.0, 6000, (0.9, 1.45)),
     "HeideGras": (_wild("Struisgras"), 5.0, 4000, (0.7, 1.0)),          # bochtige smele/struisgras tussen de hei
-    "Jeneverbes": (_wild("Jeneverbes"), 0.35, 15000, (0.8, 1.3)),
+    # jeneverbes staat sinds 2026-11-21 in groepjes in de scatter (build_hattem_scatter.py); hier alleen nog een enkele zaailing
+    "Jeneverbes": (_wild("Jeneverbes"), 0.02, 15000, (0.5, 0.8)),
     # enk in november: ingezaaide winterrogge = kleine sprieten op donkere grond (Poly Haven-graspolletjes 12-17: 2-8 cm)
     "Akker": ([f"SM_Veg_GrassMedium01_{i:02d}" for i in range(12, 18)], 55.0, 3000, (0.9, 1.5)),
     # veldkeitjes (stone_01 is 15 cm): opgeploegd op de akker, in de akkerrand, op de heide en langs zandpaden
@@ -478,8 +480,17 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         t2.set_editor_property("parameter_name", "Tint_HeideMos")
         t2.set_editor_property("default_value", unreal.LinearColor(*TINT_HEIDE_MOS, 1))
         t2.set_editor_property("group", "Bodem")
-        hc = custom(mat, "return C * lerp(T1.rgb, T2.rgb, saturate(R * 1.6 - 0.3));",
-                    [("C", bc, ""), ("R", macro_ruis, "R"), ("T1", t1, ""), ("T2", t2, "")],
+        # verder weg (heidestruikjes = landschapsgras, weg na 60 m) naar de donkere kleur van de hei zelf, anders oogt de
+        # heide in de verte bleek (roadmap "Biodiversiteit", 2026-11-21): 35 -> 60 m overvloeien naar Tint_HeideVer
+        t3 = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 300)
+        t3.set_editor_property("parameter_name", "Tint_HeideVer")
+        t3.set_editor_property("default_value", unreal.LinearColor(*TINT_HEIDE_VER, 1))
+        t3.set_editor_property("group", "Bodem")
+        hd = expr(mat, unreal.MaterialExpressionPixelDepth, -1150, y + 450)
+        hc = custom(mat, "float3 c = C * lerp(T1.rgb, T2.rgb, saturate(R * 1.6 - 0.3));"
+                         " float f = smoothstep(3500.0, 6000.0, D);"
+                         " return lerp(c, T3.rgb * lerp(0.8, 1.1, R), f);",
+                    [("C", bc, ""), ("R", macro_ruis, "R"), ("T1", t1, ""), ("T2", t2, ""), ("T3", t3, ""), ("D", hd, "")],
                     unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y)
         layers["Heide"] = (hc, bn, ba)
 

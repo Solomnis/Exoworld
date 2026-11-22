@@ -45,6 +45,10 @@ BARK = {
     "Hazelaar": "sakura_bark",
     "Meidoorn": "trident_maple_bark",
     "Appel": "japanese_hackberry_bark",     # grijsbruin, licht schilferend (2026-11-20, boomgaard)
+    # 2026-11-21 (roadmap "Biodiversiteit"): vlier = PVE-struik; wilg alleen voor blad/twijg-materialen van de knotwilg
+    # (eigen generator knotwilg_1535.py, stam met MI_Schors)
+    "Vlier": "japanese_hackberry_bark",     # grijsbruin met kurkachtige lenticellen
+    "Wilg": "jolcham_oak_bark_01",          # diep gegroefd (niet gebakken: geen PVE-variant)
 }
 SOORTEN = list(BARK)
 
@@ -90,6 +94,9 @@ SPECIES_TREE = {
               "PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.06"],
     "Meidoorn": ["PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.06",
                  "PVGrowerSettings.GrowerParams.Phototropism.LightRequirement=0.2"],
+    # Vlier (2026-11-21): losse, iets overhangende struik; geveerde bladeren (SM_Twijg_Vlier) wat ruimer dan de meidoorn
+    "Vlier": ["PVFoliageDistributorSettings.HormoneBasedSettings.DistributionSettings.InstanceSpacing=0.09",
+              "PVGrowerSettings.GrowerParams.Phototropism.LightRequirement=0.25"],
 }
 
 # varianten: (naam, soort, voorbeeld, zaadje)
@@ -103,6 +110,7 @@ VARIANTS = [
     ("SK_Hazelaar_A", "Hazelaar", "struik", 1535), ("SK_Hazelaar_B", "Hazelaar", "struik", 2026),
     ("SK_Appel_A", "Appel", "boom", 1535), ("SK_Appel_B", "Appel", "boom", 2026, [f"{CYC}=38", f"{G}.Bifurcation.SplitAngle=70"]),
     ("SK_Meidoorn_A", "Meidoorn", "struik", 1535), ("SK_Meidoorn_B", "Meidoorn", "struik", 2026),
+    ("SK_Vlier_A", "Vlier", "struik", 1535), ("SK_Vlier_B", "Vlier", "struik", 2026),
 ]
 
 # Proefreeksen (--sweep): (naam, soort, voorbeeld, zaadje, extra wijzigingen bovenop SPECIES_TREE)

@@ -68,7 +68,9 @@ Hoefer, *De rekeningen der stad Hattem 1460–1487* (1895), met zijn toelichting
   **Heilige Geest-gasthuis** bij de Markt (Gasthuissteeg); de **Ridderstraat** (genoemd naar de ridder Sint-Joris,
   met de pastorie); de **Sint-Joriënsteeg** met de **Sint-Joriënkapel**; een overdekt **vleeshuis** (waarschijnlijk
   bij de Nieuwstadpoort). Het stadhuis zit pas sinds 1570 in het oude stenen gasthuis aan de Markt, dus in 1535
-  ergens anders ❓.
+  ergens anders ❓. *⚠️ 2026-11-21 (WINKELS_1535.md §2.1): volgens het Rijksmonumentenregister bleef Kruisstraat 3 tot na
+  1658 gasthuis en heeft het raadhuis Markt 1 een eigen 16e-eeuwse kern; "stadhuis sinds 1570 in het gasthuis" is dus
+  twijfelachtig. Nog uitzoeken (Stalknecht, Atlas van negen Hanzesteden).*
 - **Buiten de stad:** de **Hoenwaard** (polder langs de IJssel), de **Hoenwaardse dijk** (zuidoost), het **Veen**
   (weidegrond in het zuiden), de **Wysenberch** (bij de dijk), de **Hoenwaardse brug** en **Nieuwstadbrug**,
   de kloosters **Hulsbergen** (zuid) en **Clarenwater** (noordwest), een **veer over de IJssel**.

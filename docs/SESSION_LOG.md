@@ -4,6 +4,23 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-22 — Sessie 39: Biodiversiteit afgemaakt
+- Gebruiker: "ga verder". Ongecommit werk van de vorige sessie gevonden (knotwilg-generator, vlier/wilg-bladeren, scatter,
+  heide-tint, onderzoek WINKELS_1535.md). In Unreal stonden al: knotwilgmeshes, SK/SM_Vlier_A/B en de scatter (08:46).
+- **Gevonden:** scatter.json was van vóór de jeneverbes-code (script later aangepast) -> 0 jeneverbessen. Opnieuw: 7110
+  stuks (342 jeneverbes, de rest gelijk), `setup_hattem_scatter.py`: 164 cellen, 0 ontbrekende meshes.
+- Landschapsmateriaal opnieuw (Tint_HeideVer, jeneverbes-gras 0,02/m2). In het spel: heide van ver nu paarsbruin.
+- **Knotwilgstam = dambord:** log "MI_Schors missing usage flag InstancedStaticMeshes! Default Material will be used" ->
+  `used_with_instanced_static_meshes` op M_EW_Surface (ook in setup_building_materials.py). Les: bij een dambord in het
+  spel eerst het log op `usage flag` doorzoeken; de editor zet die vlag zelf, het losse spel niet.
+- **Kop als paddenstoel:** profiel herschreven (HEAD_SWELL 0,85 m, HEAD_F 1,32, plat bovenvlak HEAD_TOP 0,26; knobbels kleiner).
+  Snel bekeken met `render_collection.py ... 4.5`, daarna in het spel (voor/na `docs/lookdev/knotwilg_voor_na.jpg`).
+- Camera's: heide `ew.Cam -69706 93193 820 -6 22 70`, knotwilgrij `ew.Cam -51100 74300 600 -4 -18 70`, stam dichtbij
+  `ew.Cam -50238 74636 560 -10 0 60`, vlier `ew.Cam -48871 -1543 790 -8 18 70`, heide wijd `ew.Cam -73206 90193 1400 -8 27 75`.
+- Les: `-EWExec="py \"pad met spaties\""` breekt; zet een hulpscript in `Saved/` en gebruik `py @Saved/x.py`.
+
+---
+
 ## 2026-11-21 — Sessie 38 (vervolg 5): v3 nagelopen, NPC-loopanimatie gemeten
 - Gebruiker: "ga door". "Alle modellen v3": alle stappen klaar; vinkjes Poorten v4 en 3d (3D-baksteen) bijgezet. Volgens de
   volgorde van de gebruiker (12-11) daarna de NPC-punten -> "NPC-loopanimatie" (wachtte sinds 11-06 op een oordeel).

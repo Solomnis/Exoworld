@@ -813,7 +813,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       animatiedetail (`AnimDetailIntervals` 30/15 Hz via tick-interval) interpoleert niet tussen updates; de voeten schuiven
       kort mee met het lichaam. Proberen: URO met `bInterpolateSkippedFrames` i.p.v. tick-interval, A/B op game thread
       (stap 1 van de prestatie-noodstop) en met `ew.NPCGait` (glijden bij detail 1-2).
-- [ ] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken (**bezig**)
+- [x] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken
       *(2026-11-06: `wildflowers_1535.py` (tech-art-agent): 16 soorten x 3 (raaigras, kropaar, struisgras, zuring, pitrus,
       riet, boterbloem, madeliefje, rode/witte klaver, weegbree, duizendblad, klaproos, korenbloem, struikhei, jeneverbes),
       materiaal M_EW_FoliageVC (`setup_wildflowers.py`), 8 nieuwe grassoorten in het landschapsmateriaal. Opnames: weiland
@@ -823,6 +823,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       struiken bij erven, langs de beek en houtwallen. Fix: vertexkleur in M_EW_FoliageVC is sRGB -> pow 2,2 (hei en
       jeneverbes waren wit). Opnames: hei paarsbruin, enk met zachte randen. Nog: jeneverbes in groepjes i.p.v. gelijkmatig,
       heidebodem verder weg donkerder (`Tint_Heide`), eigen knotwilg- en vliermesh.)*
+      *(2026-11-21/22, klaar: **knotwilg** eigen generator `knotwilg_1535.py` (3 varianten, 61 stuks in rijen langs sloten en
+      de beek, 2-3,5 m van het water), **vlier** als PVE-struik (SK/SM_Vlier_A/B, geveerd blad; 31 stuks op erven/oevers/werf,
+      vervangt Poly Haven shrub_02/03), **jeneverbes** in 342 groepjes van 3-8 rond een grotere moederstruik (scatter; het
+      landschapsgras nog maar 0,02/m2), **heidebodem** vloeit tussen 35 en 60 m over naar donker paarsbruin `Tint_HeideVer`.
+      Gevonden in het spel: de knotwilgstam was een dambord (M_EW_Surface miste de vlag Instanced Static Meshes) en de kop
+      leek op een paddenstoel (smalle hals onder een bol van 1,6x) -> stam loopt nu over 85 cm uit naar 1,32x met een plat
+      bovenvlak. Voor/na `docs/lookdev/knotwilg_voor_na.jpg`.)*
 - [x] **Meer verlichting** in en rond de stad 's avonds (straat, poorten, erven, herberg); licht achter de ramen van
       binnenuit hoort bij "Huizen betreedbaar" (interieur) -> daar bewaard; v1 (kaarslicht in het glas) bestaat al
       *(2026-11-06: `SM_Prop_Lantaarn` + 25 lantaarnpalen (herberg, rijkere huizen, kerk, erven), totaal 50 vuurlichten)*
@@ -1343,6 +1350,24 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       verkopen), marktdagen op de Markt met kramen, waag, keurmeesters en marktrecht; kopen, verkopen en afdingen
       met munten van die tijd (stuivers, Gelderse guldens)
       *(toegevoegd 2026-10-31, wens gebruiker; eerst onderzoek: gilden en markten in Hattem/Zwolle rond 1535)*
+      - [x] *(toegevoegd 2026-11-21, gebruiker: "kan je ook zoeken welke huizen in 1500 ook al als winkels dienden?")*
+            **Onderzoek winkels en werkplaatsen in Hattem rond 1500-1535** (ew-designer): welke panden/straten (Markt,
+            Kerkstraat, Hoenwaardsestraat, Dijkstraat ...) dienden als winkel, werkplaats, brouwerij, herberg of
+            pakhuis; bronnen (stadsrekeningen, monumentenregister, Hattemse geschiedschrijving) of anders het patroon in
+            vergelijkbare Gelderse/Overijsselse stadjes. Resultaat `docs/research/WINKELS_1535.md` met een voorstel per
+            huis-ID uit blockout.json (`role` + soort winkel), zodat hattem_houses.py ze later een winkelpui (toonbankluik,
+            uithangteken) kan geven.
+            *2026-11-21 klaar (agent, `docs/research/WINKELS_1535.md`): voor geen enkel Hattems huis is een winkel rond 1500
+            met een bron aan te wijzen (stadsrekeningen 1460-1487 noemen beroepen en drinkhuizen zonder adres). Wel zeker:
+            ~700 inwoners in 1526 (Roessingh), markt met vischbank, waag zonder gebouw, vleeshuis, wijnhuis, bierimport;
+            beroepen bij naam (bakkers, smeden, kuipers, schoenmaker, zadelmaker ...); alleen schuttersgilden bekend.
+            Voorstel: 45 van de 257 huizen een rol (7 winkels, 3 bakkers, 2 slagers, 3 brouwerijen, 5 herbergen/tapperijen,
+            wijnhuis, 16 werkplaatsen, 2 pakhuizen, 6 openbaar), per huis met zekerheid (✅/⚠️/❓). Huizen gekoppeld aan
+            hun BAG-adres (221 van 257 direct).*
+      - [ ] *(toegevoegd 2026-11-21, vervolg op het winkelonderzoek)* **Winkels en werkplaatsen in het spel:** rollen uit
+            WINKELS_1535.md §3 in blockout.json, hattem_houses.py een winkelpui per rol (onderluik als toonbank, bovenluik,
+            luifel met waren, uithangteken per beroep, kelderingang), NPC-routines erbij. Eerst de open vragen (§5) met de
+            gebruiker: aantal, vleeshuis, wijnhuis als raadsplek, leerlooierij binnen/buiten, echte herbergnamen.
 
 ### FASE 4 — De Breuk  ·  *Mijlpaal M4: "De eerste scheur"*
 Het technische hart van het spel.

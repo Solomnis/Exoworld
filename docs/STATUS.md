@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-21 (sessie 38, vervolg 3)
+**Laatst bijgewerkt:** 2026-11-22 (sessie 39)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,11 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-22) **Biodiversiteit klaar** (zie `docs/lookdev/biodiversiteit_heide_vlier_spel.jpg` en `knotwilg_voor_na.jpg`):
+  **knotwilgen** in rijen langs de sloten en de beek (west/zuidwest van de stad), **vlier** bij erven en oevers, **jeneverbes**
+  in groepjes op de heide (zuidwest) en de **heide van ver** is nu donker paarsbruin in plaats van bleek. Loop eens over de
+  heide en langs een sloot: zijn de knotwilgen goed (scheuten zonder veel blad, het is november), en de groepjes jeneverbes
+  groot genoeg? Te bleek/donker van ver: `Tint_HeideVer` in het landschapsmateriaal.
 - (2026-11-21) **NPC's lopen rustiger:** ~140 cm/s (was 200, dat was 7,2 km/u) met passen van ~85 cm; elke NPC iets anders.
   Kijk eens bij de Markt rond 7.30-8 uur. Te traag of te snel? Live aanpassen met `ew.NPCWalkScale` (nu 0,7; 1 = als de
   speler). Trippelen is gemeten weg (`ew.NPCGait`).
@@ -317,6 +322,13 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-22 (sessie 39):** **Biodiversiteit** klaar (knotwilg, vlier, jeneverbes-groepjes, donkere heide van ver).
+Opnieuw: `python Tools/Vegetation/make_leaves.py` -> `twigs_1535.py` + export -> editor `setup_trees_pve.py --only
+SK_Vlier_A,SK_Vlier_B --quit`; `blender -b --factory-startup -P Tools/Blender/generators/knotwilg_1535.py` ->
+`Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Vegetation\Knotwilg_1535.blend` -> editor `import_assets.py --filter
+SM_Knotwilg_ --quit`; `python Tools/Terrain/build_hattem_scatter.py` -> editor `setup_hattem_scatter.py --quit`; editor apart
+`setup_landscape_material.py` (zonder --quit: daarna opslaan en sluiten). **Volgende:** roadmap "NPC-animatie op afstand
+vloeiender", daarna "Markt mooier" (vooral meer mensen).
 **Stand 2026-11-21 (sessie 38, vervolg 5):** "Alle modellen v3" nagelopen: inhoudelijk klaar (Poorten v4 en 3D-baksteen
 afgevinkt; open zijn alleen beoordelingen door de gebruiker en stap 8 als keuze). **NPC-loopanimatie** klaar (alleen C++:
 `ew.NPCGait` in EWDailyRoutineComponent.cpp, `ew.NPCWalkScale` 0,7 in EWCharacter.cpp). **Volgende:** roadmap

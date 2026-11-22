@@ -14,9 +14,9 @@ rond akkers en erven, natte uiterwaard langs de IJssel):
                   op de hoge grond (2026-11-07; maten: rock_moss_set_01 is ~2 m -> schaal 0,12-0,35, stone_01 is
                   15 cm -> schaal 2-6, voorheen waren de rotsen 1-5 m en de stenen 9-24 cm);
 - erf:            brandnetels en takkenbossen rond de boerderijen en de molen en achter de huizen in de stad;
-- erf_struiken:   vlier (voorlopig Poly Haven shrub_02), hazelaar en meidoorn op het achtererf/bij de mesthoop;
+- erf_struiken:   vlier (SK/SM_Vlier_A/B, PVE), hazelaar en meidoorn op het achtererf/bij de mesthoop;
 - oever:          struikgroepjes (hazelaar, meidoorn, vlier) langs de beek en de kleine wateren (niet IJssel/gracht);
-                  knotwilgen horen hier ook, maar daar is nog geen mesh voor (zie roadmap);
+- knotwilg:       rijen knotwilgen langs sloten en de beek (SM_Knotwilg_A/B/C, knotwilg_1535.py; 2026-11-21);
 - enk_houtwal:    houtwal (meidoorn/hazelaar + eiken) langs ~20% van de rand van de enk (landmask2_4096.png);
 - stad_bomen:     hooguit ~10 bomen binnen de muur (kerkhof, achtererven).
 Uitsluitingen: water (+4 m), paden (masker A > 0,3) en oude wegen (+3 m), gebouwen (+2 m), muur (6 m),
@@ -206,7 +206,8 @@ def build_masks(path):
     # windzone: binnen 60 m van pad, boerderij/molen, huis of muur
     src = on_path | wall_line | buildings
     wind = ndimage.distance_transform_edt(~src) <= WIND_DIST
-    return dict(blocked=blocked, town=town, wind=wind, buildings=buildings, wall_dist=wall_dist,
+    blocked_land = buildings | near_wall | ((on_path | roads_block) & ~town)     # zonder de waterafstand (knotwilgen)
+    return dict(blocked=blocked, blocked_land=blocked_land, town=town, wind=wind, buildings=buildings, wall_dist=wall_dist,
                 roads_block=roads_block, lines=lines, roundabouts=roundabouts, ring=BLK["ring"])
 
 
@@ -568,10 +569,49 @@ def build_keien(masks, sand, forest, heath, enk, taken):
 
 def shrub_pick(table):
     m = pick(table)
-    return m, (rng.uniform(1.3, 1.9) if m == "shrub_02" else rng.uniform(0.8, 1.3))
+    return m, (rng.uniform(1.3, 1.9) if m in ("shrub_02", VLIER) else rng.uniform(0.8, 1.3))
 
 
-VLIER = "shrub_02"     # voorlopig: Poly Haven-struik (~1,5 m) als vlier, tot er een eigen vlier/knotwilg-mesh is
+# Vlier (2026-11-21): eigen PVE-struik SK/SM_Vlier_A/B. Tijdens het strooien een tussennaam (zelfde toevalsgetallen als de
+# Poly Haven-struik die hier eerst stond: geen sink/wind-trekking); finish_vlier() zet hem om naar Vlier_A/B met eigen schaal.
+VLIER = "Vlier"
+
+
+def finish_vlier(cats, masks):
+    n = 0
+    for items in cats.values():
+        for it in items:
+            if it["m"] != VLIER:
+                continue
+            x, y = it["_rd"]
+            h = (int(x * 7.0) * 73856093 ^ int(y * 7.0) * 19349663) & 0xFFFF
+            it["m"] = "Vlier_A" if h & 1 else "Vlier_B"
+            it["s"] = round(0.8 + 0.35 * ((h >> 1) % 1000) / 999.0, 3)
+            it["wind"] = bool(sample(masks["wind"], x, y))
+            n += 1
+    return n
+
+
+def build_knotwilg(masks, sp):
+    """Knotwilgen in rijen langs sloten en de beek: 2-3,5 m van het water, om de 6-9 m, in stukken (niet elke sloot vol).
+    Knotten (elke 3-5 jaar) leverde tenen en staken; een rij langs de slootkant hield ook de kant vast."""
+    labels, n = ndimage.label(WATER)
+    sizes = ndimage.sum(WATER, labels, range(1, n + 1))
+    small = np.isin(labels, 1 + np.flatnonzero(sizes < 30000))          # niet de IJssel en de grote plassen
+    small &= masks["wall_dist"] > 140                                     # niet langs de stadsgrachten
+    d = ndimage.distance_transform_edt(~small)
+    d_all = ndimage.distance_transform_edt(~WATER)
+    band = (d >= 2.0) & (d <= 3.5) & (d_all >= 1.8) & ~masks["town"] & ~masks["blocked_land"]
+    band &= smooth_noise((H, W), 40, 77) > 0.42                          # rijen in stukken
+    out = []
+    for x, y in candidates(band, 0.06):
+        if not inside_map(x, y) or not sample(band, x, y) or not sp.ok(x, y, rng.uniform(6.0, 9.0)):
+            continue
+        sp.add(x, y)
+        it = item(pick([("Knotwilg_A", 3), ("Knotwilg_B", 2), ("Knotwilg_C", 2)]), x, y, masks, rng.uniform(0.9, 1.1))
+        it["z"] = round(it["z"] - 10.0, 1)                                # voet iets in de grond
+        out.append(it)
+    return out
 
 
 def build_erf_struiken(masks, sp):
@@ -799,7 +839,29 @@ def build_tuin(masks):
                 x, y = qx + (cx - qx) * 0.12, qy + (cy - qy) * 0.12            # net binnen de hoek
                 nettle_cluster(x, y, int(rng.integers(3, 7)), 0.9, masks, sp, out, town_ok=True)
                 if osp["type"] == "werf" and k % 3 == 0 and free(x, y, masks, True) and sp.ok(x, y, 1.5):
-                    sp.add(x, y); out.append(item("shrub_03", x, y, masks, rng.uniform(0.9, 1.2)))    # vlier
+                    sp.add(x, y); out.append(item(VLIER, x, y, masks, rng.uniform(0.9, 1.2)))    # vlier
+    return out
+
+
+def build_jeneverbes(masks, heath, sp):
+    """Jeneverbes in groepjes op de heide (roadmap "Biodiversiteit", 2026-11-21: was landschapsgras = overal even dicht).
+    Op de Veluwse heide staat jeneverbes in losse groepen van een paar struiken (zaailingen rond een oude moederstruik),
+    met open hei ertussen; hier en daar een losse, grote oude struik."""
+    out = []
+    zone = (heath > 0.5) & ~masks["town"] & ~masks["blocked"]
+    gsp = Spacing(10.0)
+    for cx, cy in candidates(zone, 0.0015):
+        if not sample(zone, cx, cy) or not gsp.ok(cx, cy, rng.uniform(25, 60)):
+            continue
+        gsp.add(cx, cy)
+        n = int(rng.integers(3, 9)) if rng.random() < 0.8 else 1          # 1 op 5: een losse oude struik
+        for k in range(n):
+            x, y = (cx, cy) if k == 0 else (cx + rng.normal(0, 2.8), cy + rng.normal(0, 2.8))
+            if not sample(zone, x, y) or not sp.ok(x, y, 0.9):
+                continue
+            sp.add(x, y)
+            s = rng.uniform(1.3, 2.2) if k == 0 else rng.uniform(0.6, 1.4)  # moederstruik groter
+            out.append(item(pick([("jeneverbes", 1)]), x, y, masks, s))
     return out
 
 
@@ -811,7 +873,8 @@ def drop_in_open_spaces(items, types=("werf", "boomgaard", "hof", "varkenshof"))
 # --- voorbeeldplaatje -------------------------------------------------------------------------------------------------
 COLORS = {"hagen": (255, 215, 60), "bos": (20, 90, 30), "bosrand_onder": (150, 230, 90), "solitair": (255, 60, 200),
           "keien": (235, 235, 245), "erf": (255, 120, 20), "stad_bomen": (0, 230, 255), "erf_struiken": (255, 40, 40),
-          "oever": (60, 200, 255), "enk_houtwal": (190, 120, 255), "tuin": (255, 255, 0)}
+          "oever": (60, 200, 255), "enk_houtwal": (190, 120, 255), "tuin": (255, 255, 0), "knotwilg": (255, 255, 255),
+          "jeneverbes": (30, 60, 50)}
 
 
 def preview(cats, forest, sand, path, out_png, width=2048, heath=None, akker=None):
@@ -836,13 +899,13 @@ def preview(cats, forest, sand, path, out_png, width=2048, heath=None, akker=Non
     for x, y, a, L, Wd, _ in FARMS:
         d.polygon([P(*p) for p in rect_poly(x, y, L, Wd, a)], fill=(120, 60, 40), outline=(0, 0, 0))
     order = ["bosrand_onder", "erf", "hagen", "enk_houtwal", "oever", "erf_struiken", "keien", "bos", "solitair",
-             "stad_bomen", "tuin"]
+             "stad_bomen", "tuin", "knotwilg", "jeneverbes"]
     for cat in order:
         col = COLORS[cat]
         for it in cats.get(cat, []):
             x, y = it["_rd"]; X, Y = P(x, y)
             r = 2.5 if it["m"] in TREES else 1.0
-            if cat in ("keien", "erf_struiken", "oever"):
+            if cat in ("keien", "erf_struiken", "oever", "knotwilg", "jeneverbes"):
                 r = 1.6
             if cat == "solitair" or cat == "stad_bomen":
                 r = 4
@@ -873,16 +936,21 @@ def main():
     enk_houtwal = build_enk_houtwal(masks, enk, taken)
     stad = build_stad_bomen(masks)
     tuin = build_tuin(masks)
+    knotwilg = drop_in_open_spaces(build_knotwilg(masks, taken))       # als laatste: de rest houdt dezelfde toevalsgetallen
+    jeneverbes = drop_in_open_spaces(build_jeneverbes(masks, heath, taken))
     erf, stad = drop_in_open_spaces(erf), drop_in_open_spaces(stad)
     hagen, bos, onder, solitair, keien, erf_struiken, oever, enk_houtwal = (
         drop_in_open_spaces(c, ("doelen",)) for c in (hagen, bos, onder, solitair, keien, erf_struiken, oever, enk_houtwal))
     cats = {"hagen": hagen, "bos": bos, "bosrand_onder": onder, "solitair": solitair, "keien": keien, "erf": erf,
-            "erf_struiken": erf_struiken, "oever": oever, "enk_houtwal": enk_houtwal, "stad_bomen": stad, "tuin": tuin}
+            "erf_struiken": erf_struiken, "oever": oever, "enk_houtwal": enk_houtwal, "stad_bomen": stad, "tuin": tuin,
+            "knotwilg": knotwilg, "jeneverbes": jeneverbes}
+    n_vlier = finish_vlier(cats, masks)
+    print(f"  vlier: {n_vlier} struiken (Vlier_A/B), knotwilgen: {len(knotwilg)}")
 
     # controle: niets binnen de muur behalve erf/stad_bomen, niets in water/gebouwen
     for cat, items in cats.items():
         for it in items:
-            assert not sample(masks["blocked"], *it["_rd"]), (cat, it)
+            assert not sample(masks["blocked_land" if cat == "knotwilg" else "blocked"], *it["_rd"]), (cat, it)
             if cat not in ("erf", "stad_bomen", "tuin"):
                 assert not sample(masks["town"], *it["_rd"]), (cat, it)
 

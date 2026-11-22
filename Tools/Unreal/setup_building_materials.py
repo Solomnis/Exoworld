@@ -364,6 +364,9 @@ def master_surface(defaults, ruis):
     mat.set_editor_property("displacement_scaling", sc)
     mat.set_editor_property("enable_displacement_fade", True)   # ver weg (klein in beeld) plat: kost dan niets
     mat.set_editor_property("used_with_nanite", True)
+    # 2026-11-22: knotwilgen (MI_Schors) staan als instanties in de strooicellen; zonder deze vlag toont het spel het
+    # standaardmateriaal (dambord, log: "missing usage flag InstancedStaticMeshes")
+    mat.set_editor_property("used_with_instanced_static_meshes", True)
     mel.recompile_material(mat); eal.save_loaded_asset(mat)
     return mat
 

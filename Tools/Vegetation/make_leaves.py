@@ -85,6 +85,22 @@ def shape_appel(t, r):
     return 0.33 * env * tip * saw
 
 
+def shape_wilg(t, r):
+    """Schietwilg (Salix alba, knotwilg): smal lancetvormig (~7x zo lang als breed), lang toegespitst, fijn klierachtig gezaagd."""
+    env = np.sin(np.pi * np.clip(t, 1e-6, 1) ** (0.8 + 0.1 * r[0])) ** 0.8
+    tip = 1 - 0.5 * smoothstep(0.75, 1.0, t)
+    saw = 1 + 0.04 * (np.mod(t * 40 + r[1], 1) - 0.5)
+    return 0.085 * env * tip * saw
+
+
+def shape_vlier(t, r):
+    """Vlier (Sambucus nigra): deelblaadje van het geveerde blad, eirond-elliptisch met lange spits, scherp gezaagd."""
+    env = np.sin(np.pi * np.clip(t, 1e-6, 1) ** (0.9 + 0.1 * r[0])) ** 0.6
+    tip = 1 - 0.6 * smoothstep(0.8, 1.0, t)
+    saw = 1 + 0.06 * (np.mod(t * 24 + r[1], 1) - 0.5)
+    return 0.27 * env * tip * saw
+
+
 SPECIES = {
     # naam: vorm, steel (deel van de lengte), kleur (lineair-achtige sRGB 0-1), aderhoek, nervenparen
     "Eik": dict(shape=shape_eik, petiole=0.06, base=(0.20, 0.30, 0.10), tip=(0.26, 0.36, 0.12), slant=0.55, veins=6),
@@ -94,6 +110,10 @@ SPECIES = {
     "Meidoorn": dict(shape=shape_meidoorn, petiole=0.12, base=(0.18, 0.32, 0.10), tip=(0.22, 0.38, 0.12), slant=0.6, veins=4),
     # Appel (2026-11-20, boomgaard): dof grijsgroen, viltige onderkant -> iets lichter/grijzer dan beuk
     "Appel": dict(shape=shape_appel, petiole=0.14, base=(0.22, 0.34, 0.13), tip=(0.28, 0.40, 0.16), slant=0.7, veins=7),
+    # Wilg en vlier (2026-11-21, roadmap "Biodiversiteit": knotwilg- en vliermesh). Achteraan: zaadjes van de rest blijven gelijk.
+    # Wilg: grijsgroen met zilverige glans (zijdeharige onderkant); vlier: donker, frisgroen
+    "Wilg": dict(shape=shape_wilg, petiole=0.04, base=(0.29, 0.34, 0.23), tip=(0.35, 0.40, 0.27), slant=0.4, veins=12),
+    "Vlier": dict(shape=shape_vlier, petiole=0.03, base=(0.16, 0.30, 0.09), tip=(0.21, 0.36, 0.11), slant=0.6, veins=7),
 }
 
 

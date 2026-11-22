@@ -28,10 +28,12 @@ WIND_DST = f"{VEG}/DA_EW_Wind_Bomen"
 CELL = 12800.0   # cm
 
 PVE = {"Eik_A", "Eik_B", "Eik_C", "Beuk_A", "Beuk_B", "Berk_A", "Berk_B",
-       "Hazelaar_A", "Hazelaar_B", "Meidoorn_A", "Meidoorn_B", "Appel_A", "Appel_B"}
+       "Hazelaar_A", "Hazelaar_B", "Meidoorn_A", "Meidoorn_B", "Appel_A", "Appel_B", "Vlier_A", "Vlier_B"}
+# eigen statische meshes (generator in Tools/Blender, import_assets.py): sleutel-voorvoegsel -> map; botsing uit hun UCX
+OWN = {"Knotwilg": "/Game/Exoworld/Era1500/Vegetation"}
 # Stambotsing (onzichtbare cilinder, AEWScatterCell): straal in cm bij schaal 1, hoogte in cm. Gemeten 2026-11-06 op
 # SM_<soort> (mediaan van de hoekpunten tussen 30 en 80 cm hoogte); struiken: alleen een kern, zodat je er niet doorheen loopt.
-TRUNK = {"Eik": (42, 400), "Beuk": (33, 400), "Berk": (18, 400), "Hazelaar": (40, 200), "Meidoorn": (40, 200), "Appel": (22, 250)}
+TRUNK = {"Eik": (42, 400), "Beuk": (33, 400), "Berk": (18, 400), "Hazelaar": (40, 200), "Meidoorn": (40, 200), "Appel": (22, 250), "Vlier": (35, 200)}
 # Poly Haven-sleutel -> (SM_Veg-basis, aantal varianten, botsing)
 POLY = {
     "nettle_plant": ("NettlePlant", 6, False), "fern_02": ("Fern02", 4, False),
@@ -40,6 +42,7 @@ POLY = {
     "tree_stump_02": ("TreeStump02", 1, True), "dry_branches_medium_01": ("DryBranchesMedium01", 3, False),
     "root_cluster_01": ("RootCluster01", 1, True), "rock_moss_set_01": ("RockMossSet01", 6, True),
     "stone_01": ("Stone01", 1, True),
+    "jeneverbes": ("Jeneverbes", 3, False),     # wildflowers_1535.py; in groepjes op de heide (2026-11-21)
 }
 
 eal = unreal.EditorAssetLibrary
@@ -47,6 +50,8 @@ eal = unreal.EditorAssetLibrary
 
 def mesh_path(item, index):
     key = item["m"]
+    if key.split("_")[0] in OWN:
+        return f"{OWN[key.split('_')[0]]}/SM_{key}", False, True
     if key in PVE:
         prefix = "SK" if item.get("wind") else "SM"
         return f"{TREES}/{prefix}_{key}", item.get("wind", False), False
