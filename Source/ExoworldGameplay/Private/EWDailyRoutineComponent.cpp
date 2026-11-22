@@ -978,7 +978,8 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 		}
 		struct FGait { float T = 0.f; float Dist = 0.f; float SpeedSum = 0.f; float SpeedSq = 0.f; float AccelSum = 0.f; int32 N = 0;
 			int32 Steps = 0; int32 Stops = 0; bool bMoving = true; float LastSign = 0.f; FVector Last = FVector::ZeroVector;
-			FVector FootL = FVector::ZeroVector; FVector FootR = FVector::ZeroVector; double FootTime = 0.0; float SlideSum = 0.f; int32 SlideN = 0; };
+			FVector FootL = FVector::ZeroVector; FVector FootR = FVector::ZeroVector; double FootTime = 0.0; float SlideSum = 0.f; int32 SlideN = 0;
+			FVector FootCS = FVector::ZeroVector; int32 Stale = 0; int32 CSN = 0; };
 		TSharedRef<FGait> G = MakeShared<FGait>();
 		G->Last = Target->GetActorLocation();
 		TWeakObjectPtr<ACharacter> Weak = Target;
@@ -1025,6 +1026,14 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 					G->SlideSum += FMath::Min(VL, VR);
 					++G->SlideN;
 				}
+				// bevroren pose: voet in componentruimte precies gelijk aan de vorige meting (animatie niet bijgewerkt of geïnterpoleerd)
+				if (Dt > 0.005)
+				{
+					const FVector CS = M->GetSocketTransform(TEXT("foot_l"), RTS_Component).GetLocation();
+					G->Stale += CS.Equals(G->FootCS, 0.001) ? 1 : 0;
+					++G->CSN;
+					G->FootCS = CS;
+				}
 				if (Dt > 0.005 || G->FootL.IsZero())
 				{
 					G->FootL = L;
@@ -1049,9 +1058,10 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 				const float Cadence = G->Steps / FMath::Max(G->T, 0.01f);
 				const float StepLen = G->Steps > 0 ? G->Dist / G->Steps : 0.f;
 				const UEWAppearanceComponent* Look = C->FindComponentByClass<UEWAppearanceComponent>();
-				UE_LOG(LogExoworld, Display, TEXT("[EW] gang %s: %.1f s, %.0f cm, snelheid %.0f +- %.0f cm/s (max wandel %.0f), versnelling %.0f, %d stappen = %.2f /s, paslengte %.0f cm, standvoet glijdt %.0f cm/s, %d keer stilgevallen, detail %d"),
+				UE_LOG(LogExoworld, Display, TEXT("[EW] gang %s: %.1f s, %.0f cm, snelheid %.0f +- %.0f cm/s (max wandel %.0f), versnelling %.0f, %d stappen = %.2f /s, paslengte %.0f cm, standvoet glijdt %.0f cm/s, %d keer stilgevallen, detail %d, pose bevroren %.0f %%, extern %d"),
 					*C->GetName(), G->T, G->Dist, Mean, Sd, C->GetCharacterMovement()->MaxWalkSpeed, G->AccelSum / FMath::Max(G->N, 1),
-					G->Steps, Cadence, StepLen, G->SlideSum / FMath::Max(G->SlideN, 1), G->Stops, Look ? Look->GetAnimDetail() : -1);
+					G->Steps, Cadence, StepLen, G->SlideSum / FMath::Max(G->SlideN, 1), G->Stops, Look ? Look->GetAnimDetail() : -1,
+					100.f * G->Stale / FMath::Max(G->CSN, 1), C->GetMesh()->IsUsingExternalInterpolation() ? 1 : 0);
 				World->GetTimerManager().ClearTimer(*Timer);
 			}
 		}), Step, true);

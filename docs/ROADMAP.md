@@ -809,10 +809,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       passen weer korter en sneller. Nu standaard 0,7 (~140 cm/s) met +-7 % per NPC. NPC's komen daardoor ~30 % later aan
       (er is geen 'eerder vertrekken'). Gezien: buiten 12 m (animatie 30 / 15 Hz) schuift de standvoet tussen twee updates
       ~2 cm mee en springt terug -> zie het punt hieronder.*
-- [ ] *(toegevoegd 2026-11-21, gezien bij de NPC-gangmeting)* **NPC-animatie op afstand vloeiender:** de lagere
+- [x] *(toegevoegd 2026-11-21, gezien bij de NPC-gangmeting)* **NPC-animatie op afstand vloeiender:** de lagere
       animatiedetail (`AnimDetailIntervals` 30/15 Hz via tick-interval) interpoleert niet tussen updates; de voeten schuiven
       kort mee met het lichaam. Proberen: URO met `bInterpolateSkippedFrames` i.p.v. tick-interval, A/B op game thread
       (stap 1 van de prestatie-noodstop) en met `ew.NPCGait` (glijden bij detail 1-2).
+      *2026-11-22 klaar: URO van de engine werkt hier niet (de mannequin is onzichtbaar -> 'niet gerenderd' = 1 op 4 frames
+      zonder interpolatie). Nu externe animatie-aansturing (`EnableExternalTickRateControl` + interpolatie) in
+      `UEWAppearanceComponent::TickAnimRate`: detail 1 = update elke 2 frames, detail 2 = elke 4, daartussen interpoleren;
+      detail 3 (niet in beeld) houdt het tick-interval. `ew.NPCAnimInterp 0` = oude manier. Gemeten (`ew.NPCGait`, nu met
+      "pose bevroren %"): glijden detail 1 152-221 -> 18-30 cm/s, detail 2 157-176 -> 25 cm/s (volle detail 20-51), pose
+      bevroren 70-90 % -> 0 %. A/B op de Markt: game thread gelijk (11,1 ms), animatietaken op de werkthreads 1,2-1,5 ms
+      minder.*
 - [x] **Biodiversiteit:** de kaart rijker vullen met diverse grassoorten, stenen, bloemen en struiken
       *(2026-11-06: `wildflowers_1535.py` (tech-art-agent): 16 soorten x 3 (raaigras, kropaar, struisgras, zuring, pitrus,
       riet, boterbloem, madeliefje, rode/witte klaver, weegbree, duizendblad, klaproos, korenbloem, struikhei, jeneverbes),

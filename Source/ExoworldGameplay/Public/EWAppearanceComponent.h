@@ -78,6 +78,9 @@ public:
 	void SetAnimDetail(int32 Level);
 	int32 GetAnimDetail() const { return AnimDetail; }
 
+	/** Elke frame aanroepen (NPC's): bij detail 1-2 kiest dit per frame animatie-update of interpolatie (ew.NPCAnimInterp). */
+	void TickAnimRate(float DeltaSeconds);
+
 	/** Is het zichtbare lichaam (of, zonder uiterlijk, de mannequin) kort geleden gerenderd? */
 	bool WasRecentlyRendered(float Tolerance) const;
 
@@ -105,6 +108,10 @@ private:
 
 	int32 Current = -1;
 	int32 AnimDetail = 0;
+	/** Externe animatie-aansturing: één update per InterpFrames frames (1 = uit), fase en opgetelde tijd. */
+	int32 InterpFrames = 1;
+	int32 InterpPhase = 0;
+	float InterpDelta = 0.f;
 
 	/** Instellingen van de mannequin vóór het eerste uiterlijk (review I6: terugzetten bij -1). */
 	bool bCapturedOriginals = false;

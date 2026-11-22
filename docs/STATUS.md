@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-22 (sessie 39)
+**Laatst bijgewerkt:** 2026-11-22 (sessie 39, vervolg)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,11 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-22) **NPC's op afstand lopen vloeiender:** NPC's verder dan 12 m werden 30 of 15 keer per seconde
+  bijgewerkt en stonden daartussen stil, waardoor hun voeten even meeschoven en terugsprongen. Nu schuift de pose er
+  vloeiend tussendoor (gemeten: voeten glijden 6-8 keer minder, zelfde kosten). Kijk vanaf de Markt rond 7.30 uur naar NPC's
+  op 15-40 m afstand. Zie je verschil? Vergelijken: `ew.NPCAnimInterp 0` (oud) / `1` (nieuw); het wisselt pas als een NPC
+  van detail verandert (even wegkijken en terug).
 - (2026-11-22) **Biodiversiteit klaar** (zie `docs/lookdev/biodiversiteit_heide_vlier_spel.jpg` en `knotwilg_voor_na.jpg`):
   **knotwilgen** in rijen langs de sloten en de beek (west/zuidwest van de stad), **vlier** bij erven en oevers, **jeneverbes**
   in groepjes op de heide (zuidwest) en de **heide van ver** is nu donker paarsbruin in plaats van bleek. Loop eens over de
@@ -322,6 +327,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-22 (sessie 39, vervolg):** **NPC-animatie op afstand vloeiender** klaar (alleen C++: EWAppearanceComponent
+`TickAnimRate`/`ew.NPCAnimInterp`, aangeroepen vanuit AEWCharacter::Tick; `ew.NPCGait` meldt nu "pose bevroren %" en "extern").
+Test: zie SESSION_LOG. **Volgende:** roadmap "Markt mooier" (vooral meer mensen).
 **Stand 2026-11-22 (sessie 39):** **Biodiversiteit** klaar (knotwilg, vlier, jeneverbes-groepjes, donkere heide van ver).
 Opnieuw: `python Tools/Vegetation/make_leaves.py` -> `twigs_1535.py` + export -> editor `setup_trees_pve.py --only
 SK_Vlier_A,SK_Vlier_B --quit`; `blender -b --factory-startup -P Tools/Blender/generators/knotwilg_1535.py` ->

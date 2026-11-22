@@ -4,6 +4,26 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-22 — Sessie 39 (vervolg): NPC-animatie op afstand vloeiender
+- Gebruiker: "ga verder" -> roadmap "NPC-animatie op afstand vloeiender".
+- Poging 1, URO van de engine (LOD-map met vaste frameskip + `MaxEvalRateForInterpolation` 5): geen verschil. Oorzaak in
+  SkinnedMeshComponent.cpp (AnimUpdateRateTick): alleen zichtbare componenten tellen; onze mannequin is onzichtbaar (het
+  MetaHuman-lichaam leest zijn pose) -> pad 'niet gerenderd' = `BaseNonRenderedUpdateRate` 4 zonder interpolatie.
+- Poging 2, **externe aansturing** (`EnableExternalTickRateControl`, `EnableExternalEvaluationRateLimiting`,
+  `EnableExternalInterpolation`; per frame `EnableExternalUpdate`, `SetExternalDeltaTime`, `SetExternalInterpolationAlpha`):
+  elke N frames een update met de opgetelde tijd, daartussen alfa 1/(N-p) (zelfde schema als URO trail mode: de engine
+  evalueert dan in de cache en schuift de getoonde pose ernaartoe). Lichaam en mannequin in dezelfde fase.
+- `ew.NPCGait` meldt nu "pose bevroren %" (voet in componentruimte gelijk aan de vorige meting) en "extern".
+- Metingen (`-ExecCmds="ew.After 22 ew.Time 7.5 30,ew.After 24 ew.TestWalk 3500 1500 0 9 walk noshot,ew.After 34 ew.Cam 4500
+  1500 4000 -89 0 100,..."`, detail forceren met `ew.NPCLODNear`/`ew.NPCLODFar`): oud detail 1: glijden 152-221 cm/s, 70-90 %
+  bevroren; nieuw detail 1: 18-30 cm/s, 0 %; nieuw detail 2: 25 cm/s; volle detail 20-51. Let op bij het forceren: met
+  `ew.NPCLODFar 0` blijft detail 2 staan, ook als Near groot is (eerst Far groot zetten, anders wordt niets opnieuw toegepast).
+- A/B prestatie: `Run-ABTest.ps1 -Cam "3500 1500 700 -8 0 75" -Time "7.5 30" -Seconds 12` met varianten
+  `ew.NPCAnimInterp 0|1;ew.NPCLOD 0;ew.After 0.4 ew.NPCLOD 1` (oud/nieuw/oud/nieuw): game thread 11,10/11,07/10,77/10,76 ms,
+  `AnimationParallelEvaluation/TotalTaskTime` 8,57/7,40/7,69/6,21 ms, GPU gelijk.
+
+---
+
 ## 2026-11-22 — Sessie 39: Biodiversiteit afgemaakt
 - Gebruiker: "ga verder". Ongecommit werk van de vorige sessie gevonden (knotwilg-generator, vlier/wilg-bladeren, scatter,
   heide-tint, onderzoek WINKELS_1535.md). In Unreal stonden al: knotwilgmeshes, SK/SM_Vlier_A/B en de scatter (08:46).

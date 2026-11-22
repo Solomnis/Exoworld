@@ -513,6 +513,7 @@ void AEWCharacter::Tick(float DeltaSeconds)
 	{
 		PushSpeed = 0.f;
 		UpdateNPCDetail();
+		Appearance->TickAnimRate(DeltaSeconds);
 	}
 	UpdateWater(DeltaSeconds);
 	UpdateSwimming(DeltaSeconds);

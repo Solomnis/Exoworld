@@ -17,6 +17,44 @@ namespace
 {
 	/** Tick-interval van de mannequin (en het lichaam) per animatiedetail; 3 = niet in beeld. */
 	constexpr float AnimDetailIntervals[] = { 0.f, 1.f / 30.f, 1.f / 15.f, 0.25f };
+	/** Met ew.NPCAnimInterp: één animatie-update per zoveel frames per animatiedetail (bij 60 fps: 30 / 15 Hz). */
+	constexpr int32 AnimDetailFrames[] = { 1, 2, 4, 1 };
+
+	TAutoConsoleVariable<bool> CVarEWNPCAnimInterp(TEXT("ew.NPCAnimInterp"), true,
+		TEXT("NPC-animatiedetail 1-2: 1 = elke N frames een update en daartussen interpoleren (voeten glijden niet mee), ")
+		TEXT("0 = oude manier (tick-interval, pose staat stil tussen updates). Geldt bij de volgende detailwissel."));
+
+	/**
+	 * Externe animatie-aansturing (2026-11-22, roadmap "NPC-animatie op afstand vloeiender"). Met een tick-interval bleef de
+	 * pose tussen twee updates staan terwijl de capsule doorliep: de standvoet schoof mee en sprong terug. De URO van de
+	 * engine interpoleert wel, maar behandelt de onzichtbare mannequin als 'niet gerenderd' (1 op 4 frames, zonder
+	 * interpolatie). Daarom sturen we zelf: elke N frames een update met de opgetelde tijd, daartussen schuift de pose met
+	 * alfa 1/(N-p) naar de laatste uitkomst (zelfde schema als URO in trail mode: na N frames precies op de nieuwe pose).
+	 */
+	void SetExternalRate(USkeletalMeshComponent* Mesh, bool bEnable)
+	{
+		if (!Mesh)
+		{
+			return;
+		}
+		Mesh->EnableExternalTickRateControl(bEnable);
+		Mesh->EnableExternalEvaluationRateLimiting(bEnable);
+		Mesh->EnableExternalInterpolation(bEnable);
+		if (!bEnable)
+		{
+			Mesh->EnableExternalUpdate(false);
+		}
+	}
+
+	void DriveExternalRate(USkeletalMeshComponent* Mesh, bool bUpdate, float Delta, float Alpha)
+	{
+		if (Mesh && Mesh->IsUsingExternalTickRateControl())
+		{
+			Mesh->EnableExternalUpdate(bUpdate);
+			Mesh->SetExternalDeltaTime(Delta);
+			Mesh->SetExternalInterpolationAlpha(Alpha);
+		}
+	}
 }
 
 UEWAppearanceComponent::UEWAppearanceComponent()
@@ -264,13 +302,41 @@ void UEWAppearanceComponent::ApplyAnimDetail()
 		return;
 	}
 	CaptureOriginals(Mesh);
-	const float Interval = AnimDetail == 0 ? OriginalTickInterval : FMath::Max(AnimDetailIntervals[AnimDetail], OriginalTickInterval);
+	// detail 1-2 met interpolatie: elke frame tikken, TickAnimRate kiest update of interpolatie; detail 3 (niet in beeld)
+	// houdt het goedkope tick-interval
+	const bool bInterp = CVarEWNPCAnimInterp.GetValueOnGameThread() && (AnimDetail == 1 || AnimDetail == 2);
+	InterpFrames = bInterp ? AnimDetailFrames[AnimDetail] : 1;
+	InterpPhase = 0;
+	InterpDelta = 0.f;
+	const float Wanted = bInterp ? 0.f : AnimDetailIntervals[AnimDetail];
+	const float Interval = AnimDetail == 0 ? OriginalTickInterval : FMath::Max(Wanted, OriginalTickInterval);
 	// met cooldown: bij terug naar 0 tikt hij meteen weer elke frame
 	Mesh->SetComponentTickIntervalAndCooldown(Interval);
+	SetExternalRate(Mesh, bInterp);
 	if (BodyComponent)
 	{
-		BodyComponent->SetComponentTickIntervalAndCooldown(AnimDetailIntervals[AnimDetail]);
+		BodyComponent->SetComponentTickIntervalAndCooldown(Wanted);
+		SetExternalRate(BodyComponent, bInterp);
 	}
+}
+
+void UEWAppearanceComponent::TickAnimRate(float DeltaSeconds)
+{
+	if (InterpFrames <= 1)
+	{
+		return;
+	}
+	// p = 0: update met de tijd sinds de vorige update; daarna p = 1..N-1 interpoleren met alfa 1/(N-p)
+	InterpDelta += DeltaSeconds;
+	const bool bUpdate = InterpPhase == 0;
+	const float Alpha = 1.f / static_cast<float>(InterpFrames - InterpPhase);
+	DriveExternalRate(GetOwnerMesh(), bUpdate, InterpDelta, Alpha);
+	DriveExternalRate(BodyComponent, bUpdate, InterpDelta, Alpha);
+	if (bUpdate)
+	{
+		InterpDelta = 0.f;
+	}
+	InterpPhase = (InterpPhase + 1) % InterpFrames;
 }
 
 bool UEWAppearanceComponent::WasRecentlyRendered(float Tolerance) const
