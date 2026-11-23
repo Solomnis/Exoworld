@@ -4,6 +4,10 @@
 Vier grote vlakken (Engine BasicShapes Plane) rondom de landschapsrechthoek, op ~0,8 m NAP (Z = NAP in cm), met
 M_EW_Verte: de gemiddelde verre graskleur van het landschap. Later: verre bomenrijen/kerktorens als horizonkaart.
 
+Ook: de landschapsstukken (LandscapeStreamingProxy, 20 x ~508 m) altijd geladen (2026-11-23). World Partition laadt
+ze anders alleen binnen het laadbereik en er zijn geen HLOD's: verder weg zat een gat in de grond waardoor je de onderkant
+van de lucht zag (blauwe band; unlit zwart). Het hele landschap is 2,5 x 2 km, dus altijd geladen kost weinig.
+
 Gebruik (editor dicht):
   UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_hattem_horizon.py --quit"
 """
@@ -42,8 +46,18 @@ def material():
     return mat
 
 
+def landscape_always_loaded():
+    n = 0
+    for a in actors_ss.get_all_level_actors():
+        if a.get_class().get_name() == "LandscapeStreamingProxy" and a.get_editor_property("is_spatially_loaded"):
+            a.set_editor_property("is_spatially_loaded", False)
+            n += 1
+    unreal.log_warning(f"[EW] horizon: {n} landschapsstukken nu altijd geladen")
+
+
 def main():
     unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
+    landscape_always_loaded()
     old = [a for a in actors_ss.get_all_level_actors() if a.get_actor_label().startswith(LABEL)]
     for a in old:
         actors_ss.destroy_actor(a)

@@ -212,6 +212,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnr
       grond komt; anders alleen vanaf NPC-detail 1 (> 12 m).
 - [ ] **L** *(2026-11-23, NPC-lus)* Terugschakelen maakt een nieuwe AnimBP aan (eenmalig per vertrek): bij veel NPC's die op
       hetzelfde uur vertrekken even een piek. Meten rond een heel uur (bv. 12.00) met `stat game`/csv.
+- [ ] **L** *(2026-11-23, horizon)* Helemaal op de horizonlijn nog een dun blauw randje (voorbij de horizonring van 30 km?
+      of de ring is daar donkerder): ring verder of de verre kleur naar de lucht laten overlopen. Ook: het verre land is één
+      egale kleur zonder bomenrijen/hagen (verre begroeiing laadt niet; later HLOD of een horizonkaart).
+- [ ] **M** *(2026-11-23, horizon)* Met het landschap altijd geladen is er overal grond: de zweefstand van NPC's (die hun
+      lichaam en beweging stil zette) komt niet meer voor, dus verre gehuchtbewoners lopen nu echt. Op de Markt geen meetbaar
+      verschil (GT ~12 ms), maar bij meer NPC's: NPC's ver weg (> ~300 m) alsnog onzichtbaar/stil laten schuiven.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -1020,6 +1026,20 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [ ] **Uit de visuele review:** kleding 1535 voor speler/NPC's (nu moderne hoodie/jeans), bestrating/goot/mest/stro in
       straten en op de Markt, graven op het kerkhof, verwering/variatie in gevels, grasrand langs gevels weg, zandvloer
       brandt door in de zon, avond te bleek, harde rand van de grasdichtheid, pop-in bij de poort
+      *(2026-11-23, opnieuw bekeken op de plekken van de review (`docs/reviews/2026-11-06_visueel.md`): al gedaan elders:
+      keien op Markt en straten (grond v2), graven op het kerkhof (7d), verwering in gevels (huizen v2), geen grasrand meer
+      langs de gevels. Kleding -> "Kledingpakket 1500" (fase 3). Opgedeeld:)*
+      - [x] a. Blauwe "zee" aan de horizon, vanuit de lucht en vanaf hoge plekken
+            *(2026-11-23: in unlit zwart = geen grond: de 20 landschapsstukken (LandscapeStreamingProxy) laadden alleen
+            binnen het World Partition-laadbereik en er zijn geen HLOD's, dus verder weg zat een gat tussen het landschap en
+            de horizonring. Nu altijd geladen (`setup_hattem_horizon.py`, stap `landscape_always_loaded`). Markt: GPU
+            +0,2-0,3 ms (NaniteVisBuffer 1,16 -> 1,36), frame gelijk 17,2 ms, geheugen 7,6 GB. Bijwerking: niemand meer in de
+            zweefstand (er is overal grond). Vel `docs/lookdev/horizon_landschap_geladen.jpg`.)*
+      - [ ] b. Keien te licht in de zon (straten bij de Dijkpoort lezen bijna wit): albedo/ruwheid van de keien nakijken
+      - [ ] c. Straten te schoon: goot in het midden of langs de gevels, mest, stro, plassen bij de pompen/putten
+      - [ ] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
+      - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
+            lopen controleren
 - [ ] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
       WP-cel, populatiesubsystem (NPC's onthouden waar ze zijn bij ontladen/laden), dagritme vloeiender (ReceiveMoveCompleted),
       zon-VSM-cache, klok los van de zon, uiterlijk-fallback
