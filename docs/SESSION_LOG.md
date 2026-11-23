@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 42: NPC's goedkoper, stap 3 (mannequin speelt alleen de werklus)
+- `ew.NPCAnimSingle` (standaard 1): staand bezig met een werklus -> na 0,6 s schakelt de mannequin naar single node
+  (`PlayAnimation(lus, loop)` + `SetPosition` = montagepositie modulo de lengte). Terug (vertrek, cvar uit): `SetAnimationMode
+  (AnimationBlueprint)` maakt een nieuwe AnimBP, de lus gaat zonder inblenden op dezelfde tijd verder en blendt bij vertrek
+  in 0,4 s uit. Zweefstand: StopActivity zet eerst de AnimBP terug. Controle via RefreshAnimSingle in de routinetick (~1 s).
+- Meting Markt (`Run-ABTest.ps1 -Cam "5500 1200 700 -8 -90 75" -Time "9.5 0" -Seconds 12`, 8 opwarmstukken, laatste met
+  ew.NPCInfo, dan nieuw/oud/nieuw/oud): Animation 2,86/3,95/2,98/4,06 ms (csv_segments.py `--gt 8`), GT 11,7/12,8/11,9/13,0;
+  frame gelijk (17,2-17,4, GPU-begrensd). 17 NPC's "alleen lus 1".
+- Werf-opnames (ew_cams_werf-camera's, opnames na 240 s, daarna `ew.Time 12.5 0`): metselaar en timmerman bewegen, het
+  MetaHuman-lichaam volgt (retarget leest de pose van de mannequin, ook in single node); vertrek zonder verspringen.
+
 ## 2026-11-23 — Sessie 41 (vervolg 3): NPC's goedkoper, stap 2 (beweging en zweefstand)
 - `ew.NPCCost` uitgebreid (32 mannequin, 64 lichaam, 128 CharacterMovement, 256 actor-tick), csv_segments.py `--gt N`
   (grootste Exclusive/GameThread-posten). Markt, één run: mannequin uit -> Animation 4,7 -> 1,5 ms; CharacterMovement uit

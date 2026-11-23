@@ -32,6 +32,11 @@
 static TAutoConsoleVariable<bool> CVarEWNPCMoveSleep(TEXT("ew.NPCMoveSleep"), true,
 	TEXT("1 = CharacterMovement van NPC's staat stil terwijl ze staand bezig zijn (aan het werk, praten); 0 = altijd aan."));
 
+// Rest van dat roadmappunt: de onzichtbare mannequin draaide de hele GASP-AnimBP (motion matching enz.) terwijl de werklus
+// in de DefaultSlot alles overschreef. Staand bezig: alleen de lus spelen (single node).
+static TAutoConsoleVariable<bool> CVarEWNPCAnimSingle(TEXT("ew.NPCAnimSingle"), true,
+	TEXT("1 = mannequin van een NPC die staand een werklus speelt draait alleen die lus (single node); 0 = de hele AnimBP."));
+
 UEWDailyRoutineComponent::UEWDailyRoutineComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
@@ -145,6 +150,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 
 	const int32 Wanted = FindStopForHour(Hour, TW ? TW->GetWeekday() : -1);
+	RefreshAnimSingle();
 
 	// Grond onder de voeten? Zo niet (World Partition: ver van de speler is het landschap niet geladen), dan de zweefstand.
 	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
@@ -298,6 +304,7 @@ void UEWDailyRoutineComponent::EnterOffWorld()
 	// onzichtbaar en alleen verschoven: beweging en animatie (mannequin + lichaam) hoeven niet te tikken (2026-11-23)
 	SleepMovement(true);
 	SetAnimFrozen(true);
+	ActivitySeq = nullptr;   // StopActivity hierboven; voor de zekerheid
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen grond op %s, buiten het geladen gebied (zweefstand)"), *GetOwner()->GetName(),
 		*GetOwner()->GetActorLocation().ToCompactString());
 }
@@ -598,6 +605,72 @@ static struct FEWMoveSleepHook
 	FEWMoveSleepHook() { CVarEWNPCMoveSleep->SetOnChangedCallback(FConsoleVariableDelegate::CreateStatic(&EWOnMoveSleepChanged)); }
 } GEWMoveSleepHook;
 
+void UEWDailyRoutineComponent::SetAnimSingle(bool bSingle, bool bStopping)
+{
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	USkeletalMeshComponent* Mesh = Character ? Character->GetMesh() : nullptr;
+	if (!Mesh || bSingle == bAnimSingle)
+	{
+		return;
+	}
+	UAnimSequenceBase* Seq = ActivitySeq.Get();
+	if (bSingle)
+	{
+		UAnimInstance* Anim = Mesh->GetAnimInstance();
+		UAnimMontage* Montage = Anim ? Anim->GetCurrentActiveMontage() : nullptr;
+		if (!Seq || !Montage)
+		{
+			return;
+		}
+		// de dynamische montage herhaalt de lus 10000 keer: positie modulo de lengte = tijd in de lus
+		const float Time = FMath::Fmod(Anim->Montage_GetPosition(Montage), FMath::Max(Seq->GetPlayLength(), 0.01f));
+		Mesh->PlayAnimation(Seq, true);
+		Mesh->SetPosition(Time, false);
+		bAnimSingle = true;
+		return;
+	}
+	const float Time = Mesh->GetPosition();
+	bAnimSingle = false;
+	// AnimBP terug (nieuw exemplaar van AnimClass); de lus op dezelfde tijd zonder inblenden, zodat er niets verspringt
+	Mesh->SetAnimationMode(EAnimationMode::AnimationBlueprint);
+	UAnimInstance* Anim = Mesh->GetAnimInstance();
+	if (!Anim || !Seq)
+	{
+		return;
+	}
+	if (UAnimMontage* Montage = Anim->PlaySlotAnimationAsDynamicMontage(Seq, TEXT("DefaultSlot"), 0.f, 0.4f, 1.f, 10000))
+	{
+		Anim->Montage_SetPosition(Montage, Time);
+	}
+	if (bStopping)
+	{
+		Anim->StopSlotAnimation(0.4f, TEXT("DefaultSlot"));
+	}
+}
+
+void UEWDailyRoutineComponent::RefreshAnimSingle()
+{
+	// staand bezig, ingeblend (0,4 s), niet in de zweefstand (dan tikt de mannequin toch niet)
+	const bool bWant = CVarEWNPCAnimSingle.GetValueOnGameThread() && bDoingActivity && ActivitySeq && !bOffWorld && !IsSeated()
+		&& GetWorld() && GetWorld()->GetTimeSeconds() - ActivityStartTime > 0.6;
+	SetAnimSingle(bWant);
+}
+
+static void EWOnAnimSingleChanged(IConsoleVariable*)
+{
+	for (TObjectIterator<UEWDailyRoutineComponent> It; It; ++It)
+	{
+		if (It->GetWorld() && It->GetWorld()->IsGameWorld())
+		{
+			It->RefreshAnimSingle();
+		}
+	}
+}
+static struct FEWAnimSingleHook
+{
+	FEWAnimSingleHook() { CVarEWNPCAnimSingle->SetOnChangedCallback(FConsoleVariableDelegate::CreateStatic(&EWOnAnimSingleChanged)); }
+} GEWAnimSingleHook;
+
 void UEWDailyRoutineComponent::StartActivity()
 {
 	bDoingActivity = true;
@@ -614,10 +687,13 @@ void UEWDailyRoutineComponent::StartActivity()
 			GetOwner()->SetActorRotation(FRotator(0.f, Dir.Rotation().Yaw, 0.f));
 		}
 	}
+	SetAnimSingle(false);   // (zou al uit moeten staan)
 	if (Anim && Seq)
 	{
 		Anim->PlaySlotAnimationAsDynamicMontage(Seq, TEXT("DefaultSlot"), 0.4f, 0.4f, 1.f, 10000);
 	}
+	ActivitySeq = Anim ? Seq : nullptr;
+	ActivityStartTime = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
 	if (bSeated && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].SeatedAnimation)
 	{
 		// zittend bezig (drinken aan de bank): de zit-loop vervangen zodra hij echt zit
@@ -662,6 +738,13 @@ bool UEWDailyRoutineComponent::StopActivity()
 		return bWasSeated;
 	}
 	bDoingActivity = false;
+	if (bAnimSingle)
+	{
+		SetAnimSingle(false, true);   // AnimBP terug en de lus uitblenden
+		ActivitySeq = nullptr;
+		return bWasSeated;
+	}
+	ActivitySeq = nullptr;
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
 	if (UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr)
 	{
@@ -1005,8 +1088,9 @@ static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 			const UEWAppearanceComponent* Look = It->FindComponentByClass<UEWAppearanceComponent>();
 			const ACharacter* Ch = Cast<ACharacter>(*It);
 			const UCharacterMovementComponent* MC = Ch ? Ch->GetCharacterMovement() : nullptr;
-			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: beweging tikt %d, modus %d, bezig %d"), *It->GetName(),
-				MC && MC->IsComponentTickEnabled() ? 1 : 0, MC ? static_cast<int32>(MC->MovementMode.GetValue()) : -1, R->IsDoingActivity() ? 1 : 0);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: beweging tikt %d, modus %d, bezig %d, alleen lus %d"), *It->GetName(),
+				MC && MC->IsComponentTickEnabled() ? 1 : 0, MC ? static_cast<int32>(MC->MovementMode.GetValue()) : -1, R->IsDoingActivity() ? 1 : 0,
+				R->IsAnimSingle() ? 1 : 0);
 			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(),
 				*It->GetActorLocation().ToCompactString(), *R->GetActivity().ToString(), FVector::Dist2D(It->GetActorLocation(), Target),
 				It->GetVelocity().Size2D(), AI ? TEXT("ja") : TEXT("nee"), AI ? static_cast<int32>(AI->GetMoveStatus()) : -1,

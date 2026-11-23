@@ -166,6 +166,9 @@ public:
 	bool IsDoingActivity() const { return bDoingActivity; }
 	/** CharacterMovement stil of wakker volgens ew.NPCMoveSleep en de huidige toestand. */
 	void RefreshMoveSleep();
+	/** Mannequin in single-node-modus (alleen de werklus) of met zijn AnimBP, volgens ew.NPCAnimSingle en de toestand. */
+	void RefreshAnimSingle();
+	bool IsAnimSingle() const { return bAnimSingle; }
 
 	/**
 	 * Index van de stop die bij dit uur hoort (de laatste met StartHour <= Hour die vandaag geldt; voor de eerste: de
@@ -247,6 +250,17 @@ private:
 	void SleepMovement(bool bSleep);
 	/** Mannequin en lichaam niet laten tikken (zweefstand: onzichtbaar buiten het geladen gebied). */
 	void SetAnimFrozen(bool bFrozen);
+	/**
+	 * Staand bezig met een werklus: de mannequin speelt alleen die lus (single node) in plaats van de hele GASP-AnimBP
+	 * met de lus in de DefaultSlot (2026-11-23, ~2,5-3 ms op de Markt). Terug: AnimBP opnieuw, lus op dezelfde tijd en
+	 * gewoon uitblenden. bStopping: de activiteit stopt (lus meteen laten uitblenden).
+	 */
+	void SetAnimSingle(bool bSingle, bool bStopping = false);
+	bool bAnimSingle = false;
+	/** De werklus van de lopende activiteit (staand) en wanneer die volledig is ingeblend. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimSequenceBase> ActivitySeq;
+	double ActivityStartTime = 0.0;
 	bool bArrived = false;
 	/** De lopende beweging gaat naar het (geprojecteerde) einddoel, niet naar een tussendoel. */
 	bool bFinalLeg = false;

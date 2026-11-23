@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -207,6 +207,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       voor opgeslagen NPC's).
 - [ ] **L** *(2026-11-23, NPC's goedkoper)* Een geduwde of aangestoten NPC die staand werkt reageert niet (bewegingscomponent
       slaapt): bij een botsing met de speler even wakker maken.
+- [ ] **L** *(2026-11-23, NPC-lus)* In single-node-modus valt de voet-IK van de GASP-AnimBP weg: op vlakke grond niet te zien,
+      maar op een helling of trap kan een werkende NPC zweven of door de grond zakken. Nakijken als er werk op schuine
+      grond komt; anders alleen vanaf NPC-detail 1 (> 12 m).
+- [ ] **L** *(2026-11-23, NPC-lus)* Terugschakelen maakt een nieuwe AnimBP aan (eenmalig per vertrek): bij veel NPC's die op
+      hetzelfde uur vertrekken even een piek. Meten rond een heel uur (bv. 12.00) met `stat game`/csv.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -939,8 +944,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             tikt niet, wakker bij vertrek/opstaan/teleport; zweefstand (onzichtbaar buiten het geladen gebied): ook mannequin en
             lichaam stil. Na opwarmen (iedereen op zijn plek): CharacterMovement 2,3-2,6 -> 1,5 ms, echt werk op de game thread
             ~1-2 ms minder; op de Markt is de GPU de rem, dus de beeldtijd blijft gelijk. 18 van 35 NPC's slapen dan.)*
-      - [ ] Rest: de onzichtbare mannequin (GASP-AnimBP, ~2,5-3 ms) bij staand werk: een lichte AnimBP of single-node-modus
-            voor NPC's die een activiteitslus spelen; EndOfFrameUpdates; later Mass/'populatie op papier' op afstand
+      - [x] De onzichtbare mannequin bij staand werk alleen de werklus laten spelen (`ew.NPCAnimSingle`)
+            *(2026-11-23: na het inblenden (0,6 s) schakelt de mannequin van de GASP-AnimBP (lus in de DefaultSlot) naar
+            single node met dezelfde lus op dezelfde tijd; bij vertrek AnimBP terug, lus op dezelfde tijd en 0,4 s
+            uitblenden. Markt na opwarmen (nieuw/oud/nieuw/oud): Animation 2,86/3,95/2,98/4,06 ms, GT zonder wachten ~1 ms
+            minder; 17 van 35 NPC's spelen alleen hun lus. Op de werf bekeken: zagen/mortel bewegen, lichaam volgt, om
+            12.30 lopen ze gewoon weg.)*
+      - [ ] Rest: EndOfFrameUpdates (~1,8 ms); later Mass/'populatie op papier' voor mensen op afstand
 - [x] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
       *(2026-11-07, sessie 15: **bezig** — vorm/variatie in `hattem_houses.py` (techart-agent) en materialen/fotoscans/
