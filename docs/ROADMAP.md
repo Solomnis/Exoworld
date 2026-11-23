@@ -840,12 +840,27 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 - [x] **Meer verlichting** in en rond de stad 's avonds (straat, poorten, erven, herberg); licht achter de ramen van
       binnenuit hoort bij "Huizen betreedbaar" (interieur) -> daar bewaard; v1 (kaarslicht in het glas) bestaat al
       *(2026-11-06: `SM_Prop_Lantaarn` + 25 lantaarnpalen (herberg, rijkere huizen, kerk, erven), totaal 50 vuurlichten)*
-- [ ] **Markt mooier:** meer kramen, waren, mensen, details (waag, pomp, kraampjes met luifels)
+- [x] **Markt mooier:** meer kramen, waren, mensen, details (waag, pomp, kraampjes met luifels)
       *(2026-11-07, sessie 15: onderzoek `docs/research/MARKT_1535.md` (waag pas 1621, pompen 18e eeuw -> waterput met
       windas + waagbalk in de open lucht); `market_1535.py` (14 assets: 3 kramen met luifel, open kraam, schragentafel, put,
       waagbalk, manden, haringvat, kist laken, aardewerk, kaas) + `setup_hattem_market.py` (74 stukken, 8 kramen, oude 3
       kramen weg). Opname: twee rijen, put in het midden, waag voor de kerk, looppaden vrij. Nog: meer mensen (NPC's),
       kleurcontrole van de nieuwe materialen, schandpaal/kaak later.)*
+      *(2026-11-23, **meer mensen** klaar: 7 kramers (groente, kaas, aardewerk, vis, fruit = de Marktvrouw, brood,
+      eieren) staan van 6.45 tot 17 uur achter of naast hun kraam en kijken het gangpad in; 3 nieuwe marktgangers
+      (huisvrouw, knecht, weduwe). Elk marktbezoek (ook van boer, koopman, koster, ...) wordt nu verdeeld over 34
+      koperplekken voor 17 kramen, om de 25-50 min een andere, nooit twee tegelijk op één plek (was: allemaal naar één punt).
+      Drukste moment 9.30: 14 mensen op de Markt. Werkdagen; zondag gaan de kramers naar de kerk. Kraamopstelling gedeeld in
+      `Tools/Unreal/market_layout.py`. Kosten (A/B binnen één run, nieuw `ew.NPCHideTag EWMarktExtra 1`): frame 15,4-15,6
+      -> 16,4-16,7 ms (~64 -> ~60 fps), game thread +4,8 ms (9,3-10,2 -> 14,0-15,1; niet de bottleneck), GPU +1 ms. Een
+      lagere animatie-update voor stilstaande NPC's (vanaf 4 m) gaf geen meetbaar verschil -> teruggedraaid. Vel
+      `docs/lookdev/markt_mensen_spel.jpg`. Nog open: kleurcontrole van de marktmaterialen, schandpaal/kaak, kleding 1535
+      (nu twee lichamen in moderne kleding, zie "Kledingpakket 1500").)*
+- [ ] *(toegevoegd 2026-11-23, reden: meting bij "Markt mooier")* **NPC's goedkoper op de game thread:** elke
+      MetaHuman-NPC kost ~0,55 ms game thread (9 extra marktmensen: +4,8 ms, waarvan animatie +2,4, EndOfFrameUpdates +0,9;
+      15 ticks per NPC, waarvan 6 groom). Met 29 NPC's zit de Markt op 14-15 ms game thread: weinig ruimte voor meer drukte.
+      Onderzoeken: waar de animatietijd van een stilstaande NPC zit (GASP-AnimBP van de onzichtbare mannequin naast de
+      activiteitslus?), groom-ticks, en later Mass/'populatie op papier' voor mensen op afstand.
 - [x] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
       *(2026-11-07, sessie 15: **bezig** — vorm/variatie in `hattem_houses.py` (techart-agent) en materialen/fotoscans/

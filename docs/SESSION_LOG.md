@@ -4,6 +4,31 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 40: Markt mooier (meer mensen)
+- Gebruiker: "ga verder" -> roadmap "Markt mooier" (rest: vooral meer mensen).
+- Gevonden: alle marktbezoekers liepen naar één punt (`markt`), de Marktvrouw stond niet bij een kraam, om 7.30 was alleen
+  de boer er.
+- `Tools/Unreal/market_layout.py` (nieuw, zonder `unreal`): STALLS/waren uit `setup_hattem_market.py` verhuisd, plus
+  maten per kraammodel, `VENDORS`, `vendor_spots()` en `customer_slots()`. `setup_hattem_market.py --no-import` daarna
+  gedraaid: 177 stukken, gelijk aan de vorige keer.
+- `setup_npcs.py` `market_people()`: 7 kramers (Marktvrouw nu fruitkraam) met stop "Verkopen" 6.45-17 op werkdagen en een
+  kijkpunt in het gangpad; marktgangers Huisvrouw, Knecht, Weduwe; elke stop "Markt" vóór 17 uur wordt een reeks "Kopen"-stops
+  (25-50 min, vaste pseudo-toeval via crc32, bezetting per plek bijgehouden; 75 % voorkeur voor kramen met een kramer).
+  Animaties: kramers armen over elkaar/praten/knikken/uitleggen, kopers oppakken van de tafel/praten/knikken/wijzen.
+  Nieuwe NPC's verschijnen op hun eigen plek (geen 1,5 m-raster meer dat de zuid-rij in liep) en krijgen tag `EWMarktExtra`.
+- Droogtest zonder Unreal (nep-`unreal`, `hattem_npcs()`): 29 NPC's; per uur 7 kramers, 1-7 kopers, niemand binnen 70 cm
+  van een ander.
+- In het spel (maandag 9.30, tijd stil): kramers achter hun tafel/naast hun kraam, kopers voor de tafels; ze stoppen 50-75 cm
+  van het exacte punt (navmesh rond de tafel), oogt goed. Vel `docs/lookdev/markt_mensen_spel.jpg`.
+- C++: `ew.NPCHideTag <tag> [1|0]` (EWDailyRoutineComponent.cpp) verbergt en stopt NPC's met een tag voor A/B.
+  **Les:** eerst zette "0" álle component-ticks aan, ook die NPC's bewust uit hebben (camera-rig, klimmen, praten): de
+  eerste meting (+5,3 ms) was daardoor te hoog. Nu alleen terugzetten wat het commando zelf uitzette (tag `EWSlept`).
+- Meting (`Run-ABTest.ps1 -Cam "5500 1200 700 -8 -90 75" -Time "9.5 0" -Seconds 12`, met/zonder/met/zonder): frame
+  16,69/15,64/16,38/15,38 ms, game thread 15,06/10,17/14,02/9,27, GPU 15,2/14,3/15,0/14,0. Verschil zit in animatie (+2,4),
+  EndOfFrameUpdates (+0,9), TickActors (+0,5), CharacterMovement (+0,4); 15 ticks per NPC (6 groom).
+- Geprobeerd en teruggedraaid: stilstaande NPC's vanaf 4 m op animatiedetail 1 (`ew.NPCLODStill`): animatie 4,95 -> 4,86 en
+  4,32 -> 4,33 ms, dus geen effect. -> roadmappunt "NPC's goedkoper op de game thread".
+
 ## 2026-11-22 — Sessie 39 (vervolg): NPC-animatie op afstand vloeiender
 - Gebruiker: "ga verder" -> roadmap "NPC-animatie op afstand vloeiender".
 - Poging 1, URO van de engine (LOD-map met vaste frameskip + `MaxEvalRateForInterpolation` 5): geen verschil. Oorzaak in

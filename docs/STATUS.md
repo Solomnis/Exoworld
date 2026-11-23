@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-22 (sessie 39, vervolg)
+**Laatst bijgewerkt:** 2026-11-23 (sessie 40)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-23) **Drukke Markt:** zeven kramers staan achter (of naast) hun kraam en kopers lopen van kraam naar kraam
+  (zie `docs/lookdev/markt_mensen_spel.jpg`). Kijk op een werkdag rond 9-10 uur op de Markt (`ew.Weekday maandag`,
+  `ew.Time 9.5`). Staan de kramers goed, en is het druk genoeg? Het kost ~4 fps op de Markt (64 -> 60 bij de meting).
+  Iedereen heeft nog moderne kleding en er zijn maar twee gezichten (Taro en Ada): dat komt met het kledingpakket.
 - (2026-11-22) **NPC's op afstand lopen vloeiender:** NPC's verder dan 12 m werden 30 of 15 keer per seconde
   bijgewerkt en stonden daartussen stil, waardoor hun voeten even meeschoven en terugsprongen. Nu schuift de pose er
   vloeiend tussendoor (gemeten: voeten glijden 6-8 keer minder, zelfde kosten). Kijk vanaf de Markt rond 7.30 uur naar NPC's
@@ -327,6 +331,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 40):** **Markt mooier** afgevinkt (meer mensen: 7 kramers, 3 marktgangers, marktbezoeken
+verdeeld over 34 koperplekken). Opnieuw: editor `setup_npcs.py --map hattem` (kramen: `setup_hattem_market.py --no-import`,
+opstelling in `Tools/Unreal/market_layout.py`). C++: `ew.NPCHideTag <tag> [1|0]` (A/B-meting; de nieuwe NPC's hebben tag
+`EWMarktExtra`). Nieuw roadmappunt "NPC's goedkoper op de game thread". **Volgende:** roadmap fase 2, volgend open punt na
+"Markt mooier" ("Meer huizen en gehuchten buiten het centrum").
 **Stand 2026-11-22 (sessie 39, vervolg):** **NPC-animatie op afstand vloeiender** klaar (alleen C++: EWAppearanceComponent
 `TickAnimRate`/`ew.NPCAnimInterp`, aangeroepen vanuit AEWCharacter::Tick; `ew.NPCGait` meldt nu "pose bevroren %" en "extern").
 Test: zie SESSION_LOG. **Volgende:** roadmap "Markt mooier" (vooral meer mensen).

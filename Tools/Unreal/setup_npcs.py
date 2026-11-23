@@ -198,8 +198,7 @@ def hattem_npcs():
     plan = [
         ("Smid", "Taro", stops((5.5, homes[3]["center"], "Thuis"), (7.0, role["smidse"], "Werken"), (12.0, role["herberg"], "Eten"),
                                (13.0, role["smidse"], "Werken"), (18.5, role["herberg"], "Drinken"), (21.0, homes[3]["center"], "Slapen"))),
-        ("Marktvrouw", "Ada", stops((6.0, homes[8]["center"], "Thuis"), (8.0, markt, "Markt"), (12.0, homes[8]["center"], "Eten"),
-                                    (14.0, markt, "Markt"), (17.0, kerk, "Kerk"), (18.0, homes[8]["center"], "Slapen"))),
+        # Marktvrouw: sinds 2026-11-23 kramer achter de fruitkraam (market_people, market_layout.VENDORS)
         ("Boer", "Taro", stops((5.0, erf, "Werken"), (6.5, markt, "Markt"), (11.0, erf, "Werken"), (19.0, role["herberg"], "Drinken"),
                                (21.0, erf, "Slapen"))),
         ("Koster", "Ada", stops((6.0, kerk, "Kerk"), (10.0, markt, "Markt"), (11.0, kerk, "Kerk"), (19.0, homes[14]["center"], "Slapen"))),
@@ -236,6 +235,7 @@ def hattem_npcs():
         if n in extra_stops:
             plan[i] = (n, l, st + stops(extra_stops[n]))
     spawn = {"Boer": at(*erf), "Boerin": at(*erf2), "Poortwachter_Dijkpoort": at(*wacht_dijk), "Poortwachter_Hoenwaard": at(*wacht_hoen)}
+    spawn.update(market_people(plan, stops, at, ground, home, kerk, water, role["herberg"], markt))
 
     # Tussenpunten voor wie buiten de stad woont (boer, boerin): de brug voor de Dorppoort en een punt net binnen de poort.
     # De padzoeker ziet alleen de navmesh rond de NPC en vindt de brug over de gracht niet vanzelf (test 2026-11-12:
@@ -465,6 +465,110 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     return plan, extra
 
 
+# Markt (roadmap "Markt mooier", 2026-11-23): kramers kijken het gangpad in, kopers bekijken waren (oppakken van de
+# tafel), wijzen, knikken of praten.
+VERKOPEN_ANIMS = [f"{MF}/AS_MF_arms_crossed_defiant", f"{MF}/AS_MF_talk_animate_hands_Anim", f"{MF}/AS_MF_nod_yes",
+                  f"{MF}/AS_MF_explain_wide_gesture", "/Game/TavernAnims/Animations/AS_TalkAtTheBar3"]
+KOPEN_ANIMS = [TAFEL_ANIM, f"{MF}/AS_MF_talk_animate_hands_Anim", f"{MF}/AS_MF_nod_yes", f"{MF}/AS_MF_point_at_opponent"]
+MARKT_EXTRA = set()  # namen van de NPC's die 'Markt mooier' toevoegde (gevuld door market_people)
+MARKT_SLUIT = 17.0      # de kramers gaan naar huis; later op de dag blijft een marktbezoek op de open plek midden op de Markt
+
+
+def _days(stop):
+    """Weekdagmasker van een stop (uur, x, y, z, act[, opties]); 0 = elke dag."""
+    return stop[5].get("days", 0) if len(stop) > 5 and isinstance(stop[5], dict) else 0
+
+
+def market_people(plan, stops, at, ground, home, kerk, water, herberg, markt):
+    """Kramers achter hun kraam, extra marktgangers, en elk marktbezoek ('Markt' vóór MARKT_SLUIT) verdeeld over de
+    kramen: om de 25-50 minuten een andere koperplek, nooit twee kopers tegelijk op dezelfde plek. Kramen en plekken:
+    Tools/Unreal/market_layout.py. Past `plan` aan (de Marktvrouw wordt kramer) en geeft {naam: spawnplek}."""
+    import sys
+    import zlib
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import market_layout as ml
+
+    def look(p, h):
+        x, y, _ = at(*p)
+        return (x, y, ground(*p) * 100.0 + h * 100.0)
+
+    def rnd(*key):
+        """Vaste 'toevalswaarde' 0..1 (Python hash() verschilt per run)."""
+        return (zlib.crc32("/".join(map(str, key)).encode()) % 10007) / 10007.0
+
+    w, z = {"days": WERKDAG}, {"days": ZONDAG}
+    spawn = {}
+    vendor_stalls = set()
+    new = []
+    for k, (name, lk, spot, aisle, si) in enumerate(ml.vendor_spots()):
+        vendor_stalls.add(si)
+        thuis = home(8) if name == "Marktvrouw" else home(2 + 2 * k)
+        verkopen = {**w, "anim": VERKOPEN_ANIMS[k % len(VERKOPEN_ANIMS)], "look": look(aisle, 1.5)}
+        new.append((name, lk, stops((5.5, thuis, "Thuis"), (6.75, spot, "Verkopen", verkopen), (MARKT_SLUIT, thuis, "Slapen"),
+                                    (8.0, kerk, "Kerk", z), (11.0, thuis, "Thuis", z))))
+        spawn[name] = at(*spot)
+    n_vendors = len(new)
+    # marktgangers: op werkdagen naar de Markt, zondag naar de kerk
+    new += [
+        ("Huisvrouw", "Ada", stops((5.5, home(3), "Thuis"), (7.5, markt, "Markt", w), (10.0, home(3), "Thuis"),
+                                   (14.0, markt, "Markt", w), (15.5, home(3), "Thuis"), (17.0, kerk, "Kerk"),
+                                   (18.0, home(3), "Slapen"), (8.0, kerk, "Kerk", z), (11.0, home(3), "Thuis", z))),
+        ("Knecht", "Taro", stops((6.0, home(5), "Thuis"), (8.5, markt, "Markt", w), (10.0, water, "Werken"),
+                                 (13.0, markt, "Markt", w), (14.5, water, "Werken"), (19.0, herberg, "Drinken"),
+                                 (21.5, home(5), "Slapen"), (8.0, kerk, "Kerk", z), (11.0, home(5), "Thuis", z))),
+        ("Weduwe", "Ada", stops((7.0, home(7), "Thuis"), (9.0, markt, "Markt", w), (12.0, home(7), "Eten"),
+                                (14.5, markt, "Markt", w), (16.5, kerk, "Kerk"), (18.0, home(7), "Slapen"),
+                                (8.0, kerk, "Kerk", z), (11.0, home(7), "Thuis", z))),
+    ]
+    slots = ml.customer_slots()
+    for i, entry in enumerate(new[n_vendors:]):
+        spawn[entry[0]] = at(*slots[(7 + 11 * i) % len(slots)][0])
+    plan[:] = [p for p in plan if p[0] != "Marktvrouw"] + new
+    MARKT_EXTRA.clear()
+    MARKT_EXTRA.update(e[0] for e in new if e[0] != "Marktvrouw")
+
+    # marktbezoeken over de kramen verdelen (op volgorde van de lijst: wie eerst komt, kiest eerst)
+    busy = {}                                                     # slotindex -> [(van, tot)]
+
+    def free(j, t0, t1):
+        return all(t1 <= a or t0 >= b for a, b in busy.get(j, []))
+
+    hops = 0
+    for pi, (name, lk, st) in enumerate(plan):
+        out = []
+        for s in st:
+            hour, x, y, zz, act, *ext = s
+            if act != "Markt" or hour >= MARKT_SLUIT:
+                out.append(s)
+                continue
+            days = _days(s)
+            later = [q[0] for q in st if q[0] > hour and (not days or not _days(q) or _days(q) & days)]
+            end = min(min(later) if later else hour + 1.0, MARKT_SLUIT)
+            t, k, prev = hour, 0, None
+            while t < end - 0.2:
+                t1 = min(t + 0.42 + 0.4 * rnd(name, hour, k, "duur"), end)
+                if end - t1 < 0.25:                               # geen snipper aan het eind
+                    t1 = end
+                order = sorted(range(len(slots)), key=lambda j: (slots[j][2] not in vendor_stalls and
+                                                                  rnd(name, hour, k, "v") < 0.75, rnd(name, hour, k, j)))
+                pick = next((j for j in order if slots[j][2] != prev and free(j, t, t1)), None)
+                if pick is None:
+                    out.append((t, x, y, zz, "Markt", *ext))
+                else:
+                    busy.setdefault(pick, []).append((t, t1))
+                    pos, tafel, prev = slots[pick]
+                    opts = {**(ext[0] if ext else {}), "anim": KOPEN_ANIMS[int(rnd(name, hour, k, "a") * len(KOPEN_ANIMS))],
+                            "look": look(tafel, 0.9)}
+                    out.append((round(t, 3), *at(*pos), "Kopen", opts))
+                    hops += 1
+                t, k = t1, k + 1
+        plan[pi] = (name, lk, out)
+    log(f"Markt: {n_vendors} kramers, {len(new) - n_vendors} marktgangers, {hops} koopstops in de dagritmes "
+        f"({len(slots)} koperplekken bij {len({s[2] for s in slots})} kramen)")
+    return spawn
+
+
 def log(msg):
     unreal.log_warning(f"[EW] npc-setup: {msg}")
 
@@ -531,11 +635,14 @@ def main():
     for entry in plan:
         name, look, stops = entry[:3]
         x, y, z = entry[3] if len(entry) > 3 else (stops[0][1], stops[0][2], stops[0][3])
-        x += (n % 4) * 150.0   # niet allemaal op dezelfde plek
-        y += (n // 4) * 150.0
+        if name not in MARKT_EXTRA and name != "Marktvrouw":   # Markt-NPC's verschijnen op hun eigen plek
+            x += (n % 4) * 150.0   # niet allemaal op dezelfde plek
+            y += (n // 4) * 150.0
         npc = actors_ss.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x, y, z + 100))
         npc.set_actor_label(f"{LABEL}{name}")
         npc.set_folder_path("NPC")
+        if name in MARKT_EXTRA:                                   # ew.NPCHideTag EWMarktExtra: A/B-meting van de kosten
+            npc.set_editor_property("tags", [unreal.Name("EWMarktExtra")])
         try:                                                      # World Partition: NPC's altijd geladen, anders
             npc.set_editor_property("is_spatially_loaded", False)  # verdwijnen ze als hun cel uitlaadt (boer-test 7-11)
         except Exception as e:  # noqa: BLE001

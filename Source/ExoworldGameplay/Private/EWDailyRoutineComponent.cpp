@@ -932,6 +932,86 @@ static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 		UE_LOG(LogExoworld, Display, TEXT("[EW] %d NPC's met dagritme"), N);
 	}));
 
+// ew.NPCHideTag (2026-11-23, roadmap "Markt mooier"): NPC's met een actor-tag (gezet door setup_npcs.py, bv. EWMarktExtra)
+// verbergen en stilzetten, om binnen één run te meten wat ze kosten (A/B). Zet ook de ticks van het aangehangen uiterlijk
+// (MetaHuman) en de AI-controller uit; de navigatie-invoker blijft.
+// Alleen terugzetten wat hier is uitgezet (tag EWSlept): NPC's hebben bewust ticks uit (camera-rig, klimmen, praten, ...).
+static const FName EWSleptTag(TEXT("EWSlept"));
+
+static void EWSetTicksAsleep(AActor* Actor, bool bAsleep)
+{
+	if (bAsleep)
+	{
+		if (Actor->IsActorTickEnabled() && !Actor->Tags.Contains(EWSleptTag))
+		{
+			Actor->Tags.Add(EWSleptTag);
+			Actor->SetActorTickEnabled(false);
+		}
+	}
+	else if (Actor->Tags.Remove(EWSleptTag) > 0)
+	{
+		Actor->SetActorTickEnabled(true);
+	}
+	for (UActorComponent* C : Actor->GetComponents())
+	{
+		if (bAsleep)
+		{
+			if (C->IsComponentTickEnabled() && !C->ComponentTags.Contains(EWSleptTag))
+			{
+				C->ComponentTags.Add(EWSleptTag);
+				C->SetComponentTickEnabled(false);
+			}
+		}
+		else if (C->ComponentTags.Remove(EWSleptTag) > 0)
+		{
+			C->SetComponentTickEnabled(true);
+		}
+	}
+}
+
+static void EWSetActorAsleep(AActor* Actor, bool bAsleep)
+{
+	Actor->SetActorHiddenInGame(bAsleep);
+	Actor->SetActorEnableCollision(!bAsleep);
+	EWSetTicksAsleep(Actor, bAsleep);
+	TArray<AActor*> Attached;
+	Actor->GetAttachedActors(Attached, true, true);
+	for (AActor* A : Attached)
+	{
+		A->SetActorHiddenInGame(bAsleep);
+		EWSetTicksAsleep(A, bAsleep);
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCHideTagCommand(
+	TEXT("ew.NPCHideTag"),
+	TEXT("ew.NPCHideTag <tag> [1|0] - NPC's met deze actor-tag verbergen en stilzetten (1, standaard) of terugzetten (0). Voor A/B-metingen."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (Args.Num() < 1 || !World)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gebruik: ew.NPCHideTag <tag> [1|0]"));
+			return;
+		}
+		const FName Tag(*Args[0]);
+		const bool bAsleep = Args.Num() < 2 || FCString::Atoi(*Args[1]) != 0;
+		int32 N = 0;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			if (!It->ActorHasTag(Tag))
+			{
+				continue;
+			}
+			EWSetActorAsleep(*It, bAsleep);
+			if (AController* C = It->GetController())
+			{
+				EWSetTicksAsleep(C, bAsleep);
+			}
+			++N;
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ew.NPCHideTag %s: %d NPC's %s"), *Tag.ToString(), N, bAsleep ? TEXT("verborgen en stil") : TEXT("weer actief"));
+	}));
+
 // ew.NPCGait (2026-11-21, roadmap "NPC-loopanimatie": "NPC's lijken heel snel kleine stapjes te zetten"). Meet het looppatroon
 // in getallen: snelheid, pasfrequentie (stappen/s), paslengte, versnelling en hoe vaak hij stilvalt. Een stap = de voeten
 // wisselen van voor/achter langs de looprichting (teken van (voet_l - voet_r) . richting). Natuurlijk wandelen: ~1,7-2,0

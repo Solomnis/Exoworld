@@ -86,3 +86,9 @@ NPC's wandelden op de wandelsnelheid van de speler (200 cm/s = 7,2 km/u, passen 
 korter en sneller. Standaard `ew.NPCWalkScale` 0,7 met +-7 % per NPC; de speler houdt 200 (gameplay). Gevolg: NPC's komen
 ~30 % later op hun stop aan.
 
+## 2026-11-23 — Markt elke werkdag, kramers en kopers op vaste plekken
+Geen bron gevonden voor de marktdag(en) van Hattem in 1535 (`docs/research/MARKT_1535.md`); de Markt is daarom elke
+werkdag open (6.45-17 uur), op zondag niet (kramers naar de kerk). Kramers staan achter de tafel waar de kraam dat toelaat
+(A, C, schragentafel), anders ernaast (B: achterkleed te dicht op de tafel; Open: rek erachter). Kopers wisselen om de
+25-50 min van kraam en staan nooit met twee op één plek; marktbezoeken na 17 uur blijven op de open plek midden op de Markt.
+Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `market_people` (setup_npcs.py) aanpassen.
