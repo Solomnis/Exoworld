@@ -353,6 +353,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 42, vervolg):** visuele review a (landschap altijd geladen: editor `setup_hattem_horizon.py --quit`)
+en b (`Tint_Keien`: editor apart `setup_landscape_material.py`, opslaan, sluiten; C++ `ew.LocalExposureHighlight/Shadow`) klaar.
+Verfijn-teller 3. **Volgende:** visuele review c (straten: goot, mest, stro, plassen), dan d/e (avond, pop-in nakijken).
 **Stand 2026-11-23 (sessie 42):** NPC's goedkoper stap 3 (alleen C++: EWDailyRoutineComponent `SetAnimSingle`/`RefreshAnimSingle`,
 cvar `ew.NPCAnimSingle`; `ew.NPCInfo` toont "alleen lus"). Animation op de Markt -1,1 ms. Verfijn-teller 2. **Volgende:** het
 eerstvolgende open punt van fase 2 in de roadmap (rest van "NPC's goedkoper" = EndOfFrameUpdates/Mass staat als later).

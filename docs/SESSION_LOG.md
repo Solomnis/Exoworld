@@ -4,6 +4,20 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 42 (vervolg): visuele review opnieuw (a: horizon, b: keien in de zon)
+- Roadmap "Uit de visuele review" opnieuw bekeken op de plekken van `docs/reviews/2026-11-06_visueel.md` (zelfde
+  `ew.TestWalk`-commando's) en opgedeeld in a-e; kleding hoort bij "Kledingpakket 1500".
+- a. Blauwe band aan de horizon: **les:** `viewmode unlit` maakt het verschil tussen 'iets blauws' en 'niets' (zwart =
+  geen geometrie). De 20 LandscapeStreamingProxy's laadden alleen binnen het WP-laadbereik (geen HLOD's): voorbij ~500 m
+  een gat tot de horizonring. Nu `is_spatially_loaded = False` (stap in `setup_hattem_horizon.py`). Kosten: GPU +0,2 ms,
+  geheugen 7,6 GB. Ook: geen NPC meer in de zweefstand.
+- b. Keien in de zon: texture normaal; de belichting stelt in smalle straten af op de schaduw. `Tint_Keien` (landschaps-
+  materiaal, editor apart `setup_landscape_material.py`, opslaan, sluiten) en local exposure als cvar (`ew.LocalExposureHighlight`
+  0,5 / `ew.LocalExposureShadow` 0,7). **Les:** een nachtopname 3 s na het wisselen leek veel donkerder: dat was tijd/fakkel;
+  vijf opnames in wisselende volgorde waren gelijk.
+- **Les:** 'Failed to build grass maps for 314/320 landscape components' bij `setup_landscape_material.py` in een editor die
+  net opstart; in het spel staat het gras er gewoon (wordt bij het spelen opnieuw gemaakt).
+
 ## 2026-11-23 — Sessie 42: NPC's goedkoper, stap 3 (mannequin speelt alleen de werklus)
 - `ew.NPCAnimSingle` (standaard 1): staand bezig met een werklus -> na 0,6 s schakelt de mannequin naar single node
   (`PlayAnimation(lus, loop)` + `SetPosition` = montagepositie modulo de lengte). Terug (vertrek, cvar uit): `SetAnimationMode
