@@ -308,6 +308,7 @@ PAD_RAND = "return saturate((A - 0.5) * 2.4 + 0.5 + (R - 0.5) * 0.8);"
 PAD_KLEUR = "float v = saturate(R * 1.9 - 0.5); return C * T.rgb * lerp(0.6, 1.0, v);"
 # Keien: waar de ruis (23 m) hoog is ligt er aarde overheen; de rest volgt het masker.
 KEIEN_ALFA = "float cover = saturate((R - 0.62) * 4.0) * 0.9; return saturate(K * 1.15) * (1 - cover);"
+GOOT_HALF_M = 0.40          # middengoot: halve breedte (m); alleen waar landmask3.A (goot) aan staat
 # Karrenspoor. L = afstand tot de hartlijn (0..1, 0.5 = hartlijn), Lx/Ly = dezelfde kaart 1 texel verder (voor de
 # richting dwars op de weg), M3 = masker 3, R = ruis op 7 m (slingert het spoor), D = diepte (vervaagt 60 -> 150 m).
 SPOOR_CODE = ("float lat = (L - 0.5) * %(range).2f;"
@@ -316,16 +317,27 @@ SPOOR_CODE = ("float lat = (L - 0.5) * %(range).2f;"
               " float k = saturate(M3.g * 1.2) * saturate(1 - (D - 6000) / 9000);"
               " float tri = saturate(1 - abs(a - 0.72) / 0.19);"
               " float g = tri * tri * (3 - 2 * tri);"
-              " float mid = saturate(1 - a / 0.45) * saturate(M3.b * 1.3) * k * saturate(R.b * 2.4 - 0.35);")
+              " float mid = saturate(1 - a / 0.45) * saturate(M3.b * 1.3) * k * saturate(R.b * 2.4 - 0.35);"
+              # middengoot op de keien (visuele review c, 2026-11-23): V-vormig, GOOT_HALF breed aan elke kant, ~4 cm diep,
+              # donker en vuil (mest/aarde in vlekken via de ruis), vochtig; vervaagt 40 -> 120 m
+              " float kg = saturate(M3.a * 1.2) * saturate(M3.r * 1.3 - 0.2) * saturate(1 - (D - 4000) / 8000);"
+              " float wg = lat + (R.r - 0.5) * 0.08;"
+              " float ag = abs(wg);"
+              # vlakke bodem met een rand van 8 cm (geen lijn maar een strook)
+              " float gt = saturate((%(goot).2f - ag) / 0.08) * kg;"
+              " float gin = (ag < %(goot).2f && ag > %(goot).2f - 0.12) ? kg : 0.0;"
+              " float vuil = saturate(R.b * 2.2 - 0.55);")
 SPOOR_KLEUR = SPOOR_CODE + (" float3 c = lerp(C, C * float3(0.55, 0.52, 0.48), g * k * 0.85);"
+                            " c = lerp(c, C * float3(0.36, 0.31, 0.24), gt * (0.7 + 0.3 * vuil));"
                             " return lerp(c, G, mid * 0.8);")
 SPOOR_NORMAAL = SPOOR_CODE + (" float2 gr = float2((Lx - L) / %(mx).4f, (Ly - L) / %(my).4f);"
                               " float2 p = gr / max(length(gr), 1e-5);"
                               " float dg = (abs(a - 0.72) < 0.19) ? ((a < 0.72) ? 1.0 : -1.0) : 0.0;"
                               " float s = -0.07 * 6 * tri * (1 - tri) * dg / 0.19 * sign(w) * k;"
+                              " s += 0.04 / 0.12 * sign(wg) * gin;"
                               " return normalize(float3(T.xy - p * s, T.z));")
-SPOOR_RUW = SPOOR_CODE + " return lerp(Ro, 0.5, g * k * 0.45);"
-SPOOR_PLAS = SPOOR_CODE + " return max(P, g * k);"
+SPOOR_RUW = SPOOR_CODE + " return lerp(lerp(Ro, 0.5, g * k * 0.45), 0.22, gt * (0.75 - 0.35 * vuil));"
+SPOOR_PLAS = SPOOR_CODE + " return max(max(P, g * k), gt);"
 
 
 def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=None, mask3_tex=None, lat_tex=None):
@@ -540,7 +552,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         lx = lat_at(1.0 / MASK_PX, 0.0, 2200)
         ly = lat_at(0.0, 1.0 / MASK_PX, 2400)
         sd = expr(mat, unreal.MaterialExpressionPixelDepth, -1400, 2600)
-        d = {"range": LATERAL_RANGE_M * 2, "mx": LAND_SIZE_M[0] / MASK_PX / (LATERAL_RANGE_M * 2),
+        d = {"range": LATERAL_RANGE_M * 2, "goot": GOOT_HALF_M, "mx": LAND_SIZE_M[0] / MASK_PX / (LATERAL_RANGE_M * 2),
              "my": LAND_SIZE_M[1] / MASK_PX / (LATERAL_RANGE_M * 2)}
         common = [("L", l0, "R"), ("M3", mask3, "RGBA"), ("R", spoor_ruis, "RGB"), ("D", sd, "")]
         f3 = unreal.CustomMaterialOutputType.CMOT_FLOAT3

@@ -223,6 +223,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       11-06 noemde al een magenta zweem).
 - [ ] **L** *(2026-11-23, local exposure)* Local exposure 0,5/0,7 alleen bekeken in de straat, op de Markt en 's nachts bij de
       poort: ook binnen (herberg, toren) en bij tegenlicht nakijken op halo's rond donkere randen.
+- [ ] **M** *(2026-11-23, goot)* De middengoot is alleen een materiaal (geen echte diepte): van dichtbij leest hij als een
+      donkere strook. Een gootstrook als mesh (langs de hartlijnen, gelegde langwerpige keien, 4-6 cm diep) of Nanite-
+      displacement op de keienlaag; ook de goot laten aansluiten op de afvoer (gracht/poort).
+- [ ] **L** *(2026-11-23, meten)* `ew.Cam` met een vaste Z kwam twee keer onder de grond (weiland, straat): een optie
+      `ew.Cam ... ground <hoogte>` die de hoogte boven het maaiveld neemt.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -1049,6 +1054,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             houden kleur, lucht minder uitgebeten. Markt en nacht bij de Dijkpoort (5 opnames, wisselende volgorde): geen
             verschil. Vel `docs/lookdev/keien_local_exposure.jpg` (links oud, rechts nieuw).)*
       - [ ] c. Straten te schoon: goot in het midden of langs de gevels, mest, stro, plassen bij de pompen/putten
+            - [x] c1. Middengoot in het landschapsmateriaal
+                  *(2026-11-23: landmask3.A = goot toegestaan (keienstraten binnen de muur; niet op de Markt, 20 m bij de
+                  poorten, kerkhof/open ruimtes; `build_hattem_groundmask3.py`), het materiaal tekent met landlat op de
+                  hartlijn een strook van 0,8 m met vlakke bodem, randen van 4 cm (normal), donker/vuil in vlekken, vochtig
+                  (ruwheid 0,22) en plassen bij regen (`GOOT_HALF_M`, SPOOR_* in `setup_landscape_material.py`). Eerste
+                  versie liep als dunne lijnen dwars over de Markt -> masker. Van bovenaf en op afstand goed zichtbaar, van
+                  dichtbij een vlakke donkere strook. Vel `docs/lookdev/middengoot_v1.jpg`.)*
+            - [ ] c2. Mest, stro en plassen: decals/vlakjes langs de goot, bij de putten en voor stallen (bouwset-modder als
+                  voorbeeld, `setup_hattem_deco.py`)
       - [ ] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
       - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
             lopen controleren

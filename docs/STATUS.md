@@ -353,6 +353,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 42, vervolg 2):** visuele review c1 (middengoot) klaar: `build_hattem_groundmask3.py` -> editor
+`setup_landscape_material.py`. **Volgende:** c2 (mest, stro, plassen bij putten), dan d/e. Verfijn-teller 3 (na het volgende
+afgeronde punt een verfijnronde).
 **Stand 2026-11-23 (sessie 42, vervolg):** visuele review a (landschap altijd geladen: editor `setup_hattem_horizon.py --quit`)
 en b (`Tint_Keien`: editor apart `setup_landscape_material.py`, opslaan, sluiten; C++ `ew.LocalExposureHighlight/Shadow`) klaar.
 Verfijn-teller 3. **Volgende:** visuele review c (straten: goot, mest, stro, plassen), dan d/e (avond, pop-in nakijken).

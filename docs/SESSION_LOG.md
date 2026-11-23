@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 42 (vervolg 2): visuele review c1, middengoot
+- `build_hattem_groundmask3.py`: kanaal A = goot toegestaan (straten binnen de muur, d < 1,5 m van de hartlijn, niet op de
+  Markt (r 42 + 4 m), 14-20 m bij de poorten, kerkhof/open ruimtes; maal keien). Opnieuw: `python Tools/Terrain/
+  build_hattem_groundmask3.py` -> editor `setup_landscape_material.py` (opslaan, sluiten).
+- Materiaal: SPOOR_CODE rekent ook de goot (kg = M3.a * keien * vervaging 40-120 m), kleur/normal/ruwheid/plassen.
+- **Les:** de eerste versie (zonder masker) tekende de goot op elke hartlijn, ook de NWB-lijnen dwars over de Markt.
+  Dichtbij de Dijkpoort zie je bewust niets (20 m zonder goot). Opnames van bovenaf (`ew.Cam x y 1300 -50 ...`) zijn het
+  snelst om een materiaaleffect te vinden.
+- **Les:** de editor sluit soms niet op de eerste `taskkill` (zonder /F); een tweede na ~20 s werkt.
+
 ## 2026-11-23 — Sessie 42 (vervolg): visuele review opnieuw (a: horizon, b: keien in de zon)
 - Roadmap "Uit de visuele review" opnieuw bekeken op de plekken van `docs/reviews/2026-11-06_visueel.md` (zelfde
   `ew.TestWalk`-commando's) en opgedeeld in a-e; kleding hoort bij "Kledingpakket 1500".

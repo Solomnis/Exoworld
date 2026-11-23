@@ -4,7 +4,8 @@ Kanalen (0..255):
   R = keien      Markt en hoofdstraten (veldkeien in aarde); huizen dekken de rest af
   G = spoor      sterkte van de karrensporen: vol op de oude wegen buiten de stad, zwakker in de straten, 0 op de keien
   B = buiten     1 = weg buiten de stad (grasstrook tussen de sporen), 0 = straat in de stad
-  A = vrij (255)
+  A = goot      1 = middengoot toegestaan: keienstraten binnen de muur, niet op de Markt, in de poorten of open ruimtes
+                (visuele review c, 2026-11-23; het materiaal tekent de goot met landlat op de hartlijn)
 Los bestand landlat_4096.png (grijs, ongecomprimeerd in Unreal): afstand tot de hartlijn van de dichtstbijzijnde weg,
 met teken: 128 = hartlijn, +-127 = +-RANGE_M meter. Het materiaal tekent daarmee twee geulen op vaste afstand,
 scherper dan het masker zelf (0,6 m per pixel). Apart omdat blokcompressie (BC7) de geulen hoekig zou maken.
@@ -169,7 +170,17 @@ def main():
     buiten = (~inside_px & near).astype("f8")
     buiten = ndimage.gaussian_filter(buiten, 1.5)
 
-    chans = [kei, spoor, buiten, np.ones_like(kei)]
+    # --- middengoot (2026-11-23): alleen in de straten binnen de muur, langs de hartlijn; loopt dood 4 m voor de Markt
+    # en 6 m voor de poortdoorgangen (daar ligt een drempel/stoep), niet op kerkhof of open ruimtes
+    goot = (inside_px & near & (d_abs < 1.5)).astype("f8")
+    goot *= ramp(np.hypot(rdx - mx, rdy - my) - MARKT_R, 0, 4)
+    for g in blk["gates"]:
+        gx, gy = g["pos"]
+        goot *= ramp(np.hypot(rdx - gx, rdy - gy) - 14, 0, 6)
+    goot *= (1 - kh_mask)
+    goot = ndimage.gaussian_filter(goot, 1.0) * ramp(kei, 0.4, 0.8)
+
+    chans = [kei, spoor, buiten, goot]
     out = Image.merge("RGBA", [Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L") for c in chans])
     out.save(T / f"landmask3_{SIZE}.png")
     lat8 = np.where(near, lateral * 0.5 + 0.5, 0.5)
@@ -181,7 +192,7 @@ def main():
     prev[water_big] = [0.15, 0.25, 0.45]
     Image.fromarray((np.clip(prev, 0, 1) * 255).astype("u1")).resize((2048, 2048)).save(T / "landmask3_preview.png")
     print(f"Masker 3 klaar: keien {kei.mean() * 100:.2f}%, sporen {(spoor > 0.3).mean() * 100:.2f}%, "
-          f"{len(lines)} weglijnen, {len(P)} hartlijnpunten")
+          f"goot {(goot > 0.5).mean() * 100:.2f}%, {len(lines)} weglijnen, {len(P)} hartlijnpunten")
 
 
 if __name__ == "__main__":
