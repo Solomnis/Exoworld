@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 40 (vervolg 4): afspraak verfijnen
+- Gebruiker: na elk afgerond stuk benoemen wat beter kan en dat in de roadmap zetten, zodat alles steeds verfijnd wordt;
+  vraag of dat een te korte lus geeft. Afspraak: 1-3 punten per afgerond punt naar de nieuwe sectie "Verfijnen —
+  doorlopend" (met prioriteit), verfijnronde na elke 3-4 afgeronde roadmappunten of meteen bij iets storends. In
+  CLAUDE.md en de roadmap gezet, gevuld met de punten van vandaag (zagen, Kimodo-keten, Markt).
+
 ## 2026-11-23 — Sessie 40 (vervolg 3): eerste Kimodo-animatie, de timmerman zaagt
 - Token stond eerst in de projectmap (`.cache/huggingface/Hugging Face Token.txt`, niet gecommit) -> verplaatst naar
   `~/.cache/huggingface/token`, `.cache/` in .gitignore.

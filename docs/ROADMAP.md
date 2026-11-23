@@ -146,6 +146,29 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   *(2026-11-06: `docs/research/BLENDER_MCP.md`. Advies: later, en dan de officiële Blender Lab-server (5.1+), alleen
   voor schetsen/controleren; generators blijven de bron. Willekeurige Python -> nooit op de allow-lijst.)*
 
+### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
+Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** afgeronde punten (ronde bij 3-4).
+- [ ] **H** *(2026-11-23, zagen)* Er ligt nog een zaag op de zaagbok (SM_Erf_Zaagbok) terwijl de timmerman er een vasthoudt:
+      de zaag uit de zaagbok halen, of hem alleen tonen als niemand zaagt.
+- [ ] **H** *(2026-11-23, zagen)* De animatie is 8 s en geen naadloze lus: zoek in `AS_KM_zagen_02` twee gelijke houdingen
+      (rond een slag) en knip/overvloei daar (algemeen in de Kimodo-keten, voor alle werklussen).
+- [ ] **M** *(2026-11-23, zagen)* Er ligt geen plank: hij zaagt in de balk zelf (blad zakt een paar cm in het hout). Een
+      plank op de zaagbok die over het eind steekt, en de zaagsnede daar.
+- [ ] **M** *(2026-11-23, zagen)* Tempo rustig (~0,7 slagen/s; echt zagen ~1-1,5): opnieuw genereren met "quickly"/
+      "fast strokes" of de lus iets versnellen; de linkerhand houdt nu niets vast (geen plank).
+- [ ] **L** *(2026-11-23, Kimodo-keten)* `kimodo_make.py --all` laadt het tekstmodel per opdracht opnieuw (81 s): één keer
+      laden voor alle opdrachten.
+- [ ] **L** *(2026-11-23, Kimodo-keten)* Tekstcodering in 4-bit is niet vergeleken met de volle bf16-versie (kan alleen op
+      de CPU met veel geheugen of op een grotere kaart): als bewegingen vaak niet bij de zin passen, dit eerst nagaan.
+- [ ] **M** *(2026-11-23, Markt)* Kramers spelen de hele dag één praat- of armen-over-elkaar-lus: afwisselen (meerdere
+      animaties per stop of korte wissels), en ze laten reageren als er een koper voor de kraam staat.
+- [ ] **L** *(2026-11-23, Markt)* Kopers stoppen 50-75 cm naast hun plek (navmesh rond de tafel): plek iets verder van de
+      tafel of kleinere agentstraal bij aankomst.
+- [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
+      geen weekdagen): marktstops alleen op werkdagen.
+
 ### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"* — **bereikt 2026-10-30** (alleen DLSS wacht nog op de download van de gebruiker)
 Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
 
