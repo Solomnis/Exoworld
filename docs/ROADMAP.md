@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -218,6 +218,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnr
 - [ ] **M** *(2026-11-23, horizon)* Met het landschap altijd geladen is er overal grond: de zweefstand van NPC's (die hun
       lichaam en beweging stil zette) komt niet meer voor, dus verre gehuchtbewoners lopen nu echt. Op de Markt geen meetbaar
       verschil (GT ~12 ms), maar bij meer NPC's: NPC's ver weg (> ~300 m) alsnog onzichtbaar/stil laten schuiven.
+- [ ] **M** *(2026-11-23, nacht)* Om 22 uur bij de Dijkpoort (binnenkant) is het beeld bijna zwart met een rood-roze zweem op
+      keien en speler; de doorgang zelf is zwart. Fakkelkleur/-bereik en de nachtbelichting daar nakijken (de review van
+      11-06 noemde al een magenta zweem).
+- [ ] **L** *(2026-11-23, local exposure)* Local exposure 0,5/0,7 alleen bekeken in de straat, op de Markt en 's nachts bij de
+      poort: ook binnen (herberg, toren) en bij tegenlicht nakijken op halo's rond donkere randen.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -1035,7 +1040,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             de horizonring. Nu altijd geladen (`setup_hattem_horizon.py`, stap `landscape_always_loaded`). Markt: GPU
             +0,2-0,3 ms (NaniteVisBuffer 1,16 -> 1,36), frame gelijk 17,2 ms, geheugen 7,6 GB. Bijwerking: niemand meer in de
             zweefstand (er is overal grond). Vel `docs/lookdev/horizon_landschap_geladen.jpg`.)*
-      - [ ] b. Keien te licht in de zon (straten bij de Dijkpoort lezen bijna wit): albedo/ruwheid van de keien nakijken
+      - [x] b. Keien te licht in de zon (straten bij de Dijkpoort lezen bijna wit): albedo/ruwheid van de keien nakijken
+            *(2026-11-23: de textuur zelf is normaal (lineair gem. 0,11, p99 0,28 = graniet). Oorzaak: in een smalle straat
+            stelt de automatische belichting af op de schaduw, dan brandt de zon uit. (1) `Tint_Keien` 0,74/0,72/0,68 in
+            `setup_landscape_material.py` (vuile, verweerde keien; op de Markt iets natuurlijker, in de straat compenseert de
+            belichting het grotendeels). (2) Local exposure via de post process (`ew.LocalExposureHighlight` 0,8 -> 0,5,
+            `ew.LocalExposureShadow` 0,8 -> 0,7, EWTimeWeatherSubsystem): A/B in één run 1 / 0,8 / 0,6 / 0,5: zonnige keien
+            houden kleur, lucht minder uitgebeten. Markt en nacht bij de Dijkpoort (5 opnames, wisselende volgorde): geen
+            verschil. Vel `docs/lookdev/keien_local_exposure.jpg` (links oud, rechts nieuw).)*
       - [ ] c. Straten te schoon: goot in het midden of langs de gevels, mest, stro, plassen bij de pompen/putten
       - [ ] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
       - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon

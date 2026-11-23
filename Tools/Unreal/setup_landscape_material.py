@@ -449,6 +449,14 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
             tz.set_editor_property("default_value", unreal.LinearColor(0.78, 0.78, 0.82, 1))
             tz.set_editor_property("group", "Bodem")
             color = mul(mat, color, tz, -1000, y + 50)
+        if name == "Keien":
+            # keien in de zon bijna wit in smalle straten (visuele review opnieuw, 2026-11-23): de belichting stelt af op de
+            # schaduw. Oude straatkeien zijn vuil en verweerd: ~28% donkerder, iets bruiner (texture gem. lineair 0.108/0.091/0.075)
+            tk = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 300)
+            tk.set_editor_property("parameter_name", "Tint_Keien")
+            tk.set_editor_property("default_value", unreal.LinearColor(0.74, 0.72, 0.68, 1))
+            tk.set_editor_property("group", "Bodem")
+            color = mul(mat, color, tk, -1000, y + 50)
         if name == "Pad" and v2:
             tp = expr(mat, unreal.MaterialExpressionVectorParameter, -1150, y + 300)
             tp.set_editor_property("parameter_name", "Tint_Pad")
