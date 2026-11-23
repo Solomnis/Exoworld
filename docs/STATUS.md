@@ -353,6 +353,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 41, vervolg 3):** NPC's goedkoper stap 2 (alleen C++: EWDailyRoutineComponent `SleepMovement`/
+`RefreshMoveSleep`/`SetAnimFrozen`, cvar `ew.NPCMoveSleep`; `ew.NPCCost` 32-256; `ew.NPCInfo` toont beweging/modus/bezig;
+csv_segments.py `--gt N`). Meten in de stabiele toestand: 8 opwarmstukken vóór nieuw/oud (zie SESSION_LOG). **Volgende:** rest
+van "NPC's goedkoper" (mannequin-AnimBP bij staand werk) of het volgende open punt van fase 2.
 **Stand 2026-11-23 (sessie 41, vervolg 2):** verfijnronde 1 klaar. Lussen: `python Tools/Animation/make_loop.py
 Saved/Kimodo/<x>/<naam>.bvh` -> `bvh_to_fbx.py` -> editor `setup_kimodo_retarget.py --only <naam>L` -> `kimodo_grip.py --anim
 AS_KM_<naam>L [...]`. C++: precieze plekken zonder overlap-stop. **Volgende:** roadmap "NPC's goedkoper op de game thread",

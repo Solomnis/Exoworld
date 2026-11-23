@@ -4,6 +4,19 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 41 (vervolg 3): NPC's goedkoper, stap 2 (beweging en zweefstand)
+- `ew.NPCCost` uitgebreid (32 mannequin, 64 lichaam, 128 CharacterMovement, 256 actor-tick), csv_segments.py `--gt N`
+  (grootste Exclusive/GameThread-posten). Markt, één run: mannequin uit -> Animation 4,7 -> 1,5 ms; CharacterMovement uit
+  -2,6 ms; lichaam uit -0,5..-1,2; actor-tick uit ~-0,3. **Let op:** op de Markt is de GPU de rem; GT bevat dan EventWait.
+- `ew.NPCMoveSleep`: staand bezig -> CharacterMovement-tick uit (StopMovementImmediately), wakker in MoveToActiveStop,
+  StopActivity, TeleportTo, LeaveOffWorld; zweefstand -> ook mannequin + lichaam stil (`SetAnimFrozen`).
+- **Les:** eerste A/B zonder effect: de cvar werkte pas bij een nieuwe activiteit (oud = nog steeds slapend) en na 70 s
+  liepen 14 NPC's nog vanaf de Markt naar hun plek. Nu een cvar-callback (`RefreshMoveSleep`) en 8 opwarmstukken van 12 s:
+  `-Variants "w1=...|...|w8=...|nieuw=ew.NPCMoveSleep 1|oud=ew.NPCMoveSleep 0|..."`.
+- Resultaat (nieuw/oud/nieuw/oud): CharacterMovement 1,49/2,58/1,47/2,31 ms; GT zonder wachten ~7,2/9,4/7,4/8,3 ms;
+  frame gelijk (18,4-18,5, GPU-begrensd). ew.NPCInfo na 120 s: 18 slapend aan het werk, 5 zweefstand, 12 lopend.
+  Opnames op de Markt: de kramer beweegt gewoon.
+
 ## 2026-11-23 — Sessie 41 (vervolg 2): verfijnronde 1
 - Teller stond op 3: verfijnronde, H-punten eerst.
 - Werf: zaag uit SM_Erf_Zaagbok (erf_1535.py -> export -> import), losse Prop_Schop uit LAYOUT["werf"].

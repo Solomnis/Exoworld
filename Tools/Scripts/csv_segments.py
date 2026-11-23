@@ -21,6 +21,7 @@ def main():
     names = args[args.index("--names") + 1].split(",") if "--names" in args else []
     trim = int(args[args.index("--trim") + 1]) if "--trim" in args else 60
     top = int(args[args.index("--top") + 1]) if "--top" in args else 8
+    gtn = int(args[args.index("--gt") + 1]) if "--gt" in args else 0     # grootste game-thread-posten per stuk
     csv.field_size_limit(10 ** 9)
     rows = list(csv.reader(open(path, encoding="utf-8", errors="ignore")))
     h = rows[0]
@@ -75,6 +76,14 @@ def main():
         print(f"{name:<12} {len(s):5d} b  GPU {g:6.2f} ms ({g - base:+.2f})  frame {fr:6.2f}  GT {gt:5.2f} ({gt - gbase:+.2f})"
               f"  RT {rt:5.2f}  "
               + "  ".join(f"{k[4:]} {v:.2f}" for v, k in costs))
+        if gtn:
+            gts = []
+            for k in h:
+                if k.startswith("Exclusive/GameThread/"):
+                    vals = [v for v in (f(data[i], k) for i in s) if v is not None]
+                    if vals:
+                        gts.append((st.mean(vals), k[21:]))
+            print("             GT: " + "  ".join(f"{k} {v:.2f}" for v, k in sorted(gts, reverse=True)[:gtn]))
 
 
 if __name__ == "__main__":

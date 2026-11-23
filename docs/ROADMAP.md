@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -202,6 +202,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnr
       tussen de handen (naar voren, niet opzij).
 - [ ] **L** *(2026-11-23, zagen)* De timmerman stopt 46 cm van zijn plek (de zaagbok zelf zit in de weg): plek een paar cm
       verder van de balk.
+- [ ] **L** *(2026-11-23, NPC's goedkoper)* Werf- en marktvolk verschijnt bij het laden op de Markt en loopt ~3 min naar zijn
+      plek: bij het laden (en bij `ew.Time`) meteen bij de stop zetten als de speler ver weg is (populatie doet dat al
+      voor opgeslagen NPC's).
+- [ ] **L** *(2026-11-23, NPC's goedkoper)* Een geduwde of aangestoten NPC die staand werkt reageert niet (bewegingscomponent
+      slaapt): bij een botsing met de speler even wakker maken.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -928,8 +933,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             nabewerking, romp/voeten volgen het lichaam als leader, haarsimulatie uit; uit beeld ook geen haar. Dichtbij
             (< 12 m) en de speler: alles zoals het was. Resultaat: **GT -2,7 tot -3,7 ms, GPU -1,1 ms** (frame 18,5-18,8 ->
             17,3-17,6 ms); in beeld op 15-30 m geen verschil te zien.)*
-      - [ ] Rest: de onzichtbare mannequin (GASP-AnimBP) van een stilstaande NPC, CharacterMovement/EndOfFrameUpdates,
-            later Mass/'populatie op papier' op afstand
+      - [x] Bewegingscomponent stil bij staand werk (`ew.NPCMoveSleep`) en zweefstand stil
+            *(2026-11-23: meting per onderdeel (`ew.NPCCost` 32/64/128/256): mannequin-animatie ~2,5-3 ms, CharacterMovement
+            2,6 ms, lichaam 0,5-1 ms, actor-tick ~0,3 ms. Staand bezig (aangekomen, niet zittend, op de grond): CharacterMovement
+            tikt niet, wakker bij vertrek/opstaan/teleport; zweefstand (onzichtbaar buiten het geladen gebied): ook mannequin en
+            lichaam stil. Na opwarmen (iedereen op zijn plek): CharacterMovement 2,3-2,6 -> 1,5 ms, echt werk op de game thread
+            ~1-2 ms minder; op de Markt is de GPU de rem, dus de beeldtijd blijft gelijk. 18 van 35 NPC's slapen dan.)*
+      - [ ] Rest: de onzichtbare mannequin (GASP-AnimBP, ~2,5-3 ms) bij staand werk: een lichte AnimBP of single-node-modus
+            voor NPC's die een activiteitslus spelen; EndOfFrameUpdates; later Mass/'populatie op papier' op afstand
 - [x] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
       *(2026-11-07, sessie 15: **bezig** — vorm/variatie in `hattem_houses.py` (techart-agent) en materialen/fotoscans/

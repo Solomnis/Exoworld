@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "ExoworldCore.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
@@ -508,6 +509,8 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAppearanceCommand(
  *   4 = post-process-AnimBP uit op de andere skeletal meshes (gezicht: RigLogic e.d.)
  *   8 = de andere skeletal meshes (gezicht, kleding) tikken niet (pose bevroren)
  *  16 = overige componenten van het uiterlijk (LODSync, enz.) tikken niet
+ *  32 = de onzichtbare mannequin (GASP-AnimBP) tikt niet;  64 = het lichaam (retarget) tikt niet
+ * 128 = CharacterMovement tikt niet;  256 = de NPC-actor zelf (AEWCharacter::Tick) tikt niet
  * 0 = alles terug zoals het was. "ew.NPCCost list" logt de componenten van de eerste NPC (tick aan/uit, interval).
  */
 namespace
@@ -555,6 +558,14 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCCostCommand(
 			AActor* Spawned = App ? App->GetSpawnedActor() : nullptr;
 			if (!Spawned) { continue; }
 			++NPCs;
+			if (!bList)
+			{
+				if (USkeletalMeshComponent* M = It->GetMesh()) { EWCostApply(M, (Mask & 32) != 0, false, -1, false); }
+				if (USkeletalMeshComponent* B = App->GetBodyComponent()) { EWCostApply(B, (Mask & 64) != 0, false, -1, false); }
+				if (UActorComponent* CM = It->FindComponentByClass<UCharacterMovementComponent>()) { EWCostApply(CM, (Mask & 128) != 0, false, -1, false); }
+				const bool bActorTick = !(Mask & 256);
+				if (It->IsActorTickEnabled() != bActorTick) { It->SetActorTickEnabled(bActorTick); }
+			}
 			TInlineComponentArray<UActorComponent*> Comps(Spawned);
 			for (UActorComponent* C : Comps)
 			{

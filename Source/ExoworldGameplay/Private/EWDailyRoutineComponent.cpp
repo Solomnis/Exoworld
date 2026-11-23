@@ -24,7 +24,13 @@
 #include "GameFramework/PlayerController.h"
 #include "NavigationSystem.h"
 #include "TimerManager.h"
+#include "UObject/UObjectIterator.h"
 #include "Navigation/PathFollowingComponent.h"
+
+// Roadmap "NPC's goedkoper op de game thread" (2026-11-23): CharacterMovement kostte op de Markt 2,6 ms voor 35 NPC's, terwijl
+// de meesten stilstaan. Staand bezig (aangekomen, niet zittend): de bewegingscomponent tikt niet; bij vertrek weer aan.
+static TAutoConsoleVariable<bool> CVarEWNPCMoveSleep(TEXT("ew.NPCMoveSleep"), true,
+	TEXT("1 = CharacterMovement van NPC's staat stil terwijl ze staand bezig zijn (aan het werk, praten); 0 = altijd aan."));
 
 UEWDailyRoutineComponent::UEWDailyRoutineComponent()
 {
@@ -289,6 +295,9 @@ void UEWDailyRoutineComponent::EnterOffWorld()
 			Character->SetActorLocation(Here, false, nullptr, ETeleportType::TeleportPhysics);
 		}
 	}
+	// onzichtbaar en alleen verschoven: beweging en animatie (mannequin + lichaam) hoeven niet te tikken (2026-11-23)
+	SleepMovement(true);
+	SetAnimFrozen(true);
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen grond op %s, buiten het geladen gebied (zweefstand)"), *GetOwner()->GetName(),
 		*GetOwner()->GetActorLocation().ToCompactString());
 }
@@ -296,6 +305,8 @@ void UEWDailyRoutineComponent::EnterOffWorld()
 void UEWDailyRoutineComponent::LeaveOffWorld(float SearchAbove)
 {
 	bOffWorld = false;
+	SleepMovement(false);
+	SetAnimFrozen(false);
 	if (AEWCharacter* Character = Cast<AEWCharacter>(GetOwner()))
 	{
 		Character->WaitForGround(SearchAbove);   // op de grond zetten, beweging weer aan
@@ -526,6 +537,67 @@ void UEWDailyRoutineComponent::Arrive()
 	}
 }
 
+void UEWDailyRoutineComponent::SleepMovement(bool bSleep)
+{
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	UCharacterMovementComponent* Move = Character ? Character->GetCharacterMovement() : nullptr;
+	if (!Move || bSleep == bMoveAsleep)
+	{
+		return;
+	}
+	if (bSleep)
+	{
+		Move->StopMovementImmediately();
+	}
+	Move->SetComponentTickEnabled(!bSleep);
+	bMoveAsleep = bSleep;
+}
+
+void UEWDailyRoutineComponent::SetAnimFrozen(bool bFrozen)
+{
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	if (!Character)
+	{
+		return;
+	}
+	if (USkeletalMeshComponent* Mesh = Character->GetMesh())
+	{
+		Mesh->SetComponentTickEnabled(!bFrozen);
+	}
+	if (const UEWAppearanceComponent* App = Character->FindComponentByClass<UEWAppearanceComponent>(); App && App->GetBodyComponent())
+	{
+		App->GetBodyComponent()->SetComponentTickEnabled(!bFrozen);
+	}
+}
+
+void UEWDailyRoutineComponent::RefreshMoveSleep()
+{
+	// staand bezig en op de grond: bewegingscomponent stil (zittend regelt EWSitComponent de beweging; zweefstand apart)
+	if (bOffWorld)
+	{
+		return;
+	}
+	const ACharacter* C = Cast<ACharacter>(GetOwner());
+	const bool bWant = CVarEWNPCMoveSleep.GetValueOnGameThread() && bDoingActivity && !IsSeated() && C && C->GetCharacterMovement()
+		&& (bMoveAsleep || C->GetCharacterMovement()->IsMovingOnGround());
+	SleepMovement(bWant);
+}
+
+static void EWOnMoveSleepChanged(IConsoleVariable*)
+{
+	for (TObjectIterator<UEWDailyRoutineComponent> It; It; ++It)
+	{
+		if (It->GetWorld() && It->GetWorld()->IsGameWorld())
+		{
+			It->RefreshMoveSleep();
+		}
+	}
+}
+static struct FEWMoveSleepHook
+{
+	FEWMoveSleepHook() { CVarEWNPCMoveSleep->SetOnChangedCallback(FConsoleVariableDelegate::CreateStatic(&EWOnMoveSleepChanged)); }
+} GEWMoveSleepHook;
+
 void UEWDailyRoutineComponent::StartActivity()
 {
 	bDoingActivity = true;
@@ -566,6 +638,7 @@ void UEWDailyRoutineComponent::StartActivity()
 		}
 		Prop->Hold(Stop.PropMesh, Hand, Stop.PropAimSocket, Stop.PropOffset);
 	}
+	RefreshMoveSleep();
 	const UAnimSequenceBase* Shown = Seq ? Seq : (bSeated && Stops.IsValidIndex(ActiveStop) ? Stops[ActiveStop].SeatedAnimation.Get() : nullptr);
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint met %s%s%s"), *GetOwner()->GetName(), *GetActivity().ToString(),
 		bSeated ? TEXT(" (zittend)") : TEXT(""), Shown ? *FString::Printf(TEXT(" (%s)"), *Shown->GetName()) : TEXT(""));
@@ -573,6 +646,7 @@ void UEWDailyRoutineComponent::StartActivity()
 
 bool UEWDailyRoutineComponent::StopActivity()
 {
+	SleepMovement(false);
 	bool bWasSeated = false;
 	if (const AEWCharacter* Sitter = Cast<AEWCharacter>(GetOwner()); Sitter && Sitter->GetSit() && Sitter->GetSit()->IsSeated())
 	{
@@ -639,6 +713,7 @@ void UEWDailyRoutineComponent::UnbindMoveFinished()
 
 void UEWDailyRoutineComponent::MoveToActiveStop()
 {
+	SleepMovement(false);
 	APawn* Pawn = Cast<APawn>(GetOwner());
 	AAIController* AI = Pawn ? Cast<AAIController>(Pawn->GetController()) : nullptr;
 	if (!AI || !Stops.IsValidIndex(ActiveStop))
@@ -844,6 +919,7 @@ void UEWDailyRoutineComponent::CaptureRecord(FEWSavedNPC& Out) const
 
 void UEWDailyRoutineComponent::TeleportTo(const FVector& Location, const FRotator& Rotation)
 {
+	SleepMovement(false);
 	AActor* Owner = GetOwner();
 	Owner->SetActorLocationAndRotation(Location, FRotator(0.f, Rotation.Yaw, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
 	if (AEWCharacter* Character = Cast<AEWCharacter>(Owner))
@@ -927,6 +1003,10 @@ static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 			const FVector Target = R->Stops.IsValidIndex(S) ? R->Stops[S].Location : FVector::ZeroVector;
 			const AAIController* AI = Cast<AAIController>(It->GetController());
 			const UEWAppearanceComponent* Look = It->FindComponentByClass<UEWAppearanceComponent>();
+			const ACharacter* Ch = Cast<ACharacter>(*It);
+			const UCharacterMovementComponent* MC = Ch ? Ch->GetCharacterMovement() : nullptr;
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: beweging tikt %d, modus %d, bezig %d"), *It->GetName(),
+				MC && MC->IsComponentTickEnabled() ? 1 : 0, MC ? static_cast<int32>(MC->MovementMode.GetValue()) : -1, R->IsDoingActivity() ? 1 : 0);
 			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(),
 				*It->GetActorLocation().ToCompactString(), *R->GetActivity().ToString(), FVector::Dist2D(It->GetActorLocation(), Target),
 				It->GetVelocity().Size2D(), AI ? TEXT("ja") : TEXT("nee"), AI ? static_cast<int32>(AI->GetMoveStatus()) : -1,

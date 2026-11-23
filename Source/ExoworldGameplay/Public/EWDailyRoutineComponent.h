@@ -163,6 +163,9 @@ public:
 	/** Bij de actieve stop aangekomen (bezig met de activiteit)? */
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	bool HasArrived() const { return bArrived; }
+	bool IsDoingActivity() const { return bDoingActivity; }
+	/** CharacterMovement stil of wakker volgens ew.NPCMoveSleep en de huidige toestand. */
+	void RefreshMoveSleep();
 
 	/**
 	 * Index van de stop die bij dit uur hoort (de laatste met StartHour <= Hour die vandaag geldt; voor de eerste: de
@@ -239,6 +242,11 @@ private:
 	/** > 0: zoveel seconden wachten en dan opnieuw MoveToActiveStop. */
 	float RetryTimer = 0.f;
 	bool bDoingActivity = false;
+	/** CharacterMovement staat stil terwijl hij staand bezig is (ew.NPCMoveSleep, 2026-11-23). */
+	bool bMoveAsleep = false;
+	void SleepMovement(bool bSleep);
+	/** Mannequin en lichaam niet laten tikken (zweefstand: onzichtbaar buiten het geladen gebied). */
+	void SetAnimFrozen(bool bFrozen);
 	bool bArrived = false;
 	/** De lopende beweging gaat naar het (geprojecteerde) einddoel, niet naar een tussendoel. */
 	bool bFinalLeg = false;
