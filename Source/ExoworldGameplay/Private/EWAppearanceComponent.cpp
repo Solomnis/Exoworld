@@ -12,6 +12,9 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "EngineUtils.h"
+#include "UObject/UObjectIterator.h"
+#include "NiagaraComponent.h"
 
 namespace
 {
@@ -19,6 +22,10 @@ namespace
 	constexpr float AnimDetailIntervals[] = { 0.f, 1.f / 30.f, 1.f / 15.f, 0.25f };
 	/** Met ew.NPCAnimInterp: één animatie-update per zoveel frames per animatiedetail (bij 60 fps: 30 / 15 Hz). */
 	constexpr int32 AnimDetailFrames[] = { 1, 2, 4, 1 };
+
+	TAutoConsoleVariable<bool> CVarEWNPCBodyLOD(TEXT("ew.NPCBodyLOD"), true,
+		TEXT("NPC's vanaf animatiedetail 1 (> ew.NPCLODNear): gezicht in het ritme van het lichaam zonder nabewerking, kleding ")
+		TEXT("volgt het lichaam, geen haarsimulatie; uit beeld ook geen haar. 0 = alles elke frame (oud). Geldt bij de volgende detailwissel."));
 
 	TAutoConsoleVariable<bool> CVarEWNPCAnimInterp(TEXT("ew.NPCAnimInterp"), true,
 		TEXT("NPC-animatiedetail 1-2: 1 = elke N frames een update en daartussen interpoleren (voeten glijden niet mee), ")
@@ -128,6 +135,9 @@ void UEWAppearanceComponent::CaptureOriginals(USkeletalMeshComponent* Mesh)
 
 void UEWAppearanceComponent::DestroySpawned()
 {
+	ExtraMeshes.Reset();
+	Grooms.Reset();
+	bGroomsReduced = bGroomsHidden = false;
 	if (BodyComponent)
 	{
 		if (USkeletalMeshComponent* Mesh = GetOwnerMesh())
@@ -272,13 +282,14 @@ bool UEWAppearanceComponent::SetAppearance(int32 Index)
 	// thread elk ~1 ms minder voor 13 NPC's. De speler houdt strands (close-ups).
 	if (GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>())
 	{
-		TInlineComponentArray<UGroomComponent*> Grooms(NewActor);
-		for (UGroomComponent* Groom : Grooms)
+		TInlineComponentArray<UGroomComponent*> NewGrooms(NewActor);
+		for (UGroomComponent* Groom : NewGrooms)
 		{
 			Groom->SetUseCards(true);
 		}
 	}
 	Current = Index;
+	CollectExtras();
 	ApplyAnimDetail();
 	UE_LOG(LogExoworld, Display, TEXT("[EW] uiterlijk: %s (%d)"), *Appearance.Name.ToString(), Index);
 	return true;
@@ -318,6 +329,110 @@ void UEWAppearanceComponent::ApplyAnimDetail()
 		BodyComponent->SetComponentTickIntervalAndCooldown(Wanted);
 		SetExternalRate(BodyComponent, bInterp);
 	}
+	ApplyBodyDetail(bInterp, Wanted);
+}
+
+void UEWAppearanceComponent::CollectExtras()
+{
+	ExtraMeshes.Reset();
+	Grooms.Reset();
+	bGroomsReduced = bGroomsHidden = false;
+	// alleen NPC's (met dagritme): de speler houdt altijd alles
+	if (!SpawnedActor || !BodyComponent || !GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>())
+	{
+		return;
+	}
+	TInlineComponentArray<UActorComponent*> Comps(SpawnedActor);
+	for (UActorComponent* C : Comps)
+	{
+		if (USkeletalMeshComponent* SK = Cast<USkeletalMeshComponent>(C))
+		{
+			// het lichaam zelf en de meshes die het lichaam al als leader volgen (goedkoop) niet
+			if (SK == BodyComponent || SK->LeaderPoseComponent.IsValid())
+			{
+				continue;
+			}
+			FEWExtraMesh E;
+			E.Mesh = SK;
+			E.bOrigPostProcessOff = SK->GetDisablePostProcessBlueprint();
+			E.bOwnAnim = SK->GetAnimInstance() != nullptr;
+			E.OrigInterval = SK->GetComponentTickInterval();
+			if (E.bOwnAnim)
+			{
+				SK->AddTickPrerequisiteComponent(BodyComponent);    // gezicht kopieert de pose van het lichaam
+			}
+			ExtraMeshes.Add(E);
+		}
+		else if (UGroomComponent* G = Cast<UGroomComponent>(C))
+		{
+			Grooms.Add(G);
+		}
+	}
+}
+
+void UEWAppearanceComponent::ApplyBodyDetail(bool bInterp, float Wanted)
+{
+	const int32 Level = CVarEWNPCBodyLOD.GetValueOnGameThread() ? AnimDetail : 0;
+	for (FEWExtraMesh& E : ExtraMeshes)
+	{
+		USkeletalMeshComponent* SK = E.Mesh.Get();
+		if (!SK)
+		{
+			continue;
+		}
+		if (Level == 0)
+		{
+			if (E.bChanged)                                     // terug zoals het uiterlijk het had
+			{
+				if (!E.bOwnAnim)
+				{
+					SK->SetLeaderPoseComponent(nullptr);
+				}
+				SK->SetDisablePostProcessBlueprint(E.bOrigPostProcessOff);
+				SetExternalRate(SK, false);
+				SK->SetComponentTickIntervalAndCooldown(E.OrigInterval);
+				E.bChanged = false;
+			}
+			continue;
+		}
+		if (E.bOwnAnim)
+		{
+			// gezicht: zelfde ritme (en interpolatie) als het lichaam, zonder de dure nabewerking (RigLogic)
+			SK->SetDisablePostProcessBlueprint(true);
+			SK->SetComponentTickIntervalAndCooldown(Wanted);
+			SetExternalRate(SK, bInterp);
+		}
+		else if (!E.bChanged)
+		{
+			// kleding zonder eigen animatie (nabewerking kopieert de pose + correcties): het lichaam als leader volgen
+			SK->SetDisablePostProcessBlueprint(true);
+			SK->SetLeaderPoseComponent(BodyComponent);
+		}
+		E.bChanged = true;
+	}
+	// haar: simulatie (Niagara) uit vanaf detail 1, helemaal stil en onzichtbaar als de NPC niet in beeld is
+	const bool bReduce = Level >= 1, bHide = Level >= 3;
+	if (bReduce != bGroomsReduced || bHide != bGroomsHidden)
+	{
+		for (const TWeakObjectPtr<UGroomComponent>& W : Grooms)
+		{
+			UGroomComponent* G = W.Get();
+			if (!G)
+			{
+				continue;
+			}
+			for (int32 i = 0; UNiagaraComponent* N = G->GetNiagaraComponent(i); ++i)
+			{
+				// alleen (de)activeren: zelf de tick schakelen geeft een ensure in Niagara (IsSolo == tick aan)
+				if (bReduce) { N->Deactivate(); }
+				else { N->Activate(false); }
+			}
+			G->SetVisibility(!bHide, false);
+			G->SetComponentTickEnabled(!bHide);
+		}
+		bGroomsReduced = bReduce;
+		bGroomsHidden = bHide;
+	}
 }
 
 void UEWAppearanceComponent::TickAnimRate(float DeltaSeconds)
@@ -332,6 +447,13 @@ void UEWAppearanceComponent::TickAnimRate(float DeltaSeconds)
 	const float Alpha = 1.f / static_cast<float>(InterpFrames - InterpPhase);
 	DriveExternalRate(GetOwnerMesh(), bUpdate, InterpDelta, Alpha);
 	DriveExternalRate(BodyComponent, bUpdate, InterpDelta, Alpha);
+	for (const FEWExtraMesh& E : ExtraMeshes)
+	{
+		if (E.bOwnAnim)
+		{
+			DriveExternalRate(E.Mesh.Get(), bUpdate, InterpDelta, Alpha);
+		}
+	}
 	if (bUpdate)
 	{
 		InterpDelta = 0.f;
@@ -377,3 +499,128 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAppearanceCommand(
 			UE_LOG(LogExoworld, Display, TEXT("  %s%d %s"), i == Comp->GetCurrentAppearance() ? TEXT("*") : TEXT(" "), i, *Comp->Appearances[i].Name.ToString());
 		}
 	}));
+
+/**
+ * Meetcommando (roadmap "NPC's goedkoper op de game thread", 2026-11-23): zet per onderdeel kosten van alle NPC's (met
+ * dagritme) uit, voor een A/B-meting met Run-ABTest.ps1. Masker (optellen):
+ *   1 = haarsimulatie uit (Niagara-componenten van de grooms gedeactiveerd + niet tikken), haar blijft zichtbaar
+ *   2 = alle grooms verborgen en niet tikken
+ *   4 = post-process-AnimBP uit op de andere skeletal meshes (gezicht: RigLogic e.d.)
+ *   8 = de andere skeletal meshes (gezicht, kleding) tikken niet (pose bevroren)
+ *  16 = overige componenten van het uiterlijk (LODSync, enz.) tikken niet
+ * 0 = alles terug zoals het was. "ew.NPCCost list" logt de componenten van de eerste NPC (tick aan/uit, interval).
+ */
+namespace
+{
+	struct FEWCostOrig { bool bTick = true; bool bVisible = true; bool bPostProcessOff = false; bool bActive = true; };
+	TMap<TWeakObjectPtr<UActorComponent>, FEWCostOrig> GEWCostOrig;
+
+	void EWCostApply(UActorComponent* C, bool bTickOff, bool bHide, int32 PPOff, bool bDeactivate)
+	{
+		FEWCostOrig* O = GEWCostOrig.Find(C);
+		if (!O)
+		{
+			FEWCostOrig N;
+			N.bTick = C->IsComponentTickEnabled();
+			N.bActive = C->IsActive();
+			if (const USceneComponent* SC = Cast<USceneComponent>(C)) { N.bVisible = SC->IsVisible(); }
+			if (const USkeletalMeshComponent* SK = Cast<USkeletalMeshComponent>(C)) { N.bPostProcessOff = SK->GetDisablePostProcessBlueprint(); }
+			O = &GEWCostOrig.Add(C, N);
+		}
+		C->SetComponentTickEnabled(bTickOff ? false : O->bTick);
+		if (USceneComponent* SC = Cast<USceneComponent>(C)) { SC->SetVisibility(bHide ? false : O->bVisible, false); }
+		if (USkeletalMeshComponent* SK = Cast<USkeletalMeshComponent>(C))
+		{
+			if (PPOff >= 0) { SK->SetDisablePostProcessBlueprint(PPOff ? true : O->bPostProcessOff); }
+		}
+		if (bDeactivate) { C->Deactivate(); }
+		else if (O->bActive && !C->IsActive()) { C->Activate(false); }
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCCostCommand(
+	TEXT("ew.NPCCost"),
+	TEXT("ew.NPCCost <masker>|list - meetcommando: kosten van NPC-onderdelen uitzetten (1 haarsimulatie, 2 haar weg, 4 gezicht-")
+	TEXT("postprocess, 8 andere meshes niet tikken, 16 overige componenten niet tikken; 0 = terug)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World) { return; }
+		const bool bList = Args.Num() > 0 && Args[0] == TEXT("list");
+		const int32 Mask = (!bList && Args.Num() > 0) ? FCString::Atoi(*Args[0]) : 0;
+		int32 NPCs = 0, Grooms = 0, Niagara = 0, Meshes = 0, Others = 0;
+		for (TActorIterator<ACharacter> It(World); It; ++It)
+		{
+			if (!It->FindComponentByClass<UEWDailyRoutineComponent>()) { continue; }
+			const UEWAppearanceComponent* App = It->FindComponentByClass<UEWAppearanceComponent>();
+			AActor* Spawned = App ? App->GetSpawnedActor() : nullptr;
+			if (!Spawned) { continue; }
+			++NPCs;
+			TInlineComponentArray<UActorComponent*> Comps(Spawned);
+			for (UActorComponent* C : Comps)
+			{
+				if (bList && NPCs == 1)
+				{
+					UE_LOG(LogExoworld, Display, TEXT("[EW] NPCCost %s: %s (%s) tick %d interval %.3f actief %d"), *It->GetName(),
+						*C->GetName(), *C->GetClass()->GetName(), C->IsComponentTickEnabled() ? 1 : 0, C->GetComponentTickInterval(),
+						C->IsActive() ? 1 : 0);
+					if (const USkeletalMeshComponent* SK = Cast<USkeletalMeshComponent>(C))
+					{
+						const USkinnedMeshComponent* Leader = SK->LeaderPoseComponent.Get();
+						const UAnimInstance* AI = SK->GetAnimInstance();
+						const UAnimInstance* PP = SK->GetPostProcessInstance();
+						UE_LOG(LogExoworld, Display, TEXT("[EW] NPCCost    leader %s, anim %s, postprocess %s, modus %d, URO %d"),
+							Leader ? *Leader->GetName() : TEXT("-"), AI ? *AI->GetClass()->GetName() : TEXT("-"),
+							PP ? *PP->GetClass()->GetName() : TEXT("-"), static_cast<int32>(SK->GetAnimationMode()),
+							SK->bEnableUpdateRateOptimizations ? 1 : 0);
+					}
+				}
+				if (bList) { continue; }
+				if (UGroomComponent* G = Cast<UGroomComponent>(C))
+				{
+					++Grooms;
+					EWCostApply(G, (Mask & 3) != 0, (Mask & 2) != 0, -1, false);
+					for (int32 i = 0; UNiagaraComponent* N = G->GetNiagaraComponent(i); ++i)
+					{
+						++Niagara;
+						if (Mask & 3) { N->Deactivate(); } else { N->Activate(false); }   // geen tick schakelen (Niagara-ensure)
+					}
+				}
+				else if (C->IsA<UNiagaraComponent>())
+				{
+					continue;                                       // hoort bij een groom (hierboven)
+				}
+				else if (USkeletalMeshComponent* SK = Cast<USkeletalMeshComponent>(C))
+				{
+					if (SK == App->GetBodyComponent()) { continue; }
+					++Meshes;
+					EWCostApply(SK, (Mask & 8) != 0, false, (Mask & 4) ? 1 : 0, false);
+				}
+				else
+				{
+					++Others;
+					EWCostApply(C, (Mask & 16) != 0, false, -1, false);
+				}
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ew.NPCCost %s: %d NPC's, %d grooms (%d Niagara), %d andere meshes, %d overige"),
+			bList ? TEXT("list") : *FString::FromInt(Mask), NPCs, Grooms, Niagara, Meshes, Others);
+	}));
+
+// ew.NPCBodyLOD meteen laten gelden (A/B in één run), niet pas bij de volgende detailwissel
+static void EWOnBodyLODChanged(IConsoleVariable*)
+{
+	for (TObjectIterator<UEWAppearanceComponent> It; It; ++It)
+	{
+		if (It->GetWorld() && It->GetWorld()->IsGameWorld())
+		{
+			It->ReapplyAnimDetail();
+		}
+	}
+}
+static struct FEWBodyLODHook
+{
+	FEWBodyLODHook()
+	{
+		CVarEWNPCBodyLOD->SetOnChangedCallback(FConsoleVariableDelegate::CreateStatic(&EWOnBodyLODChanged));
+	}
+} GEWBodyLODHook;

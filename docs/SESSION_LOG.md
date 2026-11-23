@@ -4,6 +4,23 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 41 (vervolg): NPC's goedkoper (gezicht, kleding, haar op afstand)
+- Roadmap "NPC's goedkoper op de game thread". Nieuw meetcommando `ew.NPCCost <masker>|list` (EWAppearanceComponent.cpp).
+  `list`: een NPC-uiterlijk = Body (retarget-AnimBP + 'Cinematic'-nabewerking), Face (Face_AnimBP + RigLogic-nabewerking),
+  Torso en Feet (geen AnimBP, alleen een nabewerking die de pose kopieert), Legs (leader = Body), 6 grooms (alleen Hair
+  met Niagara-simulatie), LODSync. Alles behalve Body tikte elke frame, ook uit beeld (Body: 0,25 s).
+- Meting Markt per onderdeel (één run): sim uit GT -0,8/GPU -0,4; haar weg -2,3/-1,7; gezichtsnabewerking uit -2,0/-0,5;
+  gezicht+kleding stil -4,9/-1,0; alles -6,0/-2,2 ms (ruis tussen twee basisstukken ~1,3 ms GT).
+- Oplossing (`CollectExtras`/`ApplyBodyDetail`, cvar `ew.NPCBodyLOD`, direct actief via een cvar-callback): vanaf
+  animatiedetail 1 (> 12 m) gezicht zonder nabewerking in hetzelfde ritme + interpolatie als het lichaam (tick na het
+  lichaam), romp/voeten leader = lichaam zonder nabewerking, Niagara van het haar gedeactiveerd; detail 3 (uit beeld) ook
+  grooms onzichtbaar en stil. Detail 0 zet alles terug. Alleen NPC's met dagritme.
+- Resultaat (nieuw/oud/nieuw/oud): GT 14,28/17,94/15,04/16,94, GPU 15,71/16,86/15,90/16,88, frame 17,28/18,82/17,55/18,52 ms.
+  Ingezoomd op NPC's op 15-30 m: geen verschil.
+- **Les:** de Niagara-tick zelf schakelen geeft een ensure (`IsSolo() == IsComponentTickEnabled()`): alleen
+  Activate/Deactivate. **Les:** de GPU-basis op de Markt was in de vorige run 18,5 ms en nu 15,7: tussen runs is het
+  ruis; alleen A/B binnen één run vergelijken. csv_segments.py toont nu ook game thread (GT) en render thread (RT).
+
 ## 2026-11-23 — Sessie 41: gehuchten en losse erven buiten de muur
 - Roadmap "Meer huizen en gehuchten buiten het centrum" opgedeeld in a-e (plekken en regels: `docs/research/GEHUCHTEN_1535.md`).
 - a. `hattem_farm.py`: keuterijen SM_Boerderij_D (13 x 7,5) en E (10,5 x 6,8), smallere deeldeur (2,6/2,2 m, deur 2,9 m hoog),

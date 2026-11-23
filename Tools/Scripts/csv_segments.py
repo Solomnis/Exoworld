@@ -56,10 +56,15 @@ def main():
     gpu_cols = [k for k in h if k.startswith("GPU/")]
     print(f"{len(segs)} stukken")
     base = None
+    gbase = None
     for n, s in enumerate(segs):
         name = names[n] if n < len(names) else f"stuk {n}"
         g = st.median(v for v in (f(data[i], "GPUTime") for i in s) if v is not None)
         fr = st.median(v for v in (f(data[i], "FrameTime") for i in s) if v is not None)
+        gtv = [v for v in (f(data[i], "GameThreadTime") for i in s) if v is not None]
+        rtv = [v for v in (f(data[i], "RenderThreadTime") for i in s) if v is not None]
+        gt, rt = (st.median(gtv) if gtv else 0.0), (st.median(rtv) if rtv else 0.0)
+        gbase = gbase if gbase is not None else gt
         base = base if base is not None else g
         costs = []
         for k in gpu_cols:
@@ -67,7 +72,8 @@ def main():
             if vals:
                 costs.append((st.median(vals), k))
         costs = sorted(costs, reverse=True)[:top]
-        print(f"{name:<12} {len(s):5d} b  GPU {g:6.2f} ms ({g - base:+.2f})  frame {fr:6.2f}  "
+        print(f"{name:<12} {len(s):5d} b  GPU {g:6.2f} ms ({g - base:+.2f})  frame {fr:6.2f}  GT {gt:5.2f} ({gt - gbase:+.2f})"
+              f"  RT {rt:5.2f}  "
               + "  ".join(f"{k[4:]} {v:.2f}" for v, k in costs))
 
 

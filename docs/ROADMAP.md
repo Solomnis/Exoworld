@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** afgeronde punten (ronde bij 3-4).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** afgeronde punten (ronde bij 3-4).
 - [ ] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
 - [ ] **M** *(2026-11-23, mortel)* De metselaar schept naast de mortelbak, niet erin (staat 1 m van het midden, de beweging
@@ -174,15 +174,22 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** afgeronde
       animaties per stop of korte wissels), en ze laten reageren als er een koper voor de kraam staat.
 - [ ] **L** *(2026-11-23, Markt)* Kopers stoppen 50-75 cm naast hun plek (navmesh rond de tafel): plek iets verder van de
       tafel of kleinere agentstraal bij aankomst.
-- [ ] **M** *(2026-11-23, gehuchten)* Haarsimulatie (groom, Niagara) loopt door bij NPC's op honderden meters: met de 6
+- [x] **M** *(2026-11-23, gehuchten)* Haarsimulatie (groom, Niagara) loopt door bij NPC's op honderden meters: met de 6
       gehuchtbewoners verborgen daalt NiagaraGPUSimulation op de Markt van 1,54 naar 1,26 ms. Groom-simulatie uit
       buiten ~30 m (of bij NPC-LOD 2+). Ook gezien: de Markt-meting was vanochtend 16,0 ms GPU en nu 18,5 (andere run,
       meetruis kan tot ~7 fps zijn): A-B in één run doen om dat uit te sluiten.
+      *(2026-11-23: opgelost met `ew.NPCBodyLOD` (roadmap "NPC's goedkoper"); de 18,5 ms was meetruis: een latere run gaf
+      voor dezelfde basis 15,7-16,9 ms.)*
 - [ ] **M** *(2026-11-23, gehuchten)* Het boerderijmodel (v1, 2.100-3.400 driehoeken) is veel eenvoudiger dan de huizen in de
       stad (geen fotoscans op leem/riet van dichtbij, strak strodak, keien als grijze strook): boerderij v3 met dezelfde
       bouwset-aanpak als de stadshuizen, varianten per erf (schuur, bakhuis, schaapskooi).
 - [ ] **L** *(2026-11-23, gehuchten)* Nieuwstad krijgt 3 van de 5 erven en Steeg geen: daar loopt op onze kaart geen weg
       (alleen een stompje bij de Nieuwstadpoort). Oude zandwegen toevoegen (TMK 1850) en daarna de generator opnieuw.
+- [ ] **M** *(2026-11-23, NPC-LOD)* De overgang op 12 m (romp/voeten van eigen nabewerking naar leader = lichaam, en
+      terug) is niet van dichtbij bekeken: een NPC naar je toe laten lopen en kijken of de kleding verspringt; zo ja, een
+      marge (aan bij 13 m, uit bij 11 m) of de wissel alleen als de NPC niet in beeld is.
+- [ ] **L** *(2026-11-23, meten)* Tussen losse runs schommelt de GPU-basis op de Markt 15,7-18,8 ms: Run-ABTest.ps1 laten
+      opwarmen (shaders/streaming) of een vaste referentievariant vooraan, zodat runs onderling te vergelijken zijn.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -901,6 +908,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       15 ticks per NPC, waarvan 6 groom). Met 29 NPC's zit de Markt op 14-15 ms game thread: weinig ruimte voor meer drukte.
       Onderzoeken: waar de animatietijd van een stilstaande NPC zit (GASP-AnimBP van de onzichtbare mannequin naast de
       activiteitslus?), groom-ticks, en later Mass/'populatie op papier' voor mensen op afstand.
+      - [x] Meten per onderdeel (`ew.NPCCost <masker>|list`) en gezicht/kleding/haar op afstand goedkoper (`ew.NPCBodyLOD`)
+            *(2026-11-23: elke NPC tikte gezicht (eigen AnimBP + RigLogic-nabewerking), romp en voeten (nabewerking die de
+            pose kopieert) en 6 grooms elke frame, ook ver weg en uit beeld; alleen het lichaam volgde de NPC-LOD.
+            Meting op de Markt (35 NPC's, A/B in één run): gezicht+kleding stil -4,9 ms GT, haar weg -2,3 GT/-1,7 GPU,
+            gezichtsnabewerking -2,0 GT. Nu vanaf 12 m: gezicht in het ritme van het lichaam (zelfde interpolatie) zonder
+            nabewerking, romp/voeten volgen het lichaam als leader, haarsimulatie uit; uit beeld ook geen haar. Dichtbij
+            (< 12 m) en de speler: alles zoals het was. Resultaat: **GT -2,7 tot -3,7 ms, GPU -1,1 ms** (frame 18,5-18,8 ->
+            17,3-17,6 ms); in beeld op 15-30 m geen verschil te zien.)*
+      - [ ] Rest: de onzichtbare mannequin (GASP-AnimBP) van een stilstaande NPC, CharacterMovement/EndOfFrameUpdates,
+            later Mass/'populatie op papier' op afstand
 - [x] **Alle huizen herzien** (behalve de kerk; die alleen nog glas-in-lood): realistischer en gedetailleerder
       (zie ook "Gebouwen realistischer (v2)")
       *(2026-11-07, sessie 15: **bezig** — vorm/variatie in `hattem_houses.py` (techart-agent) en materialen/fotoscans/

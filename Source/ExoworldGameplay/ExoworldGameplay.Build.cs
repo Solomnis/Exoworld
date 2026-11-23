@@ -26,6 +26,7 @@ public class ExoworldGameplay : ModuleRules
 			"AIModule",
 			"NavigationSystem",
 			"HairStrandsCore",
+			"Niagara",
 			"Json",
 			"InputCore"
 		});

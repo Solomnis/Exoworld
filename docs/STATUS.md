@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-23) **NPC's goedkoper:** NPC's verder dan 12 m werken nu hun gezicht en kleding in hetzelfde ritme bij als hun
+  lichaam en hun haar beweegt niet meer mee; uit beeld wordt hun haar niet bijgewerkt. Op de Markt: ~3 ms minder op de
+  processor en ~1 ms minder op de grafische kaart. Van dichtbij (< 12 m) verandert er niets. Let eens op als iemand naar
+  je toe loopt: verspringt de kleding rond 12 m? Vergelijken: `ew.NPCBodyLOD 0` (oud) / `1` (nieuw).
 - (2026-11-23) **Gehuchten buiten de stad** (zie `docs/lookdev/gehuchten_spel.jpg` en het plan `gehuchten_plan.jpg`): 23 nieuwe
   erven, los om elkaar heen, met de deeldeuren naar de weg. **Zandkamp 40** staat op het adres (boerderij met hooiberg,
   moestuin, put, kar; een pad naar de Dorpsweg). Verder: Het Dorp (lint langs de Dorpsweg), Gaedsberg (west), Duister
@@ -346,6 +350,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 41, vervolg):** "NPC's goedkoper op de game thread" stap 1 klaar (alleen C++: EWAppearanceComponent
+`CollectExtras`/`ApplyBodyDetail`, cvar `ew.NPCBodyLOD`, meetcommando `ew.NPCCost <masker>|list`; csv_segments.py toont nu GT/RT).
+Meten: `Run-ABTest.ps1 -Cam "5500 1200 700 -8 -90 75" -Time "9.5 0" -Variants "nieuw=ew.NPCBodyLOD 1|oud=ew.NPCBodyLOD 0|..."`.
+Verfijn-teller 3: **volgende is een verfijnronde** (H-punten eerst: losse schop/zaag op de werf, naadloze werklussen), daarna
+de rest van "NPC's goedkoper" (mannequin/GASP).
 **Stand 2026-11-23 (sessie 41):** **Meer huizen en gehuchten** klaar (stap e, Melatenhuis/versterkt huis/veerhuis, staat
 als 'later'). Opnieuw, in volgorde: `blender -b --factory-startup -P Tools/Blender/generators/hattem_farm.py` -> `Export-BlenderAssets.ps1
 -Path Art\Blender\Era1500\Architecture\Hattem_Boerderijen.blend` -> `python Tools/Terrain/build_hattem_gehuchten.py` (schrijft

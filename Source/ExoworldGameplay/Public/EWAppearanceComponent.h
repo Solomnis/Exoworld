@@ -76,10 +76,16 @@ public:
 	 * verouderde pose toont.
 	 */
 	void SetAnimDetail(int32 Level);
+	/** Detail opnieuw toepassen (na het wisselen van ew.NPCBodyLOD / ew.NPCAnimInterp). */
+	void ReapplyAnimDetail() { ApplyAnimDetail(); }
 	int32 GetAnimDetail() const { return AnimDetail; }
 
 	/** Elke frame aanroepen (NPC's): bij detail 1-2 kiest dit per frame animatie-update of interpolatie (ew.NPCAnimInterp). */
 	void TickAnimRate(float DeltaSeconds);
+
+	/** Het gespawnde uiterlijk (MetaHuman-actor) en het lichaam daarin; nullptr bij de mannequin. */
+	AActor* GetSpawnedActor() const { return SpawnedActor; }
+	USkeletalMeshComponent* GetBodyComponent() const { return BodyComponent; }
 
 	/** Is het zichtbare lichaam (of, zonder uiterlijk, de mannequin) kort geleden gerenderd? */
 	bool WasRecentlyRendered(float Tolerance) const;
@@ -105,6 +111,27 @@ private:
 	TObjectPtr<USkeletalMeshComponent> BodyComponent;
 
 	TSharedPtr<FStreamableHandle> PendingLoad;
+
+	/**
+	 * Andere meshes en haar van het uiterlijk (2026-11-23, roadmap "NPC's goedkoper op de game thread"): gezicht en kleding
+	 * tikten elke frame, ook ver weg of uit beeld. Per animatiedetail (ApplyBodyDetail): gezicht in het ritme van het
+	 * lichaam zonder gezichtsnabewerking, kleding die via een nabewerking de pose kopieert volgt het lichaam als leader,
+	 * haarsimulatie uit vanaf detail 1, haar onzichtbaar en stil bij detail 3 (niet in beeld).
+	 */
+	struct FEWExtraMesh
+	{
+		TWeakObjectPtr<USkeletalMeshComponent> Mesh;
+		bool bOrigPostProcessOff = false;
+		bool bOwnAnim = false;          // eigen AnimInstance (gezicht): extern ritme; anders (kleding) leader = lichaam
+		float OrigInterval = 0.f;
+		bool bChanged = false;
+	};
+	TArray<FEWExtraMesh> ExtraMeshes;
+	TArray<TWeakObjectPtr<class UGroomComponent>> Grooms;
+	bool bGroomsReduced = false;
+	bool bGroomsHidden = false;
+	void CollectExtras();
+	void ApplyBodyDetail(bool bInterp, float Wanted);
 
 	int32 Current = -1;
 	int32 AnimDetail = 0;
