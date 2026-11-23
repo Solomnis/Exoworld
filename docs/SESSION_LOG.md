@@ -4,6 +4,21 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 41 (vervolg 2): verfijnronde 1
+- Teller stond op 3: verfijnronde, H-punten eerst.
+- Werf: zaag uit SM_Erf_Zaagbok (erf_1535.py -> export -> import), losse Prop_Schop uit LAYOUT["werf"].
+- Naadloze lussen: nieuw `Tools/Animation/make_loop.py` (BVH; houdingsverschil over alle gewrichten op i en j en 2 beelden
+  ervoor/erna, langere lus licht voorkeur, 10 beelden slerp-overvloeien naar de beelden vóór i). zagen_02L 102..229 (4,27 s),
+  schoffelen_02L 106..213 (3,6 s), mortel_02L 71..226 (5,2 s); knippunt 1,0-1,4 graden, naad 0,02-0,03 graden.
+  Keten: bvh_to_fbx -> setup_kimodo_retarget --only ...L -> kimodo_grip (zagen standaard, schoffelen/mortel --hand both --wrist 0).
+- Metselaar: plek aan de lange kant van de mortelbak (0,75 m), Erf_Mortelbak zonder navmesh-invloed. Bleef toch 54 cm te
+  vroeg staan. **Les:** `MoveToLocation(..., bStopOnOverlap=true)` telt de capsulestraal (~34 cm) op bij de aankomststraal
+  (20 cm): daarom stopten alle werk- en marktplekken ~50 cm te vroeg. Nu voor precieze plekken (< 60 cm, laatste stuk,
+  geen bank) zonder overlap-stop: metselaar 14 cm, kramers 16-38 cm, timmerman 46 cm (was 69; zaagbok in de weg).
+- **Les:** werf-NPC's verschijnen bij het laden op de Markt en lopen ~3 min naar de werf: opnames pas na ~220 s (ew.NPCInfo
+  laat zien waar ze zijn).
+- Gezien: de mortelbeweging zelf is rechtop met de handen naast elkaar (schop dwars); nieuw verfijnpunt.
+
 ## 2026-11-23 — Sessie 41 (vervolg): NPC's goedkoper (gezicht, kleding, haar op afstand)
 - Roadmap "NPC's goedkoper op de game thread". Nieuw meetcommando `ew.NPCCost <masker>|list` (EWAppearanceComponent.cpp).
   `list`: een NPC-uiterlijk = Body (retarget-AnimBP + 'Cinematic'-nabewerking), Face (Face_AnimBP + RigLogic-nabewerking),

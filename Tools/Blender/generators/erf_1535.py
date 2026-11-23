@@ -509,14 +509,7 @@ def zaagbok():
         balk(a, (x, 0.0, 0.4), (x, 0.0, 0.62), 0.05, 0.05, "MI_HoutGrijs", wob=0.4, up=(1, 0, 0))
     zb = 0.9
     balk(a, (-1.6, 0.0, zb), (1.6, 0.02, zb), 0.2, 0.2, "MI_Eiken", wob=0.5, up=(0, 0, 1))
-    # handzaag op de balk
-    blade = bm_hull([(x, y, 0.0) for x, y in ((-0.35, -0.065), (-0.35, 0.065), (0.3, 0.035), (0.3, -0.035))] +
-                    [(x, y, 0.002) for x, y in ((-0.35, -0.065), (-0.35, 0.065), (0.3, 0.035), (0.3, -0.035))])
-    xf(blade, (0.25, 0.0, zb + 0.105), rz=0.25)
-    a.add("MI_IJzer", blade, "zacht")
-    hx, hy = 0.25 - 0.4 * math.cos(0.25), -0.4 * math.sin(0.25)
-    balk(a, (hx + 0.06 * math.cos(0.25), hy + 0.06 * math.sin(0.25), zb + 0.12), (hx - 0.08 * math.cos(0.25), hy - 0.08 * math.sin(0.25), zb + 0.12),
-         0.11, 0.03, "MI_Eiken", wob=0.2, up=(0, 0, 1))
+    # 2026-11-23 (verfijnronde): geen handzaag meer op de balk; de timmerman houdt de zaag vast (anders twee zagen)
     a.add("MI_Stro", blob((0.1, 0.05, -0.01), 0.45, 0.3, 0.025, seg=14, rings=5, amp=0.35, seed=2.0), "zacht")   # zaagsel
     a.ucx_box(-1.6, 1.6, -0.38, 0.38, 0.0, 1.0)
     a.done()

@@ -62,9 +62,9 @@ ZONDAG, WERKDAG = 1, 0b1111110
 SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
 # Eigen animaties uit Kimodo (tekst -> beweging, Tools/Animation + setup_kimodo_retarget.py; roadmap "Eigen animaties maken")
 KIMODO = "/Game/Exoworld/Shared/Animations/Kimodo"
-ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02"
-SCHOFFEL_ANIM = f"{KIMODO}/AS_KM_schoffelen_02"   # handen het vaakst op vaste afstand (55 +- 6 cm), 0,6 Hz
-MORTEL_ANIM = f"{KIMODO}/AS_KM_mortel_02"        # 00 werkte op heuphoogte (rechtop); 02 buigt naar de lage kalkbak (handen tot 59 cm)
+ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02L"
+SCHOFFEL_ANIM = f"{KIMODO}/AS_KM_schoffelen_02L"   # handen het vaakst op vaste afstand (55 +- 6 cm), 0,6 Hz
+MORTEL_ANIM = f"{KIMODO}/AS_KM_mortel_02L"        # 00 werkte op heuphoogte (rechtop); 02 buigt naar de lage kalkbak (handen tot 59 cm)
 SMID_AFSTAND = 50.0
 # Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None[, verschuiving (x, y, z) cm]). Verschuiving in
 # het assenstelsel van het model (Z = steel/duimkant, X = van de handpalm af). Zie UEWHeldPropComponent.
@@ -393,7 +393,11 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     balken, kraan = (201481.0, 498692.2), (201503.4, 498703.2)
     pauze_a, pauze_b, pauze_c = (201485.0, 498694.2), (201486.2, 498693.4), (201485.4, 498692.9)   # tussen tonnen en kar
     steen = (201494.6, 498689.4)                                   # de derde stapel, het dichtst bij de werf
-    metsel_spot, steen_spot = toward(mortel, werf_c, 1.0), toward(steen, werf_c, 1.6)   # stapel 1,2 x 0,9 m
+    steen_spot = toward(steen, werf_c, 1.6)                       # stapel 1,2 x 0,9 m
+    # 2026-11-23 (verfijnronde): eerst 1,0 m van het midden in de richting van de werf: hij schepte naast de bak (de beweging
+    # reikt ~60 cm). Mortelbak 1,6 x 0,8 m langs lokaal X (yaw 38): nu aan de lange kant (lokaal +Y = werfkant), 0,75 m van
+    # het midden, zodat het blad in de bak komt.
+    metsel_spot = local(mortel, 38.0, 0.0, 0.75)
     # zaagbok: 3,2 m lang langs lokaal X (yaw 26,6), 0,76 m breed -> de timmerman staat opzij (lokaal -Y, naar de werf)
     timmer_spot = local(zaagbok, 26.6, 0.0, -SMID_AFSTAND / 100.0)
     balk_spot = local(balken, 14.0, 0.0, 1.35)                     # balkstapel 4,6 x 1,6 m: opzij, niet aan de kop

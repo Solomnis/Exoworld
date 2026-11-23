@@ -712,7 +712,11 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 	CurrentGoal = Goal;
 
 	bRequestingMove = true;
-	const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Goal, bOnNav ? GetTargetRadius() : 50.f, true, true, false, false);
+	// 2026-11-23 (verfijnronde): met bStopOnOverlap telt de capsulestraal (~34 cm) mee met de aankomststraal: werkplekken
+	// (straal 20 cm) werden 54 cm te vroeg bereikt (metselaar naast de mortelbak, tuinvrouw, kopers op de Markt). Voor het
+	// laatste stuk naar een precieze plek dus zonder overlap-stop.
+	const bool bPrecise = bOnNav && !OnVia() && !SeatGoal.IsValid() && GetTargetRadius() < 60.f;
+	const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Goal, bOnNav ? GetTargetRadius() : 50.f, !bPrecise, true, false, false);
 	bRequestingMove = false;
 
 	switch (Result)

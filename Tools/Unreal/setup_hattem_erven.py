@@ -60,7 +60,7 @@ LAYOUT = {
         ("Prop_Ton", 201483.3, 498696.3, 40.0, {}),
         ("Prop_Bank", 201480.4, 498695.0, 14.0, {}),                 # praatkring op de balken, met een ton bier
         ("Prop_Kuip", 201494.6, 498695.4, 0.0, {}),
-        ("Prop_Schop", 201492.3, 498691.1, 70.0, {}),
+        # 2026-11-23: geen losse schop meer; de metselaar schept met zijn eigen schop (anders twee schoppen)
         ("Prop_Hakblok", 201486.0, 498697.8, 0.0, {}),
     ],
     # §2 boomgaard (appelbomen uit de scatter), kippenren, bijenschans; moestuin; varkenshof; wal
@@ -265,7 +265,9 @@ def spawn(name, x, y, ang, extra):
         a.set_actor_scale3d(unreal.Vector(*s))
     if extra.get("step"):
         a.static_mesh_component.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_YES)
-    if name == "Erf_Hekje":
+    # 2026-11-23 (verfijnronde): ook de lage mortelbak (30 cm): de navmesh hield de metselaar 54 cm van zijn plek, ~1,2 m van
+    # het midden van de bak, zodat zijn schop naast de bak schepte
+    if name in ("Erf_Hekje", "Erf_Mortelbak"):
         # 2026-11-23: het open hekje (horde 35 graden open) sloot de navmesh af: de moestuin was een eiland en de tuinvrouw
         # bleef buiten staan (gezien met 'show Navigation'). Botsing blijft (stijlen), alleen niet meer voor de navmesh.
         a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)

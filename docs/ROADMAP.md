@@ -149,19 +149,24 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** afgeronde punten (ronde bij 3-4).
-- [ ] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
+- [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
-- [ ] **M** *(2026-11-23, mortel)* De metselaar schept naast de mortelbak, niet erin (staat 1 m van het midden, de beweging
+      *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
+- [x] **M** *(2026-11-23, mortel)* De metselaar schept naast de mortelbak, niet erin (staat 1 m van het midden, de beweging
       reikt maar ~60 cm): plek dichter bij de bak of de bak op zijn reikwijdte; het blad in de mortel laten zakken.
+      *(2026-11-23, verfijnronde: plek aan de lange kant 0,75 m van het midden, mortelbak telt niet mee voor de navmesh, en stoppen zonder capsule-overlap (zie hieronder): staat nu 14 cm van zijn plek, vlak bij de bak. De beweging zelf schept nog niet in de bak: nieuw punt hieronder.)*
 - [ ] **M** *(2026-11-23, Kimodo-keten)* Varianten kiezen ging met losse metingen (handafstand, ritme, hoogte): die in
       `preview_motion.py` zetten (getallen onder de strip), zodat kiezen één blik is.
-- [ ] **L** *(2026-11-23, schoffelen)* De tuinvrouw stopt 52 cm van haar plek (navmesh rond de bedden), zelfde als bij de
+- [x] **L** *(2026-11-23, schoffelen)* De tuinvrouw stopt 52 cm van haar plek (navmesh rond de bedden), zelfde als bij de
       Markt; samen oplossen.
-- [ ] **H** *(2026-11-23, zagen)* Er ligt nog een zaag op de zaagbok (SM_Erf_Zaagbok) terwijl de timmerman er een vasthoudt:
+      *(2026-11-23, verfijnronde: oorzaak was `MoveToLocation(..., bStopOnOverlap = true)`: de capsulestraal (~34 cm) telde op bij de aankomststraal van 20 cm. Voor precieze plekken nu zonder overlap-stop (EWDailyRoutineComponent.cpp).)*
+- [x] **H** *(2026-11-23, zagen)* Er ligt nog een zaag op de zaagbok (SM_Erf_Zaagbok) terwijl de timmerman er een vasthoudt:
       de zaag uit de zaagbok halen, of hem alleen tonen als niemand zaagt.
-- [ ] **H** *(2026-11-23, zagen; geldt ook voor schoffelen en mortel)* De animatie is 8 s en geen naadloze lus: zoek in `AS_KM_zagen_02` twee gelijke houdingen
+      *(2026-11-23, verfijnronde: zaag uit SM_Erf_Zaagbok (erf_1535.py); in het spel bekeken.)*
+- [x] **H** *(2026-11-23, zagen; geldt ook voor schoffelen en mortel)* De animatie is 8 s en geen naadloze lus: zoek in `AS_KM_zagen_02` twee gelijke houdingen
       (rond een slag) en knip/overvloei daar (algemeen in de Kimodo-keten, voor alle werklussen).
+      *(2026-11-23, verfijnronde: `Tools/Animation/make_loop.py` zoekt de twee best passende houdingen (ook 2 beelden ervoor/erna) en laat 0,33 s overvloeien: zagen 4,3 s, schoffelen 3,6 s, mortel 5,2 s; verschil op het knippunt 1,0-1,4 graden, naad 0,02-0,03 graden. AS_KM_*_02L in setup_npcs.py.)*
 - [ ] **M** *(2026-11-23, zagen)* Er ligt geen plank: hij zaagt in de balk zelf (blad zakt een paar cm in het hout). Een
       plank op de zaagbok die over het eind steekt, en de zaagsnede daar.
 - [ ] **M** *(2026-11-23, zagen)* Tempo rustig (~0,7 slagen/s; echt zagen ~1-1,5): opnieuw genereren met "quickly"/
@@ -172,8 +177,9 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** afgeronde
       de CPU met veel geheugen of op een grotere kaart): als bewegingen vaak niet bij de zin passen, dit eerst nagaan.
 - [ ] **M** *(2026-11-23, Markt)* Kramers spelen de hele dag één praat- of armen-over-elkaar-lus: afwisselen (meerdere
       animaties per stop of korte wissels), en ze laten reageren als er een koper voor de kraam staat.
-- [ ] **L** *(2026-11-23, Markt)* Kopers stoppen 50-75 cm naast hun plek (navmesh rond de tafel): plek iets verder van de
+- [x] **L** *(2026-11-23, Markt)* Kopers stoppen 50-75 cm naast hun plek (navmesh rond de tafel): plek iets verder van de
       tafel of kleinere agentstraal bij aankomst.
+      *(2026-11-23, verfijnronde: zelfde oorzaak en oplossing; kramers staan nu 16-38 cm van hun plek.)*
 - [x] **M** *(2026-11-23, gehuchten)* Haarsimulatie (groom, Niagara) loopt door bij NPC's op honderden meters: met de 6
       gehuchtbewoners verborgen daalt NiagaraGPUSimulation op de Markt van 1,54 naar 1,26 ms. Groom-simulatie uit
       buiten ~30 m (of bij NPC-LOD 2+). Ook gezien: de Markt-meting was vanochtend 16,0 ms GPU en nu 18,5 (andere run,
@@ -190,6 +196,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** afgeronde
       marge (aan bij 13 m, uit bij 11 m) of de wissel alleen als de NPC niet in beeld is.
 - [ ] **L** *(2026-11-23, meten)* Tussen losse runs schommelt de GPU-basis op de Markt 15,7-18,8 ms: Run-ABTest.ps1 laten
       opwarmen (shaders/streaming) of een vaste referentievariant vooraan, zodat runs onderling te vergelijken zijn.
+- [ ] **M** *(2026-11-23, mortel)* De mortelbeweging (Kimodo mortel_02) schept niet in de bak: de handen blijven naast elkaar
+      op heuphoogte (heup 1,05 -> 0,95 m, linkerhand tot 0,52 m), dus de schop staat dwars. Opnieuw genereren met de steel naar
+      voren ("pulls the shovel through a low trough in front of him, left hand forward on the handle") en kiezen op de lijn
+      tussen de handen (naar voren, niet opzij).
+- [ ] **L** *(2026-11-23, zagen)* De timmerman stopt 46 cm van zijn plek (de zaagbok zelf zit in de weg): plek een paar cm
+      verder van de balk.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 

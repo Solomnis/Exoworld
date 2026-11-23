@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-23) **Verfijnronde 1:** op de werf ligt geen tweede zaag of schop meer, en zagen, schoffelen en mortel mengen
+  zijn nu naadloze lussen (geen sprong meer om de 8 s). NPC's stoppen nu echt op hun werkplek (eerst ~50 cm ervoor). Kijk
+  op een werkdag rond 7.30 uur op de werf (`ew.Weekday maandag`, `ew.Time 7.5`; ze lopen ~3 minuten vanaf de Markt).
 - (2026-11-23) **NPC's goedkoper:** NPC's verder dan 12 m werken nu hun gezicht en kleding in hetzelfde ritme bij als hun
   lichaam en hun haar beweegt niet meer mee; uit beeld wordt hun haar niet bijgewerkt. Op de Markt: ~3 ms minder op de
   processor en ~1 ms minder op de grafische kaart. Van dichtbij (< 12 m) verandert er niets. Let eens op als iemand naar
@@ -350,6 +353,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 41, vervolg 2):** verfijnronde 1 klaar. Lussen: `python Tools/Animation/make_loop.py
+Saved/Kimodo/<x>/<naam>.bvh` -> `bvh_to_fbx.py` -> editor `setup_kimodo_retarget.py --only <naam>L` -> `kimodo_grip.py --anim
+AS_KM_<naam>L [...]`. C++: precieze plekken zonder overlap-stop. **Volgende:** roadmap "NPC's goedkoper op de game thread",
+rest (mannequin/GASP-AnimBP).
 **Stand 2026-11-23 (sessie 41, vervolg):** "NPC's goedkoper op de game thread" stap 1 klaar (alleen C++: EWAppearanceComponent
 `CollectExtras`/`ApplyBodyDetail`, cvar `ew.NPCBodyLOD`, meetcommando `ew.NPCCost <masker>|list`; csv_segments.py toont nu GT/RT).
 Meten: `Run-ABTest.ps1 -Cam "5500 1200 700 -8 -90 75" -Time "9.5 0" -Variants "nieuw=ew.NPCBodyLOD 1|oud=ew.NPCBodyLOD 0|..."`.
