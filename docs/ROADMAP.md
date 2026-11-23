@@ -870,6 +870,14 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       37 pakhuizen; brede percelen in 2-3 panden), fotoscans (CC0), verwering in M_EW_Surface, mos begrensd. Gemiddeld
       22.700 driehoeken per huis (6,2 mln totaal; was 0,25 mln) -> prestatiemeting nodig. Import in delen (`--max 25`).
       Opnames: Markt, straat bij de Dijkpoort, vanuit de lucht. Gebruiker beoordeelt.)*
+- [ ] *(toegevoegd 2026-11-23, gebruiker: "onderzoek via welke weg je zelf animaties kunt maken ... en integreren waar
+      nodig")* **Eigen animaties maken** (onderzoek `docs/research/ANIMATIES_MAKEN.md`): drie lagen: Kimodo (tekst ->
+      beweging, NVIDIA, commercieel toegestaan) voor werkbewegingen, markerless mocap van Epic (video -> beweging) voor
+      gevecht/gebaren, rekenwerk in Unreal-Python voor handen op voorwerpen. HY-Motion valt af (licentie geldt niet in de EU).
+      - [ ] Kimodo installeren (eigen Python 3.11-omgeving) en testen op de RTX 2070 (tekst-encoder op de CPU)
+      - [ ] Omzetscript SOMA-skelet -> UEFN-mannequin (`Tools/Animation/`), getest naast GASP
+      - [ ] Eerste inzet: timmerman zaagt, tuinvrouw schoffelt, metselaar mengt mortel (vervangen bukken/smidsslag)
+      - [ ] Markerless mocap: gebruiker voegt de plugin van Fab toe en maakt een testfilmpje; Claude zet de pijplijn op
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
       leven leiden

@@ -331,6 +331,8 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 40, vervolg):** onderzoek **eigen animaties maken** (`docs/research/ANIMATIES_MAKEN.md`),
+nieuw roadmappunt vóór "Meer huizen en gehuchten". **Volgende:** Kimodo installeren en testen.
 **Stand 2026-11-23 (sessie 40):** **Markt mooier** afgevinkt (meer mensen: 7 kramers, 3 marktgangers, marktbezoeken
 verdeeld over 34 koperplekken). Opnieuw: editor `setup_npcs.py --map hattem` (kramen: `setup_hattem_market.py --no-import`,
 opstelling in `Tools/Unreal/market_layout.py`). C++: `ew.NPCHideTag <tag> [1|0]` (A/B-meting; de nieuwe NPC's hebben tag

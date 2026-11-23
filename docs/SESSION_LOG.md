@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 40 (vervolg): onderzoek zelf animaties maken
+- Gebruiker vroeg welke weg er is om zelf animaties te maken en in te bouwen (gratis, erkende programma's mogen).
+- Uitkomst in `docs/research/ANIMATIES_MAKEN.md`: Kimodo (NVIDIA; SOMA-SEED/RP-gewichten commercieel toegestaan; < 3 GB VRAM
+  met de tekst-encoder op de CPU), MetaHuman Animator Markerless Motion Capture (gratis plugin voor UE 5.8, video ->
+  beweging; gebruiker moet filmen en de plugin van Fab toevoegen), bestaand rekenwerk (smid/wacht). HY-Motion 1.0 valt af:
+  de licentie geldt niet in de EU (en vraagt 24-26 GB VRAM). Cascadeur gratis = niet commercieel.
+- Roadmap: nieuw punt "Eigen animaties maken" met vier stappen.
+
 ## 2026-11-23 — Sessie 40: Markt mooier (meer mensen)
 - Gebruiker: "ga verder" -> roadmap "Markt mooier" (rest: vooral meer mensen).
 - Gevonden: alle marktbezoekers liepen naar één punt (`markt`), de Marktvrouw stond niet bij een kraam, om 7.30 was alleen
