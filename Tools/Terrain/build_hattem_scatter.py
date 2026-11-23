@@ -156,7 +156,8 @@ def build_masks(path):
     for t in BLK["towers"]:
         tx, ty = px(*t["pos"]); d.ellipse([tx - 6, ty - 6, tx + 6, ty + 6], fill=255)
     for p in BLK["props"]:
-        qx, qy = px(*p["pos"]); d.ellipse([qx - 2, qy - 2, qx + 2, qy + 2], fill=255)
+        rr = max(2.0, p.get("r", 2.0) + 1.0)                  # gehucht-erfstukken hebben een straal (hooiberg 2,6 m)
+        qx, qy = px(*p["pos"]); d.ellipse([qx - rr, qy - rr, qx + rr, qy + rr], fill=255)
     church = Image.new("L", (W, H), 0)
     if BLK.get("church"):
         ImageDraw.Draw(church).polygon([px(*p) for p in BLK["church"]["footprint"]], fill=255)

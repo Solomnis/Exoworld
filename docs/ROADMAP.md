@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** afgerond punt (ronde bij 3-4).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** afgeronde punten (ronde bij 3-4).
 - [ ] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
 - [ ] **M** *(2026-11-23, mortel)* De metselaar schept naast de mortelbak, niet erin (staat 1 m van het midden, de beweging
@@ -174,6 +174,15 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** afgerond 
       animaties per stop of korte wissels), en ze laten reageren als er een koper voor de kraam staat.
 - [ ] **L** *(2026-11-23, Markt)* Kopers stoppen 50-75 cm naast hun plek (navmesh rond de tafel): plek iets verder van de
       tafel of kleinere agentstraal bij aankomst.
+- [ ] **M** *(2026-11-23, gehuchten)* Haarsimulatie (groom, Niagara) loopt door bij NPC's op honderden meters: met de 6
+      gehuchtbewoners verborgen daalt NiagaraGPUSimulation op de Markt van 1,54 naar 1,26 ms. Groom-simulatie uit
+      buiten ~30 m (of bij NPC-LOD 2+). Ook gezien: de Markt-meting was vanochtend 16,0 ms GPU en nu 18,5 (andere run,
+      meetruis kan tot ~7 fps zijn): A-B in één run doen om dat uit te sluiten.
+- [ ] **M** *(2026-11-23, gehuchten)* Het boerderijmodel (v1, 2.100-3.400 driehoeken) is veel eenvoudiger dan de huizen in de
+      stad (geen fotoscans op leem/riet van dichtbij, strak strodak, keien als grijze strook): boerderij v3 met dezelfde
+      bouwset-aanpak als de stadshuizen, varianten per erf (schuur, bakhuis, schaapskooi).
+- [ ] **L** *(2026-11-23, gehuchten)* Nieuwstad krijgt 3 van de 5 erven en Steeg geen: daar loopt op onze kaart geen weg
+      (alleen een stompje bij de Nieuwstadpoort). Oude zandwegen toevoegen (TMK 1850) en daarna de generator opnieuw.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -929,9 +938,31 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             mee voor de navmesh, de tuinvrouw schoffelde buiten de heg -> Erf_Hekje zonder navigatie-invloed, werkplek 1,3 m
             verder naar binnen. Vel `docs/lookdev/kimodo_werk_spel.jpg`.)*
       - [ ] Markerless mocap: gebruiker voegt de plugin van Fab toe en maakt een testfilmpje; Claude zet de pijplijn op
-- [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
+- [x] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun
       leven leiden
+      *(2026-11-23, opgedeeld; plekken en regels uit `docs/research/GEHUCHTEN_1535.md`)*
+      - [x] a. Keuterijen: kleine los hoes 13 x 7,5 en 10,5 x 6,8 m (SM_Boerderij_D/E, smallere deeldeur, geen hooiberg) en een
+            losse hooiberg (SM_Boerderij_Hooiberg) in `hattem_farm.py`
+      - [x] b. Gehuchtgenerator `Tools/Terrain/build_hattem_gehuchten.py`: erven per plek (Het Dorp, Gaedsberg, Nieuwstad,
+            buiten de Dijkpoort, Molecaten, Zandkamp 40, Zwijnenberg, Duister, Steeg) op vlakke droge grond, deeldeuren
+            naar de weg, los om elkaar heen (afstanden uit de generatorregels); naar blockout.json, zodat bodem, enk,
+            hagen en brandnetels vanzelf meegaan
+            *(2026-11-23: 23 nieuwe erven (Zandkamp 40 vast op het adres, Het Dorp 5, Gaedsberg 3, Nieuwstad 3 van 5,
+            Dijkpoort-buiten 3, Molecaten 2, Zwijnenberg 2, Duister 4); **Steeg weggelaten**: daar loopt op onze kaart geen
+            weg. Erfpaden van de deeldeuren naar de weg (landmask), gehucht-erven geven geen eigen enk. Herhaalbaar:
+            twee runs geven hetzelfde bestand. Plan `docs/lookdev/gehuchten_plan.jpg`.)*
+      - [x] c. Erven aankleden: hooiberg, putwip, moestuinbedden, houtstapel, kippenren/waslijn per erf; in Unreal zetten
+            en bekijken (`setup_hattem_blockout.py --farms-only` + `--props-only`)
+            *(2026-11-23: 150 erfstukken + de vaste boerderijset; ook de 4 oude boerderijen kregen put/moestuin/houtstapel.
+            Geen lantaarnpaal bij gehucht-erven. In het spel bekeken: `docs/lookdev/gehuchten_spel.jpg`.)*
+      - [x] d. Bewoners: NPC's per gehucht met een dagritme (erf, akker, Markt, herberg, kerk op zondag)
+            *(2026-11-23: 6 bewoners (`GEHUCHT_BEWONERS` in setup_npcs.py): boer en boerin op Zandkamp 40, keuterboer in Het
+            Dorp, boerin in Gaedsberg, boer in Duister, veerman buiten de Dijkpoort. Werkdag: mest scheppen, hout, water
+            putten, schoffelen in de moestuin (Kimodo); zondag Zandkamp/Het Dorp via de Dorppoort naar de kerk, de rest
+            thuis. Tag `EWGehucht`. Kost op de Markt ~0,3-0,7 ms GPU (A/B in één run). Nog geen Markt/herberg: eerst de
+            NPC-kosten omlaag (roadmap "NPC's goedkoper").)*
+      - [ ] e. Later (geen model): Melatenhuis met Sint-Anthoniekapel bij Gaedsberg, versterkt huis bij Molecaten, veerhuis
 - [x] **Controle van eerdere roadmappunten** die nog open staan maar al hadden kunnen gebeuren (agent), met voorrang
       *(2026-11-06: `docs/reviews/2026-11-06_roadmap_audit.md`; ook code-review `..._volledig.md` en visuele review `..._visueel.md`)*
 - [x] **Visuele review, snelle winst:** roze debugmuur -> baksteen in wereldprojectie (M_EW_BaksteenWereld); blauwe 'zee' aan de

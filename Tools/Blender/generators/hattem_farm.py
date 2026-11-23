@@ -8,7 +8,8 @@ vlechtwerk met leem tussen de stijlen, strooien zadeldak; mens en vee onder éé
 Aannames (❓): maten (18-24 x 9-11 m), lage goot (~2,2 m), wolfeinden (afgeknotte topgevels) met uilenbord en makelaar,
 kleine vensters met luiken (meest zonder glas), hooiberg (kapberg) op het erf.
 Lokaal: X = lengte; de deeldeuren (schuurkant) aan -X, het woongedeelte aan +X; Y = breedte; draaipunt = midden op
-maaiveld. Varianten: SM_Boerderij_A/B/C.
+maaiveld. Varianten: SM_Boerderij_A/B/C (boerderijen met hooiberg), D/E (keuterijen, 2026-11-23: 10-14 m, smallere
+deeldeur, zonder hooiberg [GEHUCHTEN_1535.md regel 5]) en SM_Boerderij_Hooiberg (losse kapberg voor op het erf).
 """
 import math
 import random
@@ -29,7 +30,8 @@ from scale_refs import reset_scene, material  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Hattem_Boerderijen.blend"
-VARIANTS = {"A": dict(L=20.0, W=10.0, seed=1), "B": dict(L=18.0, W=9.0, seed=2), "C": dict(L=24.0, W=11.0, seed=3)}
+VARIANTS = {"A": dict(L=20.0, W=10.0, seed=1), "B": dict(L=18.0, W=9.0, seed=2), "C": dict(L=24.0, W=11.0, seed=3),
+            "D": dict(L=13.0, W=7.5, seed=4, hay=False, dw=2.6), "E": dict(L=10.5, W=6.8, seed=5, hay=False, dw=2.2)}
 EAVE = 2.2
 PITCH = 52.0
 STONE = 0.3              # veldkeien onder de onderdorpel
@@ -78,7 +80,7 @@ def wall_x(g, x0, x1, y_face, out, rng, openings=()):
                         g.add("MI_Eiken", bm_box(a + POST / 2, b - POST / 2, ly0 + 0.02 * out, ly1 + 0.02 * out, oz0, oz1))
 
 
-def gable(g, L, W, xg, out, ridge, z_hip, rng, deel):
+def gable(g, L, W, xg, out, ridge, z_hip, rng, deel, dw=3.4):
     """Kopgevel bij x = xg (naar buiten in richting out): leem/stijlen tot de goot, daarboven een planken topgevel tot
     het wolfeind. deel=True: grote deeldeuren met bovendorpel en middenstijl."""
     hw = W / 2
@@ -87,8 +89,7 @@ def gable(g, L, W, xg, out, ridge, z_hip, rng, deel):
     g.add("MI_Eiken", bm_box(x0, x1, -hw, hw, STONE, STONE + 0.2))
     zt = z_hip
     yt = hw * (ridge - z_hip) / (ridge - EAVE)            # halve breedte van de topgevel op hoogte z_hip
-    door_h = 3.4 if deel else 0.0
-    dw = 3.4
+    door_h = (3.4 if dw >= 3.0 else 2.9) if deel else 0.0
     # stijlen over de hele breedte; bij de deeldeur twee zware deurstijlen
     ys = [-hw + POST / 2 + i * (W - POST) / 5 for i in range(6)]
     for y in ys:
@@ -176,7 +177,7 @@ def haystack(g, x, y):
                              + [(x + dx * (hs + 0.1), y + dy * (hs + 0.1), 1.5) for dx in (-1, 1) for dy in (-1, 1)]), uv="roof")
 
 
-def farm(name, L, W, seed):
+def farm(name, L, W, seed, hay=True, dw=3.4):
     rng = random.Random(seed)
     coll = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(coll)
@@ -190,12 +191,13 @@ def farm(name, L, W, seed):
     for side in (-1, 1):
         ops = [(L / 2 - 2.6, L / 2 - 1.6, 0.0 + STONE + 0.2, 2.0, "deur")] if side > 0 else []
         ops += [(L / 2 - 5.2, L / 2 - 4.4, 1.0, 1.7, "venster")]
-        ops += [(x, x + 0.6, 1.2, 1.6, "venster") for x in (-L / 2 + 3.0, -L / 2 + 7.5)]
+        ops += [(x, x + 0.6, 1.2, 1.6, "venster") for x in ((-L / 2 + 3.0, -L / 2 + 7.5) if L >= 16 else (-L / 2 + 2.6,))]
         wall_x(g, -L / 2, L / 2, side * hw, side, rng, ops)
-    gable(g, L, W, -L / 2, -1, ridge, z_hip, rng, deel=True)
+    gable(g, L, W, -L / 2, -1, ridge, z_hip, rng, deel=True, dw=dw)
     gable(g, L, W, L / 2, 1, ridge, z_hip, rng, deel=False)
     roof(g, L, W, ridge, z_hip, hip_run)
-    haystack(g, -L / 2 - 6.0, hw + 3.5)
+    if hay:
+        haystack(g, -L / 2 - 6.0, hw + 3.5)
     # mestvaalt naast de deel en een paar veldkeien op het erf
     g.add("MI_Leem", bm_hull([(-L / 2 - 2.0 + dx, -hw - 3.0 + dy, z) for dx in (-1.2, 1.2) for dy in (-1.0, 1.0) for z in (-0.2, 0.25)] + [(-L / 2 - 2.0, -hw - 3.0, 0.7)]))
     g.to_objects(coll, name)
@@ -206,8 +208,21 @@ def farm(name, L, W, seed):
         ob.hide_render = True
     ucx(0, bm_box(-L / 2, L / 2, -hw, hw, -0.6, EAVE))
     ucx(1, bm_hull([(x, y, z) for x in (-L / 2, L / 2) for y, z in ((-hw, EAVE), (hw, EAVE), (0, ridge - 0.5))]))
-    ucx(2, bm_box(-L / 2 - 6.0 - 2.3, -L / 2 - 6.0 + 2.3, hw + 3.5 - 2.3, hw + 3.5 + 2.3, 0.0, 4.0))
+    if hay:
+        ucx(2, bm_box(-L / 2 - 6.0 - 2.3, -L / 2 - 6.0 + 2.3, hw + 3.5 - 2.3, hw + 3.5 + 2.3, 0.0, 4.0))
     return ridge
+
+
+def hooiberg(name="SM_Boerderij_Hooiberg"):
+    """Losse hooiberg (kapberg) voor erven zonder ingebouwde berg; draaipunt = midden op maaiveld."""
+    coll = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(coll)
+    g = Group()
+    haystack(g, 0.0, 0.0)
+    g.to_objects(coll, name)
+    ob = bm_to_object(bm_box(-2.3, 2.3, -2.3, 2.3, 0.0, 4.0), f"UCX_{name}_00", None, coll)
+    ob.display_type = "WIRE"
+    ob.hide_render = True
 
 
 def build():
@@ -216,8 +231,9 @@ def build():
                     ("MI_Tufsteen", (0.5, 0.5, 0.48)), ("MI_GlasInLood", (0.05, 0.07, 0.06))):
         hc.MATS[nm] = material(nm, rgb)
     for key, v in VARIANTS.items():
-        r = farm(f"SM_Boerderij_{key}", v["L"], v["W"], v["seed"])
+        r = farm(f"SM_Boerderij_{key}", v["L"], v["W"], v["seed"], v.get("hay", True), v.get("dw", 3.4))
         print(f"[EW] SM_Boerderij_{key}: {v['L']} x {v['W']} m, nok {r:.1f} m")
+    hooiberg()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
     print(f"[EW] boerderijen -> {OUT}")

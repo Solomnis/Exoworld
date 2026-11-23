@@ -252,6 +252,10 @@ def hattem_npcs():
     dorp_in = at(*inside(gates["Dorppoort"], 10.0))
     dorp_out = at(201330.0 - 225.0, 498760.0 + 40.0)               # westelijk brughoofd, Unreal (-22500, -4000)
     rural = {"Boer", "Boerin"}
+    gehucht_plan = gehucht_npcs(b, at, ground, stops, kerk, dorp_in, dorp_out)
+    for n_, l_, st_, sp_ in gehucht_plan:
+        plan.append((n_, l_, st_))
+        spawn[n_] = sp_
 
     # Meubels: twee banken tegen de voorgevel van de herberg (links en rechts van de deur) en een aambeeld voor de smidse.
     houses = {h["role"]: h for h in b["houses"] if h.get("role")}
@@ -342,6 +346,8 @@ def hattem_npcs():
                 opts["held"] = HELD[act]
             if ext:
                 opts.update(ext[0])
+            if "via" in opts:                                     # gehuchten: eigen tussenpunten (Dorppoort)
+                via = list(opts.pop("via"))
             out.append((hour, x, y, z, act, via, opts))
         return out
     return [(n, l, finish(n, st), spawn.get(n, street)) for n, l, st in plan]
@@ -474,6 +480,82 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     extra = {"Smidsknecht": (12.5, kijk0, "Kijken", {**z, "anim": JUICHEN_ANIMS[0], "look": look(doel_mid, 1.0)}),
              "Koopman": (12.5, kijk1, "Kijken", {**z, "anim": JUICHEN_ANIMS[1], "look": look(doel_mid, 1.0)})}
     return plan, extra
+
+
+# Bewoners van de gehuchten (roadmap "Meer huizen en gehuchten", stap d, 2026-11-23). Erven: blockout.json "farms" met
+# "gehucht" (Tools/Terrain/build_hattem_gehuchten.py), erfstukken in "props". Ze blijven op en rond hun eigen erf; wie
+# dicht bij de stad woont (Het Dorp, Zandkamp) gaat op zondag via de Dorppoort naar de kerk. Tag EWGehucht (A/B-meting).
+# (gehucht, naam, uiterlijk, soort, welk erf van dat gehucht: index in volgorde van plaatsing)
+GEHUCHT_BEWONERS = [("Zandkamp", "Zandkamp_Boer", "Taro", "erf", 0), ("Zandkamp", "Zandkamp_Boerin", "Ada", "tuin", 0),
+                    ("Het Dorp", "Dorp_Keuterboer", "Taro", "erf", 1), ("Gaedsberg", "Gaedsberg_Boerin", "Ada", "tuin", 0),
+                    ("Duister", "Duister_Boer", "Taro", "erf", 0), ("Dijkpoort-buiten", "Veerman", "Taro", "erf", 0)]
+GEHUCHT_KERK = {"Zandkamp", "Het Dorp"}
+GEHUCHT_NAMEN = {g[1] for g in GEHUCHT_BEWONERS}
+
+
+def gehucht_npcs(b, at, ground, stops, kerk, dorp_in, dorp_out):
+    """Plan voor de bewoners van de gehuchten; via-punten (Dorppoort) zitten in de opties ("via")."""
+    import math
+    from_rd = {}
+    w, z = {"days": WERKDAG}, {"days": ZONDAG}
+
+    def local(f, lx, ly):
+        a = math.radians(f["yaw_deg"])
+        return (f["pos"][0] + lx * math.cos(a) - ly * math.sin(a), f["pos"][1] + lx * math.sin(a) + ly * math.cos(a))
+
+    def look(p, h):
+        x, y, _ = at(*p)
+        return (x, y, ground(*p) * 100.0 + h * 100.0)
+
+    def toward(p, q, d):
+        L = max(math.dist(p, q), 1e-6)
+        return (p[0] + (q[0] - p[0]) * d / L, p[1] + (q[1] - p[1]) * d / L)
+
+    sizes = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0), "D": (13.0, 7.5), "E": (10.5, 6.8)}
+    plan = []
+    for geh, name, app, kind, idx in GEHUCHT_BEWONERS:
+        farms = [f for f in b["farms"] if f.get("gehucht") == geh]
+        if len(farms) <= idx:
+            continue
+        f = farms[idx]
+        L, W = sizes[f["model"][-1]]
+        props = [q for q in b["props"] if q.get("gehucht") == geh and math.dist(q["pos"], f["pos"]) < 30.0]
+
+        def nearest(model, fallback):
+            c = [q["pos"] for q in props if q["model"].startswith(model)]
+            return min(c, key=lambda q: math.dist(q, f["pos"])) if c else fallback
+        thuis = local(f, L / 2 - 2.1, W / 2 + 1.4)                  # zijdeur aan de woonkant
+        deel = local(f, -L / 2 - 3.0, 0.0)
+        mest = nearest("SM_Erf_Mesthoop", local(f, -L / 2 - 2.0, -W / 2 - 3.0))   # A/B/C: mestvaalt in het model
+        put = nearest("SM_Erf_Putwip", local(f, L / 2 + 5.0, 0.0))
+        bed = nearest("SM_Erf_Bed_", local(f, L / 2 + 8.0, 0.0))
+        hout = nearest("SM_Erf_Houtstapel", local(f, 0.0, W / 2 + 0.6))
+        mest_spot, put_spot, hout_spot = toward(mest, f["pos"], 1.6), toward(put, f["pos"], 1.3), toward(hout, f["pos"], 1.2)
+        bed_spot = toward(bed, f["pos"], 1.1)
+        scheppen = {**w, "anim": MORTEL_ANIM, "held": HELD["Scheppen"], "look": look(mest, 0.3)}
+        wieden = {**w, "anim": SCHOFFEL_ANIM, "held": HELD["Schoffelen"], "look": look(bed, 0.1)}
+        water = {**w, "anim": TAFEL_ANIM, "look": look(put, 0.8)}
+        hout_o = {**w, "anim": BUKKEN_ANIM, "look": look(hout, 0.4)}
+        deel_o = {**w, "anim": KIJKEN_ANIMS[1], "look": look(local(f, -L / 2 - 12.0, 0.0), 1.5)}
+        if kind == "erf":
+            st = [(5.0, thuis, "Thuis", w), (6.0, deel, "Deel", deel_o), (7.0, mest_spot, "Mest", scheppen),
+                  (9.5, hout_spot, "Hout", hout_o), (10.5, put_spot, "Water", water), (11.0, mest_spot, "Mest", scheppen),
+                  (12.0, thuis, "Eten", w), (13.0, deel, "Deel", deel_o), (15.0, mest_spot, "Mest", scheppen),
+                  (17.0, hout_spot, "Hout", hout_o), (19.0, thuis, "Slapen", w)]
+        else:
+            st = [(5.5, thuis, "Thuis", w), (7.0, put_spot, "Water", water), (7.5, bed_spot, "Wieden", wieden),
+                  (10.0, hout_spot, "Hout", hout_o), (10.5, bed_spot, "Wieden", wieden), (12.0, thuis, "Eten", w),
+                  (13.5, put_spot, "Water", water), (14.0, bed_spot, "Wieden", wieden), (17.0, thuis, "Slapen", w)]
+        if geh in GEHUCHT_KERK:                                     # zondag: kerk in de stad, via de Dorppoort
+            st += [(5.5, thuis, "Thuis", z), (7.5, kerk, "Kerk", {**z, "via": [dorp_out, dorp_in]}),
+                   (11.0, thuis, "Thuis", {**z, "via": [dorp_in, dorp_out]}), (17.0, thuis, "Slapen", z)]
+        else:
+            st += [(5.5, thuis, "Thuis", z), (10.0, put_spot, "Water", {**z, "anim": TAFEL_ANIM, "look": look(put, 0.8)}),
+                   (10.5, thuis, "Thuis", z), (18.0, thuis, "Slapen", z)]
+        k = sum(1 for e in plan if e[4] == f["pos"])               # tweede bewoner van hetzelfde erf: 1,5 m opzij
+        plan.append((name, app, stops(*st), at(*toward(thuis, deel, 1.5 * k)), f["pos"]))
+    plan = [e[:4] for e in plan]
+    return plan
 
 
 # Markt (roadmap "Markt mooier", 2026-11-23): kramers kijken het gangpad in, kopers bekijken waren (oppakken van de
@@ -646,7 +728,7 @@ def main():
     for entry in plan:
         name, look, stops = entry[:3]
         x, y, z = entry[3] if len(entry) > 3 else (stops[0][1], stops[0][2], stops[0][3])
-        if name not in MARKT_EXTRA and name != "Marktvrouw":   # Markt-NPC's verschijnen op hun eigen plek
+        if name not in MARKT_EXTRA and name not in GEHUCHT_NAMEN and name != "Marktvrouw":   # eigen plek
             x += (n % 4) * 150.0   # niet allemaal op dezelfde plek
             y += (n // 4) * 150.0
         npc = actors_ss.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x, y, z + 100))
@@ -654,6 +736,8 @@ def main():
         npc.set_folder_path("NPC")
         if name in MARKT_EXTRA:                                   # ew.NPCHideTag EWMarktExtra: A/B-meting van de kosten
             npc.set_editor_property("tags", [unreal.Name("EWMarktExtra")])
+        elif name in GEHUCHT_NAMEN:                               # ew.NPCHideTag EWGehucht
+            npc.set_editor_property("tags", [unreal.Name("EWGehucht")])
         try:                                                      # World Partition: NPC's altijd geladen, anders
             npc.set_editor_property("is_spatially_loaded", False)  # verdwijnen ze als hun cel uitlaadt (boer-test 7-11)
         except Exception as e:  # noqa: BLE001

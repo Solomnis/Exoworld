@@ -68,7 +68,7 @@ ENK_FARM_RADIUS = 280.0
 AKKER_BRAAK = 0.2           # deel van de akkerstroken dat braak/stoppel ligt (blijft gras)
 
 
-def enk_en_heide(h, water, forest, sand, path, town, farms, X0, Y1, rng_seed=1535):
+def enk_en_heide(h, water, forest, sand, path, town, farms, X0, Y1, rng_seed=1535, cores_from=None):
     """Heide (R), akker (G), ploegrichting (B, 0..1 = 0..180 graden) en akkerrand (A) op het hoogteraster (1 m)."""
     H, W = h.shape
     rng = np.random.default_rng(rng_seed)
@@ -80,7 +80,7 @@ def enk_en_heide(h, water, forest, sand, path, town, farms, X0, Y1, rng_seed=153
     # --- enk: droog zand (NAP 3,6-8 m) binnen bereik van een erf/gehucht, met een rafelige rand
     prox = np.zeros((H, W))
     warp = 0.7 + 0.6 * smooth_noise((H, W), 45, 13)              # geen cirkels: straal per richting anders
-    cores = [(x, y, ENK_FARM_RADIUS) for x, y, _ in farms] + ENK_CORES
+    cores = [(x, y, ENK_FARM_RADIUS) for x, y, _ in (farms if cores_from is None else cores_from)] + ENK_CORES
     erf = np.zeros((H, W), bool)
     for cx, cy, r in cores:
         d = np.hypot(rx - cx, ry - cy)
@@ -423,6 +423,16 @@ def main():
         opath = ndimage.gaussian_filter(np.asarray(pimg, dtype="f8") / 255.0, 0.6)
         path = np.maximum(path, opath * 0.9)
         mud = mud * (1 - opath * 0.5)
+    # erfpaden van de gehuchten (Tools/Terrain/build_hattem_gehuchten.py, 2026-11-23): smal karrenspoor naar de weg
+    if blk.get("erf_paths"):
+        pimg = Image.new("L", (W, H), 0)
+        for line in blk["erf_paths"]["lines"]:
+            ImageDraw.Draw(pimg).line([px(*q) for q in line], fill=255, width=max(1, int(round(blk["erf_paths"]["w"]))),
+                                      joint="curve")
+        epath = ndimage.gaussian_filter(np.asarray(pimg, dtype="f8") / 255.0, 0.7)
+        epath *= 0.55 + 0.35 * smooth_noise((H, W), 2.0, 79)      # rafelig: gras op de middenstrook
+        path = np.maximum(path, epath)
+        mud = mud * (1 - epath * 0.4)
 
     # water: rivierbodem = modder, anders telt het als gras (leeg masker) en groeit er gras in de IJssel (2026-11-04)
     mud = np.where(water, 1.0, mud)
@@ -450,11 +460,13 @@ def main():
     # --- tweede masker: heide, akker (enk), ploegrichting, akkerrand; alleen op de grasrest van het eerste masker
     grass_rest = np.clip(1 - rgba.sum(-1), 0, 1)
     farms = [(*f["pos"], f["yaw_deg"]) for f in blk.get("farms", []) if "Boerderij" in f["model"]]
+    # gehucht-erven (2026-11-23) krijgen geen eigen enk (anders wordt alle droge grond akker); wel een erf zonder akker
+    enk_cores = [(*f["pos"], f["yaw_deg"]) for f in blk.get("farms", []) if "Boerderij" in f["model"] and "gehucht" not in f]
     ring_img = Image.new("L", (W, H), 0)                      # hele stad binnen de muur (ook onder de huizen)
     ImageDraw.Draw(ring_img).polygon([px(*p) for p in blk["ring"]], fill=255)
     town_ring = ndimage.binary_dilation(np.asarray(ring_img) > 0, iterations=30)   # + gracht/wal
     heath, akker, angle, rand, est = enk_en_heide(h, water, rgba[..., 2], rgba[..., 1], rgba[..., 3],
-                                                  town_ring, farms, X0, Y1)
+                                                  town_ring, farms, X0, Y1, cores_from=enk_cores)
     heath = heath * grass_rest
     akker = akker * grass_rest
     rand = rand * grass_rest

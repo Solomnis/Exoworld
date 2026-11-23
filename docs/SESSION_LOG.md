@@ -4,6 +4,33 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 41: gehuchten en losse erven buiten de muur
+- Roadmap "Meer huizen en gehuchten buiten het centrum" opgedeeld in a-e (plekken en regels: `docs/research/GEHUCHTEN_1535.md`).
+- a. `hattem_farm.py`: keuterijen SM_Boerderij_D (13 x 7,5) en E (10,5 x 6,8), smallere deeldeur (2,6/2,2 m, deur 2,9 m hoog),
+  geen ingebouwde hooiberg; losse SM_Boerderij_Hooiberg. Gecontroleerd met `render_collection.py`.
+- b. Nieuw `Tools/Terrain/build_hattem_gehuchten.py`: kandidaten op een 3 m-raster per plek, score (afstand tot de weg ~14 m,
+  boven de natte laagte), toetsing van de voetprint (+3 m: verloop < 0,8-0,9 m, >= 12 m van water, niet op weg/stad/open
+  ruimte/poort/brug), afstand tot andere hoofdhuizen per plek (18-40 m), deeldeuren naar de weg +-25 graden. Zandkamp 40
+  vast (RD 200716,9; 498926,3). 23 erven; Steeg weggelaten (geen weg op onze kaart).
+  **Lessen:** (1) de pad-strook rond een boerderij (gevelstrook in de landmask) telde als weg: het pad van Zandkamp eindigde
+  bij een oude boerderij -> 5 m rond de oude boerderijen uit het wegenmasker. (2) Een minimumgrootte voor wegstukken van 1500
+  px haalde het enige weggetje bij de Nieuwstadpoort (91 px) weg -> 80 px. (3) Eigen erfpaden komen na de landmask in het
+  wegenmasker en verschoven de erven bij een tweede run -> eigen erfpaden eruit, behalve de laatste 5 m (aansluiting);
+  nu geven twee runs hetzelfde bestand.
+- Landmask: erfpaden (rafelig karrenspoor, `erf_paths`), gehucht-erven geven geen enk-kern (`cores_from`); scatter: straal
+  per rekwisiet (hooiberg). blockout: `--farms-only`, gehucht-erven iets lager op de laagste hoek, tags `EWGehucht`;
+  lichten: geen lantaarnpaal bij gehucht-erven. build_hattem_blockout.py leest gehuchten.json mee.
+- c. 150 erfstukken (putwip, moestuinbedden, houtstapel, kippenren, waslijn, mesthoop, hakblok, ton, losse hooiberg) + de
+  vaste boerderijset; de 4 oude boerderijen kregen ook put/moestuin/houtstapel. Unreal: 6 modellen geïmporteerd, 27
+  boerderijen, 212 rekwisieten, landschapsmateriaal + grass maps, scatter 9767 instanties.
+- d. `gehucht_npcs()` in setup_npcs.py, 6 bewoners (35 NPC's totaal). Eigen tussenpunten per stop via opties["via"]
+  (Dorppoort), zodat erf-stops niet via de stad lopen. Droog getest met een nep-`unreal`.
+- In het spel (maandag 7.9 uur, tijd stil): Zandkamp 40 met de boerin schoffelend in de moestuin, Het Dorp, Duister,
+  Gaedsberg, Nieuwstad. Vel `docs/lookdev/gehuchten_spel.jpg`.
+- Meting Markt (`Run-ABTest.ps1 -Cam "5500 1200 700 -8 -90 75" -Time "9.5 0"`, `ew.NPCHideTag EWGehucht 0/1/0/1`, helder):
+  GPU 18,83/18,36/18,56/18,09 ms -> gehuchten ~0,3-0,7 ms, waarvan ~0,3 Niagara (haar van NPC's ver weg). Vanochtend gaf dezelfde
+  camera 16,0 ms; tussen runs kan dit tot ~7 fps schelen -> verfijnpunt.
+
 ## 2026-11-23 — Sessie 40 (vervolg 5): schoffelen en mortel mengen
 - Kimodo: schoffelen 3 varianten (65 s), mortel 3 varianten (169 s). Gekozen met strips + meting (handafstand constant =
   steel, ritme, handhoogte): schoffelen_02 (55 +- 6 cm, 0,62 Hz), mortel_00 eerst (34 cm, 1,25 Hz) maar in het spel stond

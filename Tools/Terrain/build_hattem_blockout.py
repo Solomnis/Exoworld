@@ -71,7 +71,8 @@ LANDMARKS = [("SM_Watermolen_Molecaten", (200371, 497812), 51.0)]
 
 # Rekwisieten (Tools/Blender/generators/props_1535.py) t.o.v. een gebouw: (model, lokaal x, lokaal y, lokale draaiing,
 # hoogte boven maaiveld). Lokaal = het assenstelsel van het model (huizen: +X = straatkant; boerderij: -X = deeldeuren).
-FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0)}       # zelfde als VARIANTS in hattem_farm.py
+FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0),       # zelfde als VARIANTS in hattem_farm.py
+              "D": (13.0, 7.5), "E": (10.5, 6.8)}                          # keuterijen (gehuchten, 2026-11-23)
 def _farm_props(L, W):
     hw = W / 2
     return [("SM_Prop_Kar", -L / 2 - 4.5, -hw - 1.8, 25), ("SM_Prop_Hooivork", -L / 2 - 0.3, hw - 0.9, 90),
@@ -359,6 +360,11 @@ def main():
                      + [{"model": m, "pos": p, "yaw_deg": a} for m, p, a in LANDMARKS],
             "props": build_props(houses), "kerkhof": KERKHOF,
             "open_spaces": OPEN_SPACES, "open_paths": OPEN_PATHS}
+    # gehuchten buiten de muur (Tools/Terrain/build_hattem_gehuchten.py, 2026-11-23): erven, erfstukken en erfpaden
+    geh = OUT.parent / "gehuchten.json"
+    if geh.exists():
+        g = json.loads(geh.read_text(encoding="utf-8"))
+        data["farms"] += g["farms"]; data["props"] += g["props"]; data["erf_paths"] = g["erf_paths"]
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     old = sum(1 for h in houses if h["bouwjaar"] < 1700)
     print(f"{len(houses)} huizen ({old} van voor 1700), kerk {'gevonden' if church else 'NIET gevonden'}, "

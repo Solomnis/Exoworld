@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-23 (sessie 40)
+**Laatst bijgewerkt:** 2026-11-23 (sessie 41)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,12 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-23) **Gehuchten buiten de stad** (zie `docs/lookdev/gehuchten_spel.jpg` en het plan `gehuchten_plan.jpg`): 23 nieuwe
+  erven, los om elkaar heen, met de deeldeuren naar de weg. **Zandkamp 40** staat op het adres (boerderij met hooiberg,
+  moestuin, put, kar; een pad naar de Dorpsweg). Verder: Het Dorp (lint langs de Dorpsweg), Gaedsberg (west), Duister
+  (zuidwest, aan de akkers), Zwijnenberg, Molecaten, Nieuwstad en buiten de Dijkpoort. Zes bewoners werken op hun erf
+  (mest scheppen, hout, water, schoffelen); op zondag gaan die van Zandkamp en Het Dorp naar de kerk. Kijk op een werkdag
+  rond 8 uur bij Zandkamp 40 (`ew.Weekday maandag`, `ew.Time 8`). Klopt de sfeer, en zijn het genoeg huizen?
 - (2026-11-23) **Werkanimaties van Kimodo:** naast de timmerman (zagen) nu ook de **tuinvrouw** (schoffelt in de moestuin
   van de stadshof) en de **metselaar** (mengt mortel op de werf), zie `docs/lookdev/kimodo_werk_spel.jpg`. Kijk op een
   werkdag rond 7-9 uur (`ew.Weekday maandag`, `ew.Time 7.2`). Herken je wat ze doen?
@@ -340,6 +346,14 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 41):** **Meer huizen en gehuchten** klaar (stap e, Melatenhuis/versterkt huis/veerhuis, staat
+als 'later'). Opnieuw, in volgorde: `blender -b --factory-startup -P Tools/Blender/generators/hattem_farm.py` -> `Export-BlenderAssets.ps1
+-Path Art\Blender\Era1500\Architecture\Hattem_Boerderijen.blend` -> `python Tools/Terrain/build_hattem_gehuchten.py` (schrijft
+gehuchten.json en werkt blockout.json bij) -> `build_hattem_landmask.py` -> `build_hattem_groundmask3.py` -> `build_hattem_scatter.py`
+-> editor `import_assets.py --filter SM_Boerderij_;setup_hattem_blockout.py --farms-only;setup_hattem_blockout.py
+--props-only;setup_hattem_market.py --no-import` -> apart `setup_landscape_material.py` (opslaan, sluiten) -> `setup_hattem_scatter.py;
+setup_npcs.py --map hattem`. Opnames: `Saved/ew_cams_gehuchten.txt` (`-ExecCmds`). Verfijn-teller 2. **Volgende:** het eerstvolgende
+open punt van fase 2 in de roadmap.
 **Stand 2026-11-23 (sessie 40, vervolg 5):** Kimodo-inzet klaar (zagen, schoffelen, mortel). C++: UEWHeldPropComponent
 hangt een voorwerp met steel aan de onderste hand. `setup_hattem_erven.py`: hekje telt niet mee voor de navmesh.
 `kimodo_grip.py --hand both --wrist 0` voor gereedschap in twee handen. Opnieuw: zie vervolg 3 + `props_1535.py` (schoffel)

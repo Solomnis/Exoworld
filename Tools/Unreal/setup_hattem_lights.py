@@ -154,6 +154,8 @@ def main():
     off = rect[3] / 2 + 2.5
     spots.append(("Kerk", rect[0] + off * math.cos(side), rect[1] + off * math.sin(side), math.degrees(side)))
     for i, f in enumerate(data.get("farms", [])):
+        if f.get("gehucht"):        # 2026-11-23: geen lantaarnpaal bij elk gehucht-erf (licht kost, en past niet in 1535)
+            continue
         a = math.radians(f.get("yaw_deg", 0.0))
         spots.append((f"Erf_{i}", f["pos"][0] + 9.0 * math.cos(a), f["pos"][1] + 9.0 * math.sin(a), f.get("yaw_deg", 0.0)))
     lantern = unreal.EditorAssetLibrary.load_asset(LANTERN)

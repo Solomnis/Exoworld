@@ -272,6 +272,8 @@ def place_props(data):
     n_props = 0
     for pr in data.get("props", []):
         path = f"/Game/Exoworld/Era1500/Props/{pr['model']}"
+        if pr["model"].startswith("SM_Boerderij_"):            # losse hooiberg (hattem_farm.py) staat bij de gebouwen
+            path = f"{HOUSE_DIR}/{pr['model']}"
         if not eal.does_asset_exist(path):
             continue
         x, y = pr["pos"]
@@ -284,6 +286,35 @@ def place_props(data):
         actor.set_folder_path(f"{FOLDER}/Rekwisieten")
         n_props += 1
     return n_props
+
+
+def place_farms(data, only_farms=False):
+    """Boerderijen, keuterijen (ook de gehuchten) en de watermolen; only_farms: alleen wat in de map Boerderijen hoort."""
+    n = 0
+    for f in data.get("farms", []):
+        path = f"{HOUSE_DIR}/{f['model']}"
+        is_farm = "Boerderij" in f["model"]
+        if (only_farms and not is_farm) or not eal.does_asset_exist(path):
+            if is_farm and not eal.does_asset_exist(path):
+                unreal.log_warning(f"[EW] model ontbreekt: {path}")
+            continue
+        x, y = f["pos"]
+        # gehuchten: het laagste punt onder de hoeken, zodat de keien-voet nergens zweeft (vlak < 0,9 m nagerekend)
+        z = ground(x, y)
+        if f.get("gehucht"):
+            a = math.radians(f["yaw_deg"]); c, s = math.cos(a), math.sin(a)
+            L = 12.0 if f["model"][-1] in "DE" else 20.0
+            z = min([z] + [ground(x + u * c - v * s, y + u * s + v * c) for u in (-L / 2, L / 2) for v in (-3.5, 3.5)]) + 0.1
+        actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, z),
+                                                 unreal.Rotator(0, 0, rd_yaw(f["yaw_deg"])))
+        actor.static_mesh_component.set_static_mesh(eal.load_asset(path))
+        kind = "Boerderijen" if is_farm else "Buitengebied"
+        actor.set_actor_label(f"{f['model'][3:]}_{int(x)}_{int(y)}")
+        actor.set_folder_path(f"{FOLDER}/{kind}")
+        if f.get("gehucht"):
+            actor.tags = [unreal.Name("EWGehucht"), unreal.Name(f"Gehucht_{f['gehucht'].replace(' ', '_')}")]
+        n += 1
+    return n
 
 
 def main():
@@ -318,7 +349,10 @@ def main():
     # --props-only (2026-11-20): alleen de rekwisieten (blockout.json "props") opnieuw; daarna setup_hattem_market.py
     # --no-import draaien (die ruimt de drie oude blokmodel-kramen weer op)
     props_only = "--props-only" in sys.argv
-    prefix = f"{FOLDER}/Poorten" if gates_only else f"{FOLDER}/Rekwisieten" if props_only else FOLDER
+    # --farms-only (2026-11-23, gehuchten): alleen de boerderijen/keuterijen (blockout.json "farms") opnieuw
+    farms_only = "--farms-only" in sys.argv
+    prefix = (f"{FOLDER}/Poorten" if gates_only else f"{FOLDER}/Rekwisieten" if props_only
+              else f"{FOLDER}/Boerderijen" if farms_only else FOLDER)
     # alleen statische meshes: in Blockout/Poorten staan ook de beweegbare poorten (AEWGate, setup_hattem_gates.py);
     # die werden op 2026-11-14 door --gates-only meegewist
     old = [a for a in actors_ss.get_all_level_actors()
@@ -332,6 +366,11 @@ def main():
         n = place_props(data)
         unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
         unreal.log_warning(f"[EW] blokmodel Hattem: {n} rekwisieten opnieuw geplaatst (--props-only)")
+        return
+    if farms_only:
+        n = place_farms(data, only_farms=True)
+        unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+        unreal.log_warning(f"[EW] blokmodel Hattem: {n} boerderijen opnieuw geplaatst (--farms-only)")
         return
     if gates_only:
         for g in data["gates"]:
@@ -389,16 +428,7 @@ def main():
             church(data["church"])
         n_props = place_props(data)
         unreal.log_warning(f"[EW] {n_props} rekwisieten geplaatst")
-        for f in data.get("farms", []):
-            path = f"{HOUSE_DIR}/{f['model']}"
-            if eal.does_asset_exist(path):
-                x, y = f["pos"]
-                actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(x, y, ground(x, y)),
-                                                         unreal.Rotator(0, 0, rd_yaw(f["yaw_deg"])))
-                actor.static_mesh_component.set_static_mesh(eal.load_asset(path))
-                kind = "Boerderijen" if "Boerderij" in f["model"] else "Buitengebied"
-                actor.set_actor_label(f"{f['model'][3:]}_{int(x)}_{int(y)}")
-                actor.set_folder_path(f"{FOLDER}/{kind}")
+        place_farms(data)
 
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     unreal.log_warning(f"[EW] blokmodel Hattem: {len(data['houses'])} huizen, {walls} muurstukken, "
