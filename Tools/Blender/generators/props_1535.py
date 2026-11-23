@@ -272,6 +272,17 @@ def gereedschap():
     a.add("MI_IJzer", bm_box(-0.115, 0.115, -0.014, 0.014, 0.0, 0.07))          # ijzeren beslag aan de snede
     a.ucx(bm_box(-0.12, 0.12, -0.03, 0.03, 0, 1.35))
     a.done()
+    # Hak/schoffel (2026-11-23, roadmap "Eigen animaties maken": de tuinvrouw schoffelt, AS_KM_schoffelen_02). Zelfde
+    # afspraak als de schop: oorsprong onderaan bij het blad, steel langs +Z (twee handen; setup_npcs.py HELD["Schoffelen"]).
+    # Ijzeren blad (16 cm breed langs X) haaks op de steel naar -Y, iets naar beneden, met een dop om de steel.
+    a = Asset("SM_Prop_Schoffel")
+    a.add("MI_Eiken", lathe([(0.016, 0.1), (0.017, 1.0), (0.015, 1.55)], seg=8, cap_top=True), "keep")
+    a.add("MI_IJzer", lathe([(0.021, 0.06), (0.019, 0.17)], seg=8, cap_top=True, cap_bottom=True), "keep")   # dop
+    a.add("MI_IJzer", bm_hull([(x, y, z) for x in (-0.08, 0.08) for y, z in
+                               ((-0.02, 0.1), (-0.02, 0.07), (-0.15, 0.0), (-0.15, 0.012))]))             # blad
+    a.add("MI_IJzer", bm_box(-0.01, 0.01, -0.03, 0.0, 0.07, 0.12))                                         # hals
+    a.ucx(bm_box(-0.08, 0.08, -0.15, 0.025, 0, 1.55))
+    a.done()
     a = Asset("SM_Prop_Hakblok")
     # v2 (2026-11-20): schors rondom (MI_Schors), bovenvlak kopshout met jaarringen (MI_Kopshout, atlascel C: iets
     # vergrijsd; gen_kopshout.py), met kerven van de bijl

@@ -4,6 +4,19 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 40 (vervolg 5): schoffelen en mortel mengen
+- Kimodo: schoffelen 3 varianten (65 s), mortel 3 varianten (169 s). Gekozen met strips + meting (handafstand constant =
+  steel, ritme, handhoogte): schoffelen_02 (55 +- 6 cm, 0,62 Hz), mortel_00 eerst (34 cm, 1,25 Hz) maar in het spel stond
+  hij rechtop te scheppen op heuphoogte -> mortel_02 (buigt naar de lage bak, handen tot 59 cm).
+- Nieuw: SM_Prop_Schoffel (props_1535.py, zelfde opbouw als de schop), HELD["Schoffelen"] (hand_l -> hand_r, -65 cm),
+  `kimodo_grip.py --hand both --wrist 0` (twee vuisten, pols ongemoeid).
+- **Les:** bij gereedschap in twee handen klapte de schop naar achteren als de rechterhand onder de linker kwam ->
+  UEWHeldPropComponent: voorwerp aan de onderste hand, wissel met marge (Up.Z +-0,15, `bSwapHands`).
+- **Les:** de tuinvrouw schoffelde buiten de heg. `show Navigation` vanuit de lucht: de moestuin was een navmesh-eiland,
+  het open hekje sloot de opening af -> Erf_Hekje `can_ever_affect_navigation = False`; werkplek 1,3 m verder naar binnen.
+- Vel `docs/lookdev/kimodo_werk_spel.jpg`. Verbeterpunten naar "Verfijnen — doorlopend" (losse schop op de werf, schept
+  naast de bak, metingen in preview_motion.py, 52 cm naast de plek); teller 1.
+
 ## 2026-11-23 — Sessie 40 (vervolg 4): afspraak verfijnen
 - Gebruiker: na elk afgerond stuk benoemen wat beter kan en dat in de roadmap zetten, zodat alles steeds verfijnd wordt;
   vraag of dat een te korte lus geeft. Afspraak: 1-3 punten per afgerond punt naar de nieuwe sectie "Verfijnen —

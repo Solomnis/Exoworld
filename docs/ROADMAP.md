@@ -149,10 +149,18 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** afgeronde punten (ronde bij 3-4).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** afgerond punt (ronde bij 3-4).
+- [ ] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
+      met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
+- [ ] **M** *(2026-11-23, mortel)* De metselaar schept naast de mortelbak, niet erin (staat 1 m van het midden, de beweging
+      reikt maar ~60 cm): plek dichter bij de bak of de bak op zijn reikwijdte; het blad in de mortel laten zakken.
+- [ ] **M** *(2026-11-23, Kimodo-keten)* Varianten kiezen ging met losse metingen (handafstand, ritme, hoogte): die in
+      `preview_motion.py` zetten (getallen onder de strip), zodat kiezen één blik is.
+- [ ] **L** *(2026-11-23, schoffelen)* De tuinvrouw stopt 52 cm van haar plek (navmesh rond de bedden), zelfde als bij de
+      Markt; samen oplossen.
 - [ ] **H** *(2026-11-23, zagen)* Er ligt nog een zaag op de zaagbok (SM_Erf_Zaagbok) terwijl de timmerman er een vasthoudt:
       de zaag uit de zaagbok halen, of hem alleen tonen als niemand zaagt.
-- [ ] **H** *(2026-11-23, zagen)* De animatie is 8 s en geen naadloze lus: zoek in `AS_KM_zagen_02` twee gelijke houdingen
+- [ ] **H** *(2026-11-23, zagen; geldt ook voor schoffelen en mortel)* De animatie is 8 s en geen naadloze lus: zoek in `AS_KM_zagen_02` twee gelijke houdingen
       (rond een slag) en knip/overvloei daar (algemeen in de Kimodo-keten, voor alle werklussen).
 - [ ] **M** *(2026-11-23, zagen)* Er ligt geen plank: hij zaagt in de balk zelf (blad zakt een paar cm in het hout). Een
       plank op de zaagbok die over het eind steekt, en de zaagsnede daar.
@@ -908,12 +916,18 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             AS_KM_<naam>, meting Saved/anim_houding_kimodo.txt). Getest met het Kimodo-voorbeeld rennen+springen: heup
             79-123 cm, voeten 8-91 cm, 8,9 m vooruit. Eerst kreeg elk bot schaal 100 (meters) -> heup op -78 m; opgelost.
             Nog: in het spel bekijken met een echte werkbeweging.)*
-      - [ ] Eerste inzet: timmerman zaagt, tuinvrouw schoffelt, metselaar mengt mortel (vervangen bukken/smidsslag)
+      - [x] Eerste inzet: timmerman zaagt, tuinvrouw schoffelt, metselaar mengt mortel (vervangen bukken/smidsslag)
             *(2026-11-23: **timmerman zaagt** (AS_KM_zagen_02 + SM_Prop_Handzaag) in het spel bekeken: zaag naar voren over
             de balk, slagen zichtbaar, voeten stil. Kimodo: tekstmodel 4-bit 5,7 GB, 3 varianten van 8 s in 67 s. Nodig
             gebleken: `kimodo_grip.py` (Kimodo-handen zijn open en de pols knikte 69-104 graden -> hand in het verlengde
             van de onderarm + vuist), zaagblad naar +Y in het model, `preview_motion.py` om varianten te kiezen. Vel
             `docs/lookdev/kimodo_zagen_spel.jpg`. Nog: schoffelen, mortel mengen.)*
+            *(2026-11-23, klaar: **tuinvrouw schoffelt** (AS_KM_schoffelen_02 + nieuwe SM_Prop_Schoffel) en **metselaar
+            mengt mortel** (AS_KM_mortel_02 + schop); varianten gekozen op handafstand/ritme/hoogte + strips. Gevonden en
+            opgelost: (1) steel in twee handen klapte om als de handen van hoogte wisselden -> UEWHeldPropComponent hangt
+            het voorwerp nu aan de onderste hand (marge 0,15); (2) de moestuin was een navmesh-eiland: het open hekje telde
+            mee voor de navmesh, de tuinvrouw schoffelde buiten de heg -> Erf_Hekje zonder navigatie-invloed, werkplek 1,3 m
+            verder naar binnen. Vel `docs/lookdev/kimodo_werk_spel.jpg`.)*
       - [ ] Markerless mocap: gebruiker voegt de plugin van Fab toe en maakt een testfilmpje; Claude zet de pijplijn op
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun

@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-23) **Werkanimaties van Kimodo:** naast de timmerman (zagen) nu ook de **tuinvrouw** (schoffelt in de moestuin
+  van de stadshof) en de **metselaar** (mengt mortel op de werf), zie `docs/lookdev/kimodo_werk_spel.jpg`. Kijk op een
+  werkdag rond 7-9 uur (`ew.Weekday maandag`, `ew.Time 7.2`). Herken je wat ze doen?
 - (2026-11-23) **De timmerman zaagt** (eerste zelfgemaakte animatie met Kimodo, zie `docs/lookdev/kimodo_zagen_spel.jpg`):
   kijk op de stadswerf op een werkdag rond 7-9 uur (`ew.Weekday maandag`, `ew.Time 7`). Ziet het eruit als zagen?
 - (2026-11-23, gedaan) ~~**Hugging Face-token voor Kimodo**~~ (zelf animaties maken): account, toegang aanvragen tot
@@ -337,6 +340,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 40, vervolg 5):** Kimodo-inzet klaar (zagen, schoffelen, mortel). C++: UEWHeldPropComponent
+hangt een voorwerp met steel aan de onderste hand. `setup_hattem_erven.py`: hekje telt niet mee voor de navmesh.
+`kimodo_grip.py --hand both --wrist 0` voor gereedschap in twee handen. Opnieuw: zie vervolg 3 + `props_1535.py` (schoffel)
+-> export -> `import_assets.py --filter SM_Prop_Schoffel`. Verfijn-teller 1. **Volgende:** roadmap "Meer huizen en
+gehuchten buiten het centrum" (markerless mocap wacht op de gebruiker).
 **Stand 2026-11-23 (sessie 40, vervolg 3):** eerste Kimodo-animatie in het spel: **timmerman zaagt**. Keten:
 `C:/ExoTools/kimodo/.venv/Scripts/python.exe Tools/Animation/kimodo_make.py --all [--only naam]` -> `blender -b
 --factory-startup -P Tools/Animation/bvh_to_fbx.py -- Saved/Kimodo/<naam>` (kiezen: `preview_motion.py`) -> editor

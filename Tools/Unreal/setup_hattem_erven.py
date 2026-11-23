@@ -265,6 +265,10 @@ def spawn(name, x, y, ang, extra):
         a.set_actor_scale3d(unreal.Vector(*s))
     if extra.get("step"):
         a.static_mesh_component.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_YES)
+    if name == "Erf_Hekje":
+        # 2026-11-23: het open hekje (horde 35 graden open) sloot de navmesh af: de moestuin was een eiland en de tuinvrouw
+        # bleef buiten staan (gezien met 'show Navigation'). Botsing blijft (stijlen), alleen niet meer voor de navmesh.
+        a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
     k = counter.get(name, 0)
     counter[name] = k + 1
     label = name if name.startswith(LABELS) else f"Erf_{name}"     # Prop_* ook onder Erf_ (anders niet opgeruimd)

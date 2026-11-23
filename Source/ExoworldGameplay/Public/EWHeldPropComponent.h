@@ -41,4 +41,6 @@ private:
 	FName AimAt;
 	FVector GripOffset = FVector::ZeroVector;
 	bool bHolding = false;
+	/** Steel in twee handen: de andere hand is nu de onderste (blad/kop blijft beneden, 2026-11-23). */
+	bool bSwapHands = false;
 };

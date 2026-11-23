@@ -130,15 +130,31 @@ void UEWHeldPropComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	}
 	// model: +Z = steel (duimkant), +X = van de handrug af
 	FVector Axis = Hand.Thumb;
+	FGrip Low = Hand;
 	if (!AimAt.IsNone())
 	{
-		// steel door twee handen: van deze hand naar de andere
+		// steel door twee handen: van de onderste hand naar de andere. Het blad of de kop (schop, schoffel, bezem) zit
+		// altijd aan de onderste hand; wisselen de handen van hoogte (Kimodo, metselaar 2026-11-23: de schop klapte naar
+		// achteren), dan wisselt ook de hand waar het voorwerp aan hangt. Marge, zodat een bijna vlakke steel niet springt.
 		const FGrip Other = MakeGrip(Mesh, AimAt);
 		if (Other.bValid && !(Other.Point - Hand.Point).IsNearlyZero(1.f))
 		{
-			Axis = (Other.Point - Hand.Point).GetSafeNormal();
+			const FVector Up = (Other.Point - Hand.Point).GetSafeNormal();
+			if (!bSwapHands && Up.Z < -0.15f)
+			{
+				bSwapHands = true;
+			}
+			else if (bSwapHands && Up.Z > 0.15f)
+			{
+				bSwapHands = false;
+			}
+			Axis = bSwapHands ? -Up : Up;
+			if (bSwapHands)
+			{
+				Low = Other;
+			}
 		}
 	}
-	const FQuat Rot = FRotationMatrix::MakeFromZX(Axis, -Hand.Palm).ToQuat();
-	SetWorldLocationAndRotation(Hand.Point + Rot.RotateVector(GripOffset), Rot);
+	const FQuat Rot = FRotationMatrix::MakeFromZX(Axis, -Low.Palm).ToQuat();
+	SetWorldLocationAndRotation(Low.Point + Rot.RotateVector(GripOffset), Rot);
 }

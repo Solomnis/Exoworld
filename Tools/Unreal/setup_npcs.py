@@ -62,7 +62,9 @@ ZONDAG, WERKDAG = 1, 0b1111110
 SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
 # Eigen animaties uit Kimodo (tekst -> beweging, Tools/Animation + setup_kimodo_retarget.py; roadmap "Eigen animaties maken")
 KIMODO = "/Game/Exoworld/Shared/Animations/Kimodo"
-ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02"     # van 3 varianten: 02 staat in zaaghouding (voet achter), preview_motion.py
+ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02"
+SCHOFFEL_ANIM = f"{KIMODO}/AS_KM_schoffelen_02"   # handen het vaakst op vaste afstand (55 +- 6 cm), 0,6 Hz
+MORTEL_ANIM = f"{KIMODO}/AS_KM_mortel_02"        # 00 werkte op heuphoogte (rechtop); 02 buigt naar de lage kalkbak (handen tot 59 cm)
 SMID_AFSTAND = 50.0
 # Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None[, verschuiving (x, y, z) cm]). Verschuiving in
 # het assenstelsel van het model (Z = steel/duimkant, X = van de handpalm af). Zie UEWHeldPropComponent.
@@ -71,6 +73,8 @@ HELD = {
     "Smeden": ("SM_Prop_Smidshamer", "hand_r", None),
     # handzaag (props_1535.py SM_Prop_Handzaag: greep langs +Z, blad naar -Y = richting de knokkels), 2026-11-23
     "Zagen": ("SM_Prop_Handzaag", "hand_r", None),
+    # schoffel: zelfde opbouw als de schop (oorsprong bij het blad, steel langs +Z), onderste hand ~65 cm boven het blad
+    "Schoffelen": ("SM_Prop_Schoffel", "hand_l", "hand_r", (0.0, 0.0, -65.0)),
     # schop met de veeg-animatie: onderste hand 75 cm boven de snede (oorsprong = onderkant blad, steel langs +Z)
     "Scheppen": ("SM_Prop_Schop", "hand_l", "hand_r", (0.0, 0.0, -75.0)),
     # hellebaard: de voet van de steel moet op de grond staan; de greep zit in AS_EW_Wacht_Hellebaard op de hoogte uit
@@ -390,7 +394,8 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     kraan_spot = toward(kraan, werf_c, 1.6)
     w = {"days": WERKDAG}
     # --- stadshof: moestuin (hekje aan de oostzijde), putwip, boomgaardbank, varkenshof ---
-    bed_spot, bed = (201463.9, 498657.0), (201461.5, 498657.0)
+    # 2026-11-23: 1,3 m verder naar binnen (0,6 m binnen de heg stond ze in het hekje); schoffelt naar het eerste bed toe
+    bed_spot, bed = (201462.6, 498657.0), (201460.6, 498657.0)
     # putwip (erf_1535.py putwip()): oorsprong = de wippaal, de put zelf ligt op lokaal x = -2,6 m (rand 0,77 m)
     hofput = local((201467.9, 498659.2), 95.0, -2.6, 0.0)
     hofput_spot = ring(hofput, 1.25, 0.0)[0]
@@ -419,13 +424,13 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     wacht_water = post("Waterpoort", 4.0, 1.6)
     home_m, home_t, home_w = near_home(werf_c, 0), near_home(werf_c, 1), near_home(werf_c, 2)
     home_tv, home_vh, home_bv = near_home(bed_spot, 0), near_home(kot, 1), near_home(putwip, 0)
-    metselen = {**w, "anim": VEGEN_ANIM, "held": HELD["Scheppen"], "look": look(mortel, 0.3)}
+    metselen = {**w, "anim": MORTEL_ANIM, "held": HELD["Scheppen"], "look": look(mortel, 0.3)}
     stenen = {**w, "anim": BUKKEN_ANIM, "look": look(steen, 0.4)}
     # 2026-11-23: echte zaagbeweging (Kimodo) met een handzaag; was de smidsslag met een hamer
     timmeren = {**w, "anim": ZAAG_ANIM, "held": HELD["Zagen"], "look": look(zaagbok, 0.7)}
     wacht = {"held": HELD["Wacht"], "look": look(gates["Waterpoort"], 1.6)}
     kraan_kijk = {"anim": KIJKEN_ANIMS[1], "look": look(kraan, 2.0), "accept": 150.0}   # de plek zelf ligt in de kraan
-    wieden = {"anim": BUKKEN_ANIM, "look": look(bed, 0.1)}
+    wieden = {"anim": SCHOFFEL_ANIM, "held": HELD["Schoffelen"], "look": look(bed, 0.1)}
     voeren = {"anim": BUKKEN_ANIM, "look": look(kot_in, 0.4)}
     hoeden = {"anim": KIJKEN_ANIMS[1], "look": look(varkens_c, 0.5)}
     plan = [

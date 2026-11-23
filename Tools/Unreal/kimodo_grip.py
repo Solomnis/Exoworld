@@ -7,7 +7,8 @@ voorwerp wijst naar de knokkels, -Y) hing de zaag daardoor recht naar beneden. D
   - de vingers in een vaste vuist (zelfde buiging als de smid, make_smith_anim.py).
 Rekenfuncties uit make_smith_anim.py (Rig, Hand, curl_fingers, set_world_rot).
 
-Gebruik (editor):  py @Tools/Unreal/kimodo_grip.py --anim AS_KM_zagen_02 [--hand r] [--wrist 1.0]
+Gebruik (editor):  py @Tools/Unreal/kimodo_grip.py --anim AS_KM_zagen_02 [--hand r|l|both] [--wrist 1.0]
+  Gereedschap met een steel in twee handen (schop, schoffel): --hand both --wrist 0 (de steel volgt de lijn tussen de handen)
   --wrist 0..1: hoeveel van de polsknik eruit gaat (1 = recht in het verlengde van de onderarm)
 """
 import runpy
@@ -44,7 +45,8 @@ def slerp(a, b, t):
 
 def main():
     name = arg("--anim")
-    side = arg("--hand", "r")
+    hand_arg = arg("--hand", "r")
+    sides = ["r", "l"] if hand_arg == "both" else [hand_arg]
     wrist_k = float(arg("--wrist", "1.0"))
     path = f"{BASE}/{name}"
     seq = eal.load_asset(path)
@@ -53,10 +55,11 @@ def main():
     model = seq.get_editor_property("data_model_interface")
     nkeys = model.get_number_of_keys()
     rig = Rig(seq)
-    fingers = [f"{f}_0{k}_{side}" for f in ("index", "middle", "ring", "pinky") for k in (1, 2, 3)]
+    fingers = {sd: [f"{f}_0{k}_{sd}" for f in ("index", "middle", "ring", "pinky") for k in (1, 2, 3)] for sd in sides}
     need = []
-    for b in [f"hand_{side}", f"thumb_03_{side}", f"lowerarm_{side}"] + fingers:
-        need += rig.chain(b)
+    for sd in sides:
+        for b in [f"hand_{sd}", f"thumb_03_{sd}", f"lowerarm_{sd}"] + fingers[sd]:
+            need += rig.chain(b)
     need = list(dict.fromkeys(need))
     opt = unreal.AnimPoseEvaluationOptions()
 
@@ -70,27 +73,32 @@ def main():
         return out
 
     loc0 = local(0)
-    hand = Hand(rig, loc0, side)
-    fist = dict(loc0)
-    curl_fingers(rig, fist, hand, VINGERS[side])
-    fist_rot = {b: fist[b][1] for b in fingers}
+    hands, fist_rot = {}, {}
+    for sd in sides:
+        hands[sd] = Hand(rig, loc0, sd)
+        fist = dict(loc0)
+        curl_fingers(rig, fist, hands[sd], VINGERS["r"])       # stevige vuist om de steel (ook links)
+        fist_rot.update({b: fist[b][1] for b in fingers[sd]})
 
-    hb = f"hand_{side}"
-    tracks = {b: ([], []) for b in [hb] + fingers}
+    tracks = {}
+    for sd in sides:
+        for b in [f"hand_{sd}"] + fingers[sd]:
+            tracks[b] = ([], [])
     bends = []
     for i in range(nkeys):
         loc = local(i)
-        memo = {}
-        elbow = rig.world(f"lowerarm_{side}", loc, memo)[0]
-        wrist, hr = rig.world(hb, loc, memo)
-        forearm = norm(sub(wrist, elbow))
-        thumb_now = qrot(hr, hand.thumb)
-        knuckles_now = qrot(hr, hand.fingers)
-        bends.append(dot(knuckles_now, forearm))
-        target = hand.aim(thumb_now, forearm)                 # duim blijft, knokkels langs de onderarm
-        set_world_rot(rig, loc, hb, slerp(hr, target, wrist_k))
-        for b in fingers:
-            loc[b] = (loc[b][0], fist_rot[b])
+        for sd in sides:
+            hb = f"hand_{sd}"
+            if wrist_k > 0:
+                memo = {}
+                elbow = rig.world(f"lowerarm_{sd}", loc, memo)[0]
+                wrist, hr = rig.world(hb, loc, memo)
+                forearm = norm(sub(wrist, elbow))
+                bends.append(dot(qrot(hr, hands[sd].fingers), forearm))
+                target = hands[sd].aim(qrot(hr, hands[sd].thumb), forearm)   # duim blijft, knokkels langs de onderarm
+                set_world_rot(rig, loc, hb, slerp(hr, target, wrist_k))
+            for b in fingers[sd]:
+                loc[b] = (loc[b][0], fist_rot[b])
         for b in tracks:
             p, r = loc[b]
             tracks[b][0].append(unreal.Vector(*p))
@@ -105,9 +113,11 @@ def main():
     ctrl.close_bracket(False)
     eal.save_loaded_asset(seq, only_if_is_dirty=False)
     import math
-    ang = [math.degrees(math.acos(max(-1.0, min(1.0, c)))) for c in bends]
-    unreal.log_warning(f"[EW] greep: {name}: hand_{side} recht gezet ({wrist_k:.0%}), vuist; polsknik was "
-                       f"{min(ang):.0f}-{max(ang):.0f} graden (gem. {sum(ang) / len(ang):.0f}), {nkeys} beelden")
+    knik = ""
+    if bends:
+        ang = [math.degrees(math.acos(max(-1.0, min(1.0, c)))) for c in bends]
+        knik = f"; polsknik was {min(ang):.0f}-{max(ang):.0f} graden (gem. {sum(ang) / len(ang):.0f})"
+    unreal.log_warning(f"[EW] greep: {name}: handen {sides} vuist, pols {wrist_k:.0%} recht{knik}, {nkeys} beelden")
 
 
 try:
