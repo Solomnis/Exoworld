@@ -98,6 +98,7 @@ def convert(bvh, out):
           f"{len(arm.data.bones)} botten)")
 
 
-files = sorted(SRC.rglob("*.bvh")) if SRC.is_dir() else [SRC]
-for bvh in files:
-    convert(bvh, (DST / f"{bvh.stem}.fbx") if DST else bvh.with_suffix(".fbx"))
+if __name__ == "__main__":       # preview_motion.py leest dit bestand als bibliotheek
+    files = sorted(SRC.rglob("*.bvh")) if SRC.is_dir() else [SRC]
+    for bvh in files:
+        convert(bvh, (DST / f"{bvh.stem}.fbx") if DST else bvh.with_suffix(".fbx"))

@@ -60,12 +60,17 @@ ZONDAG, WERKDAG = 1, 0b1111110
 # Smid slaat met de hamer op het aambeeld: eigen animatie (make_smith_anim.py, 2026-11-13). Hij moet op SMID_AFSTAND
 # van het midden van het aambeeld staan (zelfde getal als STA_AFSTAND in make_smith_anim.py), ernaar gekeerd.
 SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
+# Eigen animaties uit Kimodo (tekst -> beweging, Tools/Animation + setup_kimodo_retarget.py; roadmap "Eigen animaties maken")
+KIMODO = "/Game/Exoworld/Shared/Animations/Kimodo"
+ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02"     # van 3 varianten: 02 staat in zaaghouding (voet achter), preview_motion.py
 SMID_AFSTAND = 50.0
 # Rekwisiet in de hand per activiteit: (model, hand, tweede hand of None[, verschuiving (x, y, z) cm]). Verschuiving in
 # het assenstelsel van het model (Z = steel/duimkant, X = van de handpalm af). Zie UEWHeldPropComponent.
 HELD = {
     "Vegen": ("SM_Prop_Bezem", "hand_l", "hand_r"),          # onderste hand links, steel naar de rechterhand
     "Smeden": ("SM_Prop_Smidshamer", "hand_r", None),
+    # handzaag (props_1535.py SM_Prop_Handzaag: greep langs +Z, blad naar -Y = richting de knokkels), 2026-11-23
+    "Zagen": ("SM_Prop_Handzaag", "hand_r", None),
     # schop met de veeg-animatie: onderste hand 75 cm boven de snede (oorsprong = onderkant blad, steel langs +Z)
     "Scheppen": ("SM_Prop_Schop", "hand_l", "hand_r", (0.0, 0.0, -75.0)),
     # hellebaard: de voet van de steel moet op de grond staan; de greep zit in AS_EW_Wacht_Hellebaard op de hoogte uit
@@ -416,7 +421,8 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     home_tv, home_vh, home_bv = near_home(bed_spot, 0), near_home(kot, 1), near_home(putwip, 0)
     metselen = {**w, "anim": VEGEN_ANIM, "held": HELD["Scheppen"], "look": look(mortel, 0.3)}
     stenen = {**w, "anim": BUKKEN_ANIM, "look": look(steen, 0.4)}
-    timmeren = {**w, "anim": SMID_ANIM, "held": HELD["Smeden"], "look": look(zaagbok, 0.7)}
+    # 2026-11-23: echte zaagbeweging (Kimodo) met een handzaag; was de smidsslag met een hamer
+    timmeren = {**w, "anim": ZAAG_ANIM, "held": HELD["Zagen"], "look": look(zaagbok, 0.7)}
     wacht = {"held": HELD["Wacht"], "look": look(gates["Waterpoort"], 1.6)}
     kraan_kijk = {"anim": KIJKEN_ANIMS[1], "look": look(kraan, 2.0), "accept": 150.0}   # de plek zelf ligt in de kraan
     wieden = {"anim": BUKKEN_ANIM, "look": look(bed, 0.1)}

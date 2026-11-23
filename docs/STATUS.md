@@ -109,7 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
-- (2026-11-23) **Hugging Face-token voor Kimodo** (zelf animaties maken): account, toegang aanvragen tot
+- (2026-11-23) **De timmerman zaagt** (eerste zelfgemaakte animatie met Kimodo, zie `docs/lookdev/kimodo_zagen_spel.jpg`):
+  kijk op de stadswerf op een werkdag rond 7-9 uur (`ew.Weekday maandag`, `ew.Time 7`). Ziet het eruit als zagen?
+- (2026-11-23, gedaan) ~~**Hugging Face-token voor Kimodo**~~ (zelf animaties maken): account, toegang aanvragen tot
   meta-llama/Meta-Llama-3-8B-Instruct, leestoken in `C:/Users/jerem/.cache/huggingface/token` (Kladblok, "Alle bestanden").
   Daarna: `C:/ExoTools/kimodo/.venv/Scripts/python.exe Tools/Animation/kimodo_make.py --all` -> `blender -b --factory-startup
   -P Tools/Animation/bvh_to_fbx.py -- Saved/Kimodo` -> editor `setup_kimodo_retarget.py`.
@@ -335,6 +337,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 40, vervolg 3):** eerste Kimodo-animatie in het spel: **timmerman zaagt**. Keten:
+`C:/ExoTools/kimodo/.venv/Scripts/python.exe Tools/Animation/kimodo_make.py --all [--only naam]` -> `blender -b
+--factory-startup -P Tools/Animation/bvh_to_fbx.py -- Saved/Kimodo/<naam>` (kiezen: `preview_motion.py`) -> editor
+`setup_kimodo_retarget.py --only <naam>;kimodo_grip.py --anim AS_KM_<naam>_NN;setup_npcs.py --map hattem`.
+**Volgende:** schoffelen (tuinvrouw, schoffel nog maken) en mortel mengen (metselaar, schop bestaat).
 **Stand 2026-11-23 (sessie 40, vervolg 2):** Kimodo geïnstalleerd (`C:/ExoTools/kimodo`), pijplijn BVH -> FBX -> UEFN
 getest. Wacht op het Hugging Face-token (zie boven). Intussen verder met de roadmap ("Meer huizen en gehuchten").
 **Stand 2026-11-23 (sessie 40, vervolg):** onderzoek **eigen animaties maken** (`docs/research/ANIMATIES_MAKEN.md`),

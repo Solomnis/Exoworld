@@ -874,7 +874,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       nodig")* **Eigen animaties maken** (onderzoek `docs/research/ANIMATIES_MAKEN.md`): drie lagen: Kimodo (tekst ->
       beweging, NVIDIA, commercieel toegestaan) voor werkbewegingen, markerless mocap van Epic (video -> beweging) voor
       gevecht/gebaren, rekenwerk in Unreal-Python voor handen op voorwerpen. HY-Motion valt af (licentie geldt niet in de EU).
-      - [ ] Kimodo installeren (eigen Python 3.11-omgeving) en testen op de RTX 2070 (tekst-encoder op de CPU)
+      - [x] Kimodo installeren (eigen Python 3.11-omgeving) en testen op de RTX 2070 (tekst-encoder in 4-bit op de GPU)
             *(2026-11-23: geïnstalleerd in `C:/ExoTools/kimodo` (.venv, torch 2.14 cu126, CMake voor MotionCorrection),
             model Kimodo-SOMA-RP-v1.2 gedownload. Het tekstmodel (LLM2Vec op Llama-3-8B) is **gated** bij Meta en past in
             bf16 niet (16 GB): `Tools/Animation/kimodo_make.py` laadt het in 4-bit op de GPU. **Wacht op de gebruiker:**
@@ -886,6 +886,11 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             79-123 cm, voeten 8-91 cm, 8,9 m vooruit. Eerst kreeg elk bot schaal 100 (meters) -> heup op -78 m; opgelost.
             Nog: in het spel bekijken met een echte werkbeweging.)*
       - [ ] Eerste inzet: timmerman zaagt, tuinvrouw schoffelt, metselaar mengt mortel (vervangen bukken/smidsslag)
+            *(2026-11-23: **timmerman zaagt** (AS_KM_zagen_02 + SM_Prop_Handzaag) in het spel bekeken: zaag naar voren over
+            de balk, slagen zichtbaar, voeten stil. Kimodo: tekstmodel 4-bit 5,7 GB, 3 varianten van 8 s in 67 s. Nodig
+            gebleken: `kimodo_grip.py` (Kimodo-handen zijn open en de pols knikte 69-104 graden -> hand in het verlengde
+            van de onderarm + vuist), zaagblad naar +Y in het model, `preview_motion.py` om varianten te kiezen. Vel
+            `docs/lookdev/kimodo_zagen_spel.jpg`. Nog: schoffelen, mortel mengen.)*
       - [ ] Markerless mocap: gebruiker voegt de plugin van Fab toe en maakt een testfilmpje; Claude zet de pijplijn op
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
       een huis op de plek van Zandkamp 40 (8051 XD); geen rijtjes maar huizen los om elkaar heen, met NPC's die er hun

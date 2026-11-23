@@ -346,6 +346,20 @@ def handwerk():
                                   (0.038, -0.02), (0.028, -0.052), (0.0001, -0.052)], seg=14), "keep")
     a.ucx(bm_box(-0.042, 0.042, -0.042, 0.042, -0.06, 0.06))
     a.done()
+    # Handzaag (2026-11-23, roadmap "Eigen animaties maken": de timmerman zaagt, AS_KM_zagen_02). Greep dwars in de vuist =
+    # langs +Z, oorsprong in de hand; het blad steekt in het verlengde van de onderarm naar voren = +Y in dit model (eerst
+    # -Y zoals 'naar de knokkels' bij de smidshamer: in het spel wees het blad dan naar achteren, langs het lichaam).
+    # Plat in het YZ-vlak, tanden aan de onderkant, blad 60 cm.
+    a = Asset("SM_Prop_Handzaag")
+    a.add("MI_Eiken", bm_box(-0.014, 0.014, -0.03, 0.02, -0.06, 0.06))                    # greep (vuist)
+    a.add("MI_Eiken", bm_hull([(x, y, z) for x in (-0.014, 0.014) for y, z in
+                               ((0.02, 0.06), (-0.03, 0.06), (0.04, 0.1), (0.09, 0.1), (0.09, -0.06), (0.02, -0.06))]))
+    blade = [(0.09, 0.07), (0.09, -0.08), (0.69, -0.065), (0.69, -0.02)]                  # (y, z): hiel hoog, punt smal
+    a.add("MI_IJzer", bm_hull([(x, y, z) for x in (-0.0008, 0.0008) for y, z in blade]))
+    for y in (0.105, 0.135):                                                                # klinknagels
+        a.add("MI_IJzer", bm_box(-0.004, 0.004, y - 0.004, y + 0.004, 0.02, 0.028))
+    a.ucx(bm_box(-0.014, 0.014, -0.03, 0.69, -0.08, 0.1))
+    a.done()
 
 
 def hellebaard():

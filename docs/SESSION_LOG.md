@@ -4,6 +4,19 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 40 (vervolg 3): eerste Kimodo-animatie, de timmerman zaagt
+- Token stond eerst in de projectmap (`.cache/huggingface/Hugging Face Token.txt`, niet gecommit) -> verplaatst naar
+  `~/.cache/huggingface/token`, `.cache/` in .gitignore.
+- **Les:** transformers 5.1 laadt de LoRA van het mntp-model zelf mee; `caching_allocator_warmup` struikelt dan over 4-bit
+  ("`weight` is not an nn.Module") -> uitgeschakeld in kimodo_make.py. De melding "lora ... MISSING" komt van die eerste
+  poging; LLM2Vec laadt de adapter daarna goed via PEFT. Tekstmodel 4-bit: 5,7 GB, laden 81 s; 3 varianten van 8 s in 67 s.
+- Analyse (npz): heup stil op 1,0 m, rechterhand 0,82-1,05 m, ritme 0,6-0,75 Hz, slag 14-29 cm. `preview_motion.py`
+  (Blender-strip opzij/voren met balk) -> zagen_02 (voet achter, zaaghouding).
+- In het spel 1: zaag hing omlaag. Oorzaak: open Kimodo-handen, polsknik 69-104 graden (gem. 91); het voorwerp volgt
+  pols -> knokkels. `kimodo_grip.py`: hand in het verlengde van de onderarm + vuist (rekenfuncties make_smith_anim.py).
+- In het spel 2: blad wees naar achteren -> in SM_Prop_Handzaag het blad naar +Y. In het spel 3: goed (vel
+  `docs/lookdev/kimodo_zagen_spel.jpg`). **Les:** bij een voorwerp langs de onderarm wijst +Y naar voren, niet -Y.
+
 ## 2026-11-23 — Sessie 40 (vervolg 2): Kimodo installeren, pijplijn naar Unreal
 - Kimodo in `C:/ExoTools/kimodo` (git clone nv-tlabs/kimodo, `uv venv --python 3.11`, torch cu126, `-e .[soma]`).
   **Les:** setup.py bouwt MotionCorrection met CMake -> `uv pip install cmake` in de venv en de venv-Scripts op PATH.

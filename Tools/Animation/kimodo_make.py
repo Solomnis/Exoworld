@@ -30,8 +30,12 @@ def patch_text_encoder_4bit():
     import torch
     from transformers import BitsAndBytesConfig
 
+    import transformers.modeling_utils as mu
     from kimodo.model.llm2vec import llm2vec as l2v
 
+    # transformers 5.1 laadt de LoRA-adapter van het mntp-model automatisch mee; de 'warmup' van de CUDA-geheugenpool
+    # struikelt dan over de 4-bit-gewichten ("`weight` is not an nn.Module"). Alleen een snelheidsstap: uitschakelen.
+    mu.caching_allocator_warmup = lambda *a, **k: None
     orig = l2v.LLM2Vec.from_pretrained.__func__
 
     def from_pretrained(cls, *args, **kwargs):
