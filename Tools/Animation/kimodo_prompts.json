@@ -1,0 +1,15 @@
+{
+  "_uitleg": "Opdrachten voor kimodo_make.py --all. naam -> prompt (Engels), duration (s), samples (varianten, de beste kiezen we in het spel), seed. Uitvoer: Saved/Kimodo/<naam>[/<naam>_00.bvh]. Roadmap 'Eigen animaties maken'.",
+  "zagen": {
+    "prompt": "A man stands at a sawhorse and saws a wooden plank with a hand saw, pushing and pulling the saw back and forth with his right arm while his left hand holds the plank down.",
+    "duration": 8.0, "samples": 3, "seed": 1
+  },
+  "schoffelen": {
+    "prompt": "A woman hoes the soil in a garden bed, holding a long hoe with both hands and chopping and pulling it through the ground, slowly stepping forward.",
+    "duration": 8.0, "samples": 3, "seed": 1
+  },
+  "mortel": {
+    "prompt": "A man mixes mortar in a tub with a shovel, bending forward and pushing and turning the shovel with both hands.",
+    "duration": 8.0, "samples": 3, "seed": 1
+  }
+}
