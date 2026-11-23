@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-23 — Sessie 40 (vervolg 2): Kimodo installeren, pijplijn naar Unreal
+- Kimodo in `C:/ExoTools/kimodo` (git clone nv-tlabs/kimodo, `uv venv --python 3.11`, torch cu126, `-e .[soma]`).
+  **Les:** setup.py bouwt MotionCorrection met CMake -> `uv pip install cmake` in de venv en de venv-Scripts op PATH.
+- Tekstmodel = LLM2Vec op **gated** meta-llama/Meta-Llama-3-8B-Instruct (bf16 16 GB, past niet). `kimodo_make.py` laadt het
+  in 4-bit NF4 op de GPU (bitsandbytes 0.50, fp16, `.to()` uitgeschakeld). Nog niet getest: wacht op het HF-token.
+- Kimodo-SOMA heeft de Motifect-botnamen + `Root`. Voorbeeld (oud 30-gewrichtsformaat, alleen globale rotaties) via
+  `global_rots_to_local_rots` + `save_motion_bvh(standard_tpose=True)` naar BVH -> `bvh_to_fbx.py` -> `setup_kimodo_retarget.py`.
+- **Les:** Blender in meters + FBX_SCALE_ALL gaf in Unreal schaal 100 op elk bot; de retargeter zette de heup op -78 m.
+  Scène in cm (unit scale 0,01), BVH op ware grootte, FBX_SCALE_UNITS -> schaal 1, heup 79-123 cm.
+
 ## 2026-11-23 — Sessie 40 (vervolg): onderzoek zelf animaties maken
 - Gebruiker vroeg welke weg er is om zelf animaties te maken en in te bouwen (gratis, erkende programma's mogen).
 - Uitkomst in `docs/research/ANIMATIES_MAKEN.md`: Kimodo (NVIDIA; SOMA-SEED/RP-gewichten commercieel toegestaan; < 3 GB VRAM

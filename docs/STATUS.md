@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-23) **Hugging Face-token voor Kimodo** (zelf animaties maken): account, toegang aanvragen tot
+  meta-llama/Meta-Llama-3-8B-Instruct, leestoken in `C:/Users/jerem/.cache/huggingface/token` (Kladblok, "Alle bestanden").
+  Daarna: `C:/ExoTools/kimodo/.venv/Scripts/python.exe Tools/Animation/kimodo_make.py --all` -> `blender -b --factory-startup
+  -P Tools/Animation/bvh_to_fbx.py -- Saved/Kimodo` -> editor `setup_kimodo_retarget.py`.
 - (2026-11-23) **Drukke Markt:** zeven kramers staan achter (of naast) hun kraam en kopers lopen van kraam naar kraam
   (zie `docs/lookdev/markt_mensen_spel.jpg`). Kijk op een werkdag rond 9-10 uur op de Markt (`ew.Weekday maandag`,
   `ew.Time 9.5`). Staan de kramers goed, en is het druk genoeg? Het kost ~4 fps op de Markt (64 -> 60 bij de meting).
@@ -331,6 +335,8 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-23 (sessie 40, vervolg 2):** Kimodo geïnstalleerd (`C:/ExoTools/kimodo`), pijplijn BVH -> FBX -> UEFN
+getest. Wacht op het Hugging Face-token (zie boven). Intussen verder met de roadmap ("Meer huizen en gehuchten").
 **Stand 2026-11-23 (sessie 40, vervolg):** onderzoek **eigen animaties maken** (`docs/research/ANIMATIES_MAKEN.md`),
 nieuw roadmappunt vóór "Meer huizen en gehuchten". **Volgende:** Kimodo installeren en testen.
 **Stand 2026-11-23 (sessie 40):** **Markt mooier** afgevinkt (meer mensen: 7 kramers, 3 marktgangers, marktbezoeken

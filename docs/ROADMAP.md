@@ -875,7 +875,16 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       beweging, NVIDIA, commercieel toegestaan) voor werkbewegingen, markerless mocap van Epic (video -> beweging) voor
       gevecht/gebaren, rekenwerk in Unreal-Python voor handen op voorwerpen. HY-Motion valt af (licentie geldt niet in de EU).
       - [ ] Kimodo installeren (eigen Python 3.11-omgeving) en testen op de RTX 2070 (tekst-encoder op de CPU)
-      - [ ] Omzetscript SOMA-skelet -> UEFN-mannequin (`Tools/Animation/`), getest naast GASP
+            *(2026-11-23: geïnstalleerd in `C:/ExoTools/kimodo` (.venv, torch 2.14 cu126, CMake voor MotionCorrection),
+            model Kimodo-SOMA-RP-v1.2 gedownload. Het tekstmodel (LLM2Vec op Llama-3-8B) is **gated** bij Meta en past in
+            bf16 niet (16 GB): `Tools/Animation/kimodo_make.py` laadt het in 4-bit op de GPU. **Wacht op de gebruiker:**
+            Hugging Face-toegang tot meta-llama/Meta-Llama-3-8B-Instruct + token in ~/.cache/huggingface/token.)*
+      - [x] Omzetscript SOMA-skelet -> UEFN-mannequin
+            *(2026-11-23: `Tools/Animation/bvh_to_fbx.py` (Blender: BVH -> FBX met blokjeslichaam, scène in cm) en
+            `Tools/Unreal/setup_kimodo_retarget.py` (import, IK_EW_Kimodo met de Motifect-ketens, RTG_EW_Kimodo_naar_UEFN,
+            AS_KM_<naam>, meting Saved/anim_houding_kimodo.txt). Getest met het Kimodo-voorbeeld rennen+springen: heup
+            79-123 cm, voeten 8-91 cm, 8,9 m vooruit. Eerst kreeg elk bot schaal 100 (meters) -> heup op -78 m; opgelost.
+            Nog: in het spel bekijken met een echte werkbeweging.)*
       - [ ] Eerste inzet: timmerman zaagt, tuinvrouw schoffelt, metselaar mengt mortel (vervangen bukken/smidsslag)
       - [ ] Markerless mocap: gebruiker voegt de plugin van Fab toe en maakt een testfilmpje; Claude zet de pijplijn op
 - [ ] **Meer huizen en gehuchten buiten het centrum** (agent-onderzoek naar plekken in 1535); wens van de gebruiker:
