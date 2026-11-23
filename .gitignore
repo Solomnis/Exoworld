@@ -86,3 +86,6 @@ Feedback/
 
 # Referentiefoto's (Wikimedia Commons; bronnen in docs/research/REFERENTIE_HUIZEN_1535.md)
 Art/Reference/
+
+# lokale caches/tokens (nooit in git)
+.cache/
