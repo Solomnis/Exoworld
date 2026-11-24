@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is nu aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -221,25 +221,40 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
 - [ ] **M** *(2026-11-23, nacht)* Om 22 uur bij de Dijkpoort (binnenkant) is het beeld bijna zwart met een rood-roze zweem op
       keien en speler; de doorgang zelf is zwart. Fakkelkleur/-bereik en de nachtbelichting daar nakijken (de review van
       11-06 noemde al een magenta zweem).
+      *(2026-11-24, verfijnronde 2: om 22 uur in de straat naar de Dijkpoort (`ew.Cam 5205 -10200 480 -8 -90 70`) niet meer
+      zwart of roze: grijze keien, poortboog zichtbaar (`docs/lookdev/keien_3d_nacht_dichtbij.jpg`). De doorgang zelf nog
+      niet bekeken (de camerastand bij -9500 z 400 zat onder de grond).)*
 - [ ] **L** *(2026-11-23, local exposure)* Local exposure 0,5/0,7 alleen bekeken in de straat, op de Markt en 's nachts bij de
       poort: ook binnen (herberg, toren) en bij tegenlicht nakijken op halo's rond donkere randen.
 - [ ] **M** *(2026-11-23, goot)* De middengoot is alleen een materiaal (geen echte diepte): van dichtbij leest hij als een
       donkere strook. Een gootstrook als mesh (langs de hartlijnen, gelegde langwerpige keien, 4-6 cm diep) of Nanite-
       displacement op de keienlaag; ook de goot laten aansluiten op de afvoer (gracht/poort).
+      *(2026-11-24: de goot is nu 5 cm verdiept met de 3D-grond; van bovenaf (`ew.Cam 5205 -6000 1300 -50 -90 70`) nog niet
+      duidelijk terug te vinden: van dichtbij bekijken samen met het L-punt van de 3D-grond.)*
 - [ ] **L** *(2026-11-23, meten)* `ew.Cam` met een vaste Z kwam twee keer onder de grond (weiland, straat): een optie
       `ew.Cam ... ground <hoogte>` die de hoogte boven het maaiveld neemt.
-- [ ] **H** *(2026-11-24, 3D-grond)* Tessellatie van het landschap kost +1,1 ms (DicingRate 8) tot +2,8 ms (4) op de Markt,
+- [x] **H** *(2026-11-24, 3D-grond)* Tessellatie van het landschap kost +1,1 ms (DicingRate 8) tot +2,8 ms (4) op de Markt,
       en het uitlopen op afstand (24/10 of 48/16 px) maakt bijna niets uit: waarschijnlijk tessellateert het hele landschap
       (ook gras met hoogte 0). Uitzoeken: per-cluster uitzetten (`r.Landscape.AllowNanitePerClusterDisplacementDisable`),
       een eigen landschapsmateriaal zonder tessellatie buiten de stad, of displacement alleen op keien/akker; doel < 0,5 ms
       zodat DoelPC weer DicingRate 4 kan (scherper voor baksteen en keien).
+      *(2026-11-24, verfijnronde 2: `r.Landscape.AllowNanitePerClusterDisplacementDisable` 0/1 geen verschil (Markt 17,4/17,0
+      ms); bij DicingRate 8: Markt +1,3 ms, weiland (-43000 1500, hoog) +0,8 ms waarvan schaduwen +0,3. De kosten volgen
+      de hoeveelheid grond dichtbij in beeld, niet de afstand. Geaccepteerd bij DicingRate 8 (~1 ms). Verder omlaag kan
+      alleen met minder tessellatie (aparte landschapsmaterialen per gebied of Nanite-landschap alleen in de stad):
+      nieuw L-punt hieronder.)*
+- [ ] **L** *(2026-11-24, 3D-grond)* Tessellatie alleen waar het telt (stad: keien/goot; akkers): bv. het landschap buiten de
+      muur zonder displacement (eigen materiaal per proxy) of grotere `DISP_FADE`; pas doen als het budget krap wordt.
 - [ ] **M** *(2026-11-24, 3D-grond)* De collision is vlak: voeten en wielen staan op het gemiddelde vlak, tussen de keien en
       in de karrensporen (7 cm) zakken ze iets weg of zweven. Voet-IK op de zichtbare hoogte is lastig (geen collision);
       nakijken met `ew.Cam ... show` in een karrenspoor; eventueel sporen ondieper.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
-- [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
+- [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
+      *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
+      dat ook op zondag geldt, blijft op zondag het oude bezoek aan de open plek. Getest om 10 uur: zondag 0 koopstops /
+      5 Markt, maandag 6 koopstops.)*
 
 ### FASE 0 — Fundament  ·  *Mijlpaal M0: "Lopen op een vlakte"* — **bereikt 2026-10-30** (alleen DLSS wacht nog op de download van de gebruiker)
 Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.

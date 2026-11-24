@@ -640,6 +640,16 @@ def market_people(plan, stops, at, ground, home, kerk, water, herberg, markt):
                 out.append(s)
                 continue
             days = _days(s)
+            # koopstops alleen op werkdagen (verfijnpunt 2026-11-23: boer, koopman e.a. gingen op zondag "kopen" bij lege
+            # kramen); een marktbezoek dat ook op zondag geldt, blijft op zondag het oude bezoek aan de open plek
+            alle = days or 0b1111111
+            kdays = alle & WERKDAG
+            base = ext[0] if ext else {}
+            if alle & ZONDAG:
+                out.append((hour, x, y, zz, "Markt", {**base, "days": ZONDAG}))
+            if not kdays:
+                continue
+            ext = [{**base, "days": kdays}]
             later = [q[0] for q in st if q[0] > hour and (not days or not _days(q) or _days(q) & days)]
             end = min(min(later) if later else hour + 1.0, MARKT_SLUIT)
             t, k, prev = hour, 0, None

@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg): verfijnronde 2
+- Gebruiker akkoord met alle voorstellen voor het gevoelensysteem (DECISIONS, roadmap).
+- H 3D-grond-kosten: per-cluster-uitschakelen helpt niet; kosten volgen de grond dichtbij in beeld. Geaccepteerd bij
+  DicingRate 8 (Markt +1,3, weiland +0,8 ms). Nieuw L-punt: tessellatie alleen waar het telt.
+- L zondag-kopers: koopstops alleen op werkdagen (setup_npcs.py, `-EWExec="py @Tools/Unreal/setup_npcs.py --map hattem
+  --quit"`). Getest met `ew.Weekday zondag|maandag`, `ew.Time 10 0` en tellen van "-> Kopen" in de log.
+- Nagekeken: nacht bij de Dijkpoort (niet meer zwart/roze in de straat), goot van bovenaf (nog niet duidelijk).
+- **Les:** camerastanden uit eerdere sessies staan in de transcript-jsonl (grep `ew.Cam`); 16900 7300 = de werf, niet
+  de Dijkpoort; de Dijkpoortstraat ligt op x 5205, y -9500..-12600 (grond ~3-4 m).
+
 ## 2026-11-24 — Sessie 43: roadmap (gevoelens, animaties), 3D-grond
 - Roadmap (gebruiker): **Gevoelens voor NPC's** (needs/mood/energy/factoren, dopamine 1/7 bij herhaling, 2x bij iets
   origineels, Freud) en **Animaties herzien** (groot project) bovenaan fase 3; **3D-grond** bij de visuele review.
