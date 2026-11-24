@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-24) **Straatvuil** (zie `docs/lookdev/straatvuil_v1.jpg`): stro, mest en plassen in de goot, op de Markt, bij de
+  putten, mesthopen en deeldeuren. Plassen worden groter als het regent. Kijk eens bij de put op de Markt en in de straat
+  naar de Dijkpoort. Mest is nog zwak (verfijnpunt).
 - (2026-11-24) **3D-grond** (zie `docs/lookdev/grond_3d_uit_aan.jpg`, links uit, rechts aan): de keien op de Markt en in
   de straten zijn nu echt 3D (elke steen steekt uit, voegen diep), ook modder, paden, akkervoren, karrensporen en de goot.
   Kost ~1 ms op de Markt; daarvoor tekent DoelPC Nanite iets grover (`r.Nanite.DicingRate 8`). Loop eens over de Markt:

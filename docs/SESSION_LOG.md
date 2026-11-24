@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 2): visuele review c2, straatvuil (in /loop)
+- Gebruiker startte `/loop ga verder` (zelf door de roadmap; punten voor de gebruiker naar STATUS "Wacht op de gebruiker").
+- `build_hattem_straatvuil.py`: goot-pixels (landmask3 A + keien, |lat| < 0,35 m) in rastercellen van 3,5 m, terug naar de
+  hartlijn en gedraaid langs de straat (gradiënt van landlat); Markt, putten (blockout props SM_Erf_Putwip + waterput),
+  mesthopen, deeldeuren (FARM_SIZES, lokaal -X).
+- Opnieuw: `python Tools/Textures/make_decals.py` -> `python Tools/Terrain/build_hattem_straatvuil.py` -> editor
+  `-EWExec="py @Tools/Unreal/setup_decals.py;py @Tools/Unreal/setup_hattem_straatvuil.py;QUIT_EDITOR"`.
+- **Les:** eerste opnames lieten niets zien: camera op z 700 hangt op de Markt maar 0,9 m boven de grond. Grondhoogte uit de
+  hoogtekaart (r16) halen en recht van boven fotograferen (`ew.Cam x y grond+300 -89 0 60`).
+- **Les:** bij droog weer alleen de diepste 35 % van een plas leest als een steentje; nu 60 %.
+
 ## 2026-11-24 — Sessie 43 (vervolg): verfijnronde 2
 - Gebruiker akkoord met alle voorstellen voor het gevoelensysteem (DECISIONS, roadmap).
 - H 3D-grond-kosten: per-cluster-uitschakelen helpt niet; kosten volgen de grond dichtbij in beeld. Geaccepteerd bij

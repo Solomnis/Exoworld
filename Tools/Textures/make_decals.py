@@ -15,7 +15,9 @@ Uitvoer:  Art/Textures/Shared/Bouw/decals/regen_atlas.png  (Unreal: Tools/Unreal
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+import math
+
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -229,6 +231,97 @@ def modder_cell(seed):
     return np.dstack([np.clip(rgb, 0, 1), a])
 
 
+# ---- straatvuil (roadmap visuele review c2, 2026-11-24; Tools/Terrain/build_hattem_straatvuil.py) --------------------
+def _noise(rng, sigma, S=512):
+    n = ndimage.gaussian_filter(rng.standard_normal((S, S)), sigma, mode="wrap")
+    return n / (np.abs(n).max() + 1e-6)
+
+
+def mest_cell(seed):
+    """Paardenvijgen en een uitgetrapte vlek (1 x 1 m, 512 px). Modulate (M_EW_MeshDecal): alleen donkerder. Vijgen 2,5-4 cm,
+    in 1-2 hoopjes, randen donkerder (geen echte bolling: dat is een verfijnpunt), daaromheen een natte bruine veeg."""
+    S = 512
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    u, v = xx / S - 0.5, yy / S - 0.5
+    a = np.zeros((S, S), np.float32)
+    shade = np.ones((S, S), np.float32)
+    # veeg
+    r = np.sqrt((u / rng.uniform(0.25, 0.4)) ** 2 + (v / rng.uniform(0.15, 0.3)) ** 2) + 0.35 * _noise(rng, 18)
+    smear = smoothstep(1.0, 0.3, r) * (0.55 + 0.3 * _noise(rng, 5))
+    a = np.maximum(a, np.clip(smear, 0, 0.75))
+    for _ in range(rng.integers(1, 3)):
+        cx, cy = rng.uniform(-0.18, 0.18), rng.uniform(-0.18, 0.18)
+        for _ in range(rng.integers(4, 10)):
+            bx, by = cx + rng.normal(0, 0.05), cy + rng.normal(0, 0.05)
+            br = rng.uniform(0.025, 0.04)
+            d = np.sqrt((u - bx) ** 2 + (v - by) ** 2) / br + 0.15 * _noise(rng, 3)
+            ball = smoothstep(1.0, 0.75, d)
+            a = np.maximum(a, ball * 0.97)
+            shade = np.minimum(shade, np.where(d < 1.0, 0.55 + 0.45 * smoothstep(1.0, 0.2, d), 1.0))
+    base = np.array([0.09, 0.075, 0.045])                     # vermenigvuldiger x2: ~0,18/0,15/0,09 (0,15 was te zwak)
+    rgb = base * shade[..., None] * (0.85 + 0.3 * (0.5 + 0.5 * _noise(rng, 6)))[..., None]
+    return np.dstack([np.clip(rgb, 0, 1), np.clip(a, 0, 1)])
+
+
+def stro_cell(seed):
+    """Losse strohalmen (1 x 1 m, 512 px) voor een belicht, uitgesneden materiaal (M_EW_GrondLaag): halmen van 5-25 cm, 2-4 px
+    breed, in 2-4 plukken met losse halmen ertussen; vers goudgeel, oud grijsbruin, een deel vertrapt/donker."""
+    S, K = 512, 2                                             # tekenen op 2x en verkleinen (gladde randen)
+    rng = np.random.default_rng(seed)
+    col = Image.new("RGB", (S * K, S * K), (0, 0, 0))
+    alp = Image.new("L", (S * K, S * K), 0)
+    dc, da = ImageDraw.Draw(col), ImageDraw.Draw(alp)
+    centers = [(rng.uniform(0.25, 0.75), rng.uniform(0.25, 0.75)) for _ in range(rng.integers(2, 5))]
+    for i in range(int(rng.integers(90, 170))):
+        if rng.random() < 0.75:
+            cx, cy = centers[rng.integers(len(centers))]
+            x, y = cx + rng.normal(0, 0.09), cy + rng.normal(0, 0.09)
+        else:
+            x, y = rng.uniform(0.1, 0.9), rng.uniform(0.1, 0.9)
+        ln, ang = rng.uniform(0.05, 0.25), rng.uniform(0, math.pi)
+        dx, dy = math.cos(ang) * ln / 2, math.sin(ang) * ln / 2
+        bend = rng.normal(0, 0.01)
+        pts = [((x - dx + t * 2 * dx + bend * math.sin(t * math.pi) * -math.sin(ang)) * S * K,
+                (y - dy + t * 2 * dy + bend * math.sin(t * math.pi) * math.cos(ang)) * S * K) for t in np.linspace(0, 1, 6)]
+        if any(not (2 < px < S * K - 2 and 2 < py < S * K - 2) for px, py in pts):
+            continue
+        age = rng.random()
+        if age < 0.55:
+            c = np.array([0.62, 0.47, 0.16]) * rng.uniform(0.8, 1.15)       # vers (lineair)
+        elif age < 0.85:
+            c = np.array([0.36, 0.29, 0.14]) * rng.uniform(0.8, 1.1)        # oud
+        else:
+            c = np.array([0.16, 0.13, 0.08]) * rng.uniform(0.8, 1.2)        # vertrapt, nat
+        w = int(rng.integers(2, 5)) * K // 2 + 1
+        # kleur in sRGB-bytes (save_atlas rekent alles naar sRGB: hier lineair opslaan in een float-buffer is lastig met
+        # PIL, dus de kleur gaat als lineaire waarde * 255 en wordt hieronder als lineair gelezen)
+        dc.line(pts, fill=tuple(int(min(1.0, q) * 255) for q in c), width=w, joint="curve")
+        da.line(pts, fill=255, width=w, joint="curve")
+    rgb = np.asarray(col.resize((S, S), Image.LANCZOS)).astype(np.float32) / 255.0
+    a = np.asarray(alp.resize((S, S), Image.LANCZOS)).astype(np.float32) / 255.0
+    rgb = rgb / np.maximum(a, 1e-3)[..., None]                # ontmengen met zwart aan de randen
+    return np.dstack([np.clip(rgb, 0, 1), a])
+
+
+def plas_cell(seed):
+    """Plas (1 x 1 m, 512 px): A = diepte (0 rand .. 1 midden), onregelmatig, soms in twee delen; het materiaal laat de plas
+    groeien met de natheid (drempel op A). RGB = troebel bruin water (lineair)."""
+    S = 512
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    u, v = xx / S - 0.5, yy / S - 0.5
+    depth = np.zeros((S, S), np.float32)
+    for _ in range(rng.integers(1, 3)):
+        cx, cy = rng.uniform(-0.12, 0.12), rng.uniform(-0.12, 0.12)
+        rx, ry = rng.uniform(0.22, 0.4), rng.uniform(0.18, 0.32)
+        d = np.sqrt(((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2) + 0.28 * _noise(rng, 26) + 0.08 * _noise(rng, 7)
+        depth = np.maximum(depth, np.clip(1.0 - d, 0, 1))
+    depth = np.clip(depth / max(depth.max(), 1e-3), 0, 1) * smoothstep(0.5, 0.42, np.maximum(np.abs(u), np.abs(v)))
+    rgb = np.array([0.025, 0.02, 0.014]) * (0.8 + 0.4 * (0.5 + 0.5 * _noise(rng, 20)))[..., None]
+    return np.dstack([np.clip(rgb, 0, 1), depth])
+
+
 def save_atlas(atlas, name):
     lin = atlas[..., :3]
     srgb = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - 0.055)
@@ -244,6 +337,10 @@ def main():
     save_atlas(np.concatenate([roet_cell(2535 + 17 * i, i >= 2) for i in range(CELLS)], axis=1), "roet_atlas.png")
     save_atlas(np.concatenate([herstel_cell(3535 + 17 * i) for i in range(CELLS)], axis=1), "herstel_atlas.png")
     save_atlas(np.concatenate([modder_cell(4535 + 17 * i) for i in range(CELLS)], axis=1), "modder_atlas.png")
+    # straatvuil (2026-11-24): mest (Modulate), stro en plas (belicht, M_EW_GrondLaag)
+    save_atlas(np.concatenate([mest_cell(5535 + 17 * i) for i in range(CELLS)], axis=1), "mest_atlas.png")
+    save_atlas(np.concatenate([stro_cell(6535 + 17 * i) for i in range(CELLS)], axis=1), "stro_atlas.png")
+    save_atlas(np.concatenate([plas_cell(7535 + 17 * i) for i in range(CELLS)], axis=1), "plas_atlas.png")
 
 
 if __name__ == "__main__":

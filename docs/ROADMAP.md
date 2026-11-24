@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -248,6 +248,14 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnr
 - [ ] **M** *(2026-11-24, 3D-grond)* De collision is vlak: voeten en wielen staan op het gemiddelde vlak, tussen de keien en
       in de karrensporen (7 cm) zakken ze iets weg of zweven. Voet-IK op de zichtbare hoogte is lastig (geen collision);
       nakijken met `ew.Cam ... show` in een karrenspoor; eventueel sporen ondieper.
+- [ ] **M** *(2026-11-24, straatvuil)* Mest valt op de 3D-keien nauwelijks op (Modulate-vlakje maakt alleen wat donkerder,
+      vijgen zonder bolling): paardenvijgen als kleine meshes (Blender, 6-8 cm, glanzend vochtig) of een belicht materiaal
+      met normal map zoals het stro.
+- [ ] **M** *(2026-11-24, straatvuil)* Plas in de goot leest recht van boven als een lichtblauw plastic vlak (spiegelt de lucht,
+      scherpe rand, geen natte rand): natte donkere rand eromheen (Modulate-ring of de goot-natheid in het landschap
+      lokaal omhoog), iets troebeler (ruwheid 0,15) en de rand zachter.
+- [ ] **L** *(2026-11-24, straatvuil)* Nog niet bij de smidse (hoefstal) en de herberg (paarden): voorkant van die panden
+      zoeken (blockout `front`) en daar mest/stro/modder.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
@@ -1086,8 +1094,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                   (ruwheid 0,22) en plassen bij regen (`GOOT_HALF_M`, SPOOR_* in `setup_landscape_material.py`). Eerste
                   versie liep als dunne lijnen dwars over de Markt -> masker. Van bovenaf en op afstand goed zichtbaar, van
                   dichtbij een vlakke donkere strook. Vel `docs/lookdev/middengoot_v1.jpg`.)*
-            - [ ] c2. Mest, stro en plassen: decals/vlakjes langs de goot, bij de putten en voor stallen (bouwset-modder als
+            - [x] c2. Mest, stro en plassen: decals/vlakjes langs de goot, bij de putten en voor stallen (bouwset-modder als
                   voorbeeld, `setup_hattem_deco.py`)
+                  *(2026-11-24: `Tools/Terrain/build_hattem_straatvuil.py` -> `straatvuil.json`: 354 stuks: in de goot om de
+                  ~7 m (42), op de Markt (28), bij 26 putten (modder + plassen), 12 mesthopen en 27 deeldeuren. Texturen in
+                  `make_decals.py` (mest/stro/plas_atlas). Materialen in `setup_decals.py`: MI_Decal_Mest (Modulate),
+                  M_EW_GrondStro en M_EW_GrondPlas (belicht, uitgesneden; plassen groeien met MPC_EW_Weer.Nat, droog 60 %).
+                  Meshes = kopieën van SM_Kit_Decal_Modder_A..D; plaatsing `setup_hattem_straatvuil.py` (AEWModularBuilding
+                  per 64 m). Vel `docs/lookdev/straatvuil_v1.jpg`. Stro goed zichtbaar, plas bij de put leest als plas (ook
+                  in de regen); mest nauwelijks, plas in de goot van boven als lichtblauw vlak: verfijnpunten.)*
       - [x] *(toegevoegd 2026-11-24, gebruiker: "maak de grond 3d door diepte mapping zoals je met de bakstenen hebt
             gedaan")* **3D-grond:** Nanite-displacement op het landschap (keien, karrensporen, pad, modder, goot) met de
             hoogtekaarten van de grondtexturen, zoals bij de baksteen (3d); voor/na-opname + GPU-tijd.

@@ -34,7 +34,15 @@ DECALS = [("MI_Decal_Regen", "regen_atlas.png", "T_Decal_Regen", 1.0, 0.82),
           ("MI_Decal_Roet", "roet_atlas.png", "T_Decal_Roet", 1.0, 0.0),
           ("MI_Decal_Herstel", "herstel_atlas.png", "T_Decal_Herstel", 1.0, 0.0),
           # set dressing (2026-11-19): vertrapte modder voor de deur (grondvlak, setup_hattem_deco.py)
-          ("MI_Decal_Modder", "modder_atlas.png", "T_Decal_Modder", 1.0, 0.0)]
+          ("MI_Decal_Modder", "modder_atlas.png", "T_Decal_Modder", 1.0, 0.0),
+          # straatvuil (2026-11-24, visuele review c2): paardenvijgen en vegen (setup_hattem_straatvuil.py)
+          ("MI_Decal_Mest", "mest_atlas.png", "T_Decal_Mest", 1.0, 0.0)]
+# Belichte, uitgesneden grondlagen (straatvuil): (materiaal, texture-bestand, texture-naam, plas?)
+GRONDLAGEN = [("M_EW_GrondStro", "stro_atlas.png", "T_Grond_Stro", False),
+              ("M_EW_GrondPlas", "plas_atlas.png", "T_Grond_Plas", True)]
+MPC_WEER = "/Game/Exoworld/Shared/Materials/Weer/MPC_EW_Weer"
+# Plas: zichtbaar waar de diepte (A) > 1 - (PLAS_MIN + (1 - PLAS_MIN) * Nat): droog alleen de diepste kern
+PLAS_MIN = 0.6           # 0,35 gaf droog alleen een kernje dat als steentje leest (2026-11-24)
 
 
 def import_texture(src, name):
@@ -120,6 +128,62 @@ def master(tex):
     return mat
 
 
+def grondlaag(name, tex, plas):
+    """Belicht, uitgesneden vlakje op de grond (stro, plas), 2026-11-24. Kleur = pow(T.rgb, 2.2) (texture lineair
+    geïmporteerd, zie import_texture), uitsnede op A. Plas: bijna zwart en spiegelglad (Lumen-reflecties), de uitsnede
+    groeit met MPC_EW_Weer.Nat. Ook hier een verschuiving naar de camera (keien steken met de 3D-grond tot ~2 cm uit)."""
+    path = f"{MAT_DIR}/{name}"
+    mat = eal.load_asset(path) if eal.does_asset_exist(path) else         tools.create_asset(name, MAT_DIR, unreal.Material, unreal.MaterialFactoryNew())
+    mel.delete_all_material_expressions(mat)
+    mat.set_editor_property("material_domain", unreal.MaterialDomain.MD_SURFACE)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
+    mat.set_editor_property("opacity_mask_clip_value", 0.5)
+    for flag in ("used_with_instanced_static_meshes",):
+        mat.set_editor_property(flag, True)
+    ts = expr(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, 0)
+    ts.set_editor_property("parameter_name", "Tex"); ts.set_editor_property("texture", tex)
+    ts.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+    col = expr(mat, unreal.MaterialExpressionCustom, -500, -100)
+    col.set_editor_property("code", "return pow(saturate(T), 2.2);")
+    col.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    ci = unreal.CustomInput(); ci.set_editor_property("input_name", "T"); col.set_editor_property("inputs", [ci])
+    mel.connect_material_expressions(ts, "RGB", col, "T")
+    mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    rough = scalar(mat, "Ruwheid", 0.08 if plas else 0.75, -500, 150)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    if plas:
+        mpc = eal.load_asset(MPC_WEER)
+        nat = expr(mat, unreal.MaterialExpressionCollectionParameter, -900, 250)
+        nat.set_editor_property("collection", mpc); nat.set_editor_property("parameter_name", "Nat")
+        mask = expr(mat, unreal.MaterialExpressionCustom, -500, 300)
+        mask.set_editor_property("code", f"float w = {PLAS_MIN:.2f} + {1 - PLAS_MIN:.2f} * saturate(N);"
+                                         " return saturate((A - (1.0 - w)) * 12.0 + 0.5);")
+        mask.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+        ins = []
+        for n in ("A", "N"):
+            c = unreal.CustomInput(); c.set_editor_property("input_name", n); ins.append(c)
+        mask.set_editor_property("inputs", ins)
+        mel.connect_material_expressions(ts, "A", mask, "A")
+        mel.connect_material_expressions(nat, "", mask, "N")
+        mel.connect_material_property(mask, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    else:
+        mel.connect_material_property(ts, "A", unreal.MaterialProperty.MP_OPACITY_MASK)
+    campos = expr(mat, unreal.MaterialExpressionCameraPositionWS, -800, 500)
+    wpos = expr(mat, unreal.MaterialExpressionWorldPosition, -800, 580)
+    dif = expr(mat, unreal.MaterialExpressionSubtract, -650, 500)
+    mel.connect_material_expressions(campos, "", dif, "A"); mel.connect_material_expressions(wpos, "", dif, "B")
+    cam = expr(mat, unreal.MaterialExpressionNormalize, -500, 500)
+    mel.connect_material_expressions(dif, "", cam, "")
+    naar = scalar(mat, "NaarCamera", 4.0, -500, 600)
+    wpo = expr(mat, unreal.MaterialExpressionMultiply, -250, 500)
+    mel.connect_material_expressions(cam, "", wpo, "A"); mel.connect_material_expressions(naar, "", wpo, "B")
+    mel.connect_material_property(wpo, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
 def instance(parent, name, tex, sterkte, ruw):
     path = f"{MAT_DIR}/{name}"
     mi = eal.load_asset(path) if eal.does_asset_exist(path) else \
@@ -151,7 +215,9 @@ def main():
     mat = master(texs[DECALS[0][0]])
     for name, _, _, st, rw in DECALS:
         instance(mat, name, texs[name], st, rw)
-    unreal.log_warning(f"[EW] decals klaar: M_EW_MeshDecal + {len(DECALS)} instantie(s)")
+    for name, f, tname, plas in GRONDLAGEN:
+        grondlaag(name, import_texture(SRC / f, tname), plas)
+    unreal.log_warning(f"[EW] decals klaar: M_EW_MeshDecal + {len(DECALS)} instantie(s) + {len(GRONDLAGEN)} grondlagen")
 
 
 main()
