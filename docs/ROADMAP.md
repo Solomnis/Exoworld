@@ -1430,7 +1430,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         **7x minder dopamine** (gedwongen iets nieuws te zoeken); vindt hij een **originele** manier, dan **2x meer**;
       - Freud erin verwerkt: driften (Es) stellen voor, plicht/geloof/eer in 1535 (Über-Ich) weegt mee, het Ich kiest wat
         haalbaar is (realiteitsprincipe); sublimatie = de drift omzetten in werk (past bij "the urge to make").
-      Voorstel van Claude (gebruiker beslist): de behoefte zelf (bv. honger) wordt altijd gevuld, de dopamine stuurt alleen
+      Voorstel van Claude (**gebruiker akkoord 2026-11-24**: "ik ben het eens met je voorstellen voor gevoelsysteem"): de behoefte zelf (bv. honger) wordt altijd gevuld, de dopamine stuurt alleen
       stemming/joy (anders verhongert een NPC die steeds brood eet); de 7x geleidelijk opbouwen per herhaling en na een paar
       dagen weer laten herstellen (niet aan/uit); "origineel" = combinatie van behoefte, handeling, plek en gezelschap die
       deze NPC de laatste dagen niet deed. Mogelijke extra's die bij 1535 passen: warmte (kou), veiligheid (angst voor magie,

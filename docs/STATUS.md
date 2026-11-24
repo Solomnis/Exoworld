@@ -113,8 +113,6 @@
   de straten zijn nu echt 3D (elke steen steekt uit, voegen diep), ook modder, paden, akkervoren, karrensporen en de goot.
   Kost ~1 ms op de Markt; daarvoor tekent DoelPC Nanite iets grover (`r.Nanite.DicingRate 8`). Loop eens over de Markt:
   mooi genoeg? Vergelijken: `r.Nanite.Tessellation 0` / `1`.
-- (2026-11-24) **Gevoelens voor NPC's:** onderzoek in `docs/research/GEVOELENS_NPC.md`. Kies welke extra factoren erbij
-  mogen (voorstel: warmte, veiligheid, aanzien, plicht/geloof als gewicht) voordat we het bouwen (fase 3).
 - (2026-11-23) **Verfijnronde 1:** op de werf ligt geen tweede zaag of schop meer, en zagen, schoffelen en mortel mengen
   zijn nu naadloze lussen (geen sprong meer om de 8 s). NPC's stoppen nu echt op hun werkplek (eerst ~50 cm ervoor). Kijk
   op een werkdag rond 7.30 uur op de werf (`ew.Weekday maandag`, `ew.Time 7.5`; ze lopen ~3 minuten vanaf de Markt).
