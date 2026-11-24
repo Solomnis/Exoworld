@@ -191,6 +191,10 @@ void UEWTimeWeatherSubsystem::FindActors()
 			bSunShadowsByDesign = C->CastShadows != 0;
 			// wolken werpen schaduw op het land (standaard uit; geen setter, dus eigenschap + render state)
 			C->bCastCloudShadows = true;
+			// bereik van de wolkenschaduwkaart (standaard 150 km): DoelPC heeft maar 128 px (r.VolumetricCloud.ShadowMap.
+			// MaxResolution), dus 1 pixel = ~1,2 km; op 40 km ~300 m per pixel, scherpere wolkvlekken, zelfde kosten
+			// (roadmap "Prestatie-vervolg", 2026-11-24). De kaart is 2,5 km breed; verder weg vlakt het weg in de mist.
+			C->CloudShadowExtent = 40.f;
 			C->MarkRenderStateDirty();
 		}
 		else if (C && C->GetAtmosphereSunLightIndex() == 1 && !Moon.IsValid())

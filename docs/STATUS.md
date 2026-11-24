@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-24) **Markerless mocap** (roadmap "Eigen animaties maken", laatste stap): voeg de mocap-plugin van Epic via Fab toe
+  en maak een kort testfilmpje (bv. iemand die zwaait of een zwaard heft, telefoon op statief, heel lichaam in beeld).
+  Daarna zet ik de pijplijn op.
 - (2026-11-24) **Schemering** (zie `docs/lookdev/schemering_uit_aan.jpg`, links oud, rechts nieuw): de straten kleuren na
   zonsondergang niet meer lila/roze, de lucht wel. Kijk eens op een herfstdag (`ew.Day 290`, `ew.Time 17.3`). Te grijs?
   `ew.TwilightSaturation 0.8` (1 = oud), magenta-correctie `ew.TwilightDemagenta` (0 = uit).

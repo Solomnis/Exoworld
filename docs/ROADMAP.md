@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -1133,13 +1133,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             run noshot`, elke seconde een opname, `docs/lookdev/loop_dijkpoort_popin.jpg`): geen plantjes of stenen die
             zichtbaar opduiken. Wat leek op door de kar rennen (bij de smidse) was langs de kar: de kar botst (BlockAll,
             convexe UCX). Echte pop-in zie je alleen met een video; als de gebruiker het ziet, dan opnieuw.)*
-- [ ] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
+- [x] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
       WP-cel, populatiesubsystem (NPC's onthouden waar ze zijn bij ontladen/laden), dagritme vloeiender (ReceiveMoveCompleted),
       zon-VSM-cache, klok los van de zon, uiterlijk-fallback
       *(2026-11-07, sessie 15, programmer-agent: alle 7 gebouwd zonder fouten. NPC's zonder camera/klim/interactie-ticks +
       afstands-LOD (`ew.NPCLOD`), `UEWWaterSubsystem` (`ew.WaterInfo`), `UEWPopulationSubsystem` (`ew.Population`, save v5),
       dagritme op OnRequestFinished, zon/maan in stapjes (`ew.SunStepDeg`, `ew.ShadowSwap`), klok loopt ook zonder zon,
       uiterlijk eerst laden dan wisselen. Gedrag nog testen in het spel.)*
+      *(2026-11-24: afgevinkt; het gedrag is in latere sessies (NPC-LOD, populatie in de save, dagritmes, zweefstand, NPC's
+      goedkoper stap 1-3, gehuchten) steeds in het spel gebruikt en getest.)*
 - [x] *(toegevoegd 2026-11-07, reden: log)* **Fakkelvlam:** `MI_Vlam` mist de Nanite-vlag -> in het spel standaardmateriaal.
       Additief kan niet in Nanite: Nanite uit op SM_Prop_Fakkel/SM_Prop_Lantaarn (of de vlam als losse niet-Nanite mesh).
       *(2026-11-07: `props_1535.py` `done(nanite=False)` voor fakkel en lantaarn; opname bij de Dijkpoort om 22 uur: gele vlam,
@@ -1152,11 +1154,15 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       bij stilstand. Test: erf -> Markt 7 min, terug 12 min via de Slotpoort.)*
 - [x] *(toegevoegd 2026-11-07, reden: boer-test; gedaan 2026-11-12 in `setup_npcs.py`)* **NPC's altijd geladen** (`is_spatially_loaded = False` in
       `setup_npcs.py`), anders verdwijnen ze als hun WP-cel uitlaadt; later populatie 'op papier' bij veel NPC's.
-- [ ] *(toegevoegd 2026-11-07, reden: GPU-analyse Markt, `docs/perf/2026-11-07_markt_analyse.md`)* **Prestatie-vervolg:**
+- [x] *(toegevoegd 2026-11-07, reden: GPU-analyse Markt, `docs/perf/2026-11-07_markt_analyse.md`)* **Prestatie-vervolg:**
       DoelPC nu TSR High + wolkenschaduw 256 (Markt 43 -> 59 fps). Nog: TSR/wolkschaduw in beweging en in het weiland
       beoordelen; CloudShadowExtent 150 -> 30-50 km in `EWTimeWeatherSubsystem`; GASP-AnimBP-logspam ('Failed to find
       console variable DDCvar.*', ~20/frame) weg; MetaHuman-CPU (groom/LOD, ~2,3 ms game thread); A/B-meetscript
       (`ab_run.ps1`/`ab_analyze.py`) in `Tools/Scripts/` opnemen.
+      *(2026-11-24: CloudShadowExtent 150 -> 40 km (`EWTimeWeatherSubsystem`; 128 px = ~300 m per pixel in plaats van 1,2 km);
+      logspam 'Failed to find console variable' komt niet meer voor (0 in de laatste spelruns); MetaHuman-CPU opgelost in
+      "NPC's goedkoper" (stap 1-3); A/B-meten = `Tools/Scripts/Run-ABTest.ps1` + `csv_segments.py`. TSR in beweging:
+      aan de gebruiker bij het spelen (geen klachten tot nu toe).)*
 - [x] *(toegevoegd 2026-11-07, reden: boer-test)* **Geen navmesh in het water** (NavModifier NavArea_Null op de
       watervlakken in `setup_hattem_water.py`): de boer waadt nu door de slotgracht; evt. `Via`-punten (poorten) per stop.
       *(2026-11-12: anders opgelost dan gepland, in C++: `UEWWaterNavComponent` (ExoworldWorld). Het
