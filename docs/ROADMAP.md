@@ -288,6 +288,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       3D-baksteen 2026-11-18/19?): debugmodus die VC.rgb direct als kleur toont, of in het editorvenster `ShowFlag.VertexColors`
       op een huis en op de kar; daarna de oorzaak (custom-ingang VC met uitgang "" = RGB of RGBA?, static switch op
       basiskleur vóór MF_EW_Nat, Nanite-vertexkleuren).
+      *(2026-11-24, verder: in de draaiende editor (MCP: `ue_mcp.py cmd "py <script>"` + `shot`) een debug-MI op de kar:
+      Verwering_Vuil 1/3/6/30 -> bij 3+ wordt de kar duidelijk grauw, bij 1 nauwelijks. In het spel ook met R 0,55-0,95
+      (sterkte 1), profiel Ultra en Nanite uit geen zichtbaar vuil. Vermoeden: de vertexkleur komt (bijna) als 0 in de shader
+      aan, of de gamma wordt dubbel toegepast (0,55^2,2 = 0,27 -> vuil (0,27 - 0,1) x 1,5 = 0,25). Volgende test: debug-MI
+      met VerweringGamma 0,05 (elke VC > 0 wordt ~1). Let op: na een geforceerd gesloten editor blijft MCP hangen
+      (herstelvenster): editor netjes sluiten of -unattended.)*
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben

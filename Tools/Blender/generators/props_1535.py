@@ -106,8 +106,9 @@ def weather_props(coll, name):
                 n2 = mnoise.noise(Vector(co) * 13.0 + Vector((7, 3, 1)))
                 low = max(0.0, min(1.0, (VUIL_HOOGTE - co.z) / VUIL_HOOGTE))
                 # het shadereffect begint pas rond R ~0,3 (VERWERING_BASIS): basisvuil + onderaan + stof bovenop
-                # (shader: (R - ~0,1) * 1,5; met basis 0,12 bleef er niets over -> basis 0,3 = ~30 % grauw)
-                vuil = 0.3 + 0.1 * n1 + low ** 1.3 * 0.6 * (0.8 + 0.2 * n1) + 0.3 * up * (0.5 + 0.5 * n2)
+                # (shader: (R - ~0,1) * 1,5; in de editor geijkt met Verwering_Vuil 1/3/6 op de kar: sterkte 3 bij R 0,3 =
+                # geloofwaardig grauw -> R ~0,55 bij sterkte 1. Onderaan tot ~0,95, wat stof bovenop.)
+                vuil = 0.55 + 0.1 * n1 + low ** 1.3 * 0.4 * (0.8 + 0.2 * n1) + 0.15 * up * (0.5 + 0.5 * n2)
                 mos = 0.25 * max(0.0, min(1.0, (0.12 - co.z) / 0.12)) * max(0.0, n1)
                 rt = roet * (0.6 + 0.4 * n2) * (0.5 + 0.5 * max(0.0, min(1.0, co.z / 1.2)))
                 oud = oud0 + 0.2 * n1
