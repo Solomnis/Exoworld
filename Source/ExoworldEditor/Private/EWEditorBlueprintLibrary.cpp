@@ -133,6 +133,46 @@ int32 UEWEditorBlueprintLibrary::RebuildLandscapeGrassMaps()
 	return NumProxies;
 }
 
+int32 UEWEditorBlueprintLibrary::SetLandscapeNanite(bool bEnable)
+{
+	UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
+	ULandscapeSubsystem* Subsystem = World ? World->GetSubsystem<ULandscapeSubsystem>() : nullptr;
+	if (!Subsystem)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("SetLandscapeNanite: geen editorwereld of LandscapeSubsystem"));
+		return -1;
+	}
+	// Via de eigenschap + PostEditChangeProperty, zoals het detailpaneel: ALandscape geeft bEnableNanite door aan de proxies.
+	// (bEnableNanite is protected -> via reflectie)
+	FBoolProperty* Prop = FindFProperty<FBoolProperty>(ALandscapeProxy::StaticClass(), TEXT("bEnableNanite"));
+	if (!Prop)
+	{
+		UE_LOG(LogExoworld, Error, TEXT("SetLandscapeNanite: eigenschap bEnableNanite niet gevonden"));
+		return -1;
+	}
+	int32 NumProxies = 0;
+	for (TActorIterator<ALandscape> It(World); It; ++It)
+	{
+		ALandscape* Land = *It;
+		Land->Modify();
+		Land->PreEditChange(Prop);
+		Prop->SetPropertyValue_InContainer(Land, bEnable);
+		FPropertyChangedEvent Event(Prop, EPropertyChangeType::ValueSet);
+		Land->PostEditChangeProperty(Event);
+	}
+	for (TActorIterator<ALandscapeProxy> It(World); It; ++It)
+	{
+		It->MarkPackageDirty();
+		++NumProxies;
+	}
+	if (bEnable)
+	{
+		Subsystem->BuildNanite(UE::Landscape::EBuildFlags::ForceRebuild | UE::Landscape::EBuildFlags::WriteFinalLog);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("SetLandscapeNanite(%d): %d proxies"), bEnable ? 1 : 0, NumProxies);
+	return NumProxies;
+}
+
 int32 UEWEditorBlueprintLibrary::ReplaceLandscapeHeightsFromRaw(ALandscape* Landscape, const FString& RawFile, int32 SizeX, int32 SizeY,
 	int32 EditLayerIndex, bool bBuildAll)
 {

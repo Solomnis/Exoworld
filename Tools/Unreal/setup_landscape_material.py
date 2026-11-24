@@ -1,4 +1,4 @@
-"""
+﻿"""
 Landschapsmateriaal voor L_Hattem_1535: vijf bodemlagen (Poly Haven, CC0) gemengd met een maskerkaart.
 
 Bronnen:  Art/Textures/Shared/Landscape/<id>/*  (Tools/Terrain/download_ground_textures.py)
@@ -46,6 +46,25 @@ TINT_HEIDE_MOS = (0.26, 0.27, 0.30)
 TINT_HEIDE_VER = (0.075, 0.05, 0.055)   # donker paarsbruin = struikhei (M_EW_FoliageVC) gezien van ver; in het spel bijstellen
 # voren op de akker: afstand tussen de ruggen (m)
 VOOR_AFSTAND_M = 0.8
+# 3D-grond (2026-11-24, gebruiker: "maak de grond 3d door diepte mapping zoals je met de bakstenen hebt gedaan"):
+# Nanite-displacement op het landschap (alleen een Nanite-landschap tessellateert; SetLandscapeNanite in ExoworldEditor).
+# Per laag: hoogte (cm) = (hoogtekaart - midden) * schaal. Midden ~ gemiddelde van de kaart (grond blijft gemiddeld op de
+# collision, voeten zakken niet weg); keien: midden hoger, zodat de koppen op het maaiveld liggen en de voegen erin.
+DISP_AAN = True
+# Gras/zand/bosgrond weggelaten (eerste meting: +5,1 ms GPU op de Markt; daar onder het gras of nauwelijks te zien):
+# lagen zonder hoogte tellen als 0 (vlak).
+DISP_LAAG = {"Pad": (0.48, 5.0), "Modder": (0.58, 10.0), "Akker": (0.34, 6.0), "Keien": (0.62, 4.5)}
+# Uitlopen op afstand: volle diepte zolang DISP_MAG_CM groter is dan START pixels in beeld, weg bij END pixels
+# (1440p, 75 graden: 14 cm = 24 px op ~6 m, 10 px op ~14 m). Standaard 4/1 px = tot ~130 m: veel te duur.
+DISP_FADE_PX = (24.0, 10.0)
+DISP_VOOR_CM = 5.0        # ruggen/voren op de akker (+/-)
+DISP_SPOOR_CM = 7.0       # karrensporen
+DISP_GOOT_CM = 5.0        # middengoot
+DISP_MAG_CM = 14.0        # bereik van de displacement-uitgang (0..1 -> -CENTER..1-CENTER maal dit)
+DISP_CENTER_L = 0.68      # 0,68 * 14 = 9,5 cm omlaag, 4,5 cm omhoog
+# De displacement werkt in de lokale ruimte van het landschap: die heeft Z-schaal 25 (build_hattem_heightmap.py ZSCALE),
+# dus de grootte delen door 25 (eerste proef zonder: pieken van ~1-3 m, 2026-11-24)
+LAND_ZSCALE = 25.0
 PAD_EIGEN = False                # True als de rol 'Pad' de eigen textuur aangestampte_aarde is (gen_ground_1535.py)
 
 eal = unreal.EditorAssetLibrary
@@ -337,10 +356,12 @@ SPOOR_NORMAAL = SPOOR_CODE + (" float2 gr = float2((Lx - L) / %(mx).4f, (Ly - L)
                               " s += 0.04 / 0.12 * sign(wg) * gin;"
                               " return normalize(float3(T.xy - p * s, T.z));")
 SPOOR_RUW = SPOOR_CODE + " return lerp(lerp(Ro, 0.5, g * k * 0.45), 0.22, gt * (0.75 - 0.35 * vuil));"
+SPOOR_HOOGTE = SPOOR_CODE + (" return H - %(spoor).1f * g * k - %(goot).1f * gt;")
 SPOOR_PLAS = SPOOR_CODE + " return max(max(P, g * k), gt);"
 
 
-def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=None, mask3_tex=None, lat_tex=None):
+def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=None, mask3_tex=None, lat_tex=None,
+                   disp_tex=None):
     path = f"{MAT_DIR}/{MAT_NAME}"
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
@@ -383,6 +404,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
     mel.connect_material_expressions(ddiv, "", far_fade, "")
 
     layers = {}
+    heights = {}
     y = -1600
     for name in ORDER + (["Akker"] if mask2 is not None and "Akker" in textures else []) + (["Keien"] if v2 else []):
         tex = textures[name]
@@ -486,6 +508,18 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
                            unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y + 50)
             nor = custom(mat, VOOR_NORMAAL % d, [("UV", coords, ""), ("N", mask2, "RGBA"), ("D", vd, ""), ("T", nor, "")],
                          unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y + 260)
+        if disp_tex and name in disp_tex:
+            # hoogte in cm (zie DISP_LAAG); voren op de akker als echte ruggen
+            hs = sampler(mat, disp_tex[name], uv, -1900, y + 560, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
+            mid_, sch_ = DISP_LAAG[name]
+            code = f"return (T - {mid_:.3f}) * {sch_:.2f};"
+            ins = [("T", hs, "R")]
+            if name == "Akker":
+                code = (VOOR_CODE % {"d": VOOR_AFSTAND_M}) + (f" return (T - {mid_:.3f}) * {sch_:.2f}"
+                                                             f" + {DISP_VOOR_CM:.1f} * sin(t * 6.2831853) * k;")
+                d0 = expr(mat, unreal.MaterialExpressionConstant, -1700, y + 640)    # geen PixelDepth in displacement
+                ins += [("UV", coords, ""), ("N", mask2, "RGBA"), ("D", d0, "")]
+            heights[name] = custom(mat, code, ins, unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1750, y + 560)
         layers[name] = (color, nor, arm)
         y += 900
 
@@ -513,10 +547,16 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
                     [("C", bc, ""), ("R", macro_ruis, "R"), ("T1", t1, ""), ("T2", t2, ""), ("T3", t3, ""), ("D", hd, "")],
                     unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1000, y)
         layers["Heide"] = (hc, bn, ba)
+        if "Bosgrond" in heights:
+            heights["Heide"] = heights["Bosgrond"]
 
     # mengen: gras -> bos -> zand -> pad -> modder
     base, normal, arm = layers["Gras"]
     rough_src, ao_src = (arm, "G"), (arm, "R")
+    height = None
+    if heights:
+        height = expr(mat, unreal.MaterialExpressionConstant, -1300, 2900)      # gras: vlak
+        zero_h = height
     x = -1200
     chain = [(n, mask2, MASK2_CHANNEL[n]) for n in ("Heide", "Akker") if n in layers]
     chain += [(n, mask, MASK_CHANNEL[n]) for n in ORDER[1:]]
@@ -537,6 +577,9 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         rough = lerp(mat, rough_src[0], a, msk, x, 400, a_out=rough_src[1], b_out="G", alpha_out=ch)
         ao = lerp(mat, ao_src[0], a, msk, x, 700, a_out=ao_src[1], b_out="R", alpha_out=ch)
         rough_src, ao_src = (rough, ""), (ao, "")
+        if height is not None:
+            # lagen zonder hoogte (zand, bosgrond, heide) maken de grond eronder weer vlak
+            height = lerp(mat, height, heights.get(name, zero_h), msk, x, 2900, alpha_out=ch)
         x += 220
 
     plas_extra = None
@@ -561,6 +604,11 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         normal = custom(mat, SPOOR_NORMAAL % d, common + [("Lx", lx, "R"), ("Ly", ly, "R"), ("T", normal, "")], f3, -200, 2200)
         rough_src = (custom(mat, SPOOR_RUW % d, common + [("Ro", rough_src[0], rough_src[1])], f1, -200, 2400), "")
         plas_extra = common
+        if height is not None:
+            d0 = expr(mat, unreal.MaterialExpressionConstant, -400, 3150)        # geen PixelDepth in displacement
+            common_h = [c for c in common if c[0] != "D"] + [("D", d0, "")]
+            dh = dict(d, spoor=DISP_SPOOR_CM, goot=DISP_GOOT_CM)
+            height = custom(mat, SPOOR_HOOGTE % dh, common_h + [("H", height, "")], f1, -200, 3100)
 
     # natheid: donkerder en gladder, vooral op modder en paden (plassen waar het masker sterk modder is)
     wet = scalar(mat, "Natheid", 0.0, -400, 1000, "Weer")      # handmatig; het weer zelf komt uit MPC_EW_Weer.Nat
@@ -606,6 +654,22 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
         mel.connect_material_property(rough_final, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(ao_src[0], ao_src[1], unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
+    if height is not None:
+        # cm -> 0..1 rond DISP_CENTER_L; ver weg vlak via displacement-fade (Nanite: kleine driehoeken kosten dan niets)
+        dout = custom(mat, f"return saturate({DISP_CENTER_L:.3f} + H / {DISP_MAG_CM:.2f});", [("H", height, "")],
+                      unreal.CustomMaterialOutputType.CMOT_FLOAT1, 100, 3100)
+        if not unreal.EWEditorBlueprintLibrary.connect_material_displacement(mat, dout, 0):
+            unreal.log_error("[EW] M_Landscape_Hattem: displacement niet aangesloten")
+        mat.set_editor_property("enable_tessellation", True)
+        sc = unreal.DisplacementScaling()
+        sc.set_editor_property("magnitude", DISP_MAG_CM / LAND_ZSCALE)
+        sc.set_editor_property("center", DISP_CENTER_L)
+        mat.set_editor_property("displacement_scaling", sc)
+        mat.set_editor_property("enable_displacement_fade", True)
+        fr = unreal.DisplacementFadeRange()
+        fr.set_editor_property("start_size_pixels", DISP_FADE_PX[0]); fr.set_editor_property("end_size_pixels", DISP_FADE_PX[1])
+        mat.set_editor_property("displacement_fade_range", fr)
+        mat.set_editor_property("used_with_nanite", True)
     if grass_types:
         if mask2 is None:      # zonder masker 2: een leeg masker (geen heide/akker) zodat de N-ingangen kloppen
             mask2 = expr(mat, unreal.MaterialExpressionConstant4Vector, -2000, 250)
@@ -640,7 +704,16 @@ def main():
         unreal.log_warning("[EW] landmask3/landlat ontbreekt (build_hattem_groundmask3.py): grond v1 (geen keien/sporen)")
     avgs = {layer: info.get("avg_lin", (0.2, 0.15, 0.1)) for layer, info in sources.items()}
     grass_types = make_grass_types() if eal.does_asset_exist(f"{VEG}/SM_Veg_GrassMedium01_01") else None
-    mat = build_material(textures, mask_tex, sizes, avgs, grass_types, mask2_tex, mask3_tex, lat_tex)
+    disp_tex = None
+    if DISP_AAN:
+        # hoogtekaarten ongecomprimeerd grijs en altijd volledig geladen (alleen in de displacement gebruikt: anders
+        # streamt Unreal ze naar een lage mip)
+        disp_tex = {}
+        for layer, info in sources.items():
+            f = SRC / info["id"] / f"{info['id']}_disp_2k.jpg"
+            if layer in DISP_LAAG and f.exists():
+                disp_tex[layer] = import_texture(f, f"{TEX_DIR}/{info['id']}", "gray")
+    mat = build_material(textures, mask_tex, sizes, avgs, grass_types, mask2_tex, mask3_tex, lat_tex, disp_tex)
 
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
@@ -665,6 +738,9 @@ def main():
             proxy.set_editor_property("landscape_material", None)
     # gebakken grass maps opnieuw (2026-11-16: anders bleef in het spel het gras van het oude masker staan, bv. riet door de
     # oprit bij de Dijkpoort; pas na grass.FlushCache was het weg)
+    # Nanite aan (nodig voor de displacement) of uit; bouwt de Nanite-meshes van alle proxies
+    nn = unreal.EWEditorBlueprintLibrary.set_landscape_nanite(DISP_AAN)
+    unreal.log_warning(f"[EW] landschap Nanite {'aan' if DISP_AAN else 'uit'} ({nn} proxies)")
     n = unreal.EWEditorBlueprintLibrary.rebuild_landscape_grass_maps()
     unreal.log_warning(f"[EW] grass maps opnieuw gebouwd ({n} proxies)")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)

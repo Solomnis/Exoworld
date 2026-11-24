@@ -4,6 +4,20 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43: roadmap (gevoelens, animaties), 3D-grond
+- Roadmap (gebruiker): **Gevoelens voor NPC's** (needs/mood/energy/factoren, dopamine 1/7 bij herhaling, 2x bij iets
+  origineels, Freud) en **Animaties herzien** (groot project) bovenaan fase 3; **3D-grond** bij de visuele review.
+- Onderzoek (agent): `docs/research/GEVOELENS_NPC.md` (Freud per begrip + Russell, Panksepp, Schultz/Berridge, Berlyne,
+  SDT; formules, dopaminecurve, valkuilen, 4 extra factoren, een dag van smid/marktvrouw/koster).
+- 3D-grond: `SetLandscapeNanite(bool)` in ExoworldEditor (bEnableNanite is protected -> reflectie + PostEditChangeProperty,
+  dan `ULandscapeSubsystem::BuildNanite(ForceRebuild)`; ~3 min voor 21 proxies). Materiaal: hoogte per laag in cm, gemengd
+  met dezelfde maskers, sporen/goot verdiept (SPOOR_HOOGTE), uitgang `saturate(0,68 + H/14)`.
+- **Les:** displacement op een landschap is in lokale eenheden: Z-schaal 25 -> pieken van meters. Grootte delen door 25.
+- **Les:** `r.Nanite.Tessellation 0/1` werkt live (FGlobalComponentRecreateRenderStateContext): handig voor A/B in één run.
+- Metingen Markt (`Run-ABTest.ps1 -Cam "5500 1200 700 -8 -90 75"`): +5,1 ms (alle lagen), +3 ms (4 lagen, uitlopen 24/10),
+  uitlopen 48/16 gelijk; DicingRate 4/6/8: +2,8/+1,7/+1,1 ms. DoelPC -> DicingRate 8.
+- Opnieuw maken: editor `setup_landscape_material.py` (zet ook Nanite aan, ~6 min), opslaan, sluiten.
+
 ## 2026-11-23 — Sessie 42 (vervolg 2): visuele review c1, middengoot
 - `build_hattem_groundmask3.py`: kanaal A = goot toegestaan (straten binnen de muur, d < 1,5 m van de hartlijn, niet op de
   Markt (r 42 + 4 m), 14-20 m bij de poorten, kerkhof/open ruimtes; maal keien). Opnieuw: `python Tools/Terrain/

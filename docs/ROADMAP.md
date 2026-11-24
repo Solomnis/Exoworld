@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is nu aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -228,6 +228,16 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       displacement op de keienlaag; ook de goot laten aansluiten op de afvoer (gracht/poort).
 - [ ] **L** *(2026-11-23, meten)* `ew.Cam` met een vaste Z kwam twee keer onder de grond (weiland, straat): een optie
       `ew.Cam ... ground <hoogte>` die de hoogte boven het maaiveld neemt.
+- [ ] **H** *(2026-11-24, 3D-grond)* Tessellatie van het landschap kost +1,1 ms (DicingRate 8) tot +2,8 ms (4) op de Markt,
+      en het uitlopen op afstand (24/10 of 48/16 px) maakt bijna niets uit: waarschijnlijk tessellateert het hele landschap
+      (ook gras met hoogte 0). Uitzoeken: per-cluster uitzetten (`r.Landscape.AllowNanitePerClusterDisplacementDisable`),
+      een eigen landschapsmateriaal zonder tessellatie buiten de stad, of displacement alleen op keien/akker; doel < 0,5 ms
+      zodat DoelPC weer DicingRate 4 kan (scherper voor baksteen en keien).
+- [ ] **M** *(2026-11-24, 3D-grond)* De collision is vlak: voeten en wielen staan op het gemiddelde vlak, tussen de keien en
+      in de karrensporen (7 cm) zakken ze iets weg of zweven. Voet-IK op de zichtbare hoogte is lastig (geen collision);
+      nakijken met `ew.Cam ... show` in een karrenspoor; eventueel sporen ondieper.
+- [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
+      middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [ ] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
 
@@ -1063,9 +1073,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                   dichtbij een vlakke donkere strook. Vel `docs/lookdev/middengoot_v1.jpg`.)*
             - [ ] c2. Mest, stro en plassen: decals/vlakjes langs de goot, bij de putten en voor stallen (bouwset-modder als
                   voorbeeld, `setup_hattem_deco.py`)
-      - [ ] *(toegevoegd 2026-11-24, gebruiker: "maak de grond 3d door diepte mapping zoals je met de bakstenen hebt
+      - [x] *(toegevoegd 2026-11-24, gebruiker: "maak de grond 3d door diepte mapping zoals je met de bakstenen hebt
             gedaan")* **3D-grond:** Nanite-displacement op het landschap (keien, karrensporen, pad, modder, goot) met de
             hoogtekaarten van de grondtexturen, zoals bij de baksteen (3d); voor/na-opname + GPU-tijd.
+            *(2026-11-24: landschap op Nanite (`UEWEditorBlueprintLibrary::SetLandscapeNanite`, alleen een Nanite-landschap
+            tessellateert) + displacement in `setup_landscape_material.py` (DISP_*): keien 4,5 cm, modder 10, pad 5, akker 6 +
+            voren +/-5 cm, karrensporen 7 cm en middengoot 5 cm echt verdiept; gras/zand/bosgrond vlak. **Les:** de
+            displacement werkt in de lokale ruimte van het landschap (Z-schaal 25): eerste proef gaf pieken van meters ->
+            grootte / 25. Kosten op de Markt (Run-ABTest, één run): +5,1 ms met alle lagen, +3 ms met 4 lagen en uitlopen
+            24/10 px; vrijwel los van het uitlopen, wel van de dichtheid: DicingRate 4 +2,8 / 6 +1,7 / 8 +1,1 ms. DoelPC nu
+            `r.Nanite.DicingRate 8` (keien blijven rond en 3D, iets minder scherp). Vel `docs/lookdev/grond_3d_uit_aan.jpg`
+            (links uit, rechts aan): Markt duidelijk, werf/straat op afstand weinig verschil.)*
       - [ ] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
       - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
             lopen controleren

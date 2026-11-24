@@ -79,6 +79,15 @@ public:
 	static int32 RebuildLandscapeGrassMaps();
 
 	/**
+	 * Zet Nanite aan/uit op alle landschappen in de editorwereld (ook de World Partition-proxies, die erven het) en bouwt
+	 * de Nanite-meshes opnieuw. Nodig voor displacement (tessellation) in het landschapsmateriaal: alleen een Nanite-landschap
+	 * tessellateert (2026-11-24, 3D-grond; Tools/Unreal/setup_landscape_material.py). Roep daarna save_dirty_packages aan.
+	 * @return aantal landschapsproxies, -1 bij een fout.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Exoworld|Editor|Landscape")
+	static int32 SetLandscapeNanite(bool bEnable);
+
+	/**
 	 * Maakt een AnimBlueprint (skelet Skeleton) met alleen een "Retarget Pose From Mesh"-node (bron = de skeletal mesh
 	 * waaraan dit component hangt) naar de uitvoer. Zo volgt bv. een MetaHuman-lichaam de verborgen speler-mannequin,
 	 * met de eigen lichaamsverhoudingen. Bestaat het asset al, dan wordt het vervangen. Compileert en geeft het asset terug.
