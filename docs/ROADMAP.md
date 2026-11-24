@@ -1063,6 +1063,9 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
                   dichtbij een vlakke donkere strook. Vel `docs/lookdev/middengoot_v1.jpg`.)*
             - [ ] c2. Mest, stro en plassen: decals/vlakjes langs de goot, bij de putten en voor stallen (bouwset-modder als
                   voorbeeld, `setup_hattem_deco.py`)
+      - [ ] *(toegevoegd 2026-11-24, gebruiker: "maak de grond 3d door diepte mapping zoals je met de bakstenen hebt
+            gedaan")* **3D-grond:** Nanite-displacement op het landschap (keien, karrensporen, pad, modder, goot) met de
+            hoogtekaarten van de grondtexturen, zoals bij de baksteen (3d); voor/na-opname + GPU-tijd.
       - [ ] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
       - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
             lopen controleren
@@ -1399,6 +1402,34 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       gezichts-AnimBP alleen dichtbij laten rekenen)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
+- [ ] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
+      onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
+      Ontwerp van de gebruiker:
+      - twee assen: **mood** van *grumpy* tot *chuffed* en **energy** van *flat* tot *buzzing*;
+      - **needs:** fullness, energy, wonder, joy, calm;
+      - **factoren** (elk met een niveau) die de needs bepalen: hunger, rest, calm, company, something new, the urge to make;
+      - **dopamine-regel:** kiest een NPC steeds dezelfde korte, makkelijke route naar bevrediging, dan geeft die route
+        **7x minder dopamine** (gedwongen iets nieuws te zoeken); vindt hij een **originele** manier, dan **2x meer**;
+      - Freud erin verwerkt: driften (Es) stellen voor, plicht/geloof/eer in 1535 (Über-Ich) weegt mee, het Ich kiest wat
+        haalbaar is (realiteitsprincipe); sublimatie = de drift omzetten in werk (past bij "the urge to make").
+      Voorstel van Claude (gebruiker beslist): de behoefte zelf (bv. honger) wordt altijd gevuld, de dopamine stuurt alleen
+      stemming/joy (anders verhongert een NPC die steeds brood eet); de 7x geleidelijk opbouwen per herhaling en na een paar
+      dagen weer laten herstellen (niet aan/uit); "origineel" = combinatie van behoefte, handeling, plek en gezelschap die
+      deze NPC de laatste dagen niet deed. Mogelijke extra's die bij 1535 passen: warmte (kou), veiligheid (angst voor magie,
+      de Breuk, oorlog), aanzien/eer, geloof/plicht. Bijwerken 1x per speluur, niet per frame.
+      Stappen: (1) onderzoek + ontwerp met de gebruiker vastleggen (DECISIONS); (2) C++ `UEWFeelingsComponent` (needs,
+      factoren, mood/energy, dopaminegeheugen, in de save); (3) dagritme kiest stops met utility-scores i.p.v. alleen een
+      vast uur; (4) zichtbaar maken: houding/loop­tempo/animatie per stemming, korte zinnen, `ew.NPCFeel`; (5) test met 3
+      NPC's (smid, marktvrouw, koster) over een paar speldagen.
+- [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
+      project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
+      lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,
+      zwemmen, interacties (deur, oppakken, neerleggen, zitten, duwen), werkanimaties (smid, zagen, schoffelen, mortel),
+      kramers en kopers, praten, bidden, drinken, en de overgangen daartussen. Werkwijze: (1) inventaris van alle animaties
+      en waar ze gebruikt worden (`docs/reviews/<datum>_animaties.md`); (2) per animatie opnames beeld voor beeld (`ew.Cam`,
+      `slomo`) en metingen (voetglijden, clippen, handen op het voorwerp, ritme, sprongen bij lussen); (3) per punt een
+      cijfer en prioriteit; (4) oplossen per groep (eigen Kimodo-animaties, Control Rig/IK, betere pakketten, MotionBricks);
+      (5) gebruiker beoordeelt per groep. Gekoppeld aan de gevoelens hierboven (lopen en staan per stemming).
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
 - [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie
