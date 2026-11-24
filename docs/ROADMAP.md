@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -276,6 +276,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       inhammen (zie `ijsseloever_glad.jpg` rechts boven): IJSSEL_BANK_FIX/IJSSEL_FIX_BOX nakijken of de band daar ook laten werken.
 - [ ] **L** *(2026-11-24, editor)* Hoogtes + water + landschapsmateriaal + scatter in één editorsessie gaf een GPU-hang
       (DXGI_ERROR_DEVICE_HUNG tijdens het Nanite-bouwen); los na elkaar ging het goed. In de README zetten.
+- [ ] **L** *(2026-11-24, grond)* Keien rond kerk en kasteel naar een bron controleren (was er in 1535 bestrating op het
+      Kerkplein en bij het Huis des hertogs, of aangestampte aarde?): klein onderzoek (ew-designer), dan landmask3 aanpassen.
+- [ ] **L** *(2026-11-24, regen)* Karrensporen bij regen: nat en donker, maar geen staand water in de geulen; eventueel plassen
+      in de diepste delen van de sporen (SPOOR_PLAS) sterker.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
@@ -1229,7 +1233,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       straten binnen de muur, 19 oude routes uit het NWB). Gras: tint, macrovariatie, egaal in de verte.
       Parameter Natheid (donkerder/gladder op modder en paden). Nog niet: runtime virtual texturing,
       hoogte-gemengde overgangen, echte plassen, minder herhaling op paden; dat volgt bij de optimalisatie/M2)*
-- [ ] *(toegevoegd 2026-11-12, wens gebruiker: "een v2 van de grond, nu je ook ImageMagick kan gebruiken")* **Grond v2:**
+- [x] *(toegevoegd 2026-11-12, wens gebruiker: "een v2 van de grond, nu je ook ImageMagick kan gebruiken")* **Grond v2:**
       de markt en de straten zijn nu één egaal oranjebruin vlak, de wegen buiten de stad een vage lichte band.
       - [x] Eigen textuur **straatkeien** (veldkeien in aarde; numpy + ImageMagick, `Tools/Textures/gen_ground_1535.py`)
             op de Markt en de hoofdstraten (Kerkstraat, Kruisstraat, Ridderstraat, Kerkhofstraat).
@@ -1244,8 +1248,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             kluitjes; `gen_ground_1535.py aarde`) vervangt `brown_mud_dry` in de rol 'Pad'; geen opvallende losse vormen,
             dus geen zichtbare herhaling meer. Materiaal: scherpe menging met de gedraaide kopie (anders doorschijnende
             halmen), `Tint_Pad` 1,15. In het spel bekeken: `docs/lookdev/grond_aangestampt.jpg`.
-      - [ ] Rest: sporen bij regen (plassen) nog niet bekeken; goot/afwatering in de straten; keien rond kerk en kasteel
+      - [x] Rest: sporen bij regen (plassen) nog niet bekeken; goot/afwatering in de straten; keien rond kerk en kasteel
             naar bron controleren.
+            *(2026-11-24: sporen bij regen bekeken buiten de Dijkpoort (`docs/lookdev/sporen_regen.jpg`): geulen worden donker
+            en nat met wat glans, geen duidelijke plassen (goed genoeg). Goot: visuele review c1/c2 en 3D-grond. Keien rond
+            kerk en kasteel: naar een verfijnpunt (bronnenonderzoek).)*
 - [x] **Modulaire bouwkit 1500 (Blender):** vakwerk, baksteen in ~~kruisverband~~ staand verband, rieten daken,
       luiken, glas-in-lood, schoorstenen. Alles met Nanite en slijtage-/vuilmaskers
       *(2026-10-31, uit het referentieboek: "vakwerk" = eiken gebint met leem/vlechtwerk bij boerderijen, geen
