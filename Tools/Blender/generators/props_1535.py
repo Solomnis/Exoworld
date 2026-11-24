@@ -149,42 +149,76 @@ def kuip():
     a.done()
 
 
-def wheel(a, x, y, r=0.65, w=0.09):
-    """Spaakwiel in het XZ-vlak (as langs Y)."""
-    seg = 16
+def wheel(a, x, y, r=0.65, w=0.09, rng=None):
+    """Spaakwiel in het XZ-vlak (as langs Y). v2 (2026-11-24, rekwisieten v2: het oude wiel was 16-hoekig met een kale
+    achthoekige naaf): 6 velgstukken van 8 segmenten met een kier en eigen afwijking, ijzeren band (48 segmenten),
+    12 taps toelopende spaken (licht 'schotels' naar buiten), bolle naaf met twee ijzeren banden en een luns."""
+    rng = rng or og.rng_for(f"wiel{x:.2f}{y:.2f}")
+    seg, fel = 48, 6
+    side = 1.0 if y >= 0 else -1.0
+    dish = 0.025 * side                                   # velg iets naar buiten t.o.v. de naaf
+    for f in range(fel):
+        dr = rng.uniform(-0.004, 0.004)
+        for k in range(seg // fel):
+            kk = f * (seg // fel) + k
+            t0, t1 = 2 * math.pi * kk / seg, 2 * math.pi * (kk + 1) / seg
+            if k == seg // fel - 1:
+                t1 -= 0.004                               # kier tussen de velgstukken
+            a.add(og.BEAM, bm_hull([(x + rr * math.cos(t), y + dish + dy, r + rr * math.sin(t)) for t in (t0, t1)
+                                    for rr in (r - 0.075 + dr, r - 0.002) for dy in (-w / 2, w / 2)]))
     for k in range(seg):
         t0, t1 = 2 * math.pi * k / seg, 2 * math.pi * (k + 1) / seg
-        a.add("MI_Eiken", bm_hull([(x + rr * math.cos(t), y + dy, r + rr * math.sin(t)) for t in (t0, t1) for rr in (r - 0.07, r) for dy in (-w / 2, w / 2)]))
-        a.add("MI_IJzer", bm_hull([(x + rr * math.cos(t), y + dy, r + rr * math.sin(t)) for t in (t0, t1) for rr in (r, r + 0.012) for dy in (-w / 2, w / 2)]))
-    for k in range(10):
-        t = 2 * math.pi * k / 10
-        a.add("MI_Eiken", bm_hull([(x + rr * math.cos(t) - s * math.sin(t), y + dy, r + rr * math.sin(t) + s * math.cos(t))
-                                   for rr in (0.1, r - 0.06) for s in (-0.02, 0.02) for dy in (-0.02, 0.02)]))
-    a.add("MI_Eiken", lathe([(0.11, -0.12), (0.11, 0.12)], seg=10, cap_top=True, center=(x, y, r), axis="y"), "keep")
+        a.add("MI_IJzer", bm_hull([(x + rr * math.cos(t), y + dish + dy, r + rr * math.sin(t)) for t in (t0, t1)
+                                   for rr in (r - 0.002, r + 0.012) for dy in (-w / 2 - 0.003, w / 2 + 0.003)]))
+    for k in range(12):
+        t = 2 * math.pi * (k + 0.5) / 12 + rng.uniform(-0.01, 0.01)
+        a.add(og.BEAM, og.pole(rng, (x + 0.11 * math.cos(t), y, r + 0.11 * math.sin(t)),
+                               (x + (r - 0.07) * math.cos(t), y + dish, r + (r - 0.07) * math.sin(t)),
+                               0.022, segs=7, taper=0.3, cut=0.0, bow=0.004), "keep")
+    a.add(og.BEAM, lathe([(0.075, -0.17), (0.1, -0.13), (0.125, -0.05), (0.13, 0.0), (0.125, 0.05), (0.1, 0.13),
+                          (0.075, 0.17)], seg=16, cap_top=True, center=(x, y, r), axis="y"), "keep")
+    for z in (-0.09, 0.09):
+        a.add("MI_IJzer", lathe([(0.12 + 0.012 * (1 - abs(z) / 0.09) + 0.006, z - 0.012), (0.12 + 0.006, z + 0.012)],
+                                seg=16, cap_bottom=False, center=(x, y, r), axis="y"), "keep")
+    yl = y + side * 0.19
+    a.add("MI_IJzer", bm_box(x - 0.012, x + 0.012, yl - 0.008, yl + 0.008, r - 0.06, r + 0.06))   # luns
 
 
 def kar():
+    """Tweewielige kar. v2 (2026-11-24): bak uit losse gehakte planken (bodem 5, zijborden 2 hoog, achterschot) met
+    spijkers, staanders en langsbalken gehakt, disselbomen als geschilde palen, wielen v2."""
     a = Asset("SM_Prop_Kar")
+    rng = og.rng_for(a.name)
     r = 0.65
     tilt = -math.atan2(r - 0.05, 2.6)                     # bak kantelt naar voren tot de bomen de grond raken
     def rot(p):                                          # kantelen rond de as (x = 0, z = r)
         x, y, z = p
         dz = z - r
         return (x * math.cos(tilt) - dz * math.sin(tilt), y, r + x * math.sin(tilt) + dz * math.cos(tilt))
-    def box(mat, x0, x1, y0, y1, z0, z1):
-        a.add(mat, bm_hull([rot((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]))
-    box("MI_Eiken", -1.3, 1.0, -0.6, 0.6, r + 0.05, r + 0.1)                     # bodem
+    up = (-math.sin(tilt), 0.0, math.cos(tilt))           # 'boven' van de gekantelde bak
+    fwd = (math.cos(tilt), 0.0, math.sin(tilt))
+    def plank(p0, p1, w, d, u=up, mat=og.BEAM):
+        a.add(mat, og.hewn(rng, rot(p0), rot(p1), w, d, wob=0.5, up=u, step=0.25), "keep")
+    for k in range(5):                                    # bodem: 5 planken langs X
+        yc = -0.48 + 0.24 * k
+        plank((-1.3, yc, r + 0.075), (1.0, yc, r + 0.075), 0.232, 0.045)
     for s in (-1, 1):
-        box("MI_Eiken", -1.3, 1.0, s * 0.6 - 0.03, s * 0.6 + 0.03, r + 0.1, r + 0.5)   # zijborden
-        box("MI_Eiken", -1.3, 1.0, s * 0.55 - 0.06, s * 0.55 + 0.06, r - 0.05, r + 0.05)   # langsbalken
-        box("MI_Eiken", 1.0, 2.6, s * 0.45 - 0.05, s * 0.45 + 0.05, r - 0.05, r + 0.05)    # disselbomen
-        for x in (-1.2, -0.4, 0.4):
-            box("MI_Eiken", x - 0.03, x + 0.03, s * 0.6 - 0.04, s * 0.6 + 0.04, r + 0.1, r + 0.55)
-    box("MI_Eiken", -1.33, -1.27, -0.6, 0.6, r + 0.1, r + 0.45)                    # achterschot
-    box("MI_Eiken", 2.0, 2.06, -0.45, 0.45, r - 0.03, r + 0.03)                    # dwarshout tussen de bomen
+        for zc in (r + 0.2, r + 0.4):                     # zijborden, twee hoog
+            plank((-1.3, s * 0.6, zc), (1.0, s * 0.6, zc), 0.035, 0.19)
+        plank((-1.3, s * 0.55, r), (1.0, s * 0.55, r), 0.11, 0.1)                       # langsbalken
+        a.add(og.BEAM, og.pole(rng, rot((1.0, s * 0.45, r)), rot((2.6, s * 0.43, r)), 0.05, segs=9, taper=0.25,
+                               cut=0.03, bow=0.015), "keep")                             # disselbomen
+        for x in (-1.2, -0.4, 0.4):                       # staanders buiten tegen de zijborden
+            plank((x, s * 0.64, r + 0.08), (x, s * 0.64, r + 0.56), 0.06, 0.05, u=fwd)
+            for zc in (r + 0.2, r + 0.4):
+                a.add("MI_IJzer", og.nail(rng, rot((x, s * 0.672, zc)), n=(0, s, 0)), "keep")
+    for zc in (r + 0.18, r + 0.36):                       # achterschot: twee planken langs Y
+        plank((-1.3, -0.6, zc), (-1.3, 0.6, zc), 0.03, 0.17, u=up)
+    a.add(og.BEAM, og.pole(rng, rot((2.03, -0.47, r)), rot((2.03, 0.47, r)), 0.03, segs=7, taper=0.1, cut=0.0, bow=0.0),
+          "keep")                                         # dwarshout tussen de bomen
     a.add("MI_IJzer", bm_box(-0.04, 0.04, -0.85, 0.85, r - 0.04, r + 0.04))          # as
     for s in (-1, 1):
-        wheel(a, 0.0, s * 0.78)
+        wheel(a, 0.0, s * 0.78, rng=rng)
     a.ucx(bm_box(-1.35, 1.0, -0.85, 0.85, 0.0, r + 0.55))
     a.done()
 
