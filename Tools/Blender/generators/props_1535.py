@@ -23,6 +23,7 @@ v3 (2026-11-16, rekwisieten "organischer"): ton en kuip uit losse duigen met sch
 (bouwstenen in organic_1535.py, hout MI_Eikenbalk met nerf langs de duig).
 """
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -76,6 +77,50 @@ def lathe(profile, seg=24, cap_top=False, cap_bottom=True, center=(0, 0, 0), axi
     return bm
 
 
+# Gebruikssporen (rekwisieten v2 b, 2026-11-24): vertexkleur 'Verwering' zoals bij huizen en poorten (M_EW_Surface met
+# GebruikVerwering aan op MI_Eiken/MI_Eikenbalk; ijzer/aardewerk/linnen hebben de switch uit). R = vuil/modder onderaan en
+# wat stof op bovenvlakken, G = mos (alleen heel laag), B = roet (per rekwisiet), A = ouderdom (vlekkerig, nooit >= 0,985:
+# dan geldt de wit-regel = geen verwering).
+VC_NAME = "Verwering"
+VUIL_HOOGTE = 0.6         # m: tot hier modder/vuil van onderen (0,35 was in het spel niet te zien)
+ROET = {"SM_Prop_Aambeeld": 0.6, "SM_Prop_Fakkel": 0.5, "SM_Prop_Lantaarn": 0.3, "SM_Prop_Smidshamer": 0.4,
+        "SM_Prop_Grape": 0.5}
+OUD = {"SM_Prop_Kar": 0.75, "SM_Prop_Bank": 0.6, "SM_Prop_Hakblok": 0.7, "SM_Prop_Marktkraam": 0.55}
+
+
+def weather_props(coll, name):
+    from mathutils import Vector, noise as mnoise
+    roet = ROET.get(name, 0.0)
+    oud0 = OUD.get(name, 0.5)
+    for ob in [o for o in coll.objects if o.type == "MESH" and not o.name.startswith("UCX_")]:
+        me = ob.data
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.normal_update()
+        lay = bm.loops.layers.float_color.new(VC_NAME)
+        for f in bm.faces:
+            up = max(f.normal.z, 0.0)
+            for loop in f.loops:
+                co = ob.matrix_world @ loop.vert.co
+                n1 = mnoise.noise(Vector(co) * 4.0)                 # vlekken ~25 cm
+                n2 = mnoise.noise(Vector(co) * 13.0 + Vector((7, 3, 1)))
+                low = max(0.0, min(1.0, (VUIL_HOOGTE - co.z) / VUIL_HOOGTE))
+                # het shadereffect begint pas rond R ~0,3 (VERWERING_BASIS): basisvuil + onderaan + stof bovenop
+                # (shader: (R - ~0,1) * 1,5; met basis 0,12 bleef er niets over -> basis 0,3 = ~30 % grauw)
+                vuil = 0.3 + 0.1 * n1 + low ** 1.3 * 0.6 * (0.8 + 0.2 * n1) + 0.3 * up * (0.5 + 0.5 * n2)
+                mos = 0.25 * max(0.0, min(1.0, (0.12 - co.z) / 0.12)) * max(0.0, n1)
+                rt = roet * (0.6 + 0.4 * n2) * (0.5 + 0.5 * max(0.0, min(1.0, co.z / 1.2)))
+                oud = oud0 + 0.2 * n1
+                if os.environ.get("EW_VUIL_TEST"):
+                    vuil = 1.0
+                loop[lay] = (max(0.0, min(0.97, vuil)), max(0.0, min(0.97, mos)), max(0.0, min(0.97, rt)),
+                             max(0.05, min(0.95, oud)))
+        bm.to_mesh(me)
+        bm.free()
+        me.color_attributes.active_color = me.color_attributes[VC_NAME]
+        me.color_attributes.render_color_index = me.color_attributes.find(VC_NAME)
+
+
 class Asset:
     def __init__(self, name):
         self.name = name
@@ -102,6 +147,7 @@ class Asset:
 
     def done(self, nanite=True):
         self.g.to_objects(self.coll, self.name)
+        weather_props(self.coll, self.name)
         if not nanite:
             # additieve vlam (MI_Vlam) kan niet in Nanite: anders tekent het spel het standaardmateriaal (2026-11-07)
             self.coll["ew_nanite"] = 0

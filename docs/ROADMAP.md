@@ -283,6 +283,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
 - [ ] **M** *(2026-11-24, 3D-grond)* Van opzij/laag gezien rekt de keientextuur uit op de zijkanten van de stenen (de textuur
       wordt van boven geprojecteerd, de displacement trekt de zijkanten omhoog): zijkanten donkerder/egaal (op de
       hoogtegradiënt) of minder steile randen in de hoogtekaart (`DISP_LAAG` Keien of een zachtere hoogtekaart).
+- [ ] **H** *(2026-11-24, verwering)* De vertexkleur-verwering van M_EW_Surface (vuil/mos/roet/ouderdom) geeft op de kar
+      geen zichtbaar effect, ook niet met R = 1 overal. Nagaan of het ook bij de huizen niet werkt (sinds shaders v2 /
+      3D-baksteen 2026-11-18/19?): debugmodus die VC.rgb direct als kleur toont, of in het editorvenster `ShowFlag.VertexColors`
+      op een huis en op de kar; daarna de oorzaak (custom-ingang VC met uitgang "" = RGB of RGBA?, static switch op
+      basiskleur vóór MF_EW_Nat, Nanite-vertexkleuren).
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
@@ -1335,6 +1340,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [ ] b. Gebruikssporen op houten rekwisieten: vuil en modder onderaan (wielen, voet van ton/kuip/bank), donkerder en
             grijzer verweerd hout op bovenvlakken, vet/roet bij aambeeld en smidse (masker in het materiaal op hoogte +
             ruis, of vertexkleur uit Blender)
+            *(2026-11-24, bezig: `props_1535.py` `weather_props()` schrijft de vertexkleur 'Verwering' (R vuil 0,3 + onderaan
+            tot 0,6 m + stof bovenop, G mos laag, B roet per rekwisiet, A ouderdom), zoals huizen/poorten; zit in de FBX en in
+            Unreal (teruggeëxporteerd: R 0,29-0,81). **Maar in het spel geen zichtbaar verschil, zelfs niet met R = 1 overal**
+            (kar, Nanite aan én uit). MI_Eikenbalk: GebruikVerwering aan, Verwering/Vuil 1, gamma 2,2, geen override op de
+            actor, shader compileert de verwering (404 tegen 291 instructies bij MI_IJzer). Zie het H-punt hieronder.)*
       - [ ] c. Inhoud: graan in de zak (open zak), water in de kuip, hooi in de kar
       - [ ] d. Aardewerk en manden v2 (ongelijke randen, glazuurdruppels, schilfers) en rommelige plaatsing (scheef, omgevallen)
 - [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:

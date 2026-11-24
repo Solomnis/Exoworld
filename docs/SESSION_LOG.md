@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 7): rekwisieten v2 (in /loop, autonoom)
+- Grond v2 afgerond (sporen bij regen bekeken). Rekwisieten v2 opgedeeld; a = kar v2 klaar.
+- b gebruikssporen: vertexkleur 'Verwering' in `props_1535.py`; in het spel geen effect, ook niet met R = 1 (test via
+  `EW_VUIL_TEST=1` bij het genereren). Controles: FBX en teruggeëxporteerde Unreal-mesh bevatten de kleur; MI_Eikenbalk
+  GebruikVerwering aan; geen override; PS-instructies 404 (verwering) tegen 291 (ijzer). Oorzaak nog onbekend -> H-punt.
+- Teruggeëxporteerd uit Unreal met `unreal.AssetExportTask` + `unreal.Exporter.run_asset_export_task` en in Blender
+  gelezen: handig om te zien wat er echt in een Unreal-mesh zit.
+
 ## 2026-11-24 — Sessie 43 (vervolg 6): IJsseloever (in /loop)
 - `build_hattem_heightmap.py`: IJssel-vorm vervagen (22 m) + band van 5 m rond de rand gladstrijken.
 - **Les:** afstand tot de rand = `where(mask, edt(mask), edt(~mask))`; met `minimum(...)` is de afstand buiten de rivier 0 en
