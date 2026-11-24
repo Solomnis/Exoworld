@@ -33,6 +33,8 @@ Gebouwtexturen: `Tools/Textures/download_building_textures.py` (fotoscans) en `T
    - `python build_hattem_landmask.py` + `py setup_landscape_material.py` (oevermodder/zand volgen het water);
    - `python build_hattem_water.py` + `setup_hattem_water.py --quit` (peilen en contouren);
    - `python build_hattem_scatter.py` + `setup_hattem_scatter.py --quit` (z per boom komt uit de r16);
+   - de editorstappen los na elkaar draaien (2026-11-24: alles in één sessie gaf een GPU-hang bij het Nanite-bouwen van
+     `setup_landscape_material.py`);
    - alleen als er onder huizen/muur/poorten iets veranderde: `setup_hattem_blockout.py` (zet huizen op de r16-grondhoogte) en de PlayerStart (staat op grond + 1,2 m).
 
 ## Stadsmuur, torens, bruggen en gracht v2 (2026-11-07)

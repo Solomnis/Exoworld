@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 6): IJsseloever (in /loop)
+- `build_hattem_heightmap.py`: IJssel-vorm vervagen (22 m) + band van 5 m rond de rand gladstrijken.
+- **Les:** afstand tot de rand = `where(mask, edt(mask), edt(~mask))`; met `minimum(...)` is de afstand buiten de rivier 0 en
+  verandert de hele kaart (eerste poging: 611.710 pixels).
+- **Les:** alle editorstappen in één sessie -> GPU-hang tijdens het Nanite-bouwen; los na elkaar draaien.
+- Een donkere wig op de oever om 11 uur direct na het laden was een tijdelijke schaduwfout (om 15 uur weg, niet in unlit).
+
 ## 2026-11-24 — Sessie 43 (vervolg 5): verfijnronde 3 (in /loop)
 - Gouden uur: `ew.GoldenHourK` (zon < 15 graden warmer, SetUseTemperature/SetTemperature).
 - Plas: specular 0,25, ruwheid 0,12, dither-rand in HLSL (`Parameters.SvPosition`, `View.StateFrameIndexMod8`).

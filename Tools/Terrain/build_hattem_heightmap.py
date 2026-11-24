@@ -117,6 +117,8 @@ BEEK = [(200300, 497699, 9.4), (200318, 497735, 8.2), (200333, 497765, 7.3), (20
 BEEK_WIDTH, BEEK_DEPTH = 2.0, 0.5
 # molenkolk bij de molen: centrum, halve assen (m), hoek van de lange as vanaf oost (graden), peil
 KOLK = ((200335, 497772), 12.0, 7.0, 54.0, 7.3)
+IJSSEL_BANK_SMOOTH = 5.0   # m: band rond de IJssel-rand die gladgestreken wordt (geen zaagtand langs de waterlijn)
+IJSSEL_SMOOTH_M = 22.0     # m: vervaging van de IJsselvorm (tanden van de kribbenvakken weg)
 BANK_WIDTH = 16.0          # m: zo ver van de waterlijn kan de oever het maaiveld nog verlagen
 # Natuurlijker gracht (feedback 7-11 "onnatuurlijk uitziende gracht bij waar de player spawnt", 2026-11-07):
 # - breedte +-12% en de as +-0,8 m laten slingeren (lage frequenties, vast zaadje per kanaal);
@@ -289,6 +291,7 @@ def main():
     fix_land = fix_box & ~fix_river
     water = np.zeros((H, W), bool)
     depth = np.zeros((H, W))
+    ijssel_mask = None
     for (x, y), d, name in KEEP_WATER:
         c, r = rd_to_px(x, y)
         lab = labels[int(r), int(c)]
@@ -301,7 +304,13 @@ def main():
         if d >= 3.0:
             # rivier: kribben (19e eeuw) wegwerken door de oeverlijn te sluiten
             comp = ndimage.binary_closing(comp, structure=np.ones((3, 3)), iterations=18) | comp
+            if name == "IJssel":
+                # de vakken tussen de kribben (> 36 m) bleven als tanden in de oever staan (roadmap "Landschap", 2026-11-24):
+                # de vorm vervagen en opnieuw afkappen rondt de oever af zonder hem te verplaatsen
+                comp = ndimage.gaussian_filter(comp.astype(np.float32), IJSSEL_SMOOTH_M, mode="nearest") > 0.5
         water |= comp
+        if name == "IJssel":
+            ijssel_mask = comp
         dist = ndimage.distance_transform_edt(comp)
         depth = np.maximum(depth, np.where(comp, d * np.clip(dist / 15.0, 0.25, 1.0), 0))
         print(f"  water: {name}, {comp.sum()} m2")
@@ -357,6 +366,12 @@ def main():
         print(f"  open ruimtes: {int(ofill.sum())} m2 opgevuld, gemiddeld {before:.2f} -> {win[ofill[ra:rb, ca:cb]].mean():.2f} m")
     # 3. waterbodem onder de oever
     final = np.where(water, filled - depth, filled)
+    # IJsseloever gladstrijken (2026-11-24): de bodem lag direct 0,9 m onder de rand langs het pixeltrapje van het masker ->
+    # zaagtand van 1-2 m langs de waterlijn. Band van IJSSEL_BANK_SMOOTH m aan beide kanten van de rand.
+    if ijssel_mask is not None:
+        edge_d = np.where(ijssel_mask, ndimage.distance_transform_edt(ijssel_mask), ndimage.distance_transform_edt(~ijssel_mask))
+        band = edge_d <= IJSSEL_BANK_SMOOTH
+        final = np.where(band, ndimage.gaussian_filter(final, 2.0), final)
 
     # 4. watergangen van 1535 graven (na het opvullen): natuurlijk bodem- en oeverprofiel, sluizen tussen gracht en Streng
     rr, cc = np.mgrid[0:H, 0:W]

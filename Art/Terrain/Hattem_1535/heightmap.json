@@ -13,7 +13,7 @@
   "zscale_cm": 25.0,
   "height_formula": "Z_cm = (v - 32768) / 128 * zscale_cm",
   "unreal_axes": "X = oost, Y = zuid (rij 0 = noord); Z = NAP",
-  "min_m": -2.9369999766349792,
+  "min_m": -2.9487000107765198,
   "max_m": 19.738673957360856,
   "removed": [
     "Apeldoorns Kanaal (1829) + dijken",

@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -272,6 +272,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnr
       Vel `docs/lookdev/verfijnronde3.jpg` (boven).)*
 - [ ] **L** *(2026-11-24, schemering)* Om 17.45 (zon ~-6 graden) is de grond met de correctie nog licht roze; bij 17.00 iets
       koud/grijs. Eventueel de piek iets lager (-5) of ew.TwilightDemagenta 0,15; door de gebruiker laten beoordelen.
+- [ ] **L** *(2026-11-24, IJssel)* Op de westelijke (verre) oever van de IJssel bij de oude kanaalmonding zitten nog een paar
+      inhammen (zie `ijsseloever_glad.jpg` rechts boven): IJSSEL_BANK_FIX/IJSSEL_FIX_BOX nakijken of de band daar ook laten werken.
+- [ ] **L** *(2026-11-24, editor)* Hoogtes + water + landschapsmateriaal + scatter in één editorsessie gaf een GPU-hang
+      (DXGI_ERROR_DEVICE_HUNG tijdens het Nanite-bouwen); los na elkaar ging het goed. In de README zetten.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
@@ -1204,6 +1208,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `Maps/Era1500/L_Hattem_1535` (World Partition, dageraad). Nog: oevers van de IJssel bijwerken (rechte rand
       bij de oude kanaalmonding, restjes kribben), zandpaden, dijk- en akkervormen; bos/heide/akkers komen met het
       landschapsmateriaal en PCG)*
+      *(2026-11-24: IJsseloever: de tanden van de kribbenvakken (> 36 m, de sluiting van 18 pixels haalde ze niet weg) zijn
+      weg door de rivier-vorm te vervagen en opnieuw af te kappen (`IJSSEL_SMOOTH_M` 22 m), en de waterlijn is een band
+      van 5 m gladgestreken (`IJSSEL_BANK_SMOOTH`; de bodem lag direct 0,9 m onder de rand langs het pixeltrapje -> zaagtand).
+      Alleen de IJssel-hoek verandert (49.742 pixels). Keten opnieuw: water, landmaskers, scatter, editor (hoogtes + water,
+      landschapsmateriaal, scatter apart: alles in één editorsessie gaf een GPU-hang bij het Nanite-bouwen). Vel
+      `docs/lookdev/ijsseloever_glad.jpg`. Back-up oude hoogtekaart: `Art/Terrain/Hattem_1535/_backup_20261124_oever/`.
+      Akkers, heide, wegen en sporen zijn in andere punten gedaan (biodiversiteit, grond v2). Nog: dijkvorm.)*
 - [x] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
       torens en kasteel (Huis des hertogs) als eenvoudige vormen, op ware schaal
       *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487.
