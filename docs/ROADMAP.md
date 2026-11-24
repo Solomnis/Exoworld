@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -218,12 +218,16 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
 - [ ] **M** *(2026-11-23, horizon)* Met het landschap altijd geladen is er overal grond: de zweefstand van NPC's (die hun
       lichaam en beweging stil zette) komt niet meer voor, dus verre gehuchtbewoners lopen nu echt. Op de Markt geen meetbaar
       verschil (GT ~12 ms), maar bij meer NPC's: NPC's ver weg (> ~300 m) alsnog onzichtbaar/stil laten schuiven.
-- [ ] **M** *(2026-11-23, nacht)* Om 22 uur bij de Dijkpoort (binnenkant) is het beeld bijna zwart met een rood-roze zweem op
+- [x] **M** *(2026-11-23, nacht)* Om 22 uur bij de Dijkpoort (binnenkant) is het beeld bijna zwart met een rood-roze zweem op
       keien en speler; de doorgang zelf is zwart. Fakkelkleur/-bereik en de nachtbelichting daar nakijken (de review van
       11-06 noemde al een magenta zweem).
       *(2026-11-24, verfijnronde 2: om 22 uur in de straat naar de Dijkpoort (`ew.Cam 5205 -10200 480 -8 -90 70`) niet meer
       zwart of roze: grijze keien, poortboog zichtbaar (`docs/lookdev/keien_3d_nacht_dichtbij.jpg`). De doorgang zelf nog
       niet bekeken (de camerastand bij -9500 z 400 zat onder de grond).)*
+      *(2026-11-24, verfijnronde 3: de rood-roze zweem kwam van de fakkelkleur (255/105/28) samen met het blauwe nachtfilter
+      op de middentonen. Fakkels/lantaarns nu ~2100 K (255/142/40, `setup_hattem_lights.py`) en de middentonen krijgen 40 %
+      van het nachtfilter. In de doorgang (poort 's nachts dicht) warm bruin licht; nog steeds donker, zoals een poort om
+      22 uur hoort.)*
 - [ ] **L** *(2026-11-23, local exposure)* Local exposure 0,5/0,7 alleen bekeken in de straat, op de Markt en 's nachts bij de
       poort: ook binnen (herberg, toren) en bij tegenlicht nakijken op halo's rond donkere randen.
 - [ ] **M** *(2026-11-23, goot)* De middengoot is alleen een materiaal (geen echte diepte): van dichtbij leest hij als een
@@ -251,15 +255,21 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
 - [ ] **M** *(2026-11-24, straatvuil)* Mest valt op de 3D-keien nauwelijks op (Modulate-vlakje maakt alleen wat donkerder,
       vijgen zonder bolling): paardenvijgen als kleine meshes (Blender, 6-8 cm, glanzend vochtig) of een belicht materiaal
       met normal map zoals het stro.
-- [ ] **M** *(2026-11-24, straatvuil)* Plas in de goot leest recht van boven als een lichtblauw plastic vlak (spiegelt de lucht,
+- [x] **M** *(2026-11-24, straatvuil)* Plas in de goot leest recht van boven als een lichtblauw plastic vlak (spiegelt de lucht,
       scherpe rand, geen natte rand): natte donkere rand eromheen (Modulate-ring of de goot-natheid in het landschap
       lokaal omhoog), iets troebeler (ruwheid 0,15) en de rand zachter.
+      *(2026-11-24, verfijnronde 3: specular 0,25 (water), ruwheid 0,12, troebel bruine bodem en een zachte rand (dither in
+      de Custom-knoop; DitherTemporalAA bestaat niet in Python). Van boven nu een troebel grijze plas in plaats van fel
+      blauw plastic; blijft een vlak vlak (geen rimpels/natte rand): goed genoeg voor nu.)*
 - [ ] **L** *(2026-11-24, straatvuil)* Nog niet bij de smidse (hoefstal) en de herberg (paarden): voorkant van die panden
       zoeken (blockout `front`) en daar mest/stro/modder.
-- [ ] **M** *(2026-11-24, avond)* Geen "gouden uur": om 16.30 (dag 290) en 18.40 (dag 135, zon 9 graden) is het zonlicht
+- [x] **M** *(2026-11-24, avond)* Geen "gouden uur": om 16.30 (dag 290) en 18.40 (dag 135, zon 9 graden) is het zonlicht
       nauwelijks warmer dan overdag en vallen er weinig lange schaduwen op de Markt (zon achter de huizen). Zonkleur/
       -temperatuur onder ~10 graden warmer (of vertrouwen op de atmosfeer en de belichting iets lager) en een opname met
       laag strijklicht door een straat.
+      *(2026-11-24, verfijnronde 3: zon onder 15 graden warmer, tot 5000 K bij de horizon (`ew.GoldenHourK`, 6500 = uit;
+      EWTimeWeatherSubsystem). A/B op de Markt (dag 290 15.48, dag 135 18.40): subtiel warmer op zonnige daken en gevels.
+      Vel `docs/lookdev/verfijnronde3.jpg` (boven).)*
 - [ ] **L** *(2026-11-24, schemering)* Om 17.45 (zon ~-6 graden) is de grond met de correctie nog licht roze; bij 17.00 iets
       koud/grijs. Eventueel de piek iets lager (-5) of ew.TwilightDemagenta 0,15; door de gebruiker laten beoordelen.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de

@@ -68,6 +68,10 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // Schemering (visuele review d, 2026-11-24): rond zon -3 graden kleurde het hemellicht de hele straat lila/roze (de lucht
 // mag dat, de grond niet zo sterk: het oog past zich aan). In de schemering minder verzadiging in schaduwen
 // en middentonen en wat minder magenta (piek -4, van +3 tot -11). 1 = uit.
+// Gouden uur (verfijnronde 3, 2026-11-24): de atmosfeer kleurt het zonlicht laag bij de horizon maar een beetje; onder 15
+// graden zonnestand de kleurtemperatuur van de zon naar deze waarde bij 0 graden (6500 = uit, gewoon daglicht).
+static TAutoConsoleVariable<float> CVarEWGoldenHourK(TEXT("ew.GoldenHourK"), 5000.f,
+	TEXT("Kleurtemperatuur (K) van de zon bij de horizon; vanaf 15 graden zonnestand overvloeien naar 6500 K. 6500 = uit."), ECVF_Default);
 static TAutoConsoleVariable<float> CVarEWTwilightSaturation(TEXT("ew.TwilightSaturation"), 0.65f,
 	TEXT("Verzadiging van schaduwen/middentonen in de schemering (piek bij zon -3 graden); 1 = geen correctie"), ECVF_Default);
 static TAutoConsoleVariable<float> CVarEWTwilightDemagenta(TEXT("ew.TwilightDemagenta"), 0.12f,
@@ -415,6 +419,20 @@ void UEWTimeWeatherSubsystem::ApplySun()
 			C->SetIntensity(Intensity);
 			LastSunIntensity = Intensity;
 		}
+		// gouden uur: warmer zonlicht onder 15 graden (bovenop de roodkleuring door de atmosfeer)
+		if (C)
+		{
+			const float Low = FMath::Clamp(1.f - SunElevationDeg / 15.f, 0.f, 1.f);
+			const float Kelvin = FMath::Lerp(6500.f, CVarEWGoldenHourK.GetValueOnGameThread(), Low * Low);
+			if (!C->bUseTemperature)
+			{
+				C->SetUseTemperature(true);
+			}
+			if (FMath::Abs(C->Temperature - Kelvin) > 20.f)
+			{
+				C->SetTemperature(Kelvin);
+			}
+		}
 		if (C && bSunShadowsByDesign)
 		{
 			const bool bWant = !bSwap || (C->CastShadows ? SunElevationDeg > -12.f : SunElevationDeg > -10.f);
@@ -537,7 +555,8 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_ColorSaturationHighlights = true; S.ColorSaturationHighlights = FVector4(1.f, 1.f, 1.f, 1.f);
 	S.bOverride_ColorGain = true;                S.ColorGain = FVector4(1.f, 1.f, 1.f, 1.f);
 	S.bOverride_ColorGainShadows = true;         S.ColorGainShadows = NightGain;
-	S.bOverride_ColorGainMidtones = true;        S.ColorGainMidtones = NightGain;
+	// middentonen maar 40 % van het blauwe nachtfilter: vuurlicht valt in de middentonen en werd anders roze (verfijnronde 3)
+	S.bOverride_ColorGainMidtones = true;        S.ColorGainMidtones = FMath::Lerp(FVector4(1.f, 1.f, 1.f, 1.f), NightGain, 0.4f);
 	S.bOverride_ColorCorrectionHighlightsMin = true; S.ColorCorrectionHighlightsMin = 0.25f;
 }
 

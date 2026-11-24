@@ -82,7 +82,9 @@ def spawn(label, x, y, z, intensity, amount, radius, shadows=False, jitter=3.0):
     light.set_editor_property("attenuation_radius", radius)
     light.set_editor_property("cast_shadows", shadows)
     # verzadigd oranje: het nachtfilter (ew.NightSaturation) haalt anders de warmte eruit
-    light.set_editor_property("light_color", unreal.Color(r=255, g=105, b=28, a=255))
+    # ~2100 K vuurlicht (verfijnronde 3, 2026-11-24: 255/105/28 gaf met het blauwe nachtfilter een rood-roze zweem op
+    # baksteen en keien bij de Dijkpoort)
+    light.set_editor_property("light_color", unreal.Color(r=255, g=142, b=40, a=255))
     return actor
 
 

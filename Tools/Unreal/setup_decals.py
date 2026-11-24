@@ -150,15 +150,24 @@ def grondlaag(name, tex, plas):
     ci = unreal.CustomInput(); ci.set_editor_property("input_name", "T"); col.set_editor_property("inputs", [ci])
     mel.connect_material_expressions(ts, "RGB", col, "T")
     mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    rough = scalar(mat, "Ruwheid", 0.08 if plas else 0.75, -500, 150)
+    rough = scalar(mat, "Ruwheid", 0.12 if plas else 0.75, -500, 150)   # plas 0,08 las als plastic (verfijnronde 3)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     if plas:
+        # water: F0 ~0,02 (specular 0,25 in Unreal); met de standaard 0,5 en een bijna zwarte bodem spiegelde de plas van
+        # boven fel blauw als plastic (verfijnronde 3)
+        spec = scalar(mat, "Specular", 0.25, -500, 220)
+        mel.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)
         mpc = eal.load_asset(MPC_WEER)
         nat = expr(mat, unreal.MaterialExpressionCollectionParameter, -900, 250)
         nat.set_editor_property("collection", mpc); nat.set_editor_property("parameter_name", "Nat")
         mask = expr(mat, unreal.MaterialExpressionCustom, -500, 300)
         mask.set_editor_property("code", f"float w = {PLAS_MIN:.2f} + {1 - PLAS_MIN:.2f} * saturate(N);"
-                                         " return saturate((A - (1.0 - w)) * 12.0 + 0.5);")
+                                         " float m = saturate((A - (1.0 - w)) * 5.0 + 0.5);"
+                                         # zachte rand via dither (TSR maakt er een overgang van; DitherTemporalAA is in
+                                         # Python niet beschikbaar): ruis op schermpositie + frame
+                                         " float n = frac(sin(dot(Parameters.SvPosition.xy + View.StateFrameIndexMod8 * 7.13,"
+                                         " float2(12.9898, 78.233))) * 43758.5453);"
+                                         " return m > n ? 1.0 : 0.0;")
         mask.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
         ins = []
         for n in ("A", "N"):

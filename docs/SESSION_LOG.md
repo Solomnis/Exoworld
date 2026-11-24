@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 5): verfijnronde 3 (in /loop)
+- Gouden uur: `ew.GoldenHourK` (zon < 15 graden warmer, SetUseTemperature/SetTemperature).
+- Plas: specular 0,25, ruwheid 0,12, dither-rand in HLSL (`Parameters.SvPosition`, `View.StateFrameIndexMod8`).
+- Nacht: fakkels 2100 K (`setup_hattem_lights.py --quit` opnieuw; 32 lichten + 25 palen), middentonen 40 % nachtfilter.
+- **Les:** `unreal.MaterialExpressionDitherTemporalAA` bestaat niet in Python; zelf in een Custom-knoop.
+
 ## 2026-11-24 — Sessie 43 (vervolg 4): visuele review e, pop-in (in /loop)
 - `ew.TestWalk x y yaw s run noshot`: yaw 90 = +Y (naar de Markt vanaf de Dijkpoortstraat), -90 = naar de Dijkpoort.
 - `list_actors_near.py` vindt blokmodel-rekwisieten op label zonder "SM_Prop_" (kar = "Kar").

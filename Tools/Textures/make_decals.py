@@ -318,7 +318,7 @@ def plas_cell(seed):
         d = np.sqrt(((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2) + 0.28 * _noise(rng, 26) + 0.08 * _noise(rng, 7)
         depth = np.maximum(depth, np.clip(1.0 - d, 0, 1))
     depth = np.clip(depth / max(depth.max(), 1e-3), 0, 1) * smoothstep(0.5, 0.42, np.maximum(np.abs(u), np.abs(v)))
-    rgb = np.array([0.025, 0.02, 0.014]) * (0.8 + 0.4 * (0.5 + 0.5 * _noise(rng, 20)))[..., None]
+    rgb = np.array([0.055, 0.045, 0.03]) * (0.8 + 0.4 * (0.5 + 0.5 * _noise(rng, 20)))[..., None]
     return np.dstack([np.clip(rgb, 0, 1), depth])
 
 
