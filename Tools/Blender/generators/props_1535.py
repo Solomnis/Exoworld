@@ -82,6 +82,8 @@ def lathe(profile, seg=24, cap_top=False, cap_bottom=True, center=(0, 0, 0), axi
 # wat stof op bovenvlakken, G = mos (alleen heel laag), B = roet (per rekwisiet), A = ouderdom (vlekkerig, nooit >= 0,985:
 # dan geldt de wit-regel = geen verwering).
 VC_NAME = "Verwering"
+# eigen houtmaterialen voor rekwisieten met sterkere verwering (Tools/Unreal/setup_prop_materials.py)
+PROP_MAT = {"MI_Eiken": "MI_EikenProp", "MI_Eikenbalk": "MI_EikenbalkProp"}
 VUIL_HOOGTE = 0.6         # m: tot hier modder/vuil van onderen (0,35 was in het spel niet te zien)
 ROET = {"SM_Prop_Aambeeld": 0.6, "SM_Prop_Fakkel": 0.5, "SM_Prop_Lantaarn": 0.3, "SM_Prop_Smidshamer": 0.4,
         "SM_Prop_Grape": 0.5}
@@ -106,14 +108,12 @@ def weather_props(coll, name):
                 n2 = mnoise.noise(Vector(co) * 13.0 + Vector((7, 3, 1)))
                 low = max(0.0, min(1.0, (VUIL_HOOGTE - co.z) / VUIL_HOOGTE))
                 # het shadereffect begint pas rond R ~0,3 (VERWERING_BASIS): basisvuil + onderaan + stof bovenop
-                # (shader: (R - ~0,1) * 1,5; in de editor geijkt met Verwering_Vuil 1/3/6 op de kar: sterkte 3 bij R 0,3 =
-                # geloofwaardig grauw -> R ~0,55 bij sterkte 1. Onderaan tot ~0,95, wat stof bovenop.)
-                vuil = 0.55 + 0.1 * n1 + low ** 1.3 * 0.4 * (0.8 + 0.2 * n1) + 0.15 * up * (0.5 + 0.5 * n2)
+                # geijkt in de editor bij Verwering_Vuil 3 (MI_EikenProp/MI_EikenbalkProp, setup_prop_materials.py):
+                # basis ~0,3 = geloofwaardig grauw, onderaan tot ~0,9, wat stof bovenop
+                vuil = 0.3 + 0.1 * n1 + low ** 1.3 * 0.6 * (0.8 + 0.2 * n1) + 0.3 * up * (0.5 + 0.5 * n2)
                 mos = 0.25 * max(0.0, min(1.0, (0.12 - co.z) / 0.12)) * max(0.0, n1)
                 rt = roet * (0.6 + 0.4 * n2) * (0.5 + 0.5 * max(0.0, min(1.0, co.z / 1.2)))
                 oud = oud0 + 0.2 * n1
-                if os.environ.get("EW_VUIL_TEST"):
-                    vuil = 1.0
                 loop[lay] = (max(0.0, min(0.97, vuil)), max(0.0, min(0.97, mos)), max(0.0, min(0.97, rt)),
                              max(0.05, min(0.95, oud)))
         bm.to_mesh(me)
@@ -131,6 +131,7 @@ class Asset:
         self.g = Group()
 
     def add(self, mat, bm, uv="box"):
+        mat = PROP_MAT.get(mat, mat)
         if uv == "keep":                       # UV's al gezet (draaivorm): direct samenvoegen
             me = bpy.data.meshes.new("tmp")
             bm.to_mesh(me)
@@ -538,7 +539,8 @@ def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
-                    ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3))):
+                    ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3)),
+                    ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
                handwerk, hellebaard):

@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 8): verwering op rekwisieten opgelost (in /loop)
+- Debug: M_EW_DebugVC (onverlicht, emissive = VertexColor) tijdelijk op kar en huis (overrides opgeslagen met
+  `actor.modify()`, daarna weer weg): vertexkleuren komen goed aan. Conclusie: de verwering zelf is voor gevels subtiel.
+- `Tools/Unreal/setup_prop_materials.py`: MI_EikenProp/MI_EikenbalkProp (Verwering_Vuil 3); props_1535.py PROP_MAT.
+  Keten: Blender props -> Export -> editor `setup_prop_materials.py;import_assets.py --filter SM_Prop_`.
+- **Les:** `set_material` op een WP-actor via Python zonder `modify()` wordt niet opgeslagen; mijn eerste "geen override"-
+  controle was dus wel juist, maar de debugtest werkte pas met `modify()`.
+- **Les:** na een editorstap kan in de eerste spelrun het Nanite-landschap ontbreken (meshes nog niet klaar): belichting
+  anders, dus opnames herhalen voor je conclusies trekt.
+
 ## 2026-11-24 — Sessie 43 (vervolg 7): rekwisieten v2 (in /loop, autonoom)
 - Grond v2 afgerond (sporen bij regen bekeken). Rekwisieten v2 opgedeeld; a = kar v2 klaar.
 - b gebruikssporen: vertexkleur 'Verwering' in `props_1535.py`; in het spel geen effect, ook niet met R = 1 (test via
