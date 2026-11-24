@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-24) **Schemering** (zie `docs/lookdev/schemering_uit_aan.jpg`, links oud, rechts nieuw): de straten kleuren na
+  zonsondergang niet meer lila/roze, de lucht wel. Kijk eens op een herfstdag (`ew.Day 290`, `ew.Time 17.3`). Te grijs?
+  `ew.TwilightSaturation 0.8` (1 = oud), magenta-correctie `ew.TwilightDemagenta` (0 = uit).
 - (2026-11-24) **Straatvuil** (zie `docs/lookdev/straatvuil_v1.jpg`): stro, mest en plassen in de goot, op de Markt, bij de
   putten, mesthopen en deeldeuren. Plassen worden groter als het regent. Kijk eens bij de put op de Markt en in de straat
   naar de Dijkpoort. Mest is nog zwak (verfijnpunt).

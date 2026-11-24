@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 3): visuele review d, schemering (in /loop)
+- Opnames Markt `ew.Cam 6500 1500 800 -4 200 75` (west, ooghoogte), `ew.Day 290` + `ew.Time 16.5..18.67`, en dag 135.
+- **Les:** `ew.TimeInfo` direct na `ew.Time` logt nog de oude stand; een halve seconde later loggen.
+- Schemeringscorrectie in `ApplyPostProcess` (cvars `ew.TwilightSaturation`, `ew.TwilightDemagenta`), A/B live in één run.
+
 ## 2026-11-24 — Sessie 43 (vervolg 2): visuele review c2, straatvuil (in /loop)
 - Gebruiker startte `/loop ga verder` (zelf door de roadmap; punten voor de gebruiker naar STATUS "Wacht op de gebruiker").
 - `build_hattem_straatvuil.py`: goot-pixels (landmask3 A + keien, |lat| < 0,35 m) in rastercellen van 3,5 m, terug naar de

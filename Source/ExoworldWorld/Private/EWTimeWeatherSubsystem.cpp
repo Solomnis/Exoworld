@@ -65,6 +65,13 @@ static TAutoConsoleVariable<bool> CVarEWRainShell(TEXT("ew.RainShell"), true,
 	TEXT("Verre regenkoker (strepen op afstand) tonen."));
 static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 	TEXT("Toetsen voor tijd/weer: PageUp/PageDown +/-1 uur, Home volgend weer, End tijd snel/normaal."));
+// Schemering (visuele review d, 2026-11-24): rond zon -3 graden kleurde het hemellicht de hele straat lila/roze (de lucht
+// mag dat, de grond niet zo sterk: het oog past zich aan). In de schemering minder verzadiging in schaduwen
+// en middentonen en wat minder magenta (piek -4, van +3 tot -11). 1 = uit.
+static TAutoConsoleVariable<float> CVarEWTwilightSaturation(TEXT("ew.TwilightSaturation"), 0.65f,
+	TEXT("Verzadiging van schaduwen/middentonen in de schemering (piek bij zon -3 graden); 1 = geen correctie"), ECVF_Default);
+static TAutoConsoleVariable<float> CVarEWTwilightDemagenta(TEXT("ew.TwilightDemagenta"), 0.12f,
+	TEXT("Minder magenta in de schemering (rood/blauw omlaag, groen omhoog) in schaduwen/middentonen; 0 = uit"), ECVF_Default);
 static TAutoConsoleVariable<float> CVarEWNightSaturation(TEXT("ew.NightSaturation"), 0.4f,
 	TEXT("Kleurverzadiging bij volle nacht (1 = gewoon). Ogen zien in het donker weinig kleur (staafjes)."));
 static TAutoConsoleVariable<float> CVarEWSunStepDeg(TEXT("ew.SunStepDeg"), 0.1f,
@@ -510,10 +517,16 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// Nachtzicht: tussen -4 en -12 graden zonnestand verdwijnt de kleur grotendeels en krijgt het beeld een lichte
 	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.
 	const float Night = FMath::Clamp((-SunElevationDeg - 4.f) / 8.f, 0.f, 1.f);
-	const float Sat = FMath::Lerp(1.f, CVarEWNightSaturation.GetValueOnGameThread(), Night);
+	// schemering: driehoek van +3 tot -11 graden met de piek bij -4 (eerste proef +3..-9 liet zon -6,5 nog roze); de
+	// sterkste van schemering en nachtzicht geldt
+	const float Twi = FMath::Clamp(1.f - FMath::Abs(SunElevationDeg + 4.f) / 7.f, 0.f, 1.f);
+	const float Sat = FMath::Min(FMath::Lerp(1.f, CVarEWTwilightSaturation.GetValueOnGameThread(), Twi),
+		FMath::Lerp(1.f, CVarEWNightSaturation.GetValueOnGameThread(), Night));
+	const float Dm = CVarEWTwilightDemagenta.GetValueOnGameThread() * Twi;
 	// nachtzicht alleen in schaduwen en middentonen: heldere delen (vuur, kaarsen, maan op water) houden hun kleur,
 	// zoals het oog dichtbij een vlam weer kleur ziet (anders worden vlammen en vuurlicht bleek-roze)
-	const FVector4 NightGain(FMath::Lerp(1.f, 0.88f, Night), FMath::Lerp(1.f, 0.95f, Night), FMath::Lerp(1.f, 1.12f, Night), 1.f);
+	const FVector4 NightGain(FMath::Lerp(1.f, 0.88f, Night) - Dm, FMath::Lerp(1.f, 0.95f, Night) + 0.5f * Dm,
+		FMath::Lerp(1.f, 1.12f, Night) - 0.5f * Dm, 1.f);
 	S.bOverride_ColorSaturation = true;          S.ColorSaturation = FVector4(1.f, 1.f, 1.f, 1.f);
 	S.bOverride_ColorSaturationShadows = true;   S.ColorSaturationShadows = FVector4(Sat, Sat, Sat, 1.f);
 	S.bOverride_ColorSaturationMidtones = true;  S.ColorSaturationMidtones = FVector4(Sat, Sat, Sat, 1.f);

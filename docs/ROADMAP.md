@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -256,6 +256,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       lokaal omhoog), iets troebeler (ruwheid 0,15) en de rand zachter.
 - [ ] **L** *(2026-11-24, straatvuil)* Nog niet bij de smidse (hoefstal) en de herberg (paarden): voorkant van die panden
       zoeken (blockout `front`) en daar mest/stro/modder.
+- [ ] **M** *(2026-11-24, avond)* Geen "gouden uur": om 16.30 (dag 290) en 18.40 (dag 135, zon 9 graden) is het zonlicht
+      nauwelijks warmer dan overdag en vallen er weinig lange schaduwen op de Markt (zon achter de huizen). Zonkleur/
+      -temperatuur onder ~10 graden warmer (of vertrouwen op de atmosfeer en de belichting iets lager) en een opname met
+      laag strijklicht door een straat.
+- [ ] **L** *(2026-11-24, schemering)* Om 17.45 (zon ~-6 graden) is de grond met de correctie nog licht roze; bij 17.00 iets
+      koud/grijs. Eventueel de piek iets lager (-5) of ew.TwilightDemagenta 0,15; door de gebruiker laten beoordelen.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
@@ -1114,7 +1120,13 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             24/10 px; vrijwel los van het uitlopen, wel van de dichtheid: DicingRate 4 +2,8 / 6 +1,7 / 8 +1,1 ms. DoelPC nu
             `r.Nanite.DicingRate 8` (keien blijven rond en 3D, iets minder scherp). Vel `docs/lookdev/grond_3d_uit_aan.jpg`
             (links uit, rechts aan): Markt duidelijk, werf/straat op afstand weinig verschil.)*
-      - [ ] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
+      - [x] d. Avond 18.40 nakijken op een herfst-/winterdag (in de zomer is 18.40 nog volop dag; de review was op dag ?)
+            *(2026-11-24: Markt, dag 290 (half oktober) 16.30-18.40 en dag 135 18.40. Dag 135 om 18.40 = zon 9 graden: gewoon
+            dag (de "bleke avond" van de review was een lentedatum). Wel fout: in de schemering (zon ~-2..-7 graden) kleurde het
+            hemellicht de hele straat lila/roze. `EWTimeWeatherSubsystem`: schemeringsfactor (+3..-11 graden, piek -4) met
+            minder verzadiging in schaduwen/middentonen (`ew.TwilightSaturation` 0,65) en minder magenta
+            (`ew.TwilightDemagenta` 0,12); de lucht houdt zijn kleur. A/B in één run: `docs/lookdev/schemering_uit_aan.jpg`
+            (links uit, rechts aan; 17.00/17.30/17.45/18.00).)*
       - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
             lopen controleren
 - [ ] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
