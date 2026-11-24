@@ -294,6 +294,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       aan, of de gamma wordt dubbel toegepast (0,55^2,2 = 0,27 -> vuil (0,27 - 0,1) x 1,5 = 0,25). Volgende test: debug-MI
       met VerweringGamma 0,05 (elke VC > 0 wordt ~1). Let op: na een geforceerd gesloten editor blijft MCP hangen
       (herstelvenster): editor netjes sluiten of -unattended.)*
+      *(2026-11-24, gamma-test: VerweringGamma op MI_Eikenbalk tijdelijk 1,0 (editorscript, opgeslagen, daarna terug op 2,2).
+      Eerste spelrun: kar donkerbruin, maar het landschap ontbrak (Nanite-landschap nog niet klaar na de editorstap) en de
+      belichting was dus anders; tweede run (landschap terug): kar weer licht en schoon. Niet doorslaggevend. Aanpak voor
+      de volgende poging: tijdelijke debugmodus in M_EW_Surface (scalar `DebugVC` die VC.rgb als emissive toont), in het
+      spel vergelijken bij gelijke belichting; zo zie je direct of de waarden 0, 0,3 of 0,55 binnenkomen.)*
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
