@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-24 — Sessie 43 (vervolg 4): visuele review e, pop-in (in /loop)
+- `ew.TestWalk x y yaw s run noshot`: yaw 90 = +Y (naar de Markt vanaf de Dijkpoortstraat), -90 = naar de Dijkpoort.
+- `list_actors_near.py` vindt blokmodel-rekwisieten op label zonder "SM_Prop_" (kar = "Kar").
+- Roadmappunt "Uit de visuele review" (a-e + 3D-grond) helemaal af.
+
 ## 2026-11-24 — Sessie 43 (vervolg 3): visuele review d, schemering (in /loop)
 - Opnames Markt `ew.Cam 6500 1500 800 -4 200 75` (west, ooghoogte), `ew.Day 290` + `ew.Time 16.5..18.67`, en dag 135.
 - **Les:** `ew.TimeInfo` direct na `ew.Time` logt nog de oude stand; een halve seconde later loggen.

@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -1072,7 +1072,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
       *(2026-11-06: `docs/reviews/2026-11-06_roadmap_audit.md`; ook code-review `..._volledig.md` en visuele review `..._visueel.md`)*
 - [x] **Visuele review, snelle winst:** roze debugmuur -> baksteen in wereldprojectie (M_EW_BaksteenWereld); blauwe 'zee' aan de
       rand -> ring van land (`setup_hattem_horizon.py`) (2026-11-06)
-- [ ] **Uit de visuele review:** kleding 1535 voor speler/NPC's (nu moderne hoodie/jeans), bestrating/goot/mest/stro in
+- [x] **Uit de visuele review:** kleding 1535 voor speler/NPC's (nu moderne hoodie/jeans), bestrating/goot/mest/stro in
       straten en op de Markt, graven op het kerkhof, verwering/variatie in gevels, grasrand langs gevels weg, zandvloer
       brandt door in de zon, avond te bleek, harde rand van de grasdichtheid, pop-in bij de poort
       *(2026-11-23, opnieuw bekeken op de plekken van de review (`docs/reviews/2026-11-06_visueel.md`): al gedaan elders:
@@ -1127,8 +1127,12 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             minder verzadiging in schaduwen/middentonen (`ew.TwilightSaturation` 0,65) en minder magenta
             (`ew.TwilightDemagenta` 0,12); de lucht houdt zijn kleur. A/B in één run: `docs/lookdev/schemering_uit_aan.jpg`
             (links uit, rechts aan; 17.00/17.30/17.45/18.00).)*
-      - [ ] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
+      - [x] e. Pop-in: alleen gezien direct na teleporteren (onkruid tussen de keien bij de Dijkpoort na ~1 s); in gewoon
             lopen controleren
+            *(2026-11-24: rennend van de Markt door de straat en de Dijkpoort tot op de brug (`ew.TestWalk 5205 -6500 -90 20
+            run noshot`, elke seconde een opname, `docs/lookdev/loop_dijkpoort_popin.jpg`): geen plantjes of stenen die
+            zichtbaar opduiken. Wat leek op door de kar rennen (bij de smidse) was langs de kar: de kar botst (BlockAll,
+            convexe UCX). Echte pop-in zie je alleen met een video; als de gebruiker het ziet, dan opnieuw.)*
 - [ ] **Uit de code-review (top-10):** NPC-lichaam lichter (geen speler-onderdelen/LOD/animatiebudget), water-zoektocht per
       WP-cel, populatiesubsystem (NPC's onthouden waar ze zijn bij ontladen/laden), dagritme vloeiender (ReceiveMoveCompleted),
       zon-VSM-cache, klok los van de zon, uiterlijk-fallback
