@@ -23,6 +23,7 @@
 #include "EWTraversalComponent.h"
 #include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
+#include "EWFeelingsComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -578,6 +579,15 @@ float AEWCharacter::CalculateMaxSpeed() const
 	{
 		const float Personal = 0.93f + 0.14f * static_cast<float>(GetTypeHash(GetName()) % 1000u) / 999.f;
 		Speed *= CVarEWNPCWalkScale.GetValueOnGameThread() * Personal;
+		if (!FeelingsCache.IsValid() && !bFeelingsLooked)
+		{
+			bFeelingsLooked = true;
+			FeelingsCache = FindComponentByClass<UEWFeelingsComponent>();
+		}
+		if (const UEWFeelingsComponent* Feelings = FeelingsCache.Get())
+		{
+			Speed *= Feelings->GetWalkSpeedScale();   // gevoelens stap 4: energy/stemming in het tempo
+		}
 	}
 	// waden: hoe dieper, hoe trager (zwemmen bestaat nog niet)
 	Speed *= FMath::Lerp(1.f, WadeMinSpeedScale, FMath::Clamp(WaterDepth / WadeFullDepth, 0.f, 1.f));

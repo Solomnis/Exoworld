@@ -9,7 +9,62 @@
 #include "EngineUtils.h"
 #include "ExoworldCore.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Dom/JsonObject.h"
+#include "EWSubtitleSubsystem.h"
+#include "EWTalkComponent.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+
+static TAutoConsoleVariable<bool> CVarEWNPCFeelWalk(TEXT("ew.NPCFeelWalk"), true,
+	TEXT("Wandeltempo van NPC's volgt hun energy en stemming (+-8 %%)."));
+static TAutoConsoleVariable<bool> CVarEWNPCBarks(TEXT("ew.NPCBarks"), true,
+	TEXT("NPC's zeggen soms een zinnetje naar hun gevoel als de speler langsloopt."));
+
+namespace EWFeelLines
+{
+	TMap<FString, TArray<FString>> Lines;
+	bool bLoaded = false;
+	/** Echte tijd van het laatste zinnetje in het hele dorp (niet iedereen tegelijk). */
+	double LastAnyBark = -100.0;
+
+	void Load()
+	{
+		bLoaded = true;
+		Lines.Reset();
+		FString Json;
+		const FString Path = FPaths::Combine(FPaths::ProjectConfigDir(), TEXT("EWGevoelensZinnen.json"));
+		TSharedPtr<FJsonObject> Root;
+		if (!FFileHelper::LoadFileToString(Json, *Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root) || !Root.IsValid())
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("[EW] gevoelens: %s niet gelezen"), *Path);
+			return;
+		}
+		for (const TCHAR* Group : { TEXT("kwadranten"), TEXT("noden") })
+		{
+			const TSharedPtr<FJsonObject>* Obj = nullptr;
+			if (!Root->TryGetObjectField(Group, Obj))
+			{
+				continue;
+			}
+			for (const auto& Pair : (*Obj)->Values)
+			{
+				TArray<FString>& Out = Lines.FindOrAdd(FString(Pair.Key));
+				for (const TSharedPtr<FJsonValue>& V : Pair.Value->AsArray())
+				{
+					Out.Add(V->AsString());
+				}
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] gevoelens: %d soorten zinnen gelezen"), Lines.Num());
+	}
+}
+
+static FAutoConsoleCommand GEWReloadFeelLinesCommand(TEXT("ew.ReloadGevoelensZinnen"),
+	TEXT("Leest Config/EWGevoelensZinnen.json opnieuw in."), FConsoleCommandDelegate::CreateLambda([]() { EWFeelLines::Load(); }));
 
 namespace
 {
@@ -561,6 +616,80 @@ void UEWFeelingsComponent::SeedPlaceMemory(FName Activity, const FVector& Locati
 	}
 }
 
+float UEWFeelingsComponent::GetWalkSpeedScale() const
+{
+	if (!CVarEWNPCFeelWalk.GetValueOnGameThread() || !bStarted)
+	{
+		return 1.f;
+	}
+	return 0.92f + 0.16f * State.AxisEnergy + 0.04f * (State.Mood - 0.5f);
+}
+
+FString UEWFeelingsComponent::GetLineKey() const
+{
+	// eerst een grote nood (die hoor je eerder), dan het kwadrant (Russell)
+	if (State.Safety < 0.5f) return TEXT("bang");
+	if (GetNeed(EEWNeed::Fullness) < 0.2f) return TEXT("honger");
+	if (GetNeed(EEWNeed::NeedEnergy) < 0.25f) return TEXT("moe");
+	if (State.Warmth < 0.2f) return TEXT("koud");
+	if (State.Company < 0.12f) return TEXT("eenzaam");
+	if (State.NewThings < 0.12f) return TEXT("verveeld");
+	const bool bAwake = State.AxisEnergy >= 0.5f;
+	if (State.Mood >= 0.6f) return bAwake ? TEXT("blij_wakker") : TEXT("blij_rustig");
+	if (State.Mood < 0.4f) return bAwake ? TEXT("boos_wakker") : TEXT("boos_moe");
+	return TEXT("gewoon");
+}
+
+FString UEWFeelingsComponent::PickLine() const
+{
+	if (!EWFeelLines::bLoaded)
+	{
+		EWFeelLines::Load();
+	}
+	const TArray<FString>* Lines = EWFeelLines::Lines.Find(GetLineKey());
+	return Lines && Lines->Num() ? (*Lines)[FMath::RandRange(0, Lines->Num() - 1)] : FString();
+}
+
+void UEWFeelingsComponent::MaybeBark()
+{
+	const UWorld* World = GetWorld();
+	const APawn* Player = World && World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+	const FEWFeelingActivity* A = FindActivity(CurrentActivity);
+	if (!Player || !CVarEWNPCBarks.GetValueOnGameThread() || (A && A->bSleep))
+	{
+		bPlayerNear = false;
+		return;
+	}
+	// wie een eigen gesprek/groet heeft (poortwachter, tolgaarder) groet al zelf
+	if (const UEWTalkComponent* Talk = GetOwner()->FindComponentByClass<UEWTalkComponent>())
+	{
+		if (!Talk->TalkProfile.IsNone())
+		{
+			return;
+		}
+	}
+	const bool bNear = FVector::DistSquared(Player->GetActorLocation(), GetOwner()->GetActorLocation()) < FMath::Square(BarkRadius);
+	const bool bEntered = bNear && !bPlayerNear;
+	bPlayerNear = bNear;
+	const double T = World->GetRealTimeSeconds();
+	if (!bEntered || T < NextBarkTime || T - EWFeelLines::LastAnyBark < 8.0 || FMath::FRand() > BarkChance)
+	{
+		return;
+	}
+	const FString Line = PickLine();
+	if (Line.IsEmpty())
+	{
+		return;
+	}
+	NextBarkTime = T + BarkCooldown;
+	EWFeelLines::LastAnyBark = T;
+	if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+	{
+		Subtitles->ShowLine(SpeakerName, FText::FromString(Line));
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s zegt (%s): %s"), *GetOwner()->GetName(), *GetLineKey(), *Line);
+}
+
 void UEWFeelingsComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -613,6 +742,7 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	}
 
 	MaybeImplicitMeal(TW->GetTimeOfDay(), Now);
+	MaybeBark();
 
 	double Elapsed = Now - State.LastHour;
 	if (Elapsed < -12.0)
@@ -741,9 +871,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
 #else
 			const FString Name = It->GetName();
 #endif
-			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f)"),
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f), tempo x%.2f, zin: %s"),
 				*Name, S.Mood, UEWFeelingsComponent::MoodLabel(S.Mood), S.AxisEnergy, UEWFeelingsComponent::EnergyLabel(S.AxisEnergy),
-				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor);
+				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor, Fe->GetWalkSpeedScale(), *Fe->GetLineKey());
 			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f"), *Name,
 				Fe->GetNeed(EEWNeed::Fullness), Fe->GetNeed(EEWNeed::NeedEnergy), Fe->GetNeed(EEWNeed::Wonder), Fe->GetNeed(EEWNeed::Joy),
 				Fe->GetNeed(EEWNeed::NeedCalm));
@@ -758,4 +888,32 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
 			}
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] %d NPC's met gevoelens"), N);
+	}));
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCBarkCommand(
+	TEXT("ew.NPCBark"),
+	TEXT("ew.NPCBark <naamdeel> - laat de NPC meteen een zinnetje naar zijn gevoel zeggen (ondertitel), zonder wachttijd."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		const FString Filter = Args.Num() > 0 ? Args[0] : FString();
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			const UEWFeelingsComponent* Fe = It->FindComponentByClass<UEWFeelingsComponent>();
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			if (!Fe || Filter.IsEmpty() || !Name.Contains(Filter))
+			{
+				continue;
+			}
+			const FString Line = Fe->PickLine();
+			if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(World))
+			{
+				Subtitles->ShowLine(Fe->SpeakerName, FText::FromString(Line), 0.f, true);
+			}
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s zegt (%s): %s"), *Name, *Fe->GetLineKey(), *Line);
+			return;
+		}
 	}));

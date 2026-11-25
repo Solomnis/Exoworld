@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, vervolg 3):** gevoelens stap 4 (deels): wandeltempo naar energy/stemming, korte zinnen bij
+langslopen (`Config/EWGevoelensZinnen.json`, `ew.NPCBark`). Houding/animatie per stemming hoort bij "Animaties herzien".
+**Volgende:** stap 5: test met smid, marktvrouw en koster over een paar speldagen (`ew.NPCFeelSim`, keuzes, zinnen), daarna
+het punt gevoelens afsluiten en een verfijnronde (teller 2 -> 3). Voor de gebruiker: langs de Markt lopen en de zinnen beoordelen.
+
 **Stand 2026-11-25 (sessie 45, vervolg 2):** gevoelens stap 3 klaar: NPC's kiezen in hun vrije tijd met utility-scores
 (`ChooseStop`, `ew.NPCWhy`, `ew.NPCChoose 0` = uit); persoonlijkheden in `setup_npcs.py`. **Volgende:** stap 4: zichtbaar maken
 (houding/looptempo per stemming, korte zinnen per kwadrant, `ew.NPCFeel` bestaat al), daarna stap 5 (test smid, marktvrouw,

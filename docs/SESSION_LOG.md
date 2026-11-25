@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 3): gevoelens stap 4, tempo en zinnen (in /loop)
+- `AEWCharacter::CalculateMaxSpeed` x `UEWFeelingsComponent::GetWalkSpeedScale()` (component één keer opgezocht).
+- Zinnen in `Config/EWGevoelensZinnen.json` (kwadranten + noden); `setup_npcs.py` zet `speaker_name` (naam met spaties).
+- **Les:** `HighResShot` neemt geen UI op; voor ondertitels `shot showui` (Saved/Screenshots/WindowsEditor/ScreenShotNNNNN.png).
+- **Les:** in UE 5.8 is de sleutel van `FJsonObject::Values` geen FString meer: `FString(Pair.Key)`.
+- **Let op:** `ew.NPCBark Smid` pakte de Smidsknecht (naamdeel); exacte naam gebruiken als dat uitmaakt.
+
 ## 2026-11-25 — Sessie 45 (vervolg 2): gevoelens stap 3, keuze in de vrije tijd (in /loop)
 - Test: `-ExecCmds="ew.After 15 ew.Time 18.5 30,ew.After 150 ew.NPCWhy,ew.After 155 quit"`, grep `kiest|[EW] keuze`.
 - Drie rondes bijgesteld: (1) openbare plekken waren allemaal "origineel" (2x dopamine): smid naar een andere herberg,

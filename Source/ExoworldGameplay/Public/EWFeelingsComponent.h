@@ -246,6 +246,35 @@ public:
 	/** Na een lange afwezigheid (uitgeladen) hooguit zoveel speluren inhalen. */
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float MaxCatchUpHours = 48.f;
 
+	// ---- zichtbaar (stap 4) ----
+
+	/** Naam boven zijn zinnetjes (ondertitels); leeg = geen naam. Gezet door setup_npcs.py. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens|Zichtbaar")
+	FText SpeakerName;
+
+	/** Zegt soms een zinnetje als de speler binnen deze afstand langsloopt (cm). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Zichtbaar", meta = (ClampMin = 0, Units = "cm"))
+	float BarkRadius = 350.f;
+
+	/** Zoveel echte seconden tussen twee zinnetjes van deze NPC. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Zichtbaar", meta = (ClampMin = 0, Units = "s"))
+	float BarkCooldown = 120.f;
+
+	/** Kans dat hij iets zegt als de speler langskomt (per keer dat de speler binnen BarkRadius komt). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Zichtbaar", meta = (ClampMin = 0, ClampMax = 1))
+	float BarkChance = 0.5f;
+
+	/**
+	 * Wandeltempo naar het gevoel: energy 0 -> x0,92, 0,5 -> x1, 1 -> x1,08, plus +-0,02 voor de stemming. Niet meer: onder
+	 * ~120 cm/s gaan de passen trippelen (ew.NPCWalkScale). Uit met ew.NPCFeelWalk 0.
+	 */
+	float GetWalkSpeedScale() const;
+
+	/** Zin bij het gevoel van nu (nood of kwadrant) uit Config/EWGevoelensZinnen.json; leeg als er geen is. */
+	FString PickLine() const;
+	/** Sleutel van de nood of het kwadrant (honger, moe, ..., blij_wakker, ..., gewoon). */
+	FString GetLineKey() const;
+
 	// ---- uitlezen ----
 
 	UFUNCTION(BlueprintPure, Category = "Gevoelens") float GetMood() const { return State.Mood; }
@@ -306,6 +335,10 @@ public:
 
 private:
 	void Step(float Dt, float Light, float Wet);
+	/** Speler dichtbij: soms een zinnetje (stap 4). */
+	void MaybeBark();
+	double NextBarkTime = 0.0;
+	bool bPlayerNear = false;
 	/** Tussendoor eten als het tijd is (zie bImplicitMeals). HourOfDay 0-24. */
 	void MaybeImplicitMeal(float HourOfDay, double NowHour);
 	/** Dopamine-beloning voor een sleutel; past het geheugen aan. Geeft D terug. */

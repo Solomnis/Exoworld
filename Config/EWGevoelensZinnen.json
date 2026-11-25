@@ -1,0 +1,62 @@
+{
+  "_opmerking": "Korte zinnen van NPC's naar hun gevoel (fase 3 'Gevoelens', stap 4; 2026-11-25). Een NPC zegt er soms een als de speler dichtbij langsloopt (UEWFeelingsComponent). Eerst kijkt hij naar een grote nood (needs), anders naar zijn kwadrant: mood (grumpy-chuffed) x energy (flat-buzzing). Na wijzigen: ew.ReloadGevoelensZinnen.",
+  "kwadranten": {
+    "blij_wakker": [
+      "Goeiendag! Wat een dag, hè?",
+      "Ha, gij komt als geroepen.",
+      "Het zit mee vandaag, God zij geloofd.",
+      "Hebt gij het al gehoord? Nee? Dan vertel ik het u straks."
+    ],
+    "blij_rustig": [
+      "Rustig aan, het komt allemaal wel.",
+      "Een goede dag gehad, dat mag ook eens.",
+      "Zo is het goed.",
+      "Goeiendag. Neem de tijd, het loopt niet weg."
+    ],
+    "boos_wakker": [
+      "Kijk uit waar gij loopt!",
+      "Wat moet gij nu weer?",
+      "Laat me met rust, ik heb geen tijd.",
+      "Alles gaat vandaag mis."
+    ],
+    "boos_moe": [
+      "Ach... laat maar.",
+      "Wat een dag. Wat een week.",
+      "Ik ben op, helemaal op.",
+      "Zeur niet, ik ben moe."
+    ],
+    "gewoon": [
+      "Dag.",
+      "Goeiendag.",
+      "Het weer houdt zich.",
+      "Ook goeiendag."
+    ]
+  },
+  "noden": {
+    "honger": [
+      "Mijn maag knort al sinds de middag.",
+      "Wat zou ik geven voor een homp brood.",
+      "Eerst eten, dan zien we wel."
+    ],
+    "moe": [
+      "Ik kan mijn ogen haast niet openhouden.",
+      "Nog even, dan mag ik naar bed."
+    ],
+    "koud": [
+      "Brr, die wind snijdt door alles heen.",
+      "Ik voel mijn vingers niet meer."
+    ],
+    "eenzaam": [
+      "Niemand heeft vandaag een woord tegen mij gezegd.",
+      "Blijf gij even staan? Een praatje doet goed."
+    ],
+    "verveeld": [
+      "Elke dag hetzelfde liedje.",
+      "Is er nog iets nieuws in de stad?"
+    ],
+    "bang": [
+      "Hebt gij dat ook gezien? Dat was niet pluis.",
+      "Ik ga vanavond niet meer de straat op, dat zeg ik u."
+    ]
+  }
+}

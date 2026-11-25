@@ -164,6 +164,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnr
 - [ ] **L** *(2026-11-25, gevoelens stap 3)* De kerk scoort in vrije tijd hoog door de plicht-bonus (smid koos om 19 uur de
       kerk vóór het startgeheugen). Openingstijden/getijden voor de kerk en het verschil tussen dienst (plicht) en een
       bezoek (rust) scherper maken.
+- [ ] **M** *(2026-11-25, gevoelens stap 4)* De zinnen bij het langslopen zijn alleen getest met `ew.NPCBark` (zonder
+      afstand); een speeltest door de gebruiker langs de Markt nodig: te vaak/te weinig, past de toon bij 1535?
+- [ ] **L** *(2026-11-25, gevoelens stap 4)* Zinnen hebben nog geen stem (alleen ondertitel) en houden geen rekening met
+      tijd van de dag ("goeiendag" 's avonds) of met wie de speler is (vreemde vs bekende).
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);
       in een gepackte build een eigen naam-eigenschap (bv. uit setup_npcs.py) gebruiken.
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
@@ -1761,6 +1765,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       als hij er is. Openbare plekken in het geheugen als bekend (h 1,5, 48 u geleden). `ew.NPCWhy [naam]` (scores),
       `ew.NPCChoose 0` (uit). Persoonlijkheden in `setup_npcs.py` (PERSONALITY: smid, marktvrouw, koster, pastoor, waard,
       weduwe, dienstmeid). Test 18.30 uur: 6 van 27 keuzes anders dan gepland (hongerig eerst eten, laat nog kopen).)*
+      *(2026-11-25, stap 4 deels klaar: (a) wandeltempo volgt energy en stemming (x0,92-1,08 +-0,02; `ew.NPCFeelWalk 0` = uit;
+      niet verder: onder ~120 cm/s trippelen ze); (b) korte zinnen: loopt de speler binnen 3,5 m langs, dan zegt de NPC soms
+      (kans 0,5, per NPC 120 s, in het dorp 8 s) een zin bij zijn grootste nood (bang, honger, moe, koud, eenzaam, verveeld)
+      of zijn kwadrant (blij_wakker, blij_rustig, boos_wakker, boos_moe, gewoon), als ondertitel met zijn naam
+      (`Config/EWGevoelensZinnen.json`, `ew.ReloadGevoelensZinnen`, `ew.NPCBark <naam>`, `ew.NPCBarks 0` = uit). NPC's met
+      een eigen groet (TalkProfile) zeggen niets extra. Opname `docs/lookdev/gevoel_zin.jpg`. (c) **Houding en
+      animatie per stemming** (gebogen/rechtop, armen, idle-varianten) zijn nog niet gedaan: hoort bij het punt
+      "Animaties herzien" hieronder (lopen en staan per stemming), want daar komen de animaties vandaan.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

@@ -782,6 +782,8 @@ def main():
         if talk and name in TALK_PROFILES:                        # praten (Config/EWGesprekken.json, 2026-11-16)
             talk.set_editor_property("talk_profile", TALK_PROFILES[name])
         feel = npc.get_component_by_class(unreal.EWFeelingsComponent) if hasattr(unreal, "EWFeelingsComponent") else None
+        if feel:                                                  # naam boven zijn zinnetjes (stap 4)
+            feel.set_editor_property("speaker_name", unreal.Text(name.replace("_", " ")))
         if feel and name in PERSONALITY:                          # gevoelens: persoonlijkheid (GEVOELENS_NPC.md §5)
             mood_base, uber_ich, calm_base = PERSONALITY[name]
             feel.set_editor_property("mood_base", mood_base)

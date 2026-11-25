@@ -16,6 +16,7 @@ class UEWClimbComponent;
 class UEWSitComponent;
 class UEWLadderComponent;
 class UEWAppearanceComponent;
+class UEWFeelingsComponent;
 class UEWTalkComponent;
 class UMotionWarpingComponent;
 class UInputAction;
@@ -244,6 +245,10 @@ protected:
 	/** Snelheidsfactor als de inventaris te zwaar is (en dan niet sprinten). */
 	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = 0, ClampMax = 1))
 	float OverburdenedSpeedScale = 0.6f;
+
+	/** Gevoelens van deze NPC (wandeltempo), één keer opgezocht. CalculateMaxSpeed is const. */
+	mutable TWeakObjectPtr<UEWFeelingsComponent> FeelingsCache;
+	mutable bool bFeelingsLooked = false;
 
 	/** Duwen: snelheid = PushPower / gewicht (30 kg -> 120 cm/s), begrensd; zwaarder dan MaxPushMass gaat niet. */
 	UPROPERTY(EditAnywhere, Category = "Movement|Push", meta = (ClampMin = 0))
