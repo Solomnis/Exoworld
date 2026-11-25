@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, MotionBricks):** MotionBricks werkt lokaal (C:/ExoTools/motionbricks, `motionbricks_make.py`)
+en de keten tot de mannequin werkt (`AS_KM_mb_test_walk`). Alle 25 bewoonde huizen hol + ingericht, Markt 52 fps.
+**Volgende:** Kimodo-sleutelhoudingen (zitten op een bank, liggen in de bedstee) + MotionBricks-overgangen -> NPC gaat
+echt zitten/liggen; daarna in het spel beoordelen. Vraag mocap-pakketten blijft open (minder dringend met MotionBricks).
+
 **Stand 2026-11-25 (sessie 45, inboedel):** 3 proefhuizen ingericht (schouw met haardvuur, bedstee, kist, kruk, tafel/banken).
 Keten: Blender `props_1535.py` -> export Props -> `hattem_houses.py -- --only '<ids>' --out ...Proef.blend` (deco-lijst) ->
 editor `import_assets.py --filter SM_Prop_;setup_hattem_deco.py;QUIT_EDITOR`. **Volgende:** alle 25 bewoonde huizen

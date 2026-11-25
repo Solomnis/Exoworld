@@ -42,6 +42,14 @@ Code en checkpoints voor het besturen van humanoïde **robots** (RL-controllers,
   76 frames (26 + 50). Voorbeeldstrip (`preview_motion.py`) toont de beweging, maar die camera is voor bewegingen op de
   plek (Kimodo); de figuur loopt uit beeld. Volgende: door de Kimodo-keten naar de mannequin en in Unreal bekijken;
   daarna eigen doelhoudingen (geen Bones-clips in het spel).
+- **Keten tot de mannequin werkt:** `bvh_to_fbx.py -- Saved/MotionBricks/mb_test_walk.bvh Saved/Kimodo` (76 beelden, 78
+  botten) -> editor `py @Tools/Unreal/setup_kimodo_retarget.py --only mb_test_walk` -> `AS_KM_mb_test_walk`; meting
+  (Saved/anim_houding_kimodo.txt): 2,5 s, heup 91-98 cm, 4,4 m afgelegd (~1,8 m/s), handen 84-103 cm, voeten min 11-24 cm.
+- **Waar komen onze eigen doelhoudingen vandaan?** MotionBricks heeft SOMA-houdingen nodig die we mogen gebruiken. Beste
+  bron: **Kimodo** (SOMA, commercieel toegestaan): Kimodo maakt de sleutelhoudingen uit tekst ("zit op een bank",
+  "ligt op zijn zij in een bed", "staat moe met hangende schouders"), MotionBricks maakt daar realistische (mocap-)
+  overgangen tussen. Zo omzeilen we dat Kimodo-bewegingen als geheel onrealistisch ogen. Alternatief: GASP- of gekochte
+  UEFN-animaties terug naar SOMA retargeten (UEFN -> SOMA in Unreal, export FBX -> BVH).
 
 ## Bronnen
 - README en docs in de download (`docs/soma_model.md`, `docs/runtime_api.md`, `docs/scene_preview.md`)
