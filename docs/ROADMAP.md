@@ -1863,6 +1863,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       aanhalingstekens!) -> export -> `import_assets.py --filter SM_Huis_` (alleen gewijzigde) -> `setup_hattem_kit.py`.
       Opnames `docs/lookdev/huizen_binnen_v1.jpg`: hol, balkplafond, zonlicht door de ramen, open deur van binnen gezien;
       de weduwe slaapt thuis; 29 van 35 thuis. Nog: inrichting, binnenlicht, bedstee + liggen.)*
+      *(2026-11-25, (a) deel 2: inboedel `props_1535.py binnenhuis()`: SM_Prop_Schouw (haardvloer, haardplaat, schouwbalk
+      op consoles, rookvang, houtblokken, vuur, ketel aan de haal), SM_Prop_Bedstee (kastbed met strozak, deken, kussen,
+      half gordijn), SM_Prop_Kist, SM_Prop_Kruk; `hattem_houses.py interior_dress()` per stand (arm: bedstee, schouw,
+      kist, kruk; middel/rijk + tafel, twee banken, kan; rijk + kist, ton), deco-vlag c=2 = op de huisvloer;
+      `setup_hattem_deco.py` zet bij elke schouw een EWFireLight (25, 7 m, schaduw). Opnames
+      `docs/lookdev/huizen_inboedel_v1.jpg`: 's avonds warm verlicht met schouw, bank, kruk, tafel; overdag donker met
+      zonvlekken (realistisch). Nog: NPC in de bedstee (liggen: animatie), alle bewoonde huizen, meten.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

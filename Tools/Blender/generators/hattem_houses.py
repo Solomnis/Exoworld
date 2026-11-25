@@ -2163,6 +2163,8 @@ def house_one(h, expo):
         back_openings(p, c, c.xb, min(E, c.gf + 0.5))
     resolve_herstel(c)
     dress(c)
+    if c.interior:
+        interior_dress(c)
     finalize(p, c)
     return p, c
 
@@ -2524,6 +2526,38 @@ def interior_shell(p, c):
     for i in range(n):                                                          # moerbalken/kinderbinten
         x = x0 + 0.35 + i * (x1 - x0 - 0.7) / max(n - 1, 1)
         p.box(OAK, x - 0.09, x + 0.09, -hw + T, hw - T, gf - 0.47, gf - 0.25)
+
+
+def interior_dress(c):
+    """Inboedel van de begane grond (2026-11-25; HUIS_INTERIEUR_1535.md): bedstee tegen de achtermuur, schouw midden tegen
+    de linker zijmuur (met haardvuur: setup_hattem_deco.py), kist, kruk; middel/rijk ook tafel met twee banken en een kan;
+    rijk een tweede kist en een ton. De strook voor de voordeur (laatste 1,6 m) blijft vrij. Botsing-vlag 2 = binnen: op de
+    vloer van het huis zetten in plaats van een lijntest naar het landschap."""
+    hw, T = c.hw, T_WALL
+    x0, x1 = c.xb + T, c.xf - 1.6
+    if x1 - x0 < 2.0 or hw * 2 - 2 * T < 2.4:
+        return
+    rich = c.brick_front and c.W * c.L >= 110
+    poor = not c.brick_front and c.W * c.L < 75
+    xm = (x0 + x1) / 2
+    yl, yr = -hw + T, hw - T
+
+    def put(asset, x, y, yaw=0.0, z=0.0, sc=(1.0, 1.0, 1.0)):
+        c.deco.append((f"{DECO_PROP}{asset}", Matrix.Translation((x, y, z)) @ Matrix.Rotation(yaw, 4, "Z"), sc, 2))
+
+    put("SM_Prop_Bedstee", x0, yr - 1.05)                                       # achterin rechts, opening de kamer in
+    put("SM_Prop_Schouw", xm, yl, math.pi / 2)                                  # tegen de linker zijmuur, +X = +y
+    put("SM_Prop_Kist", x0, yl + 0.7)                                           # achterin links
+    put("SM_Prop_Kruk", xm + 0.2, yl + 1.25, 0.4)
+    if not poor and x1 - x0 > 3.0:
+        ty = 0.35 * (yr - yl) / 2
+        put("SM_Markt_Schragentafel", xm + 0.6, ty, 0.0, 0.0, (0.8, 1.0, 1.0))
+        for side in (-1, 1):
+            put("SM_Prop_Bank", xm + 0.6, ty + side * 0.65, math.pi / 2)
+        put("SM_Prop_Kan", xm + 0.4, ty + 0.1, 0.0, 0.76)
+    if rich:
+        put("SM_Prop_Kist", x0, yl + 1.8)
+        put("SM_Prop_Ton", x1 - 0.4, yr - 0.4)
 
 
 def _front_door_gaps(c):

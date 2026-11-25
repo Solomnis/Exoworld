@@ -21,6 +21,7 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
                        oorsprong op de plek van de (onderste) hand
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
   SM_Prop_Fakkel_Hand  fakkel om te dragen: greep in de oorsprong, steel langs +Z, vlam ~36-60 cm (licht op 44 cm)
+  SM_Prop_Schouw, SM_Prop_Bedstee, SM_Prop_Kist, SM_Prop_Kruk   inboedel huizen van binnen (oorsprong tegen de muur, +X de kamer in)
   SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
 Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py), MI_Eikenbalk.
 v3 (2026-11-16, rekwisieten "organischer"): ton en kuip uit losse duigen met scheve hoepels en planken bodems
@@ -636,6 +637,79 @@ def fakkel_hand():
     a.done(nanite=False)
 
 
+def binnenhuis():
+    """Inboedel voor de huizen van binnen (roadmap "Huizen toewijzen en inrichten", 2026-11-25; HUIS_INTERIEUR_1535.md).
+    Oorsprong onderaan in het midden van de achterkant (tegen de muur), +X de kamer in, breedte langs Y."""
+    # Schouw: verhoogde haard van baksteen, ijzeren haardplaat tegen de muur, eiken schouwbalk op twee consoles, rookvang
+    # (leem, trapezium) naar het plafond, drie houtblokken met een klein vuur en een ketel aan de haal.
+    a = Asset("SM_Prop_Schouw")
+    a.add("MI_Baksteen_Klein", bm_box(0.0, 0.9, -0.75, 0.75, 0.0, 0.14))                       # haardvloer
+    a.add("MI_IJzer", bm_box(0.0, 0.03, -0.55, 0.55, 0.14, 1.0))                              # haardplaat
+    a.add("MI_Baksteen_Klein", bm_box(0.0, 0.12, -0.75, 0.75, 0.14, 1.75))                    # muurstuk achter het vuur
+    for s in (-1, 1):                                                                          # consoles
+        a.add("MI_Eiken", bm_box(0.0, 0.95, s * 0.9 - 0.08, s * 0.9 + 0.08, 1.45, 1.6))
+    a.add("MI_Eiken", bm_box(0.85, 1.02, -1.0, 1.0, 1.6, 1.82))                                # schouwbalk
+    a.add("MI_Leem", bm_hull([(x, y, z) for x, y, z in ((0.0, -1.0, 1.82), (0.0, 1.0, 1.82), (1.0, -1.0, 1.82),
+                                                         (1.0, 1.0, 1.82), (0.0, -0.5, 2.6), (0.0, 0.5, 2.6),
+                                                         (0.45, -0.5, 2.6), (0.45, 0.5, 2.6))]))   # rookvang
+    for k, (y, yaw) in enumerate(((-0.12, 0.3), (0.1, -0.25), (0.0, 0.05))):                   # houtblokken
+        log_ = lathe([(0.055, -0.22), (0.06, 0.22)], seg=8, cap_top=True, axis="y")
+        bmesh.ops.rotate(log_, verts=list(log_.verts), cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(yaw, 3, "Z"))
+        bmesh.ops.translate(log_, verts=list(log_.verts), vec=(0.42, y, 0.2 + 0.08 * (k == 2)))
+        a.add("MI_Schors", log_, "keep")
+    vuur = lathe([(0.11, 2.56), (0.13, 2.62), (0.1, 2.70), (0.05, 2.80), (0.004, 2.92)], seg=10, cap_bottom=False, cap_top=True)
+    bmesh.ops.scale(vuur, vec=(1.0, 1.6, 0.9), space=__import__("mathutils").Matrix.Translation((0.0, 0.0, -2.56)), verts=list(vuur.verts))
+    bmesh.ops.translate(vuur, verts=list(vuur.verts), vec=(0.42, 0.0, 0.25 - 2.56))             # UV blijft (M_EW_Vlam)
+    a.add("MI_Vlam", vuur, "keep")
+    a.add("MI_IJzer", bm_box(0.4, 0.42, -0.01, 0.01, 0.75, 1.82))                              # haal (ketting)
+    a.add("MI_IJzer", lathe([(0.12, 0.55), (0.15, 0.62), (0.14, 0.72), (0.12, 0.75)], seg=12, cap_top=False,
+                            center=(0.41, 0.0, 0.0)), "keep")                                 # ketel
+    a.ucx(bm_box(0.0, 1.0, -1.0, 1.0, 0.0, 0.14))
+    a.ucx(bm_box(0.0, 0.15, -0.75, 0.75, 0.0, 1.8))
+    a.done(nanite=False)
+
+    # Bedstee: eiken kastbed in de wand; slaapvlak op 0,5 m, opening met een half dichtgetrokken gordijn, strozak,
+    # deken en kussen. 2,0 m lang (Y), 1,3 m diep (X), 2,1 m hoog.
+    a = Asset("SM_Prop_Bedstee")
+    D, L, H = 1.3, 1.0, 2.1
+    a.add("MI_Eiken", bm_box(0.0, 0.03, -L, L, 0.0, H))                                        # achterwand
+    for s in (-1, 1):
+        a.add("MI_Eiken", bm_box(0.0, D, s * L - (0.03 if s > 0 else 0.0), s * L + (0.0 if s > 0 else 0.03), 0.0, H))
+    a.add("MI_Eiken", bm_box(0.0, D, -L, L, H - 0.03, H))                                      # hemel
+    a.add("MI_Eiken", bm_box(0.03, D - 0.03, -L + 0.03, L - 0.03, 0.45, 0.5))                  # slaapvlak
+    a.add("MI_Eiken", bm_box(D - 0.04, D, -L, L, 0.0, 0.55))                                   # voorschot onder
+    a.add("MI_Eiken", bm_box(D - 0.04, D, -L, L, 1.6, H))                                      # bovenstuk
+    for ya, yb in ((-L, -L + 0.15), (L - 0.15, L)):                                            # stijlen
+        a.add("MI_Eiken", bm_box(D - 0.04, D, ya, yb, 0.0, H))
+    a.add("MI_Stro", bm_box(0.05, D - 0.06, -L + 0.06, L - 0.06, 0.5, 0.64))                   # strozak
+    a.add("MI_Linnen", bm_box(0.25, D - 0.08, -L + 0.06, L - 0.45, 0.64, 0.69))                # deken
+    a.add("MI_Linnen", bm_box(0.1, 0.45, L - 0.42, L - 0.1, 0.64, 0.76))                       # kussen
+    a.add("MI_Linnen", bm_box(D - 0.1, D - 0.08, -L + 0.15, -L + 0.75, 0.55, 1.6))             # gordijn (half dicht)
+    a.ucx(bm_box(0.0, D, -L, L, 0.0, H))
+    a.done(nanite=False)
+
+    # Kist voor kleding en linnen: 1,0 x 0,5 m, 0,55 hoog, ijzeren banden.
+    a = Asset("SM_Prop_Kist")
+    a.add("MI_Eiken", bm_box(0.0, 0.5, -0.5, 0.5, 0.0, 0.48))
+    a.add("MI_Eiken", bm_box(-0.01, 0.51, -0.51, 0.51, 0.48, 0.55))                            # deksel
+    for y in (-0.32, 0.32):
+        a.add("MI_IJzer", bm_box(-0.012, 0.512, y - 0.025, y + 0.025, 0.0, 0.552))
+    a.add("MI_IJzer", bm_box(0.5, 0.515, -0.05, 0.05, 0.36, 0.5))                              # slot
+    a.ucx(bm_box(0.0, 0.5, -0.5, 0.5, 0.0, 0.55))
+    a.done(nanite=False)
+
+    # Kruk: rond zitvlak (30 cm), drie schuine poten, 45 cm hoog; oorsprong in het midden onderaan.
+    a = Asset("SM_Prop_Kruk")
+    a.add("MI_Eiken", lathe([(0.15, 0.41), (0.15, 0.45)], seg=12, cap_top=True), "keep")
+    for k in range(3):
+        ang = k * 2 * math.pi / 3
+        c_, s_ = math.cos(ang), math.sin(ang)
+        a.add("MI_Eiken", bm_hull([(0.1 * c_ + dx, 0.1 * s_ + dy, 0.41) for dx in (-0.015, 0.015) for dy in (-0.015, 0.015)] +
+                                  [(0.17 * c_ + dx, 0.17 * s_ + dy, 0.0) for dx in (-0.015, 0.015) for dy in (-0.015, 0.015)]))
+    a.ucx(bm_box(-0.17, 0.17, -0.17, 0.17, 0.0, 0.45))
+    a.done(nanite=False)
+
+
 def lantaarn():
     """Lantaarnpaal: eiken paal met een arm (+X), daaraan een ijzeren lantaarn met hoornen ruitjes en een kaarsvlam.
     De vlam zit op ~2,56-2,68 m (M_EW_Vlam rekent de kleur uit de hoogte 2,56-2,92 m), het licht op x 0,5 m."""
@@ -664,10 +738,10 @@ def build():
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
                     ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3)),
                     ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23)),
-                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
+                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Baksteen_Klein", (0.45, 0.2, 0.15)), ("MI_Leem", (0.6, 0.5, 0.35)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
-               marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, fakkel_hand, lantaarn, bank, aambeeld,
+               marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, fakkel_hand, binnenhuis, lantaarn, bank, aambeeld,
                handwerk, hellebaard):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)

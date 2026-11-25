@@ -90,11 +90,16 @@ def main():
             local = unreal.Transform(unreal.Vector(t[0] * 100, -t[1] * 100, t[2] * 100), rot, unreal.Vector(*pc["s"]))
             wtf = unreal.MathLibrary.compose_transforms(local, htf)
             loc = wtf.translation
-            gz = hit_z(world, unreal.Vector(loc.x, loc.y, hz + 120.0), unreal.Vector(loc.x, loc.y, hz - 250.0), ignore)
-            if gz is None or abs(gz - hz) > MAX_DZ:
-                n_skip += 1
-                continue
-            loc = unreal.Vector(loc.x, loc.y, gz)
+            if pc.get("c", 1) == 2:
+                # binnen (hattem_houses.py interior_dress, 2026-11-25): op de vloer van het huis (huiscoördinaten,
+                # vloer +4 cm), geen lijntest (die negeert het huis en kwam op het landschap onder de vloer)
+                loc = unreal.Vector(loc.x, loc.y, loc.z + 4.0)
+            else:
+                gz = hit_z(world, unreal.Vector(loc.x, loc.y, hz + 120.0), unreal.Vector(loc.x, loc.y, hz - 250.0), ignore)
+                if gz is None or abs(gz - hz) > MAX_DZ:
+                    n_skip += 1
+                    continue
+                loc = unreal.Vector(loc.x, loc.y, gz)
             if not pc.get("c", 1):                    # instantie in het huis-ISM (relatief t.o.v. het huis)
                 w2 = unreal.Transform(loc, wtf.rotation.rotator(), wtf.scale3d)
                 batches[path].append(unreal.MathLibrary.make_relative_transform(w2, htf))
@@ -110,6 +115,18 @@ def main():
                 comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
                 comp.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_NO)
             ignore.append(actor)
+            if path.endswith("SM_Prop_Schouw"):
+                # haardvuur (2026-11-25): EWFireLight vóór de haardplaat, brandt als het donker is
+                fwd = wtf.rotation.get_axis_x()   # +X van de schouw = de kamer in
+                fire = eas.spawn_actor_from_class(unreal.EWFireLight, unreal.Vector(loc.x + fwd.x * 42.0, loc.y + fwd.y * 42.0, loc.z + 45.0))
+                fire.set_actor_label(f"{PREFIX}{hid}_{i:02d}_Vuur")
+                fire.set_folder_path(FOLDER)
+                fl = fire.get_editor_property("light")
+                fl.set_editor_property("base_intensity", 25.0)
+                fl.set_editor_property("flicker_amount", 0.2)
+                fl.set_editor_property("attenuation_radius", 700.0)
+                fl.set_editor_property("cast_shadows", True)
+                fl.set_editor_property("light_color", unreal.Color(r=255, g=142, b=40, a=255))
             n_ok += 1
         if batches:
             ism = eas.spawn_actor_from_class(unreal.EWModularBuilding, house.get_actor_location(), house.get_actor_rotation())

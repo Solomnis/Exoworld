@@ -402,6 +402,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, inboedel):** 3 proefhuizen ingericht (schouw met haardvuur, bedstee, kist, kruk, tafel/banken).
+Keten: Blender `props_1535.py` -> export Props -> `hattem_houses.py -- --only '<ids>' --out ...Proef.blend` (deco-lijst) ->
+editor `import_assets.py --filter SM_Prop_;setup_hattem_deco.py;QUIT_EDITOR`. **Volgende:** alle 25 bewoonde huizen
+(INTERIOR_HOUSES uit bewoners.json) + prestatiemeting; daarna NPC's die in de bedstee gaan liggen (animatie nodig: zie de
+vraag over mocap-pakketten).
+
 **Stand 2026-11-25 (sessie 45, huizen binnen):** prototype 3 holle huizen werkt (vloer, plafond, open deur, collision met
 deurgat); bewonersregister slaat weggelaten en poort-blokkerende panden over. **Volgende:** inrichting van die 3 huizen
 (bedstee, schouw/haard met haardvuur, tafel/bank, kist, krukken) als rekwisieten + plaatsingsscript uit een kamerplan;
