@@ -1799,6 +1799,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       1,6-1,75/s, glijden 16-20 cm/s, geen trippelen. Trap/hellingen/hurken al 10-30 goedgekeurd. Zwakste punt: iedereen
       dezelfde idle zonder stemming (M). Gevonden: UEWAnimInstance heeft al "vooroverhangen bij vermoeidheid" -> voor NPC's
       uit de gevoelens voeden. Volgende: groep G (werk) en H (markt/herberg).)*
+      *(2026-11-25, groep G/H eerste opnames (`ew.CamNPC`, contactblad `docs/lookdev/animaties_werk_g.jpg`): smid 7,
+      marktvrouw 6; timmerman (Timmeren), metselaar (Stenen) en tuinvrouw (Wieden) 4: die activiteiten hebben geen of een
+      verkeerde werklus. Nieuw punt hieronder. Nog: herberg, kopers, dienstmeid.)*
+- [ ] *(toegevoegd 2026-11-25, uit "Animaties herzien" groep G)* **Werklus per werk-activiteit:** de dagritmes kennen meer
+      werk (Timmeren, Stenen, Wieden, Mest, Hout, Balken, Kraan, Voeren, Water ...) dan er lussen zijn; wie geen lus heeft
+      staat stil, de tuinvrouw schoffelt als met een schop. (1) Tabel activiteit -> lus + rekwisiet uit setup_npcs.py halen
+      en gaten tonen; (2) ontbrekende lussen maken met de Kimodo-keten (`kimodo_make.py`, `make_loop.py`) of uit de
+      pakketten (Motifect/Tavern); (3) per NPC opnemen met `ew.CamNPC` en beoordelen.
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
 - [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie

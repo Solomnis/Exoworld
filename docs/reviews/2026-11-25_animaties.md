@@ -73,3 +73,23 @@ Hattem 7.30 uur (bijna alle NPC's lopen naar hun werk), `ew.TestWalk 3500 1500 0
 | Rennen/sprinten speler | 7 (oordeel gebruiker 10-30) | L | opnieuw meten op een open testlijn |
 | Trap, hellingen, hurken | 8 (oordeel gebruiker) | - | NPC's op trappen nog niet bekeken (lopen er zelden) |
 | Stilstaan (idle) | 6 | M | iedereen dezelfde GASP-idle; geen stemming, geen gewichtsverplaatsing per persoon -> zie houding/stemming |
+
+## Groep G en H (werk, markt) — eerste opnames (2026-11-25)
+
+Hattem 9.30 uur, na ~3 minuten lopen; per NPC `ew.CamNPC <naam>` (nieuw: camera schuin voor de NPC, speler ernaast) en
+twee `HighResShot`s 1,5 s na elkaar. Contactblad `docs/lookdev/animaties_werk_g.jpg`.
+
+| NPC (activiteit om 10 uur) | wat te zien is | cijfer | prioriteit |
+|---|---|---|---|
+| Smid (Werken) | hamert op het aambeeld, hamer in de hand, houding past | 7 | - |
+| Timmerman (Timmeren) | staat stil achter de zaagbok, handen leeg, beide beelden gelijk: "Timmeren" heeft geen werklus | 4 | H |
+| Metselaar (Stenen) | praatgebaar en bukken zonder steen of gereedschap; geen werkbeweging bij "Stenen" | 4 | H |
+| Tuinvrouw (Wieden) | zwaait de schoffel als een schop op heuphoogte, blad niet bij de grond: lus van "schoffelen" past niet bij "Wieden" of de greep zit verkeerd | 4 | H |
+| Dienstmeid (Werken) | camera stond in een gevel (fout in ew.CamNPC, nu met lijncontrole); opnieuw | - | - |
+| Marktvrouw (Verkopen) | voor de kraam, arm tegen de paal; stijf maar passend | 6 | M |
+| Iedereen | moderne kleding (hoodie, spijkerbroek) van de MetaHumans | - | (roadmap "Kledingpakket 1500") |
+
+Conclusie: de dagritmes hebben meer werk-activiteiten (Timmeren, Stenen, Wieden, Mest, Hout, Balken, Kraan, Voeren ...)
+dan er werklussen zijn; wie geen lus heeft, staat stil of gebruikt een lus die niet past. Grootste winst: per activiteit
+een passende lus (Kimodo-keten, zoals zagen/mortel/schoffelen) en de koppeling activiteit -> lus nalopen in setup_npcs.py.
+Nog te doen voor H: herberg (staand/zittend drinken) 's avonds, kopers bij de kramen, dienstmeid opnieuw.

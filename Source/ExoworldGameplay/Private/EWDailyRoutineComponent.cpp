@@ -17,6 +17,7 @@
 #include "EWSeat.h"
 #include "EWSitComponent.h"
 #include "EWTimeWeatherSubsystem.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "ExoworldCore.h"
@@ -1609,4 +1610,59 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 				World->GetTimerManager().ClearTimer(*Timer);
 			}
 		}), Step, true);
+	}));
+
+// ew.CamNPC (2026-11-25, roadmap "Animaties herzien" stap 2): camera op een NPC richten voor opnames, zonder camerastanden
+// op te zoeken. Zet de (verborgen) speler vlakbij, zodat World Partition en de NPC-LOD daar volledig detail geven.
+static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
+	TEXT("ew.CamNPC"),
+	TEXT("ew.CamNPC <naamdeel> [afstand cm=320] [hoek graden=35] [fov=50] - losse camera schuin voor de NPC (via ew.Cam), speler ernaast."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (Args.Num() < 1)
+		{
+			return;
+		}
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			if (!It->FindComponentByClass<UEWDailyRoutineComponent>() || !(Name == Args[0] || Name.EndsWith(TEXT("_") + Args[0])))
+			{
+				continue;
+			}
+			const float Dist = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 320.f;
+			const float Angle = Args.Num() > 2 ? FCString::Atof(*Args[2]) : 35.f;
+			const float Fov = Args.Num() > 3 ? FCString::Atof(*Args[3]) : 50.f;
+			const FVector Target = It->GetActorLocation() + FVector(0.f, 0.f, 20.f);   // borsthoogte (capsulemidden + 20)
+			const FVector Dir = It->GetActorForwardVector().RotateAngleAxis(Angle, FVector::UpVector);
+			FVector Cam = Target + Dir * Dist + FVector(0.f, 0.f, 40.f);
+			// niet in een muur (eerste opnames: dienstmeid bij een gevel -> beeld vol baksteen): tot vlak voor wat ertussen staat
+			FHitResult Hit;
+			FCollisionQueryParams Query(SCENE_QUERY_STAT(EWCamNPC), false, *It);
+			if (const APlayerController* PCQ = World->GetFirstPlayerController())
+			{
+				Query.AddIgnoredActor(PCQ->GetPawn());
+			}
+			if (World->LineTraceSingleByChannel(Hit, Target, Cam, ECC_Visibility, Query))
+			{
+				Cam = Hit.Location + (Target - Cam).GetSafeNormal() * 25.f;
+			}
+			const FRotator Rot = (Target - Cam).Rotation();
+			if (APlayerController* PC = World->GetFirstPlayerController())
+			{
+				if (APawn* Player = PC->GetPawn())
+				{
+					Player->SetActorLocation(Cam - Dir * 50.f + FVector(0.f, 0.f, 60.f), false, nullptr, ETeleportType::TeleportPhysics);
+				}
+			}
+			GEngine->Exec(World, *FString::Printf(TEXT("ew.Cam %.0f %.0f %.0f %.1f %.1f %.0f"), Cam.X, Cam.Y, Cam.Z, Rot.Pitch, Rot.Yaw, Fov));
+			UE_LOG(LogExoworld, Display, TEXT("[EW] camnpc %s: %s, bezig %s"), *Name, *Cam.ToCompactString(),
+				*It->FindComponentByClass<UEWDailyRoutineComponent>()->GetActivity().ToString());
+			return;
+		}
+		UE_LOG(LogExoworld, Warning, TEXT("[EW] camnpc: geen NPC '%s'"), *Args[0]);
 	}));
