@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -1676,10 +1676,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       wanden en onderkanten, naar boven gerichte vlakken alleen droog als ze laag liggen (< maaiveld + 1,2 m), dus daken
       blijven nat (setup_weather_assets.py `--rebuild --materials`). In het spel: boerderij binnen droog en zonder druppels,
       straat en Markt nat (`docs/lookdev/regen_binnen_na.jpg`), 0 compileerfouten. (c) en de muurranden: verfijnpunt.)*
-- [ ] *(toegevoegd 2026-11-04; stap 1 klaar: wolkenschaduwkaart 512 -> 46 fps / 20,0 ms, zie
+- [x] *(toegevoegd 2026-11-04; stap 1 klaar: wolkenschaduwkaart 512 -> 46 fps / 20,0 ms, zie
       `docs/perf/2026-11-04_weiland_ab_samenvatting.md`; volgende: gras ~4 ms, verspreiding ~3 ms, vol. mist ~3 ms)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst
       bepalen wat de render thread zo zwaar maakt (verspreide cellen, natheid in materialen, wolken), dan optimaliseren.
+      *(2026-11-25: opnieuw gemeten (`docs/perf/2026-11-25_weiland_ab.md`): GPU 18,8 ms (was 20,0), de render thread wacht op
+      de GPU (RT = frame). Gras ~0, mist 0,3, wolken 1,9 ms; ShadowDepths 3,0 ms. VSM-zon LodBias 0,5 in DoelPC (-0,5 ms).
+      Nog ~1,7 ms boven budget: verder bij "Prestatiemeting M2". Punt afgesloten.)*
 - [ ] Belichting: historisch donkere nachten, vuur- en kaarslicht met flikkering (**bezig**)
       - [x] `UEWFlickerLightComponent` / `AEWFireLight` (ExoworldWorld): flikkert met ruis, brandt pas als de zon onder
             6 graden zakt; `setup_hattem_lights.py`: 4 fakkellichten per poort (12 cd) + smidsvuur met schaduw (2026-11-06).
