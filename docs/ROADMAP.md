@@ -1567,6 +1567,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         `ew.ExposureMinEV` -3 / -4,5 bleef de straat bijna zwart (`docs/lookdev/regennacht_ev.jpg`): er valt geen licht, dus
         de belichting kan niets ophalen. Volgende stap: skylight 's nachts meten (`ew.TimeInfo`, intensiteit + maanfase op
         dag 280) en een ondergrens voor het hemellicht bij bewolking/nieuwe maan.)*
+        *(2026-11-25, oorzaak: het skylight wordt live van de hemel gevangen; 's nachts is dat alleen maan-strooilicht en bij
+        regen houdt de wolkenonderkant 95 % tegen (SetSkyLightCloudBottomOcclusion 0,95). De maan (altijd vol, 0,4 lux;
+        bij regen 0,06) staat laag tegenover de zon en valt in een smalle straat op de gevels. Een kunstmatige nachtgloed
+        kan, maar hoe donker het mag zijn is een ontwerpkeuze: **voorgelegd aan de gebruiker** (STATUS).)*
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)

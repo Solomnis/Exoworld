@@ -109,6 +109,11 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Keuze: hoe donker mag een regennacht zijn?** In straten zonder fakkel is het bij regen (of nieuwe maan)
+  's nachts nu pikzwart (`docs/lookdev/regennacht_ev.jpg`): de wolken houden het weinige maanlicht tegen. Opties:
+  (a) zo laten: historisch echt, de speler krijgt later een lantaarn of fakkel om te dragen;
+  (b) een zwakke "nachtgloed" (wolken die wat licht verstrooien), zodat je de straat en gevels vaag ziet;
+  (c) alleen bij regen iets lichter dan nu, nieuwe maan bij helder weer wel heel donker.
 - (2026-11-25) **Dijken 1535** (zie `docs/lookdev/dijken_1535.jpg` en `docs/research/DIJKEN_1535.md`): de Gelderse Dijk (van de
   Dijkpoort naar het noordwesten), de Hoenwaardse dijk (zuidoost) en de Schellerdijk (overkant IJssel) zijn ~1,5 m lager
   en smaller, zoals rond 1535 (kruin ~NAP +4 m; de precieze hoogte is niet bekend). Het jaagpad en een steenoven-terrein
