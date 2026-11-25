@@ -1824,6 +1824,22 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       het brood raakt op); moe -> naar zijn eigen bed -> gaan liggen -> slapen -> opstaan. (3) De gevoelens-component
       (stap 3, ChooseStop) kiest het doel; de keten voert het uit. Vervangt het "tussendoor eten" (bImplicitMeals).
       (4) Inventaris/geld per NPC (klein), kramen met voorraad.
+- [ ] *(toegevoegd 2026-11-25, gebruiker: "npc's ook een compleet ecosysteem van jagen, verzamelen, klaarmaken van
+      materialen, daarvan een product maken, product verkopen en van dat product weer verder tot iets komen wat weer
+      genuttigd kan worden of gebruikt wordt")* **Economie met productieketens (levend ecosysteem):** goederen bestaan echt
+      en gaan van hand tot hand. Ketens rond 1535, bv.: graan (boer, oogst) -> molen (meel) -> bakker (brood) -> kraam
+      -> eten; vee -> slachter (vlees, huid) -> looier (leer) -> schoenmaker (schoenen); schapen -> wol -> spinnen ->
+      weven -> kleermaker (kleding); hout (houthakker, bos) -> timmerman (bank, kist, kar); ijzer (handel per schip) ->
+      smid (hoefijzer, schoffel, mes) -> boer/vakman; jagen/vissen/verzamelen (wild, vis uit de IJssel, hout, kruiden,
+      bessen) -> markt; klei -> pottenbakker (pot) -> keuken; hop/gerst -> brouwer (bier) -> herberg. (1) Onderzoek
+      (`docs/research/ECONOMIE_1535.md`, met bronnen): welke ketens in Hattem/Zwolle bestonden, prijzen (stuivers/
+      penningen), gilden, weekmarkt, wat per schip kwam. (2) Datamodel: grondstof/product als item (UEWItemDefinition),
+      recepten (invoer -> uitvoer, werkplek, tijd, gereedschap), voorraad per werkplaats, kraam en huis, geld per NPC.
+      (3) Gedrag: beroepen voeren hun stap uit (halen, maken, brengen, verkopen) met echte voorwerpen en animaties; de
+      gevoelens sturen (honger -> kopen/eten, "urge to make" -> werken); prijzen volgen vraag en aanbod (licht). (4) Ver
+      van de speler "op papier" doorrekenen (populatiesubsysteem), dichtbij zichtbaar. (5) De speler doet mee: kopen,
+      verkopen, leveren, opdrachten. Bouwt op "Behoeftes met echte voorwerpen" en "Zoveel mogelijk beroepen"; groot
+      punt, in stappen (eerst één keten: graan -> meel -> brood -> eten).
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "laat npc's ook zelf hun route bepalen ik zie dat ze een voor geprogrammeerde
       route lopen")* **Zelf de route bepalen:** nu lopen NPC's via vaste tussenpunten (FEWRoutineStop::Via) omdat de navmesh
       alleen rond elke NPC bestaat (30-100 m). Plan: (1) een stratengraaf van Hattem (uit het padmasker/blockout: straten,
