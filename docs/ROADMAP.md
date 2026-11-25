@@ -147,6 +147,11 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   voor schetsen/controleren; generators blijven de bron. Willekeurige Python -> nooit op de allow-lijst.)*
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-11-25, bedstee)* Binnenmeubilair telt niet meer mee voor de navmesh: NPC's kunnen door tafels lopen.
+      Beter: inrichting (hattem_houses.py interior_dress) met een vrij looppad van deur naar bedstee, dan weer aanzetten.
+- [ ] **S** *(2026-11-25, bedstee)* Buiten-beeld-verplaatsen is een noodgreep: navmesh-eilanden (binnenplaats koster
+      006430) opsporen met ew.NavCheck over alle huizen en de oorzaak (hoe kwam hij erop?) wegnemen.
+- [ ] **S** *(2026-11-25, bedstee)* Lighouding/-hoogte in de bedstee in beeld beoordelen (BED_PELVIS, BED_YAW); testlicht.
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
 punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 7 op 2026-11-25: H-punt herberglicht deels, wacht op de nachtkeuze) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
@@ -1888,6 +1893,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       De weduwe loopt 's avonds naar binnen en "gaat zitten" in haar bedstee (`docs/lookdev/bedstee_weduwe_v1.jpg`: hand
       zichtbaar in de bedstee). Nog: lighouding en -hoogte beoordelen (binnen in de bedstee te donker; testlampje of
       overdag), de koster stond nog buiten (huis 006430: deur controleren), instap-animatie.)*
+      *(2026-11-25, stap 3: **alle 16 bewoners met een bedstee gaan er 's avonds in** (test: "gaat zitten" per Bed_<huis>).
+      Oplossingen: `AEWSeat::ApproachOffset` (aanloop aan de open kant van de bedstee i.p.v. +70 X langs de zijwand),
+      thuis-stops op het binnenpunt van de eigen voordeur-NavLink (huismidden projecteerde op binnenplaatsen), los
+      binnenmeubilair zonder navmesh-invloed (tafel+banken sloten het achterhuis af), 3 nieuwe pogingen en als laatste
+      redmiddel buiten beeld naar de aanloopplek zetten (koster: navmesh-eiland). `Tools/Unreal/dump_navlinks.py` (diagnose).)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

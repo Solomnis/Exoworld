@@ -94,7 +94,7 @@ bool AEWSeat::HasFreeSlot() const
 FVector AEWSeat::GetApproachPoint(const FVector& From) const
 {
 	const int32 Slot = NearestFreeSlot(From);
-	return GetActorTransform().TransformPosition(FVector(70.f, Slot != INDEX_NONE ? SlotY(Slot) : 0.f, 0.f));
+	return GetActorTransform().TransformPosition(FVector(ApproachOffset.X, ApproachOffset.Y + (Slot != INDEX_NONE ? SlotY(Slot) : 0.f), 0.f));
 }
 
 void AEWSeat::ApplyShape()

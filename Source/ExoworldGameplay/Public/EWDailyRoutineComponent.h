@@ -262,6 +262,8 @@ private:
 	TWeakObjectPtr<AEWSeat> SeatGoal;
 	/** Voor deze stop is al een zitplek gezocht (gevonden of niet). */
 	bool bSeatTried = false;
+	/** Nieuwe pogingen naar de zitplek na "niet bereikt" (navmesh rond de bestemming was nog niet gebouwd, 2026-11-25). */
+	int32 SeatRetries = 0;
 	/** Tussenpunten overslaan die geen voortgang naar de stop zijn. */
 	void SkipUselessVia();
 	/** Begin van een nieuwe stop: bij het eerste zinvolle tussenpunt beginnen. */

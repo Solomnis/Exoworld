@@ -314,6 +314,15 @@ def hattem_npcs():
     bew_file = terrain / "bewoners.json"
     if bew_file.exists():
         bewoners = json.loads(bew_file.read_text(encoding="utf-8")).get("bewoners", {})
+        door_points = {}
+        for a in actors_ss.get_all_level_actors():
+            lab = a.get_actor_label()
+            if isinstance(a, unreal.NavLinkProxy) and lab.startswith("HuisDeco_") and lab.endswith("_NavLink"):
+                links = a.get_editor_property("point_links")
+                if links:
+                    hid = lab.split("_")[1]
+                    door_points.setdefault(hid, a.get_actor_location() + links[0].get_editor_property("right"))
+        log(f"bewoners: {len(door_points)} voordeuren met NavLink gevonden")
         moved = 0
         for i, (n, l, st) in enumerate(plan):
             info = bewoners.get(n)
@@ -322,6 +331,12 @@ def hattem_npcs():
                 continue
             ox, oy = sleeps[-1][1], sleeps[-1][2]
             nx, ny, nz = at(*info["huis_center"])
+            # 2026-11-25: het huismidden projecteerde soms op een afgesloten binnenplaats naast het huis (koster, 006430:
+            # "bank niet bereikt", 5 m van de bedstee). Nu het binnenpunt van de NavLink van de eigen voordeur
+            # (setup_hattem_deco.py): het pad gaat zo altijd door de deur.
+            door_in = door_points.get(info["huis"][-6:])
+            if door_in:
+                nx, ny, nz = door_in.x, door_in.y, door_in.z + 90.0
             new_st = []
             for s_ in st:
                 if abs(s_[1] - ox) < 1.0 and abs(s_[2] - oy) < 1.0:

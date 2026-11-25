@@ -133,6 +133,10 @@ def main():
             if not pc.get("c", 1):
                 comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
                 comp.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_NO)
+            if pc.get("c", 1) == 2 and not path.endswith(("SM_Prop_Schouw", "SM_Prop_Bedstee")):
+                # los binnenmeubilair telt niet mee voor de navmesh (2026-11-25): tafel + banken + haard sloten in lange
+                # huizen (006220, 006252, 006275) de doorgang naar het achterhuis af -> de bedstee was een los eiland
+                comp.set_editor_property("can_ever_affect_navigation", False)
             ignore.append(actor)
             if path.endswith("SM_Prop_Bedstee"):
                 # ligplek (2026-11-25): onzichtbare AEWSeat midden op de matras (bedstee: 1,3 m diep langs +X, matras op
@@ -145,6 +149,9 @@ def main():
                 seat.set_editor_property("seat_height", BED_PELVIS)
                 seat.set_editor_property("seat_depth", 100.0)
                 seat.set_editor_property("length", 60.0)
+                # aanloop aan de open kant: zitplek-yaw = bedstee + 90, dus "uit de bedstee" = -Y van de zitplek; 65 cm tot de
+                # rand + 25 cm (de koster strandde bij +70 X = langs de bedstee tegen de zijwand, test 2026-11-25)
+                seat.set_editor_property("approach_offset", unreal.Vector2D(0.0, -90.0))
                 seat.set_editor_property("tags", [unreal.Name(f"Bed_{hid}")])
                 seat.set_actor_hidden_in_game(True)
                 for comp in seat.get_components_by_class(unreal.StaticMeshComponent):

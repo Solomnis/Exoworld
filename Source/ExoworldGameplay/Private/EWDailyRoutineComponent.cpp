@@ -462,6 +462,7 @@ void UEWDailyRoutineComponent::ResetVia()
 	SkipUselessVia();
 	SeatGoal.Reset();
 	bSeatTried = false;
+	SeatRetries = 0;
 }
 
 FVector UEWDailyRoutineComponent::GetTarget() const
@@ -562,8 +563,32 @@ void UEWDailyRoutineComponent::Arrive()
 		{
 			// vóór de bank: gaan zitten (lukt niet als hij te ver weg strandde of de plek intussen bezet is)
 			const bool bNear = FVector::Dist2D(GetOwner()->GetActorLocation(), Seat->GetApproachPoint(GetOwner()->GetActorLocation())) < 250.f;
-			const bool bSat = bNear && Seat->TrySit(GetOwner());
-			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %s"), *GetOwner()->GetName(), bSat ? TEXT("gaat zitten") : TEXT("bank niet bereikt, blijft staan"));
+			if (!bNear && SeatRetries < 3)
+			{
+				// 2026-11-25 (koster): het pad werd berekend voor de navmesh rond het huis er was (alleen rond invokers) en
+				// eindigde op een afgesloten binnenplaats; even wachten en opnieuw zoeken
+				++SeatRetries;
+				FailedAttempts = 0;
+				PartialArrivals = 0;
+				Stalls = 0;
+				UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: zitplek niet bereikt, poging %d"), *GetOwner()->GetName(), SeatRetries + 1);
+				ScheduleRetry(2.f);
+				return;
+			}
+			bool bJumped = false;
+			if (!bNear && !Seat->Tags.IsEmpty() && !GetOwner()->WasRecentlyRendered(2.f))
+			{
+				// laatste redmiddel voor een eigen bed (SeatTag): de NPC staat op een navmesh-eiland (binnenplaats) en niemand
+				// ziet het -> naar de aanloopplek zetten (zoals veel spellen doen buiten beeld)
+				const FVector To = Seat->GetApproachPoint(GetOwner()->GetActorLocation()) + FVector(0.f, 0.f, 95.f);
+				bJumped = GetOwner()->TeleportTo(To, GetOwner()->GetActorRotation(), false, true);
+			}
+			const bool bSat = (bNear || bJumped) && Seat->TrySit(GetOwner());
+			const FVector Approach = Seat->GetApproachPoint(GetOwner()->GetActorLocation());
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %s%s (%s, op %s, aanloop %s, %.0f cm)"), *GetOwner()->GetName(),
+				bJumped ? TEXT("buiten beeld verplaatst, ") : TEXT(""), bSat ? TEXT("gaat zitten") : TEXT("bank niet bereikt, blijft staan"), Seat->Tags.Num() ? *Seat->Tags[0].ToString() : *Seat->GetName(),
+				*GetOwner()->GetActorLocation().ToCompactString(), *Approach.ToCompactString(),
+				FVector::Dist2D(GetOwner()->GetActorLocation(), Approach));
 			SeatGoal.Reset();
 		}
 	}

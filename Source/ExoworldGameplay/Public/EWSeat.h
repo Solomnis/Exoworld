@@ -31,6 +31,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Seat", meta = (ClampMin = 20, Units = "cm"))
 	float SeatDepth = 40.f;
 
+	/** Waar een NPC gaat staan voor hij gaat zitten, in de ruimte van de zitplek (+X = voor). Bank: 70 cm ervoor. Ligplek in
+	 *  een bedstee (2026-11-25): opzij, aan de open kant van de bedstee (setup_hattem_deco.py). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Seat")
+	FVector2D ApproachOffset = FVector2D(70.f, 0.f);
+
 	/** Lengte langs Y; een stoel is gewoon een korte bank. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Seat", meta = (ClampMin = 30, Units = "cm"))
 	float Length = 160.f;
