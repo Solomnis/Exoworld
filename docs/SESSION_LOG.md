@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 8): dijken 1535 (in /loop)
+- Verschilkaart oud/nieuw (hillshade + rood/blauw) voor elke hoogtekaartwijziging: liet zien dat het jaagpad weghalen ook
+  de kanaalopvulling lager maakt (de rug diende als rand voor inpaint) en dat het hof voor de Dijkpoort binnen de strook
+  viel (DIKE_KEEP 45 -> 62 m). Controle "objecten in veranderd gebied" (blockout farms/props/houses) = 0 voor de editor.
+- De OSM-lijn van het jaagpad lag 25-120 m van onze kanaalas (CANAL): het jaagpad was dus nog niet weg; de lijn uit het
+  onderzoek was alleen begin/eind (recht), de echte lijn uit Overpass gebruikt.
+
 ## 2026-11-25 — Sessie 44 (vervolg 6): dijken onderzocht, plassen op paden (in /loop)
 - Hoogtekaart van de IJsselkant als reliëfkaart + OSM (Overpass) over RD gelegd (RD<->WGS84 met de benaderingsformule,
   geen pyproj): Geldersedijk (NW, op de dijk een weg met moderne rotonde) en Kerkhofdijk/Dijkstoelpad (ZO) zijn

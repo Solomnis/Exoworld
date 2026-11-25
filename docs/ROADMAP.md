@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -358,6 +358,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnr
 - [ ] **M** *(2026-11-25, regen)* Onder daken droog werkt met voetprints 0,6 m naar binnen: de binnenkant van buitenmuren en
       poortdoorgangen/luifels vallen erbuiten en worden nog nat. Poortdoorgangen (blockout gates, breedte x diepte) en
       luifels/kramen in het dakmasker, en de binnenkant van muren herkennen (normaal wijst naar het midden van de voetprint).
+- [ ] **L** *(2026-11-25, dijken)* De Schellerdijk (NO, over de IJssel) is niet van dichtbij bekeken (luchtopname te ver);
+      ook de aansluiting van de Hoenwaardse dijk op de kaartrand (+4,0 waar eerst 0,75: dijk loopt nu tot de rand) nakijken.
+- [ ] **L** *(2026-11-25, dijken)* De dijken zijn kale grasruggen: grasdijk met een karrenspoor op de kruin, hier en daar
+      rijshout/vlechtwerk aan de buitenkant en knotwilgen langs de voet (DIJKEN_1535.md "Voor de bouwkit").
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1282,7 +1286,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(toegevoegd 2026-10-31: "kruisverband" in de bouwkit is niet bevestigd voor de 16e eeuw.
       Klaar 2026-10-31: **staand verband** (kruisverband pas ~1550), platvolle voegen, rode rivierklei,
       groot formaat voor muren/poorten/kerk en klein voor huizen; referentieboek §4.2)*
-- [ ] Landschap ~2×1 km rond Hattem: rivier/gracht, polder (Hoenwaard), bos, heide, akkers (enk), dijk, zandpad
+- [x] Landschap ~2×1 km rond Hattem: rivier/gracht, polder (Hoenwaard), bos, heide, akkers (enk), dijk, zandpad
       *(2026-10-31: gebied vergroot op verzoek van de gebruiker, met de hele binnenstad; zie DECISIONS.
       Hoogtes klaar: echte AHN4-hoogtes, 2540×2032 m, moderne werken eruit (`Tools/Terrain/`), kaart
       `Maps/Era1500/L_Hattem_1535` (World Partition, dageraad). Nog: oevers van de IJssel bijwerken (rechte rand
@@ -1295,6 +1299,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       landschapsmateriaal, scatter apart: alles in één editorsessie gaf een GPU-hang bij het Nanite-bouwen). Vel
       `docs/lookdev/ijsseloever_glad.jpg`. Back-up oude hoogtekaart: `Art/Terrain/Hattem_1535/_backup_20261124_oever/`.
       Akkers, heide, wegen en sporen zijn in andere punten gedaan (biodiversiteit, grond v2). Nog: dijkvorm.)*
+      *(2026-11-25, dijkvorm: onderzoek `docs/research/DIJKEN_1535.md` (ontwerper-agent): Gelderse Dijk, Hoenwaardse dijk en
+      Schellerdijk bestonden in 1535, nu verhoogd tot +5,2..+5,9. Stap 3b `dikes_1535()` in build_hattem_heightmap.py
+      (DIKES_1535: grond zonder dijk = lineair tussen de grond naast de strook, dan max(grond, Zc - (|d|-b)/s), Zc +4,0 ❓,
+      zachte rand 4 m; niet bij water of binnen 62 m van de Dijkpoort): kruinen nu 4,26 / 4,67 / 4,08 (maxima waar ze op
+      hogere grond aansluiten). Weg: jaagpad (OSM-lijn, 6 m) en steenovenplateau (19e eeuw); de kanaalopvulling komt
+      daardoor ook lager uit (~1-1,5 m, Hoenwaard). Geen gebouw of rekwisiet in het veranderde gebied; verspreiding
+      9806 -> 9498. Keten: heightmap -> water -> landmask -> groundmask3 -> scatter -> editor apart (hoogtes, water,
+      landschapsmateriaal, scatter). Back-up: `_backup_20261125_dijken/`. Vel `docs/lookdev/dijken_1535.jpg`.)*
 - [x] Blokmodel van de ommuurde binnenstad van Hattem: straten, Markt, kerkhof, muren, gracht, zes poorten,
       torens en kasteel (Huis des hertogs) als eenvoudige vormen, op ware schaal
       *(toegevoegd 2026-10-31: eerst de hele stad grof, dan detail per straat; bron: stadsrekeningen 1460–1487.

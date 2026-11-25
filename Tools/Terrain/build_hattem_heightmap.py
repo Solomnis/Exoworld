@@ -11,7 +11,7 @@ Stappen:
 Gebruik:  python build_hattem_heightmap.py [--download]
 Uitvoer:  Art/Terrain/Hattem_1535/ (heightmap_2541x2033.png/.r16, heightmap.json, preview.png)
 """
-import json, sys, urllib.request
+import json, math, sys, urllib.request
 from pathlib import Path
 import numpy as np
 import tifffile
@@ -44,6 +44,29 @@ CANAL_HALF_WIDTH = 32.0   # water + kanaaldijken
 IJSSEL_BANK_FIX = [(201340, 499586), (201360, 499579), (201400, 499554), (201420, 499542), (201450, 499525),
                    (201480, 499505), (201520, 499480), (201540, 499468), (201560, 499456)]
 IJSSEL_FIX_BOX = (201340, 499420, 201560, 499620)    # xmin, ymin, xmax, ymax; bovenrand blijft onder de overkant
+# Dijken 1535 (2026-11-25, docs/research/DIJKEN_1535.md §2/§4): de huidige dijken zijn verhoogd (kruin +5,2..+5,9). Per
+# dijk de kruinlijn, kruinhoogte Zc (m NAP), halve kruinbreedte b, talud buiten/binnen (1:s), halve strookbreedte Wc en de
+# buitenkant (RD-richting). In de strook: grond zonder dijk = lineair tussen de grond net buiten de strook aan beide kanten,
+# dan z = max(grond, Zc - max(0, |d| - b) / s). Waar de grond hoger is (stadsheuvel, Wysenberch) loopt de dijk dood.
+DIKES_1535 = [
+    ("Gelderse Dijk", [(201360, 498975), (201300, 499033), (201260, 499052), (201211, 499059), (201143, 499096),
+                       (201082, 499141), (201031, 499198), (200997, 499261), (200960, 499345), (200916, 499421),
+                       (200862, 499488), (200834, 499521), (200798, 499584), (200751, 499657), (200726, 499736),
+                       (200721, 499902), (200697, 499988)], 4.0, 2.0, 3.0, 2.0, 25.0, (1.0, 1.0)),
+    ("Hoenwaardse dijk", [(201490, 498598), (201550, 498568), (201607, 498538), (201635, 498496), (201657, 498450),
+                          (201661, 498422), (201717, 498336), (201761, 498299), (201826, 498263), (201832, 498233),
+                          (201813, 498170), (201811, 498135), (201831, 498092), (201847, 498048), (201886, 497985),
+                          (201958, 497939), (202020, 497875), (202093, 497837), (202152, 497797), (202191, 497775),
+                          (202274, 497744), (202330, 497699)], 4.0, 1.5, 2.5, 1.5, 15.0, (1.0, 0.0)),
+    ("Schellerdijk", [(202276, 499753), (202292, 499725), (202327, 499631), (202359, 499551), (202408, 499466),
+                      (202441, 499430), (202478, 499394), (202517, 499362), (202541, 499333)], 4.0, 1.5, 3.0, 2.0, 18.0,
+     (-1.0, -1.0)),
+]
+DIKE_KEEP = [((201380, 498955), 62.0)]     # Dijkpoort (oprit/bolwerk 4c/4d) en het hof ervoor (putwip, mesthoop): niet aanraken
+# Modern weg (DIJKEN_1535.md §4): jaagpad langs het Apeldoorns Kanaal (OSM-lijn, rug ~1,5 m) en het steenovenplateau
+JAAGPAD = [(202308, 497894), (202310, 497904), (202292, 497946), (202270, 497988), (202264, 498011), (202265, 498043), (202269, 498091), (202269, 498124), (202263, 498166), (202254, 498223), (202248, 498258), (202240, 498276), (202226, 498294), (202185, 498331), (202094, 498412), (202046, 498453), (202019, 498470), (201990, 498482), (201801, 498538), (201765, 498554), (201743, 498569), (201717, 498598), (201682, 498652), (201641, 498703), (201602, 498753), (201601, 498756), (201599, 498758), (201596, 498758)]
+JAAGPAD_HALF_WIDTH = 6.0
+STEENOVEN = [(201700, 499580), (201835, 499515), (201895, 499700), (201760, 499640)]
 REMOVE_BOXES = [(201090, 499080, 201400, 499330),     # jachthaven (xmin, ymin, xmax, ymax)
                 (200990, 499030, 201100, 499160)]     # sportbaan
 
@@ -239,6 +262,62 @@ def inpaint(a, hole):
     return est
 
 
+def dikes_1535(z, water):
+    """Dijken terug naar hun profiel van 1535 (DIKES_1535). Geeft een nieuwe hoogtekaart terug."""
+    out = z.copy()
+    zs = ndimage.gaussian_filter(z, 4.0)                          # grond naast de strook (ruwweg de mediaan van de band)
+    rr_all, cc_all = np.mgrid[0:H, 0:W]
+    keep = np.zeros((H, W), bool)
+    for (x, y), r in DIKE_KEEP:
+        c, rw = rd_to_px(x, y)
+        keep |= np.hypot(cc_all - c, rr_all - rw) <= r
+    near_water = ndimage.binary_dilation(water, iterations=4)
+    for name, pts, zc, b, s_out, s_in, wc, outward in DIKES_1535:
+        best_d = np.full((H, W), np.inf); sign_d = np.zeros((H, W)); foot_c = np.zeros((H, W)); foot_r = np.zeros((H, W))
+        nrm_c = np.zeros((H, W)); nrm_r = np.zeros((H, W))
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            ca, ra = rd_to_px(xa, ya); cb, rb = rd_to_px(xb, yb)
+            dx, dy = cb - ca, rb - ra
+            L = math.hypot(dx, dy)
+            nx, ny = -dy / L, dx / L                                   # normaal in pixelassen (kolom, rij)
+            # buitenkant: RD (ox, oy) -> pixel (ox, -oy)
+            if nx * outward[0] - ny * outward[1] < 0:
+                nx, ny = -nx, -ny
+            r0, r1 = int(max(0, min(ra, rb) - wc - 2)), int(min(H, max(ra, rb) + wc + 2))
+            c0, c1 = int(max(0, min(ca, cb) - wc - 2)), int(min(W, max(ca, cb) + wc + 2))
+            if r0 >= r1 or c0 >= c1:
+                continue
+            r, c = rr_all[r0:r1, c0:c1], cc_all[r0:r1, c0:c1]
+            t = np.clip(((c - ca) * dx + (r - ra) * dy) / (L * L), 0, 1)
+            fc, fr = ca + t * dx, ra + t * dy
+            d = np.hypot(c - fc, r - fr)
+            sg = np.sign((c - fc) * nx + (r - fr) * ny)
+            better = d < best_d[r0:r1, c0:c1]
+            for arr, val in ((best_d, d), (sign_d, sg), (foot_c, fc), (foot_r, fr), (nrm_c, nx), (nrm_r, ny)):
+                arr[r0:r1, c0:c1] = np.where(better, val, arr[r0:r1, c0:c1])
+        corr = (best_d <= wc) & ~keep & ~near_water
+        if not corr.any():
+            continue
+        dsig = (best_d * sign_d)[corr]
+        fc, fr, nx, ny = foot_c[corr], foot_r[corr], nrm_c[corr], nrm_r[corr]
+        off = wc + 7.5
+        def sample(cx, cy):
+            return ndimage.map_coordinates(zs, [np.clip(cy, 0, H - 1), np.clip(cx, 0, W - 1)], order=1, mode="nearest")
+        g_out = sample(fc + nx * off, fr + ny * off)
+        g_in = sample(fc - nx * off, fr - ny * off)
+        base = g_in + (g_out - g_in) * (dsig + wc) / (2 * wc)
+        slope = np.where(dsig > 0, s_out, s_in)
+        dike = zc - np.maximum(0.0, np.abs(dsig) - b) / slope
+        new = np.maximum(base, dike)
+        # zachte rand (laatste 4 m van de strook): overvloeien naar de oude hoogte
+        wgt = np.clip((wc - np.abs(dsig)) / 4.0, 0, 1)
+        old = out[corr]
+        out[corr] = old + (new - old) * wgt
+        print(f"  dijk {name}: {int(corr.sum())} pixels, kruin was max {old[np.abs(dsig) <= b + 1].max():.2f} -> "
+              f"{out[corr][np.abs(dsig) <= b + 1].max():.2f} m NAP")
+    return out
+
+
 def limit_bank_slope(z, water, keep):
     """Grond binnen BANK_LIMIT_ZONE px van de waterlijn en onder water: per buurpixel hoogstens BANK_LIMIT_SLOPE x afstand lager dan
     de buur (alleen ophogen). Pixels buiten de zone of in `keep` veranderen niet, maar tellen wel als buur."""
@@ -276,6 +355,10 @@ def main():
 
     # 1. moderne werken weg
     remove = polyline_mask(CANAL, CANAL_HALF_WIDTH)
+    remove |= polyline_mask(JAAGPAD, JAAGPAD_HALF_WIDTH)
+    simg = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(simg).polygon([rd_to_px(x, y) for x, y in STEENOVEN], fill=1)
+    remove |= np.asarray(simg, bool)
     for xa, ya, xb, yb in REMOVE_BOXES:
         ca, ra = rd_to_px(xa, yb); cb, rb = rd_to_px(xb, ya)
         remove[max(0, ra):rb, max(0, ca):cb] = True
@@ -372,6 +455,9 @@ def main():
         edge_d = np.where(ijssel_mask, ndimage.distance_transform_edt(ijssel_mask), ndimage.distance_transform_edt(~ijssel_mask))
         band = edge_d <= IJSSEL_BANK_SMOOTH
         final = np.where(band, ndimage.gaussian_filter(final, 2.0), final)
+
+    # 3b. dijken 1535 (zie DIKES_1535); na het opvullen, voor de watergangen/oprit (die maken hun eigen vorm)
+    final = dikes_1535(final, water)
 
     # 4. watergangen van 1535 graven (na het opvullen): natuurlijk bodem- en oeverprofiel, sluizen tussen gracht en Streng
     rr, cc = np.mgrid[0:H, 0:W]

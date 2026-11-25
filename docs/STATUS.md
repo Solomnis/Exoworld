@@ -109,6 +109,10 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Dijken 1535** (zie `docs/lookdev/dijken_1535.jpg` en `docs/research/DIJKEN_1535.md`): de Gelderse Dijk (van de
+  Dijkpoort naar het noordwesten), de Hoenwaardse dijk (zuidoost) en de Schellerdijk (overkant IJssel) zijn ~1,5 m lager
+  en smaller, zoals rond 1535 (kruin ~NAP +4 m; de precieze hoogte is niet bekend). Het jaagpad en een steenoven-terrein
+  (19e eeuw) zijn weg. Loop eens over de Gelderse Dijk naar buiten.
 - (2026-11-25) **Regen binnen** (zie `docs/lookdev/regen_binnen_voor.jpg` en `_na.jpg`): binnen een boerderij regent het
   niet meer en blijven vloer en wanden droog; buiten (straat, Markt, daken) wordt alles gewoon nat. Loop eens bij regen
   (`ew.Weather Regen`) een poort of boerderij in.
@@ -385,6 +389,8 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 8):** "Landschap" af (dijkvorm, zie roadmap voor de keten). Verfijn-teller 3.
+**Volgende:** het eerstvolgende open punt van fase 2 (of eerst een verfijnronde na het volgende punt).
 **Stand 2026-11-25 (sessie 44, vervolg 7):** "Regen onder daken" klaar (C++ EWTimeWeatherSubsystem; `build_hattem_groundmask3.py`
 -> editor `setup_landscape_material.py`, dan apart `setup_weather_assets.py --rebuild --materials --quit`). Dijkonderzoek klaar
 (`docs/research/DIJKEN_1535.md`). **Volgende:** "Landschap: dijkvorm" volgens dat voorstel. Verfijn-teller 2.

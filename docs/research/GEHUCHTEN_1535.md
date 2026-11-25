@@ -50,6 +50,8 @@ nieuw: [36] en [37] (onderaan). NAP = AHN-hoogte uit onze `heightmap_2541x2033.r
 | 11 | **Watermolen "K.M."** aan de beekbocht | 200936, 498203 | 3,3 | tweede korenwatermolen met kolk. Misschien jonger, dus optioneel | ❓ | [30] |
 | 12 | **Rotgat** | 201000–201120, 497850–497980 | 3,6 | 2–3 erven | ❓ | [30] |
 | 13 | **Wysenberch**, bij de Hoenwaardse dijk | 201850–201950, 498230–498300 | 0,9 (laag) | 1 erf op een terp of tegen de dijk (veerman/schipper) | ⚠️ | [21][30] |
+
+> **Correctie 2026-11-25 (DIJKEN_1535.md):** AHN en Hoefer leggen de Wysenberch op de hoge kerkhofheuvel (+4-4,8 m) *ten westen* van de Hoenwaardse dijk, niet op laag land ten oosten ervan. Het erf bij #13 staat dus aan de verkeerde kant van de dijk ❓; nakijken bij een volgende ronde gehuchten.
 | – | **Hoenwaard** | 201600–202541, 498300–499300 | 1–3 | **geen** erven: hooguit een hooiberg, een veekraal of een visserskeet ❓ | ✅ | [21][30] |
 
 **Buiten de kaart** (bestaan wel, niet bouwen): Hattemerbroek (kerspelburen in 1466/67 [21], ~RD 198000), klooster
