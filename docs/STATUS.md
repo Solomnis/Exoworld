@@ -402,6 +402,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, vervolg 5):** "Animaties herzien" stap 1 (inventaris) klaar: `docs/reviews/2026-11-25_animaties.md`.
+**Volgende:** stap 2-3 voor groep A (lopen/stilstaan van NPC's en speler): opnames met `ew.Cam`/`slomo`, voetglijden en
+trippelen meten, trap/helling/hurken beoordelen, cijfer + prioriteit.
+
 **Stand 2026-11-25 (sessie 45, vervolg 4):** roadmappunt "Gevoelens voor NPC's" **afgesloten** (stap 1-5; verslag
 `docs/reviews/2026-11-25_gevoelens_test.md`). Verfijn-teller 3. **Volgende:** "Animaties herzien (groot project)", stap 1:
 inventaris van alle animaties en waar ze gebruikt worden (`docs/reviews/<datum>_animaties.md`); daarna (na 3-4 punten)

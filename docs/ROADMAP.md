@@ -1792,6 +1792,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `slomo`) en metingen (voetglijden, clippen, handen op het voorwerp, ritme, sprongen bij lussen); (3) per punt een
       cijfer en prioriteit; (4) oplossen per groep (eigen Kimodo-animaties, Control Rig/IK, betere pakketten, MotionBricks);
       (5) gebruiker beoordeelt per groep. Gekoppeld aan de gevoelens hierboven (lopen en staan per stemming).
+      *(2026-11-25, stap 1 klaar: inventaris `docs/reviews/2026-11-25_animaties.md`: 10 groepen (A lopen ... J ongebruikt),
+      per groep bron, gebruik en bekende problemen; voorstel volgorde stap 2-3: lopen/stilstaan eerst, dan werk en markt,
+      interacties, traversal; stemming in houding als additieve bovenlichaamlaag per kwadrant.)*
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
 - [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie

@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 5): animaties herzien, stap 1 inventaris (in /loop)
+- Bronnen gevonden met: `find Content -iname "*.uasset"` op animatiemappen (tellen per map), grep op `/Game/...` in
+  `Tools/Unreal/*.py` en `TEXT("/Game/...")` in `Source/` (C++-standaarden: crouch-overgangen, knoppen, ladder, zwemmen, stoel).
+- Verslag `docs/reviews/2026-11-25_animaties.md`.
+
 ## 2026-11-25 — Sessie 45 (vervolg 4): gevoelens stap 5, punt afgesloten (in /loop)
 - Weeksim: `ew.NPCFeelSim 168` en `ew.NPCFeelSim 168 * 0 vast`; per NPC een regel "N keer anders dan gepland: A->B xN".
   Verslag `docs/reviews/2026-11-25_gevoelens_test.md`.
