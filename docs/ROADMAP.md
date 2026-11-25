@@ -1898,6 +1898,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       AltAnimations, maar per emotie), gewicht uit de gevoelens; houding via de lichaamslaag van UEWAnimInstance.
       (4) Kimodo-animaties (zagen, schoffelen, mortel) kritisch opnieuw beoordelen en vervangen door mocap waar ze niet
       realistisch zijn.
+      *(2026-11-25, stap 1 onderzoek klaar: `docs/research/ANIMATIE_BRONNEN.md`. Advies: echte mocap als basis (Fab-pakketten
+      op de UE5-mannequin: MC Village Life 310+, MC Blacksmith 40+, MetaHuman/Xsens motion library 562), zelf opnemen met
+      video-naar-mocap (Move AI / Rokoko Vision / DeepMotion) voor wat 1535-specifiek is; Bandai Namco-dataset niet
+      (niet-commercieel); MotionBricks later. Variatie: basis-idle + tweede idles/fidgets op een timer, additieve lagen.
+      Handen: kromming per vinger in de lichaamslaag. **Wacht op de gebruiker: pakketten kopen of alleen zelf opnemen?**)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

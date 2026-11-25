@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, animatiebronnen):** onderzoek `docs/research/ANIMATIE_BRONNEN.md` klaar. **Vraag aan de
+gebruiker:** mocap-pakketten kopen op Fab (voorstel: MC Village Life, MC Blacksmith, MetaHuman/Xsens motion library) of
+alleen zelf opnemen met video-naar-mocap? Tot dan verder met wat geen aankoop nodig heeft: vingerkromming (grip fakkel/
+rekwisieten), daarna "Huizen toewijzen en inrichten".
+
 **Stand 2026-11-25 (sessie 45, fakkel):** "Fakkel in de hand" v1 werkt (T / D-pad omhoog, `ew.Torch`): model, licht, arm
 via SetHandHoldIK. Opnieuw maken: Blender `props_1535.py` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Props\Props_1535.blend`
 -> editor `py @Tools/Unreal/import_assets.py --filter SM_Prop_Fakkel_Hand;py @Tools/Unreal/setup_torch_input.py;QUIT_EDITOR`.
