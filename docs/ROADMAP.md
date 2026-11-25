@@ -1562,6 +1562,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         of bewolking 's nachts volledig zwart (`ew.Day 280`, `ew.Weather Regen`, `ew.Time 22`, `ew.Cam 5205 -10200 628 -8 -90 70`).
         Historisch donker is goed, maar de speler moet de straat nog kunnen vinden: een ondergrens voor skylight/belichting bij
         bewolkte nachten (wolkendek verstrooit het licht van de stad), en/of een lantaarn die de speler kan dragen (fase 3).
+        *(2026-11-25, eerste stap: de weer-verdonkering (ExposureOffset -1,2 regen / -1,6 storm) geldt nu alleen overdag
+        (`AutoExposureBias = ExposureOffset * (1 - Night)`). Helpt niet zichtbaar: ook bij helder weer op dag 280 en met
+        `ew.ExposureMinEV` -3 / -4,5 bleef de straat bijna zwart (`docs/lookdev/regennacht_ev.jpg`): er valt geen licht, dus
+        de belichting kan niets ophalen. Volgende stap: skylight 's nachts meten (`ew.TimeInfo`, intensiteit + maanfase op
+        dag 280) en een ondergrens voor het hemellicht bij bewolking/nieuwe maan.)*
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)

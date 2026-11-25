@@ -529,7 +529,6 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_HistogramLogMax = true;         S.HistogramLogMax = 18.f;
 	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 2.f;
 	S.bOverride_AutoExposureSpeedDown = true;   S.AutoExposureSpeedDown = 1.5f;
-	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = Current.ExposureOffset;   // < 0: somberder bij slecht weer
 	S.bOverride_BloomIntensity = true;          S.BloomIntensity = CVarEWBloomIntensity.GetValueOnGameThread();
 	S.bOverride_BloomThreshold = true;          S.BloomThreshold = CVarEWBloomThreshold.GetValueOnGameThread();
 	S.bOverride_LensFlareIntensity = true;      S.LensFlareIntensity = CVarEWLensFlare.GetValueOnGameThread();
@@ -539,6 +538,9 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// Nachtzicht: tussen -4 en -12 graden zonnestand verdwijnt de kleur grotendeels en krijgt het beeld een lichte
 	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.
 	const float Night = FMath::Clamp((-SunElevationDeg - 4.f) / 8.f, 0.f, 1.f);
+	// < 0: somberder bij slecht weer, maar alleen overdag: 's nachts haalt de bewolking het maanlicht al weg, en de extra
+	// -1,2 (regen) / -1,6 (storm) bovenop de nachtgrens maakte straten zonder fakkel pikzwart (2026-11-25, "Regennacht pikzwart")
+	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = Current.ExposureOffset * (1.f - Night);
 	// schemering: driehoek van +3 tot -11 graden met de piek bij -4 (eerste proef +3..-9 liet zon -6,5 nog roze); de
 	// sterkste van schemering en nachtzicht geldt
 	const float Twi = FMath::Clamp(1.f - FMath::Abs(SunElevationDeg + 4.f) / 7.f, 0.f, 1.f);
