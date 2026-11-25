@@ -93,3 +93,16 @@ Conclusie: de dagritmes hebben meer werk-activiteiten (Timmeren, Stenen, Wieden,
 dan er werklussen zijn; wie geen lus heeft, staat stil of gebruikt een lus die niet past. Grootste winst: per activiteit
 een passende lus (Kimodo-keten, zoals zagen/mortel/schoffelen) en de koppeling activiteit -> lus nalopen in setup_npcs.py.
 Nog te doen voor H: herberg (staand/zittend drinken) 's avonds, kopers bij de kramen, dienstmeid opnieuw.
+
+### Groep H vervolg (markt, herberg)
+
+Contactblad `docs/lookdev/animaties_markt_h.jpg` (ew.CamNPC nu met vrij zicht: tot 8 hoeken, andere NPC's tellen niet).
+
+| NPC | wat te zien is | cijfer | prioriteit |
+|---|---|---|---|
+| Huisvrouw (koper, Markt 9.30) | staat met de armen over elkaar midden op de Markt: passief, geen kijken/wijzen/tillen bij een kraam | 5 | M |
+| Marktvrouw (Verkopen) | wijst, daarna ontspannen: levendig genoeg | 6 | - |
+| Dienstmeid, Weduwe | niet in beeld op hun plek (binnen? verborgen?); uitzoeken met ew.NPCInfo | - | M |
+| Knecht (Drinken, 19.30, herberg) | **binnen in de herberg is het 's avonds pikzwart** (alleen een raam): geen binnenlicht | - | H (zie de belichtingskeuze in STATUS) |
+
+Nog niet bekeken: zittend drinken (overdag), bidden in de kerk, kopers bij een kraam (tafel-pakken).

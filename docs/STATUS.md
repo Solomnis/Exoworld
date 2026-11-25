@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, vervolg 7):** animaties groep G/H opgenomen (`ew.CamNPC <naam>`, contactbladen in
+docs/lookdev/animaties_*). Belangrijkste: werk zonder passende lus (nieuw roadmappunt "Werklus per werk-activiteit"),
+herberg 's avonds binnen pikzwart (H). **Volgende:** "Werklus per werk-activiteit" stap 1 (tabel activiteit -> lus uit
+setup_npcs.py, gaten), of eerst een verfijnronde (teller 3, H-punt herberglicht).
+
 **Stand 2026-11-25 (sessie 45, vervolg 6):** animaties groep A (lopen/stilstaan) gemeten en beoordeeld (zie het verslag).
 **Volgende:** groep G (werk: zagen/mortel/smid/vegen) en H (markt/herberg): opnames + metingen; daarna stemming in houding
 via de bestaande lichaamslaag van UEWAnimInstance (vooroverhangen) gevoed door de gevoelens.

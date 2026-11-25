@@ -173,6 +173,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       (mood_base, uber_ich), stonden na opslaan weer op de standaard; de tekst (speaker_name) bleef wel. Oorzaak niet
       gevonden (vermoedelijk het opnieuw opbouwen van de componenten na het zetten van de stops). Uitzoeken: andere
       scripts kunnen ongemerkt hetzelfde verliezen. Controle: `check`-script dat de waarden na het laden van de kaart leest.
+- [ ] **H** *(2026-11-25, animaties groep H)* Binnen in de herberg is het 's avonds pikzwart (opname Knecht 19.30 uur):
+      geen haardvuur/kaarsen/lampen binnen. Hoort bij de belichtingskeuze in STATUS; binnenlicht (haard + kaarsen met
+      EWFlickerLight) is in elk geval nodig.
+- [ ] **M** *(2026-11-25, animaties groep H)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
+      bij `ew.CamNPC`: uitzoeken (binnen, verborgen door ew.NPCHideTag, zweefstand?).
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);
       in een gepackte build een eigen naam-eigenschap (bv. uit setup_npcs.py) gebruiken.
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
@@ -1802,6 +1807,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-25, groep G/H eerste opnames (`ew.CamNPC`, contactblad `docs/lookdev/animaties_werk_g.jpg`): smid 7,
       marktvrouw 6; timmerman (Timmeren), metselaar (Stenen) en tuinvrouw (Wieden) 4: die activiteiten hebben geen of een
       verkeerde werklus. Nieuw punt hieronder. Nog: herberg, kopers, dienstmeid.)*
+      *(2026-11-25, groep H vervolg: koper (huisvrouw) passief met armen over elkaar 5, marktvrouw 6; herberg 's avonds
+      binnen pikzwart (H, verfijnpunt); dienstmeid/weduwe niet zichtbaar (verfijnpunt). Contactblad
+      `docs/lookdev/animaties_markt_h.jpg`.)*
 - [ ] *(toegevoegd 2026-11-25, uit "Animaties herzien" groep G)* **Werklus per werk-activiteit:** de dagritmes kennen meer
       werk (Timmeren, Stenen, Wieden, Mest, Hout, Balken, Kraan, Voeren, Water ...) dan er lussen zijn; wie geen lus heeft
       staat stil, de tuinvrouw schoffelt als met een schop. (1) Tabel activiteit -> lus + rekwisiet uit setup_npcs.py halen

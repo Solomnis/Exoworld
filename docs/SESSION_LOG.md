@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 6-7): animaties groep A, G, H (in /loop)
+- `ew.CamNPC <naam> [afstand] [hoek] [fov]` (EWDailyRoutineComponent.cpp): camera schuin voor de NPC, speler ernaast
+  (WP/LOD), tot 8 hoeken met lijncontrole (andere pawns genegeerd). Opnames: `HighResShot 1` twee keer 1,5 s na elkaar,
+  contactblad met `magick montage ... -tile 4x3`.
+- **Les:** build + game-run in één opdracht past niet in 10 minuten; game-runs met opnames op de achtergrond draaien.
+- **Les:** eerste lijncontrole zette de camera voor elk klein obstakel (paal, andere NPC) -> close-ups; meerdere hoeken
+  proberen en pawns negeren.
+
 ## 2026-11-25 — Sessie 45 (vervolg 5): animaties herzien, stap 1 inventaris (in /loop)
 - Bronnen gevonden met: `find Content -iname "*.uasset"` op animatiemappen (tellen per map), grep op `/Game/...` in
   `Tools/Unreal/*.py` en `TEXT("/Game/...")` in `Source/` (C++-standaarden: crouch-overgangen, knoppen, ladder, zwemmen, stoel).

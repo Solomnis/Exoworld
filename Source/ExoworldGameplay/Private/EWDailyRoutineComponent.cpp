@@ -1638,18 +1638,38 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
 			const float Angle = Args.Num() > 2 ? FCString::Atof(*Args[2]) : 35.f;
 			const float Fov = Args.Num() > 3 ? FCString::Atof(*Args[3]) : 50.f;
 			const FVector Target = It->GetActorLocation() + FVector(0.f, 0.f, 20.f);   // borsthoogte (capsulemidden + 20)
-			const FVector Dir = It->GetActorForwardVector().RotateAngleAxis(Angle, FVector::UpVector);
-			FVector Cam = Target + Dir * Dist + FVector(0.f, 0.f, 40.f);
-			// niet in een muur (eerste opnames: dienstmeid bij een gevel -> beeld vol baksteen): tot vlak voor wat ertussen staat
-			FHitResult Hit;
 			FCollisionQueryParams Query(SCENE_QUERY_STAT(EWCamNPC), false, *It);
 			if (const APlayerController* PCQ = World->GetFirstPlayerController())
 			{
 				Query.AddIgnoredActor(PCQ->GetPawn());
 			}
-			if (World->LineTraceSingleByChannel(Hit, Target, Cam, ECC_Visibility, Query))
+			// Vrij zicht zoeken (opnames 2026-11-25: een paal of een andere NPC vlak voor de camera gaf beelden van een gezicht
+			// of romp; een gevel gaf alleen baksteen): meerdere hoeken proberen, de eerste met >= 80 % van de afstand vrij,
+			// anders de vrijste. Andere NPC's en de speler tellen niet als obstakel.
+			for (TActorIterator<APawn> P(World); P; ++P)
 			{
-				Cam = Hit.Location + (Target - Cam).GetSafeNormal() * 25.f;
+				Query.AddIgnoredActor(*P);
+			}
+			const float Tries[] = { Angle, -Angle, 0.f, 2.f * Angle, -2.f * Angle, 90.f, -90.f, 180.f };
+			FVector Dir = FVector::ForwardVector, Cam = Target;
+			float BestClear = -1.f;
+			for (const float A : Tries)
+			{
+				const FVector D = It->GetActorForwardVector().RotateAngleAxis(A, FVector::UpVector);
+				const FVector Want = Target + D * Dist + FVector(0.f, 0.f, 40.f);
+				FHitResult Hit;
+				const bool bHit = World->LineTraceSingleByChannel(Hit, Target, Want, ECC_Visibility, Query);
+				const float Clear = bHit ? Hit.Distance - 25.f : Dist;
+				if (Clear > BestClear)
+				{
+					BestClear = Clear;
+					Dir = D;
+					Cam = Target + (Want - Target).GetSafeNormal() * FMath::Max(Clear, 60.f);
+				}
+				if (Clear >= 0.8f * Dist)
+				{
+					break;
+				}
 			}
 			const FRotator Rot = (Target - Cam).Rotation();
 			if (APlayerController* PC = World->GetFirstPlayerController())
