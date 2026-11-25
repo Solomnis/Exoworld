@@ -158,6 +158,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnr
       11,5-13,5, avond 17-20 ook voor wie bij marktsluiting al "slaapt"). 120 uur: gemiddelde mood 0,49-0,70 voor alle 35.)*
 - [ ] **M** *(2026-11-25, gevoelens)* Warmte: buiten zakt die 's avonds naar 0 voor wachters en boeren (geen kleding,
       geen vuur onderweg). Koppelen aan kleding/vuurplekken (smidse, haard) zodra die er zijn; nu alleen binnen/buiten.
+- [ ] **M** *(2026-11-25, gevoelens stap 3)* `ew.NPCFeelSim` volgt alleen het vaste dagritme, niet de keuzes; de sim de
+      keuze laten maken (zonder lopen: afstand als tijd) om meerdaagse effecten van de keuzes te zien (bv. iedereen naar
+      dezelfde herberg na een week, dopamine-afwisseling).
+- [ ] **L** *(2026-11-25, gevoelens stap 3)* De kerk scoort in vrije tijd hoog door de plicht-bonus (smid koos om 19 uur de
+      kerk vóór het startgeheugen). Openingstijden/getijden voor de kerk en het verschil tussen dienst (plicht) en een
+      bezoek (rust) scherper maken.
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);
       in een gepackte build een eigen naam-eigenschap (bv. uit setup_npcs.py) gebruiken.
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
@@ -1744,6 +1750,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       (h 3,9), zodat dag 1 niet alles "origineel" is. `ew.NPCFeel [naam]`. Tests `Exoworld.Feelings.*` (4). Op
       BP_EW_NPC via `setup_npcs.py` (component "Feelings"). Persoonlijkheid per NPC (MoodBase, UberIch, CalmBase) nog
       standaard: komt bij stap 5.)*
+      *(2026-11-25, stap 3 klaar: `UEWDailyRoutineComponent::ChooseStop`. Werk, kerkdienst, wacht en slapen blijven vast (plicht);
+      in vrije tijd (FEWFeelingActivity::bFree: Thuis, Eten, Markt, Kopen, Drinken, Praten, Rondhangen, Wandelen, Pauze,
+      Kijken) kiest de NPC uit zijn eigen vrije stops + openbare plekken uit de dagritmes van anderen (herberg, Markt, kerk,
+      ...; als bOptionOnly-stops achteraan Stops, vast gesorteerd). Score = max(0, Es + Über-Ich) x haalbaar
+      (`UEWFeelingsComponent::ScoreActivity`: druk² x winst over ~2 speluur + 0,5 x verwachte dopamine; gewoonte +0,1 x
+      Über-Ich, plicht +0,15 x, herberg -0,6 x (Über-Ich - 0,5), zondag geen markt). Haalbaar: looptijd t.o.v. de geplande
+      stop, genoeg tijd heen en terug, openingstijden (Markt 7-16,5 niet zondag, herberg 10-21,5), donker x0,5 (niet voor
+      de herberg). +15 % volhouden, gewogen uit de top 3 (>= helft van de beste), opnieuw kijken per 0,75 speluur en alleen
+      als hij er is. Openbare plekken in het geheugen als bekend (h 1,5, 48 u geleden). `ew.NPCWhy [naam]` (scores),
+      `ew.NPCChoose 0` (uit). Persoonlijkheden in `setup_npcs.py` (PERSONALITY: smid, marktvrouw, koster, pastoor, waard,
+      weduwe, dienstmeid). Test 18.30 uur: 6 van 27 keuzes anders dan gepland (hongerig eerst eten, laat nog kopen).)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

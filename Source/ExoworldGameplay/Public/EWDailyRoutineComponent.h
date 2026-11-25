@@ -42,6 +42,10 @@ struct FEWRoutineStop
 
 	bool RunsOn(int32 Weekday) const { return Days == 0 || Weekday < 0 || (Days & (1 << (Weekday % 7))) != 0; }
 
+	/** Geen eigen tijdstip: een openbare plek (herberg, Markt, kerk) die de NPC in zijn vrije tijd kan kiezen (stap 3 gevoelens).
+	 *  Wordt in het spel toegevoegd, niet opgeslagen. */
+	bool bOptionOnly = false;
+
 	/**
 	 * Tussenpunten op weg naar deze stop (brug, poort), in loopvolgorde. De padzoeker ziet alleen de navmesh rond de NPC
 	 * (30-100 m) en vindt een brug over de gracht dus niet vanzelf. Tussenpunten die verder van de stop liggen dan de
@@ -185,6 +189,24 @@ public:
 	 */
 	int32 FindStopForHour(float Hour, int32 Weekday = -1) const;
 
+	/**
+	 * Keuze in de vrije tijd (roadmap fase 3 "Gevoelens", stap 3; GEVOELENS_NPC.md §3.3): is de geplande stop vrije tijd
+	 * (FEWFeelingActivity::bFree), dan kiest de NPC met utility-scores uit zijn eigen vrije stops en openbare plekken van
+	 * andere NPC's (herberg, Markt, kerk ...). Score = (Es + Über-Ich, UEWFeelingsComponent::ScoreActivity) x haalbaar
+	 * (afstand, tijd tot de volgende stop, donker); de huidige keuze +15 %; gewogen uit de top 3; opnieuw kijken hooguit
+	 * elke ChoiceIntervalHours en alleen als hij er is. Werk, kerkdienst, wacht en slapen blijven vast (plicht).
+	 * bLog: alle opties met score loggen (ew.NPCWhy). Uit met ew.NPCChoose 0.
+	 */
+	int32 ChooseStop(int32 Scheduled, float Hour, int32 Weekday, bool bLog = false);
+
+	/** Zo vaak (speluren) kijkt hij in zijn vrije tijd opnieuw wat hij wil. */
+	UPROPERTY(EditAnywhere, Category = "Routine|Keuze", meta = (ClampMin = 0.1))
+	float ChoiceIntervalHours = 0.75f;
+
+	/** Speluren lopen die nog redelijk zijn: haalbaar = 1 - looptijd / dit (minimaal 0,2). */
+	UPROPERTY(EditAnywhere, Category = "Routine|Keuze", meta = (ClampMin = 0.1))
+	float ChoiceMaxWalkHours = 1.5f;
+
 	/** Huidige plek, stop en speltijd voor het populatiesubsystem (Key vult het subsystem zelf in). */
 	void CaptureRecord(FEWSavedNPC& Out) const;
 
@@ -251,6 +273,13 @@ private:
 	bool bHasGroundZ = false;
 
 	int32 ActiveStop = INDEX_NONE;
+	/** Openbare plekken van andere NPC's als extra (bOptionOnly) stops toevoegen; één keer. */
+	void BuildOptions();
+	bool bOptionsBuilt = false;
+	/** De geplande stop waarvoor de laatste keuze gemaakt is, de gekozen stop, en wanneer (speluur) opnieuw kijken. */
+	int32 ChoiceScheduled = INDEX_NONE;
+	int32 ChoiceStop = INDEX_NONE;
+	double NextChoiceHour = 0.0;
 	/** > 0: zoveel seconden wachten en dan opnieuw MoveToActiveStop. */
 	float RetryTimer = 0.f;
 	bool bDoingActivity = false;

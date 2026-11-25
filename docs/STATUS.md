@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, vervolg 2):** gevoelens stap 3 klaar: NPC's kiezen in hun vrije tijd met utility-scores
+(`ChooseStop`, `ew.NPCWhy`, `ew.NPCChoose 0` = uit); persoonlijkheden in `setup_npcs.py`. **Volgende:** stap 4: zichtbaar maken
+(houding/looptempo per stemming, korte zinnen per kwadrant, `ew.NPCFeel` bestaat al), daarna stap 5 (test smid, marktvrouw,
+koster over een paar speldagen). Fase-2-keuzes (regennacht, 60 fps, belichting) wachten nog op de gebruiker.
+
 **Stand 2026-11-25 (sessie 45):** fase 3 "Gevoelens NPC's" stap 2 klaar: C++ `UEWFeelingsComponent` (needs, factoren,
 mood/energy, dopaminegeheugen, in de save v6), op alle 35 NPC's in Hattem, `ew.NPCFeel [naam]`, tests Exoworld.Feelings.*.
 Verfijn-teller 2. De drie keuzes voor fase 2 (regennacht, 60 fps, belichting) wachten nog op de gebruiker. **Volgende:** stap 3:

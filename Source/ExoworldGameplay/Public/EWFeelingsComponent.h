@@ -76,6 +76,10 @@ struct FEWFeelingActivity
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
 	bool bSleep = false;
 
+	/** Vrije tijd: het dagritme mag hier iets anders kiezen (stap 3). Werk, kerkdienst, wacht en slapen niet. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	bool bFree = false;
+
 	/** Zwaar werk: rest zakt sneller (smeden, zagen, scheppen). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
 	bool bHeavy = false;
@@ -258,6 +262,16 @@ public:
 	float GetRepeatFactor(FName Key, double NowHour, float Calm) const;
 	/** Verwachte dopamine van een activiteit hier (voor de keuze in stap 3). */
 	float GetExpectedDopamine(FName Activity, FName Zone, FName CompanyKind) const;
+
+	/**
+	 * Utility-score van een activiteit voor de keuze (GEVOELENS_NPC.md §3.3), zonder haalbaarheid:
+	 * Es = som(druk_need^2 x winst_need over ~2 speluur) + 0,5 x verwachte dopamine; Über-Ich = gewoonte (gepland),
+	 * plicht/geloof, ongepast (herberg voor wie streng is), zondag geen markt. Weekday 0 = zondag.
+	 */
+	float ScoreActivity(FName Activity, FName Zone, FName CompanyKind, bool bScheduled, int32 Weekday) const;
+
+	/** Een plek die hij al kent in het geheugen zetten (h, zoveel speluren geleden), voor alleen en met anderen. Bestaande sleutels blijven. */
+	void SeedPlaceMemory(FName Activity, const FVector& Location, float H, double HoursAgo);
 
 	/** Schrik (magie gezien, gevaar): veiligheid en calm ineens omlaag (0-1). */
 	UFUNCTION(BlueprintCallable, Category = "Gevoelens")

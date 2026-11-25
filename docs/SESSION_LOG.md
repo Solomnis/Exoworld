@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 2): gevoelens stap 3, keuze in de vrije tijd (in /loop)
+- Test: `-ExecCmds="ew.After 15 ew.Time 18.5 30,ew.After 150 ew.NPCWhy,ew.After 155 quit"`, grep `kiest|[EW] keuze`.
+- Drie rondes bijgesteld: (1) openbare plekken waren allemaal "origineel" (2x dopamine): smid naar een andere herberg,
+  knecht 's avonds naar de kerk -> startgeheugen voor openbare plekken; (2) de geplande herberg scoorde 0,08 alleen door
+  de afstand (tempo 30: 150 m = 1 speluur lopen) -> afstand relatief t.o.v. de geplande stop; (3) Markt om 17 uur gekozen
+  -> openingstijden.
+- **Les:** Edit faalt als het bestand alleen via een script is aangepast ("not read yet"); het build-commando in dezelfde
+  beurt draaide toen zonder de wijziging. Na een mislukte Edit niet blind verder testen.
+- **Les:** de kaart start op dag 135 (mei): om 19 uur is het dan licht, dus "donker" werkte in deze test niet.
+
 ## 2026-11-25 — Sessie 45 (vervolg): ew.NPCFeelSim, tussendoor eten (in /loop)
 - `ew.NPCFeelSim 120` (alle NPC's, samenvatting) en `ew.NPCFeelSim 72 Marktvrouw 2` (verloop per 2 uur); zonder `keep`
   gaat de echte toestand terug. Start bij de huidige speltijd (eerst `ew.Time 5 0`).

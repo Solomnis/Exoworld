@@ -38,6 +38,9 @@ static TAutoConsoleVariable<bool> CVarEWNPCMoveSleep(TEXT("ew.NPCMoveSleep"), tr
 static TAutoConsoleVariable<bool> CVarEWNPCAnimSingle(TEXT("ew.NPCAnimSingle"), true,
 	TEXT("1 = mannequin van een NPC die staand een werklus speelt draait alleen die lus (single node); 0 = de hele AnimBP."));
 
+static TAutoConsoleVariable<bool> CVarEWNPCChoose(TEXT("ew.NPCChoose"), true,
+	TEXT("NPC's kiezen in hun vrije tijd met utility-scores uit de gevoelens (1) of volgen alleen het vaste dagritme (0)."));
+
 static TAutoConsoleVariable<bool> CVarEWNPCAltAnims(TEXT("ew.NPCAltAnims"), true,
 	TEXT("1 = NPC's met AltAnimations wisselen van werklus (verfijnronde 4); 0 = steeds dezelfde lus (A/B-meting)."));
 
@@ -107,6 +110,10 @@ int32 UEWDailyRoutineComponent::FindStopForHour(float Hour, int32 Weekday) const
 	float AnyLatestStart = -1.f;
 	for (int32 i = 0; i < Stops.Num(); ++i)
 	{
+		if (Stops[i].bOptionOnly)
+		{
+			continue;
+		}
 		const float Start = Stops[i].StartHour;
 		if (Start <= Hour && Start > BestStart && Stops[i].RunsOn(Weekday))
 		{
@@ -153,7 +160,8 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		RestoreFromPopulation(Hour, Day);
 	}
 
-	const int32 Wanted = FindStopForHour(Hour, TW ? TW->GetWeekday() : -1);
+	const int32 Weekday = TW ? TW->GetWeekday() : -1;
+	const int32 Wanted = ChooseStop(FindStopForHour(Hour, Weekday), Hour, Weekday);
 	MaybeSwitchActivityAnim();
 	RefreshAnimSingle();
 
@@ -1125,6 +1133,235 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: loopt verder vanaf %s"), *GetOwner()->GetName(), *Record.Location.ToCompactString());
 	return true;
 }
+
+void UEWDailyRoutineComponent::BuildOptions()
+{
+	bOptionsBuilt = true;
+	// openbare plekken uit de dagritmes van alle NPC's (ze zijn altijd geladen); vast gesorteerd, zodat de volgorde
+	// (en dus de stopnummers) elke keer gelijk is
+	static const FName Public[] = { TEXT("Drinken"), TEXT("Markt"), TEXT("Kerk"), TEXT("Praten"), TEXT("Wandelen"), TEXT("Kijken") };
+	TArray<FEWRoutineStop> Found;
+	for (TObjectIterator<UEWDailyRoutineComponent> It; It; ++It)
+	{
+		if (*It == this || It->GetWorld() != GetWorld())
+		{
+			continue;
+		}
+		for (const FEWRoutineStop& S : It->Stops)
+		{
+			bool bPublic = false;
+			for (const FName& P : Public)
+			{
+				bPublic |= S.Activity == P;
+			}
+			if (!bPublic || S.bOptionOnly)
+			{
+				continue;
+			}
+			auto Near = [&S](const FEWRoutineStop& F) { return F.Activity == S.Activity && FVector::Dist2D(F.Location, S.Location) < 2000.f; };
+			if (Found.ContainsByPredicate(Near) || Stops.ContainsByPredicate(Near))
+			{
+				continue;
+			}
+			FEWRoutineStop O = S;
+			O.bOptionOnly = true;
+			O.Days = 0;
+			O.StartHour = 0.f;
+			O.LookAt = FVector::ZeroVector;            // werkplek van een ander: niet zijn kijkrichting
+			if (S.Activity != FName(TEXT("Drinken")))
+			{
+				O.PropMesh = nullptr;                   // en niet zijn gereedschap (wel de kroes in de herberg)
+			}
+			Found.Add(O);
+		}
+	}
+	Found.Sort([](const FEWRoutineStop& A, const FEWRoutineStop& B)
+	{
+		if (A.Activity != B.Activity)
+		{
+			return A.Activity.LexicalLess(B.Activity);
+		}
+		return A.Location.X != B.Location.X ? A.Location.X < B.Location.X : A.Location.Y < B.Location.Y;
+	});
+	Stops.Append(Found);
+	// Hij woont hier al jaren: openbare plekken kent hij (anders telt elke plek op dag 1 als origineel, 2x dopamine, en
+	// liep iedereen naar de "nieuwe" herberg of 's avonds naar de kerk; test 2026-11-25).
+	if (UEWFeelingsComponent* Feelings = GetOwner()->FindComponentByClass<UEWFeelingsComponent>())
+	{
+		for (const FEWRoutineStop& O : Found)
+		{
+			Feelings->SeedPlaceMemory(O.Activity, O.Location, 1.5f, 48.0);
+		}
+	}
+}
+
+int32 UEWDailyRoutineComponent::ChooseStop(int32 Scheduled, float Hour, int32 Weekday, bool bLog)
+{
+	UEWFeelingsComponent* Feelings = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
+	const FEWFeelingActivity* Planned = Feelings && Stops.IsValidIndex(Scheduled) ? Feelings->FindActivity(Stops[Scheduled].Activity) : nullptr;
+	if ((!CVarEWNPCChoose.GetValueOnGameThread() && !bLog) || !Planned || !Planned->bFree)
+	{
+		ChoiceScheduled = INDEX_NONE;
+		return Scheduled;
+	}
+	const UEWTimeWeatherSubsystem* TW = GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>();
+	const double Now = TW ? TW->GetDayOfYear() * 24.0 + TW->GetTimeOfDay() : 0.0;
+	const bool bSameBlock = Scheduled == ChoiceScheduled && Stops.IsValidIndex(ChoiceStop);
+	// nog niet opnieuw kijken, of nog onderweg naar de vorige keuze (klok teruggezet: NextChoiceHour ver weg -> wel kijken)
+	if (!bLog && bSameBlock && NextChoiceHour - Now < 48.0 && (Now < NextChoiceHour || !bArrived))
+	{
+		return ChoiceStop;
+	}
+	if (!bOptionsBuilt)
+	{
+		BuildOptions();
+	}
+
+	// hoe lang duurt dit vrije blok nog?
+	float NextStart = 48.f;
+	for (const FEWRoutineStop& S : Stops)
+	{
+		if (!S.bOptionOnly && S.RunsOn(Weekday) && S.StartHour > Hour + 0.01f)
+		{
+			NextStart = FMath::Min(NextStart, S.StartHour);
+		}
+	}
+	if (NextStart > 24.f)
+	{
+		NextStart = 30.f;   // na de laatste stop van de dag: tot de ochtend
+	}
+	const float Remaining = NextStart - Hour;
+	const float Scale = TW ? FMath::Max(TW->GetTimeScale(), 1.f) : 30.f;
+	const bool bDark = TW && TW->IsNight();
+	const FVector Here = GetOwner()->GetActorLocation();
+	const float PlannedWalkHours = FVector::Dist2D(Here, Stops[Scheduled].Location) / FMath::Max(RestoreWalkSpeed, 1.f) * Scale / 3600.f;
+
+	struct FCand
+	{
+		int32 Index;
+		float Score;
+	};
+	TArray<FCand> Cands;
+	for (int32 i = 0; i < Stops.Num(); ++i)
+	{
+		const FEWRoutineStop& S = Stops[i];
+		const FEWFeelingActivity* A = Feelings->FindActivity(S.Activity);
+		if (i != Scheduled && !S.bOptionOnly && (!A || !A->bFree))
+		{
+			continue;   // eigen stops: alleen vrije tijd (niet naar zijn werk in zijn vrije tijd)
+		}
+		if (i != Scheduled && Cands.ContainsByPredicate([&](const FCand& C)
+			{ return Stops[C.Index].Activity == S.Activity && FVector::Dist2D(Stops[C.Index].Location, S.Location) < 2000.f; }))
+		{
+			continue;
+		}
+		const float WalkHours = FVector::Dist2D(Here, S.Location) / FMath::Max(RestoreWalkSpeed, 1.f) * Scale / 3600.f;
+		if (i != Scheduled && i != ActiveStop && WalkHours * 2.f + 0.5f > Remaining)
+		{
+			continue;   // niet genoeg tijd om erheen te gaan, er te zijn en terug te komen
+		}
+		if (S.bOptionOnly)
+		{
+			// openingstijden van openbare plekken (test 2026-11-25: om 17 uur koos iemand de net gesloten Markt)
+			const bool bMarket = S.Activity == FName(TEXT("Markt")) || S.Activity == FName(TEXT("Kopen"));
+			const bool bInn = S.Activity == FName(TEXT("Drinken"));
+			if ((bMarket && (Hour < 7.f || Hour > 16.5f || Weekday == 0)) || (bInn && (Hour < 10.f || Hour > 21.5f)))
+			{
+				continue;
+			}
+		}
+		// afstand telt ten opzichte van de geplande stop (die heeft de maker van het dagritme bewust gekozen; met tempo 30 is
+		// 150 m al een speluur lopen, test 2026-11-25: geplande herberg scoorde 0,08 alleen door de afstand)
+		float Feasible = FMath::Clamp(1.f - FMath::Max(WalkHours - PlannedWalkHours, 0.f) / ChoiceMaxWalkHours, 0.2f, 1.f);
+		if (bDark && S.bOptionOnly && S.Activity != FName(TEXT("Drinken")))
+		{
+			Feasible *= 0.5f;   // in het donker niet zomaar de straat op (wel naar de herberg)
+		}
+		const int32 X = FMath::FloorToInt(S.Location.X / Feelings->ZoneCellSize);
+		const int32 Y = FMath::FloorToInt(S.Location.Y / Feelings->ZoneCellSize);
+		const FName Zone(*FString::Printf(TEXT("Z%d_%d"), X, Y));
+		const bool bSocial = A && A->Company > 0.f;
+		float Score = FMath::Max(0.f, Feelings->ScoreActivity(S.Activity, Zone, bSocial ? FName(TEXT("anderen")) : FName(TEXT("alleen")),
+			i == Scheduled, Weekday)) * Feasible;
+		if (i == ActiveStop)
+		{
+			Score *= 1.15f;   // volhouden
+		}
+		Cands.Add({ i, Score });
+	}
+	Cands.Sort([](const FCand& A, const FCand& B) { return A.Score > B.Score; });
+	if (bLog)
+	{
+		for (const FCand& C : Cands)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] keuze %s: %-10s %s score %.3f%s%s"), *GetOwner()->GetName(), *Stops[C.Index].Activity.ToString(),
+				*Stops[C.Index].Location.ToCompactString(), C.Score, C.Index == Scheduled ? TEXT(" (gepland)") : TEXT(""),
+				C.Index == ActiveStop ? TEXT(" (nu)") : TEXT(""));
+		}
+		return Scheduled;   // alleen kijken
+	}
+
+	// gewogen uit de top 3 (scores onder de helft van de beste tellen niet mee)
+	int32 Pick = Scheduled;
+	if (Cands.Num() > 0 && Cands[0].Score > 0.f)
+	{
+		const int32 N = FMath::Min(3, Cands.Num());
+		auto Weight = [&Cands](int32 k) { return Cands[k].Score >= 0.5f * Cands[0].Score ? Cands[k].Score : 0.f; };
+		float Sum = 0.f;
+		for (int32 k = 0; k < N; ++k)
+		{
+			Sum += Weight(k);
+		}
+		float R = FMath::FRand() * Sum;
+		Pick = Cands[0].Index;
+		for (int32 k = 0; k < N; ++k)
+		{
+			if (R < Weight(k))
+			{
+				Pick = Cands[k].Index;
+				break;
+			}
+			R -= Weight(k);
+		}
+	}
+	if (Pick != ChoiceStop || !bSameBlock)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: kiest %s%s (gepland %s)"), *GetOwner()->GetName(), *Stops[Pick].Activity.ToString(),
+			Stops[Pick].bOptionOnly ? TEXT(" (openbare plek)") : TEXT(""), *Stops[Scheduled].Activity.ToString());
+	}
+	ChoiceScheduled = Scheduled;
+	ChoiceStop = Pick;
+	NextChoiceHour = Now + ChoiceIntervalHours;
+	return Pick;
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCWhyCommand(
+	TEXT("ew.NPCWhy"),
+	TEXT("ew.NPCWhy <naamdeel> - logt de keuze-opties van een NPC in zijn vrije tijd met hun utility-score (verandert niets)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		const FString Filter = Args.Num() > 0 ? Args[0] : FString();
+		const UEWTimeWeatherSubsystem* TW = World->GetSubsystem<UEWTimeWeatherSubsystem>();
+		const float Hour = TW ? TW->GetTimeOfDay() : 12.f;
+		const int32 Weekday = TW ? TW->GetWeekday() : -1;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			UEWDailyRoutineComponent* R = It->FindComponentByClass<UEWDailyRoutineComponent>();
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			if (!R || (!Filter.IsEmpty() && !Name.Contains(Filter) && !It->GetName().Contains(Filter)))
+			{
+				continue;
+			}
+			const int32 Planned = R->FindStopForHour(Hour, Weekday);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] keuze %s (%s): gepland %s"), *It->GetName(), *Name,
+				R->Stops.IsValidIndex(Planned) ? *R->Stops[Planned].Activity.ToString() : TEXT("-"));
+			R->ChooseStop(Planned, Hour, Weekday, true);
+		}
+	}));
 
 static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 	TEXT("ew.NPCInfo"),

@@ -142,6 +142,16 @@ UEWFeelingsComponent::UEWFeelingsComponent()
 		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::NeedCalm));
 		A->bDuty = true; A->Company = 0.02f; A->WorkReward = 0.2f;
 	}
+	// vrije tijd: hier mag het dagritme iets anders kiezen (stap 3)
+	for (FEWFeelingActivity& A : Activities)
+	{
+		static const FName Free[] = { TEXT("Thuis"), TEXT("Rondhangen"), TEXT("Wandelen"), TEXT("Pauze"), TEXT("Kijken"), TEXT("Markt"),
+			TEXT("Kopen"), TEXT("Drinken"), TEXT("Praten"), TEXT("Eten") };
+		for (const FName& F : Free)
+		{
+			A.bFree |= A.Activity == F;
+		}
+	}
 	DefaultActivity = MakeAct(TEXT("Overig"), EEWNeed::Joy);
 	DefaultActivity.Make = 0.1f;
 	DefaultActivity.WorkReward = 0.3f;
@@ -319,6 +329,51 @@ void UEWFeelingsComponent::MaybeImplicitMeal(float HourOfDay, double NowHour)
 	Reward(EEWNeed::Fullness, TEXT("Brood"), 0.2f, NowHour);
 }
 
+float UEWFeelingsComponent::ScoreActivity(FName Activity, FName Zone, FName CompanyKind, bool bScheduled, int32 Weekday) const
+{
+	const FEWFeelingActivity* A = FindActivity(Activity);
+	if (!A)
+	{
+		return 0.f;
+	}
+	const FEWFeelingsState& S = State;
+	constexpr float Stay = 2.f;   // ongeveer zo lang blijft hij (speluren)
+	const float Duty = A->bDuty ? 2.f * UberIch : 1.f;
+	const float Warm = A->bIndoors ? FMath::Min(1.f - S.Warmth, WarmthIndoorGain * Stay) : 0.f;
+
+	// winst per need over het verblijf (zelfde gewichten als GetNeed)
+	const float GainF = A->HungerOnStart;
+	const float GainE = 0.65f * FMath::Max(A->Rest, 0.f) * Stay + 0.15f * Warm;
+	const float GainW = A->NewThings * Stay;
+	const float GainJ = 0.2f * A->Company * Stay + 0.2f * A->Make * Stay;
+	const float GainC = (A->Calm * Duty + RoutineCalm) * Stay + A->CalmOnStart * Duty + 0.5f * Warm;
+
+	auto Press = [](float Need) { const float D = 1.f - FMath::Clamp(Need, 0.f, 1.f); return D * D; };
+	const float Es = Press(GetNeed(EEWNeed::Fullness)) * GainF + Press(GetNeed(EEWNeed::NeedEnergy)) * GainE
+		+ Press(GetNeed(EEWNeed::Wonder)) * GainW + Press(GetNeed(EEWNeed::Joy)) * GainJ + Press(GetNeed(EEWNeed::NeedCalm)) * GainC
+		+ 0.5f * GetExpectedDopamine(Activity, Zone, CompanyKind);
+
+	// Über-Ich (§3.3, 1535): gewoonte/plan, plicht en geloof, eer en schaamte
+	float Ub = 0.f;
+	if (bScheduled)
+	{
+		Ub += 0.1f * UberIch;
+	}
+	if (A->bDuty)
+	{
+		Ub += 0.15f * UberIch;
+	}
+	if (Activity == FName(TEXT("Drinken")))
+	{
+		Ub -= 0.6f * FMath::Max(UberIch - 0.5f, 0.f);   // koster/pastoor (0,9): -0,24; smid (0,5): 0
+	}
+	if (Weekday == 0 && (Activity == FName(TEXT("Markt")) || Activity == FName(TEXT("Kopen"))))
+	{
+		Ub -= 0.3f * UberIch;   // zondag: geen handel
+	}
+	return Es + Ub;
+}
+
 void UEWFeelingsComponent::ApplyFright(float Amount)
 {
 	State.Safety = FMath::Clamp(State.Safety - Amount, 0.f, 1.f);
@@ -462,7 +517,7 @@ void UEWFeelingsComponent::SeedRoutineMemory(double NowHour)
 	// ~1x per dag hetzelfde: evenwicht h ~ 3,9 (m ~ 0,54, GEVOELENS_NPC.md §3.4); gezelschap onbekend: beide soorten
 	for (const FEWRoutineStop& Stop : R->Stops)
 	{
-		const FEWFeelingActivity* A = FindActivity(Stop.Activity);
+		const FEWFeelingActivity* A = Stop.bOptionOnly ? nullptr : FindActivity(Stop.Activity);
 		if (!A)
 		{
 			continue;
@@ -480,6 +535,28 @@ void UEWFeelingsComponent::SeedRoutineMemory(double NowHour)
 				M.H = 3.9f;
 				M.LastHour = NowHour - 20.0;
 			}
+		}
+	}
+}
+
+void UEWFeelingsComponent::SeedPlaceMemory(FName Activity, const FVector& Location, float H, double HoursAgo)
+{
+	const FEWFeelingActivity* A = FindActivity(Activity);
+	if (!A)
+	{
+		return;
+	}
+	const double Now = GetNowHour();
+	const FName Zone(*FString::Printf(TEXT("Z%d_%d"), FMath::FloorToInt(Location.X / ZoneCellSize), FMath::FloorToInt(Location.Y / ZoneCellSize)));
+	for (const TCHAR* Company : { TEXT("alleen"), TEXT("anderen") })
+	{
+		const FName Key = MakeMemoryKey(A->Need, Activity, Zone, FName(Company));
+		if (!State.Memory.ContainsByPredicate([Key](const FEWDopamineMemory& M) { return M.Key == Key; }))
+		{
+			FEWDopamineMemory& M = State.Memory.AddDefaulted_GetRef();
+			M.Key = Key;
+			M.H = H;
+			M.LastHour = Now - HoursAgo;
 		}
 	}
 }
