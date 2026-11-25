@@ -1870,6 +1870,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `setup_hattem_deco.py` zet bij elke schouw een EWFireLight (25, 7 m, schaduw). Opnames
       `docs/lookdev/huizen_inboedel_v1.jpg`: 's avonds warm verlicht met schouw, bank, kruk, tafel; overdag donker met
       zonvlekken (realistisch). Nog: NPC in de bedstee (liggen: animatie), alle bewoonde huizen, meten.)*
+      *(2026-11-25, (c) alle 25 bewoonde huizen hol + ingericht (INTERIOR_HOUSES uit bewoners.json; smidse/herberg houden
+      hun eigen begane grond); deco 446 actors + 3125 instanties. Meting Markt maandag 9.30 (`docs/perf/2026-11-25_2051_...`):
+      **52 fps, GPU 17,0 ms** (was 52 / 17,6): geen meetbare kosten. Nog: (d) leegstaande huizen, NPC in de bedstee.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

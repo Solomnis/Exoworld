@@ -67,6 +67,10 @@ KIT_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_kit.json"   # bouwset: per hui
 # begane grond begaanbaar (vloer, plafond, voordeur open, collision in stukken). Prototype: weduwe (arm), marktvrouw
 # (middel), koopman (rijk). --interieur id6,id6 of --interieur all.
 INTERIOR_HOUSES = {"009590", "006260", "006209"}
+# alle bewoonde huizen (Tools/Terrain/build_hattem_bewoners.py -> bewoners.json), 2026-11-25
+_BEW = ROOT / "Art/Terrain/Hattem_1535/bewoners.json"
+if _BEW.exists():
+    INTERIOR_HOUSES |= {hid[-6:] for hid in json.loads(_BEW.read_text(encoding="utf-8")).get("huizen", {})}
 KIT_HOUSES = {"all"}                          # proef was 005835, 005886, 005829, 005939
 KIT_LOG = bool(__import__("os").environ.get("EW_KIT_LOG"))   # gevraagde maten loggen (voor de catalogus in kit_houses_1535)
 NWB = ROOT / "Art/Terrain/Hattem_raw/nwb.json"                # straat-hartlijnen (Tools/Terrain/build_hattem_landmask.py)
