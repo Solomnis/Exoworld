@@ -1795,6 +1795,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-25, stap 1 klaar: inventaris `docs/reviews/2026-11-25_animaties.md`: 10 groepen (A lopen ... J ongebruikt),
       per groep bron, gebruik en bekende problemen; voorstel volgorde stap 2-3: lopen/stilstaan eerst, dan werk en markt,
       interacties, traversal; stemming in houding als additieve bovenlichaamlaag per kwadrant.)*
+      *(2026-11-25, groep A (lopen/stilstaan) gemeten: speler 200 cm/s, 1,99 stappen/s, glijden 26 cm/s; NPC's 139-142 cm/s,
+      1,6-1,75/s, glijden 16-20 cm/s, geen trippelen. Trap/hellingen/hurken al 10-30 goedgekeurd. Zwakste punt: iedereen
+      dezelfde idle zonder stemming (M). Gevonden: UEWAnimInstance heeft al "vooroverhangen bij vermoeidheid" -> voor NPC's
+      uit de gevoelens voeden. Volgende: groep G (werk) en H (markt/herberg).)*
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
 - [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie

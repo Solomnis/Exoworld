@@ -45,3 +45,31 @@ Nu nog niets: alleen het wandeltempo volgt energy/stemming (+-8 %). Mogelijke br
 
 Per groep: opnames (`ew.Cam`, `HighResShot`/`shot showui`), metingen, een cijfer 1-10 en prioriteit, en dan pas oplossen
 (Kimodo-keten, Control Rig/IK, ander pakket, MotionBricks). De gebruiker beoordeelt per groep (stap 5).
+
+## Groep A — lopen en stilstaan: metingen (stap 2-3, 2026-11-25)
+
+Hattem 7.30 uur (bijna alle NPC's lopen naar hun werk), `ew.TestWalk 3500 1500 0 9 walk` + `ew.NPCGait speler 7`, en
+`ew.NPCGait` (dichtstbijzijnde lopende NPC) met en zonder NPC-LOD.
+
+| Wie | snelheid | stappen/s | paslengte | standvoet glijdt | opmerking |
+|---|---|---|---|---|---|
+| Speler, wandelen | 200 cm/s | 1,99 | 100 cm | 26 cm/s | strak, 0x stilgevallen |
+| NPC (detail 2, LOD aan) | 142 cm/s | 1,62 | 88 cm | 20 cm/s | geen trippelen |
+| NPC (detail 0, LOD uit) | 139 cm/s | 1,75 | 80 cm | 16-18 cm/s | idem, twee metingen gelijk |
+| NPC bijna stil, 8 m, detail 3 | 6 cm/s | - | - | (184) | pose 88 % bevroren: buiten beeld, LOD-gedrag, niet zichtbaar |
+
+- Rennen speler: in Hattem liep de testlijn tegen iets aan (1x stilgevallen, onbruikbaar); op L_Proving_Flat bleef de
+  speler boven de niet-geladen grond hangen (z 10092). Niet opnieuw gemeten; rennen is 2026-10-30 door de gebruiker goedgekeurd.
+- Trap en hellingen (testgeometrie L_Proving_Flat, 15/35/50 graden) en hurken op hellingen: 2026-10-30 door de gebruiker
+  getest ("perfect", "trap werkt nu perfect"); STATUS zei ten onrechte "nog niet".
+- Gevonden voor de stemming in houding: `UEWAnimInstance` (FEWAnimInstanceProxy) heeft al een lichaamslaag op
+  spine_02..head (kijken, ademhaling, **vooroverhangen bij vermoeidheid = 1 - stamina**). Die kan voor NPC's uit de
+  gevoelens gevoed worden (energy/mood) i.p.v. een nieuwe additieve laag.
+
+| Onderdeel | cijfer | prioriteit | wat nog |
+|---|---|---|---|
+| Wandelen speler | 8 | - | - |
+| Wandelen NPC | 8 | L | verschil 30 Hz/15 Hz-LOD op afstand (bekend ROADMAP-punt) |
+| Rennen/sprinten speler | 7 (oordeel gebruiker 10-30) | L | opnieuw meten op een open testlijn |
+| Trap, hellingen, hurken | 8 (oordeel gebruiker) | - | NPC's op trappen nog niet bekeken (lopen er zelden) |
+| Stilstaan (idle) | 6 | M | iedereen dezelfde GASP-idle; geen stemming, geen gewichtsverplaatsing per persoon -> zie houding/stemming |
