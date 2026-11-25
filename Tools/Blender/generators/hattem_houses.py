@@ -1,4 +1,4 @@
-"""Genereert Art/Blender/Era1500/Architecture/Hattem_Huizen.blend: één model per huis van de binnenstad van Hattem
+﻿"""Genereert Art/Blender/Era1500/Architecture/Hattem_Huizen.blend: één model per huis van de binnenstad van Hattem
 (1535), op de maat van het perceel uit Art/Terrain/Hattem_1535/blockout.json (BAG + Tools/Terrain/build_hattem_blockout.py).
 
 Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/hattem_houses.py [-- --max N] [--only 005824,006379]
@@ -63,6 +63,10 @@ PLAN_OUT = ROOT / "Art/Terrain/Hattem_1535/huizen_v2.json"   # bijgesneden voetp
 DECO_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_deco.json"  # set dressing per huis (Tools/Unreal/setup_hattem_deco.py)
 KIT_JSON = ROOT / "Art/Terrain/Hattem_1535/huizen_kit.json"   # bouwset: per huis de plekken van kozijnen/luiken/deuren
 # Huizen met de bouwset (proef 2026-11-18, vakwerk met leem; zie docs/DECISIONS.md). '--kit all' of '--kit id,id' overschrijft.
+# Huizen van binnen (roadmap "Huizen toewijzen en inrichten" stap 2, 2026-11-25; docs/research/HUIS_INTERIEUR_1535.md):
+# begane grond begaanbaar (vloer, plafond, voordeur open, collision in stukken). Prototype: weduwe (arm), marktvrouw
+# (middel), koopman (rijk). --interieur id6,id6 of --interieur all.
+INTERIOR_HOUSES = {"009590", "006260", "006209"}
 KIT_HOUSES = {"all"}                          # proef was 005835, 005886, 005829, 005939
 KIT_LOG = bool(__import__("os").environ.get("EW_KIT_LOG"))   # gevraagde maten loggen (voor de catalogus in kit_houses_1535)
 NWB = ROOT / "Art/Terrain/Hattem_raw/nwb.json"                # straat-hartlijnen (Tools/Terrain/build_hattem_landmask.py)
@@ -1179,7 +1183,13 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
         name, sy, sz = pick
         hinge_left = rng.random() < 0.5
         F = p.frame if p.frame is not None else Matrix.Identity(4)
-        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", F @ Matrix.Translation((0.0, yc, z0)), (1.0, sy, sz)))
+        M = F @ Matrix.Translation((0.0, yc, z0))
+        if getattr(c, "interior", False) and z0 < 0.6:
+            # open naar binnen (-x in het gevelframe): scharnier op -y (L) of +y (R) van de deur ❓ (te controleren in beeld)
+            hy = (-w / 2) if hinge_left else (w / 2)
+            ang = math.radians(80.0 if hinge_left else -80.0)
+            M = M @ Matrix.Translation((0.0, hy, 0.0)) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Translation((0.0, -hy, 0.0))
+        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", M, (1.0, sy, sz)))
         c.kit_door = None
         return
     fw, fd = 0.15, 0.18
@@ -2114,6 +2124,7 @@ def house_one(h, expo):
     c = make_plan(h, expo)
     c.kit_on = h["id"][-6:] in KIT_HOUSES or "all" in KIT_HOUSES
     c.kit = []                                       # bouwset: (onderdeel, Matrix) in huiscoördinaten
+    c.interior = c.role is None and (h["id"][-6:] in INTERIOR_HOUSES or "all" in INTERIOR_HOUSES)
     p = Part(h["seed"])
     hw, E = c.hw, c.E
     x_side_end = c.xf - (T_WALL if c.brick_front else 0.04)
@@ -2135,6 +2146,8 @@ def house_one(h, expo):
         else:
             p.poly_prism(c.brick, [(-hw, E - 0.01), (hw, E - 0.01), (0.0, E + c.rh)], c.xb, c.xb + T_WALL)
     xfront = brick_front(p, c) if c.brick_front else timber_front(p, c)
+    if c.interior:
+        interior_shell(p, c)
     roof_main(p, c, xfront, not c.brick_front)
     if c.role == "smidse" and c.chimney:
         cx, cy, sx, sy, z0 = c.chim_smithy
@@ -2493,11 +2506,60 @@ def finalize(p, c):
     c.kit = moved
 
 
+def interior_shell(p, c):
+    """Begane grond van binnen (prototype 2026-11-25): vloer naar stand (leem / plavuizen / planken) en een balkplafond
+    op de verdiepingshoogte. Muren zijn al dikke blokken (T_WALL); de inrichting komt uit een apart script."""
+    hw, T = c.hw, T_WALL
+    x0, x1 = c.xb + T, c.xf - 0.25
+    rich = c.brick_front and c.W * c.L >= 110
+    if rich:
+        p.box(STONE, x0, x1, -hw + T, hw - T, -0.3, 0.04)                       # plavuizen (zandsteen) ❓
+    elif c.brick_front:
+        p.box(OAK, x0, x1, -hw + T, hw - T, -0.3, 0.05)                         # planken vloer
+    else:
+        p.box(LOAM, x0, x1, -hw + T, hw - T, -0.3, 0.03)                        # aangestampte leem
+    gf = c.gf
+    p.box(OAK, x0, x1, -hw + T, hw - T, gf - 0.25, gf - 0.2)                    # plankenzoldering
+    n = max(2, int((x1 - x0) / 0.7))
+    for i in range(n):                                                          # moerbalken/kinderbinten
+        x = x0 + 0.35 + i * (x1 - x0 - 0.7) / max(n - 1, 1)
+        p.box(OAK, x - 0.09, x + 0.09, -hw + T, hw - T, gf - 0.47, gf - 0.25)
+
+
+def _front_door_gaps(c):
+    """Voordeuren (begane grond, in de voorgevel): lijst (y0, y1) in huiscoördinaten."""
+    gaps = []
+    for frame, yc, w in getattr(c, "doors_g", []):
+        t = frame.to_translation()
+        if t.x > c.xf - 0.6 and abs(frame.to_3x3().col[0].y) < 0.3:            # frame op de voorgevel, +x naar buiten
+            y = (frame @ Vector((0.0, yc, 0.0))).y
+            gaps.append((y - w / 2 - 0.05, y + w / 2 + 0.05))
+    return sorted(gaps)
+
+
 def collision(coll, c, off=(0.0, 0.0), start=0):
-    """Collision: romp en dak (en het achterhuis) als convexe vormen, plus de vlechtheggen; `off` = verschuiving (x, y)."""
+    """Collision: romp en dak (en het achterhuis) als convexe vormen, plus de vlechtheggen; `off` = verschuiving (x, y).
+    Huizen met interieur (c.interior): de romp in stukken (achtermuur, zijmuren, voorgevel met een gat bij elke voordeur,
+    vloer, en een blok voor plafond + verdiepingen), zodat speler en navmesh naar binnen kunnen."""
     hw, E = c.hw, c.E
-    shapes = [[(x, y, z) for x in (c.xb, c.xf) for y in (-hw, hw) for z in (0.0, E)],
-              [(x, y, z) for x in (c.xb, c.xf) for y, z in ((-hw, E), (hw, E), (0.0, E + c.rh))]]
+    if getattr(c, "interior", False):
+        T, gf, DH = 0.35, c.gf, 2.05
+        box = lambda x0, x1, y0, y1, z0, z1: [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        romp = [box(c.xb, c.xb + T, -hw, hw, 0.0, E),                          # achtermuur
+                box(c.xb, c.xf, -hw, -hw + T, 0.0, E), box(c.xb, c.xf, hw - T, hw, 0.0, E),   # zijmuren
+                box(c.xb, c.xf, -hw, hw, gf - 0.3, E),                          # plafond + verdiepingen
+                box(c.xb, c.xf, -hw, hw, -0.3, 0.04)]                           # vloer
+        ya = -hw
+        for g0, g1 in _front_door_gaps(c) + [(hw, hw)]:
+            if g0 - ya > 0.05:
+                romp.append(box(c.xf - T, c.xf, ya, g0, 0.0, gf))
+            if g1 > g0:
+                romp.append(box(c.xf - T, c.xf, g0, g1, DH, gf))                # boven de deur
+            ya = g1
+        shapes = romp + [[(x, y, z) for x in (c.xb, c.xf) for y, z in ((-hw, E), (hw, E), (0.0, E + c.rh))]]
+    else:
+        shapes = [[(x, y, z) for x in (c.xb, c.xf) for y in (-hw, hw) for z in (0.0, E)],
+                  [(x, y, z) for x in (c.xb, c.xf) for y, z in ((-hw, E), (hw, E), (0.0, E + c.rh))]]
     if c.annex:
         E2 = c.annex_E
         rh2 = hw * math.tan(math.radians(c.annex_pitch))

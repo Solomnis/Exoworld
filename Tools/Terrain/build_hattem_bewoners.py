@@ -32,6 +32,40 @@ def centroid(poly):
     return (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly))
 
 
+def _wall_angle_at(ring, x, y):
+    """Zelfde als setup_hattem_blockout.py wall_angle_at (richting van het dichtstbijzijnde muurstuk, graden)."""
+    best = None
+    pts = ring if ring[0] != ring[-1] else ring[:-1]
+    for i in range(len(pts)):
+        (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % len(pts)]
+        dx, dy = x2 - x1, y2 - y1
+        t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+        d = math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+        if best is None or d < best[0]:
+            best = (d, math.degrees(math.atan2(dy, dx)))
+    return best[1]
+
+
+def blocks_gate(h, data):
+    """Zelfde als setup_hattem_blockout.py: huizen in de doorgang van een poort worden in Unreal niet geplaatst
+    (2026-11-25: twee poortwachters woonden in zo'n huis)."""
+    cx, cy = h["center"]
+    a = math.radians(h["yaw_deg"])
+    c, s = math.cos(a), math.sin(a)
+    for g in data["gates"]:
+        gx, gy = g["pos"]
+        wa = math.radians(_wall_angle_at(data["ring"], gx, gy))
+        nx, ny = -math.sin(wa), math.cos(wa)
+        for k in range(-15, 16):
+            for side in (-1.5, 0.0, 1.5):
+                px = gx + nx * k + math.cos(wa) * side - cx
+                py = gy + ny * k + math.sin(wa) * side - cy
+                u, v = px * c + py * s, -px * s + py * c
+                if abs(u) <= h["length"] / 2 and abs(v) <= h["width"] / 2:
+                    return True
+    return False
+
+
 def stand(h):
     if h.get("facade") == "trapgevel" and h.get("area", 0) >= 110:
         return "rijk"
@@ -44,7 +78,11 @@ def main():
     b = json.loads((TERRAIN / "blockout.json").read_text(encoding="utf-8"))
     houses = b["houses"]
     role = {h["role"]: h for h in houses if h.get("role")}
-    free = [h for h in houses if not h.get("role")]
+    # panden die hattem_houses.py weglaat (dubbel/binnen een groter pand, huizen_v2.json) worden nooit gebouwd: overslaan
+    plan_file = TERRAIN / "huizen_v2.json"
+    dropped = set(json.loads(plan_file.read_text(encoding="utf-8")).get("weggelaten", [])) if plan_file.exists() else set()
+    blocked = {h["id"][-6:] for h in houses if blocks_gate(h, b)}
+    free = [h for h in houses if not h.get("role") and h["id"][-6:] not in dropped and h["id"][-6:] not in blocked]
     rect = b["church"]["rect"]
     kerk = (rect[0], rect[1])
     gates = {g["name"]: g["pos"] for g in b["gates"]}

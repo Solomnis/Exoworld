@@ -195,6 +195,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
 - [ ] **M** *(2026-11-25, fakkel)* Lichtsterkte nameten: de nachtopname v1 lijkt minder warm verlicht dan v0; vaste
       camera, zelfde plek, `ew.Torch` aan/uit, gemiddelde helderheid van de grond meten (fotorealistisch: echte fakkel
       ~100 lm).
+- [ ] **M** *(2026-11-25, huizen binnen)* Testcamera's op "de voorkant" (yaw_deg + front) stonden bij 2 van 3 huizen voor
+      een gevel zonder deur: hattem_houses.py draait sommige huizen (c.flip, bereikbare achterkant). Voor opnames de echte
+      deurplek uit huizen_kit.json/c.doors_g halen (bv. een `ew.CamHouse <id>`-commando dat naar de deur kijkt).
+- [ ] **L** *(2026-11-25, opnames)* Eén crash van de engine (RenderTargetPool RefCount, RenderCore) bij HighResShot direct na
+      een camerawissel; met `shot` en meer tijd ertussen niet opnieuw. Bij herhaling: tijd tussen ew.Cam en HighResShot
+      vergroten of `shot` gebruiken.
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);
       in een gepackte build een eigen naam-eigenschap (bv. uit setup_npcs.py) gebruiken.
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
@@ -1850,6 +1856,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       collision in stukken met een gat bij de deur, inrichting (bedstee, schouw, tafel/bank, kist, spinde, krukken, wieg)
       uit een kamerplan per huis naar stand en beroep, haardvuur alleen 's avonds dichtbij, NPC slaapt in de bedstee.
       Volgorde: (a) prototype arm/middel/rijk (weduwe, kramer, koopman), (b) meten, (c) alle bewoonde, (d) alle huizen.)*
+      *(2026-11-25, (a) deel 1: `hattem_houses.py` INTERIOR_HOUSES {009590 weduwe, 006260 marktvrouw, 006209 koopman}:
+      `interior_shell()` (vloer leem/planken/zandsteen naar stand, plankenzoldering met balken), voordeur van de bouwset
+      80 graden naar binnen open, `collision()` in stukken met een gat bij elke voordeur (`_front_door_gaps`). Proefbouw:
+      `hattem_houses.py -- --only '009590,006260,006209' --out .../Hattem_Huizen_Proef.blend` (PowerShell: id's tussen
+      aanhalingstekens!) -> export -> `import_assets.py --filter SM_Huis_` (alleen gewijzigde) -> `setup_hattem_kit.py`.
+      Opnames `docs/lookdev/huizen_binnen_v1.jpg`: hol, balkplafond, zonlicht door de ramen, open deur van binnen gezien;
+      de weduwe slaapt thuis; 29 van 35 thuis. Nog: inrichting, binnenlicht, bedstee + liggen.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

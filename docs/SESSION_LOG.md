@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 9): bewoners en holle huizen (in /loop)
+- Bewonersregister `build_hattem_bewoners.py`; **les:** panden in huizen_v2.json "weggelaten" en huizen die een poortdoorgang
+  blokkeren (setup_hattem_blockout.py blocks_gate) bestaan niet in de kaart: overslaan (weduwe en twee poortwachters
+  woonden eerst in zo'n huis; setup_hattem_kit.py meldde "huis-actor ... niet gevonden").
+- **Les:** PowerShell maakt van `--only 014392,006260` een lijst getallen (voorloopnul weg): aanhalingstekens.
+- **Les:** een deelbouw van hattem_houses.py voegt huizen_kit.json/huizen_deco.json samen (veilig); zonder --out wordt het
+  echte .blend overschreven.
+
 ## 2026-11-25 — Sessie 45 (vervolg 8): fakkel in de hand (in /loop)
 - Keuzes gebruiker vastgelegd (DECISIONS): nacht donker + fakkel, >= 30 fps, fotorealistisch, NPC-zinnen via taalmodel;
   nieuwe wensen in de roadmap (huizen, behoeftes met voorwerpen, eigen routes, non-verbaal gedrag, economie,

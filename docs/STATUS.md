@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, huizen binnen):** prototype 3 holle huizen werkt (vloer, plafond, open deur, collision met
+deurgat); bewonersregister slaat weggelaten en poort-blokkerende panden over. **Volgende:** inrichting van die 3 huizen
+(bedstee, schouw/haard met haardvuur, tafel/bank, kist, krukken) als rekwisieten + plaatsingsscript uit een kamerplan;
+dan meten en uitbreiden.
+
 **Stand 2026-11-25 (sessie 45, bewoners):** bewonersregister klaar (`build_hattem_bewoners.py` -> bewoners.json; setup_npcs.py
 gebruikt het). **Volgende:** inrichting van één huis per soort (bedstee, tafel/bank, haard, kist; werkplek) + begaanbare
 deur, opnames; daarna alle huizen. Vraag mocap-pakketten staat nog open.

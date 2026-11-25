@@ -134,10 +134,10 @@
   "Eierboerin": {
    "beroep": "kramer",
    "stand": "middel",
-   "huis": "0244100000006228",
+   "huis": "0244100000006190",
    "huis_center": [
-    201360.93,
-    498797.84
+    201340.99,
+    498770.79
    ],
    "reden": "kramer: gewoon huis dicht bij de Markt"
   },
@@ -163,31 +163,31 @@
   },
   "Poortwachter_Hoenwaard": {
    "beroep": "poortwachter",
-   "stand": "middel",
-   "huis": "0244100000006858",
+   "stand": "rijk",
+   "huis": "0244100000006790",
    "huis_center": [
-    201517.15,
-    498765.54
+    201511.12,
+    498772.41
    ],
    "reden": "bij zijn poort"
   },
   "Poortwachter_Waterpoort": {
    "beroep": "poortwachter",
    "stand": "arm",
-   "huis": "0244100000006797",
+   "huis": "0244100000015175",
    "huis_center": [
-    201507.19,
-    498712.53
+    201512.22,
+    498721.17
    ],
    "reden": "bij zijn poort"
   },
   "Molenaar": {
    "beroep": "molenaar",
-   "stand": "arm",
-   "huis": "0244100000005804",
+   "stand": "middel",
+   "huis": "0244100000005824",
    "huis_center": [
-    201179.1,
-    498846.32
+    201187.63,
+    498846.22
    ],
    "reden": "bij de perdemolen aan de Molentoren"
   },
@@ -203,11 +203,11 @@
   },
   "Timmerman": {
    "beroep": "timmerman",
-   "stand": "arm",
-   "huis": "0244100000015175",
+   "stand": "middel",
+   "huis": "0244100000006622",
    "huis_center": [
-    201512.22,
-    498721.17
+    201464.97,
+    498674.83
    ],
    "reden": "bij de stadswerf"
   },
@@ -244,30 +244,30 @@
   "Huisvrouw": {
    "beroep": "huisvrouw",
    "stand": "middel",
-   "huis": "0244100000006190",
+   "huis": "0244100000006252",
    "huis_center": [
-    201340.99,
-    498770.79
+    201360.11,
+    498802.72
    ],
    "reden": "gewoon huis bij de Markt"
   },
   "Weduwe": {
    "beroep": "weduwe",
    "stand": "arm",
-   "huis": "0244100000014392",
+   "huis": "0244100000009590",
    "huis_center": [
-    201353.85,
-    498757.42
+    201423.36,
+    498782.3
    ],
    "reden": "klein houten huis"
   },
   "Knecht": {
    "beroep": "knecht",
    "stand": "arm",
-   "huis": "0244100000006703",
+   "huis": "0244100000006606",
    "huis_center": [
-    201482.88,
-    498735.17
+    201453.76,
+    498704.77
    ],
    "reden": "klein huis bij het water (werkt aan de Waterpoort)"
   }
@@ -308,7 +308,7 @@
   "0244100000006451": [
    "Bakker"
   ],
-  "0244100000006228": [
+  "0244100000006190": [
    "Eierboerin"
   ],
   "0244100000006290": [
@@ -317,19 +317,19 @@
   "0244100000006398": [
    "Tolgaarder"
   ],
-  "0244100000006858": [
+  "0244100000006790": [
    "Poortwachter_Hoenwaard"
   ],
-  "0244100000006797": [
+  "0244100000015175": [
    "Poortwachter_Waterpoort"
   ],
-  "0244100000005804": [
+  "0244100000005824": [
    "Molenaar"
   ],
   "0244100000006688": [
    "Metselaar"
   ],
-  "0244100000015175": [
+  "0244100000006622": [
    "Timmerman"
   ],
   "0244100000012211": [
@@ -341,13 +341,13 @@
   "0244100000006482": [
    "Buurvrouw"
   ],
-  "0244100000006190": [
+  "0244100000006252": [
    "Huisvrouw"
   ],
-  "0244100000014392": [
+  "0244100000009590": [
    "Weduwe"
   ],
-  "0244100000006703": [
+  "0244100000006606": [
    "Knecht"
   ]
  }
