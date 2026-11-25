@@ -150,9 +150,12 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
 punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
-- [ ] **M** *(2026-11-25, gevoelens)* Speltests met tempo 120 (1 speluur = 30 s) zijn scheef: lopen kost dan 1-2 speluren
+- [x] **M** *(2026-11-25, gevoelens)* Speltests met tempo 120 (1 speluur = 30 s) zijn scheef: lopen kost dan 1-2 speluren
       en "onderweg" telt als geen activiteit (12-19 van 35 NPC's onderweg). Een snelle-simulatiecommando (`ew.NPCFeelSim
       <uren>`) dat de gevoelens met het dagritme doorrekent zonder te lopen, om stap 3-5 te tunen.
+      *(2026-11-25, meteen gedaan (nodig voor stap 3): `ew.NPCFeelSim <uren> [naam|*] [log elke uren] [keep]`. Liet zien dat
+      kramers en de koster dagen op fullness 0 bleven (geen eetstop) -> tussendoor eten in eetvakken (ontbijt 6-9, middag
+      11,5-13,5, avond 17-20 ook voor wie bij marktsluiting al "slaapt"). 120 uur: gemiddelde mood 0,49-0,70 voor alle 35.)*
 - [ ] **M** *(2026-11-25, gevoelens)* Warmte: buiten zakt die 's avonds naar 0 voor wachters en boeren (geen kleding,
       geen vuur onderweg). Koppelen aan kleding/vuurplekken (smidse, haard) zodra die er zijn; nu alleen binnen/buiten.
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);

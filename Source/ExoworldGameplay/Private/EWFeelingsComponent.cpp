@@ -284,12 +284,39 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 		return;
 	}
 	State.Hunger = FMath::Clamp(State.Hunger + A->HungerOnStart, 0.f, 1.f);
+	if (A->HungerOnStart >= 0.3f)
+	{
+		State.LastMealHour = NowHour;
+	}
 	const float DutyScale = A->bDuty ? 2.f * UberIch : 1.f;
 	State.FactorCalm = FMath::Clamp(State.FactorCalm + A->CalmOnStart * DutyScale, 0.f, 1.f);
 	if (A->BaseReward > 0.f)
 	{
 		Reward(A->Need, Activity, A->BaseReward, NowHour);
 	}
+}
+
+void UEWFeelingsComponent::MaybeImplicitMeal(float HourOfDay, double NowHour)
+{
+	if (State.LastMealHour > NowHour)
+	{
+		State.LastMealHour = 0.0;   // klok teruggezet (ew.Time): een maaltijd "in de toekomst" telt niet
+	}
+	const FEWFeelingActivity* A = FindActivity(CurrentActivity);
+	const float H = HourOfDay;
+	const bool bEvening = H >= 17.f && H < 20.f;
+	// "Slapen" vanaf de markt-sluiting (~17 uur) = eerst thuis het avondbrood, dan vroeg naar bed
+	if (!bImplicitMeals || !A || (A->bSleep && !bEvening) || State.Hunger >= ImplicitMealBelow || NowHour - State.LastMealHour < 3.0)
+	{
+		return;
+	}
+	if (!((H >= 6.f && H < 9.f) || (H >= 11.5f && H < 13.5f) || bEvening))
+	{
+		return;
+	}
+	State.Hunger = FMath::Clamp(State.Hunger + ImplicitMealGain, 0.f, 1.f);
+	State.LastMealHour = NowHour;
+	Reward(EEWNeed::Fullness, TEXT("Brood"), 0.2f, NowHour);
 }
 
 void UEWFeelingsComponent::ApplyFright(float Amount)
@@ -442,8 +469,10 @@ void UEWFeelingsComponent::SeedRoutineMemory(double NowHour)
 		}
 		const FName Zone(*FString::Printf(TEXT("Z%d_%d"), FMath::FloorToInt(Stop.Location.X / ZoneCellSize), FMath::FloorToInt(Stop.Location.Y / ZoneCellSize)));
 		for (const TCHAR* Company : { TEXT("alleen"), TEXT("anderen") })
+		for (int32 Pass = 0; Pass < 2; ++Pass)   // de activiteit zelf, en brood tussendoor op die plek
 		{
-			const FName Key = MakeMemoryKey(A->Need, Stop.Activity, Zone, FName(Company));
+			const FName Key = Pass == 0 ? MakeMemoryKey(A->Need, Stop.Activity, Zone, FName(Company))
+				: MakeMemoryKey(EEWNeed::Fullness, TEXT("Brood"), Zone, FName(Company));
 			if (!State.Memory.ContainsByPredicate([Key](const FEWDopamineMemory& M) { return M.Key == Key; }))
 			{
 				FEWDopamineMemory& M = State.Memory.AddDefaulted_GetRef();
@@ -506,6 +535,8 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		BeginActivity(Activity, Activity.IsNone() ? NAME_None : ComputeZone(), Activity.IsNone() ? NAME_None : ComputeCompany(), Now);
 	}
 
+	MaybeImplicitMeal(TW->GetTimeOfDay(), Now);
+
 	double Elapsed = Now - State.LastHour;
 	if (Elapsed < -12.0)
 	{
@@ -525,6 +556,88 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		State.LastHour = Now;
 	}
 }
+
+void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label)
+{
+	const UEWDailyRoutineComponent* R = Routine.IsValid() ? Routine.Get() : GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>();
+	if (!R || R->Stops.Num() == 0)
+	{
+		return;
+	}
+	const FEWFeelingsState Saved = State;
+	const FName SavedActivity = CurrentActivity, SavedZone = CurrentZone, SavedCompany = CurrentCompany;
+	const double SavedStart = ActivityStartHour;
+
+	constexpr double Dt = 0.25;
+	double Next = StartHour;
+	float MoodSum = 0.f, MoodMin = 1.f, MoodMax = 0.f;
+	int32 Samples = 0;
+	for (double T = StartHour; T < StartHour + Hours; T += Dt)
+	{
+		const int32 Day = FMath::FloorToInt(T / 24.0);
+		const float Hour = static_cast<float>(T - Day * 24.0);
+		const int32 Stop = R->FindStopForHour(Hour, UEWTimeWeatherSubsystem::WeekdayOfDay(FMath::Clamp(Day, 1, 365)));
+		const FName Activity = R->Stops.IsValidIndex(Stop) ? R->Stops[Stop].Activity : NAME_None;
+		if (Activity != CurrentActivity && R->Stops.IsValidIndex(Stop))
+		{
+			const FVector P = R->Stops[Stop].Location;
+			const FName Zone(*FString::Printf(TEXT("Z%d_%d"), FMath::FloorToInt(P.X / ZoneCellSize), FMath::FloorToInt(P.Y / ZoneCellSize)));
+			const FEWFeelingActivity* A = FindActivity(Activity);
+			const bool bSocial = A && A->Company > 0.f;
+			BeginActivity(Activity, Zone, bSocial ? FName(TEXT("anderen")) : FName(TEXT("alleen")), T);
+		}
+		MaybeImplicitMeal(Hour, T);
+		// licht: grof uit het uur (november: op ~8, onder ~16,75)
+		const float Light = FMath::Clamp(FMath::Min(Hour - 7.5f, 17.25f - Hour), 0.f, 1.f);
+		Advance(Dt, Light, 0.f);
+		State.LastHour = T + Dt;
+		MoodSum += State.Mood; MoodMin = FMath::Min(MoodMin, State.Mood); MoodMax = FMath::Max(MoodMax, State.Mood); ++Samples;
+		if (LogEveryHours > 0.0 && T + Dt >= Next + LogEveryHours - 1e-3)
+		{
+			Next += LogEveryHours;
+			UE_LOG(LogExoworld, Display, TEXT("[EW] sim %s dag %d %05.2f %-9s mood %.2f %-8s energy %.2f %-7s | F %.2f E %.2f W %.2f J %.2f C %.2f | dop %.2f x%.2f"),
+				*Label, Day, Hour + Dt, *CurrentActivity.ToString(), State.Mood, MoodLabel(State.Mood), State.AxisEnergy, EnergyLabel(State.AxisEnergy),
+				GetNeed(EEWNeed::Fullness), GetNeed(EEWNeed::NeedEnergy), GetNeed(EEWNeed::Wonder), GetNeed(EEWNeed::Joy), GetNeed(EEWNeed::NeedCalm),
+				LastDopamine, LastFactor);
+		}
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] sim %s: %.0f uur, mood gem. %.2f (min %.2f, max %.2f), eind %s/%s"), *Label, Hours,
+		Samples ? MoodSum / Samples : 0.f, MoodMin, MoodMax, MoodLabel(State.Mood), EnergyLabel(State.AxisEnergy));
+
+	if (!bKeep)
+	{
+		State = Saved;
+		CurrentActivity = SavedActivity; CurrentZone = SavedZone; CurrentCompany = SavedCompany;
+		ActivityStartHour = SavedStart;
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelSimCommand(
+	TEXT("ew.NPCFeelSim"),
+	TEXT("ew.NPCFeelSim <uren> [naamdeel|*] [logelke uren] [keep] - rekent de gevoelens door met het dagritme zonder te lopen ")
+	TEXT("(vanaf nu; zonder keep daarna weer terug). Logt per NPC een samenvatting, met een naamdeel ook het verloop."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		const double Hours = Args.Num() > 0 ? FCString::Atod(*Args[0]) : 24.0;
+		const FString Filter = Args.Num() > 1 && Args[1] != TEXT("*") ? Args[1] : FString();
+		const double Every = Args.Num() > 2 ? FCString::Atod(*Args[2]) : (Filter.IsEmpty() ? 0.0 : 2.0);
+		const bool bKeep = Args.Contains(TEXT("keep"));
+		const UEWTimeWeatherSubsystem* TW = World->GetSubsystem<UEWTimeWeatherSubsystem>();
+		const double Now = TW ? TW->GetDayOfYear() * 24.0 + TW->GetTimeOfDay() : 24.0;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			UEWFeelingsComponent* Fe = It->FindComponentByClass<UEWFeelingsComponent>();
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel().IsEmpty() ? It->GetName() : It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			if (Fe && (Filter.IsEmpty() || Name.Contains(Filter)))
+			{
+				Fe->SimulateRoutine(Now, Hours, Every, bKeep, Name);
+			}
+		}
+	}));
 
 static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
 	TEXT("ew.NPCFeel"),

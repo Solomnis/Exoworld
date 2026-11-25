@@ -407,7 +407,8 @@ mood/energy, dopaminegeheugen, in de save v6), op alle 35 NPC's in Hattem, `ew.N
 Verfijn-teller 2. De drie keuzes voor fase 2 (regennacht, 60 fps, belichting) wachten nog op de gebruiker. **Volgende:** stap 3:
 dagritme kiest stops met utility-scores (Es: druk² x winst + 0,5 x verwachte dopamine; Über-Ich-regels; Ich: haalbaar,
 +15 % volhouden, top 3 gewogen), uitgaande van de vaste stops als "plicht"-opties; daarvoor eerst het verfijnpunt
-`ew.NPCFeelSim` (gevoelens doorrekenen zonder te lopen) om te kunnen tunen.
+`ew.NPCFeelSim` (gevoelens doorrekenen zonder te lopen) om te kunnen tunen. *(Gedaan, vervolg: `ew.NPCFeelSim <uren> [naam]`;
+tussendoor eten in eetvakken; 120 uur: mood gem. 0,49-0,70 voor alle 35 NPC's. Volgende is nu stap 3.)*
 
 **Stand 2026-11-25 (sessie 44, einde; gebruikslimiet):** fase 2 wacht op drie keuzes van de gebruiker (regennacht, 60 fps
 vs kwaliteit, belichting); de rest van fase 2 staat op 'later'. **Volgende:** fase 3 "Gevoelens NPC's" stap 2: C++

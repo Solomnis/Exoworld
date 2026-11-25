@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg): ew.NPCFeelSim, tussendoor eten (in /loop)
+- `ew.NPCFeelSim 120` (alle NPC's, samenvatting) en `ew.NPCFeelSim 72 Marktvrouw 2` (verloop per 2 uur); zonder `keep`
+  gaat de echte toestand terug. Start bij de huidige speltijd (eerst `ew.Time 5 0`).
+- Eerste sim: gemiddelde mood 0,20-0,64; oorzaak fullness 0 bij wie geen eetstop heeft. Tussendoor eten (bImplicitMeals)
+  -> 0,49-0,70. "Brood" ook in het startgeheugen (anders telde het eerste brood als origineel: wonder +0,3).
+- **Les:** kramers "slapen" vanaf de marktsluiting (~17 uur): het avondvak moet ook dan gelden.
+- **Les:** een verkeerde verklaring (klok teruggezet) eerst met een gerichte sim controleren voor je verder bouwt.
+
 ## 2026-11-25 — Sessie 45: gevoelens NPC's stap 2, UEWFeelingsComponent (in /loop)
 - Nieuw: `Source/ExoworldGameplay/{Public,Private}/EWFeelingsComponent.*`, tests `Private/Tests/EWFeelingsTests.cpp`
   (`Run-Tests.ps1 -Filter Exoworld.Feelings`), save-versie 6 (`FEWSavedNPC::Feelings`, gevuld in

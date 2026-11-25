@@ -125,6 +125,9 @@ struct FEWFeelingsState
 	UPROPERTY() float Mood = 0.5f;
 	UPROPERTY() float AxisEnergy = 0.5f;
 
+	/** Speluur van de laatste maaltijd (eetstop, thuis of tussendoor). */
+	UPROPERTY() double LastMealHour = 0.0;
+
 	/** Speluur van de laatste bijwerking; 0 = nog nooit. */
 	UPROPERTY() double LastHour = 0.0;
 
@@ -225,6 +228,15 @@ public:
 	/** Gezelschap: andere personen binnen deze afstand bij het begin van een activiteit. */
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float CompanyRadius = 600.f;
 
+	/**
+	 * Tussendoor eten (sim 2026-11-25: marktvrouw en koster hebben geen eetstop en bleven dagen op fullness 0). Binnen een
+	 * eetvak (ontbijt 6-9, middag 11,5-13,5, avond 17-20, ook als hij dan al "slaapt": eerst thuis eten), wakker en bezig (niet onderweg), honger onder ImplicitMealBelow
+	 * en minstens 3 uur na de vorige maaltijd: brood uit de buidel. Stap 3 (utility-keuze) kan dit later vervangen.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") bool bImplicitMeals = true;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float ImplicitMealGain = 0.45f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float ImplicitMealBelow = 0.5f;
+
 	/** Zo vaak (speluren) bijwerken. */
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen", meta = (ClampMin = 0.01)) float UpdateStepHours = 0.25f;
 	/** Na een lange afwezigheid (uitgeladen) hooguit zoveel speluren inhalen. */
@@ -261,6 +273,13 @@ public:
 	/** Speltijd laten verstrijken (in stapjes van hooguit 1 uur). Light 0-1, Wet 0-1 (regen). */
 	void Advance(double Hours, float Light, float Wet);
 
+	/**
+	 * Rekent de gevoelens Hours speluren door met het eigen dagritme, zonder te lopen (aankomst meteen, gezelschap "anderen"
+	 * bij sociale activiteiten), vanaf StartHour (speluur, DayOfYear*24 + uur). Logt elke LogEveryHours een regel.
+	 * bKeep = false: daarna de echte toestand terug (alleen kijken). Voor het tunen (ew.NPCFeelSim).
+	 */
+	void SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label);
+
 	static FName MakeMemoryKey(EEWNeed Need, FName Activity, FName Zone, FName CompanyKind);
 	const FEWFeelingActivity* FindActivity(FName Activity) const;
 
@@ -273,6 +292,8 @@ public:
 
 private:
 	void Step(float Dt, float Light, float Wet);
+	/** Tussendoor eten als het tijd is (zie bImplicitMeals). HourOfDay 0-24. */
+	void MaybeImplicitMeal(float HourOfDay, double NowHour);
 	/** Dopamine-beloning voor een sleutel; past het geheugen aan. Geeft D terug. */
 	float Reward(EEWNeed Need, FName Activity, float Base, double NowHour);
 	void PruneMemory(double NowHour);
