@@ -307,6 +307,24 @@ def hattem_npcs():
     # 2026-11-20: eten/drinken bij de herberg ging naar het midden van het huis (binnen); de padzoeker koos dan het
     # dichtstbijzijnde punt in de zijsteeg en daar bleven NPC's staan. Nu een punt 0,9 m voor de buitenste bank.
     drink_spot = at(*front(herberg, max(q[0] for q in seats) + 0.9, seats[0][1])[0])
+    # Bewonersregister (roadmap "Huizen toewijzen en inrichten", 2026-11-25; Tools/Terrain/build_hattem_bewoners.py): wie
+    # woont waar naar beroep (smid in de smidse, meid bij de waard, ...). Alle stops op de oude thuisplek (de plek van de
+    # laatste Slapen-stop: Thuis, Eten thuis, Slapen) gaan naar het toegewezen huis.
+    bew_file = terrain / "bewoners.json"
+    if bew_file.exists():
+        bewoners = json.loads(bew_file.read_text(encoding="utf-8")).get("bewoners", {})
+        moved = 0
+        for i, (n, l, st) in enumerate(plan):
+            info = bewoners.get(n)
+            sleeps = [s_ for s_ in st if s_[4] == "Slapen"]
+            if not info or not sleeps:
+                continue
+            ox, oy = sleeps[-1][1], sleeps[-1][2]
+            nx, ny, nz = at(*info["huis_center"])
+            plan[i] = (n, l, [(s_[0], nx, ny, nz, *s_[4:]) if abs(s_[1] - ox) < 1.0 and abs(s_[2] - oy) < 1.0 else s_
+                              for s_ in st])
+            moved += 1
+        log(f"bewoners: {moved} NPC's wonen nu in hun toegewezen huis (bewoners.json)")
     order = [n for n, _, _ in plan]
 
     def finish(name, st):

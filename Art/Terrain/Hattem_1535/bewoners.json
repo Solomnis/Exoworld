@@ -1,0 +1,354 @@
+{
+ "_uitleg": "Bewonersregister van Hattem 1535: wie woont in welk huis, naar beroep en stand (roadmap fase 3 \"Huizen toewijzen en\ninrichten\", stap 1, 2026-11-25; wens gebruiker: \"huizen moeten toegewezen worden aan npc's op basis van hun beroep\").",
+ "bewoners": {
+  "Smid": {
+   "beroep": "smid",
+   "stand": "arm",
+   "huis": "0244100000006379",
+   "huis_center": [
+    201393.2,
+    498851.01
+   ],
+   "reden": "woont boven/achter zijn smidse"
+  },
+  "Smidsknecht": {
+   "beroep": "smidsknecht",
+   "stand": "arm",
+   "huis": "0244100000006379",
+   "huis_center": [
+    201393.2,
+    498851.01
+   ],
+   "reden": "knecht woont in bij zijn baas"
+  },
+  "Waard": {
+   "beroep": "waard",
+   "stand": "middel",
+   "huis": "0244100000006383",
+   "huis_center": [
+    201394.14,
+    498858.16
+   ],
+   "reden": "woont in de herberg"
+  },
+  "Dienstmeid": {
+   "beroep": "dienstmeid",
+   "stand": "middel",
+   "huis": "0244100000006383",
+   "huis_center": [
+    201394.14,
+    498858.16
+   ],
+   "reden": "meid woont in bij de waard"
+  },
+  "Pastoor": {
+   "beroep": "pastoor",
+   "stand": "middel",
+   "huis": "0244100000006447",
+   "huis_center": [
+    201411.87,
+    498699.06
+   ],
+   "reden": "pastorie: het dichtstbijzijnde behoorlijke huis bij de kerk"
+  },
+  "Koster": {
+   "beroep": "koster",
+   "stand": "arm",
+   "huis": "0244100000006430",
+   "huis_center": [
+    201404.73,
+    498702.31
+   ],
+   "reden": "vlak bij de kerk"
+  },
+  "Koopman": {
+   "beroep": "koopman",
+   "stand": "rijk",
+   "huis": "0244100000006209",
+   "huis_center": [
+    201349.76,
+    498763.23
+   ],
+   "reden": "rijk huis (trapgevel) bij de Markt"
+  },
+  "Marktvrouw": {
+   "beroep": "kramer",
+   "stand": "middel",
+   "huis": "0244100000006260",
+   "huis_center": [
+    201358.17,
+    498779.13
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Groenteboerin": {
+   "beroep": "kramer",
+   "stand": "middel",
+   "huis": "0244100000006220",
+   "huis_center": [
+    201354.65,
+    498770.52
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Kaasboer": {
+   "beroep": "kramer",
+   "stand": "rijk",
+   "huis": "0244100000006443",
+   "huis_center": [
+    201419.17,
+    498769.11
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Pottenbakker": {
+   "beroep": "kramer",
+   "stand": "rijk",
+   "huis": "0244100000006195",
+   "huis_center": [
+    201348.2,
+    498754.6
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Visvrouw": {
+   "beroep": "kramer",
+   "stand": "rijk",
+   "huis": "0244100000006275",
+   "huis_center": [
+    201358.37,
+    498794.7
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Bakker": {
+   "beroep": "kramer",
+   "stand": "middel",
+   "huis": "0244100000006451",
+   "huis_center": [
+    201415.63,
+    498787.95
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Eierboerin": {
+   "beroep": "kramer",
+   "stand": "middel",
+   "huis": "0244100000006228",
+   "huis_center": [
+    201360.93,
+    498797.84
+   ],
+   "reden": "kramer: gewoon huis dicht bij de Markt"
+  },
+  "Poortwachter_Dijkpoort": {
+   "beroep": "poortwachter",
+   "stand": "arm",
+   "huis": "0244100000006290",
+   "huis_center": [
+    201372.77,
+    498865.56
+   ],
+   "reden": "bij zijn poort"
+  },
+  "Tolgaarder": {
+   "beroep": "tolgaarder",
+   "stand": "arm",
+   "huis": "0244100000006398",
+   "huis_center": [
+    201395.38,
+    498871.88
+   ],
+   "reden": "bij de tol aan de Dijkpoort"
+  },
+  "Poortwachter_Hoenwaard": {
+   "beroep": "poortwachter",
+   "stand": "middel",
+   "huis": "0244100000006858",
+   "huis_center": [
+    201517.15,
+    498765.54
+   ],
+   "reden": "bij zijn poort"
+  },
+  "Poortwachter_Waterpoort": {
+   "beroep": "poortwachter",
+   "stand": "arm",
+   "huis": "0244100000006797",
+   "huis_center": [
+    201507.19,
+    498712.53
+   ],
+   "reden": "bij zijn poort"
+  },
+  "Molenaar": {
+   "beroep": "molenaar",
+   "stand": "arm",
+   "huis": "0244100000005804",
+   "huis_center": [
+    201179.1,
+    498846.32
+   ],
+   "reden": "bij de perdemolen aan de Molentoren"
+  },
+  "Metselaar": {
+   "beroep": "metselaar",
+   "stand": "middel",
+   "huis": "0244100000006688",
+   "huis_center": [
+    201481.86,
+    498716.73
+   ],
+   "reden": "bij de stadswerf"
+  },
+  "Timmerman": {
+   "beroep": "timmerman",
+   "stand": "arm",
+   "huis": "0244100000015175",
+   "huis_center": [
+    201512.22,
+    498721.17
+   ],
+   "reden": "bij de stadswerf"
+  },
+  "Tuinvrouw": {
+   "beroep": "tuinvrouw",
+   "stand": "arm",
+   "huis": "0244100000012211",
+   "huis_center": [
+    201441.25,
+    498646.28
+   ],
+   "reden": "bij de stadshof"
+  },
+  "Varkenshoeder": {
+   "beroep": "varkenshoeder",
+   "stand": "arm",
+   "huis": "0244100000006556",
+   "huis_center": [
+    201446.86,
+    498648.07
+   ],
+   "reden": "bij het varkenshof"
+  },
+  "Buurvrouw": {
+   "beroep": "huisvrouw",
+   "stand": "arm",
+   "huis": "0244100000006482",
+   "huis_center": [
+    201425.97,
+    498650.35
+   ],
+   "reden": "buurvrouw bij de putwip achter het varkenshof"
+  },
+  "Huisvrouw": {
+   "beroep": "huisvrouw",
+   "stand": "middel",
+   "huis": "0244100000006190",
+   "huis_center": [
+    201340.99,
+    498770.79
+   ],
+   "reden": "gewoon huis bij de Markt"
+  },
+  "Weduwe": {
+   "beroep": "weduwe",
+   "stand": "arm",
+   "huis": "0244100000014392",
+   "huis_center": [
+    201353.85,
+    498757.42
+   ],
+   "reden": "klein houten huis"
+  },
+  "Knecht": {
+   "beroep": "knecht",
+   "stand": "arm",
+   "huis": "0244100000006703",
+   "huis_center": [
+    201482.88,
+    498735.17
+   ],
+   "reden": "klein huis bij het water (werkt aan de Waterpoort)"
+  }
+ },
+ "huizen": {
+  "0244100000006379": [
+   "Smid",
+   "Smidsknecht"
+  ],
+  "0244100000006383": [
+   "Waard",
+   "Dienstmeid"
+  ],
+  "0244100000006447": [
+   "Pastoor"
+  ],
+  "0244100000006430": [
+   "Koster"
+  ],
+  "0244100000006209": [
+   "Koopman"
+  ],
+  "0244100000006260": [
+   "Marktvrouw"
+  ],
+  "0244100000006220": [
+   "Groenteboerin"
+  ],
+  "0244100000006443": [
+   "Kaasboer"
+  ],
+  "0244100000006195": [
+   "Pottenbakker"
+  ],
+  "0244100000006275": [
+   "Visvrouw"
+  ],
+  "0244100000006451": [
+   "Bakker"
+  ],
+  "0244100000006228": [
+   "Eierboerin"
+  ],
+  "0244100000006290": [
+   "Poortwachter_Dijkpoort"
+  ],
+  "0244100000006398": [
+   "Tolgaarder"
+  ],
+  "0244100000006858": [
+   "Poortwachter_Hoenwaard"
+  ],
+  "0244100000006797": [
+   "Poortwachter_Waterpoort"
+  ],
+  "0244100000005804": [
+   "Molenaar"
+  ],
+  "0244100000006688": [
+   "Metselaar"
+  ],
+  "0244100000015175": [
+   "Timmerman"
+  ],
+  "0244100000012211": [
+   "Tuinvrouw"
+  ],
+  "0244100000006556": [
+   "Varkenshoeder"
+  ],
+  "0244100000006482": [
+   "Buurvrouw"
+  ],
+  "0244100000006190": [
+   "Huisvrouw"
+  ],
+  "0244100000014392": [
+   "Weduwe"
+  ],
+  "0244100000006703": [
+   "Knecht"
+  ]
+ }
+}

@@ -1838,6 +1838,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       (2) Inrichting per huis (Blender-generator + plaatsingsscript): bedstee/bed, tafel en bank, haard met ketel, kist,
       kast, werkplek per beroep; rijker/armer naar stand. (3) Deuren die NPC's kunnen openen (AEWDoor) en binnenlicht
       (haard, kaars). Eerst één huis van elke soort, opnames, dan alle huizen.
+      *(2026-11-25, stap 1 klaar: `Tools/Terrain/build_hattem_bewoners.py` -> `Art/Terrain/Hattem_1535/bewoners.json`
+      (27 NPC's in 25 huizen, met beroep, stand rijk/middel/arm uit gevel en grootte, en de reden: smid + knecht in de
+      smidse, waard + meid in de herberg, pastoor in een behoorlijk huis bij de kerk, koopman in een rijk trapgevelhuis aan
+      de Markt, kramers eromheen, wachters bij hun poort, werfvolk bij de werf, weduwe/knecht klein en houten).
+      setup_npcs.py verplaatst de thuis-stops naar dat huis. Test 22 uur: 28 van 35 thuis, 4 nog lopend, 3 stil op 8-111 m
+      (doel = midden van het huis; zonder deur/binnenruimte onbereikbaar) -> stap 2/3 (inrichting + deuren) lost dat op.
+      232 huizen nog leeg.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

@@ -402,6 +402,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, bewoners):** bewonersregister klaar (`build_hattem_bewoners.py` -> bewoners.json; setup_npcs.py
+gebruikt het). **Volgende:** inrichting van één huis per soort (bedstee, tafel/bank, haard, kist; werkplek) + begaanbare
+deur, opnames; daarna alle huizen. Vraag mocap-pakketten staat nog open.
+
 **Stand 2026-11-25 (sessie 45, grip):** vingergrip klaar (SetHandGrip/ApplyGrip, pols rechtop bij vasthouden), fakkel
 nu met dichte hand. **Volgende:** "Huizen toewijzen en inrichten" (stap 1: bewoners.json uit blockout.json). Vraag aan de
 gebruiker over mocap-pakketten staat nog open.
