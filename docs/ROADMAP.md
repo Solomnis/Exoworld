@@ -1808,6 +1808,43 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       met keuzes mediaan 0,63 vs 0,60 vast. `ew.NPCFeelSim` maakt nu ook de keuzes (`vast` = zonder). Persoonlijkheden op
       naam in `Config/EWGevoelensZinnen.json` ("persoonlijkheid"). Open: houding/animatie per stemming (bij "Animaties
       herzien") en de speeltest van de zinnen door de gebruiker (verfijnpunt).)*
+- [ ] *(toegevoegd 2026-11-25, gebruiker)* **Huizen toewijzen en inrichten:** "huizen moeten toegewezen worden aan npc's op
+      basis van hun beroep welk huis etc." en "hiervoor moeten alle huizen wel ingericht zijn". (1) Register wie waar woont en
+      werkt (smid in/bij de smidse, waard in de herberg, bakker bij de oven, koster bij de kerk, boer op zijn erf, knechten
+      en meiden bij hun baas of in een kleiner huis), afgeleid van blockout.json (rollen, gevel/grootte = stand) en
+      opgeslagen als data (`Art/Terrain/Hattem_1535/bewoners.json`); setup_npcs.py gebruikt dat i.p.v. vaste huisnummers.
+      (2) Inrichting per huis (Blender-generator + plaatsingsscript): bedstee/bed, tafel en bank, haard met ketel, kist,
+      kast, werkplek per beroep; rijker/armer naar stand. (3) Deuren die NPC's kunnen openen (AEWDoor) en binnenlicht
+      (haard, kaars). Eerst één huis van elke soort, opnames, dan alle huizen.
+- [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
+      kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
+      daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,
+      bakker), kroes (herberg), bed (thuis), bank/tafel, put/water, haard. (2) Ketens: honger -> brood halen (kopen bij een
+      kraam met geld, of van huis meenemen) -> ergens gaan zitten of staan -> echt eten (voorwerp in de hand, hap-animatie,
+      het brood raakt op); moe -> naar zijn eigen bed -> gaan liggen -> slapen -> opstaan. (3) De gevoelens-component
+      (stap 3, ChooseStop) kiest het doel; de keten voert het uit. Vervangt het "tussendoor eten" (bImplicitMeals).
+      (4) Inventaris/geld per NPC (klein), kramen met voorraad.
+- [ ] *(toegevoegd 2026-11-25, gebruiker: "laat npc's ook zelf hun route bepalen ik zie dat ze een voor geprogrammeerde
+      route lopen")* **Zelf de route bepalen:** nu lopen NPC's via vaste tussenpunten (FEWRoutineStop::Via) omdat de navmesh
+      alleen rond elke NPC bestaat (30-100 m). Plan: (1) een stratengraaf van Hattem (uit het padmasker/blockout: straten,
+      poorten, bruggen, paden) als grove kaart; (2) de NPC zoekt zelf een route over die graaf (A*, met kosten: afstand,
+      modder/regen, druk, poort dicht 's nachts, voorkeur/gewoonte, soms een omweg uit nieuwsgierigheid = gevoelens) en
+      loopt elk stuk met de navmesh; (3) Via-lijsten uit setup_npcs.py weg. Test: dezelfde NPC kiest op verschillende
+      dagen verschillende routes; niemand loopt vast.
+- [ ] *(toegevoegd 2026-11-25, gebruiker)* **Non-verbaal gedrag en veel animatie-varianten (realistisch):** "de behoeftes
+      van npc's uitgedrukt in non-verbaal gedrag, maak meerdere soorten mogelijke animaties per emotie of gedraging of om
+      iets uit te voeren zodat het niet iedere keer hetzelfde is, wees ook kritisch ... de tot nu toe zelf gemaakte
+      animaties zien er totaal niet realistisch uit. zoek hier eventueel informatie op van het internet."
+      (1) Onderzoek (`docs/research/ANIMATIE_BRONNEN.md`, met internet): betere bronnen dan Kimodo voor realistische
+      beweging: motion-capture-pakketten (Fab/Marketplace, ActorCore, Rokoko/Mixamo-achtig, MoCap Online), gratis mocap
+      (CMU, Bandai-Namco Research), video-naar-mocap (Move AI, Rokoko Vision, DeepMotion), eigen opname met een telefoon,
+      MotionBricks; licenties voor een commercieel spel; wat AAA doet (veel varianten, additieve lagen, motion matching
+      voor idles). (2) Per behoefte/emotie/handeling een lijst varianten (bv. moe: gapen, nek wrijven, schouders laten
+      hangen, leunen, rekken; honger: buik, zoekend kijken; blij: neuriën-houding, armen los; boos: armen over elkaar,
+      voet tikken; eten: 3-4 manieren; slapen: liggen op zij/rug, omdraaien). (3) Kiezen zonder herhaling (zoals
+      AltAnimations, maar per emotie), gewicht uit de gevoelens; houding via de lichaamslaag van UEWAnimInstance.
+      (4) Kimodo-animaties (zagen, schoffelen, mortel) kritisch opnieuw beoordelen en vervangen door mocap waar ze niet
+      realistisch zijn.
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

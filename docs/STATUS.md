@@ -402,6 +402,13 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, nieuwe wensen gebruiker):** vier nieuwe roadmappunten in fase 3 (huizen toewijzen en
+inrichten; behoeftes met echte voorwerpen; zelf de route bepalen; non-verbaal gedrag + realistische animatie-varianten
+met onderzoek op internet). **Volgorde (voorstel Claude):** (1) Fakkel in de hand (must, fase 2); (2) onderzoek
+animatiebronnen (internet) - bepaalt hoe alle volgende animaties gemaakt worden; (3) huizen toewijzen + één huis per soort
+inrichten; (4) behoeftes met voorwerpen (brood kopen/eten, slapen in bed); (5) eigen routes; (6) non-verbaal gedrag en
+varianten; daarna "Werklus per werk-activiteit". De gebruiker zegt voortaan "/loop ga verder": alles staat hier en in de roadmap.
+
 **Stand 2026-11-25 (sessie 45, keuzes gebruiker):** de vier open keuzes zijn beantwoord (DECISIONS 2026-11-25): (1) nacht
 mag donker, **fakkel in de hand is een must** (nieuw roadmappunt, fase 2); (2) **>= 30 fps is voorlopig goed**, geen
 kwaliteit inleveren; (3) **belichting fotorealistisch**; (4) **NPC's maken uiteindelijk zelf zinnen met een taalmodel**
