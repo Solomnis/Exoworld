@@ -711,6 +711,14 @@ def main():
         disp_tex = {}
         for layer, info in sources.items():
             f = SRC / info["id"] / f"{info['id']}_disp_2k.jpg"
+            # keien: zachtere hoogtekaart (ImageMagick -blur 0x4, 2026-11-24): de steile zijkanten rekten de van boven
+            # geprojecteerde textuur uit; rondere stenen hebben dat minder
+            soft = SRC / info["id"] / f"{info['id']}_dispsoft_2k.jpg"
+            if layer == "Keien" and f.exists() and not soft.exists():
+                import subprocess
+                subprocess.run(["magick", str(f), "-blur", "0x4", "-quality", "95", str(soft)], check=False)
+            if layer == "Keien" and soft.exists():
+                f = soft
             if layer in DISP_LAAG and f.exists():
                 disp_tex[layer] = import_texture(f, f"{TEX_DIR}/{info['id']}", "gray")
     mat = build_material(textures, mask_tex, sizes, avgs, grass_types, mask2_tex, mask3_tex, lat_tex, disp_tex)

@@ -150,6 +150,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 
 	const int32 Wanted = FindStopForHour(Hour, TW ? TW->GetWeekday() : -1);
+	MaybeSwitchActivityAnim();
 	RefreshAnimSingle();
 
 	// Grond onder de voeten? Zo niet (World Partition: ver van de speler is het landschap niet geladen), dan de zweefstand.
@@ -694,6 +695,11 @@ void UEWDailyRoutineComponent::StartActivity()
 	}
 	ActivitySeq = Anim ? Seq : nullptr;
 	ActivityStartTime = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	NextAltSwitch = 0.0;
+	if (ActivitySeq && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].AltAnimations.Num() > 0)
+	{
+		NextAltSwitch = ActivityStartTime + Stops[ActiveStop].AltSeconds * FMath::FRandRange(0.6f, 1.4f);
+	}
 	if (bSeated && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].SeatedAnimation)
 	{
 		// zittend bezig (drinken aan de bank): de zit-loop vervangen zodra hij echt zit
@@ -718,6 +724,49 @@ void UEWDailyRoutineComponent::StartActivity()
 	const UAnimSequenceBase* Shown = Seq ? Seq : (bSeated && Stops.IsValidIndex(ActiveStop) ? Stops[ActiveStop].SeatedAnimation.Get() : nullptr);
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint met %s%s%s"), *GetOwner()->GetName(), *GetActivity().ToString(),
 		bSeated ? TEXT(" (zittend)") : TEXT(""), Shown ? *FString::Printf(TEXT(" (%s)"), *Shown->GetName()) : TEXT(""));
+}
+
+void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
+{
+	UWorld* World = GetWorld();
+	if (NextAltSwitch <= 0.0 || !World || World->GetTimeSeconds() < NextAltSwitch || !bDoingActivity || IsSeated()
+		|| bOffWorld || !Stops.IsValidIndex(ActiveStop))
+	{
+		return;
+	}
+	const FEWRoutineStop& Stop = Stops[ActiveStop];
+	TArray<UAnimSequenceBase*> Pool;
+	if (Stop.Animation && Stop.Animation != ActivitySeq)
+	{
+		Pool.Add(Stop.Animation);
+	}
+	for (const TObjectPtr<UAnimSequenceBase>& A : Stop.AltAnimations)
+	{
+		if (A && A != ActivitySeq)
+		{
+			Pool.Add(A);
+		}
+	}
+	NextAltSwitch = World->GetTimeSeconds() + Stop.AltSeconds * FMath::FRandRange(0.6f, 1.4f);
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	USkeletalMeshComponent* Mesh = Character ? Character->GetMesh() : nullptr;
+	if (Pool.Num() == 0 || !Mesh)
+	{
+		return;
+	}
+	UAnimSequenceBase* Next = Pool[FMath::RandRange(0, Pool.Num() - 1)];
+	// eerst de AnimBP terug (single node kan niet overvloeien), dan de nieuwe lus inblenden over de oude heen;
+	// RefreshAnimSingle schakelt na 0,6 s weer naar single node met de nieuwe lus
+	SleepMovement(false);
+	SetAnimSingle(false);
+	if (UAnimInstance* Anim = Mesh->GetAnimInstance())
+	{
+		Anim->PlaySlotAnimationAsDynamicMontage(Next, TEXT("DefaultSlot"), 0.5f, 0.4f, 1.f, 10000);
+		ActivitySeq = Next;
+		ActivityStartTime = World->GetTimeSeconds();
+		UE_LOG(LogExoworld, Verbose, TEXT("[EW] npc %s: wisselt naar %s"), *GetOwner()->GetName(), *Next->GetName());
+	}
+	RefreshMoveSleep();
 }
 
 bool UEWDailyRoutineComponent::StopActivity()

@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -175,8 +175,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
       laden voor alle opdrachten.
 - [ ] **L** *(2026-11-23, Kimodo-keten)* Tekstcodering in 4-bit is niet vergeleken met de volle bf16-versie (kan alleen op
       de CPU met veel geheugen of op een grotere kaart): als bewegingen vaak niet bij de zin passen, dit eerst nagaan.
-- [ ] **M** *(2026-11-23, Markt)* Kramers spelen de hele dag één praat- of armen-over-elkaar-lus: afwisselen (meerdere
+- [x] **M** *(2026-11-23, Markt)* Kramers spelen de hele dag één praat- of armen-over-elkaar-lus: afwisselen (meerdere
       animaties per stop of korte wissels), en ze laten reageren als er een koper voor de kraam staat.
+      *(2026-11-25, verfijnronde 4: `FEWRoutineStop.AltAnimations`/`AltSeconds` + `MaybeSwitchActivityAnim` (overvloeien via
+      een montage, daarna weer single node); setup_npcs.py optie "alt"/"alt_s" (kramers: de 5 verkoop-lussen, ~25 s). Gemeten:
+      7 kramers, 48 wissels in ~3 min, nooit twee keer dezelfde. Reageren op een koper: nieuw punt hieronder.)*
 - [x] **L** *(2026-11-23, Markt)* Kopers stoppen 50-75 cm naast hun plek (navmesh rond de tafel): plek iets verder van de
       tafel of kleinere agentstraal bij aankomst.
       *(2026-11-23, verfijnronde: zelfde oorzaak en oplossing; kramers staan nu 16-38 cm van hun plek.)*
@@ -283,6 +286,9 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
 - [ ] **M** *(2026-11-24, 3D-grond)* Van opzij/laag gezien rekt de keientextuur uit op de zijkanten van de stenen (de textuur
       wordt van boven geprojecteerd, de displacement trekt de zijkanten omhoog): zijkanten donkerder/egaal (op de
       hoogtegradiënt) of minder steile randen in de hoogtekaart (`DISP_LAAG` Keien of een zachtere hoogtekaart).
+      *(2026-11-25, verfijnronde 4: zachtere hoogtekaart voor de keien (`straatkeien_dispsoft_2k.jpg`, ImageMagick blur 0x4,
+      gemaakt door setup_landscape_material.py). Van laag (`ew.Cam 6500 1500 720 -22 200 50` en bij de kar) ronde stenen
+      zonder uitgerekte zijkanten: `docs/lookdev/keien_zacht_laag.jpg`. Geen A/B-opname met de oude kaart gemaakt.)*
 - [x] **H** *(2026-11-24, verwering)* De vertexkleur-verwering van M_EW_Surface (vuil/mos/roet/ouderdom) geeft op de kar
       geen zichtbaar effect, ook niet met R = 1 overal. Nagaan of het ook bij de huizen niet werkt (sinds shaders v2 /
       3D-baksteen 2026-11-18/19?): debugmodus die VC.rgb direct als kleur toont, of in het editorvenster `ShowFlag.VertexColors`
@@ -306,6 +312,13 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
       `actor.modify()` (anders slaat `save_dirty_packages` het externe actorpakket niet op): in de handleiding zetten.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
+- [ ] **M** *(2026-11-25, Markt)* Kramers reageren nog niet op een koper voor de kraam: als een koper (of de speler) op een
+      koperplek bij zijn kraam staat, naar die koper draaien en een praat-/knik-lus kiezen in plaats van een willekeurige.
+- [ ] **M** *(2026-11-25, NPC-lus)* Elke wissel (~25 s per kramer) schakelt kort terug naar de AnimBP (single node kan niet
+      overvloeien); eerder genoteerd dat terugschakelen een nieuwe AnimBP aanmaakt. Meten op de Markt (csv, game thread)
+      of dat pieken geeft; zo ja, de AnimBP laten staan bij NPC's met AltAnimations, of wisselen alleen buiten beeld/ver weg.
+- [ ] **L** *(2026-11-25, NPC-lus)* De wissel kiest willekeurig uit 5 lussen, ook "armen over elkaar" midden in een praatje:
+      eenvoudige volgorde/gewichten per lus (praten vaker, armen over elkaar zelden en langer).
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek

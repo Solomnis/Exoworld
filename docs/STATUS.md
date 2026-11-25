@@ -1,6 +1,6 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-24 (sessie 43)
+**Laatst bijgewerkt:** 2026-11-25 (sessie 44)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Klaar
@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Verfijnronde 4:** de kramers op de Markt wisselen nu ongeveer elke 25 s van houding (praten, knikken,
+  uitleggen, armen over elkaar), en de keien hebben rondere randen (zie `docs/lookdev/keien_zacht_laag.jpg`). Kijk op een
+  werkdag rond 10 uur op de Markt (`ew.Weekday maandag`, `ew.Time 10`): ziet het wisselen er natuurlijk uit (geen schok)?
 - (2026-11-24) **Markerless mocap** (roadmap "Eigen animaties maken", laatste stap): voeg de mocap-plugin van Epic via Fab toe
   en maak een kort testfilmpje (bv. iemand die zwaait of een zwaard heft, telefoon op statief, heel lichaam in beeld).
   Daarna zet ik de pijplijn op.
@@ -366,6 +369,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44):** verfijnronde 4 klaar (C++ EWDailyRoutineComponent AltAnimations; editor apart
+`setup_landscape_material.py` en `setup_npcs.py --map hattem --quit`). Verfijn-teller 0. **Volgende:** het eerstvolgende
+open punt van fase 2 in de roadmap.
 **Stand 2026-11-23 (sessie 42, vervolg 2):** visuele review c1 (middengoot) klaar: `build_hattem_groundmask3.py` -> editor
 `setup_landscape_material.py`. **Volgende:** c2 (mest, stro, plassen bij putten), dan d/e. Verfijn-teller 3 (na het volgende
 afgeronde punt een verfijnronde).

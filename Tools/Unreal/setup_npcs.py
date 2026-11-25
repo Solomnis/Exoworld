@@ -601,7 +601,8 @@ def market_people(plan, stops, at, ground, home, kerk, water, herberg, markt):
     for k, (name, lk, spot, aisle, si) in enumerate(ml.vendor_spots()):
         vendor_stalls.add(si)
         thuis = home(8) if name == "Marktvrouw" else home(2 + 2 * k)
-        verkopen = {**w, "anim": VERKOPEN_ANIMS[k % len(VERKOPEN_ANIMS)], "look": look(aisle, 1.5)}
+        verkopen = {**w, "anim": VERKOPEN_ANIMS[k % len(VERKOPEN_ANIMS)], "look": look(aisle, 1.5),
+                    "alt": VERKOPEN_ANIMS, "alt_s": 25.0}
         new.append((name, lk, stops((5.5, thuis, "Thuis"), (6.75, spot, "Verkopen", verkopen), (MARKT_SLUIT, thuis, "Slapen"),
                                     (8.0, kerk, "Kerk", z), (11.0, thuis, "Thuis", z))))
         spawn[name] = at(*spot)
@@ -812,6 +813,11 @@ def main():
                     s.set_editor_property("animation", anim)
                 else:
                     log(f"animatie voor {act} niet gevonden: {anim_path}")
+            if opts.get("alt"):
+                # afwisselen (verfijnronde 4, 2026-11-24): extra lussen naast 'anim', ongeveer elke 'alt_s' seconden
+                alts = [a for a in (unreal.load_asset(pth) for pth in opts["alt"] if pth != anim_path) if a]
+                s.set_editor_property("alt_animations", alts)
+                s.set_editor_property("alt_seconds", float(opts.get("alt_s", 30.0)))
             rs.append(s)
         routine.set_editor_property("stops", rs)
         n += 1

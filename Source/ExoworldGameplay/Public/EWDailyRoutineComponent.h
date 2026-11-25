@@ -62,6 +62,15 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TObjectPtr<class UAnimSequenceBase> Animation = nullptr;
 
+	/** Extra animaties om af te wisselen met Animation (verfijnronde 4, 2026-11-24: kramers speelden de hele dag één lus).
+	 *  Ongeveer elke AltSeconds een andere (willekeurig, nooit twee keer dezelfde achter elkaar). Leeg = alleen Animation. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	TArray<TObjectPtr<class UAnimSequenceBase>> AltAnimations;
+
+	/** Gemiddelde duur per animatie bij afwisselen (s); de echte duur is 60-140 % hiervan. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine", meta = (Units = "s"))
+	float AltSeconds = 30.f;
+
 	/** Animatie (lus) als de NPC hier op een bank zit (bijv. drinken aan tafel); leeg = de gewone zit-loop. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TObjectPtr<class UAnimSequenceBase> SeatedAnimation = nullptr;
@@ -261,6 +270,9 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> ActivitySeq;
 	double ActivityStartTime = 0.0;
+	/** Volgende wissel naar een andere animatie (AltAnimations); 0 = niet wisselen. */
+	double NextAltSwitch = 0.0;
+	void MaybeSwitchActivityAnim();
 	bool bArrived = false;
 	/** De lopende beweging gaat naar het (geprojecteerde) einddoel, niet naar een tussendoel. */
 	bool bFinalLeg = false;

@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44: verfijnronde 4 (in /loop)
+- Vorige sessie stopte op de weeklimiet midden in de ronde (C++ en scripts geschreven, niet gebouwd); nu gebouwd en getest.
+- Kramers: `AltAnimations`/`AltSeconds` per stop; wissel = AnimBP terug + `PlaySlotAnimationAsDynamicMontage` (0,5 s
+  blend), daarna weer single node. Log (Verbose): `-LogCmds="LogExoworld Verbose"`, regel "wisselt naar".
+- Keien: zachtere hoogtekaart (`_dispsoft_2k`, magick blur 0x4) in setup_landscape_material.py.
+- Opnieuw: build -> editor `setup_landscape_material.py;QUIT_EDITOR` -> los editor `setup_npcs.py --map hattem --quit`.
+
 ## 2026-11-24 — Sessie 43 (vervolg 8): verwering op rekwisieten opgelost (in /loop)
 - Debug: M_EW_DebugVC (onverlicht, emissive = VertexColor) tijdelijk op kar en huis (overrides opgeslagen met
   `actor.modify()`, daarna weer weg): vertexkleuren komen goed aan. Conclusie: de verwering zelf is voor gevels subtiel.
