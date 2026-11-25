@@ -4,6 +4,22 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45: gevoelens NPC's stap 2, UEWFeelingsComponent (in /loop)
+- Nieuw: `Source/ExoworldGameplay/{Public,Private}/EWFeelingsComponent.*`, tests `Private/Tests/EWFeelingsTests.cpp`
+  (`Run-Tests.ps1 -Filter Exoworld.Feelings`), save-versie 6 (`FEWSavedNPC::Feelings`, gevuld in
+  `UEWDailyRoutineComponent::CaptureRecord`), `setup_npcs.py` zet component "Feelings" op BP_EW_NPC
+  (`-EWExec="py @Tools/Unreal/setup_npcs.py --map hattem --quit"`).
+- Speltest: `-ExecCmds="ew.After 15 ew.Time 5 120,ew.After 105 ew.NPCFeel,..."` (1 speluur = 30 s), log grep `[EW] gevoel`.
+  Eerste run: om 23 uur bijna iedereen grumpy (honger gem. 0,08: maar 13 van 35 dagritmes hebben een eetstop) ->
+  Thuis = ook ontbijt/avondeten (+0,3), Eten +0,6; NewDecay 0,0025/u (het onderzoek schreef "per uur" maar bedoelde een
+  saaie week 0,8 -> 0,4). Tweede run: overdag 0,36-0,70, om 23 uur mediaan 0,26 (moe + honger voor het slapen).
+  ew.Save/ew.Load midden in de run: waarden na laden gelijk.
+- **Les:** tempo 600 (1 speluur = 6 s) is onbruikbaar voor gevoelens: NPC's komen nooit aan (onderweg = geen activiteit).
+  Ook bij 120 is 12-19 van 35 onderweg; voor tunen een simulatiecommando (verfijnpunt).
+- **Les:** onbekende activiteitsnamen (Deel, Mest, Tol ...) stonden niet in het ontwerp; `DefaultActivity` = licht werk.
+  Alle namen: grep de tuples in setup_npcs.py.
+- Actorlabels (`EWNPC_Smid`) zijn in `-game` met de editor-binaries leesbaar (`GetActorLabel`, WITH_EDITOR).
+
 ## 2026-11-25 — Sessie 44 (vervolg 9): regenkringen in plassen, mislukt en hersteld (in /loop)
 - Pakketfuncties uitgelezen met een editorscript (FunctionInput/Output/texturen): AnimatedPuddleNormalMapMF en
   WetMaterialWithSlidingDropsMF hebben geen ingangen.

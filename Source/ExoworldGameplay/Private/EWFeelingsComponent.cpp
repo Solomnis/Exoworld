@@ -1,0 +1,571 @@
+#include "EWFeelingsComponent.h"
+
+#include "EWDailyRoutineComponent.h"
+#include "EWPopulationSubsystem.h"
+#include "EWSaveGame.h"
+#include "EWSaveSubsystem.h"
+#include "EWTimeWeatherSubsystem.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "ExoworldCore.h"
+#include "GameFramework/Pawn.h"
+#include "HAL/IConsoleManager.h"
+
+namespace
+{
+	FEWFeelingActivity MakeAct(const TCHAR* Name, EEWNeed Need)
+	{
+		FEWFeelingActivity A;
+		A.Activity = FName(Name);
+		A.Need = Need;
+		return A;
+	}
+
+	/** Deel van het verschil dat na Dt uur weg is, als per uur Rate van het verschil verdwijnt. */
+	float Approach(float Rate, float Dt)
+	{
+		return 1.f - FMath::Pow(1.f - FMath::Clamp(Rate, 0.f, 1.f), Dt);
+	}
+
+	const TCHAR* NeedName(EEWNeed Need)
+	{
+		switch (Need)
+		{
+		case EEWNeed::Fullness: return TEXT("fullness");
+		case EEWNeed::NeedEnergy: return TEXT("energy");
+		case EEWNeed::Wonder: return TEXT("wonder");
+		case EEWNeed::Joy: return TEXT("joy");
+		case EEWNeed::NeedCalm: return TEXT("calm");
+		default: return TEXT("-");
+		}
+	}
+}
+
+UEWFeelingsComponent::UEWFeelingsComponent()
+{
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.TickInterval = 1.f;
+
+	// Startwaarden per activiteit uit het dagritme (GEVOELENS_NPC.md §3.1); per speluur, *OnStart eenmalig.
+	auto Add = [this](FEWFeelingActivity A) { Activities.Add(A); return &Activities.Last(); };
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Slapen"), EEWNeed::NeedEnergy));
+		A->Rest = 0.12f; A->bSleep = true; A->bIndoors = true; A->BaseReward = 0.1f;
+	}
+	{
+		// thuis = ook ontbijt of avondeten (de meeste dagritmes hebben maar één of geen eetstop; test 2026-11-25: om 23 uur
+		// gemiddeld honger 0,08)
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Thuis"), EEWNeed::NeedCalm));
+		A->HungerOnStart = 0.3f; A->Rest = 0.02f; A->Calm = 0.05f; A->bIndoors = true; A->BaseReward = 0.1f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Eten"), EEWNeed::Fullness));
+		A->HungerOnStart = 0.6f; A->Company = 0.05f; A->bIndoors = true; A->BaseReward = 0.3f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Drinken"), EEWNeed::Joy));
+		A->HungerOnStart = 0.15f; A->Company = 0.15f; A->bIndoors = true; A->BaseReward = 0.3f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Praten"), EEWNeed::Joy));
+		A->Company = 0.15f; A->BaseReward = 0.3f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Rondhangen"), EEWNeed::Joy));
+		A->Company = 0.05f; A->BaseReward = 0.1f;
+	}
+	for (const TCHAR* Name : { TEXT("Markt"), TEXT("Kopen") })
+	{
+		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::Wonder));
+		A->Company = 0.1f; A->NewThings = 0.05f; A->BaseReward = 0.2f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Verkopen"), EEWNeed::Joy));
+		A->Company = 0.1f; A->Make = 0.05f; A->WorkReward = 0.3f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Kerk"), EEWNeed::NeedCalm));
+		A->bDuty = true; A->CalmOnStart = 0.05f; A->Calm = 0.1f; A->Company = 0.05f; A->bIndoors = true; A->BaseReward = 0.2f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Werken"), EEWNeed::Joy));
+		A->Make = 0.2f; A->WorkReward = 0.5f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Smeden"), EEWNeed::Joy));
+		A->Make = 0.2f; A->bHeavy = true; A->bIndoors = true; A->WorkReward = 0.5f;   // het smidsvuur houdt warm
+	}
+	for (const TCHAR* Name : { TEXT("Zagen"), TEXT("Schoffelen"), TEXT("Scheppen"), TEXT("Metselen") })
+	{
+		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::Joy));
+		A->Make = 0.2f; A->bHeavy = true; A->WorkReward = 0.5f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Vegen"), EEWNeed::Joy));
+		A->Make = 0.1f; A->Calm = 0.02f; A->WorkReward = 0.3f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Wacht"), EEWNeed::NeedCalm));
+		A->bDuty = true; A->Company = 0.02f; A->WorkReward = 0.2f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Schieten"), EEWNeed::Joy));
+		A->Make = 0.1f; A->Company = 0.1f; A->NewThings = 0.05f; A->BaseReward = 0.3f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Wandelen"), EEWNeed::Wonder));
+		A->NewThings = 0.1f; A->BaseReward = 0.2f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Kijken"), EEWNeed::Wonder));
+		A->NewThings = 0.05f; A->Company = 0.05f; A->BaseReward = 0.2f;
+	}
+	{
+		FEWFeelingActivity* A = Add(MakeAct(TEXT("Pauze"), EEWNeed::Joy));
+		A->Rest = 0.02f; A->Company = 0.05f; A->BaseReward = 0.1f;
+	}
+	// zwaar werk op de boerderij en de werf
+	for (const TCHAR* Name : { TEXT("Mest"), TEXT("Hout"), TEXT("Stenen"), TEXT("Balken"), TEXT("Kraan"), TEXT("Timmeren") })
+	{
+		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::Joy));
+		A->Make = 0.2f; A->bHeavy = true; A->WorkReward = 0.5f;
+	}
+	// licht werk
+	for (const TCHAR* Name : { TEXT("Wieden"), TEXT("Water"), TEXT("Voeren"), TEXT("Deel"), TEXT("Hoeden"), TEXT("Fruit") })
+	{
+		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::Joy));
+		A->Make = 0.15f; A->WorkReward = 0.4f;
+	}
+	// wacht en tol: plicht
+	for (const TCHAR* Name : { TEXT("Tol"), TEXT("Dijkpoort"), TEXT("Molentoren") })
+	{
+		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::NeedCalm));
+		A->bDuty = true; A->Company = 0.02f; A->WorkReward = 0.2f;
+	}
+	DefaultActivity = MakeAct(TEXT("Overig"), EEWNeed::Joy);
+	DefaultActivity.Make = 0.1f;
+	DefaultActivity.WorkReward = 0.3f;
+}
+
+const FEWFeelingActivity* UEWFeelingsComponent::FindActivity(FName Activity) const
+{
+	if (Activity.IsNone())
+	{
+		return nullptr;
+	}
+	const FEWFeelingActivity* Found = Activities.FindByPredicate([Activity](const FEWFeelingActivity& A) { return A.Activity == Activity; });
+	return Found ? Found : &DefaultActivity;
+}
+
+float UEWFeelingsComponent::GetNeed(EEWNeed Need) const
+{
+	const FEWFeelingsState& S = State;
+	switch (Need)
+	{
+	case EEWNeed::Fullness: return S.Hunger;
+	case EEWNeed::NeedEnergy: return 0.65f * S.Rest + 0.2f * S.Hunger + 0.15f * S.Warmth;
+	case EEWNeed::Wonder: return S.NewThings;
+	case EEWNeed::Joy: return 0.45f * S.JoyStock + 0.2f * S.Company + 0.2f * S.Make + 0.15f * S.Esteem;
+	case EEWNeed::NeedCalm: return FMath::Min3(S.FactorCalm, S.Safety, 0.5f + 0.5f * S.Warmth);
+	default: return 0.f;
+	}
+}
+
+const TCHAR* UEWFeelingsComponent::MoodLabel(float Mood)
+{
+	return Mood < 0.2f ? TEXT("grumpy") : Mood < 0.4f ? TEXT("knorrig") : Mood < 0.6f ? TEXT("gewoon") : Mood < 0.8f ? TEXT("tevreden") : TEXT("chuffed");
+}
+
+const TCHAR* UEWFeelingsComponent::EnergyLabel(float Energy)
+{
+	return Energy < 0.2f ? TEXT("flat") : Energy < 0.4f ? TEXT("moe") : Energy < 0.6f ? TEXT("gewoon") : Energy < 0.8f ? TEXT("wakker") : TEXT("buzzing");
+}
+
+FName UEWFeelingsComponent::MakeMemoryKey(EEWNeed Need, FName Activity, FName Zone, FName CompanyKind)
+{
+	return FName(*FString::Printf(TEXT("%s|%s|%s|%s"), NeedName(Need), *Activity.ToString(), *Zone.ToString(), *CompanyKind.ToString()));
+}
+
+float UEWFeelingsComponent::GetRepeatFactor(FName Key, double NowHour, float Calm) const
+{
+	const FEWDopamineMemory* Mem = State.Memory.FindByPredicate([Key](const FEWDopamineMemory& M) { return M.Key == Key; });
+	if (!Mem || NowHour - Mem->LastHour >= OriginalAfterHours)
+	{
+		// origineel: tot OriginalFactor, maar alleen als de NPC rustig genoeg is (Berlyne-rem: bang = geen nieuwsgierigheid)
+		return 1.f + (OriginalFactor - 1.f) * FMath::Clamp((Calm - 0.2f) / 0.4f, 0.f, 1.f);
+	}
+	const float H = Mem->H * FMath::Pow(0.5f, static_cast<float>(FMath::Max(NowHour - Mem->LastHour, 0.0)) / RecoveryHalfLifeHours);
+	const float S = 1.f - FMath::Exp(-H / FMath::Max(RepeatScale, 0.01f));
+	return 1.f - (1.f - RepeatMinFactor) * S;
+}
+
+float UEWFeelingsComponent::GetExpectedDopamine(FName Activity, FName Zone, FName CompanyKind) const
+{
+	const FEWFeelingActivity* A = FindActivity(Activity);
+	if (!A)
+	{
+		return 0.f;
+	}
+	const float Base = FMath::Max(A->BaseReward, A->WorkReward);
+	return Base * GetRepeatFactor(MakeMemoryKey(A->Need, Activity, Zone, CompanyKind), State.LastHour, GetNeed(EEWNeed::NeedCalm));
+}
+
+float UEWFeelingsComponent::Reward(EEWNeed Need, FName Activity, float Base, double NowHour)
+{
+	const FName Key = MakeMemoryKey(Need, Activity, CurrentZone, CurrentCompany);
+	const float Calm = GetNeed(EEWNeed::NeedCalm);
+	const float M = GetRepeatFactor(Key, NowHour, Calm);
+
+	FEWDopamineMemory* Mem = State.Memory.FindByPredicate([Key](const FEWDopamineMemory& X) { return X.Key == Key; });
+	const bool bOriginal = !Mem || NowHour - Mem->LastHour >= OriginalAfterHours;
+	if (!Mem)
+	{
+		Mem = &State.Memory.AddDefaulted_GetRef();
+		Mem->Key = Key;
+	}
+	else
+	{
+		Mem->H *= FMath::Pow(0.5f, static_cast<float>(FMath::Max(NowHour - Mem->LastHour, 0.0)) / RecoveryHalfLifeHours);
+	}
+	Mem->H += 1.f;
+	Mem->LastHour = NowHour;
+
+	// De need zelf is al gevuld (HungerOnStart enz., onafhankelijk van m). Dopamine: joy-voorraad, energy-piek, nieuwheid.
+	const float D = Base * M;
+	State.JoyStock = FMath::Clamp(State.JoyStock + 0.5f * D, 0.f, 1.f);
+	State.RecentDopamine = FMath::Clamp(State.RecentDopamine + D, 0.f, 2.f);
+	if (bOriginal)
+	{
+		State.NewThings = FMath::Clamp(State.NewThings + 0.3f, 0.f, 1.f);
+	}
+	LastDopamine = D;
+	LastFactor = M;
+	PruneMemory(NowHour);
+	return D;
+}
+
+void UEWFeelingsComponent::PruneMemory(double NowHour)
+{
+	State.Memory.RemoveAll([this, NowHour](const FEWDopamineMemory& M)
+	{
+		const double Age = NowHour - M.LastHour;
+		return Age > 336.0 && M.H * FMath::Pow(0.5f, static_cast<float>(Age) / RecoveryHalfLifeHours) < 0.05f;
+	});
+	constexpr int32 MaxKeys = 60;
+	if (State.Memory.Num() > MaxKeys)
+	{
+		State.Memory.Sort([](const FEWDopamineMemory& A, const FEWDopamineMemory& B) { return A.LastHour > B.LastHour; });
+		State.Memory.SetNum(MaxKeys);
+	}
+}
+
+void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName CompanyKind, double NowHour)
+{
+	// vorige activiteit afsluiten: werk dat lang genoeg duurde is "af" (beloning + wat aanzien)
+	if (const FEWFeelingActivity* Prev = FindActivity(CurrentActivity))
+	{
+		if (Prev->WorkReward > 0.f && NowHour - ActivityStartHour >= MinHoursForWork)
+		{
+			Reward(Prev->Need, CurrentActivity, Prev->WorkReward, NowHour);
+			State.Esteem = FMath::Clamp(State.Esteem + EsteemPerWork, 0.f, 1.f);
+		}
+	}
+
+	CurrentActivity = Activity;
+	CurrentZone = Zone;
+	CurrentCompany = CompanyKind;
+	ActivityStartHour = NowHour;
+	LastDopamine = 0.f;
+	LastFactor = 1.f;
+
+	const FEWFeelingActivity* A = FindActivity(Activity);
+	if (!A)
+	{
+		return;
+	}
+	State.Hunger = FMath::Clamp(State.Hunger + A->HungerOnStart, 0.f, 1.f);
+	const float DutyScale = A->bDuty ? 2.f * UberIch : 1.f;
+	State.FactorCalm = FMath::Clamp(State.FactorCalm + A->CalmOnStart * DutyScale, 0.f, 1.f);
+	if (A->BaseReward > 0.f)
+	{
+		Reward(A->Need, Activity, A->BaseReward, NowHour);
+	}
+}
+
+void UEWFeelingsComponent::ApplyFright(float Amount)
+{
+	State.Safety = FMath::Clamp(State.Safety - Amount, 0.f, 1.f);
+	State.FactorCalm = FMath::Clamp(State.FactorCalm - 0.5f * Amount, 0.f, 1.f);
+}
+
+void UEWFeelingsComponent::Advance(double Hours, float Light, float Wet)
+{
+	while (Hours > 1e-4)
+	{
+		const float Dt = static_cast<float>(FMath::Min(Hours, 1.0));
+		Step(Dt, Light, Wet);
+		Hours -= Dt;
+	}
+}
+
+void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
+{
+	FEWFeelingsState& S = State;
+	const FEWFeelingActivity* A = FindActivity(CurrentActivity);
+	const bool bSleep = A && A->bSleep;
+	const float DutyScale = A && A->bDuty ? 2.f * UberIch : 1.f;
+
+	// ---- factoren (§3.1) ----
+	S.Hunger -= (bSleep ? HungerDecayAsleep : HungerDecayAwake) * Dt;
+	S.Rest += (A && A->Rest > 0.f ? A->Rest : -(A && A->bHeavy ? RestDecayHeavy : RestDecayAwake)) * Dt;
+	S.Company += (A && A->Company > 0.f ? A->Company : -CompanyDecay) * Dt;
+	S.NewThings += (A && A->NewThings > 0.f ? A->NewThings : -NewDecay) * Dt;
+	S.Make += (A && A->Make > 0.f ? A->Make : -MakeDecay) * Dt;
+	S.FactorCalm += FMath::Clamp(CalmBase - S.FactorCalm, -CalmRecovery * Dt, CalmRecovery * Dt);
+	if (A)
+	{
+		S.FactorCalm += (RoutineCalm + A->Calm * DutyScale) * Dt;
+	}
+	if (A && A->bIndoors)
+	{
+		S.Warmth += WarmthIndoorGain * Dt;
+	}
+	else
+	{
+		const float Night = Light < 0.1f ? 0.02f : 0.f;
+		S.Warmth -= (FMath::Lerp(WarmthOutdoorDecay, WarmthRainDecay, FMath::Clamp(Wet, 0.f, 1.f)) + Night) * Dt;
+	}
+	S.Safety += SafetyRecovery * Dt;
+	S.Esteem -= EsteemDecay * Dt;
+	S.JoyStock += (JoyBase - S.JoyStock) * Approach(JoyStockDecay, Dt);
+	S.RecentDopamine *= FMath::Pow(0.5f, Dt / FMath::Max(RecentDopamineHalfLife, 0.01f));
+
+	for (float* F : { &S.Hunger, &S.Rest, &S.FactorCalm, &S.Company, &S.NewThings, &S.Make, &S.Warmth, &S.Safety, &S.Esteem, &S.JoyStock })
+	{
+		*F = FMath::Clamp(*F, 0.f, 1.f);
+	}
+
+	// ---- mood en energy (§3.2) ----
+	const float F = GetNeed(EEWNeed::Fullness);
+	const float E = GetNeed(EEWNeed::NeedEnergy);
+	const float W = GetNeed(EEWNeed::Wonder);
+	const float J = GetNeed(EEWNeed::Joy);
+	const float C = GetNeed(EEWNeed::NeedCalm);
+
+	float TargetMood = 0.25f * F + 0.2f * E + 0.15f * W + 0.2f * J + 0.2f * C
+		- 0.5f * FMath::Max(0.f, 0.3f - FMath::Min3(F, E, C))     // Maslow: een lege basisbehoefte trekt hard omlaag
+		+ 0.1f * MoodBase;
+	TargetMood = FMath::Clamp(TargetMood, 0.f, 1.f);
+	S.Mood += (TargetMood - S.Mood) * Approach(MoodRate, Dt);
+
+	float TargetEnergy = 0.5f * E + 0.2f * (1.f - C) + 0.2f * FMath::Min(S.RecentDopamine, 1.f) + 0.1f * FMath::Clamp(Light, 0.f, 1.f);
+	if (bSleep)
+	{
+		TargetEnergy = 0.05f;   // slapend: plat, hoe uitgerust ook
+	}
+	S.AxisEnergy += (FMath::Clamp(TargetEnergy, 0.f, 1.f) - S.AxisEnergy) * Approach(EnergyRate, Dt);
+	S.Mood = FMath::Clamp(S.Mood, 0.f, 1.f);
+	S.AxisEnergy = FMath::Clamp(S.AxisEnergy, 0.f, 1.f);
+}
+
+double UEWFeelingsComponent::GetNowHour() const
+{
+	const UEWTimeWeatherSubsystem* TW = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+	return TW ? TW->GetDayOfYear() * 24.0 + TW->GetTimeOfDay() : 0.0;
+}
+
+FName UEWFeelingsComponent::ComputeZone() const
+{
+	// grove plek: de stop (als hij daar is), anders waar hij staat, op een wereldraster
+	FVector P = GetOwner()->GetActorLocation();
+	if (const UEWDailyRoutineComponent* R = Routine.Get())
+	{
+		if (R->HasArrived() && R->Stops.IsValidIndex(R->GetActiveStop()))
+		{
+			P = R->Stops[R->GetActiveStop()].Location;
+		}
+	}
+	const int32 X = FMath::FloorToInt(P.X / ZoneCellSize);
+	const int32 Y = FMath::FloorToInt(P.Y / ZoneCellSize);
+	return FName(*FString::Printf(TEXT("Z%d_%d"), X, Y));
+}
+
+FName UEWFeelingsComponent::ComputeCompany() const
+{
+	const FVector P = GetOwner()->GetActorLocation();
+	bool bOthers = false;
+	for (TActorIterator<APawn> It(GetWorld()); It; ++It)
+	{
+		if (*It == GetOwner() || FVector::DistSquared(It->GetActorLocation(), P) > FMath::Square(CompanyRadius))
+		{
+			continue;
+		}
+		if (It->IsPlayerControlled())
+		{
+			return TEXT("speler");
+		}
+		bOthers = true;
+	}
+	return bOthers ? FName(TEXT("anderen")) : FName(TEXT("alleen"));
+}
+
+void UEWFeelingsComponent::RandomizeStart()
+{
+	if (!bRandomizeStart)
+	{
+		return;
+	}
+	FRandomStream Rng(static_cast<int32>(GetTypeHash(GetOwner()->GetName())));
+	FEWFeelingsState& S = State;
+	for (float* F : { &S.Hunger, &S.Rest, &S.Company, &S.NewThings, &S.Make, &S.JoyStock })
+	{
+		*F = FMath::Clamp(*F + Rng.FRandRange(-0.15f, 0.15f), 0.f, 1.f);
+	}
+	S.FactorCalm = CalmBase;
+	S.Mood = FMath::Clamp(0.5f + 0.1f * MoodBase + Rng.FRandRange(-0.1f, 0.1f), 0.f, 1.f);
+}
+
+void UEWFeelingsComponent::SeedRoutineMemory(double NowHour)
+{
+	const UEWDailyRoutineComponent* R = Routine.Get();
+	if (!R)
+	{
+		return;
+	}
+	// ~1x per dag hetzelfde: evenwicht h ~ 3,9 (m ~ 0,54, GEVOELENS_NPC.md §3.4); gezelschap onbekend: beide soorten
+	for (const FEWRoutineStop& Stop : R->Stops)
+	{
+		const FEWFeelingActivity* A = FindActivity(Stop.Activity);
+		if (!A)
+		{
+			continue;
+		}
+		const FName Zone(*FString::Printf(TEXT("Z%d_%d"), FMath::FloorToInt(Stop.Location.X / ZoneCellSize), FMath::FloorToInt(Stop.Location.Y / ZoneCellSize)));
+		for (const TCHAR* Company : { TEXT("alleen"), TEXT("anderen") })
+		{
+			const FName Key = MakeMemoryKey(A->Need, Stop.Activity, Zone, FName(Company));
+			if (!State.Memory.ContainsByPredicate([Key](const FEWDopamineMemory& M) { return M.Key == Key; }))
+			{
+				FEWDopamineMemory& M = State.Memory.AddDefaulted_GetRef();
+				M.Key = Key;
+				M.H = 3.9f;
+				M.LastHour = NowHour - 20.0;
+			}
+		}
+	}
+}
+
+void UEWFeelingsComponent::BeginPlay()
+{
+	Super::BeginPlay();
+	Routine = GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>();
+	// ticks spreiden over de NPC's
+	PrimaryComponentTick.TickInterval = FMath::FRandRange(0.8f, 1.2f);
+}
+
+void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	const UEWTimeWeatherSubsystem* TW = GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>();
+	if (!TW)
+	{
+		return;
+	}
+	const double Now = GetNowHour();
+
+	if (!bStarted)
+	{
+		// net als het dagritme: na ew.Load eerst de klok laten terugzetten (hooguit 5 s)
+		const UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this);
+		StartWait += DeltaTime;
+		if (Saves && Saves->HasPendingClock() && StartWait < 5.f)
+		{
+			return;
+		}
+		bStarted = true;
+		const UEWPopulationSubsystem* Population = UEWPopulationSubsystem::Get(this);
+		const FEWSavedNPC* Record = Population ? Population->FindRecord(UEWPopulationSubsystem::MakeKey(GetOwner())) : nullptr;
+		if (!bRestored && Record && Record->bHasFeelings)
+		{
+			SetState(Record->Feelings);
+		}
+		if (!bRestored || State.LastHour <= 0.0)
+		{
+			RandomizeStart();
+			SeedRoutineMemory(Now);
+			State.LastHour = Now;
+		}
+		UE_LOG(LogExoworld, Verbose, TEXT("[EW] gevoel %s: %s"), *GetOwner()->GetName(), bRestored ? TEXT("teruggezet") : TEXT("nieuw"));
+	}
+
+	// welke activiteit: alleen als hij er is (onderweg = geen activiteit)
+	const UEWDailyRoutineComponent* R = Routine.Get();
+	const FName Activity = R && R->HasArrived() ? R->GetActivity() : NAME_None;
+	if (Activity != CurrentActivity)
+	{
+		BeginActivity(Activity, Activity.IsNone() ? NAME_None : ComputeZone(), Activity.IsNone() ? NAME_None : ComputeCompany(), Now);
+	}
+
+	double Elapsed = Now - State.LastHour;
+	if (Elapsed < -12.0)
+	{
+		Elapsed += 365.0 * 24.0;   // jaarwisseling
+	}
+	if (Elapsed < 0.0 || Elapsed > 24.0 * 30.0)
+	{
+		State.LastHour = Now;      // klok teruggezet of onzin: niet inhalen
+		return;
+	}
+	if (Elapsed >= UpdateStepHours)
+	{
+		const float Light = FMath::Clamp((TW->GetSunElevation() + 6.f) / 12.f, 0.f, 1.f);
+		const EEWWeather Weather = TW->GetWeather();
+		const float Wet = Weather == EEWWeather::Storm ? 1.f : Weather == EEWWeather::Regen ? 0.6f : 0.f;
+		Advance(FMath::Min(Elapsed, static_cast<double>(MaxCatchUpHours)), Light, Wet);
+		State.LastHour = Now;
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
+	TEXT("ew.NPCFeel"),
+	TEXT("ew.NPCFeel [naamdeel] - logt de gevoelens van NPC's: mood/energy, needs, factoren, laatste dopamine, geheugen."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		const FString Filter = Args.Num() > 0 ? Args[0] : FString();
+		int32 N = 0;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			const UEWFeelingsComponent* Fe = It->FindComponentByClass<UEWFeelingsComponent>();
+			if (!Fe || (!Filter.IsEmpty() && !It->GetName().Contains(Filter)
+#if WITH_EDITOR
+				&& !It->GetActorLabel().Contains(Filter)
+#endif
+				))
+			{
+				continue;
+			}
+			++N;
+			const FEWFeelingsState& S = Fe->GetState();
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel().IsEmpty() ? It->GetName() : It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f)"),
+				*Name, S.Mood, UEWFeelingsComponent::MoodLabel(S.Mood), S.AxisEnergy, UEWFeelingsComponent::EnergyLabel(S.AxisEnergy),
+				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f"), *Name,
+				Fe->GetNeed(EEWNeed::Fullness), Fe->GetNeed(EEWNeed::NeedEnergy), Fe->GetNeed(EEWNeed::Wonder), Fe->GetNeed(EEWNeed::Joy),
+				Fe->GetNeed(EEWNeed::NeedCalm));
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   factoren hunger %.2f rest %.2f calm %.2f company %.2f new %.2f make %.2f warmte %.2f veilig %.2f aanzien %.2f joyvoorraad %.2f"),
+				*Name, S.Hunger, S.Rest, S.FactorCalm, S.Company, S.NewThings, S.Make, S.Warmth, S.Safety, S.Esteem, S.JoyStock);
+			TArray<FEWDopamineMemory> Mem = S.Memory;
+			Mem.Sort([](const FEWDopamineMemory& A, const FEWDopamineMemory& B) { return A.LastHour > B.LastHour; });
+			for (int32 i = 0; i < FMath::Min(3, Mem.Num()); ++i)
+			{
+				UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   geheugen %s h %.1f, x%.2f nu"), *Name, *Mem[i].Key.ToString(), Mem[i].H,
+					Fe->GetRepeatFactor(Mem[i].Key, S.LastHour, Fe->GetNeed(EEWNeed::NeedCalm)));
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] %d NPC's met gevoelens"), N);
+	}));

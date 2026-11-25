@@ -1,0 +1,298 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "EWFeelingsComponent.generated.h"
+
+class UEWDailyRoutineComponent;
+
+/** De needs (behoeftes) uit het ontwerp van de gebruiker (GEVOELENS_NPC.md §0). */
+UENUM(BlueprintType)
+enum class EEWNeed : uint8
+{
+	Fullness,
+	NeedEnergy,
+	Wonder,
+	Joy,
+	NeedCalm,
+	None
+};
+
+/**
+ * Wat een activiteit uit het dagritme (FEWRoutineStop::Activity) met de factoren doet. Alle getallen per speluur, behalve
+ * de *OnStart-waarden (eenmalig bij het begin) en BaseReward (dopamine-basis, GEVOELENS_NPC.md §3.4).
+ */
+USTRUCT(BlueprintType)
+struct FEWFeelingActivity
+{
+	GENERATED_BODY()
+
+	/** Naam zoals in het dagritme (Slapen, Eten, Werken, Markt, Kerk ...). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	FName Activity;
+
+	/** De need die deze activiteit vooral vult (sleutel in het dopaminegeheugen). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	EEWNeed Need = EEWNeed::None;
+
+	/** Dopamine-basis bij het begin (maaltijd 0,3, gesprek 0,3, iets nieuws 0,3); voor werk telt WorkReward bij het einde. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float BaseReward = 0.f;
+
+	/** Dopamine-basis als het werkstuk af is (de activiteit duurde minstens MinHoursForWork). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float WorkReward = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float HungerOnStart = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float CalmOnStart = 0.f;
+
+	/** Plicht of geloof vervuld (kerk): CalmOnStart en Calm schalen met het Über-Ich-gewicht (x 2 * UberIch). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	bool bDuty = false;
+
+	/** Per speluur bij de factor opgeteld; 0 = gewoon verval van die factor. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float Rest = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float Company = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float Make = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float NewThings = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	float Calm = 0.f;
+
+	/** Binnen (dak boven het hoofd, vuur): warmte stijgt in plaats van te dalen. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	bool bIndoors = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	bool bSleep = false;
+
+	/** Zwaar werk: rest zakt sneller (smeden, zagen, scheppen). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens")
+	bool bHeavy = false;
+};
+
+/** Eén sleutel in het dopaminegeheugen: need + handeling + plek + gezelschap (GEVOELENS_NPC.md §3.4). */
+USTRUCT()
+struct FEWDopamineMemory
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	FName Key;
+
+	/** Aantal recente herhalingen (halveert elke RecoveryHalfLifeHours). */
+	UPROPERTY()
+	float H = 0.f;
+
+	/** Speluur (DayOfYear*24 + uur) van de laatste keer. */
+	UPROPERTY()
+	double LastHour = 0.0;
+};
+
+/** Bewaarde toestand van de gevoelens (gaat mee in FEWSavedNPC). */
+USTRUCT()
+struct FEWFeelingsState
+{
+	GENERATED_BODY()
+
+	/** Factoren 0-1 (1 = verzadigd): hunger, rest, calm, company, something new, urge to make, warmte, veiligheid, aanzien. */
+	UPROPERTY() float Hunger = 0.7f;
+	UPROPERTY() float Rest = 0.8f;
+	UPROPERTY() float FactorCalm = 0.7f;
+	UPROPERTY() float Company = 0.5f;
+	UPROPERTY() float NewThings = 0.5f;
+	UPROPERTY() float Make = 0.5f;
+	UPROPERTY() float Warmth = 0.7f;
+	UPROPERTY() float Safety = 1.f;
+	UPROPERTY() float Esteem = 0.5f;
+
+	/** Joy-voorraad (gevuld door dopamine, zakt naar de basis). */
+	UPROPERTY() float JoyStock = 0.4f;
+	/** Recente dopamine (korte energy-piek). */
+	UPROPERTY() float RecentDopamine = 0.f;
+
+	/** De twee assen: mood grumpy (0) - chuffed (1), energy flat (0) - buzzing (1). */
+	UPROPERTY() float Mood = 0.5f;
+	UPROPERTY() float AxisEnergy = 0.5f;
+
+	/** Speluur van de laatste bijwerking; 0 = nog nooit. */
+	UPROPERTY() double LastHour = 0.0;
+
+	UPROPERTY() TArray<FEWDopamineMemory> Memory;
+};
+
+/**
+ * Gevoelens van een NPC (roadmap fase 3 "Gevoelens voor NPC's", stap 2; ontwerp docs/research/GEVOELENS_NPC.md §3.1-3.4,
+ * met de extra's warmte, veiligheid en aanzien uit §4, DECISIONS 2026-11-24).
+ *
+ * - Factoren (0-1) lopen leeg of vullen per speluur, volgens de activiteit van het dagritme (UEWDailyRoutineComponent).
+ * - Needs volgen uit de factoren; mood en energy volgen traag uit de needs (§3.2).
+ * - Dopamine: elke nieuwe activiteit geeft een beloning BaseReward * m. m zakt geleidelijk van 1 naar 1/7 bij herhaling
+ *   van dezelfde sleutel (need|activiteit|plek|gezelschap) en herstelt (halveert per 72 u); een sleutel die 7 dagen niet
+ *   gedaan is geeft één keer 2x (alleen als de NPC rustig genoeg is). De need zelf wordt altijd gevuld; dopamine gaat naar
+ *   de joy-voorraad, de korte energy-piek en (stap 3) de voorkeur bij de keuze (GetExpectedDopamine).
+ * - Bijwerken in stapjes speltijd (UpdateStepHours), niet per frame; tikt ~1x per seconde.
+ * - Opslaan: via het populatiesubsystem (FEWSavedNPC::Feelings), net als de plek van de NPC.
+ * Console: ew.NPCFeel [naamdeel].
+ */
+UCLASS(ClassGroup = Exoworld, meta = (BlueprintSpawnableComponent))
+class EXOWORLDGAMEPLAY_API UEWFeelingsComponent : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:
+	UEWFeelingsComponent();
+
+	// ---- persoonlijkheid ----
+
+	/** Basisstemming -1 (somber) tot +1 (opgewekt); schuift mood met 0,1 * dit. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens|Persoonlijkheid", meta = (ClampMin = -1, ClampMax = 1))
+	float MoodBase = 0.f;
+
+	/** Über-Ich-gewicht 0-1 (plicht, geloof, eer): voor de keuze in stap 3; kerkgang geeft rust in verhouding hiermee. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens|Persoonlijkheid", meta = (ClampMin = 0, ClampMax = 1))
+	float UberIch = 0.5f;
+
+	/** Rustniveau waar FactorCalm vanzelf naartoe herstelt. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gevoelens|Persoonlijkheid", meta = (ClampMin = 0, ClampMax = 1))
+	float CalmBase = 0.7f;
+
+	/** Begintoestand iets verschillend per NPC (op naam, herhaalbaar). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Persoonlijkheid")
+	bool bRandomizeStart = true;
+
+	// ---- getallen (GEVOELENS_NPC.md; startwaarden om te tunen) ----
+
+	/** Activiteiten uit het dagritme; onbekende activiteiten tellen als "wakker, niets bijzonders". */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen")
+	TArray<FEWFeelingActivity> Activities;
+
+	/** Voor activiteiten die niet in de lijst staan (en niet "onderweg"): licht werk. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen")
+	FEWFeelingActivity DefaultActivity;
+
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float HungerDecayAwake = 0.06f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float HungerDecayAsleep = 0.03f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float RestDecayAwake = 0.05f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float RestDecayHeavy = 0.08f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float CompanyDecay = 0.03f;
+	/** Een saaie week: van 0,8 naar ~0,4 (GEVOELENS_NPC.md §3.1; daar stond per uur, bedoeld is ~0,02 per dag). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float NewDecay = 0.0025f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float MakeDecay = 0.04f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float CalmRecovery = 0.05f;
+	/** Routine (bezig met de geplande activiteit) geeft wat rust. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float RoutineCalm = 0.03f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float WarmthOutdoorDecay = 0.04f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float WarmthRainDecay = 0.1f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float WarmthIndoorGain = 0.2f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float SafetyRecovery = 0.1f;
+	/** Aanzien zakt heel traag (per speluur; ~0,01 per dag). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float EsteemDecay = 0.0004f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float EsteemPerWork = 0.02f;
+
+	/** Joy-voorraad zakt zoveel per speluur (deel van het verschil) naar JoyBase. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float JoyStockDecay = 0.1f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float JoyBase = 0.3f;
+
+	/** Per speluur: zo'n deel van het verschil naar de doelwaarde. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float MoodRate = 0.35f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float EnergyRate = 0.5f;
+
+	/** Dopamine: minimale factor bij veel herhaling (1/7) en maximale bij iets origineels (2). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float RepeatMinFactor = 1.f / 7.f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float OriginalFactor = 2.f;
+	/** Hoe snel herhaling doorwerkt: s = 1 - e^(-h / RepeatScale). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float RepeatScale = 5.f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float RecoveryHalfLifeHours = 72.f;
+	/** Zo lang niet gedaan = origineel. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float OriginalAfterHours = 168.f;
+	/** Halfwaardetijd van de korte energy-piek. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float RecentDopamineHalfLife = 2.f;
+	/** Werk telt als af (WorkReward) als de activiteit minstens zo lang duurde. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float MinHoursForWork = 1.f;
+	/** Plek in het geheugen: wereldraster van zoveel cm (zelfde smidse = zelfde vak). */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float ZoneCellSize = 4000.f;
+	/** Gezelschap: andere personen binnen deze afstand bij het begin van een activiteit. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Dopamine") float CompanyRadius = 600.f;
+
+	/** Zo vaak (speluren) bijwerken. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen", meta = (ClampMin = 0.01)) float UpdateStepHours = 0.25f;
+	/** Na een lange afwezigheid (uitgeladen) hooguit zoveel speluren inhalen. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float MaxCatchUpHours = 48.f;
+
+	// ---- uitlezen ----
+
+	UFUNCTION(BlueprintPure, Category = "Gevoelens") float GetMood() const { return State.Mood; }
+	UFUNCTION(BlueprintPure, Category = "Gevoelens") float GetAxisEnergy() const { return State.AxisEnergy; }
+	UFUNCTION(BlueprintPure, Category = "Gevoelens") float GetNeed(EEWNeed Need) const;
+	UFUNCTION(BlueprintPure, Category = "Gevoelens") FName GetCurrentActivity() const { return CurrentActivity; }
+
+	/** Label voor zinnetjes/animatie: grumpy, knorrig, gewoon, tevreden, chuffed. */
+	static const TCHAR* MoodLabel(float Mood);
+	/** flat, moe, gewoon, wakker, buzzing. */
+	static const TCHAR* EnergyLabel(float Energy);
+
+	/** Dopamine-vermenigvuldiger voor een sleutel op dit moment (zonder iets te veranderen); Calm voor de Berlyne-rem. */
+	float GetRepeatFactor(FName Key, double NowHour, float Calm) const;
+	/** Verwachte dopamine van een activiteit hier (voor de keuze in stap 3). */
+	float GetExpectedDopamine(FName Activity, FName Zone, FName CompanyKind) const;
+
+	/** Schrik (magie gezien, gevaar): veiligheid en calm ineens omlaag (0-1). */
+	UFUNCTION(BlueprintCallable, Category = "Gevoelens")
+	void ApplyFright(float Amount);
+
+	const FEWFeelingsState& GetState() const { return State; }
+	void SetState(const FEWFeelingsState& InState) { State = InState; bRestored = true; }
+
+	// ---- simulatie (ook voor tests, zonder wereld) ----
+
+	/** Begin van een (andere) activiteit; beëindigt de vorige (WorkReward als die lang genoeg duurde). */
+	void BeginActivity(FName Activity, FName Zone, FName CompanyKind, double NowHour);
+	/** Speltijd laten verstrijken (in stapjes van hooguit 1 uur). Light 0-1, Wet 0-1 (regen). */
+	void Advance(double Hours, float Light, float Wet);
+
+	static FName MakeMemoryKey(EEWNeed Need, FName Activity, FName Zone, FName CompanyKind);
+	const FEWFeelingActivity* FindActivity(FName Activity) const;
+
+	virtual void BeginPlay() override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+	/** De dopamine van de laatst begonnen activiteit (voor ew.NPCFeel en tests). */
+	float LastDopamine = 0.f;
+	float LastFactor = 1.f;
+
+private:
+	void Step(float Dt, float Light, float Wet);
+	/** Dopamine-beloning voor een sleutel; past het geheugen aan. Geeft D terug. */
+	float Reward(EEWNeed Need, FName Activity, float Base, double NowHour);
+	void PruneMemory(double NowHour);
+	FName ComputeZone() const;
+	FName ComputeCompany() const;
+	void RandomizeStart();
+	/** Nieuwe NPC (geen save): zijn eigen dagritme kent hij al jaren, dus niet alles "origineel" op dag 1. */
+	void SeedRoutineMemory(double NowHour);
+	double GetNowHour() const;
+
+	UPROPERTY(Transient)
+	FEWFeelingsState State;
+
+	FName CurrentActivity = NAME_None;
+	FName CurrentZone = NAME_None;
+	FName CurrentCompany = NAME_None;
+	double ActivityStartHour = 0.0;
+	bool bRestored = false;
+	bool bStarted = false;
+	float StartWait = 0.f;
+
+	TWeakObjectPtr<UEWDailyRoutineComponent> Routine;
+};

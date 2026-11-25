@@ -9,6 +9,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EWAppearanceComponent.h"
 #include "EWCharacter.h"
+#include "EWFeelingsComponent.h"
 #include "EWHeldPropComponent.h"
 #include "EWPopulationSubsystem.h"
 #include "EWSaveGame.h"
@@ -1050,6 +1051,11 @@ void UEWDailyRoutineComponent::CaptureRecord(FEWSavedNPC& Out) const
 	const UEWTimeWeatherSubsystem* TW = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
 	Out.TimeOfDay = TW ? TW->GetTimeOfDay() : 0.f;
 	Out.DayOfYear = TW ? TW->GetDayOfYear() : 0;
+	if (const UEWFeelingsComponent* Feelings = Owner->FindComponentByClass<UEWFeelingsComponent>())
+	{
+		Out.Feelings = Feelings->GetState();
+		Out.bHasFeelings = true;
+	}
 }
 
 void UEWDailyRoutineComponent::TeleportTo(const FVector& Location, const FRotator& Rotation)

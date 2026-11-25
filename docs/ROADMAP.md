@@ -149,7 +149,14 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
+- [ ] **M** *(2026-11-25, gevoelens)* Speltests met tempo 120 (1 speluur = 30 s) zijn scheef: lopen kost dan 1-2 speluren
+      en "onderweg" telt als geen activiteit (12-19 van 35 NPC's onderweg). Een snelle-simulatiecommando (`ew.NPCFeelSim
+      <uren>`) dat de gevoelens met het dagritme doorrekent zonder te lopen, om stap 3-5 te tunen.
+- [ ] **M** *(2026-11-25, gevoelens)* Warmte: buiten zakt die 's avonds naar 0 voor wachters en boeren (geen kleding,
+      geen vuur onderweg). Koppelen aan kleding/vuurplekken (smidse, haard) zodra die er zijn; nu alleen binnen/buiten.
+- [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);
+      in een gepackte build een eigen naam-eigenschap (bv. uit setup_npcs.py) gebruiken.
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -1725,6 +1732,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       factoren, mood/energy, dopaminegeheugen, in de save); (3) dagritme kiest stops met utility-scores i.p.v. alleen een
       vast uur; (4) zichtbaar maken: houding/loop­tempo/animatie per stemming, korte zinnen, `ew.NPCFeel`; (5) test met 3
       NPC's (smid, marktvrouw, koster) over een paar speldagen.
+      *(2026-11-25, stap 2 klaar: C++ `UEWFeelingsComponent` (ExoworldGameplay) volgens §3.1-3.4 + warmte/veiligheid/aanzien
+      (§4): factoren, needs, mood/energy, joy-voorraad, korte dopamine-piek, dopaminegeheugen (sleutel need|activiteit|
+      zone (raster 40 m)|gezelschap (alleen/anderen/speler)), 2x origineel na 168 u met Berlyne-rem op calm, werkbeloning
+      bij het einde van werk >= 1 u. Activiteitentabel (Slapen, Thuis = ook ontbijt/avondeten, Eten, Werken, Mest ...)
+      als UPROPERTY; onbekend = licht werk. Bijwerken per 0,25 speluur, tick ~1 s gespreid. In de save via
+      FEWSavedNPC (versie 6; getest: ew.Save/ew.Load geeft dezelfde waarden). Nieuwe NPC: eigen dagritme in het geheugen
+      (h 3,9), zodat dag 1 niet alles "origineel" is. `ew.NPCFeel [naam]`. Tests `Exoworld.Feelings.*` (4). Op
+      BP_EW_NPC via `setup_npcs.py` (component "Feelings"). Persoonlijkheid per NPC (MoodBase, UberIch, CalmBase) nog
+      standaard: komt bij stap 5.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

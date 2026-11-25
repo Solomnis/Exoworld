@@ -703,6 +703,12 @@ def ensure_npc_bp():
                                                                       blueprint_context=bp))
         sds.rename_subobject(h, unreal.Text("Routine"))
         log("Routine-component toegevoegd")
+    if "Feelings" not in names and hasattr(unreal, "EWFeelingsComponent"):    # gevoelens (fase 3, 2026-11-25)
+        root = sds.k2_gather_subobject_data_for_blueprint(bp)[0]
+        h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.EWFeelingsComponent,
+                                                                      blueprint_context=bp))
+        sds.rename_subobject(h, unreal.Text("Feelings"))
+        log("Feelings-component toegevoegd")
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     cdo = unreal.get_default_object(bp.generated_class())
     cdo.set_editor_property("auto_possess_ai", unreal.AutoPossessAI.PLACED_IN_WORLD_OR_SPAWNED)

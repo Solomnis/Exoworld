@@ -402,6 +402,13 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45):** fase 3 "Gevoelens NPC's" stap 2 klaar: C++ `UEWFeelingsComponent` (needs, factoren,
+mood/energy, dopaminegeheugen, in de save v6), op alle 35 NPC's in Hattem, `ew.NPCFeel [naam]`, tests Exoworld.Feelings.*.
+Verfijn-teller 2. De drie keuzes voor fase 2 (regennacht, 60 fps, belichting) wachten nog op de gebruiker. **Volgende:** stap 3:
+dagritme kiest stops met utility-scores (Es: druk² x winst + 0,5 x verwachte dopamine; Über-Ich-regels; Ich: haalbaar,
++15 % volhouden, top 3 gewogen), uitgaande van de vaste stops als "plicht"-opties; daarvoor eerst het verfijnpunt
+`ew.NPCFeelSim` (gevoelens doorrekenen zonder te lopen) om te kunnen tunen.
+
 **Stand 2026-11-25 (sessie 44, einde; gebruikslimiet):** fase 2 wacht op drie keuzes van de gebruiker (regennacht, 60 fps
 vs kwaliteit, belichting); de rest van fase 2 staat op 'later'. **Volgende:** fase 3 "Gevoelens NPC's" stap 2: C++
 `UEWFeelingsComponent` (ExoworldGameplay) volgens GEVOELENS_NPC.md §3.1-3.4: factoren hunger/rest/calm/company/new/make +

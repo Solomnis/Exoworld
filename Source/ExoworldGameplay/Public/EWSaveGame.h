@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/SaveGame.h"
 #include "GameplayTagContainer.h"
+#include "EWFeelingsComponent.h"
 #include "EWSaveGame.generated.h"
 
 /** Klok en weer (UEWTimeWeatherSubsystem). */
@@ -117,6 +118,13 @@ struct FEWSavedNPC
 
 	UPROPERTY()
 	int32 DayOfYear = 0;
+
+	/** Gevoelens (UEWFeelingsComponent, save-versie 6); alleen geldig als bHasFeelings. */
+	UPROPERTY()
+	bool bHasFeelings = false;
+
+	UPROPERTY()
+	FEWFeelingsState Feelings;
 };
 
 /**
@@ -131,7 +139,7 @@ class EXOWORLDGAMEPLAY_API UEWSaveGame : public USaveGame
 
 public:
 	/** Ophogen bij een formaatwijziging; oudere saves kunnen dan omgezet of geweigerd worden. */
-	static constexpr int32 CurrentVersion = 5; // 2: DynamicActors, 3: Clock, 4: actorsleutels met kaartnaam, 5: NPCs
+	static constexpr int32 CurrentVersion = 6; // 2: DynamicActors, 3: Clock, 4: actorsleutels met kaartnaam, 5: NPCs, 6: NPC-gevoelens
 
 	UPROPERTY()
 	int32 Version = CurrentVersion;
