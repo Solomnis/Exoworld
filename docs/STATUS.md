@@ -402,6 +402,13 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, einde; gebruikslimiet):** fase 2 wacht op drie keuzes van de gebruiker (regennacht, 60 fps
+vs kwaliteit, belichting); de rest van fase 2 staat op 'later'. **Volgende:** fase 3 "Gevoelens NPC's" stap 2: C++
+`UEWFeelingsComponent` (ExoworldGameplay) volgens GEVOELENS_NPC.md §3.1-3.4: factoren hunger/rest/calm/company/new/make +
+joy-voorraad, needs, mood/energy per speluur (uur = DayOfYear*24 + GetTimeOfDay), dopaminegeheugen (sleutel need+handeling+
+zone+gezelschap, m = 1-(6/7)(1-e^(-h/5)), h halveert per 72 u, 2x origineel na 168 u, geschaald met calm), activiteit uit
+UEWDailyRoutineComponent::GetActivity() (Slapen/Werken/Eten/Drinken/Kerk/Praten/Markt/Thuis ...), getallen als UPROPERTY,
+`ew.NPCFeel`. Daarna in de save (population-record).
 **Stand 2026-11-25 (sessie 44, vervolg 10):** wind op doek klaar (C++ MPC Wind; editor `setup_weather_assets.py --materials --quit`,
 dan `setup_wapper_materials.py`; Blender market/erf/doelen -> export -> import). Regennacht wacht op de keuze van de gebruiker.
 Verfijnronde 6 klaar (landmask + groundmask3 -> editor landschapsmateriaal, scatter). Verfijn-teller 0.
