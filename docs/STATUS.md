@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Verfijnronde 5** (zie `docs/lookdev/verfijnronde5.jpg`): graan in de open zak heeft nu losse korrels, de
+  omgevallen kom op de aardewerkkraam ligt schuin met de opening zichtbaar. Gemeten: de wisselende kramer-animaties
+  kosten niets meetbaars.
 - (2026-11-25) **Schaapskooi op de heide** (zie `docs/lookdev/schaapskooi_spel.jpg`): in de zuidwesthoek, tussen de heide en
   de Molecatense beek (referentieboek: heideschapen sliepen in een schaapskooi). Nog zonder schapen en pad (verfijnpunten).
 - (2026-11-25) **Gebouwen v2 afgesloten** (zie `docs/lookdev/gebouwen_v2_controle.jpg` en `muurankers_rij.jpg`): bijna alles
@@ -379,6 +382,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 5):** verfijnronde 5 klaar (C++ cvar `ew.NPCAltAnims`; graan: `gen_materials_1535.py
+Graan` -> editor `reimport_gen_textures.py Graan;setup_prop_materials.py`; markt: `market_1535.py` -> export -> `import_assets.py
+--filter SM_Markt_Aardewerk`). Verfijn-teller 0. **Volgende:** het eerstvolgende open punt van fase 2 in de roadmap.
 **Stand 2026-11-25 (sessie 44, vervolg 4):** "PCG-regels" af (schaapskooi). Opnieuw: Blender `hattem_farm.py` -> export
 `Hattem_Boerderijen.blend` -> `build_hattem_blockout.py` -> `build_hattem_landmask.py` -> `build_hattem_groundmask3.py` ->
 `build_hattem_scatter.py` -> editor apart: `import_assets.py --filter SM_Schaapskooi;setup_hattem_blockout.py --landmarks-only`,

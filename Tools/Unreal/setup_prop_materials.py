@@ -30,6 +30,9 @@ for parent_name, name in (("MI_Eiken", "MI_EikenProp"), ("MI_Eikenbalk", "MI_Eik
 # naam: (bron-instantie, tint, ruwheid, tegelfactor); zelfde opbouw als MATERIALS in setup_hattem_market.py
 # MI_Graan: tegel 0,25 en oranjer (1,3/0,98/0,5) las in het spel als gladde pasta
 AFGELEID = {"MI_Graan": ("MI_Leem", (1.15, 0.98, 0.62), 0.9, 0.12)}
+# verfijnronde 5 (2026-11-25): MI_Graan op een eigen gegenereerde textuur (losse roggekorrels, gen_materials_1535.py
+# Graan -> reimport_gen_textures.py Graan); de leemtextuur las als gladde pasta. Bestaat die textuur, dan wint hij.
+GEN_TEX = {"MI_Graan": ("Graan", 0.2)}
 for name, (base_name, tint, rough, tile) in AFGELEID.items():
     base = eal.load_asset(f"{MAT_DIR}/{base_name}")
     if not base:
@@ -48,6 +51,17 @@ for name, (base_name, tint, rough, tile) in AFGELEID.items():
     mel.set_material_instance_scalar_parameter_value(mi, "ModuleY", 0.0)
     mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", rough)
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1.0))
+    if name in GEN_TEX and eal.does_asset_exist(f"/Game/Exoworld/Era1500/Textures/Bouw/{GEN_TEX[name][0]}/T_{GEN_TEX[name][0]}_D"):
+        gname, size = GEN_TEX[name]
+        for p in ("D", "N", "ARM"):
+            mel.set_material_instance_texture_parameter_value(
+                mi, {"D": "Kleur", "N": "Normal", "ARM": "ARM"}[p],
+                eal.load_asset(f"/Game/Exoworld/Era1500/Textures/Bouw/{gname}/T_{gname}_{p}"))
+        for p in ("TegelX", "TegelY"):
+            mel.set_material_instance_scalar_parameter_value(mi, p, size)
+        mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(1.0, 1.0, 1.0, 1.0))
+        mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", 1.0)
+        base_name = f"textuur {gname}"
     mel.update_material_instance(mi)
     eal.save_loaded_asset(mi)
     unreal.log_warning(f"[EW] rekwisietmateriaal {name} (van {base_name})")

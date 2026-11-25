@@ -22,7 +22,7 @@ en tile.json met de maat van één tegel in meters (het materiaal schaalt daarop
 Gebruik:  python gen_materials_1535.py [naam ...]
 Uitvoer:  Art/Textures/Era1500/<naam>/   (niet in git; dit script maakt ze opnieuw)
 """
-import json, sys
+import json, math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -537,7 +537,52 @@ def linen(seed=81):
     save("Linnen", col, height, rough, [1.0, 1.0], 1.0)
 
 
+def grain(seed=91):
+    """Graan (rogge, het hoofdgraan op de Veluwe; verfijnronde 5, 2026-11-25): losse korrels ~6 x 2,5 mm in alle
+    richtingen op een tegel van 0,2 m (0,1 mm/px), grijsbruin met per korrel een eigen tint, donkere holtes ertussen."""
+    rng = np.random.default_rng(seed)
+    size_m = 0.2
+    ppm = RES / size_m
+    height = np.zeros((RES, RES))
+    col = np.zeros((RES, RES, 3))
+    base = srgb_to_lin((150, 128, 92))
+    stamps = []
+    for k in range(12):                                   # korrelvormen (ellipsoïde met groef), 12 richtingen
+        a = math.pi * k / 12
+        L, Wd = 0.0062 * ppm / 2, 0.0026 * ppm / 2
+        R = int(L) + 2
+        yy, xx = np.mgrid[-R:R + 1, -R:R + 1]
+        u = xx * math.cos(a) + yy * math.sin(a)
+        v = -xx * math.sin(a) + yy * math.cos(a)
+        d = 1 - (u / L) ** 2 - (v / Wd) ** 2
+        hgt = np.sqrt(np.clip(d, 0, 1)) * (1 - 0.35 * np.exp(-(v / (Wd * 0.18)) ** 2))   # groef in de lengte
+        stamps.append((R, hgt))
+    n = int(2.6 * (RES * RES) / (math.pi * 0.0031 * 0.0013 * ppm * ppm))
+    for i in range(n):
+        R, hgt = stamps[rng.integers(len(stamps))]
+        cx, cy = rng.integers(0, RES, 2)
+        z0 = rng.uniform(0, 0.6)                          # bovenop liggende korrels hoger
+        tint = base * rng.uniform(0.75, 1.2) * np.array([1.0, rng.uniform(0.94, 1.04), rng.uniform(0.85, 1.05)])
+        ys = (np.arange(cy - R, cy + R + 1)) % RES
+        xs = (np.arange(cx - R, cx + R + 1)) % RES
+        sub = height[np.ix_(ys, xs)]
+        new = np.where(hgt > 0, z0 + hgt, -1)
+        m = new > sub
+        sub[m] = new[m]
+        height[np.ix_(ys, xs)] = sub
+        csub = col[np.ix_(ys, xs)]
+        shade = (0.75 + 0.25 * hgt)[..., None]
+        csub[m] = (tint * shade)[m]
+        col[np.ix_(ys, xs)] = csub
+    empty = height <= 0
+    col[empty] = base * 0.25                              # holtes tussen de korrels
+    height[empty] = 0
+    rough = 0.55 + 0.25 * (1 - np.clip(height, 0, 1.6) / 1.6)
+    save("Graan", col, height * (0.0025 * ppm), rough, [size_m, size_m], 1.0)
+
+
 MAKERS = {
+    "Graan": grain,
     "IJzer": iron,
     "Lood": lead,
     "Aardewerk": pottery,

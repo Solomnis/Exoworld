@@ -1021,9 +1021,14 @@ def aardewerk_stapel():
     r_k, h_k = 0.12, 0.08
     pt = og.pot(a.rng, [(r_k * 0.45, 0.0), (r_k * 0.62, 0.012), (r_k * 0.9, h_k * 0.6), (r_k, h_k)], seg=28, wall=0.006,
                 glaze_out=0.35)
-    M = Matrix.Translation((0.33, -0.17, z0 + r_k * 0.93)) @ Matrix.Rotation(math.radians(-78), 4, "X") @         Matrix.Rotation(math.radians(25), 4, "Z") @ Matrix.Translation((0, 0, -h_k * 0.5))
-    for key, mat in (("buiten", "MI_Aardewerk"), ("binnen", "MI_Glazuur"), ("glazuur", "MI_Glazuur")):
+    # verfijnronde 5: op 78 graden las hij van boven als een bol met een gat -> 35 graden gekanteld (opening naar boven en
+    # voren zichtbaar), laagste punt precies op het stro
+    M = Matrix.Translation((0.33, -0.17, 0.0)) @ Matrix.Rotation(math.radians(-35), 4, "X") @         Matrix.Rotation(math.radians(25), 4, "Z")
+    for key in pt:
         bmesh.ops.transform(pt[key], matrix=M, verts=pt[key].verts)
+    dz = z0 - min(v.co.z for v in pt["buiten"].verts)
+    for key, mat in (("buiten", "MI_Aardewerk"), ("binnen", "MI_Glazuur"), ("glazuur", "MI_Glazuur")):
+        bmesh.ops.translate(pt[key], vec=(0, 0, dz), verts=pt[key].verts)
         a.add(mat, pt[key], "zacht", uv="keep")
     # grape (driepoot) achteraan links
     gx, gy = -0.3, 0.19

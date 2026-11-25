@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -283,12 +283,13 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
       Kerkplein en bij het Huis des hertogs, of aangestampte aarde?): klein onderzoek (ew-designer), dan landmask3 aanpassen.
 - [ ] **L** *(2026-11-24, regen)* Karrensporen bij regen: nat en donker, maar geen staand water in de geulen; eventueel plassen
       in de diepste delen van de sporen (SPOOR_PLAS) sterker.
-- [ ] **M** *(2026-11-24, 3D-grond)* Van opzij/laag gezien rekt de keientextuur uit op de zijkanten van de stenen (de textuur
+- [x] **M** *(2026-11-24, 3D-grond)* Van opzij/laag gezien rekt de keientextuur uit op de zijkanten van de stenen (de textuur
       wordt van boven geprojecteerd, de displacement trekt de zijkanten omhoog): zijkanten donkerder/egaal (op de
       hoogtegradiënt) of minder steile randen in de hoogtekaart (`DISP_LAAG` Keien of een zachtere hoogtekaart).
       *(2026-11-25, verfijnronde 4: zachtere hoogtekaart voor de keien (`straatkeien_dispsoft_2k.jpg`, ImageMagick blur 0x4,
       gemaakt door setup_landscape_material.py). Van laag (`ew.Cam 6500 1500 720 -22 200 50` en bij de kar) ronde stenen
       zonder uitgerekte zijkanten: `docs/lookdev/keien_zacht_laag.jpg`. Geen A/B-opname met de oude kaart gemaakt.)*
+      *(2026-11-25: afgevinkt in verfijnronde 5; opgelost in ronde 4, zie de notitie hierboven.)*
 - [x] **H** *(2026-11-24, verwering)* De vertexkleur-verwering van M_EW_Surface (vuil/mos/roet/ouderdom) geeft op de kar
       geen zichtbaar effect, ook niet met R = 1 overal. Nagaan of het ook bij de huizen niet werkt (sinds shaders v2 /
       3D-baksteen 2026-11-18/19?): debugmodus die VC.rgb direct als kleur toont, of in het editorvenster `ShowFlag.VertexColors`
@@ -314,20 +315,28 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
 - [ ] **M** *(2026-11-25, Markt)* Kramers reageren nog niet op een koper voor de kraam: als een koper (of de speler) op een
       koperplek bij zijn kraam staat, naar die koper draaien en een praat-/knik-lus kiezen in plaats van een willekeurige.
-- [ ] **M** *(2026-11-25, NPC-lus)* Elke wissel (~25 s per kramer) schakelt kort terug naar de AnimBP (single node kan niet
+- [x] **M** *(2026-11-25, NPC-lus)* Elke wissel (~25 s per kramer) schakelt kort terug naar de AnimBP (single node kan niet
       overvloeien); eerder genoteerd dat terugschakelen een nieuwe AnimBP aanmaakt. Meten op de Markt (csv, game thread)
       of dat pieken geeft; zo ja, de AnimBP laten staan bij NPC's met AltAnimations, of wisselen alleen buiten beeld/ver weg.
+      *(2026-11-25, verfijnronde 5: gemeten met cvar `ew.NPCAltAnims` (nieuw) in één run op de Markt, maandag 10 uur, 30 s
+      per stuk: GT gem. aan 12,17/11,88, uit 12,01/11,54 ms (dalende trend door de run), p99 aan 18,45/18,64, uit 17,79/18,88
+      ms, geen extra pieken (de ~470 ms pieken zitten in elk stuk: HighResShot aan het eind). Geen maatregel nodig.)*
 - [ ] **L** *(2026-11-25, NPC-lus)* De wissel kiest willekeurig uit 5 lussen, ook "armen over elkaar" midden in een praatje:
       eenvoudige volgorde/gewichten per lus (praten vaker, armen over elkaar zelden en langer).
-- [ ] **M** *(2026-11-25, rekwisieten)* Graan in de open zak leest als gladde bruine pasta (MI_Graan = leemtextuur
+- [x] **M** *(2026-11-25, rekwisieten)* Graan in de open zak leest als gladde bruine pasta (MI_Graan = leemtextuur
       getint; tint/tegel aanpassen hielp niet): een eigen graantextuur (korrels, hoogte/normal; fotoscan of procedureel in
       Tools/Textures) of losse korrels als displacement; het gemorste hoopje leest als een vlek.
+      *(2026-11-25, verfijnronde 5: eigen textuur `gen_materials_1535.py Graan` (losse roggekorrels ~6 x 2,5 mm met groef,
+      tegel 0,2 m) -> `reimport_gen_textures.py Graan` -> `setup_prop_materials.py` (GEN_TEX). Leest nu als korrels:
+      `docs/lookdev/verfijnronde5.jpg` links.)*
 - [ ] **L** *(2026-11-25, rekwisieten)* Water in de kuip is lichtgrijs gespikkeld (MI_Pekel spiegelt de lucht met de
       linnenstructuur): een eigen MI_Water (egaal, donkerder, specular ~0,25 zoals de plas) en een natte rand aan de duigen.
 - [ ] **L** *(2026-11-25, rekwisieten)* De dichte graanzak (SM_Prop_Zak, 14 segmenten) ziet er hoekig uit naast de open zak:
       meer segmenten, glad gearceerd, een paar plooien.
-- [ ] **M** *(2026-11-25, aardewerk)* De omgevallen kom in de aardewerkstapel leest van boven als een bol met een gat:
+- [x] **M** *(2026-11-25, aardewerk)* De omgevallen kom in de aardewerkstapel leest van boven als een bol met een gat:
       iets meer gekanteld (opening zichtbaar naar de kijker) of een omgevallen kruik op zijn zij.
+      *(2026-11-25, verfijnronde 5: 35 graden gekanteld in plaats van 78, laagste punt op het stro; leest nu als een
+      scheefliggende kom: `docs/lookdev/verfijnronde5.jpg` rechts.)*
 - [ ] **L** *(2026-11-25, aardewerk)* Het glazuur verschilt in de zon weinig van de klei (beide oranje): MI_Glazuur iets
       geelgroener en glanzender (loodglazuur op rode klei), zodat de druppels beter lezen.
 - [ ] **L** *(2026-11-25, aardewerk)* De oren van kruik en kan (props_1535) zijn nog losse hoekige blokjes: een buis
@@ -344,6 +353,8 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
       voor de inrijdeur (landmask: modder/zand rond de kop) en een zandpad naar het dichtstbijzijnde pad (~85 m).
 - [ ] **L** *(2026-11-25, schaapskooi)* Geen schapen: een kudde heideschapen (Veluws heideschaap, klein, grijswit met donkere
       kop) met een herder overdag op de heide, 's avonds in de kooi; eerst een schaapmodel (Blender of Fab, CC0).
+- [ ] **L** *(2026-11-25, meten)* Run-ABTest.ps1 maakt aan het eind van elk stuk een HighResShot: die geeft een piek van
+      ~470 ms in elk stuk, dus max/p99.9 per stuk zijn onbruikbaar. Schermafdruk optioneel of buiten het gemeten stuk.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek

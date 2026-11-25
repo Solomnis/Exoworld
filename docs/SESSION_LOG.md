@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 5): verfijnronde 5 (in /loop)
+- A/B met `Run-ABTest.ps1 -Time "10 0,ew.Weekday maandag"` (extra commando via de komma in -Time) en eigen p99-analyse van
+  de CSV (GameThreadTime per stuk; stukken knippen op FrameTime > 45 ms).
+- Graantextuur: korrels als ellipsoïde stempels (12 richtingen) met np.maximum in een wrap-raster; ~6 s voor 2048 px.
+
 ## 2026-11-25 — Sessie 44 (vervolg 4): PCG-regels af, schaapskooi (in /loop)
 - Plek gezocht met een script (landmask2 R = heide > 0,75 gemiddeld over 25 m, max-min hoogte < 1 m, 18-90 m van een
   pad, > 150 m van een erf): RD 200442, 497947. Controle: 0 verspreide planten binnen de kooi.

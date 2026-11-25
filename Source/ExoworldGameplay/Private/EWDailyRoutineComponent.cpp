@@ -37,6 +37,9 @@ static TAutoConsoleVariable<bool> CVarEWNPCMoveSleep(TEXT("ew.NPCMoveSleep"), tr
 static TAutoConsoleVariable<bool> CVarEWNPCAnimSingle(TEXT("ew.NPCAnimSingle"), true,
 	TEXT("1 = mannequin van een NPC die staand een werklus speelt draait alleen die lus (single node); 0 = de hele AnimBP."));
 
+static TAutoConsoleVariable<bool> CVarEWNPCAltAnims(TEXT("ew.NPCAltAnims"), true,
+	TEXT("1 = NPC's met AltAnimations wisselen van werklus (verfijnronde 4); 0 = steeds dezelfde lus (A/B-meting)."));
+
 UEWDailyRoutineComponent::UEWDailyRoutineComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
@@ -729,7 +732,7 @@ void UEWDailyRoutineComponent::StartActivity()
 void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
 {
 	UWorld* World = GetWorld();
-	if (NextAltSwitch <= 0.0 || !World || World->GetTimeSeconds() < NextAltSwitch || !bDoingActivity || IsSeated()
+	if (!CVarEWNPCAltAnims.GetValueOnGameThread() || NextAltSwitch <= 0.0 || !World || World->GetTimeSeconds() < NextAltSwitch || !bDoingActivity || IsSeated()
 		|| bOffWorld || !Stops.IsValidIndex(ActiveStop))
 	{
 		return;
