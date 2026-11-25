@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, einde loop):** verfijnronde 7: haardvuur in de herberg geplaatst, maar 's avonds is het hele
+beeld zwart (algemene nachtbelichting) -> **de keuze "hoe donker mag een nacht zijn" blokkeert nu ook het beoordelen van
+binnenlicht en avondanimaties.** Wacht op de gebruiker: (1) nacht/regennacht, (2) 60 fps vs kwaliteit, (3) belichting,
+(4) speeltest NPC-zinnen. Zonder keuze verder met: "Werklus per werk-activiteit" (stap 1: tabel activiteit -> lus).
+
 **Stand 2026-11-25 (sessie 45, vervolg 7):** animaties groep G/H opgenomen (`ew.CamNPC <naam>`, contactbladen in
 docs/lookdev/animaties_*). Belangrijkste: werk zonder passende lus (nieuw roadmappunt "Werklus per werk-activiteit"),
 herberg 's avonds binnen pikzwart (H). **Volgende:** "Werklus per werk-activiteit" stap 1 (tabel activiteit -> lus uit

@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 7 op 2026-11-25: H-punt herberglicht deels, wacht op de nachtkeuze) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
 - [x] **M** *(2026-11-25, gevoelens)* Speltests met tempo 120 (1 speluur = 30 s) zijn scheef: lopen kost dan 1-2 speluren
       en "onderweg" telt als geen activiteit (12-19 van 35 NPC's onderweg). Een snelle-simulatiecommando (`ew.NPCFeelSim
       <uren>`) dat de gevoelens met het dagritme doorrekent zonder te lopen, om stap 3-5 te tunen.
@@ -173,9 +173,13 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       (mood_base, uber_ich), stonden na opslaan weer op de standaard; de tekst (speaker_name) bleef wel. Oorzaak niet
       gevonden (vermoedelijk het opnieuw opbouwen van de componenten na het zetten van de stops). Uitzoeken: andere
       scripts kunnen ongemerkt hetzelfde verliezen. Controle: `check`-script dat de waarden na het laden van de kaart leest.
-- [ ] **H** *(2026-11-25, animaties groep H)* Binnen in de herberg is het 's avonds pikzwart (opname Knecht 19.30 uur):
+- [~] **H** *(2026-11-25, animaties groep H)* Binnen in de herberg is het 's avonds pikzwart (opname Knecht 19.30 uur):
       geen haardvuur/kaarsen/lampen binnen. Hoort bij de belichtingskeuze in STATUS; binnenlicht (haard + kaarsen met
       EWFlickerLight) is in elk geval nodig.
+      *(2026-11-25, verfijnronde 7: haardvuur in de herberg (`setup_hattem_lights.py`, EWFireLight 35, bereik 9 m, zonder
+      schaduw). Opname 19.30 uur (`docs/lookdev/herberg_avond.jpg`): de ramen gloeien, maar het hele beeld (ook de straat)
+      is zwart: de algemene nachtbelichting is het probleem. Wacht op de keuze "hoe donker mag een nacht zijn" (STATUS);
+      daarna binnen opnieuw beoordelen.)*
 - [ ] **M** *(2026-11-25, animaties groep H)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
       bij `ew.CamNPC`: uitzoeken (binnen, verborgen door ew.NPCHideTag, zweefstand?).
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);

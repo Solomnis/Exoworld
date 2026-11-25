@@ -138,6 +138,13 @@ def main():
         sx, sy = smithy["center"]
         spawn("Smidsvuur", sx, sy, ground(sx, sy) + 1.0, 80.0, 0.2, 1100.0, shadows=True, jitter=1.5)
         n += 1
+    # Haardvuur in de herberg (verfijnronde 7, 2026-11-25: opname 19.30 uur, binnen pikzwart op een raam na). Zonder
+    # schaduw (goedkoop); iets lager en zachter dan het smidsvuur, bereik genoeg voor de gelagkamer.
+    for h in data["houses"]:
+        if h.get("role") == "herberg":
+            hx, hy = h["center"]
+            spawn(f"Haard_{h['id'][-5:]}", hx, hy, ground(hx, hy) + 1.1, 35.0, 0.18, 900.0, jitter=1.5)
+            n += 1
 
     # Lantaarns (2026-11-06, gebruiker: meer licht in en rond de stad). In 1535 geen straatverlichting; wel een
     # lantaarn bij de herberg, rijkere huizen (trapgevel) aan de straatkant, bij de kerk en op de erven.
