@@ -1,0 +1,39 @@
+# MotionBricks en GR00T Whole-Body Control: wat kunnen we gebruiken? (2026-11-25)
+
+De gebruiker downloadde `motionbricks-main` en `GR00T-WholeBodyControl-main` (C:\Users\jerem\Downloads, kopie op E:\) met
+de vraag "kijk wat je kan gebruiken". Gelezen (README, model card, docs); nog niets uitgevoerd.
+
+## GR00T Whole-Body Control — niet voor het spel
+Code en checkpoints voor het besturen van humanoïde **robots** (RL-controllers, IsaacLab, Unitree G1). De map
+`motionbricks/` daarin is de oudere G1-robotpreview van MotionBricks. Voor Exoworld niet bruikbaar.
+
+## MotionBricks — wel bruikbaar
+- **Wat het is:** een generatief model (NVIDIA, SIGGRAPH 2026) dat beweging maakt **tussen houdingen**: context = de vier
+  laatste houdingen, doel = 1-4 houdingen; het bepaalt zelf de duur en het pad (0,6-1,9 s per stap, aan elkaar te
+  rijgen). Getraind op **echte mocap** (Bones RigPlay 1), dus realistischer dan tekst-naar-beweging (Kimodo).
+- **Kan:** lopen/rennen/stoppen/zijwaarts/hurken, over iets heen (vault), bukken, **gaan zitten** (Smart Primitives
+  rond een voorwerp), en **loopstijlen**: Skipping, Vogue, **Injured Torso, Injured Leg** (moe/gewond), Zombie, Combat.
+- **Skelet:** SOMA, 30 gewrichten, BVH — **hetzelfde skelet als Kimodo** (`Kimodo-SOMA-RP-v1.2`), dus onze keten
+  `bvh_to_fbx.py` -> `setup_kimodo_retarget.py` (SOMA -> UEFN-mannequin) is te hergebruiken.
+- **Licentie:** model = NVIDIA Open Model Agreement (**commercieel toegestaan**), code = Apache 2.0, docs CC-BY-4.0.
+  **Niet** in het spel: de meegeleverde voorbeeldclips (Bones BVH) = NVIDIA Sample Data Evaluation License (alleen
+  evalueren). Doelhoudingen moeten dus uit onze eigen animaties komen (GASP, gekochte mocap, eigen opnames).
+- **Wat er ontbreekt in de zip:** de ONNX-modellen zijn Git LFS-verwijzingen (SOMA fp16 = 380 MB). Ophalen met
+  `git clone` + `git lfs pull` (of `hf download nvidia/MotionBricks --include "soma/*"` + de exporter).
+- **Draait op:** TensorRT (NVIDIA-GPU); getest op een RTX 4090; onze RTX 2070 SUPER (8 GB) zou voor offline maken
+  moeten werken ❓ (eerste start bouwt een TensorRT-plan, een paar minuten).
+- **Uitvoer:** een `AnimationBuffer` (zelfde soort als ingelezen BVH); een BVH-schrijver zit er niet in -> zelf maken.
+
+## Hoe we het inzetten (voorstel)
+1. **Offline als animatiemaker** (nu): `C:/ExoTools/motionbricks` (eigen uv-omgeving, zoals Kimodo), een script
+   `Tools/Animation/motionbricks_make.py` dat beweging genereert tussen onze eigen doelhoudingen en als BVH opslaat;
+   daarna de Kimodo-keten (FBX, retarget naar de mannequin, lus maken).
+   Eerste doelen: **gaan zitten / opstaan op een bank** (overgang die we nu missen), **lopen met Injured Torso/Leg** als
+   "moe/somber lopen" (stemming in het lopen), **varianten van stoppen en draaien**.
+2. **Realtime in Unreal** (later, groot): ONNX via Unreal NNE of de Fab-plugin "MotionBricks Ti Bridge" (UE 5.8, losse
+   Studio-app); voor NPC-overgangen en interacties zonder vooraf gemaakte clips. Eerst de kwaliteit offline beoordelen.
+
+## Bronnen
+- README en docs in de download (`docs/soma_model.md`, `docs/runtime_api.md`, `docs/scene_preview.md`)
+- https://nvlabs.github.io/motionbricks/ ; https://arxiv.org/abs/2604.24833
+- https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/

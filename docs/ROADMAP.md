@@ -2089,6 +2089,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] Mass-menigte voor markt- en kerkpleinscènes (LOD naar Mass op afstand)
 - [ ] Gezichtsanimatie/lip-sync-pipeline voor dialoog
 - [ ] **MotionBricks (NVIDIA) uitproberen** voor extra/betere animaties
+      *(2026-11-25, gebruiker heeft de code gedownload. Beoordeling `docs/research/MOTIONBRICKS.md`: bruikbaar (mocap-
+      getraind, SOMA-skelet = zelfde als Kimodo, commercieel toegestaan; voorbeeldclips niet). GR00T WBC = robots, niet
+      bruikbaar. Plan: (1) C:/ExoTools/motionbricks + model via git lfs, (2) motionbricks_make.py -> BVH -> Kimodo-keten,
+      eerst zitten/opstaan, moe lopen (Injured Torso/Leg), stoppen/draaien; (3) later realtime via NNE/Fab-plugin.)*
       *(toegevoegd 2026-11-01, voorstel gebruiker; code staat in `Downloads/motionbricks-main`. Bevindingen: generatief
       model (~200M parameters, ~380 MB per ONNX-model) dat vanuit 4 recente poses + 1-4 doelposes 0,6-1,9 s beweging maakt
       (30 Hz); code Apache 2.0, modellen NVIDIA Open Model Agreement (commercieel toegestaan); de BVH-voorbeeldclips alleen
