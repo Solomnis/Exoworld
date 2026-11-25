@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -349,15 +349,21 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
       oude openingen of een anker-jaartal, en herstelplekken ook op blinde muren.
 - [ ] **L** *(2026-11-25, werkwijze)* Hashes in hattem_houses.py op `len(c.kit)` (roet) verschuiven als er ergens anders
       bouwsetstukken bijkomen: een eigen teller per soort, zodat nieuwe onderdelen de rest niet verplaatsen.
-- [ ] **M** *(2026-11-25, schaapskooi)* Heide loopt door tot tegen de deur en er loopt geen pad naartoe: vertrapte zandgrond
+- [x] **M** *(2026-11-25, schaapskooi)* Heide loopt door tot tegen de deur en er loopt geen pad naartoe: vertrapte zandgrond
       voor de inrijdeur (landmask: modder/zand rond de kop) en een zandpad naar het dichtstbijzijnde pad (~85 m).
+      *(2026-11-25, verfijnronde 6: build_hattem_landmask.py: vertrapte grond (ellips 14 x 12 m) voor de inrijdeur en een
+      karrenspoor (~90 m) naar het dichtstbijzijnde pad; heide wijkt daar. Van voren zichtbaar als kale donkere strook voor
+      de deur (`docs/lookdev/verfijnronde6.jpg` links); het spoor zelf valt op de heide weinig op (L-punt hieronder).)*
 - [ ] **L** *(2026-11-25, schaapskooi)* Geen schapen: een kudde heideschapen (Veluws heideschaap, klein, grijswit met donkere
       kop) met een herder overdag op de heide, 's avonds in de kooi; eerst een schaapmodel (Blender of Fab, CC0).
 - [ ] **L** *(2026-11-25, meten)* Run-ABTest.ps1 maakt aan het eind van elk stuk een HighResShot: die geeft een piek van
       ~470 ms in elk stuk, dus max/p99.9 per stuk zijn onbruikbaar. Schermafdruk optioneel of buiten het gemeten stuk.
-- [ ] **M** *(2026-11-25, regen)* Onder daken droog werkt met voetprints 0,6 m naar binnen: de binnenkant van buitenmuren en
+- [x] **M** *(2026-11-25, regen)* Onder daken droog werkt met voetprints 0,6 m naar binnen: de binnenkant van buitenmuren en
       poortdoorgangen/luifels vallen erbuiten en worden nog nat. Poortdoorgangen (blockout gates, breedte x diepte) en
       luifels/kramen in het dakmasker, en de binnenkant van muren herkennen (normaal wijst naar het midden van de voetprint).
+      *(2026-11-25, verfijnronde 6: poortdoorgangen (blockout gates, lokaal X +-6 m, Y +-2,2 m) in het dakmasker
+      (build_hattem_groundmask3.py): onder de Dijkpoort droge doffe keien, buiten de boog nat (`verfijnronde6.jpg` rechts).
+      Luifels en de binnenkant van muren nog niet: zie L-punt hieronder.)*
 - [ ] **L** *(2026-11-25, dijken)* De Schellerdijk (NO, over de IJssel) is niet van dichtbij bekeken (luchtopname te ver);
       ook de aansluiting van de Hoenwaardse dijk op de kaartrand (+4,0 waar eerst 0,75: dijk loopt nu tot de rand) nakijken.
 - [ ] **L** *(2026-11-25, dijken)* De dijken zijn kale grasruggen: grasdijk met een karrenspoor op de kruin, hier en daar
@@ -365,6 +371,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnr
 - [ ] **L** *(2026-11-25, wapperen)* Het doek golft op en neer met een vaste vorm per plek; de was hangt aan de lijn maar
       beweegt als geheel ook bij de lijn (gewicht 0 alleen aan de rand van het raster, niet waar het over de lijn hangt):
       gewicht per sheet laten kiezen (vaste rand = lijn/palen) en de beweging in de windrichting.
+- [ ] **L** *(2026-11-25, schaapskooi)* Het karrenspoor naar de kooi valt op de heide nauwelijks op (padmasker 0,8 x ruis):
+      breder (3 m) en met wagensporen (landmask3 spoor) of als zandpad (zand-kanaal).
+- [ ] **L** *(2026-11-25, regen)* Kraamluifels en afdaken staan niet in het dakmasker (alleen gebouwvoetprints en poorten):
+      market_layout/erven-afdaken als rechthoeken in build_hattem_groundmask3.py.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek

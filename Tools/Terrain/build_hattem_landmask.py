@@ -437,6 +437,30 @@ def main():
         path = np.maximum(path, epath)
         mud = mud * (1 - epath * 0.4)
 
+    # schaapskooi (verfijnronde 6, 2026-11-25): vertrapte grond voor de inrijdeur (lokaal -X) en een karrenspoor naar het
+    # dichtstbijzijnde pad; anders liep de heide tot tegen de deur
+    try:
+        from build_hattem_blockout import LANDMARK_SIZES as _LS
+    except Exception:                                           # noqa: BLE001
+        _LS = {}
+    for f in blk.get("farms", []):
+        if f["model"] != "SM_Schaapskooi" or f["model"] not in _LS:
+            continue
+        L_, _w = _LS[f["model"]]
+        a = math.radians(f["yaw_deg"])
+        dx_, dy_ = f["pos"][0] - math.cos(a) * (L_ / 2 + 3.0), f["pos"][1] - math.sin(a) * (L_ / 2 + 3.0)
+        cimg = Image.new("L", (W, H), 0)
+        c0, r0 = px(dx_, dy_)
+        ImageDraw.Draw(cimg).ellipse([c0 - 7, r0 - 6, c0 + 7, r0 + 6], fill=255)
+        far = path < 0.6
+        _, (ri, ci) = ndimage.distance_transform_edt(far, return_indices=True)
+        tr, tc = int(ri[int(r0), int(c0)]), int(ci[int(r0), int(c0)])
+        ImageDraw.Draw(cimg).line([(c0, r0), (tc, tr)], fill=200, width=2)
+        trap = ndimage.gaussian_filter(np.asarray(cimg, dtype="f8") / 255.0, 1.5) * (0.6 + 0.4 * smooth_noise((H, W), 3.0, 83))
+        path = np.maximum(path, trap * 0.8)
+        mud = np.maximum(mud * (1 - trap * 0.5), trap * 0.35)
+        print(f"  schaapskooi: vertrapte grond voor de deur, spoor van {math.hypot(tc - c0, tr - r0):.0f} px naar het pad")
+
     # water: rivierbodem = modder, anders telt het als gras (leeg masker) en groeit er gras in de IJssel (2026-11-04)
     mud = np.where(water, 1.0, mud)
     sand = np.where(water, 0.0, sand); forest = np.where(water, 0.0, forest); path = np.where(water, 0.0, path)

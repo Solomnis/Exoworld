@@ -190,6 +190,13 @@ def main():
     # natgevoeligheid en plassen met (1 - G).
     _, foot = gevelstrook(blk, X0, Y1, W, H, SIZE)
     px_m = W / SIZE
+    # poortdoorgangen (verfijnronde 6): de grond onder de poortboog (lokaal X +-6 m, Y +-2,2 m) ook als "onder een dak"
+    gimg = Image.new("L", (SIZE, SIZE), 0)
+    for g in blk["gates"]:
+        a = math.radians(g["yaw_deg"]); ca, sa = math.cos(a), math.sin(a)
+        pts = [(g["pos"][0] + u * ca - v * sa, g["pos"][1] + u * sa + v * ca) for u, v in ((-6, -2.2), (6, -2.2), (6, 2.2), (-6, 2.2))]
+        ImageDraw.Draw(gimg).polygon([((x - X0) / px_m, (Y1 - y) / (H / SIZE)) for x, y in pts], fill=1)
+    foot = foot | np.asarray(gimg, bool)
     dak = ndimage.binary_erosion(foot, iterations=max(1, int(round(0.6 / px_m))))
     dak = ndimage.gaussian_filter(dak.astype("f8"), 0.6 / px_m)
     to8 = lambda c: Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L")
