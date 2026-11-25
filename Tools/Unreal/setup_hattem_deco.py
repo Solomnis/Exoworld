@@ -20,6 +20,8 @@ REPO = Path(__file__).resolve().parents[2]
 DECO_JSON = REPO / "Art/Terrain/Hattem_1535/huizen_deco.json"
 MAP = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 PREFIX = "HuisDeco_"
+BED_PELVIS = 76.0      # cm boven de vloer: matras 64 + bekken (slaaplus AS_KM_slapen_lus_00L)
+BED_YAW = 90.0         # graden: lichaam langs de bedstee (+Y van het model); in beeld bijstellen
 FOLDER = "Blockout/HuisDeco"
 MAX_DZ = 50.0          # cm
 
@@ -64,7 +66,7 @@ def main():
         elif label.startswith("HuisKit_") and label in want:
             kits[label[-6:]] = a
     meshes, missing = {}, set()
-    n_ok = n_skip = n_ism = 0
+    n_ok = n_skip = n_ism = n_links = 0
     from collections import defaultdict
     for coll_name, pieces in sorted(data.items()):
         hid = coll_name[-6:]
@@ -78,6 +80,23 @@ def main():
         batches = defaultdict(list)
         for i, pc in enumerate(pieces):
             path = pc["m"]
+            if path == "EW_NavLink":
+                # NavLinkProxy door de voordeur: links 1 m buiten, rechts 1,3 m binnen (deurmidden t, +X = naar buiten)
+                t = pc["t"]
+                def to_world(lx):
+                    return unreal.MathLibrary.transform_location(htf, unreal.Vector((t[0] + lx) * 100.0, -t[1] * 100.0, 10.0))
+                outside, inside = to_world(1.0), to_world(-1.3)
+                mid = unreal.Vector((outside.x + inside.x) / 2, (outside.y + inside.y) / 2, (outside.z + inside.z) / 2)
+                proxy = eas.spawn_actor_from_class(unreal.NavLinkProxy, mid)
+                proxy.set_actor_label(f"{PREFIX}{hid}_{i:02d}_NavLink")
+                proxy.set_folder_path(FOLDER)
+                link = unreal.NavigationLink()
+                link.set_editor_property("left", outside - mid)
+                link.set_editor_property("right", inside - mid)
+                link.set_editor_property("direction", unreal.NavLinkDirection.BOTH_WAYS)
+                proxy.set_editor_property("point_links", [link])
+                n_links += 1
+                continue
             if path not in meshes:
                 meshes[path] = unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path) else None
                 if meshes[path] is None:
@@ -115,6 +134,21 @@ def main():
                 comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
                 comp.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_NO)
             ignore.append(actor)
+            if path.endswith("SM_Prop_Bedstee"):
+                # ligplek (2026-11-25): onzichtbare AEWSeat midden op de matras (bedstee: 1,3 m diep langs +X, matras op
+                # 64 cm; bekken ~12 cm erboven), tag Bed_<huis>; de bewoner slaapt hier (setup_npcs.py SeatTag)
+                fwd = wtf.rotation.get_axis_x()
+                seat = eas.spawn_actor_from_class(unreal.EWSeat, unreal.Vector(loc.x + fwd.x * 65.0, loc.y + fwd.y * 65.0, loc.z),
+                                                  unreal.Rotator(0.0, 0.0, wtf.rotation.rotator().yaw + BED_YAW))
+                seat.set_actor_label(f"{PREFIX}{hid}_{i:02d}_Lig")
+                seat.set_folder_path(FOLDER)
+                seat.set_editor_property("seat_height", BED_PELVIS)
+                seat.set_editor_property("seat_depth", 100.0)
+                seat.set_editor_property("length", 60.0)
+                seat.set_editor_property("tags", [unreal.Name(f"Bed_{hid}")])
+                seat.set_actor_hidden_in_game(True)
+                for comp in seat.get_components_by_class(unreal.StaticMeshComponent):
+                    comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
             if path.endswith("SM_Prop_Schouw"):
                 # haardvuur (2026-11-25): EWFireLight vóór de haardplaat, brandt als het donker is
                 fwd = wtf.rotation.get_axis_x()   # +X van de schouw = de kamer in
@@ -144,7 +178,7 @@ def main():
     for m in sorted(missing):
         unreal.log_warning(f"[EW] deco: mesh ontbreekt: {m}")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    unreal.log_warning(f"[EW] deco: {n_ok} actors + {n_ism} instanties geplaatst, {n_skip} overgeslagen (geen grond / te steil), {removed} oude weg, "
+    unreal.log_warning(f"[EW] deco: {n_ok} actors + {n_ism} instanties geplaatst, {n_skip} overgeslagen (geen grond / te steil), {removed} oude weg, {n_links} navlinks, "
                        f"{len(missing)} meshes ontbreken")
 
 

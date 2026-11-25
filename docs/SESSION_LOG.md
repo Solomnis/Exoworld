@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 10): MotionBricks, bedstee, navmesh door deuren (in /loop)
+- MotionBricks (gebruiker downloadde de code): C:/ExoTools/motionbricks, `Tools/Animation/motionbricks_make.py`; GR00T WBC
+  is voor robots. **Les:** zip-downloads van GitHub bevatten geen LFS-bestanden (ONNX = verwijzing): `git lfs pull --include`.
+- **Les:** `ew.NavCheck` (ProjectPointToNavigation + FindPathToLocationSynchronously vanaf de speler) laat een los
+  navmesh-eiland binnen zien ("GEDEELTELIJK"); `ew.TestWalk` door de deur bewees dat de collision wel open was ->
+  NavLinkProxy per deur. Testcamera's op een NPC in een klein huis staan vaak in een muur of in de bedstee: liever een
+  vaste camera uit de huiscoördinaten (yaw van het huis = -yaw_deg (+180 als front < 0), Blender-y gespiegeld).
+- **Les:** twee keer een engine-crash in de render-code (RenderTargetPool / Renderer worker) tijdens een testrun; herhaling
+  zonder probleem. Niet in onze code.
+
 ## 2026-11-25 — Sessie 45 (vervolg 9): bewoners en holle huizen (in /loop)
 - Bewonersregister `build_hattem_bewoners.py`; **les:** panden in huizen_v2.json "weggelaten" en huizen die een poortdoorgang
   blokkeren (setup_hattem_blockout.py blocks_gate) bestaan niet in de kaart: overslaan (weduwe en twee poortwachters

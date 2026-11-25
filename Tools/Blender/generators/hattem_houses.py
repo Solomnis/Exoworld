@@ -2549,6 +2549,10 @@ def interior_dress(c):
     def put(asset, x, y, yaw=0.0, z=0.0, sc=(1.0, 1.0, 1.0)):
         c.deco.append((f"{DECO_PROP}{asset}", Matrix.Translation((x, y, z)) @ Matrix.Rotation(yaw, 4, "Z"), sc, 2))
 
+    # navigatie door elke voordeur (2026-11-25): de navmesh sloot de deuropening van schuin staande huizen (cellen 19 cm,
+    # straal 35 cm); een NavLinkProxy (setup_hattem_deco.py) verbindt 1 m buiten met 1,3 m binnen
+    for g0, g1 in _front_door_gaps(c):
+        c.deco.append(("EW_NavLink", Matrix.Translation((c.xf, (g0 + g1) / 2, 0.0)), (1.0, 1.0, 1.0), 3))
     put("SM_Prop_Bedstee", x0, yr - 1.05)                                       # achterin rechts, opening de kamer in
     put("SM_Prop_Schouw", xm, yl, math.pi / 2)                                  # tegen de linker zijmuur, +X = +y
     put("SM_Prop_Kist", x0, yl + 0.7)                                           # achterin links
@@ -2571,7 +2575,9 @@ def _front_door_gaps(c):
         t = frame.to_translation()
         if t.x > c.xf - 0.6 and abs(frame.to_3x3().col[0].y) < 0.3:            # frame op de voorgevel, +x naar buiten
             y = (frame @ Vector((0.0, yc, 0.0))).y
-            gaps.append((y - w / 2 - 0.05, y + w / 2 + 0.05))
+            # tot de buitenkant van het kozijn (DOOR_FW 15 cm): de navmesh (straal ~35 cm, cellen ~19 cm) sloot een gat van
+            # 1,0 m (huis 009590: binnen een los navmesh-eiland, "geen pad naar" het huis, test 2026-11-25)
+            gaps.append((y - w / 2 - 0.15, y + w / 2 + 0.15))
     return sorted(gaps)
 
 
@@ -2581,7 +2587,7 @@ def collision(coll, c, off=(0.0, 0.0), start=0):
     vloer, en een blok voor plafond + verdiepingen), zodat speler en navmesh naar binnen kunnen."""
     hw, E = c.hw, c.E
     if getattr(c, "interior", False):
-        T, gf, DH = 0.35, c.gf, 2.05
+        T, gf, DH = 0.3, c.gf, 2.05
         box = lambda x0, x1, y0, y1, z0, z1: [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
         romp = [box(c.xb, c.xb + T, -hw, hw, 0.0, E),                          # achtermuur
                 box(c.xb, c.xf, -hw, -hw + T, 0.0, E), box(c.xb, c.xf, hw - T, hw, 0.0, E),   # zijmuren

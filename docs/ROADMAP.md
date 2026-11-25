@@ -1879,6 +1879,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       aan) -> hoogte bijstellen op de ligplek. Volgende: bedstee als AEWSeat-ligplek (matras 64 cm, 1 plek, blokken
       onzichtbaar) in setup_hattem_deco.py, Slapen-stop met seat + SeatedAnimation = slaaplus; instap later met
       MotionBricks (staan -> lighouding).)*
+      *(2026-11-25, NPC in de bedstee, stap 2: in elke bedstee een onzichtbare AEWSeat (matras + bekken 76 cm, tag
+      Bed_<huis>, setup_hattem_deco.py), `FEWRoutineStop::SeatTag` (alleen die zitplek; zonder tag worden bedden
+      overgeslagen), Slapen-stop met seat + SeatedAnimation = slaaplus (setup_npcs.py; niet voor smidse/herberg).
+      Probleem gevonden met `ew.NavCheck`: de navmesh verbond binnen en buiten niet (schuine huizen, cellen 19 cm, straal
+      35 cm), terwijl de speler wel door de deur loopt -> per voordeur een NavLinkProxy (1 m buiten <-> 1,3 m binnen,
+      "EW_NavLink" in huizen_deco.json) + collision-gat tot de buitenkant van het kozijn: pad naar binnen nu volledig.
+      De weduwe loopt 's avonds naar binnen en "gaat zitten" in haar bedstee (`docs/lookdev/bedstee_weduwe_v1.jpg`: hand
+      zichtbaar in de bedstee). Nog: lighouding en -hoogte beoordelen (binnen in de bedstee te donker; testlampje of
+      overdag), de koster stond nog buiten (huis 006430: deur controleren), instap-animatie.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

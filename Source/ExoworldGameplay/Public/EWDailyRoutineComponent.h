@@ -58,6 +58,11 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	bool bUseSeat = false;
 
+	/** Alleen een zitplek met deze actor-tag (bv. "Bed_009590": de eigen bedstee, setup_hattem_deco.py), ongeacht de
+	 *  afstand. Leeg = de dichtstbijzijnde vrije zitplek binnen SeatSearchRadius, maar nooit een bed (tag "Bed_..."). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	FName SeatTag = NAME_None;
+
 	/** Bij aankomst hierheen kijken (werkstuk, aambeeld, kraam); nul = niet draaien. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	FVector LookAt = FVector::ZeroVector;

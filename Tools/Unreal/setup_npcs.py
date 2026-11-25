@@ -47,6 +47,7 @@ MARKT_ANIMS = [
     f"{MF}/AS_MF_laugh_body",
 ]
 VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
+SLAAP_ANIM = "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_slapen_lus_00L"   # liggen in de bedstee (Kimodo, 2026-11-25)
 # Open ruimtes (roadmap "NPC-routines open ruimtes", 2026-11-20): werk met wat er is (geen echte zaag-, schiet- of
 # wied-animaties): bukken = wieden/voeren/stenen pakken, vegen met een schop = mortel mengen/mest scheppen, de
 # smidsslag op de zaagbok = timmeren; schieten ontbreekt (kruisboog/handboog), de schutters wijzen en kijken.
@@ -321,8 +322,17 @@ def hattem_npcs():
                 continue
             ox, oy = sleeps[-1][1], sleeps[-1][2]
             nx, ny, nz = at(*info["huis_center"])
-            plan[i] = (n, l, [(s_[0], nx, ny, nz, *s_[4:]) if abs(s_[1] - ox) < 1.0 and abs(s_[2] - oy) < 1.0 else s_
-                              for s_ in st])
+            new_st = []
+            for s_ in st:
+                if abs(s_[1] - ox) < 1.0 and abs(s_[2] - oy) < 1.0:
+                    s_ = (s_[0], nx, ny, nz, *s_[4:])
+                    # slapen in de eigen bedstee (huizen van binnen, 2026-11-25); niet in smidse/herberg (geen bedstee)
+                    if s_[4] == "Slapen" and info.get("beroep") not in ("smid", "smidsknecht", "waard", "dienstmeid"):
+                        ext = dict(s_[5]) if len(s_) > 5 and isinstance(s_[5], dict) else {}
+                        ext.update({"seat": True, "seat_tag": f"Bed_{info['huis'][-6:]}", "seated": (SLAAP_ANIM, 0.0, "hand_l")})
+                        s_ = (*s_[:5], ext)
+                new_st.append(s_)
+            plan[i] = (n, l, new_st)
             moved += 1
         log(f"bewoners: {moved} NPC's wonen nu in hun toegewezen huis (bewoners.json)")
     order = [n for n, _, _ in plan]
@@ -803,6 +813,8 @@ def main():
             opts = rest[1] if len(rest) > 1 else {}
             if opts.get("seat"):
                 s.set_editor_property("use_seat", True)
+            if opts.get("seat_tag"):
+                s.set_editor_property("seat_tag", opts["seat_tag"])
             if opts.get("seated"):
                 sa_path, shift, sock = opts["seated"]
                 sa = unreal.load_asset(sa_path)

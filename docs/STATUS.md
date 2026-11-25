@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, bedstee):** NPC's lopen hun huis in (NavLink per voordeur) en gaan in hun eigen bedstee
+(AEWSeat-ligplek, SeatTag); de weduwe ligt/zit erin. Nieuw: `ew.NavCheck <x> <y> <z>`, `ew.CamNPC`. **Volgende:** lighouding
+in beeld bijstellen (BED_PELVIS/BED_YAW in setup_hattem_deco.py), koster (huis 006430) nakijken, dan instap met MotionBricks.
+Open vragen voor de gebruiker: mocap-pakketten kopen?
+
 **Stand 2026-11-25 (sessie 45, MotionBricks):** MotionBricks werkt lokaal (C:/ExoTools/motionbricks, `motionbricks_make.py`)
 en de keten tot de mannequin werkt (`AS_KM_mb_test_walk`). Alle 25 bewoonde huizen hol + ingericht, Markt 52 fps.
 **Volgende:** Kimodo-sleutelhoudingen (zitten op een bank, liggen in de bedstee) + MotionBricks-overgangen -> NPC gaat

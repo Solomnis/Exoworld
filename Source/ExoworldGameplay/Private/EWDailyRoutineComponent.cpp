@@ -24,6 +24,7 @@
 #include "GameFramework/Pawn.h"
 #include "HAL/IConsoleManager.h"
 #include "GameFramework/PlayerController.h"
+#include "NavigationPath.h"
 #include "NavigationSystem.h"
 #include "TimerManager.h"
 #include "UObject/UObjectIterator.h"
@@ -482,11 +483,31 @@ AEWSeat* UEWDailyRoutineComponent::FindSeat() const
 	const FVector Here = GetOwner()->GetActorLocation();
 	AEWSeat* Best = nullptr;
 	float BestDist = TNumericLimits<float>::Max();
+	const FName Tag = Stops[ActiveStop].SeatTag;
 	for (TActorIterator<AEWSeat> It(GetWorld()); It; ++It)
 	{
-		if (FVector::Dist2D(It->GetActorLocation(), Stop) > SeatSearchRadius || !It->HasFreeSlot())
+		if (!It->HasFreeSlot())
 		{
 			continue;
+		}
+		if (!Tag.IsNone())
+		{
+			if (!It->ActorHasTag(Tag))
+			{
+				continue;                     // alleen de eigen bedstee (of een andere gemerkte plek)
+			}
+		}
+		else
+		{
+			bool bBed = false;
+			for (const FName& T : It->Tags)
+			{
+				bBed |= T.ToString().StartsWith(TEXT("Bed_"));
+			}
+			if (bBed || FVector::Dist2D(It->GetActorLocation(), Stop) > SeatSearchRadius)
+			{
+				continue;                     // een bedstee is geen bank
+			}
 		}
 		const float Dist = FVector::Dist2D(It->GetActorLocation(), Here);
 		if (Dist < BestDist)
@@ -1685,4 +1706,36 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
 			return;
 		}
 		UE_LOG(LogExoworld, Warning, TEXT("[EW] camnpc: geen NPC '%s'"), *Args[0]);
+	}));
+
+// ew.NavCheck (2026-11-25, huizen van binnen: "geen pad naar" het midden van een huis): ligt een punt op de navmesh en is
+// er een pad vanaf de speler? Logt het dichtstbijzijnde navmesh-punt (binnen 1 m horizontaal, 2 m verticaal) en het pad.
+static FAutoConsoleCommandWithWorldAndArgs GEWNavCheckCommand(
+	TEXT("ew.NavCheck"),
+	TEXT("ew.NavCheck <x> <y> <z> - navmesh bij dit punt? en een pad vanaf de speler (lengte, gedeeltelijk)?"),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(World);
+		const APlayerController* PC = World->GetFirstPlayerController();
+		if (!Nav || Args.Num() < 3 || !PC || !PC->GetPawn())
+		{
+			return;
+		}
+		const FVector Goal(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), FCString::Atof(*Args[2]));
+		FNavLocation OnNav;
+		const bool bOn = Nav->ProjectPointToNavigation(Goal, OnNav, FVector(100.f, 100.f, 200.f));
+		UE_LOG(LogExoworld, Display, TEXT("[EW] navcheck %s: %s"), *Goal.ToCompactString(),
+			bOn ? *FString::Printf(TEXT("navmesh op %s (%.0f cm ervan)"), *OnNav.Location.ToCompactString(), FVector::Dist(OnNav.Location, Goal)) : TEXT("GEEN navmesh binnen 1 m"));
+		const FVector From = PC->GetPawn()->GetActorLocation();
+		UNavigationPath* Path = UNavigationSystemV1::FindPathToLocationSynchronously(World, From, Goal);
+		if (Path && Path->IsValid())
+		{
+			const FVector End = Path->PathPoints.Num() ? Path->PathPoints.Last() : From;
+			UE_LOG(LogExoworld, Display, TEXT("[EW] navcheck pad vanaf %s: %.0f cm, %d punten, %s, eindigt %.0f cm van het doel"), *From.ToCompactString(),
+				Path->GetPathLength(), Path->PathPoints.Num(), Path->IsPartial() ? TEXT("GEDEELTELIJK") : TEXT("volledig"), FVector::Dist(End, Goal));
+		}
+		else
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] navcheck: geen pad vanaf %s"), *From.ToCompactString());
+		}
 	}));
