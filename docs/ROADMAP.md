@@ -1542,6 +1542,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         (`ew.RainShell`), `GeneralMPC.Humidity` volgt de natheid.
   - [ ] Regenpakket: materiaalfuncties (kringen in plassen `AnimatedPuddleNormalMapMF`, aflopende druppels
         `WetMaterialWithSlidingDropsMF`) in MF_EW_Nat verwerken; Niagara-regen laten meewaaien bij storm
+        *(2026-11-25: meewaaien bij storm zit er al in (deeltjes vallen schuin met de wind, `LeanP`). De pakketfuncties hebben
+        geen ingangen (UV = TexCoord van de mesh): ongeschikt voor landschap/gebouwen. Poging: de regenkringen van het water
+        (setup_hattem_water.py RIPPLE_CODE) in NAT_NORMAL van MF_EW_Nat, op wereld-XY, alleen in plassen
+        (`Tools/Unreal/wip/regenkringen_poging1.patch`). **Gaf in het spel het standaardmateriaal op M_EW_Surface en het
+        landschap** ("(Function MF_EW_Nat) Missing function output connection 'Ruwheid'"); teruggedraaid en hersteld (0 fouten).
+        Volgende poging: in de draaiende editor (MCP) de compileerfout van M_EW_Surface uitlezen; verdacht zijn de extra
+        Custom-knoop met WorldPosition (LWC) en de Time-knoop in een functie. Altijd na de editorstap een spelrun met
+        "Failed to compile" tellen.)*
   - [x] Regen niet onder daken (2026-11-06): trace omhoog vanaf de camera (elke 0,2 s), Niagara-druppels -90% en zacht
         overvloeien; getest door de Dijkpoort (log: overdekt onder de poort, open lucht erna).
   - [ ] Regen v2: kringen in plassen, begroeiing en glas-in-lood nat,

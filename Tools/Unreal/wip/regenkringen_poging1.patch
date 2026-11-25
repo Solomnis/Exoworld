@@ -1,0 +1,54 @@
+diff --git a/Tools/Unreal/setup_weather_assets.py b/Tools/Unreal/setup_weather_assets.py
+index 52da736..6e0c5db 100644
+--- a/Tools/Unreal/setup_weather_assets.py
++++ b/Tools/Unreal/setup_weather_assets.py
+@@ -152,7 +152,31 @@ NAT_ROUGH = "\n".join([
+     "float r = lerp(R, min(R, 0.15), saturate(M.x * Gl));",
+     "return lerp(r, 0.03, M.z);",
+ ])
+-NAT_NORMAL = "return normalize(lerp(Nm, float3(0.0, 0.0, 1.0), M.z));"
++# plas = vlak; bij regen kringen in de plas (2026-11-25, roadmap "Regenpakket"/"Regen v2"): zelfde kringen als op het
++# water (setup_hattem_water.py RIPPLE_CODE), per cel van 0,5 m op wereld-XY in meters; alleen waar een plas is (M.z)
++NAT_NORMAL = "\n".join([
++    "float3 n = normalize(lerp(Nm, float3(0.0, 0.0, 1.0), M.z));",
++    "if (M.z > 0.02 && R > 0.01)",
++    "{",
++    "    float2 xy = float2(0.0, 0.0);",
++    "    for (int k = 0; k < 2; k++)",
++    "    {",
++    "        float2 p = UV * 2.0 + k * 0.5;",
++    "        float2 cell = floor(p);",
++    "        float2 f = frac(p) - 0.5;",
++    "        float h = frac(sin(dot(cell + k * 17.0, float2(12.9898, 78.233))) * 43758.5453);",
++    "        float ph = frac(T * (0.9 + 0.4 * h) + h);",
++    "        float2 o = (float2(frac(h * 7.13), frac(h * 3.71)) - 0.5) * 0.5;",
++    "        float2 dv = f - o;",
++    "        float r = length(dv);",
++    "        float rad = ph * 0.45;",
++    "        float ring = sin((r - rad) * 70.0) * saturate(1.0 - ph) * saturate(1.0 - abs(r - rad) * 14.0);",
++    "        xy += (r > 1e-3 ? dv / r : float2(0.0, 0.0)) * ring * 0.55 * saturate(R * 1.5) * step(h, 0.35 + 0.65 * R);",
++    "    }",
++    "    n = normalize(lerp(n, normalize(float3(xy, 1.0)), M.z));",
++    "}",
++    "return n;",
++])
+ 
+ 
+ def make_nat_function(mpc, rebuild=False):
+@@ -243,8 +267,15 @@ def make_nat_function(mpc, rebuild=False):
+     connect(kleur, "", c_col, "C"); connect(m, "", c_col, "M")
+     c_rough = custom(mf, NAT_ROUGH, CT.CMOT_FLOAT1, ["R", "M", "Gl"], -350, -200, "natte ruwheid", in_function=True)
+     connect(ruw, "", c_rough, "R"); connect(m, "", c_rough, "M"); connect(glans, "", c_rough, "Gl")
+-    c_nrm = custom(mf, NAT_NORMAL, CT.CMOT_FLOAT3, ["Nm", "M"], -350, 0, "plas = vlak", in_function=True)
++    c_nrm = custom(mf, NAT_NORMAL, CT.CMOT_FLOAT3, ["Nm", "M", "UV", "T", "R"], -350, 0, "plas = vlak + regenkringen",
++                   in_function=True)
+     connect(nrm, "", c_nrm, "Nm"); connect(m, "", c_nrm, "M")
++    wp3 = mel.create_material_expression_in_function(mf, unreal.MaterialExpressionWorldPosition, -900, 1200)
++    uvm = custom(mf, "return W.xy * 0.01;", CT.CMOT_FLOAT2, ["W"], -750, 1200, "wereld-XY in m", in_function=True)
++    connect(wp3, "", uvm, "W", "kringen wereldpositie")
++    tijd = mel.create_material_expression_in_function(mf, unreal.MaterialExpressionTime, -750, 1300)
++    regen = collection_param(mf, mpc, "Regen", -750, 1400, in_function=True)
++    connect(uvm, "", c_nrm, "UV"); connect(tijd, "", c_nrm, "T"); connect(regen, "", c_nrm, "R", "kringen regen")
+ 
+     for i, (name, src) in enumerate((("Kleur", c_col), ("Ruwheid", c_rough), ("Normal", c_nrm))):
+         o = mel.create_material_expression_in_function(mf, unreal.MaterialExpressionFunctionOutput, 0, -400 + i * 200)

@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 9): regenkringen in plassen, mislukt en hersteld (in /loop)
+- Pakketfuncties uitgelezen met een editorscript (FunctionInput/Output/texturen): AnimatedPuddleNormalMapMF en
+  WetMaterialWithSlidingDropsMF hebben geen ingangen.
+- Kringen in MF_EW_Nat -> in het spel 62x "Failed to compile" (M_EW_Surface + alle instanties, landschap = schaakbord), in
+  de editorlog niets. **Les:** na elke wijziging aan MF_EW_Nat een spelrun en "Failed to compile" tellen; de editorbouw
+  zelf meldt het niet. Teruggedraaid (git stash -> patch in Tools/Unreal/wip/), materialen opnieuw: 0 fouten.
+
 ## 2026-11-25 — Sessie 44 (vervolg 8): dijken 1535 (in /loop)
 - Verschilkaart oud/nieuw (hillshade + rood/blauw) voor elke hoogtekaartwijziging: liet zien dat het jaagpad weghalen ook
   de kanaalopvulling lager maakt (de rug diende als rand voor inpaint) en dat het hof voor de Dijkpoort binnen de strook
