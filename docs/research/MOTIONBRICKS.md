@@ -33,6 +33,16 @@ Code en checkpoints voor het besturen van humanoïde **robots** (RL-controllers,
 2. **Realtime in Unreal** (later, groot): ONNX via Unreal NNE of de Fab-plugin "MotionBricks Ti Bridge" (UE 5.8, losse
    Studio-app); voor NPC-overgangen en interacties zonder vooraf gemaakte clips. Eerst de kwaliteit offline beoordelen.
 
+## Stand 2026-11-25 (avond)
+- Geïnstalleerd: `C:/ExoTools/motionbricks` (git clone, `GIT_LFS_SKIP_SMUDGE=1`, daarna `git lfs pull --include
+  "motionbricks/assets/onnx/soma/*fp16*"` = 363 MB, en voor evaluatie `assets/motions/soma/**,motionbricks/assets/human/**`),
+  `uv sync` (TensorRT 10.8, Warp 1.17).
+- `Tools/Animation/motionbricks_make.py`: context/doelhoudingen uit BVH-clips -> MotionBricks (fp16) -> BVH (header van
+  de bronclip, Root nul, Euler-volgorde uit de kanalen, scipy). **Werkt op de RTX 2070 SUPER**: loopclip, twee doelen ->
+  76 frames (26 + 50). Voorbeeldstrip (`preview_motion.py`) toont de beweging, maar die camera is voor bewegingen op de
+  plek (Kimodo); de figuur loopt uit beeld. Volgende: door de Kimodo-keten naar de mannequin en in Unreal bekijken;
+  daarna eigen doelhoudingen (geen Bones-clips in het spel).
+
 ## Bronnen
 - README en docs in de download (`docs/soma_model.md`, `docs/runtime_api.md`, `docs/scene_preview.md`)
 - https://nvlabs.github.io/motionbricks/ ; https://arxiv.org/abs/2604.24833
