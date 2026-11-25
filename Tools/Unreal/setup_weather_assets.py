@@ -122,13 +122,25 @@ def make_mpc():
 # ------------------------------------------------------------------------------------------------ MF_EW_Nat
 # masker: x = natheid, y = natheid * gevoeligheid (donker worden), z = plas (0..1)
 NAT_MASK = "\n".join([
-    "float n = saturate(max(N, E));",
+    "// Dk = 1 buiten, 0 onder een dak (landlat G/B, 2026-11-25): daar geen natheid, glans of plassen",
+    "float n = saturate(max(N, E)) * Dk;",
     "// alleen (bijna) horizontale vlakken krijgen plassen; daken van 45-50 graden niet",
     "float up = saturate((V.z - 0.82) / 0.13);",
     "float h = Ru.g * 0.75 + Ru.r * 0.25;",
     "// plassen groeien met de natheid vanuit de laagste plekken (ruis); pas vanaf ~30% nat",
     "float plas = saturate((h - (1.0 - 0.45 * n)) * 8.0) * up * saturate(P) * saturate(n * 1.6 - 0.45);",
     "return float3(n, n * saturate(G), plas);",
+])
+# landlat_4096 dekt de hoogtekaart (heightmap.json: RD linksboven 200000, 499732; 2541 x 2033 m); Unreal X = (RD x - 201330)
+# * 100, Y = (498760 - RD y) * 100 (cm)
+LANDLAT = "/Game/Exoworld/Era1500/Textures/landlat_4096"
+DAK_UV = "return float2((W.x * 0.01 + 1330.0) / 2541.0, (W.y * 0.01 + 972.0) / 2033.0);"
+DAK_DROOG = "\n".join([
+    "float inside = saturate(D.g * 1.5 - 0.25);",
+    "float ground = D.b * 2550.0;                       // cm NAP",
+    "float up = step(0.3, V.z);",
+    "float low = 1.0 - saturate((W.z - ground - 120.0) / 60.0);",
+    "return 1.0 - inside * lerp(1.0, low, up);",
 ])
 NAT_COLOR = "\n".join([
     "// natte poreuze oppervlakken worden donkerder (water vult de poriën, Lagarde 2013)",
@@ -204,8 +216,26 @@ def make_nat_function(mpc, rebuild=False):
         ruis_out = (c, "")
 
     CT = unreal.CustomMaterialOutputType
-    m = custom(mf, NAT_MASK, CT.CMOT_FLOAT3, ["N", "E", "G", "P", "V", "Ru"], -700, 400, "nat/donker/plas", in_function=True)
-    for src, pin in ((nat, "N"), (extra, "E"), (gev, "G"), (plas, "P"), (vn, "V")):
+    # onder een dak droog (2026-11-25, regen in een boerderij): landlat (setup_landscape_material.py) G = binnen een
+    # gebouwvoetprint, B = maaiveld; wanden en onderkanten binnen droog, naar boven gerichte vlakken alleen laag (vloer)
+    lat_tex = eal.load_asset(LANDLAT) if eal.does_asset_exist(LANDLAT) else None
+    if lat_tex:
+        wp2 = mel.create_material_expression_in_function(mf, unreal.MaterialExpressionWorldPosition, -1400, 1000)
+        dak_uv = custom(mf, DAK_UV, CT.CMOT_FLOAT2, ["W"], -1250, 1000, "landlat-uv", in_function=True)
+        connect(wp2, "", dak_uv, "W", "dak wereldpositie")
+        dak = mel.create_material_expression_in_function(mf, unreal.MaterialExpressionTextureSample, -1100, 1000)
+        dak.set_editor_property("texture", lat_tex)
+        dak.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        connect(dak_uv, "", dak, "UVs")
+        droog = custom(mf, DAK_DROOG, CT.CMOT_FLOAT1, ["D", "W", "V"], -900, 1000, "onder een dak", in_function=True)
+        connect(dak, "RGB", droog, "D"); connect(wp2, "", droog, "W"); connect(vn, "", droog, "V")
+    else:
+        unreal.log_warning(f"[EW] weer: {LANDLAT} ontbreekt (eerst setup_landscape_material.py); geen droogte onder daken")
+        droog = mel.create_material_expression_in_function(mf, unreal.MaterialExpressionConstant, -900, 1000)
+        droog.set_editor_property("r", 1.0)
+    m = custom(mf, NAT_MASK, CT.CMOT_FLOAT3, ["N", "E", "G", "P", "V", "Ru", "Dk"], -700, 400, "nat/donker/plas",
+               in_function=True)
+    for src, pin in ((nat, "N"), (extra, "E"), (gev, "G"), (plas, "P"), (vn, "V"), (droog, "Dk")):
         connect(src, "", m, pin, f"masker {pin}")
     connect(ruis_out[0], ruis_out[1], m, "Ru", "masker Ru")
 

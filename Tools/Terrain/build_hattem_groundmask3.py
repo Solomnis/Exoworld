@@ -193,7 +193,11 @@ def main():
     dak = ndimage.binary_erosion(foot, iterations=max(1, int(round(0.6 / px_m))))
     dak = ndimage.gaussian_filter(dak.astype("f8"), 0.6 / px_m)
     to8 = lambda c: Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L")
-    Image.merge("RGB", [to8(lat8), to8(dak), to8(np.zeros_like(dak))]).save(T / f"landlat_{SIZE}.png")
+    # B = maaiveld (m NAP / 25,5): MF_EW_Nat houdt naar boven gerichte vlakken binnen een voetprint alleen droog als ze laag
+    # liggen (vloer, < maaiveld + 1,2 m); daken blijven nat
+    hm = (np.frombuffer((T / f"heightmap_{W}x{H}.r16").read_bytes(), dtype="<u2").reshape(H, W).astype("f8") - 32768)         / 128.0 * meta["zscale_cm"] / 100.0
+    hm = np.asarray(Image.fromarray(hm.astype("f4"), "F").resize((SIZE, SIZE), Image.BILINEAR))
+    Image.merge("RGB", [to8(lat8), to8(dak), to8(hm / 25.5)]).save(T / f"landlat_{SIZE}.png")
     print(f"  onder een dak: {(dak > 0.5).mean() * 100:.2f}% van de kaart")
 
     # voorbeeld: keien grijs, sporen als twee donkere lijnen

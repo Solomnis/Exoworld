@@ -747,8 +747,10 @@ void UEWTimeWeatherSubsystem::ApplyRain()
 			}
 		}
 	}
-	RainNear->SetVisibility(bVisible && !bParticles);
-	RainFar->SetVisibility(bVisible && CVarEWRainShell.GetValueOnGameThread());
+	RainNear->SetVisibility(bVisible && !bParticles && RoofCover < 0.95f);
+	// binnen (dicht dak + muren rondom, zie RoofCover) ook de verre laag weg: de cilinders rond de camera tekenden zich dwars
+	// door de muren heen (2026-11-25, regen in een boerderij); onder een luifel of in een poort blijft hij zichtbaar
+	RainFar->SetVisibility(bVisible && CVarEWRainShell.GetValueOnGameThread() && RoofCover < 0.95f);
 	if (!bVisible || !PC || !PC->PlayerCameraManager)
 	{
 		return;

@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -355,6 +355,9 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnr
       kop) met een herder overdag op de heide, 's avonds in de kooi; eerst een schaapmodel (Blender of Fab, CC0).
 - [ ] **L** *(2026-11-25, meten)* Run-ABTest.ps1 maakt aan het eind van elk stuk een HighResShot: die geeft een piek van
       ~470 ms in elk stuk, dus max/p99.9 per stuk zijn onbruikbaar. Schermafdruk optioneel of buiten het gemeten stuk.
+- [ ] **M** *(2026-11-25, regen)* Onder daken droog werkt met voetprints 0,6 m naar binnen: de binnenkant van buitenmuren en
+      poortdoorgangen/luifels vallen erbuiten en worden nog nat. Poortdoorgangen (blockout gates, breedte x diepte) en
+      luifels/kramen in het dakmasker, en de binnenkant van muren herkennen (normaal wijst naar het midden van de voetprint).
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1602,11 +1605,18 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         (gebouwvoetprints uit `gevelstrook()`, 0,6 m naar binnen; 0,68 % van de kaart; build_hattem_groundmask3.py) en het
         landschapsmateriaal vermenigvuldigt natgevoeligheid en plassen met (1 - G) (setup_landscape_material.py, textuur als
         ongecomprimeerde kleur). Binnen nu droge aarde (`regen_binnen_na.jpg`). Rest: zie het volgende punt.
-- [ ] *(toegevoegd 2026-11-25, gevonden bij de regenplassen)* **Regen onder daken:** (a) de regendeeltjes rond de camera
+- [x] *(toegevoegd 2026-11-25, gevonden bij de regenplassen)* **Regen onder daken:** (a) de regendeeltjes rond de camera
       vallen ook binnen (boerderij, poortdoorgang): Niagara-botsing met de dieptebuffer of een dakmasker van bovenaf;
       (b) binnenwanden en balken worden nat en glimmen (MF_EW_Nat in M_EW_Surface kijkt niet naar overkapping): natheid
       per object uit (binnenkant) of een hoogtemasker; (c) poortdoorgangen en luifels zitten niet in het dakmasker van
       de grond (alleen gebouwvoetprints).
+      *(2026-11-25: (a) de dakcontrole voor de druppels bestond al (lijn omhoog + 4 kanten, log "[EW] regen: binnen"); wat
+      binnen nog regende was de verre regenkoker (cilinders rond de camera, door de muren heen): RainFar/RainNear nu ook
+      uit bij RoofCover >= 0,95 (EWTimeWeatherSubsystem.cpp). (b) MF_EW_Nat leest landlat (G = in een voetprint, 0,6 m naar
+      binnen; B = maaiveld m NAP / 25,5, build_hattem_groundmask3.py): binnen een voetprint geen natheid/glans/plassen op
+      wanden en onderkanten, naar boven gerichte vlakken alleen droog als ze laag liggen (< maaiveld + 1,2 m), dus daken
+      blijven nat (setup_weather_assets.py `--rebuild --materials`). In het spel: boerderij binnen droog en zonder druppels,
+      straat en Markt nat (`docs/lookdev/regen_binnen_na.jpg`), 0 compileerfouten. (c) en de muurranden: verfijnpunt.)*
 - [ ] *(toegevoegd 2026-11-04; stap 1 klaar: wolkenschaduwkaart 512 -> 46 fps / 20,0 ms, zie
       `docs/perf/2026-11-04_weiland_ab_samenvatting.md`; volgende: gras ~4 ms, verspreiding ~3 ms, vol. mist ~3 ms)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst

@@ -109,8 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
-- (2026-11-25) **Regen binnen** (zie `docs/lookdev/regen_binnen_voor.jpg` en `_na.jpg`): de grond onder daken (binnen
-  boerderijen, huizen) wordt bij regen niet meer nat. Regendruppels en natte binnenwanden binnen staan nog als open punt.
+- (2026-11-25) **Regen binnen** (zie `docs/lookdev/regen_binnen_voor.jpg` en `_na.jpg`): binnen een boerderij regent het
+  niet meer en blijven vloer en wanden droog; buiten (straat, Markt, daken) wordt alles gewoon nat. Loop eens bij regen
+  (`ew.Weather Regen`) een poort of boerderij in.
 - (2026-11-25) **Verfijnronde 5** (zie `docs/lookdev/verfijnronde5.jpg`): graan in de open zak heeft nu losse korrels, de
   omgevallen kom op de aardewerkkraam ligt schuin met de opening zichtbaar. Gemeten: de wisselende kramer-animaties
   kosten niets meetbaars.
@@ -384,6 +385,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 7):** "Regen onder daken" klaar (C++ EWTimeWeatherSubsystem; `build_hattem_groundmask3.py`
+-> editor `setup_landscape_material.py`, dan apart `setup_weather_assets.py --rebuild --materials --quit`). Dijkonderzoek klaar
+(`docs/research/DIJKEN_1535.md`). **Volgende:** "Landschap: dijkvorm" volgens dat voorstel. Verfijn-teller 2.
 **Stand 2026-11-25 (sessie 44, vervolg 6):** water-punt afgesloten (plassen op paden nagekeken; grond onder daken droog:
 `build_hattem_groundmask3.py` -> editor `setup_landscape_material.py`). Onderzoek dijken 1535 loopt (ontwerper-agent ->
 `docs/research/DIJKEN_1535.md`), daarna "Landschap: dijkvorm". Open: "Regen onder daken" (a-c).
