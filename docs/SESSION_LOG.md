@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 2): rekwisieten v2 d, aardewerk (in /loop)
+- `organic_1535.pot(rng, prof, ...)` -> {'buiten','binnen','glazuur'}; `_orient()` draait vlakken op meerderheid (radiaal/z).
+- **Les:** strepen op aardewerk kwamen niet van de ribbels in de vorm (1,2 -> 0,4 -> 0,12 mm, geen verschil) maar van de
+  textuur (T_Aardewerk_H: 60 ringen per 0,5 m). Eerst kijken of een patroon met de vorm meeschaalt voor je de vorm aanpast.
+- Nieuw `Tools/Unreal/reimport_gen_textures.py <naam>`: alleen de gegenereerde texturen van één materiaal opnieuw
+  importeren (setup_building_materials.py bouwt de master + alle instanties opnieuw).
+- Opname aardewerkkraam (westrij): `ew.Cam 4400 -1930 737 -35 180 50` en `ew.Cam 3960 -1930 742 -35 0 50`.
+
 ## 2026-11-25 — Sessie 44 (vervolg): rekwisieten v2 c, inhoud (in /loop)
 - Varianten SM_Prop_KarHooi / ZakOpen / KuipWater (props_1535.py: `kar(name, hooi)`, `kuip(name, water)`, `zak_open()`).
 - **Let op:** `build_hattem_gehuchten.py` opnieuw draaien geeft nu 25 i.p.v. 23 erven (hoogtekaart is sinds de IJsseloever

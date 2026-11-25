@@ -434,3 +434,115 @@ def sweep_block(rng, prof, a0, a1, steps=5, center=(0, 0, 0), wear=0.003, dz=0.0
     bm.faces.new(list(reversed(rings[-1])))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return bm
+
+
+# --- aardewerk v2 (rekwisieten v2 d, 2026-11-25) -------------------------------------------------------------------
+def _orient(bm, center, outward=None, up=None):
+    """Draait alle vlakken om als de meerderheid de verkeerde kant op wijst: outward=True/False = van/naar de as (xy),
+    up=True/False = naar boven/beneden."""
+    bm.normal_update()
+    s = 0.0
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if outward is not None:
+            d = Vector((c.x - center[0], c.y - center[1], 0.0))
+            if d.length > 1e-6:
+                s += f.normal.dot(d.normalized()) * f.calc_area() * (1 if outward else -1)
+        if up is not None:
+            s += f.normal.z * f.calc_area() * (1 if up else -1)
+    if s < 0:
+        bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+    for f in bm.faces:
+        f.smooth = True
+    return bm
+
+
+def pot(rng, prof, center=(0, 0, 0), seg=32, wall=0.007, oval=0.025, lean=0.02, ribs=0.00012, rim_jit=0.003,
+        chips=None, glaze_out=0.35, drips=None, inner=True):
+    """Gedraaid aardewerk uit een profiel [(r, z), ...] (z oplopend, onder naar boven). Niet perfect: licht ovaal, scheef
+    (lean = verschuiving per m hoogte), draairibbels, ongelijke rand met schilfers. Geeft een dict met bmeshes:
+    'buiten' (buitenwand + lip + onderkant), 'binnen' (binnenwand + bodem; leeg als inner=False), 'glazuur' (laag over
+    de buitenkant van de rand tot glaze_out x de hoogte omlaag, met druppeltongen; leeg als glaze_out = 0).
+    UV: u = omtrek in m, v = hoogte in m."""
+    from mathutils import noise as mn
+    zs = [z for _, z in prof]
+    z0, z1 = zs[0], zs[-1]
+    H = z1 - z0
+    ph = rng.uniform(0, TAU)
+    seed = Vector((rng.uniform(0, 50), rng.uniform(0, 50), rng.uniform(0, 50)))
+    if chips is None:
+        chips = [rng.uniform(0, TAU) for _ in range(rng.choice((0, 1, 1, 2)))]
+    if drips is None:
+        drips = [(rng.uniform(0, TAU), rng.uniform(0.04, 0.12) * H / 0.3, rng.uniform(0.05, 0.12)) for _ in range(rng.randint(3, 6))]
+
+    def r_of(z):
+        if z <= zs[0]:
+            return prof[0][0]
+        for (ra, za), (rb, zb) in zip(prof, prof[1:]):
+            if za <= z <= zb:
+                return ra + (rb - ra) * ((z - za) / (zb - za) if zb > za else 0.0)
+        return prof[-1][0]
+
+    def chip(t):                                                    # 0..1: hoe diep een schilfer hier is
+        return max([math.exp(-((math.atan2(math.sin(t - c), math.cos(t - c))) / 0.12) ** 2) for c in chips] + [0.0])
+
+    def rim_dz(t):
+        return rim_jit * mn.noise(Vector((math.cos(t) * 1.3, math.sin(t) * 1.3, 0.0)) + seed) - 0.009 * chip(t)
+
+    def P(t, z, dr=0.0):
+        r = r_of(z) + dr
+        r *= 1.0 + oval * math.cos(2 * (t - ph))
+        # draairibbels (1,2 en 0,4 mm gaven in Unreal strepen als hoogtelijnen: helling 2pi*a/14 mm; nu 0,12 mm = ~3 graden)
+        r += ribs * math.sin((z - z0) / 0.014 * TAU) * min(1.0, (z - z0) / 0.02 + 0.2)
+        r += 0.0015 * mn.noise(Vector((math.cos(t) * 2, math.sin(t) * 2, z * 8)) + seed)
+        return (center[0] + r * math.cos(t) + lean * (z - z0) * math.cos(ph),
+                center[1] + r * math.sin(t) + lean * (z - z0) * math.sin(ph), center[2] + z)
+
+    nz = max(4, int(H / 0.012))
+    rows = [z0 + H * j / nz for j in range(nz + 1)]
+    U = lambda t, z: (r_of(z) * t, z - z0)
+    # buitenwand + lip (twee extra rijen: bovenop en net binnen)
+    def outer(i, j):
+        t = TAU * i / seg
+        if j <= nz:
+            z = rows[j]
+            return P(t, z + (rim_dz(t) * (j / nz) ** 4 if j == nz else 0.0))
+        dz = rim_dz(t)
+        return P(t, z1 + dz + 0.003, -wall * 0.5) if j == nz + 1 else P(t, z1 + dz, -wall)
+    out = grid_surface(outer, seg, nz + 2, uv=lambda i, j: (TAU * r_of(z1) * i / seg, j * H / nz))
+    bot = bmesh.new()
+    ring = [bot.verts.new(P(TAU * i / seg, z0)) for i in range(seg)]
+    bot.faces.new(ring)
+    _merge(out, bot)
+    _orient(out, center, outward=True)
+    res = {"buiten": out, "binnen": bmesh.new(), "glazuur": bmesh.new()}
+    if inner:
+        zf = z0 + 0.012
+        nin = max(3, int((z1 - zf) / 0.015))
+        def inn(i, j):
+            t = TAU * i / seg
+            z = z1 - (z1 - zf) * j / nin
+            return P(t, z + (rim_dz(t) if j == 0 else 0.0), -wall)
+        b = grid_surface(inn, seg, nin, uv=lambda i, j: (TAU * r_of(z1) * i / seg, j * (z1 - zf) / nin))
+        _orient(b, center, outward=False)
+        fl = bmesh.new()
+        fr = [fl.verts.new(P(TAU * i / seg, zf, -wall)) for i in range(seg)]
+        fl.faces.new(fr)
+        _orient(fl, center, up=True)
+        _merge(b, fl)
+        res["binnen"] = b
+    if glaze_out > 0:
+        def gz(t):                                                   # onderrand van het glazuur
+            d = sum(L * math.exp(-((math.atan2(math.sin(t - c), math.cos(t - c))) / w) ** 2) for c, L, w in drips)
+            return max(z0 + 0.01, z1 - glaze_out * H * (0.85 + 0.3 * (0.5 + 0.5 * mn.noise(Vector((math.cos(t), math.sin(t), 3.0)) + seed))) - d)
+        gseg = seg * 3
+        ng = 6
+        def gl(i, j):
+            t = TAU * i / gseg
+            zb, zt = gz(t), z1 + rim_dz(t) * (1.0 - chip(t))
+            z = zb + (zt - zb) * j / ng
+            return P(t, z, 0.0018 * (0.7 + 0.3 * min(1.0, j / 2)))      # 1,2 mm x 0,4 gaf doorschijnende klei op de hals
+        g = grid_surface(gl, gseg, ng, uv=lambda i, j: (TAU * r_of(z1) * i / gseg, j * 0.02))
+        _orient(g, center, outward=True)
+        res["glazuur"] = g
+    return res

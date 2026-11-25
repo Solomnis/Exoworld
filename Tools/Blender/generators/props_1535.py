@@ -373,12 +373,14 @@ def pottery_items():
         ("SM_Prop_Grape", [(0.06, 0.08), (0.12, 0.12), (0.15, 0.2), (0.14, 0.3), (0.12, 0.33), (0.13, 0.35)], "poten"),
     ):
         a = Asset(name)
-        a.add("MI_Aardewerk", lathe(prof, seg=18), "keep")
-        # binnenwand (8 mm) van de rand omlaag naar de binnenbodem: normalen naar binnen/boven, zodat je van boven in de
-        # pot kijkt in plaats van erdoorheen
-        floor = prof[0][1] + 0.012
-        inner = [(max(r - 0.008, 0.01), max(z, floor)) for r, z in reversed(prof)] + [(0.0001, floor)]
-        a.add("MI_Aardewerk", lathe(inner, seg=18, cap_bottom=False), "keep")
+        # v2 (rekwisieten v2 d, 2026-11-25): og.pot = licht ovaal/scheef, draairibbels, ongelijke rand met schilfers,
+        # binnen geglazuurd (loodglazuur), buiten een glazuurrand met druppels (grape: buiten onbeglazuurd, roet)
+        rng = og.rng_for(name, "pot")
+        pt = og.pot(rng, prof, glaze_out={"SM_Prop_Grape": 0.0, "SM_Prop_Kom": 0.4}.get(name, 0.3))
+        a.add("MI_Aardewerk", pt["buiten"], "keep")
+        a.add("MI_Glazuur", pt["binnen"], "keep")
+        if pt["glazuur"].faces:
+            a.add("MI_Glazuur", pt["glazuur"], "keep")
         top = prof[-1][1]
         if extra == "oor":                                # oor (lus) aan de zijkant
             r = prof[len(prof) // 2][0]
@@ -634,7 +636,7 @@ def build():
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
                     ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3)),
                     ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23)),
-                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
+                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
                marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,

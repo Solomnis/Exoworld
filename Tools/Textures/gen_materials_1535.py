@@ -517,7 +517,9 @@ def pottery(seed=71):
     glaze = srgb_to_lin((128, 82, 34)) * (0.8 + 0.3 * tile_noise((RES, RES), 8, rng)[..., None])
     col = clay * (1 - glaze_m[..., None]) + glaze * glaze_m[..., None]
     rings = (np.sin(np.mgrid[0:RES, 0:RES][0] / RES * 2 * np.pi * 60) * 0.5 + 0.5)       # draairingen
-    height = (0.3 * rings + 0.2 * tile_noise((RES, RES), 1, rng)) * (RES / 100) * 0.2
+    # 2026-11-25 (aardewerk v2): ringen 0,3 -> 0,05: 60 ringen per tegel van 0,5 m (8 mm) gaven op de gladde v2-potten
+    # harde strepen als hoogtelijnen; de vorm (organic_1535.pot) heeft nu zelf lichte draairibbels
+    height = (0.05 * rings + 0.2 * tile_noise((RES, RES), 1, rng)) * (RES / 100) * 0.2
     rough = 0.75 - 0.5 * glaze_m
     save("Aardewerk", col, height, rough, [0.5, 0.5], 1.0)
 

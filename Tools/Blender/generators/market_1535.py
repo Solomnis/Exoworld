@@ -977,17 +977,22 @@ def kist_laken():
     a.done()
 
 
-def kom(a, c, r, h, glazed=True):
+def kom(a, c, r, h, glazed=True, rng=None):
+    """v2 (rekwisieten v2 d, 2026-11-25): og.pot (ovaal, ribbels, ongelijke rand, schilfers, glazuur met druppels)."""
     prof = [(r * 0.45, 0.0), (r * 0.62, 0.012), (r * 0.9, h * 0.6), (r, h)]
-    a.add("MI_Aardewerk", revolve(prof, seg=18, center=c), uv="keep")
-    a.add("MI_Glazuur" if glazed else "MI_Aardewerk", revolve([(r - 0.006, h), (r * 0.88 - 0.006, h * 0.6), (r * 0.5, 0.01),
-                                                               (0.0001, 0.01)], seg=18, cap_bottom=False, center=c), "zacht", uv="keep")
+    pt = og.pot(rng or a.rng, prof, center=c, seg=28, wall=0.006, glaze_out=0.35 if glazed else 0.0)
+    a.add("MI_Aardewerk", pt["buiten"], "zacht", uv="keep")
+    a.add("MI_Glazuur" if glazed else "MI_Aardewerk", pt["binnen"], "zacht", uv="keep")
+    if pt["glazuur"].faces:
+        a.add("MI_Glazuur", pt["glazuur"], "zacht", uv="keep")
 
 
 def kruik(a, c, s=1.0):
     prof = [(0.05 * s, 0.0), (0.09 * s, 0.05 * s), (0.12 * s, 0.16 * s), (0.11 * s, 0.26 * s), (0.05 * s, 0.33 * s), (0.04 * s, 0.38 * s), (0.05 * s, 0.4 * s)]
-    a.add("MI_Aardewerk", revolve(prof, seg=16, center=c), uv="keep")
-    a.add("MI_Glazuur", revolve([(0.04 * s, 0.4 * s), (0.032 * s, 0.37 * s)], seg=16, cap_bottom=False, cap_top=True, center=c), "zacht", uv="keep")
+    pt = og.pot(a.rng, prof, center=c, seg=28, wall=0.006, glaze_out=0.3)          # v2 (2026-11-25)
+    a.add("MI_Aardewerk", pt["buiten"], "zacht", uv="keep")
+    a.add("MI_Glazuur", pt["binnen"], "zacht", uv="keep")
+    a.add("MI_Glazuur", pt["glazuur"], "zacht", uv="keep")
     pts = [(c[0] + 0.095 * s + 0.05 * s * math.cos(t), c[1], c[2] + 0.27 * s + 0.075 * s * math.sin(t)) for t in [-math.pi / 2 + math.pi * k / 8 for k in range(9)]]
     a.add("MI_Aardewerk", tube(pts, 0.011 * s, 6), "zacht")
 
@@ -1002,8 +1007,8 @@ def aardewerk_stapel():
                    for x in [-0.48 + 0.96 * i / 10 for i in range(11)]])
     a.add("MI_Zeildoek", straw, "doek", uv="keep")
     z0 = 0.085
-    for k in range(5):                                 # gestapelde kommen (genest)
-        kom(a, (-0.26, -0.12, z0 + k * 0.035), 0.15, 0.09)
+    for k in range(5):                                 # gestapelde kommen (genest), v2: niet precies op elkaar
+        kom(a, (-0.26 + a.rng.uniform(-0.008, 0.008), -0.12 + a.rng.uniform(-0.008, 0.008), z0 + k * 0.035), 0.15, 0.09)
     for k in range(7):                                 # stapel borden
         prof = [(0.07, 0.0), (0.09, 0.006), (0.15, 0.02), (0.155, 0.025)]
         a.add("MI_Aardewerk", revolve(prof, seg=20, center=(0.04, -0.12, z0 + k * 0.016)), uv="keep")
@@ -1011,14 +1016,21 @@ def aardewerk_stapel():
                                     center=(0.04, -0.12, z0 + k * 0.016 + 0.001)), "zacht", uv="keep")
     kruik(a, (0.3, 0.1, z0), 1.0)
     kruik(a, (0.06, 0.16, z0), 0.8)
-    kom(a, (0.32, -0.15, z0), 0.12, 0.08)
+    # omgevallen kom (v2, 2026-11-25: rommelige plaatsing): op zijn kant, opening naar voren (-Y), rand rust op het stro
+    from mathutils import Matrix
+    r_k, h_k = 0.12, 0.08
+    pt = og.pot(a.rng, [(r_k * 0.45, 0.0), (r_k * 0.62, 0.012), (r_k * 0.9, h_k * 0.6), (r_k, h_k)], seg=28, wall=0.006,
+                glaze_out=0.35)
+    M = Matrix.Translation((0.33, -0.17, z0 + r_k * 0.93)) @ Matrix.Rotation(math.radians(-78), 4, "X") @         Matrix.Rotation(math.radians(25), 4, "Z") @ Matrix.Translation((0, 0, -h_k * 0.5))
+    for key, mat in (("buiten", "MI_Aardewerk"), ("binnen", "MI_Glazuur"), ("glazuur", "MI_Glazuur")):
+        bmesh.ops.transform(pt[key], matrix=M, verts=pt[key].verts)
+        a.add(mat, pt[key], "zacht", uv="keep")
     # grape (driepoot) achteraan links
     gx, gy = -0.3, 0.19
     gprof = [(0.06, 0.08), (0.12, 0.12), (0.14, 0.2), (0.13, 0.28), (0.11, 0.3), (0.12, 0.32)]
-    a.add("MI_Aardewerk", revolve(gprof, seg=16, center=(gx, gy, z0)), uv="keep")
-    # binnenwand + binnenbodem (8 mm wand): anders keek je van boven door de open pot heen (feedback 7-11-2026)
-    a.add("MI_Aardewerk", revolve([(r - 0.008, z) for r, z in reversed(gprof)] + [(0.0001, 0.088)], seg=16, cap_bottom=False,
-                                  center=(gx, gy, z0)), "zacht", uv="keep")
+    pt = og.pot(a.rng, gprof, center=(gx, gy, z0), seg=28, wall=0.008, glaze_out=0.0)   # v2 (2026-11-25), binnen geglazuurd
+    a.add("MI_Aardewerk", pt["buiten"], "zacht", uv="keep")
+    a.add("MI_Glazuur", pt["binnen"], "zacht", uv="keep")
     for k in range(3):
         t = TAU * k / 3
         a.add("MI_Aardewerk", rod((gx + 0.09 * math.cos(t), gy + 0.09 * math.sin(t), z0 + 0.12), (gx + 0.1 * math.cos(t), gy + 0.1 * math.sin(t), z0), 0.014, 6), "zacht")

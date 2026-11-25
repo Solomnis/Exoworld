@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -326,6 +326,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       linnenstructuur): een eigen MI_Water (egaal, donkerder, specular ~0,25 zoals de plas) en een natte rand aan de duigen.
 - [ ] **L** *(2026-11-25, rekwisieten)* De dichte graanzak (SM_Prop_Zak, 14 segmenten) ziet er hoekig uit naast de open zak:
       meer segmenten, glad gearceerd, een paar plooien.
+- [ ] **M** *(2026-11-25, aardewerk)* De omgevallen kom in de aardewerkstapel leest van boven als een bol met een gat:
+      iets meer gekanteld (opening zichtbaar naar de kijker) of een omgevallen kruik op zijn zij.
+- [ ] **L** *(2026-11-25, aardewerk)* Het glazuur verschilt in de zon weinig van de klei (beide oranje): MI_Glazuur iets
+      geelgroener en glanzender (loodglazuur op rode klei), zodat de druppels beter lezen.
+- [ ] **L** *(2026-11-25, aardewerk)* De oren van kruik en kan (props_1535) zijn nog losse hoekige blokjes: een buis
+      (`market_1535.tube`) zoals bij de marktkruik.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1365,7 +1371,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       boerderijen, molen) en drie marktkramen met aardewerk op de Markt (`build_props` in `build_hattem_blockout.py`).
       In Unreal gecontroleerd (Markt, smidse, boerderij). Nog: meer soorten (manden, emmers, ladders, brandhout, hekken, kisten, smidsgereedschap,
       tafels/banken binnen), losse rommel via PCG, schuine/liggende plaatsing (hooivork tegen de muur))*
-- [ ] **Rekwisieten realistischer (v2)** — samen met "Gebouwen realistischer": hogere detailgraad (afgeronde randen,
+- [x] **Rekwisieten realistischer (v2)** *(af 2026-11-25: a-d klaar)* — samen met "Gebouwen realistischer": hogere detailgraad (afgeronde randen,
       ongelijke duigen, nerf en houtsplinters, deuken en scherven), fotoscan-texturen, gebruikssporen (vet, roet, modder,
       slijtplekken), losse inhoud (graan in de zak, water in de kuip, waren op de kramen) en natuurlijke, rommelige
       plaatsing *(toegevoegd 2026-11-01, wens gebruiker)*
@@ -1392,7 +1398,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             SM_Prop_KuipWater (wateroppervlak 6 cm onder de rand, MI_Pekel). MI_Graan in `setup_prop_materials.py`.
             Geplaatst via `_farm_props`/HOUSE_PROPS/MILL_PROPS (build_hattem_blockout.py): 16 karren met hooi, 5 open
             zakken, 5 kuipen met water (ook bluswater bij de smidse). Vel `docs/lookdev/rekwisieten_inhoud.jpg`.)*
-      - [ ] d. Aardewerk en manden v2 (ongelijke randen, glazuurdruppels, schilfers) en rommelige plaatsing (scheef, omgevallen)
+      - [x] d. Aardewerk en manden v2 (ongelijke randen, glazuurdruppels, schilfers) en rommelige plaatsing (scheef, omgevallen)
+            *(2026-11-25: `organic_1535.pot()` voor al het gedraaide aardewerk (props kruik/kan/kom/grape, markt kom/kruik/
+            grape): licht ovaal en scheef, ongelijke rand, 0-2 schilfers, binnen geglazuurd, buiten een glazuurrand met
+            3-6 druppeltongen. Aardewerkstapel op de markt rommeliger (kommen niet precies op elkaar, één kom omgevallen).
+            Manden waren al v3 (gevlochten, 2026-11-16): niet veranderd. De draairingen in T_Aardewerk (60 per 0,5 m) gaven
+            harde strepen: textuur zwakker (`gen_materials_1535.py Aardewerk` + nieuw `reimport_gen_textures.py`).
+            Vel `docs/lookdev/aardewerk_v2.jpg`.)*
 - [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
       - texturen naar AAA-niveau: hogere resolutie en echte fotoscans waar het kan (baksteen, eiken, riet, leem, leien),
         Substrate-lagen (nat, mos, roet), tegelmaat en kleur per oppervlak nagekeken met referentiefoto's;

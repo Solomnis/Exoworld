@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Aardewerk v2** (zie `docs/lookdev/aardewerk_v2.jpg`): potten, kruiken en kommen zijn niet meer perfect rond
+  (scheef, ongelijke rand, schilfers), met glazuurdruppels; de stapel op de Markt is rommeliger. Kijk bij de aardewerkkraam
+  aan de westrij van de Markt.
 - (2026-11-25) **Inhoud in rekwisieten** (zie `docs/lookdev/rekwisieten_inhoud.jpg`): karren op de erven met een lading hooi,
   open zakken met graan, kuipen met water (ook het bluswater bij de smidse). Het graan is nog te glad (verfijnpunt).
 - (2026-11-25) **Verfijnronde 4:** de kramers op de Markt wisselen nu ongeveer elke 25 s van houding (praten, knikken,
@@ -371,6 +374,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 2):** rekwisieten v2 d klaar, daarmee "Rekwisieten realistischer (v2)" af. Opnieuw:
+Blender `props_1535.py` en `market_1535.py` -> Export beide .blend -> editor `import_assets.py --filter SM_Prop_;
+import_assets.py --filter SM_Markt_`. Textuur: `python Tools/Textures/gen_materials_1535.py Aardewerk` -> editor
+`reimport_gen_textures.py Aardewerk`. Verfijn-teller 2. **Volgende:** "Gebouwen realistischer (texturen en detail, v2)".
 **Stand 2026-11-25 (sessie 44, vervolg):** rekwisieten v2 c (inhoud) klaar. Opnieuw: Blender `props_1535.py` ->
 `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Props\Props_1535.blend` -> editor `setup_prop_materials.py;import_assets.py
 --filter SM_Prop_` -> `python Tools/Terrain/build_hattem_blockout.py` -> editor `setup_hattem_blockout.py --props-only;
