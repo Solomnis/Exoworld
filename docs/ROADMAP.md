@@ -1873,6 +1873,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-25, (c) alle 25 bewoonde huizen hol + ingericht (INTERIOR_HOUSES uit bewoners.json; smidse/herberg houden
       hun eigen begane grond); deco 446 actors + 3125 instanties. Meting Markt maandag 9.30 (`docs/perf/2026-11-25_2051_...`):
       **52 fps, GPU 17,0 ms** (was 52 / 17,6): geen meetbare kosten. Nog: (d) leegstaande huizen, NPC in de bedstee.)*
+      *(2026-11-25, NPC in de bedstee, stap 1: Kimodo `bedstee_in` (3x: gaat op de vloer liggen, geen bed in de generator ->
+      niet bruikbaar als instap) en `slapen_lus` (3x: rustig op de zij); `slapen_lus_00` -> make_loop (6,8 s, naad 0,01
+      graden) -> `AS_KM_slapen_lus_00L`. Meting: heup 94-97 cm, voeten 71-99 cm (retarget houdt de staande heuphoogte
+      aan) -> hoogte bijstellen op de ligplek. Volgende: bedstee als AEWSeat-ligplek (matras 64 cm, 1 plek, blokken
+      onzichtbaar) in setup_hattem_deco.py, Slapen-stop met seat + SeatedAnimation = slaaplus; instap later met
+      MotionBricks (staan -> lighouding).)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,

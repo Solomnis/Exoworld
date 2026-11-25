@@ -2,14 +2,32 @@
   "_uitleg": "Opdrachten voor kimodo_make.py --all. naam -> prompt (Engels), duration (s), samples (varianten, de beste kiezen we in het spel), seed. Uitvoer: Saved/Kimodo/<naam>[/<naam>_00.bvh]. Roadmap 'Eigen animaties maken'.",
   "zagen": {
     "prompt": "A man stands at a sawhorse and saws a wooden plank with a hand saw, pushing and pulling the saw back and forth with his right arm while his left hand holds the plank down.",
-    "duration": 8.0, "samples": 3, "seed": 1
+    "duration": 8.0,
+    "samples": 3,
+    "seed": 1
   },
   "schoffelen": {
     "prompt": "A woman hoes the soil in a garden bed, holding a long hoe with both hands and chopping and pulling it through the ground, slowly stepping forward.",
-    "duration": 8.0, "samples": 3, "seed": 1
+    "duration": 8.0,
+    "samples": 3,
+    "seed": 1
   },
   "mortel": {
     "prompt": "A man mixes mortar in a tub with a shovel, bending forward and pushing and turning the shovel with both hands.",
-    "duration": 8.0, "samples": 3, "seed": 1
+    "duration": 8.0,
+    "samples": 3,
+    "seed": 1
+  },
+  "bedstee_in": {
+    "prompt": "A man sits down on the edge of a high bed, swings his legs up onto the bed and lies down on his right side with his head on a pillow.",
+    "duration": 6.0,
+    "samples": 3,
+    "seed": 1
+  },
+  "slapen_lus": {
+    "prompt": "A man lies asleep on his right side in a bed, breathing slowly and calmly, barely moving.",
+    "duration": 8.0,
+    "samples": 3,
+    "seed": 1
   }
 }
