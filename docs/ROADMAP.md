@@ -1840,6 +1840,26 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       van de speler "op papier" doorrekenen (populatiesubsysteem), dichtbij zichtbaar. (5) De speler doet mee: kopen,
       verkopen, leveren, opdrachten. Bouwt op "Behoeftes met echte voorwerpen" en "Zoveel mogelijk beroepen"; groot
       punt, in stappen (eerst één keten: graan -> meel -> brood -> eten).
+      *(aanvulling gebruiker 2026-11-25: "hier zijn ook weer huizen nodig (als deze voor deze beroepen nog niet zijn),
+      npc's die deze beroepen op zich nemen, en animaties, assets nodig".)* Per keten dus ook: (a) werkplaatsen/huizen
+      die nog ontbreken (molen staat er; nodig o.a. bakkerij met oven, looierij aan het water, brouwerij, weverij,
+      slachterij, pottenbakkerij, houtzagerij, visserssteiger) met inrichting en gereedschap; (b) NPC's met dat beroep
+      (wonen + werken via "Huizen toewijzen"); (c) werkanimaties per stap (zie "Non-verbaal gedrag en varianten",
+      realistische bronnen); (d) assets: grondstoffen, halffabricaten, producten (zak graan, meel, deeg, brood, huid,
+      leer, wol, garen, laken, vaten bier, ...). Per keten een checklist huis/NPC/animatie/asset.
+- [ ] *(toegevoegd 2026-11-25, gebruiker: "een verbeterd spraaksysteem onder de ai npc's")* **NPC's praten onderling
+      (taalmodel):** gesprekken tussen NPC's (niet alleen met de speler), gemaakt door het taalmodel uit beider
+      persoonlijkheid, gevoelens, relatie, beroep, wat ze die dag deden en roddel/wereldfeiten (Getuigensysteem); kort,
+      in het Nederlands van 1535; hoorbaar als de speler dichtbij is (ondertitel, later stem), ver weg alleen "op papier"
+      (de uitkomst telt: roddel verspreidt, stemming verandert). Bouwt op "NPC's maken zelf zinnen (taalmodel)".
+- [ ] *(toegevoegd 2026-11-25, gebruiker: "hou ook een logboek bij van de npc's gedachten als daar iets nuttigs in staat
+      waar de npc's behoefte aan hebben wat er nog niet is in het spel, dat je dit in een update kan toevoegen")*
+      **Gedachtenlogboek van NPC's -> wensenlijst voor updates:** (1) regelgebaseerd, kan nu al: als een NPC een behoefte
+      niet kan vervullen omdat iets ontbreekt (geen plek, voorwerp, beroep of handeling die past; bv. "wil vis, er is geen
+      visverkoper", "koud, geen haard thuis", "verveeld, niets nieuws te doen"), schrijft hij een gedachte met de
+      behoefte en wat ontbreekt; per soort geteld (`Saved/EWGedachten.json` + console `ew.NPCThoughts`). (2) Later met
+      het taalmodel: vrije gedachten ("ik wou dat er een badhuis was"), samengevat. (3) Claude leest de lijst bij elke
+      sessie (meest genoemd eerst) en zet nuttige, bij 1535 passende punten in de roadmap (met "(uit gedachtenlogboek)").
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "laat npc's ook zelf hun route bepalen ik zie dat ze een voor geprogrammeerde
       route lopen")* **Zelf de route bepalen:** nu lopen NPC's via vaste tussenpunten (FEWRoutineStop::Via) omdat de navmesh
       alleen rond elke NPC bestaat (30-100 m). Plan: (1) een stratengraaf van Hattem (uit het padmasker/blockout: straten,
