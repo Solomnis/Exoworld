@@ -669,6 +669,8 @@ void UEWTimeWeatherSubsystem::ApplySurfaces(float DeltaTime)
 	{
 		P->SetScalarParameterValue(TEXT("Nat"), Wetness);
 		P->SetScalarParameterValue(TEXT("Regen"), Current.Rain);
+		// wind 0..1 (storm = 28 m/s) voor wapperend doek (M_EW_Surface "Wapperen", 2026-11-25)
+		P->SetScalarParameterValue(TEXT("Wind"), FMath::Clamp(Current.WindSpeed / 28.f, 0.f, 1.f));
 		P->SetScalarParameterValue(TEXT("Daglicht"), Daylight);
 	}
 	if (UMaterialParameterCollectionInstance* P = (PackageMPC && World) ? World->GetParameterCollectionInstance(PackageMPC) : nullptr)

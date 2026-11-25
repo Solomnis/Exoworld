@@ -109,6 +109,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Wind op doek** (zie `docs/lookdev/wind_op_doek.jpg`): was aan de lijn op de erven en de luifels van de
+  kramen bewegen in de wind, sterker bij storm (`ew.Weather Storm`). Kijk bij een waslijn bij Zandkamp.
 - (2026-11-25) **Keuze: hoe donker mag een regennacht zijn?** In straten zonder fakkel is het bij regen (of nieuwe maan)
   's nachts nu pikzwart (`docs/lookdev/regennacht_ev.jpg`): de wolken houden het weinige maanlicht tegen. Opties:
   (a) zo laten: historisch echt, de speler krijgt later een lantaarn of fakkel om te dragen;
@@ -394,6 +396,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 10):** wind op doek klaar (C++ MPC Wind; editor `setup_weather_assets.py --materials --quit`,
+dan `setup_wapper_materials.py`; Blender market/erf/doelen -> export -> import). Regennacht wacht op de keuze van de gebruiker.
+Verfijn-teller 4: **volgende is een verfijnronde**.
 **Stand 2026-11-25 (sessie 44, vervolg 8):** "Landschap" af (dijkvorm, zie roadmap voor de keten). Verfijn-teller 3.
 **Volgende:** het eerstvolgende open punt van fase 2 (of eerst een verfijnronde na het volgende punt).
 **Stand 2026-11-25 (sessie 44, vervolg 7):** "Regen onder daken" klaar (C++ EWTimeWeatherSubsystem; `build_hattem_groundmask3.py`

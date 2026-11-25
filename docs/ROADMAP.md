@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -362,6 +362,9 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       ook de aansluiting van de Hoenwaardse dijk op de kaartrand (+4,0 waar eerst 0,75: dijk loopt nu tot de rand) nakijken.
 - [ ] **L** *(2026-11-25, dijken)* De dijken zijn kale grasruggen: grasdijk met een karrenspoor op de kruin, hier en daar
       rijshout/vlechtwerk aan de buitenkant en knotwilgen langs de voet (DIJKEN_1535.md "Voor de bouwkit").
+- [ ] **L** *(2026-11-25, wapperen)* Het doek golft op en neer met een vaste vorm per plek; de was hangt aan de lijn maar
+      beweegt als geheel ook bij de lijn (gewicht 0 alleen aan de rand van het raster, niet waar het over de lijn hangt):
+      gewicht per sheet laten kiezen (vaste rand = lijn/palen) en de beweging in de windrichting.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1574,7 +1577,16 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)
-  - [ ] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is
+  - [x] Wind op doek (vlaggen, uithangborden, was aan de lijn) zodra er doek is
+        *(2026-11-25: M_EW_Surface heeft een statische schakelaar **Wapperen** (standaard uit): golvende World Position
+        Offset, gewicht = UV1.x, sterkte = nieuwe MPC-scalar `MPC_EW_Weer.Wind` (windsnelheid / 28 m/s, gezet door
+        EWTimeWeatherSubsystem). `market_1535.sheet()` schrijft UV-kanaal "Wapper" (0 aan de randen, 1 in het midden);
+        doekdelen met MI_Zeildoek/Laken_Blauw/Laken_Rood/Linnen krijgen de slotnaam <naam>_W (alleen met dat kanaal; de
+        stromat onder het aardewerk niet). `Tools/Unreal/setup_wapper_materials.py` maakt de _W-instanties (WapperAmp 4-7
+        cm). Bij storm bewegen de was aan de lijn en de kraamluifels (`docs/lookdev/wind_op_doek.jpg`, twee beelden 0,6 s
+        na elkaar); 0 compileerfouten. Eerste poging: TextureCoordinate heeft geen uitgang "R" (fout alleen in het spel).)*
+        - [ ] Uithangborden laten zwaaien (star bord aan een stang: rotatie i.p.v. golven; component of WPO rond de
+              scharnierlijn); vlaggen zodra er vlaggen zijn.
 - [ ] *(toegevoegd 2026-11-04, gebruiker)* Speler tijdelijk als MetaHuman om de animaties te beoordelen (**bezig**).
       - [x] Character `MHC_Speler` via `Tools/Unreal/setup_player_metahuman.py` (2026-11-06): parametrisch lichaam
         (`--list`/`--shape`, werkt zonder Optional Content), auto-rig + huidtexturen via de Epic-clouddienst

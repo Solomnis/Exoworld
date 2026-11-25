@@ -156,6 +156,11 @@ def sheet(grid):
     """Doek als vlak raster grid[i][j] = (x, y, z). UV: u = x, v = afstand langs j (m). Dikte via Solidify."""
     bm = bmesh.new()
     uv = bm.loops.layers.uv.verify()
+    # tweede UV-kanaal "Wapper" (2026-11-25, wind op doek): 0 aan de randen van het raster (vast aan palen/lijn), 1 in het
+    # midden; M_EW_Surface leest UV1.x als gewicht voor het wapperen (alleen bij de _W-materialen)
+    wuv = bm.loops.layers.uv.new("Wapper")
+    ni, nj = len(grid), len(grid[0])
+    wgt = lambda i, j: math.sin(math.pi * i / max(ni - 1, 1)) * math.sin(math.pi * j / max(nj - 1, 1))
     vs = [[bm.verts.new(p) for p in row] for row in grid]
     vacc = []
     for row in grid:
@@ -168,6 +173,7 @@ def sheet(grid):
             f = bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
             for loop, (ii, jj) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
                 loop[uv].uv = (grid[ii][jj][0], vacc[ii][jj])
+                loop[wuv].uv = (wgt(ii, jj), 0.0)
     return bm
 
 
@@ -185,7 +191,11 @@ class Asset:
         self.n_ucx = 0
         self.rng = og.rng_for(name)
 
-    def add(self, mat, bm, kind="hard", uv="box"):
+    def add(self, mat, bm, kind="hard", uv="box", wapper=True):
+        # wapperend doek: eigen materiaal met Wapperen aan (setup_wapper_materials.py); alleen met het UV-kanaal "Wapper"
+        # uit sheet() (anders leest het materiaal een willekeurige UV1), en niet voor doek dat plat ligt (wapper=False)
+        if kind == "doek" and wapper and mat in WAPPER and "Wapper" in bm.loops.layers.uv:
+            mat = mat + "_W"
         if kind == "hard" and bm.verts:          # dunne staafjes/banden: geen bevel (die klapt dan in elkaar)
             lo = [min(v.co[i] for v in bm.verts) for i in range(3)]
             hi = [max(v.co[i] for v in bm.verts) for i in range(3)]
@@ -217,6 +227,9 @@ class Asset:
             me = bpy.data.meshes.new(f"{self.name}_{mat}_{kind}")
             bm.to_mesh(me)
             bm.free()
+            if mat not in MATS and mat.endswith("_W"):   # _W = zelfde Blender-materiaal, eigen slotnaam voor Unreal
+                MATS[mat] = MATS[mat[:-2]].copy()
+                MATS[mat].name = mat
             me.materials.append(MATS[mat])
             for p in me.polygons:
                 p.use_smooth = kind != "plat"          # plat: duigen, hoepels, planken (geen kussentjes)
@@ -238,6 +251,10 @@ class Asset:
                 so.thickness = 0.006
                 so.offset = 0.0
                 so.use_even_offset = True
+
+
+# doek dat wappert (kind "doek" met deze materialen -> slot <naam>_W); MI_Kleed ligt op de grond en wappert niet
+WAPPER = {"MI_Zeildoek", "MI_Laken_Blauw", "MI_Laken_Rood", "MI_Linnen"}
 
 
 # --- materialen (Blender: PBR met ruis-variatie; Unreal gebruikt de slotnaam) ------------------------
@@ -1005,7 +1022,7 @@ def aardewerk_stapel():
         a.add("MI_HoutGrijs", bm_box(-0.5, 0.5, y - 0.03, y + 0.03, 0.0, 0.04))
     straw = sheet([[(x, y, 0.07 + 0.012 * (1 + math.sin(x * 37 + y * 23)) + 0.008 * math.sin(y * 51)) for y in [-0.3 + 0.6 * j / 8 for j in range(9)]]
                    for x in [-0.48 + 0.96 * i / 10 for i in range(11)]])
-    a.add("MI_Zeildoek", straw, "doek", uv="keep")
+    a.add("MI_Zeildoek", straw, "doek", uv="keep", wapper=False)   # stromat op de pallet: ligt plat
     z0 = 0.085
     for k in range(5):                                 # gestapelde kommen (genest), v2: niet precies op elkaar
         kom(a, (-0.26 + a.rng.uniform(-0.008, 0.008), -0.12 + a.rng.uniform(-0.008, 0.008), z0 + k * 0.035), 0.15, 0.09)

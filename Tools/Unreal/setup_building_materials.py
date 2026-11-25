@@ -359,6 +359,39 @@ def master_surface(defaults, ruis):
     # MP_Displacement is in Python verborgen -> C++-hulp in ExoworldEditor
     if not unreal.EWEditorBlueprintLibrary.connect_material_displacement(mat, disp, 0):
         unreal.log_error("[EW] M_EW_Surface: displacement niet aangesloten")
+    # Wapperen (2026-11-25, roadmap "Wind op doek"): golvende World Position Offset voor doek (luifels, laken, was). Statische
+    # schakelaar, standaard uit (andere instanties: geen WPO, geen kosten). Gewicht = UV1.x ("Wapper" uit market_1535.sheet:
+    # 0 aan de vaste randen, 1 in het midden), sterkte uit MPC_EW_Weer.Wind.
+    wmpc = eal.load_asset("/Game/Exoworld/Shared/Materials/Weer/MPC_EW_Weer")
+    tc1 = expr(mat, unreal.MaterialExpressionTextureCoordinate, -900, 3200)
+    tc1.set_editor_property("coordinate_index", 1)
+    wp = expr(mat, unreal.MaterialExpressionWorldPosition, -900, 3300)
+    tijd = expr(mat, unreal.MaterialExpressionTime, -900, 3400)
+    amp = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 3500)
+    amp.set_editor_property("parameter_name", "WapperAmp"); amp.set_editor_property("default_value", 6.0)
+    amp.set_editor_property("group", "Wapperen")
+    wind_in = [("M", tc1, ""), ("WP", wp, ""), ("T", tijd, ""), ("A", amp, "")]
+    if wmpc:
+        wnd = expr(mat, unreal.MaterialExpressionCollectionParameter, -900, 3600)
+        wnd.set_editor_property("collection", wmpc); wnd.set_editor_property("parameter_name", "Wind")
+        wind_in.append(("W", wnd, ""))
+    else:
+        wnd = expr(mat, unreal.MaterialExpressionConstant, -900, 3600); wnd.set_editor_property("r", 0.2)
+        wind_in.append(("W", wnd, ""))
+    wpo = custom_node(mat, " ".join([
+        "float3 p = WP * 0.01;",
+        "float f = 1.6 + 3.0 * W;",
+        "float s = sin(T * f + dot(p.xy, float2(1.3, 0.9))) + 0.5 * sin(T * f * 2.3 + dot(p.xy, float2(-2.1, 1.7)));",
+        "float k = 0.6 * sin(T * f * 1.4 + dot(p.xy, float2(0.7, -1.9)));",
+        "return float3(k, 0.5 * k, s) * saturate(M.x) * A * (0.25 + 1.5 * W);"]),
+        unreal.CustomMaterialOutputType.CMOT_FLOAT3, wind_in, -550, 3300, "wapperen")
+    nul = expr(mat, unreal.MaterialExpressionConstant3Vector, -550, 3500)
+    wsw = expr(mat, unreal.MaterialExpressionStaticSwitchParameter, -300, 3300)
+    wsw.set_editor_property("parameter_name", "Wapperen"); wsw.set_editor_property("default_value", False)
+    wsw.set_editor_property("group", "Wapperen")
+    if not (mel.connect_material_expressions(wpo, "", wsw, "True") and mel.connect_material_expressions(nul, "", wsw, "False")):
+        unreal.log_error("[EW] M_EW_Surface: schakelaar Wapperen niet verbonden")
+    mel.connect_material_property(wsw, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
     mat.set_editor_property("enable_tessellation", True)
     sc = unreal.DisplacementScaling(); sc.set_editor_property("magnitude", DISP_CM); sc.set_editor_property("center", DISP_CENTER)
     mat.set_editor_property("displacement_scaling", sc)

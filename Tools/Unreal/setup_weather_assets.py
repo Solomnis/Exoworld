@@ -42,7 +42,7 @@ MF_PATH = f"{MAT_DIR}/MF_EW_Nat"
 RUIS = "/Game/Exoworld/Era1500/Textures/Bouw/Ruis/T_Ruis"     # R/G/B = fijne/middel/grove ruis (setup_building_materials.py)
 CYLINDER = "/Engine/BasicShapes/Cylinder"
 # MPC-scalars en hun standaardwaarde (bestaande blijven staan; hun id's veranderen dan niet)
-MPC_SCALARS = {"Nat": 0.0, "Regen": 0.0, "Sneeuw": 0.0, "Daglicht": 1.0}
+MPC_SCALARS = {"Nat": 0.0, "Regen": 0.0, "Sneeuw": 0.0, "Daglicht": 1.0, "Wind": 0.2}   # Wind: 2026-11-25 (doek)
 
 eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
