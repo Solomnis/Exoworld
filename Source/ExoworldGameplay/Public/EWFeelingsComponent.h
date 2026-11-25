@@ -321,7 +321,7 @@ public:
 	 * bij sociale activiteiten), vanaf StartHour (speluur, DayOfYear*24 + uur). Logt elke LogEveryHours een regel.
 	 * bKeep = false: daarna de echte toestand terug (alleen kijken). Voor het tunen (ew.NPCFeelSim).
 	 */
-	void SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label);
+	void SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label, bool bSimChoose = true);
 
 	static FName MakeMemoryKey(EEWNeed Need, FName Activity, FName Zone, FName CompanyKind);
 	const FEWFeelingActivity* FindActivity(FName Activity) const;

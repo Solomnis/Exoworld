@@ -1,5 +1,15 @@
 {
-  "_opmerking": "Korte zinnen van NPC's naar hun gevoel (fase 3 'Gevoelens', stap 4; 2026-11-25). Een NPC zegt er soms een als de speler dichtbij langsloopt (UEWFeelingsComponent). Eerst kijkt hij naar een grote nood (needs), anders naar zijn kwadrant: mood (grumpy-chuffed) x energy (flat-buzzing). Na wijzigen: ew.ReloadGevoelensZinnen.",
+  "_opmerking": "Persoonlijkheden en korte zinnen van NPC's naar hun gevoel (fase 3 'Gevoelens', stap 4; 2026-11-25). Een NPC zegt er soms een als de speler dichtbij langsloopt (UEWFeelingsComponent). Eerst kijkt hij naar een grote nood (needs), anders naar zijn kwadrant: mood (grumpy-chuffed) x energy (flat-buzzing). Na wijzigen: ew.ReloadGevoelensZinnen.",
+  "persoonlijkheid": {
+    "_uitleg": "Naam (zoals boven de ondertitel) -> [basisstemming -1..1, Über-Ich 0..1 (plicht/geloof/eer), rustniveau 0..1]. Wie hier niet staat: 0 / 0,5 / 0,7. GEVOELENS_NPC.md §5.",
+    "Smid": [0.0, 0.5, 0.7],
+    "Marktvrouw": [0.5, 0.6, 0.7],
+    "Koster": [-0.5, 0.9, 0.8],
+    "Pastoor": [0.0, 0.95, 0.8],
+    "Waard": [0.3, 0.3, 0.6],
+    "Weduwe": [-0.3, 0.8, 0.6],
+    "Dienstmeid": [0.2, 0.6, 0.6]
+  },
   "kwadranten": {
     "blij_wakker": [
       "Goeiendag! Wat een dag, hè?",

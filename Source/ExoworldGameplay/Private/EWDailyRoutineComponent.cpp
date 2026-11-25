@@ -1195,6 +1195,13 @@ void UEWDailyRoutineComponent::BuildOptions()
 	}
 }
 
+bool UEWDailyRoutineComponent::IsPlaceOpen(FName Activity, float Hour, int32 Weekday)
+{
+	const bool bMarket = Activity == FName(TEXT("Markt")) || Activity == FName(TEXT("Kopen"));
+	const bool bInn = Activity == FName(TEXT("Drinken"));
+	return !((bMarket && (Hour < 7.f || Hour > 16.5f || Weekday == 0)) || (bInn && (Hour < 10.f || Hour > 21.5f)));
+}
+
 int32 UEWDailyRoutineComponent::ChooseStop(int32 Scheduled, float Hour, int32 Weekday, bool bLog)
 {
 	UEWFeelingsComponent* Feelings = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
@@ -1260,15 +1267,9 @@ int32 UEWDailyRoutineComponent::ChooseStop(int32 Scheduled, float Hour, int32 We
 		{
 			continue;   // niet genoeg tijd om erheen te gaan, er te zijn en terug te komen
 		}
-		if (S.bOptionOnly)
+		if (S.bOptionOnly && !IsPlaceOpen(S.Activity, Hour, Weekday))
 		{
-			// openingstijden van openbare plekken (test 2026-11-25: om 17 uur koos iemand de net gesloten Markt)
-			const bool bMarket = S.Activity == FName(TEXT("Markt")) || S.Activity == FName(TEXT("Kopen"));
-			const bool bInn = S.Activity == FName(TEXT("Drinken"));
-			if ((bMarket && (Hour < 7.f || Hour > 16.5f || Weekday == 0)) || (bInn && (Hour < 10.f || Hour > 21.5f)))
-			{
-				continue;
-			}
+			continue;   // test 2026-11-25: om 17 uur koos iemand de net gesloten Markt
 		}
 		// afstand telt ten opzichte van de geplande stop (die heeft de maker van het dagritme bewust gekozen; met tempo 30 is
 		// 150 m al een speluur lopen, test 2026-11-25: geplande herberg scoorde 0,08 alleen door de afstand)

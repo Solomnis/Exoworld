@@ -4,6 +4,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 4): gevoelens stap 5, punt afgesloten (in /loop)
+- Weeksim: `ew.NPCFeelSim 168` en `ew.NPCFeelSim 168 * 0 vast`; per NPC een regel "N keer anders dan gepland: A->B xN".
+  Verslag `docs/reviews/2026-11-25_gevoelens_test.md`.
+- **Les:** identieke uitkomsten na een codewijziging = de wijziging werkt niet op die NPC: zo bleek de persoonlijkheid
+  niet aan te komen. Controle met een editorscript dat de opgeslagen kaart leest (`-EWExec="py <pad zonder spaties>"`;
+  met extra aanhalingstekens rond het pad kwam het commando leeg aan en bleef de editor openstaan).
+- **Les:** waarden die `set_editor_property` op een component van een net geplaatste NPC zet, kunnen bij opslaan
+  verdwijnen (getallen wel, tekst niet); data per NPC liever in een Config-bestand op naam.
+
 ## 2026-11-25 — Sessie 45 (vervolg 3): gevoelens stap 4, tempo en zinnen (in /loop)
 - `AEWCharacter::CalculateMaxSpeed` x `UEWFeelingsComponent::GetWalkSpeedScale()` (component één keer opgezocht).
 - Zinnen in `Config/EWGevoelensZinnen.json` (kwadranten + noden); `setup_npcs.py` zet `speaker_name` (naam met spaties).

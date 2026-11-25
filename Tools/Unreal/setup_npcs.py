@@ -92,17 +92,7 @@ ZIT_DRINKEN = [
 ]
 # NPC -> gespreksprofiel in Config/EWGesprekken.json (UEWTalkComponent op AEWCharacter; Dijkpoort vervolg c3)
 TALK_PROFILES = {"Poortwachter_Dijkpoort": "Poortwachter_Dijkpoort", "Tolgaarder": "Tolgaarder_Dijkpoort"}
-# NPC -> (basisstemming -1..1, Über-Ich 0..1, rustniveau 0..1) voor UEWFeelingsComponent (GEVOELENS_NPC.md §5; 2026-11-25).
-# Wie hier niet staat: 0 / 0,5 / 0,7.
-PERSONALITY = {
-    "Smid": (0.0, 0.5, 0.7),
-    "Marktvrouw": (0.5, 0.6, 0.7),
-    "Koster": (-0.5, 0.9, 0.8),
-    "Pastoor": (0.0, 0.95, 0.8),
-    "Waard": (0.3, 0.3, 0.6),
-    "Weduwe": (-0.3, 0.8, 0.6),
-    "Dienstmeid": (0.2, 0.6, 0.6),
-}
+# Persoonlijkheden van NPC's (gevoelens): Config/EWGevoelensZinnen.json "persoonlijkheid", op naam (speaker_name hieronder).
 VEGEN_UUR = 9.0         # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
 TAVERN_WORK = {
     "Waard": "/Game/TavernAnims/Animations/AS_Bartender2",
@@ -784,11 +774,6 @@ def main():
         feel = npc.get_component_by_class(unreal.EWFeelingsComponent) if hasattr(unreal, "EWFeelingsComponent") else None
         if feel:                                                  # naam boven zijn zinnetjes (stap 4)
             feel.set_editor_property("speaker_name", unreal.Text(name.replace("_", " ")))
-        if feel and name in PERSONALITY:                          # gevoelens: persoonlijkheid (GEVOELENS_NPC.md §5)
-            mood_base, uber_ich, calm_base = PERSONALITY[name]
-            feel.set_editor_property("mood_base", mood_base)
-            feel.set_editor_property("uber_ich", uber_ich)
-            feel.set_editor_property("calm_base", calm_base)
         routine = npc.get_component_by_class(unreal.EWDailyRoutineComponent)
         rs = []
         for hour, sx, sy, sz, act, *rest in stops:

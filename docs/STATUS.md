@@ -402,6 +402,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, vervolg 4):** roadmappunt "Gevoelens voor NPC's" **afgesloten** (stap 1-5; verslag
+`docs/reviews/2026-11-25_gevoelens_test.md`). Verfijn-teller 3. **Volgende:** "Animaties herzien (groot project)", stap 1:
+inventaris van alle animaties en waar ze gebruikt worden (`docs/reviews/<datum>_animaties.md`); daarna (na 3-4 punten)
+een verfijnronde. Voor de gebruiker: de drie fase-2-keuzes (regennacht, 60 fps, belichting) en een speeltest van de
+NPC-zinnen langs de Markt.
+
 **Stand 2026-11-25 (sessie 45, vervolg 3):** gevoelens stap 4 (deels): wandeltempo naar energy/stemming, korte zinnen bij
 langslopen (`Config/EWGevoelensZinnen.json`, `ew.NPCBark`). Houding/animatie per stemming hoort bij "Animaties herzien".
 **Volgende:** stap 5: test met smid, marktvrouw en koster over een paar speldagen (`ew.NPCFeelSim`, keuzes, zinnen), daarna

@@ -199,6 +199,12 @@ public:
 	 */
 	int32 ChooseStop(int32 Scheduled, float Hour, int32 Weekday, bool bLog = false);
 
+	/** Openingstijden van openbare plekken (Markt 7-16,5 niet op zondag, herberg 10-21,5); de rest altijd open. */
+	static bool IsPlaceOpen(FName Activity, float Hour, int32 Weekday);
+
+	/** Openbare plekken toevoegen als dat nog niet gebeurd is (ook voor ew.NPCFeelSim). */
+	void EnsureOptions() { if (!bOptionsBuilt) { BuildOptions(); } }
+
 	/** Zo vaak (speluren) kijkt hij in zijn vrije tijd opnieuw wat hij wil. */
 	UPROPERTY(EditAnywhere, Category = "Routine|Keuze", meta = (ClampMin = 0.1))
 	float ChoiceIntervalHours = 0.75f;

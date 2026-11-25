@@ -27,6 +27,8 @@ static TAutoConsoleVariable<bool> CVarEWNPCBarks(TEXT("ew.NPCBarks"), true,
 namespace EWFeelLines
 {
 	TMap<FString, TArray<FString>> Lines;
+	/** Naam -> (basisstemming, Über-Ich, rustniveau). */
+	TMap<FString, FVector> Personalities;
 	bool bLoaded = false;
 	/** Echte tijd van het laatste zinnetje in het hele dorp (niet iedereen tegelijk). */
 	double LastAnyBark = -100.0;
@@ -43,6 +45,21 @@ namespace EWFeelLines
 			UE_LOG(LogExoworld, Warning, TEXT("[EW] gevoelens: %s niet gelezen"), *Path);
 			return;
 		}
+		Personalities.Reset();
+		const TSharedPtr<FJsonObject>* Pers = nullptr;
+		if (Root->TryGetObjectField(TEXT("persoonlijkheid"), Pers))
+		{
+			for (const auto& Pair : (*Pers)->Values)
+			{
+				const FString Key(Pair.Key);
+				const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
+				if (!Key.StartsWith(TEXT("_")) && Pair.Value->TryGetArray(Arr) && Arr->Num() == 3)
+				{
+					Personalities.Add(Key, FVector((*Arr)[0]->AsNumber(), (*Arr)[1]->AsNumber(), (*Arr)[2]->AsNumber()));
+				}
+			}
+		}
+		Lines.Reset();
 		for (const TCHAR* Group : { TEXT("kwadranten"), TEXT("noden") })
 		{
 			const TSharedPtr<FJsonObject>* Obj = nullptr;
@@ -59,7 +76,7 @@ namespace EWFeelLines
 				}
 			}
 		}
-		UE_LOG(LogExoworld, Display, TEXT("[EW] gevoelens: %d soorten zinnen gelezen"), Lines.Num());
+		UE_LOG(LogExoworld, Display, TEXT("[EW] gevoelens: %d soorten zinnen en %d persoonlijkheden gelezen"), Lines.Num(), Personalities.Num());
 	}
 }
 
@@ -393,7 +410,10 @@ float UEWFeelingsComponent::ScoreActivity(FName Activity, FName Zone, FName Comp
 	}
 	const FEWFeelingsState& S = State;
 	constexpr float Stay = 2.f;   // ongeveer zo lang blijft hij (speluren)
-	const float Duty = A->bDuty ? 2.f * UberIch : 1.f;
+	// plicht telt alleen als het ook de bedoeling is (gepland); een kerkbezoek in vrije tijd is een bezoek, geen dienst
+	// (weeksim 2026-11-25: de smid liet 4x zijn avondeten schieten voor de kerk)
+	const bool bDutyNow = A->bDuty && bScheduled;
+	const float Duty = bDutyNow ? 2.f * UberIch : 1.f;
 	const float Warm = A->bIndoors ? FMath::Min(1.f - S.Warmth, WarmthIndoorGain * Stay) : 0.f;
 
 	// winst per need over het verblijf (zelfde gewichten als GetNeed)
@@ -414,13 +434,14 @@ float UEWFeelingsComponent::ScoreActivity(FName Activity, FName Zone, FName Comp
 	{
 		Ub += 0.1f * UberIch;
 	}
-	if (A->bDuty)
+	if (bDutyNow)
 	{
 		Ub += 0.15f * UberIch;
 	}
 	if (Activity == FName(TEXT("Drinken")))
 	{
-		Ub -= 0.6f * FMath::Max(UberIch - 0.5f, 0.f);   // koster/pastoor (0,9): -0,24; smid (0,5): 0
+		Ub -= 1.2f * FMath::Max(UberIch - 0.5f, 0.f);   // koster (0,9): -0,48; marktvrouw (0,6): -0,12; smid (0,5): 0
+		// (weeksim 2026-11-25: met -0,6 ging de koster 5x en de pastoor 7x per week naar de herberg)
 	}
 	if (Weekday == 0 && (Activity == FName(TEXT("Markt")) || Activity == FName(TEXT("Kopen"))))
 	{
@@ -491,7 +512,7 @@ void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
 
 	float TargetMood = 0.25f * F + 0.2f * E + 0.15f * W + 0.2f * J + 0.2f * C
 		- 0.5f * FMath::Max(0.f, 0.3f - FMath::Min3(F, E, C))     // Maslow: een lege basisbehoefte trekt hard omlaag
-		+ 0.1f * MoodBase;
+		+ 0.2f * MoodBase;   // weeksim 2026-11-25: met 0,1 was de sombere koster vrolijker dan de smid
 	TargetMood = FMath::Clamp(TargetMood, 0.f, 1.f);
 	S.Mood += (TargetMood - S.Mood) * Approach(MoodRate, Dt);
 
@@ -559,7 +580,7 @@ void UEWFeelingsComponent::RandomizeStart()
 		*F = FMath::Clamp(*F + Rng.FRandRange(-0.15f, 0.15f), 0.f, 1.f);
 	}
 	S.FactorCalm = CalmBase;
-	S.Mood = FMath::Clamp(0.5f + 0.1f * MoodBase + Rng.FRandRange(-0.1f, 0.1f), 0.f, 1.f);
+	S.Mood = FMath::Clamp(0.5f + 0.2f * MoodBase + Rng.FRandRange(-0.1f, 0.1f), 0.f, 1.f);
 }
 
 void UEWFeelingsComponent::SeedRoutineMemory(double NowHour)
@@ -694,6 +715,18 @@ void UEWFeelingsComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	Routine = GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>();
+	// persoonlijkheid op naam uit Config/EWGevoelensZinnen.json (2026-11-25: via setup_npcs.py gezette getallen bleven niet
+	// bewaard op de WP-actors; de naam wel)
+	if (!EWFeelLines::bLoaded)
+	{
+		EWFeelLines::Load();
+	}
+	if (const FVector* P = EWFeelLines::Personalities.Find(SpeakerName.ToString()))
+	{
+		MoodBase = FMath::Clamp(static_cast<float>(P->X), -1.f, 1.f);
+		UberIch = FMath::Clamp(static_cast<float>(P->Y), 0.f, 1.f);
+		CalmBase = FMath::Clamp(static_cast<float>(P->Z), 0.f, 1.f);
+	}
 	// ticks spreiden over de NPC's
 	PrimaryComponentTick.TickInterval = FMath::FRandRange(0.8f, 1.2f);
 }
@@ -764,16 +797,23 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	}
 }
 
-void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label)
+void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label, bool bSimChoose)
 {
-	const UEWDailyRoutineComponent* R = Routine.IsValid() ? Routine.Get() : GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>();
+	UEWDailyRoutineComponent* R = Routine.IsValid() ? Routine.Get() : GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>();
 	if (!R || R->Stops.Num() == 0)
 	{
 		return;
 	}
+	if (bSimChoose)
+	{
+		R->EnsureOptions();
+	}
 	const FEWFeelingsState Saved = State;
 	const FName SavedActivity = CurrentActivity, SavedZone = CurrentZone, SavedCompany = CurrentCompany;
 	const double SavedStart = ActivityStartHour;
+	int32 SimPlanned = INDEX_NONE, SimChosen = INDEX_NONE, SimChoices = 0;
+	double SimNext = 0.0;
+	TMap<FString, int32> SimChoiceLog;
 
 	constexpr double Dt = 0.25;
 	double Next = StartHour;
@@ -783,8 +823,47 @@ void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, doubl
 	{
 		const int32 Day = FMath::FloorToInt(T / 24.0);
 		const float Hour = static_cast<float>(T - Day * 24.0);
-		const int32 Stop = R->FindStopForHour(Hour, UEWTimeWeatherSubsystem::WeekdayOfDay(FMath::Clamp(Day, 1, 365)));
+		const int32 Weekday = UEWTimeWeatherSubsystem::WeekdayOfDay(FMath::Clamp(Day, 1, 365));
+		const int32 Planned = R->FindStopForHour(Hour, Weekday);
+		int32 Stop = Planned;
+		// keuze in de vrije tijd zoals UEWDailyRoutineComponent::ChooseStop, zonder lopen: afstand telt niet (alleen de
+		// geplande stop een klein voordeel), openingstijden wel; de beste i.p.v. gewogen uit de top 3 (leesbaar)
+		const FEWFeelingActivity* PA = R->Stops.IsValidIndex(Planned) ? FindActivity(R->Stops[Planned].Activity) : nullptr;
+		if (bSimChoose && PA && PA->bFree)
+		{
+			if (Planned != SimPlanned || T >= SimNext)
+			{
+				float Best = -1.f;
+				int32 BestIndex = Planned;
+				for (int32 i = 0; i < R->Stops.Num(); ++i)
+				{
+					const FEWRoutineStop& S = R->Stops[i];
+					const FEWFeelingActivity* A = FindActivity(S.Activity);
+					if (i != Planned && (!A || (!S.bOptionOnly && !A->bFree) || (S.bOptionOnly && !UEWDailyRoutineComponent::IsPlaceOpen(S.Activity, Hour, Weekday))))
+					{
+						continue;
+					}
+					const FName Zone(*FString::Printf(TEXT("Z%d_%d"), FMath::FloorToInt(S.Location.X / ZoneCellSize), FMath::FloorToInt(S.Location.Y / ZoneCellSize)));
+					float Score = FMath::Max(0.f, ScoreActivity(S.Activity, Zone, A && A->Company > 0.f ? FName(TEXT("anderen")) : FName(TEXT("alleen")), i == Planned, Weekday));
+					Score *= (i == SimChosen ? 1.15f : 1.f) * (i == Planned ? 1.f : 0.85f);
+					if (Score > Best)
+					{
+						Best = Score;
+						BestIndex = i;
+					}
+				}
+				SimPlanned = Planned;
+				SimChosen = BestIndex;
+				SimNext = T + 0.75;
+			}
+			Stop = SimChosen;
+		}
 		const FName Activity = R->Stops.IsValidIndex(Stop) ? R->Stops[Stop].Activity : NAME_None;
+		if (Stop != Planned && Activity != CurrentActivity)
+		{
+			++SimChoices;
+			SimChoiceLog.FindOrAdd(FString::Printf(TEXT("%s->%s"), *R->Stops[Planned].Activity.ToString(), *Activity.ToString()))++;
+		}
 		if (Activity != CurrentActivity && R->Stops.IsValidIndex(Stop))
 		{
 			const FVector P = R->Stops[Stop].Location;
@@ -803,13 +882,20 @@ void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, doubl
 		{
 			Next += LogEveryHours;
 			UE_LOG(LogExoworld, Display, TEXT("[EW] sim %s dag %d %05.2f %-9s mood %.2f %-8s energy %.2f %-7s | F %.2f E %.2f W %.2f J %.2f C %.2f | dop %.2f x%.2f"),
-				*Label, Day, Hour + Dt, *CurrentActivity.ToString(), State.Mood, MoodLabel(State.Mood), State.AxisEnergy, EnergyLabel(State.AxisEnergy),
+				*Label, Day, Hour + Dt, *(CurrentActivity.ToString() + (Stop != Planned ? TEXT("*") : TEXT(""))), State.Mood, MoodLabel(State.Mood), State.AxisEnergy, EnergyLabel(State.AxisEnergy),
 				GetNeed(EEWNeed::Fullness), GetNeed(EEWNeed::NeedEnergy), GetNeed(EEWNeed::Wonder), GetNeed(EEWNeed::Joy), GetNeed(EEWNeed::NeedCalm),
 				LastDopamine, LastFactor);
 		}
 	}
 	UE_LOG(LogExoworld, Display, TEXT("[EW] sim %s: %.0f uur, mood gem. %.2f (min %.2f, max %.2f), eind %s/%s"), *Label, Hours,
 		Samples ? MoodSum / Samples : 0.f, MoodMin, MoodMax, MoodLabel(State.Mood), EnergyLabel(State.AxisEnergy));
+	FString Choices;
+	for (const TPair<FString, int32>& C : SimChoiceLog)
+	{
+		Choices += FString::Printf(TEXT(" %s x%d"), *C.Key, C.Value);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] sim %s: %d keer anders dan gepland:%s; %d sleutels in het geheugen"), *Label, SimChoices,
+		Choices.IsEmpty() ? TEXT(" -") : *Choices, State.Memory.Num());
 
 	if (!bKeep)
 	{
@@ -821,7 +907,7 @@ void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, doubl
 
 static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelSimCommand(
 	TEXT("ew.NPCFeelSim"),
-	TEXT("ew.NPCFeelSim <uren> [naamdeel|*] [logelke uren] [keep] - rekent de gevoelens door met het dagritme zonder te lopen ")
+	TEXT("ew.NPCFeelSim <uren> [naamdeel|*] [logelke uren] [keep] [vast] - rekent de gevoelens door met het dagritme (en keuzes; vast = zonder) zonder te lopen ")
 	TEXT("(vanaf nu; zonder keep daarna weer terug). Logt per NPC een samenvatting, met een naamdeel ook het verloop."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
@@ -829,6 +915,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelSimCommand(
 		const FString Filter = Args.Num() > 1 && Args[1] != TEXT("*") ? Args[1] : FString();
 		const double Every = Args.Num() > 2 ? FCString::Atod(*Args[2]) : (Filter.IsEmpty() ? 0.0 : 2.0);
 		const bool bKeep = Args.Contains(TEXT("keep"));
+		const bool bChoose = !Args.Contains(TEXT("vast"));
 		const UEWTimeWeatherSubsystem* TW = World->GetSubsystem<UEWTimeWeatherSubsystem>();
 		const double Now = TW ? TW->GetDayOfYear() * 24.0 + TW->GetTimeOfDay() : 24.0;
 		for (TActorIterator<APawn> It(World); It; ++It)
@@ -841,7 +928,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelSimCommand(
 #endif
 			if (Fe && (Filter.IsEmpty() || Name.Contains(Filter)))
 			{
-				Fe->SimulateRoutine(Now, Hours, Every, bKeep, Name);
+				Fe->SimulateRoutine(Now, Hours, Every, bKeep, Name, bChoose);
 			}
 		}
 	}));
@@ -871,9 +958,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
 #else
 			const FString Name = It->GetName();
 #endif
-			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f), tempo x%.2f, zin: %s"),
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f), tempo x%.2f, zin: %s, persoonlijkheid %.2f/%.2f/%.2f"),
 				*Name, S.Mood, UEWFeelingsComponent::MoodLabel(S.Mood), S.AxisEnergy, UEWFeelingsComponent::EnergyLabel(S.AxisEnergy),
-				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor, Fe->GetWalkSpeedScale(), *Fe->GetLineKey());
+				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor, Fe->GetWalkSpeedScale(), *Fe->GetLineKey(), Fe->MoodBase, Fe->UberIch, Fe->CalmBase);
 			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f"), *Name,
 				Fe->GetNeed(EEWNeed::Fullness), Fe->GetNeed(EEWNeed::NeedEnergy), Fe->GetNeed(EEWNeed::Wonder), Fe->GetNeed(EEWNeed::Joy),
 				Fe->GetNeed(EEWNeed::NeedCalm));
