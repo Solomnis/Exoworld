@@ -16,6 +16,7 @@ class UEWClimbComponent;
 class UEWSitComponent;
 class UEWLadderComponent;
 class UEWAppearanceComponent;
+class UEWTorchComponent;
 class UEWFeelingsComponent;
 class UEWTalkComponent;
 class UMotionWarpingComponent;
@@ -140,6 +141,7 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoToggleCrouch();
+	void DoToggleTorch();
 
 	/**
 	 * Wacht (zonder te vallen) tot er grond onder het personage is en zet het er dan op. Nodig bij World
@@ -222,6 +224,10 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> CrouchAction;
+
+	/** Fakkel aan/uit (T / D-pad links; setup_torch_input.py). */
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> TorchAction;
 
 	// --- Beweging ---
 
@@ -419,6 +425,10 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UEWLadderComponent> Ladder;
+
+	/** Fakkel in de hand (fase 2, 2026-11-25); zie UEWTorchComponent. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UEWTorchComponent> Torch;
 
 	/** Zichtbaar uiterlijk (MetaHumans) bovenop het spelskelet; zie UEWAppearanceComponent. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))

@@ -23,6 +23,7 @@
 #include "EWTraversalComponent.h"
 #include "MotionWarpingComponent.h"
 #include "ExoworldCore.h"
+#include "EWTorchComponent.h"
 #include "EWFeelingsComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -112,6 +113,7 @@ AEWCharacter::AEWCharacter()
 	Ladder = CreateDefaultSubobject<UEWLadderComponent>(TEXT("Ladder"));
 	Appearance = CreateDefaultSubobject<UEWAppearanceComponent>(TEXT("Appearance"));
 	Talk = CreateDefaultSubobject<UEWTalkComponent>(TEXT("Talk"));
+	Torch = CreateDefaultSubobject<UEWTorchComponent>(TEXT("Torch"));
 	MotionWarping = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarping"));
 
 	AbilitySystem = CreateDefaultSubobject<UEWAbilitySystemComponent>(TEXT("AbilitySystem"));
@@ -174,6 +176,10 @@ void AEWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	Input->BindAction(QuickLoadAction, ETriggerEvent::Started, this, &AEWCharacter::DoQuickLoad);
 	Input->BindAction(WalkAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleWalk);
 	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleCrouch);
+	if (TorchAction)
+	{
+		Input->BindAction(TorchAction, ETriggerEvent::Started, this, &AEWCharacter::DoToggleTorch);
+	}
 }
 
 void AEWCharacter::Move(const FInputActionValue& Value)
@@ -344,6 +350,14 @@ void AEWCharacter::DoQuickLoad()
 void AEWCharacter::DoToggleWalk()
 {
 	bWantsToWalk = !bWantsToWalk;
+}
+
+void AEWCharacter::DoToggleTorch()
+{
+	if (Torch)
+	{
+		Torch->Toggle();
+	}
 }
 
 void AEWCharacter::DoToggleCrouch()

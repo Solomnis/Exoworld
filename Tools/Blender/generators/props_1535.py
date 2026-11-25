@@ -20,6 +20,7 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Bezem, SM_Prop_Smidshamer, SM_Prop_Kroes   in de hand van een NPC (UEWHeldPropComponent): steel langs +Z,
                        oorsprong op de plek van de (onderste) hand
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
+  SM_Prop_Fakkel_Hand  fakkel om te dragen: greep in de oorsprong, steel langs +Z, vlam ~36-60 cm (licht op 44 cm)
   SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
 Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py), MI_Eikenbalk.
 v3 (2026-11-16, rekwisieten "organischer"): ton en kuip uit losse duigen met scheve hoepels en planken bodems
@@ -88,7 +89,7 @@ VC_NAME = "Verwering"
 # eigen houtmaterialen voor rekwisieten met sterkere verwering (Tools/Unreal/setup_prop_materials.py)
 PROP_MAT = {"MI_Eiken": "MI_EikenProp", "MI_Eikenbalk": "MI_EikenbalkProp"}
 VUIL_HOOGTE = 0.6         # m: tot hier modder/vuil van onderen (0,35 was in het spel niet te zien)
-ROET = {"SM_Prop_Aambeeld": 0.6, "SM_Prop_Fakkel": 0.5, "SM_Prop_Lantaarn": 0.3, "SM_Prop_Smidshamer": 0.4,
+ROET = {"SM_Prop_Aambeeld": 0.6, "SM_Prop_Fakkel": 0.5, "SM_Prop_Fakkel_Hand": 0.6, "SM_Prop_Lantaarn": 0.3, "SM_Prop_Smidshamer": 0.4,
         "SM_Prop_Grape": 0.5}
 OUD = {"SM_Prop_Kar": 0.75, "SM_Prop_Bank": 0.6, "SM_Prop_Hakblok": 0.7, "SM_Prop_Marktkraam": 0.55}
 
@@ -608,6 +609,33 @@ def fakkel():
     a.done(nanite=False)
 
 
+def fakkel_hand():
+    """Fakkel om te dragen (roadmap "Fakkel in de hand", 2026-11-25): oorsprong = greep, steel langs +Z (zoals handwerk()).
+    Opgebouwd op de hoogte van de fakkelpaal en dan 2,20 m omlaag geschoven: M_EW_Vlam leest de hoogte uit de UV (v = z
+    van het draaiprofiel, 2,56-2,92 m), die blijft zo kloppen. Steel 22 cm onder en 24 cm boven de hand, teerkop met
+    windsel, vlam ~36-60 cm boven de hand. Het licht (UEWTorchComponent) zit op 44 cm."""
+    a = Asset("SM_Prop_Fakkel_Hand")
+    drop = (0.0, 0.0, -2.20)
+
+    def put(mat, bm):
+        bmesh.ops.translate(bm, verts=list(bm.verts), vec=drop)
+        a.add(mat, bm, "keep")
+
+    put("MI_Eiken", lathe([(0.015, 1.98), (0.017, 2.20), (0.022, 2.36), (0.026, 2.44)], seg=8))           # steel, dikker naar de kop
+    # teerkop: in pek gedrenkte lappen = bijna zwart en glanzend (MI_Pekel); eerste test 2026-11-25 met MI_Linnen was wit
+    put("MI_Pekel", lathe([(0.027, 2.40), (0.040, 2.44), (0.045, 2.50), (0.043, 2.56), (0.034, 2.60)], seg=10, cap_top=True))
+    for z in (2.43, 2.49, 2.55):                                                                          # windsel (touw, beroet)
+        put("MI_Schors", lathe([(0.044, z - 0.008), (0.047, z), (0.044, z + 0.008)], seg=10, cap_bottom=False))
+    # vlam: zelfde profiel (UV = hoogte voor M_EW_Vlam), daarna geschaald rond de voet: ~23 cm hoog, ~7 cm breed (eerste
+    # test 2026-11-25: 36 cm hoog en 12 cm breed was een felle punt naast het hoofd; een echte fakkelvlam is ~20-25 cm)
+    vlam = lathe([(0.042, 2.56), (0.058, 2.62), (0.05, 2.70), (0.03, 2.80), (0.004, 2.92)], seg=10, cap_bottom=False, cap_top=True)
+    bmesh.ops.scale(vlam, vec=(0.6, 0.6, 0.65), space=__import__("mathutils").Matrix.Translation((0.0, 0.0, -2.56)),
+                    verts=list(vlam.verts))
+    put("MI_Vlam", vlam)
+    a.ucx(bm_box(-0.03, 0.03, -0.03, 0.03, -0.22, 0.40))
+    a.done(nanite=False)
+
+
 def lantaarn():
     """Lantaarnpaal: eiken paal met een arm (+X), daaraan een ijzeren lantaarn met hoornen ruitjes en een kaarsvlam.
     De vlam zit op ~2,56-2,68 m (M_EW_Vlam rekent de kleur uit de hoogte 2,56-2,92 m), het licht op x 0,5 m."""
@@ -639,7 +667,7 @@ def build():
                     ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
-               marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
+               marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, fakkel_hand, lantaarn, bank, aambeeld,
                handwerk, hellebaard):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)

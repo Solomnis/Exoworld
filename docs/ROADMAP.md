@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 7 op 2026-11-25: H-punt herberglicht deels, wacht op de nachtkeuze) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 7 op 2026-11-25: H-punt herberglicht deels, wacht op de nachtkeuze) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten); verfijnronde 5 op 2026-11-25: 3 M-punten (wisselkosten gemeten, graan, omgevallen kom); verfijnronde 6 op 2026-11-25: 2 M-punten (schaapskooi-grond, poortdoorgangen droog)).
 - [x] **M** *(2026-11-25, gevoelens)* Speltests met tempo 120 (1 speluur = 30 s) zijn scheef: lopen kost dan 1-2 speluren
       en "onderweg" telt als geen activiteit (12-19 van 35 NPC's onderweg). Een snelle-simulatiecommando (`ew.NPCFeelSim
       <uren>`) dat de gevoelens met het dagritme doorrekent zonder te lopen, om stap 3-5 te tunen.
@@ -182,6 +182,14 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnr
       daarna binnen opnieuw beoordelen.)*
 - [ ] **M** *(2026-11-25, animaties groep H)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
       bij `ew.CamNPC`: uitzoeken (binnen, verborgen door ew.NPCHideTag, zweefstand?).
+- [ ] **H** *(2026-11-25, fakkel)* De vingers sluiten niet om de steel (open hand naast de fakkel). Grijphouding voor de
+      linkerhand: vingerbotten (index/middle/ring/pinky_01-03_l, thumb) gebogen in de lichaamslaag van UEWAnimInstance
+      (of een pose-asset/hand-pose uit een pakket), gewicht = vasthouden. Ook bruikbaar voor kroes, hamer, bezem bij NPC's.
+- [ ] **M** *(2026-11-25, fakkel)* Arm te gestrekt naar voren ("aanbieden"): HandTarget dichter bij het lichaam en de
+      elleboog meer naar buiten/omlaag; vergelijken met referentiefoto's/schilderijen van iemand met een fakkel.
+- [ ] **M** *(2026-11-25, fakkel)* Lichtsterkte nameten: de nachtopname v1 lijkt minder warm verlicht dan v0; vaste
+      camera, zelfde plek, `ew.Torch` aan/uit, gemiddelde helderheid van de grond meten (fotorealistisch: echte fakkel
+      ~100 lm).
 - [ ] **L** *(2026-11-25, gevoelens)* `ew.NPCFeel` toont NPC-namen via het actorlabel (alleen met de editor-binaries);
       in een gepackte build een eigen naam-eigenschap (bv. uit setup_npcs.py) gebruiken.
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
@@ -1747,6 +1755,15 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       (~2000 K, fysieke lichtsterkte, schaduw aan voor de speler), walm/vonken (Niagara); (4) toets aan/weg, brandduur
       later; (5) regen: vlam kleiner, sist (later); (6) daarna NPC's die 's nachts buiten lopen een fakkel/lantaarn geven.
       Test: straat zonder lantaarn bij nieuwe maan en bij regen, opnames vóór/na.
+      *(2026-11-25, stap 1-4 v1: `SM_Prop_Fakkel_Hand` (props_1535.py `fakkel_hand()`: eiken steel, pekzwarte teerkop
+      (MI_Pekel) met beroet touw, vlam ~23 cm; opgebouwd op paalhoogte en omlaag geschoven zodat M_EW_Vlam (kleur uit de
+      UV-hoogte) klopt), C++ `UEWTorchComponent` op elk AEWCharacter (mesh volgt de handpalm, rechtop, 12 graden naar
+      voren; EWFlickerLight ~2100 K, 30, bereik 12 m, schaduw; componenten één keer gemaakt), arm via nieuwe
+      `UEWAnimInstance::SetHandHoldIK` (volle IK zonder rugbuiging; de gewone hand-IK zwakt af tot 35 % bij > 55 cm).
+      Toets T / D-pad omhoog (`setup_torch_input.py`; D-pad links was IA_SwapShoulder), console `ew.Torch [0|1]`.
+      Opnames `docs/lookdev/fakkel_hand_nacht_v0.jpg` (warm licht op keien en gevels) en `fakkel_hand_v1.jpg`.
+      Nog open: vingers om de steel (verfijnpunt H), armhouding iets te gestrekt (M), lichtsterkte nameten (M), regen (5)
+      en NPC's met een fakkel (6).)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "ik wil uiteindelijk dat npc's zelf zinnen kunnen maken net als een ai")*
       **NPC's maken zelf zinnen (taalmodel):** vervangt de vaste zinnen uit `Config/EWGevoelensZinnen.json`. Eerst
       onderzoek (`docs/research/NPC_TAALMODEL.md`): lokaal model (klein, gekwantiseerd; VRAM naast het spel op 8 GB?) vs.

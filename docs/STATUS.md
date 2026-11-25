@@ -402,6 +402,12 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, fakkel):** "Fakkel in de hand" v1 werkt (T / D-pad omhoog, `ew.Torch`): model, licht, arm
+via SetHandHoldIK. Opnieuw maken: Blender `props_1535.py` -> `Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Props\Props_1535.blend`
+-> editor `py @Tools/Unreal/import_assets.py --filter SM_Prop_Fakkel_Hand;py @Tools/Unreal/setup_torch_input.py;QUIT_EDITOR`.
+Open: grijphouding vingers (H), arm, lichtsterkte, regen, NPC-fakkels. **Volgende:** onderzoek animatiebronnen (internet),
+de grijphouding kan daarin meegenomen worden.
+
 **Stand 2026-11-25 (sessie 45, nieuwe wensen gebruiker):** vier nieuwe roadmappunten in fase 3 (huizen toewijzen en
 inrichten; behoeftes met echte voorwerpen; zelf de route bepalen; non-verbaal gedrag + realistische animatie-varianten
 met onderzoek op internet). **Volgorde (voorstel Claude):** (1) Fakkel in de hand (must, fase 2); (2) onderzoek

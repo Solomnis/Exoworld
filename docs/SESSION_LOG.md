@@ -4,6 +4,20 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 45 (vervolg 8): fakkel in de hand (in /loop)
+- Keuzes gebruiker vastgelegd (DECISIONS): nacht donker + fakkel, >= 30 fps, fotorealistisch, NPC-zinnen via taalmodel;
+  nieuwe wensen in de roadmap (huizen, behoeftes met voorwerpen, eigen routes, non-verbaal gedrag, economie,
+  NPC-gesprekken, gedachtenlogboek).
+- Fakkel: zie STATUS. **Les:** M_EW_Vlam kleurt op de UV-hoogte van het draaiprofiel: een kleinere/lagere vlam maken door
+  het profiel op de oorspronkelijke hoogte op te bouwen en daarna te verschuiven/schalen (UV blijft).
+- **Les:** UEWFlickerLightComponent zet zichzelf in zijn tick zichtbaar: om hem uit te zetten ook de tick uit.
+- **Les:** componenten met dezelfde naam opnieuw maken gaf een hapering van 13 ms ("waiting for resource cleanup"): één
+  keer maken en zichtbaarheid wisselen.
+- **Les:** de gewone hand-IK (interacties) zwakt af tot 35 % als het doel > 55 cm van de animatiehand ligt; voor
+  vasthouden `SetHandHoldIK`.
+- **Les (alweer):** Edit faalt als het bestand alleen via een script/Bash is aangepast; eerst Read. Twee keer draaide een
+  editorrun daardoor zonder de wijziging.
+
 ## 2026-11-25 — Sessie 45 (vervolg 6-7): animaties groep A, G, H (in /loop)
 - `ew.CamNPC <naam> [afstand] [hoek] [fov]` (EWDailyRoutineComponent.cpp): camera schuin voor de NPC, speler ernaast
   (WP/LOD), tot 8 hoeken met lijncontrole (andere pawns genegeerd). Opnames: `HighResShot 1` twee keer 1,5 s na elkaar,

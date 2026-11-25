@@ -151,6 +151,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Body Layer|Hand IK")
 	void SetHandIK(bool bRightHand, FVector WorldTarget, float Alpha, bool bReachWithBody = false);
 
+	/**
+	 * Iets vasthouden (fakkel, 2026-11-25): zoals SetHandIK, maar de hand gaat helemaal naar het doel (geen afzwakking
+	 * als het doel ver van de animatiehand ligt; die is voor knoppen en klinken) en de rug buigt niet mee.
+	 */
+	void SetHandHoldIK(bool bRightHand, FVector WorldTarget, float Alpha) { SetHandIK(bRightHand, WorldTarget, Alpha, false); bHandIKHold = Alpha > 0.f; }
+
 	/** Hoe ver de rug maximaal voorover buigt om iets te pakken (graden, totaal over de rug). */
 	UPROPERTY(EditAnywhere, Category = "Body Layer|Hand IK", meta = (ClampMin = 0, ClampMax = 90))
 	float MaxReachLean = 70.f;
@@ -241,6 +247,7 @@ private:
 	FVector HandIKWorldTarget = FVector::ZeroVector;
 	bool bHandIKRight = false;
 	bool bHandIKReachWithBody = false;
+	bool bHandIKHold = false;
 	float HandIKAlpha = 0.f;
 
 	/** Zoekt een duwbaar voorwerp voor het personage (twee handen erop). */

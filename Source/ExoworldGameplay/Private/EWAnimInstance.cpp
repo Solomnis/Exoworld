@@ -128,7 +128,7 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	const FVector HandWorld = bInteraction ? HandIKWorldTarget : (bPushing ? PushPoint + PushRight * PushHandSpacing : WallTouchTarget);
 	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : (bPushing ? true : bWallTouchRight);
 	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : (bPushing ? PushAlpha : WallTouchAlpha);
-	BodyLayer.bHandIKFullReach = !bInteraction;
+	BodyLayer.bHandIKFullReach = !bInteraction || bHandIKHold;
 	BodyLayer.bReachWithBody = (bInteraction && bHandIKReachWithBody) || bPushing;
 	BodyLayer.MaxReachLean = MaxReachLean;
 	BodyLayer.PalmSurfaceNormal = FVector::ZeroVector;
@@ -347,6 +347,7 @@ void UEWAnimInstance::SetHandIK(bool bRightHand, FVector WorldTarget, float Alph
 	bHandIKReachWithBody = bReachWithBody;
 	HandIKWorldTarget = WorldTarget;
 	HandIKAlpha = FMath::Clamp(Alpha, 0.f, 1.f);
+	bHandIKHold = false;
 }
 
 void FEWAnimInstanceProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeconds)
