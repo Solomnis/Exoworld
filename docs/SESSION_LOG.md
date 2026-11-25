@@ -4,6 +4,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg): rekwisieten v2 c, inhoud (in /loop)
+- Varianten SM_Prop_KarHooi / ZakOpen / KuipWater (props_1535.py: `kar(name, hooi)`, `kuip(name, water)`, `zak_open()`).
+- **Let op:** `build_hattem_gehuchten.py` opnieuw draaien geeft nu 25 i.p.v. 23 erven (hoogtekaart is sinds de IJsseloever
+  veranderd); niet gedaan. gehuchten.json eenmalig bijgewerkt (12 x SM_Prop_Kar -> KarHooi, verder ongewijzigd) en daarna
+  alleen `build_hattem_blockout.py`; gecontroleerd: huizen/erven gelijk, rekwisieten alleen op naam anders.
+- **Les:** een lathe-schijf vanuit het midden heeft v = constant -> radiale strepen; vlakke vlakken met "box"-UV toevoegen.
+  Een lathe met profiel naar buiten op gelijke hoogte wijst omlaag: `bmesh.ops.reverse_faces`.
+- **Les:** commentaar achter de laatste regel van een dict zette de sluitaccolade in het commentaar (SyntaxError in de
+  editor, alleen zichtbaar in de backup-log): na een scriptwijziging `python -m py_compile` draaien.
+- Camerastanden: kar met hooi `ew.Cam -47316 -1875 838 -22 146 55`, open zak `ew.Cam -47962 -2060 777 -40 144 55`, kuip
+  smidse `ew.Cam 6028 -9140 647 -40 -145 55` (grondhoogte uit heightmap r16 + 1,5-2,2 m).
+
 ## 2026-11-25 — Sessie 44: verfijnronde 4 (in /loop)
 - Vorige sessie stopte op de weeklimiet midden in de ronde (C++ en scripts geschreven, niet gebouwd); nu gebouwd en getest.
 - Kramers: `AltAnimations`/`AltSeconds` per stop; wissel = AnimBP terug + `PlaySlotAnimationAsDynamicMontage` (0,5 s

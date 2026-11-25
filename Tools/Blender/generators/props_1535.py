@@ -9,6 +9,9 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Marktkraam   kraam: schragentafel, vier palen, schuin linnen zeil
   SM_Prop_Kruik / SM_Prop_Kan / SM_Prop_Kom / SM_Prop_Grape (driepotige kookpot)  roodbakkend aardewerk
   SM_Prop_Zak          graanzak van linnen, dichtgebonden
+  SM_Prop_ZakOpen      open graanzak (rand omgeslagen) met graan (MI_Graan), een beetje gemorst ernaast
+  SM_Prop_KuipWater    kuip met water (MI_Pekel: donker en glanzend)
+  SM_Prop_KarHooi      kar met een lading hooi (MI_Stro) die boven de zijborden uitbolt, losse sprieten
   SM_Prop_Hooivork, SM_Prop_Schop, SM_Prop_Hakblok (met bijl)
   SM_Prop_Kaars        kaars op een ijzeren pin met druppelschaal
   SM_Prop_Bank         eiken schragenbank, 1,6 m lang (langs Y), zithoogte 45 cm; voor AEWSeat (NPC's en speler zitten erop)
@@ -176,11 +179,17 @@ def ton():
     a.done()
 
 
-def kuip():
+def smooth(bm):
+    for f in bm.faces:
+        f.smooth = True
+    return bm
+
+
+def kuip(name="SM_Prop_Kuip", water=False):
     """v3: 18 duigen met ongelijke bovenrand, twee doorlopende oren (duigen tot 0,58 m met een gat voor de draagstok),
     planken bodem, twee scheve ijzeren hoepels."""
-    a = Asset("SM_Prop_Kuip")
-    rng = og.rng_for(a.name)
+    a = Asset(name)
+    rng = og.rng_for("SM_Prop_Kuip")
     h = 0.42
     rad = lambda z: 0.32 + 0.05 * z / h
     a.add(og.BEAM, og.staves(rng, rad, h, 18, t=0.02, top_jit=0.006, rows=5), "keep")
@@ -193,6 +202,11 @@ def kuip():
             a.add(og.BEAM, og.hewn(rng, ((x0 + x1) / 2, (y0 + y1) / 2, 0.28), ((x0 + x1) / 2, (y0 + y1) / 2, 0.58),
                                    abs(y1 - y0), 0.024, wob=0.4), "keep")
         a.add(og.BEAM, og.hewn(rng, ((x0 + x1) / 2, 0.0, 0.535), ((x0 + x1) / 2, 0.0, 0.585), 0.05, 0.024, wob=0.2), "keep")
+    if water:                                  # rekwisieten v2 c (2026-11-25): wateroppervlak ~6 cm onder de rand
+        zw = h - 0.065
+        wbm = lathe([(0.0, zw), (rad(zw) - 0.012, zw)], seg=24, cap_bottom=False)
+        bmesh.ops.reverse_faces(wbm, faces=list(wbm.faces))          # vlak naar boven (lathe: naar buiten = omlaag)
+        a.add("MI_Pekel", wbm, "box")                                  # vlak geprojecteerd (lathe-UV gaf radiale strepen)
     a.ucx(bm_box(-0.37, 0.37, -0.37, 0.37, 0, 0.42))
     a.done()
 
@@ -232,11 +246,11 @@ def wheel(a, x, y, r=0.65, w=0.09, rng=None):
     a.add("MI_IJzer", bm_box(x - 0.012, x + 0.012, yl - 0.008, yl + 0.008, r - 0.06, r + 0.06))   # luns
 
 
-def kar():
+def kar(name="SM_Prop_Kar", hooi=False):
     """Tweewielige kar. v2 (2026-11-24): bak uit losse gehakte planken (bodem 5, zijborden 2 hoog, achterschot) met
     spijkers, staanders en langsbalken gehakt, disselbomen als geschilde palen, wielen v2."""
-    a = Asset("SM_Prop_Kar")
-    rng = og.rng_for(a.name)
+    a = Asset(name)
+    rng = og.rng_for("SM_Prop_Kar")
     r = 0.65
     tilt = -math.atan2(r - 0.05, 2.6)                     # bak kantelt naar voren tot de bomen de grond raken
     def rot(p):                                          # kantelen rond de as (x = 0, z = r)
@@ -267,8 +281,64 @@ def kar():
     a.add("MI_IJzer", bm_box(-0.04, 0.04, -0.85, 0.85, r - 0.04, r + 0.04))          # as
     for s in (-1, 1):
         wheel(a, 0.0, s * 0.78, rng=rng)
-    a.ucx(bm_box(-1.35, 1.0, -0.85, 0.85, 0.0, r + 0.55))
+    if hooi:
+        load_hay(a, rot, r)
+    a.ucx(bm_box(-1.35, 1.0, -0.85, 0.85, 0.0, r + (1.0 if hooi else 0.55)))
     a.done()
+
+
+def load_hay(a, rot, r):
+    """Lading hooi (rekwisieten v2 c, 2026-11-25): bolle hoop in de bak (binnen x -1,28..0,98, y +-0,57), bolt tot ~0,45 m
+    boven de zijborden uit en hangt er aan de zijkant iets overheen; plukken en losse sprieten op het oppervlak."""
+    from mathutils import Vector, noise as mnoise
+    hrng = og.rng_for("SM_Prop_KarHooi")
+    x0, x1, yw, zb, top = -1.28, 0.98, 0.57, r + 0.1, 0.95       # top: hoogte van de kruin boven de bodem
+    cx = (x0 + x1) / 2
+    def height(x, y):
+        u, v = (x - cx) / ((x1 - x0) / 2), y / yw
+        dome = max(0.0, 1.0 - 0.55 * u ** 4 - 0.7 * v ** 4)
+        n = mnoise.noise(Vector((x * 2.2, y * 2.2, 0.3))) * 0.07 + mnoise.noise(Vector((x * 7.0, y * 7.0, 1.7))) * 0.025
+        return zb + top * dome ** 0.6 + n
+    nu, nv = 28, 12
+    def pt(i, j):
+        x = x0 + (x1 - x0) * i / nu
+        y = -yw + 2 * yw * j / nv
+        z = height(x, y)
+        # bovenkant bolt over de zijborden (z boven de borden): iets naar buiten
+        over = max(0.0, min(1.0, (z - (r + 0.5)) / 0.15)) * (abs(y) / yw) ** 3
+        return rot((x, y * (1.0 + 0.09 * over), z))
+    top_bm = og.grid_surface(pt, nu, nv, closed_u=False, uv=lambda i, j: (i * 0.08, j * 0.1))
+    a.add("MI_Stro", smooth(top_bm), "box")
+    # zijkanten van de hoop (tegen de borden; boven de borden zichtbaar): verticale stroken van bodem tot oppervlak
+    for side in (-1, 1):
+        def sp(i, j, side=side):
+            x = x0 + (x1 - x0) * i / nu
+            y = side * yw
+            z1 = height(x, y)
+            return rot((x, y * (1.0 + 0.09 * max(0.0, min(1.0, (z1 - (r + 0.5)) / 0.15))), zb + (z1 - zb) * j / 4))
+        a.add("MI_Stro", smooth(og.grid_surface(sp, nu, 4, closed_u=False, flip=side < 0)), "box")
+    for x, fl in ((x0, True), (x1, False)):
+        def ep(i, j, x=x):
+            y = -yw + 2 * yw * i / nv
+            return rot((x, y, zb + (height(x, y) - zb) * j / 4))
+        a.add("MI_Stro", smooth(og.grid_surface(ep, nv, 4, closed_u=False, flip=fl)), "box")
+    import market_1535 as mk
+    for k in range(18):                                    # plukken
+        x, y = hrng.uniform(x0 + 0.2, x1 - 0.2), hrng.uniform(-yw + 0.1, yw - 0.1)
+        a.add("MI_Stro", smooth(mk.blob(rot((x, y, height(x, y) - 0.05)), hrng.uniform(0.14, 0.24), hrng.uniform(0.1, 0.17),
+                                        0.1, seg=10, rings=6, amp=0.45, seed=k * 1.7)), "box")
+    for k in range(320):                                   # losse sprieten, ook over de rand
+        x, y = hrng.uniform(x0, x1), hrng.uniform(-yw, yw)
+        if k % 5 == 0:
+            y = math.copysign(yw * hrng.uniform(0.95, 1.05), y)
+        p = Vector(rot((x, y, height(x, y))))
+        b = hrng.uniform(0, 2 * math.pi)
+        L = hrng.uniform(0.12, 0.3)
+        d = Vector((math.cos(b), math.sin(b), hrng.uniform(-0.5, 0.25))) * (L / 2)
+        if abs(y) > yw * 0.9:                              # aan de rand: naar buiten en omlaag hangen
+            d = Vector((hrng.uniform(-0.3, 0.3), math.copysign(0.6, y), -0.8)).normalized() * (L / 2)
+            p += d
+        a.add("MI_Stro", mk.rod(p - d, p + d, 0.0035, 3), "box")
 
 
 def marktkraam():
@@ -324,6 +394,29 @@ def pottery_items():
         rmax = max(r for r, _ in prof)
         a.ucx(bm_box(-rmax, rmax, -rmax, rmax, 0, top))
         a.done()
+
+
+def zak_open():
+    """Open graanzak (rekwisieten v2 c, 2026-11-25): lijf als de dichte zak, bovenrand ~8 cm naar buiten omgeslagen,
+    binnenwand tot het graan; graan als bolle hoop net onder de rand, een klein hoopje gemorst graan ervoor."""
+    a = Asset("SM_Prop_ZakOpen")
+    import market_1535 as mk
+    # profiel omhoog (buiten), over de omgeslagen rand, dan omlaag aan de binnenkant tot het graan
+    prof = [(0.18, 0.0), (0.24, 0.08), (0.255, 0.28), (0.235, 0.44), (0.265, 0.47), (0.27, 0.53), (0.245, 0.55),
+            (0.225, 0.53), (0.22, 0.47)]
+    bm = lathe(prof, seg=20, cap_top=False)
+    for v in bm.verts:
+        t = math.atan2(v.co.y, v.co.x)
+        v.co.x *= 1.1
+        v.co.y *= 0.86
+        v.co.z *= 1.0 - 0.04 * math.cos(3 * t) + 0.02 * math.sin(5 * t)
+    a.add("MI_Linnen", smooth(bm), "keep")
+    a.add("MI_Graan", smooth(mk.blob((0.0, 0.0, 0.45), 0.23 * 1.1, 0.215 * 0.86, 0.07, seg=18, rings=8, amp=0.06,
+                                     seed=3.1, flat=0.43)), "box")
+    a.add("MI_Graan", smooth(mk.blob((0.31, 0.12, -0.03), 0.13, 0.09, 0.055, seg=12, rings=6, amp=0.3, seed=1.2,
+                                     flat=0.0)), "box")
+    a.ucx(bm_box(-0.3, 0.3, -0.22, 0.22, 0, 0.56))
+    a.done()
 
 
 def zak():
@@ -540,9 +633,11 @@ def build():
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
                     ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3)),
-                    ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23))):
+                    ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23)),
+                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
         hc.MATS[nm] = material(nm, rgb)
-    for fn in (ton, kuip, kar, marktkraam, pottery_items, zak, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
+    for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
+               marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, lantaarn, bank, aambeeld,
                handwerk, hellebaard):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)

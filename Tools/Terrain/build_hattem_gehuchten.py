@@ -313,9 +313,9 @@ def main():
         items = erf_extra(kind, L, Wd, frng)
         if "oud" not in f["gehucht"]:                            # de oude boerderijen hebben deze set al (blockout)
             items += [(m, u, v, a, 1.0) for m, u, v, a in _farm_props(L, Wd)
-                      if not (kind in "DE" and m == "SM_Prop_Kar" and frng.random() < 0.5)]
+                      if not (kind in "DE" and m.startswith("SM_Prop_Kar") and frng.random() < 0.5)]
         for m, u, v, a, _p in items:
-            if kind in "DE" and m in ("SM_Prop_Kar",):
+            if kind in "DE" and m.startswith("SM_Prop_Kar"):
                 u, v = u + 2.0, v                                # kleinere keuterij: kar dichter bij de deel
             px_, py_ = local(x, y, yaw, u, v)
             r = ITEM_R.get(m, 0.7)

@@ -5862,7 +5862,7 @@
  ],
  "props": [
   {
-   "model": "SM_Prop_Kuip",
+   "model": "SM_Prop_KuipWater",
    "pos": [
     201388.584,
     498852.599
@@ -5907,7 +5907,7 @@
    "z": 0.48
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200853.038,
     498776.148
@@ -5943,7 +5943,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Zak",
+   "model": "SM_Prop_ZakOpen",
    "pos": [
     200848.88,
     498779.498
@@ -5961,7 +5961,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kuip",
+   "model": "SM_Prop_KuipWater",
    "pos": [
     200838.825,
     498795.182
@@ -5979,7 +5979,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200930.535,
     498767.827
@@ -6015,7 +6015,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Zak",
+   "model": "SM_Prop_ZakOpen",
    "pos": [
     200926.596,
     498771.962
@@ -6033,7 +6033,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kuip",
+   "model": "SM_Prop_KuipWater",
    "pos": [
     200919.639,
     498793.306
@@ -6051,7 +6051,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     201010.64,
     498809.245
@@ -6087,7 +6087,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Zak",
+   "model": "SM_Prop_ZakOpen",
    "pos": [
     201013.443,
     498805.115
@@ -6105,7 +6105,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kuip",
+   "model": "SM_Prop_KuipWater",
    "pos": [
     201019.495,
     498789.622
@@ -6123,7 +6123,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200771.722,
     498833.71
@@ -6159,7 +6159,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Zak",
+   "model": "SM_Prop_ZakOpen",
    "pos": [
     200775.937,
     498830.432
@@ -6177,7 +6177,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Kuip",
+   "model": "SM_Prop_KuipWater",
    "pos": [
     200786.265,
     498814.927
@@ -6213,7 +6213,7 @@
    "z": 0.0
   },
   {
-   "model": "SM_Prop_Zak",
+   "model": "SM_Prop_ZakOpen",
    "pos": [
     200374.695,
     497809.651
@@ -6486,7 +6486,7 @@
    "r": 2.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200720.86,
     498911.938
@@ -6585,7 +6585,7 @@
    "r": 0.7
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200801.898,
     498795.254
@@ -6651,7 +6651,7 @@
    "r": 0.7
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200880.03,
     498809.865
@@ -6706,7 +6706,7 @@
    "r": 0.7
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200825.936,
     498811.898
@@ -6750,7 +6750,7 @@
    "r": 1.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200969.26,
     498759.488
@@ -6937,7 +6937,7 @@
    "r": 2.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200260.208,
     498840.783
@@ -7047,7 +7047,7 @@
    "r": 1.6
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     201413.697,
     498540.306
@@ -7190,7 +7190,7 @@
    "r": 0.7
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     201365.124,
     498526.032
@@ -7322,7 +7322,7 @@
    "r": 2.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     201339.819,
     498970.647
@@ -7443,7 +7443,7 @@
    "r": 2.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200237.183,
     497740.237
@@ -7641,7 +7641,7 @@
    "r": 0.7
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200413.28,
     499005.628
@@ -7894,7 +7894,7 @@
    "r": 2.0
   },
   {
-   "model": "SM_Prop_Kar",
+   "model": "SM_Prop_KarHooi",
    "pos": [
     200327.641,
     498212.684

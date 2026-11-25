@@ -109,6 +109,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Inhoud in rekwisieten** (zie `docs/lookdev/rekwisieten_inhoud.jpg`): karren op de erven met een lading hooi,
+  open zakken met graan, kuipen met water (ook het bluswater bij de smidse). Het graan is nog te glad (verfijnpunt).
 - (2026-11-25) **Verfijnronde 4:** de kramers op de Markt wisselen nu ongeveer elke 25 s van houding (praten, knikken,
   uitleggen, armen over elkaar), en de keien hebben rondere randen (zie `docs/lookdev/keien_zacht_laag.jpg`). Kijk op een
   werkdag rond 10 uur op de Markt (`ew.Weekday maandag`, `ew.Time 10`): ziet het wisselen er natuurlijk uit (geen schok)?
@@ -369,6 +371,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg):** rekwisieten v2 c (inhoud) klaar. Opnieuw: Blender `props_1535.py` ->
+`Export-BlenderAssets.ps1 -Path Art\Blender\Era1500\Props\Props_1535.blend` -> editor `setup_prop_materials.py;import_assets.py
+--filter SM_Prop_` -> `python Tools/Terrain/build_hattem_blockout.py` -> editor `setup_hattem_blockout.py --props-only;
+setup_hattem_market.py --no-import`. Verfijn-teller 1. **Volgende:** rekwisieten v2 d (aardewerk en manden v2, rommelige plaatsing).
 **Stand 2026-11-25 (sessie 44):** verfijnronde 4 klaar (C++ EWDailyRoutineComponent AltAnimations; editor apart
 `setup_landscape_material.py` en `setup_npcs.py --map hattem --quit`). Verfijn-teller 0. **Volgende:** het eerstvolgende
 open punt van fase 2 in de roadmap.

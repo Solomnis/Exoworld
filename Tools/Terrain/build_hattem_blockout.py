@@ -75,18 +75,19 @@ FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0),       # ze
               "D": (13.0, 7.5), "E": (10.5, 6.8)}                          # keuterijen (gehuchten, 2026-11-23)
 def _farm_props(L, W):
     hw = W / 2
-    return [("SM_Prop_Kar", -L / 2 - 4.5, -hw - 1.8, 25), ("SM_Prop_Hooivork", -L / 2 - 0.3, hw - 0.9, 90),
+    # rekwisieten v2 c (2026-11-25): kar met hooi, één open zak met graan, kuip met water
+    return [("SM_Prop_KarHooi", -L / 2 - 4.5, -hw - 1.8, 25), ("SM_Prop_Hooivork", -L / 2 - 0.3, hw - 0.9, 90),
             ("SM_Prop_Schop", -L / 2 - 0.3, hw - 1.2, 90), ("SM_Prop_Zak", -L / 2 - 0.8, -2.4, 10),
-            ("SM_Prop_Zak", -L / 2 - 0.8, -2.95, -15), ("SM_Prop_Ton", L / 2 - 3.4, hw + 0.6, 0),
-            ("SM_Prop_Kuip", L / 2 - 4.3, hw + 0.7, 0), ("SM_Prop_Hakblok", L / 2 + 2.2, -hw + 1.2, 40)]
+            ("SM_Prop_ZakOpen", -L / 2 - 0.8, -2.95, -15), ("SM_Prop_Ton", L / 2 - 3.4, hw + 0.6, 0),
+            ("SM_Prop_KuipWater", L / 2 - 4.3, hw + 0.7, 0), ("SM_Prop_Hakblok", L / 2 + 2.2, -hw + 1.2, 40)]
 HOUSE_PROPS = {
     # 2026-11-20 (stap 7b): tonnen bij de herbergdeur weg (de voorkant komt nu uit dress() in hattem_houses.py); de kar
     # van de smidse stond aan de herbergkant (-Y) pal voor de herbergdeur -> naar de andere kant (+Y)
     "herberg": lambda L, W: [("SM_Prop_Kan", L / 2 + 0.45, W / 2 - 2.2, 0, 0.48), ("SM_Prop_Kom", L / 2 + 0.45, W / 2 - 2.6, 0, 0.48)],
-    "smidse": lambda L, W: [("SM_Prop_Kuip", L / 2 - 1.6, -0.6, 0), ("SM_Prop_Ton", L / 2 + 0.5, -W / 2 + 0.45, 0),
+    "smidse": lambda L, W: [("SM_Prop_KuipWater", L / 2 - 1.6, -0.6, 0), ("SM_Prop_Ton", L / 2 + 0.5, -W / 2 + 0.45, 0),
                             ("SM_Prop_Kar", L / 2 + 4.0, W / 2 + 1.5, 160)],
 }
-MILL_PROPS = [("SM_Prop_Zak", 0.2, -3.25 - 0.55, 0), ("SM_Prop_Zak", 0.8, -3.25 - 0.5, 25), ("SM_Prop_Zak", 0.5, -3.25 - 1.1, -10),
+MILL_PROPS = [("SM_Prop_Zak", 0.2, -3.25 - 0.55, 0), ("SM_Prop_Zak", 0.8, -3.25 - 0.5, 25), ("SM_Prop_ZakOpen", 0.5, -3.25 - 1.1, -10),
               ("SM_Prop_Kar", -6.0, -3.25 - 3.0, 20)]
 # Marktkramen op de Markt (west van de kerk; vrije ruimte bepaald op de BAG-percelen): open kant naar het zuiden (-Y)
 MARKET = [((201368.6, 498757.0), 0.0), ((201371.9, 498757.2), 0.0), ((201375.2, 498757.4), 0.0)]

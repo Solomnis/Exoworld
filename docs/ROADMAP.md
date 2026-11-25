@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -319,6 +319,13 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **0** (verfijnr
       of dat pieken geeft; zo ja, de AnimBP laten staan bij NPC's met AltAnimations, of wisselen alleen buiten beeld/ver weg.
 - [ ] **L** *(2026-11-25, NPC-lus)* De wissel kiest willekeurig uit 5 lussen, ook "armen over elkaar" midden in een praatje:
       eenvoudige volgorde/gewichten per lus (praten vaker, armen over elkaar zelden en langer).
+- [ ] **M** *(2026-11-25, rekwisieten)* Graan in de open zak leest als gladde bruine pasta (MI_Graan = leemtextuur
+      getint; tint/tegel aanpassen hielp niet): een eigen graantextuur (korrels, hoogte/normal; fotoscan of procedureel in
+      Tools/Textures) of losse korrels als displacement; het gemorste hoopje leest als een vlek.
+- [ ] **L** *(2026-11-25, rekwisieten)* Water in de kuip is lichtgrijs gespikkeld (MI_Pekel spiegelt de lucht met de
+      linnenstructuur): een eigen MI_Water (egaal, donkerder, specular ~0,25 zoals de plas) en een natte rand aan de duigen.
+- [ ] **L** *(2026-11-25, rekwisieten)* De dichte graanzak (SM_Prop_Zak, 14 segmenten) ziet er hoekig uit naast de open zak:
+      meer segmenten, glad gearceerd, een paar plooien.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1379,7 +1386,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             MI_EikenProp/MI_EikenbalkProp met Verwering_Vuil 3 (`Tools/Unreal/setup_prop_materials.py`, in de editor geijkt
             1/3/6), `props_1535.py` gebruikt die slotnamen (PROP_MAT). Vel `docs/lookdev/rekwisieten_verwering.jpg`: grauw,
             vlekkerig hout, modder onderaan wiel en ton.)*
-      - [ ] c. Inhoud: graan in de zak (open zak), water in de kuip, hooi in de kar
+      - [x] c. Inhoud: graan in de zak (open zak), water in de kuip, hooi in de kar
+            *(2026-11-25: nieuwe varianten in `props_1535.py`: SM_Prop_KarHooi (bolle hooilading tot ~0,45 m boven de
+            borden, plukken, 320 losse sprieten, ook over de rand), SM_Prop_ZakOpen (omgeslagen rand, graan, gemorst hoopje),
+            SM_Prop_KuipWater (wateroppervlak 6 cm onder de rand, MI_Pekel). MI_Graan in `setup_prop_materials.py`.
+            Geplaatst via `_farm_props`/HOUSE_PROPS/MILL_PROPS (build_hattem_blockout.py): 16 karren met hooi, 5 open
+            zakken, 5 kuipen met water (ook bluswater bij de smidse). Vel `docs/lookdev/rekwisieten_inhoud.jpg`.)*
       - [ ] d. Aardewerk en manden v2 (ongelijke randen, glazuurdruppels, schilfers) en rommelige plaatsing (scheef, omgevallen)
 - [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
       - texturen naar AAA-niveau: hogere resolutie en echte fotoscans waar het kan (baksteen, eiken, riet, leem, leien),
