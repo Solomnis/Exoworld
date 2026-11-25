@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 3): gebouwen v2 afgesloten (in /loop)
+- Controle in het spel (5 standen: straat Dijkpoort `5205 -10200 628 -5 -90 70`, zijgevels `5205 -9000 646 5 0/180 55`,
+  Markt `6500 1500 711 -2 200 75`, daklijn `5205 -7500 1800 -15 -90 70`; grond = r16 + 1,7 m): v2-wensen al gedaan in v3.
+- Muurankers als rij; huismeshes ongewijzigd (geen rng), dus alleen `setup_hattem_kit.py` (20079 onderdelen).
+- **Les:** `huizen_kit.json` vergelijken met git (per soort tellen, rest gelijk?) laat bijwerkingen zien: roet-hash op
+  `len(c.kit)` verschoof in 29 huizen.
+
 ## 2026-11-25 — Sessie 44 (vervolg 2): rekwisieten v2 d, aardewerk (in /loop)
 - `organic_1535.pot(rng, prof, ...)` -> {'buiten','binnen','glazuur'}; `_orient()` draait vlakken op meerderheid (radiaal/z).
 - **Les:** strepen op aardewerk kwamen niet van de ribbels in de vorm (1,2 -> 0,4 -> 0,12 mm, geen verschil) maar van de

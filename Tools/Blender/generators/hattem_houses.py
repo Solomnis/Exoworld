@@ -1712,8 +1712,19 @@ def side_openings(p, c, s, x0, x1):
             elif rng2.random() < c.win_keep:
                 window(p, c, u, z0 + 0.75, 0.95, min(1.3, z1 - z0 - 1.15), c.us, shutters=c.shut_up, brick=True, open_p=op)
     if not vak:
+        # 2026-11-25 (gebouwen v2, controle): een anker aan elke balk, niet alleen aan de uiteinden: rijen muurankers in
+        # de zijgevel zijn typisch voor Hattem/Zwolle (balkafstand 1,1-1,6 m per huis, uit een hash: geen rng-verschuiving).
+        # Niet over een venster/deur (uitsparing in dezelfde gevel, marge 0,12 m).
+        step = 1.1 + 0.5 * random.Random(int(c.id) * 613 + 5).random()
+        n_a = max(1, int(round((x1 - x0 - 0.7) / step)))
+        fr_i = frame_inv_of(p.frame)
         for k in range(1, c.storeys):
-            anchors(p, c, c.floors[k][0] - 0.15, [-s * (x0 + 0.35), -s * (x1 - 0.35)])
+            za = c.floors[k][0] - 0.15
+            ys = [-s * (x0 + 0.35 + (x1 - x0 - 0.7) * i / n_a) for i in range(n_a + 1)]
+            ys = [y for y in ys if not any(_same_frame(fr_i, Mo) and oy0 - 0.12 < y + 0.05 and oy1 + 0.12 > y - 0.05
+                                           and oz0 - 0.12 < za + 0.3 and oz1 + 0.12 > za - 0.3
+                                           for (Mo, oy0, oy1, oz0, oz1, _) in c.openings)]
+            anchors(p, c, za, ys)
     else:                                                                        # vakwerk op de verdiepingen
         u0, u1 = sorted((-s * x0, -s * x1))
         nb = max(2, int(round((u1 - u0) / 1.3)))

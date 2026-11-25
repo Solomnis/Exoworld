@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -332,6 +332,14 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **2** (verfijnr
       geelgroener en glanzender (loodglazuur op rode klei), zodat de druppels beter lezen.
 - [ ] **L** *(2026-11-25, aardewerk)* De oren van kruik en kan (props_1535) zijn nog losse hoekige blokjes: een buis
       (`market_1535.tube`) zoals bij de marktkruik.
+- [ ] **M** *(2026-11-25, gebouwen)* De grond in smalle stegen tussen huizen (bv. naast de straat naar de Dijkpoort,
+      `ew.Cam 5205 -9000 646 5 0 55`) is egaal grijs, als beton: landmask3 geeft daar waarschijnlijk geen keien/modder.
+      Stegen (BAG-tussenruimte < 2 m) als aangestampte aarde of keien met goot.
+- [ ] **L** *(2026-11-25, gebouwen)* Grote blinde baksteenmuren (zijgevel van het grote pand aan de Markt, lange
+      zijmuren) zijn egaal en schoon: sterkere verwering in de hoogte (vochtrand, groene aanslag onder goten), dichtgezette
+      oude openingen of een anker-jaartal, en herstelplekken ook op blinde muren.
+- [ ] **L** *(2026-11-25, werkwijze)* Hashes in hattem_houses.py op `len(c.kit)` (roet) verschuiven als er ergens anders
+      bouwsetstukken bijkomen: een eigen teller per soort, zodat nieuwe onderdelen de rest niet verplaatsen.
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1405,7 +1413,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             Manden waren al v3 (gevlochten, 2026-11-16): niet veranderd. De draairingen in T_Aardewerk (60 per 0,5 m) gaven
             harde strepen: textuur zwakker (`gen_materials_1535.py Aardewerk` + nieuw `reimport_gen_textures.py`).
             Vel `docs/lookdev/aardewerk_v2.jpg`.)*
-- [ ] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
+- [x] **Gebouwen realistischer (texturen en detail, v2)** — vóór de prestatiemeting M2:
       - texturen naar AAA-niveau: hogere resolutie en echte fotoscans waar het kan (baksteen, eiken, riet, leem, leien),
         Substrate-lagen (nat, mos, roet), tegelmaat en kleur per oppervlak nagekeken met referentiefoto's;
       - verwering per gebouw vanuit Blender (vertex colors/maskers): vuil en mos onderaan, regenstrepen onder vensters,
@@ -1414,6 +1422,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         ongelijke dakranden, zodat niets er "uit een doos" uitziet;
       - per huis meer variatie in gevelhoogte, dakhelling, vensterindeling en kleur.
       *(toegevoegd 2026-11-01, vraag gebruiker: "worden de huizen later nog geretextured zodat ze er realistischer uitzien?")*
+      *(2026-11-25, afgesloten na een controle in het spel (`docs/lookdev/gebouwen_v2_controle.jpg`, straat Dijkpoort, gevels,
+      Markt, daklijn): vrijwel alles is gedaan onder "Alle modellen v3" hierboven: fotoscans (baksteen, eiken, riet, leem,
+      leien) en 3D-baksteen, verwering per huis in vertexkleur (vuil, mos, roet, ouderdom) + vochtrand, regenstrepen, roet
+      en herstelplekken als decals, trim sheet, gehakte kromme balken, bevels, uit het lood, goten, deurbeslag, variatie in
+      gevels/daken/vensters. Nieuw nu: **muurankers aan elke balk** langs vrije zijgevels (was alleen aan de uiteinden;
+      `side_openings()` in hattem_houses.py, balkafstand 1,1-1,6 m per huis, niet over vensters): 1081 -> 2605 ankers,
+      vel `docs/lookdev/muurankers_rij.jpg`. Bijwerking: het roet boven deuren kiest zijn plek op `len(c.kit)`, dus in 29
+      huizen verschoof/verdween een roetvlek. Wat nog opviel staat bij "Verfijnen — doorlopend" (steeg, blinde muren).)*
 - [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
       *(2026-11-01, deelstappen (omweg: eerst begroeiing nodig, die was er niet):*
       - [x] *Bodembegroeiing CC0 (Poly Haven): `Tools/Terrain/download_vegetation.py` (gras, brandnetel, onkruid,

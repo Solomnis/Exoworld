@@ -109,6 +109,9 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Gebouwen v2 afgesloten** (zie `docs/lookdev/gebouwen_v2_controle.jpg` en `muurankers_rij.jpg`): bijna alles
+  was al gedaan in de v3-rondes; nieuw zijn rijen muurankers op balkhoogte langs vrije zijgevels. Vind je dat de huizen
+  realistisch genoeg zijn, of mis je iets?
 - (2026-11-25) **Aardewerk v2** (zie `docs/lookdev/aardewerk_v2.jpg`): potten, kruiken en kommen zijn niet meer perfect rond
   (scheef, ongelijke rand, schilfers), met glazuurdruppels; de stapel op de Markt is rommeliger. Kijk bij de aardewerkkraam
   aan de westrij van de Markt.
@@ -374,6 +377,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 3):** "Gebouwen realistischer (v2)" afgesloten (muurankers). Opnieuw: `hattem_houses.py
+--kit all` (2,5 min; alleen huizen_kit.json verandert, huismeshes gelijk -> geen export nodig) -> editor
+`setup_hattem_kit.py;QUIT_EDITOR`. Verfijn-teller 3. **Volgende:** het eerstvolgende open punt van fase 2
+("PCG-regels: bosrand, hagen, ..."), of eerst een verfijnronde als de teller 4 wordt.
 **Stand 2026-11-25 (sessie 44, vervolg 2):** rekwisieten v2 d klaar, daarmee "Rekwisieten realistischer (v2)" af. Opnieuw:
 Blender `props_1535.py` en `market_1535.py` -> Export beide .blend -> editor `import_assets.py --filter SM_Prop_;
 import_assets.py --filter SM_Markt_`. Textuur: `python Tools/Textures/gen_materials_1535.py Aardewerk` -> editor
