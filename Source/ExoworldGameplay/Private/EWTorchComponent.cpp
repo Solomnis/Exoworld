@@ -98,6 +98,7 @@ void UEWTorchComponent::SetLit(bool bOn)
 		if (UEWAnimInstance* Anim = Cast<UEWAnimInstance>(Body->GetAnimInstance()))
 		{
 			Anim->SetHandHoldIK(false, FVector::ZeroVector, 0.f);
+			Anim->SetHandGrip(false, 0.f);
 		}
 	}
 	UE_LOG(LogExoworld, Display, TEXT("[EW] fakkel %s (%s)"), bOn ? TEXT("aan") : TEXT("uit"), *Owner->GetName());
@@ -114,7 +115,14 @@ void UEWTorchComponent::UpdatePose()
 	// greep: in de handpalm (tussen pols en middelvinger)
 	const FVector Wrist = Body->GetSocketLocation(HandBone);
 	const FVector Finger = Body->DoesSocketExist(FingerBone) ? Body->GetSocketLocation(FingerBone) : Wrist;
-	const FVector Grip = FMath::Lerp(Wrist, Finger, GripAlpha);
+	FVector Grip = FMath::Lerp(Wrist, Finger, GripAlpha);
+	// de steel loopt vóór de handpalm (waar de gekromde vingers omheen sluiten), niet door de handrug
+	if (Body->DoesSocketExist(TEXT("index_01_l")) && Body->DoesSocketExist(TEXT("pinky_01_l")))
+	{
+		const FVector Palm = FEWAnimInstanceProxy::PalmDirection(Finger - Wrist,
+			Body->GetSocketLocation(TEXT("index_01_l")) - Body->GetSocketLocation(TEXT("pinky_01_l")), false);
+		Grip += Palm * PalmOffset;
+	}
 	// rechtop, iets naar voren (in de kijkrichting van het lichaam)
 	const FRotator Upright(-ForwardTilt, Owner->GetActorRotation().Yaw, 0.f);
 	Mesh->SetWorldLocationAndRotation(Grip, Upright);
@@ -124,6 +132,7 @@ void UEWTorchComponent::UpdatePose()
 	{
 		const FTransform& T = Owner->GetActorTransform();
 		Anim->SetHandHoldIK(false, T.TransformPosition(HandTarget), 1.f);
+		Anim->SetHandGrip(false, 1.f);   // vingers om de steel (0,8 liet de steel langs de vingertoppen lopen)
 	}
 }
 

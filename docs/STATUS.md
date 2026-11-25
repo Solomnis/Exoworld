@@ -402,6 +402,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, grip):** vingergrip klaar (SetHandGrip/ApplyGrip, pols rechtop bij vasthouden), fakkel
+nu met dichte hand. **Volgende:** "Huizen toewijzen en inrichten" (stap 1: bewoners.json uit blockout.json). Vraag aan de
+gebruiker over mocap-pakketten staat nog open.
+
 **Stand 2026-11-25 (sessie 45, animatiebronnen):** onderzoek `docs/research/ANIMATIE_BRONNEN.md` klaar. **Vraag aan de
 gebruiker:** mocap-pakketten kopen op Fab (voorstel: MC Village Life, MC Blacksmith, MetaHuman/Xsens motion library) of
 alleen zelf opnemen met video-naar-mocap? Tot dan verder met wat geen aankoop nodig heeft: vingerkromming (grip fakkel/

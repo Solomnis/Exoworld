@@ -52,6 +52,12 @@ struct FEWBodyLayerState
 	const class UAnimSequenceBase* SwimLegAnimation = nullptr;
 	float SwimTime = 0.f;
 	float SwimLegAlpha = 0.f;
+
+	/** Iets rechtop vasthouden (fakkel): de pols draait zo dat pink -> wijsvinger omhoog wijst (duim boven). */
+	bool bHandHoldUpright = false;
+
+	/** Vingers om iets heen (0 = zoals de animatie, 1 = volle greep); [0] = links, [1] = rechts. */
+	float GripCurl[2] = { 0.f, 0.f };
 };
 
 /**
@@ -75,6 +81,8 @@ private:
 	float ComputeReachLean(const FBoneContainer& Bones, FCSPose<FCompactPose>& CSPose, const FQuat& ActorToComponent) const;
 	void ApplyHandIK(FPoseContext& Output) const;
 	void ApplySwimLegs(FPoseContext& Output) const;
+	/** Vingers krommen naar de handpalm (grip om een steel/kroes), per kootje rond de as loodrecht op kootje en palm. */
+	void ApplyGrip(FPoseContext& Output, bool bRight, float Curl) const;
 public:
 	/** Richting van de handpalm uit de vingerrichting (pols -> middelvinger) en pink -> wijsvinger; anatomisch vast. */
 	static FVector PalmDirection(const FVector& Finger, const FVector& Across, bool bRight);
@@ -155,6 +163,9 @@ public:
 	 * Iets vasthouden (fakkel, 2026-11-25): zoals SetHandIK, maar de hand gaat helemaal naar het doel (geen afzwakking
 	 * als het doel ver van de animatiehand ligt; die is voor knoppen en klinken) en de rug buigt niet mee.
 	 */
+	/** Greep van een hand (0 = open zoals de animatie, 1 = vuist); wordt zacht ingeblend. Fakkel, kroes, hamer, ... */
+	void SetHandGrip(bool bRightHand, float Curl) { HandGripTarget[bRightHand ? 1 : 0] = FMath::Clamp(Curl, 0.f, 1.f); }
+
 	void SetHandHoldIK(bool bRightHand, FVector WorldTarget, float Alpha) { SetHandIK(bRightHand, WorldTarget, Alpha, false); bHandIKHold = Alpha > 0.f; }
 
 	/** Hoe ver de rug maximaal voorover buigt om iets te pakken (graden, totaal over de rug). */
@@ -248,6 +259,8 @@ private:
 	bool bHandIKRight = false;
 	bool bHandIKReachWithBody = false;
 	bool bHandIKHold = false;
+	float HandGripTarget[2] = { 0.f, 0.f };
+	float HandGrip[2] = { 0.f, 0.f };
 	float HandIKAlpha = 0.f;
 
 	/** Zoekt een duwbaar voorwerp voor het personage (twee handen erop). */

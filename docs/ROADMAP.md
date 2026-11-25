@@ -182,9 +182,14 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       daarna binnen opnieuw beoordelen.)*
 - [ ] **M** *(2026-11-25, animaties groep H)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
       bij `ew.CamNPC`: uitzoeken (binnen, verborgen door ew.NPCHideTag, zweefstand?).
-- [ ] **H** *(2026-11-25, fakkel)* De vingers sluiten niet om de steel (open hand naast de fakkel). Grijphouding voor de
+- [x] **H** *(2026-11-25, fakkel)* De vingers sluiten niet om de steel (open hand naast de fakkel). Grijphouding voor de
       linkerhand: vingerbotten (index/middle/ring/pinky_01-03_l, thumb) gebogen in de lichaamslaag van UEWAnimInstance
       (of een pose-asset/hand-pose uit een pakket), gewicht = vasthouden. Ook bruikbaar voor kroes, hamer, bezem bij NPC's.
+      *(2026-11-25, gedaan: `UEWAnimInstance::SetHandGrip(rechts?, 0..1)` + `FEWAnimInstanceProxy::ApplyGrip`: elk kootje
+      draait met zijn kinderen naar de handpalm (as = kootje x PalmDirection, dus onafhankelijk van de botassen); vasthouden
+      rechtop (`bHandHoldUpright`) draait de pols tot pink -> wijsvinger omhoog wijst; fakkel 2,5 cm vóór de palm.
+      Opname `docs/lookdev/fakkel_grip_v2.jpg`: van voren overtuigend; close-up van de handrug nog niet helemaal dicht.
+      Nog niet gebruikt voor NPC-rekwisieten (kroes, hamer): bij "Werklus per werk-activiteit".)*
 - [ ] **M** *(2026-11-25, fakkel)* Arm te gestrekt naar voren ("aanbieden"): HandTarget dichter bij het lichaam en de
       elleboog meer naar buiten/omlaag; vergelijken met referentiefoto's/schilderijen van iemand met een fakkel.
 - [ ] **M** *(2026-11-25, fakkel)* Lichtsterkte nameten: de nachtopname v1 lijkt minder warm verlicht dan v0; vaste

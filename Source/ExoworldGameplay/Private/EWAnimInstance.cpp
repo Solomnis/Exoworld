@@ -129,6 +129,12 @@ void UEWAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	BodyLayer.bHandIKRight = bInteraction ? bHandIKRight : (bPushing ? true : bWallTouchRight);
 	BodyLayer.HandIKAlpha = bInteraction ? HandIKAlpha : (bPushing ? PushAlpha : WallTouchAlpha);
 	BodyLayer.bHandIKFullReach = !bInteraction || bHandIKHold;
+	BodyLayer.bHandHoldUpright = bInteraction && bHandIKHold;
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		HandGrip[Side] = FMath::FInterpTo(HandGrip[Side], HandGripTarget[Side], DeltaSeconds, 8.f);
+		BodyLayer.GripCurl[Side] = HandGrip[Side];
+	}
 	BodyLayer.bReachWithBody = (bInteraction && bHandIKReachWithBody) || bPushing;
 	BodyLayer.MaxReachLean = MaxReachLean;
 	BodyLayer.PalmSurfaceNormal = FVector::ZeroVector;
@@ -366,6 +372,13 @@ bool FEWAnimInstanceProxy::Evaluate_WithRoot(FPoseContext& Output, FAnimNode_Bas
 	{
 		ApplyBodyLayer(Output);
 		ApplyHandIK(Output);
+		for (int32 Side = 0; Side < 2; ++Side)
+		{
+			if (State.GripCurl[Side] > KINDA_SMALL_NUMBER)
+			{
+				ApplyGrip(Output, Side == 1, State.GripCurl[Side]);
+			}
+		}
 		ApplySwimLegs(Output);
 	}
 	return true;
@@ -598,6 +611,25 @@ void FEWAnimInstanceProxy::ApplyHandIKFor(FPoseContext& Output, bool bRight, con
 	const FQuat ForearmDelta = LowerIK.GetRotation() * LowerAnim.GetRotation().Inverse();
 	HandIK.SetRotation((ForearmDelta * HandAnim.GetRotation()).GetNormalized());
 
+	// rechtop vasthouden (fakkel, 2026-11-25): pols draaien tot pink -> wijsvinger omhoog wijst; anders ligt het "gat" van
+	// de vuist horizontaal (onderarm naar voren) en kan er geen rechtopstaande steel door
+	if (State.bHandHoldUpright && !bPalmOnSurface)
+	{
+		FBoneReference IndexRef(*FString::Printf(TEXT("index_01_%s"), Side));
+		FBoneReference PinkyRef(*FString::Printf(TEXT("pinky_01_%s"), Side));
+		IndexRef.Initialize(Bones);
+		PinkyRef.Initialize(Bones);
+		if (IndexRef.IsValidToEvaluate(Bones) && PinkyRef.IsValidToEvaluate(Bones))
+		{
+			const FVector AcrossCS = CSPose.GetComponentSpaceTransform(IndexRef.GetCompactPoseIndex(Bones)).GetLocation()
+				- CSPose.GetComponentSpaceTransform(PinkyRef.GetCompactPoseIndex(Bones)).GetLocation();
+			const FVector AcrossLocal = HandAnim.GetRotation().Inverse().RotateVector(AcrossCS).GetSafeNormal();
+			const FVector AcrossNow = HandIK.GetRotation().RotateVector(AcrossLocal);
+			const FQuat Roll = FQuat::FindBetweenNormals(AcrossNow, Up);
+			HandIK.SetRotation((Roll * HandIK.GetRotation()).GetNormalized());
+		}
+	}
+
 	if (bPalmOnSurface)
 	{
 		AlignPalmToSurface(Bones, CSPose, HandIndex, HandAnim, ActorToComponent, SurfaceNormal, bRight, HandIK);
@@ -662,4 +694,86 @@ void FEWAnimInstanceProxy::AlignPalmToSurface(const FBoneContainer& Bones, FCSPo
 		const FQuat Twist = FQuat::FindBetweenNormals(FingersInPlane, WantedFingers);
 		InOutHand.SetRotation((Twist * InOutHand.GetRotation()).GetNormalized());
 	}
+}
+
+void FEWAnimInstanceProxy::ApplyGrip(FPoseContext& Output, bool bRight, float Curl) const
+{
+	// Grip (fakkel, 2026-11-25: de vingers stonden open naast de steel). Per vinger drie kootjes; elk kootje draait met al
+	// zijn kinderen naar de handpalm, rond de as loodrecht op het kootje en de palmrichting (PalmDirection), dus zonder te
+	// hoeven weten hoe de botten van dit skelet lokaal liggen. Hoeken (graden) bij Curl = 1 voor een steel van ~3,5 cm.
+	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+	const TCHAR* Side = bRight ? TEXT("r") : TEXT("l");
+	auto Index = [&](const TCHAR* Name) -> FCompactPoseBoneIndex
+	{
+		FBoneReference Ref(*FString::Printf(TEXT("%s_%s"), Name, Side));
+		Ref.Initialize(Bones);
+		return Ref.IsValidToEvaluate(Bones) ? Ref.GetCompactPoseIndex(Bones) : FCompactPoseBoneIndex(INDEX_NONE);
+	};
+	const FCompactPoseBoneIndex Hand = Index(TEXT("hand")), Middle1 = Index(TEXT("middle_01")), Index1 = Index(TEXT("index_01")),
+		Pinky1 = Index(TEXT("pinky_01"));
+	if (Hand == INDEX_NONE || Middle1 == INDEX_NONE || Index1 == INDEX_NONE || Pinky1 == INDEX_NONE)
+	{
+		return;
+	}
+	FCSPose<FCompactPose> CSPose;
+	CSPose.InitPose(Output.Pose);
+	const FVector HandLoc = CSPose.GetComponentSpaceTransform(Hand).GetLocation();
+	const FVector Palm = FEWAnimInstanceProxy::PalmDirection(CSPose.GetComponentSpaceTransform(Middle1).GetLocation() - HandLoc,
+		CSPose.GetComponentSpaceTransform(Index1).GetLocation() - CSPose.GetComponentSpaceTransform(Pinky1).GetLocation(), bRight);
+
+	struct FFinger { const TCHAR* Name; float Angles[3]; };
+	static const FFinger Fingers[] = {
+		{ TEXT("index"), { 55.f, 70.f, 45.f } },
+		{ TEXT("middle"), { 60.f, 75.f, 45.f } },
+		{ TEXT("ring"), { 62.f, 75.f, 45.f } },
+		{ TEXT("pinky"), { 65.f, 75.f, 45.f } },
+		{ TEXT("thumb"), { 15.f, 30.f, 30.f } },
+	};
+	TArray<FBoneTransform> Changed;
+	for (const FFinger& F : Fingers)
+	{
+		FCompactPoseBoneIndex Seg[3];
+		FTransform T[3];
+		bool bOk = true;
+		for (int32 k = 0; k < 3; ++k)
+		{
+			Seg[k] = Index(*FString::Printf(TEXT("%s_0%d"), F.Name, k + 1));
+			bOk &= Seg[k] != INDEX_NONE;
+			if (bOk)
+			{
+				T[k] = CSPose.GetComponentSpaceTransform(Seg[k]);
+			}
+		}
+		if (!bOk)
+		{
+			continue;
+		}
+		for (int32 s = 0; s < 3; ++s)
+		{
+			const FVector Joint = T[s].GetLocation();
+			const FVector Dir = s < 2 ? T[s + 1].GetLocation() - Joint : Joint - T[s - 1].GetLocation();
+			const FVector Axis = FVector::CrossProduct(Dir.GetSafeNormal(), Palm).GetSafeNormal();
+			if (Axis.IsNearlyZero())
+			{
+				continue;
+			}
+			const FQuat R(Axis, FMath::DegreesToRadians(F.Angles[s] * Curl));
+			for (int32 k = s; k < 3; ++k)
+			{
+				T[k].SetLocation(Joint + R.RotateVector(T[k].GetLocation() - Joint));
+				T[k].SetRotation((R * T[k].GetRotation()).GetNormalized());
+			}
+		}
+		for (int32 k = 0; k < 3; ++k)
+		{
+			Changed.Emplace(Seg[k], T[k]);
+		}
+	}
+	if (Changed.Num() == 0)
+	{
+		return;
+	}
+	Changed.Sort(FCompareBoneTransformIndex());
+	CSPose.SafeSetCSBoneTransforms(Changed);
+	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPoses(MoveTemp(CSPose), Output.Pose);
 }

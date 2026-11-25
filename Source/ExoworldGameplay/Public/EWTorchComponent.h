@@ -47,7 +47,11 @@ public:
 	FName FingerBone = TEXT("middle_01_l");
 
 	UPROPERTY(EditAnywhere, Category = "Fakkel", meta = (ClampMin = 0, ClampMax = 1))
-	float GripAlpha = 0.55f;
+	float GripAlpha = 0.5f;
+
+	/** Zo ver vóór de handpalm loopt de as van de steel (cm): straal van de steel + dikte van de vingers. */
+	UPROPERTY(EditAnywhere, Category = "Fakkel")
+	float PalmOffset = 2.5f;
 
 	/** Kanteling naar voren (graden): de vlam iets voor het gezicht, niet erboven. */
 	UPROPERTY(EditAnywhere, Category = "Fakkel")
