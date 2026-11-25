@@ -109,7 +109,7 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
-- (2026-11-25) **Keuze: 60 fps of beeldkwaliteit (prestatiemeting M2)?** Op de RTX 2070 SUPER (1440p, DoelPC): Markt 52 fps,
+- (2026-11-25) **[beantwoord 2026-11-25, zie DECISIONS] Keuze: 60 fps of beeldkwaliteit (prestatiemeting M2)?** Op de RTX 2070 SUPER (1440p, DoelPC): Markt 52 fps,
   weiland 50 fps, straat bij dageraad 61 fps. Alles wat zonder zichtbaar verlies kon is gedaan. Opties voor de laatste ~3 ms:
   (a) dynamische resolutie mag verder zakken (58 % -> 50 %: iets zachter beeld, vooral in beweging);
   (b) zonneschaduwen een stap grover (-0,3 ms, zachtere schaduwranden);
@@ -117,7 +117,7 @@
   (d) een combinatie. Zeg welke; ik meet het daarna opnieuw.
 - (2026-11-25) **Wind op doek** (zie `docs/lookdev/wind_op_doek.jpg`): was aan de lijn op de erven en de luifels van de
   kramen bewegen in de wind, sterker bij storm (`ew.Weather Storm`). Kijk bij een waslijn bij Zandkamp.
-- (2026-11-25) **Keuze: hoe donker mag een regennacht zijn?** In straten zonder fakkel is het bij regen (of nieuwe maan)
+- (2026-11-25) **[beantwoord 2026-11-25, zie DECISIONS] Keuze: hoe donker mag een regennacht zijn?** In straten zonder fakkel is het bij regen (of nieuwe maan)
   's nachts nu pikzwart (`docs/lookdev/regennacht_ev.jpg`): de wolken houden het weinige maanlicht tegen. Opties:
   (a) zo laten: historisch echt, de speler krijgt later een lantaarn of fakkel om te dragen;
   (b) een zwakke "nachtgloed" (wolken die wat licht verstrooien), zodat je de straat en gevels vaag ziet;
@@ -402,6 +402,11 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 45, keuzes gebruiker):** de vier open keuzes zijn beantwoord (DECISIONS 2026-11-25): (1) nacht
+mag donker, **fakkel in de hand is een must** (nieuw roadmappunt, fase 2); (2) **>= 30 fps is voorlopig goed**, geen
+kwaliteit inleveren; (3) **belichting fotorealistisch**; (4) **NPC's maken uiteindelijk zelf zinnen met een taalmodel**
+(nieuw roadmappunt, eerst onderzoek). **Volgende:** "Fakkel in de hand", daarna de herberg/avond opnieuw beoordelen.
+
 **Stand 2026-11-25 (sessie 45, einde loop):** verfijnronde 7: haardvuur in de herberg geplaatst, maar 's avonds is het hele
 beeld zwart (algemene nachtbelichting) -> **de keuze "hoe donker mag een nacht zijn" blokkeert nu ook het beoordelen van
 binnenlicht en avondanimaties.** Wacht op de gebruiker: (1) nacht/regennacht, (2) 60 fps vs kwaliteit, (3) belichting,

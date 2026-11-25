@@ -1739,6 +1739,22 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       -0,3 ms. De rest is basiswerk (Nanite ~5 ms, TSR 2,5 ms, schaduwen 2,5 ms). Voor 60 fps op weiland en Markt is een
       kwaliteitskeuze nodig: **voorgelegd aan de gebruiker** (STATUS).)*
 
+- [ ] *(toegevoegd 2026-11-25, gebruiker: "het mag donker zijn maar wel met fakkel in hand ... een fakkel is een must")*
+      **Fakkel in de hand:** de nacht blijft donker (geen nachtgloed); de speler kan een fakkel dragen om zich 's nachts te
+      redden. (1) Model `SM_Prop_Fakkel_Hand` (props_1535.py: eiken steel ~60 cm, teerkop met windsel, roet; vlam als
+      bij de fakkelpaal); (2) dragen: oppakken/aansteken, in de linkerhand (UEWHeldPropComponent of de pickup-hand),
+      arm iets omhoog en naar voren (bovenlichaamhouding over motion matching); (3) licht: EWFlickerLight aan de vlam
+      (~2000 K, fysieke lichtsterkte, schaduw aan voor de speler), walm/vonken (Niagara); (4) toets aan/weg, brandduur
+      later; (5) regen: vlam kleiner, sist (later); (6) daarna NPC's die 's nachts buiten lopen een fakkel/lantaarn geven.
+      Test: straat zonder lantaarn bij nieuwe maan en bij regen, opnames vóór/na.
+- [ ] *(toegevoegd 2026-11-25, gebruiker: "ik wil uiteindelijk dat npc's zelf zinnen kunnen maken net als een ai")*
+      **NPC's maken zelf zinnen (taalmodel):** vervangt de vaste zinnen uit `Config/EWGevoelensZinnen.json`. Eerst
+      onderzoek (`docs/research/NPC_TAALMODEL.md`): lokaal model (klein, gekwantiseerd; VRAM naast het spel op 8 GB?) vs.
+      cloud-API; vertraging (zin moet er binnen ~1 s zijn, of vooraf klaarzetten), kosten, offline spelen, taal van 1535
+      in het Nederlands, veiligheid/inhoud, wat het model krijgt (persoonlijkheid, gevoelens, activiteit, plek, tijd,
+      wereldfeiten, wat de speler deed). Daarna een proef met één NPC. Hoort bij het dialoogsysteem (fase 6), maar het
+      onderzoek kan eerder.
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
