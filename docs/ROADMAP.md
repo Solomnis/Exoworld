@@ -1845,6 +1845,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       setup_npcs.py verplaatst de thuis-stops naar dat huis. Test 22 uur: 28 van 35 thuis, 4 nog lopend, 3 stil op 8-111 m
       (doel = midden van het huis; zonder deur/binnenruimte onbereikbaar) -> stap 2/3 (inrichting + deuren) lost dat op.
       232 huizen nog leeg.)*
+      *(2026-11-25, stap 2 ontwerp: `docs/research/HUIS_INTERIEUR_1535.md`. De huizen zijn nu dichte blokken (collision =
+      één romp). Plan: begane grond hol (binnenmuren, vloer naar stand, balkplafond, deuropening uit c.doors_g), romp-
+      collision in stukken met een gat bij de deur, inrichting (bedstee, schouw, tafel/bank, kist, spinde, krukken, wieg)
+      uit een kamerplan per huis naar stand en beroep, haardvuur alleen 's avonds dichtbij, NPC slaapt in de bedstee.
+      Volgorde: (a) prototype arm/middel/rijk (weduwe, kramer, koopman), (b) meten, (c) alle bewoonde, (d) alle huizen.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Behoeftes vervullen met echte voorwerpen en handelingen:** "zoals brood wat ze
       kunnen eten of dat ze het eerst kopen bij een kraam of van huis mee en dan ergens ook echt eten ... of thuis
       daadwerkelijk slapen". (1) Voorwerpen als bron (Smart Objects of eigen EW-objecten): brood/kaas/appel (kraam, thuis,
