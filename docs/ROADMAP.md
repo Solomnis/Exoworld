@@ -1554,6 +1554,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
         overvloeien; getest door de Dijkpoort (log: overdekt onder de poort, open lucht erna).
   - [ ] Regen v2: kringen in plassen, begroeiing en glas-in-lood nat,
         regen 's nachts controleren, storm: minder harde zonvlekken op de grond
+        *(2026-11-25, nagekeken (`docs/lookdev/regen_nacht_storm.jpg`): storm overdag op de Markt: geen harde zonvlekken meer
+        (bewolkt licht), in orde. Regen om 22 uur: de Markt met verlichte vensters en spiegelingen in de natte keien is
+        mooi, maar de straat naar de Dijkpoort is pikzwart (geen maan bij bewolking, geen fakkel dichtbij): nieuw punt
+        hieronder. Open: kringen in plassen (zie het punt hierboven), begroeiing en glas-in-lood nat.)*
+  - [ ] *(toegevoegd 2026-11-25, gevonden bij "Regen v2")* **Regennacht pikzwart:** in straten zonder fakkel is het bij regen
+        of bewolking 's nachts volledig zwart (`ew.Day 280`, `ew.Weather Regen`, `ew.Time 22`, `ew.Cam 5205 -10200 628 -8 -90 70`).
+        Historisch donker is goed, maar de speler moet de straat nog kunnen vinden: een ondergrens voor skylight/belichting bij
+        bewolkte nachten (wolkendek verstrooit het licht van de stad), en/of een lantaarn die de speler kan dragen (fase 3).
   - [x] Tijd van de dag + weer in de save (versie 3, `FEWSavedClock`); getest: 22:00/mist opslaan, 12:00 zetten, laden -> 22:00/mist.
         Daarbij de afsluitfix afgemaakt: ook bij laden (kaartwissel) en als World Partition de cellen bij afsluiten ontlaadt.
         4/4 runs schoon (2x laden+afsluiten, 2x afsluiten). PIE-stop nog niet apart getest. (2026-11-04)
