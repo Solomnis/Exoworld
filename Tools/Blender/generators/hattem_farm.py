@@ -10,6 +10,9 @@ kleine vensters met luiken (meest zonder glas), hooiberg (kapberg) op het erf.
 Lokaal: X = lengte; de deeldeuren (schuurkant) aan -X, het woongedeelte aan +X; Y = breedte; draaipunt = midden op
 maaiveld. Varianten: SM_Boerderij_A/B/C (boerderijen met hooiberg), D/E (keuterijen, 2026-11-23: 10-14 m, smallere
 deeldeur, zonder hooiberg [GEHUCHTEN_1535.md regel 5]) en SM_Boerderij_Hooiberg (losse kapberg voor op het erf).
+SM_Schaapskooi (2026-11-25, referentieboek §4.3/5 [19]: heideschapen 's nachts in de schaapskooi/potstal): 22 x 9 m, lage
+wanden (goot 1,4 m) van vlechtwerk met leem op veldkeien, steil strodak met wolfeinden dat bijna tot de grond reikt, een
+brede inrijdeur in de kopgevel (-X; schaapherder en mestkar), achterkop dicht. Geen vensters.
 """
 import math
 import random
@@ -225,6 +228,36 @@ def hooiberg(name="SM_Boerderij_Hooiberg"):
     ob.hide_render = True
 
 
+def schaapskooi(name="SM_Schaapskooi", L=22.0, W=9.0, seed=11):
+    global EAVE
+    old = EAVE
+    EAVE = 1.4                                            # lage wanden: het dak draagt de kooi (functies lezen EAVE)
+    try:
+        rng = random.Random(seed)
+        coll = bpy.data.collections.new(name)
+        bpy.context.scene.collection.children.link(coll)
+        coll.instance_offset = (0, 0, 0)
+        g = Group()
+        hw = W / 2
+        ridge = EAVE + hw * math.tan(math.radians(PITCH + 4))
+        z_hip = EAVE + (ridge - EAVE) * 0.55
+        hip_run = (ridge - z_hip) / math.tan(math.radians(PITCH + 8)) + 0.3
+        for side in (-1, 1):
+            wall_x(g, -L / 2, L / 2, side * hw, side, rng)
+        gable(g, L, W, -L / 2, -1, ridge, z_hip, rng, deel=True, dw=2.8)
+        gable(g, L, W, L / 2, 1, ridge, z_hip, rng, deel=True, dw=1.2)     # achterkop: smalle deur, geen vensters
+        roof(g, L, W, ridge, z_hip, hip_run)
+        g.to_objects(coll, name)
+        ob = bm_to_object(bm_box(-L / 2, L / 2, -hw, hw, -0.6, EAVE), f"UCX_{name}_00", None, coll)
+        ob.display_type = "WIRE"; ob.hide_render = True
+        ob = bm_to_object(bm_hull([(x, y, z) for x in (-L / 2, L / 2) for y, z in ((-hw, EAVE), (hw, EAVE), (0, ridge - 0.5))]),
+                          f"UCX_{name}_01", None, coll)
+        ob.display_type = "WIRE"; ob.hide_render = True
+        return ridge
+    finally:
+        EAVE = old
+
+
 def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_Leem", (0.6, 0.5, 0.35)), ("MI_Riet", (0.45, 0.4, 0.3)),
@@ -234,6 +267,7 @@ def build():
         r = farm(f"SM_Boerderij_{key}", v["L"], v["W"], v["seed"], v.get("hay", True), v.get("dw", 3.4))
         print(f"[EW] SM_Boerderij_{key}: {v['L']} x {v['W']} m, nok {r:.1f} m")
     hooiberg()
+    print(f"[EW] SM_Schaapskooi: nok {schaapskooi():.1f} m")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
     print(f"[EW] boerderijen -> {OUT}")

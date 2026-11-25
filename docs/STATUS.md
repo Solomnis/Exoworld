@@ -109,6 +109,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Schaapskooi op de heide** (zie `docs/lookdev/schaapskooi_spel.jpg`): in de zuidwesthoek, tussen de heide en
+  de Molecatense beek (referentieboek: heideschapen sliepen in een schaapskooi). Nog zonder schapen en pad (verfijnpunten).
 - (2026-11-25) **Gebouwen v2 afgesloten** (zie `docs/lookdev/gebouwen_v2_controle.jpg` en `muurankers_rij.jpg`): bijna alles
   was al gedaan in de v3-rondes; nieuw zijn rijen muurankers op balkhoogte langs vrije zijgevels. Vind je dat de huizen
   realistisch genoeg zijn, of mis je iets?
@@ -377,6 +379,10 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 4):** "PCG-regels" af (schaapskooi). Opnieuw: Blender `hattem_farm.py` -> export
+`Hattem_Boerderijen.blend` -> `build_hattem_blockout.py` -> `build_hattem_landmask.py` -> `build_hattem_groundmask3.py` ->
+`build_hattem_scatter.py` -> editor apart: `import_assets.py --filter SM_Schaapskooi;setup_hattem_blockout.py --landmarks-only`,
+`setup_landscape_material.py`, `setup_hattem_scatter.py`. Verfijn-teller 4: **volgende is een verfijnronde** (H/M-punten).
 **Stand 2026-11-25 (sessie 44, vervolg 3):** "Gebouwen realistischer (v2)" afgesloten (muurankers). Opnieuw: `hattem_houses.py
 --kit all` (2,5 min; alleen huizen_kit.json verandert, huismeshes gelijk -> geen export nodig) -> editor
 `setup_hattem_kit.py;QUIT_EDITOR`. Verfijn-teller 3. **Volgende:** het eerstvolgende open punt van fase 2

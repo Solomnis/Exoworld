@@ -5630,6 +5630,14 @@
    "yaw_deg": 51.0
   },
   {
+   "model": "SM_Schaapskooi",
+   "pos": [
+    200442,
+    497947
+   ],
+   "yaw_deg": 20.0
+  },
+  {
    "model": "SM_Boerderij_B",
    "pos": [
     200716.9,

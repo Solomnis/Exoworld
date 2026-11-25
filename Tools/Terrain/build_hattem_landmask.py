@@ -170,7 +170,7 @@ def gevelstrook(blk, X0, Y1, W, H, size):
     """Vuile strook rond gebouwvoetprints op het uitvoerraster (size x size). Geeft (strook 0..1, voetprint bool).
     1 = onder het gebouw en tot 30-50 cm ervan af, daarna in GEVEL_UITLOOP_M naar 0."""
     try:
-        from build_hattem_blockout import FARM_SIZES
+        from build_hattem_blockout import FARM_SIZES, LANDMARK_SIZES
     except Exception:                                           # noqa: BLE001 (los te draaien zonder dat script)
         FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0)}
     sx, sy = W / size, H / size                                 # m per pixel (x oost, y zuid)
@@ -186,6 +186,8 @@ def gevelstrook(blk, X0, Y1, W, H, size):
         if "Boerderij" in f["model"]:                           # watermolen staat aan de beek (modder), niet nodig
             L, Wd = FARM_SIZES[f["model"].split("_")[-1]]
             d.polygon([p(*q) for q in rect_poly(*f["pos"], L, Wd, f["yaw_deg"])], fill=255)
+        elif f["model"] in LANDMARK_SIZES:                      # schaapskooi (2026-11-25): geen heide binnen de kooi
+            d.polygon([p(*q) for q in rect_poly(*f["pos"], *LANDMARK_SIZES[f["model"]], f["yaw_deg"])], fill=255)
     c = blk.get("castle")
     if c:
         d.polygon([p(*q) for q in rect_poly(*c["center"], *c["size"], c["yaw_deg"])], fill=255)

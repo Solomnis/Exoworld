@@ -36,7 +36,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 from build_hattem_landmask import OLD_ROADS, smooth_noise, ramp
-from build_hattem_blockout import FARM_SIZES
+from build_hattem_blockout import FARM_SIZES, LANDMARK_SIZES
 
 REPO = Path(__file__).resolve().parents[2]
 T = REPO / "Art/Terrain/Hattem_1535"
@@ -133,6 +133,8 @@ def farm_list():
         if "Boerderij" in f["model"]:
             L, Wd = FARM_SIZES[f["model"].split("_")[-1]]
             out.append((x, y, a, L, Wd, True))
+        elif f["model"] in LANDMARK_SIZES:                 # schaapskooi e.d. (2026-11-25): echte maat
+            out.append((x, y, a, *LANDMARK_SIZES[f["model"]], False))
         else:
             out.append((x, y, a, 2 * MILL_RADIUS, 2 * MILL_RADIUS, False))
     return out

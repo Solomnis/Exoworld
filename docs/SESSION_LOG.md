@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 4): PCG-regels af, schaapskooi (in /loop)
+- Plek gezocht met een script (landmask2 R = heide > 0,75 gemiddeld over 25 m, max-min hoogte < 1 m, 18-90 m van een
+  pad, > 150 m van een erf): RD 200442, 497947. Controle: 0 verspreide planten binnen de kooi.
+- `hattem_farm.py schaapskooi()` zet de globale EAVE tijdelijk op 1,4 (wall_x/gable/roof lezen die).
+- Camera's: `ew.Cam -91243 80411 814 -3 20 60`, `-90485 82714 765 0 -40 60`, `-89581 76868 1392 -8 80 60`.
+
 ## 2026-11-25 — Sessie 44 (vervolg 3): gebouwen v2 afgesloten (in /loop)
 - Controle in het spel (5 standen: straat Dijkpoort `5205 -10200 628 -5 -90 70`, zijgevels `5205 -9000 646 5 0/180 55`,
   Markt `6500 1500 711 -2 200 75`, daklijn `5205 -7500 1800 -15 -90 70`; grond = r16 + 1,7 m): v2-wensen al gedaan in v3.

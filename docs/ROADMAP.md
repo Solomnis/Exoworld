@@ -149,7 +149,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
 Een **verfijnronde** na elke 3-4 afgeronde roadmappunten (H eerst), of meteen bij iets dat echt stoort. Afgevinkte
-punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
+punten krijgen een korte notitie. Teller sinds de laatste ronde: **4** (verfijnronde is aan de beurt) (verfijnronde 1 op 2026-11-23: alle H-punten, plus 3 M/L-punten; verfijnronde 2 op 2026-11-24: het H-punt, 1 L-punt, 2 punten nagekeken; verfijnronde 3 op 2026-11-24: 3 M-punten (gouden uur, plas, nacht Dijkpoort); verfijnronde 4 op 2026-11-25: 2 M-punten (kramers afwisselen, keien-zijkanten)).
 - [x] **H** *(2026-11-23, werf)* Ook een losse schop (Prop_Schop) op de werf terwijl de metselaar er een vasthoudt: samen
       met de zaag hieronder oplossen (gereedschap dat een NPC vasthoudt niet ook los neerleggen, of alleen buiten werktijd).
       *(2026-11-23, verfijnronde: losse schop uit LAYOUT['werf'] in setup_hattem_erven.py.)*
@@ -340,6 +340,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **3** (verfijnr
       oude openingen of een anker-jaartal, en herstelplekken ook op blinde muren.
 - [ ] **L** *(2026-11-25, werkwijze)* Hashes in hattem_houses.py op `len(c.kit)` (roet) verschuiven als er ergens anders
       bouwsetstukken bijkomen: een eigen teller per soort, zodat nieuwe onderdelen de rest niet verplaatsen.
+- [ ] **M** *(2026-11-25, schaapskooi)* Heide loopt door tot tegen de deur en er loopt geen pad naartoe: vertrapte zandgrond
+      voor de inrijdeur (landmask: modder/zand rond de kop) en een zandpad naar het dichtstbijzijnde pad (~85 m).
+- [ ] **L** *(2026-11-25, schaapskooi)* Geen schapen: een kudde heideschapen (Veluws heideschaap, klein, grijswit met donkere
+      kop) met een herder overdag op de heide, 's avonds in de kooi; eerst een schaapmodel (Blender of Fab, CC0).
 - [x] **L** *(2026-11-23, Markt)* Boer, koopman en anderen gaan op zondag ook "kopen" bij lege kramen (hun marktstops hebben
       geen weekdagen): marktstops alleen op werkdagen.
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
@@ -1430,7 +1434,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `side_openings()` in hattem_houses.py, balkafstand 1,1-1,6 m per huis, niet over vensters): 1081 -> 2605 ankers,
       vel `docs/lookdev/muurankers_rij.jpg`. Bijwerking: het roet boven deuren kiest zijn plek op `len(c.kit)`, dus in 29
       huizen verschoof/verdween een roetvlek. Wat nog opviel staat bij "Verfijnen — doorlopend" (steeg, blinde muren).)*
-- [ ] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes
+- [x] PCG-regels: bosrand, hagen, akkerranden, rommel rond huizen, modder op looproutes *(af 2026-11-25)*
       *(2026-11-01, deelstappen (omweg: eerst begroeiing nodig, die was er niet):*
       - [x] *Bodembegroeiing CC0 (Poly Haven): `Tools/Terrain/download_vegetation.py` (gras, brandnetel, onkruid,
             paardenbloem, speenkruid, varen, struiken, stronken, dood hout, wortels, zwerfkeien) -> Blender
@@ -1441,7 +1445,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             Onkruid, gewicht uit het landmasker; alleen rond de camera). Gemeten in het weiland (DoelPC, 1440p):
             57 fps met gras / 64 fps zonder; gras kost 1,8 ms GPU en ~270 MB VRAM (`docs/perf/2026-11-01_1330/1332_*`).
             Optimaliseren bij M2: lichtere grasmeshes (nu ~100k driehoeken per pol), dichtheid/afstand per profiel*
-      - [ ] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar via de **Procedural Vegetation Editor** (keuze
+      - [x] *Bomen en hagen: eik, beuk, berk, meidoorn, hazelaar via de **Procedural Vegetation Editor** (keuze
             gebruiker 2026-11-01; presets Leaf_Tree_01-04/Shrub_01, Nanite-foliage met wind)*
             - [x] *Exportroute (2026-11-02): eigen plugin `Plugins/EWVegetationTools` met `ew.PVExport`/`ew.PVInfo` en de
                   opstartoptie `-EWExec` (de exporter van Epic is privé: kopie via `Tools/Unreal/vendor_pv_export.py`)*
@@ -1468,8 +1472,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
             eik 42, beuk 33, berk 18 cm; hazelaar/meidoorn kern 40 cm). Test: speler stopt op 92018 (verwacht 92018).*
       - [x] *Hagen bij moderne rotondes weg (2026-11-06): NWB fow 4 = rotonde -> 60 m vrij; hagen alleen langs de rijbaan
             (bstCode RB), niet meer langs moderne fietspaden. 7746 -> 6521 planten, 0 binnen 60 m van beide rotondes.*
-      - [ ] *Nog te doen bij de begroeiing: meer bos/heide als het referentieboek dat
+      - [x] *Nog te doen bij de begroeiing: meer bos/heide als het referentieboek dat
             vraagt (nu alleen de zuidwesthoek)*
+            *(2026-11-25: nagekeken tegen het referentieboek §5 [19]: in 1535 meer heide en minder bos dan nu, van west naar
+            oost heide + schaapskooi | bosrand + beek + molen | enk; heide en bosjes op de Veluweflank (zuidwest) kloppen
+            daarmee, de rest van de kaart is laag IJssel/enk-land. Wat ontbrak: de **schaapskooi**. Nieuw `SM_Schaapskooi`
+            (hattem_farm.py: 22 x 9 m, goot 1,4 m, strodak bijna tot de grond, inrijdeur in de kop) op de heide bij RD
+            200442, 497947 (LANDMARKS + LANDMARK_SIZES in build_hattem_blockout.py: geen heide/verspreiding binnen de kooi;
+            editor `setup_hattem_blockout.py --landmarks-only`). Vel `docs/lookdev/schaapskooi_spel.jpg`.)*
       - [x] *Heidezand minder fel (2026-11-06): parameter `Tint_Zand` (0,78/0,78/0,82) in M_Landscape_Hattem; opname om
             7.12 uur op de heide (RD 200179, 497842): geen schittering meer. Gebruiker beoordeelt.*
 - [x] Tijd van de dag + weer (mist, regen, wind die vegetatie en doek beweegt) *(2026-11-04: getest en goedgekeurd door de

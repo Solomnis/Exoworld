@@ -67,7 +67,11 @@ FARMS = [("A", (200845, 498790), 95.0), ("C", (200925, 498785), 84.0), ("B", (20
 # 2026-11-04 (ew-designer, WATER_1535_VOORSTEL.md): de oude plek (200205, 497785) lag midden op de straat Molecaten, ~130 m
 # van de beek. Nu aan de Molecatense beek (stroomt hier naar het NO, ~51 graden): lokaal +X = stroomrichting, het rad (+Y)
 # hangt boven de beek; het huis staat 4 m rechts van de beeklijn (200368, 497815). ❓
-LANDMARKS = [("SM_Watermolen_Molecaten", (200371, 497812), 51.0)]
+LANDMARKS = [("SM_Watermolen_Molecaten", (200371, 497812), 51.0),
+             # schaapskooi op de heide (2026-11-25, referentieboek §5: heide + schaapskooi op de Veluweflank); plek gezocht op
+             # heide > 0,75, < 1 m hoogteverschil over 25 m, 18-90 m van een zandpad, > 150 m van een erf, ~55 m van de beek
+             ("SM_Schaapskooi", (200442, 497947), 20.0)]
+LANDMARK_SIZES = {"SM_Schaapskooi": (22.0, 9.0)}       # (L, W) voor maskers en verspreiding (hattem_farm.py)
 
 # Rekwisieten (Tools/Blender/generators/props_1535.py) t.o.v. een gebouw: (model, lokaal x, lokaal y, lokale draaiing,
 # hoogte boven maaiveld). Lokaal = het assenstelsel van het model (huizen: +X = straatkant; boerderij: -X = deeldeuren).

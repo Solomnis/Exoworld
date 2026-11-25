@@ -288,13 +288,13 @@ def place_props(data):
     return n_props
 
 
-def place_farms(data, only_farms=False):
+def place_farms(data, only_farms=False, only_landmarks=False):
     """Boerderijen, keuterijen (ook de gehuchten) en de watermolen; only_farms: alleen wat in de map Boerderijen hoort."""
     n = 0
     for f in data.get("farms", []):
         path = f"{HOUSE_DIR}/{f['model']}"
         is_farm = "Boerderij" in f["model"]
-        if (only_farms and not is_farm) or not eal.does_asset_exist(path):
+        if (only_farms and not is_farm) or (only_landmarks and is_farm) or not eal.does_asset_exist(path):
             if is_farm and not eal.does_asset_exist(path):
                 unreal.log_warning(f"[EW] model ontbreekt: {path}")
             continue
@@ -351,8 +351,10 @@ def main():
     props_only = "--props-only" in sys.argv
     # --farms-only (2026-11-23, gehuchten): alleen de boerderijen/keuterijen (blockout.json "farms") opnieuw
     farms_only = "--farms-only" in sys.argv
+    # --landmarks-only (2026-11-25, schaapskooi): alleen de losse bouwwerken buiten de stad (watermolen, schaapskooi)
+    landmarks_only = "--landmarks-only" in sys.argv
     prefix = (f"{FOLDER}/Poorten" if gates_only else f"{FOLDER}/Rekwisieten" if props_only
-              else f"{FOLDER}/Boerderijen" if farms_only else FOLDER)
+              else f"{FOLDER}/Boerderijen" if farms_only else f"{FOLDER}/Buitengebied" if landmarks_only else FOLDER)
     # alleen statische meshes: in Blockout/Poorten staan ook de beweegbare poorten (AEWGate, setup_hattem_gates.py);
     # die werden op 2026-11-14 door --gates-only meegewist
     old = [a for a in actors_ss.get_all_level_actors()
@@ -366,6 +368,11 @@ def main():
         n = place_props(data)
         unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
         unreal.log_warning(f"[EW] blokmodel Hattem: {n} rekwisieten opnieuw geplaatst (--props-only)")
+        return
+    if landmarks_only:
+        n = place_farms(data, only_landmarks=True)
+        unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+        unreal.log_warning(f"[EW] blokmodel Hattem: {n} losse bouwwerken opnieuw geplaatst (--landmarks-only)")
         return
     if farms_only:
         n = place_farms(data, only_farms=True)
