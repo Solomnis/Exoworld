@@ -104,6 +104,46 @@ def make_retargeter(src_rig, tgt_rig, src_mesh, tgt_mesh):
     return rtg
 
 
+def fix_pelvis_op(rtg):
+    """Bekkenbotten in de Pelvis Motion-op expliciet zetten (2026-11-26): de slaaplus kwam rechtop uit de retarget (bron
+    heup 49 cm / hoofd 42 cm -> doel bekken 95 / hoofd 154), de op deed niets. Logt wat er stond."""
+    c = unreal.IKRetargeterController.get_controller(rtg)
+    for i in range(c.get_num_retarget_ops()):
+        op = c.get_op_controller(i)
+        if isinstance(op, unreal.IKRetargetPelvisMotionController):
+            log(f"pelvis-op {c.get_op_name(i)}: bron '{op.get_source_pelvis_bone()}', doel '{op.get_target_pelvis_bone()}', "
+                f"aan {c.get_retarget_op_enabled(i)}")
+            op.set_source_pelvis_bone("Hips")
+            op.set_target_pelvis_bone("pelvis")
+            c.set_retarget_op_enabled(i, True)
+            log(f"pelvis-op nu: bron '{op.get_source_pelvis_bone()}', doel '{op.get_target_pelvis_bone()}'")
+    eal.save_loaded_asset(rtg)
+
+
+def drop_tpose_frame(seq, fbx):
+    """Eerste beeld (T-pose van bvh_to_fbx.py, alleen voor de referentiehouding) weghalen als <naam>.tpose bestaat.
+    ResizeNumberOfFrames past alleen de lengte aan; daarom alle botsporen vanaf beeld 1 opnieuw schrijven."""
+    if not fbx.with_suffix(".tpose").exists():
+        return
+    lib = unreal.AnimationLibrary
+    ctrl = seq.get_editor_property("controller")
+    n = lib.get_num_frames(seq)                     # beelden; sleutels = n + 1
+    names = list(lib.get_animation_track_names(seq))
+    keys = {b: ([], [], []) for b in names}
+    for f in range(1, n + 1):
+        poses = lib.get_bone_poses_for_frame(seq, names, f, False)
+        for b, t in zip(names, poses):
+            keys[b][0].append(t.translation)
+            keys[b][1].append(t.rotation)
+            keys[b][2].append(t.scale3d)
+    ctrl.open_bracket(unreal.Text("T-pose weg"), False)
+    ctrl.resize_number_of_frames(unreal.FrameNumber(n - 1), unreal.FrameNumber(0), unreal.FrameNumber(1), False)
+    for b, (pos, rot, scl) in keys.items():
+        ctrl.set_bone_track_keys(b, pos, rot, scl, False)
+    ctrl.close_bracket(False)
+    log(f"{seq.get_name()}: T-pose-beeld weg ({n} -> {lib.get_num_frames(seq)} beelden, {len(names)} sporen)")
+
+
 def clean_ik_bones(seq):
     for bone in ("ik_foot_root", "ik_hand_root"):
         unreal.AnimationLibrary.remove_bone_animation(seq, bone, True, False)
@@ -149,7 +189,7 @@ def main():
         if not mesh or not anim:
             log(f"{f.stem}: import gaf geen skeletmesh/animatie")
             continue
-        sources.append((f.stem, mesh, anim))
+        sources.append((f.stem, mesh, anim, f))
     if not sources:
         return
     # rig en retargeter hergebruiken (weggooien van een gebruikte rig/retargeter liet de editor hangen, zie motifect)
@@ -159,8 +199,9 @@ def main():
     if not src_rig or not rtg:
         src_rig = make_source_rig(sources[0][1], target_chains)
         rtg = make_retargeter(src_rig, tgt_rig, sources[0][1], tgt_mesh)
+    fix_pelvis_op(rtg)
     done = []
-    for name, mesh, anim in sources:
+    for name, mesh, anim, fbx in sources:
         dest = f"{BASE}/AS_KM_{name}"
         if eal.does_asset_exist(dest) and "--force" not in sys.argv:
             done.append(dest)
@@ -177,6 +218,7 @@ def main():
                 eal.delete_asset(dest)
             eal.rename_asset(made, dest)
         clean_ik_bones(eal.load_asset(dest))
+        drop_tpose_frame(eal.load_asset(dest), fbx)
         eal.save_asset(dest, only_if_is_dirty=False)
         done.append(dest)
     log(f"{len(done)} van {len(sources)} omgezet -> {BASE}")

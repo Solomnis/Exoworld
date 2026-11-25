@@ -764,7 +764,8 @@ void UEWDailyRoutineComponent::StartActivity()
 		// zittend bezig (drinken aan de bank): de zit-loop vervangen zodra hij echt zit
 		if (const AEWCharacter* Sitter = Cast<AEWCharacter>(GetOwner()); Sitter && Sitter->GetSit())
 		{
-			Sitter->GetSit()->SetSeatedLoop(Stops[ActiveStop].SeatedAnimation, Stops[ActiveStop].SeatedForwardShift);
+			Sitter->GetSit()->SetSeatedLoop(Stops[ActiveStop].SeatedAnimation, Stops[ActiveStop].SeatedForwardShift,
+				Stops[ActiveStop].SeatedUpShift);
 		}
 	}
 	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh)

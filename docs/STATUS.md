@@ -403,7 +403,7 @@
 
 ## Eerstvolgende stappen (fase 2)
 **Stand 2026-11-25 (sessie 45, bedstee):** NPC's lopen hun huis in (NavLink per voordeur) en gaan in hun eigen bedstee
-(AEWSeat-ligplek, SeatTag, ApproachOffset); alle 16 bewoners met een bedstee liggen er 's avonds in. Nieuw: `ew.NavCheck <x> <y> <z>`, `ew.CamNPC`. **Volgende:** lighouding
+(AEWSeat-ligplek, SeatTag, ApproachOffset); alle 16 bewoners met een bedstee liggen er 's avonds in (echt liggend sinds de T-pose-fix in de Kimodo-retarget). Nieuw: `ew.NavCheck <x> <y> <z>`, `ew.CamNPC`. **Volgende:** lighouding
 in beeld bijstellen (BED_PELVIS/BED_YAW in setup_hattem_deco.py), dan instap met MotionBricks; daarna roadmap: behoeftes
 met voorwerpen (brood).
 Open vragen voor de gebruiker: mocap-pakketten kopen?

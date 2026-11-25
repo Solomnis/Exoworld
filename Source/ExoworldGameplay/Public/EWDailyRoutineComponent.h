@@ -88,6 +88,10 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine", meta = (Units = "cm"))
 	float SeatedForwardShift = 0.f;
 
+	/** Zoveel cm hoger (mesh) tijdens SeatedAnimation: liggen in een bedstee (matras ~64 cm), 2026-11-26. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine", meta = (Units = "cm"))
+	float SeatedUpShift = 0.f;
+
 	/** Hand voor het rekwisiet als de NPC zit (zittende animaties gebruiken soms de andere hand); leeg = PropSocket. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
 	FName SeatedPropSocket = NAME_None;

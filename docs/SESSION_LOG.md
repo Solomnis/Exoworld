@@ -4,6 +4,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-26 — Sessie 45 (vervolg 11): bewoners slapen in de bedstee (in /loop)
+- Alle 16 bewoners met een bedstee gaan er 's avonds in (seat ApproachOffset, thuis-stops door de voordeur, binnenmeubilair
+  zonder navmesh-invloed, nieuwe pogingen + buiten beeld verplaatsen).
+- **Les:** Kimodo-FBX: Unreal gebruikt het eerste beeld als referentiehouding; een clip die liggend/gebukt begint komt dan
+  rechtop uit de IK-retarget (Pelvis Motion-op werkte wél, het verschil was nul). Meten met AnimPoseExtensions
+  (bekken/hoofd-hoogte) i.p.v. alleen kijken; `ResizeNumberOfFrames` past alleen de lengte aan, botsporen zelf herschrijven.
+- **Les:** `setup_npcs.py` zonder `--map hattem` draait op de testkaart (L_Proving_Flat).
+- **Les:** EWExec splitst argumenten op spaties (opnamenamen met spatie: underscore gebruiken).
+
 ## 2026-11-25 — Sessie 45 (vervolg 10): MotionBricks, bedstee, navmesh door deuren (in /loop)
 - MotionBricks (gebruiker downloadde de code): C:/ExoTools/motionbricks, `Tools/Animation/motionbricks_make.py`; GR00T WBC
   is voor robots. **Les:** zip-downloads van GitHub bevatten geen LFS-bestanden (ONNX = verwijzing): `git lfs pull --include`.

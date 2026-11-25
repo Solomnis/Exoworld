@@ -78,7 +78,28 @@ def convert(bvh, out):
     act = arm.animation_data.action if arm.animation_data else None
     if act:   # scène = precies de animatie (de lege scène staat op 1-250)
         bpy.context.scene.frame_start, bpy.context.scene.frame_end = (int(round(v)) for v in act.frame_range)
-    # rustpose (frame 0) = de standaard-T-pose van de BVH-hiërarchie
+    # T-pose-beeld vóór de animatie (2026-11-26): Unreal neemt het eerste beeld als referentiehouding; lag of bukte de
+    # NPC daar al, dan zag de retarget geen verschil en stond alles rechtop (slaaplus). setup_kimodo_retarget.py haalt
+    # dit beeld na de retarget weer weg (markeerbestand <naam>.tpose naast de FBX).
+    if act:
+        sc = bpy.context.scene
+        if sc.frame_start < 1:
+            for fc in act.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.co.x += 1
+                    kp.handle_left.x += 1
+                    kp.handle_right.x += 1
+            sc.frame_end += 1
+            sc.frame_start += 1
+        t0 = sc.frame_start - 1
+        for pb in arm.pose.bones:
+            pb.location = (0.0, 0.0, 0.0)
+            pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+            pb.rotation_euler = (0.0, 0.0, 0.0)
+            pb.scale = (1.0, 1.0, 1.0)
+            pb.keyframe_insert("location", frame=t0)
+            pb.keyframe_insert("rotation_quaternion" if pb.rotation_mode == "QUATERNION" else "rotation_euler", frame=t0)
+        sc.frame_start = t0
     bpy.context.scene.frame_set(bpy.context.scene.frame_start)
     mesh = proxy_mesh(arm)
     if arm.animation_data and arm.animation_data.action:
@@ -90,9 +111,13 @@ def convert(bvh, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.fbx(filepath=str(out), use_selection=True, object_types={"ARMATURE", "MESH"},
                              apply_scale_options="FBX_SCALE_UNITS", add_leaf_bones=False, primary_bone_axis="Y",
+                             # mesh in de rusthouding (T-pose), niet vervormd naar beeld 0: Unreal nam beeld 0 als
+                             # referentiehouding, zodat liggen/bukken op beeld 0 na de retarget rechtop stond (2026-11-26)
+                             use_mesh_modifiers=False,
                              secondary_bone_axis="X", bake_anim=True, bake_anim_use_all_actions=False,
                              bake_anim_use_nla_strips=False, bake_anim_force_startend_keying=True,
                              bake_anim_simplify_factor=0.0, axis_forward="-Z", axis_up="Y")
+    out.with_suffix(".tpose").write_text("eerste beeld = T-pose (bvh_to_fbx.py), na de retarget weghalen")
     f = bpy.context.scene
     print(f"[EW] bvh_to_fbx: {bvh.name} -> {out} ({f.frame_end - f.frame_start + 1} beelden, {f.render.fps} fps, "
           f"{len(arm.data.bones)} botten)")

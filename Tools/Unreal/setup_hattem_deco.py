@@ -14,6 +14,7 @@ Vooraf: Tools/Unreal/setup_decals.py (MI_Decal_Modder) en de bouwset-import (SM_
 import json
 from pathlib import Path
 
+import math
 import unreal
 
 REPO = Path(__file__).resolve().parents[2]
@@ -21,7 +22,7 @@ DECO_JSON = REPO / "Art/Terrain/Hattem_1535/huizen_deco.json"
 MAP = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 PREFIX = "HuisDeco_"
 BED_PELVIS = 76.0      # cm boven de vloer: matras 64 + bekken (slaaplus AS_KM_slapen_lus_00L)
-BED_YAW = 90.0         # graden: lichaam langs de bedstee (+Y van het model); in beeld bijstellen
+BED_YAW = 0.0          # graden: de slaaplus ligt dwars op de kijkrichting -> yaw van de bedstee = lichaam langs de bedstee (beeld 2026-11-25: bij 90 lag ze de diepte in)
 FOLDER = "Blockout/HuisDeco"
 MAX_DZ = 50.0          # cm
 
@@ -149,9 +150,10 @@ def main():
                 seat.set_editor_property("seat_height", BED_PELVIS)
                 seat.set_editor_property("seat_depth", 100.0)
                 seat.set_editor_property("length", 60.0)
-                # aanloop aan de open kant: zitplek-yaw = bedstee + 90, dus "uit de bedstee" = -Y van de zitplek; 65 cm tot de
-                # rand + 25 cm (de koster strandde bij +70 X = langs de bedstee tegen de zijwand, test 2026-11-25)
-                seat.set_editor_property("approach_offset", unreal.Vector2D(0.0, -90.0))
+                # aanloop aan de open kant (+X van de bedstee), 65 cm tot de rand + 25 cm; de koster strandde eerst langs de
+                # bedstee tegen de zijwand (test 2026-11-25). Met BED_YAW <> 0 meedraaien.
+                a = math.radians(-BED_YAW)
+                seat.set_editor_property("approach_offset", unreal.Vector2D(90.0 * math.cos(a), 90.0 * math.sin(a)))
                 seat.set_editor_property("tags", [unreal.Name(f"Bed_{hid}")])
                 seat.set_actor_hidden_in_game(True)
                 for comp in seat.get_components_by_class(unreal.StaticMeshComponent):

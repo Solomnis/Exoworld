@@ -47,7 +47,8 @@ MARKT_ANIMS = [
     f"{MF}/AS_MF_laugh_body",
 ]
 VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
-SLAAP_ANIM = "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_slapen_lus_00L"   # liggen in de bedstee (Kimodo, 2026-11-25)
+SLAAP_ANIM = "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_slapen_lus_00L"
+SLAAP_TERUG, SLAAP_OP = -45.0, 64.0   # cm: de bedstee in (achteruit) en op de matras (2026-11-26, in beeld bijstellen)   # liggen in de bedstee (Kimodo, 2026-11-25)
 # Open ruimtes (roadmap "NPC-routines open ruimtes", 2026-11-20): werk met wat er is (geen echte zaag-, schiet- of
 # wied-animaties): bukken = wieden/voeren/stenen pakken, vegen met een schop = mortel mengen/mest scheppen, de
 # smidsslag op de zaagbok = timmeren; schieten ontbreekt (kruisboog/handboog), de schutters wijzen en kijken.
@@ -344,7 +345,7 @@ def hattem_npcs():
                     # slapen in de eigen bedstee (huizen van binnen, 2026-11-25); niet in smidse/herberg (geen bedstee)
                     if s_[4] == "Slapen" and info.get("beroep") not in ("smid", "smidsknecht", "waard", "dienstmeid"):
                         ext = dict(s_[5]) if len(s_) > 5 and isinstance(s_[5], dict) else {}
-                        ext.update({"seat": True, "seat_tag": f"Bed_{info['huis'][-6:]}", "seated": (SLAAP_ANIM, 0.0, "hand_l")})
+                        ext.update({"seat": True, "seat_tag": f"Bed_{info['huis'][-6:]}", "seated": (SLAAP_ANIM, SLAAP_TERUG, "hand_l", SLAAP_OP)})
                         s_ = (*s_[:5], ext)
                 new_st.append(s_)
             plan[i] = (n, l, new_st)
@@ -831,12 +832,13 @@ def main():
             if opts.get("seat_tag"):
                 s.set_editor_property("seat_tag", opts["seat_tag"])
             if opts.get("seated"):
-                sa_path, shift, sock = opts["seated"]
+                sa_path, shift, sock, *rest = opts["seated"]
                 sa = unreal.load_asset(sa_path)
                 if sa:
                     s.set_editor_property("seated_animation", sa)
                     s.set_editor_property("seated_forward_shift", shift)
                     s.set_editor_property("seated_prop_socket", sock)
+                    s.set_editor_property("seated_up_shift", rest[0] if rest else 0.0)
                 else:
                     log(f"zittende animatie niet gevonden: {sa_path}")
             if opts.get("look"):

@@ -99,10 +99,11 @@ void UEWSitComponent::BeginSitDown()
 	}), FMath::Max(SitDownEnd, KINDA_SMALL_NUMBER), false);
 }
 
-void UEWSitComponent::SetSeatedLoop(UAnimSequenceBase* Animation, float ForwardShift)
+void UEWSitComponent::SetSeatedLoop(UAnimSequenceBase* Animation, float ForwardShift, float UpShift)
 {
 	CustomSeated = Animation;
 	CustomShift = Animation ? ForwardShift : 0.f;
+	CustomUp = Animation ? UpShift : 0.f;
 	if (Phase == EPhase::Seated)
 	{
 		ApplySeatedLoop();
@@ -129,7 +130,28 @@ void UEWSitComponent::ApplySeatedLoop()
 	MoveDuration = 0.5f;
 	MoveElapsed = 0.f;
 	AppliedShift = CustomShift;
+	SetMeshRaise(CustomUp);
 	SetComponentTickEnabled(true);
+}
+
+void UEWSitComponent::SetMeshRaise(float Up)
+{
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	USkeletalMeshComponent* Mesh = Character ? Character->GetMesh() : nullptr;
+	if (!Mesh)
+	{
+		return;
+	}
+	if (!bMeshRaised && Up != 0.f)
+	{
+		MeshBaseLocation = Mesh->GetRelativeLocation();
+		bMeshRaised = true;
+	}
+	if (bMeshRaised)
+	{
+		Mesh->SetRelativeLocation(MeshBaseLocation + FVector(0.f, 0.f, Up));
+		bMeshRaised = Up != 0.f;
+	}
 }
 
 void UEWSitComponent::StandUp()
@@ -160,6 +182,8 @@ void UEWSitComponent::StandUp()
 	AppliedShift = 0.f;
 	CustomSeated = nullptr;
 	CustomShift = 0.f;
+	CustomUp = 0.f;
+	SetMeshRaise(0.f);
 	MoveTo = MoveFrom + SeatedRotation.GetForwardVector() * StandUpStep;
 	TurnFrom = SeatedRotation;
 	MoveDuration = 0.6f * Length;

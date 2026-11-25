@@ -80,7 +80,7 @@ public:
 	 * zit dan in de gewone zit-loop (PelvisBehindRoot). Leeg = terug naar de gewone zit-loop.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Sit")
-	void SetSeatedLoop(UAnimSequenceBase* Animation, float ForwardShift = 0.f);
+	void SetSeatedLoop(UAnimSequenceBase* Animation, float ForwardShift = 0.f, float UpShift = 0.f);
 
 	/** True van het begin van gaan zitten tot het einde van opstaan. */
 	UFUNCTION(BlueprintPure, Category = "Sit")
@@ -109,6 +109,11 @@ private:
 	TObjectPtr<UAnimSequenceBase> CustomSeated;
 	float CustomShift = 0.f;
 	float AppliedShift = 0.f;
+	/** Mesh-hoogte voor een eigen loop (liggen in de bedstee); de oorspronkelijke relatieve meshpositie om terug te zetten. */
+	float CustomUp = 0.f;
+	bool bMeshRaised = false;
+	FVector MeshBaseLocation = FVector::ZeroVector;
+	void SetMeshRaise(float Up);
 	void SetMoveInputIgnored(bool bIgnored) const;
 	/** Zet de actor op een plek in het horizontale vlak (hoogte blijft) met een richting. */
 	void PlaceActor(const FVector& Location, const FQuat& Rotation) const;
