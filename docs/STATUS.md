@@ -109,6 +109,8 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Regen binnen** (zie `docs/lookdev/regen_binnen_voor.jpg` en `_na.jpg`): de grond onder daken (binnen
+  boerderijen, huizen) wordt bij regen niet meer nat. Regendruppels en natte binnenwanden binnen staan nog als open punt.
 - (2026-11-25) **Verfijnronde 5** (zie `docs/lookdev/verfijnronde5.jpg`): graan in de open zak heeft nu losse korrels, de
   omgevallen kom op de aardewerkkraam ligt schuin met de opening zichtbaar. Gemeten: de wisselende kramer-animaties
   kosten niets meetbaars.
@@ -382,6 +384,9 @@
 - DLSS-plugin van NVIDIA downloaden (fase 0), wanneer het uitkomt.
 
 ## Eerstvolgende stappen (fase 2)
+**Stand 2026-11-25 (sessie 44, vervolg 6):** water-punt afgesloten (plassen op paden nagekeken; grond onder daken droog:
+`build_hattem_groundmask3.py` -> editor `setup_landscape_material.py`). Onderzoek dijken 1535 loopt (ontwerper-agent ->
+`docs/research/DIJKEN_1535.md`), daarna "Landschap: dijkvorm". Open: "Regen onder daken" (a-c).
 **Stand 2026-11-25 (sessie 44, vervolg 5):** verfijnronde 5 klaar (C++ cvar `ew.NPCAltAnims`; graan: `gen_materials_1535.py
 Graan` -> editor `reimport_gen_textures.py Graan;setup_prop_materials.py`; markt: `market_1535.py` -> export -> `import_assets.py
 --filter SM_Markt_Aardewerk`). Verfijn-teller 0. **Volgende:** het eerstvolgende open punt van fase 2 in de roadmap.

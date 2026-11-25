@@ -1183,7 +1183,7 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             `ew.LocalExposureShadow` 0,8 -> 0,7, EWTimeWeatherSubsystem): A/B in één run 1 / 0,8 / 0,6 / 0,5: zonnige keien
             houden kleur, lucht minder uitgebeten. Markt en nacht bij de Dijkpoort (5 opnames, wisselende volgorde): geen
             verschil. Vel `docs/lookdev/keien_local_exposure.jpg` (links oud, rechts nieuw).)*
-      - [ ] c. Straten te schoon: goot in het midden of langs de gevels, mest, stro, plassen bij de pompen/putten
+      - [x] c. Straten te schoon: goot in het midden of langs de gevels, mest, stro, plassen bij de pompen/putten *(c1 en c2 klaar; afgevinkt 2026-11-25)*
             - [x] c1. Middengoot in het landschapsmateriaal
                   *(2026-11-23: landmask3.A = goot toegestaan (keienstraten binnen de muur; niet op de Markt, 20 m bij de
                   poorten, kerkhof/open ruimtes; `build_hattem_groundmask3.py`), het materiaal tekent met landlat op de
@@ -1555,7 +1555,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       - [ ] **Voyager Cover System**: schuttersdekking; mogelijk voor gevechten in 2026, niet voor 1535.
       - [x] **WeatherSystem**: al in gebruik (regen, sessie 13).
       - [x] ConvAI-plugin uit het project gehaald (bewaard in `E:/System weer/_uit_project/ConvAI`).
-- [ ] Water: rivier, gracht, regenplassen (**bezig**)
+- [x] Water: rivier, gracht, regenplassen *(af 2026-11-25, zie het laatste deelpunt)*
   - [x] IJssel, uiterwaardplassen, oude rivierarm en drie bestaande grachtstukken als eigen watervlakken (2026-11-04):
         `python Tools/Terrain/build_hattem_water.py` -> `water.json` (contour per lichaam + peil; IJssel +0,50 m NAP),
         daarna `-EWExec="py @Tools/Unreal/setup_hattem_water.py --quit"` (M_EW_Water Single Layer Water met stromende
@@ -1596,6 +1596,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
   - [x] Regenkringen op het water v1 (2026-11-04): Custom-node in M_EW_Water (setup_hattem_water.py), cellen van 0,5 m,
         sterkte en dichtheid uit MPC_EW_Weer.Regen; op afstand subtiel. Nog: regenplassen op paden (MF_EW_Nat doet al plassen
         op vlakke delen; controleren op de paden)
+  - [x] Regenplassen op paden nagekeken (2026-11-25): in de straat naar de Dijkpoort natte keien met plassen
+        (`docs/lookdev/plassen_paden.jpg`). **Fout gevonden:** binnen een boerderij werd de grond nat met plassen die de lucht
+        spiegelden (`regen_binnen_voor.jpg`). Opgelost voor de grond: `landlat_4096.png` is nu RGB met G = onder een dak
+        (gebouwvoetprints uit `gevelstrook()`, 0,6 m naar binnen; 0,68 % van de kaart; build_hattem_groundmask3.py) en het
+        landschapsmateriaal vermenigvuldigt natgevoeligheid en plassen met (1 - G) (setup_landscape_material.py, textuur als
+        ongecomprimeerde kleur). Binnen nu droge aarde (`regen_binnen_na.jpg`). Rest: zie het volgende punt.
+- [ ] *(toegevoegd 2026-11-25, gevonden bij de regenplassen)* **Regen onder daken:** (a) de regendeeltjes rond de camera
+      vallen ook binnen (boerderij, poortdoorgang): Niagara-botsing met de dieptebuffer of een dakmasker van bovenaf;
+      (b) binnenwanden en balken worden nat en glimmen (MF_EW_Nat in M_EW_Surface kijkt niet naar overkapping): natheid
+      per object uit (binnenkant) of een hoogtemasker; (c) poortdoorgangen en luifels zitten niet in het dakmasker van
+      de grond (alleen gebouwvoetprints).
 - [ ] *(toegevoegd 2026-11-04; stap 1 klaar: wolkenschaduwkaart 512 -> 46 fps / 20,0 ms, zie
       `docs/perf/2026-11-04_weiland_ab_samenvatting.md`; volgende: gras ~4 ms, verspreiding ~3 ms, vol. mist ~3 ms)* Prestaties weiland opnieuw uitzoeken: 41 fps / GPU 22,6 ms / render thread 24 ms met vaste
       camera (`docs/perf/2026-11-04_0829_..._weiland_droog.md`); de 50 fps van 2 nov. had geen vaste camera. Eerst

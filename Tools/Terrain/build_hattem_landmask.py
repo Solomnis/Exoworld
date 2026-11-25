@@ -173,6 +173,7 @@ def gevelstrook(blk, X0, Y1, W, H, size):
         from build_hattem_blockout import FARM_SIZES, LANDMARK_SIZES
     except Exception:                                           # noqa: BLE001 (los te draaien zonder dat script)
         FARM_SIZES = {"A": (20.0, 10.0), "B": (18.0, 9.0), "C": (24.0, 11.0)}
+        LANDMARK_SIZES = {}
     sx, sy = W / size, H / size                                 # m per pixel (x oost, y zuid)
 
     def p(x, y):

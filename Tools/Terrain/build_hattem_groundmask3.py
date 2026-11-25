@@ -26,7 +26,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_hattem_landmask import OLD_ROADS, T, NWB, smooth_noise, ramp   # noqa: E402
+from build_hattem_landmask import OLD_ROADS, T, NWB, smooth_noise, ramp, gevelstrook   # noqa: E402
 
 SIZE = 4096
 RANGE_M = 4.0                     # bereik van het hartlijnkanaal (+-)
@@ -184,7 +184,17 @@ def main():
     out = Image.merge("RGBA", [Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L") for c in chans])
     out.save(T / f"landmask3_{SIZE}.png")
     lat8 = np.where(near, lateral * 0.5 + 0.5, 0.5)
-    Image.fromarray((np.clip(lat8, 0, 1) * 255).round().astype("u1"), "L").save(T / f"landlat_{SIZE}.png")
+    # G = onder een dak (2026-11-25, gevonden bij "regenplassen op paden": binnen boerderijen werd de grond nat met
+    # plassen die de lucht spiegelden): gebouwvoetprints (huizen, boerderijen, schaapskooi, kasteel, kerk, torens), 1 m
+    # naar binnen afgezwakt zodat de grond tot net onder de dakrand nog nat wordt. Het landschapsmateriaal vermenigvuldigt
+    # natgevoeligheid en plassen met (1 - G).
+    _, foot = gevelstrook(blk, X0, Y1, W, H, SIZE)
+    px_m = W / SIZE
+    dak = ndimage.binary_erosion(foot, iterations=max(1, int(round(0.6 / px_m))))
+    dak = ndimage.gaussian_filter(dak.astype("f8"), 0.6 / px_m)
+    to8 = lambda c: Image.fromarray((np.clip(c, 0, 1) * 255).round().astype("u1"), "L")
+    Image.merge("RGB", [to8(lat8), to8(dak), to8(np.zeros_like(dak))]).save(T / f"landlat_{SIZE}.png")
+    print(f"  onder een dak: {(dak > 0.5).mean() * 100:.2f}% van de kaart")
 
     # voorbeeld: keien grijs, sporen als twee donkere lijnen
     geul = np.clip(1 - np.abs(np.abs(lateral * RANGE_M) - 0.72) / 0.3, 0, 1) * spoor

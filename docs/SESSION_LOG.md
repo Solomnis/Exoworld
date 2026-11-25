@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-25 — Sessie 44 (vervolg 6): dijken onderzocht, plassen op paden (in /loop)
+- Hoogtekaart van de IJsselkant als reliëfkaart + OSM (Overpass) over RD gelegd (RD<->WGS84 met de benaderingsformule,
+  geen pyproj): Geldersedijk (NW, op de dijk een weg met moderne rotonde) en Kerkhofdijk/Dijkstoelpad (ZO) zijn
+  historische dijken; Roseboomspoor = opgeheven spoor; rug NO door de uiterwaard nog onbekend. Onderzoek naar de
+  ontwerper-agent (DIJKEN_1535.md).
+- **Les:** een camera "op een pad" uit het padmasker kwam binnen een boerderij (erf/deel telt als pad): zo de regenfout
+  gevonden. **Les:** Overpass geeft soms 502 (vol); niet blijven proberen.
+
 ## 2026-11-25 — Sessie 44 (vervolg 5): verfijnronde 5 (in /loop)
 - A/B met `Run-ABTest.ps1 -Time "10 0,ew.Weekday maandag"` (extra commando via de komma in -Time) en eigen p99-analyse van
   de CSV (GameThreadTime per stuk; stukken knippen op FrameTime > 45 ms).

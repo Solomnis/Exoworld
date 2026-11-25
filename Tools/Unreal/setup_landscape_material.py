@@ -77,7 +77,7 @@ def import_texture(path, dest, kind):
     asset_path = f"{dest}/{name}"
     # Het masker altijd opnieuw importeren: het wordt door build_hattem_landmask.py vaak opnieuw gemaakt, en een bestaande
     # textuur werd overgeslagen (nieuw masker kwam niet in Unreal, gevonden 2026-11-04). Bodemtexturen veranderen niet.
-    if kind in ("mask_rgba", "gray") or not eal.does_asset_exist(asset_path):
+    if kind in ("mask_rgba", "gray", "lat_rgb") or not eal.does_asset_exist(asset_path):
         task = unreal.AssetImportTask()
         task.filename = str(path)
         task.destination_path = dest
@@ -98,7 +98,11 @@ def import_texture(path, dest, kind):
     elif kind == "gray":
         tex.set_editor_property("compression_settings", TS.TC_GRAYSCALE)      # ongecomprimeerd, 8 bit
         tex.set_editor_property("srgb", False)
-    if kind in ("mask_rgba", "gray"):
+    elif kind == "lat_rgb":
+        # landlat v2 (2026-11-25): R = afstand tot de hartlijn, G = onder een dak; ongecomprimeerd (BGRA8)
+        tex.set_editor_property("compression_settings", TS.TC_VECTOR_DISPLACEMENTMAP)
+        tex.set_editor_property("srgb", False)
+    if kind in ("mask_rgba", "gray", "lat_rgb"):
         # maskers altijd volledig in het geheugen (2026-11-16): bij het laden werd het landschapsgras gemaakt met een lage
         # mip van het masker (vaag: de grachtmodder liep over de 4 m brede oprit bij de Dijkpoort -> riet door de keien) en
         # dat gras bleef in de cache staan. Eén masker dekt de hele kaart, dus streamen bespaart in het spel toch niets.
@@ -583,6 +587,7 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
         x += 220
 
     plas_extra = None
+    dak_src = None
     if v2:
         # karrensporen: twee geulen op 0,72 m van de hartlijn, buiten de stad met een grasstrook ertussen
         def lat_at(du, dv, yy):
@@ -590,8 +595,9 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
             k.set_editor_property("r", du); k.set_editor_property("g", dv)
             a = expr(mat, unreal.MaterialExpressionAdd, -1550, yy)
             mel.connect_material_expressions(div, "", a, "A"); mel.connect_material_expressions(k, "", a, "B")
-            return sampler(mat, lat_tex, a, -1400, yy, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
+            return sampler(mat, lat_tex, a, -1400, yy, unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
         l0 = lat_at(0.0, 0.0, 2000)
+        dak_src = l0                                         # G = onder een dak (geen natheid/plassen)
         lx = lat_at(1.0 / MASK_PX, 0.0, 2200)
         ly = lat_at(0.0, 1.0 / MASK_PX, 2400)
         sd = expr(mat, unreal.MaterialExpressionPixelDepth, -1400, 2600)
@@ -625,6 +631,11 @@ def build_material(textures, mask_tex, sizes, avgs, grass_types=None, mask2_tex=
     k1 = expr(mat, unreal.MaterialExpressionConstant, -250, 1300); k1.set_editor_property("r", 1.0)
     mel.connect_material_expressions(k03, "", soak, "A"); mel.connect_material_expressions(k1, "", soak, "B")
     mel.connect_material_expressions(sat, "", soak, "Alpha")
+    if dak_src is not None:                                  # onder een dak droog (2026-11-25)
+        droog = expr(mat, unreal.MaterialExpressionOneMinus, -250, 1400)
+        mel.connect_material_expressions(dak_src, "G", droog, "")
+        soak = mul(mat, soak, droog, 0, 1150)
+        plas = mul(mat, plas, droog, 0, 1300)
     vlek = expr(mat, unreal.MaterialExpressionLinearInterpolate, 50, -500)
     lo = expr(mat, unreal.MaterialExpressionConstant, -100, -560); lo.set_editor_property("r", 0.82)
     hi = expr(mat, unreal.MaterialExpressionConstant, -100, -500); hi.set_editor_property("r", 1.12)
@@ -699,7 +710,7 @@ def main():
     if mask2_tex is None:
         unreal.log_warning("[EW] landmask2_4096.png ontbreekt (build_hattem_landmask.py): geen heide/akker")
     mask3_tex = import_texture(MASK3, "/Game/Exoworld/Era1500/Textures", "mask_rgba") if MASK3.exists() else None
-    lat_tex = import_texture(LATERAL, "/Game/Exoworld/Era1500/Textures", "gray") if LATERAL.exists() else None
+    lat_tex = import_texture(LATERAL, "/Game/Exoworld/Era1500/Textures", "lat_rgb") if LATERAL.exists() else None
     if mask3_tex is None or lat_tex is None:
         unreal.log_warning("[EW] landmask3/landlat ontbreekt (build_hattem_groundmask3.py): grond v1 (geen keien/sporen)")
     avgs = {layer: info.get("avg_lin", (0.2, 0.15, 0.1)) for layer, info in sources.items()}
