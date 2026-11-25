@@ -109,6 +109,12 @@
   ook in de save, versie 5), dagritme zonder haperingen, zon/schaduw-cache, klok loopt ook zonder zon.
 
 ## Wacht op de gebruiker
+- (2026-11-25) **Keuze: 60 fps of beeldkwaliteit (prestatiemeting M2)?** Op de RTX 2070 SUPER (1440p, DoelPC): Markt 52 fps,
+  weiland 50 fps, straat bij dageraad 61 fps. Alles wat zonder zichtbaar verlies kon is gedaan. Opties voor de laatste ~3 ms:
+  (a) dynamische resolutie mag verder zakken (58 % -> 50 %: iets zachter beeld, vooral in beweging);
+  (b) zonneschaduwen een stap grover (-0,3 ms, zachtere schaduwranden);
+  (c) 50-55 fps accepteren voor nu en later optimaliseren (Mass-NPC's, HLOD voor verre gebouwen);
+  (d) een combinatie. Zeg welke; ik meet het daarna opnieuw.
 - (2026-11-25) **Wind op doek** (zie `docs/lookdev/wind_op_doek.jpg`): was aan de lijn op de erven en de luifels van de
   kramen bewegen in de wind, sterker bij storm (`ew.Weather Storm`). Kijk bij een waslijn bij Zandkamp.
 - (2026-11-25) **Keuze: hoe donker mag een regennacht zijn?** In straten zonder fakkel is het bij regen (of nieuwe maan)

@@ -1698,6 +1698,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] Prestatiemeting M2 en optimalisatie tot binnen het budget
       *(2026-11-06: een MetaHuman-speler kost ~1,7 ms GPU + ~2,4 ms game thread; voor NPC's LOD/groom-LOD en de
       gezichts-AnimBP alleen dichtbij laten rekenen)*
+      *(2026-11-25, meting M2 (DoelPC, 1440p, dynamische resolutie 58-67 %, `Run-PerfBaseline.ps1`): **Markt** maandag 9.30
+      52 fps (1 % low 41; `docs/perf/2026-11-25_1203_...`), **straat Dijkpoort bij dageraad** 61 fps (1 % low 52; `_1205`),
+      **weiland** 50 fps (1 % low 39; `_1206`). Overal GPU-begrensd. A/B op het weiland: goedkopere wolken (ViewRaySample,
+      VolumetricRenderTarget.Scale) <= 0,1 ms, Lumen DownsampleFactor geen winst (staat al lager dan 16), VSM-LodBias 1 nog
+      -0,3 ms. De rest is basiswerk (Nanite ~5 ms, TSR 2,5 ms, schaduwen 2,5 ms). Voor 60 fps op weiland en Markt is een
+      kwaliteitskeuze nodig: **voorgelegd aan de gebruiker** (STATUS).)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [ ] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
