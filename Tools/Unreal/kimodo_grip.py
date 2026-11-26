@@ -10,6 +10,7 @@ Rekenfuncties uit make_smith_anim.py (Rig, Hand, curl_fingers, set_world_rot).
 Gebruik (editor):  py @Tools/Unreal/kimodo_grip.py --anim AS_KM_zagen_02 [--hand r|l|both] [--wrist 1.0]
   Gereedschap met een steel in twee handen (schop, schoffel): --hand both --wrist 0 (de steel volgt de lijn tussen de handen)
   --wrist 0..1: hoeveel van de polsknik eruit gaat (1 = recht in het verlengde van de onderarm)
+  --curl a,b,c: buiging per vingerkootje in graden (standaard vuist 55,85,55; vlakke hand bv. 10,12,6)
 """
 import runpy
 import sys
@@ -77,7 +78,10 @@ def main():
     for sd in sides:
         hands[sd] = Hand(rig, loc0, sd)
         fist = dict(loc0)
-        curl_fingers(rig, fist, hands[sd], VINGERS["r"])       # stevige vuist om de steel (ook links)
+        # stevige vuist om de steel (ook links); --curl a,b,c = eigen buiging per kootje (2026-11-26: vlakke hand bij
+        # het kou-gebaar, armen wrijven: 10,12,6)
+        curl = tuple(float(x) for x in arg("--curl").split(",")) if arg("--curl") else VINGERS["r"]
+        curl_fingers(rig, fist, hands[sd], curl)
         fist_rot.update({b: fist[b][1] for b in fingers[sd]})
 
     tracks = {}

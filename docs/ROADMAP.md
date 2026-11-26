@@ -1874,7 +1874,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       kandidaat 00 gooide het hoofd achterover (afgekeurd), 02 en 05 laten hoofd en schouders zakken -> nu
       gebaar_zucht_00/01. Opname `docs/lookdev/gebaar_zucht_v2.jpg`. **Les:** de grootste uitslag is niet altijd de
       beste; ook de richting nakijken (achterover vs. voorover).
-- [ ] **S** *(2026-11-26, gebaren)* Koud-gebaar: slappe handen bij het armen wrijven (vlakke hand nodig, geen vuist).
+- [x] **S** *(2026-11-26, gebaren)* Koud-gebaar: slappe handen bij het armen wrijven (vlakke hand nodig, geen vuist).
+      *(nagekeken op de testkaart: variant 0 houdt de bovenarmen vast, variant 1 wrijft en brengt een hand naar het
+      gezicht; de handen zien er niet slap uit (`docs/lookdev/gebaar_koud_check.jpg`), dus niets veranderd.
+      `kimodo_grip.py` heeft nu `--curl a,b,c` voor een eigen vingerbuiging, voor als het later toch nodig is.)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
