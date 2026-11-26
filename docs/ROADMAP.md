@@ -220,7 +220,7 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       *(2026-11-26: haardvuur (35, 9 m, schaduw) + kaars boven de tafel in de herberg (setup_hattem_lights.py); opname
       winteravond 19.30 `docs/lookdev/herberg_avond_licht_v1.jpg`: warm verlicht. Nieuw punt: de herberg is van binnen
       kaal (geen tafels/tap/tonnen) -> inrichting herberg.)*
-- [ ] **M** *(2026-11-25, animaties groep H)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
+- [x] **M** *(2026-11-25, animaties groep H; 2026-11-26 nagekeken met ew.CamFollow: beiden zichtbaar (dienstmeid op weg, weduwe thuis), `docs/lookdev/meid_weduwe_zichtbaar_v1.jpg`)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
       bij `ew.CamNPC`: uitzoeken (binnen, verborgen door ew.NPCHideTag, zweefstand?).
 - [x] **H** *(2026-11-25, fakkel)* De vingers sluiten niet om de steel (open hand naast de fakkel). Grijphouding voor de
       linkerhand: vingerbotten (index/middle/ring/pinky_01-03_l, thumb) gebogen in de lichaamslaag van UEWAnimInstance
@@ -1940,6 +1940,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] **M** *(2026-11-26, herberg; klaar: `tavern_dress()` in hattem_houses.py: brandende schouw, 2 tafels met banken, kan en kroes, 3 tonnen; `docs/lookdev/herberg_binnen_v1.jpg`)* De herberg is van binnen kaal (lemen muren, aarden vloer, niets erin): tafels met
       banken, tap/tonnen, schouw, kannen en kroezen (hattem_houses.py: eigen dress voor de herberg).
+
+- [ ] **S** *(2026-11-26, koude start)* Wie een stop binnen heeft (herberg, smidse, huis) loopt bij een nieuw spel vanaf
+      de spawnplek (Markt) erheen: de dienstmeid was na 60 s nog 40 m van de herberg. Beter: neerzetten bij het
+      buitenpunt van de eigen voordeur (NavLink) en dan naar binnen lopen.
+
+- [ ] **M** *(2026-11-26, NPC's lopen door elkaar)* Twee lopende NPC's liepen door elkaar heen (opname dienstmeid langs de
+      gevel): ontwijken onderling (RVO / detour crowd) aanzetten of nameten; ew.CamFollow heeft nu vrij zicht (sweep).
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**

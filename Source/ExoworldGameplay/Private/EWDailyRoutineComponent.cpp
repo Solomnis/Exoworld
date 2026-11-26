@@ -1773,7 +1773,18 @@ namespace EWCamFollow
 		}
 		const FVector Chest = T->GetActorLocation() + FVector(0.f, 0.f, 30.f);
 		const FVector Dir = T->GetActorForwardVector().RotateAngleAxis(Angle, FVector::UpVector);
-		const FVector Loc = Chest + Dir * Dist + FVector(0.f, 0.f, 25.f);
+		FVector Loc = Chest + Dir * Dist + FVector(0.f, 0.f, 25.f);
+		// vrij zicht: zit er een muur tussen, dan de camera ervoor (2026-11-26: binnen de herberg zat hij in de muur)
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(EWCamFollow), false, T);
+		for (TActorIterator<APawn> P(T->GetWorld()); P; ++P)
+		{
+			Q.AddIgnoredActor(*P);
+		}
+		FHitResult Hit;
+		if (T->GetWorld()->SweepSingleByChannel(Hit, Chest, Loc, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(12.f), Q))
+		{
+			Loc = Hit.Location;
+		}
 		Cam->SetActorLocationAndRotation(Loc, (Chest - Loc).Rotation());
 		return true;
 	}
