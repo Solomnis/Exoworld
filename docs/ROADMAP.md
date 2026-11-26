@@ -186,6 +186,8 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       11,5-13,5, avond 17-20 ook voor wie bij marktsluiting al "slaapt"). 120 uur: gemiddelde mood 0,49-0,70 voor alle 35.)*
 - [ ] **M** *(2026-11-25, gevoelens)* Warmte: buiten zakt die 's avonds naar 0 voor wachters en boeren (geen kleding,
       geen vuur onderweg). Koppelen aan kleding/vuurplekken (smidse, haard) zodra die er zijn; nu alleen binnen/buiten.
+      *(2026-11-26: vuurkorf/voetstoof (warmtebron) en het seizoen: afkoelen buiten midwinter x1,6, midzomer x0,4.
+      Test 600x: dag 20 25x "koud", dag 200 0x; "eenzaam" 31 -> 22 sinds de praatjes. Nog: kleding.)*
 - [x] **M** *(2026-11-25, gevoelens stap 3)* `ew.NPCFeelSim` volgt alleen het vaste dagritme, niet de keuzes; de sim de
       keuze laten maken (zonder lopen: afstand als tijd) om meerdaagse effecten van de keuzes te zien (bv. iedereen naar
       dezelfde herberg na een week, dopamine-afwisseling).

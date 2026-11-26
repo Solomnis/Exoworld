@@ -805,7 +805,10 @@ void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
 	else
 	{
 		const float Night = Light < 0.1f ? 0.02f : 0.f;
-		S.Warmth -= (FMath::Lerp(WarmthOutdoorDecay, WarmthRainDecay, FMath::Clamp(Wet, 0.f, 1.f)) + Night) * Dt;
+		// seizoen (2026-11-26): midwinter x1,6, midzomer x0,4 (zonder dit koelde men in juli even snel af als in januari)
+		const UEWTimeWeatherSubsystem* TWs = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+		const float Season = TWs ? 1.f + 0.6f * FMath::Cos(2.f * PI * (TWs->GetDayOfYear() - 15) / 365.f) : 1.f;
+		S.Warmth -= (FMath::Lerp(WarmthOutdoorDecay, WarmthRainDecay, FMath::Clamp(Wet, 0.f, 1.f)) + Night) * Season * Dt;
 	}
 	S.Safety += SafetyRecovery * Dt;
 	S.Esteem -= EsteemDecay * Dt;
