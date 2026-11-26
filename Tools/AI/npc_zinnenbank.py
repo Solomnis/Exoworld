@@ -97,7 +97,8 @@ CONTEXT = {
     "ctx_regen": "staat buiten in de regen en wordt nat",
     "ctx_nacht": "is laat in de avond buiten, het is donker op straat",
     "ctx_werk": "is bezig met zijn of haar werk en praat erover",
-    "ctx_markt": "is op de weekmarkt tussen de kramen en het volk",
+    # v2 (2026-11-26): "weekmarkt tussen de kramen" gaf geen bruikbare zin; nu concreet (prijzen, waren, drukte, kopen)
+    "ctx_markt": "loopt over de markt van Hattem en praat over de waren, de prijzen, de drukte of wat hij of zij wil kopen",
     "ctx_thuis": "is thuis in een eenvoudig huis bij de haard",
 }
 

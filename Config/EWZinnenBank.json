@@ -1045,6 +1045,13 @@
         "Ik zit in de warmte.",
         "Mijn neus zit vol de rook."
       ]
+    },
+    "ctx_markt": {
+      "_algemeen": [
+        "Ge ziet de mensen, ze drukken allemaal.",
+        "Wat koopt ge? Ik heb weinig geld.",
+        "Ge ziet de handelaars, ze praten."
+      ]
     }
   }
 }

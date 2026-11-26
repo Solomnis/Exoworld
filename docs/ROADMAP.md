@@ -1831,7 +1831,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(klaar: binnen = een dak boven hem (lijn 8 m omhoog) bij het kiezen van de zin; ook kramers onder het zeil tellen
       als droog. Test: de waard eenmaal in de herberg 9 van 10 zinnen zonder regen. Let op: bij het testen liep hij de
       eerste ~2 minuten nog buiten (koude start: zijn stop ligt binnen).)*
-- [ ] **S** *(2026-11-26, zinnen)* Markt-situatiezinnen opnieuw laten maken (geen enkele kandidaat was goed).
+- [x] **S** *(2026-11-26, zinnen)* Markt-situatiezinnen opnieuw laten maken (geen enkele kandidaat was goed).
+      *(klaar: concretere opdracht (waren, prijzen, drukte), 3 van 15 gekozen, bv. "Wat koopt ge? Ik heb weinig geld.")*
 - [ ] **S** *(2026-11-26, zinnenbank)* Sommige beroep x gevoel hebben 0-1 zinnen (honger en blij_wakker het dunst):
       die combinaties opnieuw laten maken met meer kandidaten (`--rollen X --sleutels honger`).
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
