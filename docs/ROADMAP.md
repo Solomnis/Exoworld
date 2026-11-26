@@ -1810,6 +1810,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       in het Nederlands, veiligheid/inhoud, wat het model krijgt (persoonlijkheid, gevoelens, activiteit, plek, tijd,
       wereldfeiten, wat de speler deed). Daarna een proef met één NPC. Hoort bij het dialoogsysteem (fase 6), maar het
       onderzoek kan eerder.
+      *(2026-11-26: onderzoek in `docs/research/NPC_TAALMODEL.md`. Aanbeveling: llama-server (llama.cpp) op de CPU als
+      los proces, HTTP vanuit het spel, cache op de achtergrond, vaste zinnen als terugval; eerst offline 2-3 kleine
+      modellen (Fietje 2,7B, Qwen3 1,7B/4B, MiniLingua 1B) zinnen laten maken en kritisch beoordelen. Cloud alleen als
+      optie (keuze gebruiker).)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
