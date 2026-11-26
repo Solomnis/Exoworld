@@ -2028,6 +2028,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       drempel (energie 0,45, vol 0,4, warmte 0,45, joy 0,28); cvar ew.NPCGestures. `IsSeen` vraagt het MetaHuman-lijf
       (AActor::WasRecentlyRendered was altijd "niet gezien": ook de noodgrepen gebeurden in beeld). Nog: in beeld
       beoordelen, meer varianten per gebaar, gebaren tijdens het lopen, gezichtsuitdrukking.)*
+      *(Beoordeling 2026-11-26 met `ew.NPCGesture <naam> <gebaar> [variant]` (`docs/lookdev/gebaren_v1_afgekeurd.jpg`):
+      AFGEKEURD, staat uit (ew.NPCGestures 0). Gapen/nek: niets te zien (de verkoop-lus bleef staan; single-node-pad of
+      timing); koud: armen wijd uit; honger/rekken/zucht: armen stijf half opzij met geknikte polsen (pop). Vermoeden:
+      armen in de retarget sinds de T-pose-referentie (bron T, doel A-houding; auto_align) -> handen/ellebogen meten
+      t.o.v. een gewone staande clip, eventueel de retarget-pose van het doel naar T zetten; ook de werk-lussen opnieuw
+      bekijken. Daarna pas weer aan.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

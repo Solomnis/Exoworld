@@ -905,7 +905,8 @@ void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
 	RefreshMoveSleep();
 }
 
-static TAutoConsoleVariable<int32> CVarEWNPCGestures(TEXT("ew.NPCGestures"), 1,
+// uit (beoordeling 2026-11-26, docs/lookdev/gebaren_v1_afgekeurd.jpg): armen stijf opzij, gebaren niet zichtbaar
+static TAutoConsoleVariable<int32> CVarEWNPCGestures(TEXT("ew.NPCGestures"), 0,
 	TEXT("1 = NPC's maken af en toe een gebaar naar hun behoefte (gapen, armen wrijven, ...), 2026-11-26."));
 
 void UEWDailyRoutineComponent::MaybeGesture()
@@ -956,16 +957,20 @@ void UEWDailyRoutineComponent::MaybeGesture()
 	}
 	TArray<FString> Names;
 	FString(Best->Names).ParseIntoArray(Names, TEXT(","));
-	const FString Name = Names[FMath::RandRange(0, Names.Num() - 1)];
-	const int32 Var = FMath::RandRange(0, 1);
+	PlayGesture(Names[FMath::RandRange(0, Names.Num() - 1)], FMath::RandRange(0, 1));
+}
+
+bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
+{
+	UWorld* World = GetWorld();
 	const FString Asset = FString::Printf(TEXT("/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_gebaar_%s_%02d.AS_KM_gebaar_%s_%02d"),
 		*Name, Var, *Name, Var);
 	UAnimSequenceBase* Gesture = LoadObject<UAnimSequenceBase>(nullptr, *Asset);
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
 	UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
-	if (!Gesture || !Anim)
+	if (!World || !Gesture || !Anim)
 	{
-		return;
+		return false;
 	}
 	SleepMovement(false);
 	SetAnimSingle(false);
@@ -987,7 +992,34 @@ void UEWDailyRoutineComponent::MaybeGesture()
 		}
 		R->RefreshMoveSleep();
 	}), FMath::Max(Gesture->GetPlayLength() - 0.35f, 0.5f), false);
+	return true;
 }
+
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCGestureCommand(
+	TEXT("ew.NPCGesture"),
+	TEXT("ew.NPCGesture <naamdeel> <gebaar: gapen|nek|koud|honger|rekken|zucht> [variant 0|1] - laat een NPC een gebaar maken (test)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World || Args.Num() < 2)
+		{
+			return;
+		}
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			UEWDailyRoutineComponent* R = It->FindComponentByClass<UEWDailyRoutineComponent>();
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			if (R && Name.Contains(Args[0]))
+			{
+				const bool bOk = R->PlayGesture(Args[1], Args.Num() > 2 ? FCString::Atoi(*Args[2]) : 0);
+				UE_LOG(LogExoworld, Display, TEXT("[EW] npcgesture %s: %s %s"), *Name, *Args[1], bOk ? TEXT("speelt") : TEXT("niet gevonden"));
+				return;
+			}
+		}
+	}));
 
 bool UEWDailyRoutineComponent::StopActivity()
 {

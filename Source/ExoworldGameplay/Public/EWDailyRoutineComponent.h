@@ -136,6 +136,8 @@ class EXOWORLDGAMEPLAY_API UEWDailyRoutineComponent : public UActorComponent
 	GENERATED_BODY()
 
 public:
+	/** Speelt gebaar AS_KM_gebaar_<Name>_<Var> één keer, daarna weer de activiteit-lus. */
+	bool PlayGesture(const FString& Name, int32 Var);
 	UEWDailyRoutineComponent();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
