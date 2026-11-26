@@ -1069,6 +1069,20 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		if (FNavLocation Here; Nav && Nav->ProjectPointToNavigation(From, Here, FVector(50.f, 50.f, 250.f)))
 		{
 			RegisterStall();
+			OffNavFails = 0;
+		}
+		else if (++OffNavFails >= 4 && Nav && Nav->ProjectPointToNavigation(From, Here, FVector(600.f, 600.f, 1000.f)))
+		{
+			// staat zelf op een plek zonder navmesh (op een kraam, op de poort, 2026-11-26: tolgaarder Z 708, wacht Z 834)
+			// terwijl de navmesh in de buurt er wel is: naar het dichtstbijzijnde beloopbare punt
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: staat op een onbegaanbare plek, naar %s"), *GetOwner()->GetName(),
+				*Here.Location.ToCompactString());
+			// bNoCheck: anders weigert de teleport als de capsule nog een kraam raakt (tolgaarder: 3x zonder resultaat)
+			GetOwner()->TeleportTo(Here.Location + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), GetOwner()->GetActorRotation(),
+				false, true);
+			OffNavFails = 0;
+			ScheduleRetry(0.5f);
+			break;
 		}
 		ScheduleRetry(3.f);
 		break;

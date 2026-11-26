@@ -150,6 +150,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 - [ ] **S** *(2026-11-26, ochtendtest routes)* Vaste vastlopers, ook zonder eigen routes: tolgaarder start op 7 m hoogte
       (geen navmesh, 70x "geen pad"), poortwachter Hoenwaard vindt geen pad naar zijn wachtplek (5339,-12342), koster
       blijft 35 m voor de kerk stilstaan, weduwe komt haar huis niet uit voor Kopen ("staat stil tijdens het lopen").
+      *(Deels opgelost 2026-11-26: staat een NPC na 4 mislukte padverzoeken niet op de navmesh terwijl die er vlakbij wel
+      is, dan naar het dichtstbijzijnde beloopbare punt (TeleportTo zonder check). Tolgaarder en poortwachter lopen nu
+      (tolgaarder via zijn eigen route naar de tol). Nog: koster bij de kerk, weduwe het huis uit.)*
 - [ ] **S** *(2026-11-25, bedstee)* Binnenmeubilair telt niet meer mee voor de navmesh: NPC's kunnen door tafels lopen.
       Beter: inrichting (hattem_houses.py interior_dress) met een vrij looppad van deur naar bedstee, dan weer aanzetten.
 - [ ] **S** *(2026-11-25, bedstee)* Buiten-beeld-verplaatsen is een noodgreep: navmesh-eilanden (binnenplaats koster

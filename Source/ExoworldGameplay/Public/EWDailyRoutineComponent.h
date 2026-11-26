@@ -332,6 +332,8 @@ private:
 	bool bStarted = false;
 	float StartWait = 0.f;
 	int32 FailedAttempts = 0;
+	/** Mislukte padverzoeken terwijl hij zelf niet op de navmesh staat (2026-11-26). */
+	int32 OffNavFails = 0;
 	int32 PartialArrivals = 0;
 	/** Benen op rij zonder voortgang naar de stop (lange afstand); kiest ook de richting van het volgende tussendoel. */
 	int32 Stalls = 0;
