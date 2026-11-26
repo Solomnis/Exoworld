@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-26 — Sessie 45 (vervolg 13): proef NPC-taalmodel
+- Gebruiker gaf toestemming om llama-server (llama.cpp) te draaien. Proef met Fietje 2,7B, Qwen3 1,7B en 4B op de CPU:
+  2-2,5 s per zin, maar het Nederlands is te zwak (opdracht herhalen, uit de rol vallen, onzin). Ook met voorbeeldzinnen
+  en een filter blijft ~1 op 4 zinnen goed. Uitslag in `docs/research/NPC_TAALMODEL.md`; keuze aan de gebruiker.
+- **Les:** voorbeeldzinnen in de opdracht maken kleine modellen eentonig (alles met "gij"); ze kopiëren de vorm, niet de toon.
+
 ## 2026-11-26 — Sessie 45 (vervolg 12): voorwerpen, routes, gebaren (in /loop, nacht)
 - Brood/stuivers/kopen/eten/loon + gedachtenlogboek; Kopen als keuze, "bakt_zelf"; weeksim om bij te sturen.
 - Stratengraaf + A*-routes (aan); noodgrepen tegen vastlopen; weduwe stond na het opstaan nog in de bedstee.

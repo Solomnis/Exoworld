@@ -1814,6 +1814,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       los proces, HTTP vanuit het spel, cache op de achtergrond, vaste zinnen als terugval; eerst offline 2-3 kleine
       modellen (Fietje 2,7B, Qwen3 1,7B/4B, MiniLingua 1B) zinnen laten maken en kritisch beoordelen. Cloud alleen als
       optie (keuze gebruiker).)*
+      *(2026-11-26, proef 1+2: Fietje 2,7B onbruikbaar; Qwen3 1,7B/4B op de CPU 2-2,5 s per zin maar te zwak Nederlands
+      en vaak onzin, ook met voorbeelden + filter (~1 op 4 goed). Uitslag en opties (groter model 8-14B / zinnenbank
+      vooraf / cloud) in `docs/research/NPC_TAALMODEL.md`; **keuze gebruiker open**. Tot dan blijven de vaste zinnen.)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**

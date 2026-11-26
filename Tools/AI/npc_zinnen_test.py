@@ -4,7 +4,7 @@ Start per model `llama-server` (llama.cpp, CPU) op localhost, vraagt voor een aa
 een korte zin in 1535-stijl (Nederlands) en schrijft de uitkomst + tijd per zin naar Saved/NPCZinnen/<model>.txt.
 Achtergrond en keuzes: docs/research/NPC_TAALMODEL.md.
 
-Gebruik: python Tools/AI/npc_zinnen_test.py [modelbestand ...]   (standaard alle .gguf in C:/ExoTools/llama/models)
+Gebruik: python Tools/AI/npc_zinnen_test.py [--v2] [modelbestand ...]   (standaard alle .gguf in C:/ExoTools/llama/models)
 """
 import json
 import subprocess
@@ -26,6 +26,35 @@ SYSTEEM = (
     "(geen 'oké', 'stress', 'super', geen techniek). Verzin geen namen. Alleen de zin, zonder aanhalingstekens of uitleg."
 )
 
+# v2 (2026-11-26, na proef 1: modellen herhaalden de opdracht, vielen uit hun rol en somden tijd/weer op):
+# voorbeelden in de stijl van Config/EWGevoelensZinnen.json, de toestand als korte situatie, en een filter.
+SYSTEEM_V2 = (
+    "Je speelt een inwoner van Hattem in 1535. Je zegt één korte zin hardop, zoals mensen toen spraken: eenvoudig, "
+    "met 'gij' en 'ge', soms een verwijzing naar God of het weer. Noem je eigen beroep, gevoel of het uur niet letterlijk; "
+    "laat het blijken uit wat je zegt. Hoogstens 12 woorden. Alleen de zin.\n\n"
+    "Voorbeelden:\n"
+    "(moe, na het werk) Ik kan mijn ogen haast niet openhouden.\n"
+    "(honger) Wat zou ik geven voor een homp brood.\n"
+    "(koud, wind) Brr, die wind snijdt door alles heen.\n"
+    "(boos, druk) Laat me met rust, ik heb geen tijd.\n"
+    "(blij) Het zit mee vandaag, God zij geloofd.\n"
+    "(eenzaam) Niemand heeft vandaag een woord tegen mij gezegd."
+)
+VERBODEN = ["oké", "ok ", "stress", "super", "koffie", "lunch", "kassa", "geweldig", "sociaal", "optimistisch",
+            "zin ", "zeg me", "jij bent", "ik ben een", "helaas", "1535", "uur 's"]
+
+
+def goed(txt):
+    """Filter (v2): kort, geen opdracht-echo, geen nieuwerwetse woorden."""
+    t = txt.strip().strip('"').strip("'").strip()
+    low = t.lower() + " "
+    if not t or len(t.split()) > 14 or len(t.split()) < 2:
+        return None
+    if any(v in low for v in VERBODEN) or "(" in t or ":" in t:
+        return None
+    return t
+
+
 GEVALLEN = [
     ("Smid", "smid, ambachtsman, nuchter en hardwerkend", "moe en een beetje knorrig", "hamert aan het aambeeld in de smidse", "half drie 's middags, droog"),
     ("Marktvrouw", "verkoopt groente op de markt, opgewekt en kletserig", "tevreden en druk", "staat achter haar kraam op de Markt", "tien uur 's ochtends, zon"),
@@ -36,9 +65,9 @@ GEVALLEN = [
 ]
 
 
-def ask(prompt):
+def ask(prompt, systeem=SYSTEEM):
     body = json.dumps({
-        "messages": [{"role": "system", "content": SYSTEEM}, {"role": "user", "content": prompt}],
+        "messages": [{"role": "system", "content": systeem}, {"role": "user", "content": prompt}],
         "temperature": 0.9, "max_tokens": 60,
         "chat_template_kwargs": {"enable_thinking": False},
     }).encode("utf-8")
@@ -49,7 +78,7 @@ def ask(prompt):
     return d["choices"][0]["message"]["content"].strip(), time.time() - t
 
 
-def run(model):
+def run(model, v2=False):
     proc = subprocess.Popen([str(SERVER), "-m", str(model), "--port", str(PORT), "-t", str(THREADS), "-c", "2048",
                              "-ngl", "0"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -59,18 +88,27 @@ def run(model):
                 break
             except Exception:  # noqa: BLE001
                 time.sleep(1)
-        lines = [f"# {model.name} (CPU, {THREADS} threads)"]
+        lines = [f"# {model.name} (CPU, {THREADS} threads){' v2' if v2 else ''}"]
         times = []
+        kept = total = 0
         for naam, wie, gevoel, doet, wanneer in GEVALLEN:
-            prompt = (f"Jij bent: {wie}. Je voelt je {gevoel}. Je {doet}. Het is {wanneer}. Zeg één korte zin.")
+            if v2:
+                prompt = f"({wie}; {gevoel}; {doet}; {wanneer})"
+            else:
+                prompt = (f"Jij bent: {wie}. Je voelt je {gevoel}. Je {doet}. Het is {wanneer}. Zeg één korte zin.")
             lines.append(f"\n## {naam} ({gevoel}; {doet})")
-            for _ in range(3):
-                txt, dt = ask(prompt)
+            for _ in range(5 if v2 else 3):
+                txt, dt = ask(prompt, SYSTEEM_V2 if v2 else SYSTEEM)
                 times.append(dt)
-                lines.append(f"- {txt.splitlines()[0] if txt else '(leeg)'}   [{dt:.1f} s]")
-        lines.append(f"\ngemiddeld {sum(times) / len(times):.1f} s per zin, max {max(times):.1f} s")
+                first = txt.splitlines()[0] if txt else ""
+                total += 1
+                ok = goed(first) if v2 else first
+                kept += 1 if ok else 0
+                lines.append(f"- {'' if ok else '[weg] '}{first or '(leeg)'}   [{dt:.1f} s]")
+        lines.append(f"\ngemiddeld {sum(times) / len(times):.1f} s per zin, max {max(times):.1f} s"
+                     + (f"; filter hield {kept}/{total}" if v2 else ""))
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / f"{model.stem}.txt").write_text("\n".join(lines), encoding="utf-8")
+        (OUT / f"{model.stem}{'_v2' if v2 else ''}.txt").write_text("\n".join(lines), encoding="utf-8")
         print(f"[EW] zinnen: {model.name}: gemiddeld {sum(times) / len(times):.1f} s per zin")
     finally:
         proc.terminate()
@@ -78,9 +116,10 @@ def run(model):
 
 
 def main():
-    models = [Path(a) for a in sys.argv[1:]] or sorted((LLAMA / "models").glob("*.gguf"))
+    v2 = "--v2" in sys.argv
+    models = [Path(a) for a in sys.argv[1:] if a != "--v2"] or sorted((LLAMA / "models").glob("*.gguf"))
     for m in models:
-        run(m)
+        run(m, v2)
 
 
 if __name__ == "__main__":
