@@ -1828,7 +1828,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
       zinnen eruit in `Config/EWZinnenBank.json` (`ew.ReloadGevoelensZinnen`).
 
-- [x] **S** *(2026-11-26, gedachtenlogboek; klaar: 17 zinnen, de enige ontbrekende rol uit bewoners.json)* Er loopt een Visvrouw rond zonder eigen zinnen in de zinnenbank: haar
+- [x] **S** *(2026-11-26, gedachtenlogboek; klaar: 16 zinnen, de enige ontbrekende rol uit bewoners.json)* Er loopt een Visvrouw rond zonder eigen zinnen in de zinnenbank: haar
       (en andere rollen uit bewoners.json die ontbreken) toevoegen aan `npc_zinnenbank.py` en nakijken.
 - [ ] **M** *(2026-11-26, uit gedachtenlogboek)* Warmte buiten: vuurkorf bij de poortwachten en de markt (NPC's warmen
       er zich, warmte-bron in UEWFeelingsComponent), wintermantels voor wie buiten werkt.
