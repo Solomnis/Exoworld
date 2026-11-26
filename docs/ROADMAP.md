@@ -1830,8 +1830,18 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 
 - [x] **S** *(2026-11-26, gedachtenlogboek; klaar: 16 zinnen, de enige ontbrekende rol uit bewoners.json)* Er loopt een Visvrouw rond zonder eigen zinnen in de zinnenbank: haar
       (en andere rollen uit bewoners.json die ontbreken) toevoegen aan `npc_zinnenbank.py` en nakijken.
-- [ ] **M** *(2026-11-26, uit gedachtenlogboek)* Warmte buiten: vuurkorf bij de poortwachten en de markt (NPC's warmen
+- [x] **M** *(2026-11-26, uit gedachtenlogboek)* Warmte buiten: vuurkorf bij de poortwachten en de markt (NPC's warmen
       er zich, warmte-bron in UEWFeelingsComponent), wintermantels voor wie buiten werkt.
+      *(klaar v1: `SM_Prop_Vuurkorf` (3 poten, ijzeren korf, blokken, vlam) 1,4 m achter elke poortwacht met vuurlicht,
+      `SM_Prop_Voetstoof` (kistje met kolentestje) naast elke kramer; tag EW_Warmte, binnen 2,5 m warmt een NPC buiten
+      op (+0,2/u) en denkt niet "koud"; `ew.NPCFeel` toont "bij een warmtebron". Wintertest: "koud" van 30 naar 16, de
+      wachters en kramers niet meer. Opnames `docs/lookdev/vuurkorf_hoenwaard_v1.jpg`, `voetstoof_kraam_v1.jpg`.
+      Wintermantels nog niet.)*
+- [ ] **M** *(2026-11-26, warmte)* Vlam van de vuurkorf is een gladde kegel (M_EW_Vlam op een draaiprofiel): onregelmatige
+      vlammen (meerdere tongen of Niagara met vonken en rook); houtblokken rond i.p.v. hoekig.
+- [ ] **S** *(2026-11-26, warmte)* NPC's lopen nog niet zelf naar een warmtebron als ze het koud hebben (keuze "Warmen"
+      bij een vuurkorf/haard in ScoreActivity), en kramers zitten niet met de voeten op de stoof (zit-animatie).
+- [ ] **S** *(2026-11-26, warmte)* Wintermantels/omslagdoek voor wie buiten werkt (minder afkoeling, ook zichtbaar).
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**

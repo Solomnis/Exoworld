@@ -23,6 +23,19 @@ LABEL = "EWNPC_"
 PROPS = "/Game/Exoworld/Era1500/Props"
 # Meubels bij de NPC-stops (gevuld door hattem_npcs): ("bank" | "aambeeld", x, y, z, yaw) in cm / graden (Unreal).
 FURNITURE = []
+# Warmtebronnen buiten (2026-11-26, uit het gedachtenlogboek "koud | buiten, geen vuur"): ("voetstoof" | "vuurkorf",
+# x, y, z, yaw) in cm (Unreal); tag EW_Warmte, UEWFeelingsComponent warmt NPC's binnen 2,5 m op.
+WARMTE = []
+
+
+def warm_spot(kind, pos, toward, side, at, back=0.0):
+    """Warmtebron `side` m links van de lijn pos -> toward (RD) en `back` m erachter, op de grond."""
+    import math
+    dx, dy = toward[0] - pos[0], toward[1] - pos[1]
+    n = math.hypot(dx, dy) or 1.0
+    q = (pos[0] - dy / n * side - dx / n * back, pos[1] + dx / n * side - dy / n * back)
+    x, y, z = at(*q)
+    WARMTE.append((kind, x, y, z - 100.0, math.degrees(math.atan2(-dy, dx))))
 # Activiteit -> animatie (lus) op de plek; uit de animatiepakketten (compatibel skelet, zie setup_motion_matching.py).
 # Werken/Slapen/Thuis: nog geen passende animatie -> gewoon staan.
 ACTIVITY_ANIMS = {
@@ -137,6 +150,7 @@ def hattem_npcs():
     import struct
     from pathlib import Path
     terrain = Path(__file__).resolve().parents[2] / "Art/Terrain/Hattem_1535"
+    WARMTE.clear()
     meta = json.loads((terrain / "heightmap.json").read_text(encoding="utf-8"))
     raw = (terrain / f"heightmap_{meta['width_px']}x{meta['height_px']}.r16").read_bytes()
     b = json.loads((terrain / "blockout.json").read_text(encoding="utf-8"))
@@ -205,6 +219,10 @@ def hattem_npcs():
         look_at[("Poortwachter_Dijkpoort", "Wacht")] = at(*dijk_local(*hof["wacht_look"]))
         look_at[("Tolgaarder", "Tol")] = at(*dijk_local(*hof["tol_look"]))
     guard_gate = {"Poortwachter_Dijkpoort": "Dijkpoort", "Poortwachter_Hoenwaard": "Hoenwaardsche poort"}
+    # vuurkorf 1,4 m achter de wacht (hij kijkt naar de poort, de korf staat aan de stadskant) ❓ 1535; v1 stond 1,6 m
+    # links ervan en verdween in de muur van het poortgebouw (opname 2026-11-26)
+    warm_spot("vuurkorf", wacht_dijk, dijk_local(*hof["wacht_look"]) if hof else gates["Dijkpoort"], 0.0, at, back=1.4)
+    warm_spot("vuurkorf", wacht_hoen, gates["Hoenwaardsche poort"], 0.0, at, back=1.4)
     pastorie = min((h for h in b["houses"] if not h.get("role")), key=lambda h: math.dist(h["center"], kerk))["center"]
 
     def stops(*items):
@@ -482,6 +500,7 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
     doel_mid = ((b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2)
     z = {"days": ZONDAG}
     wacht_water = post("Waterpoort", 4.0, 1.6)
+    warm_spot("vuurkorf", wacht_water, gates["Waterpoort"], 0.0, at, back=1.4)
     home_m, home_t, home_w = near_home(werf_c, 0), near_home(werf_c, 1), near_home(werf_c, 2)
     home_tv, home_vh, home_bv = near_home(bed_spot, 0), near_home(kot, 1), near_home(putwip, 0)
     metselen = {**w, "anim": MORTEL_ANIM, "held": HELD["Scheppen"], "look": look(mortel, 0.3)}
@@ -656,6 +675,7 @@ def market_people(plan, stops, at, ground, home, kerk, water, herberg, markt):
         new.append((name, lk, stops((5.5, thuis, "Thuis"), (6.75, spot, "Verkopen", verkopen), (MARKT_SLUIT, thuis, "Slapen"),
                                     (8.0, kerk, "Kerk", z), (11.0, thuis, "Thuis", z))))
         spawn[name] = at(*spot)
+        warm_spot("voetstoof", spot, aisle, 0.5, at)                # voetstoof naast de kramer
     n_vendors = len(new)
     # marktgangers: op werkdagen naar de Markt, zondag naar de kerk
     new += [
@@ -905,8 +925,30 @@ def main():
             a.set_actor_label(f"{LABEL}{kind.capitalize()}_{i}")
             a.set_folder_path("NPC/Meubels")
             nf += 1
+    nw = 0
+    for i, (kind, x, y, z, yaw) in enumerate(WARMTE):
+        mesh = unreal.load_asset(f"{PROPS}/SM_Prop_{kind.capitalize()}")
+        if not mesh:
+            log(f"SM_Prop_{kind.capitalize()} niet gevonden (eerst import_assets.py --filter SM_Prop_)")
+            continue
+        a = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, y, z), unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
+        a.static_mesh_component.set_static_mesh(mesh)
+        a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
+        a.set_editor_property("tags", [unreal.Name("EW_Warmte")])
+        a.set_actor_label(f"{LABEL}Warmte_{kind}_{i}")
+        a.set_folder_path("NPC/Warmte")
+        if kind == "vuurkorf":                                   # vuurlicht net boven de korf (zoals setup_hattem_lights.py)
+            fl = actors_ss.spawn_actor_from_class(unreal.EWFireLight, unreal.Vector(x, y, z + 110.0))
+            light = fl.get_editor_property("light")
+            for prop, val in (("base_intensity", 12.0), ("flicker_amount", 0.25), ("jitter_cm", 3.0),
+                              ("attenuation_radius", 900.0), ("cast_shadows", False),
+                              ("light_color", unreal.Color(r=255, g=142, b=40, a=255))):
+                light.set_editor_property(prop, val)
+            fl.set_actor_label(f"{LABEL}Warmte_vuurlicht_{i}")
+            fl.set_folder_path("NPC/Warmte")
+        nw += 1
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    log(f"{key}: {nf} meubels (banken, aambeeld)")
+    log(f"{key}: {nf} meubels (banken, aambeeld), {nw} warmtebronnen (vuurkorf, voetstoof)")
     log(f"{key}: {n} NPC's geplaatst, navmesh-volume gezet, {len(old)} oude verwijderd (uiterlijken: {names})")
 
 

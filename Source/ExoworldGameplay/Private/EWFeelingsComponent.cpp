@@ -115,6 +115,48 @@ namespace EWFeelLines
 	}
 }
 
+// ---- warmtebronnen buiten (2026-11-26, uit het gedachtenlogboek: "koud | buiten, geen vuur") ----
+namespace EWWarmth
+{
+	/** Actors met de tag EW_Warmte (vuurkorf bij de poortwacht, voetstoof bij de kraam; setup_npcs.py). */
+	static TArray<TWeakObjectPtr<AActor>> GSources;
+	static TWeakObjectPtr<UWorld> GWorld;
+	static double GFound = -1000.0;
+
+	static bool Near(const AActor* Who, float Radius)
+	{
+		UWorld* World = Who ? Who->GetWorld() : nullptr;
+		if (!World)
+		{
+			return false;
+		}
+		const double T = World->GetTimeSeconds();
+		if (GWorld.Get() != World || T - GFound > 30.0 || T < GFound)
+		{
+			GWorld = World;
+			GFound = T;
+			GSources.Reset();
+			for (TActorIterator<AActor> It(World); It; ++It)
+			{
+				if (It->ActorHasTag(TEXT("EW_Warmte")))
+				{
+					GSources.Add(*It);
+				}
+			}
+		}
+		const FVector P = Who->GetActorLocation();
+		for (const TWeakObjectPtr<AActor>& A : GSources)
+		{
+			if (A.IsValid() && FVector::DistSquared2D(A->GetActorLocation(), P) < FMath::Square(Radius)
+				&& FMath::Abs(A->GetActorLocation().Z - P.Z) < 250.0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+}
+
 // ---- gedachtenlogboek (2026-11-26) ----
 namespace EWThoughts
 {
@@ -718,6 +760,10 @@ void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
 	{
 		S.Warmth += WarmthIndoorGain * Dt;
 	}
+	else if (bNearWarmth && !bSimulating)
+	{
+		S.Warmth += WarmthFireGain * Dt;   // buiten bij een vuurkorf of voetstoof
+	}
 	else
 	{
 		const float Night = Light < 0.1f ? 0.02f : 0.f;
@@ -745,7 +791,7 @@ void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
 			AddThought(Need, Missing);
 		}
 	};
-	if (S.Warmth < 0.15f && !(A && A->bIndoors))
+	if (S.Warmth < 0.15f && !(A && A->bIndoors) && !bNearWarmth)
 	{
 		Think(TEXT("koud"), Wet > 0.3f ? TEXT("nat buiten, geen schuilplek of mantel") : TEXT("buiten, geen vuur of warme plek onderweg"));
 	}
@@ -1095,6 +1141,7 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		const float Light = FMath::Clamp((TW->GetSunElevation() + 6.f) / 12.f, 0.f, 1.f);
 		const EEWWeather Weather = TW->GetWeather();
 		const float Wet = Weather == EEWWeather::Storm ? 1.f : Weather == EEWWeather::Regen ? 0.6f : 0.f;
+		bNearWarmth = EWWarmth::Near(GetOwner(), WarmthSourceRadius);
 		Advance(FMath::Min(Elapsed, static_cast<double>(MaxCatchUpHours)), Light, Wet);
 		State.LastHour = Now;
 	}
@@ -1265,9 +1312,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
 			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f), tempo x%.2f, zin: %s, persoonlijkheid %.2f/%.2f/%.2f"),
 				*Name, S.Mood, UEWFeelingsComponent::MoodLabel(S.Mood), S.AxisEnergy, UEWFeelingsComponent::EnergyLabel(S.AxisEnergy),
 				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor, Fe->GetWalkSpeedScale(), *Fe->GetLineKey(), Fe->MoodBase, Fe->UberIch, Fe->CalmBase);
-			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f | brood %d, stuivers %d"), *Name,
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f | brood %d, stuivers %d%s"), *Name,
 				Fe->GetNeed(EEWNeed::Fullness), Fe->GetNeed(EEWNeed::NeedEnergy), Fe->GetNeed(EEWNeed::Wonder), Fe->GetNeed(EEWNeed::Joy),
-				Fe->GetNeed(EEWNeed::NeedCalm), Fe->GetBread(), Fe->GetCoins());
+				Fe->GetNeed(EEWNeed::NeedCalm), Fe->GetBread(), Fe->GetCoins(), Fe->bNearWarmth ? TEXT(" | bij een warmtebron") : TEXT(""));
 			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   factoren hunger %.2f rest %.2f calm %.2f company %.2f new %.2f make %.2f warmte %.2f veilig %.2f aanzien %.2f joyvoorraad %.2f"),
 				*Name, S.Hunger, S.Rest, S.FactorCalm, S.Company, S.NewThings, S.Make, S.Warmth, S.Safety, S.Esteem, S.JoyStock);
 			TArray<FEWDopamineMemory> Mem = S.Memory;

@@ -22,6 +22,7 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Fakkel       fakkelpaal: eiken paal (2,2 m), ijzeren korf-houder, fakkel met teerkop en vlam (MI_Vlam)
   SM_Prop_Fakkel_Hand  fakkel om te dragen: greep in de oorsprong, steel langs +Z, vlam ~36-60 cm (licht op 44 cm)
   SM_Prop_Schouw, SM_Prop_Bedstee, SM_Prop_Kist, SM_Prop_Kruk   inboedel huizen van binnen (oorsprong tegen de muur, +X de kamer in)
+  SM_Prop_Voetstoof    voetstoof (kistje met kolentestje), SM_Prop_Vuurkorf ijzeren vuurkorf op drie poten (warmtebronnen)
   SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
 Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py), MI_Eikenbalk.
 v3 (2026-11-16, rekwisieten "organischer"): ton en kuip uit losse duigen met scheve hoepels en planken bodems
@@ -739,6 +740,63 @@ def lantaarn():
     a.done(nanite=False)
 
 
+def warmte():
+    """Warmtebronnen buiten (2026-11-26, uit het gedachtenlogboek "koud | buiten, geen vuur"); tag EW_Warmte in
+    setup_npcs.py, UEWFeelingsComponent warmt NPC's binnen 2,5 m op.
+    Voetstoof: houten kistje (~27 x 22 x 18 cm) met gaatjes in het deksel, open voorkant, binnenin een aarden testje met
+    gloeiende kolen; marktvrouwen zetten de voeten erop (Hollandse markttaferelen, vooral 17e eeuw ❓ voor 1535).
+    Vuurkorf: smeedijzeren korf op drie poten (~85 cm), houtblokken en vlam; voor de poortwacht ❓."""
+    import mathutils
+    a = Asset("SM_Prop_Voetstoof")
+    W, D, H, t = 0.27, 0.22, 0.18, 0.015
+    a.add("MI_Eiken", bm_box(-W / 2, W / 2, -D / 2, D / 2, 0, t))                       # bodem
+    a.add("MI_Eiken", bm_box(-W / 2 + t, W / 2 - t, D / 2 - t, D / 2, t, H - t))        # achterwand
+    for sx in (-1, 1):                                                                  # zijwanden
+        a.add("MI_Eiken", bm_box(sx * W / 2 - sx * t, sx * W / 2, -D / 2, D / 2, 0, H))
+    a.add("MI_Eiken", bm_box(-W / 2 + t, W / 2 - t, -D / 2, -D / 2 + t, H - 0.05, H - t))   # bovenlat voorkant
+    # deksel uit latjes met kieren (de warmte komt erdoor)
+    for k in range(6):
+        y0 = -D / 2 + k * D / 6 + 0.004
+        a.add("MI_Eiken", bm_box(-W / 2 + t, W / 2 - t, y0, y0 + D / 6 - 0.008, H - t, H - 0.001))   # tussen de zijwanden (v1: overlap gaf zwarte randen)
+    a.add("MI_Aardewerk", lathe([(0.05, t), (0.07, t + 0.02), (0.075, t + 0.07), (0.07, t + 0.08)], seg=14, cap_bottom=True), "keep")
+    a.add("MI_Vlam", lathe([(0.065, t + 0.07), (0.04, t + 0.095), (0.0001, t + 0.1)], seg=10, cap_bottom=False, cap_top=False), "keep")
+    a.ucx(bm_box(-W / 2, W / 2, -D / 2, D / 2, 0, H))
+    a.done(nanite=False)
+
+    a = Asset("SM_Prop_Vuurkorf")
+    R, Z0, Z1 = 0.28, 0.45, 0.8                                                         # korf: straal, onder, boven
+    for z in (Z0, (Z0 + Z1) / 2, Z1):                                                   # drie ijzeren banden
+        r = R * (0.8 + 0.2 * (z - Z0) / (Z1 - Z0))
+        a.add("MI_IJzer", lathe([(r, z - 0.012), (r + 0.01, z), (r, z + 0.012)], seg=20, cap_bottom=False), "keep")
+    for k in range(10):                                                                 # staven van de korf
+        ang = 2 * math.pi * k / 10
+        c, sn = math.cos(ang), math.sin(ang)
+        a.add("MI_IJzer", bm_hull([(R * 0.8 * c + dx, R * 0.8 * sn + dy, Z0) for dx in (-0.007, 0.007) for dy in (-0.007, 0.007)] +
+                                  [(R * c + dx, R * sn + dy, Z1 + 0.04) for dx in (-0.007, 0.007) for dy in (-0.007, 0.007)]))
+    a.add("MI_IJzer", lathe([(0.0001, Z0 - 0.01), (R * 0.8, Z0 - 0.01), (R * 0.8, Z0 + 0.005), (0.0001, Z0 + 0.005)], seg=20, cap_bottom=False), "keep")
+    for k in range(3):                                                                  # drie poten, iets gespreid
+        ang = 2 * math.pi * k / 3 + 0.3
+        c, sn = math.cos(ang), math.sin(ang)
+        a.add("MI_IJzer", bm_hull([(R * 0.75 * c + dx, R * 0.75 * sn + dy, Z0) for dx in (-0.012, 0.012) for dy in (-0.012, 0.012)] +
+                                  [(R * 1.05 * c + dx, R * 1.05 * sn + dy, 0.0) for dx in (-0.014, 0.014) for dy in (-0.014, 0.014)]))
+    rng = og.rng_for("SM_Prop_Vuurkorf")
+    for k in range(5):                                                                  # houtblokken kris-kras
+        ang = rng.uniform(0, math.pi)
+        c, sn, z = math.cos(ang), math.sin(ang), Z0 + 0.06 + 0.05 * k
+        L, r = rng.uniform(0.3, 0.4), rng.uniform(0.035, 0.05)
+        a.add("MI_Schors", bm_hull([(c * u * L / 2 + -sn * v * r, sn * u * L / 2 + c * v * r, z + w * r) for u in (-1, 1)
+                                    for v in (-1, 1) for w in (-1, 1)]))
+    a.add("MI_Vlam", lathe([(R * 0.7, Z0 + 0.01), (R * 0.72, Z0 + 0.03)], seg=14, cap_bottom=True, cap_top=True), "keep")   # gloeiende as onderin (v1: dikke klomp verborg het hout)
+    # vlam: profiel op de fakkelhoogte (M_EW_Vlam leest de hoogte uit de UV, 2,56-2,92 m), geschaald en omlaag geschoven
+    vlam = lathe([(0.042, 2.56), (0.058, 2.62), (0.05, 2.70), (0.03, 2.80), (0.004, 2.92)], seg=12, cap_bottom=False, cap_top=True)
+    # v1: x3,2/x1,6 gaf een vlam van 1,5 m; nu ~45 cm hoog en ~25 cm breed, voet tussen de bovenste blokken
+    bmesh.ops.scale(vlam, vec=(2.2, 2.2, 1.25), space=mathutils.Matrix.Translation((0.0, 0.0, -2.56)), verts=list(vlam.verts))
+    bmesh.ops.translate(vlam, verts=list(vlam.verts), vec=(0.0, 0.0, Z0 + 0.22 - 2.56))
+    a.add("MI_Vlam", vlam, "keep")
+    a.ucx(bm_box(-R, R, -R, R, 0, Z1))
+    a.done(nanite=False)
+
+
 def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
@@ -749,7 +807,7 @@ def build():
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
                marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, fakkel_hand, binnenhuis, lantaarn, bank, aambeeld,
-               handwerk, hellebaard):
+               handwerk, hellebaard, warmte):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

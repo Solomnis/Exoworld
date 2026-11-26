@@ -12,6 +12,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   gekozen in `Config/EWZinnenBank.json`; spel kiest eerst eigen beroep (PIE-test Hattem werkt).
 - Verfijnronde: gedachtenlogboek ook voor kou/eenzaam/verveeld (1x per speldag per NPC), met NPC-namen. Wintertest:
   bijna iedereen eenzaam en de buitenwerkers koud -> onderling praten en warmte buiten zijn de grootste wensen.
+- Warmte buiten: vuurkorf achter elke poortwacht, voetstoof naast elke kramer (tag EW_Warmte); wintertest koud 30 -> 16.
+  Zinnenbank + Visvrouw (404 zinnen).
+- **Les:** een warmtebron "links van de wacht" verdween in de muur van het poortgebouw: achter de wacht (stadskant) is
+  bij poorten de veilige kant; altijd met een opname controleren.
 - **Les:** een klein model als eigen keurmeester is te mild; de laatste keuze met de hand doen.
 - **Les:** voorbeeldzinnen in de opdracht maken kleine modellen eentonig (alles met "gij"); ze kopiëren de vorm, niet de toon.
 

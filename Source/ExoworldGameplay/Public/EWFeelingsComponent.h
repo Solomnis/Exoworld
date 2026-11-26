@@ -246,6 +246,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 CoinsPerWork = 2;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 BreadStockMax = 4;
 	bool bSimulating = false;
+	/** Buiten binnen WarmthSourceRadius van een actor met tag EW_Warmte (vuurkorf, voetstoof): warmt op (2026-11-26). */
+	bool bNearWarmth = false;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float WarmthSourceRadius = 250.f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float WarmthFireGain = 0.2f;
 	/** Laatste speluur per soort gedachte (kou/eenzaam/verveeld): hoogstens één keer per speldag. */
 	TMap<FString, double> LastThoughtHour;
 	/** Bakt zelf brood (boer, bakker; Config/EWGevoelensZinnen.json "bakt_zelf"): voorraad vult thuis aan, koopt niet. */
