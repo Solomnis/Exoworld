@@ -1095,6 +1095,72 @@ FString UEWFeelingsComponent::PickLine() const
 	return Line;
 }
 
+void UEWFeelingsComponent::MaybeServe()
+{
+	UWorld* World = GetWorld();
+	if (!World || bSimulating || CurrentActivity != FName(TEXT("Verkopen")))
+	{
+		return;
+	}
+	const double T = World->GetTimeSeconds();
+	if (T < NextServeCheck)
+	{
+		return;
+	}
+	NextServeCheck = T + 2.5;
+	const FVector Here = GetOwner()->GetActorLocation();
+	const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+	APawn* Customer = nullptr;
+	for (TActorIterator<APawn> It(World); It; ++It)
+	{
+		if (*It == GetOwner() || FVector::DistSquared2D(It->GetActorLocation(), Here) > FMath::Square(250.f)
+			|| It->GetVelocity().SizeSquared2D() > FMath::Square(40.f))
+		{
+			continue;   // te ver, of loopt nog (een koper blijft even staan)
+		}
+		const UEWFeelingsComponent* F = It->FindComponentByClass<UEWFeelingsComponent>();
+		const bool bBuyer = *It == Player
+			|| (F && (F->CurrentActivity == FName(TEXT("Markt")) || F->CurrentActivity == FName(TEXT("Kopen"))));
+		if (bBuyer && !(LastCustomer.Get() == *It && T - LastServeTime < 40.0))
+		{
+			Customer = *It;
+			break;
+		}
+	}
+	if (!Customer)
+	{
+		return;
+	}
+	LastCustomer = Customer;
+	LastServeTime = T;
+	if (UEWTalkComponent* Talk = GetOwner()->FindComponentByClass<UEWTalkComponent>())
+	{
+		Talk->FaceFor(Customer, 6.f);
+	}
+	if (UEWDailyRoutineComponent* R = Routine.Get())
+	{
+		R->ChatGesture(true, 0.6f);
+	}
+	if (Customer == Player)
+	{
+		// de speler: een groet als ondertitel (vaste groeten, geen "Ook ...")
+		if (const TArray<FString>* Greet = EWFeelLines::Lines.Find(TEXT("gewoon")))
+		{
+			TArray<FString> Open = Greet->FilterByPredicate([](const FString& G) { return G.Contains(TEXT("dag")) && !G.StartsWith(TEXT("Ook")); });
+			if (Open.Num())
+			{
+				if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+				{
+					Subtitles->ShowLine(SpeakerName, FText::FromString(Open[FMath::RandRange(0, Open.Num() - 1)]));
+				}
+			}
+		}
+	}
+	const UEWFeelingsComponent* CF = Customer->FindComponentByClass<UEWFeelingsComponent>();
+	UE_LOG(LogExoworld, Display, TEXT("[EW] kramer %s helpt %s"), *SpeakerName.ToString(),
+		CF ? *CF->SpeakerName.ToString() : TEXT("de speler"));
+}
+
 void UEWFeelingsComponent::MaybeGreetPassing()
 {
 	UWorld* World = GetWorld();
@@ -1394,6 +1460,7 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	MaybeBark();
 	MaybeChat();
 	MaybeGreetPassing();
+	MaybeServe();
 
 	double Elapsed = Now - State.LastHour;
 	if (Elapsed < -12.0)

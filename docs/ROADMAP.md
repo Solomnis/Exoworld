@@ -394,8 +394,11 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       `actor.modify()` (anders slaat `save_dirty_packages` het externe actorpakket niet op): in de handleiding zetten.
 - [ ] **L** *(2026-11-24, 3D-grond)* Op de werf (aangestampte aarde) en in straten verder weg is het verschil klein; de
       middengoot en karrensporen van dichtbij bekijken (opname laag bij de goot) en zo nodig dieper.
-- [ ] **M** *(2026-11-25, Markt)* Kramers reageren nog niet op een koper voor de kraam: als een koper (of de speler) op een
+- [x] **M** *(2026-11-25, Markt)* Kramers reageren nog niet op een koper voor de kraam: als een koper (of de speler) op een
       koperplek bij zijn kraam staat, naar die koper draaien en een praat-/knik-lus kiezen in plaats van een willekeurige.
+      *(2026-11-26 klaar: `MaybeServe`: een kramer (Verkopen) ziet elke 2,5 s een stilstaande koper (Markt/Kopen of de
+      speler) binnen 2,5 m, draait 6 s naar hem toe en maakt een praatgebaar; de speler krijgt een groet; dezelfde koper
+      hoogstens eens per 40 s. Test maandagochtend: 5x in 2 minuten (log `[EW] kramer X helpt Y`).)*
 - [x] **M** *(2026-11-25, NPC-lus)* Elke wissel (~25 s per kramer) schakelt kort terug naar de AnimBP (single node kan niet
       overvloeien); eerder genoteerd dat terugschakelen een nieuwe AnimBP aanmaakt. Meten op de Markt (csv, game thread)
       of dat pieken geeft; zo ja, de AnimBP laten staan bij NPC's met AltAnimations, of wisselen alleen buiten beeld/ver weg.

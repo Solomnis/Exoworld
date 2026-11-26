@@ -376,6 +376,11 @@ private:
 	FString PickReply() const;
 	/** Groeten in het voorbijgaan: twee lopende NPC's dicht langs elkaar (2026-11-26). */
 	void MaybeGreetPassing();
+	/** Kramer helpt een koper voor de kraam (2026-11-26, roadmap "Kramers reageren op een koper"). */
+	void MaybeServe();
+	double NextServeCheck = 0.0;
+	TWeakObjectPtr<AActor> LastCustomer;
+	double LastServeTime = -1000.0;
 	double NextGreetTime = 0.0;
 	double NextChatTime = 0.0;
 	double ChatBusyUntil = 0.0;
