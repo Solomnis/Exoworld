@@ -155,7 +155,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
       screenshots op volle resolutie, voor/na vergelijken; bij elke wijziging aan wereld/gebouwen draaien.
 - "Klaar" = van dichtbij, van binnen, van opzij en op ooghoogte bekeken en geprobeerd (ertegen lopen, zitten, gebruiken);
-  wat de speler nog niet kan staat als bekend gemis op de roadmap. Na elke mijlpaal een speelronde met `ew.Shot`.
+  wat de speler nog niet kan staat als bekend gemis op de roadmap. De speelrondes van de gebruiker (`ew.Shot`) zijn
+  steekproeven, niet structureel: de loop wacht er nooit op; bij elke tik kijkt Claude of er een nieuwe map in
+  `Saved/Feedback/` staat en zet die punten op de roadmap.
 **H — gaten, door muren lopen/kijken, dingen die "kapot" ogen:**
 - [ ] **H** Stadsmuur: kieren en naden tussen muurstukken en waar de muur tegen de poorten loopt (10, 15, 49); licht
       door een punt van de muur (12); bij (47) loop je door de borstwering heen. -> muurstukken laten overlappen of
