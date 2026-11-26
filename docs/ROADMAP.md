@@ -2034,6 +2034,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       armen in de retarget sinds de T-pose-referentie (bron T, doel A-houding; auto_align) -> handen/ellebogen meten
       t.o.v. een gewone staande clip, eventueel de retarget-pose van het doel naar T zetten; ook de werk-lussen opnieuw
       bekijken. Daarna pas weer aan.)*
+      *(Onderzoek 2026-11-26: de clipgegevens zijn goed (zucht: handen hangen 4-6 cm naast de schouder, gemeten met
+      AnimPoseExtensions), maar in het spel gaan bij "rekken" de armen nooit omhoog: ze staat gedraaid met de armen
+      horizontaal (`docs/lookdev/gebaar_rekken_reeks.jpg`) = lijkt de referentiehouding. Vermoeden: na het herschrijven
+      van de botsporen (drop_tpose_frame) is de gecomprimeerde animatie niet goed opnieuw gemaakt (de editor-meting leest
+      de ruwe data, het spel de gecomprimeerde); de slaaplus werkt wel. Volgende: compressie expliciet opnieuw
+      (AnimSequence opnieuw comprimeren / opslaan na finalize), of het T-pose-beeld in Blender als aparte referentie-FBX
+      i.p.v. sporen herschrijven.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,
