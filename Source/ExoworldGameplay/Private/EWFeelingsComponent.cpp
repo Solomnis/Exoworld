@@ -1164,12 +1164,18 @@ void UEWFeelingsComponent::MaybeChat()
 	}
 	for (UEWFeelingsComponent* F : { this, Other })
 	{
-		// elkaar aankijken (een paar tellen), niet bij werk met een vaste houding (smid aan het aambeeld, metselen)
-		const FEWFeelingActivity* FA = F->FindActivity(F->CurrentActivity);
+		// elkaar aankijken (een paar tellen), niet met gereedschap in de hand (smid aan het aambeeld, metselaar); een
+		// kramer draait wel (2026-11-26: met "geen werk" als regel draaide en knikte de visvrouw nooit)
+		const UEWDailyRoutineComponent* FR = F->Routine.Get();
 		UEWTalkComponent* Talk = F->GetOwner()->FindComponentByClass<UEWTalkComponent>();
-		if (Talk && FA && FA->Make <= 0.f)
+		if (Talk && FR && FR->CanGesture())
 		{
 			Talk->FaceFor((F == this ? Other : this)->GetOwner(), 5.f);
+			// handgebaar bij wie praat, knik bij wie luistert (Kimodo), na het omdraaien
+			if (UEWDailyRoutineComponent* R = F->Routine.Get())
+			{
+				R->ChatGesture(F == this, F == this ? 0.8f : 1.6f);
+			}
 		}
 		F->State.Company = FMath::Clamp(F->State.Company + ChatCompany, 0.f, 1.f);
 		F->ChatBusyUntil = T + 12.0;

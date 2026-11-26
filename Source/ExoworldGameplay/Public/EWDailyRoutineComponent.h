@@ -138,6 +138,10 @@ class EXOWORLDGAMEPLAY_API UEWDailyRoutineComponent : public UActorComponent
 public:
 	/** Speelt gebaar AS_KM_gebaar_<Name>_<Var> één keer, daarna weer de activiteit-lus. */
 	bool PlayGesture(const FString& Name, int32 Var);
+	/** Mag hij nu een gebaar maken (staand bezig, niet zittend, geen voorwerp in de hand, niet al bezig)? */
+	bool CanGesture() const;
+	/** Gebaar bij een praatje (2026-11-26): wie praat "praten", wie luistert "knik"; alleen als hij in beeld is. */
+	void ChatGesture(bool bSpeaker, float Delay);
 	UEWDailyRoutineComponent();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")

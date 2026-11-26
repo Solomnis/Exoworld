@@ -961,6 +961,31 @@ void UEWDailyRoutineComponent::MaybeGesture()
 	PlayGesture(Names[FMath::RandRange(0, Names.Num() - 1)], FMath::RandRange(0, 1));
 }
 
+bool UEWDailyRoutineComponent::CanGesture() const
+{
+	return CVarEWNPCGestures.GetValueOnGameThread() && GetWorld() && bDoingActivity && !IsSeated() && !bOffWorld && ActivitySeq
+		&& Stops.IsValidIndex(ActiveStop) && !Stops[ActiveStop].PropMesh && !bGesturing;
+}
+
+void UEWDailyRoutineComponent::ChatGesture(bool bSpeaker, float Delay)
+{
+	if (!CanGesture() || !IsSeen(GetOwner(), 1.f))
+	{
+		return;
+	}
+	TWeakObjectPtr<UEWDailyRoutineComponent> WeakThis(this);
+	FTimerHandle Handle;
+	GetWorld()->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([WeakThis, bSpeaker]()
+	{
+		UEWDailyRoutineComponent* R = WeakThis.Get();
+		if (R && R->CanGesture())
+		{
+			R->PlayGesture(bSpeaker ? TEXT("praten") : TEXT("knik"), FMath::RandRange(0, 1));
+			R->NextGesture = R->GetWorld()->GetTimeSeconds() + FMath::FRandRange(45.f, 150.f);   // niet meteen nog een
+		}
+	}), FMath::Max(Delay, 0.01f), false);
+}
+
 bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
 {
 	UWorld* World = GetWorld();

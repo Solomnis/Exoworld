@@ -65,5 +65,23 @@
     "duration": 4.0,
     "samples": 2,
     "seed": 1
+  },
+  "gebaar_knik": {
+    "prompt": "A person stands still and gives a short friendly nod of the head to someone in front, then stands relaxed again.",
+    "duration": 2.5,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_groet": {
+    "prompt": "A person stands still, briefly raises the right hand to shoulder height in greeting, then lowers it and stands relaxed.",
+    "duration": 3.0,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_praten": {
+    "prompt": "A person stands and talks to someone in front, gesturing calmly with one hand, nodding a little, then lets the hand drop.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
   }
 }

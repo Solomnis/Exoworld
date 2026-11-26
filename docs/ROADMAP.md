@@ -1848,8 +1848,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(klaar deels: beiden draaien 5 s naar elkaar toe via `UEWTalkComponent::FaceFor` (zelfde draai als bij de speler,
       daarna terug), niet bij werk (Make > 0: smid, metselaar). Opname `docs/lookdev/praatje_aankijken_v1.jpg` (koster
       draait naar de visvrouw). Nog: knik/handgebaar en alleen hoofd/bovenlijf bij werk -> eigen punt hieronder.)*
-- [ ] **S** *(2026-11-26, praatjes)* Gebaar bij een praatje (knikken, hand opsteken: Kimodo-clip) en bij werk alleen het
+- [x] **S** *(2026-11-26, praatjes)* Gebaar bij een praatje (knikken, hand opsteken: Kimodo-clip) en bij werk alleen het
       hoofd draaien (look-at in de AnimBP).
+      *(klaar deels: Kimodo-clips gebaar_praten / gebaar_knik / gebaar_groet (x2, `kimodo_prompts.json`); bij een praatje
+      maakt wie praat een handgebaar (0,8 s) en knikt wie luistert (1,6 s), alleen in beeld en zonder gereedschap in de
+      hand (`ChatGesture`, `CanGesture`); draaien nu ook bij kramers. Opname `docs/lookdev/praatje_gebaren_v1.jpg`.
+      Nog: alleen het hoofd draaien bij werk met gereedschap (look-at), gebaar_groet bij het groeten (lopend: montage
+      over de loopbeweging, alleen bovenlijf).)*
 - [ ] **M** *(2026-11-26, praatjes)* Het antwoord hangt alleen van B's stemming af, niet van wat A zei (honger -> "Wat is
       er dan?" past, maar soms vreemd): antwoorden per onderwerp (A's sleutel x B's stemming) laten maken en nakijken.
 - [x] **S** *(2026-11-26, praatjes)* Groeten in het voorbijgaan (twee lopende NPC's knikken/zeggen "Goeiendag").
