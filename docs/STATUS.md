@@ -14,8 +14,14 @@
   noodgrepen tegen vastlopen (onbegaanbare plek, herhaald vast buiten beeld). Ochtendtest: 29 aangekomen, 0 stil.
 - **Non-verbaal:** 6 gebaren x 2 (Kimodo) naar de laagste behoefte (`MaybeGesture`, `ew.NPCGesture`), werken in beeld.
 - Testcommando's: `ew.NavCheck`, `ew.Route`, `ew.NPCGesture`, `ew.NPCThoughts`; diagnose `Tools/Unreal/dump_navlinks.py`.
-- Economie stap 1 (graan -> meel -> brood) staat. NPC-zinnen: zinnenbank van 388 nagekeken zinnen (Qwen3 4B,
-  per beroep x gevoel, `Config/EWZinnenBank.json`), zie `docs/research/NPC_TAALMODEL.md`.
+- Economie stap 1 (graan -> meel -> brood) staat (`ew.Economy`).
+- **NPC-zinnen (zinnenbank):** Qwen3 4B maakte ~2500 kandidaten per beroep x gevoel, Claude koos er 404 + 17 antwoorden
+  (`Config/EWZinnenBank.json`, `Tools/AI/npc_zinnenbank.py` + `zinnenbank_keur.py`); eigen beroep eerst. Onderzoek en
+  proeven: `docs/research/NPC_TAALMODEL.md` (kleine modellen live te zwak; llama.cpp in `C:/ExoTools/llama`).
+- **Praatjes en groeten:** twee NPC's die vlakbij op hun plek iets doen praten soms (zin + antwoord, draaien naar
+  elkaar, handgebaar + knik), lopende NPC's groeten elkaar; gezelschap omhoog (`ew.NPCChat 0/1/2`, log `[EW] praatje`).
+- **Warmte buiten:** vuurkorf achter elke poortwacht, voetstoof naast elke kramer (tag EW_Warmte); NPC's warmen er op.
+- **Gedachtenlogboek** ook voor kou/eenzaam/verveeld (1x per speldag, met namen): zo kwamen praatjes en warmte op de lijst.
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.
