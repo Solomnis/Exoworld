@@ -29,6 +29,9 @@ ACTIVITY_ANIMS = {
     "Kerk": "/Game/CombatMagicAnims/Animations/AS_ChantingPrayer",
     # was AS_DrinkingWineFromGlass: dat is een zittende animatie (NPC zat in de lucht, gezien op de testkaart 2026-11-12)
     "Drinken": "/Game/Exoworld/Shared/Animations/Motifect/AS_MF_drink_from_cup",      # staand, drinkt met links
+    # eten (2026-11-26, behoeftes met voorwerpen stap 1): broodje in de linkerhand, dezelfde hand-naar-de-mond-beweging;
+    # later een eigen bijt-animatie (Kimodo)
+    "Eten": "/Game/Exoworld/Shared/Animations/Motifect/AS_MF_drink_from_cup",
     "Markt": "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",          # staand praten met handgebaren
     # poortwachter: rechtop met de hellebaard rechtop in de rechterhand (eigen animatie, make_guard_anim.py, 2026-11-13)
     "Wacht": "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Wacht_Hellebaard",
@@ -85,6 +88,8 @@ HELD = {
     # AS_MF_drink_from_cup brengt de linkerhand naar de mond; de kroes 4,5 cm naar de pinkkant, zodat de rand (niet de
     # buik) bij de lippen komt (opname 2026-11-13: de kroes zat midden in het gezicht)
     "Drinken": ("SM_Prop_Kroes", "hand_l", None, (0.0, 0.0, -4.5)),
+    # broodje (props_1535.py SM_Prop_Broodje, oorsprong midden) in de linkerhand, iets naar de pinkkant zoals de kroes
+    "Eten": ("SM_Prop_Broodje", "hand_l", None, (0.0, 0.0, -3.0)),
 }
 # Zittend drinken op de bank (TavernAnims, gemeten met measure_seated_anims.py -> Saved/anim_zitten.txt): het bekken zit
 # 33,5-34,4 cm achter de voeten, in de gewone zit-loop (AS_Sit_01) 16,7 cm -> zoveel verder naar voren. Drinkt rechts.

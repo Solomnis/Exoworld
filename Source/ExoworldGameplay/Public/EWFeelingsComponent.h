@@ -132,6 +132,11 @@ struct FEWFeelingsState
 	/** Speluur van de laatste maaltijd (eetstop, thuis of tussendoor). */
 	UPROPERTY() double LastMealHour = 0.0;
 
+	/** Huisvoorraad brood (stuks) en geld (stuivers), roadmap "Behoeftes met echte voorwerpen" stap 1 (2026-11-26):
+	 *  kopen aan de kraam (Kopen), eten (Eten) neemt een brood of kost een stuiver, werk levert loon op. */
+	UPROPERTY() int32 Bread = 2;
+	UPROPERTY() int32 Coins = 6;
+
 	/** Speluur van de laatste bijwerking; 0 = nog nooit. */
 	UPROPERTY() double LastHour = 0.0;
 
@@ -238,6 +243,9 @@ public:
 	 * en minstens 3 uur na de vorige maaltijd: brood uit de buidel. Stap 3 (utility-keuze) kan dit later vervangen.
 	 */
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") bool bImplicitMeals = true;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 CoinsPerWork = 2;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 BreadStockMax = 4;
+	bool bSimulating = false;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float ImplicitMealGain = 0.45f;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float ImplicitMealBelow = 0.5f;
 
@@ -322,6 +330,15 @@ public:
 	 * bKeep = false: daarna de echte toestand terug (alleen kijken). Voor het tunen (ew.NPCFeelSim).
 	 */
 	void SimulateRoutine(double StartHour, double Hours, double LogEveryHours, bool bKeep, const FString& Label, bool bSimChoose = true);
+
+	/** Heeft hij iets te eten (brood in huis of geld voor een maaltijd)? Het dagritme toont alleen dan brood in de hand. */
+	bool HasFood() const { return State.Bread > 0 || State.Coins > 0; }
+	int32 GetBread() const { return State.Bread; }
+	int32 GetCoins() const { return State.Coins; }
+
+	/** Gedachtenlogboek (roadmap "Gedachtenlogboek van NPC's", stap 1): een behoefte die hij niet kan vervullen omdat iets
+	 *  ontbreekt. Per soort geteld in Saved/EWGedachten.json; console ew.NPCThoughts. Niet tijdens een simulatie. */
+	void AddThought(const FString& Need, const FString& Missing);
 
 	static FName MakeMemoryKey(EEWNeed Need, FName Activity, FName Zone, FName CompanyKind);
 	const FEWFeelingActivity* FindActivity(FName Activity) const;

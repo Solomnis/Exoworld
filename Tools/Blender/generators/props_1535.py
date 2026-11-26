@@ -536,6 +536,13 @@ def handwerk():
                                   (0.038, -0.02), (0.028, -0.052), (0.0001, -0.052)], seg=14), "keep")
     a.ucx(bm_box(-0.042, 0.042, -0.042, 0.042, -0.06, 0.06))
     a.done()
+    # Broodje (2026-11-26, roadmap "Behoeftes met echte voorwerpen"): rond roggebroodje van ~12 cm, het eten van een NPC
+    # (kopen aan de broodkraam, thuis uit de kist). Oorsprong midden, zodat de hand het van onder vasthoudt.
+    a = Asset("SM_Prop_Broodje")
+    a.add("MI_Brood", lathe([(0.052, -0.03), (0.06, -0.018), (0.061, 0.0), (0.054, 0.018), (0.038, 0.03), (0.0001, 0.034)],
+                            seg=16, cap_top=False), "keep")
+    a.ucx(bm_box(-0.061, 0.061, -0.061, 0.061, -0.03, 0.034))
+    a.done()
     # Handzaag (2026-11-23, roadmap "Eigen animaties maken": de timmerman zaagt, AS_KM_zagen_02). Greep dwars in de vuist =
     # langs +Z, oorsprong in de hand; het blad steekt in het verlengde van de onderarm naar voren = +Y in dit model (eerst
     # -Y zoals 'naar de knokkels' bij de smidshamer: in het spel wees het blad dan naar achteren, langs het lichaam).
@@ -738,7 +745,7 @@ def build():
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
                     ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3)),
                     ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23)),
-                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Baksteen_Klein", (0.45, 0.2, 0.15)), ("MI_Leem", (0.6, 0.5, 0.35)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03))):
+                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Baksteen_Klein", (0.45, 0.2, 0.15)), ("MI_Leem", (0.6, 0.5, 0.35)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03)), ("MI_Brood", (0.66, 0.45, 0.24))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
                marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, fakkel_hand, binnenhuis, lantaarn, bank, aambeeld,

@@ -80,6 +80,116 @@ namespace EWFeelLines
 	}
 }
 
+// ---- gedachtenlogboek (2026-11-26) ----
+namespace EWThoughts
+{
+	/** "behoefte | wat ontbreekt" -> aantal; wie het dacht (laatste paar namen). Bewaard in Saved/EWGedachten.json. */
+	struct FEntry
+	{
+		int32 Count = 0;
+		TArray<FString> Who;
+	};
+	static TMap<FString, FEntry> GThoughtLog;
+	static bool GLoaded = false;
+	static double GLastWrite = 0.0;
+
+	static FString FilePath()
+	{
+		return FPaths::ProjectSavedDir() / TEXT("EWGedachten.json");
+	}
+
+	static void Load()
+	{
+		GLoaded = true;
+		FString Text;
+		TSharedPtr<FJsonObject> Root;
+		if (!FFileHelper::LoadFileToString(Text, *FilePath()) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root) || !Root)
+		{
+			return;
+		}
+		for (const TPair<FString, TSharedPtr<FJsonValue>>& P : Root->Values)
+		{
+			const TSharedPtr<FJsonObject>* O = nullptr;
+			if (P.Value->TryGetObject(O) && O)
+			{
+				FEntry& E = GThoughtLog.FindOrAdd(FString(P.Key));
+				E.Count = static_cast<int32>((*O)->GetNumberField(TEXT("aantal")));
+				(*O)->TryGetStringArrayField(TEXT("wie"), E.Who);
+			}
+		}
+	}
+
+	static void Save()
+	{
+		TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
+		for (const TPair<FString, FEntry>& P : GThoughtLog)
+		{
+			TSharedRef<FJsonObject> O = MakeShared<FJsonObject>();
+			O->SetNumberField(TEXT("aantal"), P.Value.Count);
+			TArray<TSharedPtr<FJsonValue>> Who;
+			for (const FString& W : P.Value.Who)
+			{
+				Who.Add(MakeShared<FJsonValueString>(W));
+			}
+			O->SetArrayField(TEXT("wie"), Who);
+			Root->SetObjectField(FString(P.Key), O);
+		}
+		FString Text;
+		FJsonSerializer::Serialize(Root, TJsonWriterFactory<>::Create(&Text));
+		FFileHelper::SaveStringToFile(Text, *FilePath(), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	}
+}
+
+void UEWFeelingsComponent::AddThought(const FString& Need, const FString& Missing)
+{
+	if (bSimulating || !GetWorld() || !GetWorld()->IsGameWorld())
+	{
+		return;
+	}
+	if (!EWThoughts::GLoaded)
+	{
+		EWThoughts::Load();
+	}
+	const FString Key = Need + TEXT(" | ") + Missing;
+	EWThoughts::FEntry& E = EWThoughts::GThoughtLog.FindOrAdd(Key);
+	++E.Count;
+	const FString Who = GetOwner()->GetName().Right(10);
+	E.Who.Remove(Who);
+	E.Who.Add(Who);
+	if (E.Who.Num() > 5)
+	{
+		E.Who.RemoveAt(0);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] gedachte %s: %s (%d keer)"), *GetOwner()->GetName(), *Key, E.Count);
+	const double Now = FPlatformTime::Seconds();
+	if (Now - EWThoughts::GLastWrite > 5.0)
+	{
+		EWThoughts::GLastWrite = Now;
+		EWThoughts::Save();
+	}
+}
+
+static FAutoConsoleCommand GEWThoughtsCommand(TEXT("ew.NPCThoughts"),
+	TEXT("ew.NPCThoughts - gedachtenlogboek: behoeftes die NPC's niet konden vervullen (meest genoemd eerst); schrijft Saved/EWGedachten.json."),
+	FConsoleCommandDelegate::CreateLambda([]()
+	{
+		if (!EWThoughts::GLoaded)
+		{
+			EWThoughts::Load();
+		}
+		TArray<TPair<FString, EWThoughts::FEntry>> Sorted = EWThoughts::GThoughtLog.Array();
+		Sorted.Sort([](const TPair<FString, EWThoughts::FEntry>& A, const TPair<FString, EWThoughts::FEntry>& B)
+		{
+			return A.Value.Count > B.Value.Count;
+		});
+		for (const TPair<FString, EWThoughts::FEntry>& P : Sorted)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gedachten %4d x %s (o.a. %s)"), P.Value.Count, *P.Key, *FString::Join(P.Value.Who, TEXT(", ")));
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] gedachten: %d soorten"), Sorted.Num());
+		EWThoughts::Save();
+	}));
+
 static FAutoConsoleCommand GEWReloadFeelLinesCommand(TEXT("ew.ReloadGevoelensZinnen"),
 	TEXT("Leest Config/EWGevoelensZinnen.json opnieuw in."), FConsoleCommandDelegate::CreateLambda([]() { EWFeelLines::Load(); }));
 
@@ -350,6 +460,7 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 		{
 			Reward(Prev->Need, CurrentActivity, Prev->WorkReward, NowHour);
 			State.Esteem = FMath::Clamp(State.Esteem + EsteemPerWork, 0.f, 1.f);
+			State.Coins += CoinsPerWork;                         // loon voor een afgemaakt stuk werk
 		}
 	}
 
@@ -365,10 +476,46 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 	{
 		return;
 	}
-	State.Hunger = FMath::Clamp(State.Hunger + A->HungerOnStart, 0.f, 1.f);
-	if (A->HungerOnStart >= 0.3f)
+	// voorwerpen (2026-11-26): kopen aan de kraam vult de broodvoorraad, eten gebruikt brood of een stuiver
+	bool bFood = true;
+	if (Activity == TEXT("Kopen"))
 	{
-		State.LastMealHour = NowHour;
+		if (State.Bread < BreadStockMax)
+		{
+			if (State.Coins > 0)
+			{
+				--State.Coins;
+				++State.Bread;
+			}
+			else
+			{
+				AddThought(TEXT("brood kopen"), TEXT("geen geld"));
+			}
+		}
+	}
+	else if (A->HungerOnStart >= 0.3f)
+	{
+		if (State.Bread > 0)
+		{
+			--State.Bread;
+		}
+		else if (State.Coins > 0)
+		{
+			--State.Coins;                                       // maaltijd gekocht (herberg) of brood onderweg
+		}
+		else
+		{
+			bFood = false;
+			AddThought(TEXT("honger"), TEXT("geen brood in huis en geen geld"));
+		}
+	}
+	if (bFood)
+	{
+		State.Hunger = FMath::Clamp(State.Hunger + A->HungerOnStart, 0.f, 1.f);
+		if (A->HungerOnStart >= 0.3f)
+		{
+			State.LastMealHour = NowHour;
+		}
 	}
 	const float DutyScale = A->bDuty ? 2.f * UberIch : 1.f;
 	State.FactorCalm = FMath::Clamp(State.FactorCalm + A->CalmOnStart * DutyScale, 0.f, 1.f);
@@ -394,6 +541,16 @@ void UEWFeelingsComponent::MaybeImplicitMeal(float HourOfDay, double NowHour)
 	}
 	if (!((H >= 6.f && H < 9.f) || (H >= 11.5f && H < 13.5f) || bEvening))
 	{
+		return;
+	}
+	if (State.Bread > 0)
+	{
+		--State.Bread;                                           // tussendoor: een stuk brood uit de voorraad
+	}
+	else
+	{
+		State.LastMealHour = NowHour;                            // niet elke seconde opnieuw denken
+		AddThought(TEXT("honger tussendoor"), TEXT("geen brood in huis"));
 		return;
 	}
 	State.Hunger = FMath::Clamp(State.Hunger + ImplicitMealGain, 0.f, 1.f);
@@ -808,6 +965,7 @@ void UEWFeelingsComponent::SimulateRoutine(double StartHour, double Hours, doubl
 	{
 		R->EnsureOptions();
 	}
+	TGuardValue<bool> SimGuard(bSimulating, true);
 	const FEWFeelingsState Saved = State;
 	const FName SavedActivity = CurrentActivity, SavedZone = CurrentZone, SavedCompany = CurrentCompany;
 	const double SavedStart = ActivityStartHour;
@@ -961,9 +1119,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCFeelCommand(
 			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s: mood %.2f (%s), energy %.2f (%s), bezig: %s, dopamine %.2f (x%.2f), tempo x%.2f, zin: %s, persoonlijkheid %.2f/%.2f/%.2f"),
 				*Name, S.Mood, UEWFeelingsComponent::MoodLabel(S.Mood), S.AxisEnergy, UEWFeelingsComponent::EnergyLabel(S.AxisEnergy),
 				Fe->GetCurrentActivity().IsNone() ? TEXT("onderweg") : *Fe->GetCurrentActivity().ToString(), Fe->LastDopamine, Fe->LastFactor, Fe->GetWalkSpeedScale(), *Fe->GetLineKey(), Fe->MoodBase, Fe->UberIch, Fe->CalmBase);
-			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f"), *Name,
+			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   needs fullness %.2f energy %.2f wonder %.2f joy %.2f calm %.2f | brood %d, stuivers %d"), *Name,
 				Fe->GetNeed(EEWNeed::Fullness), Fe->GetNeed(EEWNeed::NeedEnergy), Fe->GetNeed(EEWNeed::Wonder), Fe->GetNeed(EEWNeed::Joy),
-				Fe->GetNeed(EEWNeed::NeedCalm));
+				Fe->GetNeed(EEWNeed::NeedCalm), Fe->GetBread(), Fe->GetCoins());
 			UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s:   factoren hunger %.2f rest %.2f calm %.2f company %.2f new %.2f make %.2f warmte %.2f veilig %.2f aanzien %.2f joyvoorraad %.2f"),
 				*Name, S.Hunger, S.Rest, S.FactorCalm, S.Company, S.NewThings, S.Make, S.Warmth, S.Safety, S.Esteem, S.JoyStock);
 			TArray<FEWDopamineMemory> Mem = S.Memory;

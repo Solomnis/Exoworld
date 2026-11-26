@@ -406,7 +406,8 @@
 (AEWSeat-ligplek, SeatTag, ApproachOffset); alle 16 bewoners met een bedstee liggen er 's avonds in (echt liggend sinds de T-pose-fix in de Kimodo-retarget). Nieuw: `ew.NavCheck <x> <y> <z>`, `ew.CamNPC`. **Volgende:** lighouding
 in beeld bijstellen (BED_PELVIS/BED_YAW in setup_hattem_deco.py), dan instap met MotionBricks; daarna roadmap: behoeftes
 met voorwerpen (brood).
-Open vragen voor de gebruiker: mocap-pakketten kopen?
+Nieuw (2026-11-26): NPC's hebben brood en stuivers, kopen brood, eten een broodje (in de hand), verdienen loon;
+gedachtenlogboek (`ew.NPCThoughts`, Saved/EWGedachten.json). Open vragen voor de gebruiker: mocap-pakketten kopen?
 
 **Stand 2026-11-25 (sessie 45, MotionBricks):** MotionBricks werkt lokaal (C:/ExoTools/motionbricks, `motionbricks_make.py`)
 en de keten tot de mannequin werkt (`AS_KM_mb_test_walk`). Alle 25 bewoonde huizen hol + ingericht, Markt 52 fps.

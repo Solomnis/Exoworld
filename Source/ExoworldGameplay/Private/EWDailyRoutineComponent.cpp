@@ -768,7 +768,10 @@ void UEWDailyRoutineComponent::StartActivity()
 				Stops[ActiveStop].SeatedUpShift);
 		}
 	}
-	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh)
+	// eten zonder brood in huis en zonder geld (2026-11-26): geen brood in de hand
+	const UEWFeelingsComponent* Fe = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
+	const bool bNoFood = Fe && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Activity == TEXT("Eten") && !Fe->HasFood();
+	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh && !bNoFood)
 	{
 		const FEWRoutineStop& Stop = Stops[ActiveStop];
 		const FName Hand = bSeated && !Stop.SeatedPropSocket.IsNone() ? Stop.SeatedPropSocket : Stop.PropSocket;

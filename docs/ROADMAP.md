@@ -1919,6 +1919,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       het brood raakt op); moe -> naar zijn eigen bed -> gaan liggen -> slapen -> opstaan. (3) De gevoelens-component
       (stap 3, ChooseStop) kiest het doel; de keten voert het uit. Vervangt het "tussendoor eten" (bImplicitMeals).
       (4) Inventaris/geld per NPC (klein), kramen met voorraad.
+      *(2026-11-26, stap 1 gedaan: `FEWFeelingsState::Bread/Coins` (bewaard); Kopen = 1 stuiver -> 1 brood (max 4 in huis),
+      Eten = brood uit de voorraad of een stuiver (herberg), anders geen vulling + gedachte; tussendoor eten kost een brood;
+      werk levert 2 stuivers loon. Broodje (props_1535.py SM_Prop_Broodje) in de linkerhand bij Eten, hand naar de mond
+      (AS_MF_drink_from_cup), niet als hij niets te eten heeft. `ew.NPCFeel` toont brood/stuivers.
+      `docs/lookdev/eten_broodje_v1.jpg`. Volgende: eigen bijt-animatie (Kimodo), thuis aan tafel eten (binnen i.p.v.
+      voor de deur), elke NPC een Kopen-moment bij de broodkraam/bakker als de voorraad laag is (ChooseStop), het
+      broodje kleiner laten worden.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "npc's ook een compleet ecosysteem van jagen, verzamelen, klaarmaken van
       materialen, daarvan een product maken, product verkopen en van dat product weer verder tot iets komen wat weer
       genuttigd kan worden of gebruikt wordt")* **Economie met productieketens (levend ecosysteem):** goederen bestaan echt
@@ -1955,6 +1962,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       behoefte en wat ontbreekt; per soort geteld (`Saved/EWGedachten.json` + console `ew.NPCThoughts`). (2) Later met
       het taalmodel: vrije gedachten ("ik wou dat er een badhuis was"), samengevat. (3) Claude leest de lijst bij elke
       sessie (meest genoemd eerst) en zet nuttige, bij 1535 passende punten in de roadmap (met "(uit gedachtenlogboek)").
+      *(2026-11-26, stap 1 gedeeltelijk: `UEWFeelingsComponent::AddThought` + `ew.NPCThoughts` + Saved/EWGedachten.json;
+      gedachten nu bij honger zonder brood/geld en kopen zonder geld. Nog: andere behoeftes (warmte, gezelschap, nieuw)
+      en ontbrekende plekken/beroepen.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "laat npc's ook zelf hun route bepalen ik zie dat ze een voor geprogrammeerde
       route lopen")* **Zelf de route bepalen:** nu lopen NPC's via vaste tussenpunten (FEWRoutineStop::Via) omdat de navmesh
       alleen rond elke NPC bestaat (30-100 m). Plan: (1) een stratengraaf van Hattem (uit het padmasker/blockout: straten,
