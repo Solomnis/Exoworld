@@ -17,6 +17,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Praatjes tussen NPC's (stap 1): A zegt iets naar gevoel/beroep, B antwoordt naar stemming (17 antwoorden, Qwen3 4B
   + nagekeken), gezelschap omhoog; ~10 per 3 speluren.
 - **Les:** met voorbeeldzinnen in de opdracht nam Qwen3 4B die vaak letterlijk over; die kopieën niet in de bank zetten.
+- Verfijnronde: eetlus, zucht, broodkraam toont voorraad, prijzen/oogsttijd, omzet bakker, koude start (NPC's meteen
+  op hun plek bij een nieuw spel).
+- **Les:** in versnelde dagtests (600x) komen verre lopers nooit aan; "maalt niet" was een testartefact. Eerst kijken
+  wáár een NPC is (`ew.NPCInfo <naam>`) voor je de keten verdenkt.
+- **Les:** een NPC binnen een gebouw neerzetten duwt hem het dak op; na TeleportTo de hoogte controleren.
 - **Les:** een warmtebron "links van de wacht" verdween in de muur van het poortgebouw: achter de wacht (stadskant) is
   bij poorten de veilige kant; altijd met een opname controleren.
 - **Les:** een klein model als eigen keurmeester is te mild; de laatste keuze met de hand doen.

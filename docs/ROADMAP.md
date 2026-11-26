@@ -1884,7 +1884,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       oogsttijd (dag 196-288, half juli - half oktober) 1 zak per stuk werk, de schuren beginnen met 400 zakken. Getest:
       mei geen oogst (graan blijft 400), augustus ~21 zakken per dag (met 6 per keer 126: veel te veel); ew.Economy toont
       prijs en oogsttijd. `ew.NPCInfo [naam]` toont nu namen en filtert.
-- [ ] **S** *(2026-11-26, economie)* De molenaar woont ~250 m (route) van de molen en is ~1,5 speluur onderweg (bij
+- [x] **M** *(2026-11-26, verfijnronde)* Nieuw spel: NPC's begonnen op hun spawnplek (meest de Markt) en liepen eerst
+      50-250 m door de stad (de molenaar kwam pas om 8:20 bij de molen, hij woont er wél naast). Nu: zonder bewaarde plek
+      meteen naar de stop van het uur (navmesh-punt op de hoogte van de stop) en daar beginnen; ligt de stop binnen
+      (herberg, smidse, huis: de botsing duwde ze het dak op, 3-4 m hoog) dan terug en door de deur lopen.
+      Na 15 s: 71 % op de plek (was 19 %), niemand op een dak. `ew.NPCColdStart 0/1`; `ew.NPCInfo` toont ook de hoogte
+      van de stop.
+- [x] **S** *(2026-11-26, economie; opgelost door de koude start hierboven)* De molenaar woont ~250 m (route) van de molen en is ~1,5 speluur onderweg (bij
       tempo 30); in snelle dagtests (600x) komt hij nooit aan en maalt hij niet. Woning bij de Molentoren
       (bewoners.json) of de molen als werkplaats met slaapplek.
 - [x] **S** *(2026-11-26, economie)* De bakker krijgt geen stuivers als iemand brood koopt (geld verdwijnt); omzet naar

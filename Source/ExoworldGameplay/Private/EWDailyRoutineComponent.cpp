@@ -149,6 +149,9 @@ int32 UEWDailyRoutineComponent::FindStopForHour(float Hour, int32 Weekday) const
 	return Best != INDEX_NONE ? Best : Latest != INDEX_NONE ? Latest : AnyLatest;
 }
 
+static TAutoConsoleVariable<int32> CVarEWNPCColdStart(TEXT("ew.NPCColdStart"), 1,
+	TEXT("Nieuw spel zonder bewaarde plek: NPC's beginnen meteen bij de stop van het uur (1) of lopen vanaf hun spawnplek (0)."));
+
 void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
@@ -171,7 +174,39 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 			return;
 		}
 		bStarted = true;
-		RestoreFromPopulation(Hour, Day);
+		if (!RestoreFromPopulation(Hour, Day) && CVarEWNPCColdStart.GetValueOnGameThread())
+		{
+			// nieuw spel (geen bewaarde plek): meteen op de stop van dit uur, niet eerst vanaf de spawnplek (de Markt)
+			// door de hele stad lopen (2026-11-26: om 6:20 liepen veel NPC's nog 50-200 m naar huis, de molenaar
+			// kwam pas om 8:20 bij de molen)
+			const int32 W = FindStopForHour(Hour, TW ? TW->GetWeekday() : -1);
+			if (Stops.IsValidIndex(W))
+			{
+				// het navmesh-punt alleen als het op de hoogte van de stop ligt: anders koos de projectie soms een dak boven
+				// de stop (test 2026-11-26: smidsknecht 3 m boven de smid, buurvrouw op een dak)
+				FVector Goal;
+				const float Half = GetOwner()->GetSimpleCollisionHalfHeight();
+				const bool bNav = ProjectStop(W, Goal) && FMath::Abs(Goal.Z + Half - Stops[W].Location.Z) < 150.f;
+				const FVector At = bNav ? Goal + FVector(0.f, 0.f, Half) : Stops[W].Location;
+				const FVector From = GetOwner()->GetActorLocation();
+				TeleportTo(At, GetOwner()->GetActorRotation());
+				if (GetOwner()->GetActorLocation().Z - At.Z > 150.f)
+				{
+					// binnen in een gebouw neergezet duwt de botsing hem omhoog, het dak op (test 2026-11-26: waard en
+					// meid in de herberg op 3,8 m): terug naar de spawnplek en gewoon door de deur naar binnen lopen
+					TeleportTo(From, GetOwner()->GetActorRotation());
+					UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %s ligt binnen, loopt erheen"), *GetOwner()->GetName(), *Stops[W].Activity.ToString());
+				}
+				else
+				{
+					ActiveStop = W;
+					Route.Reset();
+					ViaIndex = 0;
+					Arrive();
+					UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint bij %s"), *GetOwner()->GetName(), *GetActivity().ToString());
+				}
+			}
+		}
 	}
 
 	const int32 Weekday = TW ? TW->GetWeekday() : -1;
@@ -1704,8 +1739,8 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCInfoCommand(
 			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s (%s): beweging tikt %d, modus %d, bezig %d, alleen lus %d"), *It->GetName(), *Speaker,
 				MC && MC->IsComponentTickEnabled() ? 1 : 0, MC ? static_cast<int32>(MC->MovementMode.GetValue()) : -1, R->IsDoingActivity() ? 1 : 0,
 				R->IsAnimSingle() ? 1 : 0);
-			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s (%s): op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(), *Speaker,
-				*It->GetActorLocation().ToCompactString(), *R->GetActivity().ToString(), FVector::Dist2D(It->GetActorLocation(), Target),
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s (%s): op %s, %s (stop z %.0f), nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(), *Speaker,
+				*It->GetActorLocation().ToCompactString(), *R->GetActivity().ToString(), Target.Z, FVector::Dist2D(It->GetActorLocation(), Target),
 				It->GetVelocity().Size2D(), AI ? TEXT("ja") : TEXT("nee"), AI ? static_cast<int32>(AI->GetMoveStatus()) : -1,
 				R->HasArrived() ? TEXT("aangekomen") : TEXT("onderweg"), R->IsOffWorld() ? TEXT(", zweefstand") : TEXT(""),
 				Look ? Look->GetAnimDetail() : -1);
