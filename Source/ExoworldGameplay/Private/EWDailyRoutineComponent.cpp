@@ -461,8 +461,8 @@ void UEWDailyRoutineComponent::SkipUselessVia()
 	}
 }
 
-// standaard uit (test 2026-11-26: met routes kwamen 25 i.p.v. 29 NPC's in een ochtend aan; ~25 tussenpunten onbereikbaar)
-static TAutoConsoleVariable<int32> CVarEWNPCStreetRoutes(TEXT("ew.NPCStreetRoutes"), 0,
+// aan (2026-11-26): na de opstart-fix 0 overgeslagen, 55 tussenpunten gehaald; de vastlopers lagen niet aan de routes
+static TAutoConsoleVariable<int32> CVarEWNPCStreetRoutes(TEXT("ew.NPCStreetRoutes"), 1,
 	TEXT("1 = NPC's zoeken zelf een route over de stratengraaf als een stop geen eigen tussenpunten heeft (2026-11-26)."));
 
 void UEWDailyRoutineComponent::BuildRoute()
@@ -1051,8 +1051,11 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		break;
 	default:
 		MoveRequestID = MAX_uint32;
-		if (OnVia() && Route.Num() > 0 && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.Num() == 0)
+		FNavLocation OnNavHere;
+		if (OnVia() && Route.Num() > 0 && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.Num() == 0 && Nav
+			&& Nav->ProjectPointToNavigation(From, OnNavHere, FVector(50.f, 50.f, 250.f)))
 		{
+			// (alleen als hij zelf al op de navmesh staat: bij het opstarten is die er nog niet en ging tussenpunt 0 verloren)
 			// tussenpunt van een eigen route (stratengraaf) onbereikbaar, bv. een moderne straat door een huis van 1535:
 			// overslaan en naar het volgende (2026-11-26)
 			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: tussenpunt %d %s onbereikbaar, overgeslagen"), *GetOwner()->GetName(), ViaIndex,

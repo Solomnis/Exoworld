@@ -147,6 +147,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   voor schetsen/controleren; generators blijven de bron. Willekeurige Python -> nooit op de allow-lijst.)*
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-11-26, ochtendtest routes)* Vaste vastlopers, ook zonder eigen routes: tolgaarder start op 7 m hoogte
+      (geen navmesh, 70x "geen pad"), poortwachter Hoenwaard vindt geen pad naar zijn wachtplek (5339,-12342), koster
+      blijft 35 m voor de kerk stilstaan, weduwe komt haar huis niet uit voor Kopen ("staat stil tijdens het lopen").
 - [ ] **S** *(2026-11-25, bedstee)* Binnenmeubilair telt niet meer mee voor de navmesh: NPC's kunnen door tafels lopen.
       Beter: inrichting (hattem_houses.py interior_dress) met een vrij looppad van deur naar bedstee, dan weer aanzetten.
 - [ ] **S** *(2026-11-25, bedstee)* Buiten-beeld-verplaatsen is een noodgreep: navmesh-eilanden (binnenplaats koster
@@ -1989,6 +1992,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       Onbereikbare tussenpunten worden overgeslagen. Ochtendtest: met routes 25 van 35 aangekomen, zonder 29: nog niet
       goed genoeg. Volgende: de overgeslagen punten in kaart brengen (log met plek), hoogte via de navmesh i.p.v. een
       lijntest (bomen/daken), knopen alleen op beloopbare grond (padmasker/landmask), dan opnieuw vergelijken.)*
+      *(2026-11-26, stap 2b: de "onbereikbare" punten waren tussenpunt 0 bij het opstarten (navmesh nog niet klaar);
+      overslaan nu alleen als de NPC zelf op de navmesh staat -> 0 overgeslagen, 55 gehaald in een ochtend. Routes staan
+      AAN. Nog: Via-lijsten uit setup_npcs.py weghalen (gehuchten/Dorppoort), test "andere dag andere straat".)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Non-verbaal gedrag en veel animatie-varianten (realistisch):** "de behoeftes
       van npc's uitgedrukt in non-verbaal gedrag, maak meerdere soorten mogelijke animaties per emotie of gedraging of om
       iets uit te voeren zodat het niet iedere keer hetzelfde is, wees ook kritisch ... de tot nu toe zelf gemaakte
