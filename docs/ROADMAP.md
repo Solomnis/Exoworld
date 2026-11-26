@@ -1941,7 +1941,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [x] **M** *(2026-11-26, herberg; klaar: `tavern_dress()` in hattem_houses.py: brandende schouw, 2 tafels met banken, kan en kroes, 3 tonnen; `docs/lookdev/herberg_binnen_v1.jpg`)* De herberg is van binnen kaal (lemen muren, aarden vloer, niets erin): tafels met
       banken, tap/tonnen, schouw, kannen en kroezen (hattem_houses.py: eigen dress voor de herberg).
 
-- [ ] **S** *(2026-11-26, koude start)* Wie een stop binnen heeft (herberg, smidse, huis) loopt bij een nieuw spel vanaf
+- [x] **S** *(2026-11-26, koude start; klaar: buitenpunt van de NavLink waarvan het binnenpunt het dichtst bij de stop ligt (12 m); 13 van 13 vanaf de voordeur, na 30 s 94 % op de plek, de rest ~4,5 m ervandaan)* Wie een stop binnen heeft (herberg, smidse, huis) loopt bij een nieuw spel vanaf
       de spawnplek (Markt) erheen: de dienstmeid was na 60 s nog 40 m van de herberg. Beter: neerzetten bij het
       buitenpunt van de eigen voordeur (NavLink) en dan naar binnen lopen.
 

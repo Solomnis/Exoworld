@@ -1,4 +1,5 @@
 #include "EWDailyRoutineComponent.h"
+#include "Navigation/NavLinkProxy.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Containers/Ticker.h"
 #include "Camera/CameraComponent.h"
@@ -233,9 +234,27 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 				if (GetOwner()->GetActorLocation().Z - At.Z > 150.f)
 				{
 					// binnen in een gebouw neergezet duwt de botsing hem omhoog, het dak op (test 2026-11-26: waard en
-					// meid in de herberg op 3,8 m): terug naar de spawnplek en gewoon door de deur naar binnen lopen
-					TeleportTo(From, GetOwner()->GetActorRotation());
-					UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %s ligt binnen, loopt erheen"), *GetOwner()->GetName(), *Stops[W].Activity.ToString());
+					// meid in de herberg op 3,8 m): bij de eigen voordeur neerzetten (buitenpunt van de NavLink waarvan het
+					// binnenpunt het dichtst bij de stop ligt) en naar binnen lopen; geen deur in de buurt -> spawnplek
+					FVector Door = From;
+					float Best = FMath::Square(1200.f);
+					for (TActorIterator<ANavLinkProxy> L(GetWorld()); L; ++L)
+					{
+						const FTransform& LT = L->GetActorTransform();
+						for (const FNavigationLink& Link : L->PointLinks)
+						{
+							const FVector In = LT.TransformPosition(Link.Right), Out = LT.TransformPosition(Link.Left);
+							const float D = FVector::DistSquared(In, Stops[W].Location);
+							if (D < Best)
+							{
+								Best = D;
+								Door = Out + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight() + 10.f);
+							}
+						}
+					}
+					TeleportTo(Door, GetOwner()->GetActorRotation());
+					UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %s ligt binnen, loopt erheen (%s)"), *GetOwner()->GetName(), *Stops[W].Activity.ToString(),
+						Door.Equals(From) ? TEXT("vanaf de spawnplek") : TEXT("vanaf de voordeur"));
 				}
 				else
 				{
