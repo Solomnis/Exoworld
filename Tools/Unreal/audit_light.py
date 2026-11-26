@@ -29,7 +29,9 @@ ELEV = (8, 20, 35, 50, 65)
 AZ_STEP = 15
 REACH = 30.0
 HEIGHTS = (1.2, 2.0)
-GRID = (-0.3, 0.0, 0.3)          # fractie van lengte/breedte
+GRID = (-0.3, 0.0, 0.3)
+# --only 006502,006127: alleen deze huizen, elk lek in het log met plek in huis-assen (u langs de lengte, v dwars)
+ONLY = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else set()          # fractie van lengte/breedte
 
 meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
 raw = (TERRAIN / f"heightmap_{meta['width_px']}x{meta['height_px']}.r16").read_bytes()
@@ -85,7 +87,7 @@ def openings(actors):
             t = p["t"]
             # Blender (m, Y naar voren) -> Unreal-lokaal (cm, Y gespiegeld bij FBX-import)
             c = tf.transform_location(unreal.Vector(t[0] * 100.0, -t[1] * 100.0, t[2] * 100.0))
-            zc = c.z + (hcm / 2 if "Deur" in m else 0.0)
+            zc = c.z + hcm / 2                       # kozijn en deur: ankerpunt onderaan (v1 telde dat alleen bij deuren)
             # deur: de dagmaat is hoger dan het deurblad en de deur staat binnen open -> ruimer (+0,4 m)
             lst.append((unreal.Vector(c.x, c.y, zc), wcm / 2 + (40 if "Deur" in m else 0), hcm / 2 + (40 if "Deur" in m else 0)))
         out[hid] = lst
@@ -104,7 +106,7 @@ def main():
     rows, total_rays = [], 0
     for h in data["houses"]:
         hid = str(h["id"])[-6:]
-        if hid not in actors:
+        if hid not in actors or (ONLY and hid not in ONLY):
             continue
         cx, cy = h["center"]
         ang = math.radians(h["yaw_deg"])
@@ -114,6 +116,11 @@ def main():
         g0 = ground(cx, cy)
         eave = g0 + h.get("eave", 5.0)
         roof, wall, opening, pts, skipped = 0, 0, 0, 0, 0
+        if ONLY:
+            for o, hw_, hh in opens.get(hid, []):
+                ox, oy = o.x / 100.0 + ORIGIN_RD[0], ORIGIN_RD[1] - o.y / 100.0
+                unreal.log_warning(f"[EW] opening {hid}: u={(ox - cx) * ux + (oy - cy) * uy:+.2f} "
+                                   f"v={(ox - cx) * vx + (oy - cy) * vy:+.2f} z={o.z / 100.0 - g0:.2f} b/2={hw_:.0f} h/2={hh:.0f}")
         wall_h = []
         worst = None
         for fu in GRID:
@@ -168,6 +175,11 @@ def main():
                             else:
                                 wall += 1
                                 wall_h.append(zx)
+                                if ONLY:
+                                    pu_, pv_ = pu + du * t, pv + dv * t
+                                    side = ("voor/achter (u=%+.2f)" % pu_) if abs(abs(pu_) - hl) < 0.01 else ("zij (v=%+.2f)" % pv_)
+                                    unreal.log_warning(f"[EW] lek {hid}: {side} langs u={pu_:+.2f} v={pv_:+.2f} z={zx:.2f} m "
+                                                       f"(huis {2*hl:.1f} x {2*hw:.1f}, punt u={pu:+.2f} v={pv:+.2f} h={zh}, el {el} az {az})")
                                 if worst is None:
                                     worst = (p, el, az)
         if pts == 0:

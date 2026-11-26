@@ -10,7 +10,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   raam of deur (uit huizen_kit.json). Leerpunt: zonder insluit-test telden tuinen en straten onder overkragende gevels
   als "binnen" (77 -> 18 huizen na de strengere test).
 - Gevonden en opgelost: lichtspleet langs scheve kozijnen (feedback 20) -> kozijn op halve hoogte verankerd aan het
-  vervormingsveld + 12 cm ruimer. Nog open: naad in de hoek zijmuur/voorgevel, 16 huizen nalopen.
+  vervormingsveld + 12 cm ruimer.
+- De "16 huizen" bleken schijnlekken: de controle nam de kozijnhoogte verkeerd (ankerpunt onderaan, alleen bij deuren
+  meegeteld) -> lijnen door bovenlichten telden als muurlek. Ik had eerst op basis van de getallen een oorzaak geraden
+  (zoldering stopte 25 cm voor de gevel; wel verbeterd, maar niet de oorzaak) - pas camera op het lekpunt liet het zien.
+  Leerpunt: bij elk controlerapport eerst 2-3 meldingen in beeld bevestigen voordat er gerepareerd wordt.
+- Nu 4 huizen met 1-3 lijnen (kier dak/muur bij trapgevels).
 
 ## 2026-11-26 — Sessie 45 (vervolg 14): controle stadsmuur
 - Na de speelronde van de gebruiker (52 screenshots) afgesproken: eigen automatische controles + rondgang op spelerhoogte;

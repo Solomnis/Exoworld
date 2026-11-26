@@ -2541,7 +2541,9 @@ def interior_shell(p, c):
     else:
         p.box(LOAM, x0, x1, -hw + T, hw - T, -0.3, 0.03)                        # aangestampte leem
     gf = c.gf
-    p.box(OAK, x0, x1, -hw + T, hw - T, gf - 0.25, gf - 0.2)                    # plankenzoldering
+    # plankenzoldering tot in de voorgevel (2026-11-26, controle lichtlek: met x1 = 25 cm voor de gevel bleef een sleuf
+    # waardoor je de verdieping in en door de ramen boven naar buiten keek, lek op 2,0-2,6 m bij elke voorgevel)
+    p.box(OAK, x0, c.xf - 0.02, -hw + T, hw - T, gf - 0.25, gf - 0.2)
     n = max(2, int((x1 - x0) / 0.7))
     for i in range(n):                                                          # moerbalken/kinderbinten
         x = x0 + 0.35 + i * (x1 - x0 - 0.7) / max(n - 1, 1)

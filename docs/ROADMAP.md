@@ -151,8 +151,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 **Eerst (afspraak 2026-11-26, "hoe voorkomen we dit"):**
 - [ ] **H** Automatische controles: (a) ~~stadsmuur/poorten: lijnen langs de hele muur -> kieren en doorloopbare plekken~~
       **klaar 2026-11-26**: `Tools/Unreal/audit_wall.py` -> docs/audit/muur_<datum>.md (23 -> 0 kieren); (b) ~~lichtlek per huis~~ **gebouwd 2026-11-26**: `Tools/Unreal/audit_light.py` -> docs/audit/licht_<datum>.md
-      (punten binnen, lijnen in zonrichtingen, alleen punten die rondom door het eigen huis zijn ingesloten; 16 huizen
-      met lekken, vooral houten gevels op 2,1-2,8 m); lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
+      (punten binnen, lijnen in zonrichtingen, alleen punten die rondom door het eigen huis zijn ingesloten; `--only id`
+      logt elk lek in huis-assen). Na correcties (kozijnhoogte, insluiting) **4 huizen met 1-3 lijnen**: kier dak/muur
+      bij trapgevels (006590, 006693, 006553, 005965) -> nalopen. Geometrisch dus vrijwel dicht: de lichtbundels en
+      -vlekken binnen uit de feedback (17, 18, 44) zijn waarschijnlijk schaduw/Lumen-lekken (render), niet gaten ->
+      volgende stap: dezelfde plekken met `r.Shadow.Virtual` / Lumen-instellingen bekijken. lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
       deur/ramen/binnenkant; (d) hoogtekaart scannen op moderne rechte wegen/dijken. Uitvoer als rapport in docs/audit/.
 - [ ] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
       screenshots op volle resolutie, voor/na vergelijken; bij elke wijziging aan wereld/gebouwen draaien.
