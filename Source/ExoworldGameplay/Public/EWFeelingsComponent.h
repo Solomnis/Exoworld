@@ -374,6 +374,9 @@ private:
 	void MaybeChat();
 	/** Antwoord in een praatje naar de eigen stemming (zinnenbank antwoord_*). */
 	FString PickReply() const;
+	/** Groeten in het voorbijgaan: twee lopende NPC's dicht langs elkaar (2026-11-26). */
+	void MaybeGreetPassing();
+	double NextGreetTime = 0.0;
 	double NextChatTime = 0.0;
 	double ChatBusyUntil = 0.0;
 	double NextBarkTime = 0.0;

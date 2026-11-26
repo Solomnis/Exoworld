@@ -1012,6 +1012,75 @@ FString UEWFeelingsComponent::PickLine() const
 	return Line;
 }
 
+void UEWFeelingsComponent::MaybeGreetPassing()
+{
+	UWorld* World = GetWorld();
+	if (!World || CVarEWNPCChat.GetValueOnGameThread() <= 0 || bSimulating)
+	{
+		return;
+	}
+	const double T = World->GetTimeSeconds();
+	const AActor* Me = GetOwner();
+	if (T < NextGreetTime || Me->GetVelocity().SizeSquared2D() < FMath::Square(50.f))
+	{
+		return;
+	}
+	const TArray<FString>* Fixed = EWFeelLines::Lines.Find(TEXT("gewoon"));
+	if (!Fixed)
+	{
+		return;
+	}
+	TArray<FString> Greets;
+	for (const FString& L : *Fixed)
+	{
+		if (L.Contains(TEXT("dag")))
+		{
+			Greets.Add(L);
+		}
+	}
+	if (Greets.Num() < 2)
+	{
+		return;
+	}
+	const FVector Here = Me->GetActorLocation();
+	for (TActorIterator<APawn> It(World); It; ++It)
+	{
+		UEWFeelingsComponent* F = It->FindComponentByClass<UEWFeelingsComponent>();
+		if (!F || F == this || T < F->NextGreetTime || It->GetVelocity().SizeSquared2D() < FMath::Square(50.f)
+			|| FVector::DistSquared(It->GetActorLocation(), Here) > FMath::Square(250.f))
+		{
+			continue;
+		}
+		// niet iedereen groet iedereen: ~60 %, en dezelfde twee niet steeds opnieuw (90 s)
+		NextGreetTime = F->NextGreetTime = T + 90.0;
+		if (FMath::FRand() > 0.6f)
+		{
+			return;
+		}
+		// wie begint zegt geen "Ook goeiendag." (dat is een antwoord)
+		TArray<FString> Openers = Greets.FilterByPredicate([](const FString& G) { return !G.StartsWith(TEXT("Ook")); });
+		const FString Line = Openers.Num() ? Openers[FMath::RandRange(0, Openers.Num() - 1)] : Greets[0];
+		FString Reply = Greets[FMath::RandRange(0, Greets.Num() - 1)];
+		if (Reply == Line)
+		{
+			Reply = Greets[(Greets.IndexOfByKey(Line) + 1) % Greets.Num()];
+		}
+		State.Company = FMath::Clamp(State.Company + 0.04f, 0.f, 1.f);
+		F->State.Company = FMath::Clamp(F->State.Company + 0.04f, 0.f, 1.f);
+		const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+		if (Player && CVarEWNPCBarks.GetValueOnGameThread() && FVector::DistSquared(Player->GetActorLocation(), Here) < FMath::Square(1000.f))
+		{
+			if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+			{
+				Subtitles->ShowLine(SpeakerName, FText::FromString(Line));
+				Subtitles->ShowLine(F->SpeakerName, FText::FromString(Reply));
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] groet %s -> %s: \"%s\" / \"%s\""), *SpeakerName.ToString(), *F->SpeakerName.ToString(), *Line, *Reply);
+		return;
+	}
+}
+
 FString UEWFeelingsComponent::PickReply() const
 {
 	const FString Key = GetLineKey();
@@ -1064,7 +1133,12 @@ void UEWFeelingsComponent::MaybeChat()
 	{
 		return;
 	}
-	const FString Line = PickLine();
+	FString Line = PickLine();
+	if (Line.StartsWith(TEXT("Ook ")))
+	{
+		Line = Line.RightChop(4);   // "Ook goeiendag." als opening -> "goeiendag."
+		Line[0] = FChar::ToUpper(Line[0]);
+	}
 	FString Reply = Other->PickReply();
 	// op een groet ("Dag.", "Ook goeiendag.") volgt een groet terug, geen "Wat is er dan?" (test 2026-11-26)
 	TArray<FString> Words;
@@ -1230,6 +1304,7 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	MaybeImplicitMeal(TW->GetTimeOfDay(), Now);
 	MaybeBark();
 	MaybeChat();
+	MaybeGreetPassing();
 
 	double Elapsed = Now - State.LastHour;
 	if (Elapsed < -12.0)

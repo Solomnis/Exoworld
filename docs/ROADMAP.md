@@ -1852,7 +1852,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       hoofd draaien (look-at in de AnimBP).
 - [ ] **M** *(2026-11-26, praatjes)* Het antwoord hangt alleen van B's stemming af, niet van wat A zei (honger -> "Wat is
       er dan?" past, maar soms vreemd): antwoorden per onderwerp (A's sleutel x B's stemming) laten maken en nakijken.
-- [ ] **S** *(2026-11-26, praatjes)* Groeten in het voorbijgaan (twee lopende NPC's knikken/zeggen "Goeiendag").
+- [x] **S** *(2026-11-26, praatjes)* Groeten in het voorbijgaan (twee lopende NPC's knikken/zeggen "Goeiendag").
+      *(klaar: `MaybeGreetPassing`: lopend binnen 2,5 m, kans 60 %, hetzelfde paar niet binnen 90 s; groet + groet terug
+      uit de vaste groeten (opener nooit "Ook ..."), gezelschap +0,04; ondertitel binnen 10 m. Ochtendtest: 6 groeten in
+      2,5 speluur, bv. timmerman "Goeiendag." / varkenshoeder "Ook goeiendag.". Knikken nog niet (zie gebaar-punt).)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
