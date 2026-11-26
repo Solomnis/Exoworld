@@ -146,6 +146,50 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   *(2026-11-06: `docs/research/BLENDER_MCP.md`. Advies: later, en dan de officiële Blender Lab-server (5.1+), alleen
   voor schetsen/controleren; generators blijven de bron. Willekeurige Python -> nooit op de allow-lijst.)*
 
+### Feedback van de gebruiker 2026-11-26 (52 screenshots, `Saved/Feedback/2026-11-26/lijst.md`) — eerst doen
+Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
+**H — gaten, door muren lopen/kijken, dingen die "kapot" ogen:**
+- [ ] **H** Stadsmuur: kieren en naden tussen muurstukken en waar de muur tegen de poorten loopt (10, 15, 49); licht
+      door een punt van de muur (12); bij (47) loop je door de borstwering heen. -> muurstukken laten overlappen of
+      afsluiten aan de poorten, collision nalopen.
+- [ ] **H** Huizen van binnen: bij de deuropening kijk je door de muur naar buiten (16); bij vakwerk/houten huizen loopt de
+      muur door terwijl de deur open staat en kun je de deur niet dicht doen (19); scheve houten ramen/deuren laten een
+      zwarte kier zien omdat de stenen opening recht is (20); een scheve deur met een blok ervoor (13); huis waar je niet
+      in kunt (14); huis zonder voordeur (43); huis zonder ramen van binnen terwijl er buiten wel ramen zijn (41/42);
+      zon schijnt door de muur naar binnen (44).
+- [ ] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
+      vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
+- [ ] **H** Door dingen heen lopen: de hoefstal/travalje bij de smidse (36), handdoeken/was aan de lijn (21: ook geen
+      beweging), de borstwering (47). -> collision op props, wasgoed als doek (cloth) of in elk geval botsen.
+- [ ] **H** De hoogtekaart (AHN, nu) bevat moderne autowegen/dijklichamen buiten de stad (50): voor 1535 wegpoetsen.
+- [ ] **H** Een weg loopt door het water (1).
+**M — interactie die de speler verwacht:**
+- [ ] **M** Zitten op bankje (11) en krukje (24); de haard gebruiken (25: warmen, koken); eten uit de pot met animatie
+      en een pot die leger wordt als speler/NPC's eten (27); vis kopen (33: kopen van kramers in het algemeen); praten
+      met NPC's (40: nu alleen poortwachter/tolgaarder); de poortwachter reageert niet als je de tol niet betaalt (7).
+- [ ] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
+**M — NPC's:**
+- [ ] **M** Handen in de animaties staan niet goed en daardoor ogen bewegingen en lopen onnatuurlijk (31, 32).
+- [ ] **M** Mond beweegt niet bij praten (34): lipsync/kaakbeweging bij ondertitels.
+- [ ] **M** Kramers blijven handgebaren maken terwijl ze niets zeggen (35): verkoop-lussen rustiger, gebaren alleen bij
+      een praatje/klant.
+- [ ] **M** Smid: hij slaat in de lucht/op een ton, het aambeeld mist (37); hij is nooit klaar en doet alleen slaan (38):
+      werklus met meer stappen (vuur oprakelen, blaasbalg, afkoelen in de bak, product wegleggen) en een eind.
+**M — gebouwen en dingen die onaf zijn:**
+- [ ] **M** Huis bij de brug (Dijkpoort-buiten): hout steekt door het raam, het raam is niet doorzichtig (2); de
+      houtopslag aan de zijkant heeft geen deur (3); de slagboom staat verkeerd gedraaid (4).
+- [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
+- [ ] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
+- [ ] **M** Glas-in-lood in de waterbak (9: verkeerd materiaal op het water van de drinkbak).
+- [ ] **M** Vierkante gaten in de kerktoren (46: steigergaten? te groot/te regelmatig).
+- [ ] **M** Kanonnen zien er raar en onaf uit (48).
+- [ ] **M** "Dit huis is leeg" (39, bij de herberg): huizen zonder inrichting nalopen (rol-huizen zonder interior).
+- [ ] **M** Gewassen van de boeren zijn minimaal (51); de boeren kunnen niet in hun huis (52: boerderijen hol maken,
+      deur + NavLink).
+**L — wereld:**
+- [ ] **L** Geen brug naar de Dikke Tinne en niemand woont/werkt er (28).
+- [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
+
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 - [ ] **S** *(2026-11-26, ochtendtest routes)* Vaste vastlopers, ook zonder eigen routes: tolgaarder start op 7 m hoogte
       (geen navmesh, 70x "geen pad"), poortwachter Hoenwaard vindt geen pad naar zijn wachtplek (5339,-12342), koster
