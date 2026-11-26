@@ -51,7 +51,7 @@ MARKT_ANIMS = [
 ]
 VEGEN_ANIM = f"{MF}/AS_MF_sweep_floor"
 SLAAP_ANIM = "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_slapen_lus_00L"
-SLAAP_TERUG, SLAAP_OP = -45.0, 64.0   # cm: de bedstee in (achteruit) en op de matras (2026-11-26, in beeld bijstellen)   # liggen in de bedstee (Kimodo, 2026-11-25)
+SLAAP_TERUG, SLAAP_OP = 0.0, 64.0   # cm: de bedstee in (achteruit) en op de matras (2026-11-26, in beeld bijstellen)   # liggen in de bedstee (Kimodo, 2026-11-25)
 # Open ruimtes (roadmap "NPC-routines open ruimtes", 2026-11-20): werk met wat er is (geen echte zaag-, schiet- of
 # wied-animaties): bukken = wieden/voeren/stenen pakken, vegen met een schop = mortel mengen/mest scheppen, de
 # smidsslag op de zaagbok = timmeren; schieten ontbreekt (kruisboog/handboog), de schutters wijzen en kijken.

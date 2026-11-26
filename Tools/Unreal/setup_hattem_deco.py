@@ -22,7 +22,7 @@ DECO_JSON = REPO / "Art/Terrain/Hattem_1535/huizen_deco.json"
 MAP = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 PREFIX = "HuisDeco_"
 BED_PELVIS = 76.0      # cm boven de vloer: matras 64 + bekken (slaaplus AS_KM_slapen_lus_00L)
-BED_YAW = 0.0          # graden: de slaaplus ligt dwars op de kijkrichting -> yaw van de bedstee = lichaam langs de bedstee (beeld 2026-11-25: bij 90 lag ze de diepte in)
+BED_YAW = -90.0        # (beeld 2026-11-26: bij 90 lag het hoofd links in het zijschot, het kussen ligt rechts) graden: AS_KM_slapen_lus_00L ligt langs de kijkrichting (hoofd +46 cm voor, voeten -60..-77 cm achter het bekken, gemeten 2026-11-26) -> 90 = langs de bedstee; -90 = hoofd aan de andere kant
 FOLDER = "Blockout/HuisDeco"
 MAX_DZ = 50.0          # cm
 

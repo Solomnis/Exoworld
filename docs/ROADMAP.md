@@ -151,9 +151,12 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
       Beter: inrichting (hattem_houses.py interior_dress) met een vrij looppad van deur naar bedstee, dan weer aanzetten.
 - [ ] **S** *(2026-11-25, bedstee)* Buiten-beeld-verplaatsen is een noodgreep: navmesh-eilanden (binnenplaats koster
       006430) opsporen met ew.NavCheck over alle huizen en de oorzaak (hoe kwam hij erop?) wegnemen.
-- [ ] **S** *(2026-11-26, bedstee)* Lighouding: ze ligt nu op de matras (`docs/lookdev/bedstee_liggen_v2.jpg`), maar
+- [x] **S** *(2026-11-26, bedstee)* Lighouding: ze ligt nu op de matras (`docs/lookdev/bedstee_liggen_v2.jpg`), maar
       opgerold tegen de achterwand en met het hoofd aan de kant zonder kussen. Kussen-kant kiezen (BED_YAW 180 + teken
       SLAAP_TERUG omdraaien), SLAAP_TERUG/SLAAP_OP fijnstellen, een rustiger slaapclip (rug/zij, niet opgerold).
+      *(Verfijnronde 2026-11-26: gemeten in de clip: lichaam langs de kijkrichting (hoofd +46 cm, voeten -60..-77 cm) ->
+      BED_YAW -90, SLAAP_TERUG 0: langs de bedstee, hoofd op het kussen (`docs/lookdev/bedstee_liggen_v3.jpg`). Nog
+      open: een rustiger slaapclip (minder opgerold), iets lager op de matras.)*
 - [x] **M** *(2026-11-26, Kimodo)* Alle Kimodo-clips opnieuw door bvh_to_fbx.py + setup_kimodo_retarget.py --force:
       vóór de T-pose-fix was beeld 0 de referentiehouding, dus bukken/knielen op beeld 0 kwam rechtop uit de retarget
       (schoffelen_02L hoofd 152 cm, het origineel 92 cm). Werk-lussen opnieuw beoordelen.
