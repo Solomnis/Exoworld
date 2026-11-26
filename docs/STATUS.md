@@ -22,6 +22,13 @@
   elkaar, handgebaar + knik), lopende NPC's groeten elkaar; gezelschap omhoog (`ew.NPCChat 0/1/2`, log `[EW] praatje`).
 - **Warmte buiten:** vuurkorf achter elke poortwacht, voetstoof naast elke kramer (tag EW_Warmte); NPC's warmen er op.
 - **Gedachtenlogboek** ook voor kou/eenzaam/verveeld (1x per speldag, met namen): zo kwamen praatjes en warmte op de lijst.
+- **Alle 244 huizen van binnen:** bewoonde huizen een brandende schouw, de 214 andere een koude (geen licht). Markt 60 fps.
+- **Economie:** broodmanden op de kramen tonen de voorraad, broodprijs naar de voorraad, oogst alleen in de oogsttijd,
+  de bakker krijgt de omzet (`ew.Economy [brood]`).
+- **Koude start:** bij een nieuw spel staan NPC's meteen op de stop van het uur (binnen: lopen erheen) (`ew.NPCColdStart`).
+- **Fakkels:** NPC's dragen 's nachts buiten lopend een fakkel (`ew.NPCTorch`); eigen eetlus en zuchtgebaar (Kimodo).
+- **Zinnen per situatie** (regen/nacht/werk/markt/thuis) + weerfilter; binnen = dak boven de NPC.
+- Testhulp: `ew.CamFollow <naam>` (meelopende camera), `ew.NPCInfo [naam]` (met naam en stophoogte).
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.

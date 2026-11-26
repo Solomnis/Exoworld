@@ -17,6 +17,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Praatjes tussen NPC's (stap 1): A zegt iets naar gevoel/beroep, B antwoordt naar stemming (17 antwoorden, Qwen3 4B
   + nagekeken), gezelschap omhoog; ~10 per 3 speluren.
 - **Les:** met voorbeeldzinnen in de opdracht nam Qwen3 4B die vaak letterlijk over; die kopieën niet in de bank zetten.
+- Alle huizen van binnen (koude schouw voor onbewoonde), NPC-fakkels 's nachts, ew.CamFollow, situatiezinnen.
+- **Les:** een vaste camera is ongeschikt voor lopende NPC's (eruit of ertegenaan): meelopende camera.
+- **Les:** afstandsregels (fakkel aan binnen 50 m) meten vanaf de camera, niet vanaf het lijf van de speler.
 - Verfijnronde: eetlus, zucht, broodkraam toont voorraad, prijzen/oogsttijd, omzet bakker, koude start (NPC's meteen
   op hun plek bij een nieuw spel).
 - **Les:** in versnelde dagtests (600x) komen verre lopers nooit aan; "maalt niet" was een testartefact. Eerst kijken
