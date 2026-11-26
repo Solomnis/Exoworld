@@ -10,6 +10,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   en een filter blijft ~1 op 4 zinnen goed. Uitslag in `docs/research/NPC_TAALMODEL.md`; keuze aan de gebruiker.
 - Keuze gebruiker: zinnenbank met Qwen3 4B. 28 beroepen + algemeen x 11 gevoelens, ~2500 kandidaten, 388 met de hand
   gekozen in `Config/EWZinnenBank.json`; spel kiest eerst eigen beroep (PIE-test Hattem werkt).
+- Verfijnronde: gedachtenlogboek ook voor kou/eenzaam/verveeld (1x per speldag per NPC), met NPC-namen. Wintertest:
+  bijna iedereen eenzaam en de buitenwerkers koud -> onderling praten en warmte buiten zijn de grootste wensen.
 - **Les:** een klein model als eigen keurmeester is te mild; de laatste keuze met de hand doen.
 - **Les:** voorbeeldzinnen in de opdracht maken kleine modellen eentonig (alles met "gij"); ze kopiëren de vorm, niet de toon.
 

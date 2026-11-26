@@ -1828,6 +1828,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
       zinnen eruit in `Config/EWZinnenBank.json` (`ew.ReloadGevoelensZinnen`).
 
+- [ ] **S** *(2026-11-26, gedachtenlogboek)* Er loopt een Visvrouw rond zonder eigen zinnen in de zinnenbank: haar
+      (en andere rollen uit bewoners.json die ontbreken) toevoegen aan `npc_zinnenbank.py` en nakijken.
+- [ ] **M** *(2026-11-26, uit gedachtenlogboek)* Warmte buiten: vuurkorf bij de poortwachten en de markt (NPC's warmen
+      er zich, warmte-bron in UEWFeelingsComponent), wintermantels voor wie buiten werkt.
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
@@ -2008,6 +2013,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-26, stap 1 gedeeltelijk: `UEWFeelingsComponent::AddThought` + `ew.NPCThoughts` + Saved/EWGedachten.json;
       gedachten nu bij honger zonder brood/geld en kopen zonder geld. Nog: andere behoeftes (warmte, gezelschap, nieuw)
       en ontbrekende plekken/beroepen.)*
+      *(2026-11-26, verfijnronde: ook kou (buiten, nat of droog), eenzaam en verveeld, per soort hoogstens 1x per speldag
+      per NPC; namen zoals boven de ondertitel. Wintertest (dag 20, 16 uur, 600x): 31x "eenzaam | niemand om mee te
+      praten", 30x "koud | buiten, geen vuur of warme plek onderweg" -> sterkste wensen: **NPC's praten onderling** en
+      warmte buiten (vuurkorf bij de poortwacht, mantels).)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "laat npc's ook zelf hun route bepalen ik zie dat ze een voor geprogrammeerde
       route lopen")* **Zelf de route bepalen:** nu lopen NPC's via vaste tussenpunten (FEWRoutineStop::Via) omdat de navmesh
       alleen rond elke NPC bestaat (30-100 m). Plan: (1) een stratengraaf van Hattem (uit het padmasker/blockout: straten,

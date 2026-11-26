@@ -188,14 +188,15 @@ void UEWFeelingsComponent::AddThought(const FString& Need, const FString& Missin
 	const FString Key = Need + TEXT(" | ") + Missing;
 	EWThoughts::FEntry& E = EWThoughts::GThoughtLog.FindOrAdd(Key);
 	++E.Count;
-	const FString Who = GetOwner()->GetName().Right(10);
+	// naam zoals boven de ondertitel (2026-11-26: de actornaam "BP_EW_NPC_C_UAID_..." zei niets)
+	const FString Who = SpeakerName.IsEmpty() ? GetOwner()->GetName().Right(10) : SpeakerName.ToString();
 	E.Who.Remove(Who);
 	E.Who.Add(Who);
 	if (E.Who.Num() > 5)
 	{
 		E.Who.RemoveAt(0);
 	}
-	UE_LOG(LogExoworld, Display, TEXT("[EW] gedachte %s: %s (%d keer)"), *GetOwner()->GetName(), *Key, E.Count);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] gedachte %s: %s (%d keer)"), *Who, *Key, E.Count);
 	const double Now = FPlatformTime::Seconds();
 	if (Now - EWThoughts::GLastWrite > 5.0)
 	{
@@ -730,6 +731,31 @@ void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
 	for (float* F : { &S.Hunger, &S.Rest, &S.FactorCalm, &S.Company, &S.NewThings, &S.Make, &S.Warmth, &S.Safety, &S.Esteem, &S.JoyStock })
 	{
 		*F = FMath::Clamp(*F, 0.f, 1.f);
+	}
+
+	// gedachtenlogboek (2026-11-26, verfijnronde): ook kou, eenzaamheid en verveling, met wat er in het spel ontbreekt;
+	// per soort hoogstens één keer per speldag per NPC
+	auto Think = [this](const TCHAR* Need, const TCHAR* Missing)
+	{
+		const double Now = GetNowHour();
+		double& Last = LastThoughtHour.FindOrAdd(FString(Need));
+		if (Last <= 0.0 || Now - Last >= 24.0)
+		{
+			Last = Now;
+			AddThought(Need, Missing);
+		}
+	};
+	if (S.Warmth < 0.15f && !(A && A->bIndoors))
+	{
+		Think(TEXT("koud"), Wet > 0.3f ? TEXT("nat buiten, geen schuilplek of mantel") : TEXT("buiten, geen vuur of warme plek onderweg"));
+	}
+	if (S.Company < 0.1f)
+	{
+		Think(TEXT("eenzaam"), TEXT("niemand om mee te praten (NPC's praten nog niet onderling)"));
+	}
+	if (S.NewThings < 0.1f)
+	{
+		Think(TEXT("verveeld"), TEXT("niets nieuws te zien of te doen in de stad"));
 	}
 
 	// ---- mood en energy (§3.2) ----

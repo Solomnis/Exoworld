@@ -246,6 +246,8 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 CoinsPerWork = 2;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 BreadStockMax = 4;
 	bool bSimulating = false;
+	/** Laatste speluur per soort gedachte (kou/eenzaam/verveeld): hoogstens één keer per speldag. */
+	TMap<FString, double> LastThoughtHour;
 	/** Bakt zelf brood (boer, bakker; Config/EWGevoelensZinnen.json "bakt_zelf"): voorraad vult thuis aan, koopt niet. */
 	bool bBakesOwnBread = false;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float ImplicitMealGain = 0.45f;
