@@ -906,8 +906,8 @@ void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
 	RefreshMoveSleep();
 }
 
-// uit (beoordeling 2026-11-26, docs/lookdev/gebaren_v1_afgekeurd.jpg): armen stijf opzij, gebaren niet zichtbaar
-static TAutoConsoleVariable<int32> CVarEWNPCGestures(TEXT("ew.NPCGestures"), 0,
+// aan (2026-11-26, docs/lookdev/gebaren_v3.jpg); v1/v2 waren fout door een oude AnimInstance (zie PlayGesture)
+static TAutoConsoleVariable<int32> CVarEWNPCGestures(TEXT("ew.NPCGestures"), 1,
 	TEXT("1 = NPC's maken af en toe een gebaar naar hun behoefte (gapen, armen wrijven, ...), 2026-11-26."));
 
 void UEWDailyRoutineComponent::MaybeGesture()
@@ -975,6 +975,13 @@ bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
 	}
 	SleepMovement(false);
 	SetAnimSingle(false);
+	// na SetAnimSingle(false) is er een nieuwe AnimInstance (AnimBP opnieuw): die opnieuw ophalen; de oude speelde het
+	// gebaar op een weggegooid exemplaar (2026-11-26: in beeld de verkoop-lus of de referentiehouding)
+	Anim = Character->GetMesh()->GetAnimInstance();
+	if (!Anim)
+	{
+		return false;
+	}
 	bGesturing = true;
 	Anim->PlaySlotAnimationAsDynamicMontage(Gesture, TEXT("DefaultSlot"), 0.35f, 0.35f, 1.f, 1);
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: gebaar %s"), *GetOwner()->GetName(), *Gesture->GetName());

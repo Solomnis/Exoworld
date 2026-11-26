@@ -2051,6 +2051,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(Root motion stond al uit (getest met force_root_lock: geen verschil). De uitkomst wisselt per run (verkoop-lus
       of de A-referentiehouding van het lijf): eerder de koppeling mannequin -> MetaHuman-lijf (UEWAppearanceComponent,
       detailniveau / pose kopiëren) dan de clip. Daar het volgende onderzoek beginnen.)*
+      *(OPGELOST 2026-11-26: PlayGesture haalde de AnimInstance op vóór SetAnimSingle(false), dat een nieuwe AnimBP-instantie
+      maakt: het gebaar speelde op een weggegooid exemplaar. Nu goed (`docs/lookdev/gebaren_v3.jpg`): gapen (hand voor de
+      mond), nek, koud (armen gekruist), honger (hand bij de buik), rekken (armen hoog), zucht (nauwelijks zichtbaar).
+      Weer AAN. Verfijnen: slappe handen/vingers bij "koud" (vuist/greep zoals kimodo_grip), zucht duidelijker (schouders,
+      hoofd), meer varianten.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,
