@@ -33,6 +33,17 @@
 
 // Roadmap "NPC's goedkoper op de game thread" (2026-11-23): CharacterMovement kostte op de Markt 2,6 ms voor 35 NPC's, terwijl
 // de meesten stilstaan. Staand bezig (aangekomen, niet zittend): de bewegingscomponent tikt niet; bij vertrek weer aan.
+/** Ziet de speler deze NPC? Het uiterlijk is een aangehangen MetaHuman (eigen mesh verborgen): die vragen (2026-11-26;
+ *  AActor::WasRecentlyRendered gaf altijd "niet gezien", dus noodgrepen gebeurden ook in beeld). */
+static bool IsSeen(const AActor* Actor, float Tolerance)
+{
+	if (const UEWAppearanceComponent* Look = Actor ? Actor->FindComponentByClass<UEWAppearanceComponent>() : nullptr)
+	{
+		return Look->WasRecentlyRendered(Tolerance);
+	}
+	return Actor && Actor->WasRecentlyRendered(Tolerance);
+}
+
 static TAutoConsoleVariable<bool> CVarEWNPCMoveSleep(TEXT("ew.NPCMoveSleep"), true,
 	TEXT("1 = CharacterMovement van NPC's staat stil terwijl ze staand bezig zijn (aan het werk, praten); 0 = altijd aan."));
 
@@ -166,6 +177,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	const int32 Weekday = TW ? TW->GetWeekday() : -1;
 	const int32 Wanted = ChooseStop(FindStopForHour(Hour, Weekday), Hour, Weekday);
 	MaybeSwitchActivityAnim();
+	MaybeGesture();
 	RefreshAnimSingle();
 
 	// Grond onder de voeten? Zo niet (World Partition: ver van de speler is het landschap niet geladen), dan de zweefstand.
@@ -283,7 +295,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		const FVector StuckAt = GetOwner()->GetActorLocation();
 		StuckSameSpot = FVector::Dist2D(StuckAt, LastStuckSpot) < 150.f ? StuckSameSpot + 1 : 1;
 		LastStuckSpot = StuckAt;
-		if (StuckSameSpot >= 3 && !GetOwner()->WasRecentlyRendered(2.f))
+		if (StuckSameSpot >= 3 && !IsSeen(GetOwner(), 2.f))
 		{
 			const FVector Dir = (GetTarget() - StuckAt).GetSafeNormal2D();
 			FNavLocation Ahead;
@@ -637,7 +649,7 @@ void UEWDailyRoutineComponent::Arrive()
 				return;
 			}
 			bool bJumped = false;
-			if (!bNear && !Seat->Tags.IsEmpty() && !GetOwner()->WasRecentlyRendered(2.f))
+			if (!bNear && !Seat->Tags.IsEmpty() && !IsSeen(GetOwner(), 2.f))
 			{
 				// laatste redmiddel voor een eigen bed (SeatTag): de NPC staat op een navmesh-eiland (binnenplaats) en niemand
 				// ziet het -> naar de aanloopplek zetten (zoals veel spellen doen buiten beeld)
@@ -891,6 +903,90 @@ void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
 		UE_LOG(LogExoworld, Verbose, TEXT("[EW] npc %s: wisselt naar %s"), *GetOwner()->GetName(), *Next->GetName());
 	}
 	RefreshMoveSleep();
+}
+
+static TAutoConsoleVariable<int32> CVarEWNPCGestures(TEXT("ew.NPCGestures"), 1,
+	TEXT("1 = NPC's maken af en toe een gebaar naar hun behoefte (gapen, armen wrijven, ...), 2026-11-26."));
+
+void UEWDailyRoutineComponent::MaybeGesture()
+{
+	UWorld* World = GetWorld();
+	if (!CVarEWNPCGestures.GetValueOnGameThread() || !World || !bDoingActivity || IsSeated() || bOffWorld || !ActivitySeq
+		|| !Stops.IsValidIndex(ActiveStop) || Stops[ActiveStop].PropMesh)
+	{
+		return;
+	}
+	const double Now = World->GetTimeSeconds();
+	if (NextGesture <= 0.0)
+	{
+		NextGesture = Now + FMath::FRandRange(20.f, 90.f);
+		return;
+	}
+	if (Now < NextGesture)
+	{
+		return;
+	}
+	NextGesture = Now + FMath::FRandRange(45.f, 150.f);
+	const UEWFeelingsComponent* Fe = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
+	if (!Fe || !IsSeen(GetOwner(), 1.f))
+	{
+		return;
+	}
+	// laagste behoefte onder 0,45 bepaalt het gebaar
+	// per gebaar een drempel; joy ligt bij de meeste NPC's rond 0,35-0,40 (marktest 2026-11-26: 19 van 21 gebaren waren
+	// zuchten), dus zuchten pas echt somber
+	struct FPick { float Value; float Below; const TCHAR* Names; };
+	const FPick Picks[] = {
+		{ Fe->GetNeed(EEWNeed::NeedEnergy), 0.45f, TEXT("gapen,nek,rekken") },
+		{ Fe->GetNeed(EEWNeed::Fullness), 0.4f, TEXT("honger") },
+		{ Fe->GetWarmth(), 0.45f, TEXT("koud") },
+		{ Fe->GetNeed(EEWNeed::Joy), 0.28f, TEXT("zucht") },
+	};
+	const FPick* Best = nullptr;
+	for (const FPick& P : Picks)
+	{
+		if (P.Value < P.Below && (!Best || P.Value - P.Below < Best->Value - Best->Below))
+		{
+			Best = &P;
+		}
+	}
+	if (!Best)
+	{
+		return;
+	}
+	TArray<FString> Names;
+	FString(Best->Names).ParseIntoArray(Names, TEXT(","));
+	const FString Name = Names[FMath::RandRange(0, Names.Num() - 1)];
+	const int32 Var = FMath::RandRange(0, 1);
+	const FString Asset = FString::Printf(TEXT("/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_gebaar_%s_%02d.AS_KM_gebaar_%s_%02d"),
+		*Name, Var, *Name, Var);
+	UAnimSequenceBase* Gesture = LoadObject<UAnimSequenceBase>(nullptr, *Asset);
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
+	if (!Gesture || !Anim)
+	{
+		return;
+	}
+	SleepMovement(false);
+	SetAnimSingle(false);
+	Anim->PlaySlotAnimationAsDynamicMontage(Gesture, TEXT("DefaultSlot"), 0.35f, 0.35f, 1.f, 1);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: gebaar %s"), *GetOwner()->GetName(), *Gesture->GetName());
+	// daarna de activiteit-lus weer
+	TWeakObjectPtr<UEWDailyRoutineComponent> WeakThis(this);
+	World->GetTimerManager().SetTimer(GestureTimer, FTimerDelegate::CreateLambda([WeakThis]()
+	{
+		UEWDailyRoutineComponent* R = WeakThis.Get();
+		if (!R || !R->bDoingActivity || !R->ActivitySeq || R->IsSeated())
+		{
+			return;
+		}
+		const ACharacter* C = Cast<ACharacter>(R->GetOwner());
+		if (UAnimInstance* A = C && C->GetMesh() ? C->GetMesh()->GetAnimInstance() : nullptr)
+		{
+			A->PlaySlotAnimationAsDynamicMontage(R->ActivitySeq, TEXT("DefaultSlot"), 0.35f, 0.4f, 1.f, 10000);
+		}
+		R->RefreshMoveSleep();
+	}), FMath::Max(Gesture->GetPlayLength() - 0.35f, 0.5f), false);
 }
 
 bool UEWDailyRoutineComponent::StopActivity()

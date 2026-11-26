@@ -337,6 +337,7 @@ public:
 	bool HasFood() const { return State.Bread > 0 || State.Coins > 0; }
 	int32 GetBread() const { return State.Bread; }
 	int32 GetCoins() const { return State.Coins; }
+	float GetWarmth() const { return State.Warmth; }
 
 	/** Gedachtenlogboek (roadmap "Gedachtenlogboek van NPC's", stap 1): een behoefte die hij niet kan vervullen omdat iets
 	 *  ontbreekt. Per soort geteld in Saved/EWGedachten.json; console ew.NPCThoughts. Niet tijdens een simulatie. */

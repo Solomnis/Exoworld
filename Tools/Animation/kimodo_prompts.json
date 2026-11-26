@@ -29,5 +29,41 @@
     "duration": 8.0,
     "samples": 3,
     "seed": 1
+  },
+  "gebaar_gapen": {
+    "prompt": "A person stands still, yawns widely, raises one hand to cover the mouth, then lowers the hand and stands relaxed again.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_nek": {
+    "prompt": "A tired person stands and rubs the back of the neck with the right hand, rolls the head slowly, then lets the arm hang again.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_koud": {
+    "prompt": "A cold person stands with arms crossed and briskly rubs the upper arms with both hands, shoulders raised, shifting weight from foot to foot.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_honger": {
+    "prompt": "A hungry person stands and puts one hand on the stomach, looks down at it, sighs, and lets the hand drop.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_rekken": {
+    "prompt": "A person stands and stretches both arms up over the head, arches the back a little, then lowers the arms and relaxes.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
+  },
+  "gebaar_zucht": {
+    "prompt": "A sad person stands, sighs with the shoulders dropping, looks at the ground and slowly shakes the head.",
+    "duration": 4.0,
+    "samples": 2,
+    "seed": 1
   }
 }

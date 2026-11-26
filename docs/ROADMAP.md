@@ -2022,6 +2022,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       video-naar-mocap (Move AI / Rokoko Vision / DeepMotion) voor wat 1535-specifiek is; Bandai Namco-dataset niet
       (niet-commercieel); MotionBricks later. Variatie: basis-idle + tweede idles/fidgets op een timer, additieve lagen.
       Handen: kromming per vinger in de lichaamslaag. **Wacht op de gebruiker: pakketten kopen of alleen zelf opnemen?**)*
+      *(2026-11-26, stap 1: 6 gebaren x 2 varianten met Kimodo (gebaar_gapen/nek/koud/honger/rekken/zucht, prompts in
+      kimodo_prompts.json, T-pose-fix, handhoogtes gemeten), `UEWDailyRoutineComponent::MaybeGesture`: elke 45-150 s
+      bij een staande activiteit zonder gereedschap, als de speler kijkt, het gebaar van de laagste behoefte onder zijn
+      drempel (energie 0,45, vol 0,4, warmte 0,45, joy 0,28); cvar ew.NPCGestures. `IsSeen` vraagt het MetaHuman-lijf
+      (AActor::WasRecentlyRendered was altijd "niet gezien": ook de noodgrepen gebeurden in beeld). Nog: in beeld
+      beoordelen, meer varianten per gebaar, gebaren tijdens het lopen, gezichtsuitdrukking.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

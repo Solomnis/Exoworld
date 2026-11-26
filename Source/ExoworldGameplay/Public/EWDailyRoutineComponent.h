@@ -323,6 +323,11 @@ private:
 	/** Volgende wissel naar een andere animatie (AltAnimations); 0 = niet wisselen. */
 	double NextAltSwitch = 0.0;
 	void MaybeSwitchActivityAnim();
+	/** Non-verbaal (2026-11-26): af en toe een gebaar naar de laagste behoefte (gapen, armen wrijven, hand op de buik,
+	 *  zuchten); daarna weer de activiteit-lus. Kimodo-clips AS_KM_gebaar_*. */
+	void MaybeGesture();
+	double NextGesture = 0.0;
+	FTimerHandle GestureTimer;
 	bool bArrived = false;
 	/** De lopende beweging gaat naar het (geprojecteerde) einddoel, niet naar een tussendoel. */
 	bool bFinalLeg = false;
