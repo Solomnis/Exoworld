@@ -1674,16 +1674,23 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCWhyCommand(
 		}
 	}));
 
-static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
+static FAutoConsoleCommandWithWorldAndArgs GEWNPCInfoCommand(
 	TEXT("ew.NPCInfo"),
-	TEXT("ew.NPCInfo - logt elke NPC met dagritme: plek, activiteit, afstand tot de stop, of hij loopt of aangekomen is, animatiedetail."),
-	FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+	TEXT("ew.NPCInfo [naamdeel] - logt elke NPC met dagritme (of alleen wie het naamdeel in naam/label heeft): plek, activiteit, afstand tot de stop, of hij loopt of aangekomen is, animatiedetail."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		int32 N = 0;
 		for (TActorIterator<APawn> It(World); It; ++It)
 		{
 			const UEWDailyRoutineComponent* R = It->FindComponentByClass<UEWDailyRoutineComponent>();
 			if (!R)
+			{
+				continue;
+			}
+			// naam zoals boven de ondertitel erbij (2026-11-26: "BP_EW_NPC_C_UAID_..." zei niets), en filteren
+			const UEWFeelingsComponent* Fe = It->FindComponentByClass<UEWFeelingsComponent>();
+			const FString Speaker = Fe && !Fe->SpeakerName.IsEmpty() ? Fe->SpeakerName.ToString() : FString();
+			if (Args.Num() && !Speaker.Contains(Args[0]) && !It->GetName().Contains(Args[0]))
 			{
 				continue;
 			}
@@ -1694,10 +1701,10 @@ static FAutoConsoleCommandWithWorld GEWNPCInfoCommand(
 			const UEWAppearanceComponent* Look = It->FindComponentByClass<UEWAppearanceComponent>();
 			const ACharacter* Ch = Cast<ACharacter>(*It);
 			const UCharacterMovementComponent* MC = Ch ? Ch->GetCharacterMovement() : nullptr;
-			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: beweging tikt %d, modus %d, bezig %d, alleen lus %d"), *It->GetName(),
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s (%s): beweging tikt %d, modus %d, bezig %d, alleen lus %d"), *It->GetName(), *Speaker,
 				MC && MC->IsComponentTickEnabled() ? 1 : 0, MC ? static_cast<int32>(MC->MovementMode.GetValue()) : -1, R->IsDoingActivity() ? 1 : 0,
 				R->IsAnimSingle() ? 1 : 0);
-			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(),
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s (%s): op %s, %s, nog %.0f cm, snelheid %.0f, AI %s, status %d, %s%s, detail %d"), *It->GetName(), *Speaker,
 				*It->GetActorLocation().ToCompactString(), *R->GetActivity().ToString(), FVector::Dist2D(It->GetActorLocation(), Target),
 				It->GetVelocity().Size2D(), AI ? TEXT("ja") : TEXT("nee"), AI ? static_cast<int32>(AI->GetMoveStatus()) : -1,
 				R->HasArrived() ? TEXT("aangekomen") : TEXT("onderweg"), R->IsOffWorld() ? TEXT(", zweefstand") : TEXT(""),

@@ -2,6 +2,7 @@
 
 #include "Engine/World.h"
 #include "EWSaveSubsystem.h"
+#include "EWTimeWeatherSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
@@ -29,7 +30,10 @@ namespace
 	// Eierboerin graan); meerdere woorden met '|'
 	const FStep Steps[] = {
 		// dagtest 2026-11-26: met 6 per keer 60 zakken graan tegen 4 gemalen; boerderijen eten ook zelf, oogst is seizoen
-		{ TEXT("Boer|Boerin|Keuterboer"), NAME_None, Graan, 0, 2 },   // oogst: zakken graan voor de stad
+		// oogst alleen in de oogsttijd (2026-11-26, seizoenen): 1 zak per stuk werk (dagtest augustus: ~21 stukken werk per
+		// dag -> ~1950 zakken per oogst; de molen gebruikt ~4 per dag = ~1460 per jaar, dus een klein overschot; met 6 per
+		// keer was het 126 per dag); de rest van het jaar komt er geen graan bij, de stad leeft van de schuren
+		{ TEXT("Boer|Boerin|Keuterboer"), NAME_None, Graan, 0, 1 },
 		{ TEXT("Molenaar"), Graan, Meel, 4, 4 },                       // malen
 		{ TEXT("Bakker"), Meel, Brood, 2, 12 },                        // bakken: een baksel broden
 	};
@@ -86,7 +90,7 @@ void UEWEconomySubsystem::Seed()
 		const int32 Saved = Save ? Save->GetFact(FName(*(TEXT("Economie.") + Good.ToString())), -1) : -1;
 		return Saved >= 0 ? Saved : Default;
 	};
-	Stock.Add(Graan, Start(Graan, 20));
+	Stock.Add(Graan, Start(Graan, 400));   // wintervoorraad in de schuren tot de volgende oogst (2026-11-26)
 	Stock.Add(Meel, Start(Meel, 8));
 	Stock.Add(Brood, Start(Brood, 30));
 	UpdateStallDisplay();
@@ -176,6 +180,10 @@ int32 UEWEconomySubsystem::Produce(const FString& Who, FString& OutMissing)
 		{
 			continue;
 		}
+		if (S.In.IsNone() && !IsHarvest())
+		{
+			return 0;   // buiten de oogsttijd: geen graan, ook geen gedachte (er ontbreekt niets)
+		}
 		if (!S.In.IsNone())
 		{
 			int32& Have = Stock.FindOrAdd(S.In);
@@ -195,6 +203,13 @@ int32 UEWEconomySubsystem::Produce(const FString& Who, FString& OutMissing)
 	return 0;
 }
 
+bool UEWEconomySubsystem::IsHarvest() const
+{
+	const UEWTimeWeatherSubsystem* TW = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+	const int32 Day = TW ? TW->GetDayOfYear() : 135;
+	return Day >= HarvestFrom && Day <= HarvestTo;
+}
+
 bool UEWEconomySubsystem::TakeBread()
 {
 	Seed();
@@ -211,8 +226,9 @@ bool UEWEconomySubsystem::TakeBread()
 void UEWEconomySubsystem::Log()
 {
 	Seed();
-	UE_LOG(LogExoworld, Display, TEXT("[EW] economie: voorraad graan %d, meel %d, brood %d | gemaakt graan %d, meel %d, brood %d"),
-		Stock.FindRef(Graan), Stock.FindRef(Meel), Stock.FindRef(Brood), Made.FindRef(Graan), Made.FindRef(Meel), Made.FindRef(Brood));
+	UE_LOG(LogExoworld, Display, TEXT("[EW] economie: voorraad graan %d, meel %d, brood %d | gemaakt graan %d, meel %d, brood %d | brood %d stuiver(s), %s"),
+		Stock.FindRef(Graan), Stock.FindRef(Meel), Stock.FindRef(Brood), Made.FindRef(Graan), Made.FindRef(Meel), Made.FindRef(Brood),
+		GetBreadPrice(), IsHarvest() ? TEXT("oogsttijd") : TEXT("geen oogst"));
 }
 
 static FAutoConsoleCommandWithWorldAndArgs GEWEconomyCommand(

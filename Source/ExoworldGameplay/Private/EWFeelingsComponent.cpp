@@ -583,18 +583,20 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 		if (State.Bread < BreadStockMax)
 		{
 			UEWEconomySubsystem* Eco = bSimulating ? nullptr : UEWEconomySubsystem::Get(this);
-			if (State.Coins > 0 && Eco && !Eco->TakeBread())
+			// prijs naar de voorraad (2026-11-26): 1 stuiver, 2 als het brood schaars is
+			const int32 Price = Eco ? Eco->GetBreadPrice() : 1;
+			if (State.Coins >= Price && Eco && !Eco->TakeBread())
 			{
 				AddThought(TEXT("brood kopen"), TEXT("geen brood bij de kraam"));   // de bakker had niets meer
 			}
-			else if (State.Coins > 0)
+			else if (State.Coins >= Price)
 			{
-				--State.Coins;
+				State.Coins -= Price;
 				++State.Bread;
 			}
 			else
 			{
-				AddThought(TEXT("brood kopen"), TEXT("geen geld"));
+				AddThought(TEXT("brood kopen"), State.Coins > 0 ? TEXT("brood te duur") : TEXT("geen geld"));
 			}
 		}
 	}
