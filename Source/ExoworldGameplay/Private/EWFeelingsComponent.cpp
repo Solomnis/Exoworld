@@ -1310,6 +1310,15 @@ void UEWFeelingsComponent::MaybeChat()
 		Line[0] = FChar::ToUpper(Line[0]);
 	}
 	FString Reply = Other->PickReply();
+	// klaagt A over een nood (honger, bang, ...), dan reageert B daar soms op (2026-11-26; zinnenbank antwoord_<nood>)
+	if (const TMap<FString, TArray<FString>>* NeedRoles = EWFeelLines::Bank.Find(TEXT("antwoord_") + GetLineKey()))
+	{
+		const TArray<FString>* L = NeedRoles->Find(TEXT("_algemeen"));
+		if (L && L->Num() && FMath::FRand() < 0.6f)
+		{
+			Reply = (*L)[FMath::RandRange(0, L->Num() - 1)];
+		}
+	}
 	// op een groet ("Dag.", "Ook goeiendag.") volgt een groet terug, geen "Wat is er dan?" (test 2026-11-26)
 	TArray<FString> Words;
 	Line.ParseIntoArrayWS(Words);

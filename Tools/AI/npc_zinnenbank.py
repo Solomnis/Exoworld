@@ -102,6 +102,16 @@ CONTEXT = {
     "ctx_thuis": "is thuis in een eenvoudig huis bij de haard",
 }
 
+# antwoord op een nood van de ander (2026-11-26): A klaagt over honger/moe/... -> B reageert daarop
+ANTWOORD_NOOD = {
+    "antwoord_honger": "reageert op een buur die zegt honger te hebben: medeleven, een raad, of iets aanbieden",
+    "antwoord_moe": "reageert op een buur die doodmoe is: medeleven of een raad om te rusten",
+    "antwoord_koud": "reageert op een buur die het koud heeft: medeleven of een raad om warm te worden",
+    "antwoord_eenzaam": "reageert op een buur die zich eenzaam voelt: vriendelijk, nodigt uit of troost",
+    "antwoord_bang": "reageert op een buur die bang is: geruststellend of zelf ook ongerust",
+    "antwoord_verveeld": "reageert op een buur die zich verveelt: een nieuwtje, een idee, of instemming",
+}
+
 STIJL = (
     "Je schrijft korte gesproken zinnen voor mensen in het stadje Hattem in 1535. Eenvoudig Nederlands zoals mensen "
     "toen spraken (soms 'gij' of 'ge', soms God of de heiligen, het weer, het werk), maar wel goed te verstaan. "
@@ -205,13 +215,16 @@ def main():
     ap.add_argument("--model", default=str(MODEL))
     ap.add_argument("--antwoorden", action="store_true", help="antwoorden voor een praatje (rol _algemeen)")
     ap.add_argument("--context", action="store_true", help="zinnen per situatie (regen, nacht, werk, markt, thuis)")
+    ap.add_argument("--nood", action="store_true", help="antwoorden op een nood van de ander (honger, moe, ...)")
     a = ap.parse_args()
     if a.antwoorden:
         SLEUTELS.update(ANTWOORDEN)
     if a.context:
         SLEUTELS.update(CONTEXT)
+    if a.nood:
+        SLEUTELS.update(ANTWOORD_NOOD)
     rollen = [r for r in a.rollen.split(",") if r] or ["_algemeen"] + list(ROLLEN)
-    sleutels = [s for s in a.sleutels.split(",") if s] or (list(ANTWOORDEN) if a.antwoorden else list(CONTEXT) if a.context else list(SLEUTELS))
+    sleutels = [s for s in a.sleutels.split(",") if s] or (list(ANTWOORDEN) if a.antwoorden else list(CONTEXT) if a.context else list(ANTWOORD_NOOD) if a.nood else list(SLEUTELS))
 
     bank = json.loads(BANK.read_text(encoding="utf-8")) if BANK.exists() else {}
     bank.setdefault("_opmerking", "Gemaakt door Tools/AI/npc_zinnenbank.py (Qwen3 4B, gefilterd en gekeurd). Per sleutel "

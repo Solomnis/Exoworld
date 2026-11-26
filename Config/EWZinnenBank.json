@@ -1052,6 +1052,22 @@
         "Wat koopt ge? Ik heb weinig geld.",
         "Ge ziet de handelaars, ze praten."
       ]
+    },
+    "antwoord_honger": {
+      "_algemeen": [
+        "Gij bent niet alleen."
+      ]
+    },
+    "antwoord_eenzaam": {
+      "_algemeen": [
+        "Ach, gij zit alleen."
+      ]
+    },
+    "antwoord_bang": {
+      "_algemeen": [
+        "Niks is zeker.",
+        "Niks is als het was."
+      ]
     }
   }
 }

@@ -1884,8 +1884,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       hand (`ChatGesture`, `CanGesture`); draaien nu ook bij kramers. Opname `docs/lookdev/praatje_gebaren_v1.jpg`.
       Nog: alleen het hoofd draaien bij werk met gereedschap (look-at), gebaar_groet bij het groeten (lopend: montage
       over de loopbeweging, alleen bovenlijf).)*
-- [ ] **M** *(2026-11-26, praatjes)* Het antwoord hangt alleen van B's stemming af, niet van wat A zei (honger -> "Wat is
+- [~] **M** *(2026-11-26, praatjes)* Het antwoord hangt alleen van B's stemming af, niet van wat A zei (honger -> "Wat is
       er dan?" past, maar soms vreemd): antwoorden per onderwerp (A's sleutel x B's stemming) laten maken en nakijken.
+      *(2026-11-26 deels: klaagt A over honger/eenzaam/bang, dan reageert B in 60 % met een antwoord op die nood
+      (`--nood`, 4 bruikbare van ~48 Qwen-kandidaten: "Gij bent niet alleen.", "Niks is zeker." ...; moe/koud/verveeld
+      niets goeds). Nog niet in het spel gezien: in de test had niemand die kletste een nood. "Wat is er nu?" / "Zo is
+      het." komen vaak terug: meer antwoorden nodig (groter model of met de hand aanvullen, keuze gebruiker).)*
 - [x] **S** *(2026-11-26, praatjes)* Groeten in het voorbijgaan (twee lopende NPC's knikken/zeggen "Goeiendag").
       *(klaar: `MaybeGreetPassing`: lopend binnen 2,5 m, kans 60 %, hetzelfde paar niet binnen 90 s; groet + groet terug
       uit de vaste groeten (opener nooit "Ook ..."), gezelschap +0,04; ondertitel binnen 10 m. Ochtendtest: 6 groeten in
