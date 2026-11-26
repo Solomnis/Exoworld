@@ -1075,6 +1075,9 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
                               (1.0, (sy1 - sy0 + 0.1) * fw, ln * fl)))
 
 
+KOZIJN_OVER = 0.12
+
+
 def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
     """Bouwset: kozijn als plaatsing (c.kit: onderdeel, matrix, schaal (sy, sz)) i.p.v. geometrie; luiken voor de
     onderlichten dicht of open tegen de gevel, met dezelfde schaal. Zelfde gebruik van de random-reeks als de gewone
@@ -1082,7 +1085,11 @@ def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
     rng = c.rng
     name, sy, sz = pick
     F = p.frame if p.frame is not None else Matrix.Identity(4)
-    c.kit.append((name, F @ Matrix.Translation((0.0, yc, z0)), (1.0, sy, sz)))
+    # kozijn KOZIJN_OVER (m) breder en hoger dan de opening (2026-11-26, controle lichtlek + feedback 20: het huis wordt
+    # vloeiend vervormd, het kozijn draait star mee -> langs de rand van de rechte opening een lichtspleet)
+    _st, kw0, kh0 = kit.WINDOWS[name]
+    gy, gz = (kw0 * sy + KOZIJN_OVER) / (kw0 * sy), (kh0 * sz + KOZIJN_OVER) / (kh0 * sz)
+    c.kit.append((name, F @ Matrix.Translation((0.0, yc, z0 - KOZIJN_OVER / 2)), (1.0, sy * gy, sz * gz)))
     size = kit.luik_size(name)
     if not (shutters and size):
         return
@@ -2504,8 +2511,11 @@ def finalize(p, c):
     # bouwset: elke plaatsing volgt het vervormingsveld (positie + draaiing uit twee korte assen)
     moved = []
     for name, M, sc in c.kit:
-        o = M.translation.copy()
         R = M.to_3x3()
+        # kozijnen en deuren: ankerpunt in het midden van de hoogte i.p.v. de voet (2026-11-26, controle lichtlek: met
+        # het anker onderaan week de bovenkant van een 2 m hoog kozijn af van de vervormde muur -> spleet bovenaan)
+        lift = R @ Vector((0.0, 0.0, 1.0 * sc[2])) if name.startswith(("Kozijn_", "Deur_")) else Vector((0.0, 0.0, 0.0))
+        o = M.translation.copy() + lift
         do = warp(o)
         ex = warp(o + R @ Vector((0.3, 0.0, 0.0))) - do
         ez = warp(o + R @ Vector((0.0, 0.0, 0.3))) - do
@@ -2513,7 +2523,7 @@ def finalize(p, c):
         Z = (ez - X * ez.dot(X)).normalized()
         Y = Z.cross(X)
         Mn = Matrix((X, Y, Z)).transposed().to_4x4()
-        Mn.translation = do
+        Mn.translation = do - Mn.to_3x3() @ (R.transposed() @ lift)
         moved.append((name, Mn, sc))
     c.kit = moved
 

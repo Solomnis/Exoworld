@@ -4,6 +4,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-26 — Sessie 45 (vervolg 15): controle lichtlek
+- `Tools/Unreal/audit_light.py`: per huis punten binnen (alleen als een lijn omhoog het eigen dak raakt en 7 van 8
+  horizontale lijnen het eigen huis), 120 zonrichtingen per punt; ontsnapte lijnen ingedeeld naar dak / gevel / bij een
+  raam of deur (uit huizen_kit.json). Leerpunt: zonder insluit-test telden tuinen en straten onder overkragende gevels
+  als "binnen" (77 -> 18 huizen na de strengere test).
+- Gevonden en opgelost: lichtspleet langs scheve kozijnen (feedback 20) -> kozijn op halve hoogte verankerd aan het
+  vervormingsveld + 12 cm ruimer. Nog open: naad in de hoek zijmuur/voorgevel, 16 huizen nalopen.
+
 ## 2026-11-26 — Sessie 45 (vervolg 14): controle stadsmuur
 - Na de speelronde van de gebruiker (52 screenshots) afgesproken: eigen automatische controles + rondgang op spelerhoogte;
   speelrondes van de gebruiker zijn steekproeven, de loop wacht er niet op.

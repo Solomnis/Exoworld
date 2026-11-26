@@ -150,7 +150,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
 **Eerst (afspraak 2026-11-26, "hoe voorkomen we dit"):**
 - [ ] **H** Automatische controles: (a) ~~stadsmuur/poorten: lijnen langs de hele muur -> kieren en doorloopbare plekken~~
-      **klaar 2026-11-26**: `Tools/Unreal/audit_wall.py` -> docs/audit/muur_<datum>.md (23 -> 0 kieren); (b) lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
+      **klaar 2026-11-26**: `Tools/Unreal/audit_wall.py` -> docs/audit/muur_<datum>.md (23 -> 0 kieren); (b) ~~lichtlek per huis~~ **gebouwd 2026-11-26**: `Tools/Unreal/audit_light.py` -> docs/audit/licht_<datum>.md
+      (punten binnen, lijnen in zonrichtingen, alleen punten die rondom door het eigen huis zijn ingesloten; 16 huizen
+      met lekken, vooral houten gevels op 2,1-2,8 m); lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
       deur/ramen/binnenkant; (d) hoogtekaart scannen op moderne rechte wegen/dijken. Uitvoer als rapport in docs/audit/.
 - [ ] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
       screenshots op volle resolutie, voor/na vergelijken; bij elke wijziging aan wereld/gebouwen draaien.
@@ -174,6 +176,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       zwarte kier zien omdat de stenen opening recht is (20); een scheve deur met een blok ervoor (13); huis waar je niet
       in kunt (14); huis zonder voordeur (43); huis zonder ramen van binnen terwijl er buiten wel ramen zijn (41/42);
       zon schijnt door de muur naar binnen (44).
+      **Deels 2026-11-26:** (20) lichtspleet langs scheve kozijnen: het huis wordt vloeiend vervormd, het kozijn draait
+      star mee -> nu anker op halve hoogte + kozijn 2x6 cm ruimer dan de opening: spleet weg (nagefotografeerd). Nog:
+      lichte naad in de hoek zijmuur/voorgevel (huis 006502, `ew.Cam 10085 10804 653 20 -15 90`, links van het raam) en
+      de 16 huizen uit docs/audit/licht_<datum>.md nalopen.
 - [ ] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
       vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
 - [ ] **H** Door dingen heen lopen: de hoefstal/travalje bij de smidse (36), handdoeken/was aan de lijn (21: ook geen
