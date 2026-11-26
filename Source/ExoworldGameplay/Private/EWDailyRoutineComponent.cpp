@@ -69,6 +69,37 @@ UEWDailyRoutineComponent::UEWDailyRoutineComponent()
 	PrimaryComponentTick.TickInterval = 1.f;   // een dagritme hoeft niet elke frame (gespreid in BeginPlay)
 }
 
+static TAutoConsoleVariable<int32> CVarEWNPCAvoid(TEXT("ew.NPCAvoid"), 1,
+	TEXT("NPC's ontwijken elkaar onder het lopen (RVO); geldt voor NPC's die daarna starten."));
+
+static FAutoConsoleCommandWithWorld GEWNPCOverlapsCommand(
+	TEXT("ew.NPCOverlaps"),
+	TEXT("ew.NPCOverlaps - telt paren NPC's binnen 45 cm van elkaar (door elkaar heen), lopend en totaal."),
+	FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+	{
+		TArray<APawn*> Npcs;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			if (It->FindComponentByClass<UEWDailyRoutineComponent>())
+			{
+				Npcs.Add(*It);
+			}
+		}
+		int32 All = 0, Moving = 0;
+		for (int32 i = 0; i < Npcs.Num(); ++i)
+		{
+			for (int32 j = i + 1; j < Npcs.Num(); ++j)
+			{
+				if (FVector::DistSquared(Npcs[i]->GetActorLocation(), Npcs[j]->GetActorLocation()) < FMath::Square(45.f))
+				{
+					++All;
+					Moving += (Npcs[i]->GetVelocity().SizeSquared2D() > 400.f && Npcs[j]->GetVelocity().SizeSquared2D() > 400.f) ? 1 : 0;
+				}
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] overlap: %d paren binnen 45 cm (%d beide lopend)"), All, Moving);
+	}));
+
 void UEWDailyRoutineComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -88,6 +119,10 @@ void UEWDailyRoutineComponent::BeginPlay()
 		{
 			Move->GetNavMovementProperties()->bUseAccelerationForPaths = true;
 			Move->bRequestedMoveUseAcceleration = true;
+			// ontwijken onderling (2026-11-26: twee lopende NPC's liepen door elkaar heen); RVO, uit met ew.NPCAvoid 0
+			Move->bUseRVOAvoidance = CVarEWNPCAvoid.GetValueOnGameThread() != 0;
+			Move->AvoidanceConsiderationRadius = 250.f;
+			Move->AvoidanceWeight = 0.5f;
 		}
 	}
 	if (UEWPopulationSubsystem* Population = UEWPopulationSubsystem::Get(this))

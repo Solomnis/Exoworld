@@ -1945,8 +1945,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       de spawnplek (Markt) erheen: de dienstmeid was na 60 s nog 40 m van de herberg. Beter: neerzetten bij het
       buitenpunt van de eigen voordeur (NavLink) en dan naar binnen lopen.
 
-- [ ] **M** *(2026-11-26, NPC's lopen door elkaar)* Twee lopende NPC's liepen door elkaar heen (opname dienstmeid langs de
+- [x] **M** *(2026-11-26, NPC's lopen door elkaar)* Twee lopende NPC's liepen door elkaar heen (opname dienstmeid langs de
       gevel): ontwijken onderling (RVO / detour crowd) aanzetten of nameten; ew.CamFollow heeft nu vrij zicht (sweep).
+      *(gemeten met nieuw `ew.NPCOverlaps` (paren binnen 45 cm), ochtendspits 41 metingen: 0 met en 0 zonder RVO; het
+      door-elkaar-lopen is zeldzaam en kort (vermoedelijk lijven breder dan de capsule). RVO-ontwijken staat nu aan
+      (`ew.NPCAvoid`, radius 250, gewicht 0,5).)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
