@@ -35,6 +35,16 @@
       ],
       "Keuterboer": [
         "Mijn handen trillen van kou en honger."
+      ],
+      "Bakker": [
+        "Mijn honger is groter dan de oven."
+      ],
+      "Molenaar": [
+        "Mijn honger is groot, het werk is zwaar."
+      ],
+      "Pottenbakker": [
+        "Kruiken en kommen, maar geen voedsel.",
+        "Werk, werk, werk, en niets te eten."
       ]
     },
     "moe": {
@@ -82,6 +92,21 @@
       "Keuterboer": [
         "Laat me in de schaduw zitten, ik ben te moe.",
         "Ik ben uitgeput, ik heb geen kracht meer."
+      ],
+      "Bakker": [
+        "Mijn been trilt, maar ik moet staan."
+      ],
+      "Molenaar": [
+        "Ik wil niemand meer horen, ik wil alleen slapen.",
+        "Ik heb geen kracht meer voor het werk van vandaag."
+      ],
+      "Pottenbakker": [
+        "Morgen moet ik weer opstaan, maar ik wil niet.",
+        "Mijn handen zeggen me dat ik moet slapen."
+      ],
+      "Kaasboer": [
+        "Laat me even rusten.",
+        "Mijn ogen zitten zwaar."
       ]
     },
     "koud": {
@@ -117,6 +142,20 @@
       "Boerin": [
         "Mijn handen zijn stijf van de kou.",
         "De kippen schrikken van de wind."
+      ],
+      "Bakker": [
+        "De oven is al warm, maar het is koud buiten.",
+        "Mijn handen zijn stijf van de kou."
+      ],
+      "Molenaar": [
+        "De nacht is kouder dan de dag."
+      ],
+      "Pottenbakker": [
+        "De grond is ijskoud onder mijn voeten.",
+        "De wind huilt als een ziel verloren."
+      ],
+      "Kaasboer": [
+        "De wind zit in mijn nek, hij is niet vriendelijk."
       ]
     },
     "eenzaam": {
@@ -156,6 +195,19 @@
       ],
       "Keuterboer": [
         "Mijn handen zijn leeg, ook als ik werk."
+      ],
+      "Bakker": [
+        "Ik ben hier, maar niemand ziet me."
+      ],
+      "Molenaar": [
+        "De wereld draait, maar ik sta stil."
+      ],
+      "Pottenbakker": [
+        "Niemand hoort mijn stem in de straat.",
+        "De nacht is lang, en ik ben alleen."
+      ],
+      "Kaasboer": [
+        "De markt is leeg, geen stem in de regen."
       ]
     },
     "verveeld": {
@@ -196,6 +248,20 @@
       "Keuterboer": [
         "Mijn dag is net als de vorige.",
         "Ik zit met mijn neus in de aarde."
+      ],
+      "Bakker": [
+        "Het werk is zwaar, maar ik moet door."
+      ],
+      "Molenaar": [
+        "Elke dag is als de vorige."
+      ],
+      "Pottenbakker": [
+        "Geen nieuwe vorm, geen nieuwe klank.",
+        "Elke dag, hetzelfde werk, hetzelfde zweet."
+      ],
+      "Kaasboer": [
+        "Mijn kaas smelt al in de zon.",
+        "Wat is er veranderd in deze tijd?"
       ]
     },
     "bang": {
@@ -241,6 +307,20 @@
       ],
       "Keuterboer": [
         "De duisternis komt, en het is al te laat."
+      ],
+      "Bakker": [
+        "Mijn oven zit stil, dat is geen goed teken.",
+        "Ik heb zweet op mijn handen, dat is niets goeds."
+      ],
+      "Molenaar": [
+        "De nacht is lang, en het licht is vreemd."
+      ],
+      "Pottenbakker": [
+        "De grond trilt, het is niet gewoon.",
+        "Wat gebeurt hier, wat is dat?"
+      ],
+      "Kaasboer": [
+        "Ik ben bang, ook als ik het niet zeg."
       ]
     },
     "blij_rustig": {
@@ -290,6 +370,21 @@
       "Keuterboer": [
         "Het werk is gedaan en dat is genoeg.",
         "Ik ben in de vrede van God."
+      ],
+      "Bakker": [
+        "Mijn oven staat al warm.",
+        "Het werk is goed begonnen."
+      ],
+      "Molenaar": [
+        "Zonder schuld, zonder zorgen, zit ik hier.",
+        "De zon is warm, de wind is milder."
+      ],
+      "Pottenbakker": [
+        "Mijn kruiken staan op hun plaats.",
+        "Het is stil, het is goed."
+      ],
+      "Kaasboer": [
+        "Mijn handen zijn vuil, maar dat is goed."
       ]
     },
     "boos_wakker": {
@@ -324,6 +419,20 @@
       ],
       "Keuterboer": [
         "Zij zeggen dat ik dwaas ben, maar ik weet het."
+      ],
+      "Bakker": [
+        "Ge haalt me niet aan, ik heb geen tijd.",
+        "Mijn hand trilt van de wrok."
+      ],
+      "Molenaar": [
+        "Mijn ziel is zwaarder dan het zwaarste graan."
+      ],
+      "Pottenbakker": [
+        "Geen rust, geen tijd, het is te druk."
+      ],
+      "Kaasboer": [
+        "Ik ben boos, maar ik weet waarom.",
+        "De markt is leeg, en ik ben ook leeg."
       ]
     },
     "boos_moe": {
@@ -358,6 +467,12 @@
       ],
       "Keuterboer": [
         "Ik heb geen kracht meer voor het werk."
+      ],
+      "Bakker": [
+        "Mijn hart is te zwaar voor mijn schouders."
+      ],
+      "Pottenbakker": [
+        "Ik ben door de zware dag geslagen."
       ]
     },
     "gewoon": {
@@ -396,6 +511,16 @@
       "Boerin": [
         "Wat een zon, wat een dag.",
         "Wat een vrede, wat een rust."
+      ],
+      "Bakker": [
+        "Mijn oven is al warm geworden."
+      ],
+      "Pottenbakker": [
+        "Goeie dag, ik ben hier."
+      ],
+      "Kaasboer": [
+        "Mijn zoon is thuis, het is goed.",
+        "Mijn hand is zwaar, maar ik loop door."
       ]
     },
     "blij_wakker": {
@@ -425,6 +550,12 @@
       ],
       "Keuterboer": [
         "Goei dag, de zon is al op."
+      ],
+      "Bakker": [
+        "De oven is al warm, het is tijd om te beginnen."
+      ],
+      "Kaasboer": [
+        "De dag is vrolijk, dat zeg ik wel."
       ]
     }
   }
