@@ -593,6 +593,23 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 			{
 				State.Coins -= Price;
 				++State.Bread;
+				// omzet naar de bakker (2026-11-26: het geld verdween); hij is de enige broodverkoper
+				for (TActorIterator<APawn> It(GetWorld()); It; ++It)
+				{
+					UEWFeelingsComponent* Seller = It->FindComponentByClass<UEWFeelingsComponent>();
+					TArray<FString> Words;
+					if (Seller && Seller != this)
+					{
+						Seller->SpeakerName.ToString().ParseIntoArrayWS(Words);
+						if (Words.Contains(TEXT("Bakker")))
+						{
+							Seller->State.Coins += Price;
+							UE_LOG(LogExoworld, Display, TEXT("[EW] kopen %s: brood voor %d stuiver(s), de bakker heeft er nu %d"),
+								*SpeakerName.ToString(), Price, Seller->State.Coins);
+							break;
+						}
+					}
+				}
 			}
 			else
 			{

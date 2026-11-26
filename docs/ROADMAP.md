@@ -1887,8 +1887,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] **S** *(2026-11-26, economie)* De molenaar woont ~250 m (route) van de molen en is ~1,5 speluur onderweg (bij
       tempo 30); in snelle dagtests (600x) komt hij nooit aan en maalt hij niet. Woning bij de Molentoren
       (bewoners.json) of de molen als werkplaats met slaapplek.
-- [ ] **S** *(2026-11-26, economie)* De bakker krijgt geen stuivers als iemand brood koopt (geld verdwijnt); omzet naar
+- [x] **S** *(2026-11-26, economie)* De bakker krijgt geen stuivers als iemand brood koopt (geld verdwijnt); omzet naar
       de verkoper, en meel/graan kopen met dat geld.
+      *(klaar deels: de prijs gaat naar de bakker (log `[EW] kopen`); dagtest: 5 broden verkocht, bakker 6 -> 11.
+      Meel/graan kopen met dat geld nog niet (meel is stadsvoorraad).)*
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
