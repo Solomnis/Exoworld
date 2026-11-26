@@ -83,5 +83,11 @@
     "duration": 4.0,
     "samples": 2,
     "seed": 1
+  },
+  "eten": {
+    "prompt": "A person stands still and eats a small round bread held in the left hand, bringing it to the mouth to take a bite, lowering the hand to chest height while chewing, then taking another bite.",
+    "duration": 8.0,
+    "samples": 3,
+    "seed": 1
   }
 }

@@ -44,7 +44,8 @@ ACTIVITY_ANIMS = {
     "Drinken": "/Game/Exoworld/Shared/Animations/Motifect/AS_MF_drink_from_cup",      # staand, drinkt met links
     # eten (2026-11-26, behoeftes met voorwerpen stap 1): broodje in de linkerhand, dezelfde hand-naar-de-mond-beweging;
     # later een eigen bijt-animatie (Kimodo)
-    "Eten": "/Game/Exoworld/Shared/Animations/Motifect/AS_MF_drink_from_cup",
+    # 2026-11-26: eigen eetlus (Kimodo eten_00: 3 happen in 8 s, hand tot ~20 cm van het hoofd; vuist kimodo_grip.py)
+    "Eten": "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_eten_00L",
     "Markt": "/Game/TavernAnims/Animations/AS_TalkAtTheBar3",          # staand praten met handgebaren
     # poortwachter: rechtop met de hellebaard rechtop in de rechterhand (eigen animatie, make_guard_anim.py, 2026-11-13)
     "Wacht": "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Wacht_Hellebaard",
@@ -137,7 +138,10 @@ NPCS = {
                               (13.0, 1500, -1500, 100, "Werken"), (19.0, -1500, -1500, 100, "Slapen")]),
         ("Testwacht", "Taro", [(0.0, -1150, -1000, 100, "Wacht", [], {"held": HELD["Wacht"]})]),
         ("Testvrouw", "Ada", [(7.0, -1500, -1500, 100, "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
-                              (11.0, 1500, 1500, 100, "Kerk"), (15.0, -1500, 1500, 100, "Thuis")]),
+                              (11.0, 1500, 1500, 100, "Kerk"),
+                              # eetlus van dichtbij bekijken (2026-11-26, AS_KM_eten_00L met broodje)
+                              (12.0, 0, -800, 100, "Eten", [], {"held": HELD["Eten"]}),
+                              (15.0, -1500, 1500, 100, "Thuis")]),
     ],
 }
 

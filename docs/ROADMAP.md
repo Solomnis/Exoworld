@@ -1862,6 +1862,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       uit de vaste groeten (opener nooit "Ook ..."), gezelschap +0,04; ondertitel binnen 10 m. Ochtendtest: 6 groeten in
       2,5 speluur, bv. timmerman "Goeiendag." / varkenshoeder "Ook goeiendag.". Knikken nog niet (zie gebaar-punt).)*
 
+- [x] **M** *(2026-11-26, verfijnronde)* Eet-animatie was een noodoplossing (drinken uit een kroes met een broodje):
+      eigen Kimodo-lus `AS_KM_eten_00L` (3 varianten gemaakt, gemeten met `Tools/Unreal/measure_hand_head.py`: eten_00
+      3 happen, hand tot ~20 cm van het hoofd; naadloze lus 5,2 s met 2 happen, vuist links). Opname
+      `docs/lookdev/eten_kimodo_v1.jpg` (testkaart: hap, kauwen met het brood op borsthoogte).
+- [ ] **S** *(2026-11-26, eten)* Het broodje wordt niet kleiner en er gaat geen hap af; zittend aan tafel eten (binnen,
+      herberg) heeft nog geen eigen lus (staand bij de tafel).
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
