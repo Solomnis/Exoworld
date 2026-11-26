@@ -1016,13 +1016,68 @@ FString UEWFeelingsComponent::PickLine() const
 	// eigen zinnen 70 %; is er maar één eigen zin en zei hij die net, dan algemeen (pie-test 2026-11-26: metselaar zei
 	// twee keer achter elkaar hetzelfde)
 	const bool bOwnUsedUp = Own.Num() == 1 && Own[0] == LastLine && General.Num() > 0;
+	// situatie (2026-11-26): regen, nacht, werk, markt, thuis; ~35 % van de keren een zin daarover (als er een is)
+	TArray<FString> Context;
+	{
+		FString Ctx;
+		const UEWTimeWeatherSubsystem* TW = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+		const FEWFeelingActivity* A = FindActivity(CurrentActivity);
+		const bool bOutside = !(A && A->bIndoors);
+		if (TW && bOutside && (TW->GetWeather() == EEWWeather::Regen || TW->GetWeather() == EEWWeather::Storm))
+		{
+			Ctx = TEXT("ctx_regen");
+		}
+		else if (TW && bOutside && TW->GetSunElevation() < -6.f)
+		{
+			Ctx = TEXT("ctx_nacht");
+		}
+		else if (CurrentActivity == TEXT("Markt") || CurrentActivity == TEXT("Verkopen") || CurrentActivity == TEXT("Kopen"))
+		{
+			Ctx = TEXT("ctx_markt");
+		}
+		else if (CurrentActivity == TEXT("Thuis") || CurrentActivity == TEXT("Eten"))
+		{
+			Ctx = TEXT("ctx_thuis");
+		}
+		else if (A && A->Make > 0.f)
+		{
+			Ctx = TEXT("ctx_werk");
+		}
+		const TMap<FString, TArray<FString>>* CtxRoles = Ctx.IsEmpty() ? nullptr : EWFeelLines::Bank.Find(Ctx);
+		if (const TArray<FString>* L = CtxRoles ? CtxRoles->Find(TEXT("_algemeen")) : nullptr)
+		{
+			Context = *L;
+		}
+	}
+	if (Context.Num() && FMath::FRand() < 0.35f)
+	{
+		FString Line = Context[FMath::RandRange(0, Context.Num() - 1)];
+		if (Line != LastLine)
+		{
+			LastLine = Line;
+			return Line;
+		}
+	}
 	const TArray<FString>& From = Own.Num() && !bOwnUsedUp && (General.IsEmpty() || FMath::FRand() < 0.7f) ? Own : General;
 	if (From.IsEmpty())
 	{
 		return FString();
 	}
+	// past de zin bij het weer? (2026-11-26: in de regen zei de bakker "De zon schijnt, maar het is koel.")
+	const UEWTimeWeatherSubsystem* TWx = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+	const bool bWet = TWx && (TWx->GetWeather() == EEWWeather::Regen || TWx->GetWeather() == EEWWeather::Storm);
+	const bool bDark = TWx && TWx->GetSunElevation() < -6.f;
+	auto Fits = [bWet, bDark](const FString& L)
+	{
+		const bool bSun = L.Contains(TEXT("zon"));   // zon, zonneschijn, zonnestraal
+		return !((bWet || bDark) && bSun) && !(!bWet && (L.Contains(TEXT("regen")) || L.Contains(TEXT("nat "))));
+	};
 	// niet twee keer achter elkaar hetzelfde
 	FString Line = From[FMath::RandRange(0, From.Num() - 1)];
+	for (int32 Try = 0; Try < 6 && !Fits(Line); ++Try)
+	{
+		Line = From[FMath::RandRange(0, From.Num() - 1)];
+	}
 	if (Line == LastLine && From.Num() > 1)
 	{
 		Line = From[(From.IndexOfByKey(Line) + 1) % From.Num()];

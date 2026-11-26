@@ -1019,6 +1019,32 @@
         "Wat is er nu?",
         "Zo is het."
       ]
+    },
+    "ctx_regen": {
+      "_algemeen": [
+        "Mijn kleren zijn al nat van de regen.",
+        "De wolken zijn donker en zwaar.",
+        "De regen wil me wegspoelen."
+      ]
+    },
+    "ctx_nacht": {
+      "_algemeen": [
+        "De duisternis drukt zwaar op de weg.",
+        "Zonder licht, zonder wapen, zonder hulp."
+      ]
+    },
+    "ctx_werk": {
+      "_algemeen": [
+        "Zonder het werk is niets gedaan.",
+        "Mijn benen vragen om rust, maar ik moet blijven."
+      ]
+    },
+    "ctx_thuis": {
+      "_algemeen": [
+        "Het is goed hier.",
+        "Ik zit in de warmte.",
+        "Mijn neus zit vol de rook."
+      ]
     }
   }
 }

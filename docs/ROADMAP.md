@@ -1821,8 +1821,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `Config/EWZinnenBank.json` (`Tools/AI/npc_zinnenbank.py` + `zinnenbank_keur.py`), het spel kiest eerst het eigen
       beroep. Echte gesprekken/live zinnen later (groter model of cloud).)*
 
-- [ ] **M** *(2026-11-26, zinnenbank)* Zinnen hangen nog niet af van activiteit, weer, uur of plek (alleen beroep x
+- [x] **M** *(2026-11-26, zinnenbank)* Zinnen hangen nog niet af van activiteit, weer, uur of plek (alleen beroep x
       gevoel): een tweede bank-as "context" (aan het werk / op de markt / thuis / regen / nacht), dan opnieuw maken.
+      *(klaar v1: ctx_regen/nacht/werk/thuis (10 nagekeken zinnen; markt: geen kandidaat goed genoeg), ~35 % van de keren
+      een zin bij de situatie; weerfilter: bij regen of nacht geen zinnen met "zon", droog geen "regen" (test: 0 zonzinnen
+      in de regen, was 2). `npc_zinnenbank.py --context`, `EW_KANDIDATEN=20`.)*
+- [ ] **S** *(2026-11-26, zinnen)* De waard (werk in de herberg) zei bij regen "De regen wil me wegspoelen.": werk
+      binnen (herberg, smidse, bakkerij) als binnen markeren (bIndoors per plek i.p.v. per activiteit).
+- [ ] **S** *(2026-11-26, zinnen)* Markt-situatiezinnen opnieuw laten maken (geen enkele kandidaat was goed).
 - [ ] **S** *(2026-11-26, zinnenbank)* Sommige beroep x gevoel hebben 0-1 zinnen (honger en blij_wakker het dunst):
       die combinaties opnieuw laten maken met meer kandidaten (`--rollen X --sleutels honger`).
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde

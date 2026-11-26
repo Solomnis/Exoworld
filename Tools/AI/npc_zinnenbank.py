@@ -30,7 +30,7 @@ BANK = REPO / "Saved" / "NPCZinnen" / "bank_kandidaten.json"
 RUW = REPO / "Saved" / "NPCZinnen" / "bank_ruw.json"
 PORT = 8642
 THREADS = 6
-KANDIDATEN = 12
+KANDIDATEN = int(__import__('os').environ.get('EW_KANDIDATEN', '12'))
 BEWAAR = 8
 MIN_CIJFER = 5
 
@@ -90,6 +90,15 @@ ANTWOORDEN = {
     "antwoord_boos": "is geprikkeld en reageert kortaf of mopperend op wat een buur net zei",
     "antwoord_moe": "is moe en reageert loom en kort op wat een buur net zei",
     "antwoord_gewoon": "reageert gewoon en vriendelijk op wat een buur net zei (instemmen, iets vragen, troosten)",
+}
+
+# situatie (2026-11-26, verfijnpunt "zinnen per context"): wat iemand zegt over waar hij is en het weer; rol _algemeen
+CONTEXT = {
+    "ctx_regen": "staat buiten in de regen en wordt nat",
+    "ctx_nacht": "is laat in de avond buiten, het is donker op straat",
+    "ctx_werk": "is bezig met zijn of haar werk en praat erover",
+    "ctx_markt": "is op de weekmarkt tussen de kramen en het volk",
+    "ctx_thuis": "is thuis in een eenvoudig huis bij de haard",
 }
 
 STIJL = (
@@ -194,11 +203,14 @@ def main():
     ap.add_argument("--sleutels", default="")
     ap.add_argument("--model", default=str(MODEL))
     ap.add_argument("--antwoorden", action="store_true", help="antwoorden voor een praatje (rol _algemeen)")
+    ap.add_argument("--context", action="store_true", help="zinnen per situatie (regen, nacht, werk, markt, thuis)")
     a = ap.parse_args()
     if a.antwoorden:
         SLEUTELS.update(ANTWOORDEN)
+    if a.context:
+        SLEUTELS.update(CONTEXT)
     rollen = [r for r in a.rollen.split(",") if r] or ["_algemeen"] + list(ROLLEN)
-    sleutels = [s for s in a.sleutels.split(",") if s] or (list(ANTWOORDEN) if a.antwoorden else list(SLEUTELS))
+    sleutels = [s for s in a.sleutels.split(",") if s] or (list(ANTWOORDEN) if a.antwoorden else list(CONTEXT) if a.context else list(SLEUTELS))
 
     bank = json.loads(BANK.read_text(encoding="utf-8")) if BANK.exists() else {}
     bank.setdefault("_opmerking", "Gemaakt door Tools/AI/npc_zinnenbank.py (Qwen3 4B, gefilterd en gekeurd). Per sleutel "
