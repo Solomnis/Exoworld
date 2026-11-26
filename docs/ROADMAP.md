@@ -217,6 +217,9 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       schaduw). Opname 19.30 uur (`docs/lookdev/herberg_avond.jpg`): de ramen gloeien, maar het hele beeld (ook de straat)
       is zwart: de algemene nachtbelichting is het probleem. Wacht op de keuze "hoe donker mag een nacht zijn" (STATUS);
       daarna binnen opnieuw beoordelen.)*
+      *(2026-11-26: haardvuur (35, 9 m, schaduw) + kaars boven de tafel in de herberg (setup_hattem_lights.py); opname
+      winteravond 19.30 `docs/lookdev/herberg_avond_licht_v1.jpg`: warm verlicht. Nieuw punt: de herberg is van binnen
+      kaal (geen tafels/tap/tonnen) -> inrichting herberg.)*
 - [ ] **M** *(2026-11-25, animaties groep H)* Dienstmeid (9.30, Werken) en Weduwe (Markt) waren niet zichtbaar op hun plek
       bij `ew.CamNPC`: uitzoeken (binnen, verborgen door ew.NPCHideTag, zweefstand?).
 - [x] **H** *(2026-11-25, fakkel)* De vingers sluiten niet om de steel (open hand naast de fakkel). Grijphouding voor de
@@ -1934,6 +1937,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [x] **S** *(2026-11-26, gevoelens)* Na een tijdsprong (ew.Time vooruit, lang weg) had iedereen honger: het inhalen
       telde de uren zonder de maaltijden. Nu bij een inhaalslag > 2 uur een maaltijd per maaltijdmoment (7, 12.5, 18 uur)
       in die uren (brood uit huis zolang er is). Test sprong naar 21.30: 8 van 8 zinnen "honger" -> 0 (nu moe/koud).
+
+- [ ] **M** *(2026-11-26, herberg)* De herberg is van binnen kaal (lemen muren, aarden vloer, niets erin): tafels met
+      banken, tap/tonnen, schouw, kannen en kroezen (hattem_houses.py: eigen dress voor de herberg).
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
