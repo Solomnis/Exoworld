@@ -82,6 +82,16 @@ SLEUTELS = {
     "gewoon": "voelt zich gewoon, groet iemand die langsloopt",
 }
 
+# antwoorden in een praatje tussen twee NPC's (2026-11-26, gedachtenlogboek: "eenzaam | niemand om mee te praten"):
+# B reageert op wat A net zei, naar B's stemming; rol _algemeen
+ANTWOORDEN = {
+    "antwoord_blij": "is vrolijk en reageert instemmend of opbeurend op wat een buur net tegen hem of haar zei",
+    "antwoord_rustig": "is kalm en reageert bedaard en wijs op wat een buur net zei",
+    "antwoord_boos": "is geprikkeld en reageert kortaf of mopperend op wat een buur net zei",
+    "antwoord_moe": "is moe en reageert loom en kort op wat een buur net zei",
+    "antwoord_gewoon": "reageert gewoon en vriendelijk op wat een buur net zei (instemmen, iets vragen, troosten)",
+}
+
 STIJL = (
     "Je schrijft korte gesproken zinnen voor mensen in het stadje Hattem in 1535. Eenvoudig Nederlands zoals mensen "
     "toen spraken (soms 'gij' of 'ge', soms God of de heiligen, het weer, het werk), maar wel goed te verstaan. "
@@ -132,8 +142,13 @@ def goed(t):
     return len(re.findall(r"\b(gij|ge)\b", low)) <= 1
 
 
+VOORBEELDEN_ANTWOORD = ("Voorbeelden van de toon (niet overnemen): 'Zo is het maar net, buurman.' / "
+                        "'Ach, morgen is er weer een dag.' / 'Wat gaat mij dat aan?' / 'Gij zegt het.'")
+
+
 def maak(wie, gevoel):
-    prompt = (f"Persoon: {wie}. Gevoel nu: {gevoel}.\n{VOORBEELDEN}\n"
+    voorb = VOORBEELDEN_ANTWOORD if "reageert" in gevoel else VOORBEELDEN
+    prompt = (f"Persoon: {wie}. Gevoel nu: {gevoel}.\n{voorb}\n"
               f"Schrijf {KANDIDATEN} verschillende korte zinnen die deze persoon hardop zegt, één per regel, zonder "
               f"nummers.")
     tekst = chat([{"role": "system", "content": STIJL}, {"role": "user", "content": prompt}], 0.8, 450)
@@ -178,9 +193,12 @@ def main():
     ap.add_argument("--rollen", default="")
     ap.add_argument("--sleutels", default="")
     ap.add_argument("--model", default=str(MODEL))
+    ap.add_argument("--antwoorden", action="store_true", help="antwoorden voor een praatje (rol _algemeen)")
     a = ap.parse_args()
+    if a.antwoorden:
+        SLEUTELS.update(ANTWOORDEN)
     rollen = [r for r in a.rollen.split(",") if r] or ["_algemeen"] + list(ROLLEN)
-    sleutels = [s for s in a.sleutels.split(",") if s] or list(SLEUTELS)
+    sleutels = [s for s in a.sleutels.split(",") if s] or (list(ANTWOORDEN) if a.antwoorden else list(SLEUTELS))
 
     bank = json.loads(BANK.read_text(encoding="utf-8")) if BANK.exists() else {}
     bank.setdefault("_opmerking", "Gemaakt door Tools/AI/npc_zinnenbank.py (Qwen3 4B, gefilterd en gekeurd). Per sleutel "

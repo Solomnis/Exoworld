@@ -982,6 +982,43 @@
       "Visvrouw": [
         "Mijn vis is fris, het is zeker."
       ]
+    },
+    "antwoord_blij": {
+      "_algemeen": [
+        "Gaat wel goed, hoor.",
+        "Gaat niet verkeerd, hoor.",
+        "Zeg het, ik geloof het."
+      ]
+    },
+    "antwoord_rustig": {
+      "_algemeen": [
+        "Ik weet het.",
+        "Zeg het, ik luister.",
+        "Wat zegt ge? Laat me horen."
+      ]
+    },
+    "antwoord_boos": {
+      "_algemeen": [
+        "Wat zegt gij?",
+        "Niks aan te doen, gij zegt het.",
+        "Ge zegt te veel, dat is niet gezond."
+      ]
+    },
+    "antwoord_moe": {
+      "_algemeen": [
+        "Zo is het in deze tijd.",
+        "Niet veel te doen, nee.",
+        "Ach, wat is het voor een dag.",
+        "Ik weet niet of ik kan.",
+        "Geen kracht in me."
+      ]
+    },
+    "antwoord_gewoon": {
+      "_algemeen": [
+        "Wat is er dan?",
+        "Wat is er nu?",
+        "Zo is het."
+      ]
     }
   }
 }

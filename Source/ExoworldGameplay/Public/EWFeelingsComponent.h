@@ -246,6 +246,11 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 CoinsPerWork = 2;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") int32 BreadStockMax = 4;
 	bool bSimulating = false;
+	/** Praatjes tussen NPC's: binnen ChatRadius, elke ~ChatCheckSeconds (echte tijd) een kans, meer als hij eenzaam is. */
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Praatje") float ChatRadius = 450.f;   // 300: bijna nooit iemand dichtbij (test 2026-11-26)
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Praatje") float ChatCheckSeconds = 25.f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Praatje") float ChatChance = 0.5f;
+	UPROPERTY(EditAnywhere, Category = "Gevoelens|Praatje") float ChatCompany = 0.15f;
 	/** Buiten binnen WarmthSourceRadius van een actor met tag EW_Warmte (vuurkorf, voetstoof): warmt op (2026-11-26). */
 	bool bNearWarmth = false;
 	UPROPERTY(EditAnywhere, Category = "Gevoelens|Getallen") float WarmthSourceRadius = 250.f;
@@ -365,6 +370,12 @@ private:
 	void Step(float Dt, float Light, float Wet);
 	/** Speler dichtbij: soms een zinnetje (stap 4). */
 	void MaybeBark();
+	/** Praatje met een andere NPC die vlakbij ook op zijn plek iets doet (2026-11-26, gedachtenlogboek "eenzaam"). */
+	void MaybeChat();
+	/** Antwoord in een praatje naar de eigen stemming (zinnenbank antwoord_*). */
+	FString PickReply() const;
+	double NextChatTime = 0.0;
+	double ChatBusyUntil = 0.0;
 	double NextBarkTime = 0.0;
 	bool bPlayerNear = false;
 	/** Tussendoor eten als het tijd is (zie bImplicitMeals). HourOfDay 0-24. */

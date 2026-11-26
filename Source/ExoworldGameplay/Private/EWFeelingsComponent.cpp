@@ -22,6 +22,8 @@
 
 static TAutoConsoleVariable<bool> CVarEWNPCFeelWalk(TEXT("ew.NPCFeelWalk"), true,
 	TEXT("Wandeltempo van NPC's volgt hun energy en stemming (+-8 %%)."));
+static TAutoConsoleVariable<int32> CVarEWNPCChat(TEXT("ew.NPCChat"), 1,
+	TEXT("Praatjes tussen NPC's die vlakbij elkaar op hun plek iets doen (0 = uit, 1 = aan, 2 = altijd, voor tests)."));
 static TAutoConsoleVariable<bool> CVarEWNPCBarks(TEXT("ew.NPCBarks"), true,
 	TEXT("NPC's zeggen soms een zinnetje naar hun gevoel als de speler langsloopt."));
 
@@ -797,7 +799,7 @@ void UEWFeelingsComponent::Step(float Dt, float Light, float Wet)
 	}
 	if (S.Company < 0.1f)
 	{
-		Think(TEXT("eenzaam"), TEXT("niemand om mee te praten (NPC's praten nog niet onderling)"));
+		Think(TEXT("eenzaam"), TEXT("niemand in de buurt om mee te praten"));
 	}
 	if (S.NewThings < 0.1f)
 	{
@@ -1010,6 +1012,101 @@ FString UEWFeelingsComponent::PickLine() const
 	return Line;
 }
 
+FString UEWFeelingsComponent::PickReply() const
+{
+	const FString Key = GetLineKey();
+	const TCHAR* Reply = Key == TEXT("blij_wakker") ? TEXT("antwoord_blij")
+		: Key == TEXT("blij_rustig") ? TEXT("antwoord_rustig")
+		: Key == TEXT("boos_wakker") ? TEXT("antwoord_boos")
+		: (Key == TEXT("boos_moe") || Key == TEXT("moe")) ? TEXT("antwoord_moe") : TEXT("antwoord_gewoon");
+	const TMap<FString, TArray<FString>>* Roles = EWFeelLines::Bank.Find(Reply);
+	const TArray<FString>* Lines = Roles ? Roles->Find(TEXT("_algemeen")) : nullptr;
+	return Lines && Lines->Num() ? (*Lines)[FMath::RandRange(0, Lines->Num() - 1)] : FString();
+}
+
+void UEWFeelingsComponent::MaybeChat()
+{
+	UWorld* World = GetWorld();
+	const int32 Mode = CVarEWNPCChat.GetValueOnGameThread();
+	if (!World || Mode <= 0 || bSimulating)
+	{
+		return;
+	}
+	const double T = World->GetTimeSeconds();
+	if (T < NextChatTime || T < ChatBusyUntil)
+	{
+		return;
+	}
+	NextChatTime = T + ChatCheckSeconds * FMath::FRandRange(0.7f, 1.3f);
+	auto Free = [T](const UEWFeelingsComponent* F)
+	{
+		const FEWFeelingActivity* A = F->FindActivity(F->CurrentActivity);
+		const UEWDailyRoutineComponent* R = F->Routine.Get();
+		// op de plek bezig (markt, herberg, werk), niet slapend en niet in de kerk (daar is het stil)
+		return A && !A->bSleep && F->CurrentActivity != FName(TEXT("Kerk")) && R && R->IsDoingActivity() && T >= F->ChatBusyUntil;
+	};
+	if (!Free(this) || (Mode < 2 && FMath::FRand() > ChatChance * (1.5f - State.Company)))
+	{
+		return;
+	}
+	const FVector Here = GetOwner()->GetActorLocation();
+	UEWFeelingsComponent* Other = nullptr;
+	for (TActorIterator<APawn> It(World); It; ++It)
+	{
+		UEWFeelingsComponent* F = It->FindComponentByClass<UEWFeelingsComponent>();
+		if (F && F != this && FVector::DistSquared(It->GetActorLocation(), Here) < FMath::Square(ChatRadius) && Free(F))
+		{
+			Other = F;
+			break;
+		}
+	}
+	if (!Other)
+	{
+		return;
+	}
+	const FString Line = PickLine();
+	FString Reply = Other->PickReply();
+	// op een groet ("Dag.", "Ook goeiendag.") volgt een groet terug, geen "Wat is er dan?" (test 2026-11-26)
+	TArray<FString> Words;
+	Line.ParseIntoArrayWS(Words);
+	const bool bGreeting = Words.Num() <= 5 && Line.Contains(TEXT("dag"));   // "Dag.", "Goeie dag, ik ben hier."
+	if (bGreeting)
+	{
+		if (const TArray<FString>* Greet = EWFeelLines::Lines.Find(TEXT("gewoon")))
+		{
+			for (int32 Try = 0; Try < 4 && Greet->Num(); ++Try)
+			{
+				Reply = (*Greet)[FMath::RandRange(0, Greet->Num() - 1)];
+				if (Reply != Line)
+				{
+					break;
+				}
+			}
+		}
+	}
+	if (Line.IsEmpty() || Reply.IsEmpty())
+	{
+		return;
+	}
+	for (UEWFeelingsComponent* F : { this, Other })
+	{
+		F->State.Company = FMath::Clamp(F->State.Company + ChatCompany, 0.f, 1.f);
+		F->ChatBusyUntil = T + 12.0;
+		F->NextChatTime = T + ChatCheckSeconds;
+	}
+	// hoorbaar (ondertitel) als de speler in de buurt is, anders alleen "op papier"
+	const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+	if (Player && CVarEWNPCBarks.GetValueOnGameThread() && FVector::DistSquared(Player->GetActorLocation(), Here) < FMath::Square(1200.f))
+	{
+		if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+		{
+			Subtitles->ShowLine(SpeakerName, FText::FromString(Line));
+			Subtitles->ShowLine(Other->SpeakerName, FText::FromString(Reply));
+		}
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] praatje %s -> %s: \"%s\" / \"%s\""), *SpeakerName.ToString(), *Other->SpeakerName.ToString(), *Line, *Reply);
+}
+
 void UEWFeelingsComponent::MaybeBark()
 {
 	const UWorld* World = GetWorld();
@@ -1125,6 +1222,7 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 
 	MaybeImplicitMeal(TW->GetTimeOfDay(), Now);
 	MaybeBark();
+	MaybeChat();
 
 	double Elapsed = Now - State.LastHour;
 	if (Elapsed < -12.0)

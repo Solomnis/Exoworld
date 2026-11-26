@@ -1,6 +1,6 @@
 """Nagekeken keuze uit Saved/NPCZinnen/bank_kandidaten.json -> Config/EWZinnenBank.json (Claude, met de hand).
 
-Gebruik: python Tools/AI/zinnenbank_keur.py <keuze.json>   met {"<rol>": {"<sleutel>": ["zin", ...]}}
+Gebruik: python Tools/AI/zinnenbank_keur.py <keuze.json> [--extra <eerdere kandidaten.json>]   met {"<rol>": {"<sleutel>": ["zin", ...]}}
 Alleen zinnen die letterlijk in de kandidaten staan worden overgenomen (geen eigen tekst erbij).
 """
 import json
@@ -12,6 +12,12 @@ KAND = REPO / "Saved" / "NPCZinnen" / "bank_kandidaten.json"
 BANK = REPO / "Config" / "EWZinnenBank.json"
 
 kand = json.loads(KAND.read_text(encoding="utf-8"))["zinnen"]
+# extra kandidatenbestanden (eerdere rondes): --extra pad
+if "--extra" in sys.argv:
+    for sl, per in json.loads(Path(sys.argv[sys.argv.index("--extra") + 1]).read_text(encoding="utf-8"))["zinnen"].items():
+        for rol, zinnen in per.items():
+            kand.setdefault(sl, {}).setdefault(rol, [])
+            kand[sl][rol] = kand[sl][rol] + [z for z in zinnen if z not in kand[sl][rol]]
 keuze = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 bank = json.loads(BANK.read_text(encoding="utf-8")) if BANK.exists() else {
     "_opmerking": "Zinnenbank: gemaakt door Qwen3 4B (Tools/AI/npc_zinnenbank.py), met de hand gekozen "

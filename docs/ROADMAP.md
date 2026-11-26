@@ -1843,6 +1843,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       bij een vuurkorf/haard in ScoreActivity), en kramers zitten niet met de voeten op de stoof (zit-animatie).
 - [ ] **S** *(2026-11-26, warmte)* Wintermantels/omslagdoek voor wie buiten werkt (minder afkoeling, ook zichtbaar).
 
+- [ ] **M** *(2026-11-26, praatjes)* NPC's kijken elkaar niet aan tijdens een praatje en er is geen gebaar (knikken,
+      hand); kort omdraaien zonder de werkanimatie te breken (bovenlijf/hoofd, look-at).
+- [ ] **M** *(2026-11-26, praatjes)* Het antwoord hangt alleen van B's stemming af, niet van wat A zei (honger -> "Wat is
+      er dan?" past, maar soms vreemd): antwoorden per onderwerp (A's sleutel x B's stemming) laten maken en nakijken.
+- [ ] **S** *(2026-11-26, praatjes)* Groeten in het voorbijgaan (twee lopende NPC's knikken/zeggen "Goeiendag").
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
@@ -2012,6 +2018,14 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       persoonlijkheid, gevoelens, relatie, beroep, wat ze die dag deden en roddel/wereldfeiten (Getuigensysteem); kort,
       in het Nederlands van 1535; hoorbaar als de speler dichtbij is (ondertitel, later stem), ver weg alleen "op papier"
       (de uitkomst telt: roddel verspreidt, stemming verandert). Bouwt op "NPC's maken zelf zinnen (taalmodel)".
+      *(2026-11-26, stap 1 (zonder live taalmodel, uit gedachtenlogboek "eenzaam"): `UEWFeelingsComponent::MaybeChat`:
+      twee NPC's die binnen 4,5 m allebei op hun plek iets doen (niet slapend, niet in de kerk) maken soms een praatje:
+      A zegt een zin naar zijn gevoel en beroep (zinnenbank), B antwoordt naar zijn stemming (nieuw: antwoord_blij/
+      rustig/boos/moe/gewoon, 17 nagekeken Qwen3-4B-zinnen) of groet terug op een groet; beiden gezelschap +0,15.
+      Ondertitel als de speler binnen 12 m is, anders alleen "op papier" (log `[EW] praatje`). `ew.NPCChat 0/1/2`.
+      Test 3 speluren: ~10 praatjes, bv. weduwe "Mijn hart is zwaar, maar ik hou bij." / marktvrouw "Zeg het, ik
+      luister.". Nog: echte gesprekken met meer beurten en onderwerp (roddel, wereldfeiten, wat ze die dag deden) =
+      taalmodel; elkaar aankijken; groeten onderweg.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "hou ook een logboek bij van de npc's gedachten als daar iets nuttigs in staat
       waar de npc's behoefte aan hebben wat er nog niet is in het spel, dat je dit in een update kan toevoegen")*
       **Gedachtenlogboek van NPC's -> wensenlijst voor updates:** (1) regelgebaseerd, kan nu al: als een NPC een behoefte

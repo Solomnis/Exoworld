@@ -14,6 +14,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   bijna iedereen eenzaam en de buitenwerkers koud -> onderling praten en warmte buiten zijn de grootste wensen.
 - Warmte buiten: vuurkorf achter elke poortwacht, voetstoof naast elke kramer (tag EW_Warmte); wintertest koud 30 -> 16.
   Zinnenbank + Visvrouw (404 zinnen).
+- Praatjes tussen NPC's (stap 1): A zegt iets naar gevoel/beroep, B antwoordt naar stemming (17 antwoorden, Qwen3 4B
+  + nagekeken), gezelschap omhoog; ~10 per 3 speluren.
+- **Les:** met voorbeeldzinnen in de opdracht nam Qwen3 4B die vaak letterlijk over; die kopieën niet in de bank zetten.
 - **Les:** een warmtebron "links van de wacht" verdween in de muur van het poortgebouw: achter de wacht (stadskant) is
   bij poorten de veilige kant; altijd met een opname controleren.
 - **Les:** een klein model als eigen keurmeester is te mild; de laatste keuze met de hand doen.
