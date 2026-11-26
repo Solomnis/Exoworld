@@ -4,6 +4,7 @@
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Nieuw in sessie 45 (2026-11-25/26, nacht)
+- **Controle stadsmuur** (`Tools/Unreal/audit_wall.py`, rapport docs/audit/): 0 kieren na muurstukken als gladde ketting (2026-11-26).
 - **Slapen in de eigen bedstee:** alle bewoners met een bedstee liggen er 's avonds echt in (NavLink per voordeur,
   AEWSeat-ligplek met SeatTag/ApproachOffset, BED_YAW -90 gemeten, SeatedUpShift; opstaan -> aanloopplek).
 - **Kimodo T-pose-fix:** Unreal nam beeld 0 als referentiehouding (liggen/bukken kwam rechtop uit de retarget);

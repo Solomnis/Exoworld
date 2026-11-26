@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-26 — Sessie 45 (vervolg 14): controle stadsmuur
+- Na de speelronde van de gebruiker (52 screenshots) afgesproken: eigen automatische controles + rondgang op spelerhoogte;
+  speelrondes van de gebruiker zijn steekproeven, de loop wacht er niet op.
+- `Tools/Unreal/audit_wall.py`: lijnen dwars door de muur om de 0,2 m op 1 en 3 m hoogte, poorten/torens/kasteel
+  overgeslagen -> docs/audit/muur_<datum>.md. Leerpunt: World Partition-actors hebben pas na ~120 beelden botsing; eerst
+  meten gaf schijnkieren.
+- Oorzaak van de spleten: buurstukken met andere helling draaien om hun midden (wig tot 0,85 m). `build_hattem_walls.py`:
+  hoogtes op de naden als gladde ketting (max 0,8 graden sprong), uiteinden vrij met zachte trek naar hoek/torenvloer,
+  5 cm overlap. 23 -> 0 kieren; feedback (15)/(49) nagefotografeerd: dicht. Prijs: treden 0,4-0,6 m in de weergang op
+  3 plekken (roadmap L).
+
 ## 2026-11-26 — Sessie 45 (vervolg 13): proef NPC-taalmodel
 - Gebruiker gaf toestemming om llama-server (llama.cpp) te draaien. Proef met Fietje 2,7B, Qwen3 1,7B en 4B op de CPU:
   2-2,5 s per zin, maar het Nederlands is te zwak (opdracht herhalen, uit de rol vallen, onzin). Ook met voorbeeldzinnen
