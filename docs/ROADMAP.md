@@ -1879,6 +1879,17 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       gezicht; de handen zien er niet slap uit (`docs/lookdev/gebaar_koud_check.jpg`), dus niets veranderd.
       `kimodo_grip.py` heeft nu `--curl a,b,c` voor een eigen vingerbuiging, voor als het later toch nodig is.)*
 
+- [x] **M** *(2026-11-26, economie)* Prijzen en seizoenen: brood kost 1 stuiver, 2 als het schaars is (< 10 in de
+      stad; Kopen met te weinig stuivers -> gedachte "brood te duur") ❓ prijzen 1535; boeren oogsten alleen in de
+      oogsttijd (dag 196-288, half juli - half oktober) 1 zak per stuk werk, de schuren beginnen met 400 zakken. Getest:
+      mei geen oogst (graan blijft 400), augustus ~21 zakken per dag (met 6 per keer 126: veel te veel); ew.Economy toont
+      prijs en oogsttijd. `ew.NPCInfo [naam]` toont nu namen en filtert.
+- [ ] **S** *(2026-11-26, economie)* De molenaar woont ~250 m (route) van de molen en is ~1,5 speluur onderweg (bij
+      tempo 30); in snelle dagtests (600x) komt hij nooit aan en maalt hij niet. Woning bij de Molentoren
+      (bewoners.json) of de molen als werkplaats met slaapplek.
+- [ ] **S** *(2026-11-26, economie)* De bakker krijgt geen stuivers als iemand brood koopt (geld verdwijnt); omzet naar
+      de verkoper, en meel/graan kopen met dat geld.
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
