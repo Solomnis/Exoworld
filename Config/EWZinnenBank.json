@@ -45,6 +45,12 @@
       "Pottenbakker": [
         "Kruiken en kommen, maar geen voedsel.",
         "Werk, werk, werk, en niets te eten."
+      ],
+      "Groenteboerin": [
+        "Mijn buik is leeg, geen wortel in de hand."
+      ],
+      "Timmerman": [
+        "Mijn honger is groter dan mijn zin."
       ]
     },
     "moe": {
@@ -107,6 +113,21 @@
       "Kaasboer": [
         "Laat me even rusten.",
         "Mijn ogen zitten zwaar."
+      ],
+      "Eierboerin": [
+        "Mijn benen zeggen nee, ik moet liggen.",
+        "De dag is te lang, ik moet slapen."
+      ],
+      "Groenteboerin": [
+        "Ik wil niets meer eten, alleen slapen."
+      ],
+      "Metselaar": [
+        "Mijn handen zitten vol stof en kalk.",
+        "De muren stijgen langzaam op."
+      ],
+      "Timmerman": [
+        "De zaag knarret met elke snede.",
+        "Zucht, ik heb niets meer in me."
       ]
     },
     "koud": {
@@ -156,6 +177,15 @@
       ],
       "Kaasboer": [
         "De wind zit in mijn nek, hij is niet vriendelijk."
+      ],
+      "Groenteboerin": [
+        "Mijn handen zijn koud als ijs."
+      ],
+      "Metselaar": [
+        "Stenen vallen met een zware klank."
+      ],
+      "Timmerman": [
+        "Geen warmte in deze koude lucht."
       ]
     },
     "eenzaam": {
@@ -208,6 +238,21 @@
       ],
       "Kaasboer": [
         "De markt is leeg, geen stem in de regen."
+      ],
+      "Eierboerin": [
+        "Geen klant komt bij de markt.",
+        "De zon straalt, maar niemand ziet."
+      ],
+      "Groenteboerin": [
+        "Zij zien me, maar spreken niets.",
+        "Geen klant, geen grijns, alleen mijn zaden."
+      ],
+      "Metselaar": [
+        "De kalk zit me in de mond, zeg ik."
+      ],
+      "Timmerman": [
+        "Ik ben hier, maar niemand spreekt met me.",
+        "Het werk is gedaan, maar niemand weet het."
       ]
     },
     "verveeld": {
@@ -262,6 +307,9 @@
       "Kaasboer": [
         "Mijn kaas smelt al in de zon.",
         "Wat is er veranderd in deze tijd?"
+      ],
+      "Groenteboerin": [
+        "Wat is het werk, als het nooit voorbij is?"
       ]
     },
     "bang": {
@@ -321,6 +369,17 @@
       ],
       "Kaasboer": [
         "Ik ben bang, ook als ik het niet zeg."
+      ],
+      "Eierboerin": [
+        "De zon is rood, alsof ze bloedt.",
+        "Wat is dat, wat is dat?"
+      ],
+      "Groenteboerin": [
+        "Het gebeurde, het was geen droom.",
+        "De velden zijn donker, alsof het nacht is."
+      ],
+      "Metselaar": [
+        "Ik ben bang, als de schaduw me bijt."
       ]
     },
     "blij_rustig": {
@@ -385,6 +444,13 @@
       ],
       "Kaasboer": [
         "Mijn handen zijn vuil, maar dat is goed."
+      ],
+      "Groenteboerin": [
+        "De zon glimt op mijn groente en mijn ziel is licht."
+      ],
+      "Timmerman": [
+        "Mijn handen raken de balk net.",
+        "De dag is gedaan, geen klacht."
       ]
     },
     "boos_wakker": {
@@ -433,6 +499,16 @@
       "Kaasboer": [
         "Ik ben boos, maar ik weet waarom.",
         "De markt is leeg, en ik ben ook leeg."
+      ],
+      "Groenteboerin": [
+        "Het is niet mijn fout, het is het weer.",
+        "De zon is geen vriend vandaag."
+      ],
+      "Metselaar": [
+        "De stenen vallen, geen tijd om te vragen."
+      ],
+      "Timmerman": [
+        "Zeg niets, ik ben niet in de stemming."
       ]
     },
     "boos_moe": {
@@ -473,6 +549,17 @@
       ],
       "Pottenbakker": [
         "Ik ben door de zware dag geslagen."
+      ],
+      "Eierboerin": [
+        "Het is zwaar, zeg het me niet weer."
+      ],
+      "Groenteboerin": [
+        "Ik ben alweer drie uren op de been.",
+        "God, laat me met rust."
+      ],
+      "Metselaar": [
+        "Ik heb geen zin om te werken vandaag.",
+        "De muur zit niet goed in elkaar."
       ]
     },
     "gewoon": {
@@ -521,6 +608,16 @@
       "Kaasboer": [
         "Mijn zoon is thuis, het is goed.",
         "Mijn hand is zwaar, maar ik loop door."
+      ],
+      "Eierboerin": [
+        "Mijn eieren zijn nog warm van de kuip.",
+        "Vind je het koud, of is het gewoon?"
+      ],
+      "Groenteboerin": [
+        "Mijn groenten staan al in de schaduw."
+      ],
+      "Metselaar": [
+        "Geen stem, geen lach, alleen het werk."
       ]
     },
     "blij_wakker": {
@@ -556,6 +653,16 @@
       ],
       "Kaasboer": [
         "De dag is vrolijk, dat zeg ik wel."
+      ],
+      "Eierboerin": [
+        "De lucht is fris en het is een goede dag."
+      ],
+      "Metselaar": [
+        "De steen is zwaar, maar ik heb kracht.",
+        "De kalk is koud, maar ik ben warm van het werk."
+      ],
+      "Timmerman": [
+        "Mijn ogen glimmen, mijn handen vliegen."
       ]
     }
   }
