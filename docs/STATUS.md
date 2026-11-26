@@ -29,6 +29,9 @@
 - **Fakkels:** NPC's dragen 's nachts buiten lopend een fakkel (`ew.NPCTorch`); eigen eetlus en zuchtgebaar (Kimodo).
 - **Zinnen per situatie** (regen/nacht/werk/markt/thuis) + weerfilter; binnen = dak boven de NPC.
 - Testhulp: `ew.CamFollow <naam>` (meelopende camera), `ew.NPCInfo [naam]` (met naam en stophoogte).
+- **Feedback van de gebruiker:** `ew.Shot <opmerking>` maakt een screenshot (zonder UI) in `Saved/Feedback/<datum>/`
+  (naam: tijd_dag_speltijd_plek_opmerking.png) en schrijft een regel in `Saved/Feedback/<datum>/lijst.md` met speltijd,
+  dag, weekdag, weer, camera als `ew.Cam`-commando en de NPC's binnen 15 m met hun activiteit. Claude leest die lijst.
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.
