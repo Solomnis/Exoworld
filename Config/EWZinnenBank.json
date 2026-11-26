@@ -66,6 +66,9 @@
       ],
       "Varkenshoeder": [
         "Mijn honger zit in mijn botten."
+      ],
+      "Visvrouw": [
+        "Mijn buik roept, maar ik roep niet."
       ]
     },
     "moe": {
@@ -172,6 +175,10 @@
       ],
       "Veerman": [
         "Geen kracht meer, al is de zon op."
+      ],
+      "Visvrouw": [
+        "Mijn handen zijn zwaar van de vis.",
+        "Laat me met rust, ik heb geen kracht."
       ]
     },
     "koud": {
@@ -255,6 +262,9 @@
       ],
       "Veerman": [
         "Mijn handen vriezen in de koele wind."
+      ],
+      "Visvrouw": [
+        "De IJssel is koud, dat weet je."
       ]
     },
     "eenzaam": {
@@ -352,6 +362,10 @@
       ],
       "Veerman": [
         "Ik zet de mensen over, maar niemand hoort me."
+      ],
+      "Visvrouw": [
+        "De mensen staren, maar geen van hen spreekt met me.",
+        "Mijn vis is koud, maar mijn ziel is kouder."
       ]
     },
     "verveeld": {
@@ -440,6 +454,9 @@
       ],
       "Veerman": [
         "Elke dag is het hetzelfde, geen wending."
+      ],
+      "Visvrouw": [
+        "Hoe vaak is het al weer zo?"
       ]
     },
     "bang": {
@@ -538,6 +555,9 @@
       "Veerman": [
         "Wat is dat in de verte?",
         "Een schaduw ligt op de weg."
+      ],
+      "Visvrouw": [
+        "Geen vis meer, al is het koud."
       ]
     },
     "blij_rustig": {
@@ -639,6 +659,10 @@
       "Varkenshoeder": [
         "De varkens lopen rustig, dat is goed.",
         "De zon is helder, het is een goede dag."
+      ],
+      "Visvrouw": [
+        "Mijn vis is fris en ziet er goed uit.",
+        "De mensen lachen en kopen veel."
       ]
     },
     "boos_wakker": {
@@ -723,6 +747,10 @@
       ],
       "Varkenshoeder": [
         "Geen varken wil naar de eikels gaan."
+      ],
+      "Visvrouw": [
+        "Ik heb genoeg van deze klucht.",
+        "De IJssel is koud en ik ben kwaad."
       ]
     },
     "boos_moe": {
@@ -798,6 +826,9 @@
       ],
       "Veerman": [
         "De IJssel weet geen genade vandaag."
+      ],
+      "Visvrouw": [
+        "Ik haat de wind, hij stoot me weg."
       ]
     },
     "gewoon": {
@@ -883,6 +914,10 @@
       "Veerman": [
         "Waar ga je heen?",
         "De IJssel is te sterk."
+      ],
+      "Visvrouw": [
+        "Ik verkoop vis, dat is mijn werk.",
+        "Geef me een vis, dan heb je een maaltijd."
       ]
     },
     "blij_wakker": {
@@ -943,6 +978,9 @@
       ],
       "Veerman": [
         "Ik ben klaar voor het volgende."
+      ],
+      "Visvrouw": [
+        "Mijn vis is fris, het is zeker."
       ]
     }
   }

@@ -64,6 +64,7 @@ ROLLEN = {
     "Tuinvrouw": "vrouw die de moestuin achter het huis bijhoudt",
     "Varkenshoeder": "varkenshoeder, drijft de varkens naar de eikels",
     "Veerman": "veerman op de IJssel, zet mensen over",
+    "Visvrouw": "verkoopt vis uit de IJssel op de Markt, luid en gevat",
 }
 
 # sleutels zoals UEWFeelingsComponent::GetLineKey ze geeft -> hoe de NPC zich voelt
