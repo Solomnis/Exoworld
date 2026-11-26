@@ -95,6 +95,11 @@
     "bang": [
       "Hebt gij dat ook gezien? Dat was niet pluis.",
       "Ik ga vanavond niet meer de straat op, dat zeg ik u."
+    ],
+    "groet_avond": [
+      "Goeienavond.",
+      "Ook goeienavond.",
+      "Avond."
     ]
   },
   "bakt_zelf": [

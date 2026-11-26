@@ -117,6 +117,23 @@ namespace EWFeelLines
 	}
 }
 
+// ---- groet naar het uur (2026-11-26: 's avonds zeiden NPC's nog "Goeiendag.") ----
+static FString EWTimeGreeting(const UWorld* World, const FString& Line)
+{
+	TArray<FString> Words;
+	Line.ParseIntoArrayWS(Words);
+	const bool bDayGreeting = Words.Num() <= 3 && Line.Contains(TEXT("dag"));
+	const UEWTimeWeatherSubsystem* TW = World ? World->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+	const TArray<FString>* Evening = EWFeelLines::Lines.Find(TEXT("groet_avond"));
+	if (!bDayGreeting || !TW || TW->GetSunElevation() > -4.f || !Evening || Evening->IsEmpty())
+	{
+		return Line;
+	}
+	const bool bReply = Line.StartsWith(TEXT("Ook"));
+	TArray<FString> Pick = Evening->FilterByPredicate([bReply](const FString& E) { return E.StartsWith(TEXT("Ook")) == bReply; });
+	return Pick.Num() ? Pick[FMath::RandRange(0, Pick.Num() - 1)] : (*Evening)[0];
+}
+
 // ---- warmtebronnen buiten (2026-11-26, uit het gedachtenlogboek: "koud | buiten, geen vuur") ----
 namespace EWWarmth
 {
@@ -1092,7 +1109,7 @@ FString UEWFeelingsComponent::PickLine() const
 		Line = From[(From.IndexOfByKey(Line) + 1) % From.Num()];
 	}
 	LastLine = Line;
-	return Line;
+	return EWTimeGreeting(GetWorld(), Line);
 }
 
 void UEWFeelingsComponent::MaybeServe()
@@ -1151,7 +1168,7 @@ void UEWFeelingsComponent::MaybeServe()
 			{
 				if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
 				{
-					Subtitles->ShowLine(SpeakerName, FText::FromString(Open[FMath::RandRange(0, Open.Num() - 1)]));
+					Subtitles->ShowLine(SpeakerName, FText::FromString(EWTimeGreeting(World, Open[FMath::RandRange(0, Open.Num() - 1)])));
 				}
 			}
 		}
@@ -1214,6 +1231,7 @@ void UEWFeelingsComponent::MaybeGreetPassing()
 		{
 			Reply = Greets[(Greets.IndexOfByKey(Line) + 1) % Greets.Num()];
 		}
+		const FString LineT = EWTimeGreeting(World, Line), ReplyT = EWTimeGreeting(World, Reply);
 		State.Company = FMath::Clamp(State.Company + 0.04f, 0.f, 1.f);
 		F->State.Company = FMath::Clamp(F->State.Company + 0.04f, 0.f, 1.f);
 		const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
@@ -1221,11 +1239,11 @@ void UEWFeelingsComponent::MaybeGreetPassing()
 		{
 			if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
 			{
-				Subtitles->ShowLine(SpeakerName, FText::FromString(Line));
-				Subtitles->ShowLine(F->SpeakerName, FText::FromString(Reply));
+				Subtitles->ShowLine(SpeakerName, FText::FromString(LineT));
+				Subtitles->ShowLine(F->SpeakerName, FText::FromString(ReplyT));
 			}
 		}
-		UE_LOG(LogExoworld, Display, TEXT("[EW] groet %s -> %s: \"%s\" / \"%s\""), *SpeakerName.ToString(), *F->SpeakerName.ToString(), *Line, *Reply);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] groet %s -> %s: \"%s\" / \"%s\""), *SpeakerName.ToString(), *F->SpeakerName.ToString(), *LineT, *ReplyT);
 		return;
 	}
 }
@@ -1311,6 +1329,8 @@ void UEWFeelingsComponent::MaybeChat()
 	{
 		return;
 	}
+	Line = EWTimeGreeting(World, Line);
+	Reply = EWTimeGreeting(World, Reply);
 	for (UEWFeelingsComponent* F : { this, Other })
 	{
 		// elkaar aankijken (een paar tellen), niet met gereedschap in de hand (smid aan het aambeeld, metselaar); een

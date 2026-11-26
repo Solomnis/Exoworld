@@ -199,6 +199,9 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       kaasboer zei "Mijn zoon is thuis, het is goed." (zinnenbank) en hielp de speler als kramer. Log toont nu de naam.)*
 - [ ] **L** *(2026-11-25, gevoelens stap 4)* Zinnen hebben nog geen stem (alleen ondertitel) en houden geen rekening met
       tijd van de dag ("goeiendag" 's avonds) of met wie de speler is (vreemde vs bekende).
+      *(2026-11-26: tijd van de dag gedaan: na zonsondergang worden korte dag-groeten "Goeienavond." / "Ook goeienavond."
+      / "Avond." (Config/EWGevoelensZinnen.json "groet_avond") bij langslopen, groeten, praatjes en kramers; test 21.30:
+      0 dag-groeten. Nog: stem, vreemde vs. bekende.)*
 - [ ] **M** *(2026-11-25, setup_npcs)* Getallen die `setup_npcs.py` op de Feelings-component van een NPC-actor zette
       (mood_base, uber_ich), stonden na opslaan weer op de standaard; de tekst (speaker_name) bleef wel. Oorzaak niet
       gevonden (vermoedelijk het opnieuw opbouwen van de componenten na het zetten van de stops). Uitzoeken: andere
