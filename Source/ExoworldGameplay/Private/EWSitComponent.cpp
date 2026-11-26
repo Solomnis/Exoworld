@@ -6,6 +6,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "EWMontageUtils.h"
+#include "EWSeat.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -197,6 +198,22 @@ void UEWSitComponent::FinishStandUp()
 	Phase = EPhase::Idle;
 	MoveDuration = 0.f;
 	SetMoveInputIgnored(false);
+	// opstaan uit een bed (2026-11-26): de opstaan-stap vanaf de ligplek eindigde nog in de bedstee (weduwe "staat stil
+	// tijdens het lopen" bij het bed) -> naar de aanloopplek aan de open kant
+	if (const AEWSeat* Bed = Cast<AEWSeat>(Seat.Get()))
+	{
+		bool bBed = false;
+		for (const FName& T : Bed->Tags)
+		{
+			bBed |= T.ToString().StartsWith(TEXT("Bed_"));
+		}
+		if (bBed)
+		{
+			AActor* Owner = GetOwner();
+			const FVector P = Bed->GetApproachPoint(Owner->GetActorLocation());
+			Owner->TeleportTo(FVector(P.X, P.Y, Owner->GetActorLocation().Z), Owner->GetActorRotation(), false, true);
+		}
+	}
 	bWaitingToClearSeat = Seat.IsValid();
 	if (!bWaitingToClearSeat)
 	{
