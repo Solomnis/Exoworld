@@ -138,13 +138,13 @@ def main():
         sx, sy = smithy["center"]
         spawn("Smidsvuur", sx, sy, ground(sx, sy) + 1.0, 80.0, 0.2, 1100.0, shadows=True, jitter=1.5)
         n += 1
-    # herberg (2026-11-26, verfijnpunt H: 's avonds pikzwart binnen): haardvuur + een licht boven de tafel (kaars/lamp)
+    # herberg (2026-11-26, verfijnpunt H: 's avonds pikzwart binnen): een licht boven de tafel (kaars/lamp); het
+    # haardvuur komt van de schouw in de gelagkamer (hattem_houses.py tavern_dress -> setup_hattem_deco.py)
     inn = next((h for h in data["houses"] if h.get("role") == "herberg"), None)
     if inn:
         hx, hy = inn["center"]
-        spawn("Herberg_Haard", hx, hy, ground(hx, hy) + 1.2, 35.0, 0.2, 900.0, shadows=True, jitter=1.5)
         spawn("Herberg_Kaars", hx + 1.5, hy, ground(hx + 1.5, hy) + 1.8, 8.0, 0.1, 500.0, jitter=0.5)
-        n += 2
+        n += 1
     # Haardvuur in de herberg (verfijnronde 7, 2026-11-25: opname 19.30 uur, binnen pikzwart op een raam na). Zonder
     # schaduw (goedkoop); iets lager en zachter dan het smidsvuur, bereik genoeg voor de gelagkamer.
     for h in data["houses"]:

@@ -1938,7 +1938,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       telde de uren zonder de maaltijden. Nu bij een inhaalslag > 2 uur een maaltijd per maaltijdmoment (7, 12.5, 18 uur)
       in die uren (brood uit huis zolang er is). Test sprong naar 21.30: 8 van 8 zinnen "honger" -> 0 (nu moe/koud).
 
-- [ ] **M** *(2026-11-26, herberg)* De herberg is van binnen kaal (lemen muren, aarden vloer, niets erin): tafels met
+- [x] **M** *(2026-11-26, herberg; klaar: `tavern_dress()` in hattem_houses.py: brandende schouw, 2 tafels met banken, kan en kroes, 3 tonnen; `docs/lookdev/herberg_binnen_v1.jpg`)* De herberg is van binnen kaal (lemen muren, aarden vloer, niets erin): tafels met
       banken, tap/tonnen, schouw, kannen en kroezen (hattem_houses.py: eigen dress voor de herberg).
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*

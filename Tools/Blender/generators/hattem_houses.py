@@ -2173,6 +2173,8 @@ def house_one(h, expo):
     dress(c)
     if c.interior:
         interior_dress(c)
+    elif c.role == "herberg":
+        tavern_dress(c)
     finalize(p, c)
     return p, c
 
@@ -2571,6 +2573,33 @@ def interior_dress(c):
     if rich:
         put("SM_Prop_Kist", x0, yl + 1.8)
         put("SM_Prop_Ton", x1 - 0.4, yr - 0.4)
+
+
+def tavern_dress(c):
+    """Gelagkamer van de herberg (2026-11-26: van binnen was hij kaal): brandende schouw tegen de linker zijmuur, twee
+    schragentafels met banken en kannen/kroezen, drie tonnen achterin rechts. Strook voor de deur blijft vrij."""
+    hw, T = c.hw, T_WALL
+    x0, x1 = c.xb + T, c.xf - 1.6
+    if x1 - x0 < 3.0:
+        return
+    yl, yr = -hw + T, hw - T
+
+    def put(asset, x, y, yaw=0.0, z=0.0, sc=(1.0, 1.0, 1.0)):
+        c.deco.append((f"{DECO_PROP}{asset}", Matrix.Translation((x, y, z)) @ Matrix.Rotation(yaw, 4, "Z"), sc, 2))
+
+    xm = (x0 + x1) / 2
+    put("SM_Prop_Schouw", xm, yl, math.pi / 2)                                  # haard: vuurlicht via setup_hattem_deco
+    for k, tx in enumerate((x0 + 1.2, xm + 0.9)):                               # twee tafels met banken
+        if tx > x1 - 0.6:
+            continue
+        ty = 0.25 * (yr - yl) / 2
+        put("SM_Markt_Schragentafel", tx, ty, 0.0, 0.0, (0.9, 1.0, 1.0))
+        for side in (-1, 1):
+            put("SM_Prop_Bank", tx, ty + side * 0.65, math.pi / 2)
+        put("SM_Prop_Kan", tx - 0.2, ty + 0.1, 0.0, 0.76)
+        put("SM_Prop_Kroes", tx + 0.25, ty - 0.12, 0.0, 0.76)
+    for k in range(3):                                                         # tonnen achterin rechts
+        put("SM_Prop_Ton", x0 + 0.4 + k * 0.65, yr - 0.4, k * 1.7)
 
 
 def _front_door_gaps(c):
