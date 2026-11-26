@@ -1090,6 +1090,13 @@ void UEWFeelingsComponent::MaybeChat()
 	}
 	for (UEWFeelingsComponent* F : { this, Other })
 	{
+		// elkaar aankijken (een paar tellen), niet bij werk met een vaste houding (smid aan het aambeeld, metselen)
+		const FEWFeelingActivity* FA = F->FindActivity(F->CurrentActivity);
+		UEWTalkComponent* Talk = F->GetOwner()->FindComponentByClass<UEWTalkComponent>();
+		if (Talk && FA && FA->Make <= 0.f)
+		{
+			Talk->FaceFor((F == this ? Other : this)->GetOwner(), 5.f);
+		}
 		F->State.Company = FMath::Clamp(F->State.Company + ChatCompany, 0.f, 1.f);
 		F->ChatBusyUntil = T + 12.0;
 		F->NextChatTime = T + ChatCheckSeconds;

@@ -1843,8 +1843,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       bij een vuurkorf/haard in ScoreActivity), en kramers zitten niet met de voeten op de stoof (zit-animatie).
 - [ ] **S** *(2026-11-26, warmte)* Wintermantels/omslagdoek voor wie buiten werkt (minder afkoeling, ook zichtbaar).
 
-- [ ] **M** *(2026-11-26, praatjes)* NPC's kijken elkaar niet aan tijdens een praatje en er is geen gebaar (knikken,
+- [x] **M** *(2026-11-26, praatjes)* NPC's kijken elkaar niet aan tijdens een praatje en er is geen gebaar (knikken,
       hand); kort omdraaien zonder de werkanimatie te breken (bovenlijf/hoofd, look-at).
+      *(klaar deels: beiden draaien 5 s naar elkaar toe via `UEWTalkComponent::FaceFor` (zelfde draai als bij de speler,
+      daarna terug), niet bij werk (Make > 0: smid, metselaar). Opname `docs/lookdev/praatje_aankijken_v1.jpg` (koster
+      draait naar de visvrouw). Nog: knik/handgebaar en alleen hoofd/bovenlijf bij werk -> eigen punt hieronder.)*
+- [ ] **S** *(2026-11-26, praatjes)* Gebaar bij een praatje (knikken, hand opsteken: Kimodo-clip) en bij werk alleen het
+      hoofd draaien (look-at in de AnimBP).
 - [ ] **M** *(2026-11-26, praatjes)* Het antwoord hangt alleen van B's stemming af, niet van wat A zei (honger -> "Wat is
       er dan?" past, maar soms vreemd): antwoorden per onderwerp (A's sleutel x B's stemming) laten maken en nakijken.
 - [ ] **S** *(2026-11-26, praatjes)* Groeten in het voorbijgaan (twee lopende NPC's knikken/zeggen "Goeiendag").

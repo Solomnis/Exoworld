@@ -59,6 +59,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Talk")
 	bool HasProfile() const { return Interactable != nullptr; }
 
+	/** Draai Seconds seconden naar Target (praatje tussen NPC's, 2026-11-26); daarna terug, zoals bij de speler. */
+	void FaceFor(AActor* Target, float Seconds) { StartFacing(Target, Seconds); }
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
