@@ -28,6 +28,9 @@ static TAutoConsoleVariable<bool> CVarEWNPCBarks(TEXT("ew.NPCBarks"), true,
 namespace EWFeelLines
 {
 	TMap<FString, TArray<FString>> Lines;
+	/** Zinnenbank (Config/EWZinnenBank.json, Tools/AI/npc_zinnenbank.py, 2026-11-26): sleutel -> beroep of _algemeen ->
+	 *  zinnen, vooraf gemaakt door een taalmodel en nagekeken. */
+	TMap<FString, TMap<FString, TArray<FString>>> Bank;
 	/** Naam -> (basisstemming, Über-Ich, rustniveau). */
 	TMap<FString, FVector> Personalities;
 	/** Naamdelen van wie zelf brood bakt (boeren, bakker): de voorraad vult thuis aan, niet naar de kraam (2026-11-26). */
@@ -81,7 +84,34 @@ namespace EWFeelLines
 				}
 			}
 		}
-		UE_LOG(LogExoworld, Display, TEXT("[EW] gevoelens: %d soorten zinnen en %d persoonlijkheden gelezen"), Lines.Num(), Personalities.Num());
+		Bank.Reset();
+		int32 BankCount = 0;
+		FString BankJson;
+		TSharedPtr<FJsonObject> BankRoot;
+		const TSharedPtr<FJsonObject>* BankLines = nullptr;
+		if (FFileHelper::LoadFileToString(BankJson, *FPaths::Combine(FPaths::ProjectConfigDir(), TEXT("EWZinnenBank.json")))
+			&& FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(BankJson), BankRoot) && BankRoot.IsValid()
+			&& BankRoot->TryGetObjectField(TEXT("zinnen"), BankLines))
+		{
+			for (const auto& KeyPair : (*BankLines)->Values)
+			{
+				const TSharedPtr<FJsonObject>* Roles = nullptr;
+				if (!KeyPair.Value->TryGetObject(Roles))
+				{
+					continue;
+				}
+				for (const auto& RolePair : (*Roles)->Values)
+				{
+					TArray<FString>& Out = Bank.FindOrAdd(FString(KeyPair.Key)).FindOrAdd(FString(RolePair.Key));
+					for (const TSharedPtr<FJsonValue>& V : RolePair.Value->AsArray())
+					{
+						Out.Add(V->AsString());
+						++BankCount;
+					}
+				}
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] gevoelens: %d soorten zinnen, %d persoonlijkheden, zinnenbank %d zinnen"), Lines.Num(), Personalities.Num(), BankCount);
 	}
 }
 
@@ -866,8 +896,43 @@ FString UEWFeelingsComponent::PickLine() const
 	{
 		EWFeelLines::Load();
 	}
-	const TArray<FString>* Lines = EWFeelLines::Lines.Find(GetLineKey());
-	return Lines && Lines->Num() ? (*Lines)[FMath::RandRange(0, Lines->Num() - 1)] : FString();
+	const FString Key = GetLineKey();
+	// zinnenbank (2026-11-26): eerst de zinnen voor het eigen beroep (een heel woord van de naam, "Zandkamp Boerin" ->
+	// Boerin), anders algemeen; de vaste zinnen uit EWGevoelensZinnen.json blijven erbij als terugval
+	TArray<FString> Own, General;
+	if (const TMap<FString, TArray<FString>>* Roles = EWFeelLines::Bank.Find(Key))
+	{
+		TArray<FString> Words;
+		SpeakerName.ToString().ParseIntoArray(Words, TEXT(" "));
+		for (const FString& W : Words)
+		{
+			if (const TArray<FString>* R = Roles->Find(W))
+			{
+				Own.Append(*R);
+			}
+		}
+		if (const TArray<FString>* G = Roles->Find(TEXT("_algemeen")))
+		{
+			General.Append(*G);
+		}
+	}
+	if (const TArray<FString>* Fixed = EWFeelLines::Lines.Find(Key))
+	{
+		General.Append(*Fixed);
+	}
+	const TArray<FString>& From = Own.Num() && (General.IsEmpty() || FMath::FRand() < 0.7f) ? Own : General;
+	if (From.IsEmpty())
+	{
+		return FString();
+	}
+	// niet twee keer achter elkaar hetzelfde
+	FString Line = From[FMath::RandRange(0, From.Num() - 1)];
+	if (Line == LastLine && From.Num() > 1)
+	{
+		Line = From[(From.IndexOfByKey(Line) + 1) % From.Num()];
+	}
+	LastLine = Line;
+	return Line;
 }
 
 void UEWFeelingsComponent::MaybeBark()

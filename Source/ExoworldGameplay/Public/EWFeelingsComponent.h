@@ -282,6 +282,8 @@ public:
 
 	/** Zin bij het gevoel van nu (nood of kwadrant) uit Config/EWGevoelensZinnen.json; leeg als er geen is. */
 	FString PickLine() const;
+	/** Laatst gezegde zin (niet twee keer achter elkaar dezelfde). */
+	mutable FString LastLine;
 	/** Sleutel van de nood of het kwadrant (honger, moe, ..., blij_wakker, ..., gewoon). */
 	FString GetLineKey() const;
 
