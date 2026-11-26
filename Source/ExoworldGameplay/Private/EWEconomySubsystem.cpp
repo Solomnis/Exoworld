@@ -141,8 +141,9 @@ bool UEWEconomySubsystem::TakeBread()
 	return true;
 }
 
-void UEWEconomySubsystem::Log() const
+void UEWEconomySubsystem::Log()
 {
+	Seed();
 	UE_LOG(LogExoworld, Display, TEXT("[EW] economie: voorraad graan %d, meel %d, brood %d | gemaakt graan %d, meel %d, brood %d"),
 		Stock.FindRef(Graan), Stock.FindRef(Meel), Stock.FindRef(Brood), Made.FindRef(Graan), Made.FindRef(Meel), Made.FindRef(Brood));
 }
@@ -152,7 +153,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWEconomyCommand(
 	TEXT("ew.Economy - voorraden en productie van de keten graan -> meel -> brood."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* World)
 	{
-		if (const UEWEconomySubsystem* E = UEWEconomySubsystem::Get(World))
+		if (UEWEconomySubsystem* E = UEWEconomySubsystem::Get(World))
 		{
 			E->Log();
 		}

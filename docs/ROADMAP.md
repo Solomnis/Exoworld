@@ -1965,7 +1965,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       Bakker 2 meel -> 12 brood); Kopen haalt brood uit de voorraad (leeg -> gedachte "geen brood bij de kraam"),
       ontbrekende grondstof -> gedachte "werken | geen meel"; `ew.Economy`. Dagtest: de hele keten draaide (molenaar
       maalde, bakker bakte). Voorraad gaat mee in de savegame als feiten "Economie.<goed>" (getest: na ew.Load verder
-      vanaf 41 brood; randgeval: produceren vóór het laden begint bij de standaardvoorraad). Nog: vervoer echt (zakken naar de molen/bakker dragen),
+      vanaf 41 brood; ew.Load leest de voorraad opnieuw in, getest). "bakt_zelf" en de beroepen nu op hele woorden. Nog: vervoer echt (zakken naar de molen/bakker dragen),
       de broodkraam toont de voorraad, prijzen, seizoen (oogst in de zomer, opslag in de winter), "bakt_zelf" ook op
       hele woorden.)*
       *(aanvulling gebruiker 2026-11-25: "hier zijn ook weer huizen nodig (als deze voor deze beroepen nog niet zijn),

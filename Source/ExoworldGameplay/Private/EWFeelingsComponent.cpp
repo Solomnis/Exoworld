@@ -926,9 +926,15 @@ void UEWFeelingsComponent::BeginPlay()
 		UberIch = FMath::Clamp(static_cast<float>(P->Y), 0.f, 1.f);
 		CalmBase = FMath::Clamp(static_cast<float>(P->Z), 0.f, 1.f);
 	}
+	// hele woorden, hoofdlettergevoelig (2026-11-26: met Contains bakten ook de Kaasboer en de Eierboerin zelf)
+	TArray<FString> Words;
+	SpeakerName.ToString().Replace(TEXT("_"), TEXT(" ")).ParseIntoArray(Words, TEXT(" "));
 	for (const FString& Part : EWFeelLines::BakesOwn)
 	{
-		bBakesOwnBread |= SpeakerName.ToString().Contains(Part) || GetOwner()->GetName().Contains(Part);
+		for (const FString& W : Words)
+		{
+			bBakesOwnBread |= W.Equals(Part, ESearchCase::CaseSensitive);
+		}
 	}
 	// ticks spreiden over de NPC's
 	PrimaryComponentTick.TickInterval = FMath::FRandRange(0.8f, 1.2f);

@@ -8,6 +8,7 @@
 #include "EWInventoryComponent.h"
 #include "EWItemDefinition.h"
 #include "EWPopulationSubsystem.h"
+#include "EWEconomySubsystem.h"
 #include "EWSaveable.h"
 #include "EWTimeWeatherSubsystem.h"
 #include "ExoworldCore.h"
@@ -125,6 +126,10 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 	PendingPlayer = Save->Player;
 	PlayerApplyAttempts = 0;
 	PendingClock = Save->Clock;
+	if (UEWEconomySubsystem* Eco = UEWEconomySubsystem::Get(GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr))
+	{
+		Eco->Reload();                                          // voorraad uit de geladen feiten (2026-11-26)
+	}
 	bLegacyKeys = Save->Version < 4;   // versie < 3: bValid = false, de kaart houdt zijn begintijd
 	// versie < 5: geen NPC's in de save -> lege lijst, ze beginnen op hun spawnplek (zoals vroeger)
 	if (UEWPopulationSubsystem* Population = GetGameInstance()->GetSubsystem<UEWPopulationSubsystem>())

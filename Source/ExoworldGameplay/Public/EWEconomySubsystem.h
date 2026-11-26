@@ -29,7 +29,9 @@ public:
 	bool TakeBread();
 
 	int32 GetStock(FName Good) const { return Stock.FindRef(Good); }
-	void Log() const;
+	void Log();
+	/** Voorraad opnieuw uit de feiten lezen (na ew.Load). */
+	void Reload() { bSeeded = false; Stock.Reset(); Seed(); }
 
 private:
 	TMap<FName, int32> Stock;
