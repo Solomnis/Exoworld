@@ -2041,6 +2041,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       de ruwe data, het spel de gecomprimeerde); de slaaplus werkt wel. Volgende: compressie expliciet opnieuw
       (AnimSequence opnieuw comprimeren / opslaan na finalize), of het T-pose-beeld in Blender als aparte referentie-FBX
       i.p.v. sporen herschrijven.)*
+      *(Vervolg 2026-11-26: (a) single node (RefreshAnimSingle) speelde na 0,6 s weer ActivitySeq: nu niet tijdens een
+      gebaar (bGesturing); (b) finalize_bone_animation na drop_tpose_frame. Toch nog fout (`docs/lookdev/
+      gebaren_v2_nog_fout.jpg`): bij 4 van 6 draait ze ~90 graden weg met een arm naar voren, bij 2 armen voor het
+      lichaam met geknikte polsen. Sporen: root motion uit de montage (Kimodo-wortel had een draaiing), of de gebaren
+      spelen in de AnimBP anders dan de slaaplus (SetSeatedLoop, werkt wel). Volgende keer: een gebaar via
+      SetSeatedLoop-achtige weg testen, root motion van de clip uitzetten (EnableRootMotion false / ForceRootLock), en
+      eerst één gebaar in een lege testkaart bekijken. Tot dan ew.NPCGestures 0.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,

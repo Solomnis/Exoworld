@@ -329,6 +329,7 @@ private:
 	 *  zuchten); daarna weer de activiteit-lus. Kimodo-clips AS_KM_gebaar_*. */
 	void MaybeGesture();
 	double NextGesture = 0.0;
+	bool bGesturing = false;
 	FTimerHandle GestureTimer;
 	bool bArrived = false;
 	/** De lopende beweging gaat naar het (geprojecteerde) einddoel, niet naar een tussendoel. */

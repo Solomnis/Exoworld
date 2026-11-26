@@ -784,7 +784,8 @@ void UEWDailyRoutineComponent::SetAnimSingle(bool bSingle, bool bStopping)
 void UEWDailyRoutineComponent::RefreshAnimSingle()
 {
 	// staand bezig, ingeblend (0,4 s), niet in de zweefstand (dan tikt de mannequin toch niet)
-	const bool bWant = CVarEWNPCAnimSingle.GetValueOnGameThread() && bDoingActivity && ActivitySeq && !bOffWorld && !IsSeated()
+	// niet tijdens een gebaar: single node speelt ActivitySeq en kapte het gebaar na 0,6 s af (2026-11-26)
+	const bool bWant = CVarEWNPCAnimSingle.GetValueOnGameThread() && bDoingActivity && ActivitySeq && !bOffWorld && !IsSeated() && !bGesturing
 		&& GetWorld() && GetWorld()->GetTimeSeconds() - ActivityStartTime > 0.6;
 	SetAnimSingle(bWant);
 }
@@ -974,6 +975,7 @@ bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
 	}
 	SleepMovement(false);
 	SetAnimSingle(false);
+	bGesturing = true;
 	Anim->PlaySlotAnimationAsDynamicMontage(Gesture, TEXT("DefaultSlot"), 0.35f, 0.35f, 1.f, 1);
 	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: gebaar %s"), *GetOwner()->GetName(), *Gesture->GetName());
 	// daarna de activiteit-lus weer
@@ -981,10 +983,16 @@ bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
 	World->GetTimerManager().SetTimer(GestureTimer, FTimerDelegate::CreateLambda([WeakThis]()
 	{
 		UEWDailyRoutineComponent* R = WeakThis.Get();
-		if (!R || !R->bDoingActivity || !R->ActivitySeq || R->IsSeated())
+		if (!R)
 		{
 			return;
 		}
+		R->bGesturing = false;
+		if (!R->bDoingActivity || !R->ActivitySeq || R->IsSeated())
+		{
+			return;
+		}
+		R->ActivityStartTime = R->GetWorld()->GetTimeSeconds();   // single node pas weer na het inblenden
 		const ACharacter* C = Cast<ACharacter>(R->GetOwner());
 		if (UAnimInstance* A = C && C->GetMesh() ? C->GetMesh()->GetAnimInstance() : nullptr)
 		{

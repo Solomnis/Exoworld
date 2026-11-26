@@ -141,6 +141,9 @@ def drop_tpose_frame(seq, fbx):
     for b, (pos, rot, scl) in keys.items():
         ctrl.set_bone_track_keys(b, pos, rot, scl, False)
     ctrl.close_bracket(False)
+    # opnieuw "afmaken" (compressie): zonder dit speelde het spel de referentiehouding af (gebaren 2026-11-26), terwijl de
+    # editor-meting (ruwe data) wel klopte
+    unreal.AnimationLibrary.finalize_bone_animation(seq)
     log(f"{seq.get_name()}: T-pose-beeld weg ({n} -> {lib.get_num_frames(seq)} beelden, {len(names)} sporen)")
 
 
