@@ -1979,6 +1979,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       modder/regen, druk, poort dicht 's nachts, voorkeur/gewoonte, soms een omweg uit nieuwsgierigheid = gevoelens) en
       loopt elk stuk met de navmesh; (3) Via-lijsten uit setup_npcs.py weg. Test: dezelfde NPC kiest op verschillende
       dagen verschillende routes; niemand loopt vast.
+      *(2026-11-26, stap 1: `Tools/Terrain/build_hattem_stratengraaf.py` -> stratengraaf.json: NWB-straten binnen de ring +
+      oude wegen buiten, muurdoorbraken zonder poort weggeknipt, poorten en bruggen als verbindingen; 1553 knopen, 1573
+      verbindingen, 5 poorten (`docs/lookdev/stratengraaf_v1.png`; de Waterpoort ligt niet aan een weg). Volgende:
+      UEWStreetGraphSubsystem (A* met kosten + dagelijkse variatie) -> tussenpunten i.p.v. Via.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Non-verbaal gedrag en veel animatie-varianten (realistisch):** "de behoeftes
       van npc's uitgedrukt in non-verbaal gedrag, maak meerdere soorten mogelijke animaties per emotie of gedraging of om
       iets uit te voeren zodat het niet iedere keer hetzelfde is, wees ook kritisch ... de tot nu toe zelf gemaakte
