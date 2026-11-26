@@ -35,6 +35,8 @@ UNIT = 2.5                      # m: kleinste module; 10 = 4 eenheden, 5 = 2 een
 CORNER_HALF = 1.25              # m: een hoekstuk is 2 x 1,25 m (geknikt in het midden)
 CORNER_STEP = 1                 # graden: hoekstukken per graad (was 5: tot 2,5 graden fout gaf een spleet, feedback 8-11-2026)
 CORNER_OVERLAP = 0.05           # m: rechte stukken lopen zo ver in het hoekstuk door (geen kier bij de restfout)
+PITCH_STEP = 0.8                # graden: max hellingsverschil tussen buurstukken (7 m hoog: 0,1 m, = de overlap)
+PIECE_OVERLAP = 0.05            # m: rechte stukken steken zoveel over in hun buren (geen spleet bij een hellingsverschil)
 CORNER_MIN = 2.5                # graden: kleinere knikken krijgen geen hoekstuk (de stukken overlappen een paar cm)
 TOWER_OFFSET = 1.0              # m: torenmidden ligt zoveel buiten de muurlijn (zelfde als hattem_walls.py)
 TOWER_R_OUT, TOWER_R_IN = 4.0, 2.9
@@ -240,13 +242,15 @@ for i in range(N):
 
 # --- stukken -----------------------------------------------------------------------------------------
 pieces = []
+chain_dev = []                  # m: afwijking van de ketting t.o.v. de kruinlijn (rapport)
 
 
-def piece(asset, s_a, s_b, seg, scale_x=1.0, note=""):
+def piece(asset, s_a, s_b, seg, scale_x=1.0, note="", za=None, zb=None):
     a, b, h, L, s0 = SEGS[seg]
     sm = (s_a + s_b) / 2
     x, y = at(sm)
-    za, zb = crest(s_a), crest(s_b)
+    za = crest(s_a) if za is None else za
+    zb = crest(s_b) if zb is None else zb
     pitch = math.degrees(math.atan2(zb - za, s_b - s_a))
     pitch = max(-MAX_PITCH, min(MAX_PITCH, pitch))
     pieces.append({"asset": asset, "rd": [round(x, 3), round(y, 3)], "z": round((za + zb) / 2, 3),
@@ -282,11 +286,65 @@ def fill(seg, s_a, s_b, end_a, end_b):
         units.insert(0, ("SM_Muur_Eind_L", 1))
     if tail:
         units.append(("SM_Muur_Eind_R", 1))
-    pos = s_a
-    for asset, u in units:
-        length = u * UNIT * k
-        piece(asset, pos, pos + length, seg, k)
-        pos += length
+    # hoogte als ketting (2026-11-26, controle stadsmuur: stukken draaien om hun midden, dus een hellingsverschil van 7 graden
+    # tussen buren gaf bovenaan een wig van ~0,85 m): hoogtes op de naden zo, dat buren hooguit PITCH_STEP graden van
+    # elkaar verschillen. Vooruit vanaf het begin en achteruit vanaf het eind (elk mikt op de kruinlijn), lineair gemengd;
+    # tegen een toren beginnen/eindigen we op de torenvloer (= kruinlijn op het torenmidden), zodat de nabewerking
+    # hieronder niets meer hoeft te kantelen. Te hoog = meer fundering zichtbaar (loopt 4,5 m door), te laag = muur iets
+    # lager; beide zonder kier.
+    lens = [u * UNIT * k for _, u in units]
+    joints = [s_a]
+    for ln in lens:
+        joints.append(joints[-1] + ln)
+
+    def end_z(s_end, kind):
+        if kind == "toren":
+            t = min(towers_out, key=lambda t: min(abs(t["s"] - s_end), PERIM - abs(t["s"] - s_end)), default=None)
+            if t is not None and min(abs(t["s"] - s_end), PERIM - abs(t["s"] - s_end)) < 8.0:
+                return crest(t["s"])
+        return crest(s_end)
+
+    # beginnen op de kruinlijn, dan naden met een te grote hellingssprong (> PITCH_STEP) bijtrekken tot het klopt. Uiteinden
+    # zijn vrij (v2 met vaste uiteinden was op korte, steile stukken onoplosbaar): tegen een hoek/toren/poort geeft dat
+    # hooguit een kleine verticale trede in de weergang, geen spleet. Naast een hoekstuk (vlak) moet het stuk ook bijna vlak.
+    a0, a1, ah, aL, as0 = SEGS[seg]
+    corner_a = seg in corners and abs(s_a - (as0 + CORNER_HALF - CORNER_OVERLAP)) < 1e-6
+    corner_b = (seg + 1) % N in corners and abs(s_b - (as0 + aL - CORNER_HALF + CORNER_OVERLAP)) < 1e-6
+    zj = [crest(js) for js in joints]
+    lim = math.tan(math.radians(PITCH_STEP)) * 0.95
+    # zachte trek van de uiteinden naar de hoogte van hun buur (hoek: kruinlijn op de knik; toren: kruinlijn op het
+    # torenmidden = vloer), zodat de trede daar klein blijft
+    tgt_a = crest(as0) if corner_a else end_z(s_a, end_a)
+    tgt_b = crest(as0 + aL) if corner_b else end_z(s_b, end_b)
+    for it in range(4000):
+        worst = 0.0
+        if it < 3000:
+            zj[0] += 0.3 * (tgt_a - zj[0])
+            zj[-1] += 0.3 * (tgt_b - zj[-1])
+        for q in range(1, len(zj) - 1):
+            l0, l1 = lens[q - 1], lens[q]
+            d = (zj[q + 1] - zj[q]) / l1 - (zj[q] - zj[q - 1]) / l0
+            if abs(d) > lim:
+                excess = abs(d) - lim
+                # helft via de naad zelf, helft via de buren (sneller en zonder de uiteinden vast te zetten)
+                dz = excess / (1.0 / l0 + 1.0 / l1) * 0.5
+                zj[q] += dz if d > 0 else -dz
+                zj[q - 1] -= (dz if d > 0 else -dz) * 0.5
+                zj[q + 1] -= (dz if d > 0 else -dz) * 0.5
+                worst = max(worst, excess)
+        for flag, e, nb, ln in ((corner_a, 0, 1, lens[0]), (corner_b, len(zj) - 1, len(zj) - 2, lens[-1])):
+            m = (zj[nb] - zj[e]) / ln
+            if flag and abs(m) > lim:
+                mid, half = (zj[nb] + zj[e]) / 2, math.copysign(lim, m) * ln / 2
+                zj[e], zj[nb] = mid - half, mid + half
+                worst = max(worst, abs(m) - lim)
+        if worst < 1e-5:
+            break
+    for q, (asset, u) in enumerate(units):
+        pos, length = joints[q], lens[q]
+        chain_dev.append(max(abs(zj[q] - crest(pos)), abs(zj[q + 1] - crest(pos + length))))
+        # overlap aan beide kanten: restverschil en afronding geven geen spleet
+        piece(asset, pos, pos + length, seg, k * (length + 2 * PIECE_OVERLAP) / length, za=zj[q], zb=zj[q + 1])
 
 
 def skipped_knick(i):
@@ -322,6 +380,19 @@ for i, (name, binned, h_in, turn) in corners.items():
                    "yaw_rd": round(h_in + turn / 2, 3), "pitch": 0.0, "scale_x": 1.0, "s": [round(s - CORNER_HALF, 2),
                    round(s + CORNER_HALF, 2)], "turn": round(turn, 2), "turn_binned": binned})
 
+# hoekstuk op het gemiddelde van de weergang van zijn twee buren (2026-11-26: de rechte stukken hebben vrije uiteinden)
+for pc in pieces:
+    if "Hoek" not in pc["asset"]:
+        continue
+    k0, k1 = pc["s"]
+    nb = [q for q in pieces if "Hoek" not in q["asset"] and (abs(q["s"][1] - (k0 + CORNER_OVERLAP)) < 0.05 or abs(q["s"][0] - (k1 - CORNER_OVERLAP)) < 0.05)]
+    if nb:
+        ends = [q["z"] + math.tan(math.radians(q["pitch"])) * ((k0 + k1) / 2 - (q["s"][0] + q["s"][1]) / 2) * 0 +
+                math.tan(math.radians(q["pitch"])) * ((q["s"][1] if q["s"][1] < k1 else q["s"][0]) - (q["s"][0] + q["s"][1]) / 2)
+                for q in nb]
+        pc["z"] = round(sum(ends) / len(ends), 3)
+
+
 # torenvloer = weergang van de buurstukken (2026-11-21, roadmap "Weergang rond lopen"): bij een steile muur (pitch begrensd
 # op MAX_PITCH) liggen de uiteinden van de stukken niet op de kruinlijn; bij de Bolwerkstoren lag de weergang zo links
 # 0,4 m hoger en rechts 0,4 m lager dan de torenvloer. Nu: de twee stukken die tegen een toren stoppen houden hun verre
@@ -352,14 +423,11 @@ for t in towers_out:
         zf = piece_end_z(pc, far_s)
         lo, hi = max(lo, zf - L * TAN_MAX), min(hi, zf + L * TAN_MAX)
     z_t = min(max(sum(near_z) / len(near_z), lo), hi) if lo <= hi else sum(near_z) / len(near_z)
-    for side, pc in sides:
-        sa, sb = pc["s"]
-        za, zb = (piece_end_z(pc, sa), z_t) if side < 0 else (z_t, piece_end_z(pc, sb))
-        pc["pitch"] = round(max(-MAX_PITCH, min(MAX_PITCH, math.degrees(math.atan2(zb - za, sb - sa)))), 3)
-        pc["z"] = round((za + zb) / 2, 3)
-    if max(abs(z - t["z"]) for z in near_z) > 0.03 or abs(z_t - t["z"]) > 0.005:
-        print(f"  toren {t['name']}: vloer {t['z']:.3f} -> {z_t:.3f}; weergang ernaast was "
-              f"{', '.join(f'{z - z_t:+.2f}' for z in near_z)} t.o.v. de nieuwe vloer, nu 0")
+    # 2026-11-26: niet meer kantelen (gaf een wig met het volgende stuk); de vloer op het gemiddelde, rest = trede
+    z_t = sum(near_z) / len(near_z)
+    steps = [z - z_t for z in near_z]
+    if max(abs(v) for v in steps) > 0.15:
+        print(f"  toren {t['name']}: trede weergang-vloer {', '.join(f'{v:+.2f}' for v in steps)} m")
     t["z"] = round(z_t, 3)
 
 scales = [p["scale_x"] for p in pieces]
@@ -381,6 +449,8 @@ print(f"[EW] muur: {len(pieces)} stukken ({len(towers_out)} torens), omtrek {PER
       f"schaal X {min(scales):.3f}..{max(scales):.3f}; assets: {', '.join(assets)}")
 print(f"     kruinlijn {min(crest_vals):.2f}..{max(crest_vals):.2f} m NAP; pitch max "
       f"{max(abs(p['pitch']) for p in pieces):.1f} graden")
+print(f"     ketting: max afwijking van de kruinlijn {max(chain_dev):.2f} m (fundering 4,5 m), "
+      f"{sum(d > 1.0 for d in chain_dev)} stukken > 1 m")
 
 if "--preview" in sys.argv:
     from PIL import Image, ImageDraw

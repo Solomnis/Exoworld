@@ -149,8 +149,8 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Feedback van de gebruiker 2026-11-26 (52 screenshots, `Saved/Feedback/2026-11-26/lijst.md`) — eerst doen
 Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
 **Eerst (afspraak 2026-11-26, "hoe voorkomen we dit"):**
-- [ ] **H** Automatische controles: (a) stadsmuur/poorten: lijnen langs de hele muur -> kieren en doorloopbare plekken;
-      (b) lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
+- [ ] **H** Automatische controles: (a) ~~stadsmuur/poorten: lijnen langs de hele muur -> kieren en doorloopbare plekken~~
+      **klaar 2026-11-26**: `Tools/Unreal/audit_wall.py` -> docs/audit/muur_<datum>.md (23 -> 0 kieren); (b) lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
       deur/ramen/binnenkant; (d) hoogtekaart scannen op moderne rechte wegen/dijken. Uitvoer als rapport in docs/audit/.
 - [ ] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
       screenshots op volle resolutie, voor/na vergelijken; bij elke wijziging aan wereld/gebouwen draaien.
@@ -162,6 +162,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **H** Stadsmuur: kieren en naden tussen muurstukken en waar de muur tegen de poorten loopt (10, 15, 49); licht
       door een punt van de muur (12); bij (47) loop je door de borstwering heen. -> muurstukken laten overlappen of
       afsluiten aan de poorten, collision nalopen.
+      **Deels klaar 2026-11-26:** oorzaak van de spleten (15, 49) = buurstukken met een ander hellingshoek (tot 7 graden)
+      draaien om hun midden -> bovenaan een wig tot 0,85 m. Nu: hoogtes als gladde ketting (max 0,8 graden verschil
+      tussen buren) + 5 cm overlap; controle 0 kieren, (15)/(49) nagefotografeerd: dicht. Nog open: (12) lichtnaad langs
+      de poortboog van de Dijkpoort (in het poortmodel), (47) door de lage muur lopen bij de Nieuwstadpoort (collision),
+      (10) overgang muur-poort mooier.
+- [ ] **L** Weergang: treden van ~0,6 m bij twee hoeken aan de steile kant bij de Molentoren (s 49 en 97) en 0,4 m bij de
+      Bolwerkstoren (prijs van de ketting zonder wiggen) -> traptreden in de weergang of een hellend hoekstuk.
 - [ ] **H** Huizen van binnen: bij de deuropening kijk je door de muur naar buiten (16); bij vakwerk/houten huizen loopt de
       muur door terwijl de deur open staat en kun je de deur niet dicht doen (19); scheve houten ramen/deuren laten een
       zwarte kier zien omdat de stenen opening recht is (20); een scheve deur met een blok ervoor (13); huis waar je niet
