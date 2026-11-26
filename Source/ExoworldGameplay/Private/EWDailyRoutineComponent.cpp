@@ -1,4 +1,8 @@
 #include "EWDailyRoutineComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Containers/Ticker.h"
+#include "Camera/CameraComponent.h"
+#include "Camera/CameraActor.h"
 #include "EWTorchComponent.h"
 
 #include "AIController.h"
@@ -960,10 +964,13 @@ void UEWDailyRoutineComponent::UpdateTorch()
 	}
 	bool bWant = false;
 	const UEWTimeWeatherSubsystem* TW = World->GetSubsystem<UEWTimeWeatherSubsystem>();
-	const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
-	if (CVarEWNPCTorch.GetValueOnGameThread() && TW && TW->GetSunElevation() < -4.f && Player && !bOffWorld && !bDoingActivity
+	// afstand tot de camera (waar de speler kijkt), niet tot het lijf: met ew.Cam/CamFollow staat dat elders
+	const APlayerController* PC = World->GetFirstPlayerController();
+	const bool bView = PC && PC->PlayerCameraManager;
+	const FVector Eye = bView ? PC->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
+	if (CVarEWNPCTorch.GetValueOnGameThread() && TW && TW->GetSunElevation() < -4.f && bView && !bOffWorld && !bDoingActivity
 		&& !IsSeated() && !(Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh)
-		&& FVector::DistSquared(Player->GetActorLocation(), GetOwner()->GetActorLocation()) < FMath::Square(5000.f))
+		&& FVector::DistSquared(Eye, GetOwner()->GetActorLocation()) < FMath::Square(5000.f))
 	{
 		// buiten = geen dak boven hem
 		const FVector Head = GetOwner()->GetActorLocation() + FVector(0.f, 0.f, 80.f);
@@ -974,6 +981,7 @@ void UEWDailyRoutineComponent::UpdateTorch()
 	if (bWant != Torch->IsLit())
 	{
 		Torch->bLightShadows = false;   // veel fakkels tegelijk: schaduw alleen voor die van de speler
+		Torch->LightIntensity = 15.f;   // opname 2026-11-26: met 30 lichtte de eigen kleding fel geel op
 		Torch->SetLit(bWant);
 	}
 }
@@ -1739,6 +1747,85 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCWhyCommand(
 			UE_LOG(LogExoworld, Display, TEXT("[EW] keuze %s (%s): gepland %s"), *It->GetName(), *Name,
 				R->Stops.IsValidIndex(Planned) ? *R->Stops[Planned].Activity.ToString() : TEXT("-"));
 			R->ChooseStop(Planned, Hour, Weekday, true);
+		}
+	}));
+
+// ew.CamFollow (2026-11-26): meelopende camera voor opnames van lopende NPC's (ew.CamNPC staat stil: de NPC liep eruit)
+namespace EWCamFollow
+{
+	static TWeakObjectPtr<ACameraActor> Camera;
+	static TWeakObjectPtr<APawn> Target;
+	static float Dist = 220.f, Angle = 30.f;
+	static FTSTicker::FDelegateHandle Ticker;
+
+	static bool Tick(float)
+	{
+		ACameraActor* Cam = Camera.Get();
+		const APawn* T = Target.Get();
+		if (!Cam || !T)
+		{
+			Ticker.Reset();
+			return false;
+		}
+		const FVector Chest = T->GetActorLocation() + FVector(0.f, 0.f, 30.f);
+		const FVector Dir = T->GetActorForwardVector().RotateAngleAxis(Angle, FVector::UpVector);
+		const FVector Loc = Chest + Dir * Dist + FVector(0.f, 0.f, 25.f);
+		Cam->SetActorLocationAndRotation(Loc, (Chest - Loc).Rotation());
+		return true;
+	}
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWCamFollowCommand(
+	TEXT("ew.CamFollow"),
+	TEXT("ew.CamFollow <naamdeel> [afstand cm=220] [hoek graden=30] [fov=50] - camera loopt mee met de NPC (schuin voor hem); zonder argumenten terug naar de speler."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		if (!PC)
+		{
+			return;
+		}
+		if (Args.Num() < 1)
+		{
+			EWCamFollow::Target.Reset();
+			if (APawn* P = PC->GetPawn())
+			{
+				PC->SetViewTarget(P);
+			}
+			return;
+		}
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			const UEWFeelingsComponent* Fe = It->FindComponentByClass<UEWFeelingsComponent>();
+			const FString Speaker = Fe ? Fe->SpeakerName.ToString() : FString();
+			if (!It->FindComponentByClass<UEWDailyRoutineComponent>() || !(Speaker.Contains(Args[0]) || It->GetName().Contains(Args[0])))
+			{
+				continue;
+			}
+			if (!EWCamFollow::Camera.IsValid() || EWCamFollow::Camera->GetWorld() != World)
+			{
+				FActorSpawnParameters Params;
+				Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+				EWCamFollow::Camera = World->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator, Params);
+			}
+			ACameraActor* Cam = EWCamFollow::Camera.Get();
+			if (!Cam)
+			{
+				return;
+			}
+			EWCamFollow::Target = *It;
+			EWCamFollow::Dist = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 220.f;
+			EWCamFollow::Angle = Args.Num() > 2 ? FCString::Atof(*Args[2]) : 30.f;
+			Cam->GetCameraComponent()->SetConstraintAspectRatio(false);
+			Cam->GetCameraComponent()->SetFieldOfView(Args.Num() > 3 ? FCString::Atof(*Args[3]) : 50.f);
+			EWCamFollow::Tick(0.f);
+			PC->SetViewTarget(Cam);
+			if (!EWCamFollow::Ticker.IsValid())
+			{
+				EWCamFollow::Ticker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&EWCamFollow::Tick));
+			}
+			UE_LOG(LogExoworld, Display, TEXT("[EW] camera volgt %s"), *Speaker);
+			return;
 		}
 	}));
 
