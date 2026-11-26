@@ -1,6 +1,8 @@
 #include "EWEconomySubsystem.h"
 
 #include "Engine/World.h"
+#include "EWSaveSubsystem.h"
+#include "Engine/GameInstance.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
 
@@ -72,10 +74,30 @@ void UEWEconomySubsystem::Seed()
 		return;
 	}
 	bSeeded = true;
-	// beginvoorraad: de stad heeft wat in de schuren en bij de bakker liggen
-	Stock.Add(Graan, 20);
-	Stock.Add(Meel, 8);
-	Stock.Add(Brood, 30);
+	// beginvoorraad (de stad heeft wat in de schuren en bij de bakker), of de bewaarde uit de savegame (feiten
+	// "Economie.<goed>", 2026-11-26)
+	const UEWSaveSubsystem* Save = GetWorld() && GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UEWSaveSubsystem>() : nullptr;
+	auto Start = [Save](FName Good, int32 Default)
+	{
+		const int32 Saved = Save ? Save->GetFact(FName(*(TEXT("Economie.") + Good.ToString())), -1) : -1;
+		return Saved >= 0 ? Saved : Default;
+	};
+	Stock.Add(Graan, Start(Graan, 20));
+	Stock.Add(Meel, Start(Meel, 8));
+	Stock.Add(Brood, Start(Brood, 30));
+}
+
+void UEWEconomySubsystem::Store()
+{
+	UEWSaveSubsystem* Save = GetWorld() && GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UEWSaveSubsystem>() : nullptr;
+	if (!Save)
+	{
+		return;
+	}
+	for (const TPair<FName, int32>& P : Stock)
+	{
+		Save->SetFact(FName(*(TEXT("Economie.") + P.Key.ToString())), P.Value);
+	}
 }
 
 int32 UEWEconomySubsystem::Produce(const FString& Who, FString& OutMissing)
@@ -100,6 +122,7 @@ int32 UEWEconomySubsystem::Produce(const FString& Who, FString& OutMissing)
 		Stock.FindOrAdd(S.Out) += S.OutPer;
 		Made.FindOrAdd(S.Out) += S.OutPer;
 		UE_LOG(LogExoworld, Display, TEXT("[EW] economie: %s maakt %d %s (voorraad %d)"), *Who, S.OutPer, *S.Out.ToString(), Stock[S.Out]);
+		Store();
 		return S.OutPer;
 	}
 	return 0;
@@ -114,6 +137,7 @@ bool UEWEconomySubsystem::TakeBread()
 		return false;
 	}
 	--Have;
+	Store();
 	return true;
 }
 

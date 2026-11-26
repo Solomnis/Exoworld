@@ -36,4 +36,6 @@ private:
 	TMap<FName, int32> Made;
 	bool bSeeded = false;
 	void Seed();
+	/** Voorraad als feiten "Economie.<goed>" in het save-subsysteem (gaat mee in de savegame). */
+	void Store();
 };
