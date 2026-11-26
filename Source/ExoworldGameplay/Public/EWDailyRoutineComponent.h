@@ -334,6 +334,9 @@ private:
 	int32 FailedAttempts = 0;
 	/** Mislukte padverzoeken terwijl hij zelf niet op de navmesh staat (2026-11-26). */
 	int32 OffNavFails = 0;
+	/** Herhaald vastlopen op dezelfde plek (2026-11-26). */
+	int32 StuckSameSpot = 0;
+	FVector LastStuckSpot = FVector::ZeroVector;
 	int32 PartialArrivals = 0;
 	/** Benen op rij zonder voortgang naar de stop (lange afstand); kiest ook de richting van het volgende tussendoel. */
 	int32 Stalls = 0;

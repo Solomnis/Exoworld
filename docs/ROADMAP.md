@@ -155,6 +155,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
       (tolgaarder via zijn eigen route naar de tol). Weduwe: na het opstaan stond ze nog in de bedstee -> UEWSitComponent
       zet na het opstaan uit een bed (tag Bed_) naar de aanloopplek; ze loopt nu om 9 uur naar de kraam. Nog: koster bij
       de kerk.)*
+      *(Noodgreep 2026-11-26: drie keer vast binnen 1,5 m en buiten beeld -> 2,5 m verder op de navmesh richting het doel.
+      Ochtendtest: 29 aangekomen, 0 stil. Echte vaste plekken uit de log (`zit vast op`): kerkhof (7117,1264, bij boom
+      + vlechthek), (7929,-1937), (6607,-10255), boerderij (-61766,-17329): ter plekke de oorzaak wegnemen.)*
 - [ ] **S** *(2026-11-25, bedstee)* Binnenmeubilair telt niet meer mee voor de navmesh: NPC's kunnen door tafels lopen.
       Beter: inrichting (hattem_houses.py interior_dress) met een vrij looppad van deur naar bedstee, dan weer aanzetten.
 - [ ] **S** *(2026-11-25, bedstee)* Buiten-beeld-verplaatsen is een noodgreep: navmesh-eilanden (binnenplaats koster

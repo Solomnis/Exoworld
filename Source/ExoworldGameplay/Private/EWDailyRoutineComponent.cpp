@@ -278,6 +278,25 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		{
 			++ViaIndex;                   // eigen route: dit tussenpunt overslaan (2026-11-26)
 		}
+		// steeds op dezelfde plek vast (koster op het kerkhof, 22x, 2026-11-26) en niemand kijkt: een stap richting het
+		// doel op de navmesh
+		const FVector StuckAt = GetOwner()->GetActorLocation();
+		StuckSameSpot = FVector::Dist2D(StuckAt, LastStuckSpot) < 150.f ? StuckSameSpot + 1 : 1;
+		LastStuckSpot = StuckAt;
+		if (StuckSameSpot >= 3 && !GetOwner()->WasRecentlyRendered(2.f))
+		{
+			const FVector Dir = (GetTarget() - StuckAt).GetSafeNormal2D();
+			FNavLocation Ahead;
+			if (UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+				NavSys && NavSys->ProjectPointToNavigation(StuckAt + Dir * 250.f, Ahead, FVector(150.f, 150.f, 250.f)))
+			{
+				UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: zit vast op %s, buiten beeld een stap verder"), *GetOwner()->GetName(),
+					*StuckAt.ToCompactString());
+				GetOwner()->TeleportTo(Ahead.Location + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), GetOwner()->GetActorRotation(),
+					false, true);
+				StuckSameSpot = 0;
+			}
+		}
 		RegisterStall();
 		ScheduleRetry(1.f);
 	}
