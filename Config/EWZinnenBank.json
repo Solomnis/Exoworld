@@ -1,0 +1,237 @@
+{
+  "_opmerking": "Zinnenbank: gemaakt door Qwen3 4B (Tools/AI/npc_zinnenbank.py), met de hand gekozen (Tools/AI/zinnenbank_keur.py). Sleutel (GetLineKey) -> beroep (heel woord uit de naam) of _algemeen -> zinnen. Na wijzigen: ew.ReloadGevoelensZinnen.",
+  "zinnen": {
+    "honger": {
+      "_algemeen": [
+        "Mijn handen trillen van honger.",
+        "Zonder eten is het leven een hel."
+      ],
+      "Smidsknecht": [
+        "Mijn honger is groter dan mijn moed."
+      ],
+      "Marktvrouw": [
+        "Mijn honger is een hond."
+      ],
+      "Koster": [
+        "God zij geloofd, want ik ben hongerig."
+      ],
+      "Pastoor": [
+        "Wat is het nut van een gebed, als ik niets te eten heb?"
+      ]
+    },
+    "moe": {
+      "_algemeen": [
+        "Geen kracht meer, geen zin meer.",
+        "De zon is te hard, de dag te lang."
+      ],
+      "Smid": [
+        "Zeg niets, ik heb geen kracht meer.",
+        "Ik ben uitgeput, maar ik ben nog hier."
+      ],
+      "Smidsknecht": [
+        "Mijn benen zeggen nee, maar ik moet blijven."
+      ],
+      "Marktvrouw": [
+        "Mijn handen zijn zwaar van de groenten.",
+        "Geen kracht meer in mijn been."
+      ],
+      "Koster": [
+        "De wereld is stil, ik ben ook stil."
+      ],
+      "Pastoor": [
+        "Ik ben uitgeput en wil niet meer staan.",
+        "Ik wil niet meer aan de wereld denken."
+      ]
+    },
+    "koud": {
+      "_algemeen": [
+        "De wind snijdt, het zit in mijn borst."
+      ],
+      "Smid": [
+        "Mijn handen zitten stijf in de kou.",
+        "De kou is me in de botten gekomen."
+      ],
+      "Smidsknecht": [
+        "Mijn been trilt van de kou."
+      ],
+      "Marktvrouw": [
+        "De groentemarkt is leeg, maar ik zit te koud."
+      ],
+      "Koster": [
+        "De kou kleeft aan mijn huid."
+      ],
+      "Pastoor": [
+        "God zij geloofd, het is koud.",
+        "Laat me in de kerk zitten."
+      ]
+    },
+    "eenzaam": {
+      "_algemeen": [
+        "Geen hand, geen oog, geen woord in de stad.",
+        "De zon is weg, en niemand roept."
+      ],
+      "Smidsknecht": [
+        "Ik ben hier alleen.",
+        "Niemand weet wat ik voel."
+      ],
+      "Marktvrouw": [
+        "De mensen lachen, maar houden zich verre."
+      ],
+      "Koster": [
+        "Ik ben hier, maar niemand ziet me.",
+        "Mijn stem is verloren in de steen."
+      ],
+      "Pastoor": [
+        "Geen oog op de straat, geen stem in de kerk."
+      ]
+    },
+    "verveeld": {
+      "_algemeen": [
+        "Elke dag is hetzelfde.",
+        "Wat is er nu veranderd?"
+      ],
+      "Smid": [
+        "Elke dag is hetzelfde, dat weet ik.",
+        "Geen nieuwe klant, geen nieuwe dag.",
+        "Het ligt stil, het ligt te stil."
+      ],
+      "Smidsknecht": [
+        "Geen rust, geen kalmte, alleen het werk."
+      ],
+      "Marktvrouw": [
+        "Elke dag is het hetzelfde, dat weet ik.",
+        "De wereld draait, maar ik zit stil.",
+        "Ik kijk naar de mensen, ze zijn ook hetzelfde."
+      ],
+      "Koster": [
+        "Het geloof is geen plezier, dat weet ik.",
+        "De zondag is ook niet anders."
+      ]
+    },
+    "bang": {
+      "_algemeen": [
+        "Ik weet dat iets niet goed is.",
+        "De duisternis komt vroeg vandaag.",
+        "Ik hoor het gebrul in de straat."
+      ],
+      "Smid": [
+        "De duisternis wacht al op mij.",
+        "De lucht drukt zwaar op mijn borst."
+      ],
+      "Smidsknecht": [
+        "De smid ziet me, maar zegt niets."
+      ],
+      "Marktvrouw": [
+        "De wind brult als een dier van het donker.",
+        "Wat is dit, wat is dit geworden?"
+      ],
+      "Koster": [
+        "De nacht is donker en niemand zegt iets.",
+        "Wat is dat voor zucht in de nacht?"
+      ],
+      "Pastoor": [
+        "Het is geen dag, het is een eind."
+      ]
+    },
+    "blij_rustig": {
+      "_algemeen": [
+        "Het werk is gedaan, het leven is eenvoudig.",
+        "Het land is stil, het hart is rustig.",
+        "De lucht is helder en het hart is licht."
+      ],
+      "Smid": [
+        "Het is een goeie dag, dat zeg ik.",
+        "De klok klinkt zacht, het is rustig."
+      ],
+      "Smidsknecht": [
+        "God is met me in het werk."
+      ],
+      "Marktvrouw": [
+        "Geen klacht, ik heb al genoeg.",
+        "De zon straalt warm op de markt."
+      ],
+      "Koster": [
+        "De lucht is helder, dat ziet iedereen.",
+        "God is met me, dat zegt mijn ziel."
+      ],
+      "Pastoor": [
+        "God is bij ons, dat zeg ik.",
+        "Mijn ziel is in rust, geen zorgen meer."
+      ]
+    },
+    "boos_wakker": {
+      "_algemeen": [
+        "Mijn bloed kookt van woede.",
+        "Zeg niets, ik weet wat je denkt."
+      ],
+      "Smidsknecht": [
+        "Ge denkt dat ik zielig ben? Neen, ik ben woest."
+      ],
+      "Marktvrouw": [
+        "Dit is geen dag voor zingen en lachen.",
+        "De zon is te hard en de mensen te slecht."
+      ],
+      "Koster": [
+        "Mijn handen trillen van boosheid en zorg."
+      ],
+      "Pastoor": [
+        "God, wat is dit voor een dag?"
+      ]
+    },
+    "boos_moe": {
+      "_algemeen": [
+        "De nacht is lang, het werk is zwaar.",
+        "Geen rust, geen vrede, geen hulp."
+      ],
+      "Smid": [
+        "De nacht is lang en zwaar."
+      ],
+      "Smidsknecht": [
+        "Ik ben niet in de stemming voor het werk.",
+        "Ik weet niet meer wat ik moet doen."
+      ],
+      "Marktvrouw": [
+        "Geen klant komt aan de Markt vandaag.",
+        "Mijn ogen zijn zwaar, het is te lang."
+      ],
+      "Koster": [
+        "Gevraagd om rust, maar niemand luistert."
+      ]
+    },
+    "gewoon": {
+      "_algemeen": [
+        "De zon schijnt, maar het is koel.",
+        "De klok klinkt, maar het is nog niet laat."
+      ],
+      "Smidsknecht": [
+        "De klok klinkt, het is tijd voor werk."
+      ],
+      "Marktvrouw": [
+        "De groente is koud, maar het is nog goed."
+      ],
+      "Koster": [
+        "Zijn zegen is hier.",
+        "Gelukkig is het weer."
+      ],
+      "Pastoor": [
+        "Gaat het wel? Ik ben hier."
+      ]
+    },
+    "blij_wakker": {
+      "Smid": [
+        "Mijn handen zingen van het werk."
+      ],
+      "Smidsknecht": [
+        "Ik zing met mijn handen, niet met mijn mond."
+      ],
+      "Marktvrouw": [
+        "Kijk hier, ge mag het hebben.",
+        "De zon glimt, het is een goede dag.",
+        "Ik zing zacht, ik ben gelukkig."
+      ],
+      "Pastoor": [
+        "God is bij ons, het voelt goed."
+      ]
+    }
+  }
+}
