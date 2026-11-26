@@ -4,6 +4,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-26 — Sessie 45 (vervolg 12): voorwerpen, routes, gebaren (in /loop, nacht)
+- Brood/stuivers/kopen/eten/loon + gedachtenlogboek; Kopen als keuze, "bakt_zelf"; weeksim om bij te sturen.
+- Stratengraaf + A*-routes (aan); noodgrepen tegen vastlopen; weduwe stond na het opstaan nog in de bedstee.
+- Gebaren: 6 Kimodo-clips; lang gezocht waarom ze niet zichtbaar waren.
+- **Les:** na `SetAnimSingle(false)` (single node -> AnimBP) is er een NIEUWE AnimInstance: altijd opnieuw ophalen
+  voordat je een montage speelt (anders speelt hij op een weggegooid exemplaar en zie je niets of de A-houding).
+- **Les:** `AActor::WasRecentlyRendered` werkt niet voor NPC's (eigen mesh verborgen, MetaHuman-lijf aangehangen):
+  `UEWAppearanceComponent::WasRecentlyRendered` gebruiken (IsSeen).
+- **Les:** routepunten bij het opstarten zijn "onbereikbaar" zolang de navmesh rond de NPC er nog niet is: niet overslaan
+  als de NPC zelf niet op de navmesh staat.
+- **Les:** ZenServer kan de editor bij het opstarten laten hangen: UnrealEditor + zenserver stoppen en opnieuw.
+
 ## 2026-11-26 — Sessie 45 (vervolg 11): bewoners slapen in de bedstee (in /loop)
 - Alle 16 bewoners met een bedstee gaan er 's avonds in (seat ApproachOffset, thuis-stops door de voordeur, binnenmeubilair
   zonder navmesh-invloed, nieuwe pogingen + buiten beeld verplaatsen).

@@ -1,7 +1,20 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-25 (sessie 44)
+**Laatst bijgewerkt:** 2026-11-26 (sessie 45, nacht in /loop)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw in sessie 45 (2026-11-25/26, nacht)
+- **Slapen in de eigen bedstee:** alle bewoners met een bedstee liggen er 's avonds echt in (NavLink per voordeur,
+  AEWSeat-ligplek met SeatTag/ApproachOffset, BED_YAW -90 gemeten, SeatedUpShift; opstaan -> aanloopplek).
+- **Kimodo T-pose-fix:** Unreal nam beeld 0 als referentiehouding (liggen/bukken kwam rechtop uit de retarget);
+  bvh_to_fbx.py zet een T-pose-beeld vooraan, setup_kimodo_retarget.py haalt het weg (sporen herschrijven + finalize).
+- **Behoeftes met voorwerpen:** brood en stuivers per NPC, kopen aan de kraam (keuze als de voorraad laag is), eten
+  met een broodje in de hand, loon voor werk, "bakt_zelf" voor boeren/bakker; gedachtenlogboek (`ew.NPCThoughts`).
+- **Eigen routes:** stratengraaf (`build_hattem_stratengraaf.py`) + `UEWStreetGraphSubsystem` (A*, dagvariatie);
+  noodgrepen tegen vastlopen (onbegaanbare plek, herhaald vast buiten beeld). Ochtendtest: 29 aangekomen, 0 stil.
+- **Non-verbaal:** 6 gebaren x 2 (Kimodo) naar de laagste behoefte (`MaybeGesture`, `ew.NPCGesture`), werken in beeld.
+- Testcommando's: `ew.NavCheck`, `ew.Route`, `ew.NPCGesture`, `ew.NPCThoughts`; diagnose `Tools/Unreal/dump_navlinks.py`.
+- Volgende volgens de roadmap: economie met productieketens (eerst graan -> meel -> brood), daarna NPC-taalmodel.
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.
