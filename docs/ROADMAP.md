@@ -1960,6 +1960,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       van de speler "op papier" doorrekenen (populatiesubsysteem), dichtbij zichtbaar. (5) De speler doet mee: kopen,
       verkopen, leveren, opdrachten. Bouwt op "Behoeftes met echte voorwerpen" en "Zoveel mogelijk beroepen"; groot
       punt, in stappen (eerst één keten: graan -> meel -> brood -> eten).
+      *(2026-11-26, stap 1: `UEWEconomySubsystem` met stadsvoorraad graan/meel/brood; bij het begin van een stuk werk
+      produceert het beroep (heel woord van de naam: Boer/Boerin/Keuterboer 2 graan, Molenaar 4 graan -> 4 meel,
+      Bakker 2 meel -> 12 brood); Kopen haalt brood uit de voorraad (leeg -> gedachte "geen brood bij de kraam"),
+      ontbrekende grondstof -> gedachte "werken | geen meel"; `ew.Economy`. Dagtest: de hele keten draaide (molenaar
+      maalde, bakker bakte). Nog: voorraad bewaren in de savegame, vervoer echt (zakken naar de molen/bakker dragen),
+      de broodkraam toont de voorraad, prijzen, seizoen (oogst in de zomer, opslag in de winter), "bakt_zelf" ook op
+      hele woorden.)*
       *(aanvulling gebruiker 2026-11-25: "hier zijn ook weer huizen nodig (als deze voor deze beroepen nog niet zijn),
       npc's die deze beroepen op zich nemen, en animaties, assets nodig".)* Per keten dus ook: (a) werkplaatsen/huizen
       die nog ontbreken (molen staat er; nodig o.a. bakkerij met oven, looierij aan het water, brouwerij, weverij,

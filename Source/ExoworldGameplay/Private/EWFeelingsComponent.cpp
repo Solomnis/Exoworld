@@ -1,6 +1,7 @@
 #include "EWFeelingsComponent.h"
 
 #include "EWDailyRoutineComponent.h"
+#include "EWEconomySubsystem.h"
 #include "EWPopulationSubsystem.h"
 #include "EWSaveGame.h"
 #include "EWSaveSubsystem.h"
@@ -465,6 +466,7 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 			Reward(Prev->Need, CurrentActivity, Prev->WorkReward, NowHour);
 			State.Esteem = FMath::Clamp(State.Esteem + EsteemPerWork, 0.f, 1.f);
 			State.Coins += CoinsPerWork;                         // loon voor een afgemaakt stuk werk
+
 		}
 	}
 
@@ -480,6 +482,20 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 	{
 		return;
 	}
+	// productieketen (2026-11-26): bij het begin van het werk (bakken bij dageraad, malen, oogsten); het loon volgt als
+	// het werk af is
+	if (A->WorkReward > 0.f)
+	{
+		if (UEWEconomySubsystem* Eco = bSimulating ? nullptr : UEWEconomySubsystem::Get(this))
+		{
+			FString Missing;
+			const FString Who = SpeakerName.IsEmpty() ? GetOwner()->GetName() : SpeakerName.ToString();
+			if (Eco->Produce(Who, Missing) == 0 && !Missing.IsEmpty())
+			{
+				AddThought(TEXT("werken"), FString::Printf(TEXT("geen %s"), *Missing));
+			}
+		}
+	}
 	// zelf bakken (boer, bakker): thuis is er brood (2026-11-26)
 	if (bBakesOwnBread && (Activity == TEXT("Thuis") || Activity == TEXT("Slapen") || Activity == TEXT("Eten")) && State.Bread < 3)
 	{
@@ -491,7 +507,12 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 	{
 		if (State.Bread < BreadStockMax)
 		{
-			if (State.Coins > 0)
+			UEWEconomySubsystem* Eco = bSimulating ? nullptr : UEWEconomySubsystem::Get(this);
+			if (State.Coins > 0 && Eco && !Eco->TakeBread())
+			{
+				AddThought(TEXT("brood kopen"), TEXT("geen brood bij de kraam"));   // de bakker had niets meer
+			}
+			else if (State.Coins > 0)
 			{
 				--State.Coins;
 				++State.Bread;

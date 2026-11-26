@@ -1,0 +1,39 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "EWEconomySubsystem.generated.h"
+
+/**
+ * Economie met productieketens, stap 1 (roadmap fase 3, 2026-11-26): de keten graan -> meel -> brood.
+ *
+ * Voorraden op stadsniveau (vervoer nog abstract): een boer die een stuk werk afmaakt oogst graan, de molenaar maalt
+ * graan tot meel, de bakker bakt meel tot brood; Kopen (UEWFeelingsComponent) neemt brood uit de voorraad en betaalt
+ * de bakker. Ontbreekt een grondstof, dan kan de stap niet en komt er een gedachte (gedachtenlogboek).
+ * Console: ew.Economy (voorraden en tellers).
+ */
+UCLASS()
+class EXOWORLDGAMEPLAY_API UEWEconomySubsystem : public UWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	static UEWEconomySubsystem* Get(const UObject* WorldContext);
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+
+	/** Een stuk werk af: produceert naar beroep (naamdeel van de spreker). Geeft het aantal geproduceerde eenheden
+	 *  (0 = niet gelukt, OutMissing = wat ontbrak). */
+	int32 Produce(const FString& Who, FString& OutMissing);
+
+	/** Een brood kopen uit de stadsvoorraad; false als er geen is. */
+	bool TakeBread();
+
+	int32 GetStock(FName Good) const { return Stock.FindRef(Good); }
+	void Log() const;
+
+private:
+	TMap<FName, int32> Stock;
+	TMap<FName, int32> Made;
+	bool bSeeded = false;
+	void Seed();
+};
