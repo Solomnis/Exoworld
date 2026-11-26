@@ -1869,6 +1869,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
 - [ ] **S** *(2026-11-26, eten)* Het broodje wordt niet kleiner en er gaat geen hap af; zittend aan tafel eten (binnen,
       herberg) heeft nog geen eigen lus (staand bij de tafel).
 
+- [x] **S** *(2026-11-26, verfijnronde)* Zuchten was te subtiel (oude zucht_01: hoofd 0,3 cm, schouders 0,4 cm):
+      6 nieuwe Kimodo-kandidaten (`zucht_kandidaten`, krachtiger opdracht), gemeten (hoofd/schouder-uitslag) en bekeken:
+      kandidaat 00 gooide het hoofd achterover (afgekeurd), 02 en 05 laten hoofd en schouders zakken -> nu
+      gebaar_zucht_00/01. Opname `docs/lookdev/gebaar_zucht_v2.jpg`. **Les:** de grootste uitslag is niet altijd de
+      beste; ook de richting nakijken (achterover vs. voorover).
+- [ ] **S** *(2026-11-26, gebaren)* Koud-gebaar: slappe handen bij het armen wrijven (vlakke hand nodig, geen vuist).
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).

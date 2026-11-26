@@ -61,10 +61,10 @@
     "seed": 1
   },
   "gebaar_zucht": {
-    "prompt": "A sad person stands, sighs with the shoulders dropping, looks at the ground and slowly shakes the head.",
+    "prompt": "A sad person stands, takes a deep breath so the shoulders and chest rise clearly, then exhales heavily, letting the shoulders slump and the head drop forward, and slowly shakes the head.",
     "duration": 4.0,
     "samples": 2,
-    "seed": 1
+    "seed": 2
   },
   "gebaar_knik": {
     "prompt": "A person stands still and gives a short friendly nod of the head to someone in front, then stands relaxed again.",
@@ -89,5 +89,11 @@
     "duration": 8.0,
     "samples": 3,
     "seed": 1
+  },
+  "zucht_kandidaten": {
+    "prompt": "A disappointed person stands, heaves a big visible sigh: the chest and shoulders lift with a deep breath, then the whole upper body sags, the head hangs down and slowly shakes from side to side.",
+    "duration": 4.0,
+    "samples": 6,
+    "seed": 3
   }
 }
