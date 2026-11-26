@@ -2048,6 +2048,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       spelen in de AnimBP anders dan de slaaplus (SetSeatedLoop, werkt wel). Volgende keer: een gebaar via
       SetSeatedLoop-achtige weg testen, root motion van de clip uitzetten (EnableRootMotion false / ForceRootLock), en
       eerst één gebaar in een lege testkaart bekijken. Tot dan ew.NPCGestures 0.)*
+      *(Root motion stond al uit (getest met force_root_lock: geen verschil). De uitkomst wisselt per run (verkoop-lus
+      of de A-referentiehouding van het lijf): eerder de koppeling mannequin -> MetaHuman-lijf (UEWAppearanceComponent,
+      detailniveau / pose kopiëren) dan de clip. Daar het volgende onderzoek beginnen.)*
 - [ ] *(toegevoegd 2026-11-24, gebruiker: "de animations te herzien en opnieuw kritisch te bekijken, dit is wel een groot
       project")* **Animaties herzien (groot project):** alle animaties van speler en NPC's opnieuw kritisch bekijken:
       lopen/rennen/sprinten (motion matching), stoppen en draaien, hurken, trap en helling (voet-IK), klimmen, ladders,
