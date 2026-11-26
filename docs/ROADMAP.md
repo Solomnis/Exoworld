@@ -195,6 +195,8 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
 - [ ] **L** *(2026-11-25, gevoelens stap 3)* De kerk scoort in vrije tijd hoog door de plicht-bonus (smid koos om 19 uur de
       kerk vóór het startgeheugen). Openingstijden/getijden voor de kerk en het verschil tussen dienst (plicht) en een
       bezoek (rust) scherper maken.
+      *(2026-11-26: openingstijden kerk 6-19 uur voor vrij gekozen bezoeken (vaste diensten van koster/pastoor blijven);
+      test dinsdagavond 18.30-21: 0x kerk gekozen. Nog: dienst (plicht) vs. bezoek (rust).)*
 - [x] **M** *(2026-11-25, gevoelens stap 4)* De zinnen bij het langslopen zijn alleen getest met `ew.NPCBark` (zonder
       afstand); een speeltest door de gebruiker langs de Markt nodig: te vaak/te weinig, past de toon bij 1535?
       *(2026-11-26 getest zonder ew.NPCBark: de speler met BugItGo 6x naar de kaasboer en weer weg (8 m <-> 2 m): de

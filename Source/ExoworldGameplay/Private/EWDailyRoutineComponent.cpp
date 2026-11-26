@@ -1585,7 +1585,11 @@ bool UEWDailyRoutineComponent::IsPlaceOpen(FName Activity, float Hour, int32 Wee
 {
 	const bool bMarket = Activity == FName(TEXT("Markt")) || Activity == FName(TEXT("Kopen"));
 	const bool bInn = Activity == FName(TEXT("Drinken"));
-	return !((bMarket && (Hour < 7.f || Hour > 16.5f || Weekday == 0)) || (bInn && (Hour < 10.f || Hour > 21.5f)));
+	// kerk (2026-11-26): overdag open (missen 's ochtends, vesper ~17-18 uur), 's avonds dicht; de smid koos om 19 uur nog
+	// de kerk door de plicht-bonus ❓ precieze tijden 1535
+	const bool bChurch = Activity == FName(TEXT("Kerk"));
+	return !((bMarket && (Hour < 7.f || Hour > 16.5f || Weekday == 0)) || (bInn && (Hour < 10.f || Hour > 21.5f))
+		|| (bChurch && (Hour < 6.f || Hour > 19.f)));
 }
 
 int32 UEWDailyRoutineComponent::ChooseStop(int32 Scheduled, float Hour, int32 Weekday, bool bLog)
