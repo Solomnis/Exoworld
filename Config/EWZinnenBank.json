@@ -17,6 +17,24 @@
       ],
       "Pastoor": [
         "Wat is het nut van een gebed, als ik niets te eten heb?"
+      ],
+      "Waard": [
+        "Hoe lang is het al sinds ik heb gegeten?"
+      ],
+      "Weduwe": [
+        "Zonder eten is het leven leeg."
+      ],
+      "Dienstmeid": [
+        "Het werk is zwaar, het eten is weinig."
+      ],
+      "Boer": [
+        "Geef me een brood, ik ben honger."
+      ],
+      "Boerin": [
+        "Mijn buik is leeg, het is te lang."
+      ],
+      "Keuterboer": [
+        "Mijn handen trillen van kou en honger."
       ]
     },
     "moe": {
@@ -41,6 +59,29 @@
       "Pastoor": [
         "Ik ben uitgeput en wil niet meer staan.",
         "Ik wil niet meer aan de wereld denken."
+      ],
+      "Waard": [
+        "Mijn been zit stijf van het lopen.",
+        "Mijn ogen branden, ik moet slapen."
+      ],
+      "Weduwe": [
+        "Mijn lichaam vraagt om rust."
+      ],
+      "Dienstmeid": [
+        "Mijn benen zeggen nee, maar mijn hart zegt ja.",
+        "Gaat het gauw, dan ga ik liggen."
+      ],
+      "Boer": [
+        "Ik ben te moe om te denken, laat me rust.",
+        "Mijn benen zeggen nee, ik heb genoeg."
+      ],
+      "Boerin": [
+        "Laat me even rusten.",
+        "Ik ben al te lang op mijn been."
+      ],
+      "Keuterboer": [
+        "Laat me in de schaduw zitten, ik ben te moe.",
+        "Ik ben uitgeput, ik heb geen kracht meer."
       ]
     },
     "koud": {
@@ -63,6 +104,19 @@
       "Pastoor": [
         "God zij geloofd, het is koud.",
         "Laat me in de kerk zitten."
+      ],
+      "Waard": [
+        "Ik ben hier om te helpen, niet om te vriezen."
+      ],
+      "Weduwe": [
+        "Mijn ziel is koud geworden."
+      ],
+      "Dienstmeid": [
+        "De wind knijpt in mijn hals."
+      ],
+      "Boerin": [
+        "Mijn handen zijn stijf van de kou.",
+        "De kippen schrikken van de wind."
       ]
     },
     "eenzaam": {
@@ -83,6 +137,25 @@
       ],
       "Pastoor": [
         "Geen oog op de straat, geen stem in de kerk."
+      ],
+      "Waard": [
+        "Iedereen lacht, maar niemand weet waarom.",
+        "Ik zit hier, maar niemand ziet hoe ik zit."
+      ],
+      "Weduwe": [
+        "Het is stil, en dat doet pijn.",
+        "Ik zit alleen, als een oude boom.",
+        "De dag is koud, ook in mijn hart."
+      ],
+      "Dienstmeid": [
+        "Mijn hart is leeg, want niemand luistert.",
+        "Iedereen glimlacht, maar ik zit stil."
+      ],
+      "Boer": [
+        "Mijn hond is weg, mijn zoon is weg."
+      ],
+      "Keuterboer": [
+        "Mijn handen zijn leeg, ook als ik werk."
       ]
     },
     "verveeld": {
@@ -106,6 +179,23 @@
       "Koster": [
         "Het geloof is geen plezier, dat weet ik.",
         "De zondag is ook niet anders."
+      ],
+      "Waard": [
+        "De zon staat op, maar het is weer dezelfde dag."
+      ],
+      "Dienstmeid": [
+        "De tijd gleed langs me, zonder een spoor."
+      ],
+      "Boer": [
+        "Wat is dit dan, een dag als alle andere?",
+        "Voor mij is niets anders dan het land."
+      ],
+      "Boerin": [
+        "Voor mij is het altijd hetzelfde."
+      ],
+      "Keuterboer": [
+        "Mijn dag is net als de vorige.",
+        "Ik zit met mijn neus in de aarde."
       ]
     },
     "bang": {
@@ -131,6 +221,26 @@
       ],
       "Pastoor": [
         "Het is geen dag, het is een eind."
+      ],
+      "Waard": [
+        "Ik weet wat er gebeurde, maar ik durf niet zeggen."
+      ],
+      "Weduwe": [
+        "God, wat is dat in mijn huis?",
+        "Wat is dat geluid in de donker?",
+        "Het geluid van de wind is vreemd."
+      ],
+      "Dienstmeid": [
+        "De duisternis klopt met mijn hart."
+      ],
+      "Boer": [
+        "Hoe zit het met de koeien, is het kwaad?"
+      ],
+      "Boerin": [
+        "De kippen gillen alweer."
+      ],
+      "Keuterboer": [
+        "De duisternis komt, en het is al te laat."
       ]
     },
     "blij_rustig": {
@@ -157,6 +267,29 @@
       "Pastoor": [
         "God is bij ons, dat zeg ik.",
         "Mijn ziel is in rust, geen zorgen meer."
+      ],
+      "Waard": [
+        "Ik ken wie hier zit.",
+        "Het is vrede hier.",
+        "Geen zorgen, dat is morgen."
+      ],
+      "Weduwe": [
+        "Mijn hart is bij God, dat weet ik.",
+        "Het is een zware dag, maar nu is het rust."
+      ],
+      "Dienstmeid": [
+        "De dag is goed begonnen."
+      ],
+      "Boer": [
+        "Het werk is gedaan en het hart is rustig.",
+        "De nacht is koud, maar het hart is warm."
+      ],
+      "Boerin": [
+        "De zon schijnt en het ligt rustig in de moestuin."
+      ],
+      "Keuterboer": [
+        "Het werk is gedaan en dat is genoeg.",
+        "Ik ben in de vrede van God."
       ]
     },
     "boos_wakker": {
@@ -176,6 +309,21 @@
       ],
       "Pastoor": [
         "God, wat is dit voor een dag?"
+      ],
+      "Waard": [
+        "Mijn bier is koel, maar mijn ziel is heet."
+      ],
+      "Weduwe": [
+        "Mijn handen trillen van boosheid."
+      ],
+      "Boer": [
+        "Blijf weg, ik ben geen kind meer."
+      ],
+      "Boerin": [
+        "Ik dacht dat ik rust had, maar het is niet zo."
+      ],
+      "Keuterboer": [
+        "Zij zeggen dat ik dwaas ben, maar ik weet het."
       ]
     },
     "boos_moe": {
@@ -196,6 +344,20 @@
       ],
       "Koster": [
         "Gevraagd om rust, maar niemand luistert."
+      ],
+      "Waard": [
+        "Mijn bier is koud, maar het smaakt niet goed.",
+        "Mijn been zit pijn, maar ik zeg niets."
+      ],
+      "Dienstmeid": [
+        "Ik heb zin om te slapen, maar moet blijven.",
+        "Mijn nek pijnigt me van de lange dag."
+      ],
+      "Boerin": [
+        "Ik heb geen kracht, dat weet ik."
+      ],
+      "Keuterboer": [
+        "Ik heb geen kracht meer voor het werk."
       ]
     },
     "gewoon": {
@@ -215,6 +377,25 @@
       ],
       "Pastoor": [
         "Gaat het wel? Ik ben hier."
+      ],
+      "Waard": [
+        "Mijn bier is koud, dat is goed.",
+        "Laat me even rustig zijn."
+      ],
+      "Weduwe": [
+        "Mijn hart is zwaar, maar ik hou bij.",
+        "Ik ben niet boos, ik ben alleen."
+      ],
+      "Dienstmeid": [
+        "Ik hoor je, maar ik zeg niets."
+      ],
+      "Boer": [
+        "Mijn handen zitten vol stof van vandaag.",
+        "Geen tijd voor groet, het is al te vroeg."
+      ],
+      "Boerin": [
+        "Wat een zon, wat een dag.",
+        "Wat een vrede, wat een rust."
       ]
     },
     "blij_wakker": {
@@ -231,6 +412,19 @@
       ],
       "Pastoor": [
         "God is bij ons, het voelt goed."
+      ],
+      "Waard": [
+        "De zon schijnt, dat is goed voor de ziel.",
+        "Goeie dag, ik ben hier om te helpen."
+      ],
+      "Dienstmeid": [
+        "Ik ben vrolijk als een jonge hond."
+      ],
+      "Boerin": [
+        "De moestuin groeit met het licht."
+      ],
+      "Keuterboer": [
+        "Goei dag, de zon is al op."
       ]
     }
   }
