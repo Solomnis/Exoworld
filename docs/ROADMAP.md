@@ -1998,6 +1998,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-25, (c) alle 25 bewoonde huizen hol + ingericht (INTERIOR_HOUSES uit bewoners.json; smidse/herberg houden
       hun eigen begane grond); deco 446 actors + 3125 instanties. Meting Markt maandag 9.30 (`docs/perf/2026-11-25_2051_...`):
       **52 fps, GPU 17,0 ms** (was 52 / 17,6): geen meetbare kosten. Nog: (d) leegstaande huizen, NPC in de bedstee.)*
+      *(2026-11-26, (d) alle huizen van binnen: hattem_houses.py INTERIOR_HOUSES "all"; bewoonde huizen (bewoners.json)
+      een brandende schouw met vuurlicht, de rest `SM_Prop_Schouw_Koud` (as, geen vuur, geen licht: 214 stuks). Keten
+      ~1,5 uur: Blender 198 s, export, import 244 huizen, kit, deco (1862 actors + 3123 instanties, 241 navlinks), NPC's.
+      Meting Markt maandag 9.30 (`docs/perf/2026-11-26_1743_...`): **60 fps** (1% low 52), GPU-begrensd: geen meetbare
+      kosten. Opname `docs/lookdev/huizen_leeg_koude_schouw_v1.jpg` (v1-as glom blauw als water -> MI_Leem). Nog: 6
+      huizen "huis-actor niet gevonden" in setup_hattem_deco.py (005832, 006062, 006080, 006797, 006858, 008252).)*
       *(2026-11-25, NPC in de bedstee, stap 1: Kimodo `bedstee_in` (3x: gaat op de vloer liggen, geen bed in de generator ->
       niet bruikbaar als instap) en `slapen_lus` (3x: rustig op de zij); `slapen_lus_00` -> make_loop (6,8 s, naad 0,01
       graden) -> `AS_KM_slapen_lus_00L`. Meting: heup 94-97 cm, voeten 71-99 cm (retarget houdt de staande heuphoogte

@@ -1,0 +1,30 @@
+{
+ "source": "Tools/Blender/generators/dijkpoort_voorpoort.py",
+ "frame": "lokaal Dijkpoort (m), zie bridges.json",
+ "plakkaat": [
+  3.97,
+  2.75,
+  1.871
+ ],
+ "tol_spot": [
+  5.7,
+  5.55
+ ],
+ "tol_look": [
+  5.7,
+  3.0
+ ],
+ "wacht_spot": [
+  9.3,
+  -2.5
+ ],
+ "wacht_look": [
+  14.0,
+  0.0
+ ],
+ "gate": {
+  "x": 13.049999999999999,
+  "half": 1.6,
+  "z": -0.371
+ }
+}

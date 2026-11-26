@@ -650,31 +650,40 @@ def binnenhuis():
     Oorsprong onderaan in het midden van de achterkant (tegen de muur), +X de kamer in, breedte langs Y."""
     # Schouw: verhoogde haard van baksteen, ijzeren haardplaat tegen de muur, eiken schouwbalk op twee consoles, rookvang
     # (leem, trapezium) naar het plafond, drie houtblokken met een klein vuur en een ketel aan de haal.
-    a = Asset("SM_Prop_Schouw")
-    a.add("MI_Baksteen_Klein", bm_box(0.0, 0.9, -0.75, 0.75, 0.0, 0.14))                       # haardvloer
-    a.add("MI_IJzer", bm_box(0.0, 0.03, -0.55, 0.55, 0.14, 1.0))                              # haardplaat
-    a.add("MI_Baksteen_Klein", bm_box(0.0, 0.12, -0.75, 0.75, 0.14, 1.75))                    # muurstuk achter het vuur
-    for s in (-1, 1):                                                                          # consoles
-        a.add("MI_Eiken", bm_box(0.0, 0.95, s * 0.9 - 0.08, s * 0.9 + 0.08, 1.45, 1.6))
-    a.add("MI_Eiken", bm_box(0.85, 1.02, -1.0, 1.0, 1.6, 1.82))                                # schouwbalk
-    a.add("MI_Leem", bm_hull([(x, y, z) for x, y, z in ((0.0, -1.0, 1.82), (0.0, 1.0, 1.82), (1.0, -1.0, 1.82),
-                                                         (1.0, 1.0, 1.82), (0.0, -0.5, 2.6), (0.0, 0.5, 2.6),
-                                                         (0.45, -0.5, 2.6), (0.45, 0.5, 2.6))]))   # rookvang
-    for k, (y, yaw) in enumerate(((-0.12, 0.3), (0.1, -0.25), (0.0, 0.05))):                   # houtblokken
-        log_ = lathe([(0.055, -0.22), (0.06, 0.22)], seg=8, cap_top=True, axis="y")
-        bmesh.ops.rotate(log_, verts=list(log_.verts), cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(yaw, 3, "Z"))
-        bmesh.ops.translate(log_, verts=list(log_.verts), vec=(0.42, y, 0.2 + 0.08 * (k == 2)))
-        a.add("MI_Schors", log_, "keep")
-    vuur = lathe([(0.11, 2.56), (0.13, 2.62), (0.1, 2.70), (0.05, 2.80), (0.004, 2.92)], seg=10, cap_bottom=False, cap_top=True)
-    bmesh.ops.scale(vuur, vec=(1.0, 1.6, 0.9), space=__import__("mathutils").Matrix.Translation((0.0, 0.0, -2.56)), verts=list(vuur.verts))
-    bmesh.ops.translate(vuur, verts=list(vuur.verts), vec=(0.42, 0.0, 0.25 - 2.56))             # UV blijft (M_EW_Vlam)
-    a.add("MI_Vlam", vuur, "keep")
-    a.add("MI_IJzer", bm_box(0.4, 0.42, -0.01, 0.01, 0.75, 1.82))                              # haal (ketting)
-    a.add("MI_IJzer", lathe([(0.12, 0.55), (0.15, 0.62), (0.14, 0.72), (0.12, 0.75)], seg=12, cap_top=False,
-                            center=(0.41, 0.0, 0.0)), "keep")                                 # ketel
-    a.ucx(bm_box(0.0, 1.0, -1.0, 1.0, 0.0, 0.14))
-    a.ucx(bm_box(0.0, 0.15, -0.75, 0.75, 0.0, 1.8))
-    a.done(nanite=False)
+    def schouw(name, fire):
+        a = Asset(name)
+        a.add("MI_Baksteen_Klein", bm_box(0.0, 0.9, -0.75, 0.75, 0.0, 0.14))                       # haardvloer
+        a.add("MI_IJzer", bm_box(0.0, 0.03, -0.55, 0.55, 0.14, 1.0))                              # haardplaat
+        a.add("MI_Baksteen_Klein", bm_box(0.0, 0.12, -0.75, 0.75, 0.14, 1.75))                    # muurstuk achter het vuur
+        for s in (-1, 1):                                                                          # consoles
+            a.add("MI_Eiken", bm_box(0.0, 0.95, s * 0.9 - 0.08, s * 0.9 + 0.08, 1.45, 1.6))
+        a.add("MI_Eiken", bm_box(0.85, 1.02, -1.0, 1.0, 1.6, 1.82))                                # schouwbalk
+        a.add("MI_Leem", bm_hull([(x, y, z) for x, y, z in ((0.0, -1.0, 1.82), (0.0, 1.0, 1.82), (1.0, -1.0, 1.82),
+                                                             (1.0, 1.0, 1.82), (0.0, -0.5, 2.6), (0.0, 0.5, 2.6),
+                                                             (0.45, -0.5, 2.6), (0.45, 0.5, 2.6))]))   # rookvang
+        for k, (y, yaw) in enumerate(((-0.12, 0.3), (0.1, -0.25), (0.0, 0.05))):                   # houtblokken
+            log_ = lathe([(0.055, -0.22), (0.06, 0.22)], seg=8, cap_top=True, axis="y")
+            bmesh.ops.rotate(log_, verts=list(log_.verts), cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(yaw, 3, "Z"))
+            bmesh.ops.translate(log_, verts=list(log_.verts), vec=(0.42, y, 0.2 + 0.08 * (k == 2)))
+            a.add("MI_Schors", log_, "keep")
+        vuur = lathe([(0.11, 2.56), (0.13, 2.62), (0.1, 2.70), (0.05, 2.80), (0.004, 2.92)], seg=10, cap_bottom=False, cap_top=True)
+        bmesh.ops.scale(vuur, vec=(1.0, 1.6, 0.9), space=__import__("mathutils").Matrix.Translation((0.0, 0.0, -2.56)), verts=list(vuur.verts))
+        bmesh.ops.translate(vuur, verts=list(vuur.verts), vec=(0.42, 0.0, 0.25 - 2.56))             # UV blijft (M_EW_Vlam)
+        if fire:
+            a.add("MI_Vlam", vuur, "keep")
+        else:                                                                                      # koude haard: as (mat leem; v1 MI_Pekel glom blauw als water)
+            a.add("MI_Leem", lathe([(0.25, 0.14), (0.2, 0.17), (0.0001, 0.18)], seg=12, cap_bottom=False, center=(0.42, 0.0, 0.0)), "keep")
+        a.add("MI_IJzer", bm_box(0.4, 0.42, -0.01, 0.01, 0.75, 1.82))                              # haal (ketting)
+        a.add("MI_IJzer", lathe([(0.12, 0.55), (0.15, 0.62), (0.14, 0.72), (0.12, 0.75)], seg=12, cap_top=False,
+                                center=(0.41, 0.0, 0.0)), "keep")                                 # ketel
+        a.ucx(bm_box(0.0, 1.0, -1.0, 1.0, 0.0, 0.14))
+        a.ucx(bm_box(0.0, 0.15, -0.75, 0.75, 0.0, 1.8))
+        a.done(nanite=False)
+
+
+    schouw("SM_Prop_Schouw", True)
+    # koude schouw voor huizen zonder bewoner in het spel (2026-11-26, alle huizen van binnen): geen vuur, geen vuurlicht
+    schouw("SM_Prop_Schouw_Koud", False)
 
     # Bedstee: eiken kastbed in de wand; slaapvlak op 0,5 m, opening met een half dichtgetrokken gordijn, strozak,
     # deken en kussen. 2,0 m lang (Y), 1,3 m diep (X), 2,1 m hoog.

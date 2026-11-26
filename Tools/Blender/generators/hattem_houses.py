@@ -71,6 +71,9 @@ INTERIOR_HOUSES = {"009590", "006260", "006209"}
 _BEW = ROOT / "Art/Terrain/Hattem_1535/bewoners.json"
 if _BEW.exists():
     INTERIOR_HOUSES |= {hid[-6:] for hid in json.loads(_BEW.read_text(encoding="utf-8")).get("huizen", {})}
+# bewoond in het spel (een NPC woont er): brandende schouw; de rest (2026-11-26: alle huizen van binnen) een koude
+OCCUPIED = set(INTERIOR_HOUSES)
+INTERIOR_HOUSES.add("all")
 KIT_HOUSES = {"all"}                          # proef was 005835, 005886, 005829, 005939
 KIT_LOG = bool(__import__("os").environ.get("EW_KIT_LOG"))   # gevraagde maten loggen (voor de catalogus in kit_houses_1535)
 NWB = ROOT / "Art/Terrain/Hattem_raw/nwb.json"                # straat-hartlijnen (Tools/Terrain/build_hattem_landmask.py)
@@ -2128,6 +2131,7 @@ def house_one(h, expo):
     c = make_plan(h, expo)
     c.kit_on = h["id"][-6:] in KIT_HOUSES or "all" in KIT_HOUSES
     c.kit = []                                       # bouwset: (onderdeel, Matrix) in huiscoördinaten
+    c.id6 = h["id"][-6:]
     c.interior = c.role is None and (h["id"][-6:] in INTERIOR_HOUSES or "all" in INTERIOR_HOUSES)
     p = Part(h["seed"])
     hw, E = c.hw, c.E
@@ -2554,7 +2558,8 @@ def interior_dress(c):
     for g0, g1 in _front_door_gaps(c):
         c.deco.append(("EW_NavLink", Matrix.Translation((c.xf, (g0 + g1) / 2, 0.0)), (1.0, 1.0, 1.0), 3))
     put("SM_Prop_Bedstee", x0, yr - 1.05)                                       # achterin rechts, opening de kamer in
-    put("SM_Prop_Schouw", xm, yl, math.pi / 2)                                  # tegen de linker zijmuur, +X = +y
+    schouw = "SM_Prop_Schouw" if c.id6 in OCCUPIED else "SM_Prop_Schouw_Koud"   # leeg huis: geen vuur (en geen licht)
+    put(schouw, xm, yl, math.pi / 2)                                            # tegen de linker zijmuur, +X = +y
     put("SM_Prop_Kist", x0, yl + 0.7)                                           # achterin links
     put("SM_Prop_Kruk", xm + 0.2, yl + 1.25, 0.4)
     if not poor and x1 - x0 > 3.0:
