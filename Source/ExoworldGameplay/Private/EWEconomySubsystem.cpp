@@ -5,6 +5,10 @@
 #include "Engine/GameInstance.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
+#include "EngineUtils.h"
+#include "Engine/StaticMeshActor.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 
 namespace
 {
@@ -85,6 +89,68 @@ void UEWEconomySubsystem::Seed()
 	Stock.Add(Graan, Start(Graan, 20));
 	Stock.Add(Meel, Start(Meel, 8));
 	Stock.Add(Brood, Start(Brood, 30));
+	UpdateStallDisplay();
+}
+
+void UEWEconomySubsystem::UpdateStallDisplay()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+	// elke keer opnieuw zoeken (World Partition: cellen met kramen laden later; dit gebeurt alleen bij een verandering)
+	{
+		BreadBaskets.Reset();
+		for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
+		{
+			const UStaticMesh* Mesh = It->GetStaticMeshComponent() ? It->GetStaticMeshComponent()->GetStaticMesh() : nullptr;
+			if (Mesh && Mesh->GetName().Contains(TEXT("Mand_Brood")))
+			{
+				BreadBaskets.Add(*It);
+			}
+		}
+		// vaste, gemengde volgorde (hash van de naam): elke kraam raakt geleidelijk leeg, niet eerst één hele kraam
+		// (test 2026-11-26: op naam bleef de bakkerskraam bij 10 brood vol en waren andere kramen al leeg)
+		BreadBaskets.Sort([](const TWeakObjectPtr<AActor>& A, const TWeakObjectPtr<AActor>& B)
+		{
+			return A.IsValid() && B.IsValid() && GetTypeHash(A->GetName()) < GetTypeHash(B->GetName());
+		});
+	}
+	// per kraam (manden binnen 3 m van elkaar): elke kraam toont zijn deel van de voorraad, dus overal raakt het
+	// geleidelijk leeg (test 2026-11-26: over alle manden samen bleef de bakkerskraam bij 15 brood vol)
+	const float Frac = FMath::Clamp(Stock.FindRef(Brood) / 30.f, 0.f, 1.f);
+	TArray<int32> Group;
+	Group.Init(-1, BreadBaskets.Num());
+	for (int32 i = 0; i < BreadBaskets.Num(); ++i)
+	{
+		if (Group[i] >= 0 || !BreadBaskets[i].IsValid())
+		{
+			continue;
+		}
+		Group[i] = i;
+		for (int32 j = i + 1; j < BreadBaskets.Num(); ++j)
+		{
+			if (Group[j] < 0 && BreadBaskets[j].IsValid()
+				&& FVector::Dist2D(BreadBaskets[i]->GetActorLocation(), BreadBaskets[j]->GetActorLocation()) < 300.f)
+			{
+				Group[j] = i;
+			}
+		}
+	}
+	TMap<int32, int32> Size, Seen;
+	for (int32 g : Group)
+	{
+		Size.FindOrAdd(g)++;
+	}
+	for (int32 i = 0; i < BreadBaskets.Num(); ++i)
+	{
+		if (AActor* A = BreadBaskets[i].Get())
+		{
+			const int32 k = Seen.FindOrAdd(Group[i])++;
+			A->SetActorHiddenInGame(k >= FMath::CeilToInt(Size[Group[i]] * Frac));
+		}
+	}
 }
 
 void UEWEconomySubsystem::Store()
@@ -98,6 +164,7 @@ void UEWEconomySubsystem::Store()
 	{
 		Save->SetFact(FName(*(TEXT("Economie.") + P.Key.ToString())), P.Value);
 	}
+	UpdateStallDisplay();
 }
 
 int32 UEWEconomySubsystem::Produce(const FString& Who, FString& OutMissing)
@@ -150,11 +217,15 @@ void UEWEconomySubsystem::Log()
 
 static FAutoConsoleCommandWithWorldAndArgs GEWEconomyCommand(
 	TEXT("ew.Economy"),
-	TEXT("ew.Economy - voorraden en productie van de keten graan -> meel -> brood."),
-	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* World)
+	TEXT("ew.Economy [brood] - voorraden en productie van de keten graan -> meel -> brood; met een getal: zet de broodvoorraad (test kraam)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		if (UEWEconomySubsystem* E = UEWEconomySubsystem::Get(World))
 		{
+			if (Args.Num() >= 1)
+			{
+				E->SetStockForTest(FName(TEXT("brood")), FCString::Atoi(*Args[0]));   // ew.Economy <brood>: kraam testen
+			}
 			E->Log();
 		}
 	}));

@@ -2034,7 +2034,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       ontbrekende grondstof -> gedachte "werken | geen meel"; `ew.Economy`. Dagtest: de hele keten draaide (molenaar
       maalde, bakker bakte). Voorraad gaat mee in de savegame als feiten "Economie.<goed>" (getest: na ew.Load verder
       vanaf 41 brood; ew.Load leest de voorraad opnieuw in, getest). "bakt_zelf" en de beroepen nu op hele woorden. Nog: vervoer echt (zakken naar de molen/bakker dragen),
-      de broodkraam toont de voorraad, prijzen, seizoen (oogst in de zomer, opslag in de winter), "bakt_zelf" ook op
+      ~~de broodkraam toont de voorraad~~ (2026-11-26 klaar: per kraam toont elke broodmand-groep zijn deel van de
+      stadsvoorraad, 30 = vol, 0 = lege tafel; `ew.Economy <brood>` om te testen; `docs/lookdev/broodkraam_voorraad_v1.jpg`), prijzen, seizoen (oogst in de zomer, opslag in de winter), "bakt_zelf" ook op
       hele woorden.)*
       *(aanvulling gebruiker 2026-11-25: "hier zijn ook weer huizen nodig (als deze voor deze beroepen nog niet zijn),
       npc's die deze beroepen op zich nemen, en animaties, assets nodig".)* Per keten dus ook: (a) werkplaatsen/huizen

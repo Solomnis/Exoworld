@@ -33,7 +33,13 @@ public:
 	/** Voorraad opnieuw uit de feiten lezen (na ew.Load). */
 	void Reload() { bSeeded = false; Stock.Reset(); Seed(); }
 
+	/** Broodmanden op de kramen tonen naar de voorraad (2026-11-26): vol = BreadFullStock of meer, 0 = geen brood. */
+	void UpdateStallDisplay();
+	void SetStockForTest(FName Good, int32 N) { Seed(); Stock.FindOrAdd(Good) = FMath::Max(0, N); Store(); }
+
 private:
+	TArray<TWeakObjectPtr<AActor>> BreadBaskets;
+	bool bBasketsFound = false;
 	TMap<FName, int32> Stock;
 	TMap<FName, int32> Made;
 	bool bSeeded = false;
