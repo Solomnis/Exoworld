@@ -1076,6 +1076,7 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
 
 
 KOZIJN_OVER = 0.12
+DOOR_OPEN = 92.0           # graden
 
 
 def kit_window(p, c, pick, yc, z0, w, shutters, brick, rec, open_p):
@@ -1201,7 +1202,9 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
         if getattr(c, "interior", False) and z0 < 0.6:
             # open naar binnen (-x in het gevelframe): scharnier op -y (L) of +y (R) van de deur ❓ (te controleren in beeld)
             hy = (-w / 2) if hinge_left else (w / 2)
-            ang = math.radians(80.0 if hinge_left else -80.0)
+            # 92 graden: plat tegen de binnenmuur (2026-11-27: deurbladen botsen nu; bij 80 graden stak het blad ~16 cm de
+            # doorgang in en bleven NPC's (68 cm breed) in een deur van 90 cm hangen: 11x vast tegen 1x zonder botsing)
+            ang = math.radians(DOOR_OPEN if hinge_left else -DOOR_OPEN)
             M = M @ Matrix.Translation((0.0, hy, 0.0)) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Translation((0.0, -hy, 0.0))
         c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", M, (1.0, sy, sz)))
         c.kit_door = None

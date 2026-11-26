@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 16): controle voorwerpen/botsing
+- `Tools/Unreal/audit_props.py`: per mesh botst hij met de speler (Pawn) + heeft hij botsingsvormen (agg_geom zoals
+  import_assets.py; v1 las de verkeerde eigenschap en meldde 509 meshes). Na filters: alleen deurbladen + 1 tafel.
+- Deurbladen met botsing geprobeerd (EWModularBuilding): avondtest 17-19.30 uur -> 11x "zit vast" tegen 1x zonder;
+  met de deur op 92 graden nog 5x. Blad staat niet in de navmesh en alle voordeuren staan open -> standaard uit
+  (`ew.KitDoorCollision`), 92 graden open gehouden.
+
 ## 2026-11-26 — Sessie 45 (vervolg 15): controle lichtlek
 - `Tools/Unreal/audit_light.py`: per huis punten binnen (alleen als een lijn omhoog het eigen dak raakt en 7 van 8
   horizontale lijnen het eigen huis), 120 zonrichtingen per punt; ontsnapte lijnen ingedeeld naar dak / gevel / bij een
