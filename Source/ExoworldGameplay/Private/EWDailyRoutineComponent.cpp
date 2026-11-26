@@ -1,4 +1,5 @@
 #include "EWDailyRoutineComponent.h"
+#include "EWTorchComponent.h"
 
 #include "AIController.h"
 #include "AITypes.h"
@@ -213,6 +214,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	const int32 Wanted = ChooseStop(FindStopForHour(Hour, Weekday), Hour, Weekday);
 	MaybeSwitchActivityAnim();
 	MaybeGesture();
+	UpdateTorch();
 	RefreshAnimSingle();
 
 	// Grond onder de voeten? Zo niet (World Partition: ver van de speler is het landschap niet geladen), dan de zweefstand.
@@ -944,6 +946,37 @@ void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
 // aan (2026-11-26, docs/lookdev/gebaren_v3.jpg); v1/v2 waren fout door een oude AnimInstance (zie PlayGesture)
 static TAutoConsoleVariable<int32> CVarEWNPCGestures(TEXT("ew.NPCGestures"), 1,
 	TEXT("1 = NPC's maken af en toe een gebaar naar hun behoefte (gapen, armen wrijven, ...), 2026-11-26."));
+
+static TAutoConsoleVariable<int32> CVarEWNPCTorch(TEXT("ew.NPCTorch"), 1,
+	TEXT("NPC's dragen 's nachts buiten lopend een fakkel (alleen binnen 50 m van de speler; 0 = uit)."));
+
+void UEWDailyRoutineComponent::UpdateTorch()
+{
+	UEWTorchComponent* Torch = GetOwner()->FindComponentByClass<UEWTorchComponent>();
+	const UWorld* World = GetWorld();
+	if (!Torch || !World)
+	{
+		return;
+	}
+	bool bWant = false;
+	const UEWTimeWeatherSubsystem* TW = World->GetSubsystem<UEWTimeWeatherSubsystem>();
+	const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+	if (CVarEWNPCTorch.GetValueOnGameThread() && TW && TW->GetSunElevation() < -4.f && Player && !bOffWorld && !bDoingActivity
+		&& !IsSeated() && !(Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh)
+		&& FVector::DistSquared(Player->GetActorLocation(), GetOwner()->GetActorLocation()) < FMath::Square(5000.f))
+	{
+		// buiten = geen dak boven hem
+		const FVector Head = GetOwner()->GetActorLocation() + FVector(0.f, 0.f, 80.f);
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(EWTorchRoof), false, GetOwner());
+		FHitResult Hit;
+		bWant = !World->LineTraceSingleByChannel(Hit, Head, Head + FVector(0.f, 0.f, 800.f), ECC_Visibility, Q);
+	}
+	if (bWant != Torch->IsLit())
+	{
+		Torch->bLightShadows = false;   // veel fakkels tegelijk: schaduw alleen voor die van de speler
+		Torch->SetLit(bWant);
+	}
+}
 
 void UEWDailyRoutineComponent::MaybeGesture()
 {

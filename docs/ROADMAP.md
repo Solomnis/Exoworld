@@ -1803,6 +1803,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       Opnames `docs/lookdev/fakkel_hand_nacht_v0.jpg` (warm licht op keien en gevels) en `fakkel_hand_v1.jpg`.
       Nog open: vingers om de steel (verfijnpunt H), armhouding iets te gestrekt (M), lichtsterkte nameten (M), regen (5)
       en NPC's met een fakkel (6).)*
+      *(2026-11-26, stap 6: NPC's steken 's nachts (zon < -4 graden) een fakkel aan als ze buiten lopen (niet bezig,
+      niet zittend, geen voorwerp in de hand, geen dak boven zich) en de speler binnen 50 m is; zonder schaduw (veel
+      fakkels tegelijk). `ew.NPCTorch 0/1`. Opname `docs/lookdev/fakkel_npc_nacht_v1.jpg` (knecht op weg naar huis,
+      licht op de keien). Nog: greep van dichtbij bekijken bij het MetaHuman-lijf; lantaarn voor wachters/rijken.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "ik wil uiteindelijk dat npc's zelf zinnen kunnen maken net als een ai")*
       **NPC's maken zelf zinnen (taalmodel):** vervangt de vaste zinnen uit `Config/EWGevoelensZinnen.json`. Eerst
       onderzoek (`docs/research/NPC_TAALMODEL.md`): lokaal model (klein, gekwantiseerd; VRAM naast het spel op 8 GB?) vs.

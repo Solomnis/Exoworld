@@ -332,6 +332,8 @@ private:
 	/** Non-verbaal (2026-11-26): af en toe een gebaar naar de laagste behoefte (gapen, armen wrijven, hand op de buik,
 	 *  zuchten); daarna weer de activiteit-lus. Kimodo-clips AS_KM_gebaar_*. */
 	void MaybeGesture();
+	/** 's Nachts buiten lopend een fakkel (roadmap "Fakkel in de hand" stap 6, 2026-11-26). */
+	void UpdateTorch();
 	double NextGesture = 0.0;
 	bool bGesturing = false;
 	FTimerHandle GestureTimer;
