@@ -29,6 +29,8 @@ namespace EWFeelLines
 	TMap<FString, TArray<FString>> Lines;
 	/** Naam -> (basisstemming, Über-Ich, rustniveau). */
 	TMap<FString, FVector> Personalities;
+	/** Naamdelen van wie zelf brood bakt (boeren, bakker): de voorraad vult thuis aan, niet naar de kraam (2026-11-26). */
+	TArray<FString> BakesOwn;
 	bool bLoaded = false;
 	/** Echte tijd van het laatste zinnetje in het hele dorp (niet iedereen tegelijk). */
 	double LastAnyBark = -100.0;
@@ -59,6 +61,8 @@ namespace EWFeelLines
 				}
 			}
 		}
+		BakesOwn.Reset();
+		Root->TryGetStringArrayField(TEXT("bakt_zelf"), BakesOwn);
 		Lines.Reset();
 		for (const TCHAR* Group : { TEXT("kwadranten"), TEXT("noden") })
 		{
@@ -476,6 +480,11 @@ void UEWFeelingsComponent::BeginActivity(FName Activity, FName Zone, FName Compa
 	{
 		return;
 	}
+	// zelf bakken (boer, bakker): thuis is er brood (2026-11-26)
+	if (bBakesOwnBread && (Activity == TEXT("Thuis") || Activity == TEXT("Slapen") || Activity == TEXT("Eten")) && State.Bread < 3)
+	{
+		State.Bread = 3;
+	}
 	// voorwerpen (2026-11-26): kopen aan de kraam vult de broodvoorraad, eten gebruikt brood of een stuiver
 	bool bFood = true;
 	if (Activity == TEXT("Kopen"))
@@ -599,6 +608,18 @@ float UEWFeelingsComponent::ScoreActivity(FName Activity, FName Zone, FName Comp
 	{
 		Ub -= 1.2f * FMath::Max(UberIch - 0.5f, 0.f);   // koster (0,9): -0,48; marktvrouw (0,6): -0,12; smid (0,5): 0
 		// (weeksim 2026-11-25: met -0,6 ging de koster 5x en de pastoor 7x per week naar de herberg)
+	}
+	if (Activity == FName(TEXT("Kopen")))
+	{
+		// voorraad (2026-11-26): bijna op en geld in de buidel -> naar de kraam; vol of blut -> niet
+		if (bBakesOwnBread || S.Coins <= 0 || S.Bread >= BreadStockMax)
+		{
+			Ub -= 0.6f;
+		}
+		else if (S.Bread <= 1 && GetNeed(EEWNeed::Fullness) >= 0.4f)   // echte honger: eerst eten, dan pas inkopen
+		{
+			Ub += S.Bread == 0 ? 0.25f : 0.08f;   // weeksim 2026-11-26: met 0,5/0,25 liet men 6x per week de maaltijd schieten
+		}
 	}
 	if (Weekday == 0 && (Activity == FName(TEXT("Markt")) || Activity == FName(TEXT("Kopen"))))
 	{
@@ -883,6 +904,10 @@ void UEWFeelingsComponent::BeginPlay()
 		MoodBase = FMath::Clamp(static_cast<float>(P->X), -1.f, 1.f);
 		UberIch = FMath::Clamp(static_cast<float>(P->Y), 0.f, 1.f);
 		CalmBase = FMath::Clamp(static_cast<float>(P->Z), 0.f, 1.f);
+	}
+	for (const FString& Part : EWFeelLines::BakesOwn)
+	{
+		bBakesOwnBread |= SpeakerName.ToString().Contains(Part) || GetOwner()->GetName().Contains(Part);
 	}
 	// ticks spreiden over de NPC's
 	PrimaryComponentTick.TickInterval = FMath::FRandRange(0.8f, 1.2f);

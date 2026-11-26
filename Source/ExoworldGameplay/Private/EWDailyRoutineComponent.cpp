@@ -1190,7 +1190,8 @@ void UEWDailyRoutineComponent::BuildOptions()
 	bOptionsBuilt = true;
 	// openbare plekken uit de dagritmes van alle NPC's (ze zijn altijd geladen); vast gesorteerd, zodat de volgorde
 	// (en dus de stopnummers) elke keer gelijk is
-	static const FName Public[] = { TEXT("Drinken"), TEXT("Markt"), TEXT("Kerk"), TEXT("Praten"), TEXT("Wandelen"), TEXT("Kijken") };
+	// Kopen (2026-11-26): brood halen aan een kraam als de voorraad thuis laag is (UEWFeelingsComponent::ScoreActivity)
+	static const FName Public[] = { TEXT("Drinken"), TEXT("Markt"), TEXT("Kerk"), TEXT("Praten"), TEXT("Wandelen"), TEXT("Kijken"), TEXT("Kopen") };
 	TArray<FEWRoutineStop> Found;
 	for (TObjectIterator<UEWDailyRoutineComponent> It; It; ++It)
 	{

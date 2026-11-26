@@ -1926,6 +1926,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       `docs/lookdev/eten_broodje_v1.jpg`. Volgende: eigen bijt-animatie (Kimodo), thuis aan tafel eten (binnen i.p.v.
       voor de deur), elke NPC een Kopen-moment bij de broodkraam/bakker als de voorraad laag is (ChooseStop), het
       broodje kleiner laten worden.)*
+      *(2026-11-26, stap 1b: Kopen is een openbare keuze (BuildOptions); ScoreActivity: +0,25 zonder brood / +0,08 met één
+      (alleen zonder echte honger), -0,6 met volle voorraad, zonder geld of als hij zelf bakt. "bakt_zelf" in
+      Config/EWGevoelensZinnen.json (Boer, Bakker, Molenaar, Varkenshoeder, Veerman): voorraad vult thuis aan. Weeksim:
+      boeren kopen niet meer in de stad; de smid koopt 's middags brood en eet thuis.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker: "npc's ook een compleet ecosysteem van jagen, verzamelen, klaarmaken van
       materialen, daarvan een product maken, product verkopen en van dat product weer verder tot iets komen wat weer
       genuttigd kan worden of gebruikt wordt")* **Economie met productieketens (levend ecosysteem):** goederen bestaan echt
