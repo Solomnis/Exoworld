@@ -1912,6 +1912,13 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(klaar deels: de prijs gaat naar de bakker (log `[EW] kopen`); dagtest: 5 broden verkocht, bakker 6 -> 11.
       Meel/graan kopen met dat geld nog niet (meel is stadsvoorraad).)*
 
+- [ ] **S** *(2026-11-26, testgereedschap)* `ew.CamNPC` zet een vaste camera; een lopende NPC loopt eruit of tegen de
+      camera aan (opnames fakkel 2026-11-26 onbruikbaar). Een meelopende camera (`ew.CamFollow <naam> [afstand] [hoek]`,
+      elke frame bijgewerkt) voor controles van lopende NPC's.
+- [ ] **S** *(2026-11-26, fakkel NPC)* Greep van de fakkel bij het MetaHuman-lijf nog niet van dichtbij gezien (wacht op
+      CamFollow); het fakkellicht overbelicht de eigen kleding fel geel (lichtsterkte 30 op ~40 cm): voor NPC's lager of
+      het licht iets hoger/voor de vlam.
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
