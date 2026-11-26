@@ -1022,7 +1022,16 @@ FString UEWFeelingsComponent::PickLine() const
 		FString Ctx;
 		const UEWTimeWeatherSubsystem* TW = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
 		const FEWFeelingActivity* A = FindActivity(CurrentActivity);
-		const bool bOutside = !(A && A->bIndoors);
+		// buiten = geen dak boven hem (lijn 8 m omhoog), los van de activiteit (2026-11-26: de waard aan het werk in de
+		// herberg zei "De regen wil me wegspoelen.")
+		bool bOutside = !(A && A->bIndoors);
+		if (bOutside && GetWorld())
+		{
+			const FVector Head = GetOwner()->GetActorLocation() + FVector(0.f, 0.f, 80.f);
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(EWRoofCheck), false, GetOwner());
+			FHitResult Hit;
+			bOutside = !GetWorld()->LineTraceSingleByChannel(Hit, Head, Head + FVector(0.f, 0.f, 800.f), ECC_Visibility, Q);
+		}
 		if (TW && bOutside && (TW->GetWeather() == EEWWeather::Regen || TW->GetWeather() == EEWWeather::Storm))
 		{
 			Ctx = TEXT("ctx_regen");

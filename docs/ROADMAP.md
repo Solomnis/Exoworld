@@ -1826,8 +1826,11 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(klaar v1: ctx_regen/nacht/werk/thuis (10 nagekeken zinnen; markt: geen kandidaat goed genoeg), ~35 % van de keren
       een zin bij de situatie; weerfilter: bij regen of nacht geen zinnen met "zon", droog geen "regen" (test: 0 zonzinnen
       in de regen, was 2). `npc_zinnenbank.py --context`, `EW_KANDIDATEN=20`.)*
-- [ ] **S** *(2026-11-26, zinnen)* De waard (werk in de herberg) zei bij regen "De regen wil me wegspoelen.": werk
+- [x] **S** *(2026-11-26, zinnen)* De waard (werk in de herberg) zei bij regen "De regen wil me wegspoelen.": werk
       binnen (herberg, smidse, bakkerij) als binnen markeren (bIndoors per plek i.p.v. per activiteit).
+      *(klaar: binnen = een dak boven hem (lijn 8 m omhoog) bij het kiezen van de zin; ook kramers onder het zeil tellen
+      als droog. Test: de waard eenmaal in de herberg 9 van 10 zinnen zonder regen. Let op: bij het testen liep hij de
+      eerste ~2 minuten nog buiten (koude start: zijn stop ligt binnen).)*
 - [ ] **S** *(2026-11-26, zinnen)* Markt-situatiezinnen opnieuw laten maken (geen enkele kandidaat was goed).
 - [ ] **S** *(2026-11-26, zinnenbank)* Sommige beroep x gevoel hebben 0-1 zinnen (honger en blij_wakker het dunst):
       die combinaties opnieuw laten maken met meer kandidaten (`--rollen X --sleutels honger`).
