@@ -14,8 +14,8 @@
   noodgrepen tegen vastlopen (onbegaanbare plek, herhaald vast buiten beeld). Ochtendtest: 29 aangekomen, 0 stil.
 - **Non-verbaal:** 6 gebaren x 2 (Kimodo) naar de laagste behoefte (`MaybeGesture`, `ew.NPCGesture`), werken in beeld.
 - Testcommando's: `ew.NavCheck`, `ew.Route`, `ew.NPCGesture`, `ew.NPCThoughts`; diagnose `Tools/Unreal/dump_navlinks.py`.
-- Economie stap 1 (graan -> meel -> brood) staat. NPC-taalmodel: proef gedaan, kleine modellen te zwak; keuze gebruiker
-  open (groter model / zinnenbank / cloud, zie `docs/research/NPC_TAALMODEL.md`).
+- Economie stap 1 (graan -> meel -> brood) staat. NPC-zinnen: zinnenbank van 388 nagekeken zinnen (Qwen3 4B,
+  per beroep x gevoel, `Config/EWZinnenBank.json`), zie `docs/research/NPC_TAALMODEL.md`.
 
 ## Klaar
 - Git-repo in `OneDrive\Documenten\oefenen games\ExoWorld` (het echte project, Third Person-template), met LFS.

@@ -59,6 +59,18 @@ logica zijn te zwak om zonder controle in het spel te zetten: ongeveer 1 op 4 zi
    is het dan niet, wel veel meer variatie dan nu.
 3. **Cloud** (bv. Claude Haiku) voor wie online speelt: beste kwaliteit, kost per zin.
 
+## Keuze en uitvoering: zinnenbank (2026-11-26)
+Keuze gebruiker: "qwen3 4b, laat ze vooraf meerdere zinnen zeggen, filter de beste eruit en laat deze zeggen".
+- `Tools/AI/npc_zinnenbank.py`: Qwen3 4B (CPU, temperatuur 0,8, zonder "thinking") maakt per beroep (28 + algemeen)
+  x gevoel (11 sleutels van GetLineKey) 12 kandidaten; filter (lengte, opdracht-echo, nieuwerwetse woorden, dubbelen)
+  en een eigen cijfer van het model -> beste 8 in `Saved/NPCZinnen/bank_kandidaten.json` (~1,7 uur voor alles).
+- Het eigen cijfer van het model is te mild (een 9 voor "Het zit mee, het zit mee" als boze zin). Daarom kiest Claude met
+  de hand (`Tools/AI/zinnenbank_keur.py`: alleen letterlijke kandidaten, geen eigen tekst): **388 zinnen** van ~2500
+  kandidaten in `Config/EWZinnenBank.json` (ongeveer 1 op 6 bruikbaar).
+- "Thinking" proef: 5-20x trager, soms leeg, niet beter.
+- In het spel (`UEWFeelingsComponent::PickLine`): eigen beroep (heel woord uit de naam) 70 %, anders algemeen + vaste
+  zinnen; nooit twee keer achter elkaar dezelfde. PIE-test Hattem met `ew.NPCBark`: werkt.
+
 ## Bronnen
 - Fietje: https://arxiv.org/html/2412.15450v1
 - MiniLingua: https://arxiv.org/html/2512.13298v1

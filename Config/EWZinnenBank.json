@@ -51,6 +51,21 @@
       ],
       "Timmerman": [
         "Mijn honger is groter dan mijn zin."
+      ],
+      "Tolgaarder": [
+        "De dag is koud en de maag is leeg."
+      ],
+      "Koopman": [
+        "De maaltijden vallen steeds later."
+      ],
+      "Knecht": [
+        "Mijn buik zit leeg, het is lang geleden."
+      ],
+      "Huisvrouw": [
+        "Het is koud, maar ik heb honger."
+      ],
+      "Varkenshoeder": [
+        "Mijn honger zit in mijn botten."
       ]
     },
     "moe": {
@@ -128,6 +143,35 @@
       "Timmerman": [
         "De zaag knarret met elke snede.",
         "Zucht, ik heb niets meer in me."
+      ],
+      "Poortwachter": [
+        "Ik wil niet meer zien, ik wil slapen.",
+        "Mijn ogen zijn zwaar, het is te laat."
+      ],
+      "Koopman": [
+        "Mijn ogen branden, ik moet naar bed.",
+        "De wereld is te groot, ik ben te moe."
+      ],
+      "Knecht": [
+        "Mijn benen zeggen nee, maar ik moet door.",
+        "Het is te veel, het is te lang."
+      ],
+      "Buurvrouw": [
+        "Ik wil niet, ik wil slapen.",
+        "Mijn benen zeggen nee, ik kan niet meer."
+      ],
+      "Huisvrouw": [
+        "God, laat me slapen.",
+        "Ik heb niets meer in me."
+      ],
+      "Tuinvrouw": [
+        "Ik wil niet meer staan, ik wil slapen."
+      ],
+      "Varkenshoeder": [
+        "Het werk is gedaan, nu is het rust."
+      ],
+      "Veerman": [
+        "Geen kracht meer, al is de zon op."
       ]
     },
     "koud": {
@@ -186,6 +230,31 @@
       ],
       "Timmerman": [
         "Geen warmte in deze koude lucht."
+      ],
+      "Poortwachter": [
+        "Mijn handen zijn koud, maar mijn zin is warm."
+      ],
+      "Tolgaarder": [
+        "De wind snijdt door mijn lichaam."
+      ],
+      "Koopman": [
+        "De koele wind snijdt door mijn lichaam."
+      ],
+      "Knecht": [
+        "Mijn handen zitten stijf van de kou."
+      ],
+      "Buurvrouw": [
+        "De kou is in mijn botten."
+      ],
+      "Huisvrouw": [
+        "Mijn kinderen snuiten, het is te koud hier.",
+        "Mijn handen zijn te koud, geef me een warme kruik."
+      ],
+      "Varkenshoeder": [
+        "De wind snijdt me in de hals."
+      ],
+      "Veerman": [
+        "Mijn handen vriezen in de koele wind."
       ]
     },
     "eenzaam": {
@@ -253,6 +322,36 @@
       "Timmerman": [
         "Ik ben hier, maar niemand spreekt met me.",
         "Het werk is gedaan, maar niemand weet het."
+      ],
+      "Poortwachter": [
+        "Ik zit hier als een vreemde.",
+        "De stad ziet me niet."
+      ],
+      "Tolgaarder": [
+        "Ik zit hier alleen, geen stem te horen."
+      ],
+      "Koopman": [
+        "Mijn geld is leeg, mijn ziel is leeg."
+      ],
+      "Knecht": [
+        "Geen woord, geen glimlach, niemand ziet me."
+      ],
+      "Buurvrouw": [
+        "Geen stem in de straat, alleen stilte.",
+        "Ik weet wat jullie denken, maar jullie spreken niet."
+      ],
+      "Huisvrouw": [
+        "Ik kook, was en zorg voor de kinderen.",
+        "Het lichaam werkt, maar de ziel zit stil."
+      ],
+      "Tuinvrouw": [
+        "Geen stem, geen lach, alleen de vogels die vrolijk zijn."
+      ],
+      "Varkenshoeder": [
+        "Mijn varkens zitten stil, niemand hoort ze."
+      ],
+      "Veerman": [
+        "Ik zet de mensen over, maar niemand hoort me."
       ]
     },
     "verveeld": {
@@ -310,6 +409,37 @@
       ],
       "Groenteboerin": [
         "Wat is het werk, als het nooit voorbij is?"
+      ],
+      "Poortwachter": [
+        "Zeg geen woord, ik zit al te lang hier.",
+        "Het lijkt alsof ik nooit wegkom."
+      ],
+      "Tolgaarder": [
+        "De dag is net de vorige."
+      ],
+      "Koopman": [
+        "Geen nieuwe klant, geen nieuwe klant."
+      ],
+      "Knecht": [
+        "De dag is net zo lang als de vorige.",
+        "Ik weet niet meer wat ik moet doen."
+      ],
+      "Buurvrouw": [
+        "Vandaag is alles weer hetzelfde, geen verschil.",
+        "Ik zeg niets, want alles is al gezegd."
+      ],
+      "Huisvrouw": [
+        "Mijn handen zijn zwaar van de was.",
+        "Wat is dat, een dag, een week, een leven?"
+      ],
+      "Tuinvrouw": [
+        "Het is weer dezelfde dag, geen ander leven."
+      ],
+      "Varkenshoeder": [
+        "De eikels wachten al lang."
+      ],
+      "Veerman": [
+        "Elke dag is het hetzelfde, geen wending."
       ]
     },
     "bang": {
@@ -380,6 +510,34 @@
       ],
       "Metselaar": [
         "Ik ben bang, als de schaduw me bijt."
+      ],
+      "Poortwachter": [
+        "Geen schaduw mag dichter bij de poort komen.",
+        "Zeg niets, want het is geen goed teken."
+      ],
+      "Koopman": [
+        "De duisternis klopt op de deur.",
+        "Wat is dat geluid in de straat?"
+      ],
+      "Knecht": [
+        "Ik ben niet meer zeker van wat ik dacht."
+      ],
+      "Buurvrouw": [
+        "De nacht is donker en onrustig.",
+        "Mijn hart slaat zware slagen."
+      ],
+      "Huisvrouw": [
+        "Zij wachten, maar niemand weet waarom."
+      ],
+      "Tuinvrouw": [
+        "Ik ben bang, zeg ik, voor het donker."
+      ],
+      "Varkenshoeder": [
+        "Mijn varkens zitten stiller dan anders."
+      ],
+      "Veerman": [
+        "Wat is dat in de verte?",
+        "Een schaduw ligt op de weg."
       ]
     },
     "blij_rustig": {
@@ -451,6 +609,36 @@
       "Timmerman": [
         "Mijn handen raken de balk net.",
         "De dag is gedaan, geen klacht."
+      ],
+      "Poortwachter": [
+        "Geen vreemden aan de kant van de weg.",
+        "De zon loopt rustig over de toren."
+      ],
+      "Tolgaarder": [
+        "Zonder zorgen, zonder ruzie."
+      ],
+      "Koopman": [
+        "Mijn zaken liggen goed in Deventer.",
+        "Mijn handel gaat vlot.",
+        "Geen problemen vandaag, God zij geloofd."
+      ],
+      "Knecht": [
+        "Ik word niet gestoord, dat is goed.",
+        "Het is alles in orde."
+      ],
+      "Buurvrouw": [
+        "Alles is in zijn plek, zeg ik zelf."
+      ],
+      "Huisvrouw": [
+        "De kinderen slapen en het huis is stil.",
+        "Ik heb gewassen en het is allemaal goed."
+      ],
+      "Tuinvrouw": [
+        "Het werk is gedaan, en het is rustig."
+      ],
+      "Varkenshoeder": [
+        "De varkens lopen rustig, dat is goed.",
+        "De zon is helder, het is een goede dag."
       ]
     },
     "boos_wakker": {
@@ -509,6 +697,32 @@
       ],
       "Timmerman": [
         "Zeg niets, ik ben niet in de stemming."
+      ],
+      "Poortwachter": [
+        "Ik kijk naar de weg, alsof er iemand wacht."
+      ],
+      "Tolgaarder": [
+        "Wat is dit leven, zonder rust en vrede?"
+      ],
+      "Koopman": [
+        "God weet wat ik heb verloren."
+      ],
+      "Knecht": [
+        "De zon is niet boos, maar ik wel.",
+        "Ik ben niet gek, ik ben alleen kwaad."
+      ],
+      "Buurvrouw": [
+        "Zeg niets, want ik hoor alles.",
+        "Mijn bloed kookt, want ik zie het in je ogen."
+      ],
+      "Huisvrouw": [
+        "Ik kook, maar het lukt niet goed."
+      ],
+      "Tuinvrouw": [
+        "De tijd is geen vriend, ze is een vreter."
+      ],
+      "Varkenshoeder": [
+        "Geen varken wil naar de eikels gaan."
       ]
     },
     "boos_moe": {
@@ -560,6 +774,30 @@
       "Metselaar": [
         "Ik heb geen zin om te werken vandaag.",
         "De muur zit niet goed in elkaar."
+      ],
+      "Poortwachter": [
+        "Mijn handen trillen van kou en zorg."
+      ],
+      "Tolgaarder": [
+        "De nacht komt al, en ik ben nog hier."
+      ],
+      "Koopman": [
+        "De handel is zwaar, het werk is zwaar."
+      ],
+      "Buurvrouw": [
+        "Ik ben bijna uitgeput, het is duidelijk."
+      ],
+      "Huisvrouw": [
+        "Geen vrede in de huishouding."
+      ],
+      "Tuinvrouw": [
+        "Mijn handen zitten in de modder."
+      ],
+      "Varkenshoeder": [
+        "De varkens lopen langzaam, het werk is zwaar."
+      ],
+      "Veerman": [
+        "De IJssel weet geen genade vandaag."
       ]
     },
     "gewoon": {
@@ -618,6 +856,33 @@
       ],
       "Metselaar": [
         "Geen stem, geen lach, alleen het werk."
+      ],
+      "Poortwachter": [
+        "Kijk goed, ik ben hier.",
+        "De wind is geen vriend."
+      ],
+      "Tolgaarder": [
+        "Goeie dag, ik ben hier bij de poort."
+      ],
+      "Koopman": [
+        "Mijn handen zitten vol zout en laken."
+      ],
+      "Knecht": [
+        "Doe wat je moet, geen zeggenschap."
+      ],
+      "Buurvrouw": [
+        "Ge loopt in de richting van de kerk.",
+        "Ge weet waar de kinderen spelen."
+      ],
+      "Huisvrouw": [
+        "Mijn hart is zwaar, maar ik loop verder."
+      ],
+      "Varkenshoeder": [
+        "Mijn varkens zijn al weg bij de eikels."
+      ],
+      "Veerman": [
+        "Waar ga je heen?",
+        "De IJssel is te sterk."
       ]
     },
     "blij_wakker": {
@@ -663,6 +928,21 @@
       ],
       "Timmerman": [
         "Mijn ogen glimmen, mijn handen vliegen."
+      ],
+      "Poortwachter": [
+        "Ik weet wat ik moet doen."
+      ],
+      "Buurvrouw": [
+        "Het licht is goed, het weer is goed."
+      ],
+      "Huisvrouw": [
+        "Mijn kinderen spelen, dat is vrolijk."
+      ],
+      "Tuinvrouw": [
+        "De vogels zingen als het licht zacht is."
+      ],
+      "Veerman": [
+        "Ik ben klaar voor het volgende."
       ]
     }
   }

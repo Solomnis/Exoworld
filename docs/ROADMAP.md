@@ -1817,6 +1817,16 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(2026-11-26, proef 1+2: Fietje 2,7B onbruikbaar; Qwen3 1,7B/4B op de CPU 2-2,5 s per zin maar te zwak Nederlands
       en vaak onzin, ook met voorbeelden + filter (~1 op 4 goed). Uitslag en opties (groter model 8-14B / zinnenbank
       vooraf / cloud) in `docs/research/NPC_TAALMODEL.md`; **keuze gebruiker open**. Tot dan blijven de vaste zinnen.)*
+      *(2026-11-26: keuze gebruiker = zinnenbank met Qwen3 4B. Gedaan: 388 nagekeken zinnen per beroep x gevoel in
+      `Config/EWZinnenBank.json` (`Tools/AI/npc_zinnenbank.py` + `zinnenbank_keur.py`), het spel kiest eerst het eigen
+      beroep. Echte gesprekken/live zinnen later (groter model of cloud).)*
+
+- [ ] **M** *(2026-11-26, zinnenbank)* Zinnen hangen nog niet af van activiteit, weer, uur of plek (alleen beroep x
+      gevoel): een tweede bank-as "context" (aan het werk / op de markt / thuis / regen / nacht), dan opnieuw maken.
+- [ ] **S** *(2026-11-26, zinnenbank)* Sommige beroep x gevoel hebben 0-1 zinnen (honger en blij_wakker het dunst):
+      die combinaties opnieuw laten maken met meer kandidaten (`--rollen X --sleutels honger`).
+- [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
+      zinnen eruit in `Config/EWZinnenBank.json` (`ew.ReloadGevoelensZinnen`).
 
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**

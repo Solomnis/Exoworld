@@ -920,7 +920,10 @@ FString UEWFeelingsComponent::PickLine() const
 	{
 		General.Append(*Fixed);
 	}
-	const TArray<FString>& From = Own.Num() && (General.IsEmpty() || FMath::FRand() < 0.7f) ? Own : General;
+	// eigen zinnen 70 %; is er maar één eigen zin en zei hij die net, dan algemeen (pie-test 2026-11-26: metselaar zei
+	// twee keer achter elkaar hetzelfde)
+	const bool bOwnUsedUp = Own.Num() == 1 && Own[0] == LastLine && General.Num() > 0;
+	const TArray<FString>& From = Own.Num() && !bOwnUsedUp && (General.IsEmpty() || FMath::FRand() < 0.7f) ? Own : General;
 	if (From.IsEmpty())
 	{
 		return FString();
