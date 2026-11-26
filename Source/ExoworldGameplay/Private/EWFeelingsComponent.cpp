@@ -1380,7 +1380,7 @@ void UEWFeelingsComponent::MaybeBark()
 	{
 		Subtitles->ShowLine(SpeakerName, FText::FromString(Line));
 	}
-	UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s zegt (%s): %s"), *GetOwner()->GetName(), *GetLineKey(), *Line);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] gevoel %s zegt (%s): %s"), *SpeakerName.ToString(), *GetLineKey(), *Line);
 }
 
 void UEWFeelingsComponent::BeginPlay()
