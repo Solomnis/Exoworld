@@ -154,9 +154,11 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 - [ ] **S** *(2026-11-26, bedstee)* Lighouding: ze ligt nu op de matras (`docs/lookdev/bedstee_liggen_v2.jpg`), maar
       opgerold tegen de achterwand en met het hoofd aan de kant zonder kussen. Kussen-kant kiezen (BED_YAW 180 + teken
       SLAAP_TERUG omdraaien), SLAAP_TERUG/SLAAP_OP fijnstellen, een rustiger slaapclip (rug/zij, niet opgerold).
-- [ ] **M** *(2026-11-26, Kimodo)* Alle Kimodo-clips opnieuw door bvh_to_fbx.py + setup_kimodo_retarget.py --force:
+- [x] **M** *(2026-11-26, Kimodo)* Alle Kimodo-clips opnieuw door bvh_to_fbx.py + setup_kimodo_retarget.py --force:
       vóór de T-pose-fix was beeld 0 de referentiehouding, dus bukken/knielen op beeld 0 kwam rechtop uit de retarget
       (schoffelen_02L hoofd 152 cm, het origineel 92 cm). Werk-lussen opnieuw beoordelen.
+      *(Gedaan voor de gebruikte lussen zagen/schoffelen/mortel_02L + kimodo_grip: hoofd nu 141-144 / 96-116 / 106-122 cm,
+      `docs/lookdev/zagen_tpose_fix.jpg`. Nog: metselaar en tuinvrouw in beeld beoordelen (greep/steel bij het bukken).)*
 - [ ] **S** *(2026-11-26, bedstee)* Gaan liggen speelt nu eerst de stoel-zitanimatie; instap-overgang (MotionBricks of
       Kimodo bedstee_in) en opstaan uit bed.
 Na elk afgerond punt: 1-3 verbeterpunten hierheen, met datum, onderdeel en prioriteit (**H**oog / **M**idden / **L**aag).
