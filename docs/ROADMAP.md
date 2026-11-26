@@ -1983,6 +1983,12 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       oude wegen buiten, muurdoorbraken zonder poort weggeknipt, poorten en bruggen als verbindingen; 1553 knopen, 1573
       verbindingen, 5 poorten (`docs/lookdev/stratengraaf_v1.png`; de Waterpoort ligt niet aan een weg). Volgende:
       UEWStreetGraphSubsystem (A* met kosten + dagelijkse variatie) -> tussenpunten i.p.v. Via.)*
+      *(2026-11-26, stap 2 gebouwd, staat UIT: `UEWStreetGraphSubsystem` (A*, ruis per NPC per dag tot +-30 %, poorten
+      's nachts duur, uitgedund tot ~25 m, grondhoogte met een lijntest), `ew.Route x y [seed]`; het dagritme vult
+      `Route` uit de graaf als een stop geen Via heeft en > 60 m weg is (cvar `ew.NPCStreetRoutes`, standaard 0).
+      Onbereikbare tussenpunten worden overgeslagen. Ochtendtest: met routes 25 van 35 aangekomen, zonder 29: nog niet
+      goed genoeg. Volgende: de overgeslagen punten in kaart brengen (log met plek), hoogte via de navmesh i.p.v. een
+      lijntest (bomen/daken), knopen alleen op beloopbare grond (padmasker/landmask), dan opnieuw vergelijken.)*
 - [ ] *(toegevoegd 2026-11-25, gebruiker)* **Non-verbaal gedrag en veel animatie-varianten (realistisch):** "de behoeftes
       van npc's uitgedrukt in non-verbaal gedrag, maak meerdere soorten mogelijke animaties per emotie of gedraging of om
       iets uit te voeren zodat het niet iedere keer hetzelfde is, wees ook kritisch ... de tot nu toe zelf gemaakte

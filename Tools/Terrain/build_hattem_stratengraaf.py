@@ -26,6 +26,7 @@ MERGE = 2.0            # m: knopen dichterbij elkaar worden één
 GATE_RADIUS = 18.0     # m: een kruising van de ring zo dicht bij een poort is de poortdoorgang
 BRIDGE_LINK = 40.0     # m: brugeinde -> dichtstbijzijnde knoop
 STEP = 12.0            # m: lange stukken in stappen (fijnere keuze, ook onderweg instappen)
+HOUSE_MARGIN = 0.3     # m: zoveel binnen de gevel telt als "in het huis"
 
 import importlib.util
 spec = importlib.util.spec_from_file_location("lm", Path(__file__).with_name("build_hattem_landmask.py"))
@@ -167,6 +168,42 @@ def main():
             near = min(((math.dist(e, q), i) for i, q in enumerate(nodes)), default=(1e9, -1))
             idx.append(near[1] if near[0] <= BRIDGE_LINK else node(e))
         add(idx[0], idx[1], "brug")
+
+    # huizen van 1535 (blockout + huizen_v2 box/weggelaten): moderne straten lopen soms dwars door een huis; knopen en
+    # stukken daarin vallen weg (test 2026-11-26: 25 onbereikbare tussenpunten in één ochtend)
+    hv = json.loads((T / "huizen_v2.json").read_text(encoding="utf-8")) if (T / "huizen_v2.json").exists() else {}
+    gone = set(hv.get("weggelaten", []))
+    panden = hv.get("panden", {})
+    rects = []
+    for h in blk["houses"]:
+        hid = h["id"][-6:]
+        pd = panden.get(hid, {})
+        if hid in gone or h["id"] in gone or pd.get("drop"):
+            continue
+        a = math.radians(h["yaw_deg"])
+        if "box" in pd:
+            x0, x1, y0, y1 = pd["box"]
+        else:
+            x0, x1, y0, y1 = -h["length"] / 2, h["length"] / 2, -h["width"] / 2, h["width"] / 2
+        rects.append((h["center"], math.cos(a), math.sin(a), x0 + HOUSE_MARGIN, x1 - HOUSE_MARGIN,
+                      y0 + HOUSE_MARGIN, y1 - HOUSE_MARGIN))
+
+    def in_house(p):
+        for (cx, cy), c, sn, x0, x1, y0, y1 in rects:
+            dx, dy = p[0] - cx, p[1] - cy
+            lx, ly = dx * c + dy * sn, -dx * sn + dy * c
+            if x0 < lx < x1 and y0 < ly < y1:
+                return True
+        return False
+
+    blocked = {i for i, q in enumerate(nodes) if in_house(q)}
+    before = len(edges)
+    for k in list(edges):
+        a, b = k
+        mid = ((nodes[a][0] + nodes[b][0]) / 2, (nodes[a][1] + nodes[b][1]) / 2)
+        if edges[k] != "poort" and (a in blocked or b in blocked or in_house(mid)):
+            del edges[k]
+    print(f"[EW] stratengraaf: {len(blocked)} knopen in huizen, {before - len(edges)} stukken weg")
 
     # alleen het grootste samenhangende deel houden
     adj = {i: set() for i in range(len(nodes))}

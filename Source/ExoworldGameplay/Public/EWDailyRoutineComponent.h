@@ -254,7 +254,7 @@ private:
 	void TeleportTo(const FVector& Location, const FRotator& Rotation);
 
 	/** Loopt hij nu naar een tussenpunt (Via) van de actieve stop? */
-	bool OnVia() const { return Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.IsValidIndex(ViaIndex); }
+	bool OnVia() const { return Stops.IsValidIndex(ActiveStop) && Route.IsValidIndex(ViaIndex); }
 	/** Waar hij nu heen loopt: het volgende tussenpunt of de stop zelf. */
 	FVector GetTarget() const;
 	float GetTargetRadius() const { return OnVia() ? 250.f : SeatGoal.IsValid() ? 60.f : Stops[ActiveStop].AcceptRadius; }
@@ -274,6 +274,10 @@ private:
 	void ResetVia();
 
 	int32 ViaIndex = 0;
+	/** Tussenpunten naar de huidige stop: de eigen Via van de stop, of (zonder Via, verder dan 60 m) een route over de
+	 *  stratengraaf (UEWStreetGraphSubsystem, per NPC per dag anders), 2026-11-26. */
+	TArray<FVector> Route;
+	void BuildRoute();
 
 	void EnterOffWorld();
 	/** SearchAbove: 200 = de grond vlak onder hem (vloer, straat), 20000 = van hoog zoeken naar het landschap. */

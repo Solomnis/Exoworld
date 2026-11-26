@@ -17,6 +17,7 @@
 #include "EWSeat.h"
 #include "EWSitComponent.h"
 #include "EWTimeWeatherSubsystem.h"
+#include "EWStreetGraphSubsystem.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -273,6 +274,10 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 		StuckTime = 0.f;
 		MoveRequestID = MAX_uint32;   // de melding van de afgebroken beweging negeren
 		AI->StopMovement();
+		if (OnVia() && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.Num() == 0)
+		{
+			++ViaIndex;                   // eigen route: dit tussenpunt overslaan (2026-11-26)
+		}
 		RegisterStall();
 		ScheduleRetry(1.f);
 	}
@@ -450,15 +455,52 @@ void UEWDailyRoutineComponent::SkipUselessVia()
 	}
 	const FEWRoutineStop& Stop = Stops[ActiveStop];
 	const float Own = FVector::Dist2D(GetOwner()->GetActorLocation(), Stop.Location);
-	while (Stop.Via.IsValidIndex(ViaIndex) && FVector::Dist2D(Stop.Via[ViaIndex], Stop.Location) >= Own - 100.f)
+	while (Route.IsValidIndex(ViaIndex) && FVector::Dist2D(Route[ViaIndex], Stop.Location) >= Own - 100.f)
 	{
 		++ViaIndex;
+	}
+}
+
+// standaard uit (test 2026-11-26: met routes kwamen 25 i.p.v. 29 NPC's in een ochtend aan; ~25 tussenpunten onbereikbaar)
+static TAutoConsoleVariable<int32> CVarEWNPCStreetRoutes(TEXT("ew.NPCStreetRoutes"), 0,
+	TEXT("1 = NPC's zoeken zelf een route over de stratengraaf als een stop geen eigen tussenpunten heeft (2026-11-26)."));
+
+void UEWDailyRoutineComponent::BuildRoute()
+{
+	Route.Reset();
+	if (!Stops.IsValidIndex(ActiveStop))
+	{
+		return;
+	}
+	const FEWRoutineStop& Stop = Stops[ActiveStop];
+	if (Stop.Via.Num() > 0 || !CVarEWNPCStreetRoutes.GetValueOnGameThread())
+	{
+		Route = Stop.Via;
+		return;
+	}
+	const FVector From = GetOwner()->GetActorLocation();
+	if (FVector::Dist2D(From, Stop.Location) < 6000.f)
+	{
+		return;
+	}
+	if (UEWStreetGraphSubsystem* Graph = UEWStreetGraphSubsystem::Get(this))
+	{
+		// per NPC en per dag een andere ruis: dezelfde dag dezelfde weg, een andere dag soms een andere straat
+		const UEWTimeWeatherSubsystem* TW = GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>();
+		const uint32 Day = TW ? static_cast<uint32>(TW->GetDayOfYear()) : 0u;
+		const uint32 Seed = HashCombine(GetTypeHash(GetOwner()->GetFName()), Day * 7919u + static_cast<uint32>(ActiveStop));
+		if (Graph->FindRoute(From, Stop.Location, Seed, Route))
+		{
+			UE_LOG(LogExoworld, Verbose, TEXT("[EW] npc %s: eigen route naar %s, %d tussenpunten"), *GetOwner()->GetName(),
+				*Stop.Activity.ToString(), Route.Num());
+		}
 	}
 }
 
 void UEWDailyRoutineComponent::ResetVia()
 {
 	ViaIndex = 0;
+	BuildRoute();
 	SkipUselessVia();
 	SeatGoal.Reset();
 	bSeatTried = false;
@@ -469,7 +511,7 @@ FVector UEWDailyRoutineComponent::GetTarget() const
 {
 	if (OnVia())
 	{
-		return Stops[ActiveStop].Via[ViaIndex];
+		return Route[ViaIndex];
 	}
 	if (const AEWSeat* Seat = SeatGoal.Get())
 	{
@@ -1009,6 +1051,16 @@ void UEWDailyRoutineComponent::MoveToActiveStop()
 		break;
 	default:
 		MoveRequestID = MAX_uint32;
+		if (OnVia() && Route.Num() > 0 && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Via.Num() == 0)
+		{
+			// tussenpunt van een eigen route (stratengraaf) onbereikbaar, bv. een moderne straat door een huis van 1535:
+			// overslaan en naar het volgende (2026-11-26)
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: tussenpunt %d %s onbereikbaar, overgeslagen"), *GetOwner()->GetName(), ViaIndex,
+				*Route[ViaIndex].ToCompactString());
+			++ViaIndex;
+			ScheduleRetry(0.3f);
+			break;
+		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: geen pad naar %s (navmesh nog niet klaar?)"), *GetOwner()->GetName(), *Target.ToCompactString());
 		// staat hij zelf al op de navmesh, dan ligt het niet aan een nog niet gebouwde navmesh: telt als vastlopen
 		if (FNavLocation Here; Nav && Nav->ProjectPointToNavigation(From, Here, FVector(50.f, 50.f, 250.f)))
@@ -1156,7 +1208,8 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 	if (Wanted == Record.ActiveStop && Record.bArrived)
 	{
 		ActiveStop = Wanted;
-		ViaIndex = Stops[Wanted].Via.Num();
+		Route.Reset();
+		ViaIndex = 0;
 		Arrive();
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: terug op zijn plek (%s)"), *GetOwner()->GetName(), *GetActivity().ToString());
 		return true;
@@ -1171,7 +1224,8 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 	{
 		TeleportTo(Goal + FVector(0.f, 0.f, GetOwner()->GetSimpleCollisionHalfHeight()), Record.Rotation);
 		ActiveStop = Wanted;
-		ViaIndex = Stops[Wanted].Via.Num();
+		Route.Reset();
+		ViaIndex = 0;
 		Arrive();
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: intussen bij %s (%.0f spelminuten weg)"), *GetOwner()->GetName(),
 			*GetActivity().ToString(), Elapsed / 60.0);
