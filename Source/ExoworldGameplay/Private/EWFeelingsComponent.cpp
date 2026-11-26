@@ -1498,7 +1498,28 @@ void UEWFeelingsComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		const EEWWeather Weather = TW->GetWeather();
 		const float Wet = Weather == EEWWeather::Storm ? 1.f : Weather == EEWWeather::Regen ? 0.6f : 0.f;
 		bNearWarmth = EWWarmth::Near(GetOwner(), WarmthSourceRadius);
-		Advance(FMath::Min(Elapsed, static_cast<double>(MaxCatchUpHours)), Light, Wet);
+		const double Catch = FMath::Min(Elapsed, static_cast<double>(MaxCatchUpHours));
+		Advance(Catch, Light, Wet);
+		// grote sprong (ew.Time vooruit, lang weg): de maaltijden in die uren tellen mee (2026-11-26: na een sprong van 10
+		// uur had iedereen honger); per maaltijdmoment (7, 12.5, 18 uur) een maaltijd, brood uit huis zolang er is
+		if (Catch > 2.0 && bImplicitMeals)
+		{
+			int32 Meals = 0;
+			for (double H = Now - Catch; H < Now; H += 0.25)
+			{
+				const double Day = FMath::Fmod(H, 24.0);
+				for (const double M : { 7.0, 12.5, 18.0 })
+				{
+					Meals += (Day <= M && Day + 0.25 > M) ? 1 : 0;
+				}
+			}
+			if (Meals > 0)
+			{
+				State.Hunger = FMath::Clamp(State.Hunger + ImplicitMealGain * Meals, 0.f, 1.f);
+				State.Bread = FMath::Max(0, State.Bread - Meals);
+				State.LastMealHour = Now;
+			}
+		}
 		State.LastHour = Now;
 	}
 }

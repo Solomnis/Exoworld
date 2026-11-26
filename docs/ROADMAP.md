@@ -1927,6 +1927,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       CamFollow); het fakkellicht overbelicht de eigen kleding fel geel (lichtsterkte 30 op ~40 cm): voor NPC's lager of
       het licht iets hoger/voor de vlam.
 
+- [x] **S** *(2026-11-26, gevoelens)* Na een tijdsprong (ew.Time vooruit, lang weg) had iedereen honger: het inhalen
+      telde de uren zonder de maaltijden. Nu bij een inhaalslag > 2 uur een maaltijd per maaltijdmoment (7, 12.5, 18 uur)
+      in die uren (brood uit huis zolang er is). Test sprong naar 21.30: 8 van 8 zinnen "honger" -> 0 (nu moe/koud).
+
 ### FASE 3 — Mensen  ·  *Mijlpaal M3: "Het dorp leeft"*
 - [x] *(toegevoegd 2026-11-24, gebruiker)* **Gevoelens voor NPC's (behoeftes, stemming, energie, dopamine):**
       onderzoek `docs/research/GEVOELENS_NPC.md` (Freud + moderne emotie-/beloningsleer, vertaald naar het spel).
