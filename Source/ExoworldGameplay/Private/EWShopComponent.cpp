@@ -199,7 +199,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWKoopCommand(
 // ew.Geld <n>: geef de speler n stuivers (testen; later verdienen/vinden)
 static FAutoConsoleCommandWithWorldAndArgs GEWGeldCommand(
 	TEXT("ew.Geld"),
-	TEXT("ew.Geld <n> - geef de speler n stuivers (DA_Item_Stuiver)."),
+	TEXT("ew.Geld <n> - geef de speler n stuivers (DA_Item_Stuiver); negatief = afpakken."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -208,7 +208,14 @@ static FAutoConsoleCommandWithWorldAndArgs GEWGeldCommand(
 		if (C && C->GetInventory() && Coin)
 		{
 			const int32 N = Args.Num() ? FCString::Atoi(*Args[0]) : 10;
-			C->GetInventory()->AddItem(Coin, N);
+			if (N >= 0)
+			{
+				C->GetInventory()->AddItem(Coin, N);
+			}
+			else                                         // negatief: uitgeven (om "te weinig geld" te testen)
+			{
+				C->GetInventory()->RemoveItem(Coin, FMath::Min(-N, C->GetInventory()->CountItem(Coin)));
+			}
 			UE_LOG(LogExoworld, Display, TEXT("[EW] Geld: %d stuivers, totaal %d"), N, C->GetInventory()->CountItem(Coin));
 		}
 	}));

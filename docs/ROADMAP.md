@@ -366,7 +366,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       je aan) en je staat weer in het hof; is de wacht weg (eten), dan glip je erdoor. Getest: zonder betalen na 5 s
       lopen 1 m terug, na `ew.Talk Tolgaarder_Dijkpoort` 23 m de stad in. **Tol kost nu geld:** gespreksregels kregen
       `cost` (stuivers) + `no_money` (EWConversationData/EWTalkComponent); de tolgaarder vraagt 1 stuiver (getest: 10 ->
-      9, daarna door de poort); zonder geld weigert hij (niet getest: de beurs leegmaken kan nog niet). ❓ 1535: een duit
+      9, daarna door de poort); zonder geld weigert hij en houdt de wacht je tegen (getest met `ew.Geld -100`). ❓ 1535: een duit
       (1/8 stuiver) voor voetvolk; er zijn nog alleen stuivers. Nog: andere poorten.
 - [x] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
       **Klaar 2026-11-27:** het putwater lag op -1,0 m, onder het landschap dat door de put loopt -> +0,15 m (0,75 m
@@ -460,8 +460,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
       voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
-- [ ] **S** *(2026-11-27, geld)* Geld verdienen/vinden (startbeurs 10 stuivers is nu de enige bron); `ew.Geld -n` om
-      de weigering "te weinig geld" (tol, winkel) te kunnen testen; duiten (1/8 stuiver) voor de tol.
+- [ ] **S** *(2026-11-27, geld)* Geld verdienen/vinden (startbeurs 10 stuivers is nu de enige bron); duiten (1/8 stuiver)
+      voor de tol. *(`ew.Geld -n` klaar 2026-11-27: tol zonder geld getest -> weigering + de wacht houdt je tegen.)*
 - [ ] **S** *(2026-11-27, bus)* Kruit en kogels uit de bolwerkkelder nodig maken; laadanimatie; inslag/plons van de
       kogel; NPC-roep alleen als ze de knal konden horen.
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
