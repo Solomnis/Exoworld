@@ -339,8 +339,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       gevelbanken; setup_hattem_deco.py `place_seats`): je zit naar de tafel als die binnen 1,3 m staat, een kruk anders
       naar de schouw (warmen), anders van de muur af; aan tafel kom je van achter de bank. Getest: `ew.TestInteract _Zit`
       -> zit=1, voeten 19 cm. Ook: oogaanpassing sneller (AutoExposureSpeedUp 2 -> 3,5): 7 s na binnenkomen helderheid
-      52 i.p.v. zwart. Nog: de stenen bank in het Dijkpoort-hof (11, zit in de voorpoort-mesh), krukjes op de erven
-      (24 was buiten de stad, x -4581), de haard echt gebruiken (25: warmen/koken), eten uit de pot (27).
+      52 i.p.v. zwart. **(11) en (24) klaar:** de stenen bank in het Dijkpoort-hof kreeg ook een AEWSeat
+      (dijkpoort_voorpoort.py -> dijkpoort_hof.json "bank" -> setup_hattem_gates.py `bank`; zit=1, heup op zithoogte);
+      het krukje van (24) staat in huis 006023 bij de schouw: `ew.TestInteract _Zit` -> HuisDeco_006023_15_Zit, zit=1.
+      Nog: de haard echt gebruiken (25: warmen/koken), eten uit de pot (27).
 - [x] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
       **Klaar 2026-11-27:** het putwater lag op -1,0 m, onder het landschap dat door de put loopt -> +0,15 m (0,75 m
       onder de rand); MI_Pekel blauwgroen en glanzend (put en trog lezen nu als water); ketel in de schouw kreeg een laag

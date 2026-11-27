@@ -168,7 +168,29 @@ def voorpoort(data):
     log(f"Dijkpoort-voorpoort: deuren {'ok' if ok else 'ONVOLLEDIG'}, open naar de hofkant")
     readable(data, hof)
     hekje(data, hof)
+    bank(data, hof)
     return 1
+
+
+def bank(data, hof):
+    """Stenen bank tegen de veldgevel van de Dijkpoort (2026-11-27, feedback 2026-11-26 (11)): onzichtbare AEWSeat op de
+    zandstenen zitplank (dijkpoort_hof.json "bank": midden x/y, maaiveld z, zithoogte h, lengte l, diepte d; je kijkt
+    naar +X = het hof in)."""
+    b = hof.get("bank")
+    if not b:
+        log("bank overgeslagen (geen gegevens; eerst dijkpoort_voorpoort.py)")
+        return
+    loc, yaw = dijk_point(data, b["x"], b["y"], b["z"])
+    seat = actors_ss.spawn_actor_from_class(unreal.EWSeat, loc, unreal.Rotator(0, 0, -yaw))
+    seat.set_actor_label(LABEL + "Bank_Dijkpoort_Zit")
+    seat.set_folder_path("Blockout/Poorten")
+    seat.set_editor_property("seat_height", b["h"] * 100.0)
+    seat.set_editor_property("seat_depth", b["d"] * 100.0 * 0.7)
+    seat.set_editor_property("length", b["l"] * 100.0)
+    seat.set_actor_hidden_in_game(True)
+    for comp in seat.get_components_by_class(unreal.StaticMeshComponent):
+        comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    log(f"bank Dijkpoort-hof: AEWSeat op {loc}, {b['l']} m lang, zithoogte {b['h']} m")
 
 
 def hekje(data, hof):

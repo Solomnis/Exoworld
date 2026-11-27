@@ -682,6 +682,9 @@ def courtyard(g, ucx, arches, rng):
         g.add("MI_Zandsteen", bm_box(b0, b1 - 0.05, yy - 0.15, yy + 0.15, lo - 0.15, seat - 0.09))
     g.add("MI_Zandsteen", bm_box(b0, b1, ys0, ys1, seat - 0.1, seat))
     ucx.append(bm_box(b0, b1, ys0, ys1, lo - 0.15, seat))
+    # zitplek (2026-11-27, feedback 2026-11-26 (11) "ik kan niet zitten op dit bankje"): AEWSeat via setup_hattem_gates.py
+    BANK.update(x=round((b0 + b1) / 2, 3), y=round((ys0 + ys1) / 2, 3), z=round(hi, 3), h=round(seat - hi, 3),
+                l=round(ys1 - ys0, 3), d=round(b1 - b0, 3))
     print(f"[EW] hof: trog bij x = {x_trog:.2f} (tegen de oosttrap), bank x {x_bank:.2f}, y {BENCH_Y} (Dijkpoort)")
     tol_table(g, ucx, rng)
 
@@ -790,6 +793,7 @@ BOLWERK_GAP = (15.9, 16.9)      # opening in de oostelijke keermuur naar de trap
 
 
 HEKJE = {}
+BANK = {}
 HEKJE_NAME = "SM_Poort_Hekje"
 
 
@@ -1032,7 +1036,7 @@ def build():
            "plakkaat": [round(v, 3) for v in pk], "tol_spot": list(TOL_SPOT), "tol_look": [5.7, 3.0],
            "wacht_spot": [9.3, -2.5], "wacht_look": [14.0, 0.0],
            "gate": {"x": HINGE_X, "half": PW / 2, "z": round(ground(HINGE_X, 0.0), 3)},
-           "hekje": dict(HEKJE)}
+           "hekje": dict(HEKJE), "bank": dict(BANK)}
     (ROOT / "Art/Terrain/Hattem_1535/dijkpoort_hof.json").write_text(json.dumps(hof, indent=1), encoding="utf-8")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
