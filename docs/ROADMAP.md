@@ -162,7 +162,17 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
 - [ ] **H** Nog door muren kijken bij sommige huizen (12) en een muur die doorloopt (9) -> plekken nalopen.
 - [ ] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
       (Lumen-instellingen, oogaanpassing, eventueel binnenlicht/haardgloed), meten met de rondgang.
+      2026-11-27 onderzocht, nog niet opgelost: op dezelfde plek/tijd zijn mijn opnames veel lichter (helderheid 83-103)
+      dan die van de gebruiker (11 bijna zwart). ew.Cam is een camera-cut (oogaanpassing springt meteen); met de
+      spelercamera na binnenlopen gaat het van 66 naar 103 in ~3 s; dezelfde schaalbaarheid (sg.* = 2, Lumen aan).
+      Zo donker als op de foto krijg ik het niet. ❓ Gebruiker: blijft het ook na 5-10 s binnen staan zo donker? Een
+      ew.Shot na even wachten helpt. Mogelijke oorzaken: Lumen-oppervlakcache na lang spelen, oogaanpassing te traag
+      (AutoExposureSpeedDown), MinEV -1,5. Ook: binnen botst de derde-persoonscamera tegen balken (eigen punt).
 - [ ] **H** Ramen: van binnen nog niet naar buiten kunnen kijken (7) -> glas-in-lood doorzichtiger / ruiten.
+      2026-11-27: M_EW_GlasInLood is ondoorzichtig (donker glas + glans), en alle meshes met glas zijn Nanite (geen
+      doorzichtige materialen op Nanite). Plan: ruiten als eigen niet-Nanite bouwsetonderdelen (SM_Kit_Glas_<maat>,
+      kit_houses_1535.py) met een doorschijnend materiaal (licht + vage vormen, geen helder glas: 1535), lood als
+      opaak masker; 's nachts kaarslicht behouden. Daarna prestatie meten (veel ruiten in beeld).
 - [x] **H** De smid vliegt (5). **Klaar 2026-11-27:** hij liep tegen het blok van het aambeeld en stapte erop (laag
       genoeg om op te stappen) -> aambeeld `can_character_step_up_on = Nee` (setup_npcs.py); bij het bijschuiven
       negeert een werker kleine voorwerpen op zijn plek (< 1,5 m) zodat hij er niet bovenop gedrukt wordt. Getest: z 565
