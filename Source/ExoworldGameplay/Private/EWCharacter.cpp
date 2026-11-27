@@ -550,6 +550,7 @@ void AEWCharacter::Tick(float DeltaSeconds)
 	}
 	UpdateMovement(DeltaSeconds);
 	UpdateStamina(DeltaSeconds);
+	UpdateNeeds(DeltaSeconds);
 }
 
 void AEWCharacter::UpdateMovement(float DeltaSeconds)
@@ -813,7 +814,10 @@ void AEWCharacter::UpdateStamina(float DeltaSeconds)
 		TimeSinceSprint += DeltaSeconds;
 		if (TimeSinceSprint >= StaminaRegenDelay)
 		{
-			NewStamina += StaminaRegenRate * DeltaSeconds;
+			// honger/kou boven 60 maken het herstel trager (tot de helft bij 100; EWPlayerNeeds.cpp)
+			const float Need = FMath::Max(Attributes->GetHunger(), Attributes->GetCold());
+			const float Slow = 1.f - 0.5f * FMath::Clamp((Need - 60.f) / 40.f, 0.f, 1.f);
+			NewStamina += StaminaRegenRate * Slow * DeltaSeconds;
 		}
 	}
 

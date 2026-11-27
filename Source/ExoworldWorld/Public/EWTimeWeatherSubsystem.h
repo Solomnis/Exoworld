@@ -105,6 +105,8 @@ public:
 
 	/** Natheid 0..1 (MPC_EW_Weer.Nat): loopt traag op tijdens regen en droogt daarna langzaam op. */
 	UFUNCTION(BlueprintPure, Category = "Weer") float GetWetness() const { return Wetness; }
+	/** Regen nu 0..1 (2026-11-28, voor kou van de speler). */
+	UFUNCTION(BlueprintPure, Category = "Weer") float GetRain() const { return Current.Rain; }
 	void DebugSetWetness(float Value) { Wetness = FMath::Clamp(Value, 0.f, 1.f); }
 
 	FString Describe() const;

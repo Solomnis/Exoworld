@@ -364,6 +364,11 @@ private:
 	/** Looptempo, snelheid, remmen en draaien bijwerken; draait vóór de CharacterMovement-tick. */
 	void UpdateMovement(float DeltaSeconds);
 	void UpdateStamina(float DeltaSeconds);
+	/** Honger en kou van de speler (EWPlayerNeeds.cpp, 2026-11-28). */
+	void UpdateNeeds(float DeltaSeconds);
+	float NeedsCheck = 0.f;
+	float NeedsLastSay = -1000.f;
+	bool bUnderRoof = false;
 	float CalculateMaxSpeed() const;
 
 	/** Duwt een los voorwerp waar je tegenaan loopt met een snelheid die past bij het gewicht. */

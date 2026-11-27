@@ -476,6 +476,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       rekwisiet). Nog: haard + blaasbalg in de smidse, vonken.)*
 - [ ] **S** *(2026-11-27, haard)* Stoofpot in de ketel zichtbaar lager naarmate er gegeten wordt; Cold/Hunger van de
       speler laten oplopen (kou buiten, honger in de tijd) zodat warmen/eten iets doet.
+      *(v1 klaar 2026-11-28: EWPlayerNeeds.cpp. Honger 0 -> 100 in 16 speluren; kou buiten 's nachts (+8/u) en in de
+      regen (+30/u), binnen -15/u, binnen 3 m van EW_Warmte -60/u; boven 60 herstelt het uithoudingsvermogen trager (tot
+      de helft); boven 70 een gedachte als ondertitel (max. eens per 90 s). `ew.Needs [honger kou]`, `ew.NeedsRate`.
+      Getest: nacht + regen buiten 65/0 -> 69/9, bij de haard kou 0, gedachte bij 72, pot -> 32. ❓ Afstemmen: tempo,
+      gevolgen (ziek worden? alleen trager?), en een zichtbare aanwijzing (HUD/rillen).)*
 - [ ] **S** *(2026-11-27, praten)* Mond: echte visemen uit de tekst en het kaakbot (gezichts-AnimBP), ook op LOD1; meer
       zinnen per profiel en zinnen die afhangen van tijd/weer/feiten.
 - [ ] **S** *(2026-11-27, belichting)* Oogaanpassing binnen/buiten nameten met de speler (niet met ew.Cam): na 3, 7 en
