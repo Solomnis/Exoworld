@@ -72,7 +72,7 @@ def points():
         add(f"poort_{g['name']}_binnen", gx - ox * 25, gy - oy * 25, gx, gy, pitch=4)
         add(f"poort_{g['name']}_buiten", gx + ox * 35, gy + oy * 35, gx, gy, pitch=4)
     ring = b["ring"]
-    for k in (2, 8, 13, 18):                                   # muur van binnen, langs de muur kijkend
+    for k in (2, 8, 13, 16):                                  # (18 viel in de kasteelhal: 'zwarte plaat' = raam van binnen)                                   # muur van binnen, langs de muur kijkend
         (ax, ay), (bx, by) = ring[k], ring[(k + 1) % len(ring)]
         mx, my = (ax + bx) / 2, (ay + by) / 2
         ix, iy = cx - mx, cy - my

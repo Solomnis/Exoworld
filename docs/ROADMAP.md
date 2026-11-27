@@ -179,8 +179,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       Eerste ronde: lichtbundels in huis 006590 (trapgevel-kier, zie lichtcontrole), smidse en huis 006257 van binnen
       leeg/zonder zoldering, rij lichtvlekjes langs de muurvoet in huis 006209 (nakijken), markt-punt moet op het
       marktplein (OLD_CENTER valt in een huis), IJssel-punt ziet de rivier niet.
-      Basis vastgelegd: docs/tour/2026-11-27_basis.jpg (34 van 40 punten goed). Nieuw gezien: **zwart vlak in de lucht
-      bij muur_18** (#16, nakijken). Nog verkeerde punten: Dijkpoort binnen (in een huis), Hoenwaardsche poort binnen,
+      Basis vastgelegd: docs/tour/2026-11-27_basis.jpg (34 van 40 punten goed). Nieuw gezien: ~~zwart vlak bij muur_18~~ (geen fout: het tourpunt viel in de kasteelhal,
+      je zag het raam van binnenuit; punt verplaatst). Nog verkeerde punten: Dijkpoort binnen (in een huis), Hoenwaardsche poort binnen,
       muur_08, kerkhof, huis 006441 (in de muur), boerderij_09 (in een struik) -> vaste plekken geven.
 - "Klaar" = van dichtbij, van binnen, van opzij en op ooghoogte bekeken en geprobeerd (ertegen lopen, zitten, gebruiken);
   wat de speler nog niet kan staat als bekend gemis op de roadmap. De speelrondes van de gebruiker (`ew.Shot`) zijn
