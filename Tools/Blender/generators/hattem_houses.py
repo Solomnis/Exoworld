@@ -2578,7 +2578,26 @@ def interior_dress(c):
     vloer van het huis zetten in plaats van een lijntest naar het landschap."""
     hw, T = c.hw, T_WALL
     x0, x1 = c.xb + T, c.xf - 1.6
-    if x1 - x0 < 2.0 or hw * 2 - 2 * T < 2.4:
+    if hw * 2 - 2 * T < 2.4:
+        return
+    if x1 - x0 < 2.0:
+        # klein huis (2026-11-27, feedback 41 "dit huis is leeg": 006398 is 3,6 m diep en kreeg niets): kist, kruk en een
+        # bank tegen de achtermuur, 0,9 m vrij voor de deur
+        x1 = c.xf - 0.9
+        if x1 - x0 < 1.0:
+            return
+        yl_, yr_ = -hw + T, hw - T
+
+        def put_s(asset, x, y, yaw=0.0):
+            c.deco.append((f"{DECO_PROP}{asset}", Matrix.Translation((x, y, 0.0)) @ Matrix.Rotation(yaw, 4, "Z"), (1.0, 1.0, 1.0), 2))
+        for g0, g1 in _front_door_gaps(c):
+            c.deco.append(("EW_NavLink", Matrix.Translation((c.xf, (g0 + g1) / 2, 0.0)), (1.0, 1.0, 1.0), 3))
+        put_s("SM_Prop_Kist", x0 + 0.05, yl_ + 0.6)
+        if c.id6 in OCCUPIED and x1 - x0 >= 2.2:                              # bewoond: bedstee tegen de rechter zijmuur
+            put_s("SM_Prop_Bedstee", x0 + 1.15, yr_, -math.pi / 2)
+        else:
+            put_s("SM_Prop_Bank", x0 + 0.35, yr_ - 1.0, math.pi / 2)
+        put_s("SM_Prop_Kruk", (x0 + x1) / 2, yl_ + 1.4, 0.4)
         return
     rich = c.brick_front and c.W * c.L >= 110
     poor = not c.brick_front and c.W * c.L < 75
@@ -2594,11 +2613,10 @@ def interior_dress(c):
         c.deco.append(("EW_NavLink", Matrix.Translation((c.xf, (g0 + g1) / 2, 0.0)), (1.0, 1.0, 1.0), 3))
     # achterdeuren (2026-11-27, feedback 13: een kist stond pal achter de achterdeur): y-stroken langs de achtermuur die
     # vrij moeten blijven; kist en bedstee schuiven naar een vrije plek of vervallen
-    mid_x = (c.xb + c.xf) / 2
     back = []
     for F, yc, w in c.doors_g:
         q = F @ Vector((0.0, yc, 0.0))
-        if q.x < mid_x:
+        if q.x < c.xb + 0.8:          # alleen deuren in de achtermuur (v1: < midden telde ook zijdeuren -> 75 bedsteden weg)
             back.append((q.y - w / 2 - 0.55, q.y + w / 2 + 0.55))
 
     def free_y(cands, half):
@@ -2609,6 +2627,9 @@ def interior_dress(c):
     yb_ = free_y([yr - 1.05, yl + 1.05], 1.05)
     if yb_ is not None:
         put("SM_Prop_Bedstee", x0, yb_)                                         # achterin, opening de kamer in
+    elif c.id6 in OCCUPIED and x1 - x0 >= 2.2:
+        # bewoond huis: de bewoner slaapt hier (EWSeat-ligplek) -> tegen de rechter zijmuur, opening naar -y (de kamer in)
+        put("SM_Prop_Bedstee", x0 + 1.15, yr, -math.pi / 2)        # (midden van de 2,1 m brede bedstee)
     schouw = "SM_Prop_Schouw" if c.id6 in OCCUPIED else "SM_Prop_Schouw_Koud"   # leeg huis: geen vuur (en geen licht)
     put(schouw, xm, yl, math.pi / 2)                                            # tegen de linker zijmuur, +X = +y
     yk = free_y([yl + 0.7, yl + 1.6, yr - 0.7], 0.55)

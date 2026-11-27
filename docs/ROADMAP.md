@@ -278,7 +278,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       2026-11-27: steigergaten 10 cm i.p.v. 14, 12 cm diep, ~half zoveel (hattem_church.py). Nagefotografeerd: klein en
       onopvallend. Nog: onder de galmgaten donkere schaduwvlakken met schuine randen (boolean/vervorming) -> nakijken.
 - [ ] **M** Kanonnen zien er raar en onaf uit (48).
-- [ ] **M** "Dit huis is leeg" (39, bij de herberg): huizen zonder inrichting nalopen (rol-huizen zonder interior).
+- [x] **M** "Dit huis is leeg" (41; nummer in de lijst is 41, niet 39): huizen zonder inrichting nalopen.
+      **Klaar 2026-11-27:** kleine huizen (< 2 m vloer na de deurstrook) kregen niets (006398) -> kist, kruk, bank of
+      bedstee + NavLink; bewoonde huizen krijgen altijd een bedstee (zijmuur als de achtermuur een deur heeft). Bij het
+      nalopen bleek de achterdeurregel (13) te ruim (zijdeuren telden mee: 75 bedsteden weg) -> alleen deuren in de
+      achtermuur. Nagefotografeerd; (42) ramen binnen, (44) voordeur en (45) zon door de muur ook bevestigd opgelost.
 - [ ] **M** Gewassen van de boeren zijn minimaal (51); de boeren kunnen niet in hun huis (52: boerderijen hol maken,
       deur + NavLink).
 **L — wereld:**
