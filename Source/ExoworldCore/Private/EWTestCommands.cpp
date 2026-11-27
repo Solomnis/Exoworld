@@ -294,3 +294,28 @@ static FAutoConsoleCommandWithWorldAndArgs GEWStreamDebugCommand(
 		}
 		UE_LOG(LogExoworld, Display, TEXT("ew.StreamDebug: %d componenten%s"), Count, bRefresh ? TEXT(", opnieuw aangemeld") : TEXT(""));
 	}));
+
+// ew.Trace <x> <y> [z0=2000] [z1=-2000]: lijn van boven naar beneden; logt elke treffer (actor, component, z) - om
+// onzichtbare botsing te vinden (2026-11-27: trapgat van het bolwerkhuisje)
+static FAutoConsoleCommandWithWorldAndArgs GEWTraceCommand(
+	TEXT("ew.Trace"),
+	TEXT("ew.Trace <x> <y> [z0] [z1] - lijn omlaag; logt alle treffers (Visibility en Pawn-botsing)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World || Args.Num() < 2)
+		{
+			return;
+		}
+		const double X = FCString::Atod(*Args[0]), Y = FCString::Atod(*Args[1]);
+		const double Z0 = Args.Num() > 2 ? FCString::Atod(*Args[2]) : 2000.0, Z1 = Args.Num() > 3 ? FCString::Atod(*Args[3]) : -2000.0;
+		FCollisionQueryParams Q(TEXT("EWTrace"), true);
+		TArray<FHitResult> Hits;
+		World->LineTraceMultiByChannel(Hits, FVector(X, Y, Z0), FVector(X, Y, Z1), ECC_Pawn, Q);
+		FString Out;
+		for (const FHitResult& H : Hits)
+		{
+			Out += FString::Printf(TEXT(" | z %.0f %s.%s%s"), H.ImpactPoint.Z, H.GetActor() ? *H.GetActor()->GetActorNameOrLabel() : TEXT("-"),
+				H.GetComponent() ? *H.GetComponent()->GetName() : TEXT("-"), H.bBlockingHit ? TEXT(" (blok)") : TEXT(""));
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] Trace (%.0f, %.0f):%s"), X, Y, Hits.Num() ? *Out : TEXT(" niets"));
+	}));

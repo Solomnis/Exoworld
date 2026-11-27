@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 20): waakhuis/trappenhuis bolwerk (feedback 1)
+- Dak-UCX te laag (1,75 m boven de vloer) en te weinig hoofdruimte onderaan de keldertrap -> beide opgelost; huisje in,
+  kelder in en terug getest. `ew.Trace` toegevoegd.
+- Geleerd: de capsule is 1,92 m hoog (42/96), niet 1,8 m: hoofdruimte altijd >= 2,0 m ontwerpen; `ew.WalkTest` teleporteert
+  pas betrouwbaar als de speler al in de buurt is (eerst een WalkTest naar de plek); de actorpositie is het midden van de
+  capsule (voeten = Z - 96).
+
 ## 2026-11-27 — Sessie 45 (vervolg 19): kopen op de markt (feedback 15)
 - `UEWShopComponent` + `Config/EWWinkels.json`: 7 kramers verkopen elk één waar voor stuivers; [E] Kopen tijdens
   "Verkopen"; 7 `DA_Item_*` via `Tools/Unreal/setup_market_items.py`; startbeurs 10 stuivers; `ew.Koop`, `ew.Geld`.

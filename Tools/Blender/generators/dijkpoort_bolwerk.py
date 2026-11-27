@@ -95,8 +95,11 @@ NICHE_CROWN_OUT = FLOOR_Z + NICHE_H_OUT      # -0,95 (de sleuf van het schietgat
 NICHE_RISE = 0.3                 # pijl van de segmentboog in de nis
 # Het trapgat loopt door tot y -7,75 (ONTWERP: -8,0): langs de keelmuur is het gewelf laag, en met -8,0 stoot je bij het
 # afdalen je hoofd (vrije hoogte < 1,8 m). Het huisje wordt daarom 0,35 m langer naar het westen (y -7,45).
-TRAPGAT_Y = (CELLAR_STAIR_Y[0], -7.75)
-HUT_X0, HUT_X1, HUT_Y0, HUT_Y1 = HUT[0], HUT[1], HUT[2], -7.45
+# 2026-11-27 (feedback "kan niet dit huisje in"): de speler-capsule is 1,92 m; met -7,75 stootte hij onderaan de trap
+# (y ~ -7,95) het hoofd tegen de rand van het gewelf -> trapgat tot -7,3 (0,3 m voorbij de voet van de trap) en het
+# huisje 0,45 m langer (binnenkant westgevel = einde trapgat).
+TRAPGAT_Y = (CELLAR_STAIR_Y[0], -7.3)
+HUT_X0, HUT_X1, HUT_Y0, HUT_Y1 = HUT[0], HUT[1], HUT[2], -7.0
 HUT_T = 0.3
 DOOR_Y = (-12.3, -11.4)          # deur in de +X-gevel bij de trapkop (de schoorsteen van P3 zit in de oostgevel)
 # De bus staat verder naar buiten dan (19,2; -8,4): anders raakt de staart van de affuit het huisje en is er geen
@@ -493,8 +496,10 @@ def hut(g, ucx, p3):
         ucx.append(bm_hull([(x, y, z) for y in (ya, yb) for x, z in ((x0, zb), (x1, zb), (x0, HUT_EAVE), (x1, HUT_EAVE),
                                                                     ((x0 + x1) / 2, HUT_RIDGE - 0.08))]))
     saddle_roof(sw, y0, y1, x0, x1, HUT_EAVE, HUT_RIDGE, over=0.3, gable_over=0.15)
-    ucx.append(bm_hull([(x, y, z) for y in (y0 - 0.15, y1 + 0.15) for x, z in ((x0 - 0.3, HUT_EAVE - 0.4),
-                                                                             (x1 + 0.3, HUT_EAVE - 0.4),
+    # dakbotsing: onderkant op de dakrand (2026-11-27, feedback "kan niet dit huisje in": met HUT_EAVE - 0,4 lag de
+    # onderkant van de hull 1,75 m boven de vloer, over het hele huisje en de deur -> de capsule (1,8 m) kon er niet in)
+    ucx.append(bm_hull([(x, y, z) for y in (y0 - 0.15, y1 + 0.15) for x, z in ((x0 - 0.3, HUT_EAVE - 0.1),
+                                                                             (x1 + 0.3, HUT_EAVE - 0.1),
                                                                              ((x0 + x1) / 2, HUT_RIDGE + 0.1))]))
     # deur: zandstenen latei, eiken vleugel open naar buiten plat tegen de gevel (scharnier aan de westkant van de deur)
     g.add("MI_Zandsteen", bm_box(x1 - t - 0.02, x1 + 0.03, DOOR_Y[0] - 0.12, DOOR_Y[1] + 0.12, WALK_Z + 1.95, WALK_Z + 2.12))

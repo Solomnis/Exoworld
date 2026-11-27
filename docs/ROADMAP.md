@@ -182,6 +182,11 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
 **M:**
 - [ ] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
       hoort bij de interactie-punten van 2026-11-26).
+      **(1) klaar 2026-11-27:** het "huisje" is het trappenhuis op het bolwerk (`dijkpoort_bolwerk.py`). (a) De UCX van
+      het dak begon 0,4 m onder de dakrand = 1,75 m boven de vloer, over het hele huisje en de deur -> de capsule (1,92 m)
+      kon er niet in; nu op de dakrand (2,05 m). (b) Onderaan de keldertrap stootte het hoofd tegen de gewelfrand ->
+      trapgat tot y -7,3 en het huisje 0,45 m langer. Getest met `ew.WalkTest`: naar binnen, trap af tot de keldervloer,
+      weer op en naar buiten. Nieuw: `ew.Trace x y [z0] [z1]` (logt wat een lijn omlaag raakt; voor onzichtbare botsing).
       **(15) klaar 2026-11-27:** `UEWShopComponent` (C++) hangt aan elke kramer uit `Config/EWWinkels.json` (Bakker brood 1,
       Kaasboer kaas 2, Visvrouw vis 1, Groenteboerin kool 1, Marktvrouw appels 1, Pottenbakker kom 2, Eierboerin eieren 1
       stuiver ❓ prijzen). Tijdens "Verkopen": [E] "Kopen: Brood (1 stuiver)"; stuivers uit de beurs, waar in de inventaris
