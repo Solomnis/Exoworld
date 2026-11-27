@@ -147,6 +147,9 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
       `r.VolumetricFog.GridSizeZ 64`: geen verschil (15,84) -> niet de mist. Verdacht ❓: Masked glas-in-lood (Nanite
       programmeerbaar rasteren op alle ramen) -> A/B met Doorzicht via een tweede instantie / opaque op afstand;
       één hapering van ~112 ms op de game thread in beide runs (laden?). `docs/perf/2026-11-27_2228_*`, `_2230_*`.
+      A/B `r.Nanite.AllowMaskedMaterials 0` (alle Masked Nanite als dicht, dus bovengrens voor het glas): GPU 15,66 ms
+      (-0,2) -> het glas kost hooguit 0,2 ms, blijft. De rest (+0,2 ms GPU, +0,5 ms GT) is verspreid/ruis; de echte
+      winst ligt bij het bekende GPU-budget (Lumen/schaduwen, zie "Prestatie-vervolg"). `_2341_*`.
   (gebeurt al bij mijlpalen; vanaf nu ook na grote wijzigingen).
 - [x] Blender-MCP (live) onderzoeken voor interactief modelleren naast headless Blender (zie §6).
   *(2026-11-06: `docs/research/BLENDER_MCP.md`. Advies: later, en dan de officiële Blender Lab-server (5.1+), alleen
