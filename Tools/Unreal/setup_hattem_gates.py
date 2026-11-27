@@ -169,8 +169,44 @@ def voorpoort(data):
     readable(data, hof)
     hekje(data, hof)
     bank(data, hof)
+    schuurdeurtjes()
     tolcontrole(data)
     return 1
+
+
+def schuurdeurtjes():
+    """Deurtje van het houtschuurtje bij elk waakhuis (2026-11-28) als AEWDoor. In het stelsel van SM_Poort_Waakhuis
+    (gate_surrounds_1535.py): opening x 1,95..2,65 op y 0,3, onderkant z 0,2, scharnier aan de huiskant (x 1,95).
+    Actor-X wijst het schuurtje in (+Y van het waakhuis), zodat 'alleen naar binnen' = naar buiten draait (binnen ligt
+    het hout)."""
+    mesh = eal.load_asset(f"{ARCH}/SM_Poort_Schuurdeurtje")
+    if mesh is None:
+        log("schuurdeurtjes overgeslagen (SM_Poort_Schuurdeurtje ontbreekt)")
+        return
+    for a in actors_ss.get_all_level_actors():
+        if a.get_actor_label().startswith(LABEL + "Schuurdeurtje_"):
+            actors_ss.destroy_actor(a)
+    works = json.loads((TERRAIN / "bridges.json").read_text(encoding="utf-8")).get("outworks", [])
+    n = 0
+    for o in works:
+        if o["asset"] != "SM_Poort_Waakhuis":
+            continue
+        a = math.radians(o["yaw_rd"])
+        lx, ly = 2.3, 0.3
+        px = o["rd"][0] + lx * math.cos(a) - ly * math.sin(a)
+        py = o["rd"][1] + lx * math.sin(a) + ly * math.cos(a)
+        d = actors_ss.spawn_actor_from_class(unreal.EWDoor, world(px, py, o["z"] + 0.2),
+                                             unreal.Rotator(0, 0, -(o["yaw_rd"] + 90.0)))
+        d.set_actor_label(LABEL + "Schuurdeurtje_" + o["id"])
+        d.set_folder_path("Blockout/Poorten")
+        d.set_editor_property("panel_mesh", mesh)
+        d.set_editor_property("hinge_y", 34.0)
+        d.set_editor_property("inward_only", True)
+        d.set_editor_property("auto_open_for_np_cs", False)
+        d.set_editor_property("open_angle", 100.0)
+        d.set_editor_property("open_time", 0.6)
+        n += 1
+    log(f"schuurdeurtjes: {n}")
 
 
 def tolcontrole(data):

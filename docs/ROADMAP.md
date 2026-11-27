@@ -469,6 +469,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       kogel; NPC-roep alleen als ze de knal konden horen.
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
       hijsdeuren op de verdieping.
+      *(Schuurdeurtje klaar 2026-11-28: opening in de kopse wand, los blad SM_Poort_Schuurdeurtje, bij alle 3 waakhuizen
+      een AEWDoor (setup_hattem_gates.py `schuurdeurtjes`); dicht/open getest (`docs/lookdev/schuurdeurtje_dicht_open.jpg`).
+      Scharnier staat aan de buitenkant (niet de huiskant zoals gepland) - oogt goed, zo gelaten.)*
 - [ ] **S** *(2026-11-27, trappen hof)* Trappen in het Dijkpoort-hof 1,1 m breed maken zodat de leuning kan botsen;
       loop E2 (naar 6,7) met een echte speler nalopen.
 - [ ] **S** *(2026-11-27, smid)* Rekwisiet per werklus (pook bij vuur oprakelen, tang bij afkoelen), echte haard +

@@ -88,22 +88,23 @@ def waakhuis():
     # aan de wegkant (-Y); binnen ligt het brandhout opgestapeld, een paar blokken liggen nog buiten.
     sx0, sx1, sy0, sy1, sh0, sh1 = x1, x1 + 1.0, 0.3, 2.9, 1.95, 1.45          # dak hoog tegen het huis, laag buiten
     a.add("MI_Baksteen_Klein", bm_box(sx0, sx1 + 0.05, sy0 - 0.05, sy1 + 0.05, -0.6, 0.15))   # voet
-    for yy in (sy0, sy1 - 0.06):                                                # kopse wanden (planken)
-        a.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (yy, yy + 0.06) for x, z in
-                                        ((sx0, 0.15), (sx1, 0.15), (sx1, sh1), (sx0, sh0))]))
+    dx0, dx1, dz1 = sx0 + 0.15, sx1 - 0.15, 1.4                                 # deuropening in de kopse wand aan de wegkant
+
+    def roof_z(x):
+        return sh0 + (sh1 - sh0) * (x - sx0) / (sx1 - sx0)
+    a.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (sy1 - 0.06, sy1) for x, z in
+                                    ((sx0, 0.15), (sx1, 0.15), (sx1, sh1), (sx0, sh0))]))      # achterste kopse wand
+    for xa, xb in ((sx0, dx0), (dx1, sx1)):                                     # voorste: links/rechts van de opening
+        a.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (sy0, sy0 + 0.06) for x in (xa, xb) for z in (0.15, roof_z(x))]))
+    a.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (sy0, sy0 + 0.06) for x in (dx0, dx1) for z in (dz1, roof_z(x))]))
+    a.add("MI_Eiken", bm_box(dx0 - 0.04, dx1 + 0.04, sy0 - 0.03, sy0 + 0.08, dz1, dz1 + 0.06))     # latei
     a.add("MI_HoutGrijs", bm_box(sx1 - 0.06, sx1, sy0, sy1, 0.15, sh1))          # buitenwand
     for yy in (sy0 + 0.03, sy1 - 0.03):                                          # hoekstijlen
         a.add("MI_Eiken", bm_box(sx1 - 0.09, sx1 + 0.01, yy - 0.05, yy + 0.05, 0.15, sh1))
     a.add("MI_Riet", bm_hull([(x, y, z) for y in (sy0 - 0.15, sy1 + 0.15) for x, z in
                               ((sx0, sh0 + 0.05), (sx1 + 0.25, sh1 - 0.08), (sx1 + 0.25, sh1 + 0.08), (sx0, sh0 + 0.25))]))
-    # deurtje in de kopse wand aan de wegkant (y = sy0), dicht: planken met twee klampen en een houten klink
-    dx0, dx1 = sx0 + 0.15, sx1 - 0.15
-    a.add("MI_Eiken", bm_box(dx0, dx1, sy0 - 0.04, sy0 + 0.01, 0.2, 1.4))
-    for z in (0.35, 1.2):
-        a.add("MI_Eiken", bm_box(dx0 + 0.03, dx1 - 0.03, sy0 - 0.07, sy0 - 0.04, z, z + 0.08))
-    a.add("MI_IJzer", bm_box(dx1 - 0.13, dx1 - 0.06, sy0 - 0.09, sy0 - 0.07, 0.8, 0.86))
-    for z in (0.4, 1.15):                                                       # hengsels aan de huiskant
-        a.add("MI_IJzer", bm_box(dx0 - 0.02, dx0 + 0.3, sy0 - 0.08, sy0 - 0.065, z, z + 0.035))
+    # deurtje (2026-11-28): los blad SM_Poort_Schuurdeurtje (schuurdeurtje()), als AEWDoor geplaatst door
+    # setup_hattem_gates.py (opening x dx0..dx1, z 0,2..1,4 op y = sy0; scharnier aan de huiskant x = dx0)
     # brandhout: binnen gestapeld (de losse blokken buiten zakten weg in de dijkhelling: weg, 2026-11-27)
     for k in range(6):
         r = 0.07 + rng.uniform(-0.015, 0.02)
@@ -115,6 +116,22 @@ def waakhuis():
     a.ucx(bm_box(x0 - 0.05, x1 + 0.05, y0, y1 + 0.05, -0.6, eave))
     a.ucx(bm_hull([(x, y, z) for x in (x0 - 0.3, x1 + 0.3) for y, z in ((y0 - 0.45, eave - 0.3), (y1 + 0.45, eave - 0.3),
                                                                      ((y0 + y1) / 2, ridge))]))
+    a.done()
+    return a
+
+
+def schuurdeurtje():
+    """Los deurblad van het houtschuurtje bij het waakhuis (2026-11-28): breedte langs Y (midden y = 0), dikte langs X
+    (buitenkant -X: daar de klampen en de klink), onderkant z = 0 - de conventie van de AEWDoor-bladen."""
+    a = Asset("SM_Poort_Schuurdeurtje")
+    w, h = 0.68, 1.18
+    a.add("MI_Eiken", bm_box(-0.025, 0.0, -w / 2, w / 2, 0.0, h))
+    for z in (0.15, 1.0):
+        a.add("MI_Eiken", bm_box(-0.055, -0.025, -w / 2 + 0.03, w / 2 - 0.03, z, z + 0.08))
+    a.add("MI_IJzer", bm_box(-0.075, -0.055, w / 2 - 0.13, w / 2 - 0.06, 0.6, 0.66))
+    for z in (0.2, 0.95):                                                      # hengsels aan de scharnierkant (-Y)
+        a.add("MI_IJzer", bm_box(-0.07, -0.055, -w / 2, -w / 2 + 0.3, z, z + 0.035))
+    a.ucx(bm_box(-0.06, 0.0, -w / 2, w / 2, 0.0, h))
     a.done()
     return a
 
@@ -166,7 +183,7 @@ def build():
                     ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23))):   # props_1535.Asset zet Eiken om naar *Prop
         hc.MATS[nm] = material(nm, rgb)
     for a, p in ((waakhuis(), dict(hx=-1.0, hy=1.8, top=2.2)), (slagboom(), dict(hx=-1.0, hy=1.0, top=1.2)),
-                 (schampsteen(), dict(hx=-1.0, hy=0.3, top=0.7))):
+                 (schampsteen(), dict(hx=-1.0, hy=0.3, top=0.7)), (schuurdeurtje(), dict(hx=0.1, hy=0.4, top=1.2))):
         weather_and_finish(a.coll, p, sum(map(ord, a.name)))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
