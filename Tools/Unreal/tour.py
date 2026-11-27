@@ -128,8 +128,10 @@ def make(argv):
     hour = float(argv[argv.index("--time") + 1]) if "--time" in argv else 11.0
     pts = points()
     OUT.mkdir(parents=True, exist_ok=True)
-    lines = [f"4:ew.Time {hour} 0"]
-    t = 8
+    # loze eerste opname: de eerste HighResShot van een PIE-run is vaak het beeld van de editorcamera (2026-11-27);
+    # collect neemt de laatste N opnames, dus deze valt weg
+    lines = [f"4:ew.Time {hour} 0", "5:ew.ShotLoaded 2"]
+    t = 9
     for p in pts:
         x, y, z = ue(p["rd"][0], p["rd"][1], p["z"])
         cam = f"ew.Cam {x:.0f} {y:.0f} {z:.0f} {p['pitch']} {p['yaw']} {p['fov']}"
