@@ -715,29 +715,86 @@ def rampart(g, ucx, a, b, center, rng, gap_at=None, ext=(0.6, 0.6)):
     return P, L
 
 
+def _loft(rings, seg, cap0=True, cap1=False):
+    """Buis langs een rij ringen [(punten-functie)]: rings = lijst van lijsten met seg punten; vierhoeken ertussen."""
+    bm = bmesh.new()
+    vs = [[bm.verts.new(p) for p in ring] for ring in rings]
+    for a, b in zip(vs, vs[1:]):
+        for k in range(seg):
+            k1 = (k + 1) % seg
+            bm.faces.new((a[k], a[k1], b[k1], b[k]))
+    if cap0:
+        bm.faces.new(list(reversed(vs[0])))
+    if cap1:
+        bm.faces.new(vs[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def bus(g, x, y, yaw):
-    """Bus (licht geschut) op een houten affuit met twee wielen; yaw in radialen (0 = +X)."""
+    """Bus (licht geschut, ~1530) op een houten affuit met twee wielen; yaw in radialen (0 = +X).
+    v2 (2026-11-27, feedback 2026-11-26 (48) "de kanonnen zien er raar en onaf uit": tienhoekig blok zonder monding op een
+    wig): ronde gegoten loop met versterkingsringen, mondingsverdikking, uitgeboorde monding en een knop achteraan;
+    draaipennen in twee wangen met dwarsregels; as en twee spaakwielen met ijzeren band. De as van de loop blijft
+    u -0,6 .. 1,45 op z = 0,9 + 0,05 u (AEWCannon: monding op u 1,45, setup_cannons.py)."""
     c, s = math.cos(yaw), math.sin(yaw)
+    SEG = 24
 
     def R(u, v, z):
         return (x + c * u - s * v, y + s * u + c * v, z)
-    g.add("MI_Eiken", bm_hull([R(u, v, z) for u, v, z in ((-1.4, -0.25, 0.15), (-1.4, 0.25, 0.15), (0.6, -0.3, 0.55), (0.6, 0.3, 0.55),
-                                                         (0.6, -0.3, 0.8), (0.6, 0.3, 0.8), (-1.4, -0.25, 0.3), (-1.4, 0.25, 0.3))]))
-    for sv in (-1, 1):                                      # wielen
-        pts = []
-        for k in range(10):
-            q = 2 * math.pi * k / 10
-            for v in (sv * 0.38, sv * 0.5):
-                pts.append(R(0.25 + 0.42 * math.cos(q), v, 0.42 + 0.42 * math.sin(q)))
-        g.add("MI_Eiken", bm_hull(pts))
-    g.add("MI_IJzer", bm_box(*sorted((R(0.25, -0.5, 0)[0], R(0.25, 0.5, 0)[0])), *sorted((R(0.25, -0.5, 0)[1], R(0.25, 0.5, 0)[1])),
-                             0.38, 0.46))
-    pts = []                                               # loop: taps toelopend, met een monding iets dikker
-    for u, rr in ((-0.6, 0.17), (1.3, 0.11), (1.45, 0.13)):
-        for k in range(10):
-            q = 2 * math.pi * k / 10
-            pts.append(R(u, rr * math.cos(q), 0.9 + rr * math.sin(q) + 0.05 * u))
-    g.add("MI_IJzer", bm_hull(pts))
+
+    def ring_x(u, r, zc):                                     # ring loodrecht op de loop (as in het u-z-vlak)
+        return [R(u - 0.05 * r * math.sin(2 * math.pi * k / SEG), r * math.cos(2 * math.pi * k / SEG),
+                  zc + r * math.sin(2 * math.pi * k / SEG)) for k in range(SEG)]
+
+    def zax(u):
+        return 0.9 + 0.05 * u
+    # loop: (u, straal) van achter naar voren
+    prof = [(-0.6, 0.15), (-0.6, 0.175), (-0.5, 0.185), (-0.47, 0.172), (-0.1, 0.16), (-0.07, 0.168), (-0.02, 0.168),
+            (0.01, 0.155), (0.6, 0.135), (0.63, 0.143), (0.68, 0.143), (0.71, 0.132), (1.28, 0.112), (1.33, 0.13),
+            (1.45, 0.128), (1.45, 0.055), (1.25, 0.05)]
+    g.add("MI_IJzer", _loft([ring_x(u, r, zax(u)) for u, r in prof], SEG, cap0=True, cap1=True))
+    # knop (cascabel) achteraan
+    g.add("MI_IJzer", bm_hull([R(-0.6 - d, rr * math.cos(a), zax(-0.6) + rr * math.sin(a)) for d, rr in
+                               ((0.0, 0.05), (0.06, 0.035), (0.1, 0.055), (0.15, 0.04)) for a in
+                               [2 * math.pi * k / 12 for k in range(12)]]))
+    # draaipennen (tappen) op u 0,25, dwars door de wangen
+    ut = 0.25
+    for sv in (-1, 1):
+        g.add("MI_IJzer", bm_hull([R(ut + 0.045 * math.cos(a), sv * v, zax(ut) + 0.045 * math.sin(a))
+                                   for v in (0.1, 0.26) for a in [2 * math.pi * k / 12 for k in range(12)]]))
+    # wangen: twee eiken planken, achter (staart) op de grond, voor onder de tappen uitgesneden
+    for sv in (-1, 1):
+        prof2 = [(-1.45, 0.02), (-1.45, 0.24), (0.05, zax(0.05) - 0.06), (0.17, zax(0.17) - 0.07),
+                 (0.33, zax(0.33) - 0.07), (0.5, zax(0.5) - 0.18), (0.55, 0.42), (0.3, 0.3), (-1.2, 0.02)]
+        g.add("MI_Eiken", bm_hull([R(u, sv * v, z) for v in (0.17, 0.25) for u, z in prof2]))
+        g.add("MI_IJzer", bm_box(*sorted((R(ut - 0.08, sv * 0.255, 0)[0], R(ut + 0.08, sv * 0.255, 0)[0])),
+                                 *sorted((R(ut - 0.08, sv * 0.255, 0)[1], R(ut + 0.08, sv * 0.262, 0)[1])),
+                                 zax(ut) + 0.03, zax(ut) + 0.06))       # tapdeksel
+    for u0, u1, z0, z1 in ((-1.25, -1.1, 0.06, 0.2), (-0.5, -0.38, 0.4, 0.52), (0.38, 0.5, 0.45, 0.6)):   # dwarsregels
+        g.add("MI_Eiken", bm_hull([R(u, v, z) for u in (u0, u1) for v in (-0.18, 0.18) for z in (z0, z1)]))
+    # as en wielen (spaken, naaf, velg met ijzeren band)
+    ua, za, rw = 0.25, 0.42, 0.42
+    g.add("MI_Eiken", bm_hull([R(ua + 0.06 * math.cos(a), v, za + 0.06 * math.sin(a))
+                               for v in (-0.56, 0.56) for a in [2 * math.pi * k / 10 for k in range(10)]]))
+    for sv in (-1, 1):
+        v0, v1 = sv * 0.36, sv * 0.47
+
+        def circ(r, v):
+            return [R(ua + r * math.cos(2 * math.pi * k / SEG), v, za + r * math.sin(2 * math.pi * k / SEG)) for k in range(SEG)]
+        # velg: ring tussen r 0,33 en 0,40 (als buis: buiten, voor, binnen, achter)
+        g.add("MI_Eiken", _loft([circ(0.40, v0), circ(0.40, v1), circ(0.33, v1), circ(0.33, v0), circ(0.40, v0)], SEG,
+                                cap0=False))
+        g.add("MI_IJzer", _loft([circ(rw, v0 + sv * 0.005), circ(rw, v1 - sv * 0.005), circ(0.40, v1 - sv * 0.005),
+                                 circ(0.40, v0 + sv * 0.005), circ(rw, v0 + sv * 0.005)], SEG, cap0=False))
+        g.add("MI_Eiken", bm_hull([R(ua + 0.1 * math.cos(a), v, za + 0.1 * math.sin(a))     # naaf
+                                   for v in (sv * 0.32, sv * 0.52) for a in [2 * math.pi * k / 12 for k in range(12)]]))
+        for k in range(10):                                                                  # spaken
+            a = 2 * math.pi * k / 10
+            ca, sa = math.cos(a), math.sin(a)
+            g.add("MI_Eiken", bm_hull([R(ua + rr * ca - t * sa, v, za + rr * sa + t * ca)
+                                       for rr in (0.09, 0.34) for t in (-0.022, 0.022)
+                                       for v in (sv * 0.39, sv * 0.44)]))
 
 
 def build_bolwerk():

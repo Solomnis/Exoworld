@@ -377,7 +377,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **M** Vierkante gaten in de kerktoren (46: steigergaten? te groot/te regelmatig).
       2026-11-27: steigergaten 10 cm i.p.v. 14, 12 cm diep, ~half zoveel (hattem_church.py). Nagefotografeerd: klein en
       onopvallend. Nog: onder de galmgaten donkere schaduwvlakken met schuine randen (boolean/vervorming) -> nakijken.
-- [ ] **M** Kanonnen zien er raar en onaf uit (48).
+- [x] **M** Kanonnen zien er raar en onaf uit (48).
+      **Klaar 2026-11-27:** `bus()` (hattem_gates_1535.py, ook gebruikt door dijkpoort_bolwerk.py) v2: ronde gegoten
+      loop (24 zijden) met versterkingsringen, mondingsverdikking, uitgeboorde monding en knop; draaipennen in twee
+      eiken wangen met dwarsregels; as en twee spaakwielen (10 spaken, naaf, velg, ijzeren band). As van de loop gelijk
+      gehouden (AEWCannon-monding klopt nog). Nagefotografeerd op beide bolwerken (`docs/lookdev/bus_v2.jpg`).
 - [x] **M** "Dit huis is leeg" (41; nummer in de lijst is 41, niet 39): huizen zonder inrichting nalopen.
       **Klaar 2026-11-27:** kleine huizen (< 2 m vloer na de deurstrook) kregen niets (006398) -> kist, kruk, bank of
       bedstee + NavLink; bewoonde huizen krijgen altijd een bedstee (zijmuur als de achtermuur een deur heeft). Bij het

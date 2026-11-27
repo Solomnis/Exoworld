@@ -4,6 +4,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 28): bussen gedetailleerd (feedback 26-11 (48))
+- `bus()` v2 met `_loft` (ringen -> buis); beide bolwerken opnieuw gegenereerd en geïmporteerd.
+
 ## 2026-11-27 — Sessie 45 (vervolg 27): trappen voorpoort (feedback 26-11 (6)(8))
 - Leuningen aan de open kant van de hoftrappen; looptests omhoog in orde.
 - Les: een trap van 0,9 m met een capsule van 0,84 m heeft geen ruimte voor iets dat botst (pijlers, leuning).
