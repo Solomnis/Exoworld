@@ -67,7 +67,77 @@ namespace
 
 UEWAppearanceComponent::UEWAppearanceComponent()
 {
-	PrimaryComponentTick.bCanEverTick = false;
+	// alleen tikken tijdens praten (Talk)
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
+}
+
+static TAutoConsoleVariable<float> CVarEWTalkMouth(TEXT("ew.TalkMouth"), 1.f,
+	TEXT("Sterkte van de mondbeweging bij praten (morphs jaw_open / lowerLipDepress); 0 = uit."));
+
+namespace EWTalkFace
+{
+	static const FName JawOpen(TEXT("head_lod0_mesh__jaw_open"));
+	// alleen een morph (het kaakbot blijft staan, dat zet RigLogic): de onderlip extra omlaag maakt de opening zichtbaar
+	static const FName LipL(TEXT("head_lod0_mesh__mouth_lowerLipDepress_left"));
+	static const FName LipR(TEXT("head_lod0_mesh__mouth_lowerLipDepress_right"));
+}
+
+void UEWAppearanceComponent::Talk(float Seconds)
+{
+	if (!SpawnedActor)
+	{
+		return;
+	}
+	if (!FaceMesh.IsValid())
+	{
+		TInlineComponentArray<USkeletalMeshComponent*> Meshes(SpawnedActor);
+		for (USkeletalMeshComponent* M : Meshes)
+		{
+			if (M && M->GetFName() == TEXT("Face"))
+			{
+				FaceMesh = M;
+				break;
+			}
+		}
+	}
+	if (!FaceMesh.IsValid())
+	{
+		return;
+	}
+	TalkLeft = FMath::Max(TalkLeft, Seconds);
+	SetComponentTickEnabled(true);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] %s praat %.1f s (mond via %s)"), *GetOwner()->GetName(), Seconds, *EWTalkFace::JawOpen.ToString());
+}
+
+void UEWAppearanceComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	USkeletalMeshComponent* Face = FaceMesh.Get();
+	TalkLeft -= DeltaTime;
+	TalkTime += DeltaTime;
+	if (!Face || TalkLeft <= 0.f)
+	{
+		if (Face)
+		{
+			Face->SetMorphTarget(EWTalkFace::JawOpen, 0.f);
+			Face->SetMorphTarget(EWTalkFace::LipL, 0.f);
+			Face->SetMorphTarget(EWTalkFace::LipR, 0.f);
+		}
+		TalkLeft = 0.f;
+		SetComponentTickEnabled(false);
+		return;
+	}
+	// lettergrepen (~4,5 per seconde) onder een langzamere woord-omhullende; korte stiltes tussen woorden
+	const float Syll = 0.5f + 0.5f * FMath::Sin(TalkTime * 2.f * PI * 4.5f);
+	const float Word = FMath::Clamp(0.55f + 0.6f * FMath::Sin(TalkTime * 2.f * PI * 0.8f + 1.3f), 0.f, 1.f);
+	const float Fade = FMath::Clamp(TalkLeft / 0.3f, 0.f, 1.f);
+	const float Open = Syll * Word * Fade;
+	// gewichten boven 1 (de morph alleen is klein zonder het kaakbot; nagemeten met ew.Praat cam): ew.TalkMouth
+	const float K = CVarEWTalkMouth.GetValueOnGameThread();
+	Face->SetMorphTarget(EWTalkFace::JawOpen, 1.6f * K * Open);
+	Face->SetMorphTarget(EWTalkFace::LipL, 1.2f * K * Open);
+	Face->SetMorphTarget(EWTalkFace::LipR, 1.2f * K * Open);
 }
 
 USkeletalMeshComponent* UEWAppearanceComponent::GetOwnerMesh() const
@@ -635,3 +705,34 @@ static struct FEWBodyLODHook
 		CVarEWNPCBodyLOD->SetOnChangedCallback(FConsoleVariableDelegate::CreateStatic(&EWOnBodyLODChanged));
 	}
 } GEWBodyLODHook;
+
+// ew.Praat [seconden=4]: laat de speler "praten" (mondbeweging, zonder ondertitel) - om de mond te testen
+static FAutoConsoleCommandWithWorldAndArgs GEWPraatCommand(
+	TEXT("ew.Praat"),
+	TEXT("ew.Praat [seconden=4] [cam] - mondbeweging van de speler (zoals bij een ondertitel van een NPC); cam: camera voor het gezicht."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* P = PC ? PC->GetPawn() : nullptr;
+		UEWAppearanceComponent* App = P ? P->FindComponentByClass<UEWAppearanceComponent>() : nullptr;
+		if (App)
+		{
+			App->Talk(Args.Num() && Args[0].IsNumeric() ? FCString::Atof(*Args[0]) : 4.f);
+		}
+		if (P && Args.Contains(TEXT("cam")))
+		{
+			// losse camera 85 cm recht voor het gezicht (speler zichtbaar; een eerdere ew.Cam verborg hem)
+			P->SetActorHiddenInGame(false);
+			TArray<AActor*> Attached;
+			P->GetAttachedActors(Attached, true, true);
+			for (AActor* A : Attached)
+			{
+				A->SetActorHiddenInGame(false);
+			}
+			const FVector F = P->GetActorForwardVector();
+			const FVector At = P->GetActorLocation() + F * 85.f + FVector(0.f, 0.f, 68.f);
+			const float Yaw = (-F).Rotation().Yaw;
+			PC->ConsoleCommand(FString::Printf(TEXT("ew.Cam %.0f %.0f %.0f -3 %.0f 28 show"), At.X, At.Y, At.Z, Yaw));
+		}
+	}));
+

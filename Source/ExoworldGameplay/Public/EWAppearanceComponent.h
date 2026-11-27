@@ -83,6 +83,13 @@ public:
 	/** Elke frame aanroepen (NPC's): bij detail 1-2 kiest dit per frame animatie-update of interpolatie (ew.NPCAnimInterp). */
 	void TickAnimRate(float DeltaSeconds);
 
+	/** Praten (2026-11-27, feedback 2026-11-26 (34) "de mond beweegt niet bij praten"): Seconds lang de kaak in een
+	 *  lettergreepritme open/dicht via de morphtarget jaw_open van het MetaHuman-gezicht (UEWSubtitleSubsystem roept dit
+	 *  aan voor de spreker van een ondertitel). */
+	void Talk(float Seconds);
+
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
 	/** Het gespawnde uiterlijk (MetaHuman-actor) en het lichaam daarin; nullptr bij de mannequin. */
 	AActor* GetSpawnedActor() const { return SpawnedActor; }
 	USkeletalMeshComponent* GetBodyComponent() const { return BodyComponent; }
@@ -144,4 +151,8 @@ private:
 	bool bCapturedOriginals = false;
 	EVisibilityBasedAnimTickOption OriginalTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPose;
 	float OriginalTickInterval = 0.f;
+
+	float TalkLeft = 0.f;
+	float TalkTime = 0.f;
+	TWeakObjectPtr<USkeletalMeshComponent> FaceMesh;
 };

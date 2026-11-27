@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 32): mond beweegt bij praten (feedback 26-11 (34))
+- Morph-gebaseerde mondbeweging bij ondertitels; `ew.Praat`, `ew.TalkMouth`, `ew.CamNPC ... [hoogte]`.
+- Les: `OverrideCurveValue` werkt pas na de evaluatie (RigLogic draait ervoor) -> morphs via SetMorphTarget; `ew.Cam`
+  verbergt de speler (ook later met `show`): eerst zichtbaar maken.
+
 ## 2026-11-27 — Sessie 45 (vervolg 31): haard gebruiken, pot met porties (feedback 26-11 (25)(27))
 - `AEWHearth` + `ew.Haard`; NPC's eten uit de pot; bijvullen per dag.
 

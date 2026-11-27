@@ -354,7 +354,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       stoofpot (was een open schil). Nagefotografeerd. Was laten bewegen bij aanraken (22) staat bij "door dingen lopen".
 **M — NPC's:**
 - [ ] **M** Handen in de animaties staan niet goed en daardoor ogen bewegingen en lopen onnatuurlijk (31, 32).
-- [ ] **M** Mond beweegt niet bij praten (34): lipsync/kaakbeweging bij ondertitels.
+- [x] **M** Mond beweegt niet bij praten (34): lipsync/kaakbeweging bij ondertitels.
+      **v1 2026-11-27:** bij elke ondertitel zoekt UEWSubtitleSubsystem de spreker (SpeakerName, dichtst bij de speler) en
+      laat UEWAppearanceComponent::Talk de mond in een lettergreepritme (4,5/s onder een woord-omhullende) bewegen via de
+      MetaHuman-morphs `jaw_open` + `mouth_lowerLipDepress_left/right` (gewichten 1,6/1,2, `ew.TalkMouth`); het kaakbot
+      zelf beweegt niet (dat zet RigLogic). Nagemeten met `ew.Praat [s] cam` (camera voor het gezicht van de speler):
+      lippen gaan zichtbaar open/dicht (`docs/lookdev/mond_praten_v1.jpg`). Nog ❓: echte visemen uit de tekst, het
+      kaakbot via een gezichts-AnimBP (curve CTRL_expressions_jawOpen), alleen LOD0 (verder weg geen beweging).
+      Ook: `ew.CamNPC` kreeg een 5e argument (richthoogte, 70 = gezicht).
 - [x] **M** Kramers blijven handgebaren maken terwijl ze niets zeggen (35): verkoop-lussen rustiger, gebaren alleen bij
       een praatje/klant. **Klaar 2026-11-27:** VERKOPEN_ANIMS = armen over elkaar + waren schikken (pak op/zet neer);
       praatgebaren alleen via MaybeServe/MaybeChat. Nagefotografeerd (Marktvrouw gevolgd).

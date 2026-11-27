@@ -1,4 +1,8 @@
 #include "EWSubtitleSubsystem.h"
+#include "GameFramework/Pawn.h"
+#include "EngineUtils.h"
+#include "EWFeelingsComponent.h"
+#include "EWAppearanceComponent.h"
 
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Blueprint/WidgetTree.h"
@@ -164,6 +168,30 @@ void UEWSubtitleSubsystem::ShowNext()
 	const FQueuedLine Entry = Queue[0];
 	Queue.RemoveAt(0);
 	bShowing = true;
+	// mond van de spreker laten bewegen (2026-11-27, feedback 2026-11-26 (34)): het personage met deze SpeakerName dat het
+	// dichtst bij de speler is
+	if (!Entry.Speaker.IsEmpty())
+	{
+		const APlayerController* PC = World->GetFirstPlayerController();
+		const FVector From = PC && PC->GetPawn() ? PC->GetPawn()->GetActorLocation() : FVector::ZeroVector;
+		UEWAppearanceComponent* Best = nullptr;
+		double BestD = 4000.0 * 4000.0;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			const UEWFeelingsComponent* F = It->FindComponentByClass<UEWFeelingsComponent>();
+			UEWAppearanceComponent* App = It->FindComponentByClass<UEWAppearanceComponent>();
+			const double D = FVector::DistSquared(It->GetActorLocation(), From);
+			if (F && App && D < BestD && F->SpeakerName.EqualTo(Entry.Speaker))
+			{
+				Best = App;
+				BestD = D;
+			}
+		}
+		if (Best)
+		{
+			Best->Talk(Entry.Duration * 0.85f);
+		}
+	}
 
 	if (UEWSubtitleWidget* Shown = EnsureWidget())
 	{

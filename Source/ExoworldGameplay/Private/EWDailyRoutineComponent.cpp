@@ -2204,7 +2204,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 // op te zoeken. Zet de (verborgen) speler vlakbij, zodat World Partition en de NPC-LOD daar volledig detail geven.
 static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
 	TEXT("ew.CamNPC"),
-	TEXT("ew.CamNPC <naamdeel> [afstand cm=320] [hoek graden=35] [fov=50] - losse camera schuin voor de NPC (via ew.Cam), speler ernaast."),
+	TEXT("ew.CamNPC <naamdeel> [afstand cm=320] [hoek graden=35] [fov=50] [hoogte cm=20] - losse camera schuin voor de NPC (via ew.Cam), speler ernaast."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		if (Args.Num() < 1)
@@ -2225,7 +2225,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
 			const float Dist = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 320.f;
 			const float Angle = Args.Num() > 2 ? FCString::Atof(*Args[2]) : 35.f;
 			const float Fov = Args.Num() > 3 ? FCString::Atof(*Args[3]) : 50.f;
-			const FVector Target = It->GetActorLocation() + FVector(0.f, 0.f, 20.f);   // borsthoogte (capsulemidden + 20)
+			// borsthoogte (capsulemidden + 20); 5e argument: andere hoogte (70 = gezicht, 2026-11-27 voor de mondtest)
+			const float Up = Args.Num() > 4 ? FCString::Atof(*Args[4]) : 20.f;
+			const FVector Target = It->GetActorLocation() + FVector(0.f, 0.f, Up);
 			FCollisionQueryParams Query(SCENE_QUERY_STAT(EWCamNPC), false, *It);
 			if (const APlayerController* PCQ = World->GetFirstPlayerController())
 			{
