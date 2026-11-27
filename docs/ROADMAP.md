@@ -7,8 +7,9 @@
 
 ## 1. Visie in één alinea
 
-Een realistische, verhaalgedreven RPG. De speler is een mens uit de 16e eeuw: geen held met
-superkrachten, maar iemand met de kennis, het geloof en de angsten van zijn tijd. Een scheur in het
+Een realistische, verhaalgedreven RPG. De speler is een mens uit de 16e eeuw: geen geboren held,
+maar iemand met de kennis, het geloof en de angsten van zijn tijd. Zijn magie en bijzondere krachten moet hij
+leren, op een verborgen magieschool met docenten en medeleerlingen *(gebruiker 2026-11-27)*. Een scheur in het
 universum verbindt zijn wereld met 2026. Fragmenten van de moderne wereld lekken zijn tijd binnen, en
 zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrijpen en te herstellen.
 
@@ -145,6 +146,25 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 - [x] Blender-MCP (live) onderzoeken voor interactief modelleren naast headless Blender (zie §6).
   *(2026-11-06: `docs/research/BLENDER_MCP.md`. Advies: later, en dan de officiële Blender Lab-server (5.1+), alleen
   voor schetsen/controleren; generators blijven de bron. Willekeurige Python -> nooit op de allow-lijst.)*
+
+### Feedback van de gebruiker 2026-11-27 (16 screenshots, `Saved/Feedback/2026-11-27/lijst.md`) — na de lopende punten
+Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
+**H:**
+- [ ] **H** Deuren open en dicht kunnen doen (4, 6, 8, 13): **standaard dicht**, alleen open als iemand (speler of NPC)
+      naar binnen of buiten wil; ook achterdeuren en de deurtjes in de poort. -> deurblad als EWDoor-achtig onderdeel
+      van de bouwset (scharnier, open/dicht, botsing alleen dicht), NPC's openen bij hun NavLink. Vervangt de huidige
+      "voordeuren 92 graden open zonder botsing" (ew.KitDoorCollision).
+- [ ] **H** Nog door muren kijken bij sommige huizen (12) en een muur die doorloopt (9) -> plekken nalopen.
+- [ ] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
+      (Lumen-instellingen, oogaanpassing, eventueel binnenlicht/haardgloed), meten met de rondgang.
+- [ ] **H** Ramen: van binnen nog niet naar buiten kunnen kijken (7) -> glas-in-lood doorzichtiger / ruiten.
+- [ ] **H** De smid vliegt (5) -> regressie van "laatste stukje naar de werkplek" (SetActorLocation met de Z van de
+      capsule op een verhoging?) -> direct nakijken.
+**M:**
+- [ ] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
+      hoort bij de interactie-punten van 2026-11-26).
+- [ ] **M** Stuk steen loopt over de trap (3, Dijkpoort-hofje); het hek sluit niet mooi aan op het poortje (16).
+- [ ] **M** Handen van de vrouwenmodellen kloppen nog steeds niet (14; zie handen 31/32 van 2026-11-26).
 
 ### Feedback van de gebruiker 2026-11-26 (52 screenshots, `Saved/Feedback/2026-11-26/lijst.md`) — eerst doen
 Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
@@ -2614,6 +2634,21 @@ Het technische hart van het spel.
       fantasy-twist. Zwaar en geloofwaardig in animatie, vloeiend in besturing
 - [ ] **Magiesysteem:** spreukenscholen, mana/energie, combinaties van wapen + magie.
       Verbonden met de breuk (zie `WORLD.md`)
+- [ ] *(toegevoegd door de gebruiker 2026-11-27)* **Magie en de magieschool** (eerst een ontwerpdocument
+      `docs/design/MAGIE_SCHOOL.md`, dan bouwen; past op het fundament van 1535: *alles wat niet magisch is, voelt echt*):
+      - [ ] **Ontwerp:** soorten magie en superkrachten (bijv. elementen, licht/schaduw, kracht/snelheid, zien door de
+            breuk), hoe je ze leert (lessen, oefenen, boeken, meester-leerling), kosten (energie, vermoeidheid, risico),
+            wat de wereld ervan vindt (Getuigensysteem: ketterij-gevaar in 1535, wonder of truc in 2026).
+      - [ ] **De school:** een verborgen school in of bij Hattem ❓ (voorstel: achter de gevel van de Latijnse school of in
+            een verlaten klooster/kapel, met een verborgen ingang), met lokalen, bibliotheek, oefenplaats en slaapzaal;
+            als bouwset zoals de huizen.
+      - [ ] **Docenten:** 3-5 vaste NPC's (elk een vak), met dagritme (lessen, eten, studeren), eigen stem en karakter
+            (gevoelens/zinnenbank), en een rol in de quests.
+      - [ ] **Leerlingen:** 10-20 NPC's van verschillende leeftijden en standen, met roosters (les, oefenen, pauze,
+            ruzie/vriendschap), die de speler leren kennen (relaties/reputatie), en met wie je samen oefent.
+      - [ ] **Lessen als gameplay:** een les = korte opdracht (een spreuk leren en goed uitvoeren), toetsen, rangen.
+      - [ ] **Eerste spreuk speelbaar** (prototype op L_Proving_Flat): animatie, VFX (Niagara), effect, energie, en de
+            reactie van NPC's die het zien.
 - [ ] **Getuigensysteem v1:** waarnemen → herinnering → reactie per tijdperk → verspreiding van
       nieuws → reputatie (1535: per stad; 2026: "online bekendheid")
 - [ ] **Vaardighedenboom** per discipline (wapens, magie, reizen/overleven, kennis)
@@ -2766,6 +2801,10 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 **Jeremy** (man, 23, reiziger uit de omgeving van Zwolle) · derde persoon · fantasy-gevecht ·
 realistisch 1535 met magie, skills en fantasy-architectuur · **magie werkt ook in 2026**, en NPC's
 reageren er per tijdperk anders op · private GitHub-repo.
+
+**Besloten (gebruiker 2026-11-27):** magie en superkrachten horen in het spel, met een **magieschool** waar de speler ze
+leert, met **docenten en leerlingen** (zie fase 6 "Magie en de magieschool"). De visieregel "geen held met superkrachten"
+is daarom "geen geboren held: krachten leer je" geworden.
 
 **Nog open (geen haast):**
 1. Jeremy's achtergrond: geboorteplek, familie, waarom hij reist.
