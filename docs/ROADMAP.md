@@ -242,7 +242,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **M** Zitten op bankje (11) en krukje (24); de haard gebruiken (25: warmen, koken); eten uit de pot met animatie
       en een pot die leger wordt als speler/NPC's eten (27); vis kopen (33: kopen van kramers in het algemeen); praten
       met NPC's (40: nu alleen poortwachter/tolgaarder); de poortwachter reageert niet als je de tol niet betaalt (7).
-- [ ] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
+- [x] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
+      **Klaar 2026-11-27:** het putwater lag op -1,0 m, onder het landschap dat door de put loopt -> +0,15 m (0,75 m
+      onder de rand); MI_Pekel blauwgroen en glanzend (put en trog lezen nu als water); ketel in de schouw kreeg een laag
+      stoofpot (was een open schil). Nagefotografeerd. Was laten bewegen bij aanraken (22) staat bij "door dingen lopen".
 **M — NPC's:**
 - [ ] **M** Handen in de animaties staan niet goed en daardoor ogen bewegingen en lopen onnatuurlijk (31, 32).
 - [ ] **M** Mond beweegt niet bij praten (34): lipsync/kaakbeweging bij ondertitels.
@@ -253,6 +256,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 **M — gebouwen en dingen die onaf zijn:**
 - [ ] **M** Huis bij de brug (Dijkpoort-buiten): hout steekt door het raam, het raam is niet doorzichtig (2); de
       houtopslag aan de zijkant heeft geen deur (3); de slagboom staat verkeerd gedraaid (4).
+      2026-11-27 (4) nagekeken van bovenaf: de boom ligt open langs het begin van de weg (paal bij het veldeinde van de
+      brug). ❓ Vraag aan de gebruiker wat er verkeerd is: dicht over de weg (tol) of aan de andere kant?
 - [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
 - [ ] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
 - [x] **M** Glas-in-lood in de waterbak (9: verkeerd materiaal op het water van de drinkbak). **Klaar 2026-11-27:** de

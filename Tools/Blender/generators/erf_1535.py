@@ -848,7 +848,9 @@ def putwip():
         t0 = a0 + TAU * k / 8 + 0.006
         t1 = a0 + TAU * (k + 1) / 8 - 0.006
         a.add("MI_Zandsteen", og.sweep_block(rng, prof, t0, t1, steps=4, center=(wx, 0, 0), wear=0.004), uv="box")
-    a.add("MI_Pekel", disc((wx, 0), 0.56, 0.56, -1.0, seg=24), "zacht", uv="box")
+    # water op +0,15 m, 0,75 m onder de rand (feedback 23 "geen water in de put": het water lag op -1,0 m, maar het
+    # landschap loopt door de put heen op maaiveldhoogte en dekte het af)
+    a.add("MI_Pekel", disc((wx, 0), 0.56, 0.56, 0.15, seg=24), "zacht", uv="box")
     a.ucx(bm_hull([(wx + 0.77 * math.cos(TAU * k / 10), 0.77 * math.sin(TAU * k / 10), z) for k in range(10) for z in (0.0, 0.9)]))
     # gaffelpaal met pen
     px, pz = 1.0, 3.55

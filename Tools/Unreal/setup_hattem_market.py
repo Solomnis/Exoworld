@@ -112,7 +112,7 @@ MATERIALS = {
     "MI_VisRug": ("MI_Linnen", (0.07, 0.12, 0.20), 0.42, 0.15),
     # tegel 0,03 (was 1,0): het weefsel van linnen op 1 m gaf ruitjes van ~8 cm op het water van troggen/kuipen
     # ("glas-in-lood in de waterbak", feedback 9, 2026-11-27); zo fijn wordt het een egaal, glanzend wateroppervlak
-    "MI_Pekel": ("MI_Linnen", (0.09, 0.094, 0.106), 0.15, 0.03),
+    "MI_Pekel": ("MI_Linnen", (0.16, 0.21, 0.21), 0.05, 0.03),   # blauwgroen glanzend: put las als donkere aarde (23)
     "MI_Koper": ("MI_IJzer", (1.65, 1.10, 0.55), 0.6, 1.0),
     "MI_Glazuur": ("MI_Aardewerk", (0.95, 0.82, 0.38), 0.35, 1.0),
     # kleed op de grond (stap 7a, 2026-11-20): MI_Linnen las als wit papier op de keien -> gebruikt, grauw grijsbruin
