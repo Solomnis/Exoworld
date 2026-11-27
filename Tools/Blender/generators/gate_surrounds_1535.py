@@ -83,14 +83,40 @@ def waakhuis():
             a.add("MI_IJzer", bm_box(lx + dx - 0.01, lx + dx + 0.01, ly + dy - 0.01, ly + dy + 0.01, lz - 0.12, lz + 0.18))
     a.add("MI_Linnen", bm_box(lx - 0.085, lx + 0.085, ly - 0.085, ly + 0.085, lz - 0.1, lz + 0.16))   # hoornen ruitjes
     a.add("MI_IJzer", bm_box(lx - 0.1, lx + 0.1, ly - 0.1, ly + 0.1, lz - 0.14, lz - 0.1))
-    # brandhout tegen de zijgevel: stapel blokken (achtkant, ~0,6 m lang langs Y)
-    for k in range(9):
+    # houtschuurtje tegen de zijgevel (2026-11-27, feedback 2026-11-26 (3) "de houtopslag aan de zijkant dient nergens voor
+    # omdat daar geen deur staat"): lage aanbouw x1..x1+1,0, y 0,3..2,9 met een lessenaardakje (riet) en een plankendeurtje
+    # aan de wegkant (-Y); binnen ligt het brandhout opgestapeld, een paar blokken liggen nog buiten.
+    sx0, sx1, sy0, sy1, sh0, sh1 = x1, x1 + 1.0, 0.3, 2.9, 1.95, 1.45          # dak hoog tegen het huis, laag buiten
+    a.add("MI_Baksteen_Klein", bm_box(sx0, sx1 + 0.05, sy0 - 0.05, sy1 + 0.05, -0.6, 0.15))   # voet
+    for yy in (sy0, sy1 - 0.06):                                                # kopse wanden (planken)
+        a.add("MI_HoutGrijs", bm_hull([(x, y, z) for y in (yy, yy + 0.06) for x, z in
+                                        ((sx0, 0.15), (sx1, 0.15), (sx1, sh1), (sx0, sh0))]))
+    a.add("MI_HoutGrijs", bm_box(sx1 - 0.06, sx1, sy0, sy1, 0.15, sh1))          # buitenwand
+    for yy in (sy0 + 0.03, sy1 - 0.03):                                          # hoekstijlen
+        a.add("MI_Eiken", bm_box(sx1 - 0.09, sx1 + 0.01, yy - 0.05, yy + 0.05, 0.15, sh1))
+    a.add("MI_Riet", bm_hull([(x, y, z) for y in (sy0 - 0.15, sy1 + 0.15) for x, z in
+                              ((sx0, sh0 + 0.05), (sx1 + 0.25, sh1 - 0.08), (sx1 + 0.25, sh1 + 0.08), (sx0, sh0 + 0.25))]))
+    # deurtje in de kopse wand aan de wegkant (y = sy0), dicht: planken met twee klampen en een houten klink
+    dx0, dx1 = sx0 + 0.15, sx1 - 0.15
+    a.add("MI_Eiken", bm_box(dx0, dx1, sy0 - 0.04, sy0 + 0.01, 0.2, 1.4))
+    for z in (0.35, 1.2):
+        a.add("MI_Eiken", bm_box(dx0 + 0.03, dx1 - 0.03, sy0 - 0.07, sy0 - 0.04, z, z + 0.08))
+    a.add("MI_IJzer", bm_box(dx1 - 0.13, dx1 - 0.06, sy0 - 0.09, sy0 - 0.07, 0.8, 0.86))
+    for z in (0.4, 1.15):                                                       # hengsels aan de huiskant
+        a.add("MI_IJzer", bm_box(dx0 - 0.02, dx0 + 0.3, sy0 - 0.08, sy0 - 0.065, z, z + 0.035))
+    # brandhout: binnen gestapeld tot onder het dak (door de kieren nauwelijks te zien), drie blokken voor het deurtje
+    for k in range(6):
         r = 0.07 + rng.uniform(-0.015, 0.02)
-        y = 0.6 + rng.uniform(-0.05, 0.05)
-        cx = x1 + 0.12 + r + (k % 3) * 0.17
-        z = 0.08 + (k // 3) * 0.15
-        a.add("MI_Eiken", bm_hull([(cx + r * math.cos(q), yy, z + r * math.sin(q))
-                                   for q in [i * math.pi / 4 for i in range(8)] for yy in (y, y + 0.6)]))
+        y = sy0 + 0.25 + (k % 2) * 1.0
+        cx = sx0 + 0.25 + (k // 2) * 0.22
+        a.add("MI_Eiken", bm_hull([(cx + r * math.cos(q), yy, 0.22 + r + r * math.sin(q))
+                                   for q in [i * math.pi / 4 for i in range(8)] for yy in (y, y + 0.9)]))
+    for k in range(3):
+        r = 0.07 + rng.uniform(-0.01, 0.02)
+        cx = sx0 + 0.3 + k * 0.17
+        a.add("MI_Eiken", bm_hull([(cx + r * math.cos(q), yy, r + r * math.sin(q) - 0.02)
+                                   for q in [i * math.pi / 4 for i in range(8)] for yy in (sy0 - 0.9, sy0 - 0.35)]))
+    a.ucx(bm_box(sx0, sx1 + 0.05, sy0 - 0.05, sy1 + 0.05, -0.6, sh1))
     a.ucx(bm_box(x0 - 0.05, x1 + 0.05, y0, y1 + 0.05, -0.6, eave))
     a.ucx(bm_hull([(x, y, z) for x in (x0 - 0.3, x1 + 0.3) for y, z in ((y0 - 0.45, eave - 0.3), (y1 + 0.45, eave - 0.3),
                                                                      ((y0 + y1) / 2, ridge))]))
