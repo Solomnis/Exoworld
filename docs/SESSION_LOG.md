@@ -10,6 +10,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Deurbladen met botsing geprobeerd (EWModularBuilding): avondtest 17-19.30 uur -> 11x "zit vast" tegen 1x zonder;
   met de deur op 92 graden nog 5x. Blad staat niet in de navmesh en alle voordeuren staan open -> standaard uit
   (`ew.KitDoorCollision`), 92 graden open gehouden.
+- Feedback 21/36/47: botsingsvormen dekten wasgoed en hoefstal niet; (47) was de poortvoet dwars door de doorgang.
+- Testgereedschap: `ew.ShotLoaded` (wacht op World Partition; opnames ver van de speler misten gebouwen, en
+  `GEngine->Exec` ving de editorviewport) en `ew.WalkTest x y z yaw s label` (speler loopt rechtuit, logt afstand).
 
 ## 2026-11-26 — Sessie 45 (vervolg 15): controle lichtlek
 - `Tools/Unreal/audit_light.py`: per huis punten binnen (alleen als een lijn omhoog het eigen dak raakt en 7 van 8

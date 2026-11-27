@@ -164,7 +164,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       staan nu 92 graden open (plat tegen de muur). Hoefstal (36), wasgoed (21), lage muur (47): de meshes hadden wel
       botsing, maar de UCX-vormen dekten dat deel niet -> hoefstal: 2 wanden in de huis-collision (`c.extra_coll`);
       wasgoed: wand onder de lijn; (47) was de tufstenen poortvoet die dwars door de poortopening liep (ook visueel
-      fout) -> nu onderbroken bij de doorgang. Nog in beeld nalopen na import.
+      fout) -> nu onderbroken bij de doorgang. **Getest met `ew.WalkTest` (nieuw):** poort: 18,6 m vrij naar buiten;
+      wasgoed: na 2,4 m tegengehouden; hoefstal dwars: tegengehouden (vrij lopen ter controle 300 cm/s).
 - **Testgereedschap 2026-11-27:** opnames ver van de speler misten gebouwen (World Partition laadt rond de camera,
   dat duurt 5-20 s; na `ew.Cam` + 3 s stond de Nieuwstadpoort er niet) en `HighResShot` via `GEngine->Exec` ving soms
   de editorviewport (het "extra beginbeeld" in elke reeks). Nieuw: `ew.ShotLoaded [max_s]` wacht op World Partition
@@ -199,8 +200,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       de 16 huizen uit docs/audit/licht_<datum>.md nalopen.
 - [ ] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
       vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
-- [ ] **H** Door dingen heen lopen: de hoefstal/travalje bij de smidse (36), handdoeken/was aan de lijn (21: ook geen
-      beweging), de borstwering (47). -> collision op props, wasgoed als doek (cloth) of in elk geval botsen.
+- [x] **H** Door dingen heen lopen: de hoefstal/travalje bij de smidse (36), handdoeken/was aan de lijn (21: ook geen
+      beweging), de borstwering (47). **Klaar 2026-11-27** (zie controle (c)); was laten bewegen bij aanraken nog open. -> collision op props, wasgoed als doek (cloth) of in elk geval botsen.
 - [ ] **H** De hoogtekaart (AHN, nu) bevat moderne autowegen/dijklichamen buiten de stad (50): voor 1535 wegpoetsen.
 - [ ] **H** Een weg loopt door het water (1).
 **M — interactie die de speler verwacht:**

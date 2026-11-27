@@ -116,6 +116,62 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 	}));
 
 /**
+ * ew.WalkTest <x> <y> <z> <yaw> [seconden] [label] (2026-11-27, afspraak "testen als speler"): zet de speler op (x, y, z),
+ * kijkrichting yaw, en laat hem zoveel seconden (standaard 3) rechtuit lopen. Logt hoe ver hij kwam; botst hij ergens
+ * tegen, dan is de afstand veel kleiner dan loopsnelheid x tijd. Zo is "kan ik hier doorheen lopen?" te meten.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWWalkTestCommand(
+	TEXT("ew.WalkTest"),
+	TEXT("ew.WalkTest <x> <y> <z> <yaw> [seconden=3] [label] - speler loopt rechtuit; logt de afgelegde afstand."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+		if (!Pawn || Args.Num() < 4)
+		{
+			return;
+		}
+		const FVector Start(FCString::Atod(*Args[0]), FCString::Atod(*Args[1]), FCString::Atod(*Args[2]));
+		const float Yaw = FCString::Atof(*Args[3]);
+		const float Dur = Args.Num() > 4 ? FCString::Atof(*Args[4]) : 3.f;
+		const FString Label = Args.Num() > 5 ? Args[5] : TEXT("");
+		Pawn->TeleportTo(Start, FRotator(0.f, Yaw, 0.f));
+		PC->SetControlRotation(FRotator(0.f, Yaw, 0.f));
+		TWeakObjectPtr<APawn> WeakPawn(Pawn);
+		TSharedRef<float> T = MakeShared<float>(0.f);
+		const FVector Dir = FRotator(0.f, Yaw, 0.f).Vector();
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([WeakPawn, T, Dur, Dir, Label](float Dt)
+		{
+			APawn* P = WeakPawn.Get();
+			if (!P)
+			{
+				return false;
+			}
+			*T += Dt;
+			if (*T < 0.5f)                                  // eerst landen
+			{
+				return true;
+			}
+			static TMap<FString, FVector> StartAt;
+			if (!StartAt.Contains(Label))
+			{
+				StartAt.Add(Label, P->GetActorLocation());
+			}
+			if (*T < Dur + 0.5f)
+			{
+				P->AddMovementInput(Dir, 1.f);
+				return true;
+			}
+			const FVector A = StartAt.FindAndRemoveChecked(Label);
+			const FVector B = P->GetActorLocation();
+			const float Along = FVector::DotProduct(B - A, Dir);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] WalkTest %s: %.0f cm rechtuit in %.1f s (%.0f cm/s), eind %s"), *Label, Along, Dur,
+				Along / FMath::Max(Dur, 0.1f), *B.ToString());
+			return false;
+		}));
+	}));
+
+/**
  * ew.ShotLoaded [max_s] (2026-11-27): screenshot (HighResShot 1) pas als World Partition rond de camera klaar is met
  * laden (minimaal 1 s, hooguit max_s = 30 s), plus 1,5 s voor textures/Nanite. Aanleiding: na ew.Cam ver van de speler
  * stond de Nieuwstadpoort na 4 s nog niet in beeld (pas na ~20 s) - opnames van verre plekken misten gebouwen.
