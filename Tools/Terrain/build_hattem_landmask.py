@@ -43,6 +43,10 @@ NWB_URL = ("https://service.pdok.nl/rws/nwbwegen/wfs/v1_0?service=WFS&version=2.
            "&typeName=wegvakken&bbox=200000,497699,202541,499732,urn:ogc:def:crs:EPSG::28992"
            "&outputFormat=application/json&srsName=EPSG:28992&count=5000")
 SIZE = 4096
+DIJKPOORT_RD = (201381.4, 498874.0)
+DIJKPOORT_CUT = 100.0          # m: binnen deze afstand de NWB-Geldersedijk weglaten (begin K1 ligt op ~100 m)
+# veldeinde van Brug_Dijkpoort (bridges.json, ~201381,498915) + aanloop -> begin Gelderse Dijk (DIKES_1535 K1, 201360,498975)
+DIJKPOORT_LINK = [(201382.0, 498930.0), (201372.0, 498952.0), (201360.0, 498975.0), (201330.0, 499010.0)]
 
 # Wegen met een oude loop of een naam die in de bronnen voorkomt (Hoenwaard, Hoopjes, Veen, Gaedsbergh, veer...)
 OLD_ROADS = {"Geldersedijk": 4.0, "Dorpsweg": 4.0, "Hoenwaardseweg": 3.5, "Hessenweg": 4.0, "Molecaten": 3.0,
@@ -274,7 +278,19 @@ def main():
         used.add(name)
         g = f["geometry"]
         for line in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]):
+            if name == "Geldersedijk":
+                # 2026-11-27 (feedback 1 "er loopt een weg door het water"): de NWB-lijn kruist bij de Dijkpoort de gracht
+                # 30-50 m naast de brug (moderne aansluiting). Daar weglaten; DIJKPOORT_LINK verbindt brug en dijk.
+                line = [q for q in line if math.dist(q[:2], DIJKPOORT_RD) > DIJKPOORT_CUT]
+                if len(line) < 2:
+                    continue
             rd.line([px(p[0], p[1]) for p in line], fill=255, width=int(round(OLD_ROADS[name])))
+    rd.line([px(x, y) for x, y in DIJKPOORT_LINK], fill=255, width=4)
+    # oude wegen niet het water in (een beek doorwaden mag: het spoor stopt aan beide oevers)
+    _wm = np.load(T / "water_mask.npy")
+    _wm = np.asarray(Image.fromarray((ndimage.binary_dilation(_wm, iterations=2) * 255).astype(np.uint8)).resize((W, H)))
+    roads = Image.fromarray(np.where(_wm > 127, 0, np.asarray(roads)).astype(np.uint8))
+    rd = ImageDraw.Draw(roads)
     # Doorgang en aanloop van elke poort (2026-11-14, roadmap "pad van de brug naar de poort"): eerst een ronde vlek van
     # 18 m (donkere cirkels voor de poorten). Nu een strook van 4 m: 10 m binnen de poort, door de poort, naar het
     # stadseinde (A) van elke brug die in het verlengde ligt, en vanaf het andere einde (B) nog 15 m het veld in.

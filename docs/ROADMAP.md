@@ -220,7 +220,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       omlaag; oude dijken K1-K3, Dijkpoort en stad +30 m niet aangeraakt), landschap bijgewerkt
       (update_hattem_heights.py), begroeiing opnieuw. Nagefotografeerd: plek 50 is nu een karrenspoor op het maaiveld.
       Rest: 2 ruggen ~30 m naast het oude kanaal (andere kade) en rechte perceelsloten -> L, later nalopen.
-- [ ] **H** Een weg loopt door het water (1).
+- [x] **H** Een weg loopt door het water (1). **Klaar 2026-11-27:** de NWB-lijn van de Geldersedijk kruiste bij de
+      Dijkpoort de gracht 30-50 m naast de brug (moderne aansluiting). In landmask + groundmask3 binnen 100 m van de poort
+      weggelaten; nieuwe verbinding brug -> begin Gelderse Dijk (DIJKPOORT_LINK). Oude wegen stoppen nu aan de oever
+      (beken Molecaten/Eijerdijk = doorwaadbare plaats). Nagefotografeerd. Nog: een houtwal kruist de dijkweg ~60 m
+      noordwest van de brug (L).
 **M — interactie die de speler verwacht:**
 - [ ] **M** Zitten op bankje (11) en krukje (24); de haard gebruiken (25: warmen, koken); eten uit de pot met animatie
       en een pot die leger wordt als speler/NPC's eten (27); vis kopen (33: kopen van kramers in het algemeen); praten
