@@ -88,8 +88,12 @@ def gable(g, L, W, xg, out, ridge, z_hip, rng, deel, dw=3.4):
     het wolfeind. deel=True: grote deeldeuren met bovendorpel en middenstijl."""
     hw = W / 2
     x0, x1 = (xg - POST, xg) if out > 0 else (xg, xg + POST)
-    g.add("MI_Tufsteen", bm_box(x0 - 0.08, x1 + 0.08, -hw - 0.1, hw + 0.1, -0.6, STONE))
-    g.add("MI_Eiken", bm_box(x0, x1, -hw, hw, STONE, STONE + 0.2))
+    spans = [(-hw - 0.1, -dw / 2 - 0.1), (dw / 2 + 0.1, hw + 0.1)] if deel else [(-hw - 0.1, hw + 0.1)]
+    for ya, yb in spans:                                # keien + onderdorpel, open in de deeldeur (drempel laag)
+        g.add("MI_Tufsteen", bm_box(x0 - 0.08, x1 + 0.08, ya, yb, -0.6, STONE))
+        g.add("MI_Eiken", bm_box(x0, x1, max(ya, -hw), min(yb, hw), STONE, STONE + 0.2))
+    if deel:
+        g.add("MI_Tufsteen", bm_box(x0 - 0.08, x1 + 0.08, -dw / 2 - 0.1, dw / 2 + 0.1, -0.6, 0.04))   # drempel
     zt = z_hip
     yt = hw * (ridge - z_hip) / (ridge - EAVE)            # halve breedte van de topgevel op hoogte z_hip
     door_h = (3.4 if dw >= 3.0 else 2.9) if deel else 0.0
@@ -118,13 +122,18 @@ def gable(g, L, W, xg, out, ridge, z_hip, rng, deel, dw=3.4):
             yn = min(ye, key=lambda q: abs(q - yb)) if ye else yb
             g.add("MI_Leem", bm_box(lx0, lx1, min(yb, yn) + POST / 2 * (0 if s > 0 else 1), max(yb, yn) - POST / 2 * (1 if s > 0 else 0), STONE + 0.2, EAVE - 0.2))
         g.add("MI_Eiken", bm_box(x0 - 0.04 * out, x1 + 0.04 * out, -dw / 2 - 0.3, dw / 2 + 0.3, door_h, door_h + 0.3))   # bovendorpel
-        g.add("MI_Eiken", bm_box(x0 - 0.02 * out, x1 + 0.02 * out, -0.08, 0.08, STONE, door_h))                  # middenstijl
-        xd = (x1 + 0.03) if out > 0 else (x0 - 0.06)
-        for s in (-1, 1):                                # twee deurvleugels van planken met klampen
-            ya, yb2 = sorted((s * 0.08, s * dw / 2))
-            g.add("MI_Eiken", bm_box(xd, xd + 0.03, ya, yb2, 0.05, door_h))
+        # twee deurvleugels van planken met klampen, OPEN naar binnen tegen de deurstijl (2026-11-27, feedback 52; de
+        # middenstijl is uitneembaar en staat er overdag niet)
+        xin = x1 if out < 0 else x0                       # binnenkant van de kopgevel
+        dirn = -out                                      # naar binnen
+        for s in (-1, 1):
+            leaf = dw / 2 - 0.08
+            yl0, yl1 = sorted((s * (dw / 2 - 0.02), s * (dw / 2 - 0.05)))
+            xa, xb = sorted((xin, xin + dirn * leaf))
+            g.add("MI_Eiken", bm_box(xa, xb, yl0, yl1, 0.05, door_h))
             for z in (0.5, door_h / 2, door_h - 0.5):
-                g.add("MI_Eiken", bm_box(xd + 0.03 * out, xd + 0.03 * out + 0.04, ya + 0.1, yb2 - 0.1, z - 0.08, z + 0.08))
+                yk0, yk1 = sorted((s * (dw / 2 - 0.05), s * (dw / 2 - 0.09)))
+                g.add("MI_Eiken", bm_box(xa + 0.1, xb - 0.1, yk0, yk1, z - 0.08, z + 0.08))
         # planken boven de deur tot de goot
         g.add("MI_Eiken", bm_box(lx0, lx1, -dw / 2, dw / 2, door_h + 0.3, max(door_h + 0.31, EAVE)))
     # topgevel: verticale planken van de goot tot het wolfeind, met uilengat (rookgat) bovenin
@@ -150,12 +159,19 @@ def roof(g, L, W, ridge, z_hip, hip_run):
     slope = (ridge - EAVE) / hw
     ez = EAVE - over * slope
     yh = hw * (ridge - z_hip) / (ridge - EAVE)
-    pts = []
+    # 2026-11-27 (feedback 52 "de boeren kunnen niet in hun huis"): hol dak. v1 was één massieve hull met een platte
+    # onderkant op ~1,4 m (van binnen een plafond op hoofdhoogte). Nu: per kant een dakschild van 0,45 m dik van de goot
+    # tot z_hip, en daarboven een kap tussen de wolfeinden (onderkant op z_hip = de hilde/zolder).
+    t = 0.45
+    for sy in (-1, 1):
+        pts = [(x, sy * yy, z - dz) for x in (-(L / 2 - 0.02), L / 2 - 0.02) for yy, z in ((hw + over, ez), (yh, z_hip))
+               for dz in (0.0, t)]
+        g.add("MI_Riet", bm_hull(pts), uv="roof")
+    cap = []
     for s in (-1, 1):
         xe = s * (L / 2 - 0.02)
-        pts += [(xe, -hw - over, ez), (xe, hw + over, ez), (xe, -yh, z_hip), (xe, yh, z_hip)]
-        pts += [(s * (L / 2 + 0.25 - hip_run), 0.0, ridge)]
-    g.add("MI_Riet", bm_hull(pts), uv="roof")
+        cap += [(xe, -yh, z_hip), (xe, yh, z_hip), (s * (L / 2 + 0.25 - hip_run), 0.0, ridge)]
+    g.add("MI_Riet", bm_hull(cap), uv="roof")
     # nok: dikke afgeronde strorol
     g.add("MI_Riet", bm_hull([(s * (L / 2 + 0.2 - hip_run), y, z) for s in (-1, 1) for y, z in
                               ((-0.35, ridge - 0.2), (0.35, ridge - 0.2), (-0.18, ridge + 0.18), (0.18, ridge + 0.18))]), uv="roof")
@@ -203,13 +219,24 @@ def farm(name, L, W, seed, hay=True, dw=3.4):
         haystack(g, -L / 2 - 6.0, hw + 3.5)
     # mestvaalt naast de deel en een paar veldkeien op het erf
     g.add("MI_Leem", bm_hull([(-L / 2 - 2.0 + dx, -hw - 3.0 + dy, z) for dx in (-1.2, 1.2) for dy in (-1.0, 1.0) for z in (-0.2, 0.25)] + [(-L / 2 - 2.0, -hw - 3.0, 0.7)]))
+    # lemen vloer (deel + woongedeelte), iets boven het maaiveld
+    g.add("MI_Leem", bm_box(-L / 2 + POST, L / 2 - POST, -hw + POST, hw - POST, -0.3, 0.04))
     g.to_objects(coll, name)
 
     def ucx(i, bm):
         ob = bm_to_object(bm, f"UCX_{name}_{i:02d}", None, coll)
         ob.display_type = "WIRE"
         ob.hide_render = True
-    ucx(0, bm_box(-L / 2, L / 2, -hw, hw, -0.6, EAVE))
+    # hol (2026-11-27, feedback 52): wanden, vloer en kap als losse vormen, gat in de deel (-X) voor de open deeldeuren
+    T = 0.3
+    ucx(0, bm_box(-L / 2, L / 2, -hw, -hw + T, -0.6, EAVE))
+    ucx(3, bm_box(-L / 2, L / 2, hw - T, hw, -0.6, EAVE))
+    ucx(4, bm_box(L / 2 - T, L / 2, -hw, hw, -0.6, EAVE))
+    gap = dw / 2 - 0.1
+    ucx(5, bm_box(-L / 2, -L / 2 + T, -hw, -gap, -0.6, EAVE))
+    ucx(6, bm_box(-L / 2, -L / 2 + T, gap, hw, -0.6, EAVE))
+    ucx(7, bm_box(-L / 2, -L / 2 + T, -gap, gap, (3.4 if dw >= 3.0 else 2.9), EAVE))
+    ucx(8, bm_box(-L / 2, L / 2, -hw, hw, -0.6, 0.04))
     ucx(1, bm_hull([(x, y, z) for x in (-L / 2, L / 2) for y, z in ((-hw, EAVE), (hw, EAVE), (0, ridge - 0.5))]))
     if hay:
         ucx(2, bm_box(-L / 2 - 6.0 - 2.3, -L / 2 - 6.0 + 2.3, hw + 3.5 - 2.3, hw + 3.5 + 2.3, 0.0, 4.0))

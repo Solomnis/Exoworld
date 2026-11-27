@@ -308,7 +308,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       2026-11-27 (51): `Tools/Terrain/add_moestuin.py` voegt aan de bestaande erven een tweede rij bedden (36) en een rek
       stokbonen (26) toe, alleen op vrije plekken. (build_hattem_gehuchten.py opnieuw draaien verschoof een boerderij,
       omdat de erven op de veranderde hoogtekaart/wegen opnieuw gezocht worden -> teruggezet, niet meer blind draaien.)
-      Nog: bonenrek oogt kaal van ver (meer/groter blad), (52) boerderijen hol + deur.
+      Nog: bonenrek oogt kaal van ver (meer/groter blad).
+      **(52) klaar 2026-11-27:** hattem_farm.py: deeldeuren open naar binnen (geen middenstijl, lage drempel), hol dak
+      (twee dakschilden + kap boven het wolfeind; v1 had een plat "plafond" op 1,4 m), lemen vloer, botsing als wanden
+      met een gat in de deel. Looptest: 15 m door de deeldeur naar binnen. Nog: inrichting (vee/stallen, haard, bedstee),
+      NPC-boeren 's avonds binnen; de schaapskooi heeft nog een dichte botsingsdoos.
 **L — wereld:**
 - [ ] **L** Geen brug naar de Dikke Tinne en niemand woont/werkt er (28).
 - [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
