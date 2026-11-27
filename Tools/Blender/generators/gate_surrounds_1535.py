@@ -51,7 +51,9 @@ def waakhuis():
         a.add("MI_Eiken", bm_box(x0 - 0.04, x1 + 0.04, y1 - 0.05, y1 + 0.05, z, z + 0.14))
         for x in (x0, x1):
             a.add("MI_Eiken", bm_box(x - 0.05, x + 0.05, y0, y1, z, z + 0.14))
-    for x in (-1.4, 1.4):                                   # schoren (windverbanden) in de voorgevel
+    # 2026-11-27 (feedback 2 "hout loopt door het raam"): de rechter schoor liep van x 1,4 naar 0,95 dwars door het
+    # venster (x 0,65..1,3, z 1,15..1,7); alleen de linker (naast de deur)
+    for x in (-1.4,):                                       # schoor (windverband) in de voorgevel
         s = 1 if x < 0 else -1
         a.add("MI_Eiken", bm_hull([(x + dx, y0 - 0.05 + dy, z) for dy in (0, 0.07) for dx, z in
                                    ((-0.05 * s, 0.5), (0.05 * s, 0.5), (0.45 * s - 0.05, 1.6), (0.45 * s + 0.05, 1.6))]))
@@ -139,7 +141,8 @@ def build():
     reset_scene()
     for nm, rgb in (("MI_Baksteen_Klein", (0.5, 0.24, 0.17)), ("MI_HoutGrijs", (0.35, 0.33, 0.3)), ("MI_Eiken", (0.3, 0.22, 0.15)),
                     ("MI_Riet", (0.45, 0.38, 0.22)), ("MI_IJzer", (0.1, 0.1, 0.11)), ("MI_GlasInLood", (0.05, 0.07, 0.06)),
-                    ("MI_Linnen", (0.7, 0.62, 0.45)), ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_Zandsteen", (0.7, 0.62, 0.45))):
+                    ("MI_Linnen", (0.7, 0.62, 0.45)), ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
+                    ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23))):   # props_1535.Asset zet Eiken om naar *Prop
         hc.MATS[nm] = material(nm, rgb)
     for a, p in ((waakhuis(), dict(hx=-1.0, hy=1.8, top=2.2)), (slagboom(), dict(hx=-1.0, hy=1.0, top=1.2)),
                  (schampsteen(), dict(hx=-1.0, hy=0.3, top=0.7))):

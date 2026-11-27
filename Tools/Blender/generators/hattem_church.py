@@ -316,11 +316,12 @@ class Openings:
         EXTRA_UCX.append([f(t, d, z) for t in (-w / 2 - 0.3, w / 2 + 0.3) for d in (0.0, 0.6) for z in (-0.3, 0.12)])
         return (f(0, 0, 0), w)
 
-    def putlog(self, p, n, t, z, mat, s=0.14):
-        """Steigergat: klein vierkant gat in de muur (de steigerbalken zaten erin tijdens de bouw)."""
+    def putlog(self, p, n, t, z, mat, s=0.10):
+        """Steigergat: klein vierkant gat in de muur (de steigerbalken zaten erin tijdens de bouw).
+        2026-11-27 (feedback 46 "rare vierkante gaten in de toren"): 10 cm i.p.v. 14, 12 cm diep i.p.v. 30, minder."""
         f = wall_frame(p, n)
         s1 = s * RNG.uniform(0.85, 1.1)
-        self._cutter(bm_hull([f(tt, d, zz) for tt in (t - s1 / 2, t + s1 / 2) for d in (0.3, -0.3)
+        self._cutter(bm_hull([f(tt, d, zz) for tt in (t - s1 / 2, t + s1 / 2) for d in (0.3, -0.12)
                               for zz in (z - s1 / 2, z + s1 / 2)]), mat)
 
 
@@ -757,15 +758,15 @@ def build(out=OUT):
         z = 1.9
         while z < T["tuff"] - 1.6:
             for t in (-1.75, 1.75):
-                if RNG.random() < 0.85:
+                if RNG.random() < 0.5:
                     tt, zz = t + RNG.uniform(-0.08, 0.08), z + RNG.uniform(-0.05, 0.05)
                     op.putlog(p, n, tt, zz, TUF)
                     avoid.append((tt - 0.1, tt + 0.1, zz - 0.1, zz + 0.1))
             z += RNG.uniform(1.3, 1.5)
         for z in (17.4, 18.7, 23.3):
             for t in (-1.6, 0.0, 1.6):
-                if RNG.random() < 0.8:
-                    op.putlog(p, n, t + RNG.uniform(-0.06, 0.06), z, BRICK, s=0.12)
+                if RNG.random() < 0.4:
+                    op.putlog(p, n, t + RNG.uniform(-0.06, 0.06), z, BRICK, s=0.09)
         tuff_blocks(g, p, n, wdt, 0.4, T["tuff"] - 1.5, avoid, 70)
     gable_wall(g, T["u0"] + 0.1, T["u0"] + 0.6, T["v0"] + 0.1, T["v1"] - 0.1, T["top"] - 0.01, T["top"] + T["roof"] - 0.3)
     gable_wall(g, T["u1"] - 0.6, T["u1"] - 0.1, T["v0"] + 0.1, T["v1"] - 0.1, T["top"] - 0.01, T["top"] + T["roof"] - 0.3)

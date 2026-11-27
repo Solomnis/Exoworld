@@ -256,6 +256,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 **M — gebouwen en dingen die onaf zijn:**
 - [ ] **M** Huis bij de brug (Dijkpoort-buiten): hout steekt door het raam, het raam is niet doorzichtig (2); de
       houtopslag aan de zijkant heeft geen deur (3); de slagboom staat verkeerd gedraaid (4).
+      2026-11-27 (2): de rechter schoor van het waakhuis liep dwars door het venster -> weg; het glas blijft dicht (het
+      waakhuis heeft geen binnenkant). gate_surrounds_1535.py draaide niet meer (MI_EikenProp ontbrak in de
+      materiaallijst sinds props_1535 Eiken omzet) -> toegevoegd.
       2026-11-27 (4) nagekeken van bovenaf: de boom ligt open langs het begin van de weg (paal bij het veldeinde van de
       brug). ❓ Vraag aan de gebruiker wat er verkeerd is: dicht over de weg (tol) of aan de andere kant?
 - [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
@@ -266,6 +269,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       0,15 (setup_hattem_market.py). Nagefotografeerd. Les: een nieuw materiaal in een generator ook in diens
       materiaallijst zetten en de export-json controleren.
 - [ ] **M** Vierkante gaten in de kerktoren (46: steigergaten? te groot/te regelmatig).
+      2026-11-27: steigergaten 10 cm i.p.v. 14, 12 cm diep, ~half zoveel (hattem_church.py). Nagefotografeerd: klein en
+      onopvallend. Nog: onder de galmgaten donkere schaduwvlakken met schuine randen (boolean/vervorming) -> nakijken.
 - [ ] **M** Kanonnen zien er raar en onaf uit (48).
 - [ ] **M** "Dit huis is leeg" (39, bij de herberg): huizen zonder inrichting nalopen (rol-huizen zonder interior).
 - [ ] **M** Gewassen van de boeren zijn minimaal (51); de boeren kunnen niet in hun huis (52: boerderijen hol maken,
