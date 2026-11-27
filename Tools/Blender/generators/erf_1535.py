@@ -829,6 +829,9 @@ def waslijn():
         drape(a, xa, xb, lambda x: zl(x) - 0.02, 0.5, 0.05, "MI_Linnen", amp=0.012, freq=20.0, seed=xa)
     drape(a, 0.8, 1.2, zl, 0.42, 0.3, "MI_Kleed", amp=0.015, freq=16.0, seed=3.0)            # doeken
     drape(a, 1.35, 1.72, zl, 0.36, 0.36, "MI_Linnen", amp=0.012, freq=18.0, seed=4.0)
+    # botsing op het wasgoed (2026-11-27, feedback 21: de speler liep door de doeken; alleen de palen hadden UCX). Een
+    # dunne wand onder de lijn tot de onderkant van het laken; bewegen bij aanraken (doek/cloth) staat op de roadmap.
+    a.ucx_box(-1.8, 1.75, -0.06, 0.06, zh - sag - 0.85, zh)
     a.done()
 
 

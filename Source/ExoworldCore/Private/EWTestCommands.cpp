@@ -5,6 +5,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "WorldPartition/WorldPartitionSubsystem.h"
 #include "GameFramework/PlayerController.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
@@ -112,6 +113,56 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 		}
 		PC->SetViewTarget(Camera.Get());
 		UE_LOG(LogExoworld, Display, TEXT("ew.Cam: %s %s"), *Location.ToString(), *Rotation.ToString());
+	}));
+
+/**
+ * ew.ShotLoaded [max_s] (2026-11-27): screenshot (HighResShot 1) pas als World Partition rond de camera klaar is met
+ * laden (minimaal 1 s, hooguit max_s = 30 s), plus 1,5 s voor textures/Nanite. Aanleiding: na ew.Cam ver van de speler
+ * stond de Nieuwstadpoort na 4 s nog niet in beeld (pas na ~20 s) - opnames van verre plekken misten gebouwen.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWShotLoadedCommand(
+	TEXT("ew.ShotLoaded"),
+	TEXT("ew.ShotLoaded [max_s] - wacht tot World Partition klaar is met laden (max 30 s), dan HighResShot 1; logt de wachttijd."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World)
+		{
+			return;
+		}
+		const float MaxS = Args.Num() > 0 ? FCString::Atof(*Args[0]) : 30.f;
+		TWeakObjectPtr<UWorld> WeakWorld(World);
+		TSharedRef<float> Elapsed = MakeShared<float>(0.f);
+		TSharedRef<float> DoneAt = MakeShared<float>(-1.f);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([WeakWorld, Elapsed, DoneAt, MaxS](float Dt)
+		{
+			UWorld* W = WeakWorld.Get();
+			if (!W)
+			{
+				return false;
+			}
+			*Elapsed += Dt;
+			if (*DoneAt < 0.f)
+			{
+				UWorldPartitionSubsystem* WPS = W->GetSubsystem<UWorldPartitionSubsystem>();
+				const bool bLoaded = !WPS || WPS->IsAllStreamingCompleted();
+				if ((*Elapsed > 1.f && bLoaded) || *Elapsed > MaxS)
+				{
+					*DoneAt = *Elapsed;
+					UE_LOG(LogExoworld, Display, TEXT("[EW] ShotLoaded: %s na %.1f s"), bLoaded ? TEXT("geladen") : TEXT("NIET geladen (time-out)"), *Elapsed);
+				}
+				return true;
+			}
+			if (*Elapsed - *DoneAt < 1.5f)
+			{
+				return true;
+			}
+			// via de spelercontroller: GEngine->Exec(World, ...) ving de editorviewport (beeld van de editorcamera)
+			if (APlayerController* PC = W->GetFirstPlayerController())
+			{
+				PC->ConsoleCommand(TEXT("HighResShot 1"));
+			}
+			return false;
+		}));
 	}));
 
 /**

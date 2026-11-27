@@ -1984,6 +1984,8 @@ def smithy_ground(p, c, xf):
             p.box(OAK, x0 - 0.1, x1 + 0.1, y - 0.06, y + 0.06, z, z + 0.12)
     for x in (x0, x1):
         p.box(OAK, x - 0.06, x + 0.06, y0 - 0.1, y1 + 0.1, 1.95, 2.07)
+    # botsing (2026-11-27, feedback 36: de speler liep door de hoefstal): de twee lange zijden met regels als wand
+    c.extra_coll = getattr(c, "extra_coll", []) + [(x0 - 0.1, x1 + 0.1, y - 0.1, y + 0.1, 0.0, 2.1) for y in (y0, y1)]
     c.chim_smithy = (xb + 0.5, 0.0, 0.5, 0.65, gf - 0.45)                       # brede schoorsteen boven de haard
     c.soot += [(Vector((xb + 0.8, 0.0, 1.6)), 2.4, 1.0), (Vector((xf, 0.0, gf - 0.2)), 1.7, 0.65)]
 
@@ -2658,6 +2660,8 @@ def collision(coll, c, off=(0.0, 0.0), start=0):
         rh2 = hw * math.tan(math.radians(c.annex_pitch))
         shapes.append([(x, y, z) for x in (-c.L / 2, c.xb) for y in (-hw, hw) for z in (0.0, E2)])
         shapes.append([(x, y, z) for x in (-c.L / 2, c.xb) for y, z in ((-hw, E2), (hw, E2), (0.0, E2 + rh2))])
+    for bx0, bx1, by0, by1, bz0, bz1 in getattr(c, "extra_coll", []):          # losse dingen (hoefstal, ...)
+        shapes.append([(x, y, z) for x in (bx0, bx1) for y in (by0, by1) for z in (bz0, bz1)])
     sg = -1.0 if getattr(c, "flip", False) else 1.0
     shapes = [[(sg * (q[0] + off[0]), sg * (q[1] + off[1]), q[2]) for q in pts] for pts in shapes]
     for (ax, ay), (bx, by) in getattr(c, "fences", []):                           # heggen staan al in huiscoördinaten

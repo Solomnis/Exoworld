@@ -161,8 +161,15 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       over: 1 van 152 schragentafels, 5 huizen zonder bouwset-deur (005882, 005926, 006379 smidse, 006737, 006751 ->
       nakijken of ze een eigen deur hebben). Deurbladen botsen niet: getest met botsing = NPC's 5-11x vast tegen 1x
       (blad niet in de navmesh, alle bereikbare voordeuren staan open) -> `ew.KitDoorCollision` standaard 0; deuren
-      staan nu 92 graden open (plat tegen de muur). Nog: hoefstal (36), wasgoed (21), lage muur (47) met een looptest
-      (speler ertegenaan laten lopen) controleren - de mesh-controle vindt daar niets. lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
+      staan nu 92 graden open (plat tegen de muur). Hoefstal (36), wasgoed (21), lage muur (47): de meshes hadden wel
+      botsing, maar de UCX-vormen dekten dat deel niet -> hoefstal: 2 wanden in de huis-collision (`c.extra_coll`);
+      wasgoed: wand onder de lijn; (47) was de tufstenen poortvoet die dwars door de poortopening liep (ook visueel
+      fout) -> nu onderbroken bij de doorgang. Nog in beeld nalopen na import.
+- **Testgereedschap 2026-11-27:** opnames ver van de speler misten gebouwen (World Partition laadt rond de camera,
+  dat duurt 5-20 s; na `ew.Cam` + 3 s stond de Nieuwstadpoort er niet) en `HighResShot` via `GEngine->Exec` ving soms
+  de editorviewport (het "extra beginbeeld" in elke reeks). Nieuw: `ew.ShotLoaded [max_s]` wacht op World Partition
+  (+1,5 s) en schiet via de spelercontroller. Vanaf nu in alle rondgangen gebruiken; eerdere opnames ver van het
+  startpunt zijn niet betrouwbaar. lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
       deur/ramen/binnenkant; (d) hoogtekaart scannen op moderne rechte wegen/dijken. Uitvoer als rapport in docs/audit/.
 - [ ] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
       screenshots op volle resolutie, voor/na vergelijken; bij elke wijziging aan wereld/gebouwen draaien.

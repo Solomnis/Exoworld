@@ -396,9 +396,14 @@ def build_gate(name, p):
                    "MI_Baksteen_Groot")
     # v4: tufstenen voet met een schuine bovenkant (zoals het talud van de muur v3), i.p.v. een dunne zandstenen rand;
     # niet in de doorgang (daar staan de deuren)
-    for fr, length in faces(hx, hy):
-        g.add("MI_Tufsteen", bm_hull([fr(t, d, z) for t in (-length / 2 - 0.16, length / 2 + 0.16)
-                                      for d, z in ((-0.05, PLINTH), (0.16, PLINTH), (0.16, 0.55), (-0.05, 0.85))]))
+    # 2026-11-27 (feedback 47, "door de muur lopen" bij de Nieuwstadpoort): de voet liep over de volle gevel, dus ook als
+    # muurtje dwars door de poortopening (zonder botsing). Op de twee doorgangsgevels (normaal +-X, de eerste twee van
+    # faces()) nu in twee stukken naast de opening.
+    for i, (fr, length) in enumerate(faces(hx, hy)):
+        spans = [(-length / 2 - 0.16, -PW / 2), (PW / 2, length / 2 + 0.16)] if i < 2 else [(-length / 2 - 0.16, length / 2 + 0.16)]
+        for t0, t1 in spans:
+            g.add("MI_Tufsteen", bm_hull([fr(t, d, z) for t in (t0, t1)
+                                          for d, z in ((-0.05, PLINTH), (0.16, PLINTH), (0.16, 0.55), (-0.05, 0.85))]))
     for sx in (-1, 1):                                       # schampstenen tegen de dagkanten van de doorgang
         for sy in (-1, 1):
             cx, cy = sx * (hx - 0.35), sy * (PW / 2 - 0.12)
