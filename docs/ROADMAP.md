@@ -160,6 +160,8 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       Marktvrouw liep thuis door haar deur naar binnen; 2x "zit vast" (was 1x zonder deuren). Nog: dubbele staldeuren en
       deuren die deel van het huismodel zijn (13: feedback-foto 102204), poortdeurtjes (4), interieur-tussendeuren.
 - [ ] **H** Nog door muren kijken bij sommige huizen (12) en een muur die doorloopt (9) -> plekken nalopen.
+      2026-11-27 nagefotografeerd: (9) en (12) hebben nu een dichte deur in het kozijn; (9) van binnen klopt (deur,
+      muur, raam). (12) van binnen nog bekijken met de deur open (E) - de lichtstreep naast de dagkant is van buiten weg.
 - [ ] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
       (Lumen-instellingen, oogaanpassing, eventueel binnenlicht/haardgloed), meten met de rondgang.
       2026-11-27 onderzocht, nog niet opgelost: op dezelfde plek/tijd zijn mijn opnames veel lichter (helderheid 83-103)
