@@ -760,6 +760,18 @@ void UEWDailyRoutineComponent::Arrive()
 			SeatGoal.Reset();
 		}
 	}
+	// werkplek met een kijkdoel (aambeeld, werkbank, kraam): het laatste stukje exact (2026-11-27, feedback 37: de smid
+	// stopte 16 cm voor zijn plek en sloeg daardoor 13 cm voor het aambeeld in de lucht). Alleen binnen 45 cm, met sweep.
+	if (Stops.IsValidIndex(ActiveStop) && !Stops[ActiveStop].bUseSeat && !Stops[ActiveStop].LookAt.IsNearlyZero() && !bOffWorld)
+	{
+		const FVector Here = GetOwner()->GetActorLocation();
+		const FVector Goal(Stops[ActiveStop].Location.X, Stops[ActiveStop].Location.Y, Here.Z);
+		const float Gap = FVector::Dist2D(Here, Goal);
+		if (Gap > 3.f && Gap < 45.f)
+		{
+			GetOwner()->SetActorLocation(Goal, true, nullptr, ETeleportType::None);
+		}
+	}
 	bArrived = true;
 	FailedAttempts = 0;
 	PartialArrivals = 0;

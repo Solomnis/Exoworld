@@ -254,6 +254,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       praatgebaren alleen via MaybeServe/MaybeChat. Nagefotografeerd (Marktvrouw gevolgd).
 - [ ] **M** Smid: hij slaat in de lucht/op een ton, het aambeeld mist (37); hij is nooit klaar en doet alleen slaan (38):
       werklus met meer stappen (vuur oprakelen, blaasbalg, afkoelen in de bak, product wegleggen) en een eind.
+      2026-11-27 (37): de smid stopte 16 cm voor zijn plek (aambeeld op 63 i.p.v. 50 cm) -> NPC's met een kijkdoel schuiven
+      bij aankomst het laatste stukje (<45 cm, met sweep) naar de exacte werkplek (EWDailyRoutineComponent::Arrive); nu
+      "nog 0 cm". Beeld van opzij nog maken (de knecht stond steeds in beeld). (38) werklus blijft open.
 **M — gebouwen en dingen die onaf zijn:**
 - [ ] **M** Huis bij de brug (Dijkpoort-buiten): hout steekt door het raam, het raam is niet doorzichtig (2); de
       houtopslag aan de zijkant heeft geen deur (3); de slagboom staat verkeerd gedraaid (4).
