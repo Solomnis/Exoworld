@@ -455,4 +455,7 @@ private:
 	FTimerHandle JustLandedTimer;
 	bool bExhausted = false;
 	float TimeSinceSprint = 0.f;
+
+	/** startbeurs al gegeven (ApplyControllerRole wordt meerdere keren aangeroepen) */
+	bool bGotStartPurse = false;
 };

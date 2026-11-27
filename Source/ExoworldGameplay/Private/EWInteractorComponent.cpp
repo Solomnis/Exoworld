@@ -1,4 +1,5 @@
 #include "EWInteractorComponent.h"
+#include "EWFeelingsComponent.h"
 #include "EWCharacter.h"
 
 #include "CollisionQueryParams.h"
@@ -470,7 +471,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 		for (UEWInteractableComponent* Candidate : All)
 		{
 			const AActor* Owner = Candidate->GetOwner();
-			if (!Owner || !(Owner->GetActorNameOrLabel().Contains(Args[0]) || Owner->GetName().Contains(Args[0])))
+			const UEWFeelingsComponent* Feel = Owner ? Owner->FindComponentByClass<UEWFeelingsComponent>() : nullptr;
+			const bool bSpeaker = Feel && Feel->SpeakerName.ToString().Contains(Args[0]);       // NPC op rolnaam (Bakker)
+			if (!Owner || !(bSpeaker || Owner->GetActorNameOrLabel().Contains(Args[0]) || Owner->GetName().Contains(Args[0])))
 			{
 				continue;
 			}

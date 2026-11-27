@@ -4,6 +4,8 @@
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Nieuw in sessie 45 (2026-11-25/26, nacht)
+- **Kopen op de markt (2026-11-27):** [E] Kopen bij 7 kramers (`UEWShopComponent`, `Config/EWWinkels.json`), startbeurs 10
+  stuivers, testopdrachten `ew.Koop <kramer>` en `ew.Geld <n>`.
 - **Feedback 2026-11-26 verwerkt (H vrijwel klaar):** muur, licht, deuren/ramen (ook vakwerk), botsing, hoogtekaart, weg door
   water; controles (`audit_*.py`, `Tools/Terrain/audit_heightmap.py`) en rondgang (`Tools/Unreal/tour.py`); testcommando's
   `ew.ShotLoaded`, `ew.WalkTest`, `ew.Cam ... vrij`, cvar `ew.KitDoorCollision` (standaard 0).

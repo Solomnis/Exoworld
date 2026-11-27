@@ -1,0 +1,10 @@
+{
+  "_opmerking": "Wat de kramers verkopen (2026-11-27, feedback 'ik kan nog niets kopen op de markt'). Sleutel = SpeakerName van de NPC. prijs in stuivers ❓ (1535: een roggebrood ~1 stuiver). item = DA_Item_<..> in /Game/Exoworld/Shared/Data/Items (Tools/Unreal/setup_market_items.py). economie = voorraad in UEWEconomySubsystem (alleen brood nu).",
+  "Bakker":        {"waar": "Brood",  "item": "DA_Item_Brood",  "prijs": 1, "economie": "brood"},
+  "Kaasboer":      {"waar": "Kaas",   "item": "DA_Item_Kaas",   "prijs": 2},
+  "Visvrouw":      {"waar": "Vis",    "item": "DA_Item_Vis",    "prijs": 1},
+  "Groenteboerin": {"waar": "Kool",   "item": "DA_Item_Kool",   "prijs": 1},
+  "Marktvrouw":    {"waar": "Appels", "item": "DA_Item_Appels", "prijs": 1},
+  "Pottenbakker":  {"waar": "Kom",    "item": "DA_Item_Kom",    "prijs": 2},
+  "Eierboerin":    {"waar": "Eieren", "item": "DA_Item_Eieren", "prijs": 1}
+}

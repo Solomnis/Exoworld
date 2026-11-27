@@ -4,6 +4,15 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 19): kopen op de markt (feedback 15)
+- `UEWShopComponent` + `Config/EWWinkels.json`: 7 kramers verkopen elk één waar voor stuivers; [E] Kopen tijdens
+  "Verkopen"; 7 `DA_Item_*` via `Tools/Unreal/setup_market_items.py`; startbeurs 10 stuivers; `ew.Koop`, `ew.Geld`.
+- Geleerd: een component die je in BeginPlay van de eigenaar aanmaakt krijgt zelf geen BeginPlay/tick meer (zelf
+  aanroepen); een `UEWItemDefinition` zonder `PreferredSlots` past nergens ("niets meer dragen"); in PIE heten NPC's
+  `BP_EW_NPC_C_UAID_...`, het label `EWNPC_<rol>` alleen in de editor -> zoek op `SpeakerName`.
+
+---
+
 ## 2026-11-27 — Sessie 45 (vervolg 18): feedbackpunten H en M
 - Rondgang op spelerhoogte (`Tools/Unreal/tour.py`, 40 punten, `ew.Cam ... vrij`, `ew.ShotLoaded`), basis
   docs/tour/2026-11-27_basis.jpg. Twee "vondsten" bleken tourpunten in muren (kasteelhal, dubbele scheidingsmuur).

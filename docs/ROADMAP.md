@@ -182,6 +182,13 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
 **M:**
 - [ ] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
       hoort bij de interactie-punten van 2026-11-26).
+      **(15) klaar 2026-11-27:** `UEWShopComponent` (C++) hangt aan elke kramer uit `Config/EWWinkels.json` (Bakker brood 1,
+      Kaasboer kaas 2, Visvrouw vis 1, Groenteboerin kool 1, Marktvrouw appels 1, Pottenbakker kom 2, Eierboerin eieren 1
+      stuiver ❓ prijzen). Tijdens "Verkopen": [E] "Kopen: Brood (1 stuiver)"; stuivers uit de beurs, waar in de inventaris
+      (7 nieuwe `DA_Item_*`, `Tools/Unreal/setup_market_items.py`, buidel/rug), brood via de economie (prijs + voorraad);
+      te weinig geld / brood op / vol / niet aan het verkopen -> zin van de kramer. Speler krijgt eenmalig 10 stuivers
+      startbeurs ❓. Getest in PIE (`ew.Koop <kramer>`, `ew.Geld <n>`): brood + kaas gekocht, derde koop geweigerd.
+      `ew.TestInteract` zoekt nu ook op rolnaam. Nog: kopen zichtbaar maken (waar in de hand), afdingen, meer waren per kraam.
 - [x] **M** Stuk steen loopt over de trap (3, Dijkpoort-hofje); het hek sluit niet mooi aan op het poortje (16).
       2026-11-27: (16) kerkhofpoort: het blad hing 55 graden schuin tussen de palen -> 90 graden, plat aan de paal
       (later een echt werkend hek als AEWDoor). **(3) klaar:** lijnen vanaf de camera raakten Bolwerk_Dijkpoort: de

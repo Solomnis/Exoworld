@@ -14,6 +14,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Dom/JsonObject.h"
 #include "EWSubtitleSubsystem.h"
+#include "EWShopComponent.h"
 #include "EWTalkComponent.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -1419,6 +1420,11 @@ void UEWFeelingsComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	Routine = GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>();
+	// kramer: kopen bij de kraam (Config/EWWinkels.json, 2026-11-27)
+	if (!SpeakerName.IsEmpty() && !GetOwner()->FindComponentByClass<UEWShopComponent>())
+	{
+		UEWShopComponent::AttachIfVendor(GetOwner(), SpeakerName);
+	}
 	// persoonlijkheid op naam uit Config/EWGevoelensZinnen.json (2026-11-25: via setup_npcs.py gezette getallen bleven niet
 	// bewaard op de WP-actors; de naam wel)
 	if (!EWFeelLines::bLoaded)

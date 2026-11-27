@@ -1,4 +1,5 @@
 #include "EWCharacter.h"
+#include "EWItemDefinition.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -146,6 +147,16 @@ void AEWCharacter::ApplyControllerRole(bool bPlayer)
 	Climb->SetComponentTickEnabled(bPlayer);
 	if (bPlayer)
 	{
+		// startbeurs (2026-11-27, kopen op de markt): eenmalig 10 stuivers als de beurs leeg is ❓ later verdienen/vinden
+		static const FSoftObjectPath CoinPath(TEXT("/Game/Exoworld/Shared/Data/Items/DA_Item_Stuiver.DA_Item_Stuiver"));
+		if (UEWItemDefinition* Coin = Cast<UEWItemDefinition>(CoinPath.TryLoad()); Coin && Inventory && !bGotStartPurse && GetWorld() && GetWorld()->IsGameWorld())
+		{
+			bGotStartPurse = true;
+			if (Inventory->CountItem(Coin) == 0)
+			{
+				Inventory->AddItem(Coin, 10);
+			}
+		}
 		// (weer) een speler: volledig animatiedetail (de NPC-LOD in UpdateNPCDetail geldt alleen voor AI)
 		NPCDetail = -1;
 		Appearance->SetAnimDetail(0);
