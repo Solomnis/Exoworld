@@ -873,6 +873,14 @@ def build(out=OUT):
     hw.finish(stone, coll, weather, cuts_z, deform=deform, mid_cut=False)
     hw.finish(small, coll, weather, (), deform=deform, mid_cut=False)
 
+    # gladde shading met scherpe randen vanaf 35 graden (2026-11-27, feedback 2026-11-26 (46) restpunt: onder de galmgaten
+    # en dorpels donkere vlakken met schuine randen = platte facetten van de vervormde muur (deform, ~4 cm golf) die bij
+    # lage zon elk een eigen tint kregen). Echte hoeken (dagkanten, plint, dakranden) blijven scherp.
+    for ob in coll.objects:
+        if ob.type == "MESH" and not ob.name.startswith("UCX_"):
+            ob.data.shade_smooth()
+            ob.data.set_sharp_from_angle(angle=math.radians(35.0))
+
     dg = bpy.context.evaluated_depsgraph_get()
     tris = 0
     for ob in coll.objects:

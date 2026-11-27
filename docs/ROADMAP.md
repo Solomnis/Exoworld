@@ -416,9 +416,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       materiaallijst van die generator, anders kreeg het water het standaardmateriaal); MI_Pekel tegel 0,03 + ruwheid
       0,15 (setup_hattem_market.py). Nagefotografeerd. Les: een nieuw materiaal in een generator ook in diens
       materiaallijst zetten en de export-json controleren.
-- [ ] **M** Vierkante gaten in de kerktoren (46: steigergaten? te groot/te regelmatig).
+- [x] **M** Vierkante gaten in de kerktoren (46: steigergaten? te groot/te regelmatig).
       2026-11-27: steigergaten 10 cm i.p.v. 14, 12 cm diep, ~half zoveel (hattem_church.py). Nagefotografeerd: klein en
       onopvallend. Nog: onder de galmgaten donkere schaduwvlakken met schuine randen (boolean/vervorming) -> nakijken.
+      **Klaar 2026-11-27:** dat waren platte facetten van de vervormde muur (deform ~4 cm golf, snijraster 1,5 m) die bij
+      lage zon elk een eigen tint kregen, ook de schuine "schaduwstrepen" vanaf de steigergaten -> hattem_church.py:
+      gladde shading met scherpe randen vanaf 35 graden. Voor/na bij 17:30 (`docs/lookdev/kerktoren_facetten_voor_na.jpg`).
 - [x] **M** Kanonnen zien er raar en onaf uit (48).
       **Klaar 2026-11-27:** `bus()` (hattem_gates_1535.py, ook gebruikt door dijkpoort_bolwerk.py) v2: ronde gegoten
       loop (24 zijden) met versterkingsringen, mondingsverdikking, uitgeboorde monding en knop; draaipennen in twee
