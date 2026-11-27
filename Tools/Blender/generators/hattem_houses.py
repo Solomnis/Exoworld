@@ -1050,7 +1050,9 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
     rec = REC if brick else 0.0
     if brick:
         p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-rec, 0, 0))
-        c.openings.append((frame_inv_of(base), y0, y1, z0, z0 + h, rec + 0.02))
+        # huizen met binnenkant: dwars door de hele muur (feedback 43: van binnen geen ramen, alleen een nis van ~10 cm)
+        c.openings.append((frame_inv_of(base), y0, y1, z0, z0 + h,
+                           T_WALL + 0.02 if getattr(c, "interior", False) else rec + 0.02))
     elif getattr(c, "interior", False):
         # vakwerk: gat in de vulling achter het kozijn (feedback 41/42 "van binnen geen ramen terwijl ze er buiten zijn")
         c.openings_vak.append((frame_inv_of(base), y0 + 0.04, y1 - 0.04, z0 + 0.04, z0 + h - 0.04, VAK_DEPTH))
@@ -1177,7 +1179,8 @@ def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
     c.kit_door = kit.pick_door(kind, w, h) if c.kit_on else None
     if brick:
         p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-REC, 0, 0))
-        c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15, REC + 0.02))
+        c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15,
+                           T_WALL + 0.02 if getattr(c, "interior", False) and z0 < 0.6 else REC + 0.02))   # (zie window)
     elif getattr(c, "interior", False):
         # vakwerk (2026-11-27, feedback 19 "de muur loopt door terwijl de deur open staat"): ook een gat in de vulling
         c.openings_vak.append((frame_inv_of(base), yc - w / 2, yc + w / 2, z0 - 0.05, z0 + h, VAK_DEPTH))
@@ -1207,6 +1210,9 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
         hinge_left = rng.random() < 0.5
         F = p.frame if p.frame is not None else Matrix.Identity(4)
         M = F @ Matrix.Translation((0.0, yc, z0))
+        is_open = getattr(c, "interior", False) and z0 < 0.6
+        if is_open:                                   # kozijn blijft in de opening staan (feedback 16)
+            c.kit.append((f"{name}_{'L' if hinge_left else 'R'}_Kozijn", M.copy(), (1.0, sy, sz)))
         if getattr(c, "interior", False) and z0 < 0.6:
             # open naar binnen (-x in het gevelframe): scharnier op -y (L) of +y (R) van de deur ❓ (te controleren in beeld)
             hy = (-w / 2) if hinge_left else (w / 2)
@@ -1214,7 +1220,7 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
             # doorgang in en bleven NPC's (68 cm breed) in een deur van 90 cm hangen: 11x vast tegen 1x zonder botsing)
             ang = math.radians(DOOR_OPEN if hinge_left else -DOOR_OPEN)
             M = M @ Matrix.Translation((0.0, hy, 0.0)) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Translation((0.0, -hy, 0.0))
-        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}", M, (1.0, sy, sz)))
+        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}{'_Blad' if is_open else ''}", M, (1.0, sy, sz)))
         c.kit_door = None
         return
     fw, fd = 0.15, 0.18
@@ -2586,10 +2592,28 @@ def interior_dress(c):
     # straal 35 cm); een NavLinkProxy (setup_hattem_deco.py) verbindt 1 m buiten met 1,3 m binnen
     for g0, g1 in _front_door_gaps(c):
         c.deco.append(("EW_NavLink", Matrix.Translation((c.xf, (g0 + g1) / 2, 0.0)), (1.0, 1.0, 1.0), 3))
-    put("SM_Prop_Bedstee", x0, yr - 1.05)                                       # achterin rechts, opening de kamer in
+    # achterdeuren (2026-11-27, feedback 13: een kist stond pal achter de achterdeur): y-stroken langs de achtermuur die
+    # vrij moeten blijven; kist en bedstee schuiven naar een vrije plek of vervallen
+    mid_x = (c.xb + c.xf) / 2
+    back = []
+    for F, yc, w in c.doors_g:
+        q = F @ Vector((0.0, yc, 0.0))
+        if q.x < mid_x:
+            back.append((q.y - w / 2 - 0.55, q.y + w / 2 + 0.55))
+
+    def free_y(cands, half):
+        for y in cands:
+            if yl - 0.01 <= y - half and y + half <= yr + 0.01 and not any(a < y + half and y - half < b for a, b in back):
+                return y
+        return None
+    yb_ = free_y([yr - 1.05, yl + 1.05], 1.05)
+    if yb_ is not None:
+        put("SM_Prop_Bedstee", x0, yb_)                                         # achterin, opening de kamer in
     schouw = "SM_Prop_Schouw" if c.id6 in OCCUPIED else "SM_Prop_Schouw_Koud"   # leeg huis: geen vuur (en geen licht)
     put(schouw, xm, yl, math.pi / 2)                                            # tegen de linker zijmuur, +X = +y
-    put("SM_Prop_Kist", x0, yl + 0.7)                                           # achterin links
+    yk = free_y([yl + 0.7, yl + 1.6, yr - 0.7], 0.55)
+    if yk is not None and (yb_ is None or abs(yk - yb_) > 1.65):
+        put("SM_Prop_Kist", x0, yk)                                             # achterin
     put("SM_Prop_Kruk", xm + 0.2, yl + 1.25, 0.4)
     if not poor and x1 - x0 > 3.0:
         ty = 0.35 * (yr - yl) / 2
@@ -2597,7 +2621,7 @@ def interior_dress(c):
         for side in (-1, 1):
             put("SM_Prop_Bank", xm + 0.6, ty + side * 0.65, math.pi / 2)
         put("SM_Prop_Kan", xm + 0.4, ty + 0.1, 0.0, 0.76)
-    if rich:
+    if rich and free_y([yl + 1.8], 0.55) is not None and (yb_ is None or abs(yl + 1.8 - yb_) > 1.65):
         put("SM_Prop_Kist", x0, yl + 1.8)
         put("SM_Prop_Ton", x1 - 0.4, yr - 0.4)
 

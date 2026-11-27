@@ -546,41 +546,50 @@ def handle(k, yh, zh, face=0.087):
     k.box(BEAM, face + 0.003, face + 0.0035, yh - 0.004, yh + 0.004, zh - 0.225, zh - 0.185)   # (sleutelgat: donker hout)
 
 
-def build_door(name, kind, w, h, seed, mirror):
+def build_door(name, kind, w, h, seed, mirror, part="all"):
+    """part: "all" = kozijn + blad (dichte deur); "kozijn" = kozijn, drempel en vast bovenlicht; "blad" = alleen het
+    deurblad met klink (2026-11-27, feedback 16: een open deur draaide met kozijn en al naar binnen, de kale opening
+    liet langs de deur door de muur kijken -> bij open deuren blijft het kozijn staan en draait alleen het blad)."""
     k = Kit(seed)
-    frame_loft(k, -w / 2, w / 2, -0.3, h, DOOR_PROFILE, sides=(1, 2, 3))
+    fr, lf = part in ("all", "kozijn"), part in ("all", "blad")
+    if fr:
+        frame_loft(k, -w / 2, w / 2, -0.3, h, DOOR_PROFILE, sides=(1, 2, 3))
     me_cut = None  # noqa: F841  (stijlen lopen 30 cm onder de drempel door: verankerd, niet zichtbaar)
     # drempel van zandsteen, in het midden uitgesleten
     yA, yB = -w / 2 - DOOR_FW - 0.04, w / 2 + DOOR_FW + 0.04
     cols = [yA, -w / 4, 0.0, w / 4, yB]
-    for a, b in zip(cols, cols[1:]):
+    for a, b in zip(cols, cols[1:]) if fr else []:
         def top(y):
             return 0.03 - 0.018 * max(0.0, 1.0 - (2 * y / w) ** 2)
         k.hull(STONE, [(x, y, z) for y in (a, b) for x in (-0.05, DOOR_FD + 0.08) for z in (-0.07, top(y) if x < DOOR_FD else top(y) - 0.006)])
     yh = w / 2 - 0.12                                                               # klink aan de slotkant (+y)
     if kind == "bovenlicht":
         zt = h - 0.5
-        door_leaf(k, -w / 2, w / 2, 0.03, zt)
-        bar(k, "y", zt + 0.05, -w / 2 - 0.01, w / 2 + 0.01, 0.05, [(-0.05, -0.02), (0.05, -0.02), (0.05, DOOR_FD - 0.04),
-                                                                      (0.03, DOOR_FD - 0.02), (-0.03, DOOR_FD - 0.02),
-                                                                      (-0.05, DOOR_FD - 0.04)])
-        if w > 0.9:
-            bar(k, "z", 0.0, zt + 0.1, h + 0.01, MULL / 2, MULL_PROFILE)
-            leaded_glass(k, -w / 2, -MULL / 2, zt + 0.1, h)
-            leaded_glass(k, MULL / 2, w / 2, zt + 0.1, h)
-        else:
-            leaded_glass(k, -w / 2, w / 2, zt + 0.1, h)
-        handle(k, yh, 1.0)
+        if lf:
+            door_leaf(k, -w / 2, w / 2, 0.03, zt)
+            handle(k, yh, 1.0)
+        if fr:
+            bar(k, "y", zt + 0.05, -w / 2 - 0.01, w / 2 + 0.01, 0.05, [(-0.05, -0.02), (0.05, -0.02), (0.05, DOOR_FD - 0.04),
+                                                                          (0.03, DOOR_FD - 0.02), (-0.03, DOOR_FD - 0.02),
+                                                                          (-0.05, DOOR_FD - 0.04)])
+            if w > 0.9:
+                bar(k, "z", 0.0, zt + 0.1, h + 0.01, MULL / 2, MULL_PROFILE)
+                leaded_glass(k, -w / 2, -MULL / 2, zt + 0.1, h)
+                leaded_glass(k, MULL / 2, w / 2, zt + 0.1, h)
+            else:
+                leaded_glass(k, -w / 2, w / 2, zt + 0.1, h)
     elif kind == "onderdeur":
         zm = 1.05
-        door_leaf(k, -w / 2, w / 2, 0.03, zm - 0.01)
-        door_leaf(k, -w / 2, w / 2, zm + 0.01, h, nails=False)
-        k.plank((0.12, -w / 2, zm - 0.015), (0.12, w / 2, zm - 0.015), 0.1, 0.04, (0, 0, 1), wob=0.2)   # plankje op de onderdeur
-        handle(k, yh, zm - 0.2)
-        handle(k, yh, zm + 0.3)
+        if lf:
+            door_leaf(k, -w / 2, w / 2, 0.03, zm - 0.01)
+            door_leaf(k, -w / 2, w / 2, zm + 0.01, h, nails=False)
+            k.plank((0.12, -w / 2, zm - 0.015), (0.12, w / 2, zm - 0.015), 0.1, 0.04, (0, 0, 1), wob=0.2)   # plankje op de onderdeur
+            handle(k, yh, zm - 0.2)
+            handle(k, yh, zm + 0.3)
     else:
-        door_leaf(k, -w / 2, w / 2, 0.03, h)
-        handle(k, yh, 1.0)
+        if lf:
+            door_leaf(k, -w / 2, w / 2, 0.03, h)
+            handle(k, yh, 1.0)
     return to_collection(k, name, dirt_h=0.5, mirror=mirror)
 
 
@@ -938,6 +947,9 @@ def build(out=OUT):
         for hand, mirror in (("L", False), ("R", True)):
             coll, tris = build_door(f"{name}_{hand}", kind, w, h, 300 + i, mirror)
             report.append((coll.name, tris))
+            for part, suffix in (("kozijn", "Kozijn"), ("blad", "Blad")):                  # open deuren (feedback 16)
+                coll, tris = build_door(f"{name}_{hand}_{suffix}", kind, w, h, 300 + i, mirror, part)
+                report.append((coll.name, tris))
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
     for n, t in report:
