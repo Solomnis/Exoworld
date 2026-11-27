@@ -165,7 +165,7 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       **(12) klaar 2026-11-27:** van binnen bekeken met de deur open en dicht (`HuisKit_006355_Deur0`, kopgevel, de deur
       zit 6 cm van de binnenkant van de zijmuur -> van buiten lijkt het een gangetje, dat klopt): geen lichtlek, geen
       doorkijk (`docs/lookdev/feedback12_deur_binnen.jpg`). `ew.TestInteract` kiest nu het dichtstbijzijnde punt.
-- [ ] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
+- [x] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
       (Lumen-instellingen, oogaanpassing, eventueel binnenlicht/haardgloed), meten met de rondgang.
       2026-11-27 onderzocht, nog niet opgelost: op dezelfde plek/tijd zijn mijn opnames veel lichter (helderheid 83-103)
       dan die van de gebruiker (11 bijna zwart). ew.Cam is een camera-cut (oogaanpassing springt meteen); met de
@@ -173,6 +173,15 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       Zo donker als op de foto krijg ik het niet. ❓ Gebruiker: blijft het ook na 5-10 s binnen staan zo donker? Een
       ew.Shot na even wachten helpt. Mogelijke oorzaken: Lumen-oppervlakcache na lang spelen, oogaanpassing te traag
       (AutoExposureSpeedDown), MinEV -1,5. Ook: binnen botst de derde-persoonscamera tegen balken (eigen punt).
+      **Klaar 2026-11-27 (vervolg):** (11) nagedaan met de spelercamera in het huis bij (6159, -7417): helderheid 2-4 (zwart,
+      zoals bij de gebruiker; Lumen convergeert wisselend, een andere run gaf 39). De belichting stopte op MinEV -1,5
+      (gekozen voor donkere nachten). Nu overdag `ew.ExposureMinEVDag` -3, geleidelijk met het daglicht; 's nachts blijft
+      -1,5 (nacht nagemeten: 17-23). A/B -1,5/-3/-4/-5 in dat huis: 39/56/66/73. (10) de "lichtinval" was een grote
+      witte wolk: volumetrische mist die door de zon via deur/raam oplicht en door het grove mistraster ook boven tegen
+      de achterwand lekte (r.VolumetricFog 0 bevestigde het). Nu zon `VolumetricScatteringIntensity` 0,3
+      (`ew.SunFogScatter`) + `r.VolumetricFog.GridSizeZ=128`: een subtiele zonnestraal naar de vloer
+      (`docs/lookdev/lichtinval_voor_mistraster.jpg` -> `lichtinval_na.jpg`). Ook het halfdoorzichtige glas (7) laat
+      nu licht binnen.
 - [x] **H** Ramen: van binnen nog niet naar buiten kunnen kijken (7) -> glas-in-lood doorzichtiger / ruiten.
       **Klaar 2026-11-27:** M_EW_GlasInLood is Masked (Nanite kent geen translucent) met een eigen tijdelijke dither
       (Custom: interleaved gradient noise + StateFrameIndexMod8; TSR middelt het): parameter "Doorzicht" 0,5 van het glas

@@ -45,6 +45,10 @@ namespace EWWeatherAssets
 
 static TAutoConsoleVariable<float> CVarEWExposureMinEV(TEXT("ew.ExposureMinEV"), -1.5f,
 	TEXT("Ondergrens automatische belichting (EV100). Lager = lichtere nachten; maanlicht 'juist' belicht is ~-6. Gekozen 2026-11-04: -1,5 (-3 te licht, 0 bijna zwart)."));
+static TAutoConsoleVariable<float> CVarEWSunFogScatter(TEXT("ew.SunFogScatter"), 0.3f,
+	TEXT("VolumetricScatteringIntensity van de zon (standaard 1): hoe fel zonnestralen in de volumetrische mist oplichten. 0,3 (2026-11-27): binnen geen witte wolk meer bij deur/raam. Pas bij het (opnieuw) vinden van de zon."));
+static TAutoConsoleVariable<float> CVarEWExposureMinEVDay(TEXT("ew.ExposureMinEVDag"), -3.f,
+	TEXT("Ondergrens automatische belichting overdag (EV100); tussen nacht en dag geleidelijk (Daglicht). Binnen in een huis overdag past het oog zich dan aan (2026-11-27)."));
 static TAutoConsoleVariable<float> CVarEWBloomIntensity(TEXT("ew.BloomIntensity"), 0.2f,
 	TEXT("Sterkte van de bloom (engine-standaard 0,675). In een donkere ruimte zet de automatische belichting het beeld hoog en gaven zonnige openingen grote lichtbollen (roadmap 'Toren: belichting', 2026-11-21: A/B 0,675 / 0,3 / 0,15 in de toren, 0,2 gekozen; buiten geen verschil)."));
 static TAutoConsoleVariable<float> CVarEWLensFlare(TEXT("ew.LensFlare"), 0.f,
@@ -199,6 +203,10 @@ void UEWTimeWeatherSubsystem::FindActors()
 			// MaxResolution), dus 1 pixel = ~1,2 km; op 40 km ~300 m per pixel, scherpere wolkvlekken, zelfde kosten
 			// (roadmap "Prestatie-vervolg", 2026-11-24). De kaart is 2,5 km breed; verder weg vlakt het weg in de mist.
 			C->CloudShadowExtent = 40.f;
+			// zonnestralen in de mist (2026-11-27, feedback 10 "de licht inval klopt nog niet in de huizen"): binnen werd de
+			// volumetrische mist rond de zonnestraal door deur/raam een grote witte wolk, ook op plekken waar de zon niet kan
+			// komen (grof mistraster lekt door de muren). Minder verstrooiing (standaard 1) + fijner diepteraster (ini).
+			C->VolumetricScatteringIntensity = CVarEWSunFogScatter.GetValueOnGameThread();
 			C->MarkRenderStateDirty();
 		}
 		else if (C && C->GetAtmosphereSunLightIndex() == 1 && !Moon.IsValid())
@@ -523,7 +531,12 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// bij EV100 1 was het beeld zwart). Bewolking iets compenseren.
 	FPostProcessSettings& S = PP->Settings;
 	S.bOverride_AutoExposureMethod = true;      S.AutoExposureMethod = EAutoExposureMethod::AEM_Histogram;
-	S.bOverride_AutoExposureMinBrightness = true; S.AutoExposureMinBrightness = CVarEWExposureMinEV.GetValueOnGameThread();
+	// Overdag mag het oog verder openen (2026-11-27, feedback 10/11 "het is nog te donker in de huizen": binnen bleef het
+	// beeld op -1,5 hangen, bijna zwart). 's Nachts blijft de ondergrens -1,5 (donkere nachten); overdag (Daglicht -> 1)
+	// ew.ExposureMinEVDag (-3: A/B -1,5/-3/-4/-5 in een huis zonder ramen aan de zonkant: 39/56/66/73, -3 natuurlijk).
+	const float DayW = FMath::Clamp((Daylight - 0.2f) / 0.6f, 0.f, 1.f);
+	S.bOverride_AutoExposureMinBrightness = true;
+	S.AutoExposureMinBrightness = FMath::Lerp(CVarEWExposureMinEV.GetValueOnGameThread(), CVarEWExposureMinEVDay.GetValueOnGameThread(), DayW);
 	S.bOverride_AutoExposureMaxBrightness = true; S.AutoExposureMaxBrightness = 16.0f;
 	S.bOverride_HistogramLogMin = true;         S.HistogramLogMin = -8.f;
 	S.bOverride_HistogramLogMax = true;         S.HistogramLogMax = 18.f;

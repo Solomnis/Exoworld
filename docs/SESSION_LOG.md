@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 24): licht binnen (feedback 10/11)
+- Overdag lagere belichtingsgrens (`ew.ExposureMinEVDag` -3), zonnestralen in de mist zachter (`ew.SunFogScatter` 0,3)
+  en fijner mistraster (`r.VolumetricFog.GridSizeZ=128`).
+- Geleerd: zwart binnen was wél na te doen met de spelercamera (niet met een ew.Cam-cut na laden); de witte "wolk"
+  binnen was volumetrische mist (A/B met r.VolumetricFog 0), niet de muren of Lumen.
+
 ## 2026-11-27 — Sessie 45 (vervolg 23): deur (12) van binnen, glas doorzichtig (7)
 - (12) van binnen met de deur open/dicht: in orde; `ew.TestInteract` kiest het dichtstbijzijnde punt.
 - (7) glas-in-lood Masked + eigen dither ("Doorzicht" 0,5): van binnen naar buiten kijken kan.
