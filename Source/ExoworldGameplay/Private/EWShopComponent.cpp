@@ -5,6 +5,9 @@
 #include "EWEconomySubsystem.h"
 #include "EWFeelingsComponent.h"
 #include "EWGameplayTags.h"
+#include "EWHeldPropComponent.h"
+#include "TimerManager.h"
+#include "Engine/StaticMesh.h"
 #include "EWInteractableComponent.h"
 #include "EWInventoryComponent.h"
 #include "EWItemDefinition.h"
@@ -166,6 +169,21 @@ void UEWShopComponent::BuyFor(AActor* InteractingActor)
 		}
 		Line = FText::Format(LOCTEXT("ShopSold", "Alstublieft, {0}. Dat is {1} stuiver."), FText::FromString(Good.ToLower()), FText::AsNumber(Cost));
 		UE_LOG(LogExoworld, Display, TEXT("[EW] speler koopt %s bij %s voor %d stuiver (over: %d)"), *Good, *Speaker.ToString(), Cost, Inv->CountItem(Coin));
+		// de waar even in de hand (2026-11-28, verfijnen "kopen zichtbaar"): 4 s in de linkerhand, dan weer weg
+		if (UStaticMesh* Mesh = Item->WorldMesh.LoadSynchronous())
+		{
+			AActor* BuyerActor = InteractingActor;
+			UEWHeldPropComponent* Prop = BuyerActor->FindComponentByClass<UEWHeldPropComponent>();
+			if (!Prop)
+			{
+				Prop = NewObject<UEWHeldPropComponent>(BuyerActor, TEXT("Gekocht"));
+				Prop->RegisterComponent();
+			}
+			Prop->Hold(Mesh, TEXT("hand_l"), NAME_None, FTransform(FQuat::Identity, FVector::ZeroVector, Item->WorldScale));
+			FTimerHandle T;
+			TWeakObjectPtr<UEWHeldPropComponent> Weak(Prop);
+			GetWorld()->GetTimerManager().SetTimer(T, FTimerDelegate::CreateLambda([Weak]() { if (Weak.IsValid()) { Weak->Release(); } }), 4.f, false);
+		}
 	}
 	UE_LOG(LogExoworld, Display, TEXT("[EW] winkel %s zegt: %s"), *Speaker.ToString(), *Line.ToString());
 	if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))

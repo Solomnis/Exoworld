@@ -460,6 +460,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
       voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
+      *(Waar in de hand klaar 2026-11-28: na het kopen 4 s de WorldMesh van het voorwerp in de linkerhand
+      (UEWHeldPropComponent, EWShopComponent::BuyFor); `docs/lookdev/gekocht_brood_in_hand.jpg`. Nog: slinkende
+      voorraad op de kraam, keuzemenu.)*
 - [ ] **S** *(2026-11-27, geld)* Geld verdienen/vinden (startbeurs 10 stuivers is nu de enige bron); duiten (1/8 stuiver)
       voor de tol. *(`ew.Geld -n` klaar 2026-11-27: tol zonder geld getest -> weigering + de wacht houdt je tegen.)*
 - [ ] **S** *(2026-11-27, bus)* Kruit en kogels uit de bolwerkkelder nodig maken; laadanimatie; inslag/plons van de
