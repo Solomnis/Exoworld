@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 21): bus bedienbaar (feedback 2)
+- `AEWCannon` + `setup_cannons.py` + `gen_kanonschot.py`: afvuren (flits, knal, rook, NPC roept) en laden.
+- Geleerd: geen Niagara-rook nodig voor een kort effect: doorschijnende bollen met Fresnel+DepthFade en een
+  dynamische opacity lijken genoeg op kruitrook; geluid kan synthetisch (numpy -> wav -> AssetImportTask).
+
 ## 2026-11-27 — Sessie 45 (vervolg 20): waakhuis/trappenhuis bolwerk (feedback 1)
 - Dak-UCX te laag (1,75 m boven de vloer) en te weinig hoofdruimte onderaan de keldertrap -> beide opgelost; huisje in,
   kelder in en terug getest. `ew.Trace` toegevoegd.
