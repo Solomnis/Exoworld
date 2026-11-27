@@ -5645,7 +5645,7 @@
    ],
    "yaw_deg": 80.4,
    "gehucht": "Zandkamp",
-   "note": "\u26a0\ufe0f plausibel, geen bron voor dit erf"
+   "note": "⚠️ plausibel, geen bron voor dit erf"
   },
   {
    "model": "SM_Boerderij_D",
@@ -5655,7 +5655,7 @@
    ],
    "yaw_deg": 249.2,
    "gehucht": "Het Dorp",
-   "note": "\u2705 bestaan [21][28] / \u26a0\ufe0f aantal"
+   "note": "✅ bestaan [21][28] / ⚠️ aantal"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5665,7 +5665,7 @@
    ],
    "yaw_deg": 108.3,
    "gehucht": "Het Dorp",
-   "note": "\u2705 bestaan [21][28] / \u26a0\ufe0f aantal"
+   "note": "✅ bestaan [21][28] / ⚠️ aantal"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5675,7 +5675,7 @@
    ],
    "yaw_deg": 101.2,
    "gehucht": "Het Dorp",
-   "note": "\u2705 bestaan [21][28] / \u26a0\ufe0f aantal"
+   "note": "✅ bestaan [21][28] / ⚠️ aantal"
   },
   {
    "model": "SM_Boerderij_D",
@@ -5685,7 +5685,7 @@
    ],
    "yaw_deg": 345.0,
    "gehucht": "Het Dorp",
-   "note": "\u2705 bestaan [21][28] / \u26a0\ufe0f aantal"
+   "note": "✅ bestaan [21][28] / ⚠️ aantal"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5695,7 +5695,7 @@
    ],
    "yaw_deg": 271.9,
    "gehucht": "Het Dorp",
-   "note": "\u2705 bestaan [21][28] / \u26a0\ufe0f aantal"
+   "note": "✅ bestaan [21][28] / ⚠️ aantal"
   },
   {
    "model": "SM_Boerderij_B",
@@ -5705,7 +5705,7 @@
    ],
    "yaw_deg": 173.1,
    "gehucht": "Gaedsberg",
-   "note": "\u2705 bestaan / \u26a0\ufe0f plek"
+   "note": "✅ bestaan / ⚠️ plek"
   },
   {
    "model": "SM_Boerderij_D",
@@ -5715,7 +5715,7 @@
    ],
    "yaw_deg": 348.4,
    "gehucht": "Gaedsberg",
-   "note": "\u2705 bestaan / \u26a0\ufe0f plek"
+   "note": "✅ bestaan / ⚠️ plek"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5725,7 +5725,7 @@
    ],
    "yaw_deg": 162.1,
    "gehucht": "Gaedsberg",
-   "note": "\u2705 bestaan / \u26a0\ufe0f plek"
+   "note": "✅ bestaan / ⚠️ plek"
   },
   {
    "model": "SM_Boerderij_A",
@@ -5735,7 +5735,7 @@
    ],
    "yaw_deg": 7.2,
    "gehucht": "Nieuwstad",
-   "note": "\u2705 naam / \u26a0\ufe0f ligging"
+   "note": "✅ naam / ⚠️ ligging"
   },
   {
    "model": "SM_Boerderij_D",
@@ -5745,7 +5745,7 @@
    ],
    "yaw_deg": 290.7,
    "gehucht": "Nieuwstad",
-   "note": "\u2705 naam / \u26a0\ufe0f ligging"
+   "note": "✅ naam / ⚠️ ligging"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5755,7 +5755,7 @@
    ],
    "yaw_deg": 242.7,
    "gehucht": "Nieuwstad",
-   "note": "\u2705 naam / \u26a0\ufe0f ligging"
+   "note": "✅ naam / ⚠️ ligging"
   },
   {
    "model": "SM_Boerderij_D",
@@ -5765,7 +5765,7 @@
    ],
    "yaw_deg": 291.0,
    "gehucht": "Dijkpoort-buiten",
-   "note": "\u26a0\ufe0f"
+   "note": "⚠️"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5775,7 +5775,7 @@
    ],
    "yaw_deg": 28.7,
    "gehucht": "Dijkpoort-buiten",
-   "note": "\u26a0\ufe0f"
+   "note": "⚠️"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5785,7 +5785,7 @@
    ],
    "yaw_deg": 251.5,
    "gehucht": "Dijkpoort-buiten",
-   "note": "\u26a0\ufe0f"
+   "note": "⚠️"
   },
   {
    "model": "SM_Boerderij_B",
@@ -5795,7 +5795,7 @@
    ],
    "yaw_deg": 308.7,
    "gehucht": "Molecaten",
-   "note": "\u2705 [11]"
+   "note": "✅ [11]"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5805,7 +5805,7 @@
    ],
    "yaw_deg": 15.4,
    "gehucht": "Molecaten",
-   "note": "\u2705 [11]"
+   "note": "✅ [11]"
   },
   {
    "model": "SM_Boerderij_A",
@@ -5815,7 +5815,7 @@
    ],
    "yaw_deg": 203.5,
    "gehucht": "Zwijnenberg",
-   "note": "\u2753 [30]"
+   "note": "❓ [30]"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5825,7 +5825,7 @@
    ],
    "yaw_deg": 303.6,
    "gehucht": "Zwijnenberg",
-   "note": "\u2753 [30]"
+   "note": "❓ [30]"
   },
   {
    "model": "SM_Boerderij_A",
@@ -5835,7 +5835,7 @@
    ],
    "yaw_deg": 181.3,
    "gehucht": "Duister",
-   "note": "\u26a0\ufe0f [30]"
+   "note": "⚠️ [30]"
   },
   {
    "model": "SM_Boerderij_D",
@@ -5845,7 +5845,7 @@
    ],
    "yaw_deg": 159.4,
    "gehucht": "Duister",
-   "note": "\u26a0\ufe0f [30]"
+   "note": "⚠️ [30]"
   },
   {
    "model": "SM_Boerderij_B",
@@ -5855,7 +5855,7 @@
    ],
    "yaw_deg": 196.3,
    "gehucht": "Duister",
-   "note": "\u26a0\ufe0f [30]"
+   "note": "⚠️ [30]"
   },
   {
    "model": "SM_Boerderij_E",
@@ -5865,7 +5865,7 @@
    ],
    "yaw_deg": 293.5,
    "gehucht": "Duister",
-   "note": "\u26a0\ufe0f [30]"
+   "note": "⚠️ [30]"
   }
  ],
  "props": [
@@ -8076,6 +8076,698 @@
    "z": 0.0,
    "gehucht": "Het Dorp (oud)",
    "r": 1.6
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200721.078,
+    498947.404
+   ],
+   "yaw_deg": 80.4,
+   "z": 0.0,
+   "gehucht": "Zandkamp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200717.923,
+    498947.938
+   ],
+   "yaw_deg": 80.4,
+   "z": 0.0,
+   "gehucht": "Zandkamp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200720.268,
+    498952.206
+   ],
+   "yaw_deg": 80.4,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200797.385,
+    498767.181
+   ],
+   "yaw_deg": 249.2,
+   "z": 0.0,
+   "gehucht": "Het Dorp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200795.751,
+    498762.881
+   ],
+   "yaw_deg": 249.2,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200868.818,
+    498832.942
+   ],
+   "yaw_deg": 108.3,
+   "z": 0.0,
+   "gehucht": "Het Dorp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200867.373,
+    498837.31
+   ],
+   "yaw_deg": 108.3,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200817.798,
+    498835.495
+   ],
+   "yaw_deg": 101.2,
+   "z": 0.0,
+   "gehucht": "Het Dorp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200816.904,
+    498840.008
+   ],
+   "yaw_deg": 101.2,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200997.957,
+    498755.681
+   ],
+   "yaw_deg": 345.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201002.401,
+    498754.491
+   ],
+   "yaw_deg": 345.0,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200747.657,
+    498764.078
+   ],
+   "yaw_deg": 271.9,
+   "z": 0.0,
+   "gehucht": "Het Dorp",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200747.809,
+    498759.48
+   ],
+   "yaw_deg": 271.9,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200204.147,
+    498770.802
+   ],
+   "yaw_deg": 173.1,
+   "z": 0.0,
+   "gehucht": "Gaedsberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200203.763,
+    498767.625
+   ],
+   "yaw_deg": 173.1,
+   "z": 0.0,
+   "gehucht": "Gaedsberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200199.389,
+    498769.766
+   ],
+   "yaw_deg": 173.1,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200287.663,
+    498838.975
+   ],
+   "yaw_deg": 348.4,
+   "z": 0.0,
+   "gehucht": "Gaedsberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200292.169,
+    498838.05
+   ],
+   "yaw_deg": 348.4,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200229.485,
+    498906.001
+   ],
+   "yaw_deg": 162.1,
+   "z": 0.0,
+   "gehucht": "Gaedsberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200225.107,
+    498907.415
+   ],
+   "yaw_deg": 162.1,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    201450.37,
+    498551.189
+   ],
+   "yaw_deg": 7.2,
+   "z": 0.0,
+   "gehucht": "Nieuwstad",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    201449.969,
+    498554.364
+   ],
+   "yaw_deg": 7.2,
+   "z": 0.0,
+   "gehucht": "Nieuwstad",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201454.733,
+    498553.353
+   ],
+   "yaw_deg": 7.2,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    201416.43,
+    498495.452
+   ],
+   "yaw_deg": 290.7,
+   "z": 0.0,
+   "gehucht": "Nieuwstad",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201418.056,
+    498491.149
+   ],
+   "yaw_deg": 290.7,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    201356.803,
+    498502.498
+   ],
+   "yaw_deg": 242.7,
+   "z": 0.0,
+   "gehucht": "Nieuwstad",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201354.693,
+    498498.411
+   ],
+   "yaw_deg": 242.7,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    201255.324,
+    498947.231
+   ],
+   "yaw_deg": 291.0,
+   "z": 0.0,
+   "gehucht": "Dijkpoort-buiten",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201256.973,
+    498942.936
+   ],
+   "yaw_deg": 291.0,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    201360.397,
+    498985.789
+   ],
+   "yaw_deg": 28.7,
+   "z": 0.0,
+   "gehucht": "Dijkpoort-buiten",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201364.432,
+    498987.998
+   ],
+   "yaw_deg": 28.7,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    201291.478,
+    498950.418
+   ],
+   "yaw_deg": 251.5,
+   "z": 0.0,
+   "gehucht": "Dijkpoort-buiten",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201290.019,
+    498946.055
+   ],
+   "yaw_deg": 251.5,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200263.235,
+    497716.834
+   ],
+   "yaw_deg": 308.7,
+   "z": 0.0,
+   "gehucht": "Molecaten",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200265.733,
+    497718.835
+   ],
+   "yaw_deg": 308.7,
+   "z": 0.0,
+   "gehucht": "Molecaten",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200267.36,
+    497714.245
+   ],
+   "yaw_deg": 308.7,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200445.957,
+    497735.527
+   ],
+   "yaw_deg": 15.4,
+   "z": 0.0,
+   "gehucht": "Molecaten",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200450.392,
+    497736.748
+   ],
+   "yaw_deg": 15.4,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200460.025,
+    498964.199
+   ],
+   "yaw_deg": 203.5,
+   "z": 0.0,
+   "gehucht": "Zwijnenberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200461.301,
+    498961.265
+   ],
+   "yaw_deg": 203.5,
+   "z": 0.0,
+   "gehucht": "Zwijnenberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200456.444,
+    498960.898
+   ],
+   "yaw_deg": 203.5,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200429.957,
+    498986.672
+   ],
+   "yaw_deg": 303.6,
+   "z": 0.0,
+   "gehucht": "Zwijnenberg",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200432.502,
+    498982.84
+   ],
+   "yaw_deg": 303.6,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200318.608,
+    498389.976
+   ],
+   "yaw_deg": 181.3,
+   "z": 0.0,
+   "gehucht": "Duister",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200318.681,
+    498386.777
+   ],
+   "yaw_deg": 181.3,
+   "z": 0.0,
+   "gehucht": "Duister",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200314.046,
+    498388.272
+   ],
+   "yaw_deg": 181.3,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200316.449,
+    498279.27
+   ],
+   "yaw_deg": 159.4,
+   "z": 0.0,
+   "gehucht": "Duister",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200312.143,
+    498280.889
+   ],
+   "yaw_deg": 159.4,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200320.884,
+    498317.916
+   ],
+   "yaw_deg": 196.3,
+   "z": 0.0,
+   "gehucht": "Duister",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200321.783,
+    498314.845
+   ],
+   "yaw_deg": 196.3,
+   "z": 0.0,
+   "gehucht": "Duister",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200316.918,
+    498315.089
+   ],
+   "yaw_deg": 196.3,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200341.207,
+    498190.011
+   ],
+   "yaw_deg": 293.5,
+   "z": 0.0,
+   "gehucht": "Duister",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200343.041,
+    498185.792
+   ],
+   "yaw_deg": 293.5,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200843.64,
+    498812.427
+   ],
+   "yaw_deg": 95.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp (oud)",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200840.452,
+    498812.148
+   ],
+   "yaw_deg": 95.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp (oud)",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200841.645,
+    498816.87
+   ],
+   "yaw_deg": 95.0,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    200928.272,
+    498810.392
+   ],
+   "yaw_deg": 84.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp (oud)",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    200925.09,
+    498810.727
+   ],
+   "yaw_deg": 84.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp (oud)",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    200927.162,
+    498815.134
+   ],
+   "yaw_deg": 84.0,
+   "z": 0.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_A",
+   "pos": [
+    201011.396,
+    498773.667
+   ],
+   "yaw_deg": 262.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp (oud)",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bed_B",
+   "pos": [
+    201014.565,
+    498773.222
+   ],
+   "yaw_deg": 262.0,
+   "z": 0.0,
+   "gehucht": "Het Dorp (oud)",
+   "r": 1.0,
+   "moestuin": true
+  },
+  {
+   "model": "SM_Erf_Bonenstokken",
+   "pos": [
+    201012.34,
+    498768.889
+   ],
+   "yaw_deg": 262.0,
+   "z": 0.0,
+   "moestuin": true
   }
  ],
  "kerkhof": {

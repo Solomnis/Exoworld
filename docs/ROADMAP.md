@@ -285,6 +285,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       achtermuur. Nagefotografeerd; (42) ramen binnen, (44) voordeur en (45) zon door de muur ook bevestigd opgelost.
 - [ ] **M** Gewassen van de boeren zijn minimaal (51); de boeren kunnen niet in hun huis (52: boerderijen hol maken,
       deur + NavLink).
+      2026-11-27 (51): `Tools/Terrain/add_moestuin.py` voegt aan de bestaande erven een tweede rij bedden (36) en een rek
+      stokbonen (26) toe, alleen op vrije plekken. (build_hattem_gehuchten.py opnieuw draaien verschoof een boerderij,
+      omdat de erven op de veranderde hoogtekaart/wegen opnieuw gezocht worden -> teruggezet, niet meer blind draaien.)
+      Nog: bonenrek oogt kaal van ver (meer/groter blad), (52) boerderijen hol + deur.
 **L — wereld:**
 - [ ] **L** Geen brug naar de Dikke Tinne en niemand woont/werkt er (28).
 - [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
