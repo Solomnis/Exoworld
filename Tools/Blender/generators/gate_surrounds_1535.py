@@ -104,18 +104,13 @@ def waakhuis():
     a.add("MI_IJzer", bm_box(dx1 - 0.13, dx1 - 0.06, sy0 - 0.09, sy0 - 0.07, 0.8, 0.86))
     for z in (0.4, 1.15):                                                       # hengsels aan de huiskant
         a.add("MI_IJzer", bm_box(dx0 - 0.02, dx0 + 0.3, sy0 - 0.08, sy0 - 0.065, z, z + 0.035))
-    # brandhout: binnen gestapeld tot onder het dak (door de kieren nauwelijks te zien), drie blokken voor het deurtje
+    # brandhout: binnen gestapeld (de losse blokken buiten zakten weg in de dijkhelling: weg, 2026-11-27)
     for k in range(6):
         r = 0.07 + rng.uniform(-0.015, 0.02)
         y = sy0 + 0.25 + (k % 2) * 1.0
         cx = sx0 + 0.25 + (k // 2) * 0.22
         a.add("MI_Eiken", bm_hull([(cx + r * math.cos(q), yy, 0.22 + r + r * math.sin(q))
                                    for q in [i * math.pi / 4 for i in range(8)] for yy in (y, y + 0.9)]))
-    for k in range(3):
-        r = 0.07 + rng.uniform(-0.01, 0.02)
-        cx = sx0 + 0.3 + k * 0.17
-        a.add("MI_Eiken", bm_hull([(cx + r * math.cos(q), yy, r + r * math.sin(q) - 0.02)
-                                   for q in [i * math.pi / 4 for i in range(8)] for yy in (sy0 - 0.9, sy0 - 0.35)]))
     a.ucx(bm_box(sx0, sx1 + 0.05, sy0 - 0.05, sy1 + 0.05, -0.6, sh1))
     a.ucx(bm_box(x0 - 0.05, x1 + 0.05, y0, y1 + 0.05, -0.6, eave))
     a.ucx(bm_hull([(x, y, z) for x in (x0 - 0.3, x1 + 0.3) for y, z in ((y0 - 0.45, eave - 0.3), (y1 + 0.45, eave - 0.3),

@@ -142,6 +142,11 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
   per kaart (save versie 4, oude saves blijven werken), ladder die verdwijnt -> vallen, stamina niet elke frame.)*
   `Variant_*` is templatecode van Epic; die alleen opruimen/verwijderen als we ze niet gebruiken.
 - [ ] QA: na elke grote wijziging `Run-PerfBaseline.ps1` + `analyze_perf_csv.py`, verslag in `docs/perf/`
+      2026-11-27 22:28 (na glas/mist/zitplekken/haarden/winkels): 58 fps, GPU 15,85 ms (was 15,43 op 26-11), GT 9,3 ms
+      (was 8,7), render thread 17,1 ms; 65 % frames > 16,7 ms (was 44 %: de mediaan zakt net over het budget). A/B
+      `r.VolumetricFog.GridSizeZ 64`: geen verschil (15,84) -> niet de mist. Verdacht ❓: Masked glas-in-lood (Nanite
+      programmeerbaar rasteren op alle ramen) -> A/B met Doorzicht via een tweede instantie / opaque op afstand;
+      één hapering van ~112 ms op de game thread in beide runs (laden?). `docs/perf/2026-11-27_2228_*`, `_2230_*`.
   (gebeurt al bij mijlpalen; vanaf nu ook na grote wijzigingen).
 - [x] Blender-MCP (live) onderzoeken voor interactief modelleren naast headless Blender (zie §6).
   *(2026-11-06: `docs/research/BLENDER_MCP.md`. Advies: later, en dan de officiële Blender Lab-server (5.1+), alleen
