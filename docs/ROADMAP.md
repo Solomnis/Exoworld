@@ -195,8 +195,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       afsluiten aan de poorten, collision nalopen.
       **Deels klaar 2026-11-26:** oorzaak van de spleten (15, 49) = buurstukken met een ander hellingshoek (tot 7 graden)
       draaien om hun midden -> bovenaan een wig tot 0,85 m. Nu: hoogtes als gladde ketting (max 0,8 graden verschil
-      tussen buren) + 5 cm overlap; controle 0 kieren, (15)/(49) nagefotografeerd: dicht. Nog open: (12) lichtnaad langs
-      de poortboog van de Dijkpoort (in het poortmodel), (47) door de lage muur lopen bij de Nieuwstadpoort (collision),
+      tussen buren) + 5 cm overlap; controle 0 kieren, (15)/(49) nagefotografeerd: dicht. ~~(12) lichtnaad~~ **klaar
+      2026-11-27**: de naad zat achterin de wachtnis van de doorgang (boolean-rand); nis + trapdeur kregen een zandstenen
+      boogrand en de nis een dichte achterplaat (gate_passage.py, alle poorten), nagefotografeerd. Nog open: (47) door de lage muur lopen bij de Nieuwstadpoort (collision),
       (10) overgang muur-poort mooier.
 - [ ] **L** Weergang: treden van ~0,6 m bij twee hoeken aan de steile kant bij de Molentoren (s 49 en 97) en 0,4 m bij de
       Bolwerkstoren (prijs van de ketting zonder wiggen) -> traptreden in de weergang of een hellend hoekstuk.

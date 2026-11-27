@@ -13,7 +13,7 @@ Lokaal: X = de doorgang naar buiten, Y = langs de muur, Z = omhoog (zoals de poo
 """
 import math
 
-from church_kit_v1 import arch_profile, bm_box, bm_hull, profile_prism, wall_frame
+from church_kit_v1 import arc_bar, arch_profile, bm_box, bm_hull, profile_prism, wall_frame
 
 DOOR_CLEAR = 1.7      # vrije ruimte achter de deuren (een vleugel is 1,6 m breed)
 SLOT_CLEAR = 0.35     # vrije ruimte voor de valheksleuf
@@ -65,6 +65,7 @@ def _stair_door(g, op, side, x, pw, w=0.9, spring=1.95, depth=0.75):
     f = _wall(side, x, pw)
     prof = arch_profile(w, 0.0, spring, "spits", 8)
     op._cutter(profile_prism(f, prof, 0.3, -depth), "MI_Zandsteen")
+    arc_bar(g, f, arch_profile(w + 0.2, 0.0, spring, "spits", 8)[2:], 0.04, -0.03, 0.2, "MI_Zandsteen")   # (zie _niche)
     g.add("MI_Eiken", profile_prism(f, prof, -depth + 0.1, -depth + 0.03, 0.99))
     for z in (0.35, 1.55):                                         # twee ijzeren gehengen
         g.add("MI_IJzer", bm_hull([f(t, d, zz) for t in (-w / 2 + 0.02, w * 0.25) for d in (-depth + 0.1, -depth + 0.115)
@@ -103,6 +104,12 @@ def _niche(g, op, side, x, pw, spring):
     f = _wall(side, x, pw)
     (w, ns), d = niche_size(spring), NICHE_D
     op._cutter(profile_prism(f, arch_profile(w, 0.0, ns, "spits", 10), 0.3, -d), "MI_Baksteen_Groot")
+    # zandstenen boogrand over de snijrand (2026-11-27, feedback 12: langs de boog van de nis liep een stippellijn van
+    # licht = haarscheurtjes in de boolean-rand; de grote poortbogen hebben al zo'n rand en geen naad)
+    arc_bar(g, f, arch_profile(w + 0.2, 0.0, ns, "spits", 10)[2:], 0.04, -0.03, 0.2, "MI_Zandsteen")
+    # achterwand: de naad zat achterin (gewelfje tegen de achterwand); een bakstenen plaat iets groter dan de nis, 3 cm
+    # voor de snijwand, dekt hem af (randen verdwijnen in het metselwerk)
+    g.add("MI_Baksteen_Groot", profile_prism(f, arch_profile(w + 0.12, 0.0, ns + 0.06, "spits", 10), -d + 0.03, -d - 0.04))
     bench = [f(t, dd, z) for t in (-w / 2, w / 2) for dd in (-d, 0.08) for z in (0.0, 0.4)]
     g.add("MI_Zandsteen", bm_hull(bench))
     g.add("MI_Eiken", bm_hull([f(t, dd, z) for t in (-w / 2 + 0.04, w / 2 - 0.04) for dd in (-d + 0.04, 0.12)
