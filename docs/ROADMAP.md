@@ -182,11 +182,12 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
 **M:**
 - [ ] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
       hoort bij de interactie-punten van 2026-11-26).
-- [ ] **M** Stuk steen loopt over de trap (3, Dijkpoort-hofje); het hek sluit niet mooi aan op het poortje (16).
+- [x] **M** Stuk steen loopt over de trap (3, Dijkpoort-hofje); het hek sluit niet mooi aan op het poortje (16).
       2026-11-27: (16) kerkhofpoort: het blad hing 55 graden schuin tussen de palen -> 90 graden, plat aan de paal
-      (later een echt werkend hek als AEWDoor). (3) NIET de waterlijst (die is wel uit de trap gehaald): de band is
-      vermoedelijk het bordes van de NW-trap - loop A loopt eronder door i.p.v. erop uit te komen -> stair_plan() in
-      dijkpoort_voorpoort.py nalopen (met ew.WalkTest de trap op).
+      (later een echt werkend hek als AEWDoor). **(3) klaar:** lijnen vanaf de camera raakten Bolwerk_Dijkpoort: de
+      zandstenen rondlijst liep langs de westflank dwars over de opening van de toegangstrap (de opening werd alleen uit
+      de muur gesneden) -> lijst onderbroken bij ACCESS_X (dijkpoort_bolwerk.py); nagefotografeerd. Mijn eerste gok (de
+      waterlijst van de voorpoort) was fout - les: eerst de lijntest, dan pas repareren.
 - [ ] **M** Handen van de vrouwenmodellen kloppen nog steeds niet (14; zie handen 31/32 van 2026-11-26).
 
 ### Feedback van de gebruiker 2026-11-26 (52 screenshots, `Saved/Feedback/2026-11-26/lijst.md`) — eerst doen

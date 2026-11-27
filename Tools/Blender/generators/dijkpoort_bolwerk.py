@@ -242,8 +242,11 @@ def rondlijst(g):
         g.add("MI_Zandsteen", bm_hull([(p[0] + n[0] * d, min(p[1] + n[1] * d, RAMP_OUT), z)
                                        for p, n in ((p0, n0), (p1, n1)) for d in (-0.08, 0.12)
                                        for z in (LIJST_Z0, DECK_Z)]))
-    for y, n in ((FLANK_E, (0, -1)), (FLANK_W, (0, 1))):
-        piece((KEEL_X, y), (CX, y), n, n)
+    piece((KEEL_X, FLANK_E), (CX, FLANK_E), (0, -1), (0, -1))
+    # westflank: onderbroken bij de toegangstrap (2026-11-27, feedback "hier loopt een stuk steen door over de trap": de
+    # lijst liep dwars door de trapopening, die alleen uit de muur gesneden wordt)
+    for xa, xb in ((KEEL_X, ACCESS_X[0] - 0.02), (ACCESS_X[1] + 0.02, CX)):
+        piece((xa, FLANK_W), (xb, FLANK_W), (0, 1), (0, 1))
     for i in range(SEG_OUT):
         a0, a1 = -90 + 180 * i / SEG_OUT, -90 + 180 * (i + 1) / SEG_OUT
         n0 = (math.cos(math.radians(a0)), math.sin(math.radians(a0)))
