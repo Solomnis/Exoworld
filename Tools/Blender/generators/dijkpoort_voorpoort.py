@@ -296,7 +296,11 @@ def connecting_wall(g, op, walls, ucx, side, rng):
     parapet_with_embrasures(g, fr, HOF_X1 + 0.05 - x_start, walk, 0.0, -CW_PAR_T, rng)
     # zandstenen waterlijst langs de hofkant van de weergang
     a0, a1 = sorted((y_in - s * (ARCH_DEPTH + 0.06), y_in - s * (ARCH_DEPTH - 0.25)))
-    g.add("MI_Zandsteen", bm_box(x_vis - 0.6, HOF_X1, a0, a1, walk - 0.08, walk))
+    # niet boven de trap die langs deze muur omhoog loopt (2026-11-27, feedback "stuk steen loopt over de trap")
+    st0 = STAIRS["x_e1"] if s < 0 else STAIRS["nw_b_end"]
+    for xa, xb in ((x_vis - 0.6, st0 - 0.1), (STAIR_X0 + STAIR_W + 0.1, HOF_X1)):
+        if xb - xa > 0.2:
+            g.add("MI_Zandsteen", bm_box(xa, xb, a0, a1, walk - 0.08, walk))
 
     # tufstenen voet aan beide kanten
     tuff_foot(g, (x_vis_out - 0.4, y_out), (HOF_X1, y_out), (0, s), z_f)

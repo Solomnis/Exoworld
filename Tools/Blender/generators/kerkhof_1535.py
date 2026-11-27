@@ -140,9 +140,11 @@ def poort():
         balk(a, (-1.45, s * 0.21, 2.2), (1.45, s * 0.21, 2.2), 0.46, 0.025, "MI_HoutGrijs", wob=0.3, up=(0, s * 0.5, 1))
     for s in (-1, 1):                                                                                     # schoren
         balk(a, (s * 1.08, 0.0, 1.75), (s * 0.75, 0.0, 2.06), 0.08, 0.08, "MI_Eikenbalk", wob=0.5, up=(0, 1, 0))
-    # deur: 5 planken met twee regels, scharnier aan de stijl x = -1,0, 55 graden open naar +Y
-    ang = math.radians(55)
-    hinge = Vector((-1.0, 0.0, 0.0))
+    # deur: 5 planken met twee regels, scharnier aan de stijl x = -1,0. 2026-11-27 (feedback "het hek sluit niet mooi aan
+    # met het frame van het poortje"): 55 graden open zweefde schuin tussen de palen -> 90 graden, plat langs de
+    # binnenkant, scharnier strak tegen de paal (x = -0,99, net binnen de paal: y = +0,09)
+    ang = math.radians(90)
+    hinge = Vector((-0.99, 0.09, 0.0))
     d = Vector((math.cos(ang), math.sin(ang), 0.0))
     n = Vector((-math.sin(ang), math.cos(ang), 0.0))
     for k in range(5):
