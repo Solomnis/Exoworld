@@ -332,7 +332,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       (beken Molecaten/Eijerdijk = doorwaadbare plaats). Nagefotografeerd. Nog: een houtwal kruist de dijkweg ~60 m
       noordwest van de brug (L).
 **M — interactie die de speler verwacht:**
-- [ ] **M** Zitten op bankje (11) en krukje (24); de haard gebruiken (25: warmen, koken); eten uit de pot met animatie
+- [x] **M** Zitten op bankje (11) en krukje (24); de haard gebruiken (25: warmen, koken); eten uit de pot met animatie
       en een pot die leger wordt als speler/NPC's eten (27); vis kopen (33: kopen van kramers in het algemeen); praten
       met NPC's (40: nu alleen poortwachter/tolgaarder); de poortwachter reageert niet als je de tol niet betaalt (7).
       **(24) en deels (11) 2026-11-27:** onzichtbare AEWSeat op alle 602 banken en krukken van de huizen (binnen en de
@@ -342,7 +342,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       52 i.p.v. zwart. **(11) en (24) klaar:** de stenen bank in het Dijkpoort-hof kreeg ook een AEWSeat
       (dijkpoort_voorpoort.py -> dijkpoort_hof.json "bank" -> setup_hattem_gates.py `bank`; zit=1, heup op zithoogte);
       het krukje van (24) staat in huis 006023 bij de schouw: `ew.TestInteract _Zit` -> HuisDeco_006023_15_Zit, zit=1.
-      Nog: de haard echt gebruiken (25: warmen/koken), eten uit de pot (27).
+      **(25) en (27) 2026-11-27:** `AEWHearth` (C++) bij elke brandende schouw (28, setup_hattem_deco.py): [E] "Warmen"
+      (koud-gebaar, Cold -50) en [E] "Eten uit de pot" (eetbeweging, Hunger -40, 4 porties; leeg -> "De pot is leeg").
+      NPC's die thuis gaan eten nemen ook een portie (EWDailyRoutineComponent, haard binnen 8 m); na 6 uur 's ochtends
+      op een nieuwe dag is de pot weer vol. Tag EW_Warmte. Getest met `ew.Haard eet|warm` en `ew.TestInteract _Haard`:
+      4 -> 0 -> leeg, volgende dag weer 4. Nog ❓: de stoofpot in de ketel zichtbaar lager (aparte mesh), Cold/Hunger
+      van de speler doen nog niets (geen systeem dat ze laat oplopen), echt koken (ingrediënten in de pot).
 - [x] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
       **Klaar 2026-11-27:** het putwater lag op -1,0 m, onder het landschap dat door de put loopt -> +0,15 m (0,75 m
       onder de rand); MI_Pekel blauwgroen en glanzend (put en trog lezen nu als water); ketel in de schouw kreeg een laag

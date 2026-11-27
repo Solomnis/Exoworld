@@ -4,6 +4,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 31): haard gebruiken, pot met porties (feedback 26-11 (25)(27))
+- `AEWHearth` + `ew.Haard`; NPC's eten uit de pot; bijvullen per dag.
+
 ## 2026-11-27 — Sessie 45 (vervolg 30): zitten op banken/krukken (feedback 26-11 (11)(24))
 - 602 AEWSeat-zitplekken via setup_hattem_deco.py; oogaanpassing sneller (3,5).
 

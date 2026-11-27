@@ -1,4 +1,5 @@
 #include "EWDailyRoutineComponent.h"
+#include "EWHearth.h"
 #include "Navigation/NavLinkProxy.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Containers/Ticker.h"
@@ -979,6 +980,14 @@ void UEWDailyRoutineComponent::StartActivity()
 	// eten zonder brood in huis en zonder geld (2026-11-26): geen brood in de hand
 	const UEWFeelingsComponent* Fe = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
 	const bool bNoFood = Fe && Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Activity == TEXT("Eten") && !Fe->HasFood();
+	// thuis eten: een portie uit de pot aan de haal (AEWHearth, 2026-11-27, feedback 2026-11-26 (27) "de pot wordt leger")
+	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].Activity == TEXT("Eten"))
+	{
+		if (AEWHearth* Hearth = AEWHearth::FindNear(GetWorld(), GetOwner()->GetActorLocation(), 800.f))
+		{
+			Hearth->TakePortion(GetOwner());
+		}
+	}
 	if (Stops.IsValidIndex(ActiveStop) && Stops[ActiveStop].PropMesh && !bNoFood)
 	{
 		const FEWRoutineStop& Stop = Stops[ActiveStop];

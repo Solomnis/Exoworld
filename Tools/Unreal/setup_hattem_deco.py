@@ -105,7 +105,7 @@ def main():
         elif label.startswith("HuisKit_") and label in want:
             kits[label[-6:]] = a
     meshes, missing = {}, set()
-    n_ok = n_skip = n_ism = n_links = n_seats = 0
+    n_ok = n_skip = n_ism = n_links = n_seats = n_hearths = 0
     from collections import defaultdict
     for coll_name, pieces in sorted(data.items()):
         hid = coll_name[-6:]
@@ -209,6 +209,11 @@ def main():
                 fwd = wtf.rotation.get_axis_x()   # +X van de schouw = de kamer in
                 fire = eas.spawn_actor_from_class(unreal.EWFireLight, unreal.Vector(loc.x + fwd.x * 42.0, loc.y + fwd.y * 42.0, loc.z + 45.0))
                 fire.set_actor_label(f"{PREFIX}{hid}_{i:02d}_Vuur")
+                # haard gebruiken (2026-11-27, feedback 2026-11-26 (25)(27)): warmen en eten uit de pot (AEWHearth)
+                hearth = eas.spawn_actor_from_class(unreal.EWHearth, loc, unreal.Rotator(0.0, 0.0, wtf.rotation.rotator().yaw))
+                hearth.set_actor_label(f"{PREFIX}{hid}_{i:02d}_Haard")
+                hearth.set_folder_path(FOLDER)
+                n_hearths += 1
                 fire.set_folder_path(FOLDER)
                 fl = fire.get_editor_property("light")
                 fl.set_editor_property("base_intensity", 25.0)
@@ -234,7 +239,7 @@ def main():
     for m in sorted(missing):
         unreal.log_warning(f"[EW] deco: mesh ontbreekt: {m}")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    unreal.log_warning(f"[EW] deco: {n_seats} zitplekken (bank/kruk)")
+    unreal.log_warning(f"[EW] deco: {n_seats} zitplekken (bank/kruk), {n_hearths} haarden (AEWHearth)")
     unreal.log_warning(f"[EW] deco: {n_ok} actors + {n_ism} instanties geplaatst, {n_skip} overgeslagen (geen grond / te steil), {removed} oude weg, {n_links} navlinks, "
                        f"{len(missing)} meshes ontbreken")
 
