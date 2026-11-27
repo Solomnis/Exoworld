@@ -205,7 +205,12 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       zandstenen rondlijst liep langs de westflank dwars over de opening van de toegangstrap (de opening werd alleen uit
       de muur gesneden) -> lijst onderbroken bij ACCESS_X (dijkpoort_bolwerk.py); nagefotografeerd. Mijn eerste gok (de
       waterlijst van de voorpoort) was fout - les: eerst de lijntest, dan pas repareren.
-- [ ] **M** Handen van de vrouwenmodellen kloppen nog steeds niet (14; zie handen 31/32 van 2026-11-26).
+- [x] **M** Handen van de vrouwenmodellen kloppen nog steeds niet (14; zie handen 31/32 van 2026-11-26).
+      **Klaar 2026-11-27:** oorzaak = de stap "EW Handen naar bron" (setup_metahuman_hands.py, 2026-11-13 voor de smid)
+      zette ook bij Ada (vrouwelijk MetaHuman, kleiner dan de mannequin) de handen 1:1 op de mannequin-plek en -stand:
+      armen wijd van het lijf, slap afhangende pols. Nu per retargeter: Ada FK (0/0), Taro en de speler blijven 1/1.
+      Close-ups voor/na (praatgebaren op de markt, Weduwe die thuis eet: broodje bij de mond). De gespreide vingers bij
+      praatgebaren zitten in de animatie zelf (bij de mannen net zo) -> blijft bij (31/32) voor vingerhoudingen.
 
 ### Feedback van de gebruiker 2026-11-26 (52 screenshots, `Saved/Feedback/2026-11-26/lijst.md`) — eerst doen
 Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten met het `ew.Cam`-commando uit lijst.md.

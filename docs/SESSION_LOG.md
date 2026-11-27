@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 22): handen vrouwen (feedback 14)
+- Ada-retargeter zonder "handen naar bron" (FK); `setup_metahuman_hands.py` per retargeter (`PER_RTG`, `--only`, `--ada`).
+- Geleerd: handen absoluut op de bronplek zetten werkt alleen bij gelijke maten; bij een kleiner lichaam liever FK
+  (dan blijft de hand t.o.v. het eigen lichaam goed, ook bij de mond).
+
 ## 2026-11-27 — Sessie 45 (vervolg 21): bus bedienbaar (feedback 2)
 - `AEWCannon` + `setup_cannons.py` + `gen_kanonschot.py`: afvuren (flits, knal, rook, NPC roept) en laden.
 - Geleerd: geen Niagara-rook nodig voor een kort effect: doorschijnende bollen met Fresnel+DepthFade en een

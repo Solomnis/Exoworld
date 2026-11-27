@@ -10,7 +10,8 @@ Wat dit script doet: per retargeter RTG_EW_UEFN_naar_* een stap "Blend To Source
 op BlendToSource 1 (plek) en RotationAlpha 1 (stand van de hand), zodat het IK-doel van elke hand op de hand van de
 mannequin ligt. Benen en rug blijven FK. Bestaat de stap al, dan worden alleen de instellingen opnieuw gezet.
 
-Gebruik (editor):  py "<repo>/Tools/Unreal/setup_metahuman_hands.py" [--off]     (--off: armketens terug op 0)
+Gebruik (editor):  py "<repo>/Tools/Unreal/setup_metahuman_hands.py" [--off] [--only RTG_..] [--ada w] [--ada-rot r]
+                   (--off: armketens terug op 0; Ada standaard 0/0, zie PER_RTG)
 Ook aangeroepen door setup_player_metahuman_link.py bij het maken van een nieuwe retargeter.
 """
 import sys
@@ -33,7 +34,7 @@ def is_arm(chain_name):
     return "arm" in n and "fore" not in n and "upper" not in n
 
 
-def hands_to_source(rtg, weight=1.0):
+def hands_to_source(rtg, weight=1.0, rot=None):
     c = unreal.IKRetargeterController.get_controller(rtg)
     ops = [(i, str(c.get_op_name(i))) for i in range(c.get_num_retarget_ops())]
     run_ik = None
@@ -67,25 +68,38 @@ def hands_to_source(rtg, weight=1.0):
         w = weight if is_arm(name) else 0.0
         ch.set_editor_property("blend_to_source", w)
         ch.set_editor_property("translation_alpha", 1.0)
-        ch.set_editor_property("rotation_alpha", 1.0 if w > 0 else 0.0)
+        ch.set_editor_property("rotation_alpha", (1.0 if rot is None else rot) if w > 0 else 0.0)
         if w > 0:
             names.append(name)
     settings.set_editor_property("chains", chains)
     settings.set_editor_property("alpha", 1.0)
     oc.set_settings(settings)
     eal.save_loaded_asset(rtg, only_if_is_dirty=False)
-    log(f"{rtg.get_name()}: handen naar bron ({weight}) op ketens {names} (van {len(chains)})")
+    log(f"{rtg.get_name()}: handen naar bron ({weight}, stand {rot}) op ketens {names} (van {len(chains)})")
     return bool(names)
 
 
+def arg(flag, default=None):
+    return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else default
+
+
+# Per lichaam (2026-11-27, feedback 14 "de hand animatie van de vrouwen modellen klopt nog steeds niet"): Ada (vrouwelijk
+# MetaHuman, RTG_EW_UEFN_naar_MetaHuman) is smaller dan de mannequin; met de handen 1:1 op de mannequin-plek werden haar
+# armen wijd van het lijf getrokken en kreeg de pols de stand van de mannequin (slap afhangende hand, gespreide vingers).
+# (plek, stand) per retargeter; niet genoemd = (1, 1).
+PER_RTG = {"RTG_EW_UEFN_naar_MetaHuman": (float(arg("--ada", 0.0)), float(arg("--ada-rot", 0.0)))}
+
+
 def main():
-    weight = 0.0 if "--off" in sys.argv else 1.0
+    off = "--off" in sys.argv
+    only = arg("--only")
     n = 0
     for path in eal.list_assets(RIG_DIR, recursive=False):
         name = path.split("/")[-1].split(".")[0]
-        if name.startswith("RTG_EW_UEFN_naar_"):
+        if name.startswith("RTG_EW_UEFN_naar_") and (not only or name == only):
             rtg = eal.load_asset(path)
-            if rtg and hands_to_source(rtg, weight):
+            weight, rot = (0.0, 0.0) if off else PER_RTG.get(name, (1.0, 1.0))
+            if rtg and hands_to_source(rtg, weight, rot):
                 n += 1
     log(f"klaar: {n} retargeter(s) aangepast")
 
