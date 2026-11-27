@@ -8,8 +8,8 @@
 ## 1. Visie in één alinea
 
 Een realistische, verhaalgedreven RPG. De speler is een mens uit de 16e eeuw: geen geboren held,
-maar iemand met de kennis, het geloof en de angsten van zijn tijd. Zijn magie en bijzondere krachten moet hij
-leren, op een verborgen magieschool met docenten en medeleerlingen *(gebruiker 2026-11-27)*. Een scheur in het
+maar iemand met de kennis, het geloof en de angsten van zijn tijd. Hij is **de enige** met bovenmenselijke krachten,
+waaronder magie; die leert hij beheersen op een school met (gewone) docenten en medeleerlingen *(gebruiker 2026-11-27)*. Een scheur in het
 universum verbindt zijn wereld met 2026. Fragmenten van de moderne wereld lekken zijn tijd binnen, en
 zijn daden in het verleden veranderen het heden. Zijn doel is de breuk te begrijpen en te herstellen.
 
@@ -2634,19 +2634,24 @@ Het technische hart van het spel.
       fantasy-twist. Zwaar en geloofwaardig in animatie, vloeiend in besturing
 - [ ] **Magiesysteem:** spreukenscholen, mana/energie, combinaties van wapen + magie.
       Verbonden met de breuk (zie `WORLD.md`)
-- [ ] *(toegevoegd door de gebruiker 2026-11-27)* **Magie en de magieschool** (eerst een ontwerpdocument
+- [ ] *(toegevoegd door de gebruiker 2026-11-27; bijgesteld: **alleen Jeremy heeft krachten/magie**)* **Magie en de
+      school** (eerst een ontwerpdocument
       `docs/design/MAGIE_SCHOOL.md`, dan bouwen; past op het fundament van 1535: *alles wat niet magisch is, voelt echt*):
-      - [ ] **Ontwerp:** soorten magie en superkrachten (bijv. elementen, licht/schaduw, kracht/snelheid, zien door de
-            breuk), hoe je ze leert (lessen, oefenen, boeken, meester-leerling), kosten (energie, vermoeidheid, risico),
-            wat de wereld ervan vindt (Getuigensysteem: ketterij-gevaar in 1535, wonder of truc in 2026).
-      - [ ] **De school:** een verborgen school in of bij Hattem ❓ (voorstel: achter de gevel van de Latijnse school of in
-            een verlaten klooster/kapel, met een verborgen ingang), met lokalen, bibliotheek, oefenplaats en slaapzaal;
-            als bouwset zoals de huizen.
-      - [ ] **Docenten:** 3-5 vaste NPC's (elk een vak), met dagritme (lessen, eten, studeren), eigen stem en karakter
-            (gevoelens/zinnenbank), en een rol in de quests.
-      - [ ] **Leerlingen:** 10-20 NPC's van verschillende leeftijden en standen, met roosters (les, oefenen, pauze,
-            ruzie/vriendschap), die de speler leren kennen (relaties/reputatie), en met wie je samen oefent.
-      - [ ] **Lessen als gameplay:** een les = korte opdracht (een spreuk leren en goed uitvoeren), toetsen, rangen.
+      - [ ] **Ontwerp:** Jeremy's krachten (magie + bovenmenselijk: bijv. kracht/snelheid, elementen, licht/schaduw, zien
+            door de breuk), waarom alleen hij ze heeft (de breuk ❓), hoe hij ze leert beheersen (oefenen, boeken, de
+            lessen geven kennis en discipline, niet de kracht zelf), kosten (energie, vermoeidheid, risico) en wat de
+            wereld ervan vindt (Getuigensysteem: ketterij-gevaar in 1535, wonder of truc in 2026). Fase 6 "Magiesysteem:
+            spreukenscholen" en "vijanden/AI met magie-tegenmaatregelen" hierop aanpassen: vijanden hebben geen magie
+            (wel wezens uit de breuk ❓).
+      - [ ] **De school:** ❓ welke soort (voorstel: de Latijnse school van Hattem - Latijn, rekenen, natuurkennis,
+            alchemie en oude boeken - waar Jeremy de kennis opdoet om zijn krachten te begrijpen; of een geheim genootschap
+            van geleerden die de breuk bestuderen), met lokalen, bibliotheek, oefenplaats en slaapzaal; als bouwset.
+      - [ ] **Docenten:** 3-5 vaste NPC's (elk een vak), gewone mensen; met dagritme (lessen, eten, studeren), eigen stem
+            en karakter (gevoelens/zinnenbank); hoe ze reageren als ze Jeremy's krachten zien (getuigen!), rol in quests.
+      - [ ] **Leerlingen:** 10-20 NPC's van verschillende leeftijden en standen, met roosters (les, pauze, ruzie/
+            vriendschap), relaties met Jeremy; zij kunnen niet toveren (geheimhouden of laten zien = keuze met gevolgen).
+      - [ ] **Lessen als gameplay:** een les = korte opdracht (kennis, toets); de kennis ontgrendelt of versterkt een
+            kracht (bijv. sterrenkunde -> licht, alchemie -> vuur) ❓.
       - [ ] **Eerste spreuk speelbaar** (prototype op L_Proving_Flat): animatie, VFX (Niagara), effect, energie, en de
             reactie van NPC's die het zien.
 - [ ] **Getuigensysteem v1:** waarnemen → herinnering → reactie per tijdperk → verspreiding van
@@ -2802,9 +2807,10 @@ We bouwen niet alles zelf. Te onderzoeken bronnen (licentie altijd controleren v
 realistisch 1535 met magie, skills en fantasy-architectuur · **magie werkt ook in 2026**, en NPC's
 reageren er per tijdperk anders op · private GitHub-repo.
 
-**Besloten (gebruiker 2026-11-27):** magie en superkrachten horen in het spel, met een **magieschool** waar de speler ze
-leert, met **docenten en leerlingen** (zie fase 6 "Magie en de magieschool"). De visieregel "geen held met superkrachten"
-is daarom "geen geboren held: krachten leer je" geworden.
+**Besloten (gebruiker 2026-11-27):** magie en superkrachten horen in het spel. **Alleen de hoofdpersoon (Jeremy) heeft
+bovenmenselijke krachten, waaronder magie**; niemand anders in de wereld. Er komt een **school met docenten en
+leerlingen** (zie fase 6 "Magie en de school"); zij kunnen zelf niet toveren. De visieregel "geen held met
+superkrachten" is "de enige met krachten, die hij moet leren beheersen" geworden.
 
 **Nog open (geen haast):**
 1. Jeremy's achtergrond: geboorteplek, familie, waarom hij reist.
