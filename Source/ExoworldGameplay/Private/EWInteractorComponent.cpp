@@ -468,6 +468,12 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 
 		TArray<UEWInteractableComponent*> All;
 		UEWInteractableComponent::GetInteractablesInWorld(World, All);
+		// dichtstbijzijnde eerst (2026-11-27: "EWDoor" pakte een willekeurige van de 517 deuren)
+		const FVector PawnAt = Pawn->GetActorLocation();
+		All.Sort([&PawnAt](const UEWInteractableComponent& A, const UEWInteractableComponent& B)
+		{
+			return FVector::DistSquared(A.GetComponentLocation(), PawnAt) < FVector::DistSquared(B.GetComponentLocation(), PawnAt);
+		});
 		for (UEWInteractableComponent* Candidate : All)
 		{
 			const AActor* Owner = Candidate->GetOwner();
