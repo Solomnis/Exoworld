@@ -169,7 +169,24 @@ def voorpoort(data):
     readable(data, hof)
     hekje(data, hof)
     bank(data, hof)
+    tolcontrole(data)
     return 1
+
+
+def tolcontrole(data):
+    """Tolcontrole in de doorgang van de Dijkpoort (2026-11-27, feedback 2026-11-26 (7)): AEWTollCheck midden in de poort
+    (stelsel van de Dijkpoort: x 0, +X = naar buiten); niet betaald + wacht in de buurt -> terug naar het hof."""
+    cls = getattr(unreal, "EWTollCheck", None)
+    if cls is None:
+        log("tolcontrole overgeslagen (klasse EWTollCheck ontbreekt: eerst bouwen)")
+        return
+    loc, yaw = dijk_point(data, 0.0, 0.0, 1.2)
+    t = actors_ss.spawn_actor_from_class(cls, loc, unreal.Rotator(0, 0, -yaw))
+    t.set_actor_label(LABEL + "Tol_Dijkpoort")
+    t.set_folder_path("Blockout/Poorten")
+    t.set_editor_property("fact", "TolBetaald_Dijkpoort")
+    t.set_editor_property("guard", unreal.Text("Poortwachter Dijkpoort"))
+    log(f"tolcontrole Dijkpoort op {loc}")
 
 
 def bank(data, hof):

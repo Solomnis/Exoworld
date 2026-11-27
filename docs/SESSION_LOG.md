@@ -4,6 +4,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 34): tolcontrole Dijkpoort (feedback 26-11 (7))
+- `AEWTollCheck`: niet betaald + wacht aanwezig -> terug naar het hof met een roep van de wacht.
+
 ## 2026-11-27 — Sessie 45 (vervolg 33): praten met alle NPC's (feedback 26-11 (40))
 - 27 gespreksprofielen; les: `"import json" not in text` als controle faalt als er al een import in een functie staat.
 
