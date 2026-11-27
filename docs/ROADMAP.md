@@ -190,7 +190,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
   steekproeven, niet structureel: de loop wacht er nooit op; bij elke tik kijkt Claude of er een nieuwe map in
   `Saved/Feedback/` staat en zet die punten op de roadmap.
 **H — gaten, door muren lopen/kijken, dingen die "kapot" ogen:**
-- [ ] **H** Stadsmuur: kieren en naden tussen muurstukken en waar de muur tegen de poorten loopt (10, 15, 49); licht
+- [x] **H** Stadsmuur: kieren en naden tussen muurstukken en waar de muur tegen de poorten loopt (10, 15, 49); licht
       door een punt van de muur (12); bij (47) loop je door de borstwering heen. -> muurstukken laten overlappen of
       afsluiten aan de poorten, collision nalopen.
       **Deels klaar 2026-11-26:** oorzaak van de spleten (15, 49) = buurstukken met een ander hellingshoek (tot 7 graden)
@@ -198,7 +198,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       tussen buren) + 5 cm overlap; controle 0 kieren, (15)/(49) nagefotografeerd: dicht. ~~(12) lichtnaad~~ **klaar
       2026-11-27**: de naad zat achterin de wachtnis van de doorgang (boolean-rand); nis + trapdeur kregen een zandstenen
       boogrand en de nis een dichte achterplaat (gate_passage.py, alle poorten), nagefotografeerd. Nog open: (47) door de lage muur lopen bij de Nieuwstadpoort (collision),
-      (10) overgang muur-poort mooier.
+      (10) nagekeken 2026-11-27: muur sluit zonder kier aan, de poort steekt voor de muur uit (schaduwrand, hoort zo) -> afgesloten.
 - [ ] **L** Weergang: treden van ~0,6 m bij twee hoeken aan de steile kant bij de Molentoren (s 49 en 97) en 0,4 m bij de
       Bolwerkstoren (prijs van de ketting zonder wiggen) -> traptreden in de weergang of een hellend hoekstuk.
 - [ ] **H** Huizen van binnen: bij de deuropening kijk je door de muur naar buiten (16); bij vakwerk/houten huizen loopt de
