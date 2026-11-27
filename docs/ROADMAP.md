@@ -263,6 +263,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       brug). ❓ Vraag aan de gebruiker wat er verkeerd is: dicht over de weg (tol) of aan de andere kant?
 - [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
 - [ ] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
+      2026-11-27 nagekeken: steile trappen zonder leuning langs de muren van het voorpoort-hofje naar de weergang. Nog:
+      met `ew.WalkTest` omhoog lopen en kijken of de weergang boven doorloopt (anders bordes/deur), leuning/touw.
 - [x] **M** Glas-in-lood in de waterbak (9: verkeerd materiaal op het water van de drinkbak). **Klaar 2026-11-27:** de
       trog in het Dijkpoort-hofje (dijkpoort_voorpoort.py) had MI_GlasInLood als water -> MI_Pekel (en MI_Pekel in de
       materiaallijst van die generator, anders kreeg het water het standaardmateriaal); MI_Pekel tegel 0,03 + ruwheid

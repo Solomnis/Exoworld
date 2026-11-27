@@ -4,6 +4,19 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 18): feedbackpunten H en M
+- Rondgang op spelerhoogte (`Tools/Unreal/tour.py`, 40 punten, `ew.Cam ... vrij`, `ew.ShotLoaded`), basis
+  docs/tour/2026-11-27_basis.jpg. Twee "vondsten" bleken tourpunten in muren (kasteelhal, dubbele scheidingsmuur).
+- Weg door de gracht bij de Dijkpoort (1): NWB-Geldersedijk naast de brug weg, verbinding brug -> dijk.
+- Vakwerk: deur-/vensteropeningen ook in de vulling (19, 41/42); baksteen bij huizen met binnenkant dwars door de muur
+  (43); open deur = vast kozijn + draaiend blad (bouwset `_Kozijn`/`_Blad`) (14, 16); kist/bedstee niet voor achterdeuren
+  (13). Bijeffect: binnen nu daglicht, Lumen-vlekken weg (17, 18).
+- Poortdoorgang: wachtnis/trapdeur met boogrand en achterplaat (12). Water: trog Dijkpoort had glas-in-lood (9), put-
+  water lag onder het landschap (23), MI_Pekel leest nu als water; ketel gevuld (26). Kerktoren minder/kleinere
+  steigergaten (46); waakhuis-schoor uit het raam (2); gate_surrounds draaide niet meer (materiaallijst).
+- Lessen: eerst 2-3 meldingen van een controle/rondgang in beeld bevestigen; bij een nieuw materiaal in een generator
+  ook de materiaallijst en de export-json nakijken; hulpscripts met QUIT_EDITOR niet vóór een import in dezelfde run.
+
 ## 2026-11-27 — Sessie 45 (vervolg 17): controle hoogtekaart (d)
 - `Tools/Terrain/audit_heightmap.py`: 60 lange smalle verhogingen/verlagingen buiten stad en water. Gekoppeld aan
   NWB-straatnamen: oude dijken (Geldersedijk, Schellerdijk, Kerkhofdijk/Dijkstoelpad = K1-K3) blijven; moderne
