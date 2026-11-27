@@ -158,8 +158,10 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
 - [ ] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
       (Lumen-instellingen, oogaanpassing, eventueel binnenlicht/haardgloed), meten met de rondgang.
 - [ ] **H** Ramen: van binnen nog niet naar buiten kunnen kijken (7) -> glas-in-lood doorzichtiger / ruiten.
-- [ ] **H** De smid vliegt (5) -> regressie van "laatste stukje naar de werkplek" (SetActorLocation met de Z van de
-      capsule op een verhoging?) -> direct nakijken.
+- [x] **H** De smid vliegt (5). **Klaar 2026-11-27:** hij liep tegen het blok van het aambeeld en stapte erop (laag
+      genoeg om op te stappen) -> aambeeld `can_character_step_up_on = Nee` (setup_npcs.py); bij het bijschuiven
+      negeert een werker kleine voorwerpen op zijn plek (< 1,5 m) zodat hij er niet bovenop gedrukt wordt. Getest: z 565
+      (grond), 0 cm van de plek, hamert op het aambeeld.
 **M:**
 - [ ] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
       hoort bij de interactie-punten van 2026-11-26).
@@ -276,7 +278,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       werklus met meer stappen (vuur oprakelen, blaasbalg, afkoelen in de bak, product wegleggen) en een eind.
       2026-11-27 (37): de smid stopte 16 cm voor zijn plek (aambeeld op 63 i.p.v. 50 cm) -> NPC's met een kijkdoel schuiven
       bij aankomst het laatste stukje (<45 cm, met sweep) naar de exacte werkplek (EWDailyRoutineComponent::Arrive); nu
-      "nog 0 cm". Beeld van opzij nog maken (de knecht stond steeds in beeld). (38) werklus blijft open.
+      "nog 0 cm"; nagefotografeerd (hamert op het aambeeld). (38) werklus blijft open.
 **M — gebouwen en dingen die onaf zijn:**
 - [ ] **M** Huis bij de brug (Dijkpoort-buiten): hout steekt door het raam, het raam is niet doorzichtig (2); de
       houtopslag aan de zijkant heeft geen deur (3); de slagboom staat verkeerd gedraaid (4).

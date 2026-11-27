@@ -12,6 +12,8 @@
 #include "Animation/AnimSequenceBase.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
+#include "Components/CapsuleComponent.h"
+#include "Engine/OverlapResult.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EWAppearanceComponent.h"
 #include "EWCharacter.h"
@@ -769,7 +771,32 @@ void UEWDailyRoutineComponent::Arrive()
 		const float Gap = FVector::Dist2D(Here, Goal);
 		if (Gap > 3.f && Gap < 45.f)
 		{
-			GetOwner()->SetActorLocation(Goal, true, nullptr, ETeleportType::None);
+			// 2026-11-27 (feedback "de smid vliegt"): op 50 cm van het aambeeld overlapt de capsule het blok; de
+			// bewegingscomponent loste dat op door hem er bovenop te zetten. Kleine voorwerpen op de werkplek (< 1,5 m)
+			// negeert deze NPC voortaan; gebouwen niet.
+			if (const ACharacter* Ch = Cast<ACharacter>(GetOwner()))
+			{
+				UCapsuleComponent* Cap = Ch->GetCapsuleComponent();
+				TArray<FOverlapResult> Over;
+				FCollisionQueryParams Q(SCENE_QUERY_STAT(EWWorkSpot), false, GetOwner());
+				GetWorld()->OverlapMultiByChannel(Over, Goal, FQuat::Identity, ECC_Pawn,
+					FCollisionShape::MakeCapsule(Cap->GetScaledCapsuleRadius() + 5.f, Cap->GetScaledCapsuleHalfHeight()), Q);
+				for (const FOverlapResult& O : Over)
+				{
+					AActor* A = O.GetActor();
+					if (A && !A->IsA<APawn>())
+					{
+						FVector Origin, Extent;
+						A->GetActorBounds(true, Origin, Extent);
+						if (Extent.GetMax() < 150.f)
+						{
+							Cap->IgnoreActorWhenMoving(A, true);
+						}
+					}
+				}
+			}
+			GetOwner()->SetActorLocation(Goal, false, nullptr, ETeleportType::TeleportPhysics);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: werkplek %.0f cm bijgeschoven, z %.0f"), *GetOwner()->GetName(), Gap, Goal.Z);
 		}
 	}
 	bArrived = true;

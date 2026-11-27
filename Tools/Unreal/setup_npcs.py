@@ -928,6 +928,8 @@ def main():
                 a.static_mesh_component.set_static_mesh(anvil)
                 # geen gat in de navmesh: de smid moet op 50 cm van het midden kunnen staan (2026-11-20)
                 a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
+                # niet op het blok kunnen stappen (2026-11-27, "de smid vliegt": hij liep er tegenaan en stapte erop)
+                a.static_mesh_component.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_NO)
             a.set_actor_label(f"{LABEL}{kind.capitalize()}_{i}")
             a.set_folder_path("NPC/Meubels")
             nf += 1
