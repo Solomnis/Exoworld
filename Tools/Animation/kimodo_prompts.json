@@ -1,99 +1,123 @@
 {
-  "_uitleg": "Opdrachten voor kimodo_make.py --all. naam -> prompt (Engels), duration (s), samples (varianten, de beste kiezen we in het spel), seed. Uitvoer: Saved/Kimodo/<naam>[/<naam>_00.bvh]. Roadmap 'Eigen animaties maken'.",
-  "zagen": {
-    "prompt": "A man stands at a sawhorse and saws a wooden plank with a hand saw, pushing and pulling the saw back and forth with his right arm while his left hand holds the plank down.",
-    "duration": 8.0,
-    "samples": 3,
-    "seed": 1
-  },
-  "schoffelen": {
-    "prompt": "A woman hoes the soil in a garden bed, holding a long hoe with both hands and chopping and pulling it through the ground, slowly stepping forward.",
-    "duration": 8.0,
-    "samples": 3,
-    "seed": 1
-  },
-  "mortel": {
-    "prompt": "A man mixes mortar in a tub with a shovel, bending forward and pushing and turning the shovel with both hands.",
-    "duration": 8.0,
-    "samples": 3,
-    "seed": 1
-  },
-  "bedstee_in": {
-    "prompt": "A man sits down on the edge of a high bed, swings his legs up onto the bed and lies down on his right side with his head on a pillow.",
-    "duration": 6.0,
-    "samples": 3,
-    "seed": 1
-  },
-  "slapen_lus": {
-    "prompt": "A man lies asleep on his right side in a bed, breathing slowly and calmly, barely moving.",
-    "duration": 8.0,
-    "samples": 3,
-    "seed": 1
-  },
-  "gebaar_gapen": {
-    "prompt": "A person stands still, yawns widely, raises one hand to cover the mouth, then lowers the hand and stands relaxed again.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_nek": {
-    "prompt": "A tired person stands and rubs the back of the neck with the right hand, rolls the head slowly, then lets the arm hang again.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_koud": {
-    "prompt": "A cold person stands with arms crossed and briskly rubs the upper arms with both hands, shoulders raised, shifting weight from foot to foot.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_honger": {
-    "prompt": "A hungry person stands and puts one hand on the stomach, looks down at it, sighs, and lets the hand drop.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_rekken": {
-    "prompt": "A person stands and stretches both arms up over the head, arches the back a little, then lowers the arms and relaxes.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_zucht": {
-    "prompt": "A sad person stands, takes a deep breath so the shoulders and chest rise clearly, then exhales heavily, letting the shoulders slump and the head drop forward, and slowly shakes the head.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 2
-  },
-  "gebaar_knik": {
-    "prompt": "A person stands still and gives a short friendly nod of the head to someone in front, then stands relaxed again.",
-    "duration": 2.5,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_groet": {
-    "prompt": "A person stands still, briefly raises the right hand to shoulder height in greeting, then lowers it and stands relaxed.",
-    "duration": 3.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "gebaar_praten": {
-    "prompt": "A person stands and talks to someone in front, gesturing calmly with one hand, nodding a little, then lets the hand drop.",
-    "duration": 4.0,
-    "samples": 2,
-    "seed": 1
-  },
-  "eten": {
-    "prompt": "A person stands still and eats a small round bread held in the left hand, bringing it to the mouth to take a bite, lowering the hand to chest height while chewing, then taking another bite.",
-    "duration": 8.0,
-    "samples": 3,
-    "seed": 1
-  },
-  "zucht_kandidaten": {
-    "prompt": "A disappointed person stands, heaves a big visible sigh: the chest and shoulders lift with a deep breath, then the whole upper body sags, the head hangs down and slowly shakes from side to side.",
-    "duration": 4.0,
-    "samples": 6,
-    "seed": 3
-  }
+ "_uitleg": "Opdrachten voor kimodo_make.py --all. naam -> prompt (Engels), duration (s), samples (varianten, de beste kiezen we in het spel), seed. Uitvoer: Saved/Kimodo/<naam>[/<naam>_00.bvh]. Roadmap 'Eigen animaties maken'.",
+ "zagen": {
+  "prompt": "A man stands at a sawhorse and saws a wooden plank with a hand saw, pushing and pulling the saw back and forth with his right arm while his left hand holds the plank down.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "schoffelen": {
+  "prompt": "A woman hoes the soil in a garden bed, holding a long hoe with both hands and chopping and pulling it through the ground, slowly stepping forward.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "mortel": {
+  "prompt": "A man mixes mortar in a tub with a shovel, bending forward and pushing and turning the shovel with both hands.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "bedstee_in": {
+  "prompt": "A man sits down on the edge of a high bed, swings his legs up onto the bed and lies down on his right side with his head on a pillow.",
+  "duration": 6.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "slapen_lus": {
+  "prompt": "A man lies asleep on his right side in a bed, breathing slowly and calmly, barely moving.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "gebaar_gapen": {
+  "prompt": "A person stands still, yawns widely, raises one hand to cover the mouth, then lowers the hand and stands relaxed again.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_nek": {
+  "prompt": "A tired person stands and rubs the back of the neck with the right hand, rolls the head slowly, then lets the arm hang again.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_koud": {
+  "prompt": "A cold person stands with arms crossed and briskly rubs the upper arms with both hands, shoulders raised, shifting weight from foot to foot.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_honger": {
+  "prompt": "A hungry person stands and puts one hand on the stomach, looks down at it, sighs, and lets the hand drop.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_rekken": {
+  "prompt": "A person stands and stretches both arms up over the head, arches the back a little, then lowers the arms and relaxes.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_zucht": {
+  "prompt": "A sad person stands, takes a deep breath so the shoulders and chest rise clearly, then exhales heavily, letting the shoulders slump and the head drop forward, and slowly shakes the head.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 2
+ },
+ "gebaar_knik": {
+  "prompt": "A person stands still and gives a short friendly nod of the head to someone in front, then stands relaxed again.",
+  "duration": 2.5,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_groet": {
+  "prompt": "A person stands still, briefly raises the right hand to shoulder height in greeting, then lowers it and stands relaxed.",
+  "duration": 3.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "gebaar_praten": {
+  "prompt": "A person stands and talks to someone in front, gesturing calmly with one hand, nodding a little, then lets the hand drop.",
+  "duration": 4.0,
+  "samples": 2,
+  "seed": 1
+ },
+ "eten": {
+  "prompt": "A person stands still and eats a small round bread held in the left hand, bringing it to the mouth to take a bite, lowering the hand to chest height while chewing, then taking another bite.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "zucht_kandidaten": {
+  "prompt": "A disappointed person stands, heaves a big visible sigh: the chest and shoulders lift with a deep breath, then the whole upper body sags, the head hangs down and slowly shakes from side to side.",
+  "duration": 4.0,
+  "samples": 6,
+  "seed": 3
+ },
+ "smid_blaasbalg": {
+  "prompt": "A blacksmith stands beside a forge and pulls the wooden handle of a large bellows down and lets it rise again with his right hand, several times in a steady rhythm, looking at the fire.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "smid_vuur": {
+  "prompt": "A blacksmith stands in front of a waist-high forge and stirs the glowing coals with a long iron poker held in both hands, pushing it in and pulling it back a few times.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "smid_afkoelen": {
+  "prompt": "A blacksmith holds a pair of tongs in his right hand, bends down and dips the hot iron into a water trough at knee height, holds it there for a moment, then lifts it out and looks at it.",
+  "duration": 8.0,
+  "samples": 3,
+  "seed": 1
+ },
+ "smid_wegleggen": {
+  "prompt": "A man carries a small heavy object in both hands, puts it down on a table at waist height, wipes his hands on his apron and steps back.",
+  "duration": 6.0,
+  "samples": 3,
+  "seed": 1
+ }
 }

@@ -79,6 +79,13 @@ ZONDAG, WERKDAG = 1, 0b1111110
 # Smid slaat met de hamer op het aambeeld: eigen animatie (make_smith_anim.py, 2026-11-13). Hij moet op SMID_AFSTAND
 # van het midden van het aambeeld staan (zelfde getal als STA_AFSTAND in make_smith_anim.py), ernaar gekeerd.
 SMID_ANIM = "/Game/Exoworld/Shared/Animations/Werk/AS_EW_Smid_Hameren"
+# werklus van de smid (2026-11-27, feedback 2026-11-26 (38) "hij is nooit klaar en doet alleen slaan"): naast hameren
+# ook blaasbalg trekken, vuur oprakelen, het ijzer afkoelen in de bak en het werkstuk wegleggen (Kimodo, varianten
+# gekozen op Saved/Kimodo/smid_*_alle.jpg); hameren (de hoofdlus) hoort bij de keuze, wissel ~elke 16 s.
+SMID_ALTS = ["/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_blaasbalg_00",
+             "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_vuur_00",
+             "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_afkoelen_02",
+             "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_wegleggen_00"]
 # Eigen animaties uit Kimodo (tekst -> beweging, Tools/Animation + setup_kimodo_retarget.py; roadmap "Eigen animaties maken")
 KIMODO = "/Game/Exoworld/Shared/Animations/Kimodo"
 ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02L"
@@ -414,6 +421,8 @@ def hattem_npcs():
             if act == "Werken" and name == "Smid" and "look" in opts:
                 opts["held"] = HELD["Smeden"]
                 opts["anim"] = SMID_ANIM
+                opts["alt"] = SMID_ALTS
+                opts["alt_s"] = 16.0
             elif act in HELD:
                 opts["held"] = HELD[act]
             if ext:

@@ -347,6 +347,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       praatgebaren alleen via MaybeServe/MaybeChat. Nagefotografeerd (Marktvrouw gevolgd).
 - [ ] **M** Smid: hij slaat in de lucht/op een ton, het aambeeld mist (37); hij is nooit klaar en doet alleen slaan (38):
       werklus met meer stappen (vuur oprakelen, blaasbalg, afkoelen in de bak, product wegleggen) en een eind.
+      **(38) 2026-11-27:** vier nieuwe Kimodo-bewegingen (kimodo_prompts.json smid_blaasbalg/vuur/afkoelen/wegleggen,
+      3 varianten elk, gekozen op voorbeeldstroken -> `docs/lookdev/kimodo_smid_vuur_varianten.jpg`); de smid wisselt
+      ~elke 16 s tussen hameren en die vier (setup_npcs.py `SMID_ALTS`, AltAnimations). Gevolgd in het spel
+      (`docs/lookdev/smid_werklus_v1.jpg`, log: hameren -> vuur -> afkoelen). Het "eind" = zijn dagschema (eten/naar huis).
+      Nog: tang/pook i.p.v. de hamer bij afkoelen/vuur (rekwisiet per lus), een echte haard + blaasbalg in de smidse om
+      naar toe te werken, vonken bij het hameren.
       2026-11-27 (37): de smid stopte 16 cm voor zijn plek (aambeeld op 63 i.p.v. 50 cm) -> NPC's met een kijkdoel schuiven
       bij aankomst het laatste stukje (<45 cm, met sweep) naar de exacte werkplek (EWDailyRoutineComponent::Arrive); nu
       "nog 0 cm"; nagefotografeerd (hamert op het aambeeld). (38) werklus blijft open.

@@ -4,6 +4,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 29): smid-werklus (feedback 26-11 (38))
+- Kimodo: blaasbalg, vuur oprakelen, afkoelen, wegleggen (12 varianten, 4 gekozen); smid wisselt tussen 5 lussen.
+- Pijplijn ter herinnering: kimodo_make.py --all --only ... (GPU, ~9 min per 3 varianten) -> bvh_to_fbx.py ->
+  setup_kimodo_retarget.py --only ... -> preview_motion.py voor de keuze.
+
 ## 2026-11-27 — Sessie 45 (vervolg 28): bussen gedetailleerd (feedback 26-11 (48))
 - `bus()` v2 met `_loft` (ringen -> buis); beide bolwerken opnieuw gegenereerd en geïmporteerd.
 
