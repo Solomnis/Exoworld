@@ -1,75 +1,480 @@
 {
-  "_opmerking": "Dialoog-v0 (2026-11-16). Opbouw en regels: zie Source/ExoworldGameplay/Public/EWConversationData.h. Fase 6 (dialoogsysteem) vervangt of breidt dit uit. Na wijzigen: ew.ReloadGesprekken.",
-  "profiles": {
-    "Poortwachter_Dijkpoort": {
-      "name": "Poortwachter",
-      "action": "Praten",
-      "greet_radius_m": 6,
-      "greet_cooldown_s": 120,
-      "greet_activity": "Wacht",
-      "greet": [
-        {
-          "text": "Halt, vreemdeling. Waar komt gij vandaan? Eerst het weggeld bij de tolgaarder, dan moogt gij de stad in.",
-          "if_fact": "TolBetaald_Dijkpoort",
-          "if_value": 0
-        },
-        {
-          "text": "Goede dag. Gij hebt betaald, ga uws weegs.",
-          "if_fact": "TolBetaald_Dijkpoort",
-          "if_value": 1
-        }
-      ],
-      "talk": [
-        {
-          "text": "Halt. Eerst het weggeld bij de tolgaarder, eer gij de poort doorgaat.",
-          "if_fact": "TolBetaald_Dijkpoort",
-          "if_value": 0
-        },
-        {
-          "text": "Sinds Münster laten wij geen wederdopers binnen. Het plakkaat hangt bij de poort."
-        },
-        {
-          "text": "Om half tien gaat de poort dicht. Wie dan nog buiten staat, slaapt maar in de schuur aan de dijk."
-        },
-        {
-          "text": "Houd uw ogen open in de stad. Vreemd volk dat 's nachts samenkomt, dat meldt gij aan de schout."
-        }
-      ]
+ "_opmerking": "Dialoog-v0 (2026-11-16). Opbouw en regels: zie Source/ExoworldGameplay/Public/EWConversationData.h. Fase 6 (dialoogsysteem) vervangt of breidt dit uit. Na wijzigen: ew.ReloadGesprekken.",
+ "profiles": {
+  "Poortwachter_Dijkpoort": {
+   "name": "Poortwachter",
+   "action": "Praten",
+   "greet_radius_m": 6,
+   "greet_cooldown_s": 120,
+   "greet_activity": "Wacht",
+   "greet": [
+    {
+     "text": "Halt, vreemdeling. Waar komt gij vandaan? Eerst het weggeld bij de tolgaarder, dan moogt gij de stad in.",
+     "if_fact": "TolBetaald_Dijkpoort",
+     "if_value": 0
     },
-    "Tolgaarder_Dijkpoort": {
-      "name": "Tolgaarder",
-      "action": "Tol betalen",
-      "greet_radius_m": 0,
-      "greet_cooldown_s": 120,
-      "greet": [],
-      "talk": [
-        {
-          "text": "Een duit weggeld voor voetvolk, een stuiver voor een kar. Dank u. Gij moogt door.",
-          "if_fact": "TolBetaald_Dijkpoort",
-          "if_value": 0,
-          "set_fact": "TolBetaald_Dijkpoort"
-        },
-        {
-          "text": "Gij hebt al betaald. Goede dag.",
-          "if_fact": "TolBetaald_Dijkpoort",
-          "if_value": 1
-        }
-      ]
+    {
+     "text": "Goede dag. Gij hebt betaald, ga uws weegs.",
+     "if_fact": "TolBetaald_Dijkpoort",
+     "if_value": 1
     }
+   ],
+   "talk": [
+    {
+     "text": "Halt. Eerst het weggeld bij de tolgaarder, eer gij de poort doorgaat.",
+     "if_fact": "TolBetaald_Dijkpoort",
+     "if_value": 0
+    },
+    {
+     "text": "Sinds Münster laten wij geen wederdopers binnen. Het plakkaat hangt bij de poort."
+    },
+    {
+     "text": "Om half tien gaat de poort dicht. Wie dan nog buiten staat, slaapt maar in de schuur aan de dijk."
+    },
+    {
+     "text": "Houd uw ogen open in de stad. Vreemd volk dat 's nachts samenkomt, dat meldt gij aan de schout."
+    }
+   ]
   },
-  "readables": {
-    "Plakkaat_Dijkpoort": {
-      "_opmerking": "⚠️ Vrije navertelling in de geest van de keizerlijke plakkaten tegen de wederdopers (1535); geen echte brontekst.",
-      "name": "Plakkaat",
-      "title": "Plakkaat tegen de herdopers",
-      "body": [
-        "Van wegen de Keizerlijke Majesteit, als heer van deze landen, en van schout en schepenen deser stad wordt eenieder geboden en verboden als volgt.",
-        "Niemand, wie hij ook zij, zal zich laten herdopen, noch een ander herdopen, noch zulks aanraden, op verbeurte van lijf en goed.",
-        "Niemand zal heimelijke vergaderingen of conventikels houden of bijwonen, binnen of buiten de stad, om daar te prediken of de Schrift uit te leggen.",
-        "Niemand zal herdopers of hun predikanten huisvesten, spijzigen of verbergen, noch hun brieven of boeken bewaren of verspreiden, op dezelfde straf als de herdopers zelf.",
-        "Wie zulke lieden aanbrengt bij het gerecht, zal een derde deel van hun verbeurde goederen ontvangen, en zijn naam zal geheim gehouden worden. Wie berouw toont en hen binnen veertien dagen aangeeft, zal genade vinden.",
-        "Aldus gekondigd ter poort en ter kerke, opdat niemand onwetendheid voorwende."
-      ]
+  "Tolgaarder_Dijkpoort": {
+   "name": "Tolgaarder",
+   "action": "Tol betalen",
+   "greet_radius_m": 0,
+   "greet_cooldown_s": 120,
+   "greet": [],
+   "talk": [
+    {
+     "text": "Een duit weggeld voor voetvolk, een stuiver voor een kar. Dank u. Gij moogt door.",
+     "if_fact": "TolBetaald_Dijkpoort",
+     "if_value": 0,
+     "set_fact": "TolBetaald_Dijkpoort"
+    },
+    {
+     "text": "Gij hebt al betaald. Goede dag.",
+     "if_fact": "TolBetaald_Dijkpoort",
+     "if_value": 1
     }
+   ]
+  },
+  "Bakker": {
+   "name": "Bakker",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Roggebrood, vers uit de oven van vanmorgen."
+    },
+    {
+     "text": "Het meel is duur dit jaar; de molenaar zegt dat het aan de regen ligt."
+    },
+    {
+     "text": "Wie te laat komt, krijgt het brood van gisteren."
+    }
+   ]
+  },
+  "Kaasboer": {
+   "name": "Kaasboer",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Kaas uit de Veluwse weiden, gezouten en gerijpt."
+    },
+    {
+     "text": "De zoutprijs stijgt; dat merkt gij aan mijn kaas."
+    },
+    {
+     "text": "Proef eerst, dan praten wij over de prijs."
+    }
+   ]
+  },
+  "Visvrouw": {
+   "name": "Visvrouw",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Vis uit de IJssel, vanmorgen gevangen."
+    },
+    {
+     "text": "Haring komt van de zee, gezouten in tonnen."
+    },
+    {
+     "text": "Op vrijdag eet de hele stad vis, dan sta ik hier tot de avond."
+    }
+   ]
+  },
+  "Groenteboerin": {
+   "name": "Groenteboerin",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Kool, knollen en uien van ons eigen land."
+    },
+    {
+     "text": "De rupsen hebben dit jaar veel kool opgevreten."
+    },
+    {
+     "text": "Neem een kool mee, daar eet gij twee dagen van."
+    }
+   ]
+  },
+  "Marktvrouw": {
+   "name": "Marktvrouw",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Appels uit de boomgaard buiten de Dijkpoort."
+    },
+    {
+     "text": "Op marktdag is het hier druk, de rest van de week is het stil."
+    },
+    {
+     "text": "Kijk uit voor zakkenrollers, er loopt vreemd volk rond."
+    }
+   ]
+  },
+  "Pottenbakker": {
+   "name": "Pottenbakker",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Kommen en kruiken, gebakken in mijn eigen oven."
+    },
+    {
+     "text": "Een goede pot gaat jaren mee, als gij hem niet laat vallen."
+    },
+    {
+     "text": "De klei haal ik bij de IJssel."
+    }
+   ]
+  },
+  "Eierboerin": {
+   "name": "Eierboerin",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Verse eieren, vanmorgen nog onder de kip."
+    },
+    {
+     "text": "Mijn kippen leggen minder nu het kouder wordt."
+    },
+    {
+     "text": "Draag ze voorzichtig naar huis."
+    }
+   ]
+  },
+  "Smid": {
+   "name": "Smid",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Hoefijzers, spijkers, hengsels: wat hebt gij nodig?"
+    },
+    {
+     "text": "Het ijzer moet rood zijn, anders breekt het."
+    },
+    {
+     "text": "De poortwachters laten hun hellebaarden bij mij slijpen."
+    }
+   ]
+  },
+  "Smidsknecht": {
+   "name": "Smidsknecht",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik trek de blaasbalg, de baas doet het zware werk."
+    },
+    {
+     "text": "Over drie jaar ben ik zelf meester, als het gilde wil."
+    },
+    {
+     "text": "Pas op, het ijzer is nog heet."
+    }
+   ]
+  },
+  "Waard": {
+   "name": "Waard",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Bier van de brouwer om de hoek, en een plek bij het vuur."
+    },
+    {
+     "text": "Hier hoort gij alle nieuwtjes uit de stad."
+    },
+    {
+     "text": "Wie niet betaalt, slaapt buiten."
+    }
+   ]
+  },
+  "Dienstmeid": {
+   "name": "Dienstmeid",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik veeg de stoep voor de herberg, de waard wil het netjes."
+    },
+    {
+     "text": "Vanavond is het druk, dan sjouw ik bier tot middernacht."
+    },
+    {
+     "text": "Mijn moeder woont in Heerde, ik zie haar met Pasen."
+    }
+   ]
+  },
+  "Koster": {
+   "name": "Koster",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik luid de klok van de Andreaskerk, voor de mis en bij brand."
+    },
+    {
+     "text": "De pastoor wil de kerk schoon voor zondag."
+    },
+    {
+     "text": "Sinds Münster kijkt iedereen achterom bij de kerkdeur."
+    }
+   ]
+  },
+  "Pastoor": {
+   "name": "Pastoor",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Vrede zij met u. Komt gij zondag naar de mis?"
+    },
+    {
+     "text": "Er zijn ketters in het land, zelfs in Zwolle en Deventer. Wees op uw hoede."
+    },
+    {
+     "text": "Geef een aalmoes aan de armen, dat behaagt God."
+    }
+   ]
+  },
+  "Boer": {
+   "name": "Boer",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "De oogst was matig; de dijk hield, maar het land bleef nat."
+    },
+    {
+     "text": "Ik breng koren naar de molen en kool naar de markt."
+    },
+    {
+     "text": "De hertog heft weer belasting voor zijn oorlogen."
+    }
+   ]
+  },
+  "Boerin": {
+   "name": "Boerin",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik melk de koeien voor de zon op is."
+    },
+    {
+     "text": "Kaas maken kost geduld, en goed zout."
+    },
+    {
+     "text": "Kom gerust op het erf, maar pas op voor de hond."
+    }
+   ]
+  },
+  "Knecht": {
+   "name": "Knecht",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik werk voor de boer, voor kost en inwoning."
+    },
+    {
+     "text": "Mest kruien, hooi binnenhalen, het werk is nooit af."
+    },
+    {
+     "text": "Op zondag mag ik naar de stad."
+    }
+   ]
+  },
+  "Varkenshoeder": {
+   "name": "Varkenshoeder",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik drijf de varkens naar de eiken, voor de eikels."
+    },
+    {
+     "text": "Een varken eet alles, maar niet alles is goed voor hem."
+    },
+    {
+     "text": "Met Sint-Maarten wordt er geslacht."
+    }
+   ]
+  },
+  "Koopman": {
+   "name": "Koopman",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Laken uit Leiden, zout van de kust: ik handel in alles."
+    },
+    {
+     "text": "Over de IJssel gaat de handel naar Kampen en Deventer."
+    },
+    {
+     "text": "De tol aan de poorten eet mijn winst op."
+    }
+   ]
+  },
+  "Molenaar": {
+   "name": "Molenaar",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik maal het koren van de boeren, voor een deel van het meel."
+    },
+    {
+     "text": "Zonder wind maal ik niets, dan wacht ik maar."
+    },
+    {
+     "text": "Men zegt dat molenaars stelen; geloof dat niet."
+    }
+   ]
+  },
+  "Metselaar": {
+   "name": "Metselaar",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Baksteen uit de steenovens aan de IJssel."
+    },
+    {
+     "text": "De stadsmuur moet gerepareerd, dat is werk voor jaren."
+    },
+    {
+     "text": "Een goede muur staat honderd jaar."
+    }
+   ]
+  },
+  "Timmerman": {
+   "name": "Timmerman",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik zaag balken voor een nieuw huis aan de Kerkstraat."
+    },
+    {
+     "text": "Eiken is het beste hout, maar het is duur."
+    },
+    {
+     "text": "Na een brand is er werk genoeg voor elke timmerman."
+    }
+   ]
+  },
+  "Tuinvrouw": {
+   "name": "Tuinvrouw",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik schoffel de moestuin, anders wint het onkruid."
+    },
+    {
+     "text": "Bonen, kool en uien, daar eet een gezin de winter van."
+    },
+    {
+     "text": "Wat over is, gaat naar de markt."
+    }
+   ]
+  },
+  "Huisvrouw": {
+   "name": "Huisvrouw",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Ik heb de pot op het vuur, de kinderen komen zo eten."
+    },
+    {
+     "text": "Water halen, wassen, koken: het werk houdt nooit op."
+    },
+    {
+     "text": "Morgen is het wasdag; dan hangt de hele straat vol lakens."
+    }
+   ]
+  },
+  "Buurvrouw": {
+   "name": "Buurvrouw",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Hebt gij het gehoord? De weduwe heeft een nieuwe vrijer."
+    },
+    {
+     "text": "Mijn man is naar Zwolle voor de markt."
+    },
+    {
+     "text": "Hier in de straat weet iedereen alles van elkaar."
+    }
+   ]
+  },
+  "Weduwe": {
+   "name": "Weduwe",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Mijn man is twee winters geleden gestorven."
+    },
+    {
+     "text": "Ik leef van wat spinwerk en wat de kerk geeft."
+    },
+    {
+     "text": "Kom eens langs, het is stil in huis."
+    }
+   ]
+  },
+  "Poortwachter_Hoenwaard": {
+   "name": "Poortwachter",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Halt. Waar gaat gij heen?"
+    },
+    {
+     "text": "Om half tien gaat de poort dicht."
+    },
+    {
+     "text": "Over de Hoenwaard komt het vee van de weiden."
+    }
+   ]
+  },
+  "Poortwachter_Waterpoort": {
+   "name": "Poortwachter",
+   "action": "Praten",
+   "talk": [
+    {
+     "text": "Hier komen de schippers binnen, met hun waren van de IJssel."
+    },
+    {
+     "text": "Ik let op wat er aan land komt; de tol is voor de stad."
+    },
+    {
+     "text": "Bij hoog water staat de kade blank."
+    }
+   ]
   }
+ },
+ "readables": {
+  "Plakkaat_Dijkpoort": {
+   "_opmerking": "⚠️ Vrije navertelling in de geest van de keizerlijke plakkaten tegen de wederdopers (1535); geen echte brontekst.",
+   "name": "Plakkaat",
+   "title": "Plakkaat tegen de herdopers",
+   "body": [
+    "Van wegen de Keizerlijke Majesteit, als heer van deze landen, en van schout en schepenen deser stad wordt eenieder geboden en verboden als volgt.",
+    "Niemand, wie hij ook zij, zal zich laten herdopen, noch een ander herdopen, noch zulks aanraden, op verbeurte van lijf en goed.",
+    "Niemand zal heimelijke vergaderingen of conventikels houden of bijwonen, binnen of buiten de stad, om daar te prediken of de Schrift uit te leggen.",
+    "Niemand zal herdopers of hun predikanten huisvesten, spijzigen of verbergen, noch hun brieven of boeken bewaren of verspreiden, op dezelfde straf als de herdopers zelf.",
+    "Wie zulke lieden aanbrengt bij het gerecht, zal een derde deel van hun verbeurde goederen ontvangen, en zijn naam zal geheim gehouden worden. Wie berouw toont en hen binnen veertien dagen aangeeft, zal genade vinden.",
+    "Aldus gekondigd ter poort en ter kerke, opdat niemand onwetendheid voorwende."
+   ]
+  }
+ }
 }

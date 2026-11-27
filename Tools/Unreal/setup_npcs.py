@@ -10,7 +10,9 @@ Gebruik (editor dicht):
   --map proving | hattem   welke kaart (standaard proving = L_Proving_Flat, testopstelling)
 Logregels: [EW] npc-setup: ...
 """
+import json
 import sys
+from pathlib import Path
 
 import unreal
 
@@ -120,6 +122,11 @@ ZIT_DRINKEN = [
 ]
 # NPC -> gespreksprofiel in Config/EWGesprekken.json (UEWTalkComponent op AEWCharacter; Dijkpoort vervolg c3)
 TALK_PROFILES = {"Poortwachter_Dijkpoort": "Poortwachter_Dijkpoort", "Tolgaarder": "Tolgaarder_Dijkpoort"}
+# 2026-11-27 (feedback 2026-11-26 (40) "ik kan niet praten met de NPC's"): elke NPC met een profiel van zijn eigen naam
+# in EWGesprekken.json (3-4 zinnen per rol) praat ook (E).
+_GESPREKKEN = json.loads((Path(__file__).resolve().parents[2] / "Config/EWGesprekken.json").read_text(encoding="utf-8"))
+for _n in _GESPREKKEN.get("profiles", {}):
+    TALK_PROFILES.setdefault(_n, _n)
 # Persoonlijkheden van NPC's (gevoelens): Config/EWGevoelensZinnen.json "persoonlijkheid", op naam (speaker_name hieronder).
 VEGEN_UUR = 9.0         # de dienstmeid veegt van 9 tot 11 uur de stoep voor de herberg (nog zonder bezem in de hand)
 TAVERN_WORK = {
