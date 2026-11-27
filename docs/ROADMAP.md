@@ -172,8 +172,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
   (+1,5 s) en schiet via de spelercontroller. Vanaf nu in alle rondgangen gebruiken; eerdere opnames ver van het
   startpunt zijn niet betrouwbaar. lichtlek per huis (zonlicht binnen zonder raam/deur); (c) lijst props zonder collision en huizen zonder
       deur/ramen/binnenkant; (d) hoogtekaart scannen op moderne rechte wegen/dijken. Uitvoer als rapport in docs/audit/.
-- [ ] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
+- [x] **H** Vaste rondgang op spelerhoogte (~30 punten: poorten, muur, markt, elk huistype van binnen, boerderijen),
       screenshots op volle resolutie, voor/na vergelijken; bij elke wijziging aan wereld/gebouwen draaien.
+      **Gebouwd 2026-11-27:** `Tools/Unreal/tour.py make|collect` (40 punten uit de kaartdata, ooghoogte 1,65 m,
+      `ew.Cam ... vrij` schuift uit muren/bomen, `ew.ShotLoaded`) -> Saved/Tour/<datum>_<label>/ + docs/tour/<datum>.jpg.
+      Eerste ronde: lichtbundels in huis 006590 (trapgevel-kier, zie lichtcontrole), smidse en huis 006257 van binnen
+      leeg/zonder zoldering, rij lichtvlekjes langs de muurvoet in huis 006209 (nakijken), markt-punt moet op het
+      marktplein (OLD_CENTER valt in een huis), IJssel-punt ziet de rivier niet.
 - "Klaar" = van dichtbij, van binnen, van opzij en op ooghoogte bekeken en geprobeerd (ertegen lopen, zitten, gebruiken);
   wat de speler nog niet kan staat als bekend gemis op de roadmap. De speelrondes van de gebruiker (`ew.Shot`) zijn
   steekproeven, niet structureel: de loop wacht er nooit op; bij elke tik kijkt Claude of er een nieuwe map in

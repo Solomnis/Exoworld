@@ -65,7 +65,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAfterCommand(
  */
 static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 	TEXT("ew.Cam"),
-	TEXT("ew.Cam <x> <y> <z> <pitch> <yaw> [fov] [show] - losse camera, speler verborgen (met 'show' zichtbaar, bv. om zwemmen van opzij te zien); zonder argumenten terug naar de speler."),
+	TEXT("ew.Cam <x> <y> <z> <pitch> <yaw> [fov] [show] [vrij] - losse camera ('vrij': uit muren/bomen schuiven), speler verborgen (met 'show' zichtbaar, bv. om zwemmen van opzij te zien); zonder argumenten terug naar de speler."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -94,8 +94,37 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 		{
 			return;
 		}
-		const FVector Location(FCString::Atod(*Args[0]), FCString::Atod(*Args[1]), FCString::Atod(*Args[2]));
+		FVector Location(FCString::Atod(*Args[0]), FCString::Atod(*Args[1]), FCString::Atod(*Args[2]));
 		const FRotator Rotation(FCString::Atod(*Args[3]), FCString::Atod(*Args[4]), 0.0);
+		// 'vrij' (2026-11-27, rondgang op spelerhoogte): staat de camera in iets of zit er binnen 1,5 m iets voor de lens,
+		// schuif dan per meter (horizontaal) in de kijkrichting op, hooguit 25 m
+		if (Args.Contains(TEXT("vrij")))
+		{
+			FVector Dir = Rotation.Vector();
+			Dir.Z = 0.0;
+			Dir = Dir.GetSafeNormal();
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(EWCamFree), true);
+			if (APawn* P = PC->GetPawn())
+			{
+				Q.AddIgnoredActor(P);
+			}
+			int32 Moved = 0;
+			for (; Moved < 25; ++Moved)
+			{
+				const bool bInside = World->OverlapAnyTestByChannel(Location, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(30.f), Q);
+				FHitResult Hit;
+				const bool bBlocked = World->LineTraceSingleByChannel(Hit, Location, Location + Rotation.Vector() * 150.f, ECC_Visibility, Q);
+				if (!bInside && !bBlocked)
+				{
+					break;
+				}
+				Location += Dir * 100.f;
+			}
+			if (Moved > 0)
+			{
+				UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Cam vrij: %d m opgeschoven"), Moved);
+			}
+		}
 		Camera->SetActorLocationAndRotation(Location, Rotation);
 		UCameraComponent* Cam = Camera->GetCameraComponent();
 		Cam->SetConstraintAspectRatio(false);
