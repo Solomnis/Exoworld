@@ -182,6 +182,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       Basis vastgelegd: docs/tour/2026-11-27_basis.jpg (34 van 40 punten goed). Nieuw gezien: ~~zwart vlak bij muur_18~~ (geen fout: het tourpunt viel in de kasteelhal,
       je zag het raam van binnenuit; punt verplaatst). Nog verkeerde punten: Dijkpoort binnen (in een huis), Hoenwaardsche poort binnen,
       muur_08, kerkhof, huis 006441 (in de muur), boerderij_09 (in een struik) -> vaste plekken geven.
+      Ook opgehelderd: de "lichtbundels" in 006590 kwamen van een tourpunt in de dubbele scheidingsmuur (brede huizen zijn
+      2-3 panden); binnenpunten nu midden in het eerste pand. Bekend: soms is één opname het beeld van de editorcamera
+      (vaak #2) -> ShotLoaded nakijken. Les: bij elke opvallende opname eerst nagaan of de camera goed stond.
 - "Klaar" = van dichtbij, van binnen, van opzij en op ooghoogte bekeken en geprobeerd (ertegen lopen, zitten, gebruiken);
   wat de speler nog niet kan staat als bekend gemis op de roadmap. De speelrondes van de gebruiker (`ew.Shot`) zijn
   steekproeven, niet structureel: de loop wacht er nooit op; bij elke tik kijkt Claude of er een nieuwe map in

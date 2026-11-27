@@ -105,7 +105,10 @@ def points():
         ux, uy, vx, vy = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
         u_eye = x0 + 0.25 * (x1 - x0) if front > 0 else x1 - 0.25 * (x1 - x0)
         u_look = x1 if front > 0 else x0
-        v = (y0 + y1) / 2
+        # brede percelen (> 9,5 m, geen rol) bouwt hattem_houses.py als 2-3 panden naast elkaar: midden in het eerste pand,
+        # niet op de helft (daar staan de twee scheidingsmuren; 2026-11-27 stond het punt van 006590 in die muur)
+        n_units = 1 if (y1 - y0) <= 9.5 or h.get("role") else math.ceil((y1 - y0) / 8.5)
+        v = y0 + (y1 - y0) / n_units * 0.5
         hx, hy = h["center"]
         ex, ey = hx + ux * u_eye + vx * v, hy + uy * u_eye + vy * v
         lx, ly = hx + ux * u_look + vx * v, hy + uy * u_look + vy * v
