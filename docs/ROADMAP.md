@@ -205,6 +205,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       zwarte kier zien omdat de stenen opening recht is (20); een scheve deur met een blok ervoor (13); huis waar je niet
       in kunt (14); huis zonder voordeur (43); huis zonder ramen van binnen terwijl er buiten wel ramen zijn (41/42);
       zon schijnt door de muur naar binnen (44).
+      **Deels 2026-11-27:** (19) en (41/42) opgelost: bij vakwerkgevels werden deur- en vensteropeningen niet uit de
+      vulling gesneden (alleen bij baksteen) -> dichte muur achter de open deur, van binnen geen ramen. Nu `openings_vak`
+      in hattem_houses.py (huizen met binnenkant); Blender-straaltest oud/nieuw + nagefotografeerd (deuropening open,
+      van binnen naar buiten kijken). Nog: (16) door de muur kijken bij de deur, (13) scheve deur met blok, (14) huis
+      waar je niet in kunt, (43) huis zonder voordeur (5 huizen zonder bouwset-deur, zie controle props).
       **Deels 2026-11-26:** (20) lichtspleet langs scheve kozijnen: het huis wordt vloeiend vervormd, het kozijn draait
       star mee -> nu anker op halve hoogte + kozijn 2x6 cm ruimer dan de opening: spleet weg (nagefotografeerd). Nog:
       lichte naad in de hoek zijmuur/voorgevel (huis 006502, `ew.Cam 10085 10804 653 20 -15 90`, links van het raam) en
