@@ -397,7 +397,7 @@ def stair_plan():
 STAIRS = stair_plan()
 
 
-def flight(g, ucx, p0, dirv, side, n_treads, z0, r):
+def flight(g, ucx, p0, dirv, side, n_treads, z0, r, rail_w=None):
     """Rechte trap: zandstenen treden op een gemetselde wig. p0 = hoek bij het eerste stootbord (2D), dirv = looprichting
     omhoog, side = richting van de breedte (STAIR_W). Trede k ligt op z0 + (k+1) r, van k*TREAD tot (k+1)*TREAD.
     UCX: één convexe helling door de neuzen (+ vlak stuk op de bovenste trede)."""
@@ -415,6 +415,25 @@ def flight(g, ucx, p0, dirv, side, n_treads, z0, r):
         z1 = z0 + (k + 1) * r
         g.add("MI_Zandsteen", bm_hull([P(d, w, z) for d in (k * TREAD - 0.03, (k + 1) * TREAD) for w in (0.0, STAIR_W)
                                        for z in (z1 - 0.12, z1)]))
+    if rail_w is not None:
+        # eiken leuning aan de open kant (2026-11-27, feedback 2026-11-26 (6)(8) "de trap leidt nergens heen" / "is niet
+        # af": steile stenen trap van 0,9 m zonder iets aan de open kant). Staanders tegen de zijkant, een leuningbalk
+        # 0,95 m boven de neuzen.
+        # buiten de trap, tegen de zijkant van de onderbouw: de trap is 0,9 m en de capsule 0,84 m (met de leuning op de
+        # treden strandde de looptest)
+        wi = rail_w + (-0.045 if rail_w < STAIR_W / 2 else 0.045)
+        npost = max(2, math.ceil(run / 1.3) + 1)
+        ds = [0.15 + (run - 0.3) * i / (npost - 1) for i in range(npost)]
+
+        def zt(d):
+            return z0 + (min(n_treads - 1, int(d / TREAD)) + 1) * r
+        for d in ds:
+            g.add("MI_Eiken", bm_hull([P(d + dd, wi + dw, z) for dd in (-0.04, 0.04) for dw in (-0.04, 0.04)
+                                       for z in (zt(d) - 0.02, zt(d) + 0.98)]))
+        g.add("MI_Eiken", bm_hull([P(d, wi + dw, zt(d) + 0.95 + dz) for d in (ds[0], ds[-1])
+                                   for dw in (-0.045, 0.045) for dz in (-0.03, 0.04)]))
+        # geen botsing op de leuning: langs de oostmuur steken de pijlers van de muurbogen de trap in, en met een botsende
+        # leuning bleef de capsule (0,84 m) daar steken (looptest E1: 1,9 m i.p.v. 5 m)
     top = [(-TREAD, z0), ((n_treads - 1) * TREAD, z_top), (run, z_top)]      # helling = optrede / aantrede
     ucx.append(bm_hull([P(d, w, z) for w in (0.0, STAIR_W) for d, z in top] +
                        [P(d, w, zb) for w in (0.0, STAIR_W) for d in (-TREAD, run)]))
@@ -436,13 +455,14 @@ def stairs(g, ucx):
     E2 langs de poortmuur (+Y) naar een bordes op 6,7, vanwaar je de weergang van de poortmuur op stapt."""
     st = STAIRS
     y_in = HOF_HALF - ARCH_DEPTH
-    a1, z_l = flight(g, ucx, (STAIR_X0, STAIR_A_Y0), (0, 1), (1, 0), NW_A_RISERS - 1, st["z_a"], st["r_nw"])
+    a1, z_l = flight(g, ucx, (STAIR_X0, STAIR_A_Y0), (0, 1), (1, 0), NW_A_RISERS - 1, st["z_a"], st["r_nw"], rail_w=0.0)
     z_l += st["r_nw"]                                                # bordes = optrede NW_A_RISERS
     landing(g, ucx, STAIR_X0, HOF_X1, st["y_land"], y_in, z_l)
-    a2, z_b = flight(g, ucx, (STAIR_X0, y_in), (-1, 0), (0, -1), st["n_b"], z_l, st["r_nw"])
-    a3, z_e = flight(g, ucx, (st["x_e1"], -y_in + STAIR_W), (1, 0), (0, -1), st["n_e1"] - 1, st["z_e1"], st["r_e1"])
+    a2, z_b = flight(g, ucx, (STAIR_X0, y_in), (-1, 0), (0, -1), st["n_b"], z_l, st["r_nw"], rail_w=STAIR_W)
+    a3, z_e = flight(g, ucx, (st["x_e1"], -y_in + STAIR_W), (1, 0), (0, -1), st["n_e1"] - 1, st["z_e1"], st["r_e1"],
+                     rail_w=0.0)
     landing(g, ucx, STAIR_X0, HOF_X1, -y_in, -y_in + STAIR_W, CW_WALK)
-    a4, z_t = flight(g, ucx, (STAIR_X0, st["y_e2"]), (0, 1), (1, 0), st["n_e2"] - 1, CW_WALK, st["r_e2"])
+    a4, z_t = flight(g, ucx, (STAIR_X0, st["y_e2"]), (0, 1), (1, 0), st["n_e2"] - 1, CW_WALK, st["r_e2"], rail_w=0.0)
     landing(g, ucx, STAIR_X0, HOF_X1, st["y_top0"], EAST_TOP, GW_WALK)
     print(f"[EW] NW-trap: loop A {NW_A_RISERS - 1} treden + bordes op {z_l:.2f}, loop B {st['n_b']} treden tot {z_b:.2f} "
           f"(x {STAIR_X0:.2f} -> {st['nw_b_end']:.2f}); optrede {st['r_nw']:.3f} / aantrede {TREAD}: {a1:.1f} graden")

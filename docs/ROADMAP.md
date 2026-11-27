@@ -359,9 +359,16 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       2026-11-27 (4) nagekeken van bovenaf: de boom ligt open langs het begin van de weg (paal bij het veldeinde van de
       brug). ❓ Vraag aan de gebruiker wat er verkeerd is: dicht over de weg (tol) of aan de andere kant?
 - [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
-- [ ] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
+- [x] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
       2026-11-27 nagekeken: steile trappen zonder leuning langs de muren van het voorpoort-hofje naar de weergang. Nog:
       met `ew.WalkTest` omhoog lopen en kijken of de weergang boven doorloopt (anders bordes/deur), leuning/touw.
+      **Klaar 2026-11-27:** looptests: oosttrap E1 5,1 m omhoog tot het bordes op 4,5, NW-trap loop A 5,4 m omhoog (de
+      trappen leiden wel naar de weergangen). Wat "niet af" oogde: smalle steile stenen trappen zonder iets aan de open
+      kant -> eiken leuning (staanders + leuningbalk 0,95 m) aan de open kant van alle vier de lopen
+      (dijkpoort_voorpoort.py `flight(..., rail_w)`; `docs/lookdev/voorpoort_trappen_leuning.jpg`). Zonder botsing: langs
+      de oostmuur steken de pijlers van de muurbogen de trap in, met een botsende leuning paste de capsule (0,84 m) niet
+      meer. ❓ Later: trappen breder (1,1 m) zodat de leuning ook kan botsen; loop E2 (naar 6,7) nog met een echte
+      speler nalopen (de teleport-looptest viel er steeds naast).
 - [x] **M** Glas-in-lood in de waterbak (9: verkeerd materiaal op het water van de drinkbak). **Klaar 2026-11-27:** de
       trog in het Dijkpoort-hofje (dijkpoort_voorpoort.py) had MI_GlasInLood als water -> MI_Pekel (en MI_Pekel in de
       materiaallijst van die generator, anders kreeg het water het standaardmateriaal); MI_Pekel tegel 0,03 + ruwheid
