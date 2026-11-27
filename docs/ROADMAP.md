@@ -159,6 +159,11 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       sluit met E, een trigger laat NPC's de deur zelf openen en 1,5 s na hun vertrek gaat hij dicht. Avondtest: de
       Marktvrouw liep thuis door haar deur naar binnen; 2x "zit vast" (was 1x zonder deuren). Nog: dubbele staldeuren en
       deuren die deel van het huismodel zijn (13: feedback-foto 102204), poortdeurtjes (4), interieur-tussendeuren.
+      **Staldeuren klaar 2026-11-27:** de dubbele staldeur van de pakhuizen (foto 102204) zat vast in het huismodel ->
+      bouwset `Deur_StalHelft_100x250` (vleugel met Z-schoor, kit_houses_1535.py); hattem_houses.py zet op de begane
+      grond kozijn/dorpel (zonder middenstijl) in het huis en twee losse `_Blad`s (links _L, rechts _R, scharnier aan de
+      buitenkant) -> 35 pakhuizen, 585 AEWDoor's. Getest: beide vleugels met E open en dicht
+      (`docs/lookdev/staldeur_open.jpg`). Nog: poortdeurtjes (4), tussendeuren binnen, hijsdeuren boven (blijven vast).
 - [x] **H** Nog door muren kijken bij sommige huizen (12) en een muur die doorloopt (9) -> plekken nalopen.
       2026-11-27 nagefotografeerd: (9) en (12) hebben nu een dichte deur in het kozijn; (9) van binnen klopt (deur,
       muur, raam). (12) van binnen nog bekijken met de deur open (E) - de lichtstreep naast de dagkant is van buiten weg.

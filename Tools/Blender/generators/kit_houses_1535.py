@@ -82,6 +82,10 @@ DOORS = {     # basisnaam -> (soort, breedte, hoogte); elk in _L en _R
     "Deur_Bovenlicht_105x205": ("bovenlicht", 1.05, 2.05),
     "Deur_Bovenlicht_140x235": ("bovenlicht", 1.40, 2.35),
     "Deur_Onder_90x200": ("onderdeur", 0.90, 2.00),
+    # één vleugel van een dubbele staldeur (pakhuis), 2026-11-27 (feedback 13 "ik wil ook deze deuren open kunnen doen"):
+    # hattem_houses.py zet er twee neer (links _L, rechts _R, scharnier aan de buitenkant); het kozijn zonder middenstijl
+    # blijft in het huismodel. Alleen het _Blad wordt gebruikt.
+    "Deur_StalHelft_100x250": ("stalhelft", 1.00, 2.50),
 }
 
 
@@ -586,6 +590,12 @@ def build_door(name, kind, w, h, seed, mirror, part="all"):
             k.plank((0.12, -w / 2, zm - 0.015), (0.12, w / 2, zm - 0.015), 0.1, 0.04, (0, 0, 1), wob=0.2)   # plankje op de onderdeur
             handle(k, yh, zm - 0.2)
             handle(k, yh, zm + 0.3)
+    elif kind == "stalhelft":
+        if lf:
+            door_leaf(k, -w / 2, w / 2, 0.03, h)
+            # Z-schoor: van onder aan de scharnierkant schuin omhoog naar de slotkant
+            k.plank((0.105, -w / 2 + 0.1, 0.3), (0.105, w / 2 - 0.1, h - 0.35), 0.12, 0.03, (1, 0, 0), wob=0.2)
+            handle(k, w / 2 - 0.1, 1.05)
     else:
         if lf:
             door_leaf(k, -w / 2, w / 2, 0.03, h)

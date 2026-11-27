@@ -1205,6 +1205,21 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
     """Deur in een dik eiken kozijn met natuurstenen dorpel; losse planken met naden, smeedijzeren hengsels."""
     rng = c.rng
     pick = getattr(c, "kit_door", None)
+    # dubbele staldeur op de begane grond (pakhuis, 2026-11-27 feedback 13): kozijn en dorpel uit het huis, de twee
+    # vleugels als losse bouwset-bladen (AEWDoor via setup_hattem_kit.py): links _L (scharnier -y), rechts _R (+y)
+    half = kit.pick_door("stalhelft", w / 2 - 0.01, h - 0.03) if (kind == "staldeur" and z0 < 0.6 and c.kit_on) else None
+    if half:
+        name, sy, sz = half
+        F = p.frame if p.frame is not None else Matrix.Identity(4)
+        fw, fd = 0.15, 0.18
+        p.box(OAK, -0.02, fd, yc - w / 2 - fw, yc - w / 2, z0, z0 + h)
+        p.box(OAK, -0.02, fd, yc + w / 2, yc + w / 2 + fw, z0, z0 + h)
+        p.box(OAK, -0.02, fd, yc - w / 2 - fw, yc + w / 2 + fw, z0 + h, z0 + h + fw)
+        p.box(STONE, -0.05, fd + 0.08, yc - w / 2 - fw - 0.04, yc + w / 2 + fw + 0.04, z0 - 0.07, z0 + 0.03)
+        for hand, y in (("L", yc - w / 4), ("R", yc + w / 4)):
+            c.kit.append((f"{name}_{hand}_Blad", F @ Matrix.Translation((0.0, y, z0)), (1.0, sy, sz)))
+        c.kit_door = None
+        return
     if pick:
         name, sy, sz = pick
         hinge_left = rng.random() < 0.5

@@ -4,6 +4,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 25): staldeuren open/dicht (feedback 13)
+- Bouwset-vleugel StalHelft; pakhuizen krijgen twee AEWDoor-vleugels (585 deuren). Volledige huizen-run + export +
+  import duurde ~1,5 uur (achtergrond).
+
 ## 2026-11-27 — Sessie 45 (vervolg 24): licht binnen (feedback 10/11)
 - Overdag lagere belichtingsgrens (`ew.ExposureMinEVDag` -3), zonnestralen in de mist zachter (`ew.SunFogScatter` 0,3)
   en fijner mistraster (`r.VolumetricFog.GridSizeZ=128`).
