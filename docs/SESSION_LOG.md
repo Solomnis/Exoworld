@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 17): controle hoogtekaart (d)
+- `Tools/Terrain/audit_heightmap.py`: 60 lange smalle verhogingen/verlagingen buiten stad en water. Gekoppeld aan
+  NWB-straatnamen: oude dijken (Geldersedijk, Schellerdijk, Kerkhofdijk/Dijkstoelpad = K1-K3) blijven; moderne
+  weglichamen (Hoenwaardseweg = feedback 50, Jaagpad, Hertog Willempad, Koeweg, Stralsund) platgemaakt in
+  build_hattem_heightmap.py stap 3c; landschap via update_hattem_heights.py (57.946 hoekpunten), scatter opnieuw.
+
 ## 2026-11-27 — Sessie 45 (vervolg 16): controle voorwerpen/botsing
 - `Tools/Unreal/audit_props.py`: per mesh botst hij met de speler (Pawn) + heeft hij botsingsvormen (agg_geom zoals
   import_assets.py; v1 las de verkeerde eigenschap en meldde 509 meshes). Na filters: alleen deurbladen + 1 tafel.

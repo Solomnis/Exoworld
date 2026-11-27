@@ -66,6 +66,11 @@ DIKE_KEEP = [((201380, 498955), 62.0)]     # Dijkpoort (oprit/bolwerk 4c/4d) en 
 # Modern weg (DIJKEN_1535.md §4): jaagpad langs het Apeldoorns Kanaal (OSM-lijn, rug ~1,5 m) en het steenovenplateau
 JAAGPAD = [(202308, 497894), (202310, 497904), (202292, 497946), (202270, 497988), (202264, 498011), (202265, 498043), (202269, 498091), (202269, 498124), (202263, 498166), (202254, 498223), (202248, 498258), (202240, 498276), (202226, 498294), (202185, 498331), (202094, 498412), (202046, 498453), (202019, 498470), (201990, 498482), (201801, 498538), (201765, 498554), (201743, 498569), (201717, 498598), (201682, 498652), (201641, 498703), (201602, 498753), (201601, 498756), (201599, 498758), (201596, 498758)]
 JAAGPAD_HALF_WIDTH = 6.0
+# Moderne wegen op een talud (NWB-straatnamen; zie docs/audit/hoogtekaart_<datum>.md): Hoenwaardseweg (feedback 50),
+# Jaagpad (kanaal 1829; de smalle JAAGPAD-strook hierboven liet de rest van het lichaam staan), Hertog Willempad, Koeweg,
+# Stralsund (nieuwbouw). Niet: Geldersedijk/Schellerdijk/Kerkhofdijk/Dijkstoelpad/Kuiperijpad (oude dijken K1-K3).
+MODERN_ROADS = {"Hoenwaardseweg", "Jaagpad", "Hertog Willempad", "Koeweg", "Stralsund"}
+MODERN_ROAD_HALF = 11.0
 STEENOVEN = [(201700, 499580), (201835, 499515), (201895, 499700), (201760, 499640)]
 REMOVE_BOXES = [(201090, 499080, 201400, 499330),     # jachthaven (xmin, ymin, xmax, ymax)
                 (200990, 499030, 201100, 499160)]     # sportbaan
@@ -458,6 +463,31 @@ def main():
 
     # 3b. dijken 1535 (zie DIKES_1535); na het opvullen, voor de watergangen/oprit (die maken hun eigen vorm)
     final = dikes_1535(final, water)
+
+    # 3c. moderne weglichamen weg (2026-11-27, feedback 50 "autowegen uit de hoogtekaart" + Tools/Terrain/audit_heightmap.py):
+    # wegen uit het NWB met een talud van 0,5-1,2 m die in 1535 niet bestonden. Binnen 30 m van de drie oude dijken, de
+    # Dijkpoort en de stad (+30 m) niets aanraken. Alleen omlaag (min): sloten ernaast blijven.
+    nwb = json.loads((RAW / "nwb.json").read_text(encoding="utf-8"))
+    road_mask = np.zeros((H, W), bool)
+    for f in nwb["features"]:
+        if f["properties"].get("sttNaam") not in MODERN_ROADS:
+            continue
+        g = f["geometry"]
+        for ln in (g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]):
+            road_mask |= polyline_mask([tuple(q[:2]) for q in ln], MODERN_ROAD_HALF)
+    keep = ndimage.binary_dilation(inside_ring, iterations=30)
+    for _, pts, *_rest in DIKES_1535:
+        keep |= polyline_mask(pts, 30.0)
+    rr_g, cc_g = np.mgrid[0:H, 0:W]
+    for (kx, ky), kr in DIKE_KEEP:
+        kc, kr_ = rd_to_px(kx, ky)
+        keep |= np.hypot(cc_g - kc, rr_g - kr_) <= kr
+    road_mask &= ~keep & ~water
+    if road_mask.any():
+        filled = inpaint(final, road_mask)
+        lowered = np.where(road_mask, np.minimum(final, filled), final)
+        print(f"  moderne weglichamen: {int(road_mask.sum())} px, tot {float((final - lowered).max()):.2f} m omlaag")
+        final = lowered
 
     # 4. watergangen van 1535 graven (na het opvullen): natuurlijk bodem- en oeverprofiel, sluizen tussen gracht en Streng
     rr, cc = np.mgrid[0:H, 0:W]

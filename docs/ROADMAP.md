@@ -202,7 +202,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
 - [x] **H** Door dingen heen lopen: de hoefstal/travalje bij de smidse (36), handdoeken/was aan de lijn (21: ook geen
       beweging), de borstwering (47). **Klaar 2026-11-27** (zie controle (c)); was laten bewegen bij aanraken nog open. -> collision op props, wasgoed als doek (cloth) of in elk geval botsen.
-- [ ] **H** De hoogtekaart (AHN, nu) bevat moderne autowegen/dijklichamen buiten de stad (50): voor 1535 wegpoetsen.
+- [x] **H** De hoogtekaart (AHN, nu) bevat moderne autowegen/dijklichamen buiten de stad (50): voor 1535 wegpoetsen.
+      **Klaar 2026-11-27:** controle `Tools/Terrain/audit_heightmap.py` (rest na mediaan 31 m, lange smalle stukken ->
+      docs/audit/hoogtekaart_<datum>.md + kaartje), gekoppeld aan NWB-straatnamen en DIJKEN_1535.md. Weglichamen van
+      Hoenwaardseweg (feedback 50), Jaagpad, Hertog Willempad, Koeweg en Stralsund platgemaakt (stap 3c, tot 1,84 m
+      omlaag; oude dijken K1-K3, Dijkpoort en stad +30 m niet aangeraakt), landschap bijgewerkt
+      (update_hattem_heights.py), begroeiing opnieuw. Nagefotografeerd: plek 50 is nu een karrenspoor op het maaiveld.
+      Rest: 2 ruggen ~30 m naast het oude kanaal (andere kade) en rechte perceelsloten -> L, later nalopen.
 - [ ] **H** Een weg loopt door het water (1).
 **M — interactie die de speler verwacht:**
 - [ ] **M** Zitten op bankje (11) en krukje (24); de haard gebruiken (25: warmen, koken); eten uit de pot met animatie
