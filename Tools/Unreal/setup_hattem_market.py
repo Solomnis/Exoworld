@@ -110,7 +110,9 @@ MATERIALS = {
     # glanzende pekel. Tints t.o.v. het gemiddelde van linnen (lineair ~0,55/0,48/0,33).
     "MI_Vis": ("MI_Linnen", (0.76, 0.94, 1.45), 0.38, 0.15),
     "MI_VisRug": ("MI_Linnen", (0.07, 0.12, 0.20), 0.42, 0.15),
-    "MI_Pekel": ("MI_Linnen", (0.09, 0.094, 0.106), 0.12, 1.0),
+    # tegel 0,03 (was 1,0): het weefsel van linnen op 1 m gaf ruitjes van ~8 cm op het water van troggen/kuipen
+    # ("glas-in-lood in de waterbak", feedback 9, 2026-11-27); zo fijn wordt het een egaal, glanzend wateroppervlak
+    "MI_Pekel": ("MI_Linnen", (0.09, 0.094, 0.106), 0.15, 0.03),
     "MI_Koper": ("MI_IJzer", (1.65, 1.10, 0.55), 0.6, 1.0),
     "MI_Glazuur": ("MI_Aardewerk", (0.95, 0.82, 0.38), 0.35, 1.0),
     # kleed op de grond (stap 7a, 2026-11-20): MI_Linnen las als wit papier op de keien -> gebruikt, grauw grijsbruin

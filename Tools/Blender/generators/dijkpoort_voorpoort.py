@@ -638,7 +638,7 @@ def courtyard(g, ucx, arches, rng):
         g.add("MI_Eiken", bm_box(a0, a1, b0, b1, z0, z1 + rng.uniform(-0.01, 0.0)))
     for xx in (x0 + 0.04, x1 - 0.04):                          # ijzeren klemmen op de hoeken
         g.add("MI_IJzer", bm_box(xx - 0.035, xx + 0.035, yb0 - 0.005, yb1 + 0.005, z1 - 0.12, z1 - 0.06))
-    g.add("MI_GlasInLood", bm_box(x0 + t - 0.005, x1 - t + 0.005, yb0 + t - 0.005, yb1 - t + 0.005, z1 - 0.1, z1 - 0.09))
+    g.add("MI_Pekel", bm_box(x0 + t - 0.005, x1 - t + 0.005, yb0 + t - 0.005, yb1 - t + 0.005, z1 - 0.1, z1 - 0.09))   # water (was MI_GlasInLood: feedback 9 "glas-in-lood in de waterbak")
     ucx.append(bm_box(x0, x1, yb0, yb1, hi - 0.1, z1))
     # emmer ernaast op de grond
     ex, ey = x1 + 0.4, yb0 + 0.35
@@ -917,7 +917,7 @@ def build():
     for nm, rgb in (("MI_Baksteen_Groot", (0.45, 0.2, 0.15)), ("MI_Zandsteen", (0.7, 0.62, 0.45)),
                     ("MI_Leien", (0.18, 0.19, 0.22)), ("MI_GlasInLood", (0.05, 0.07, 0.06)), ("MI_Eiken", (0.3, 0.22, 0.15)),
                     ("MI_Tufsteen", (0.55, 0.52, 0.45)), ("MI_IJzer", (0.1, 0.1, 0.11)), ("MI_Linnen", (0.7, 0.62, 0.45)),
-                    ("MI_Straatkeien", (0.4, 0.37, 0.33))):
+                    ("MI_Straatkeien", (0.4, 0.37, 0.33)), ("MI_Pekel", (0.09, 0.094, 0.106))):   # Pekel = water in de trog
         hc.MATS[nm] = material(nm, rgb)
     hg.RNG.seed(SEED)
     rng = random.Random(SEED)

@@ -255,7 +255,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       houtopslag aan de zijkant heeft geen deur (3); de slagboom staat verkeerd gedraaid (4).
 - [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
 - [ ] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
-- [ ] **M** Glas-in-lood in de waterbak (9: verkeerd materiaal op het water van de drinkbak).
+- [x] **M** Glas-in-lood in de waterbak (9: verkeerd materiaal op het water van de drinkbak). **Klaar 2026-11-27:** de
+      trog in het Dijkpoort-hofje (dijkpoort_voorpoort.py) had MI_GlasInLood als water -> MI_Pekel (en MI_Pekel in de
+      materiaallijst van die generator, anders kreeg het water het standaardmateriaal); MI_Pekel tegel 0,03 + ruwheid
+      0,15 (setup_hattem_market.py). Nagefotografeerd. Les: een nieuw materiaal in een generator ook in diens
+      materiaallijst zetten en de export-json controleren.
 - [ ] **M** Vierkante gaten in de kerktoren (46: steigergaten? te groot/te regelmatig).
 - [ ] **M** Kanonnen zien er raar en onaf uit (48).
 - [ ] **M** "Dit huis is leeg" (39, bij de herberg): huizen zonder inrichting nalopen (rol-huizen zonder interior).
