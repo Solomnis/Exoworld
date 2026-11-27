@@ -992,6 +992,7 @@ def make_plan(h, expo):
     c.north = (math.sin(a), math.cos(a))          # noorden (RD +Y) in lokale coördinaten
     c.streaks = []                                # (frame^-1, y0, y1, z_onder_dorpel, lengte)
     c.openings = []                               # v3: (frame^-1, y0, y1, z0, z1, diepte) uitsparingen in baksteen
+    c.openings_vak = []                           # 2026-11-27: idem in de vulling van vakwerk (alleen huizen met binnenkant)
     c.soot = []                                   # (punt, straal, sterkte)
     c.herstel = []                                # decals v2: kandidaat-herstelplekken (zie resolve_herstel)
     c.deco = []                                   # set dressing: (asset, Matrix, schaal, botsing) in huiscoördinaten
@@ -1050,6 +1051,9 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
     if brick:
         p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-rec, 0, 0))
         c.openings.append((frame_inv_of(base), y0, y1, z0, z0 + h, rec + 0.02))
+    elif getattr(c, "interior", False):
+        # vakwerk: gat in de vulling achter het kozijn (feedback 41/42 "van binnen geen ramen terwijl ze er buiten zijn")
+        c.openings_vak.append((frame_inv_of(base), y0 + 0.04, y1 - 0.04, z0 + 0.04, z0 + h - 0.04, VAK_DEPTH))
     if kit_pick:
         kit_window(p, c, kit_pick, yc, z0, w, shutters, brick, rec, open_p)
     else:
@@ -1076,6 +1080,7 @@ def window(p, c, yc, z0, w, h, style, shutters=False, brick=False, open_p=0.4, s
 
 
 KOZIJN_OVER = 0.12
+VAK_DEPTH = 0.14            # m: vakwerkvulling ligt op x = -0,08..-0,03 van het gevelvlak; beide vlakken binnen deze diepte
 DOOR_OPEN = 92.0           # graden
 
 
@@ -1173,6 +1178,9 @@ def door(p, c, yc, w, h, kind, z0=0.0, brick=False):
     if brick:
         p.frame = (base if base is not None else Matrix.Identity(4)) @ Matrix.Translation((-REC, 0, 0))
         c.openings.append((frame_inv_of(base), yc - w / 2 - 0.15, yc + w / 2 + 0.15, z0 - 0.07, z0 + h + 0.15, REC + 0.02))
+    elif getattr(c, "interior", False):
+        # vakwerk (2026-11-27, feedback 19 "de muur loopt door terwijl de deur open staat"): ook een gat in de vulling
+        c.openings_vak.append((frame_inv_of(base), yc - w / 2, yc + w / 2, z0 - 0.05, z0 + h, VAK_DEPTH))
     _door(p, c, yc, w, h, kind, z0)
     p.frame = base
     if z0 < 0.6:
@@ -2445,6 +2453,8 @@ def finalize(p, c):
     for (mat, bev), bm in p.bms.items():                                        # v3: vensteruitsparingen in baksteen
         if mat in BRICKS and c.openings:
             cut_openings(bm, c.openings)
+        if c.openings_vak and (mat in BRICKS or mat in (LOAM, KALK)):            # vulling van vakwerk (zie door/window)
+            cut_openings(bm, c.openings_vak)
     for (mat, bev), bm in p.bms.items():
         if not (mat in BRICKS or mat in (LOAM, KALK) or mat in ROOF_MATS or mat == OAK):
             continue
