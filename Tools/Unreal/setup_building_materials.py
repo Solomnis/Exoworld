@@ -34,6 +34,8 @@ import json
 import runpy
 from pathlib import Path
 
+import sys
+
 import unreal
 
 REPO = Path(__file__).resolve().parents[2]
@@ -497,6 +499,31 @@ def glass_lead():
     mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)
+    # Doorzicht (2026-11-27, feedback 7 "ik kan nog niet door de ramen naar buiten kijken"): de ramen zitten in Nanite-
+    # meshes, en Nanite kent geen translucent; wel Masked. Het glas valt met een tijdelijk dithermasker (TSR middelt dat
+    # tot halfdoorzichtig) voor een deel weg, het lood blijft dicht. Doorzicht 0 = dicht glas, 1 = alleen lood.
+    see = expr(mat, unreal.MaterialExpressionScalarParameter, -700, 760)
+    see.set_editor_property("parameter_name", "Doorzicht"); see.set_editor_property("default_value", 0.5)
+    keep = expr(mat, unreal.MaterialExpressionOneMinus, -550, 760)
+    mel.connect_material_expressions(see, "", keep, "")
+    # eigen tijdelijke dither (MaterialExpressionDitherTemporalAA zit niet in Python): interleaved gradient noise op de
+    # schermpositie, elke frame verschoven -> TSR middelt het tot een egale halfdoorzichtigheid
+    dith = expr(mat, unreal.MaterialExpressionCustom, -400, 760)
+    dith.set_editor_property("code",
+        "float2 p = Parameters.SvPosition.xy;\n"
+        "float n = frac(52.9829189 * frac(dot(p, float2(0.06711056, 0.00583715))) + View.StateFrameIndexMod8 * 0.61803);\n"
+        "return n < A ? 1.0 : 0.0;")
+    dith.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+    cia = unreal.CustomInput(); cia.set_editor_property("input_name", "A")
+    dith.set_editor_property("inputs", [cia])
+    mel.connect_material_expressions(keep, "", dith, "A")
+    one = expr(mat, unreal.MaterialExpressionConstant, -400, 860); one.set_editor_property("r", 1.0)
+    mask = expr(mat, unreal.MaterialExpressionLinearInterpolate, -200, 780)
+    mel.connect_material_expressions(dith, "", mask, "A"); mel.connect_material_expressions(one, "", mask, "B")
+    mel.connect_material_expressions(rot, "", mask, "Alpha")
+    mel.connect_material_property(mask, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    mat.set_editor_property("two_sided", True)
     mat.set_editor_property("used_with_nanite", True)
     mel.recompile_material(mat); eal.save_loaded_asset(mat)
     return mat
@@ -669,6 +696,12 @@ def photo_textures(sources):
 
 
 def main():
+    if "--glas" in sys.argv:                      # alleen het glas opnieuw (2026-11-27)
+        glass = glass_lead()
+        gi = recreate("MI_GlasInLood", unreal.MaterialInstanceConstantFactoryNew(), unreal.MaterialInstanceConstant)
+        mel.set_material_instance_parent(gi, glass); eal.save_loaded_asset(gi)
+        unreal.log_warning("[EW] bouwmaterialen: alleen M_EW_GlasInLood/MI_GlasInLood")
+        return
     sources_file = BOUW / "sources.json"
     sources = json.loads(sources_file.read_text(encoding="utf-8")) if sources_file.exists() else {}
     photo = photo_textures(sources)

@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 23): deur (12) van binnen, glas doorzichtig (7)
+- (12) van binnen met de deur open/dicht: in orde; `ew.TestInteract` kiest het dichtstbijzijnde punt.
+- (7) glas-in-lood Masked + eigen dither ("Doorzicht" 0,5): van binnen naar buiten kijken kan.
+- Geleerd: `MaterialExpressionDitherTemporalAA` bestaat niet in Python -> Custom-node met SvPosition en
+  View.StateFrameIndexMod8; na een materiaalwijziging op duizenden Nanite-meshes eerst lang laten compileren (PIE-shots
+  blijven anders uit: HighResShot wacht/faalt stil).
+
 ## 2026-11-27 — Sessie 45 (vervolg 22): handen vrouwen (feedback 14)
 - Ada-retargeter zonder "handen naar bron" (FK); `setup_metahuman_hands.py` per retargeter (`PER_RTG`, `--only`, `--ada`).
 - Geleerd: handen absoluut op de bronplek zetten werkt alleen bij gelijke maten; bij een kleiner lichaam liever FK

@@ -173,7 +173,13 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       Zo donker als op de foto krijg ik het niet. ❓ Gebruiker: blijft het ook na 5-10 s binnen staan zo donker? Een
       ew.Shot na even wachten helpt. Mogelijke oorzaken: Lumen-oppervlakcache na lang spelen, oogaanpassing te traag
       (AutoExposureSpeedDown), MinEV -1,5. Ook: binnen botst de derde-persoonscamera tegen balken (eigen punt).
-- [ ] **H** Ramen: van binnen nog niet naar buiten kunnen kijken (7) -> glas-in-lood doorzichtiger / ruiten.
+- [x] **H** Ramen: van binnen nog niet naar buiten kunnen kijken (7) -> glas-in-lood doorzichtiger / ruiten.
+      **Klaar 2026-11-27:** M_EW_GlasInLood is Masked (Nanite kent geen translucent) met een eigen tijdelijke dither
+      (Custom: interleaved gradient noise + StateFrameIndexMod8; TSR middelt het): parameter "Doorzicht" 0,5 van het glas
+      valt weg, het lood blijft dicht, tweezijdig. Van binnen zie je de straat (`docs/lookdev/glas_doorzicht_v1.jpg`).
+      `setup_building_materials.py --glas` maakt alleen het glas opnieuw. Let op: de eerste keer na de wijziging
+      compileren de Nanite-shaders lang (in PIE kwamen er ~1 min geen screenshots). Verfijnen ❓: Doorzicht per huis
+      (rijk = helderder glas), lichte vervorming/wazigheid van handgeblazen glas.
       2026-11-27: M_EW_GlasInLood is ondoorzichtig (donker glas + glans), en alle meshes met glas zijn Nanite (geen
       doorzichtige materialen op Nanite). Plan: ruiten als eigen niet-Nanite bouwsetonderdelen (SM_Kit_Glas_<maat>,
       kit_houses_1535.py) met een doorschijnend materiaal (licht + vage vormen, geen helder glas: 1535), lood als
