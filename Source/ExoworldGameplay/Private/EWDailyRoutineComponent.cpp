@@ -1046,6 +1046,27 @@ void UEWDailyRoutineComponent::MaybeSwitchActivityAnim()
 		ActivityStartTime = World->GetTimeSeconds();
 		UE_LOG(LogExoworld, Verbose, TEXT("[EW] npc %s: wisselt naar %s"), *GetOwner()->GetName(), *Next->GetName());
 	}
+	// rekwisiet bij deze lus (AltProps; de hoofdlus houdt PropMesh)
+	if (Stop.AltProps.Num() > 0)
+	{
+		UStaticMesh* Want = Stop.PropMesh;
+		const int32 Idx = Stop.AltAnimations.IndexOfByKey(Next);
+		if (Idx != INDEX_NONE)
+		{
+			Want = Stop.AltProps.IsValidIndex(Idx) ? Stop.AltProps[Idx].Get() : nullptr;
+		}
+		if (UEWHeldPropComponent* Prop = GetOwner()->FindComponentByClass<UEWHeldPropComponent>())
+		{
+			if (Want)
+			{
+				Prop->Hold(Want, Stop.PropSocket, Stop.PropAimSocket, Stop.PropOffset);
+			}
+			else
+			{
+				Prop->Release();
+			}
+		}
+	}
 	RefreshMoveSleep();
 }
 

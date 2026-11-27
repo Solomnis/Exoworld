@@ -470,6 +470,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       loop E2 (naar 6,7) met een echte speler nalopen.
 - [ ] **S** *(2026-11-27, smid)* Rekwisiet per werklus (pook bij vuur oprakelen, tang bij afkoelen), echte haard +
       blaasbalg in de smidse, vonken bij hameren.
+      *(Rekwisiet per lus klaar 2026-11-28: `FEWRoutineStop::AltProps` (zelfde index als AltAnimations), SM_Prop_Pook en
+      SM_Prop_Smidstang (props_1535.py), setup_npcs.py `SMID_ALT_PROPS`; gevolgd: blaasbalg lege handen, afkoelen tang,
+      hameren weer hamer (`docs/lookdev/smid_rekwisiet_per_lus.jpg`). De tang staat rechtop i.p.v. naar de bak (offset per
+      rekwisiet). Nog: haard + blaasbalg in de smidse, vonken.)*
 - [ ] **S** *(2026-11-27, haard)* Stoofpot in de ketel zichtbaar lager naarmate er gegeten wordt; Cold/Hunger van de
       speler laten oplopen (kou buiten, honger in de tijd) zodat warmen/eten iets doet.
 - [ ] **S** *(2026-11-27, praten)* Mond: echte visemen uit de tekst en het kaakbot (gezichts-AnimBP), ook op LOD1; meer

@@ -76,6 +76,11 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TArray<TObjectPtr<class UAnimSequenceBase>> AltAnimations;
 
+	/** Rekwisiet per AltAnimations-lus (zelfde index; 2026-11-27, smid: pook bij het vuur, tang bij afkoelen). Leeg/korter
+	 *  = geen rekwisiet tijdens die lus; bij de hoofdlus (Animation) weer PropMesh. Lege lijst = PropMesh blijft altijd. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine|Rekwisiet")
+	TArray<TObjectPtr<class UStaticMesh>> AltProps;
+
 	/** Gemiddelde duur per animatie bij afwisselen (s); de echte duur is 60-140 % hiervan. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine", meta = (Units = "s"))
 	float AltSeconds = 30.f;

@@ -532,6 +532,24 @@ def handwerk():
                               [(x, 0.075, z) for x in (-0.006, 0.006) for z in (0.185, 0.2)]))           # pen
     a.ucx(bm_box(-0.02, 0.02, -0.06, 0.075, -0.09, 0.22))
     a.done()
+    # Pook en tang van de smid (2026-11-27, smid-werklus: vuur oprakelen / afkoelen). Zelfde conventie: greep op de
+    # oorsprong, werkend eind langs +Z (de hand richt de steel naar voren/omlaag via de animatie).
+    a = Asset("SM_Prop_Pook")                             # ijzeren pook 90 cm met een omgebogen punt en een ringgreep
+    a.add("MI_IJzer", lathe([(0.009, -0.08), (0.009, 0.82)], seg=6, cap_top=True), "keep")
+    a.add("MI_IJzer", bm_hull([(x, y, z) for x in (-0.009, 0.009) for y, z in ((0.0, 0.8), (0.0, 0.83), (0.07, 0.86), (0.07, 0.88))]))
+    a.add("MI_IJzer", lathe([(0.03, -0.12), (0.036, -0.1), (0.03, -0.08)], seg=8), "keep")          # ring
+    a.ucx(bm_box(-0.04, 0.08, -0.04, 0.04, -0.12, 0.88))
+    a.done()
+    a = Asset("SM_Prop_Smidstang")                        # smidstang 55 cm: twee benen, platte bek met een stuk gloeiend ijzer
+    for sx in (-1, 1):
+        a.add("MI_IJzer", bm_hull([(sx * 0.012 + dx, dy, z) for dx in (-0.006, 0.006) for dy in (-0.007, 0.007)
+                                   for z in (-0.12, 0.3)] +
+                                  [(sx * 0.004 + dx, dy, 0.43) for dx in (-0.006, 0.006) for dy in (-0.007, 0.007)]))
+        a.add("MI_IJzer", bm_box(sx * 0.004 - 0.008, sx * 0.004 + 0.008, -0.012, 0.012, 0.43, 0.48))
+    a.add("MI_IJzer", bm_box(-0.016, 0.016, -0.01, 0.01, 0.3, 0.32))                               # klinknagel
+    a.add("MI_IJzer", bm_box(-0.008, 0.008, -0.03, 0.03, 0.47, 0.6))       # werkstuk in de bek
+    a.ucx(bm_box(-0.03, 0.03, -0.03, 0.03, -0.12, 0.6))
+    a.done()
     a = Asset("SM_Prop_Kroes")                            # aardewerken drinkkroes, de hand om de buik
     a.add("MI_Aardewerk", lathe([(0.032, -0.06), (0.042, -0.02), (0.04, 0.03), (0.034, 0.06), (0.03, 0.06), (0.036, 0.03),
                                   (0.038, -0.02), (0.028, -0.052), (0.0001, -0.052)], seg=14), "keep")

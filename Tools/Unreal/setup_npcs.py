@@ -88,6 +88,8 @@ SMID_ALTS = ["/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_blaasbalg_00",
              "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_vuur_00",
              "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_afkoelen_02",
              "/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_smid_wegleggen_00"]
+# rekwisiet per SMID_ALTS-lus: blaasbalg niets, vuur de pook, afkoelen de tang, wegleggen niets (hameren: de hamer)
+SMID_ALT_PROPS = [None, "SM_Prop_Pook", "SM_Prop_Smidstang", None]
 # Eigen animaties uit Kimodo (tekst -> beweging, Tools/Animation + setup_kimodo_retarget.py; roadmap "Eigen animaties maken")
 KIMODO = "/Game/Exoworld/Shared/Animations/Kimodo"
 ZAAG_ANIM = f"{KIMODO}/AS_KM_zagen_02L"
@@ -430,6 +432,7 @@ def hattem_npcs():
                 opts["anim"] = SMID_ANIM
                 opts["alt"] = SMID_ALTS
                 opts["alt_s"] = 16.0
+                opts["alt_props"] = SMID_ALT_PROPS
             elif act in HELD:
                 opts["held"] = HELD[act]
             if ext:
@@ -922,6 +925,9 @@ def main():
                 alts = [a for a in (unreal.load_asset(pth) for pth in opts["alt"] if pth != anim_path) if a]
                 s.set_editor_property("alt_animations", alts)
                 s.set_editor_property("alt_seconds", float(opts.get("alt_s", 30.0)))
+            if opts.get("alt_props"):
+                # rekwisiet per extra lus (2026-11-27, smid: pook/tang); None = niets in de hand
+                s.set_editor_property("alt_props", [unreal.load_asset(f"{PROPS}/{m}") if m else None for m in opts["alt_props"]])
             rs.append(s)
         routine.set_editor_property("stops", rs)
         n += 1
