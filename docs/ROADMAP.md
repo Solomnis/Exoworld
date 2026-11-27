@@ -396,7 +396,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       materiaallijst sinds props_1535 Eiken omzet) -> toegevoegd.
       2026-11-27 (4) nagekeken van bovenaf: de boom ligt open langs het begin van de weg (paal bij het veldeinde van de
       brug). ❓ Vraag aan de gebruiker wat er verkeerd is: dicht over de weg (tol) of aan de andere kant?
-- [ ] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
+- [x] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
+      **Klaar 2026-11-27:** MI_Straatkeien (bestrating van de Dijkpoort-doorgang en de oprit) kreeg dezelfde maat (3 m),
+      tint (~28 % donkerder) en Nanite-displacement als de keien van het landschap (straatkeien_dispsoft, midden 0,62,
+      4,5 cm, alleen bovenvlakken; setup_gate_materials.py). Nagefotografeerd met de camera van de feedback
+      (`docs/lookdev/keien_poort_reliëf.jpg`): de naad tussen poortvloer en straat valt bijna weg.
 - [x] **M** Trappen die nergens heen leiden of niet af zijn bij de poort (6, 8).
       2026-11-27 nagekeken: steile trappen zonder leuning langs de muren van het voorpoort-hofje naar de weergang. Nog:
       met `ew.WalkTest` omhoog lopen en kijken of de weergang boven doorloopt (anders bordes/deur), leuning/touw.
