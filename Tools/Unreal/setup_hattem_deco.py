@@ -42,6 +42,44 @@ def hit_z(world, start, end, ignore):
     return t[5].z                     # impact_point
 
 
+def place_seats(eas, hid, sit_props, tables, hearths):
+    """Zitten op banken en krukjes (2026-11-27, feedback 2026-11-26 (11) "ik kan niet zitten op dit bankje", (24) "...
+    krukje"): een onzichtbare AEWSeat op elke SM_Prop_Bank (1,6 m, langs Y) en SM_Prop_Kruk (40 cm), zithoogte 45 cm.
+    AEWSeat laat je naar +X kijken: naar de tafel als die binnen 1,3 m staat, anders een kruk naar de schouw (warmen),
+    anders de eigen richting van het rekwisiet (gevelbank: van de muur af)."""
+    n = 0
+    for base, loc, yaw, i in sit_props:
+        def dist(p):
+            return math.hypot(p.x - loc.x, p.y - loc.y)
+        target = min(tables, key=dist, default=None)
+        if target is not None and dist(target) > 130.0:
+            target = None
+        if target is None and base == "SM_Prop_Kruk":
+            target = min(hearths, key=dist, default=None)
+            if target is not None and dist(target) > 400.0:
+                target = None
+        face = yaw
+        if target is not None:
+            to = math.degrees(math.atan2(target.y - loc.y, target.x - loc.x))
+            if base == "SM_Prop_Bank":            # bank: alleen voor- of achterkant (lengte blijft langs Y)
+                face = yaw if math.cos(math.radians(to - yaw)) >= 0 else yaw + 180.0
+            else:
+                face = to
+        seat = eas.spawn_actor_from_class(unreal.EWSeat, loc, unreal.Rotator(0.0, 0.0, face))
+        seat.set_actor_label(f"{PREFIX}{hid}_{i:02d}_Zit")
+        seat.set_folder_path(FOLDER)
+        seat.set_editor_property("seat_height", 45.0)
+        seat.set_editor_property("seat_depth", 30.0 if base == "SM_Prop_Bank" else 25.0)
+        seat.set_editor_property("length", 160.0 if base == "SM_Prop_Bank" else 40.0)
+        # aanloop: aan een tafel van achter de bank (anders onder de tafel), anders ervoor
+        seat.set_editor_property("approach_offset", unreal.Vector2D(-60.0 if (target is not None and base == "SM_Prop_Bank") else 60.0, 0.0))
+        seat.set_actor_hidden_in_game(True)
+        for comp in seat.get_components_by_class(unreal.StaticMeshComponent):
+            comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        n += 1
+    return n
+
+
 def main():
     data = json.loads(DECO_JSON.read_text(encoding="utf-8"))
     data.pop("_uitleg", None)
@@ -67,7 +105,7 @@ def main():
         elif label.startswith("HuisKit_") and label in want:
             kits[label[-6:]] = a
     meshes, missing = {}, set()
-    n_ok = n_skip = n_ism = n_links = 0
+    n_ok = n_skip = n_ism = n_links = n_seats = 0
     from collections import defaultdict
     for coll_name, pieces in sorted(data.items()):
         hid = coll_name[-6:]
@@ -79,6 +117,7 @@ def main():
         htf = house.get_actor_transform()
         hz = house.get_actor_location().z
         batches = defaultdict(list)
+        sit_props, tables, hearths = [], [], []      # zitplekken (2026-11-27), zie place_seats
         for i, pc in enumerate(pieces):
             path = pc["m"]
             if path == "EW_NavLink":
@@ -120,6 +159,13 @@ def main():
                     n_skip += 1
                     continue
                 loc = unreal.Vector(loc.x, loc.y, gz)
+            base = path.rsplit("/", 1)[-1]
+            if base in ("SM_Prop_Bank", "SM_Prop_Kruk"):
+                sit_props.append((base, loc, wtf.rotation.rotator().yaw, i))
+            elif base == "SM_Markt_Schragentafel":
+                tables.append(loc)
+            elif base.startswith("SM_Prop_Schouw"):
+                hearths.append(loc)
             if not pc.get("c", 1):                    # instantie in het huis-ISM (relatief t.o.v. het huis)
                 w2 = unreal.Transform(loc, wtf.rotation.rotator(), wtf.scale3d)
                 batches[path].append(unreal.MathLibrary.make_relative_transform(w2, htf))
@@ -171,6 +217,7 @@ def main():
                 fl.set_editor_property("cast_shadows", True)
                 fl.set_editor_property("light_color", unreal.Color(r=255, g=142, b=40, a=255))
             n_ok += 1
+        n_seats += place_seats(eas, hid, sit_props, tables, hearths)
         if batches:
             ism = eas.spawn_actor_from_class(unreal.EWModularBuilding, house.get_actor_location(), house.get_actor_rotation())
             ism.set_actor_location_and_rotation(house.get_actor_location(), house.get_actor_rotation(), False, False)
@@ -187,6 +234,7 @@ def main():
     for m in sorted(missing):
         unreal.log_warning(f"[EW] deco: mesh ontbreekt: {m}")
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    unreal.log_warning(f"[EW] deco: {n_seats} zitplekken (bank/kruk)")
     unreal.log_warning(f"[EW] deco: {n_ok} actors + {n_ism} instanties geplaatst, {n_skip} overgeslagen (geen grond / te steil), {removed} oude weg, {n_links} navlinks, "
                        f"{len(missing)} meshes ontbreken")
 

@@ -4,6 +4,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 30): zitten op banken/krukken (feedback 26-11 (11)(24))
+- 602 AEWSeat-zitplekken via setup_hattem_deco.py; oogaanpassing sneller (3,5).
+
 ## 2026-11-27 — Sessie 45 (vervolg 29): smid-werklus (feedback 26-11 (38))
 - Kimodo: blaasbalg, vuur oprakelen, afkoelen, wegleggen (12 varianten, 4 gekozen); smid wisselt tussen 5 lussen.
 - Pijplijn ter herinnering: kimodo_make.py --all --only ... (GPU, ~9 min per 3 varianten) -> bvh_to_fbx.py ->

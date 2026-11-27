@@ -540,7 +540,8 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_AutoExposureMaxBrightness = true; S.AutoExposureMaxBrightness = 16.0f;
 	S.bOverride_HistogramLogMin = true;         S.HistogramLogMin = -8.f;
 	S.bOverride_HistogramLogMax = true;         S.HistogramLogMax = 18.f;
-	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 2.f;
+	// 3,5 (2026-11-27): met 2 was het beeld 7 s na binnenkomen nog zwart, pas na ~20 s goed (feedback 11 "te donker in de huizen")
+	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 3.5f;
 	S.bOverride_AutoExposureSpeedDown = true;   S.AutoExposureSpeedDown = 1.5f;
 	S.bOverride_BloomIntensity = true;          S.BloomIntensity = CVarEWBloomIntensity.GetValueOnGameThread();
 	S.bOverride_BloomThreshold = true;          S.BloomThreshold = CVarEWBloomThreshold.GetValueOnGameThread();
