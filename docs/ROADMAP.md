@@ -163,7 +163,11 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       bouwset `Deur_StalHelft_100x250` (vleugel met Z-schoor, kit_houses_1535.py); hattem_houses.py zet op de begane
       grond kozijn/dorpel (zonder middenstijl) in het huis en twee losse `_Blad`s (links _L, rechts _R, scharnier aan de
       buitenkant) -> 35 pakhuizen, 585 AEWDoor's. Getest: beide vleugels met E open en dicht
-      (`docs/lookdev/staldeur_open.jpg`). Nog: poortdeurtjes (4), tussendeuren binnen, hijsdeuren boven (blijven vast).
+      (`docs/lookdev/staldeur_open.jpg`). Nog: tussendeuren binnen, hijsdeuren boven (blijven vast).
+      **(4) klaar 2026-11-27:** "dit deurtje" = het hekje van de oprit naar het bolwerk (stond vast open in
+      SM_Poort_Dijkpoort_Oprit) -> los blad `SM_Poort_Hekje` (dijkpoort_voorpoort.py, plek in dijkpoort_hof.json "hekje")
+      als AEWDoor `EWGate_Hekje_Bolwerk` (setup_hattem_gates.py): dicht, met E open naar de wegkant, weer dicht
+      (`docs/lookdev/hekje_bolwerk_dicht_open_dicht.jpg`).
 - [x] **H** Nog door muren kijken bij sommige huizen (12) en een muur die doorloopt (9) -> plekken nalopen.
       2026-11-27 nagefotografeerd: (9) en (12) hebben nu een dichte deur in het kozijn; (9) van binnen klopt (deur,
       muur, raam). (12) van binnen nog bekijken met de deur open (E) - de lichtstreep naast de dagkant is van buiten weg.

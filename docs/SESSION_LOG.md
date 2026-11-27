@@ -4,6 +4,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 26): hekje bolwerk open/dicht (feedback 4)
+- Hekje uit de oprit-mesh als los AEWDoor-blad; plek via dijkpoort_hof.json.
+- Les: een `str.replace` die een commentaar midden in een regel zet, slikt de rest van de regel (KeyError pas in Blender).
+
 ## 2026-11-27 — Sessie 45 (vervolg 25): staldeuren open/dicht (feedback 13)
 - Bouwset-vleugel StalHelft; pakhuizen krijgen twee AEWDoor-vleugels (585 deuren). Volledige huizen-run + export +
   import duurde ~1,5 uur (achtergrond).

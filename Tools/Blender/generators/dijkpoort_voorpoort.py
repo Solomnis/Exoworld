@@ -769,6 +769,33 @@ BOLWERK_GAP = (15.9, 16.9)      # opening in de oostelijke keermuur naar de trap
                                 # ACCESS_X; ONTWERP bolwerk §3.8)
 
 
+HEKJE = {}
+HEKJE_NAME = "SM_Poort_Hekje"
+
+
+def hekje_leaf(coll, w):
+    """Los blad van het bolwerkhekje, dicht: breedte langs Y (midden y = 0), dikte langs X, onderkant z = 0 (oorsprong
+    midden onderaan, zoals de bouwset-deurbladen voor AEWDoor). Twee stijlen, twee regels, vijf spijlen, een schoor."""
+    g = Group()
+    x0, x1 = -0.025, 0.025
+    y0, y1 = -w / 2, w / 2
+    for ys in (y0, y1 - 0.08):
+        g.add("MI_Eiken", bm_box(x0, x1, ys, ys + 0.08, 0.0, 1.0))
+    for zz in (0.12, 0.82):
+        g.add("MI_Eiken", bm_box(x0, x1, y0, y1, zz, zz + 0.08))
+    for k in range(1, 6):
+        yy = y0 + w * k / 6
+        g.add("MI_Eiken", bm_box(x0 + 0.01, x1 - 0.01, yy - 0.02, yy + 0.02, 0.12, 0.9))
+    g.add("MI_Eiken", bm_hull([(x, y, z) for x in (x0 + 0.01, x1 - 0.01)
+                               for y, z in ((y0 + 0.08, 0.2), (y0 + 0.16, 0.2), (y1 - 0.16, 0.82), (y1 - 0.08, 0.82))]))
+    for zz in (0.15, 0.8):                                                # gehengen (scharnierkant +y)
+        g.add("MI_IJzer", bm_box(x0 - 0.005, x1 + 0.005, y1 - 0.25, y1, zz, zz + 0.04))
+    g.to_objects(coll, HEKJE_NAME)
+    ob = bm_to_object(bm_box(x0, x1, y0, y1, 0.0, 1.0), f"UCX_{HEKJE_NAME}_00", None, coll)
+    ob.display_type = "WIRE"
+    ob.hide_render = True
+
+
 def bolwerk_gap(g, ucx, zr):
     """Toegang naar het bolwerk (2026-11-16): de oostelijke keermuur is bij BOLWERK_GAP open (zie de lus in oprit());
     twee kleine bakstenen pijlers met een zandstenen dekplaat, een zandstenen drempel op wegniveau en een half hoog
@@ -789,22 +816,13 @@ def bolwerk_gap(g, ucx, zr):
     sill = [(x, y, z) for x in (ga, gb) for y in (yi + 0.05, -2.9) for z in (zt - 0.3, zt)]
     g.add("MI_Zandsteen", bm_hull(sill))
     ucx.append(bm_hull(sill))
-    # hekje: twee stijlen, twee regels, vijf spijlen en een schoor, open gedraaid tegen de binnenkant van de muur
-    yh0, yh1 = yi + 0.03, yi + 0.08
-    zh = zr(gb + 0.5) + 0.06
-    x_h0, x_h1 = gb + 0.03, gb + 0.03 + (gb - ga) - 0.06
-    for xs_ in (x_h0, x_h1 - 0.08):
-        g.add("MI_Eiken", bm_box(xs_, xs_ + 0.08, yh0, yh1, zh, zh + 1.0))
-    for zz in (zh + 0.12, zh + 0.82):
-        g.add("MI_Eiken", bm_box(x_h0, x_h1, yh0, yh1, zz, zz + 0.08))
-    for k in range(1, 6):
-        xx = x_h0 + (x_h1 - x_h0) * k / 6
-        g.add("MI_Eiken", bm_box(xx - 0.02, xx + 0.02, yh0 + 0.01, yh1 - 0.01, zh + 0.12, zh + 0.9))
-    g.add("MI_Eiken", bm_hull([(x, y, z) for y in (yh0 + 0.01, yh1 - 0.01)
-                               for x, z in ((x_h0 + 0.08, zh + 0.2), (x_h0 + 0.16, zh + 0.2),
-                                            (x_h1 - 0.16, zh + 0.82), (x_h1 - 0.08, zh + 0.82))]))
-    for zz in (zh + 0.15, zh + 0.8):                                      # gehengen aan de pijler
-        g.add("MI_IJzer", bm_box(gb - 0.02, x_h0 + 0.25, yh0 - 0.01, yh0 + 0.005, zz, zz + 0.04))
+    # hekje (2026-11-27, feedback 4 "ik kan dit deurtje niet dicht doen"): niet meer vast open in deze mesh, maar een los
+    # blad SM_Poort_Hekje (hekje_leaf) dat setup_hattem_gates.py als AEWDoor neerzet: dicht in de opening, met E open
+    # naar de wegkant, scharnier aan de pijler bij de brugkant (x = gb). Plek -> dijkpoort_hof.json "hekje".
+    # onderkant 2 cm boven de drempel (drempel = weg + 0,03)
+    HEKJE.update(x=round((ga + gb) / 2, 3), y=round(yi - 0.06, 3), z=round(zr((ga + gb) / 2) + 0.05, 3),
+                 w=round(gb - ga - 0.06, 3),
+                 hinge_x=round(gb, 3))
     print(f"[EW] oprit: opening naar het bolwerk in de oostelijke keermuur, x {ga} .. {gb}, drempel {zt:+.2f}")
 
 
@@ -978,6 +996,12 @@ def build():
     coll2.instance_offset = (0, 0, 0)
     oprit(coll2, rng)
 
+    coll4 = bpy.data.collections.new(HEKJE_NAME)
+    bpy.context.scene.collection.children.link(coll4)
+    coll4.instance_offset = (0, 0, 0)
+    hekje_leaf(coll4, HEKJE["w"])
+    print(f"[EW] hekje: {HEKJE}")
+
     coll3 = bpy.data.collections.new(PLAKKAAT_NAME)
     bpy.context.scene.collection.children.link(coll3)
     coll3.instance_offset = (0, 0, 0)
@@ -987,7 +1011,8 @@ def build():
     hof = {"source": "Tools/Blender/generators/dijkpoort_voorpoort.py", "frame": "lokaal Dijkpoort (m), zie bridges.json",
            "plakkaat": [round(v, 3) for v in pk], "tol_spot": list(TOL_SPOT), "tol_look": [5.7, 3.0],
            "wacht_spot": [9.3, -2.5], "wacht_look": [14.0, 0.0],
-           "gate": {"x": HINGE_X, "half": PW / 2, "z": round(ground(HINGE_X, 0.0), 3)}}
+           "gate": {"x": HINGE_X, "half": PW / 2, "z": round(ground(HINGE_X, 0.0), 3)},
+           "hekje": dict(HEKJE)}
     (ROOT / "Art/Terrain/Hattem_1535/dijkpoort_hof.json").write_text(json.dumps(hof, indent=1), encoding="utf-8")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

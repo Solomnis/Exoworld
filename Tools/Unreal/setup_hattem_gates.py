@@ -167,7 +167,31 @@ def voorpoort(data):
     gate.set_editor_property("needs_guard", True)
     log(f"Dijkpoort-voorpoort: deuren {'ok' if ok else 'ONVOLLEDIG'}, open naar de hofkant")
     readable(data, hof)
+    hekje(data, hof)
     return 1
+
+
+def hekje(data, hof):
+    """Hekje naar het bolwerk (2026-11-27, feedback 4 "ik kan dit deurtje niet dicht doen"): SM_Poort_Hekje als
+    AEWDoor, standaard dicht, met E open naar de wegkant. dijkpoort_hof.json "hekje": midden (x, y, z) in het stelsel
+    van de Dijkpoort, breedte w, scharnier bij x = hinge_x. De actor-X wijst naar de bolwerkkant (lokaal -Y): daarom
+    yaw + 90; de actor-Y is dan lokaal -X, dus het scharnier (lokaal +X) ligt op HingeY < 0."""
+    hk = hof.get("hekje")
+    mesh = eal.load_asset(f"{ARCH}/SM_Poort_Hekje")
+    if not hk or mesh is None:
+        log(f"hekje overgeslagen (gegevens {bool(hk)}, mesh {mesh is not None})")
+        return
+    loc, yaw = dijk_point(data, hk["x"], hk["y"], hk["z"])
+    d = actors_ss.spawn_actor_from_class(unreal.EWDoor, loc, unreal.Rotator(0, 0, -yaw + 90.0))
+    d.set_actor_label(LABEL + "Hekje_Bolwerk")
+    d.set_folder_path("Blockout/Poorten")
+    d.set_editor_property("panel_mesh", mesh)
+    d.set_editor_property("hinge_y", -(hk["hinge_x"] - hk["x"]) * 100.0)
+    d.set_editor_property("inward_only", True)
+    d.set_editor_property("auto_open_for_np_cs", True)
+    d.set_editor_property("open_angle", 92.0)
+    d.set_editor_property("open_time", 0.6)
+    log(f"hekje bolwerk: AEWDoor op {loc}, scharnier {-(hk['hinge_x'] - hk['x']) * 100.0:.0f} cm")
 
 
 def readable(data, hof):
