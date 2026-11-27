@@ -180,7 +180,7 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       negeert een werker kleine voorwerpen op zijn plek (< 1,5 m) zodat hij er niet bovenop gedrukt wordt. Getest: z 565
       (grond), 0 cm van de plek, hamert op het aambeeld.
 **M:**
-- [ ] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
+- [x] **M** Kan niet in het huisje (1, waakhuis bij de Dijkpoort); kanon niet te gebruiken (2); kopen op de markt (15,
       hoort bij de interactie-punten van 2026-11-26).
       **(1) klaar 2026-11-27:** het "huisje" is het trappenhuis op het bolwerk (`dijkpoort_bolwerk.py`). (a) De UCX van
       het dak begon 0,4 m onder de dakrand = 1,75 m boven de vloer, over het hele huisje en de deur -> de capsule (1,92 m)
