@@ -216,8 +216,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       star mee -> nu anker op halve hoogte + kozijn 2x6 cm ruimer dan de opening: spleet weg (nagefotografeerd). Nog:
       lichte naad in de hoek zijmuur/voorgevel (huis 006502, `ew.Cam 10085 10804 653 20 -15 90`, links van het raam) en
       de 16 huizen uit docs/audit/licht_<datum>.md nalopen.
-- [ ] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
+- [x] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
       vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
+      **Opgelost 2026-11-27 als bijeffect van (43):** de ramen waren van binnen dicht (alleen een nis), dus de kamers
+      kregen geen daglicht en Lumen gaf vlekken + getrapte lichtbundels. Met echte vensteropeningen is (18) nagefotografeerd
+      een normaal belichte kamer (zachte zonnebundel door het raam). (17) "overbelicht buiten": gemiddelde helderheid
+      206 -> 104 op dezelfde plek/tijd; de oogaanpassing na een donker huis is met lichte interieurs veel kleiner.
+      Nog (L): rookpluimpjes bij de schouw nakijken (rook hoort de kap in).
 - [x] **H** Door dingen heen lopen: de hoefstal/travalje bij de smidse (36), handdoeken/was aan de lijn (21: ook geen
       beweging), de borstwering (47). **Klaar 2026-11-27** (zie controle (c)); was laten bewegen bij aanraken nog open. -> collision op props, wasgoed als doek (cloth) of in elk geval botsen.
 - [x] **H** De hoogtekaart (AHN, nu) bevat moderne autowegen/dijklichamen buiten de stad (50): voor 1535 wegpoetsen.
