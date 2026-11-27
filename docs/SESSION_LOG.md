@@ -4,6 +4,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-27 — Sessie 45 (vervolg 33): praten met alle NPC's (feedback 26-11 (40))
+- 27 gespreksprofielen; les: `"import json" not in text` als controle faalt als er al een import in een functie staat.
+
 ## 2026-11-27 — Sessie 45 (vervolg 32): mond beweegt bij praten (feedback 26-11 (34))
 - Morph-gebaseerde mondbeweging bij ondertitels; `ew.Praat`, `ew.TalkMouth`, `ew.CamNPC ... [hoogte]`.
 - Les: `OverrideCurveValue` werkt pas na de evaluatie (RigLogic draait ervoor) -> morphs via SetMorphTarget; `ew.Cam`

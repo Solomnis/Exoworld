@@ -348,6 +348,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       op een nieuwe dag is de pot weer vol. Tag EW_Warmte. Getest met `ew.Haard eet|warm` en `ew.TestInteract _Haard`:
       4 -> 0 -> leeg, volgende dag weer 4. Nog ❓: de stoofpot in de ketel zichtbaar lager (aparte mesh), Cold/Hunger
       van de speler doen nog niets (geen systeem dat ze laat oplopen), echt koken (ingrediënten in de pot).
+      **(40) 2026-11-27:** 27 nieuwe gespreksprofielen in Config/EWGesprekken.json (3-4 zinnen per rol, Hattem 1535:
+      kramers, smid(sknecht), waard, dienstmeid, koster, pastoor, boer(in), knecht, varkenshoeder, koopman, molenaar,
+      metselaar, timmerman, tuinvrouw, huisvrouw, buurvrouw, weduwe, poortwachters Hoenwaard/Waterpoort); setup_npcs.py
+      koppelt elk profiel aan de NPC met dezelfde naam. Getest: smid (wisselende zinnen), pastoor. Bij kramers liggen
+      [E] Kopen en [E] Praten vlak bij elkaar (richten bepaalt welke) ❓ later één menu.
 - [x] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
       **Klaar 2026-11-27:** het putwater lag op -1,0 m, onder het landschap dat door de put loopt -> +0,15 m (0,75 m
       onder de rand); MI_Pekel blauwgroen en glanzend (put en trog lezen nu als water); ketel in de schouw kreeg een laag
