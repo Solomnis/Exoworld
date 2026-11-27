@@ -249,8 +249,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 **M — NPC's:**
 - [ ] **M** Handen in de animaties staan niet goed en daardoor ogen bewegingen en lopen onnatuurlijk (31, 32).
 - [ ] **M** Mond beweegt niet bij praten (34): lipsync/kaakbeweging bij ondertitels.
-- [ ] **M** Kramers blijven handgebaren maken terwijl ze niets zeggen (35): verkoop-lussen rustiger, gebaren alleen bij
-      een praatje/klant.
+- [x] **M** Kramers blijven handgebaren maken terwijl ze niets zeggen (35): verkoop-lussen rustiger, gebaren alleen bij
+      een praatje/klant. **Klaar 2026-11-27:** VERKOPEN_ANIMS = armen over elkaar + waren schikken (pak op/zet neer);
+      praatgebaren alleen via MaybeServe/MaybeChat. Nagefotografeerd (Marktvrouw gevolgd).
 - [ ] **M** Smid: hij slaat in de lucht/op een ton, het aambeeld mist (37); hij is nooit klaar en doet alleen slaan (38):
       werklus met meer stappen (vuur oprakelen, blaasbalg, afkoelen in de bak, product wegleggen) en een eind.
 **M — gebouwen en dingen die onaf zijn:**

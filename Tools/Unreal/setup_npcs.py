@@ -637,8 +637,10 @@ def gehucht_npcs(b, at, ground, stops, kerk, dorp_in, dorp_out):
 
 # Markt (roadmap "Markt mooier", 2026-11-23): kramers kijken het gangpad in, kopers bekijken waren (oppakken van de
 # tafel), wijzen, knikken of praten.
-VERKOPEN_ANIMS = [f"{MF}/AS_MF_arms_crossed_defiant", f"{MF}/AS_MF_talk_animate_hands_Anim", f"{MF}/AS_MF_nod_yes",
-                  f"{MF}/AS_MF_explain_wide_gesture", "/Game/TavernAnims/Animations/AS_TalkAtTheBar3"]
+# 2026-11-27 (feedback 35 "kramers blijven handgebaren maken terwijl ze niets zeggen"): wachten bij de kraam = rustig
+# (armen over elkaar, waren schikken op de tafel); praatgebaren alleen bij een klant/praatje (EWFeelingsComponent MaybeServe
+# / MaybeChat -> ChatGesture)
+VERKOPEN_ANIMS = [f"{MF}/AS_MF_arms_crossed_defiant", f"{MF}/AS_MF_put_down_object_table", f"{MF}/AS_MF_pick_up_object_table"]
 KOPEN_ANIMS = [TAFEL_ANIM, f"{MF}/AS_MF_talk_animate_hands_Anim", f"{MF}/AS_MF_nod_yes", f"{MF}/AS_MF_point_at_opponent"]
 MARKT_EXTRA = set()  # namen van de NPC's die 'Markt mooier' toevoegde (gevuld door market_people)
 MARKT_SLUIT = 17.0      # de kramers gaan naar huis; later op de dag blijft een marktbezoek op de open plek midden op de Markt
