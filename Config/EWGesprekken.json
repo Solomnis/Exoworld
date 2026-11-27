@@ -44,10 +44,12 @@
    "greet": [],
    "talk": [
     {
-     "text": "Een duit weggeld voor voetvolk, een stuiver voor een kar. Dank u. Gij moogt door.",
+     "text": "Een stuiver weggeld, dank u. Gij moogt door.",
      "if_fact": "TolBetaald_Dijkpoort",
      "if_value": 0,
-     "set_fact": "TolBetaald_Dijkpoort"
+     "set_fact": "TolBetaald_Dijkpoort",
+     "cost": 1,
+     "no_money": "Geen geld? Dan komt gij de stad niet in. Verdien eerst wat, of probeer het bij een andere poort."
     },
     {
      "text": "Gij hebt al betaald. Goede dag.",

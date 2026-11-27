@@ -356,8 +356,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       **(7) 2026-11-27:** `AEWTollCheck` (C++) in de doorgang van de Dijkpoort (setup_hattem_gates.py `tolcontrole`):
       feit TolBetaald_Dijkpoort = 0 en de poortwachter binnen 30 m -> "Halt! Eerst het weggeld..." (ondertitel, hij kijkt
       je aan) en je staat weer in het hof; is de wacht weg (eten), dan glip je erdoor. Getest: zonder betalen na 5 s
-      lopen 1 m terug, na `ew.Talk Tolgaarder_Dijkpoort` 23 m de stad in. Nog: betalen kost nog geen geld (duit/stuiver
-      uit de beurs), andere poorten.
+      lopen 1 m terug, na `ew.Talk Tolgaarder_Dijkpoort` 23 m de stad in. **Tol kost nu geld:** gespreksregels kregen
+      `cost` (stuivers) + `no_money` (EWConversationData/EWTalkComponent); de tolgaarder vraagt 1 stuiver (getest: 10 ->
+      9, daarna door de poort); zonder geld weigert hij (niet getest: de beurs leegmaken kan nog niet). ❓ 1535: een duit
+      (1/8 stuiver) voor voetvolk; er zijn nog alleen stuivers. Nog: andere poorten.
 - [x] **M** Put zonder water (22/23); je kijkt door de lege pot heen (26: pot zonder binnenkant/achterkant).
       **Klaar 2026-11-27:** het putwater lag op -1,0 m, onder het landschap dat door de put loopt -> +0,15 m (0,75 m
       onder de rand); MI_Pekel blauwgroen en glanzend (put en trog lezen nu als water); ketel in de schouw kreeg een laag

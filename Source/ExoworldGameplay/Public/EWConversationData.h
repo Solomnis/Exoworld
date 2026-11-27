@@ -42,6 +42,10 @@ struct FEWTalkLine
 	int32 IfValue = 1;
 	FName SetFact;
 	int32 SetValue = 1;
+	/** Kost stuivers (2026-11-27, tol): de luisteraar betaalt uit zijn beurs; heeft hij te weinig, dan volgt "no_money" en
+	 *  wordt het feit niet gezet. */
+	int32 Cost = 0;
+	FText NoMoney;
 
 	bool HasCondition() const { return !IfFact.IsNone(); }
 };

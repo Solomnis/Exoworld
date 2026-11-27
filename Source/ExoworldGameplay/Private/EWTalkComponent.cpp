@@ -5,6 +5,8 @@
 #include "EWConversationData.h"
 #include "EWDailyRoutineComponent.h"
 #include "EWGameplayTags.h"
+#include "EWInventoryComponent.h"
+#include "EWItemDefinition.h"
 #include "EWInteractableComponent.h"
 #include "EWSitComponent.h"
 #include "EWSubtitleSubsystem.h"
@@ -108,6 +110,28 @@ bool UEWTalkComponent::SayFrom(const TArray<FEWTalkLine>& Lines, int32& RotateCo
 	const FEWTalkLine& Line = Lines[Index];
 	const FEWTalkProfile* Profile = FindProfile();
 	const FText Speaker = Profile ? Profile->Name : FText::GetEmpty();
+
+	// betalen (2026-11-27, tol): stuivers uit de beurs van de luisteraar; te weinig -> weigering, geen feit
+	if (Line.Cost > 0)
+	{
+		const AEWCharacter* Payer = Cast<AEWCharacter>(Listener);
+		UEWInventoryComponent* Inv = Payer ? Payer->GetInventory() : nullptr;
+		UEWItemDefinition* Coin = LoadObject<UEWItemDefinition>(nullptr, TEXT("/Game/Exoworld/Shared/Data/Items/DA_Item_Stuiver.DA_Item_Stuiver"));
+		if (!Inv || !Coin || Inv->CountItem(Coin) < Line.Cost)
+		{
+			if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+			{
+				Subtitles->ShowLine(Speaker, Line.NoMoney.IsEmpty() ? NSLOCTEXT("Exoworld", "TalkNoMoney", "Daar hebt gij niet genoeg geld voor.") : Line.NoMoney, 0.f, bInterrupt);
+			}
+			if (Listener)
+			{
+				StartFacing(Listener, 3.f);
+			}
+			return true;
+		}
+		Inv->RemoveItem(Coin, Line.Cost);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] %s: %d stuiver betaald (over: %d)"), *Speaker.ToString(), Line.Cost, Inv->CountItem(Coin));
+	}
 
 	if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
 	{
