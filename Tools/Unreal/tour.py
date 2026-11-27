@@ -57,10 +57,10 @@ def points():
     v2 = json.loads((T / "huizen_v2.json").read_text(encoding="utf-8"))["panden"]
     pts = []
 
-    def add(name, x, y, lx, ly, pitch=-3.0, fov=80.0, z=None):
+    def add(name, x, y, lx, ly, pitch=-3.0, fov=80.0, z=None, free=True):
         g = ground(x, y) if z is None else z
         pts.append({"name": name, "rd": [round(x, 2), round(y, 2)], "z": round(g + EYE, 2),
-                    "yaw": round(yaw_rd(lx - x, ly - y), 1), "pitch": pitch, "fov": fov})
+                    "yaw": round(yaw_rd(lx - x, ly - y), 1), "pitch": pitch, "fov": fov, "free": free})
 
     cx = sum(p[0] for p in b["ring"]) / len(b["ring"])
     cy = sum(p[1] for p in b["ring"]) / len(b["ring"])
@@ -69,18 +69,21 @@ def points():
         ox, oy = gx - cx, gy - cy
         n = math.hypot(ox, oy)
         ox, oy = ox / n, oy / n
-        add(f"poort_{g['name']}_binnen", gx - ox * 14, gy - oy * 14, gx, gy, pitch=4)
-        add(f"poort_{g['name']}_buiten", gx + ox * 22, gy + oy * 22, gx, gy, pitch=4)
+        add(f"poort_{g['name']}_binnen", gx - ox * 25, gy - oy * 25, gx, gy, pitch=4)
+        add(f"poort_{g['name']}_buiten", gx + ox * 35, gy + oy * 35, gx, gy, pitch=4)
     ring = b["ring"]
     for k in (2, 8, 13, 18):                                   # muur van binnen, langs de muur kijkend
         (ax, ay), (bx, by) = ring[k], ring[(k + 1) % len(ring)]
         mx, my = (ax + bx) / 2, (ay + by) / 2
         ix, iy = cx - mx, cy - my
         n = math.hypot(ix, iy)
-        add(f"muur_{k:02d}", mx + ix / n * 6, my + iy / n * 6, bx, by, pitch=6)
+        tx, ty = bx - ax, by - ay                              # langs de muur kijken (v1 keek tegen de bocht aan)
+        tn = math.hypot(tx, ty)
+        ex, ey = mx + ix / n * 8, my + iy / n * 8
+        add(f"muur_{k:02d}", ex, ey, ex + tx / tn * 40 - ix / n * 4, ey + ty / tn * 40 - iy / n * 4, pitch=4)
     ch = b["church"]["rect"]
     add("kerk", ch[0] + 30, ch[1] - 18, ch[0], ch[1], pitch=8)
-    add("markt", 201371.9 - 14, 498757.2 + 6, 201371.9, 498757.2)
+    add("markt", 201373.8, 498779.9, 201371.9, 498757.2)        # plek van de speelronde 2026-11-26 (kramers in beeld)
     c = b["castle"]["center"]
     add("kasteel", c[0] + 40, c[1] + 8, c[0], c[1], pitch=6)
     kp = b["kerkhof"]["poly"]
@@ -107,7 +110,7 @@ def points():
         ex, ey = hx + ux * u_eye + vx * v, hy + uy * u_eye + vy * v
         lx, ly = hx + ux * u_look + vx * v, hy + uy * u_look + vy * v
         add(f"huis_{hid}{'_' + roles[hid] if hid in roles else ''}_binnen", ex, ey, lx, ly, pitch=-2, fov=90,
-            z=ground(hx, hy) + 0.1)
+            z=ground(hx, hy) + 0.1, free=False)            # binnen niet schuiven (v2 schoof door de muur naar buiten)
     for i in (0, 9, 18):
         f = b["farms"][i]
         fx, fy = f["pos"]
@@ -128,7 +131,7 @@ def make(argv):
         x, y, z = ue(p["rd"][0], p["rd"][1], p["z"])
         cam = f"ew.Cam {x:.0f} {y:.0f} {z:.0f} {p['pitch']} {p['yaw']} {p['fov']}"
         lines.append(f"{t}:{cam}")                       # eerst erheen (laden) ...
-        lines.append(f"{t + 8}:{cam} vrij")              # ... dan uit muren/bomen schuiven (botsing is nu geladen)
+        lines.append(f"{t + 8}:{cam}{' vrij' if p.get('free', True) else ''}")   # ... dan uit muren/bomen schuiven
         lines.append(f"{t + 9}:ew.ShotLoaded 6")
         t += STEP_S
     (OUT / "tour_cmds.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
