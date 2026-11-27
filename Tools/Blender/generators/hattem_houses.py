@@ -1210,17 +1210,13 @@ def _door(p, c, yc, w, h, kind, z0=0.0):
         hinge_left = rng.random() < 0.5
         F = p.frame if p.frame is not None else Matrix.Identity(4)
         M = F @ Matrix.Translation((0.0, yc, z0))
-        is_open = getattr(c, "interior", False) and z0 < 0.6
-        if is_open:                                   # kozijn blijft in de opening staan (feedback 16)
+        # 2026-11-27 (gebruiker: "alle deuren normaal dicht tenzij iemand naar binnen wil"): elke deur op de begane grond
+        # is kozijn (bouwset-instantie) + een los blad (_Blad) dat setup_hattem_kit.py als AEWDoor plaatst: dicht,
+        # met E open, en NPC's doen hem zelf open. Het blad staat hier dicht in de opening.
+        loose = z0 < 0.6
+        if loose:
             c.kit.append((f"{name}_{'L' if hinge_left else 'R'}_Kozijn", M.copy(), (1.0, sy, sz)))
-        if getattr(c, "interior", False) and z0 < 0.6:
-            # open naar binnen (-x in het gevelframe): scharnier op -y (L) of +y (R) van de deur ❓ (te controleren in beeld)
-            hy = (-w / 2) if hinge_left else (w / 2)
-            # 92 graden: plat tegen de binnenmuur (2026-11-27: deurbladen botsen nu; bij 80 graden stak het blad ~16 cm de
-            # doorgang in en bleven NPC's (68 cm breed) in een deur van 90 cm hangen: 11x vast tegen 1x zonder botsing)
-            ang = math.radians(DOOR_OPEN if hinge_left else -DOOR_OPEN)
-            M = M @ Matrix.Translation((0.0, hy, 0.0)) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Translation((0.0, -hy, 0.0))
-        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}{'_Blad' if is_open else ''}", M, (1.0, sy, sz)))
+        c.kit.append((f"{name}_{'L' if hinge_left else 'R'}{'_Blad' if loose else ''}", M, (1.0, sy, sz)))
         c.kit_door = None
         return
     fw, fd = 0.15, 0.18

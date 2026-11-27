@@ -1,5 +1,6 @@
 #include "EWDoor.h"
 
+#include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "EWGameplayTags.h"
 #include "EWInteractableComponent.h"
@@ -41,7 +42,12 @@ AEWDoor::AEWDoor()
 	Handle = CreateDefaultSubobject<USceneComponent>(TEXT("Handle"));
 	Handle->SetupAttachment(Hinge);
 
-	Interactable = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Interactable"));
+	AutoTrigger = CreateDefaultSubobject<UBoxComponent>(TEXT("AutoTrigger"));
+	AutoTrigger->SetupAttachment(Root);
+	AutoTrigger->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	AutoTrigger->SetCanEverAffectNavigation(false);
+
+		Interactable = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Interactable"));
 	Interactable->SetupAttachment(Root);
 	Interactable->InteractionType = EWTags::Interaction_Door;
 	Interactable->ObjectName = LOCTEXT("DoorName", "Deur");
@@ -54,6 +60,31 @@ AEWDoor::AEWDoor()
 void AEWDoor::OnConstruction(const FTransform& Transform)
 {
 	Super::OnConstruction(Transform);
+
+	if (PanelMesh)
+	{
+		// bouwset-deurblad: oorsprong = midden onderaan de opening; scharnier op HingeY, blad terug naar de oorsprong
+		Panel->SetStaticMesh(PanelMesh);
+		Panel->EmptyOverrideMaterials();
+		Panel->SetCanEverAffectNavigation(false);           // NPC's lopen via NavLinks; de deur gaat voor hen open
+		Panel->SetRelativeScale3D(PanelScale);
+		Hinge->SetRelativeLocation(FVector(0.f, HingeY, 0.f));
+		Panel->SetRelativeLocation(FVector(0.f, -HingeY, 0.f));
+		const float Sign = HingeY >= 0.f ? 1.f : -1.f;
+		Handle->SetRelativeLocation(FVector(0.f, -2.f * HingeY + Sign * 10.f, 100.f));
+		Interactable->SetRelativeLocation(FVector(0.f, 0.f, 105.f));
+		Interactable->HandSurfaceOffset = 4.f;
+		AutoTrigger->SetBoxExtent(FVector(170.f, FMath::Abs(HingeY) + 40.f, 100.f));
+		AutoTrigger->SetRelativeLocation(FVector(0.f, 0.f, 100.f));
+		if (bAutoOpenForNPCs)
+		{
+			AutoTrigger->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+			AutoTrigger->SetCollisionResponseToAllChannels(ECR_Ignore);
+			AutoTrigger->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+			AutoTrigger->SetGenerateOverlapEvents(true);
+		}
+		return;
+	}
 
 	// engine-kubus is 100 cm en gecentreerd: schalen en zo verschuiven dat de rand op het scharnier ligt
 	Panel->SetRelativeScale3D(DoorSize / 100.f);
@@ -68,6 +99,11 @@ void AEWDoor::BeginPlay()
 {
 	Super::BeginPlay();
 	Interactable->OnInteracted.AddDynamic(this, &AEWDoor::HandleInteracted);
+	if (bAutoOpenForNPCs)
+	{
+		AutoTrigger->OnComponentBeginOverlap.AddDynamic(this, &AEWDoor::HandleTriggerBegin);
+		AutoTrigger->OnComponentEndOverlap.AddDynamic(this, &AEWDoor::HandleTriggerEnd);
+	}
 	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
 	{
 		Saves->RegisterSaveable(this);
@@ -93,24 +129,76 @@ void AEWDoor::OnStateLoaded()
 
 void AEWDoor::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
 {
-	if (IsOpen())
+	SetOpen(!IsOpen(), InteractingActor);
+	bOpenedByNPC = false;                                     // de speler beslist; NPC's sluiten hem dan niet vanzelf
+}
+
+void AEWDoor::SetOpen(bool bOpen, const AActor* Who)
+{
+	if (!bOpen)
 	{
 		TargetYaw = 0.f;
 	}
 	else
 	{
-		// van de speler af draaien: staat hij aan de +X-kant, dan draait het blad naar -X
-		const FVector Local = GetActorTransform().InverseTransformPosition(InteractingActor ? InteractingActor->GetActorLocation() : FVector::ZeroVector);
-		TargetYaw = Local.X >= 0.f ? OpenAngle : -OpenAngle;
+		// van Who af draaien: staat hij aan de +X-kant, dan draait het blad naar -X. Het blad loopt vanaf het scharnier
+		// naar +Y (kubus) of naar -HingeY (bouwset); bij -Y draait dezelfde kant de andere kant op.
+		const float PanelDir = (PanelMesh && HingeY > 0.f) ? -1.f : 1.f;
+		const FVector Local = GetActorTransform().InverseTransformPosition(Who ? Who->GetActorLocation() : GetActorLocation() + GetActorForwardVector());
+		const bool bFromOutside = bInwardOnly || Local.X >= 0.f;
+		TargetYaw = (bFromOutside ? OpenAngle : -OpenAngle) * PanelDir;
 	}
 	UpdatePrompt();
 	UpdateApproach();
 	SetActorTickEnabled(true);
 }
 
+void AEWDoor::HandleTriggerBegin(UPrimitiveComponent* Comp, AActor* Other, UPrimitiveComponent* OtherComp, int32 BodyIndex, bool bFromSweep, const FHitResult& Sweep)
+{
+	const APawn* P = Cast<APawn>(Other);
+	if (!P || P->IsPlayerControlled() || OtherComp != P->GetRootComponent())
+	{
+		return;
+	}
+	++NPCsNear;
+	CloseDelay = 0.f;
+	if (!IsOpen())
+	{
+		SetOpen(true, P);
+		bOpenedByNPC = true;
+	}
+}
+
+void AEWDoor::HandleTriggerEnd(UPrimitiveComponent* Comp, AActor* Other, UPrimitiveComponent* OtherComp, int32 BodyIndex)
+{
+	const APawn* P = Cast<APawn>(Other);
+	if (!P || P->IsPlayerControlled() || OtherComp != P->GetRootComponent())
+	{
+		return;
+	}
+	NPCsNear = FMath::Max(0, NPCsNear - 1);
+	if (NPCsNear == 0 && bOpenedByNPC)
+	{
+		CloseDelay = 1.5f;                                    // even wachten, dan dicht (Tick)
+		SetActorTickEnabled(true);
+	}
+}
+
 void AEWDoor::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+
+	if (CloseDelay > 0.f)
+	{
+		CloseDelay -= DeltaSeconds;
+		if (CloseDelay <= 0.f && NPCsNear == 0 && bOpenedByNPC)
+		{
+			bOpenedByNPC = false;
+			TargetYaw = 0.f;
+			UpdatePrompt();
+			UpdateApproach();
+		}
+	}
 
 	const float Speed = OpenAngle / OpenTime;
 	const float Yaw = FMath::FInterpConstantTo(Hinge->GetRelativeRotation().Yaw, TargetYaw, DeltaSeconds, Speed);
@@ -137,7 +225,7 @@ void AEWDoor::Tick(float DeltaSeconds)
 	}
 
 	Hinge->SetRelativeRotation(FRotator(0.f, Yaw, 0.f));
-	if (FMath::IsNearlyEqual(Yaw, TargetYaw))
+	if (FMath::IsNearlyEqual(Yaw, TargetYaw) && CloseDelay <= 0.f)
 	{
 		SetActorTickEnabled(false);
 	}

@@ -154,6 +154,11 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
       naar binnen of buiten wil; ook achterdeuren en de deurtjes in de poort. -> deurblad als EWDoor-achtig onderdeel
       van de bouwset (scharnier, open/dicht, botsing alleen dicht), NPC's openen bij hun NavLink. Vervangt de huidige
       "voordeuren 92 graden open zonder botsing" (ew.KitDoorCollision).
+      **Grotendeels klaar 2026-11-27:** alle 517 deuren op de begane grond (voor/achter/zij) zijn bouwset-kozijn + een
+      los blad als `AEWDoor` (PanelMesh, scharnier L/R, alleen naar binnen, botsing): standaard dicht, de speler opent en
+      sluit met E, een trigger laat NPC's de deur zelf openen en 1,5 s na hun vertrek gaat hij dicht. Avondtest: de
+      Marktvrouw liep thuis door haar deur naar binnen; 2x "zit vast" (was 1x zonder deuren). Nog: dubbele staldeuren en
+      deuren die deel van het huismodel zijn (13: feedback-foto 102204), poortdeurtjes (4), interieur-tussendeuren.
 - [ ] **H** Nog door muren kijken bij sommige huizen (12) en een muur die doorloopt (9) -> plekken nalopen.
 - [ ] **H** Licht binnen: lichtinval klopt nog niet (10) en het is te donker in de huizen (11) -> belichting binnen
       (Lumen-instellingen, oogaanpassing, eventueel binnenlicht/haardgloed), meten met de rondgang.

@@ -5,7 +5,9 @@
 #include "GameFramework/Actor.h"
 #include "EWDoor.generated.h"
 
+class UBoxComponent;
 class UEWInteractableComponent;
+class UStaticMesh;
 class UStaticMeshComponent;
 
 /**
@@ -33,6 +35,31 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Door")
 	bool IsOpen() const { return TargetYaw != 0.f; }
+
+	/**
+	 * Bouwset-deur (2026-11-27, gebruiker: "alle deuren normaal dicht tenzij iemand naar binnen wil"): een echt
+	 * deurblad (SM_Kit_Deur_*_Blad) i.p.v. de kubus. De actor-oorsprong is dan het midden onderaan de opening (zoals het
+	 * bouwsetonderdeel), +X = naar buiten; het scharnier zit op Y = HingeY (cm, met teken), het blad loopt naar -HingeY.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Door")
+	TObjectPtr<UStaticMesh> PanelMesh;
+
+	UPROPERTY(EditAnywhere, Category = "Door")
+	FVector PanelScale = FVector::OneVector;
+
+	UPROPERTY(EditAnywhere, Category = "Door", meta = (Units = "cm"))
+	float HingeY = 0.f;
+
+	/** Alleen naar binnen (-X) opendraaien (huisdeuren: het kozijn heeft een aanslag aan de buitenkant). */
+	UPROPERTY(EditAnywhere, Category = "Door")
+	bool bInwardOnly = false;
+
+	/** NPC's die bij de deur komen doen hem open; dicht als er niemand meer staat. De speler opent met de interactie. */
+	UPROPERTY(EditAnywhere, Category = "Door")
+	bool bAutoOpenForNPCs = false;
+
+	/** Zet de deur open of dicht (van Who af; Who == nullptr: naar binnen). */
+	void SetOpen(bool bOpen, const AActor* Who = nullptr);
 
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
@@ -62,6 +89,20 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "Door")
 	TObjectPtr<UEWInteractableComponent> Interactable;
+
+	UPROPERTY(VisibleAnywhere, Category = "Door")
+	TObjectPtr<UBoxComponent> AutoTrigger;
+
+	UFUNCTION()
+	void HandleTriggerBegin(UPrimitiveComponent* Comp, AActor* Other, UPrimitiveComponent* OtherComp, int32 BodyIndex, bool bFromSweep, const FHitResult& Sweep);
+
+	UFUNCTION()
+	void HandleTriggerEnd(UPrimitiveComponent* Comp, AActor* Other, UPrimitiveComponent* OtherComp, int32 BodyIndex);
+
+	/** Aantal NPC's in de trigger; >0 houdt de deur open. */
+	int32 NPCsNear = 0;
+	bool bOpenedByNPC = false;
+	float CloseDelay = 0.f;
 
 	/** Doelstand van het scharnier; 0 = dicht. Wordt opgeslagen. */
 	UPROPERTY(SaveGame)
