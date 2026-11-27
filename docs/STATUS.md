@@ -4,6 +4,12 @@
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Nieuw in sessie 45 (2026-11-25/26, nacht)
+- **Feedbackronde 2026-11-27 (bijna alles af):** huisje bolwerk (dak-UCX), bus bedienbaar + gedetailleerd (AEWCannon),
+  handen vrouwen (Ada FK), glas-in-lood half doorzichtig, licht binnen (oogaanpassing/mist), staldeuren + hekje als
+  AEWDoor, leuningen hoftrappen, smid-werklus (Kimodo), zitten op 602 banken/krukken, haard (warmen, eten uit de pot),
+  mond beweegt bij praten, praten met alle NPC's (27 profielen), tolcontrole + tol kost een stuiver, keien met reliëf,
+  kerktoren zonder facetten, houtschuurtje waakhuis. Prestatie 58 fps (GPU 15,9 ms; glas hooguit 0,2 ms).
+  Nieuwe testopdrachten: ew.Koop, ew.Geld, ew.Kanon, ew.Haard, ew.Praat, ew.Trace, ew.TalkMouth, ew.CamNPC [hoogte].
 - **Kopen op de markt (2026-11-27):** [E] Kopen bij 7 kramers (`UEWShopComponent`, `Config/EWWinkels.json`), startbeurs 10
   stuivers, testopdrachten `ew.Koop <kramer>` en `ew.Geld <n>`.
 - **Feedback 2026-11-26 verwerkt (H vrijwel klaar):** muur, licht, deuren/ramen (ook vakwerk), botsing, hoogtekaart, weg door

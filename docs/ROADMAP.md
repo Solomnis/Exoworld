@@ -458,6 +458,24 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
+      voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
+- [ ] **S** *(2026-11-27, geld)* Geld verdienen/vinden (startbeurs 10 stuivers is nu de enige bron); `ew.Geld -n` om
+      de weigering "te weinig geld" (tol, winkel) te kunnen testen; duiten (1/8 stuiver) voor de tol.
+- [ ] **S** *(2026-11-27, bus)* Kruit en kogels uit de bolwerkkelder nodig maken; laadanimatie; inslag/plons van de
+      kogel; NPC-roep alleen als ze de knal konden horen.
+- [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
+      hijsdeuren op de verdieping.
+- [ ] **S** *(2026-11-27, trappen hof)* Trappen in het Dijkpoort-hof 1,1 m breed maken zodat de leuning kan botsen;
+      loop E2 (naar 6,7) met een echte speler nalopen.
+- [ ] **S** *(2026-11-27, smid)* Rekwisiet per werklus (pook bij vuur oprakelen, tang bij afkoelen), echte haard +
+      blaasbalg in de smidse, vonken bij hameren.
+- [ ] **S** *(2026-11-27, haard)* Stoofpot in de ketel zichtbaar lager naarmate er gegeten wordt; Cold/Hunger van de
+      speler laten oplopen (kou buiten, honger in de tijd) zodat warmen/eten iets doet.
+- [ ] **S** *(2026-11-27, praten)* Mond: echte visemen uit de tekst en het kaakbot (gezichts-AnimBP), ook op LOD1; meer
+      zinnen per profiel en zinnen die afhangen van tijd/weer/feiten.
+- [ ] **S** *(2026-11-27, belichting)* Oogaanpassing binnen/buiten nameten met de speler (niet met ew.Cam): na 3, 7 en
+      15 s; nacht binnen met de haard.
 - [ ] **S** *(2026-11-26, ochtendtest routes)* Vaste vastlopers, ook zonder eigen routes: tolgaarder start op 7 m hoogte
       (geen navmesh, 70x "geen pad"), poortwachter Hoenwaard vindt geen pad naar zijn wachtplek (5339,-12342), koster
       blijft 35 m voor de kerk stilstaan, weduwe komt haar huis niet uit voor Kopen ("staat stil tijdens het lopen").
