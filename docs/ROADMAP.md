@@ -627,10 +627,14 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       *(2026-11-26: tijd van de dag gedaan: na zonsondergang worden korte dag-groeten "Goeienavond." / "Ook goeienavond."
       / "Avond." (Config/EWGevoelensZinnen.json "groet_avond") bij langslopen, groeten, praatjes en kramers; test 21.30:
       0 dag-groeten. Nog: stem, vreemde vs. bekende.)*
-- [ ] **M** *(2026-11-25, setup_npcs)* Getallen die `setup_npcs.py` op de Feelings-component van een NPC-actor zette
+- [x] **M** *(2026-11-25, setup_npcs)* Getallen die `setup_npcs.py` op de Feelings-component van een NPC-actor zette
       (mood_base, uber_ich), stonden na opslaan weer op de standaard; de tekst (speaker_name) bleef wel. Oorzaak niet
       gevonden (vermoedelijk het opnieuw opbouwen van de componenten na het zetten van de stops). Uitzoeken: andere
       scripts kunnen ongemerkt hetzelfde verliezen. Controle: `check`-script dat de waarden na het laden van de kaart leest.
+      **Klaar 2026-11-28:** persoonlijkheid komt sinds 2026-11-25 bij het laden uit de config (op naam). Controle
+      `Tools/Unreal/audit_npcs.py` (verse editorsessie, kaart laden, per NPC uiterlijk/spreker/gesprek/stops/starttijden/
+      rekwisieten/is_spatially_loaded teruglezen) -> `docs/audit/npcs_2026-11-28.md`: 38 NPC's, 0 problemen; de rest van wat
+      setup_npcs.py zet blijft dus bewaard.
 - [~] **H** *(2026-11-25, animaties groep H)* Binnen in de herberg is het 's avonds pikzwart (opname Knecht 19.30 uur):
       geen haardvuur/kaarsen/lampen binnen. Hoort bij de belichtingskeuze in STATUS; binnenlicht (haard + kaarsen met
       EWFlickerLight) is in elk geval nodig.
