@@ -485,6 +485,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       (je liep eronder door) -> opgelost. Looptest: 24 m in 7 s van de oever over de brug door de poort tot op het
       binnenplein (z 344 -> 502). `docs/lookdev/kasteelbrug.jpg`. Nog: bewoners/werk in het kasteel (drost, knechten).
 - [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
+      **(30) klaar 2026-11-28:** build_hattem_scatter.py `build_stad_bomen` kreeg een pleinronde: eik/beuk midden op open
+      pleinen (>= 9 m tot een gebouw, meest open eerst, 22 m uit elkaar, niet op de markt/bij kerk/kasteel; eigen rng en
+      de gewone rng teruggezet). 12 bomen erbij (stad_bomen 10 -> 22). Let op: een volledige herberekening verschuift
+      ook alle andere categorieen (scatter.json was ouder dan de huidige huizen/bruggen) -> alleen de nieuwe stadsbomen
+      in de bestaande scatter.json gezet; een boom midden op de markt eruit (kramen van market_layout staan niet in
+      blockout.json -> MARKT_RD). `docs/lookdev/plein_boom.jpg`. (29) ridders: nog open.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de

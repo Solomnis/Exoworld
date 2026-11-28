@@ -788,7 +788,40 @@ def build_stad_bomen(masks, max_n=10):
         if any(math.dist((x, y), m) < 14 for m in market) or math.dist((x, y), BLK["castle"]["center"]) < 35:
             continue
         sp.add(x, y); out.append(item(pick([("Eik_B", 1), ("Beuk_A", 1)]), x, y, masks, rng.uniform(0.75, 0.95)))
+    # pleinen (2026-11-28, feedback 2026-11-26 (30) "ik mis ook bomen in de stad"): een eik of beuk midden op een open
+    # plein of brede straatkruising: punten met >= PLEIN_CLEAR m tot het dichtstbijzijnde gebouw, de meest open eerst,
+    # 22 m uit elkaar; niet op de markt (kramen), niet bij de kerk of het kasteel. Eigen rng, zodat de rest van de
+    # strooiing (die na deze categorie komt) niet verschuift.
+    prng = np.random.default_rng(1535)
+    saved = rng.bit_generator.state
+    cand = np.flatnonzero(clear[rr, cc] >= PLEIN_CLEAR)
+    cand = cand[np.argsort(-clear[rr, cc][cand] + prng.uniform(0, 0.5, cand.size))]
+    n_plein = 0
+    for i in cand:
+        if n_plein >= PLEIN_MAX:
+            break
+        x, y = float(xs[i]), float(ys[i])
+        if not sp.ok(x, y, 22.0) or any(math.dist((x, y), m) < 18 for m in market):
+            continue
+        if MARKT_RD[0][0] <= x <= MARKT_RD[1][0] and MARKT_RD[0][1] <= y <= MARKT_RD[1][1]:   # kramen van market_layout
+            continue
+        if math.dist((x, y), BLK["castle"]["center"]) < 35:
+            continue
+        if BLK.get("church") and math.dist((x, y), BLK["church"]["rect"][:2]) < 20:
+            continue
+        sp.add(x, y)
+        kind = ("Eik_A", "Beuk_A", "Beuk_B", "Eik_B")[n_plein % 4]
+        out.append(item(kind, x, y, masks, float(prng.uniform(0.8, 1.0))))
+        n_plein += 1
+    rng.bit_generator.state = saved
+    print(f"  stad_bomen: {len(out)} (waarvan {n_plein} op pleinen)")
     return out
+
+
+PLEIN_CLEAR = 9.0
+# rechthoek (RD) rond de marktkramen van Tools/Unreal/market_layout.py (die staan niet als SM_Prop_Marktkraam in blockout.json)
+MARKT_RD = ((201360.0, 498770.0), (201420.0, 498800.0))
+PLEIN_MAX = 12
 
 
 # --- 7. open ruimtes (roadmap "Open ruimtes invullen", 2026-11-20) -------------------------------------------------------
