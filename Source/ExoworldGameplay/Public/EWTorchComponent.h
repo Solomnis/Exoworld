@@ -59,7 +59,9 @@ public:
 
 	/** Waar de linkerhand heen gaat t.o.v. het capsulemidden: X vooruit, Y rechts (negatief = links), Z omhoog (cm). */
 	UPROPERTY(EditAnywhere, Category = "Fakkel")
-	FVector HandTarget = FVector(38.f, -26.f, 15.f);   // borst; was +42 (vlam naast het hoofd, test 2026-11-25)
+	// 2026-11-28 (roadmap "arm te gestrekt naar voren, aanbieden"): opzij naast het lichaam, elleboog omlaag, vlam naast het
+	// hoofd i.p.v. ervoor; was (38, -26, 15) = onderarm recht vooruit, vlam voor het gezicht
+	FVector HandTarget = FVector(20.f, -36.f, 8.f);
 
 	/** Hoogte van het licht boven de greep (cm, langs de steel): midden in de vlam. */
 	UPROPERTY(EditAnywhere, Category = "Fakkel")

@@ -655,8 +655,10 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       rechtop (`bHandHoldUpright`) draait de pols tot pink -> wijsvinger omhoog wijst; fakkel 2,5 cm vóór de palm.
       Opname `docs/lookdev/fakkel_grip_v2.jpg`: van voren overtuigend; close-up van de handrug nog niet helemaal dicht.
       Nog niet gebruikt voor NPC-rekwisieten (kroes, hamer): bij "Werklus per werk-activiteit".)*
-- [ ] **M** *(2026-11-25, fakkel)* Arm te gestrekt naar voren ("aanbieden"): HandTarget dichter bij het lichaam en de
+- [x] **M** *(2026-11-25, fakkel)* Arm te gestrekt naar voren ("aanbieden"): HandTarget dichter bij het lichaam en de
       elleboog meer naar buiten/omlaag; vergelijken met referentiefoto's/schilderijen van iemand met een fakkel.
+      **Klaar 2026-11-28:** EWTorchComponent HandTarget (38, -26, 15) -> (20, -36, 8): fakkel opzij naast het lichaam,
+      elleboog omlaag, vlam naast het hoofd i.p.v. ervoor. Voor/na zelfde camera: `docs/lookdev/fakkel_arm_voor_na.jpg`.
 - [ ] **M** *(2026-11-25, fakkel)* Lichtsterkte nameten: de nachtopname v1 lijkt minder warm verlicht dan v0; vaste
       camera, zelfde plek, `ew.Torch` aan/uit, gemiddelde helderheid van de grond meten (fotorealistisch: echte fakkel
       ~100 lm).
