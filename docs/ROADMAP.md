@@ -303,8 +303,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       2026-11-27**: de naad zat achterin de wachtnis van de doorgang (boolean-rand); nis + trapdeur kregen een zandstenen
       boogrand en de nis een dichte achterplaat (gate_passage.py, alle poorten), nagefotografeerd. Nog open: (47) door de lage muur lopen bij de Nieuwstadpoort (collision),
       (10) nagekeken 2026-11-27: muur sluit zonder kier aan, de poort steekt voor de muur uit (schaduwrand, hoort zo) -> afgesloten.
-- [ ] **L** Weergang: treden van ~0,6 m bij twee hoeken aan de steile kant bij de Molentoren (s 49 en 97) en 0,4 m bij de
+- [x] **L** Weergang: treden van ~0,6 m bij twee hoeken aan de steile kant bij de Molentoren (s 49 en 97) en 0,4 m bij de
       Bolwerkstoren (prijs van de ketting zonder wiggen) -> traptreden in de weergang of een hellend hoekstuk.
+      **Klaar 2026-11-28:** `Tools/Unreal/setup_wall_steps.py` zoekt in walls.json de naden hoekstuk/recht stuk met een
+      trede >= 0,30 m en legt op het lagere vlak zandstenen treden (engine-kubus, MI_Zandsteen, max 22 cm, 30 cm diep, volle
+      weergangbreedte): 4 naden (hoeken R41 s 48,5 en R28 s 96,7, elk 0,57-0,66 m) -> 2 treden per naad. `ew.WalkTest`
+      vanaf beide hoeken naar beide kanten: 816-856 cm in 2 s (vrij, niet tegengehouden), hoge kant +0,66 m gehaald.
+      Bolwerkstoren 0,40 m blijft: onder de stapgrens (45 cm), loopbaar. (`docs/lookdev/weergang_treden_molentoren.jpg`)
 - [x] **H** Huizen van binnen: bij de deuropening kijk je door de muur naar buiten (16); bij vakwerk/houten huizen loopt de
       muur door terwijl de deur open staat en kun je de deur niet dicht doen (19); scheve houten ramen/deuren laten een
       zwarte kier zien omdat de stenen opening recht is (20); een scheve deur met een blok ervoor (13); huis waar je niet
@@ -483,6 +488,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       kelder van het Dijkpoort-bolwerk, 3+3 bij de bus van het Nieuwstadbolwerk (setup_cannons.py `munitie`). Getest:
       vuur -> laden geweigerd -> oprapen -> laden (kruit 4 -> 3) -> vuur. Nog: stapels in de kelder nafotograferen,
       laadanimatie, inslag.)*
+- [ ] **S** *(2026-11-28, weergang)* De treden bij de Molentoren-hoeken zijn engine-kubussen: vervangen door een echt
+      hellend hoekstuk of treden in de muurgenerator (zelfde zandsteen als de dekplaten, afgesleten randen).
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
       hijsdeuren op de verdieping.
       *(2026-11-28: het H-punt "Deuren open en dicht" is afgevinkt - alle deuren uit de feedback werken; tussendeuren
