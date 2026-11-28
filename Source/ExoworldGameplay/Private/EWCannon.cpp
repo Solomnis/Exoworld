@@ -4,6 +4,9 @@
 #include "Components/StaticMeshComponent.h"
 #include "EWFeelingsComponent.h"
 #include "EWGameplayTags.h"
+#include "EWCharacter.h"
+#include "EWInventoryComponent.h"
+#include "EWItemDefinition.h"
 #include "EWInteractableComponent.h"
 #include "EWSubtitleSubsystem.h"
 #include "Engine/StaticMesh.h"
@@ -80,7 +83,21 @@ void AEWCannon::HandleInteracted(UEWInteractableComponent* InInteractable, AActo
 	}
 	else if (LoadLeft <= 0.f)
 	{
-		// kruit in de loop, prop, kogel aanstampen (❓ later met animatie en kruit/kogels uit de kelder)
+		// laden kost een kogel en een kruitzak uit de inventaris (2026-11-28; ze liggen in de kelder van het bolwerk)
+		const AEWCharacter* Loader = Cast<AEWCharacter>(InteractingActor);
+		UEWInventoryComponent* Inv = Loader ? Loader->GetInventory() : nullptr;
+		UEWItemDefinition* Ball = LoadObject<UEWItemDefinition>(nullptr, TEXT("/Game/Exoworld/Shared/Data/Items/DA_Item_Kogel.DA_Item_Kogel"));
+		UEWItemDefinition* Powder = LoadObject<UEWItemDefinition>(nullptr, TEXT("/Game/Exoworld/Shared/Data/Items/DA_Item_Kruit.DA_Item_Kruit"));
+		if (!Inv || !Ball || !Powder || Inv->CountItem(Ball) < 1 || Inv->CountItem(Powder) < 1)
+		{
+			if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
+			{
+				Subtitles->ShowLine(FText::GetEmpty(), LOCTEXT("CannonNeed", "Om te laden heb je een kogel en een zak kruit nodig. Die liggen in de kelder van het bolwerk."));
+			}
+			return;
+		}
+		Inv->RemoveItem(Ball, 1);
+		Inv->RemoveItem(Powder, 1);
 		LoadLeft = LoadTime;
 		Interactable->bEnabled = false;
 		SetActorTickEnabled(true);

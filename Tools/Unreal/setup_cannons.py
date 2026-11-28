@@ -100,6 +100,36 @@ def world(x, y, z):
     return unreal.Vector((x - ORIGIN_RD[0]) * 100.0, (ORIGIN_RD[1] - y) * 100.0, z * 100.0)
 
 
+# munitie (2026-11-28): plek in het stelsel van het outwork (x, y, z m), item, aantal. Dijkpoort: in de kelder naast de
+# kogelpiramide (keldervloer FLOOR_Z -2,15); Nieuwstad: naast de bus op de wal.
+AMMO = {"SM_Poort_Dijkpoort_Bolwerk": [((17.9, -9.6, -2.15), "Kogel", 4), ((17.4, -10.1, -2.15), "Kruit", 4)],
+        "SM_Poort_Nieuwstad_Bolwerk": [((8.0, -5.1, 0.0), "Kogel", 3), ((7.6, -4.6, 0.0), "Kruit", 3)]}
+
+
+def munitie(works):
+    for a in actors_ss.get_all_level_actors():
+        if a.get_actor_label().startswith("EWMunitie_"):
+            actors_ss.destroy_actor(a)
+    n = 0
+    for o in works:
+        for (lx, ly, lz), key, count in AMMO.get(o["asset"], []):
+            item = eal.load_asset(f"/Game/Exoworld/Shared/Data/Items/DA_Item_{key}")
+            if not item:
+                log(f"DA_Item_{key} ontbreekt (eerst setup_market_items.py)")
+                continue
+            a = math.radians(o["yaw_rd"])
+            px = o["rd"][0] + lx * math.cos(a) - ly * math.sin(a)
+            py = o["rd"][1] + lx * math.sin(a) + ly * math.cos(a)
+            p = actors_ss.spawn_actor_from_class(unreal.EWPickup, world(px, py, o["z"] + lz), unreal.Rotator(0, 0, 0))
+            p.set_actor_label(f"EWMunitie_{o['id']}_{key}")
+            p.set_folder_path(FOLDER)
+            p.set_editor_property("item", item)
+            p.set_editor_property("shape_from_item", True)
+            p.set_editor_property("count", count)
+            n += 1
+    log(f"munitie: {n} stapels")
+
+
 def place():
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     levels.load_level(MAP_PATH)
@@ -133,6 +163,7 @@ def place():
         n += 1
         loc = act.get_actor_location()
         log(f"{o['id']}: ({loc.x:.0f}, {loc.y:.0f}, {loc.z:.0f}) yaw {yaw_ue:.1f}")
+    munitie(works)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"{n} bussen geplaatst, {len(old)} oude verwijderd")
 

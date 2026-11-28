@@ -550,6 +550,18 @@ def handwerk():
     a.add("MI_IJzer", bm_box(-0.008, 0.008, -0.03, 0.03, 0.47, 0.6))       # werkstuk in de bek
     a.ucx(bm_box(-0.03, 0.03, -0.03, 0.03, -0.12, 0.6))
     a.done()
+    # Munitie voor de bus (2026-11-28): ijzeren kogel (~6 cm, 'valkonet' ❓) en een linnen kruitzak; oorsprong onderaan
+    a = Asset("SM_Prop_Kogel")
+    a.add("MI_IJzer", bm_hull([(0.03 * math.cos(u) * math.cos(v), 0.03 * math.sin(u) * math.cos(v), 0.03 + 0.03 * math.sin(v))
+                               for u in [i * math.pi / 6 for i in range(12)] for v in [j * math.pi / 6 - math.pi / 2 for j in range(7)]]))
+    a.ucx(bm_box(-0.03, 0.03, -0.03, 0.03, 0.0, 0.06))
+    a.done(nanite=False)
+    a = Asset("SM_Prop_Kruitzak")
+    a.add("MI_Linnen", lathe([(0.0001, 0.0), (0.07, 0.01), (0.085, 0.08), (0.075, 0.16), (0.03, 0.2), (0.025, 0.23), (0.0001, 0.235)],
+                             seg=12), "keep")
+    a.add("MI_Eiken", lathe([(0.03, 0.195), (0.034, 0.205), (0.03, 0.215)], seg=10), "keep")              # touw om de hals
+    a.ucx(bm_box(-0.085, 0.085, -0.085, 0.085, 0.0, 0.235))
+    a.done(nanite=False)
     a = Asset("SM_Prop_Kroes")                            # aardewerken drinkkroes, de hand om de buik
     a.add("MI_Aardewerk", lathe([(0.032, -0.06), (0.042, -0.02), (0.04, 0.03), (0.034, 0.06), (0.03, 0.06), (0.036, 0.03),
                                   (0.038, -0.02), (0.028, -0.052), (0.0001, -0.052)], seg=14), "keep")

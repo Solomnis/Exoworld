@@ -17,6 +17,9 @@ ITEMS = {
     "Appels": ("Appels", "Een handvol appels.", 0.5, 6, "SM_Markt_Mand_Appels", 0.4),
     "Kom": ("Kom", "Een aardewerken kom.", 0.4, 4, "SM_Prop_Kom", 1.0),
     "Eieren": ("Eieren", "Een paar eieren in stro.", 0.3, 6, "SM_Erf_Fruitmand", 0.3),
+    # munitie voor de bus (2026-11-28; AEWCannon verbruikt 1 kogel + 1 kruitzak per lading)
+    "Kogel": ("IJzeren kogel", "Een ijzeren kogel voor de bus.", 0.9, 6, "SM_Prop_Kogel", 1.0),
+    "Kruit": ("Kruitzak", "Een linnen zak met buskruit, genoeg voor één schot.", 0.4, 6, "SM_Prop_Kruitzak", 1.0),
 }
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()

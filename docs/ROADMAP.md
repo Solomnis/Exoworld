@@ -467,6 +467,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       voor de tol. *(`ew.Geld -n` klaar 2026-11-27: tol zonder geld getest -> weigering + de wacht houdt je tegen.)*
 - [ ] **S** *(2026-11-27, bus)* Kruit en kogels uit de bolwerkkelder nodig maken; laadanimatie; inslag/plons van de
       kogel; NPC-roep alleen als ze de knal konden horen.
+      *(Munitie klaar 2026-11-28: laden kost 1 DA_Item_Kogel + 1 DA_Item_Kruit (SM_Prop_Kogel/Kruitzak, props_1535.py,
+      setup_market_items.py); zonder: "Om te laden heb je een kogel en een zak kruit nodig..."; 4+4 als AEWPickup in de
+      kelder van het Dijkpoort-bolwerk, 3+3 bij de bus van het Nieuwstadbolwerk (setup_cannons.py `munitie`). Getest:
+      vuur -> laden geweigerd -> oprapen -> laden (kruit 4 -> 3) -> vuur. Nog: stapels in de kelder nafotograferen,
+      laadanimatie, inslag.)*
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
       hijsdeuren op de verdieping.
       *(Schuurdeurtje klaar 2026-11-28: opening in de kopse wand, los blad SM_Poort_Schuurdeurtje, bij alle 3 waakhuizen
