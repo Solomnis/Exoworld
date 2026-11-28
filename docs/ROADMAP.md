@@ -665,9 +665,13 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       **Nagemeten 2026-11-28:** Markt 21.30 uur, vaste camera 5 m schuin boven de speler, grond rond de speler (midden-onder
       van het beeld): fakkel aan RGB (115, 75, 55) = warm oranje, uit (9, 9, 9). Warm genoeg, geen aanpassing nodig
       (LightIntensity 30, kleur ~2100 K). `docs/lookdev/fakkel_licht_aan_uit.jpg`.
-- [ ] **M** *(2026-11-25, huizen binnen)* Testcamera's op "de voorkant" (yaw_deg + front) stonden bij 2 van 3 huizen voor
+- [x] **M** *(2026-11-25, huizen binnen)* Testcamera's op "de voorkant" (yaw_deg + front) stonden bij 2 van 3 huizen voor
       een gevel zonder deur: hattem_houses.py draait sommige huizen (c.flip, bereikbare achterkant). Voor opnames de echte
       deurplek uit huizen_kit.json/c.doors_g halen (bv. een `ew.CamHouse <id>`-commando dat naar de deur kijkt).
+      **Klaar 2026-11-28:** `ew.CamHouse <id> [afstand] [fov]` (EWTestCommands.cpp): zoekt HuisKit_<id>, het eerste
+      *Deur*_Blad, zet de camera 4 m buiten de deur (blad-X = straatkant) op 1,6 m en roept ew.Cam aan. Getest op 006502,
+      005790, 005816: alle drie de voordeur in beeld (`docs/lookdev/camhouse_deuren.jpg`). Huizen zonder bouwsetdeur
+      (smidse 006379) geven een melding.
 - [ ] **L** *(2026-11-25, opnames)* Eén crash van de engine (RenderTargetPool RefCount, RenderCore) bij HighResShot direct na
       een camerawissel; met `shot` en meer tijd ertussen niet opnieuw. Bij herhaling: tijd tussen ew.Cam en HighResShot
       vergroten of `shot` gebruiken.

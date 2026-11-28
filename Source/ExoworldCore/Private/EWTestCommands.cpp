@@ -11,6 +11,7 @@
 #include "HAL/IConsoleManager.h"
 #include "EngineUtils.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture.h"
 #include "Engine/TextureStreamingTypes.h"
@@ -318,4 +319,64 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTraceCommand(
 				H.GetComponent() ? *H.GetComponent()->GetName() : TEXT("-"), H.bBlockingHit ? TEXT(" (blok)") : TEXT(""));
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] Trace (%.0f, %.0f):%s"), X, Y, Hits.Num() ? *Out : TEXT(" niets"));
+	}));
+
+// ew.CamHouse (2026-11-28, roadmap Verfijnen "testcamera's op de voorkant stonden bij 2 van 3 huizen voor een gevel zonder
+// deur"): camera voor de echte voordeur van een huis. Zoekt het bouwset-actor HuisKit_<id> (setup_hattem_kit.py) en
+// daarin het eerste deurblad (*Deur*_Blad); lokaal +X van het blad wijst naar de straat (huizen_kit.json). De camera komt
+// <afstand> cm buiten de deur op 1,6 m hoogte en kijkt naar de deur; daarna gewoon ew.Cam (zelfde gedrag, ook 'show').
+static FAutoConsoleCommandWithWorldAndArgs GEWCamHouseCommand(
+	TEXT("ew.CamHouse"),
+	TEXT("ew.CamHouse <huis-id, bv. 006379> [afstand cm=400] [fov=70] - camera buiten de echte voordeur, kijkend naar de deur."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World || Args.Num() < 1)
+		{
+			return;
+		}
+		const FString Want = FString::Printf(TEXT("HuisKit_%s"), *Args[0]);
+		const float Dist = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 400.f;
+		const float Fov = Args.Num() > 2 ? FCString::Atof(*Args[2]) : 70.f;
+		for (TActorIterator<AActor> It(World); It; ++It)
+		{
+#if WITH_EDITOR
+			const FString Label = It->GetActorLabel();
+#else
+			const FString Label = It->GetName();
+#endif
+			if (!Label.StartsWith(Want))
+			{
+				continue;
+			}
+			TArray<UStaticMeshComponent*> Comps;
+			It->GetComponents<UStaticMeshComponent>(Comps);
+			for (UStaticMeshComponent* C : Comps)
+			{
+				const UStaticMesh* M = C ? C->GetStaticMesh() : nullptr;
+				const FString MeshName = M ? M->GetName() : FString();
+				if (!MeshName.Contains(TEXT("Deur")) || !MeshName.EndsWith(TEXT("_Blad")))
+				{
+					continue;
+				}
+				FTransform T = C->GetComponentTransform();
+				if (const UInstancedStaticMeshComponent* ISM = Cast<UInstancedStaticMeshComponent>(C))
+				{
+					if (ISM->GetInstanceCount() == 0 || !ISM->GetInstanceTransform(0, T, true))
+					{
+						continue;
+					}
+				}
+				const FVector Out = T.GetUnitAxis(EAxis::X).GetSafeNormal2D();
+				const FVector Door = T.GetLocation();
+				const FVector Cam = Door + Out * Dist + FVector(0.f, 0.f, 160.f);
+				const FRotator Look = (Door + FVector(0.f, 0.f, 100.f) - Cam).Rotation();
+				UE_LOG(LogExoworld, Display, TEXT("[EW] CamHouse %s: deur %s (%s), camera %s"), *Args[0], *Door.ToCompactString(), *MeshName, *Cam.ToCompactString());
+				if (GEngine)
+				{
+					GEngine->Exec(World, *FString::Printf(TEXT("ew.Cam %.0f %.0f %.0f %.1f %.1f %.0f"), Cam.X, Cam.Y, Cam.Z, Look.Pitch, Look.Yaw, Fov));
+				}
+				return;
+			}
+		}
+		UE_LOG(LogExoworld, Warning, TEXT("[EW] CamHouse: geen deurblad gevonden voor %s"), *Want);
 	}));
