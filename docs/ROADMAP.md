@@ -387,7 +387,15 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       onder de rand); MI_Pekel blauwgroen en glanzend (put en trog lezen nu als water); ketel in de schouw kreeg een laag
       stoofpot (was een open schil). Nagefotografeerd. Was laten bewegen bij aanraken (22) staat bij "door dingen lopen".
 **M — NPC's:**
-- [ ] **M** Handen in de animaties staan niet goed en daardoor ogen bewegingen en lopen onnatuurlijk (31, 32).
+- [x] **M** Handen in de animaties staan niet goed en daardoor ogen bewegingen en lopen onnatuurlijk (31, 32).
+      **Klaar 2026-11-28:** oorzaak: Kimodo levert de vingers bijna gestrekt (10-20 graden), op de MetaHumans werd dat een
+      stijve, gespreide hand (opname bij de viskraam). `Tools/Animation/bvh_to_fbx.py` `curl_fingers`: vaste ontspannen
+      buiging per kootje (2/3/4 = 22/30/16 graden x wijs 0,8 .. pink 1,25; duim 8/14), buigas per bot zo dat de top in de
+      T-pose (handpalm omlaag, nagemeten) omlaag gaat; T-pose-beeld blijft vlak zodat de retarget de kromming overneemt.
+      Getallencontrole: wijsvingertop 16,6 -> 13,0 cm voor de pols, links/rechts gespiegeld. Blender 5: f-curves via de
+      channelbag (`action_fcurves`). 56 BVH's opnieuw omgezet, 47 AS_KM_* opnieuw geretarget (let op: `--force` zonder
+      `--only` botst op de oude map `gebaar_zucht_v1` met dezelfde namen). Nagefotografeerd: smid en speler met ontspannen
+      gekromde vingers (`docs/lookdev/handen_gebogen_vingers.jpg`).
 - [x] **M** Mond beweegt niet bij praten (34): lipsync/kaakbeweging bij ondertitels.
       **v1 2026-11-27:** bij elke ondertitel zoekt UEWSubtitleSubsystem de spreker (SpeakerName, dichtst bij de speler) en
       laat UEWAppearanceComponent::Talk de mond in een lettergreepritme (4,5/s onder een woord-omhullende) bewegen via de
@@ -488,6 +496,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       kelder van het Dijkpoort-bolwerk, 3+3 bij de bus van het Nieuwstadbolwerk (setup_cannons.py `munitie`). Getest:
       vuur -> laden geweigerd -> oprapen -> laden (kruit 4 -> 3) -> vuur. Nog: stapels in de kelder nafotograferen,
       laadanimatie, inslag.)*
+- [ ] **S** *(2026-11-28, handen)* Vingers per beweging: grijpen (hamer, bezem, kroes) vraagt een vuist, praten een open
+      hand; nu overal dezelfde ontspannen kromming. Ada (vrouw) nog van voren nakijken; oude map `Saved/Kimodo/gebaar_zucht_v1` opruimen.
 - [ ] **S** *(2026-11-28, weergang)* De treden bij de Molentoren-hoeken zijn engine-kubussen: vervangen door een echt
       hellend hoekstuk of treden in de muurgenerator (zelfde zandsteen als de dekplaten, afgesleten randen).
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;

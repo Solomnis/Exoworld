@@ -8,6 +8,7 @@ Gebruik:
   blender -b --factory-startup -P Tools/Animation/bvh_to_fbx.py -- <in.bvh of map> [<uit-map>]
 Zonder uit-map komt de FBX naast de BVH. Een map: alle .bvh daarin (ook submappen).
 """
+import math
 import sys
 from pathlib import Path
 
@@ -64,6 +65,78 @@ def proxy_mesh(arm):
     return obj
 
 
+# Ontspannen vingers (2026-11-28, feedback 2026-11-26 (31/32) "de handen bij de animatie staan niet goed, de bewegingen
+# lijken daardoor niet natuurlijk"): Kimodo levert de vingers bijna gestrekt (hooguit 10-20 graden), op de MetaHumans
+# gaf dat stijve, gespreide handen. Per kootje een vaste extra buiging (graden), bovenop de beweging; het T-pose-beeld
+# (referentie voor de retarget) blijft vlak, zodat de kromming in Unreal mee overkomt. Botnamen SOMA: <Kant>Hand<Vinger>N,
+# N = 1 middenhandsbeen, 2-4 kootjes (duim: 1-3).
+CURL = {2: 22.0, 3: 30.0, 4: 16.0}
+CURL_THUMB = {2: 8.0, 3: 14.0}
+CURL_FINGER = {"Index": 0.8, "Middle": 1.0, "Ring": 1.1, "Pinky": 1.25}
+
+
+def action_fcurves(arm):
+    """F-curves van de actie van arm (Blender 5: gelaagde acties via de channelbag van het slot; oud: action.fcurves)."""
+    act = arm.animation_data.action
+    if hasattr(act, "fcurves"):
+        return list(act.fcurves)
+    from bpy_extras import anim_utils
+    bag = anim_utils.action_get_channelbag_for_slot(act, arm.animation_data.action_slot)
+    return list(bag.fcurves) if bag else []
+
+
+def curl_fingers(arm):
+    """Vaste buiging op de vingerkootjes in alle beelden van de actie (na de BVH-import, vóór het T-pose-beeld)."""
+    import re
+    from mathutils import Matrix, Quaternion, Vector
+    act = arm.animation_data.action if arm.animation_data else None
+    if not act:
+        return 0
+    n = 0
+    for pb in arm.pose.bones:
+        m = re.match(r"(Left|Right)Hand(Thumb|Index|Middle|Ring|Pinky)(\d)$", pb.name)
+        if not m:
+            continue
+        k = int(m.group(3))
+        ang = CURL_THUMB.get(k, 0.0) if m.group(2) == "Thumb" else CURL.get(k, 0.0) * CURL_FINGER[m.group(2)]
+        if ang <= 0.0:
+            continue
+        # buigas: lokale X of Z (Blender-bot: Y langs het bot), teken zo dat de top in de rusthouding (T-pose, handpalm
+        # omlaag) omlaag gaat; duim: naar de handpalm = ook omlaag
+        rest = pb.bone.matrix_local.to_3x3()
+        best = None
+        for ax in (Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 0, 1)), Vector((0, 0, -1))):
+            tip = rest @ (Quaternion(ax, math.radians(ang)).to_matrix() @ Vector((0, 1, 0)))
+            if best is None or tip.z < best[0]:
+                best = (tip.z, ax)
+        rq = Quaternion(best[1], math.radians(ang))
+        mode = pb.rotation_mode
+        path = f'pose.bones["{pb.name}"].' + ("rotation_quaternion" if mode == "QUATERNION" else "rotation_euler")
+        fcs = sorted((fc for fc in action_fcurves(arm) if fc.data_path == path), key=lambda fc: fc.array_index)
+        if not fcs:
+            continue
+        frames = sorted({round(kp.co.x, 3) for kp in fcs[0].keyframe_points})
+        for f in frames:
+            vals = [fc.evaluate(f) for fc in fcs]
+            if mode == "QUATERNION":
+                q = Quaternion(vals) @ rq
+                new = list(q)
+            else:
+                from mathutils import Euler
+                e = Euler(vals, mode)
+                q = e.to_quaternion() @ rq
+                new = list(q.to_euler(mode, e))
+            for fc, v in zip(fcs, new):
+                for kp in fc.keyframe_points:
+                    if abs(kp.co.x - f) < 1e-3:
+                        kp.co.y = v
+                        kp.handle_left.y = v
+                        kp.handle_right.y = v
+                        break
+        n += 1
+    return n
+
+
 def convert(bvh, out):
     clear()
     # Scène in centimeters (1 Blender-eenheid = 1 cm), BVH op ware grootte, export zonder schaal: anders kreeg elk bot
@@ -76,6 +149,7 @@ def convert(bvh, out):
     arm.name = "SOMA"
     arm.data.name = "SOMA"
     act = arm.animation_data.action if arm.animation_data else None
+    n_curl = curl_fingers(arm)
     if act:   # scène = precies de animatie (de lege scène staat op 1-250)
         bpy.context.scene.frame_start, bpy.context.scene.frame_end = (int(round(v)) for v in act.frame_range)
     # T-pose-beeld vóór de animatie (2026-11-26): Unreal neemt het eerste beeld als referentiehouding; lag of bukte de
@@ -84,7 +158,7 @@ def convert(bvh, out):
     if act:
         sc = bpy.context.scene
         if sc.frame_start < 1:
-            for fc in act.fcurves:
+            for fc in action_fcurves(arm):
                 for kp in fc.keyframe_points:
                     kp.co.x += 1
                     kp.handle_left.x += 1
@@ -120,7 +194,7 @@ def convert(bvh, out):
     out.with_suffix(".tpose").write_text("eerste beeld = T-pose (bvh_to_fbx.py), na de retarget weghalen")
     f = bpy.context.scene
     print(f"[EW] bvh_to_fbx: {bvh.name} -> {out} ({f.frame_end - f.frame_start + 1} beelden, {f.render.fps} fps, "
-          f"{len(arm.data.bones)} botten)")
+          f"{len(arm.data.bones)} botten, {n_curl} vingerkootjes gebogen)")
 
 
 if __name__ == "__main__":       # preview_motion.py leest dit bestand als bibliotheek
