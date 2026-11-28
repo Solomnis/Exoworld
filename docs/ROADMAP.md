@@ -318,6 +318,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       star mee -> nu anker op halve hoogte + kozijn 2x6 cm ruimer dan de opening: spleet weg (nagefotografeerd). Nog:
       lichte naad in de hoek zijmuur/voorgevel (huis 006502, `ew.Cam 10085 10804 653 20 -15 90`, links van het raam) en
       de 16 huizen uit docs/audit/licht_<datum>.md nalopen.
+      **Lichtaudit 2026-11-28 (alle 195 huizen, na de nieuwe huizen-run):** nog 6 huizen met 1-18 van ~800 lijnen; in
+      beeld gecontroleerd (`docs/audit/licht_2026-11-28_controle.jpg`): 006590 = meetpunt buiten het huis in een spleet
+      tussen twee gevels (vals, zoals eerder), 006469 geen lek te zien, 006275 = zon door het bovenlicht van de deur
+      (echt). -> lichtlek afgesloten. Nog: 5 huizen zonder bouwset-deur, naad 006502.
 - [x] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
       vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
       **Opgelost 2026-11-27 als bijeffect van (43):** de ramen waren van binnen dicht (alleen een nis), dus de kamers
