@@ -497,7 +497,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       vuur -> laden geweigerd -> oprapen -> laden (kruit 4 -> 3) -> vuur. Nog: stapels in de kelder nafotograferen,
       laadanimatie, inslag.)*
 - [ ] **S** *(2026-11-28, handen)* Vingers per beweging: grijpen (hamer, bezem, kroes) vraagt een vuist, praten een open
-      hand; nu overal dezelfde ontspannen kromming. Ada (vrouw) nog van voren nakijken; oude map `Saved/Kimodo/gebaar_zucht_v1` opruimen.
+      hand; nu overal dezelfde ontspannen kromming. ~~Ada van voren nakijken~~ (2026-11-28: Groenteboerin, rechterhand
+      ontspannen gekromd, `docs/lookdev/handen_ada_voor.jpg`). Oude map `Saved/Kimodo/gebaar_zucht_v1` opruimen.
 - [ ] **S** *(2026-11-28, weergang)* De treden bij de Molentoren-hoeken zijn engine-kubussen: vervangen door een echt
       hellend hoekstuk of treden in de muurgenerator (zelfde zandsteen als de dekplaten, afgesleten randen).
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
