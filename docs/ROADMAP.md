@@ -497,6 +497,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       de belichting maar de camera binnen (zie "binnen botst de derde-persoonscamera tegen balken" bij (10/11)) ->
       dat punt eerst. Wel toegevoegd: Lumen Skylight Leaking 0,05 warm getint (`ew.SkyLeak`, 96 -> 104;
       `docs/lookdev/binnen_skyleak_ab.jpg`). Andere huis (6931,-7861) 88-97, straat 46, 's nachts bij de haard 109.)*
+      *(Camera binnen 2026-11-28: UEWCameraRigComponent herkent binnen (dak binnen 6 m) -> arm 2,0 m i.p.v. 3,2 en
+      schouder 30 i.p.v. 60 cm; komt de camera binnen 55 cm van het hoofd, dan wordt de speler verborgen. Zelfde
+      inloop 3x: 103-104 (was 4 van 6 zwart); `docs/lookdev/camera_binnen_v1.jpg`. ❓ Speler dan liever doorzichtig
+      (dither) dan weg; zijn schaduw verdwijnt nu ook even.)*
 - [ ] **S** *(2026-11-26, ochtendtest routes)* Vaste vastlopers, ook zonder eigen routes: tolgaarder start op 7 m hoogte
       (geen navmesh, 70x "geen pad"), poortwachter Hoenwaard vindt geen pad naar zijn wachtplek (5339,-12342), koster
       blijft 35 m voor de kerk stilstaan, weduwe komt haar huis niet uit voor Kopen ("staat stil tijdens het lopen").

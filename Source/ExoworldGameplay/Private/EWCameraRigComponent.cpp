@@ -303,15 +303,57 @@ void UEWCameraRigComponent::UpdateFraming(float DeltaTime)
 {
 	const bool bSprintFraming = bSprinting && !IsLockedOn() && OwnerCharacter->GetVelocity().Size2D() > AutoCenterMinSpeed;
 
-	const float TargetArm = IsLockedOn() ? LockOnArmLength : (bSprintFraming ? SprintArmLength : ExploreArmLength);
+	// binnen? (dak binnen 6 m boven het hoofd; 4x per seconde)
+	IndoorCheck -= DeltaTime;
+	if (IndoorCheck <= 0.f)
+	{
+		IndoorCheck = 0.25f;
+		FHitResult Hit;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(EWCamIndoor), false, OwnerCharacter);
+		const FVector Head = OwnerCharacter->GetActorLocation() + FVector(0.f, 0.f, 70.f);
+		bIndoor = GetWorld()->LineTraceSingleByChannel(Hit, Head, Head + FVector(0.f, 0.f, 600.f), ECC_Camera, Q);
+	}
+	float TargetArm = IsLockedOn() ? LockOnArmLength : (bSprintFraming ? SprintArmLength : ExploreArmLength);
+	if (bIndoor)
+	{
+		TargetArm = FMath::Min(TargetArm, IndoorArmLength);
+	}
 	SpringArm->TargetArmLength = FMath::FInterpTo(SpringArm->TargetArmLength, TargetArm, DeltaTime, BlendSpeed);
 
 	CurrentShoulderSide = FMath::FInterpTo(CurrentShoulderSide, ShoulderSide, DeltaTime, ShoulderSwapSpeed);
-	SpringArm->SocketOffset = FVector(ShoulderOffset.X, ShoulderOffset.Y * CurrentShoulderSide, ShoulderOffset.Z);
+	if (CurrentShoulderZ < 0.f)
+	{
+		CurrentShoulderZ = ShoulderOffset.Z;
+	}
+	CurrentShoulderZ = FMath::FInterpTo(CurrentShoulderZ, bIndoor ? IndoorShoulderZ : ShoulderOffset.Z, DeltaTime, BlendSpeed);
+	SpringArm->SocketOffset = FVector(ShoulderOffset.X, ShoulderOffset.Y * CurrentShoulderSide, CurrentShoulderZ);
+
+	// camera vlak tegen het hoofd (smalle gang, balk): speler verbergen i.p.v. een zwart lichaam voor de lens
+	if (Camera)
+	{
+		const float D = FVector::Dist(Camera->GetComponentLocation(), OwnerCharacter->GetActorLocation() + FVector(0.f, 0.f, 60.f));
+		SetOwnerHidden(D < HideOwnerDistance);
+	}
 
 	if (Camera)
 	{
 		Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, bSprintFraming ? SprintFOV : BaseFOV, DeltaTime, BlendSpeed));
+	}
+}
+
+void UEWCameraRigComponent::SetOwnerHidden(bool bHide)
+{
+	if (bHide == bOwnerHidden || !OwnerCharacter)
+	{
+		return;
+	}
+	bOwnerHidden = bHide;
+	OwnerCharacter->SetActorHiddenInGame(bHide);
+	TArray<AActor*> Attached;
+	OwnerCharacter->GetAttachedActors(Attached, true, true);
+	for (AActor* A : Attached)
+	{
+		A->SetActorHiddenInGame(bHide);
 	}
 }
 

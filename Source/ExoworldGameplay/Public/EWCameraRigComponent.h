@@ -45,6 +45,18 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Camera|Distance", meta = (ClampMin = 0, Units = "cm"))
 	float SprintArmLength = 380.f;
 
+	/** Binnen (dak boven het hoofd, 2026-11-28): kortere arm en lagere schouder, zodat de camera niet tegen balken en
+	 *  de speler gedrukt wordt (een zwart lichaam vlak voor de lens zette de belichting op zwart). */
+	UPROPERTY(EditAnywhere, Category = "Camera|Distance", meta = (ClampMin = 0, Units = "cm"))
+	float IndoorArmLength = 200.f;
+
+	UPROPERTY(EditAnywhere, Category = "Camera|Distance", meta = (Units = "cm"))
+	float IndoorShoulderZ = 30.f;
+
+	/** Komt de camera dichter bij het hoofd dan dit, dan wordt de speler (en zijn uiterlijk) verborgen. */
+	UPROPERTY(EditAnywhere, Category = "Camera|Distance", meta = (ClampMin = 0, Units = "cm"))
+	float HideOwnerDistance = 55.f;
+
 	UPROPERTY(EditAnywhere, Category = "Camera|Distance", meta = (ClampMin = 0, Units = "cm"))
 	float LockOnArmLength = 360.f;
 
@@ -166,6 +178,11 @@ private:
 	TObjectPtr<UEWTraversalComponent> Traversal;
 
 	bool bInTraversalMode = false;
+	bool bIndoor = false;
+	bool bOwnerHidden = false;
+	float IndoorCheck = 0.f;
+	float CurrentShoulderZ = -1.f;
+	void SetOwnerHidden(bool bHide);
 	float NormalLagSpeed = 12.f;
 	float NormalLagMaxDistance = 60.f;
 
