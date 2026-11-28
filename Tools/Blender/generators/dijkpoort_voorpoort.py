@@ -92,7 +92,7 @@ PORT_Z = 1.2                    # onderkant van het ronde gat boven het maaiveld
 PORT_R, PORT_SLIT_W, PORT_H = 0.15, 0.1, 0.9    # rond gat, sleuf erboven, totale hoogte
 NICHE_W, NICHE_H, NICHE_D = 0.9, 1.2, 0.5       # nis aan de hofkant achter elk schietgat
 # trappen (CLAUDE.md: echte treden + onzichtbare helling door de neuzen; capsule max ~45 graden, helling hier <= ~35)
-STAIR_W = 0.9                   # breedte van elke trap
+STAIR_W = 1.1                   # breedte van elke trap (1,1 m sinds 2026-11-28: ruimte voor een botsende leuning; was 0,9)
 STAIR_X0 = 11.0 - STAIR_W       # trappen tegen de hofkant van de poortmuur lopen van x STAIR_X0 tot HOF_X1
 TREAD = 0.285                   # aantrede
 RISER_MAX = 0.198               # optrede hoogstens
@@ -397,7 +397,7 @@ def stair_plan():
 STAIRS = stair_plan()
 
 
-def flight(g, ucx, p0, dirv, side, n_treads, z0, r, rail_w=None):
+def flight(g, ucx, p0, dirv, side, n_treads, z0, r, rail_w=None, rail_collide=True):
     """Rechte trap: zandstenen treden op een gemetselde wig. p0 = hoek bij het eerste stootbord (2D), dirv = looprichting
     omhoog, side = richting van de breedte (STAIR_W). Trede k ligt op z0 + (k+1) r, van k*TREAD tot (k+1)*TREAD.
     UCX: één convexe helling door de neuzen (+ vlak stuk op de bovenste trede)."""
@@ -432,8 +432,11 @@ def flight(g, ucx, p0, dirv, side, n_treads, z0, r, rail_w=None):
                                        for z in (zt(d) - 0.02, zt(d) + 0.98)]))
         g.add("MI_Eiken", bm_hull([P(d, wi + dw, zt(d) + 0.95 + dz) for d in (ds[0], ds[-1])
                                    for dw in (-0.045, 0.045) for dz in (-0.03, 0.04)]))
-        # geen botsing op de leuning: langs de oostmuur steken de pijlers van de muurbogen de trap in, en met een botsende
-        # leuning bleef de capsule (0,84 m) daar steken (looptest E1: 1,9 m i.p.v. 5 m)
+        # botsing op de leuning (sinds de trap 1,1 m breed is, 2026-11-28; bij 0,9 m bleef de capsule van 0,84 m tussen
+        # leuning en de pijlers van de muurbogen steken): je valt niet meer van de open kant
+        if rail_collide:                # E1 niet: daar steken de muurboogpijlers de trap in (capsule klem, looptest 1,7 m)
+            ucx.append(bm_hull([P(d, wi + dw, zt(d) + dz) for d in (ds[0], ds[-1]) for dw in (-0.05, 0.05)
+                                for dz in (0.25, 1.0)]))
     top = [(-TREAD, z0), ((n_treads - 1) * TREAD, z_top), (run, z_top)]      # helling = optrede / aantrede
     ucx.append(bm_hull([P(d, w, z) for w in (0.0, STAIR_W) for d, z in top] +
                        [P(d, w, zb) for w in (0.0, STAIR_W) for d in (-TREAD, run)]))
@@ -460,7 +463,7 @@ def stairs(g, ucx):
     landing(g, ucx, STAIR_X0, HOF_X1, st["y_land"], y_in, z_l)
     a2, z_b = flight(g, ucx, (STAIR_X0, y_in), (-1, 0), (0, -1), st["n_b"], z_l, st["r_nw"], rail_w=STAIR_W)
     a3, z_e = flight(g, ucx, (st["x_e1"], -y_in + STAIR_W), (1, 0), (0, -1), st["n_e1"] - 1, st["z_e1"], st["r_e1"],
-                     rail_w=0.0)
+                     rail_w=0.0, rail_collide=False)
     landing(g, ucx, STAIR_X0, HOF_X1, -y_in, -y_in + STAIR_W, CW_WALK)
     a4, z_t = flight(g, ucx, (STAIR_X0, st["y_e2"]), (0, 1), (1, 0), st["n_e2"] - 1, CW_WALK, st["r_e2"], rail_w=0.0)
     landing(g, ucx, STAIR_X0, HOF_X1, st["y_top0"], EAST_TOP, GW_WALK)

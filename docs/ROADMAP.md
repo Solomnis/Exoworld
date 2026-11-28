@@ -479,6 +479,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       Scharnier staat aan de buitenkant (niet de huiskant zoals gepland) - oogt goed, zo gelaten.)*
 - [ ] **S** *(2026-11-27, trappen hof)* Trappen in het Dijkpoort-hof 1,1 m breed maken zodat de leuning kan botsen;
       loop E2 (naar 6,7) met een echte speler nalopen.
+      *(1,1 m klaar 2026-11-28: STAIR_W 0,9 -> 1,1 (past nog, controles in stair_plan slagen); leuningen botsen nu op
+      NW-A, NW-B en E2; op E1 niet (de muurboogpijlers steken de trap in: met botsende leuning klem na 1,7 m). Looptests:
+      E1 6,0 m tot het bordes op 4,5, NW-A 5,4 m. `docs/lookdev/voorpoort_trappen_11m.jpg`. Nog: E2 nalopen.)*
 - [ ] **S** *(2026-11-27, smid)* Rekwisiet per werklus (pook bij vuur oprakelen, tang bij afkoelen), echte haard +
       blaasbalg in de smidse, vonken bij hameren.
       *(Rekwisiet per lus klaar 2026-11-28: `FEWRoutineStop::AltProps` (zelfde index als AltAnimations), SM_Prop_Pook en
@@ -495,7 +498,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       *(Stoofpot lager klaar 2026-11-28: AEWHearth legt een schijf stoofpot (engine-cilinder, MI_Leem) in de ketel die
       van 70 naar 58 cm zakt per portie en bij leeg verdwijnt; ketel kreeg een bodem (props_1535.py). `ew.Haard kijk` =
       camera boven de ketel. Vol/half/leeg: `docs/lookdev/stoofpot_vol_half_leeg.jpg` (bij vol stak de schijf een paar mm
-      door de 12-hoek -> 1,2 cm smaller, niet opnieuw van dichtbij bekeken).)*
+      door de 12-hoek -> 1,2 cm smaller; nagekeken: sluit nu binnen de ketel).)*
 - [ ] **S** *(2026-11-27, praten)* Mond: echte visemen uit de tekst en het kaakbot (gezichts-AnimBP), ook op LOD1; meer
       zinnen per profiel en zinnen die afhangen van tijd/weer/feiten.
 - [ ] **S** *(2026-11-27, belichting)* Oogaanpassing binnen/buiten nameten met de speler (niet met ew.Cam): na 3, 7 en
