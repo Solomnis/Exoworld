@@ -609,103 +609,154 @@
     },
     "bang": {
       "_algemeen": [
-        "Ik weet dat iets niet goed is.",
-        "De duisternis komt vroeg vandaag.",
-        "Ik hoor het gebrul in de straat."
+        "Er klopt iets niet.",
+        "Het wordt vroeg donker vandaag.",
+        "Hoort ge dat geschreeuw in de straat?"
       ],
       "Smid": [
-        "De duisternis wacht al op mij.",
-        "De lucht drukt zwaar op mijn borst."
+        "Het donker wacht al op mij.",
+        "De lucht drukt zwaar op mijn borst.",
+        "Als het vuur uit de esse slaat, brandt de stad."
       ],
       "Smidsknecht": [
-        "De smid ziet me, maar zegt niets."
+        "De meester kijkt me aan en zegt niets.",
+        "Is er iemand in de schuur?",
+        "Ik wil niet alleen in de smidse slapen."
       ],
       "Marktvrouw": [
-        "De wind brult als een dier van het donker.",
-        "Wat is dit, wat is dit geworden?"
+        "De wind brult als een dier in het donker.",
+        "Er lopen vreemde lieden over de markt.",
+        "Hou je beurs vast, ik zie zakkenrollers."
       ],
       "Koster": [
         "De nacht is donker en niemand zegt iets.",
-        "Wat is dat voor zucht in de nacht?"
+        "Wat is dat voor gezucht op het kerkhof?",
+        "Het luidt vanzelf, ik zweer het."
       ],
       "Pastoor": [
-        "Het is geen dag, het is een eind."
+        "Ze zeggen dat de wederdopers komen.",
+        "Heer, behoed ons voor wat komt.",
+        "Ik hoor de ketters prediken in de stad."
       ],
       "Waard": [
-        "Ik weet wat er gebeurde, maar ik durf niet zeggen."
+        "Ik weet wat er gebeurde, maar ik durf het niet te zeggen.",
+        "Die vreemdelingen in de hoek bevallen me niet.",
+        "Als er gevochten wordt, gaat mijn herberg eraan."
       ],
       "Weduwe": [
         "God, wat is dat in mijn huis?",
-        "Wat is dat geluid in de donker?",
-        "Het geluid van de wind is vreemd."
+        "Wat is dat geluid in het donker?",
+        "Niemand komt als ik roep."
       ],
       "Dienstmeid": [
-        "De duisternis klopt met mijn hart."
+        "Het donker klopt met mijn hart.",
+        "Als mevrouw het ziet, word ik weggestuurd.",
+        "Wie loopt er op zolder?"
       ],
       "Boer": [
-        "Hoe zit het met de koeien, is het kwaad?"
+        "Als de dijk breekt, zijn wij alles kwijt.",
+        "Hoe staat het met de koeien, zijn ze ziek?",
+        "De Gelderse ruiters zijn weer gezien."
       ],
       "Boerin": [
-        "De kippen gillen alweer."
+        "De kippen krijsen alweer.",
+        "Als de oogst mislukt, wat dan?",
+        "Er sluipt iets om het erf."
       ],
       "Keuterboer": [
-        "De duisternis komt, en het is al te laat."
+        "Het donker komt, en het is al te laat.",
+        "Als ik de pacht niet betaal, ben ik alles kwijt.",
+        "Er staat water op het land."
       ],
       "Bakker": [
-        "Mijn oven zit stil, dat is geen goed teken.",
-        "Ik heb zweet op mijn handen, dat is niets goeds."
+        "Mijn oven ligt stil, dat is geen goed teken.",
+        "Als het meel op is, wat bak ik dan?",
+        "Een vonk in het stro, en de straat brandt."
       ],
       "Molenaar": [
-        "De nacht is lang, en het licht is vreemd."
+        "De nacht is lang, en het licht is vreemd.",
+        "Als de wieken breken in de storm...",
+        "Iemand sluipt om de molen."
       ],
       "Pottenbakker": [
-        "De grond trilt, het is niet gewoon.",
+        "De grond trilt, dat is niet gewoon.",
+        "Als de oven springt, is alles weg.",
         "Wat gebeurt hier, wat is dat?"
       ],
       "Kaasboer": [
-        "Ik ben bang, ook als ik het niet zeg."
+        "Ik ben bang, ook als ik het niet zeg.",
+        "Op de weg naar huis zijn rovers.",
+        "Hoor, wat was dat?"
       ],
       "Eierboerin": [
         "De zon is rood, alsof ze bloedt.",
+        "Er zit iets in het kippenhok.",
         "Wat is dat, wat is dat?"
       ],
       "Groenteboerin": [
         "Het gebeurde, het was geen droom.",
-        "De velden zijn donker, alsof het nacht is."
+        "De velden zijn donker, alsof het nacht is.",
+        "Ze zeggen dat er pest in Zwolle is."
       ],
       "Metselaar": [
-        "Ik ben bang, als de schaduw me bijt."
+        "Die steiger staat niet goed, ik voel het.",
+        "Als de muur valt, lig ik eronder.",
+        "Ik ben bang als de schaduw lang wordt."
       ],
       "Poortwachter": [
-        "Geen schaduw mag dichter bij de poort komen.",
-        "Zeg niets, want het is geen goed teken."
+        "Geen schaduw komt dichter bij de poort.",
+        "Wie daar? Geef antwoord!",
+        "Er staan ruiters aan de overkant."
       ],
       "Koopman": [
-        "De duisternis klopt op de deur.",
+        "Het donker klopt op de deur.",
+        "Mijn schip is nog niet terug uit Kampen.",
         "Wat is dat geluid in de straat?"
       ],
       "Knecht": [
-        "Ik ben niet meer zeker van wat ik dacht."
+        "Ik weet niet meer wat ik moet denken.",
+        "Als de baas het merkt, ben ik mijn werk kwijt.",
+        "Daar in het donker beweegt iets."
       ],
       "Buurvrouw": [
         "De nacht is donker en onrustig.",
-        "Mijn hart slaat zware slagen."
+        "Mijn hart slaat zware slagen.",
+        "Hebt ge gehoord wat ze in de stad zeggen?"
       ],
       "Huisvrouw": [
-        "Zij wachten, maar niemand weet waarom."
+        "Mijn kind is nog niet thuis.",
+        "Ze wachten, maar niemand weet waarom.",
+        "Doe de deur op de grendel."
       ],
       "Tuinvrouw": [
-        "Ik ben bang, zeg ik, voor het donker."
+        "Ik ben bang, zeg ik, voor het donker.",
+        "Er ritselt iets tussen de bonen.",
+        "Die lucht belooft hagel."
       ],
       "Varkenshoeder": [
-        "Mijn varkens zitten stiller dan anders."
+        "Mijn varkens zijn stiller dan anders.",
+        "Er huilt een wolf in het bos, ik hoorde het.",
+        "Ik ga niet alleen het bos in."
       ],
       "Veerman": [
-        "Wat is dat in de verte?",
-        "Een schaduw ligt op de weg."
+        "Wat is dat daar in de verte?",
+        "De IJssel stijgt, dat is niet goed.",
+        "Er ligt een schaduw op het water."
       ],
       "Visvrouw": [
-        "Geen vis meer, al is het koud."
+        "Geen vis meer, en het wordt winter.",
+        "Het water staat hoog, de visgronden zijn weg.",
+        "Ik ga niet meer alleen naar de rivier."
+      ],
+      "Timmerman": [
+        "Dat gebint kraakt, hoort ge dat?",
+        "Als het vuur hier komt, is alles hout.",
+        "Er klopt iemand op de deur, zo laat."
+      ],
+      "Tolgaarder": [
+        "Met al dat geld aan de poort slaap ik slecht.",
+        "Die man keek naar mijn kist.",
+        "Als ze mij beroven, betaal ik het zelf."
       ]
     },
     "blij_rustig": {
@@ -815,168 +866,306 @@
     },
     "boos_wakker": {
       "_algemeen": [
-        "Mijn bloed kookt van woede.",
-        "Zeg niets, ik weet wat je denkt."
+        "Mijn bloed kookt.",
+        "Laat me met rust, zeg ik!",
+        "Dat pik ik niet langer."
       ],
       "Smidsknecht": [
-        "Ge denkt dat ik zielig ben? Neen, ik ben woest."
+        "Ge denkt dat ik zielig ben? Neen, ik ben woest.",
+        "Altijd ik, altijd de knecht.",
+        "De meester scheldt, en ik krijg de klappen."
       ],
       "Marktvrouw": [
-        "Dit is geen dag voor zingen en lachen.",
-        "De zon is te hard en de mensen te slecht."
+        "Afdingen? Dan koopt ge maar elders!",
+        "Die jongens hebben weer appels gestolen.",
+        "Mijn plek aan de markt is ingepikt."
       ],
       "Koster": [
-        "Mijn handen trillen van boosheid en zorg."
+        "Wie heeft er weer modder in de kerk gebracht?",
+        "Die kwajongens hebben aan het klokkentouw gehangen.",
+        "Ik doe alles, en niemand dankt mij."
       ],
       "Pastoor": [
-        "God, wat is dit voor een dag?"
+        "Zondaars, allemaal, en niemand biecht.",
+        "De tienden zijn weer te laat.",
+        "God vergeve mij, maar ik ben kwaad."
       ],
       "Waard": [
-        "Mijn bier is koel, maar mijn ziel is heet."
+        "Wie betaalt de rekening van gisteren?",
+        "Weer een kroes gebroken!",
+        "Nog één ruzie en ik zet u op straat."
       ],
       "Weduwe": [
-        "Mijn handen trillen van boosheid."
+        "Ze zeggen dat ik niets meer waard ben.",
+        "Mijn handen trillen van boosheid.",
+        "Niemand helpt een vrouw alleen."
       ],
       "Boer": [
-        "Blijf weg, ik ben geen kind meer."
+        "Blijf van mijn land af!",
+        "Het hek staat weer open, wie was dat?",
+        "De rentmeester wil weer meer pacht."
       ],
       "Boerin": [
+        "Die vos heeft weer een kip gehaald!",
+        "De kinderen luisteren niet.",
         "Ik dacht dat ik rust had, maar het is niet zo."
       ],
       "Keuterboer": [
-        "Zij zeggen dat ik dwaas ben, maar ik weet het."
+        "Zij zeggen dat ik dwaas ben, maar ik weet het.",
+        "Mijn sloot is dichtgegooid door de buurman.",
+        "Altijd betalen, nooit iets terug."
       ],
       "Bakker": [
         "Ge haalt me niet aan, ik heb geen tijd.",
-        "Mijn hand trilt van de wrok."
+        "Het meel is weer vochtig, die molenaar!",
+        "Wie zegt dat mijn brood te licht is?"
       ],
       "Molenaar": [
-        "Mijn ziel is zwaarder dan het zwaarste graan."
+        "Ze zeggen dat ik meel achterhoud. Leugens!",
+        "De wind valt weg, en de boeren wachten.",
+        "Wie heeft aan mijn sluis gezeten?"
       ],
       "Pottenbakker": [
-        "Geen rust, geen tijd, het is te druk."
+        "De halve oven is gebarsten!",
+        "Geen rust, geen tijd, het is te druk.",
+        "Wie heeft die kruik laten vallen?"
       ],
       "Kaasboer": [
-        "Ik ben boos, maar ik weet waarom.",
-        "De markt is leeg, en ik ben ook leeg."
+        "Te duur? Proef dan eerst!",
+        "Ik ben boos, en ik weet waarom.",
+        "Die marktmeester rekent me te veel."
       ],
       "Groenteboerin": [
         "Het is niet mijn fout, het is het weer.",
-        "De zon is geen vriend vandaag."
+        "Weer een kool gestolen!",
+        "Afblijven als ge niet koopt."
       ],
       "Metselaar": [
-        "De stenen vallen, geen tijd om te vragen."
+        "Wie heeft die steen scheef gelegd?",
+        "De kalk is te nat, het deugt niet.",
+        "De baas betaalt weer te laat."
       ],
       "Timmerman": [
-        "Zeg niets, ik ben niet in de stemming."
+        "Zeg niets, ik ben niet in de stemming.",
+        "Mijn beste beitel is bot!",
+        "Dat hout is nat, het trekt krom."
       ],
       "Poortwachter": [
-        "Ik kijk naar de weg, alsof er iemand wacht."
+        "Halt! Wie gaat daar zonder te groeten?",
+        "Ik sta hier de hele dag, voor een schijntje.",
+        "Geen grappen aan de poort!"
       ],
       "Tolgaarder": [
-        "Wat is dit leven, zonder rust en vrede?"
+        "Betalen, en geen gezeur!",
+        "Iedereen wil erdoor zonder tol.",
+        "De stad wil meer, en ik moet het halen."
       ],
       "Koopman": [
-        "God weet wat ik heb verloren."
+        "Die schipper heeft mijn waar beschadigd.",
+        "God weet wat ik verloren heb.",
+        "Bedrog, overal bedrog!"
       ],
       "Knecht": [
-        "De zon is niet boos, maar ik wel.",
-        "Ik ben niet gek, ik ben alleen kwaad."
+        "Ik ben niet gek, ik ben alleen kwaad.",
+        "Altijd de zwaarste vracht voor mij.",
+        "De baas houdt mijn loon in."
       ],
       "Buurvrouw": [
         "Zeg niets, want ik hoor alles.",
-        "Mijn bloed kookt, want ik zie het in je ogen."
+        "Die buren met hun herrie!",
+        "Wie heeft mijn was van de lijn gehaald?"
       ],
       "Huisvrouw": [
+        "De pap is aangebrand, door die kinderen!",
+        "Mijn man is weer naar de herberg.",
         "Ik kook, maar het lukt niet goed."
       ],
       "Tuinvrouw": [
+        "De slakken eten alles op.",
+        "Wie heeft er door mijn bed gelopen?",
         "De tijd is geen vriend, ze is een vreter."
       ],
       "Varkenshoeder": [
-        "Geen varken wil naar de eikels gaan."
+        "Geen varken wil vandaag naar de eikels.",
+        "Die zeug heeft me gebeten!",
+        "Ze lachen om mij, de varkensjongen."
       ],
       "Visvrouw": [
         "Ik heb genoeg van deze klucht.",
-        "De IJssel is koud en ik ben kwaad."
+        "Mijn vis is vers, wie zegt van niet?",
+        "Vort, kat, van mijn kuip!"
+      ],
+      "Smid": [
+        "Wie heeft mijn tang weer weggelegd?",
+        "Dat ijzer is slecht, de koopman heeft me bedrogen.",
+        "Nog één woord en ge staat buiten."
+      ],
+      "Dienstmeid": [
+        "Mevrouw vindt altijd iets te klagen.",
+        "Ik schrob en schrob, en het is nooit genoeg.",
+        "Raak me niet aan!"
+      ],
+      "Eierboerin": [
+        "Weer drie eieren gebroken!",
+        "Te duur? Leg ze dan zelf!",
+        "Die marter zit weer in het hok."
+      ],
+      "Veerman": [
+        "Wachten, ik vaar pas als de pont vol is!",
+        "Niet zo duwen op mijn veer!",
+        "Wie niet betaalt, zwemt maar."
       ]
     },
     "boos_moe": {
       "_algemeen": [
-        "De nacht is lang, het werk is zwaar.",
-        "Geen rust, geen vrede, geen hulp."
+        "De dag is lang, het werk is zwaar.",
+        "Geen rust, geen vrede, geen hulp.",
+        "Laat me, ik ben op."
       ],
       "Smid": [
-        "De nacht is lang en zwaar."
+        "De nacht is lang en zwaar.",
+        "Mijn arm is lam en het werk is niet af.",
+        "Laat dat vuur maar uitgaan."
       ],
       "Smidsknecht": [
         "Ik ben niet in de stemming voor het werk.",
-        "Ik weet niet meer wat ik moet doen."
+        "Mijn rug doet zeer van die blaasbalg.",
+        "Wanneer mag ik eens slapen?"
       ],
       "Marktvrouw": [
-        "Geen klant komt aan de Markt vandaag.",
-        "Mijn ogen zijn zwaar, het is te lang."
+        "Geen klant vandaag, en mijn voeten doen zeer.",
+        "Mijn ogen zijn zwaar, het duurt te lang.",
+        "Nog even en ik pak in."
       ],
       "Koster": [
-        "Gevraagd om rust, maar niemand luistert."
+        "Gevraagd om rust, maar niemand luistert.",
+        "Weer de klok, weer de trap.",
+        "Mijn knieën kunnen niet meer."
       ],
       "Waard": [
-        "Mijn bier is koud, maar het smaakt niet goed.",
-        "Mijn been zit pijn, maar ik zeg niets."
+        "Mijn been doet pijn, maar ik zeg niets.",
+        "Ga toch naar huis, het is laat!",
+        "Ik schenk niet meer vanavond."
       ],
       "Dienstmeid": [
-        "Ik heb zin om te slapen, maar moet blijven.",
-        "Mijn nek pijnigt me van de lange dag."
+        "Ik wil slapen, maar ik moet blijven.",
+        "Mijn nek doet zeer van de lange dag.",
+        "Nog één kamer, dan ben ik klaar."
       ],
       "Boerin": [
-        "Ik heb geen kracht, dat weet ik."
+        "Ik heb geen kracht meer, dat weet ik.",
+        "De koeien wachten niet op mij.",
+        "Niemand helpt, ik doe het alleen."
       ],
       "Keuterboer": [
-        "Ik heb geen kracht meer voor het werk."
+        "Ik heb geen kracht meer voor het werk.",
+        "Het land is te zwaar voor één man.",
+        "Wat helpt het allemaal?"
       ],
       "Bakker": [
-        "Mijn hart is te zwaar voor mijn schouders."
+        "Om drie uur op, en nog steeds bezig.",
+        "Mijn hart is te zwaar voor mijn schouders.",
+        "Wie nu nog brood wil, komt morgen maar."
       ],
       "Pottenbakker": [
-        "Ik ben door de zware dag geslagen."
+        "Ik ben door de zware dag geslagen.",
+        "Mijn handen zijn rauw van de klei.",
+        "Geen kom meer vandaag."
       ],
       "Eierboerin": [
-        "Het is zwaar, zeg het me niet weer."
+        "Het is zwaar, zeg het me niet weer.",
+        "Mijn armen zijn lam van de manden.",
+        "Morgen blijf ik thuis."
       ],
       "Groenteboerin": [
-        "Ik ben alweer drie uren op de been.",
-        "God, laat me met rust."
+        "Ik ben alweer uren op de been.",
+        "God, laat me met rust.",
+        "Die kar duwt zichzelf niet naar huis."
       ],
       "Metselaar": [
-        "Ik heb geen zin om te werken vandaag.",
-        "De muur zit niet goed in elkaar."
+        "Ik heb geen zin meer, vandaag.",
+        "Die muur wordt nooit af.",
+        "Mijn handen zijn stuk van de kalk."
       ],
       "Poortwachter": [
+        "Mijn benen zijn stijf van het staan.",
+        "Wanneer komt de aflossing?",
         "Mijn handen trillen van kou en zorg."
       ],
       "Tolgaarder": [
-        "De nacht komt al, en ik ben nog hier."
+        "De nacht komt al, en ik ben nog hier.",
+        "Tellen, tellen, mijn ogen zijn op.",
+        "Laat ze maar door, ik ben moe."
       ],
       "Koopman": [
-        "De handel is zwaar, het werk is zwaar."
+        "De handel is zwaar, het reizen zwaarder.",
+        "Ik heb vandaag niets verdiend.",
+        "Morgen weer naar Zwolle, mijn rug."
       ],
       "Buurvrouw": [
-        "Ik ben bijna uitgeput, het is duidelijk."
+        "Ik ben uitgeput, dat ziet ge toch.",
+        "Laat me nu eens zitten.",
+        "Altijd moet ik voor de buren klaarstaan."
       ],
       "Huisvrouw": [
-        "Geen vrede in de huishouding."
+        "Geen vrede in dit huis.",
+        "Koken, wassen, poetsen, en nooit klaar.",
+        "Ga allemaal maar slapen."
       ],
       "Tuinvrouw": [
-        "Mijn handen zitten in de modder."
+        "Mijn handen zitten in de modder.",
+        "Mijn rug wil niet meer bukken.",
+        "Het onkruid wint het van mij."
       ],
       "Varkenshoeder": [
-        "De varkens lopen langzaam, het werk is zwaar."
+        "De varkens lopen langzaam, het werk is zwaar.",
+        "Ik ruik naar varken, de hele dag.",
+        "Laat ze maar lopen, ik zit."
       ],
       "Veerman": [
-        "De IJssel weet geen genade vandaag."
+        "De IJssel kent geen genade vandaag.",
+        "Heen en weer, mijn armen zijn op.",
+        "Na deze tocht leg ik aan."
       ],
       "Visvrouw": [
-        "Ik haat de wind, hij stoot me weg."
+        "Ik haat de wind, hij duwt me weg.",
+        "Mijn handen ruiken nog naar vis in mijn slaap.",
+        "Wie nu nog vis wil, is te laat."
+      ],
+      "Pastoor": [
+        "Nog een mis, en dan rust ik.",
+        "Mijn schaapjes maken me moe.",
+        "Heer, geef mij geduld en slaap."
+      ],
+      "Weduwe": [
+        "Ik ben te oud voor dit werk.",
+        "Alles moet ik alleen doen.",
+        "Laat me toch zitten."
+      ],
+      "Boer": [
+        "Van zon tot zon, en wat krijg ik ervoor?",
+        "Mijn rug is krom van het land.",
+        "Morgen weer, en overmorgen weer."
+      ],
+      "Molenaar": [
+        "De wieken draaien, en ik draai mee tot ik val.",
+        "Meelstof in mijn ogen, de hele dag.",
+        "Laat de boeren maar wachten."
+      ],
+      "Kaasboer": [
+        "Die kaas weegt zwaarder elke dag.",
+        "Ik sta hier al sinds de vroegte.",
+        "Koop of ga, ik ben moe."
+      ],
+      "Timmerman": [
+        "Mijn zaag is bot, en ik ben het ook.",
+        "Nog één balk, en dan niets meer.",
+        "Wie dit huis wil, bouwt het zelf."
+      ],
+      "Knecht": [
+        "Nog een vracht? Doe het zelf!",
+        "Mijn schouders zijn rauw.",
+        "Ik ben geen paard."
       ]
     },
     "gewoon": {

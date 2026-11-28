@@ -2255,8 +2255,9 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       die combinaties opnieuw laten maken met meer kandidaten (`--rollen X --sleutels honger`).
       *(Deels 2026-11-28: honger, koud en blij_wakker (de dunste) met de hand geschreven: 3 zinnen per beroep voor alle 29
       beroepen + _algemeen (270 zinnen; goede oude zinnen behouden, kromme eruit zoals "Geef me een brood, ik ben honger",
-      kou-zin "Stenen vallen met een zware klank"). Bank laadt in het spel: 629 zinnen. Nog dun: boos_wakker, boos_moe,
-      bang, eenzaam, verveeld (veel 1 zin).)*
+      kou-zin "Stenen vallen met een zware klank"). Bank laadt in het spel: 629 zinnen. Daarna ook boos_wakker, boos_moe
+      en bang (3 per beroep, 270 zinnen; met 1535-kleur: wederdopers, Gelderse ruiters, pest in Zwolle, IJssel hoog).
+      Nog dun: eenzaam, verveeld, gewoon.)*
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
       zinnen eruit in `Config/EWZinnenBank.json` (`ew.ReloadGevoelensZinnen`).
 
