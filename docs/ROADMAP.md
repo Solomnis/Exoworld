@@ -478,19 +478,25 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       met een gat in de deel. Looptest: 15 m door de deeldeur naar binnen. Nog: inrichting (vee/stallen, haard, bedstee),
       NPC-boeren 's avonds binnen; de schaapskooi heeft nog een dichte botsingsdoos.
 **L — wereld:**
-- [ ] **L** Geen brug naar de Dikke Tinne en niemand woont/werkt er (28).
+- [x] **L** Geen brug naar de Dikke Tinne en niemand woont/werkt er (28).
       **Brug klaar 2026-11-28:** Brug_Kasteel (houten brug, 13,7 m) over de kasteelgracht in de poortas
       (build_hattem_bridges.py BRIDGES; kasteeleinde op de hoogte van het kasteelplein, zoals setup_hattem_castle.py dat
       bepaalt: 1,9 -> 4,1 m NAP, 16 %), met beschoeiing langs de gracht. Eerste versie lag 1,1 m onder de poortdrempel
       (je liep eronder door) -> opgelost. Looptest: 24 m in 7 s van de oever over de brug door de poort tot op het
-      binnenplein (z 344 -> 502). `docs/lookdev/kasteelbrug.jpg`. Nog: bewoners/werk in het kasteel (drost, knechten).
+      binnenplein (z 344 -> 502). `docs/lookdev/kasteelbrug.jpg`.
+      **Kasteelvolk klaar 2026-11-28** (setup_npcs.py `open_space_npcs`): Poortwachter_Kasteel (hellebaard, binnen de
+      poort, kijkt naar de brug, 5.30-21.30), Drost (bestuurt het kasteel: 's ochtends en 's middags op het plein, markt,
+      kerk) en Knecht_Hertog (loopt kasteel - kasteelbrug - markt - Dijkpoort, 's avonds de herberg); slapen in huizen
+      bij het kasteel (geen binnenkant). 38 NPC's. Wacht in beeld: `docs/lookdev/kasteelwacht.jpg`.
 - [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
       **(30) klaar 2026-11-28:** build_hattem_scatter.py `build_stad_bomen` kreeg een pleinronde: eik/beuk midden op open
       pleinen (>= 9 m tot een gebouw, meest open eerst, 22 m uit elkaar, niet op de markt/bij kerk/kasteel; eigen rng en
       de gewone rng teruggezet). 12 bomen erbij (stad_bomen 10 -> 22). Let op: een volledige herberekening verschuift
       ook alle andere categorieen (scatter.json was ouder dan de huidige huizen/bruggen) -> alleen de nieuwe stadsbomen
       in de bestaande scatter.json gezet; een boom midden op de markt eruit (kramen van market_layout staan niet in
-      blockout.json -> MARKT_RD). `docs/lookdev/plein_boom.jpg`. (29) ridders: nog open.
+      blockout.json -> MARKT_RD). `docs/lookdev/plein_boom.jpg`. (29) ridders: krijgsvolk van de hertog is er nu
+      (kasteelwacht met hellebaard, Knecht_Hertog; zie 28); harnas/helm hangt aan het "Kledingpakket 1500" (fase 3) ->
+      daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
@@ -507,6 +513,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       kelder van het Dijkpoort-bolwerk, 3+3 bij de bus van het Nieuwstadbolwerk (setup_cannons.py `munitie`). Getest:
       vuur -> laden geweigerd -> oprapen -> laden (kruit 4 -> 3) -> vuur. Nog: stapels in de kelder nafotograferen,
       laadanimatie, inslag.)*
+- [ ] **S** *(2026-11-28, kasteel)* Zinnen voor de Drost in de zinnenbank (nu _algemeen) en een gespreksprofiel; het
+      kasteel van binnen (zaal, wachtlokaal) zodat het kasteelvolk er kan slapen en eten.
 - [ ] **S** *(2026-11-28, handen)* Vingers per beweging: grijpen (hamer, bezem, kroes) vraagt een vuist, praten een open
       hand; nu overal dezelfde ontspannen kromming. ~~Ada van voren nakijken~~ (2026-11-28: Groenteboerin, rechterhand
       ontspannen gekromd, `docs/lookdev/handen_ada_voor.jpg`). Oude map `Saved/Kimodo/gebaar_zucht_v1` opruimen.
@@ -2674,6 +2682,8 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       pakketten (Motifect/Tavern); (3) per NPC opnemen met `ew.CamNPC` en beoordelen.
 - [ ] Protagonist: MetaHuman + eigen gezicht/leeftijd/littekens; haar en baard passend bij de tijd
 - [ ] **Kledingpakket 1500 (Blender):** hemd, wambuis, hozen, mantel, kap, schort, keurs,
+      *(2026-11-28, feedback 26-11 (29) "ik mis ridders": ook krijgsvolk: stormhoed/helm, borstkuras, maliënkraag voor
+      Poortwachter_Kasteel/Knecht_Hertog/poortwachters.)*
       leren schoenen. Lagen, naden, gebruikssporen. Chaos Cloth-simulatie
       *(aanpak, afgesproken met de gebruiker 2026-11-08):*
       1. patroon: platte lappen in Blender op maat van kleding uit 1535 (script);

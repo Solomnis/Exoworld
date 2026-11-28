@@ -573,6 +573,36 @@ def open_space_npcs(b, at, ground, stops, kerk, markt, gates, post):
             (12.0, home_bv, "Eten"), (16.0, kring[1], "Praten", praat(0, putwip)), (17.0, kerk, "Kerk"),
             (18.0, home_bv, "Slapen"))),
     ]
+    # kasteelvolk (2026-11-28, feedback 2026-11-26 (28) "niemand woont/werkt er" en (29) "ik mis ridders"): een wacht met
+    # hellebaard binnen de kasteelpoort, de drost (bestuurder namens de hertog van Gelre) en een krijgsknecht die tussen
+    # kasteel, kasteelbrug, markt en Dijkpoort loopt. Ridders in harnas wachten op het kledingpakket (fase 3); slapen
+    # doen ze in een huis vlakbij (het kasteel heeft nog geen binnenkant). Kasteel: blockout.json castle, lokaal +X = poort.
+    kc = b["castle"]["center"]
+    kyaw = b["castle"]["yaw_deg"]
+    k_wacht = local(kc, kyaw, 10.5, 1.2)                        # binnen de poortdoorgang, naast de as
+    k_poort_buiten = local(kc, kyaw, 34.0, 0.0)                 # oever voor de kasteelbrug
+    k_plein = local(kc, kyaw, 0.0, -2.0)
+    k_drost = local(kc, kyaw, -2.0, -4.5)
+    home_kw, home_dr, home_kk = near_home(kc, 0), near_home(kc, 1), near_home(kc, 2)
+    kwacht = {"held": HELD["Wacht"], "look": look(k_poort_buiten, 1.6)}
+    role_herberg = next(h["center"] for h in b["houses"] if h.get("role") == "herberg")
+    dijk_binnen = toward(gates["Dijkpoort"], markt, 14.0)
+    plan += [
+        ("Poortwachter_Kasteel", "Taro", stops(
+            (5.5, k_wacht, "Wacht", kwacht), (12.0, home_kw, "Eten"), (12.75, k_wacht, "Wacht", kwacht),
+            (21.5, home_kw, "Slapen"))),
+        ("Drost", "Taro", stops(
+            (6.0, home_dr, "Thuis"), (8.0, k_drost, "Praten", praat(0, k_plein)), (10.0, markt, "Markt"),
+            (11.0, k_drost, "Praten", praat(1, k_wacht)), (12.0, home_dr, "Eten"), (14.0, k_drost, "Praten", praat(2, k_plein)),
+            (17.0, kerk, "Kerk"), (18.0, home_dr, "Slapen"))),
+        ("Knecht_Hertog", "Taro", stops(
+            (5.5, home_kk, "Thuis"), (7.0, k_plein, "Praten", praat(0, k_wacht)), (8.0, k_poort_buiten, "Kijken",
+            {"anim": KIJKEN_ANIMS[0], "look": look(k_wacht, 1.6)}), (9.5, markt, "Markt"), (11.0, k_plein, "Praten",
+            praat(1, k_drost)), (12.0, home_kk, "Eten"), (13.0, dijk_binnen, "Kijken",
+            {"anim": KIJKEN_ANIMS[1], "look": look(markt, 1.6)}), (15.0, k_poort_buiten, "Kijken",
+            {"anim": KIJKEN_ANIMS[0], "look": look(k_wacht, 1.6)}), (17.0, k_plein, "Praten", praat(2, k_wacht)),
+            (19.0, role_herberg, "Drinken"), (21.0, home_kk, "Slapen"))),
+    ]
     extra = {"Smidsknecht": (12.5, kijk0, "Kijken", {**z, "anim": JUICHEN_ANIMS[0], "look": look(doel_mid, 1.0)}),
              "Koopman": (12.5, kijk1, "Kijken", {**z, "anim": JUICHEN_ANIMS[1], "look": look(doel_mid, 1.0)})}
     return plan, extra
