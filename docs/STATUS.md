@@ -1,7 +1,14 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-26 (sessie 45, nacht in /loop)
+**Laatst bijgewerkt:** 2026-11-28 (sessie 45, /loop)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-11-28
+- **Feedback 2026-11-26 afgerond** op wat op de gebruiker wacht na (slagboom Dijkpoort; ridders in harnas = kledingpakket).
+- **Kasteel de Dikke Tinne bereikbaar en bewoond:** brug over de kasteelgracht, Poortwachter_Kasteel, Drost, Knecht_Hertog.
+- **Handen natuurlijker:** ontspannen vingers in alle Kimodo-bewegingen. **Bomen op de pleinen** in de stad.
+- **Zinnenbank compleet:** 3 handgeschreven zinnen per beroep x gevoel (1054). Weergang-treden bij de Molentoren.
+- Open vragen aan de gebruiker: slagboom Dijkpoort; tempo/gevolgen/zichtbaarheid van honger en kou.
 
 ## Nieuw in sessie 45 (2026-11-25/26, nacht)
 - **Feedbackronde 2026-11-27 (bijna alles af):** huisje bolwerk (dak-UCX), bus bedienbaar + gedetailleerd (AEWCannon),

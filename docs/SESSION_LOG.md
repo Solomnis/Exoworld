@@ -4,6 +4,18 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
+- Huizen van binnen + automatische controles afgesloten (licht 6 restmeldingen = geen lek; smidse bewust open).
+- Bonenrek voller; weergang-treden bij de Molentoren (`setup_wall_steps.py`); hoftrap E2 nagelopen.
+- Handen: ontspannen vingerkromming in `bvh_to_fbx.py` (`curl_fingers`), alle Kimodo-bewegingen opnieuw geretarget.
+- Zinnenbank: alle 11 gevoelens x 29 beroepen 3 zinnen met de hand (1021 + 33 drost).
+- Kasteel: brug over de kasteelgracht (op de hoogte van het plein), kasteelvolk (wacht, drost, krijgsknecht).
+- Bomen op de pleinen (12, `build_stad_bomen`), alleen die categorie in scatter.json gezet.
+- Lessen: Blender 5 heeft gelaagde acties (f-curves via de channelbag); `setup_kimodo_retarget.py --force` zonder
+  `--only` botst op mappen met dezelfde bestandsnamen (gebaar_zucht_v1); `hattem_bridges.py --only` overschrijft het
+  hele .blend; scatter.json was ouder dan de invoer (volledige herberekening verschuift alles); ew.WalkTest-teleport
+  faalt als de capsule in de vloer zou komen (z te laag) -> dan staat de speler nog op de oude plek.
+
 ## 2026-11-28 — Sessie 45 (vervolg 35): verfijnronde (geld, smid-rekwisieten, honger/kou, kopen, schuurdeurtje, licht)
 - ew.Geld negatief; AltProps (pook/tang); EWPlayerNeeds; gekochte waar in de hand; schuurdeurtjes als AEWDoor;
   Lumen Skylight Leaking 0,05.
