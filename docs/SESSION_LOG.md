@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-28 — Sessie 45 (vervolg 35): verfijnronde (geld, smid-rekwisieten, honger/kou, kopen, schuurdeurtje, licht)
+- ew.Geld negatief; AltProps (pook/tang); EWPlayerNeeds; gekochte waar in de hand; schuurdeurtjes als AEWDoor;
+  Lumen Skylight Leaking 0,05.
+- Les: een zwart binnenbeeld kan van de camera komen (tegen de speler/een balk), niet van het licht: eerst kijken wat er
+  in beeld is voor je aan belichting/Lumen draait (r.Lumen.ScreenProbeGather.ScreenTraces leek te helpen, bleek ruis).
+
 ## 2026-11-27 — Sessie 45 (vervolg 34): tolcontrole Dijkpoort (feedback 26-11 (7))
 - `AEWTollCheck`: niet betaald + wacht aanwezig -> terug naar het hof met een roep van de wacht.
 

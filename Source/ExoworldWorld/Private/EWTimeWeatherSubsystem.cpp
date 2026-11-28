@@ -47,6 +47,8 @@ static TAutoConsoleVariable<float> CVarEWExposureMinEV(TEXT("ew.ExposureMinEV"),
 	TEXT("Ondergrens automatische belichting (EV100). Lager = lichtere nachten; maanlicht 'juist' belicht is ~-6. Gekozen 2026-11-04: -1,5 (-3 te licht, 0 bijna zwart)."));
 static TAutoConsoleVariable<float> CVarEWSunFogScatter(TEXT("ew.SunFogScatter"), 0.3f,
 	TEXT("VolumetricScatteringIntensity van de zon (standaard 1): hoe fel zonnestralen in de volumetrische mist oplichten. 0,3 (2026-11-27): binnen geen witte wolk meer bij deur/raam. Pas bij het (opnieuw) vinden van de zon."));
+static TAutoConsoleVariable<float> CVarEWSkyLeak(TEXT("ew.SkyLeak"), 0.05f,
+	TEXT("Lumen Skylight Leaking (0 = uit): hoeveel hemellicht in afgesloten ruimtes doorlekt (2026-11-28: donkere huizen met dichte deur)."));
 static TAutoConsoleVariable<float> CVarEWExposureMinEVDay(TEXT("ew.ExposureMinEVDag"), -3.f,
 	TEXT("Ondergrens automatische belichting overdag (EV100); tussen nacht en dag geleidelijk (Daglicht). Binnen in een huis overdag past het oog zich dan aan (2026-11-27)."));
 static TAutoConsoleVariable<float> CVarEWBloomIntensity(TEXT("ew.BloomIntensity"), 0.2f,
@@ -544,6 +546,10 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_AutoExposureSpeedUp = true;     S.AutoExposureSpeedUp = 3.5f;
 	S.bOverride_AutoExposureSpeedDown = true;   S.AutoExposureSpeedDown = 1.5f;
 	S.bOverride_BloomIntensity = true;          S.BloomIntensity = CVarEWBloomIntensity.GetValueOnGameThread();
+	// binnen bij een dichte deur en een klein raam kwam er in Lumen bijna geen licht (helderheid 5, ook met EV -5;
+	// feedback 2026-11-27 (11)): een beetje hemellicht 'lekt' binnen (Lumen Skylight Leaking), warm getint
+	S.bOverride_LumenSkylightLeaking = true;     S.LumenSkylightLeaking = CVarEWSkyLeak.GetValueOnGameThread();
+	S.bOverride_LumenSkylightLeakingTint = true; S.LumenSkylightLeakingTint = FLinearColor(1.f, 0.85f, 0.7f);
 	S.bOverride_BloomThreshold = true;          S.BloomThreshold = CVarEWBloomThreshold.GetValueOnGameThread();
 	S.bOverride_LensFlareIntensity = true;      S.LensFlareIntensity = CVarEWLensFlare.GetValueOnGameThread();
 	S.bOverride_LocalExposureHighlightContrastScale = true; S.LocalExposureHighlightContrastScale = CVarEWLocalExposureHighlight.GetValueOnGameThread();

@@ -491,6 +491,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       zinnen per profiel en zinnen die afhangen van tijd/weer/feiten.
 - [ ] **S** *(2026-11-27, belichting)* Oogaanpassing binnen/buiten nameten met de speler (niet met ew.Cam): na 3, 7 en
       15 s; nacht binnen met de haard.
+      *(Nagemeten 2026-11-28, huis bij (6159,-7417), 10 uur: in 4 van 6 runs bijna zwart (4-10, ook met EV -5 en met
+      Lumen-schermsporen uit), in 2 runs normaal (96-104, met de tafel in beeld). In de zwarte runs vult een egaal zwart
+      vlak de rechterhelft = de volgcamera tegen de speler/een balk geduwd; de belichting stelt zich daarop in. Dus: niet
+      de belichting maar de camera binnen (zie "binnen botst de derde-persoonscamera tegen balken" bij (10/11)) ->
+      dat punt eerst. Wel toegevoegd: Lumen Skylight Leaking 0,05 warm getint (`ew.SkyLeak`, 96 -> 104;
+      `docs/lookdev/binnen_skyleak_ab.jpg`). Andere huis (6931,-7861) 88-97, straat 46, 's nachts bij de haard 109.)*
 - [ ] **S** *(2026-11-26, ochtendtest routes)* Vaste vastlopers, ook zonder eigen routes: tolgaarder start op 7 m hoogte
       (geen navmesh, 70x "geen pad"), poortwachter Hoenwaard vindt geen pad naar zijn wachtplek (5339,-12342), koster
       blijft 35 m voor de kerk stilstaan, weduwe komt haar huis niet uit voor Kopen ("staat stil tijdens het lopen").
