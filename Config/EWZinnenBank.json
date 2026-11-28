@@ -417,194 +417,306 @@
     },
     "eenzaam": {
       "_algemeen": [
-        "Geen hand, geen oog, geen woord in de stad.",
-        "De zon is weg, en niemand roept."
+        "Niemand vraagt hoe het met mij gaat.",
+        "Al die mensen, en ik ken er geen.",
+        "Het is stil om mij heen."
       ],
       "Smidsknecht": [
-        "Ik ben hier alleen.",
-        "Niemand weet wat ik voel."
+        "Mijn moeder woont ver, in Heerde.",
+        "Niemand weet wat ik voel.",
+        "De andere jongens lachen om mij."
       ],
       "Marktvrouw": [
-        "De mensen lachen, maar houden zich verre."
+        "De mensen lachen, maar blijven op afstand.",
+        "Iedereen koopt, niemand praat.",
+        "Was mijn zuster hier maar."
       ],
       "Koster": [
         "Ik ben hier, maar niemand ziet me.",
-        "Mijn stem is verloren in de steen."
+        "Mijn stem verdwijnt in de stenen.",
+        "In de toren ben ik alleen met de klok."
       ],
       "Pastoor": [
-        "Geen oog op de straat, geen stem in de kerk."
+        "Een herder zonder schapen, zo voel ik mij.",
+        "Zelfs de koster praat niet met mij.",
+        "Ik bid alleen, de kerk is leeg."
       ],
       "Waard": [
-        "Iedereen lacht, maar niemand weet waarom.",
-        "Ik zit hier, maar niemand ziet hoe ik zit."
+        "Iedereen lacht, maar niemand met mij.",
+        "Als de herberg sluit, ben ik alleen.",
+        "Een waard heeft klanten, geen vrienden."
       ],
       "Weduwe": [
         "Het is stil, en dat doet pijn.",
         "Ik zit alleen, als een oude boom.",
-        "De dag is koud, ook in mijn hart."
+        "Ik dek nog altijd twee borden."
       ],
       "Dienstmeid": [
         "Mijn hart is leeg, want niemand luistert.",
-        "Iedereen glimlacht, maar ik zit stil."
+        "Mijn familie woont op het land.",
+        "Ik ben er alleen om te werken."
       ],
       "Boer": [
-        "Mijn hond is weg, mijn zoon is weg."
+        "Mijn zoon is naar Holland gegaan.",
+        "Op het land praat ge met de koeien.",
+        "Niemand komt meer op ons erf."
       ],
       "Keuterboer": [
-        "Mijn handen zijn leeg, ook als ik werk."
+        "Mijn hut staat ver van alles.",
+        "Mijn handen zijn leeg, ook als ik werk.",
+        "Niemand groet een arme man."
       ],
       "Bakker": [
-        "Ik ben hier, maar niemand ziet me."
+        "Iedereen wil brood, niemand een praatje.",
+        "Ik werk als de stad slaapt.",
+        "Mijn knecht is weggelopen."
       ],
       "Molenaar": [
+        "Op de molen zie ik iedereen, maar niemand ziet mij.",
+        "Alleen de wind praat met mij.",
         "De wereld draait, maar ik sta stil."
       ],
       "Pottenbakker": [
         "Niemand hoort mijn stem in de straat.",
-        "De nacht is lang, en ik ben alleen."
+        "De nacht is lang, en ik ben alleen.",
+        "Mijn draaischijf is mijn enige maat."
       ],
       "Kaasboer": [
-        "De markt is leeg, geen stem in de regen."
+        "Ik kom van buiten, ze kennen me niet.",
+        "Een vreemde blijft een vreemde, hier.",
+        "Niemand vraagt naar mijn land."
       ],
       "Eierboerin": [
-        "Geen klant komt bij de markt.",
-        "De zon straalt, maar niemand ziet."
+        "Geen klant komt bij mijn kraam.",
+        "Ik ken niemand in de stad.",
+        "Na de markt ga ik weer alleen naar huis."
       ],
       "Groenteboerin": [
-        "Zij zien me, maar spreken niets.",
-        "Geen klant, geen grijns, alleen mijn zaden."
+        "Ze zien me, maar ze zeggen niets.",
+        "Geen klant, geen praatje, alleen mijn kool.",
+        "Iedereen heeft haast."
       ],
       "Metselaar": [
-        "De kalk zit me in de mond, zeg ik."
+        "Ik kom uit Deventer, hier ken ik niemand.",
+        "Op de steiger praat geen mens.",
+        "Mijn vrouw is ver, in een andere stad."
       ],
       "Timmerman": [
-        "Ik ben hier, maar niemand spreekt met me.",
-        "Het werk is gedaan, maar niemand weet het."
+        "Ik ben hier, maar niemand praat met mij.",
+        "Het werk is gedaan, maar niemand ziet het.",
+        "Een gezel zonder meester, zo ben ik."
       ],
       "Poortwachter": [
-        "Ik zit hier als een vreemde.",
-        "De stad ziet me niet."
+        "Ik sta hier als een vreemde.",
+        "Iedereen loopt voorbij, niemand blijft.",
+        "De nachtwacht is lang alleen."
       ],
       "Tolgaarder": [
-        "Ik zit hier alleen, geen stem te horen."
+        "Niemand houdt van de tolgaarder.",
+        "Ik zit hier alleen, geen stem te horen.",
+        "Ze groeten mij alleen met hun beurs."
       ],
       "Koopman": [
-        "Mijn geld is leeg, mijn ziel is leeg."
+        "Mijn familie zit in Kampen.",
+        "Handel geeft geld, geen vrienden.",
+        "In elke stad ben ik een vreemde."
       ],
       "Knecht": [
-        "Geen woord, geen glimlach, niemand ziet me."
+        "Geen woord, geen glimlach, niemand ziet me.",
+        "Ik slaap in de schuur, alleen.",
+        "Wie mist een knecht?"
       ],
       "Buurvrouw": [
         "Geen stem in de straat, alleen stilte.",
-        "Ik weet wat jullie denken, maar jullie spreken niet."
+        "De buren zijn naar de markt, zonder mij.",
+        "Vroeger kwam er meer volk over de vloer."
       ],
       "Huisvrouw": [
-        "Ik kook, was en zorg voor de kinderen.",
-        "Het lichaam werkt, maar de ziel zit stil."
+        "Ik kook, was en zorg, en niemand ziet het.",
+        "Mijn man praat alleen in de herberg.",
+        "Een vriendin zou ik willen hebben."
       ],
       "Tuinvrouw": [
-        "Geen stem, geen lach, alleen de vogels die vrolijk zijn."
+        "Alleen de vogels zingen voor mij.",
+        "Mijn tuin is mijn gezelschap.",
+        "Niemand komt hier achter de muur."
       ],
       "Varkenshoeder": [
-        "Mijn varkens zitten stil, niemand hoort ze."
+        "Mijn varkens zijn mijn enige vrienden.",
+        "Niemand wil naast mij staan.",
+        "In het bos ben ik altijd alleen."
       ],
       "Veerman": [
-        "Ik zet de mensen over, maar niemand hoort me."
+        "Ik zet ze over, maar niemand praat met mij.",
+        "De rivier is mijn enige buur.",
+        "Aan de overkant wacht niemand op mij."
       ],
       "Visvrouw": [
-        "De mensen staren, maar geen van hen spreekt met me.",
-        "Mijn vis is koud, maar mijn ziel is kouder."
+        "De mensen staren, maar spreken niet met mij.",
+        "Iedereen houdt zijn neus dicht bij mij.",
+        "Mijn man is op het water, al weken."
+      ],
+      "Smid": [
+        "Sinds mijn vrouw dood is, eet ik alleen.",
+        "Het aambeeld is mijn enige gezelschap.",
+        "De knecht praat niet, en ik ook niet."
+      ],
+      "Boerin": [
+        "De dagen zijn lang zonder buren.",
+        "Mijn dochter is getrouwd, ver weg.",
+        "Ik praat tegen de kippen, wat moet ik anders."
       ]
     },
     "verveeld": {
       "_algemeen": [
         "Elke dag is hetzelfde.",
-        "Wat is er nu veranderd?"
+        "Wanneer gebeurt er eens iets?",
+        "Was het maar kermis."
       ],
       "Smid": [
-        "Elke dag is hetzelfde, dat weet ik.",
-        "Geen nieuwe klant, geen nieuwe dag.",
+        "Elke dag hoefijzers, altijd hoefijzers.",
+        "Geen nieuwe klant, geen nieuw werk.",
         "Het ligt stil, het ligt te stil."
       ],
       "Smidsknecht": [
-        "Geen rust, geen kalmte, alleen het werk."
+        "Blazen, blazen, altijd blazen.",
+        "Wanneer mag ik eens iets anders doen?",
+        "Kolen sjouwen, de hele dag."
       ],
       "Marktvrouw": [
         "Elke dag is het hetzelfde, dat weet ik.",
-        "De wereld draait, maar ik zit stil.",
-        "Ik kijk naar de mensen, ze zijn ook hetzelfde."
+        "Dezelfde gezichten, dezelfde praat.",
+        "Was het maar jaarmarkt."
       ],
       "Koster": [
-        "Het geloof is geen plezier, dat weet ik.",
-        "De zondag is ook niet anders."
+        "Luiden, vegen, luiden, vegen.",
+        "De zondag is ook niet anders.",
+        "Elke dag dezelfde trap op."
       ],
       "Waard": [
-        "De zon staat op, maar het is weer dezelfde dag."
+        "De zon staat op, en het is weer dezelfde dag.",
+        "Altijd dezelfde zuipers aan de tap.",
+        "Vertel eens iets nieuws, vreemdeling."
       ],
       "Dienstmeid": [
-        "De tijd gleed langs me, zonder een spoor."
+        "De tijd glijdt langs me, zonder spoor.",
+        "Schrobben, wassen, schrobben.",
+        "Zondag is mijn enige vrije middag."
       ],
       "Boer": [
-        "Wat is dit dan, een dag als alle andere?",
-        "Voor mij is niets anders dan het land."
+        "Een dag als alle andere.",
+        "Ploegen, zaaien, wachten.",
+        "Voor mij is er niets dan het land."
       ],
       "Boerin": [
-        "Voor mij is het altijd hetzelfde."
+        "Voor mij is het altijd hetzelfde.",
+        "Melken, karnen, melken.",
+        "Was er maar eens bruiloft in het dorp."
       ],
       "Keuterboer": [
-        "Mijn dag is net als de vorige.",
-        "Ik zit met mijn neus in de aarde."
+        "Mijn dag is als de vorige.",
+        "Ik zit met mijn neus in de aarde.",
+        "Niets nieuws onder de zon."
       ],
       "Bakker": [
-        "Het werk is zwaar, maar ik moet door."
+        "Kneden, bakken, kneden.",
+        "Altijd hetzelfde roggebrood.",
+        "Mag ik eens een krentenbrood bakken?"
       ],
       "Molenaar": [
-        "Elke dag is als de vorige."
+        "Elke dag is als de vorige.",
+        "Malen en wachten op wind.",
+        "Ik tel de omwentelingen van de wieken."
       ],
       "Pottenbakker": [
-        "Geen nieuwe vorm, geen nieuwe klank.",
-        "Elke dag, hetzelfde werk, hetzelfde zweet."
+        "Geen nieuwe vorm, geen nieuw werk.",
+        "Weer een kruik, en nog een kruik.",
+        "Elke dag hetzelfde werk, hetzelfde zweet."
       ],
       "Kaasboer": [
-        "Mijn kaas smelt al in de zon.",
-        "Wat is er veranderd in deze tijd?"
+        "Wachten op klanten, de hele dag.",
+        "Wat is er veranderd in deze tijd?",
+        "Mijn kaas rijpt sneller dan de dag gaat."
       ],
       "Groenteboerin": [
-        "Wat is het werk, als het nooit voorbij is?"
+        "Wat is werk, als het nooit voorbij is?",
+        "Kolen, rapen, kolen.",
+        "Ik heb alle munten al drie keer geteld."
       ],
       "Poortwachter": [
-        "Zeg geen woord, ik zit al te lang hier.",
-        "Het lijkt alsof ik nooit wegkom."
+        "Ik sta hier al zo lang.",
+        "Het lijkt of ik nooit wegkom.",
+        "Niemand komt, niemand gaat."
       ],
       "Tolgaarder": [
-        "De dag is net de vorige."
+        "De dag is als de vorige.",
+        "Duit, duit, duit.",
+        "Wanneer komt er eens een koets voorbij?"
       ],
       "Koopman": [
-        "Geen nieuwe klant, geen nieuwe klant."
+        "Geen schip, geen handel, geen nieuws.",
+        "Wachten op de schuit uit Zwolle.",
+        "Ik tel mijn balen voor de derde keer."
       ],
       "Knecht": [
         "De dag is net zo lang als de vorige.",
-        "Ik weet niet meer wat ik moet doen."
+        "Sjouwen, en nog eens sjouwen.",
+        "Wanneer is het zondag?"
       ],
       "Buurvrouw": [
-        "Vandaag is alles weer hetzelfde, geen verschil.",
-        "Ik zeg niets, want alles is al gezegd."
+        "Vandaag is alles weer hetzelfde.",
+        "Ik zeg niets, want alles is al gezegd.",
+        "Is er nog nieuws uit de stad?"
       ],
       "Huisvrouw": [
         "Mijn handen zijn zwaar van de was.",
-        "Wat is dat, een dag, een week, een leven?"
+        "Een dag, een week, een leven, allemaal hetzelfde.",
+        "Koken en wassen, wassen en koken."
       ],
       "Tuinvrouw": [
-        "Het is weer dezelfde dag, geen ander leven."
+        "Het is weer dezelfde dag.",
+        "Wieden en water geven.",
+        "Ik wacht tot de bonen groeien."
       ],
       "Varkenshoeder": [
-        "De eikels wachten al lang."
+        "De varkens vreten, ik kijk.",
+        "De eikels wachten al lang.",
+        "Ik heb alle bomen al geteld."
       ],
       "Veerman": [
-        "Elke dag is het hetzelfde, geen wending."
+        "Heen en weer, heen en weer.",
+        "Elke dag hetzelfde water.",
+        "Wachten op wie er over wil."
       ],
       "Visvrouw": [
-        "Hoe vaak is het al weer zo?"
+        "Hoe vaak is het al zo geweest?",
+        "Vis schoonmaken, vis verkopen.",
+        "Weer bot, weer snoek, weer paling."
+      ],
+      "Pastoor": [
+        "Dezelfde zonden in elke biecht.",
+        "Ik preek, en ze slapen.",
+        "Een nieuw boek zou ik willen lezen."
+      ],
+      "Weduwe": [
+        "De dagen zijn lang en leeg.",
+        "Ik tel de klokslagen.",
+        "Wat moet ik doen met al die tijd?"
+      ],
+      "Eierboerin": [
+        "Eieren tellen, eieren verkopen.",
+        "De dag duurt zo lang op de markt.",
+        "Niets te doen tot de volgende klant."
+      ],
+      "Metselaar": [
+        "Steen op steen, de hele dag.",
+        "Deze muur lijkt nooit af.",
+        "Een kerk bouwen, dat zou wat zijn."
+      ],
+      "Timmerman": [
+        "Weer een kozijn, weer een deur.",
+        "Zagen, schaven, zagen.",
+        "Ik wil eens een schip bouwen."
       ]
     },
     "bang": {

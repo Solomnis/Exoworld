@@ -2257,7 +2257,7 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       beroepen + _algemeen (270 zinnen; goede oude zinnen behouden, kromme eruit zoals "Geef me een brood, ik ben honger",
       kou-zin "Stenen vallen met een zware klank"). Bank laadt in het spel: 629 zinnen. Daarna ook boos_wakker, boos_moe
       en bang (3 per beroep, 270 zinnen; met 1535-kleur: wederdopers, Gelderse ruiters, pest in Zwolle, IJssel hoog).
-      Nog dun: eenzaam, verveeld, gewoon.)*
+      Ook eenzaam en verveeld (3 per beroep, 180 zinnen); bank nu 852 zinnen. Nog dun: gewoon, blij_rustig, moe.)*
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
       zinnen eruit in `Config/EWZinnenBank.json` (`ew.ReloadGevoelensZinnen`).
 
