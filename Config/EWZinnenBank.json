@@ -151,6 +151,11 @@
         "Heen en weer, en nog geen hap gehad.",
         "Op het water krijgt ge honger.",
         "Wie overzet, mag wel een stuk brood brengen."
+      ],
+      "Drost": [
+        "Zelfs een drost moet eten, zegt mijn maag.",
+        "Is de tafel in de zaal al gedekt?",
+        "Na de rekeningen een stuk wild, dat heb ik verdiend."
       ]
     },
     "moe": {
@@ -303,6 +308,11 @@
         "Ik zit hier al sinds de dageraad.",
         "Mijn ogen vallen dicht.",
         "Nog een uur, dan sluit de poort."
+      ],
+      "Drost": [
+        "Brieven van de hertog, de hele dag.",
+        "Recht spreken maakt een mens moe.",
+        "Morgen weer de schepenen, God helpe mij."
       ]
     },
     "koud": {
@@ -455,6 +465,11 @@
         "De vorst heeft de bonen gepakt.",
         "Mijn rug is stijf van de kou.",
         "In de schuur is het droog, daar wacht ik."
+      ],
+      "Drost": [
+        "Die dikke muren houden de kou beter vast dan de warmte.",
+        "Leg nog een blok op het vuur in de zaal.",
+        "Mijn bontmantel had ik moeten meenemen."
       ]
     },
     "eenzaam": {
@@ -607,6 +622,11 @@
         "De dagen zijn lang zonder buren.",
         "Mijn dochter is getrouwd, ver weg.",
         "Ik praat tegen de kippen, wat moet ik anders."
+      ],
+      "Drost": [
+        "Een drost heeft dienaren, geen vrienden.",
+        "De hertog is ver, en ik zit hier alleen.",
+        "Niemand spreekt vrijuit tegen de drost."
       ]
     },
     "verveeld": {
@@ -759,6 +779,11 @@
         "Weer een kozijn, weer een deur.",
         "Zagen, schaven, zagen.",
         "Ik wil eens een schip bouwen."
+      ],
+      "Drost": [
+        "Weer een geschil over een sloot.",
+        "Pacht innen, pacht tellen.",
+        "Wanneer komt er eens bericht uit Arnhem?"
       ]
     },
     "bang": {
@@ -911,6 +936,11 @@
         "Met al dat geld aan de poort slaap ik slecht.",
         "Die man keek naar mijn kist.",
         "Als ze mij beroven, betaal ik het zelf."
+      ],
+      "Drost": [
+        "Ze zeggen dat de Bourgondiërs weer oprukken.",
+        "Als de wederdopers de stad innemen, wat dan?",
+        "Laat de wacht vannacht dubbel staan."
       ]
     },
     "blij_rustig": {
@@ -1058,6 +1088,11 @@
         "Kalm water, een rustige dag.",
         "De zon op de rivier, wat wil ge meer?",
         "Iedereen is veilig overgezet."
+      ],
+      "Drost": [
+        "De stad is rustig, de hertog zal tevreden zijn.",
+        "De pachten zijn binnen, God zij dank.",
+        "Een goede dag voor het huis van Gelre."
       ]
     },
     "boos_wakker": {
@@ -1210,6 +1245,11 @@
         "Wachten, ik vaar pas als de pont vol is!",
         "Niet zo duwen op mijn veer!",
         "Wie niet betaalt, zwemt maar."
+      ],
+      "Drost": [
+        "Wie heeft de tol ontdoken? Ik wil namen!",
+        "De schepenen doen weer wat ze willen.",
+        "Zeg de hertog dat zijn drost niet slaapt."
       ]
     },
     "boos_moe": {
@@ -1362,6 +1402,11 @@
         "Nog een vracht? Doe het zelf!",
         "Mijn schouders zijn rauw.",
         "Ik ben geen paard."
+      ],
+      "Drost": [
+        "Laat me met rust, ik heb genoeg gehoord.",
+        "Nog één klacht en ik sluit de poort.",
+        "Morgen, alles morgen."
       ]
     },
     "gewoon": {
@@ -1514,6 +1559,11 @@
         "De kruiden moeten nog geplukt.",
         "Het onkruid groeit harder dan de bonen.",
         "Mooi weer voor de tuin."
+      ],
+      "Drost": [
+        "Goeiedag. Gaat alles goed in de stad?",
+        "De hertog van Gelre groet u.",
+        "Is de pacht van dit kwartaal al betaald?"
       ]
     },
     "blij_wakker": {
@@ -1666,6 +1716,11 @@
         "De zeug heeft geworpen, acht biggen!",
         "De varkens knorren tevreden.",
         "Mooi weer om buiten te zijn."
+      ],
+      "Drost": [
+        "Goeiedag, burgers van Hattem!",
+        "Vandaag spreek ik recht, en eerlijk ook.",
+        "Er is goed nieuws uit Arnhem!"
       ]
     },
     "antwoord_blij": {

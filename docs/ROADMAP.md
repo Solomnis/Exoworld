@@ -515,6 +515,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       laadanimatie, inslag.)*
 - [ ] **S** *(2026-11-28, kasteel)* Zinnen voor de Drost in de zinnenbank (nu _algemeen) en een gespreksprofiel; het
       kasteel van binnen (zaal, wachtlokaal) zodat het kasteelvolk er kan slapen en eten.
+      *(Zinnen klaar 2026-11-28: 33 drost-zinnen (pacht, schepenen, brieven uit Arnhem, wederdopers); in het spel: "Is de
+      pacht van dit kwartaal al betaald?". Knecht_Hertog gebruikt de knechtzinnen, Poortwachter_Kasteel die van de
+      poortwachter. Nog: gespreksprofiel, kasteel van binnen.)*
 - [ ] **S** *(2026-11-28, handen)* Vingers per beweging: grijpen (hamer, bezem, kroes) vraagt een vuist, praten een open
       hand; nu overal dezelfde ontspannen kromming. ~~Ada van voren nakijken~~ (2026-11-28: Groenteboerin, rechterhand
       ontspannen gekromd, `docs/lookdev/handen_ada_voor.jpg`). Oude map `Saved/Kimodo/gebaar_zucht_v1` opruimen.
