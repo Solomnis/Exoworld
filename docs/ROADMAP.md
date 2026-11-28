@@ -452,12 +452,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       bedstee + NavLink; bewoonde huizen krijgen altijd een bedstee (zijmuur als de achtermuur een deur heeft). Bij het
       nalopen bleek de achterdeurregel (13) te ruim (zijdeuren telden mee: 75 bedsteden weg) -> alleen deuren in de
       achtermuur. Nagefotografeerd; (42) ramen binnen, (44) voordeur en (45) zon door de muur ook bevestigd opgelost.
-- [ ] **M** Gewassen van de boeren zijn minimaal (51); de boeren kunnen niet in hun huis (52: boerderijen hol maken,
+- [x] **M** Gewassen van de boeren zijn minimaal (51); de boeren kunnen niet in hun huis (52: boerderijen hol maken,
       deur + NavLink).
       2026-11-27 (51): `Tools/Terrain/add_moestuin.py` voegt aan de bestaande erven een tweede rij bedden (36) en een rek
       stokbonen (26) toe, alleen op vrije plekken. (build_hattem_gehuchten.py opnieuw draaien verschoof een boerderij,
       omdat de erven op de veranderde hoogtekaart/wegen opnieuw gezocht worden -> teruggezet, niet meer blind draaien.)
       Nog: bonenrek oogt kaal van ver (meer/groter blad).
+      **Bonenrek klaar 2026-11-28:** erf_1535.py `bonenstokken`: blad 8-12 cm (was 4-6) om de 2 rankpunten (was 3), meer
+      peulen; 50k driehoeken. Op ooghoogte nagefotografeerd (`docs/lookdev/bonenrek_v2.jpg`): dichte groene zuilen.
       **(52) klaar 2026-11-27:** hattem_farm.py: deeldeuren open naar binnen (geen middenstijl, lage drempel), hol dak
       (twee dakschilden + kap boven het wolfeind; v1 had een plat "plafond" op 1,4 m), lemen vloer, botsing als wanden
       met een gat in de deel. Looptest: 15 m door de deeldeur naar binnen. Nog: inrichting (vee/stallen, haard, bedstee),

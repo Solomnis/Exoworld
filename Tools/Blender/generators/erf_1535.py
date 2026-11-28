@@ -1233,15 +1233,16 @@ def bonenstokken():
             th = t0 + 5 * TAU * f
             pts.append(p0 + d * dist + (s_ * math.cos(th) + u_ * math.sin(th)) * 0.028)
         a.add("MI_Kruid", mk.tube(pts, 0.004, 4), "zacht")
-        for k in range(2, n + 1, 3):
+        # 2026-11-28 (feedback 2026-11-26 (51) "bonenrek oogt kaal"): blad 8-12 cm (was 4-6) en om de 2 punten (was 3)
+        for k in range(2, n + 1, 2):
             p = pts[k]
             for j in range(3):                                                                   # drietallig blad
                 ang = rng.uniform(0, TAU)
-                leaf = blob((0, 0, 0), rng.uniform(0.04, 0.06), 0.032, 0.003, seg=6, rings=4, amp=0.1, seed=k + j)
-                off = V(math.cos(ang), math.sin(ang), 0) * 0.05
+                leaf = blob((0, 0, 0), rng.uniform(0.08, 0.12), 0.06, 0.003, seg=6, rings=4, amp=0.12, seed=k + j)
+                off = V(math.cos(ang), math.sin(ang), 0) * rng.uniform(0.07, 0.11)
                 xf(leaf, p + off, rz=ang, ry=rng.uniform(-0.6, 0.3), rx=rng.uniform(-0.4, 0.4))
                 a.add("MI_Kool", leaf, "zacht")
-            if k % 9 == 2:                                                                       # peul
+            if k % 6 == 2:                                                                       # peul
                 pod = blob((0, 0, 0), 0.006, 0.008, 0.06, seg=6, rings=5, seed=k)
                 xf(pod, p + V(0, 0, -0.07), ry=rng.uniform(-0.2, 0.2))
                 a.add("MI_Kool", pod, "zacht")
