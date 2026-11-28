@@ -521,7 +521,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       SM_Prop_Smidstang (props_1535.py), setup_npcs.py `SMID_ALT_PROPS`; gevolgd: blaasbalg lege handen, afkoelen tang,
       hameren weer hamer (`docs/lookdev/smid_rekwisiet_per_lus.jpg`). De tang staat rechtop i.p.v. naar de bak (offset per
       rekwisiet). Nog: haard + blaasbalg in de smidse, vonken.)*
-- [ ] **S** *(2026-11-27, haard)* Stoofpot in de ketel zichtbaar lager naarmate er gegeten wordt; Cold/Hunger van de
+- [x] **S** *(2026-11-27, haard)* Stoofpot in de ketel zichtbaar lager naarmate er gegeten wordt; Cold/Hunger van de
       speler laten oplopen (kou buiten, honger in de tijd) zodat warmen/eten iets doet.
       *(v1 klaar 2026-11-28: EWPlayerNeeds.cpp. Honger 0 -> 100 in 16 speluren; kou buiten 's nachts (+8/u) en in de
       regen (+30/u), binnen -15/u, binnen 3 m van EW_Warmte -60/u; boven 60 herstelt het uithoudingsvermogen trager (tot
@@ -2253,6 +2253,10 @@ De lookdev-mijlpaal: één klein gebied dat er AAA uitziet.
       *(klaar: concretere opdracht (waren, prijzen, drukte), 3 van 15 gekozen, bv. "Wat koopt ge? Ik heb weinig geld.")*
 - [ ] **S** *(2026-11-26, zinnenbank)* Sommige beroep x gevoel hebben 0-1 zinnen (honger en blij_wakker het dunst):
       die combinaties opnieuw laten maken met meer kandidaten (`--rollen X --sleutels honger`).
+      *(Deels 2026-11-28: honger, koud en blij_wakker (de dunste) met de hand geschreven: 3 zinnen per beroep voor alle 29
+      beroepen + _algemeen (270 zinnen; goede oude zinnen behouden, kromme eruit zoals "Geef me een brood, ik ben honger",
+      kou-zin "Stenen vallen met een zware klank"). Bank laadt in het spel: 629 zinnen. Nog dun: boos_wakker, boos_moe,
+      bang, eenzaam, verveeld (veel 1 zin).)*
 - [ ] **S** *(2026-11-26, zinnenbank)* Speeltest door de gebruiker: klinken de zinnen goed in het spel? Afgekeurde
       zinnen eruit in `Config/EWZinnenBank.json` (`ew.ReloadGevoelensZinnen`).
 
