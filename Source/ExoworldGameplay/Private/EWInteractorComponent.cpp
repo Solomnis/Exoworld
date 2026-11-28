@@ -506,7 +506,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 				const float StartZ = Pawn->GetActorLocation().Z;
 				// "updown": 3,3 s omhoog (voorbij het begin van de tweede klimcyclus), dan omlaag tot eraf
 				const bool bUpDown = Args.Num() > 1 && Args[1] == TEXT("updown");
-				World->GetTimerManager().SetTimer(*InputTimer, FTimerDelegate::CreateLambda([WeakPC, WeakLadder, Elapsed, InputTimer, World, StartZ, bUpDown]()
+				// tweede argument een getal: zo lang omhoog klimmen (2026-11-28, hoge muurladders: 5,8 m duurt ~15 s)
+				const float ClimbSecs = Args.Num() > 1 && Args[1].IsNumeric() ? FCString::Atof(*Args[1]) : 6.f;
+				World->GetTimerManager().SetTimer(*InputTimer, FTimerDelegate::CreateLambda([WeakPC, WeakLadder, Elapsed, InputTimer, World, StartZ, bUpDown, ClimbSecs]()
 				{
 					const float Before = *Elapsed;
 					*Elapsed += 0.02f;
@@ -517,7 +519,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 						World->GetTimerManager().ClearTimer(*InputTimer);
 						return;
 					}
-					if (*Elapsed < (bUpDown ? 9.f : 6.f) && WeakLadder.IsValid() && WeakLadder->IsOnLadder())
+					if (*Elapsed < (bUpDown ? 9.f : ClimbSecs) && WeakLadder.IsValid() && WeakLadder->IsOnLadder())
 					{
 						WeakLadder->HandleMoveInput(0.f, bUpDown && *Elapsed > 3.3f ? -1.f : 1.f);
 					}
@@ -531,7 +533,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestInteractCommand(
 							Controller->ConsoleCommand(TEXT("HighResShot 1"));
 						}
 					}
-					if (*Elapsed > 8.f)
+					if (*Elapsed > FMath::Max(8.f, ClimbSecs + 3.f))
 					{
 						UE_LOG(LogExoworld, Display, TEXT("ew.TestInteract ladder klaar: %.0f cm gestegen, staat op %s"), Climber->GetActorLocation().Z - StartZ,
 							*Climber->GetActorLocation().ToCompactString());

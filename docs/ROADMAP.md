@@ -1149,11 +1149,17 @@ Doel: een schoon C++-project, een werkende pipeline en een meetbare basis.
             onderbroken van s 834 tot 872 (eindpijlers tegen het kasteel, `castle_cuts` in walls.json).
             Getest met `Tools/Scripts/weergang_routes.py` (6 routes, 1,05 km, via de torentrappen): alle muurdelen
             van eind tot eind gelopen, elk punt binnen 25 cm van de verwachte hoogte. `docs/lookdev/weergang_rond_spel.jpg`.*
-      - [ ] Later: het muurdeel Slotpoort -> kasteel (s 791-834) heeft geen toren en is dus niet bereikbaar (trap of
+      - [x] Later: het muurdeel Slotpoort -> kasteel (s 791-834) heeft geen toren en is dus niet bereikbaar (trap of
             toegang via het kasteel).
+            *2026-11-28: ladder (AEWLadder, 5,97 m) tegen de binnenkant bij s 813, voor een pijler
+            (`Tools/Unreal/setup_wall_ladders.py`). Twee fouten gevonden: (1) bij < 10 fps viel de ladderinvoer tussen
+            twee beelden weg (venster 0,1 s) -> klimmer bleef halverwege hangen; nu max(0,1 s, 2 beelden)
+            (EWLadderComponent). (2) ladder 25 cm van de pijler = muur 72 cm voor de capsule, het grijpen zoekt binnen 70
+            -> 10 cm. `ew.TestInteract <naam> <seconden>` klimt nu zo lang. Getest: 618 cm omhoog, bovenaan gegrepen en
+            opgetrokken, staat op de weergang. `docs/lookdev/muurladder_boven.jpg`.*
       - [ ] Later: weergang door de poortgebouwen heen (deuren in de poorttorens), nu loopt hij daar dood.
       - [ ] Later: ladder naar de bovenste balklagen (8,6 / 11,4 m; `AEWLadder` kan nu alleen van onderaf), kasteel:
-            brug, valhek en weergangtrap.
+            ~~brug~~ (2026-11-28), valhek en weergangtrap.
 - [x] *(toegevoegd 2026-11-08)* **Marktpotten en waterput** zijn open vormen (doorkijk) -> dicht maken
 #### Feedback gebruiker 2026-11-08 (`Feedback/8-11-2026/`, 13 screenshots + BugIt-posities in `Saved/BugIt/`)
 *Posities (BugItGo X Y Z) staan per screenshot in `Feedback/8-11-2026/_STATUS.txt`; daar ook de stand per punt.*

@@ -149,9 +149,12 @@ void UEWLadderComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 	}
 
 	// invoer: alleen als hij deze frame (of net) nog gegeven werd
-	const float Input = GetWorld()->GetTimeSeconds() - LastInputTime < 0.1f ? InputForward : 0.f;
+	// venster van 0,1 s, maar minstens twee beelden (2026-11-28: bij < 10 fps viel de invoer tussen twee beelden weg en
+	// bleef de klimmer halverwege een hoge muurladder hangen)
+	const float InputWindow = FMath::Max(0.1f, 2.f * DeltaTime);
+	const float Input = GetWorld()->GetTimeSeconds() - LastInputTime < InputWindow ? InputForward : 0.f;
 	const float Direction = Input > 0.3f ? 1.f : (Input < -0.3f ? -1.f : 0.f);
-	const bool bInputActive = GetWorld()->GetTimeSeconds() - LastInputTime < 0.1f;
+	const bool bInputActive = GetWorld()->GetTimeSeconds() - LastInputTime < InputWindow;
 	const float Step = DeltaTime * (bInputActive && bInputFast ? FastClimbSpeed : ClimbSpeed);
 
 	if (Direction < 0.f && Progress <= KINDA_SMALL_NUMBER)
