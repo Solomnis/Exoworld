@@ -659,9 +659,12 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       elleboog meer naar buiten/omlaag; vergelijken met referentiefoto's/schilderijen van iemand met een fakkel.
       **Klaar 2026-11-28:** EWTorchComponent HandTarget (38, -26, 15) -> (20, -36, 8): fakkel opzij naast het lichaam,
       elleboog omlaag, vlam naast het hoofd i.p.v. ervoor. Voor/na zelfde camera: `docs/lookdev/fakkel_arm_voor_na.jpg`.
-- [ ] **M** *(2026-11-25, fakkel)* Lichtsterkte nameten: de nachtopname v1 lijkt minder warm verlicht dan v0; vaste
+- [x] **M** *(2026-11-25, fakkel)* Lichtsterkte nameten: de nachtopname v1 lijkt minder warm verlicht dan v0; vaste
       camera, zelfde plek, `ew.Torch` aan/uit, gemiddelde helderheid van de grond meten (fotorealistisch: echte fakkel
       ~100 lm).
+      **Nagemeten 2026-11-28:** Markt 21.30 uur, vaste camera 5 m schuin boven de speler, grond rond de speler (midden-onder
+      van het beeld): fakkel aan RGB (115, 75, 55) = warm oranje, uit (9, 9, 9). Warm genoeg, geen aanpassing nodig
+      (LightIntensity 30, kleur ~2100 K). `docs/lookdev/fakkel_licht_aan_uit.jpg`.
 - [ ] **M** *(2026-11-25, huizen binnen)* Testcamera's op "de voorkant" (yaw_deg + front) stonden bij 2 van 3 huizen voor
       een gevel zonder deur: hattem_houses.py draait sommige huizen (c.flip, bereikbare achterkant). Voor opnames de echte
       deurplek uit huizen_kit.json/c.doors_g halen (bv. een `ew.CamHouse <id>`-commando dat naar de deur kijkt).
