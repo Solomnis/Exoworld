@@ -158,7 +158,7 @@ agentbestanden afgesproken (`.mcp.json` kan geen mappen per agent afschermen; da
 ### Feedback van de gebruiker 2026-11-27 (16 screenshots, `Saved/Feedback/2026-11-27/lijst.md`) — na de lopende punten
 Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
 **H:**
-- [ ] **H** Deuren open en dicht kunnen doen (4, 6, 8, 13): **standaard dicht**, alleen open als iemand (speler of NPC)
+- [x] **H** Deuren open en dicht kunnen doen (4, 6, 8, 13): **standaard dicht**, alleen open als iemand (speler of NPC)
       naar binnen of buiten wil; ook achterdeuren en de deurtjes in de poort. -> deurblad als EWDoor-achtig onderdeel
       van de bouwset (scharnier, open/dicht, botsing alleen dicht), NPC's openen bij hun NavLink. Vervangt de huidige
       "voordeuren 92 graden open zonder botsing" (ew.KitDoorCollision).
@@ -394,7 +394,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [x] **M** Kramers blijven handgebaren maken terwijl ze niets zeggen (35): verkoop-lussen rustiger, gebaren alleen bij
       een praatje/klant. **Klaar 2026-11-27:** VERKOPEN_ANIMS = armen over elkaar + waren schikken (pak op/zet neer);
       praatgebaren alleen via MaybeServe/MaybeChat. Nagefotografeerd (Marktvrouw gevolgd).
-- [ ] **M** Smid: hij slaat in de lucht/op een ton, het aambeeld mist (37); hij is nooit klaar en doet alleen slaan (38):
+- [x] **M** Smid: hij slaat in de lucht/op een ton, het aambeeld mist (37); hij is nooit klaar en doet alleen slaan (38):
       werklus met meer stappen (vuur oprakelen, blaasbalg, afkoelen in de bak, product wegleggen) en een eind.
       **(38) 2026-11-27:** vier nieuwe Kimodo-bewegingen (kimodo_prompts.json smid_blaasbalg/vuur/afkoelen/wegleggen,
       3 varianten elk, gekozen op voorbeeldstroken -> `docs/lookdev/kimodo_smid_vuur_varianten.jpg`); de smid wisselt
@@ -483,6 +483,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       laadanimatie, inslag.)*
 - [ ] **S** *(2026-11-27, deuren)* Het deurtje van het houtschuurtje bij het waakhuis en de tussendeuren binnen als AEWDoor;
       hijsdeuren op de verdieping.
+      *(2026-11-28: het H-punt "Deuren open en dicht" is afgevinkt - alle deuren uit de feedback werken; tussendeuren
+      (huizen hebben nog geen binnenwanden) en hijsdeuren (niet bereikbaar) blijven hier staan.)*
       *(Schuurdeurtje klaar 2026-11-28: opening in de kopse wand, los blad SM_Poort_Schuurdeurtje, bij alle 3 waakhuizen
       een AEWDoor (setup_hattem_gates.py `schuurdeurtjes`); dicht/open getest (`docs/lookdev/schuurdeurtje_dicht_open.jpg`).
       Scharnier staat aan de buitenkant (niet de huiskant zoals gepland) - oogt goed, zo gelaten.)*
