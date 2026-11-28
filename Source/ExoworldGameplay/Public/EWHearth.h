@@ -55,6 +55,10 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Haard")
 	TObjectPtr<UEWInteractableComponent> PotPoint;
 
+	/** De stoofpot in de ketel: een platte schijf die per portie zakt (leeg = weg). */
+	UPROPERTY(VisibleAnywhere, Category = "Haard")
+	TObjectPtr<class UStaticMeshComponent> Stew;
+
 	int32 Left = 4;
 	int32 FilledDay = -1;
 };

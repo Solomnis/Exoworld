@@ -492,6 +492,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       de helft); boven 70 een gedachte als ondertitel (max. eens per 90 s). `ew.Needs [honger kou]`, `ew.NeedsRate`.
       Getest: nacht + regen buiten 65/0 -> 69/9, bij de haard kou 0, gedachte bij 72, pot -> 32. ❓ Afstemmen: tempo,
       gevolgen (ziek worden? alleen trager?), en een zichtbare aanwijzing (HUD/rillen).)*
+      *(Stoofpot lager klaar 2026-11-28: AEWHearth legt een schijf stoofpot (engine-cilinder, MI_Leem) in de ketel die
+      van 70 naar 58 cm zakt per portie en bij leeg verdwijnt; ketel kreeg een bodem (props_1535.py). `ew.Haard kijk` =
+      camera boven de ketel. Vol/half/leeg: `docs/lookdev/stoofpot_vol_half_leeg.jpg` (bij vol stak de schijf een paar mm
+      door de 12-hoek -> 1,2 cm smaller, niet opnieuw van dichtbij bekeken).)*
 - [ ] **S** *(2026-11-27, praten)* Mond: echte visemen uit de tekst en het kaakbot (gezichts-AnimBP), ook op LOD1; meer
       zinnen per profiel en zinnen die afhangen van tijd/weer/feiten.
 - [ ] **S** *(2026-11-27, belichting)* Oogaanpassing binnen/buiten nameten met de speler (niet met ew.Cam): na 3, 7 en

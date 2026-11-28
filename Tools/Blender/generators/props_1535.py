@@ -706,9 +706,10 @@ def binnenhuis():
         a.add("MI_IJzer", bm_box(0.4, 0.42, -0.01, 0.01, 0.75, 1.82))                              # haal (ketting)
         a.add("MI_IJzer", lathe([(0.12, 0.55), (0.15, 0.62), (0.14, 0.72), (0.12, 0.75)], seg=12, cap_top=False,
                                 center=(0.41, 0.0, 0.0)), "keep")                                 # ketel
-        # inhoud (feedback 26 "ik kijk door de lege pot heen": de ketel was een open schil zonder binnenkant)
-        a.add("MI_Leem", lathe([(0.0001, 0.70), (0.128, 0.70), (0.13, 0.66)], seg=12, cap_bottom=False,
-                               center=(0.41, 0.0, 0.0)), "keep")                                 # stoofpot
+        # bodem van de ketel (de inhoud legt AEWHearth erin: een schijf die per portie zakt, 2026-11-28; tot dan was de
+        # stoofpot een vast vlak op 0,70 m)
+        a.add("MI_IJzer", lathe([(0.0001, 0.56), (0.121, 0.56), (0.12, 0.55)], seg=12, cap_bottom=False,
+                                center=(0.41, 0.0, 0.0)), "keep")
         a.ucx(bm_box(0.0, 1.0, -1.0, 1.0, 0.0, 0.14))
         a.ucx(bm_box(0.0, 0.15, -0.75, 0.75, 0.0, 1.8))
         a.done(nanite=False)
