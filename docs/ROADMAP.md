@@ -302,7 +302,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       (10) nagekeken 2026-11-27: muur sluit zonder kier aan, de poort steekt voor de muur uit (schaduwrand, hoort zo) -> afgesloten.
 - [ ] **L** Weergang: treden van ~0,6 m bij twee hoeken aan de steile kant bij de Molentoren (s 49 en 97) en 0,4 m bij de
       Bolwerkstoren (prijs van de ketting zonder wiggen) -> traptreden in de weergang of een hellend hoekstuk.
-- [ ] **H** Huizen van binnen: bij de deuropening kijk je door de muur naar buiten (16); bij vakwerk/houten huizen loopt de
+- [x] **H** Huizen van binnen: bij de deuropening kijk je door de muur naar buiten (16); bij vakwerk/houten huizen loopt de
       muur door terwijl de deur open staat en kun je de deur niet dicht doen (19); scheve houten ramen/deuren laten een
       zwarte kier zien omdat de stenen opening recht is (20); een scheve deur met een blok ervoor (13); huis waar je niet
       in kunt (14); huis zonder voordeur (43); huis zonder ramen van binnen terwijl er buiten wel ramen zijn (41/42);
@@ -321,7 +321,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       **Lichtaudit 2026-11-28 (alle 195 huizen, na de nieuwe huizen-run):** nog 6 huizen met 1-18 van ~800 lijnen; in
       beeld gecontroleerd (`docs/audit/licht_2026-11-28_controle.jpg`): 006590 = meetpunt buiten het huis in een spleet
       tussen twee gevels (vals, zoals eerder), 006469 geen lek te zien, 006275 = zon door het bovenlicht van de deur
-      (echt). -> lichtlek afgesloten. Nog: 5 huizen zonder bouwset-deur, naad 006502.
+      (echt). -> lichtlek afgesloten. **Rest klaar 2026-11-28:** huizen zonder bouwset-deur = 12 weggelaten panden
+      (bestaan niet) + de smidse 006379 (open werkplaats, bewust zonder deur); naad 006502 om 11 en 16 uur nagekeken: de
+      lichte streep is zon door het raam op de dagkant, geen naad (`docs/lookdev/naad_006502_11u_16u.jpg`).
 - [x] **H** Licht binnen: de lichtinval klopt niet (17, 18) en er hangt iets als een rookwolk in huis (18/19: Lumen-
       vlekken / dichte mist binnen). -> Lumen-instellingen voor binnen, mist binnen uit, binnenmuren dikker (lichtlek).
       **Opgelost 2026-11-27 als bijeffect van (43):** de ramen waren van binnen dicht (alleen een nis), dus de kamers
