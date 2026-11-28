@@ -508,11 +508,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       *(Schuurdeurtje klaar 2026-11-28: opening in de kopse wand, los blad SM_Poort_Schuurdeurtje, bij alle 3 waakhuizen
       een AEWDoor (setup_hattem_gates.py `schuurdeurtjes`); dicht/open getest (`docs/lookdev/schuurdeurtje_dicht_open.jpg`).
       Scharnier staat aan de buitenkant (niet de huiskant zoals gepland) - oogt goed, zo gelaten.)*
-- [ ] **S** *(2026-11-27, trappen hof)* Trappen in het Dijkpoort-hof 1,1 m breed maken zodat de leuning kan botsen;
+- [x] **S** *(2026-11-27, trappen hof)* Trappen in het Dijkpoort-hof 1,1 m breed maken zodat de leuning kan botsen;
       loop E2 (naar 6,7) met een echte speler nalopen.
       *(1,1 m klaar 2026-11-28: STAIR_W 0,9 -> 1,1 (past nog, controles in stair_plan slagen); leuningen botsen nu op
       NW-A, NW-B en E2; op E1 niet (de muurboogpijlers steken de trap in: met botsende leuning klem na 1,7 m). Looptests:
       E1 6,0 m tot het bordes op 4,5, NW-A 5,4 m. `docs/lookdev/voorpoort_trappen_11m.jpg`. Nog: E2 nalopen.)*
+      *(E2 klaar 2026-11-28: vanaf het bordes in de oosthoek (5743, -12479) richting 177: in 1,3 s 6,6 m en 1,7 m omhoog;
+      in 4 s over het bovenbordes en de poortmuur door tot de NW-trap, nergens tegengehouden. `docs/lookdev/hof_trap_e2.jpg`.)*
 - [ ] **S** *(2026-11-27, smid)* Rekwisiet per werklus (pook bij vuur oprakelen, tang bij afkoelen), echte haard +
       blaasbalg in de smidse, vonken bij hameren.
       *(Rekwisiet per lus klaar 2026-11-28: `FEWRoutineStop::AltProps` (zelfde index als AltAnimations), SM_Prop_Pook en
