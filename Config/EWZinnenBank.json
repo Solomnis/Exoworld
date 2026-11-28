@@ -155,112 +155,154 @@
     },
     "moe": {
       "_algemeen": [
-        "Geen kracht meer, geen zin meer.",
-        "De zon is te hard, de dag te lang."
+        "Ik ben zo moe.",
+        "De dag is lang geweest.",
+        "Mijn bed roept mij."
       ],
       "Smid": [
-        "Zeg niets, ik heb geen kracht meer.",
-        "Ik ben uitgeput, maar ik ben nog hier."
+        "Mijn arm is lam van de hamer.",
+        "Ik ben op, maar ik ben er nog.",
+        "Morgen weer, nu niet meer."
       ],
       "Smidsknecht": [
-        "Mijn benen zeggen nee, maar ik moet blijven."
+        "Mijn benen zeggen nee, maar ik moet blijven.",
+        "Ik kan de blaasbalg haast niet meer trekken.",
+        "Mag ik even zitten, meester?"
       ],
       "Marktvrouw": [
-        "Mijn handen zijn zwaar van de groenten.",
-        "Geen kracht meer in mijn been."
+        "Mijn armen zijn zwaar van de manden.",
+        "Mijn voeten doen zeer van het staan.",
+        "Nog even, dan pak ik in."
       ],
       "Koster": [
-        "De wereld is stil, ik ben ook stil."
+        "Die trap wordt elke dag hoger.",
+        "Mijn oude benen.",
+        "Na het luiden ga ik zitten."
       ],
       "Pastoor": [
-        "Ik ben uitgeput en wil niet meer staan.",
-        "Ik wil niet meer aan de wereld denken."
+        "Ik ben moe en wil zitten.",
+        "Een lange dag in de dienst van de Heer.",
+        "Mijn knieën zijn stijf van het bidden."
       ],
       "Waard": [
-        "Mijn been zit stijf van het lopen.",
-        "Mijn ogen branden, ik moet slapen."
+        "Mijn benen zijn stijf van het lopen.",
+        "Mijn ogen branden, ik moet slapen.",
+        "Nog één ronde, dan sluit ik."
       ],
       "Weduwe": [
-        "Mijn lichaam vraagt om rust."
+        "Mijn lichaam vraagt om rust.",
+        "Ik word oud, dat merk ik.",
+        "Even zitten op de bank."
       ],
       "Dienstmeid": [
-        "Mijn benen zeggen nee, maar mijn hart zegt ja.",
-        "Gaat het gauw, dan ga ik liggen."
+        "Mijn benen zijn op.",
+        "Straks mag ik eindelijk liggen.",
+        "Nog één emmer, dan ben ik klaar."
       ],
       "Boer": [
-        "Ik ben te moe om te denken, laat me rust.",
-        "Mijn benen zeggen nee, ik heb genoeg."
+        "Ik ben te moe om te denken.",
+        "Ik heb genoeg gedaan vandaag.",
+        "Mijn rug is krom van het land."
       ],
       "Boerin": [
         "Laat me even rusten.",
-        "Ik ben al te lang op mijn been."
+        "Ik ben al zo lang op de been.",
+        "Na het melken ga ik naar bed."
       ],
       "Keuterboer": [
-        "Laat me in de schaduw zitten, ik ben te moe.",
-        "Ik ben uitgeput, ik heb geen kracht meer."
+        "Laat me in de schaduw zitten.",
+        "Ik heb geen kracht meer.",
+        "Het land is zwaar vandaag."
       ],
       "Bakker": [
-        "Mijn been trilt, maar ik moet staan."
+        "Om drie uur op, en nu nog op de been.",
+        "Ik val haast in slaap bij de oven.",
+        "Morgen weer vroeg."
       ],
       "Molenaar": [
-        "Ik wil niemand meer horen, ik wil alleen slapen.",
-        "Ik heb geen kracht meer voor het werk van vandaag."
+        "Ik wil alleen nog slapen.",
+        "Die zakken worden steeds zwaarder.",
+        "De wieken draaien, mijn hoofd ook."
       ],
       "Pottenbakker": [
-        "Morgen moet ik weer opstaan, maar ik wil niet.",
-        "Mijn handen zeggen me dat ik moet slapen."
+        "Mijn handen zeggen dat ik moet slapen.",
+        "Mijn rug van al dat buigen.",
+        "Morgen moet ik weer, maar nu niet."
       ],
       "Kaasboer": [
         "Laat me even rusten.",
-        "Mijn ogen zitten zwaar."
+        "Mijn ogen worden zwaar.",
+        "Die kaas weegt zwaarder dan vanochtend."
       ],
       "Eierboerin": [
-        "Mijn benen zeggen nee, ik moet liggen.",
-        "De dag is te lang, ik moet slapen."
+        "Mijn benen willen liggen.",
+        "De dag is te lang, ik moet slapen.",
+        "Het is een eind lopen naar huis."
       ],
       "Groenteboerin": [
-        "Ik wil niets meer eten, alleen slapen."
+        "Ik wil niets meer, alleen slapen.",
+        "Mijn armen zijn op van die kar.",
+        "Wat een lange dag."
       ],
       "Metselaar": [
-        "Mijn handen zitten vol stof en kalk.",
-        "De muren stijgen langzaam op."
+        "Mijn armen zijn op van al die stenen.",
+        "Ik voel elke steen in mijn rug.",
+        "Genoeg voor vandaag."
       ],
       "Timmerman": [
-        "De zaag knarret met elke snede.",
-        "Zucht, ik heb niets meer in me."
+        "Ik heb niets meer in me.",
+        "De zaag gaat steeds trager.",
+        "Mijn schouders doen zeer."
       ],
       "Poortwachter": [
-        "Ik wil niet meer zien, ik wil slapen.",
-        "Mijn ogen zijn zwaar, het is te laat."
+        "Mijn ogen zijn zwaar, het is laat.",
+        "Wanneer komt de aflossing?",
+        "Ik sta te slapen op mijn benen."
       ],
       "Koopman": [
         "Mijn ogen branden, ik moet naar bed.",
-        "De wereld is te groot, ik ben te moe."
+        "Reizen maakt een mens moe.",
+        "Morgen reken ik verder."
       ],
       "Knecht": [
-        "Mijn benen zeggen nee, maar ik moet door.",
-        "Het is te veel, het is te lang."
+        "Het is te veel, het is te lang.",
+        "Mijn benen willen niet meer.",
+        "Nog één vracht en ik val om."
       ],
       "Buurvrouw": [
-        "Ik wil niet, ik wil slapen.",
-        "Mijn benen zeggen nee, ik kan niet meer."
+        "Ik wil slapen.",
+        "Ik kan niet meer, mijn benen.",
+        "Wat een dag is het geweest."
       ],
       "Huisvrouw": [
         "God, laat me slapen.",
-        "Ik heb niets meer in me."
+        "Ik heb niets meer in me.",
+        "Als de kinderen slapen, ga ik ook."
       ],
       "Tuinvrouw": [
-        "Ik wil niet meer staan, ik wil slapen."
+        "Ik wil niet meer bukken.",
+        "Mijn rug zegt dat het genoeg is.",
+        "Morgen wied ik verder."
       ],
       "Varkenshoeder": [
-        "Het werk is gedaan, nu is het rust."
+        "Ik heb de hele dag achter die varkens aan gelopen.",
+        "Mijn klompen zijn zwaar.",
+        "Even zitten onder de eik."
       ],
       "Veerman": [
-        "Geen kracht meer, al is de zon op."
+        "Mijn armen zijn op van de boom.",
+        "Nog één overtocht, dan rust ik.",
+        "Het water wiegt me in slaap."
       ],
       "Visvrouw": [
-        "Mijn handen zijn zwaar van de vis.",
-        "Laat me met rust, ik heb geen kracht."
+        "Mijn armen zijn zwaar van de vis.",
+        "Laat me met rust, ik ben op.",
+        "Morgen weer om vier uur naar de rivier."
+      ],
+      "Tolgaarder": [
+        "Ik zit hier al sinds de dageraad.",
+        "Mijn ogen vallen dicht.",
+        "Nog een uur, dan sluit de poort."
       ]
     },
     "koud": {
@@ -873,107 +915,149 @@
     },
     "blij_rustig": {
       "_algemeen": [
-        "Het werk is gedaan, het leven is eenvoudig.",
-        "Het land is stil, het hart is rustig.",
+        "Het werk is gedaan, het is goed zo.",
+        "Wat een stille avond.",
         "De lucht is helder en het hart is licht."
       ],
       "Smid": [
         "Het is een goeie dag, dat zeg ik.",
-        "De klok klinkt zacht, het is rustig."
+        "Goed werk geleverd, nu een pijp.",
+        "Het vuur gloeit nog na, dat is fijn."
       ],
       "Smidsknecht": [
-        "God is met me in het werk."
+        "De meester was tevreden over mij.",
+        "Het vuur brandt rustig.",
+        "Even zitten, dat heb ik verdiend."
       ],
       "Marktvrouw": [
-        "Geen klacht, ik heb al genoeg.",
-        "De zon straalt warm op de markt."
+        "Geen klacht, ik heb genoeg verkocht.",
+        "De zon schijnt warm op de markt.",
+        "Een goede dag, al met al."
       ],
       "Koster": [
-        "De lucht is helder, dat ziet iedereen.",
-        "God is met me, dat zegt mijn ziel."
+        "De kerk is schoon en stil.",
+        "God is met me, dat zegt mijn ziel.",
+        "De klok heeft mooi geklonken."
       ],
       "Pastoor": [
-        "God is bij ons, dat zeg ik.",
-        "Mijn ziel is in rust, geen zorgen meer."
+        "Mijn ziel is in rust.",
+        "Een goede mis vandaag.",
+        "Vrede zij met u."
       ],
       "Waard": [
-        "Ik ken wie hier zit.",
+        "Iedereen zit tevreden aan zijn bier.",
         "Het is vrede hier.",
-        "Geen zorgen, dat is morgen."
+        "Geen zorgen, die zijn voor morgen."
       ],
       "Weduwe": [
         "Mijn hart is bij God, dat weet ik.",
-        "Het is een zware dag, maar nu is het rust."
+        "Het was een zware dag, maar nu is het rustig.",
+        "Een warme kom soep, dat doet goed."
       ],
       "Dienstmeid": [
-        "De dag is goed begonnen."
+        "De dag is goed begonnen.",
+        "Mevrouw was vandaag vriendelijk.",
+        "Alles is gedaan, nu even zitten."
       ],
       "Boer": [
         "Het werk is gedaan en het hart is rustig.",
-        "De nacht is koud, maar het hart is warm."
+        "Het koren staat er goed bij.",
+        "Wat een mooie avond op het land."
       ],
       "Boerin": [
-        "De zon schijnt en het ligt rustig in de moestuin."
+        "De zon schijnt en de moestuin staat er mooi bij.",
+        "De kinderen zijn gezond, God zij dank.",
+        "De koeien geven goed melk."
       ],
       "Keuterboer": [
-        "Het werk is gedaan en dat is genoeg.",
-        "Ik ben in de vrede van God."
+        "Het werk is gedaan, dat is genoeg.",
+        "Weinig, maar het is het mijne.",
+        "Ik ben tevreden met wat ik heb."
       ],
       "Bakker": [
-        "Mijn oven staat al warm.",
-        "Het werk is goed begonnen."
+        "Alles verkocht, tot de laatste kruimel.",
+        "Het werk is goed begonnen.",
+        "Een warme oven, een warm huis."
       ],
       "Molenaar": [
-        "Zonder schuld, zonder zorgen, zit ik hier.",
-        "De zon is warm, de wind is milder."
+        "Zonder zorgen zit ik hier.",
+        "De wind is mild en de molen draait.",
+        "De zakken staan klaar, het is goed."
       ],
       "Pottenbakker": [
         "Mijn kruiken staan op hun plaats.",
-        "Het is stil, het is goed."
+        "Het is stil, het is goed.",
+        "Een mooie kom, al zeg ik het zelf."
       ],
       "Kaasboer": [
-        "Mijn handen zijn vuil, maar dat is goed."
+        "Mijn handen zijn vuil, maar dat is goed.",
+        "Een goede markt vandaag.",
+        "Kaas en brood, wat wil een mens nog meer?"
       ],
       "Groenteboerin": [
-        "De zon glimt op mijn groente en mijn ziel is licht."
+        "De zon glimt op mijn groente.",
+        "Alles verkocht, mijn mand is licht.",
+        "Een goede dag op de markt."
       ],
       "Timmerman": [
-        "Mijn handen raken de balk net.",
-        "De dag is gedaan, geen klacht."
+        "De dag is gedaan, geen klacht.",
+        "Die deur hangt recht, mooi zo.",
+        "Goed hout, goed werk."
       ],
       "Poortwachter": [
-        "Geen vreemden aan de kant van de weg.",
-        "De zon loopt rustig over de toren."
+        "Geen vreemden op de weg.",
+        "De zon loopt rustig over de toren.",
+        "Een kalme wacht vandaag."
       ],
       "Tolgaarder": [
-        "Zonder zorgen, zonder ruzie."
+        "Zonder zorgen, zonder ruzie.",
+        "Iedereen heeft netjes betaald.",
+        "Een rustige dag aan de poort."
       ],
       "Koopman": [
-        "Mijn zaken liggen goed in Deventer.",
+        "Mijn zaken in Deventer staan goed.",
         "Mijn handel gaat vlot.",
         "Geen problemen vandaag, God zij geloofd."
       ],
       "Knecht": [
-        "Ik word niet gestoord, dat is goed.",
-        "Het is alles in orde."
+        "Niemand stoort me, dat is goed.",
+        "Alles is in orde.",
+        "Het werk zit erop."
       ],
       "Buurvrouw": [
-        "Alles is in zijn plek, zeg ik zelf."
+        "Alles staat op zijn plek.",
+        "Een rustige dag in de straat.",
+        "Iedereen is gezond, dat is wat telt."
       ],
       "Huisvrouw": [
         "De kinderen slapen en het huis is stil.",
-        "Ik heb gewassen en het is allemaal goed."
+        "De was is gedaan en het is allemaal goed.",
+        "Een warme haard en een vol bord."
       ],
       "Tuinvrouw": [
-        "Het werk is gedaan, en het is rustig."
+        "Het werk is gedaan, het is rustig.",
+        "De kruiden ruiken heerlijk.",
+        "Wat staat alles mooi in bloei."
       ],
       "Varkenshoeder": [
-        "De varkens lopen rustig, dat is goed.",
-        "De zon is helder, het is een goede dag."
+        "De varkens lopen rustig.",
+        "Een goede dag in het bos.",
+        "Alle varkens weer thuis."
       ],
       "Visvrouw": [
-        "Mijn vis is fris en ziet er goed uit.",
-        "De mensen lachen en kopen veel."
+        "Mijn vis is vers en ziet er goed uit.",
+        "De mensen kopen veel vandaag.",
+        "Een goede vangst, een goede dag."
+      ],
+      "Eierboerin": [
+        "Alle eieren heel thuisgebracht.",
+        "Een rustige dag, zo mag het.",
+        "De hennen zijn tevreden, en ik ook."
+      ],
+      "Veerman": [
+        "Kalm water, een rustige dag.",
+        "De zon op de rivier, wat wil ge meer?",
+        "Iedereen is veilig overgezet."
       ]
     },
     "boos_wakker": {
@@ -1282,91 +1366,154 @@
     },
     "gewoon": {
       "_algemeen": [
-        "De zon schijnt, maar het is koel.",
-        "De klok klinkt, maar het is nog niet laat."
+        "Goeiedag.",
+        "Het blijft droog vandaag, denk ik.",
+        "Er is weer volk op de been."
       ],
       "Smidsknecht": [
-        "De klok klinkt, het is tijd voor werk."
+        "De klok slaat, aan het werk.",
+        "Kolen halen, dan de blaasbalg.",
+        "De meester wil het vuur heet."
       ],
       "Marktvrouw": [
-        "De groente is koud, maar het is nog goed."
+        "Appels, peren, mooi fruit!",
+        "Het is vandaag rustig op de markt.",
+        "Twee duiten de schepel, niet meer."
       ],
       "Koster": [
-        "Zijn zegen is hier.",
-        "Gelukkig is het weer."
+        "Straks moet de klok geluid.",
+        "Ik ga de kandelaars poetsen.",
+        "De pastoor zoekt zijn brevier weer."
       ],
       "Pastoor": [
-        "Gaat het wel? Ik ben hier."
+        "God zegene u, mijn kind.",
+        "Komt ge zondag ter kerke?",
+        "De vesper begint straks."
       ],
       "Waard": [
-        "Mijn bier is koud, dat is goed.",
-        "Laat me even rustig zijn."
+        "Een kroes bier, vriend?",
+        "Het vat is pas aangestoken.",
+        "Vanavond is er hutspot."
       ],
       "Weduwe": [
-        "Mijn hart is zwaar, maar ik hou bij.",
-        "Ik ben niet boos, ik ben alleen."
+        "Ik ga naar de markt voor een stuk vis.",
+        "Mijn rug is stijf, maar het gaat.",
+        "Goeiedag, jongen."
       ],
       "Dienstmeid": [
-        "Ik hoor je, maar ik zeg niets."
+        "Ik moet naar de put voor water.",
+        "Mevrouw wil verse eieren.",
+        "Nog de vloer, dan de was."
       ],
       "Boer": [
-        "Mijn handen zitten vol stof van vandaag.",
-        "Geen tijd voor groet, het is al te vroeg."
+        "Het land is droog genoeg om te ploegen.",
+        "De koeien staan nog in de wei.",
+        "Morgen breng ik graan naar de molen."
       ],
       "Boerin": [
-        "Wat een zon, wat een dag.",
-        "Wat een vrede, wat een rust."
+        "De boter moet nog gekarnd.",
+        "De kippen hebben goed gelegd.",
+        "Ik ga zo de koeien melken."
       ],
       "Bakker": [
-        "Mijn oven is al warm geworden."
+        "Het roggebrood komt zo uit de oven.",
+        "Vers brood, wie wil er?",
+        "Morgen bak ik weer om vier uur."
       ],
       "Pottenbakker": [
-        "Goeie dag, ik ben hier."
+        "Nog tien kommen voor de waard.",
+        "De klei moet nog geknipt.",
+        "Straks gaat de oven aan."
       ],
       "Kaasboer": [
-        "Mijn zoon is thuis, het is goed.",
-        "Mijn hand is zwaar, maar ik loop door."
+        "Jonge kaas en oude kaas, wat zal het zijn?",
+        "Mijn kaas komt van de Veluwe.",
+        "Proeven mag."
       ],
       "Eierboerin": [
-        "Mijn eieren zijn nog warm van de kuip.",
-        "Vind je het koud, of is het gewoon?"
+        "Verse eieren, van vanochtend.",
+        "Een dozijn voor een stuiver.",
+        "Mijn hennen zijn goede leggers."
       ],
       "Groenteboerin": [
-        "Mijn groenten staan al in de schaduw."
+        "Kool, rapen, peen!",
+        "Het loof van deze peen is nog vers.",
+        "Wilt ge een bos uien?"
       ],
       "Metselaar": [
-        "Geen stem, geen lach, alleen het werk."
+        "Steen, kalk, en nog eens steen.",
+        "Deze muur moet voor de winter dicht.",
+        "Geef me die troffel eens aan."
       ],
       "Poortwachter": [
-        "Kijk goed, ik ben hier.",
-        "De wind is geen vriend."
+        "Goeiedag, reiziger.",
+        "Wie gaat daar?",
+        "Niets bijzonders aan de poort."
       ],
       "Tolgaarder": [
-        "Goeie dag, ik ben hier bij de poort."
+        "Een duit voor de weg, alstublieft.",
+        "Wat hebt ge op de kar?",
+        "De tol is voor de stad, niet voor mij."
       ],
       "Koopman": [
-        "Mijn handen zitten vol zout en laken."
+        "Laken uit Leiden, zout uit Zeeland.",
+        "De schuit uit Zwolle is laat.",
+        "Goede handel vandaag?"
       ],
       "Knecht": [
-        "Doe wat je moet, geen zeggenschap."
+        "Ik doe wat de baas zegt.",
+        "Nog een vracht naar de schuur.",
+        "Waar moet dit heen?"
       ],
       "Buurvrouw": [
-        "Ge loopt in de richting van de kerk.",
-        "Ge weet waar de kinderen spelen."
+        "Gaat ge ook naar de kerk?",
+        "De kinderen spelen weer bij de gracht.",
+        "Hebt ge de bakker al gezien?"
       ],
       "Huisvrouw": [
-        "Mijn hart is zwaar, maar ik loop verder."
+        "Ik moet nog naar de markt.",
+        "De pot staat op het vuur.",
+        "Morgen is het wasdag."
       ],
       "Varkenshoeder": [
-        "Mijn varkens zijn al weg bij de eikels."
+        "De varkens zijn al bij de eikels.",
+        "Hup, hup, doorlopen!",
+        "Vanavond gaan ze weer naar de stal."
       ],
       "Veerman": [
-        "Waar ga je heen?",
-        "De IJssel is te sterk."
+        "Waar moet ge heen?",
+        "Een duit voor de overtocht.",
+        "Het water staat hoog vandaag."
       ],
       "Visvrouw": [
-        "Ik verkoop vis, dat is mijn werk.",
-        "Geef me een vis, dan heb je een maaltijd."
+        "Verse vis uit de IJssel!",
+        "Bot, snoek en paling, wat zal het zijn?",
+        "Ik heb vis, dat is mijn werk."
+      ],
+      "Smid": [
+        "Het paard van de schout moet nieuwe ijzers.",
+        "Nog drie spijkers en dan een kroes bier.",
+        "Dat ijzer wordt een goede haak."
+      ],
+      "Keuterboer": [
+        "Het gaat zijn gang.",
+        "Mijn rapen staan er redelijk bij.",
+        "Eerst de sloot, dan de akker."
+      ],
+      "Molenaar": [
+        "De wind draait naar het westen.",
+        "Drie zakken koren voor de boer van de Dijk.",
+        "Het meel is fijn vandaag."
+      ],
+      "Timmerman": [
+        "Deze balk is eiken, die houdt honderd jaar.",
+        "Nog een pen en het staat.",
+        "Waar is mijn dissel gebleven?"
+      ],
+      "Tuinvrouw": [
+        "De kruiden moeten nog geplukt.",
+        "Het onkruid groeit harder dan de bonen.",
+        "Mooi weer voor de tuin."
       ]
     },
     "blij_wakker": {
