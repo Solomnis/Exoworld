@@ -250,7 +250,7 @@ Per punt: opmerking (nummer in lijst.md). Camera terugzetten met het `ew.Cam`-co
 ### Feedback van de gebruiker 2026-11-26 (52 screenshots, `Saved/Feedback/2026-11-26/lijst.md`) — eerst doen
 Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten met het `ew.Cam`-commando uit lijst.md.
 **Eerst (afspraak 2026-11-26, "hoe voorkomen we dit"):**
-- [ ] **H** Automatische controles: (a) ~~stadsmuur/poorten: lijnen langs de hele muur -> kieren en doorloopbare plekken~~
+- [x] **H** Automatische controles: (a) ~~stadsmuur/poorten: lijnen langs de hele muur -> kieren en doorloopbare plekken~~
       **klaar 2026-11-26**: `Tools/Unreal/audit_wall.py` -> docs/audit/muur_<datum>.md (23 -> 0 kieren); (b) ~~lichtlek per huis~~ **gebouwd 2026-11-26**: `Tools/Unreal/audit_light.py` -> docs/audit/licht_<datum>.md
       (punten binnen, lijnen in zonrichtingen, alleen punten die rondom door het eigen huis zijn ingesloten; `--only id`
       logt elk lek in huis-assen). Na correcties (kozijnhoogte, insluiting) **4 huizen met 1-3 lijnen**: kier dak/muur
@@ -267,6 +267,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       wasgoed: wand onder de lijn; (47) was de tufstenen poortvoet die dwars door de poortopening liep (ook visueel
       fout) -> nu onderbroken bij de doorgang. **Getest met `ew.WalkTest` (nieuw):** poort: 18,6 m vrij naar buiten;
       wasgoed: na 2,4 m tegengehouden; hoefstal dwars: tegengehouden (vrij lopen ter controle 300 cm/s).
+      **Afgesloten 2026-11-28:** opnieuw gedraaid na de feedbackronde: licht 6 restmeldingen (geen echte lekken, in beeld),
+      voorwerpen: alleen 28 stoofpotschijven (horen niet te botsen) en 1 van 152 schragentafels; deurloos alleen de smidse
+      (open werkplaats). `docs/audit/licht_2026-11-28.md`, `props_2026-11-28.md`.
 - **Testgereedschap 2026-11-27:** opnames ver van de speler misten gebouwen (World Partition laadt rond de camera,
   dat duurt 5-20 s; na `ew.Cam` + 3 s stond de Nieuwstadpoort er niet) en `HighResShot` via `GEngine->Exec` ving soms
   de editorviewport (het "extra beginbeeld" in elke reeks). Nieuw: `ew.ShotLoaded [max_s]` wacht op World Partition
