@@ -770,6 +770,137 @@
    ]
   },
   {
+   "id": "Brug_Kasteel",
+   "kind": "hout",
+   "asset": "SM_Brug_Kasteel",
+   "channel": "kasteelgracht",
+   "rd": [
+    201279.749,
+    498723.168
+   ],
+   "z": 3.004,
+   "yaw_rd": 214.019,
+   "length": 13.7,
+   "z_a": -1.094,
+   "z_b": 1.094,
+   "level": -1.304,
+   "city_end": "A",
+   "profile": [
+    [
+     -6.85,
+     -1.094
+    ],
+    [
+     -6.35,
+     -1.188
+    ],
+    [
+     -5.85,
+     -1.288
+    ],
+    [
+     -5.35,
+     -1.396
+    ],
+    [
+     -4.85,
+     -1.528
+    ],
+    [
+     -4.35,
+     -1.681
+    ],
+    [
+     -3.85,
+     -1.841
+    ],
+    [
+     -3.35,
+     -1.997
+    ],
+    [
+     -2.85,
+     -2.14
+    ],
+    [
+     -2.35,
+     -2.251
+    ],
+    [
+     -1.85,
+     -2.346
+    ],
+    [
+     -1.35,
+     -2.421
+    ],
+    [
+     -0.85,
+     -2.463
+    ],
+    [
+     -0.35,
+     -2.495
+    ],
+    [
+     0.15,
+     -2.494
+    ],
+    [
+     0.65,
+     -2.475
+    ],
+    [
+     1.15,
+     -2.431
+    ],
+    [
+     1.65,
+     -2.365
+    ],
+    [
+     2.15,
+     -2.286
+    ],
+    [
+     2.65,
+     -2.167
+    ],
+    [
+     3.15,
+     -2.036
+    ],
+    [
+     3.65,
+     -1.882
+    ],
+    [
+     4.15,
+     -1.716
+    ],
+    [
+     4.65,
+     -1.564
+    ],
+    [
+     5.15,
+     -1.432
+    ],
+    [
+     5.65,
+     -1.309
+    ],
+    [
+     6.15,
+     -1.213
+    ],
+    [
+     6.65,
+     -1.122
+    ]
+   ]
+  },
+  {
    "id": "Sluis_Dijkpoort",
    "kind": "sluis",
    "asset": "SM_Sluis_Dijkpoort",
@@ -798,7 +929,7 @@
     201485,
     498598
    ],
-   "z": 3.564,
+   "z": 3.563,
    "z_a": 1.014,
    "z_b": -1.014,
    "yaw_rd": 113.0,
@@ -806,9 +937,9 @@
    "pass_half": 3.0,
    "half_len": 2.6,
    "sill_half": 2.0,
-   "sill_z": -1.614,
-   "level_up": -1.864,
-   "level_down": -3.064,
+   "sill_z": -1.613,
+   "level_up": -1.863,
+   "level_down": -3.063,
    "note": "lokaal X = dek (dwars op de stroom), +Y = bovenstrooms (gracht), -Y = Streng"
   }
  ],
@@ -1412,6 +1543,126 @@
    "z": 0.5,
    "yaw_rd": 104.04,
    "bridge": "Brug_Hoenwaard"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_C",
+   "rd": [
+    201286.918,
+    498723.181
+   ],
+   "z": 1.7,
+   "yaw_rd": 124.02,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_B",
+   "rd": [
+    201289.073,
+    498719.81
+   ],
+   "z": 1.7,
+   "yaw_rd": 124.02,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m",
+   "rd": [
+    201291.228,
+    498716.439
+   ],
+   "z": 1.7,
+   "yaw_rd": 124.02,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m",
+   "rd": [
+    201282.525,
+    498729.868
+   ],
+   "z": 1.7,
+   "yaw_rd": 124.02,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_C",
+   "rd": [
+    201279.79,
+    498732.848
+   ],
+   "z": 1.7,
+   "yaw_rd": 124.02,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_B",
+   "rd": [
+    201277.469,
+    498736.107
+   ],
+   "z": 1.7,
+   "yaw_rd": 124.02,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_B",
+   "rd": [
+    201276.972,
+    498716.468
+   ],
+   "z": 1.7,
+   "yaw_rd": -55.98,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m",
+   "rd": [
+    201279.044,
+    498713.04
+   ],
+   "z": 1.7,
+   "yaw_rd": -55.98,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_C",
+   "rd": [
+    201281.282,
+    498709.725
+   ],
+   "z": 1.7,
+   "yaw_rd": -55.98,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_C",
+   "rd": [
+    201272.33,
+    498722.987
+   ],
+   "z": 1.7,
+   "yaw_rd": -55.98,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m_B",
+   "rd": [
+    201270.175,
+    498726.358
+   ],
+   "z": 1.7,
+   "yaw_rd": -55.98,
+   "bridge": "Brug_Kasteel"
+  },
+  {
+   "asset": "SM_Beschoeiing_4m",
+   "rd": [
+    201267.855,
+    498729.617
+   ],
+   "z": 1.7,
+   "yaw_rd": -55.98,
+   "bridge": "Brug_Kasteel"
   }
  ],
  "outworks": [
@@ -1482,12 +1733,12 @@
     201569.298,
     498778.877
    ],
-   "z": 2.479,
+   "z": 2.468,
    "yaw_rd": 212.005,
    "bridge": "Brug_Hoenwaard",
    "ground_range": [
-    2.48,
-    2.48
+    2.47,
+    2.47
    ]
   },
   {

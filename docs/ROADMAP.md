@@ -479,6 +479,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       NPC-boeren 's avonds binnen; de schaapskooi heeft nog een dichte botsingsdoos.
 **L — wereld:**
 - [ ] **L** Geen brug naar de Dikke Tinne en niemand woont/werkt er (28).
+      **Brug klaar 2026-11-28:** Brug_Kasteel (houten brug, 13,7 m) over de kasteelgracht in de poortas
+      (build_hattem_bridges.py BRIDGES; kasteeleinde op de hoogte van het kasteelplein, zoals setup_hattem_castle.py dat
+      bepaalt: 1,9 -> 4,1 m NAP, 16 %), met beschoeiing langs de gracht. Eerste versie lag 1,1 m onder de poortdrempel
+      (je liep eronder door) -> opgelost. Looptest: 24 m in 7 s van de oever over de brug door de poort tot op het
+      binnenplein (z 344 -> 502). `docs/lookdev/kasteelbrug.jpg`. Nog: bewoners/werk in het kasteel (drost, knechten).
 - [ ] **L** Ridders ontbreken (29); bomen in de stad ontbreken (30).
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*

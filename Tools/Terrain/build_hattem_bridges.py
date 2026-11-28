@@ -43,6 +43,10 @@ BRIDGES = [
     ("Brug_Dorppoort_Buiten", "hout", "buitengracht", (201053, 498805), (201168, 498800)),
     ("Brug_Nieuwstadpoort", "ophaal", "binnengracht", (201392, 498579), (201392, 498606)),
     ("Brug_Hoenwaard", "ophaal", "Streng", (201560, 498770), (201524, 498768)),
+    # 2026-11-28 (feedback 2026-11-26 (28) "er is geen brug naar het huis van de [hertog]"): houten brug over de
+    # kasteelgracht in de poortas van het kasteel (hattem_castle: poort op lokaal +X, yaw 35 graden); "stadskant" = de
+    # oever buiten de gracht, kant B = de poortdrempel van het kasteel
+    ("Brug_Kasteel", "hout", "kasteelgracht", (201279.5, 498723.0), (201300.0, 498738.0)),
 ]
 REVET_RANGE = 14.0          # m langs het kanaal aan weerszijden van een houten brug
 REVET_LEN = 4.0
@@ -130,6 +134,11 @@ for bid, kind, chan, near, city in BRIDGES:
     za, zb = ground(c[0] - ux * da, c[1] - uy * da), ground(c[0] + ux * db, c[1] + uy * db)
     if bid == "Brug_Dijkpoort":                             # stadskant op de oprit (hm.DIJK_RAMP), niet op de kaderand
         za = hm.dijk_ramp_z(dijk_local(c[0] - ux * da, c[1] - uy * da)[0])
+    if bid == "Brug_Kasteel":                               # kasteeleinde op de poortdrempel = plein van het kasteel
+        _c = _BO["castle"]                                  # (setup_hattem_castle.py: hoogste maaiveld van 9 punten)
+        _hx, _hy = _c["size"][0] / 2, _c["size"][1] / 2
+        zb = max(ground(_c["center"][0] + u, _c["center"][1] + v)
+                 for u in (-_hx * 0.5, 0.0, _hx * 0.5) for v in (-_hy * 0.5, 0.0, _hy * 0.5))
     zm = (za + zb) / 2
     prof = []
     x = -L / 2
