@@ -1,18 +1,26 @@
-# Metgezel: Nilufar (werknaam)
+# Metgezel: Talora
 
-**Stand:** 2026-11-30. De gebruiker wil een beeldschone metgezel uit de streek, die met Jeremy op pad gaat. De rest
-is een **voorstel**. Haar verhaal en quests komen in `docs/design/verhaal/`; dit document gaat vooral over haar
+**Stand:** 2026-11-30. De gebruiker wil een beeldschone metgezel uit de streek, die met Jeremy op pad gaat. **Gekozen door de gebruiker:** de naam
+Talora, romantiek, haar charme (zie §1) en MetaHuman. De rest is een **voorstel**. Haar verhaal en quests komen in `docs/design/verhaal/`; dit document gaat vooral over haar
 uiterlijk en de grenzen. Nog niets gebouwd. ❓ = keuze van de gebruiker.
 
 ## 1. Wie is ze? (voorstel)
-- **Nilufar**, 24 jaar, uit Shekaf (1535). De naam betekent waterlelie/blauwe lotus [1]: passend bij de waterstad en
-  naast Laleh (tulp). In een korte zoektocht is geen bekende metgezel met deze naam gevonden. Dat is geen volledige
+- **Talora**, 24 jaar, uit Shekaf (1535). Geen bekende Perzische naam: in het spel een familienaamtraditie (**fantasy**).
+  Een babynamensite noemt "ochtenddauw" en een Hebreeuwse/Midden-Oosterse herkomst [1]; dat is niet bevestigd en gebruiken
+  we niet als feit. In een korte zoektocht is geen bekende heldin met precies deze naam gevonden. Dat is geen volledige
   of juridische controle.
 - Waterwegkenner, kaartenmaakster en gids uit een familie van waterbeheerders. Goed met de boog. Geen krachten.
 - Slim, nieuwsgierig, droge humor, koppig. Ze vertrouwt haar eigen kaarten soms te veel. Ze heeft een eigen doel en
   maakt eigen keuzes. Geen prinses, uitverkorene, prijs of slachtoffer dat steeds gered moet worden.
 - Jeremy leest haar gedachten niet en neemt haar niet over zonder toestemming.
-- Romantiek ❓: advies = langzaam, wederzijds en optioneel. Vriendschap is een even volwaardige route.
+- **Charme (keuze gebruiker):** ze gebruikt haar charme en sensualiteit om mannen te verleiden, zodat ze doen wat zij
+  wil. **Tegen Jeremy is ze oprecht.** Uitwerking (voorstel): flirten, bluffen, afleiden en onderhandelen; een eigen
+  keuze en vaardigheid, geen magie en niet haar enige talent. Het werkt niet bij iedereen, kan mislukken en heeft
+  gevolgen. Alleen bij volwassenen; geen dwang, seks als betaling of expliciete scènes. Er is altijd een andere route.
+- **Romantiek: ja (keuze gebruiker).** Uitwerking (voorstel): langzaam en wederzijds, met echte keuzes; intieme momenten
+  met een fade-out. Wie vriendschap kiest, mist geen quests of beloningen.
+- **Thema (voorstel):** haar verleiding en zijn overnemen beïnvloeden allebei de wil van een ander. Daar spreken ze
+  elkaar op aan.
 
 ## 2. Wat vond en vindt men mooi?
 **Er bestaat niet één schoonheidsideaal voor een hele streek.** Dit zijn aanwijzingen, geen regels.
@@ -71,7 +79,9 @@ AI-invoer of MetaHuman-voorbeeld, en geen mix van herkenbare gezichten. Ook geen
   Romantische keuzes mag je niet eindeloos opnieuw proberen met het astrolabium: vertrouwensmomenten liggen vast.
 
 ## 6. Maken (later)
-1. Drie **eigen** gezichtsschetsen of MetaHuman-varianten op basis van §4, zonder foto van een actrice. De gebruiker kiest ❓.
+0. **Eerst nodig:** MetaHuman Creator Core Data (gratis, Epic Games Launcher: UE 5.8 > Opties). De editor (plugin
+   `MetaHumanCharacter`) is al geïnstalleerd en ingeschakeld; alleen `Content/Optional` ontbreekt (gecontroleerd 2026-11-30).
+1. Drie **eigen** MetaHuman-varianten op basis van §4, zonder foto van een actrice. De gebruiker kiest ❓.
 2. Controleer haar gezicht, naam en kleding op gelijkenis met actrices en bekende personages (onder anderen Farah,
    Elika, Tamina, Evelyn en Jasmine). Te herkenbaar = aanpassen. Laat ook iemand met kennis van de streek meekijken.
 3. MetaHuman met eigen Blender-kleding. Bekijk haar van dichtbij in middaglicht, schemer en kaarslicht, met emoties
@@ -81,7 +91,7 @@ AI-invoer of MetaHuman-voorbeeld, en geen mix van herkenbare gezichten. Ook geen
    terugdraaien.
 
 ## 7. Bronnen (via zoekresultaten, 2026-11-30; niet volledig gelezen)
-1. [Betekenis Niloufar/Nilufar](https://www.wikipedia.org/wiki/Niloufar_(disambiguation))
+1. [Talora op een babynamensite](https://www.momjunction.com/baby-names/talora/) (zwakke bron)
 2. [Smithsonian, Visual Poetry](https://asia-archive.si.edu/exhibition/gallery-guide-visual-poetry/)
 3. [Cambridge, Iranian Studies](https://www.cambridge.org/core/product/FE2D96497892B56A7C31514E9ECA5BEC);
    [museumcatalogus LACMA](https://collections.lacma.org/object/32752). De zoeksamenvatting koppelde niet elk kenmerk

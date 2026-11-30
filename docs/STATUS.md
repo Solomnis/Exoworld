@@ -10,8 +10,9 @@
   Motief van de schurk gekozen: de dood van zijn jeugdvriendin ongedaan maken.
 - **Agents:** onderzoek -> `docs/research/karavaanland/` (alle vier klaar en op hoofdlijnen nagelopen);
   nu bezig: verhaal/quests/script -> `docs/design/verhaal/`.
-- **Metgezel** (wens gebruiker): ontwerp van Nilufar (werknaam) in `docs/design/METGEZEL.md`; doorgegeven aan de schrijver.
-- Open vragen: romantiek met de metgezel (advies: optioneel); welke Lego Indiana Jones-locatie als sfeer; geldt de 10 m alleen bij het begin van een overname.
+- **Metgezel Talora** (gebruiker: naam, romantiek, charme, oprecht tegen Jeremy): `docs/design/METGEZEL.md`; schrijver weet het.
+- **MetaHuman:** editor staat klaar; **wacht op Core Data** (gebruiker zet het vinkje in de Epic-launcher). Daarna Talora maken.
+- Open vragen: welke Lego Indiana Jones-locatie als sfeer; geldt de 10 m alleen bij het begin van een overname.
 
 ## Nieuw 2026-11-28
 - **Feedback 2026-11-26 afgerond** op wat op de gebruiker wacht na (slagboom Dijkpoort; ridders in harnas = kledingpakket).

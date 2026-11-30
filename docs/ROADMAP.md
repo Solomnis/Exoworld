@@ -2996,9 +2996,13 @@ Het technische hart van het spel.
             niet allemaal exact te kloppen (fantasy)
       - [ ] *(2026-11-30, gebruiker; nu alvast met een agent)* **Verhaallijn met quests, gevechten en script** naar
             `docs/design/verhaal/`: origineel, films uit die omgeving alleen als inspiratie
-      - [ ] *(2026-11-30, gebruiker)* **Vaste metgezel uit de streek** (werknaam Nilufar; `docs/design/METGEZEL.md`): opvallend
+      - [ ] *(2026-11-30, gebruiker)* **Vaste metgezel uit de streek** (**Talora**, met romantiek; `docs/design/METGEZEL.md`): opvallend
             mooi, eigen gezicht (geen kopie van een actrice), eigen doel en keuzes. Verhaal nu alvast met de schrijver; later
             3 gezichtsvarianten ter keuze, MetaHuman + kleding en metgezel-AI (eerst op L_Proving_Flat)
+      - [ ] *(2026-11-30, gebruiker: MetaHuman-editor gebruiken, ook later voor NPC's en Jeremy; downloaden mag)*
+            **MetaHuman Creator Core Data** installeren (gratis; de editor zelf is er al). De gebruiker zet het vinkje in de
+            launcher (UE 5.8 > Opties). Daarna: `setup_player_metahuman.py` algemeen maken (naam als optie), drie
+            gezichtsvarianten van Talora ter keuze, later Jeremy en NPC's. Kosten meten (een MetaHuman-speler kostte ~1,7 ms GPU)
       - [ ] *(2026-11-30, gevonden bij het onderzoek, in de code nagelezen)* **Economie geschikt maken voor twee regio's**, vóór
             de bouw: (a) voorraad per regio (nu `Economie.<goed>`, dus gedeeld in één save; oude saves moeten blijven
             werken); (b) munt en oogsttijd per regio (nu `DA_Item_Stuiver` en één vaste oogsttijd)
