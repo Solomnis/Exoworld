@@ -3076,6 +3076,13 @@ Het technische hart van het spel.
             hoge-resolutietexturen. **Keuze gebruiker ❓**; B5 blijft in het spel tot die keuze. Daarna gericht bijwerken
             (ogen, wenkbrauwen, kaak) met `translate_face_landmarks`; een portret zegt niets over de diepte.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
+      - [ ] **Jeremy, stand 2026-11-30 (bezig):** `face_fit.py` werkt voor elk personage (controle met J0: 0,01 mm). J0
+            (Victor 0,6 + Orlando 0,4) is alleen de controle. **J1** (Kelvin 0,57 + Victor 0,30 + Orlando 0,12) past op de
+            punten iets beter (3,4 -> 2,9 % van de oogafstand), maar **lijkt niet genoeg** (ogen, oogleden, neus): afgekeurd,
+            niet riggen. Volgende stap: de punten zelf verplaatsen (`translate_face_landmarks`) naar de foto van voren
+            en daarna de zijfoto's (neus, kin, kaak); oudere presets niet gebruiken (Jeremy is 23); kapsel
+            Hair_S_SlickBack/SweptUp proberen. **Privacy:** foto's, gezichtspunten en portretten van de gebruiker niet in
+            git/docs; foto's en punten ook niet in de projectmap (OneDrive). Ze bekijken gaat via Claude: eerst melden.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
             naar dezelfde punten op portretten van de MetaHuman; daarna haar (kort, donker, naar achteren), groengrijze ogen

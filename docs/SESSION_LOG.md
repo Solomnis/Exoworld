@@ -70,6 +70,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   gelijk, hash nagekeken). Les 2: eerst een geval met bekend antwoord narekenen (B5). Les 3: `--base` in
   `setup_metahuman_mix.py` bepaalt ook de huid. Les 4: `py "<script>" --optie "<pad met spaties>"` heeft aanhalingstekens
   nodig. Doelpunten: `docs/design/img/talora_sheet_punten.json` (ogen/mond gemeten, neus en kin met de hand).
+- **Jeremy J1 afgekeurd.** Les: een lagere afwijking op ~16 punten is nog geen gelijkenis; presets mixen kan de ogen en
+  neus juist verder weg brengen. Altijd zelf naar het portret kijken. `face_fit.py` stopt nu als de controle > 1 mm afwijkt.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
