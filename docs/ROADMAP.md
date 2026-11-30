@@ -3027,6 +3027,14 @@ Het technische hart van het spel.
             (GPU 20,2 ms, VRAM-piek 7,1 GB), **Medium 55 fps (16,4 ms, 6,1 GB)**, **Hoog 48 fps (19,3 ms, 6,9 GB)**.
             VRAM is van de hele pc. Verslagen `docs/perf/2026-11-30_1815`, `_1819`, `_1823`. Advies: Medium tijdens het spelen,
             Hoog voor tussenfilmpjes; keuze gebruiker ❓. Beide builds blijven staan.
+      - [x] **H** Talora **naast de speler** (2026-11-30): testcommando `ew.TestMetgezel <uiterlijk|weg> [opzij cm] [praat]`
+            (tijdelijk, geen AI, niet in de savegame). Beeld goed (`docs/lookdev/talora_naast_speler_v1.jpg`). Gemeten, 1440p,
+            beide personages op ~2 m: Taro alleen **50 fps**; + Medium **48** (neutraal) / **50** (praat + glimlach);
+            + Hoog **45 / 47**. GPU-mediaan 18,4 / 19,1 / 18,6 / 20,2 / 19,5 ms; VRAM-piek hele pc 6,6 / 6,7 / 6,8 / 6,8 /
+            6,8 GB. Elk één meting; dat praten "sneller" meet, laat zien dat ~2 fps verschil toeval kan zijn. Alles > 30 fps,
+            maar VRAM ligt ook zonder Talora al boven het doel van ~6,5 GB. Advies blijft: Medium in het spel, Hoog in
+            tussenfilmpjes; keuze gebruiker ❓. Verslagen `_1919`, `_1922`, `_1925`, `_1929`, `_1932`.
+      - [ ] **M** VRAM omlaag (al te hoog zonder metgezel): uitzoeken wat het meest gebruikt (texturen, haar/kleding van Taro).
       - [ ] **H** Talora verder testen. **Gedaan 2026-11-30 (Medium, `docs/lookdev/talora_bewegen_praten_v1.jpg`):** haar
             blijft bij het rennen goed zitten (4 foto's, geen filmpje), handen in rust natuurlijk (FK 0/0), beeld op 8 m
             goed. **Nog:** haar bij draaien en stoppen (filmpje), 15 m (stond deels achter de muur), handen bij gebaren en
