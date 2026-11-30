@@ -350,6 +350,8 @@ public:
 	bool HasFood() const { return State.Bread > 0 || State.Coins > 0; }
 	int32 GetBread() const { return State.Bread; }
 	int32 GetCoins() const { return State.Coins; }
+	/** Omzet (2026-11-30): de speler betaalt deze verkoper; gaat via de staat mee in de savegame. */
+	void ReceiveCoins(int32 Amount) { State.Coins += FMath::Max(0, Amount); }
 	float GetWarmth() const { return State.Warmth; }
 
 	/** Gedachtenlogboek (roadmap "Gedachtenlogboek van NPC's", stap 1): een behoefte die hij niet kan vervullen omdat iets

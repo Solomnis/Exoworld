@@ -3096,8 +3096,10 @@ Het technische hart van het spel.
       - [ ] *(2026-11-30, gevonden bij het onderzoek, in de code nagelezen)* **Economie geschikt maken voor twee regio's**, vóór
             de bouw: (a) voorraad per regio (nu `Economie.<goed>`, dus gedeeld in één save; oude saves moeten blijven
             werken); (b) munt en oogsttijd per regio (nu `DA_Item_Stuiver` en één vaste oogsttijd)
-      - [ ] *(2026-11-30, idem)* **Verkoper krijgt het geld van de speler:** `UEWShopComponent::BuyFor` haalt de munten weg
-            maar geeft ze aan niemand (bij NPC-kopers krijgt de bakker ze wel). Geldt ook voor Hattem
+      - [x] *(2026-11-30, idem)* **Verkoper krijgt het geld van de speler** (2026-11-30): `BuyFor` geeft het betaalde bedrag aan
+            de beurs van de verkoper (`UEWFeelingsComponent::ReceiveCoins`). In Hattem getest met `ew.Koop`: alle 7 kramers
+            krijgen precies de prijs; te weinig geld -> niets; Kaasboer 8 bij opslaan, 10 na nog een koop, weer 8 na laden.
+            Niet getest: brood van 2 stuivers (zelfde bedrag in de code), volle tas, gesloten kraam en uitverkocht brood.
       - [ ] Blokmodel van een klein gebied (~500 x 500 m ❓), aparte World Partition-kaart
 - [ ] Hoofdverhaal uitschrijven tot het einde
 - [ ] Packaging, installer, crash reporting

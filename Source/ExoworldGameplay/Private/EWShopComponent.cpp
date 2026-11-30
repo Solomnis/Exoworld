@@ -135,7 +135,7 @@ void UEWShopComponent::BuyFor(AActor* InteractingActor)
 		Talk->FaceFor(InteractingActor, 5.f);
 	}
 	FText Line;
-	const UEWFeelingsComponent* F = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
+	UEWFeelingsComponent* F = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
 	if (!F || F->GetCurrentActivity() != FName(TEXT("Verkopen")))
 	{
 		UE_LOG(LogExoworld, Display, TEXT("[EW] winkel %s: verkoopt nu niet (%s)"), *Speaker.ToString(), F ? *F->GetCurrentActivity().ToString() : TEXT("-"));
@@ -162,13 +162,17 @@ void UEWShopComponent::BuyFor(AActor* InteractingActor)
 	}
 	else
 	{
+		// precies wat de speler betaalt gaat naar de beurs van de verkoper (2026-11-30: het geld verdween)
+		const int32 SellerBefore = F->GetCoins();
 		Inv->RemoveItem(Coin, Cost);
+		F->ReceiveCoins(Cost);
 		if (bBread && Eco)
 		{
 			Eco->TakeBread();
 		}
 		Line = FText::Format(LOCTEXT("ShopSold", "Alstublieft, {0}. Dat is {1} stuiver."), FText::FromString(Good.ToLower()), FText::AsNumber(Cost));
-		UE_LOG(LogExoworld, Display, TEXT("[EW] speler koopt %s bij %s voor %d stuiver (over: %d)"), *Good, *Speaker.ToString(), Cost, Inv->CountItem(Coin));
+		UE_LOG(LogExoworld, Display, TEXT("[EW] speler koopt %s bij %s voor %d stuiver (over: %d; verkoper %d -> %d)"), *Good, *Speaker.ToString(), Cost,
+			Inv->CountItem(Coin), SellerBefore, F->GetCoins());
 		// de waar even in de hand (2026-11-28, verfijnen "kopen zichtbaar"): 4 s in de linkerhand, dan weer weg
 		if (UStaticMesh* Mesh = Item->WorldMesh.LoadSynchronous())
 		{

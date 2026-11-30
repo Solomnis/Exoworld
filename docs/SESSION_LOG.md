@@ -79,6 +79,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Haarkleur per script (`setup_metahuman_haircolor.py`, melanine/roodheid via de preview-collectie, daarna
   `on_edit_preview_collection`, en met `--check` teruglezen). Kopie van vóór de kleur:
   `Saved/Backup/MHC_Jeremy_J2_voor_haarkleur.uasset` (lokaal/OneDrive).
+- Winkelfout opgelost: de verkoper krijgt het geld van de speler; het log toont de beurs voor en na. Getest op de Markt
+  (`ew.TestWalk 3500 1500 0 1 walk noshot`, 10 uur) met een eigen save `WinkelTest`; `Quick.sav` bleef gelijk.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

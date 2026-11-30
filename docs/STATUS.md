@@ -27,8 +27,8 @@
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
 - **Jeremy:** J1 afgekeurd; **J2 is veel beter** (3D-punten verplaatst) en wacht op het oordeel van de gebruiker. Haar is nu
   bijna zwart. Daarna de zijkant (neus, kin, kaak; zijfoto's alleen na toestemming). Portretten lokaal:
-  `Saved/MetaHuman/jeremy_J2_donker2/`. **Zolang er geen antwoord is:** verder met roadmappunten zonder keuze (eerst:
-  verkoper krijgt het geld van de speler).
+  `Saved/MetaHuman/jeremy_J2_donker2/`. **Zolang er geen antwoord is:** verder met roadmappunten zonder keuze.
+- **Winkels:** de verkoper krijgt nu het geld van de speler (7 kramers + opslaan/laden getest).
   Geen foto's/punten/portretten van de gebruiker in git (zie roadmap).
 - **Filmpjes van Talora** (lokaal `Saved/MetaHuman/film/`: `talora_gezicht.mp4`, `talora_rennen_v2.mp4`): praten, glimlach,
   rennen, omdraaien en stoppen goed. **Knipperen werkt** (`talora_knipperen.mp4`, `ew.Knipperen 0/1`).
