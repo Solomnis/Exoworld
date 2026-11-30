@@ -3043,7 +3043,10 @@ Het technische hart van het spel.
             hoofd blijft vast, Taro werkt als eerst (`docs/lookdev/talora_mond_riglogic.jpg`).
       - [ ] **M** Mond vervolg: filmpje van gewoon praten (ritme/sterkte 0,4 en 0,3 bijstellen), NPC's nakijken (Ada als speler
             gebruikt volgens het log nog morphs; op één foto is de beweging klein),
-            praten op afstand (NPC-detail 1+ zet de nabewerking uit: dan staat een RigLogic-mond stil), fps meten.
+            praten op afstand (NPC-detail 1+ zet de nabewerking uit: dan staat een RigLogic-mond stil).
+            **Fps gemeten 2026-11-30** (Talora Medium dichtbij, 1440p, elk één meting): eerste build 55 fps (GPU-mediaan
+            16,4 ms), nieuwe build + code neutraal 54 (16,6 ms), praten + glimlach 53 (17,1 ms); VRAM-piek hele pc 6,1 / 6,3 / 6,3 GB.
+            Kleine verschillen die ook toeval kunnen zijn (`docs/perf/2026-11-30_1819`, `_1907`, `_1910`).
       - [x] **M** Glimlach (2026-11-30): `UEWAppearanceComponent::SetSmile(0..1)`, test `ew.Glimlach [0..1]`. Mondhoeken, wangen
             en ogen; links is geprogrammeerd om iets voor te lopen (sheet); werkt samen met praten en gaat terug naar
             neutraal. Bij wisselen van uiterlijk stoppen praten en glimlach. In het spel bekeken: Medium en Hoog goed
