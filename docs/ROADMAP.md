@@ -2994,7 +2994,8 @@ Het technische hart van het spel.
       - [x] *(2026-11-30, gebruiker; klaar, bronnen met [Z]/[F]/[S] nog nakijken vóór gebruik als feit)* **Onderzoek** naar `docs/research/karavaanland/`: alle dieren
             uit de Bijbel (moeten in het spel), wapens rond 1500, werk/economie/vermaak, huizen/rangen/kleding. Hoeft
             niet allemaal exact te kloppen (fantasy)
-      - [ ] *(2026-11-30, gebruiker; nu alvast met een agent)* **Verhaallijn met quests, gevechten en script** naar
+      - [x] *(2026-11-30, gebruiker; klaar: 24 hoofd- en 20 zijquests, 19 gevechten, 147 scènes, 4 eindes; open keuzes in
+            ORIGINALITEIT_EN_OPEN_VRAGEN.md §6)* **Verhaallijn met quests, gevechten en script** naar
             `docs/design/verhaal/`: origineel, films uit die omgeving alleen als inspiratie
       - [ ] *(2026-11-30, gebruiker)* **Vaste metgezel uit de streek** (**Talora**, met romantiek; `docs/design/METGEZEL.md`): opvallend
             mooi, eigen gezicht (geen kopie van een actrice), eigen doel en keuzes. Verhaal nu alvast met de schrijver; later

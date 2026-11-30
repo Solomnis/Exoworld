@@ -9,7 +9,8 @@
 - Verhaalidee van de gebruiker (voorwerp uit 1535, schurk in 2026, breuk door technologie) staat in §5 (akkoord).
   Motief van de schurk gekozen: de dood van zijn jeugdvriendin ongedaan maken.
 - **Agents:** onderzoek -> `docs/research/karavaanland/` (alle vier klaar en op hoofdlijnen nagelopen);
-  nu bezig: verhaal/quests/script -> `docs/design/verhaal/`.
+  verhaal klaar in `docs/design/verhaal/` (werktitel "Twee oevers": 24 hoofd-, 20 zijquests, 4 eindes; open keuzes in
+  ORIGINALITEIT_EN_OPEN_VRAGEN.md §6).
 - **Metgezel Talora** (gebruiker: naam, romantiek, charme, oprecht tegen Jeremy): `docs/design/METGEZEL.md`; schrijver weet het.
 - **MetaHuman:** editor staat klaar; **wacht op Core Data** (gebruiker zet het vinkje in de Epic-launcher). Daarna Talora maken.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; geldt de 10 m alleen bij het begin van een overname.

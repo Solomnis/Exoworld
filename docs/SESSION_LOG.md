@@ -21,6 +21,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   inspiratie (alleen zoeksamenvattingen), geen gelijkenis van echte actrices. Opdracht van de schrijver uitgebreid.
 - Gebruiker koos: naam Talora, romantiek ja, charme (oprecht tegen Jeremy), MetaHuman-editor. Les: de plugin staat er,
   maar zonder `MetaHumanCharacter/Content/Optional` (Core Data) ontbreken o.a. huidkleur en presets.
+- Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
+  nagelopen (aantallen, intimiteit, einde 4, originaliteit). Gelijkenis met Quantum Break / Life is Strange / Farah benoemd.
 
 ## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
 - Huizen van binnen + automatische controles afgesloten (licht 6 restmeldingen = geen lek; smidse bewust open).
