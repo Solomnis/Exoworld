@@ -3085,7 +3085,9 @@ Het technische hart van het spel.
       - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder
             Kelvin), daarna de 3D-punten verplaatst (`face_map.py` + `face_sculpt.py`): afwijking van voren 2,9 -> 1,0 % van de
             oogafstand, hooguit 3,5 mm verplaatst. Gezicht natuurlijk, SlickBack-haar en stoppels te zien. ~~Haar donkerder~~ (2026-11-30: bijna
-            zwart met `setup_metahuman_haircolor.py`, waarden teruggelezen en op de foto gezien). Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
+            zwart met `setup_metahuman_haircolor.py`, waarden teruggelezen en op de foto gezien). **J3 (2026-11-30)** = kopie van J2 met
+            voorzichtig bijgewerkt profiel (`face_depth.py`, alleen voor/achter, 60 % van het gemeten verschil; vooraanzicht
+            hooguit 0,3 mm mee); klein verschil, wacht op het oordeel van de gebruiker, nog niet gerigd. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
       - [ ] **Jeremy, stand 2026-11-30 (bezig):** `face_fit.py` werkt voor elk personage (controle met J0: 0,01 mm). J0
             (Victor 0,6 + Orlando 0,4) is alleen de controle. **J1** (Kelvin 0,57 + Victor 0,30 + Orlando 0,12) past op de

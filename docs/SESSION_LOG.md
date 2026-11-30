@@ -83,6 +83,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (`ew.TestWalk 3500 1500 0 1 walk noshot`, 10 uur) met een eigen save `WinkelTest`; `Quick.sav` bleef gelijk.
 - Talora B10 met `face_sculpt.py`. Les: staat het hoofd op het voorbeeld iets gedraaid, maak de doelpunten dan eerst
   links/rechts gelijk, anders wordt het gezicht scheef. 1.110 filmbeelden (1,75 GB) verwijderd met toestemming.
+- Jeremy J3: profiel met `face_depth.py` op een kopie (J2 ongewijzigd, SHA1 gecontroleerd). Les: een zijfoto eerst met
+  schaal en kanteling op de 3D-punten leggen (met ooghoek en mondhoek erbij), anders wordt een gekanteld hoofd als een
+  andere kin gemeten. Foto, meting en gezichtspunten blijven buiten git en de projectmap.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

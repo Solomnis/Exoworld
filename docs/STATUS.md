@@ -35,7 +35,8 @@
   **Gezicht dichter bij de sheet:** B7/B8/B9 gemaakt naast B5
   (`docs/lookdev/talora_gezicht_sheet_v3.jpg`, advies B9); **gebruiker koos B9**; daarvan is **B10**
   gemaakt (`docs/lookdev/talora_b10_sheet.jpg`, nog wenkbrauwen/kaak/huid). B5 blijft in het spel tot B10 af is.
-  **Volgende stap:** Jeremy's zijkant met de zijfoto's (toestemming gegeven), daarna B10 afmaken.
+  Jeremy's profiel is bijgewerkt in **J3** (ongerigd; portretten lokaal: `Saved/MetaHuman/jeremy_J3/`), de
+  gebruiker moet J3 nog zien vóór de rig. **Volgende stap:** B10 afmaken (wenkbrauwen, kaak, huid).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
