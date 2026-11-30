@@ -86,6 +86,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Jeremy J3: profiel met `face_depth.py` op een kopie (J2 ongewijzigd, SHA1 gecontroleerd). Les: een zijfoto eerst met
   schaal en kanteling op de 3D-punten leggen (met ooghoek en mondhoek erbij), anders wordt een gekanteld hoofd als een
   andere kin gemeten. Foto, meting en gezichtspunten blijven buiten git en de projectmap.
+- Talora B11: wenkbrauwvorm gekozen met de miniaturen uit de Core Data. Les: een teruggelezen waarde bewijst niet dat je
+  hem ziet: melanine en helderheid van de wenkbrauwen stonden goed, maar de portretten bleven lichtbruin.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

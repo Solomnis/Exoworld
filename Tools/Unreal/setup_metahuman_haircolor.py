@@ -1,6 +1,8 @@
-"""Haarkleur van een MetaHuman Character per slot: melanine (0 = blond, 1 = zwart) en roodheid (0..1).
+"""Haarkleur van een MetaHuman Character per slot: melanine (0 = blond, 1 = zwart), roodheid (0..1)
+en eventueel helderheid (Lightness, standaard 0,5; 2026-11-30: 0,1 bij wenkbrauwen gaf in de
+preview geen zichtbaar verschil).
 
-  py "<pad>/setup_metahuman_haircolor.py" --char /Game/.../MHC_X --hair 0.95,0.1 [--brows 0.9,0.12] [--beard ..] [--mustache ..]
+  py "<pad>/setup_metahuman_haircolor.py" --char /Game/.../MHC_X --hair 0.95,0.1 [--brows 0.97,0.08[,0.5]] [--beard ..] [--mustache ..]
   --check   alleen de huidige waarden loggen, niets wijzigen
 Alleen de gekozen items (niet alles wat in de palette zit) worden aangepast. Logregels: [EW] haarkleur: ...
 """
@@ -40,12 +42,16 @@ try:
                     continue
                 value = arg(opt)
                 if value and "--check" not in ARGS:
-                    mel, red = (float(x) for x in value.split(","))
-                    ok = params["Melanin"].set_float(mel), params["Redness"].set_float(red)
+                    names = ("Melanin", "Redness", "Lightness")
+                    ok = []
+                    for name, x in zip(names, value.split(",")):
+                        ok.append(params[name].set_float(float(x)))
                     done += 1
-                    log(f"{slot}: melanine {mel}, rood {red} gezet ({ok})")
+                    log(f"{slot}: {value} gezet ({ok})")
                 else:
-                    log(f"{slot}: melanine {params['Melanin'].get_float():.3f}, rood {params['Redness'].get_float():.3f}")
+                    light = f"{params['Lightness'].get_float():.3f}" if "Lightness" in params else "-"
+                    log(f"{slot}: melanine {params['Melanin'].get_float():.3f}, rood {params['Redness'].get_float():.3f}, "
+                        f"helderheid {light}")
         if done:
             sub.on_edit_preview_collection(char)
             log(f"{done} onderdelen aangepast")
