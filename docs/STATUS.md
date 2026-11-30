@@ -1,7 +1,13 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-28 (sessie 45, /loop)
+**Laatst bijgewerkt:** 2026-11-30 (sessie 46, ontwerp)
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-11-30
+- **Nieuwe ideeën vastgelegd, nog niets gebouwd:** gedachtenkracht (o.a. NPC's overnemen tot 10 m), tijd terugdraaien en
+  een tweede regio (karavaanland). Zie `docs/design/KRACHTEN_EN_REGIO.md` en roadmap fase 6 en 11.
+- Open vragen aan de gebruiker: regio A/B/C (advies B: Hattem als begin); welke Lego Indiana Jones-locatie als sfeer;
+  breukastrolabium; of de 10 m alleen bij het begin van een overname geldt. Tot de keuze blijft de setting zoals die is.
 
 ## Nieuw 2026-11-28
 - **Feedback 2026-11-26 afgerond** op wat op de gebruiker wacht na (slagboom Dijkpoort; ridders in harnas = kledingpakket).

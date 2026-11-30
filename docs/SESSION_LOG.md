@@ -4,6 +4,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-11-30 — Sessie 46: ontwerp krachten en tweede regio
+- Ideeën van de gebruiker uitgewerkt in `docs/design/KRACHTEN_EN_REGIO.md`; roadmap fase 6 (krachten) en 11 (regio)
+  aangevuld. Alleen documenten; geen code of kaart gewijzigd. Historische punten zijn nog niet met bronnen gecontroleerd.
+- Inspiratie = soort kracht, spelmechaniek en sfeer; eigen voorwerpen, personages, verhaal en levels.
+- Waar gebleven: de gebruiker kiest de regio (A/B/C) en beantwoordt de open keuzes; verder de roadmap op volgorde.
+
 ## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
 - Huizen van binnen + automatische controles afgesloten (licht 6 restmeldingen = geen lek; smidse bewust open).
 - Bonenrek voller; weergang-treden bij de Molentoren (`setup_wall_steps.py`); hoftrap E2 nagelopen.

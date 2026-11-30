@@ -1,0 +1,90 @@
+# Ontwerp: gedachtenkracht, tijd terugdraaien en een tweede regio
+
+**Status:** voorstel (2026-11-30), naar ideeën van de gebruiker. Nog niets gebouwd. Getallen zijn startwaarden.
+❓ = keuze van de gebruiker. Wordt onderdeel van het bredere `MAGIE_SCHOOL.md` (roadmap fase 6).
+
+## Uitgangspunt: inspiratie, geen kopie
+De gebruiker noemde Jean Grey (telepathie), Prince of Persia (tijd terugdraaien) en Lego Indiana Jones (avontuur met
+bandieten). We gebruiken de **soort** kracht, spelmechaniek en sfeer. Namen, personages, verhaal, uiterlijk, levels,
+muziek en herkenbare voorwerpen zijn van onszelf. Dus ook geen dolk met tijdzand, geen vuurvogel en geen nagebouwde
+filmlocaties of levels. Alles komt voort uit onze eigen **breuk**.
+
+## 1. Gedachtenkracht
+De breuk heeft Jeremy's geest opengezet: hij hoort gedachten van mensen om hem heen. Alleen Jeremy heeft krachten
+(besluit 2026-11-27).
+
+| Kracht | Bereik | Wat het doet | Kosten en grens |
+|---|---|---|---|
+| **Luisteren** | 10 m | Hoort een gedachte, gebaseerd op de behoeftes en gevoelens die de NPC al heeft | Weinig energie; een menigte door elkaar = ruis |
+| **Influisteren** | 10 m | Geeft een NPC een idee: kijk daarheen, ga naar huis, open de deur | Werkt niet als het tegen iemands karakter ingaat |
+| **Overnemen** | 10 m om te beginnen | De speler bestuurt de NPC; Jeremy blijft weerloos achter | Energie loopt door; max. ~20 s ❓; te ver weg = verbinding breekt ❓ |
+| **Duwen/trekken** | 10 m | Verplaatst voorwerpen met gedachten (gewicht telt) | Kost meer energie bij meer gewicht |
+
+- **Overnemen:** zichtlijn nodig om te beginnen. Wilskracht verschilt per NPC. De NPC houdt eigen kleding, spullen,
+  snelheid en toegang (een poortwacht mag door de poort). Krijgt Jeremy schade, dan breekt de verbinding meteen.
+- **Gevolgen:** de NPC houdt een gat in het geheugen over. Omstanders zien vreemd gedrag en Jeremy die stilstaat.
+  In 1535 heet dat bezetenheid; in 2026 wordt het gefilmd. Dit loopt via het Getuigensysteem.
+- **Techniek:** GAS-abilities. Overnemen = de besturing overzetten terwijl de dagroutine pauzeert; daarna de routine
+  hervatten vanaf de nieuwe plek. Risico's: opslaan tijdens een overname, World Partition (Jeremy's plek moet geladen
+  blijven), deuren/zitplekken en NPC's die nog niet op spelerbesturing zijn gemaakt. Eerst een proef met één NPC.
+
+## 2. Tijd terugdraaien: het breukastrolabium (werknaam)
+Een messing sterrenkundig instrument met een splinter van de breuk erin. Een astrolabium past in zowel Europa als de
+islamitische wereld van 1535, en sluit aan op sterrenkunde als les op de school. Het is bewust geen dolk: een dolk die
+de tijd terugdraait is te herkenbaar van een bestaand spel, zeker met Perzië als decor.
+
+- **Terugdraaien:** tot ~8 s ❓, de speler stopt waar hij wil. Kost ladingen; die komen terug bij breukplekken.
+- **Eigen draai:** Jeremy onthoudt wat er gebeurde. Luister gedachten af, draai terug en gebruik wat je weet.
+- **Echo ❓ (latere uitbreiding):** de teruggedraaide Jeremy blijft even als echo achter en herhaalt zijn acties.
+- **Prijs:** elke keer trilt de breuk. Te veel op één plek laat kort iets uit het andere tijdperk doorlekken.
+- **Causaliteit:** terugdraaien werkt op seconden. Grote keuzes liggen vast zodra ze in de causaliteitsgraaf staan,
+  zodat het instrument de gevolgen tussen 1535 en 2026 niet onderuit haalt.
+- **Techniek:** ringbuffer (~20-30 metingen/s) voor een beperkte groep: de speler, NPC's en beweegbare voorwerpen in
+  de buurt. Vastleggen: plek, houding, snelheid, attributen, inventaris en interacties; wereldfeiten, economie en
+  getuigenherinneringen als terug te draaien gebeurtenissen. Niet de hele wereld en niet het weer. Proef in stappen:
+  (1) alleen de speler, (2) voorwerpen, (3) één NPC, (4) overname + terugdraaien. CPU en geheugen meten.
+
+## 3. Tweede regio: het karavaanland
+**Mogelijk: ja.** Een eigen, verzonnen plek met Perzische architectuur, woestijn, kloven, een karavanserai,
+rotsgraven en bandieten. Werknaam van de stad: **Shekaf** (Perzisch voor kloof of scheur; taalkundig nakijken ❓).
+
+### Historische aanknopingspunten (vóór gebruik controleren en bronnen vastleggen)
+- 1534-1535: oorlog tussen de Ottomanen (Süleyman) en de Safawiden (sjah Tahmasp); Bagdad valt in 1534 in
+  Ottomaanse handen. Net als de IJssel is dit een **grensgebied tussen twee machten**.
+- 1535: Karel V, ook heer van Overijssel, verovert Tunis. Dat geeft een band tussen onze streek en het Middellandse
+  Zeegebied.
+- Mogelijke reis: IJssel -> Venetië -> Aleppo -> karavaanroute -> het Zagrosgebergte.
+- Perzië, Egypte en de Levant zijn verschillende culturen. Kies één samenhangende streek; andere invloeden komen mee
+  met reizigers en handel. Rovers krijgen een reden (oorlog, honger, tol, ontslagen soldaten) en komen uit meerdere
+  groepen. Bewoners zijn volwaardige personages, geen decor of standaardvijanden.
+
+### Keuze ❓
+| Optie | Wat het betekent | Oordeel |
+|---|---|---|
+| **A. Alles verhuizen** | Hattem vervalt als speelgebied; nieuwe wereld voor 1535 en 2026 | Grootste verlies van gemaakt werk |
+| **B. Hattem als begin, dan het karavaanland** | Jeremy krijgt zijn krachten in Hattem en volgt de breuk naar het oosten | **Advies** |
+| **C. Alleen een korte breukmissie** | Eén kleine woestijnlocatie, daarna terug naar Hattem | Goedkoopst, minder avontuur |
+
+**Waarom B:** Jeremy is al een reiziger, dus het verhaal klopt zonder zijn achtergrond te veranderen. Hattem houdt
+zijn waarde en het contrast tussen nat rivierland en woestijn wordt groot.
+
+- **Herbruikbaar:** personagebesturing, opslaan, inventaris, interactie, deuren, tijd/weer als basis, en de systemen
+  voor NPC's, winkels en economie. Hattem-specifieke aannames (routes, data, teksten, weer) moeten eruit.
+- **Nieuw:** landschap, bouwset, materialen, begroeiing, kleding, NPC-uiterlijk, dieren, beroepen, gesprekken, geluid,
+  woestijnklimaat (hitte, dorst, stof) en de 2026-versie van dezelfde plek.
+- **Aparte World Partition-kaart**, zodat Hattem en het karavaanland niet tegelijk in het geheugen hoeven te staan.
+- **Eerste omvang:** ~500 x 500 m ❓: één karavanserai, één kloof, één rotsgraf en één bandietenkamp. Geen hele stad.
+- **Volgorde:** krachten eerst testen op `L_Proving_Flat`. De regio pas na de verticale slice (M7), tenzij de
+  gebruiker de roadmap anders kiest. Een blokmodel kan eerder als proef ❓.
+
+## 4. Zo komt het samen (voorbeeld)
+Jeremy wil een gevangen gids uit een bandietenkamp halen. Hij luistert naar een wachter en hoort waar de sleutel
+ligt, maar wordt ontdekt. Hij draait de tijd terug, weet nu waar de sleutel is, neemt een andere wachter over en
+opent van binnenuit de poort. Wie het vreemde gedrag van die wachter zag, vertelt het verder. Praten, betalen,
+sluipen en vechten blijven ook mogelijk.
+
+## Open keuzes ❓
+1. Regio: A, B of C?
+2. Welke Lego Indiana Jones-locatie bedoelde de gebruiker (bijv. Egypte, het Midden-Oosten of India)? Alleen voor sfeer.
+3. Breukastrolabium akkoord, of een ander eigen voorwerp (geen tijddolk)?
+4. Overnemen: 10 m alleen om te beginnen, of de hele tijd binnen 10 m van Jeremy blijven?

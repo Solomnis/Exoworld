@@ -2936,6 +2936,12 @@ Het technische hart van het spel.
             kracht (bijv. sterrenkunde -> licht, alchemie -> vuur) ❓.
       - [ ] **Eerste spreuk speelbaar** (prototype op L_Proving_Flat): animatie, VFX (Niagara), effect, energie, en de
             reactie van NPC's die het zien.
+- [ ] *(toegevoegd 2026-11-30, ideeën gebruiker)* **Gedachtenkracht en tijd terugdraaien** (ontwerpvoorstel:
+      `docs/design/KRACHTEN_EN_REGIO.md`; eigen invulling, geen kopie van bestaande personages, voorwerpen of levels):
+      - [ ] **Gedachtenkracht:** luisteren, influisteren, duwen/trekken en **NPC's overnemen tot 10 m**. Eerst een
+            proef op L_Proving_Flat met één NPC; daarna wilskracht, energie en gevolgen via het Getuigensysteem
+      - [ ] **Tijd terugdraaien** (~8 s ❓) met een eigen voorwerp (voorstel: breukastrolabium ❓, geen tijddolk). Proef:
+            speler -> voorwerpen -> één NPC -> samen met overnemen; CPU/geheugen meten; causaliteit blijft vastliggen
 - [ ] **Getuigensysteem v1:** waarnemen → herinnering → reactie per tijdperk → verspreiding van
       nieuws → reputatie (1535: per stad; 2026: "online bekendheid")
 - [ ] **Vaardighedenboom** per discipline (wapens, magie, reizen/overleven, kennis)
@@ -2981,6 +2987,11 @@ Het technische hart van het spel.
 
 ### FASE 11 — Uitbreiding & release
 - [ ] Meer gebieden (stad, kasteel, moderne stad) via dezelfde kits en PCG
+- [ ] *(toegevoegd 2026-11-30, idee gebruiker; **locatie nog niet besloten ❓**)* **Het karavaanland** (werknaam): eigen
+      regio met Perzische architectuur, woestijn, kloven, rotsgraven en bandieten. Advies: Hattem blijft het begin,
+      daarna reist Jeremy naar het oosten (optie B in `docs/design/KRACHTEN_EN_REGIO.md`)
+      - [ ] Gebruiker kiest A/B/C en de sfeer; daarna pas WORLD.md en DECISIONS.md aanpassen
+      - [ ] Historisch onderzoek en blokmodel van een klein gebied (~500 x 500 m ❓), aparte World Partition-kaart
 - [ ] Hoofdverhaal uitschrijven tot het einde
 - [ ] Packaging, installer, crash reporting
 - [ ] Eventueel: Steam-pagina, trailer
