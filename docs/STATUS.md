@@ -36,8 +36,8 @@
   (`docs/lookdev/talora_gezicht_sheet_v3.jpg`, advies B9); **gebruiker koos B9**; daarvan is **B10**
   gemaakt (`docs/lookdev/talora_b10_sheet.jpg`, nog wenkbrauwen/kaak/huid). B5 blijft in het spel tot B10 af is.
   Jeremy's profiel is bijgewerkt in **J3** (ongerigd; portretten lokaal: `Saved/MetaHuman/jeremy_J3/`), de
-  gebruiker vindt J3 nog niet lijken. **J4** (haar/wenkbrauwen/stoppels/huid) is beter; daarna **J5: vorm van mond, kaak
-  en wenkbrauwrand + haarlijn**. **Nacht van 2026-11-30:** gebruiker slaapt en gaf akkoord op open vragen; bij een crash
+  gebruiker vindt J3 nog niet lijken. **J4** (haar/wenkbrauwen/stoppels/huid) is beter en **J5** (lippen, mondhoeken,
+  wenkbrauwrand) duidelijk beter (`Saved/MetaHuman/jeremy_J5/`, lokaal). Nog: haarlijn, wenkbrauwkleur, huid. **Nacht van 2026-11-30:** gebruiker slaapt en gaf akkoord op open vragen; bij een crash
   opnieuw starten. Foto's blijven buiten Epic en git. Talora **B11** = B10 met strakkere wenkbrauwen (kleur nog te
   licht, oorzaak onbekend). **Volgende stap:** B11 afmaken (wenkbrauwkleur, kaak, huid).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil

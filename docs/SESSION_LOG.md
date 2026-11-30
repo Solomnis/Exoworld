@@ -91,6 +91,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Jeremy J4 (haar, wenkbrauwen, stoppels, huid). Les: leg het portret op ooghoogte naast het voorbeeld en kijk naar het
   hele hoofd. De meetpunten klopten redelijk, maar haarlijn, kaak, wenkbrauwen en een open mond bepaalden de gelijkenis.
   `metahuman_portraits.py --sun 8` geeft zachter licht (standaard 30, ongewijzigd); vergelijk alleen met hetzelfde licht.
+- Jeremy J5. Les: controleer of een meetpunt op de foto **dezelfde plek** is als op het model. Punt 4 was op de foto de
+  onderrand van de onderlip, op het model het midden: daardoor werd de lip te dik. Geldt ook voor andere personages.
+  Les: van dichtbij lijken delen die verder naar achteren liggen (kaak, oren) smaller; maak de kaak daarom niet zomaar smal.
+- Het `face_depth.py`-commando voor J5 liep twee keer (oorzaak onbekend); de controle "bestaat al" voorkwam dubbel werk.
+  De editor was om 22:20 netjes gesloten (hoofdvenster eerst dicht, geen crash) en is opnieuw gestart.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
