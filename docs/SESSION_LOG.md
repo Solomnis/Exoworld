@@ -13,6 +13,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Later akkoord:** optie B, 1535 <-> 2026, astrolabium, verhaal en namen. Agents gestart voor onderzoek; daarna een
   schrijver voor verhaallijn/quests/script. Verder de roadmap op volgorde.
 
+- Drie van de vier onderzoeken binnen en op hoofdlijnen nagelopen. Dierentabellen nageteld (150 vermeldingen). Water
+  afgestemd: bergbron = stad, qanat = velden. "Zandteller" werd "Kiezelloper" (leek te veel op tijdzand). Drie
+  economiepunten in de code bevestigd en op de roadmap gezet. Bronnen met [Z]/[F] zijn nog niet volledig gelezen.
+
 ## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
 - Huizen van binnen + automatische controles afgesloten (licht 6 restmeldingen = geen lek; smidse bewust open).
 - Bonenrek voller; weergang-treden bij de Molentoren (`setup_wall_steps.py`); hoftrap E2 nagelopen.

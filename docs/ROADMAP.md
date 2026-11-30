@@ -2996,7 +2996,12 @@ Het technische hart van het spel.
             niet allemaal exact te kloppen (fantasy)
       - [ ] *(2026-11-30, gebruiker; nu alvast met een agent)* **Verhaallijn met quests, gevechten en script** naar
             `docs/design/verhaal/`: origineel, films uit die omgeving alleen als inspiratie
-      - [ ] Historisch onderzoek en blokmodel van een klein gebied (~500 x 500 m ❓), aparte World Partition-kaart
+      - [ ] *(2026-11-30, gevonden bij het onderzoek, in de code nagelezen)* **Economie geschikt maken voor twee regio's**, vóór
+            de bouw: (a) voorraad per regio (nu `Economie.<goed>`, dus gedeeld in één save; oude saves moeten blijven
+            werken); (b) munt en oogsttijd per regio (nu `DA_Item_Stuiver` en één vaste oogsttijd)
+      - [ ] *(2026-11-30, idem)* **Verkoper krijgt het geld van de speler:** `UEWShopComponent::BuyFor` haalt de munten weg
+            maar geeft ze aan niemand (bij NPC-kopers krijgt de bakker ze wel). Geldt ook voor Hattem
+      - [ ] Blokmodel van een klein gebied (~500 x 500 m ❓), aparte World Partition-kaart
 - [ ] Hoofdverhaal uitschrijven tot het einde
 - [ ] Packaging, installer, crash reporting
 - [ ] Eventueel: Steam-pagina, trailer
