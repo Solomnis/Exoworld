@@ -10,6 +10,8 @@ Opties:
   --presets          alle presets uit de MetaHuman Core Data (/MetaHumanCharacter/Optional/Presets)
   --chars a,b        eigen character-assets of gebouwde blueprints BP_MHC_* (op 16 GB RAM: één tegelijk, anders kan de editor crashen)
   --label naam       uitvoermap onder Saved/MetaHuman (standaard portret)
+  --face graden      vaste kijkrichting (90 = niet draaien); standaard naar de zon
+  --lod n            detailniveau van een gebouwde blueprint (standaard 0 = dichtbij)
   --cleanup          alles weghalen wat dit script neerzette
 Les (2026-11-30): een SceneCapture2D in de editorwereld gaf alleen witte beelden (ook met fysieke belichting);
 de viewport-opname via de MCP werkt wel.
@@ -78,7 +80,9 @@ else:
     FACE = 90.0
     suns = unreal.GameplayStatics.get_all_actors_of_class(unreal.EditorLevelLibrary.get_editor_world(),
                                                           unreal.DirectionalLight)
-    if suns:
+    if arg("--face"):
+        FACE = float(arg("--face"))
+    elif suns:
         f = suns[0].get_actor_forward_vector()
         FACE = math.degrees(math.atan2(-f.y, -f.x)) + 30.0
     lines = []
@@ -90,7 +94,12 @@ else:
             log(f"{path}: kan niet bewerkt worden, overgeslagen")
             continue
         if built:
-            actor = eas.spawn_actor_from_object(char, ORIGIN, unreal.Rotator(), True)
+            # meteen gedraaid neerzetten: achteraf draaien laat het haar scheef staan (de editor werkt het niet bij)
+            actor = eas.spawn_actor_from_object(char, unreal.Vector(ORIGIN.x + i * STEP, ORIGIN.y, ORIGIN.z),
+                                                unreal.Rotator(roll=0.0, pitch=0.0, yaw=FACE - 90.0), True)
+            # LODSync koos hier het laagste detail (LOD 2: haar als grove vlakken); voor portretten altijd --lod (0)
+            for ls in (actor.get_components_by_class(unreal.LODSyncComponent) if actor else []):
+                ls.set_editor_property("forced_lod", int(arg("--lod", "0")))
         else:
             unreal._ew_portret_chars.append(path)
             # zonder deze stap laat de editor-actor geen haar, wenkbrauwen of kleding zien
@@ -99,9 +108,11 @@ else:
         if not actor:
             log(f"{path}: geen actor")
             continue
-        actor.set_actor_location(unreal.Vector(ORIGIN.x + i * STEP, ORIGIN.y, ORIGIN.z), False, False)
+        if not built:
+            actor.set_actor_location(unreal.Vector(ORIGIN.x + i * STEP, ORIGIN.y, ORIGIN.z), False, False)
         # gezicht naar de zon (30 graden ernaast): geen harde schaduw over het halve gezicht
-        actor.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=FACE - 90.0), False)
+        if not built:
+            actor.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=FACE - 90.0), False)
         actor.tags = [TAG]
         # hoofd = bot "head" van een skeletal mesh (de bounds tellen ook de onzichtbare driving actor mee)
         head = None

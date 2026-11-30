@@ -4,6 +4,7 @@ Gebruik (editor dicht):
   UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_player_metahuman.py [opties] --quit"
   --char <pad>       bestaand eigen character (standaard .../MetaHumans/MHC_Speler), bijv. Talora, Jeremy of een NPC
   --out <map>        uitvoermap van --build (standaard .../MetaHumans/Speler); kies per character een eigen map
+  --quality <q>      kwaliteit van --build: low, medium (standaard) of high; gebruik per kwaliteit een eigen --out
   --rebuild          character-asset opnieuw maken (niet samen met --char)
   --body <type>      vast lichaamstype uit EMetaHumanBodyType (vereist MetaHuman Optional Content)
   --list             parametrische lichaamsmaten (constraints) loggen
@@ -55,7 +56,7 @@ def build():
         return
     params = unreal.MetaHumanCharacterEditorBuildParameters()
     params.pipeline_type = unreal.MetaHumanDefaultPipelineType.OPTIMIZED
-    params.pipeline_quality = unreal.MetaHumanQualityLevel.MEDIUM
+    params.pipeline_quality = getattr(unreal.MetaHumanQualityLevel, arg("--quality", "medium").upper())
     params.absolute_build_path = BUILD_DIR
     params.common_folder_path = f"{DIR}/Common"
     params.enable_wardrobe_item_validation = False

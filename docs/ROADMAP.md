@@ -3016,8 +3016,13 @@ Het technische hart van het spel.
             **Gebruiker koos B5.** Rig (alleen joints) + huidtexturen in 37 s via de Epic-dienst; gebouwd naar `.../Talora/Build`
             (73 assets, 103 MB, kwaliteit Medium). Gezicht goed, **haar kapot**
             (`docs/lookdev/talora_b5_build_haarfout.jpg`). Nog:
-      - [ ] **H** Haar van de build: eerst zonder draaien na het neerzetten en in het spel bekijken, dan zo nodig bouwen met
-            hogere kwaliteit (kosten meten). Wenkbrauwen ook nakijken.
+      - [x] **H** Haar van de build (2026-11-30): de build was **niet** kapot. (1) Het haar zat scheef doordat het
+            portretscript de actor na het neerzetten draaide; (2) de grove vlakken waren het laagste detailniveau (LODSync koos
+            LOD 2). Nu meteen gedraaid neerzetten + `forced_lod 0`: haar en wenkbrauwen goed. Ook gebouwd met `--quality high`
+            (`Talora/Build_High`, 259 MB tegen 103 MB): losse haren en een veel mooiere haarlijn
+            (`docs/lookdev/talora_b5_medium_boven_high_onder.jpg`).
+      - [ ] **H** Talora in het spel zetten: Medium en High vergelijken (fps, GPU/GT, VRAM), detailniveau op afstand en
+            bewegen/draaien met haar controleren. Daarna één build kiezen; de andere pas weg na akkoord van de gebruiker.
       - [ ] Rig met blendshapes proberen: het praten gebruikt nu morphs (`jaw_open`); nagaan of die er met alleen joints zijn.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):

@@ -35,8 +35,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   `docs/lookdev/talora_v2_jeugdiger.jpg`). Een gezicht naar de zon toe oogt veel vriendelijker dan met een halve
   schaduw: portretten nu altijd met de zon van voren. Na remove_object_to_edit blijven geen actors achter (nagekeken).
 - Talora B5 gerigd en gebouwd; `setup_player_metahuman.py` werkt nu voor elk character (`--char`, `--out`), het
-  portretscript ook voor gebouwde blueprints. Les: "geassembleerd zonder fouten" zegt niets over hoe het eruitziet; pas
-  op de foto was te zien dat het haar kapot is.
+  portretscript ook voor gebouwde blueprints. Les: het haar leek kapot, maar dat kwam door de opname: een MetaHuman niet
+  achteraf draaien in de editor, en LODSync op `forced_lod 0` zetten voor portretten. `--quality high` geeft losse haren
+  in plaats van de ruwe haarlijn van Medium (prestaties nog niet gemeten). Na de High-build was het geheugen krap.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
