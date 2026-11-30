@@ -47,7 +47,8 @@
   praten werken; 47 fps naast Taro (B5 Hoog: 48), VRAM-piek 6,9 GB (doel ~6,5). Rennen, omdraaien en knipperen zijn
   goed (`Saved/MetaHuman/film/talora_b11_*.mp4`, lokaal). Kaak en huid vergeleken met de sheet: niet
   aangepast; B11 wacht op het oordeel van de gebruiker. **VRAM:** ~1,5 GB is Windows/andere
-  programma's; Nanite-voorraad 384 MB (-128 MB), piek met TaloraTest 6,62 GB (losse runs). **Volgende stap:** gezichten in de schaduw zijn
+  programma's; Nanite-voorraad 256 MB (spel zelf ~80-125 MB minder, fps en
+  beelden gelijk); spel zelf ~5,0 GB, piek hele pc met TaloraTest 6,62 GB. **Volgende stap:** gezichten in de schaduw zijn
   overdag beter zichtbaar (`ew.LocalExposureShadowDag` 0,5; nachten ongewijzigd); Jeremy **J6 of J7** (alleen andere
   wenkbrauwen; `Saved/MetaHuman/jeremy_J7/`, lokaal) wacht op de keuze van de gebruiker; niet riggen tot die tijd.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil

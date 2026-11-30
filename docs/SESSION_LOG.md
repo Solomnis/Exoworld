@@ -118,7 +118,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   belichtingswijziging ook binnen en 's nachts, en bewijs "geen verschil" in een sessie met een controle die wel
   verschil geeft; losse nachtfoto's uit verschillende runs waren niet vergelijkbaar.
 - VRAM uitgezocht (2026-12-01): nieuw `analyze_rhi_memory.py`; Nanite-voorraad 384 MB. Les: meet eerst hoeveel de pc
-  zonder spel gebruikt (~1,5 GB) en schrijf alleen het bewezen deel (128 MB) toe aan een wijziging. Les: kijk eerst
+  zonder spel gebruikt (~1,5 GB) en schrijf alleen het bewezen deel toe aan een wijziging.
+  **Correctie:** een 128 MB kleinere voorraad is geen 128 MB minder voor het spel. Meet `GPUMem/LocalUsedMB` in de CSV
+  (alleen het spel); 512 -> 256 MB scheelt ~80-125 MB. Popping in echte tijd meten, niet met `-benchmark -fps=30`. Les: kijk eerst
   waarom een grote textuur zo is opgeslagen (`landlat_4096` is bewust ongecomprimeerd).
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
