@@ -12,6 +12,7 @@ Uiterlijken (in deze volgorde; ontbrekende worden overgeslagen):
 Gebruik (editor dicht):
   UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_player_metahuman_link.py [--default <naam>] --quit"
   --default <naam>  uiterlijk bij het starten (standaard het eerste); --default -1 = mannequin
+Let op: dit maakt ALLE rigs/retargeters/AnimBP's opnieuw. Eén uiterlijk erbij: setup_appearance_add.py.
 In het spel: ew.Appearance [index|naam|-1] wisselt (zonder argument: het volgende).
 Logregels: [EW] mhlink: ...
 """
@@ -28,6 +29,8 @@ CANDIDATES = [
     ("Taro", "/Game/MetaHumans/Taro/BP_Taro"),
     ("Ada", "/Game/MetaHumans/Ada/BP_Ada"),
     ("Speler", f"{MH_DIR}/Speler/MHC_Speler/BP_MHC_Speler"),
+    ("Talora", f"{MH_DIR}/Talora/Build/MHC_Talora_B5/BP_MHC_Talora_B5"),
+    ("TaloraHoog", f"{MH_DIR}/Talora/Build_High/MHC_Talora_B5/BP_MHC_Talora_B5"),
 ]
 OLD_COMPONENTS = ("MH_Gezicht", "MH_Lichaam")  # eerdere versie: vaste componenten in de blueprint
 eal = unreal.EditorAssetLibrary
@@ -91,7 +94,8 @@ def make_retargeter(name, src_rig, tgt_rig, src_mesh, tgt_mesh):
     # handen op de plek van de mannequin-handen (anders 15-20 cm ernaast door andere armlengtes; 2026-11-13)
     import runpy
     from pathlib import Path
-    runpy.run_path(str(Path(__file__).with_name("setup_metahuman_hands.py")), run_name="ew_handen")["hands_to_source"](rtg)
+    hands = runpy.run_path(str(Path(__file__).with_name("setup_metahuman_hands.py")), run_name="ew_handen")
+    hands["hands_to_source"](rtg, *hands["PER_RTG"].get(name, (1.0, 1.0)))   # per lichaam (vrouwen: FK)
     return rtg
 
 
@@ -148,11 +152,12 @@ def main():
     log(f"klaar; uiterlijken {names}, standaard {default}")
 
 
-try:
-    main()
-except Exception as e:  # noqa: BLE001
-    log(f"fout: {e}")
-    raise
-finally:
-    if "--quit" in ARGS:
-        unreal.SystemLibrary.execute_console_command(None, "QUIT_EDITOR")
+if __name__ == "__main__":   # setup_appearance_add.py gebruikt alleen de functies
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001
+        log(f"fout: {e}")
+        raise
+    finally:
+        if "--quit" in ARGS:
+            unreal.SystemLibrary.execute_console_command(None, "QUIT_EDITOR")

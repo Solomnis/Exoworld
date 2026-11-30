@@ -3021,8 +3021,14 @@ Het technische hart van het spel.
             LOD 2). Nu meteen gedraaid neerzetten + `forced_lod 0`: haar en wenkbrauwen goed. Ook gebouwd met `--quality high`
             (`Talora/Build_High`, 259 MB tegen 103 MB): losse haren en een veel mooiere haarlijn
             (`docs/lookdev/talora_b5_medium_boven_high_onder.jpg`).
-      - [ ] **H** Talora in het spel zetten: Medium en High vergelijken (fps, GPU/GT, VRAM), detailniveau op afstand en
-            bewegen/draaien met haar controleren. Daarna één build kiezen; de andere pas weg na akkoord van de gebruiker.
+      - [x] **H** Talora in het spel (2026-11-30): als extra uiterlijken `Talora` (Medium) en `TaloraHoog` toegevoegd met
+            `setup_appearance_add.py` (bestaande uiterlijken en standaard ongewijzigd). Haar en wenkbrauwen goed in Hattem
+            (`docs/lookdev/talora_in_hattem_v1.jpg`). Gezicht van dichtbij, 1440p, één meting per uiterlijk: Taro 45 fps
+            (GPU 20,2 ms, VRAM-piek 7,1 GB), **Medium 55 fps (16,4 ms, 6,1 GB)**, **Hoog 48 fps (19,3 ms, 6,9 GB)**.
+            VRAM is van de hele pc. Verslagen `docs/perf/2026-11-30_1815`, `_1819`, `_1823`. Advies: Medium tijdens het spelen,
+            Hoog voor tussenfilmpjes; keuze gebruiker ❓. Beide builds blijven staan.
+      - [ ] **H** Talora verder testen: haar tijdens lopen en draaien (de loopfoto miste haar), handen, praten, detail op
+            afstand. Ook meten **als metgezel naast de speler** (twee MetaHumans dichtbij): deze meting verving alleen de speler.
       - [ ] Rig met blendshapes proberen: het praten gebruikt nu morphs (`jaw_open`); nagaan of die er met alleen joints zijn.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):

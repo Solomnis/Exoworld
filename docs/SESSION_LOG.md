@@ -38,6 +38,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   portretscript ook voor gebouwde blueprints. Les: het haar leek kapot, maar dat kwam door de opname: een MetaHuman niet
   achteraf draaien in de editor, en LODSync op `forced_lod 0` zetten voor portretten. `--quality high` geeft losse haren
   in plaats van de ruwe haarlijn van Medium (prestaties nog niet gemeten). Na de High-build was het geheugen krap.
+- Talora in Hattem getest en gemeten. Nieuw: `setup_appearance_add.py` voegt een uiterlijk toe zonder de rest opnieuw te
+  maken (het link-script maakt alle rigs opnieuw). Kopie van het speler-blueprint: `Saved/Backup` (niet in git).
+- Les: na het aanpassen van het speler-blueprint staan BP_EW_NPC en geplaatste NPC's als "niet opgeslagen" (ze erven de
+  lijst); nagekeken, hun eigen keuze bleef gelijk en niet opslaan is goed. `ew.TestWalk` werkt niet op L_Proving_Flat
+  (wacht op een landschap). Start Run-PerfBaseline.ps1 vanuit PowerShell: Git Bash verandert het kaartpad.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

@@ -87,7 +87,8 @@ def arg(flag, default=None):
 # MetaHuman, RTG_EW_UEFN_naar_MetaHuman) is smaller dan de mannequin; met de handen 1:1 op de mannequin-plek werden haar
 # armen wijd van het lijf getrokken en kreeg de pols de stand van de mannequin (slap afhangende hand, gespreide vingers).
 # (plek, stand) per retargeter; niet genoemd = (1, 1).
-PER_RTG = {"RTG_EW_UEFN_naar_MetaHuman": (float(arg("--ada", 0.0)), float(arg("--ada-rot", 0.0)))}
+PER_RTG = {"RTG_EW_UEFN_naar_MetaHuman": (float(arg("--ada", 0.0)), float(arg("--ada-rot", 0.0))),
+           "RTG_EW_UEFN_naar_Talora": (0.0, 0.0)}   # ook een vrouwelijk lichaam (2026-11-30; nog in het spel nakijken)
 
 
 def main():
