@@ -88,6 +88,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   andere kin gemeten. Foto, meting en gezichtspunten blijven buiten git en de projectmap.
 - Talora B11: wenkbrauwvorm gekozen met de miniaturen uit de Core Data. Les: een teruggelezen waarde bewijst niet dat je
   hem ziet: melanine en helderheid van de wenkbrauwen stonden goed, maar de portretten bleven lichtbruin.
+- Jeremy J4 (haar, wenkbrauwen, stoppels, huid). Les: leg het portret op ooghoogte naast het voorbeeld en kijk naar het
+  hele hoofd. De meetpunten klopten redelijk, maar haarlijn, kaak, wenkbrauwen en een open mond bepaalden de gelijkenis.
+  `metahuman_portraits.py --sun 8` geeft zachter licht (standaard 30, ongewijzigd); vergelijk alleen met hetzelfde licht.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

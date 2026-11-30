@@ -84,7 +84,7 @@ else:
         FACE = float(arg("--face"))
     elif suns:
         f = suns[0].get_actor_forward_vector()
-        FACE = math.degrees(math.atan2(-f.y, -f.x)) + 30.0
+        FACE = math.degrees(math.atan2(-f.y, -f.x)) + float(arg("--sun", "30"))   # --sun 8 = zachter, licht van voren
     lines = []
     unreal._ew_portret_chars = []
     for i, path in enumerate(paths):

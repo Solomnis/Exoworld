@@ -3090,7 +3090,10 @@ Het technische hart van het spel.
             oogafstand, hooguit 3,5 mm verplaatst. Gezicht natuurlijk, SlickBack-haar en stoppels te zien. ~~Haar donkerder~~ (2026-11-30: bijna
             zwart met `setup_metahuman_haircolor.py`, waarden teruggelezen en op de foto gezien). **J3 (2026-11-30)** = kopie van J2 met
             voorzichtig bijgewerkt profiel (`face_depth.py`, alleen voor/achter, 60 % van het gemeten verschil; vooraanzicht
-            hooguit 0,3 mm mee); klein verschil, wacht op het oordeel van de gebruiker, nog niet gerigd. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
+            hooguit 0,3 mm mee); gebruiker:
+            "lijkt nog niet echt". **J4** = kopie van J3 met ander kapsel, vollere wenkbrauwen, zachtere stoppels en lichtere
+            huid: beter, nog niet goed. **Nu de vorm (J5):** haarlijn, mond (dicht, smaller), kaak, wenkbrauwrand; ook punten
+            buiten ogen/neus/mond meten. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
       - [ ] **Jeremy, stand 2026-11-30 (bezig):** `face_fit.py` werkt voor elk personage (controle met J0: 0,01 mm). J0
             (Victor 0,6 + Orlando 0,4) is alleen de controle. **J1** (Kelvin 0,57 + Victor 0,30 + Orlando 0,12) past op de
