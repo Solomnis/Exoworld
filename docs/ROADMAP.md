@@ -3094,7 +3094,13 @@ Het technische hart van het spel.
             en knipperen zijn goed (`docs/lookdev/talora_b11_bewegen.jpg`). **Nog:** lopen en handen van dichtbij,
             Medium (cards ❓), NPC's (cards), VRAM omlaag, korrelige schaduwrand op kleding van schaduw naar zon
             (verfijnen); ook Jeremy.
-            Nog: kaak, huid; daarna rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
+            **Kaak en huid vergeleken met de sheet in het spel (2026-11-30, `docs/lookdev/talora_b11_sheet_zon_schaduw.jpg`):**
+            huid blijft zo (in de zon warm goudbruin; alleen in de schaduw te donker = belichting). Kaak iets voller, klein
+            verschil, niet aangepast (camera dichtbij vertekent). B11 is klaar voor het oordeel van de gebruiker.
+      - [ ] **Gezichten in de schaduw te donker** (2026-11-30; gezien bij `TaloraTest` aan de Dijkpoort, 10 en 13 uur): eerst bij
+            Taro en een NPC nakijken; dan belichting (bijv. indirect licht of zacht invullicht bij close-ups ❓, fps meten),
+            niet de huid lichter maken.
+      - [ ] Talora-vervolg (tekst van vóór B11T): rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder
             Kelvin), daarna de 3D-punten verplaatst (`face_map.py` + `face_sculpt.py`): afwijking van voren 2,9 -> 1,0 % van de
