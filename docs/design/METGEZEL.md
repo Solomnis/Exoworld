@@ -70,6 +70,12 @@ AI-invoer of MetaHuman-voorbeeld, en geen mix van herkenbare gezichten. Ook geen
 - **Niet:** haremkleding, blote buik, bikinipantser, munten op het voorhoofd, Qajar-kleding, paisley of een
   kostuum uit een film of game.
 
+### Character sheet (gebruiker, 2026-11-30)
+![Talora](img/talora_character_sheet.jpg)
+
+Gemaakt door de gebruiker op basis van §4 en is nu **de referentie** voor gezicht, haar en kleding: warme olijfkleurige huid, amberbruine ogen, volle gebogen wenkbrauwen, lang donker krullend haar, witte hoofddoek, blauwgroen kleed, saffraangele sjerp, zandkleurige mantel, laarzen, leren tas, kaartkoker/pijlkoker, boog en inktvlekken op de handen.
+MetaHuman v1 (`docs/lookdev/talora_v1_gezichten.jpg`) is nog te donker en heeft geen haar; volgende stap: het gezicht laten toewerken naar de close-up (gezichtspunten), lichtere amberkleurige ogen, haar en kleding.
+
 ## 5. Grenzen voor beeld en spel
 - Altijd duidelijk volwassen. Geen naakt, geen camera die op haar lichaam blijft hangen en geen uiterlijk als beloning.
 - Andere mensen in Shekaf zijn ook mooi, op verschillende manieren, leeftijden en met verschillende huidtinten.
