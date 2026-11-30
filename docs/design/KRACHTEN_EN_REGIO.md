@@ -83,6 +83,26 @@ ligt, maar wordt ontdekt. Hij draait de tijd terug, weet nu waar de sleutel is, 
 opent van binnenuit de poort. Wie het vreemde gedrag van die wachter zag, vertelt het verder. Praten, betalen,
 sluipen en vechten blijven ook mogelijk.
 
+## 5. Verhaalidee (gebruiker 2026-11-30, voorstel, nog niet besloten ❓)
+**Idee van de gebruiker:** Jeremy vindt in 1535 een bijzonder voorwerp (door de gebruiker "de dagger" genoemd) en neemt
+het mee naar 2026. Daar wordt het gezocht om de tijd te herstellen. Iemand ziet wat het kan en wordt de superschurk.
+De scheur is ontstaan door moderne technologie.
+
+**Uitwerking (voorstel Claude):**
+- **Voorwerp:** het breukastrolabium in plaats van een dolk. Een dolk die de tijd terugdraait, in Perzië, met een schurk
+  die hem wil hebben, ligt te dicht bij Prince of Persia. De rol in het verhaal blijft gelijk.
+- **Oorzaak (gesloten kringloop):** een experiment in 2026 scheurt de tijd open. Een splinter van de machine komt in het
+  verleden terecht, ruim voor 1535; een Perzische sterrenkundige bouwt er het astrolabium omheen. Het is dus het
+  ontbrekende deel van de machine. Vervangt de oude tempel als **oorsprong** van de breuk; de tempel kan de plek zijn
+  waar de splinter bewaard werd.
+- **Hattem:** één van de twee plekken waar het experiment de tijd raakt ❓. Daar krijgt Jeremy zijn krachten; de breuk
+  wijst hem de weg naar het karavaanland, waar hij het astrolabium vindt.
+- **Schurk:** een onderzoeker van het herstelteam die eerst Jeremy's bondgenoot is, ziet hem terugdraaien en een eigen
+  verlies ongedaan wil maken (wie of wat ❓). Heeft zelf **geen krachten** (besluit 2026-11-27): gebruikt technologie,
+  geld, smokkelaars en later de machine.
+- **Einde:** de breuk sluiten kost Jeremy zijn magie (sluit aan op WORLD.md); precieze keuzes ❓.
+- **Regio/tijd:** gaat uit van optie B en 1535 <-> 2026; beide nog te bevestigen ❓.
+
 ## Open keuzes ❓
 1. Regio: A, B of C?
 2. Welke Lego Indiana Jones-locatie bedoelde de gebruiker (bijv. Egypte, het Midden-Oosten of India)? Alleen voor sfeer.

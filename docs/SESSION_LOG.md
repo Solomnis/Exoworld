@@ -8,6 +8,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Ideeën van de gebruiker uitgewerkt in `docs/design/KRACHTEN_EN_REGIO.md`; roadmap fase 6 (krachten) en 11 (regio)
   aangevuld. Alleen documenten; geen code of kaart gewijzigd. Historische punten zijn nog niet met bronnen gecontroleerd.
 - Inspiratie = soort kracht, spelmechaniek en sfeer; eigen voorwerpen, personages, verhaal en levels.
+- Verhaalidee van de gebruiker + uitwerking toegevoegd (§5 van het ontwerp); wacht op akkoord.
 - Waar gebleven: de gebruiker kiest de regio (A/B/C) en beantwoordt de open keuzes; verder de roadmap op volgorde.
 
 ## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
