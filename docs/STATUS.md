@@ -25,6 +25,8 @@
   54 fps neutraal, 53 fps met praten en glimlach (was 55; verschil kan toeval zijn). Nog: draaien/stoppen, gebaren, 15 m, en als metgezel naast de speler. Jeremy: gegevens van het gemaakte gezicht mogen naar Epic (foto's niet). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
 - Keuzes 30-11 (DECISIONS): Latijnse school; overnemen start binnen 15 m, doorspringen naar anderen, geen dieren; kus;
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
+- **Filmpjes van Talora** (lokaal `Saved/MetaHuman/film/`: `talora_gezicht.mp4`, `talora_rennen_v2.mp4`): praten, glimlach,
+  rennen, omdraaien en stoppen goed. **Volgende stap: knipperen**, daarna uiterlijk/kleding.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

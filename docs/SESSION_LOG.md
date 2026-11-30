@@ -60,6 +60,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - `ew.TestMetgezel` + vijf metingen met twee personages. Les: een uiterlijk van een niet-speler laadt asynchroon; met een
   vaste wachttijd van 5 s praatte Talora in de meting niet, terwijl het log "praat" meldde. Wachten tot het uiterlijk er
   is, en pas melden wat echt gezet is. Twee losse metingen verschillen al ~2 fps.
+- **Filmpjes zonder ffmpeg:** spel starten met `-benchmark -fps=30` (vast tempo), `r.DumpingMovie <aantal>` slaat dan elk
+  beeld op (MovieFrame*.png), `Tools/Blender/frames_to_mp4.py` maakt er een mp4 van. `talora_rennen.mp4` (v1) is niet
+  bruikbaar: de camera stond achter een muur; gebruik v2. Les: eerst één proefbeeld vanaf een nieuwe cameraplek bekijken.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

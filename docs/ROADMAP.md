@@ -3037,7 +3037,10 @@ Het technische hart van het spel.
       - [ ] **M** VRAM omlaag (al te hoog zonder metgezel): uitzoeken wat het meest gebruikt (texturen, haar/kleding van Taro).
       - [ ] **H** Talora verder testen. **Gedaan 2026-11-30 (Medium, `docs/lookdev/talora_bewegen_praten_v1.jpg`):** haar
             blijft bij het rennen goed zitten (4 foto's, geen filmpje), handen in rust natuurlijk (FK 0/0), beeld op 8 m
-            goed. **Nog:** haar bij draaien en stoppen (filmpje), 15 m (stond deels achter de muur), handen bij gebaren en
+            goed. **Filmpje Medium (2026-11-30):** rennen,
+            omdraaien en stoppen goed, haar zwaait mee en blijft zitten (`docs/lookdev/talora_film_rennen.jpg`); huid komt
+            soms door de mouw en korte broek van de **tijdelijke** kleding (bij haar echte kleding: huid eronder verbergen
+            en in beweging testen). **Nog:** 15 m (stond deels achter de muur), handen bij gebaren en
             vasthouden, en hetzelfde met Hoog. Ook meten **als metgezel naast de speler** (twee MetaHumans dichtbij): deze meting verving alleen de speler.
       - [x] **H** Praten (opgelost, zie het volgende punt): de mond bewoog bij Talora **niet zichtbaar** (`ew.Praat`, 1 foto ervoor, 3 tijdens; het log
             meldt wel "praat"). **Oorzaak gevonden 2026-11-30:** Taro/Ada hebben 822/821 morphs, Talora Medium en Hoog 0. Met een rig met
@@ -3049,7 +3052,8 @@ Het technische hart van het spel.
             voor gezichten zonder de morph, met ABP_Face en aan een lichaam; anders morphs (Taro en andere Epic-MetaHumans)
             of een waarschuwing. In het spel bekeken met `ew.TalkMouthHold 0/1`: Medium en Hoog openen de mond duidelijk,
             hoofd blijft vast, Taro werkt als eerst (`docs/lookdev/talora_mond_riglogic.jpg`).
-      - [ ] **M** Mond vervolg: filmpje van gewoon praten (ritme/sterkte 0,4 en 0,3 bijstellen), NPC's nakijken (Ada als speler
+      - [ ] **M** Mond vervolg: ~~filmpje van gewoon praten~~ (2026-11-30: ritme en sterkte zien er geloofwaardig uit, waarden
+            blijven; `docs/lookdev/talora_film_gezicht.jpg`). Nog: NPC's nakijken (Ada als speler
             gebruikt volgens het log nog morphs; op één foto is de beweging klein),
             praten op afstand (NPC-detail 1+ zet de nabewerking uit: dan staat een RigLogic-mond stil).
             **Fps gemeten 2026-11-30** (Talora Medium dichtbij, 1440p, elk één meting): eerste build 55 fps (GPU-mediaan
@@ -3059,8 +3063,8 @@ Het technische hart van het spel.
             en ogen; links is geprogrammeerd om iets voor te lopen (sheet); werkt samen met praten en gaat terug naar
             neutraal. Bij wisselen van uiterlijk stoppen praten en glimlach. In het spel bekeken: Medium en Hoog goed
             (`docs/lookdev/talora_glimlach_v1.jpg`). Ada heeft geen RigLogic-route: `SetSmile` geeft daar netjes false.
-      - [ ] **M** Gezichtsuitdrukkingen vervolg: overgang van de glimlach als filmpje (loopt links zichtbaar voor?), boos, bang,
-            verdrietig, verrast en knipperen; daarna koppelen aan de gevoelens en gesprekken (eerst Talora).
+      - [ ] **M** Gezichtsuitdrukkingen vervolg: ~~overgang van de glimlach als filmpje~~ (2026-11-30: vloeiend, één kant begint zichtbaar
+            eerder). **H: knipperen** (zonder knipperen staart ze), daarna boos, bang, verdrietig en verrast; daarna koppelen aan de gevoelens en gesprekken (eerst Talora).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
