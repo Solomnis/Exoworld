@@ -29,6 +29,13 @@ struct FEWAppearance
 	/** Naam van het lichaamscomponent in ActorClass (MetaHumans: Body). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
 	FName BodyComponentName = TEXT("Body");
+
+	/**
+	 * Dikte van de wenkbrauwhaartjes in cm; 0 = niets veranderen (2026-11-30). Zwarte wenkbrauwen van ~0,011 leken lichtbruin
+	 * omdat er te veel huid tussen te zien was. Alleen voor losse haartjes (strands), niet voor kaarten (cards).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (ClampMin = "0.0", ClampMax = "0.1"))
+	float EyebrowWidth = 0.f;
 };
 
 /**

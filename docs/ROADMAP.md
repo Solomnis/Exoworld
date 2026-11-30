@@ -3084,7 +3084,10 @@ Het technische hart van het spel.
             Ze ogen in de portretten nog lichtbruin, ook met melanine 0,97; helderheid 0,1 gaf geen zichtbaar verschil
             (weer op 0,5). **Oorzaak gevonden:** de kleur komt goed in het materiaal, maar de haartjes zijn te dun (0,01).
             Met 0,02 zijn ze donker en vol (`docs/lookdev/talora_wenkbrauwdikte.jpg`; `groom_width_preview.py`, tijdelijk).
-            **Nog in het spel:** dikte per uiterlijk zetten (strands, Hoog) en kijken wat Medium (cards ❓) laat zien; ook Jeremy.
+            **In het spel (B11T = gerigde kopie van B11, build Hoog in `Talora/Build_B11T`, uiterlijk `TaloraTest`):** ze lijkt
+            veel meer op de sheet dan in de editor; gekozen dikte **0,016** (`docs/lookdev/talora_b11_in_spel.jpg`).
+            Code: `FEWAppearance::EyebrowWidth` (0 = niets doen) en `ew.WenkbrauwDikte` (test). **Nog:** 0,016 vast
+            instellen bij het uiterlijk, fps/VRAM, praten/glimlach/knipperen, Medium (cards ❓), NPC's (cards); ook Jeremy.
             Nog: kaak, huid; daarna rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder

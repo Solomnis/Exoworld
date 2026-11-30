@@ -100,6 +100,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   hetzelfde beeld; melanine, helderheid en verfkleur hielpen niet, dikte meteen. `unreal.ObjectIterator(GroomComponent)`
   vindt de haaronderdelen van een MetaHuman-preview (de gewone actorlijst niet).
 - Jeremy J6: ander kapsel en lichtere huid; foto vóór en na haardikte 0,02 met hetzelfde personage en licht.
+- Talora B11T (kopie van B11): rig + huidtexturen bij Epic (108 s) en build Hoog. SHA1 van 451 bestaande MetaHuman-
+  bestanden voor/na het bouwen: 0 gewijzigd, 87 nieuw. Back-up speler-blueprint: `Saved/Backup/..._voor_B11T.uasset`.
+  Nieuw: `EyebrowWidth` per uiterlijk en `ew.WenkbrauwDikte`. Getest in het spel met 0,011 / 0,016 / 0,02.
+  Les: beoordeel een MetaHuman in de build in het spel; de editorportretten (andere belichting) zijn strenger.
+  Alleen onze code zet kaarten (cards) aan bij NPC's met een dagritme; bij de speler niet.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

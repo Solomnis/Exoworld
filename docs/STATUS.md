@@ -41,8 +41,9 @@
   (`Saved/MetaHuman/jeremy_J6/`, lokaal); nog: slapen en wenkbrauwvorm, daarna wacht hij op het oordeel van de gebruiker. **Nacht van 2026-11-30:** gebruiker slaapt en gaf akkoord op open vragen; bij een crash
   opnieuw starten. Foto's blijven buiten Epic en git. Talora **B11** = B10 met strakkere wenkbrauwen (leken te licht
   door te dunne haartjes; 0,02 i.p.v. 0,01 lost het op in de editor, nog niet in het spel). Ook bij
-  Jeremy. **Volgende stap:** `SetUseCards` in `EWAppearanceComponent` nakijken, testbuild van een kopie van B11 (Hoog),
-  daarna kaak en huid van B11.
+  Jeremy. **B11 als test in het spel** (`TaloraTest`, kopie B11T,
+  Hoog): erg goed, `docs/lookdev/talora_b11_in_spel.jpg`; B5 (Talora/TaloraHoog) en Taro (standaard) ongewijzigd.
+  **Volgende stap:** dikte 0,016 vast bij dit uiterlijk, fps/VRAM en gezicht testen, daarna kaak en huid van B11.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
