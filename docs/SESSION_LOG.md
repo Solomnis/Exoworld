@@ -105,6 +105,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Nieuw: `EyebrowWidth` per uiterlijk en `ew.WenkbrauwDikte`. Getest in het spel met 0,011 / 0,016 / 0,02.
   Les: beoordeel een MetaHuman in de build in het spel; de editorportretten (andere belichting) zijn strenger.
   Alleen onze code zet kaarten (cards) aan bij NPC's met een dagritme; bij de speler niet.
+- TaloraTest: 0,016 vast (alle zes uiterlijken voor/na teruggelezen: alleen deze veranderde), gezicht getest, twee
+  metingen direct na elkaar met dezelfde opstelling (rapporten 2306 en 2309 in `docs/perf/`).
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

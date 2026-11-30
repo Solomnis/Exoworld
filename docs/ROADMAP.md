@@ -3086,8 +3086,11 @@ Het technische hart van het spel.
             Met 0,02 zijn ze donker en vol (`docs/lookdev/talora_wenkbrauwdikte.jpg`; `groom_width_preview.py`, tijdelijk).
             **In het spel (B11T = gerigde kopie van B11, build Hoog in `Talora/Build_B11T`, uiterlijk `TaloraTest`):** ze lijkt
             veel meer op de sheet dan in de editor; gekozen dikte **0,016** (`docs/lookdev/talora_b11_in_spel.jpg`).
-            Code: `FEWAppearance::EyebrowWidth` (0 = niets doen) en `ew.WenkbrauwDikte` (test). **Nog:** 0,016 vast
-            instellen bij het uiterlijk, fps/VRAM, praten/glimlach/knipperen, Medium (cards ❓), NPC's (cards); ook Jeremy.
+            Code: `FEWAppearance::EyebrowWidth` (0 = niets doen) en `ew.WenkbrauwDikte` (test). 0,016 staat nu vast
+            bij `TaloraTest` (`setup_appearance_add.py --brow`). Glimlach en pratende mond werken
+            (`docs/lookdev/talora_b11_gezicht_spel.jpg`). Naast Taro, pratend: **47 fps**, VRAM-piek 6,9 GB (hele pc);
+            B5 Hoog zelfde opstelling: 48 fps, 6,9 GB (verschil = ruis). fps boven 30, VRAM boven het doel van ~6,5 GB.
+            **Nog:** knipperen en bewegen bekijken, Medium (cards ❓), NPC's (cards), VRAM omlaag; ook Jeremy.
             Nog: kaak, huid; daarna rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder

@@ -43,7 +43,9 @@
   door te dunne haartjes; 0,02 i.p.v. 0,01 lost het op in de editor, nog niet in het spel). Ook bij
   Jeremy. **B11 als test in het spel** (`TaloraTest`, kopie B11T,
   Hoog): erg goed, `docs/lookdev/talora_b11_in_spel.jpg`; B5 (Talora/TaloraHoog) en Taro (standaard) ongewijzigd.
-  **Volgende stap:** dikte 0,016 vast bij dit uiterlijk, fps/VRAM en gezicht testen, daarna kaak en huid van B11.
+  Dikte 0,016 staat vast; glimlach en
+  praten werken; 47 fps naast Taro (B5 Hoog: 48), VRAM-piek 6,9 GB (doel ~6,5). **Volgende stap:** knipperen en lopen
+  van `TaloraTest` bekijken, daarna kaak en huid van B11 (beoordelen in het spel) en VRAM.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
