@@ -25,6 +25,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   belichting); de MCP-viewportopname werkt wel. Bounds van een MetaHuman-actor tellen de onzichtbare driving actor mee
   (hoofd via het bot FACIAL_C_FacialRoot). Gezichten mengen via get/set_face_model_coefficients (1397 getallen) +
   commit_face_state werkt. Git Bash zet /Game-paden om: MSYS_NO_PATHCONV=1. `py @pad` werkt alleen bij het opstarten.
+- Haar/wenkbrauwen: `setup_metahuman_wardrobe.py` zet ze in de slots (gecontroleerd: GroomComponents met de juiste
+  groom). Ze verschijnen niet in de MCP-viewportopname (ook wimpers niet, ook na 60 s); eerst rig + build en in het spel
+  bekijken. Voor de preview-pijplijn: `assemble_for_preview` (ScriptName van RunCharacterEditorPipelineForPreview).
+  Les: een opruimcommando via EWCommands.txt na een mislukte stap kan later alsnog draaien en het werk weghalen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
   nagelopen (aantallen, intimiteit, einde 4, originaliteit). Gelijkenis met Quantum Break / Life is Strange / Farah benoemd.
 

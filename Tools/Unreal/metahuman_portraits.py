@@ -81,6 +81,8 @@ else:
             log(f"{path}: kan niet bewerkt worden, overgeslagen")
             continue
         unreal._ew_portret_chars.append(path)
+        # zonder deze stap laat de editor-actor geen haar, wenkbrauwen of kleding zien
+        sub.assemble_for_preview(char)   # RunCharacterEditorPipelineForPreview
         actor = sub.spawn_meta_human_actor(char, True)
         if not actor:
             log(f"{path}: geen actor")

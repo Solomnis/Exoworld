@@ -3006,6 +3006,7 @@ Het technische hart van het spel.
             gezichtsvarianten van Talora ter keuze, later Jeremy en NPC's. Kosten meten (een MetaHuman-speler kostte ~1,7 ms GPU)
             **2026-11-30:** Core Data staat; 3 Talora-gezichten (mix van presets) gemaakt en gefotografeerd. Nog: haar,
             wenkbrauwen en wimpers (grooms), kleding, keuze van de gebruiker, rig + build.
+            Haar (Hair_L_MessyClumps) en wenkbrauwen (Eyebrows_M_Full) staan erin, maar zijn alleen na rig + build in het spel te zien.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
             naar dezelfde punten op portretten van de MetaHuman; daarna haar (kort, donker, naar achteren), groengrijze ogen
