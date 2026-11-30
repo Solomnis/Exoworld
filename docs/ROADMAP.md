@@ -3034,8 +3034,8 @@ Het technische hart van het spel.
             beide personages op ~2 m: Taro alleen **50 fps**; + Medium **48** (neutraal) / **50** (praat + glimlach);
             + Hoog **45 / 47**. GPU-mediaan 18,4 / 19,1 / 18,6 / 20,2 / 19,5 ms; VRAM-piek hele pc 6,6 / 6,7 / 6,8 / 6,8 /
             6,8 GB. Elk één meting; dat praten "sneller" meet, laat zien dat ~2 fps verschil toeval kan zijn. Alles > 30 fps,
-            maar VRAM ligt ook zonder Talora al boven het doel van ~6,5 GB. Advies blijft: Medium in het spel, Hoog in
-            tussenfilmpjes; keuze gebruiker ❓. Verslagen `_1919`, `_1922`, `_1925`, `_1929`, `_1932`.
+            maar VRAM ligt ook zonder Talora al boven het doel van ~6,5 GB. **Keuze gebruiker: Hoog als dat haalbaar is, anders Medium.** Wat fps
+            betreft haalbaar; opnieuw meten met Jeremy Hoog + Talora Hoog (VRAM). Verslagen `_1919`, `_1922`, `_1925`, `_1929`, `_1932`.
       - [ ] **M** VRAM omlaag (al te hoog zonder metgezel): uitzoeken wat het meest gebruikt (texturen, haar/kleding van Taro).
       - [ ] **H** Talora verder testen. **Gedaan 2026-11-30 (Medium, `docs/lookdev/talora_bewegen_praten_v1.jpg`):** haar
             blijft bij het rennen goed zitten (4 foto's, geen filmpje), handen in rust natuurlijk (FK 0/0), beeld op 8 m
@@ -3075,10 +3075,10 @@ Het technische hart van het spel.
             0,02 mm. Afwijking van voren 2,8 % (B5) -> 2,3 % van de oogafstand: een kleine, zichtbare stap (zachtere onderkant).
             Gemaakt naast B5: B7 en B8 (basis Vivian: huid oogt ouder) en **B9** (vorm van B7, basis Jelena: rustigere
             huid; advies). `docs/lookdev/talora_gezicht_sheet_v3.jpg`. Huid nog niet eerlijk te vergelijken: alleen B5 heeft
-            hoge-resolutietexturen. **Keuze gebruiker ❓**; B5 blijft in het spel tot die keuze. Daarna gericht bijwerken
+            hoge-resolutietexturen. **Gebruiker koos B9 (2026-11-30)**; B5 blijft in het spel tot B9 af is. Nu gericht bijwerken
             (ogen, wenkbrauwen, kaak) met `translate_face_landmarks`; een portret zegt niets over de diepte.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
-      - [ ] **Jeremy J2 (2026-11-30, wacht op het oordeel van de gebruiker):** begint met Victor 0,6 + Orlando 0,4 (zonder
+      - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder
             Kelvin), daarna de 3D-punten verplaatst (`face_map.py` + `face_sculpt.py`): afwijking van voren 2,9 -> 1,0 % van de
             oogafstand, hooguit 3,5 mm verplaatst. Gezicht natuurlijk, SlickBack-haar en stoppels te zien. ~~Haar donkerder~~ (2026-11-30: bijna
             zwart met `setup_metahuman_haircolor.py`, waarden teruggelezen en op de foto gezien). Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
