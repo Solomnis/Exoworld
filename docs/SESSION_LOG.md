@@ -65,6 +65,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   bruikbaar: de camera stond achter een muur; gebruik v2. Les: eerst één proefbeeld vanaf een nieuwe cameraplek bekijken.
 - Knipperen voor RigLogic-gezichten, in `NativeUpdateAnimation` van `UEWFaceAnimInstance` (geen extra component-tick).
   Het gezicht wordt nu meteen bij het kiezen van het uiterlijk ingesteld, niet pas bij het eerste praten.
+- **Gezicht passend maken op een portret.** Les 1: de nummers van `get_face_landmarks` verschillen per character (controle
+  zat er tot 31 mm naast); lees alle gezichten via één vast model (coëfficiënten zetten zonder commit; het bestand bleef
+  gelijk, hash nagekeken). Les 2: eerst een geval met bekend antwoord narekenen (B5). Les 3: `--base` in
+  `setup_metahuman_mix.py` bepaalt ook de huid. Les 4: `py "<script>" --optie "<pad met spaties>"` heeft aanhalingstekens
+  nodig. Doelpunten: `docs/design/img/talora_sheet_punten.json` (ogen/mond gemeten, neus en kin met de hand).
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

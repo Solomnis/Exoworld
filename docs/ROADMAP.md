@@ -3068,7 +3068,14 @@ Het technische hart van het spel.
             `ew.Knipperen 0`; filmpje van 12 s Medium: 3 knippers met 4,0 en 3,7 s ertussen, ogen helemaal dicht, ook met
             glimlach; `docs/lookdev/talora_knipperen.jpg`). Nog: dubbele knipper, Hoog en op afstand bekijken. Taro/Ada gaan
             niet via deze klasse. Daarna boos, bang, verdrietig en verrast; daarna koppelen aan de gevoelens en gesprekken (eerst Talora).
-      - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
+      - [ ] **Gezicht dichter bij de close-up (bezig).** 2026-11-30: gezichtspunten van de sheet (`face_landmarks.py`, lokaal) +
+            3D-punten van 10 presets op één vast model (`face_points3d.py`) -> `face_fit.py` zoekt de mix. Controle met B5:
+            0,02 mm. Afwijking van voren 2,8 % (B5) -> 2,3 % van de oogafstand: een kleine, zichtbare stap (zachtere onderkant).
+            Gemaakt naast B5: B7 en B8 (basis Vivian: huid oogt ouder) en **B9** (vorm van B7, basis Jelena: rustigere
+            huid; advies). `docs/lookdev/talora_gezicht_sheet_v3.jpg`. Huid nog niet eerlijk te vergelijken: alleen B5 heeft
+            hoge-resolutietexturen. **Keuze gebruiker ❓**; B5 blijft in het spel tot die keuze. Daarna gericht bijwerken
+            (ogen, wenkbrauwen, kaak) met `translate_face_landmarks`; een portret zegt niets over de diepte.
+      - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
             naar dezelfde punten op portretten van de MetaHuman; daarna haar (kort, donker, naar achteren), groengrijze ogen

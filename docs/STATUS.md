@@ -27,7 +27,8 @@
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
 - **Filmpjes van Talora** (lokaal `Saved/MetaHuman/film/`: `talora_gezicht.mp4`, `talora_rennen_v2.mp4`): praten, glimlach,
   rennen, omdraaien en stoppen goed. **Knipperen werkt** (`talora_knipperen.mp4`, `ew.Knipperen 0/1`).
-  **Volgende stap: gezicht dichter bij de sheet**, daarna haar en kleding.
+  **Gezicht dichter bij de sheet:** B7/B8/B9 gemaakt naast B5
+  (`docs/lookdev/talora_gezicht_sheet_v3.jpg`, advies B9); **keuze gebruiker open**, B5 blijft zolang in het spel.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
