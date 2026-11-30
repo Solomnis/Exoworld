@@ -96,6 +96,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Les: van dichtbij lijken delen die verder naar achteren liggen (kaak, oren) smaller; maak de kaak daarom niet zomaar smal.
 - Het `face_depth.py`-commando voor J5 liep twee keer (oorzaak onbekend); de controle "bestaat al" voorkwam dubbel werk.
   De editor was om 22:20 netjes gesloten (hoofdvenster eerst dicht, geen crash) en is opnieuw gestart.
+- Te lichte wenkbrauwen opgelost (editor): haardikte 0,01 -> 0,02, niet de kleur. Les: verander één ding tegelijk in
+  hetzelfde beeld; melanine, helderheid en verfkleur hielpen niet, dikte meteen. `unreal.ObjectIterator(GroomComponent)`
+  vindt de haaronderdelen van een MetaHuman-preview (de gewone actorlijst niet).
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
