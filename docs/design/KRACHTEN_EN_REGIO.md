@@ -1,6 +1,7 @@
 # Ontwerp: gedachtenkracht, tijd terugdraaien en een tweede regio
 
-**Status:** voorstel (2026-11-30), naar ideeën van de gebruiker. Nog niets gebouwd. Getallen zijn startwaarden.
+**Status:** hoofdlijnen **akkoord door de gebruiker (2026-11-30)**: optie B, 1535 <-> 2026, breukastrolabium, verhaal (§5)
+en namen. Nog niets gebouwd. Getallen zijn startwaarden.
 ❓ = keuze van de gebruiker. Wordt onderdeel van het bredere `MAGIE_SCHOOL.md` (roadmap fase 6).
 
 ## Uitgangspunt: inspiratie, geen kopie
@@ -46,7 +47,7 @@ de tijd terugdraait is te herkenbaar van een bestaand spel, zeker met Perzië al
 
 ## 3. Tweede regio: het karavaanland
 **Mogelijk: ja.** Een eigen, verzonnen plek met Perzische architectuur, woestijn, kloven, een karavanserai,
-rotsgraven en bandieten. Werknaam van de stad: **Shekaf** (Perzisch voor kloof of scheur; taalkundig nakijken ❓).
+rotsgraven en bandieten. Werknaam van de stad: **Shekaf** (Perzisch voor kloof of scheur; nagekeken 2026-11-30: شکاف, šekâf = spleet/kloof/scheur).
 
 ### Historische aanknopingspunten (vóór gebruik controleren en bronnen vastleggen)
 - 1534-1535: oorlog tussen de Ottomanen (Süleyman) en de Safawiden (sjah Tahmasp); Bagdad valt in 1534 in
@@ -58,7 +59,7 @@ rotsgraven en bandieten. Werknaam van de stad: **Shekaf** (Perzisch voor kloof o
   met reizigers en handel. Rovers krijgen een reden (oorlog, honger, tol, ontslagen soldaten) en komen uit meerdere
   groepen. Bewoners zijn volwaardige personages, geen decor of standaardvijanden.
 
-### Keuze ❓
+### Keuze: **B** (gebruiker 2026-11-30)
 | Optie | Wat het betekent | Oordeel |
 |---|---|---|
 | **A. Alles verhuizen** | Hattem vervalt als speelgebied; nieuwe wereld voor 1535 en 2026 | Grootste verlies van gemaakt werk |
@@ -83,35 +84,37 @@ ligt, maar wordt ontdekt. Hij draait de tijd terug, weet nu waar de sleutel is, 
 opent van binnenuit de poort. Wie het vreemde gedrag van die wachter zag, vertelt het verder. Praten, betalen,
 sluipen en vechten blijven ook mogelijk.
 
-## 5. Verhaalidee (gebruiker 2026-11-30, voorstel, nog niet besloten ❓)
+## 5. Verhaal op hoofdlijnen (akkoord gebruiker 2026-11-30)
 **Idee van de gebruiker:** Jeremy vindt in 1535 een bijzonder voorwerp (door de gebruiker "de dagger" genoemd) en neemt
 het mee naar 2026. Daar wordt het gezocht om de tijd te herstellen. Iemand ziet wat het kan en wordt de superschurk.
 De scheur is ontstaan door moderne technologie.
 
-**Uitwerking (voorstel Claude):**
+**Uitwerking (akkoord):**
 - **Voorwerp:** het breukastrolabium in plaats van een dolk. Een dolk die de tijd terugdraait, in Perzië, met een schurk
   die hem wil hebben, ligt te dicht bij Prince of Persia. De rol in het verhaal blijft gelijk.
 - **Oorzaak (gesloten kringloop):** een experiment in 2026 scheurt de tijd open. Een splinter van de machine komt in het
   verleden terecht, ruim voor 1535; een Perzische sterrenkundige bouwt er het astrolabium omheen. Het is dus het
   ontbrekende deel van de machine. Vervangt de oude tempel als **oorsprong** van de breuk; de tempel kan de plek zijn
   waar de splinter bewaard werd.
-- **Hattem:** één van de twee plekken waar het experiment de tijd raakt ❓. Daar krijgt Jeremy zijn krachten; de breuk
+- **Hattem:** één van de twee plekken waar het experiment de tijd raakt. Daar krijgt Jeremy zijn krachten; de breuk
   wijst hem de weg naar het karavaanland, waar hij het astrolabium vindt.
 - **Schurk:** een onderzoeker van het herstelteam die eerst Jeremy's bondgenoot is, ziet hem terugdraaien en een eigen
   verlies ongedaan wil maken (zie motief hieronder). Heeft zelf **geen krachten** (besluit 2026-11-27): gebruikt technologie,
   geld, smokkelaars en later de machine.
 - **Motief van de schurk (gekozen door de gebruiker 2026-11-30):** hij wil de dood ongedaan maken van zijn
-  jeugdvriendin, met wie hij een toekomst wilde opbouwen. Namen ❓.
-  - *Voorstel Claude ❓:* zij was mede-onderzoeker, ontdekte het gevaar en kwam om toen zij het experiment stopte; hij had
+  jeugdvriendin, met wie hij een toekomst wilde opbouwen.
+  - *Akkoord:* zij was mede-onderzoeker, ontdekte het gevaar en kwam om toen zij het experiment stopte; hij had
     haar waarschuwing genegeerd. Haar daad hield de breuk klein: haar redden betekent dat de breuk niet meer te stoppen is.
-  - *Voorstel Claude ❓:* zij krijgt een eigen stem via notities en opnames (hoe de breuk te sluiten is) en een
+  - *Akkoord:* zij krijgt een eigen stem via notities en opnames (hoe de breuk te sluiten is) en een
     kort moment in de finale via een scheur-venster, waarin zij zelf kiest. Het astrolabium alleen draait seconden
     terug; pas samen met de machine jaren. Zo blijft de regel voor de speler gelden.
 - **Einde:** de breuk sluiten kost Jeremy zijn magie (sluit aan op WORLD.md); precieze keuzes ❓.
-- **Regio/tijd:** gaat uit van optie B en 1535 <-> 2026; beide nog te bevestigen ❓.
+- **Regio/tijd:** optie B, 1535 <-> 2026.
+- **Namen:** schurk **Ruben Westerink**; jeugdvriendin **Laleh Rostami** (laleh = tulp; Iraanse familie, samen met Ruben
+  opgegroeid in Hattem; familieverhalen over het astrolabium); sterrenkundige uit het verleden **Behruz Esfahani**.
+  Steeds terugkerend beeld: een gedroogde tulp in haar notitieboek. Nagezocht 2026-11-30: geen bekende
+  naamgenoten gevonden (korte zoektocht, geen juridische controle).
 
 ## Open keuzes ❓
-1. Regio: A, B of C?
-2. Welke Lego Indiana Jones-locatie bedoelde de gebruiker (bijv. Egypte, het Midden-Oosten of India)? Alleen voor sfeer.
-3. Breukastrolabium akkoord, of een ander eigen voorwerp (geen tijddolk)?
-4. Overnemen: 10 m alleen om te beginnen, of de hele tijd binnen 10 m van Jeremy blijven?
+1. Welke Lego Indiana Jones-locatie bedoelde de gebruiker (bijv. Egypte, het Midden-Oosten of India)? Alleen voor sfeer.
+2. Overnemen: 10 m alleen om te beginnen, of de hele tijd binnen 10 m van Jeremy blijven?

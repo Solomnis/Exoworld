@@ -4,12 +4,12 @@
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Nieuw 2026-11-30
-- **Nieuwe ideeën vastgelegd, nog niets gebouwd:** gedachtenkracht (o.a. NPC's overnemen tot 10 m), tijd terugdraaien en
+- **Verhaal, namen en regio (optie B) akkoord; nog niets gebouwd:** gedachtenkracht (o.a. NPC's overnemen tot 10 m), tijd terugdraaien en
   een tweede regio (karavaanland). Zie `docs/design/KRACHTEN_EN_REGIO.md` en roadmap fase 6 en 11.
-- Verhaalidee van de gebruiker (voorwerp uit 1535, schurk in 2026, breuk door technologie) staat als voorstel in §5.
+- Verhaalidee van de gebruiker (voorwerp uit 1535, schurk in 2026, breuk door technologie) staat in §5 (akkoord).
   Motief van de schurk gekozen: de dood van zijn jeugdvriendin ongedaan maken.
-- Open vragen aan de gebruiker: regio A/B/C (advies B: Hattem als begin); welke Lego Indiana Jones-locatie als sfeer;
-  breukastrolabium; of de 10 m alleen bij het begin van een overname geldt. Tot de keuze blijft de setting zoals die is.
+- **Agents:** onderzoek -> `docs/research/karavaanland/`; daarna verhaal/quests/script -> `docs/design/verhaal/`.
+- Open vragen: welke Lego Indiana Jones-locatie als sfeer; geldt de 10 m alleen bij het begin van een overname.
 
 ## Nieuw 2026-11-28
 - **Feedback 2026-11-26 afgerond** op wat op de gebruiker wacht na (slagboom Dijkpoort; ridders in harnas = kledingpakket).

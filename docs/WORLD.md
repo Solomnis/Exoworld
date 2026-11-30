@@ -40,7 +40,10 @@ fietspaden, windturbines en de Veluwe als natuurgebied.
 zijn de *ankers* waar de speler zich aan oriënteert. De scheuren openen bij voorkeur op die plekken.
 
 ## Fantasy-laag
-- **Oorsprong (voorstel):** sinds de breuk ontstond neemt de magie sterk toe, omdat de breuk
+- **Oorzaak van de breuk (besloten 2026-11-30):** een experiment in 2026. Een splinter van de machine kwam ruim vóór
+  1535 in het verleden terecht en zit in het breukastrolabium. Jeremy reist van Hattem naar het **karavaanland**
+  (stad Shekaf), ook in 1535 <-> 2026. Verhaal, namen en regio: `docs/design/KRACHTEN_EN_REGIO.md`.
+- **Magie en de breuk (voorstel):** sinds de breuk ontstond neemt de magie sterk toe, omdat de breuk
   energie "lekt". Magie en de scheur zijn zo hetzelfde probleem. Hoe meer Jeremy de breuk herstelt,
   hoe zwakker de magie wordt: een moreel dilemma voor het einde.
 - **Magie werkt in beide tijdperken (besloten).** Jeremy neemt zijn magie mee naar 2026. Het

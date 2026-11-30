@@ -10,7 +10,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Inspiratie = soort kracht, spelmechaniek en sfeer; eigen voorwerpen, personages, verhaal en levels.
 - Verhaalidee van de gebruiker + uitwerking toegevoegd (§5 van het ontwerp); wacht op akkoord.
   Wel gekozen: de schurk wil de dood van zijn jeugdvriendin ongedaan maken.
-- Waar gebleven: de gebruiker kiest de regio (A/B/C) en beantwoordt de open keuzes; verder de roadmap op volgorde.
+- **Later akkoord:** optie B, 1535 <-> 2026, astrolabium, verhaal en namen. Agents gestart voor onderzoek; daarna een
+  schrijver voor verhaallijn/quests/script. Verder de roadmap op volgorde.
 
 ## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
 - Huizen van binnen + automatische controles afgesloten (licht 6 restmeldingen = geen lek; smidse bewust open).

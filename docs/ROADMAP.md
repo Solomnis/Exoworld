@@ -2987,10 +2987,15 @@ Het technische hart van het spel.
 
 ### FASE 11 — Uitbreiding & release
 - [ ] Meer gebieden (stad, kasteel, moderne stad) via dezelfde kits en PCG
-- [ ] *(toegevoegd 2026-11-30, idee gebruiker; **locatie nog niet besloten ❓**)* **Het karavaanland** (werknaam): eigen
-      regio met Perzische architectuur, woestijn, kloven, rotsgraven en bandieten. Advies: Hattem blijft het begin,
+- [ ] *(toegevoegd 2026-11-30, idee gebruiker; **optie B gekozen 2026-11-30**)* **Het karavaanland** (werknaam): eigen
+      regio met Perzische architectuur, woestijn, kloven, rotsgraven en bandieten. Hattem blijft het begin,
       daarna reist Jeremy naar het oosten (optie B in `docs/design/KRACHTEN_EN_REGIO.md`)
-      - [ ] Gebruiker kiest A/B/C en de sfeer; daarna pas WORLD.md en DECISIONS.md aanpassen
+      - [x] Gebruiker koos B; WORLD.md en DECISIONS.md aangepast (2026-11-30)
+      - [ ] *(2026-11-30, gebruiker; nu alvast met agents)* **Onderzoek** naar `docs/research/karavaanland/`: alle dieren
+            uit de Bijbel (moeten in het spel), wapens rond 1500, werk/economie/vermaak, huizen/rangen/kleding. Hoeft
+            niet allemaal exact te kloppen (fantasy)
+      - [ ] *(2026-11-30, gebruiker; nu alvast met een agent)* **Verhaallijn met quests, gevechten en script** naar
+            `docs/design/verhaal/`: origineel, films uit die omgeving alleen als inspiratie
       - [ ] Historisch onderzoek en blokmodel van een klein gebied (~500 x 500 m ❓), aparte World Partition-kaart
 - [ ] Hoofdverhaal uitschrijven tot het einde
 - [ ] Packaging, installer, crash reporting
