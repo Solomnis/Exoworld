@@ -17,6 +17,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   afgestemd: bergbron = stad, qanat = velden. "Zandteller" werd "Kiezelloper" (leek te veel op tijdzand). Drie
   economiepunten in de code bevestigd en op de roadmap gezet. Bronnen met [Z]/[F] zijn nog niet volledig gelezen.
 - Wapens ook binnen: 108 soorten nageteld, 7 fantasyvoorwerpen (geen dolk); [S]-bronnen nog nakijken. Schrijver gestart.
+- Wens gebruiker: mooie metgezel uit de streek -> `docs/design/METGEZEL.md`. Schoonheidsidealen en films als
+  inspiratie (alleen zoeksamenvattingen), geen gelijkenis van echte actrices. Opdracht van de schrijver uitgebreid.
 
 ## 2026-11-28 — Sessie 45 (vervolg 36): feedbackblok 26-11 afgerond, zinnenbank, kasteel, handen
 - Huizen van binnen + automatische controles afgesloten (licht 6 restmeldingen = geen lek; smidse bewust open).

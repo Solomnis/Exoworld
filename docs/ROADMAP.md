@@ -2996,6 +2996,9 @@ Het technische hart van het spel.
             niet allemaal exact te kloppen (fantasy)
       - [ ] *(2026-11-30, gebruiker; nu alvast met een agent)* **Verhaallijn met quests, gevechten en script** naar
             `docs/design/verhaal/`: origineel, films uit die omgeving alleen als inspiratie
+      - [ ] *(2026-11-30, gebruiker)* **Vaste metgezel uit de streek** (werknaam Nilufar; `docs/design/METGEZEL.md`): opvallend
+            mooi, eigen gezicht (geen kopie van een actrice), eigen doel en keuzes. Verhaal nu alvast met de schrijver; later
+            3 gezichtsvarianten ter keuze, MetaHuman + kleding en metgezel-AI (eerst op L_Proving_Flat)
       - [ ] *(2026-11-30, gevonden bij het onderzoek, in de code nagelezen)* **Economie geschikt maken voor twee regio's**, vóór
             de bouw: (a) voorraad per regio (nu `Economie.<goed>`, dus gedeeld in één save; oude saves moeten blijven
             werken); (b) munt en oogsttijd per regio (nu `DA_Item_Stuiver` en één vaste oogsttijd)
