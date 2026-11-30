@@ -72,6 +72,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   nodig. Doelpunten: `docs/design/img/talora_sheet_punten.json` (ogen/mond gemeten, neus en kin met de hand).
 - **Jeremy J1 afgekeurd.** Les: een lagere afwijking op ~16 punten is nog geen gelijkenis; presets mixen kan de ogen en
   neus juist verder weg brengen. Altijd zelf naar het portret kijken. `face_fit.py` stopt nu als de controle > 1 mm afwijkt.
+- **Jeremy J2 met verplaatste 3D-punten.** Volgorde: (1) hetzelfde gezicht op het vaste model en op het character zelf
+  uitlezen (`face_points3d.py`), (2) `face_map.py` koppelt de nummers (schaal 1,14: zijn hoofd is groter; punt 14 heeft
+  geen tegenhanger) en een tekening nakijken, (3) `face_sculpt.py --dry`, (4) echt. De eerste poging zonder schaal vond
+  niets en stopte zonder iets te bewaren. Na een verse editorstart was het haar weer te zien (nu drie keer).
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
