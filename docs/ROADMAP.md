@@ -2991,7 +2991,7 @@ Het technische hart van het spel.
       regio met Perzische architectuur, woestijn, kloven, rotsgraven en bandieten. Hattem blijft het begin,
       daarna reist Jeremy naar het oosten (optie B in `docs/design/KRACHTEN_EN_REGIO.md`)
       - [x] Gebruiker koos B; WORLD.md en DECISIONS.md aangepast (2026-11-30)
-      - [ ] *(2026-11-30, gebruiker; nu alvast met agents)* **Onderzoek** naar `docs/research/karavaanland/`: alle dieren
+      - [x] *(2026-11-30, gebruiker; klaar, bronnen met [Z]/[F]/[S] nog nakijken vóór gebruik als feit)* **Onderzoek** naar `docs/research/karavaanland/`: alle dieren
             uit de Bijbel (moeten in het spel), wapens rond 1500, werk/economie/vermaak, huizen/rangen/kleding. Hoeft
             niet allemaal exact te kloppen (fantasy)
       - [ ] *(2026-11-30, gebruiker; nu alvast met een agent)* **Verhaallijn met quests, gevechten en script** naar

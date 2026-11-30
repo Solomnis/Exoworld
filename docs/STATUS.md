@@ -8,8 +8,8 @@
   een tweede regio (karavaanland). Zie `docs/design/KRACHTEN_EN_REGIO.md` en roadmap fase 6 en 11.
 - Verhaalidee van de gebruiker (voorwerp uit 1535, schurk in 2026, breuk door technologie) staat in §5 (akkoord).
   Motief van de schurk gekozen: de dood van zijn jeugdvriendin ongedaan maken.
-- **Agents:** onderzoek -> `docs/research/karavaanland/` (dieren, werk/economie/vermaak en huizen/rangen/kleding klaar en op
-  hoofdlijnen nagelopen; wapens loopt nog); daarna verhaal/quests/script -> `docs/design/verhaal/`.
+- **Agents:** onderzoek -> `docs/research/karavaanland/` (alle vier klaar en op hoofdlijnen nagelopen);
+  nu bezig: verhaal/quests/script -> `docs/design/verhaal/`.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; geldt de 10 m alleen bij het begin van een overname.
 
 ## Nieuw 2026-11-28
