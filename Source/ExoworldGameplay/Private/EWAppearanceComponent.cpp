@@ -88,6 +88,13 @@ namespace EWTalkFace
 	static const FName CtrlJaw(TEXT("CTRL_expressions_jawOpen"));
 	static const FName CtrlLipL(TEXT("CTRL_expressions_mouthLowerLipDepressL"));
 	static const FName CtrlLipR(TEXT("CTRL_expressions_mouthLowerLipDepressR"));
+	// glimlach: mondhoeken, wangen (ogen lachen mee) en een beetje samenknijpen
+	static const FName CtrlCornerL(TEXT("CTRL_expressions_mouthCornerPullL"));
+	static const FName CtrlCornerR(TEXT("CTRL_expressions_mouthCornerPullR"));
+	static const FName CtrlCheekL(TEXT("CTRL_expressions_eyeCheekRaiseL"));
+	static const FName CtrlCheekR(TEXT("CTRL_expressions_eyeCheekRaiseR"));
+	static const FName CtrlSquintL(TEXT("CTRL_expressions_eyeSquintInnerL"));
+	static const FName CtrlSquintR(TEXT("CTRL_expressions_eyeSquintInnerR"));
 }
 
 void UEWAppearanceComponent::SetupFace()
@@ -150,11 +157,38 @@ void UEWAppearanceComponent::ApplyMouth(float Open)
 	}
 }
 
-void UEWAppearanceComponent::Talk(float Seconds)
+void UEWAppearanceComponent::ApplySmile()
+{
+	USkeletalMeshComponent* Face = FaceMesh.Get();
+	UEWFaceAnimInstance* Anim = Face ? Cast<UEWFaceAnimInstance>(Face->GetAnimInstance()) : nullptr;
+	if (!Anim)
+	{
+		return;
+	}
+	Anim->SetControl(EWTalkFace::CtrlCornerL, 0.6f * SmileLeft);
+	Anim->SetControl(EWTalkFace::CtrlCornerR, 0.55f * SmileRight);
+	Anim->SetControl(EWTalkFace::CtrlCheekL, 0.4f * SmileLeft);
+	Anim->SetControl(EWTalkFace::CtrlCheekR, 0.4f * SmileRight);
+	Anim->SetControl(EWTalkFace::CtrlSquintL, 0.15f * SmileLeft);
+	Anim->SetControl(EWTalkFace::CtrlSquintR, 0.15f * SmileRight);
+}
+
+bool UEWAppearanceComponent::SetSmile(float Amount)
+{
+	if (!EnsureFace() || FaceMode != EFaceMode::RigLogic)
+	{
+		return false;
+	}
+	SmileTarget = FMath::Clamp(Amount, 0.f, 1.f);
+	SetComponentTickEnabled(true);
+	return true;
+}
+
+bool UEWAppearanceComponent::EnsureFace()
 {
 	if (!SpawnedActor)
 	{
-		return;
+		return false;
 	}
 	if (!FaceMesh.IsValid())
 	{
@@ -169,9 +203,14 @@ void UEWAppearanceComponent::Talk(float Seconds)
 			}
 		}
 	}
-	if (!FaceMesh.IsValid() || FaceMode == EFaceMode::None)
+	return FaceMesh.IsValid() && FaceMode != EFaceMode::None;   // anders heeft SetupFace al gewaarschuwd
+}
+
+void UEWAppearanceComponent::Talk(float Seconds)
+{
+	if (!EnsureFace())
 	{
-		return;   // SetupFace heeft al gewaarschuwd
+		return;
 	}
 	TalkLeft = FMath::Max(TalkLeft, Seconds);
 	SetComponentTickEnabled(true);
@@ -182,14 +221,27 @@ void UEWAppearanceComponent::Talk(float Seconds)
 void UEWAppearanceComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	USkeletalMeshComponent* Face = FaceMesh.Get();
+	if (!FaceMesh.IsValid())
+	{
+		TalkLeft = 0.f;
+		SetComponentTickEnabled(false);
+		return;
+	}
+	// glimlach: links loopt voorop, rechts volgt links
+	if (SmileLeft != SmileTarget || SmileRight != SmileTarget)
+	{
+		SmileLeft = FMath::FInterpTo(SmileLeft, SmileTarget, DeltaTime, 5.f);
+		SmileRight = FMath::FInterpTo(SmileRight, SmileLeft, DeltaTime, 6.f);
+		ApplySmile();
+	}
 	TalkLeft -= DeltaTime;
 	TalkTime += DeltaTime;
-	if (!Face || TalkLeft <= 0.f)
+	if (TalkLeft <= 0.f)
 	{
 		ApplyMouth(0.f);
 		TalkLeft = 0.f;
-		SetComponentTickEnabled(false);
+		// klaar met praten én de glimlach staat stil: niet meer tikken
+		SetComponentTickEnabled(SmileLeft != SmileTarget || SmileRight != SmileTarget);
 		return;
 	}
 	// lettergrepen (~4,5 per seconde) onder een langzamere woord-omhullende; korte stiltes tussen woorden
@@ -269,6 +321,10 @@ void UEWAppearanceComponent::DestroySpawned()
 	ExtraMeshes.Reset();
 	Grooms.Reset();
 	bGroomsReduced = bGroomsHidden = false;
+	// het gezicht hoort bij het oude uiterlijk: niets meenemen naar het volgende
+	FaceMesh = nullptr;
+	FaceMode = EFaceMode::None;
+	TalkLeft = SmileTarget = SmileLeft = SmileRight = 0.f;
 	if (BodyComponent)
 	{
 		if (USkeletalMeshComponent* Mesh = GetOwnerMesh())
@@ -602,6 +658,19 @@ bool UEWAppearanceComponent::WasRecentlyRendered(float Tolerance) const
 	return Mesh && Mesh->WasRecentlyRendered(Tolerance);
 }
 
+static FAutoConsoleCommandWithWorldAndArgs GEWSmileCommand(
+	TEXT("ew.Glimlach"),
+	TEXT("ew.Glimlach [0..1=1] - glimlach van de speler (alleen RigLogic-gezichten, bv. Talora); 0 = neutraal."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* P = PC ? PC->GetPawn() : nullptr;
+		UEWAppearanceComponent* App = P ? P->FindComponentByClass<UEWAppearanceComponent>() : nullptr;
+		const float Amount = Args.Num() ? FCString::Atof(*Args[0]) : 1.f;
+		const bool bOk = App && App->SetSmile(Amount);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] glimlach %.2f: %s"), Amount, bOk ? TEXT("gezet") : TEXT("kan niet (geen RigLogic-gezicht)"));
+	}));
+
 static FAutoConsoleCommandWithWorldAndArgs GEWAppearanceCommand(
 	TEXT("ew.Appearance"),
 	TEXT("ew.Appearance [index|naam|-1] - wisselt het uiterlijk van de speler (zonder argument: het volgende; -1 = mannequin)."),
@@ -790,7 +859,14 @@ static FAutoConsoleCommandWithWorldAndArgs GEWPraatCommand(
 				A->SetActorHiddenInGame(false);
 			}
 			const FVector F = P->GetActorForwardVector();
-			const FVector At = P->GetActorLocation() + F * 85.f + FVector(0.f, 0.f, 68.f);
+			// hoogte van het hoofd van dit uiterlijk (2026-11-30: de vaste 68 cm boven het midden sneed Talora's mond af)
+			FVector At = P->GetActorLocation() + F * 85.f + FVector(0.f, 0.f, 68.f);
+			const USkeletalMeshComponent* Body = App ? App->GetBodyComponent() : nullptr;
+			if (Body && Body->DoesSocketExist(TEXT("head")))
+			{
+				const FVector Head = Body->GetSocketLocation(TEXT("head"));
+				At = Head + F * 85.f + FVector(0.f, 0.f, 9.f);
+			}
 			const float Yaw = (-F).Rotation().Yaw;
 			PC->ConsoleCommand(FString::Printf(TEXT("ew.Cam %.0f %.0f %.0f -3 %.0f 28 show"), At.X, At.Y, At.Z, Yaw));
 		}

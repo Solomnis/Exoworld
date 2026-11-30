@@ -54,6 +54,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Mond van Talora opgelost met RigLogic** (C++-build in 50 s). Les: ABP_Face van een geoptimaliseerde build doet alleen
   Copy Pose From Mesh, RigLogic zit in de nabewerking en leest curves; een eigen AnimInstance moet `CopyPose.PreUpdate`
   zelf aanroepen. Met een vaste mondstand (`ew.TalkMouthHold`) zijn opnames vergelijkbaar, los van het praatritme.
+- Glimlach voor RigLogic-gezichten (`SetSmile`, `ew.Glimlach`); `ew.Praat cam` richt zich nu op het head-bot (de vaste
+  hoogte sneed Talora's mond af). Goede portretplek: `ew.TestWalk 5205 -12600 87 0.1 walk noshot`, 13 uur, dan `cam`.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

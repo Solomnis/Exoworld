@@ -89,6 +89,11 @@ public:
 	 *  aan voor de spreker van een ondertitel). */
 	void Talk(float Seconds);
 
+	/** Glimlach 0..1 (0 = neutraal), vloeiend en ook tijdens het praten; de linkermondhoek gaat iets eerder omhoog, wangen
+	 *  en ogen doen mee. Alleen bij RigLogic-gezichten (UEWFaceAnimInstance, bv. Talora); anders false. */
+	UFUNCTION(BlueprintCallable, Category = "Appearance")
+	bool SetSmile(float Amount);
+
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	/** Het gespawnde uiterlijk (MetaHuman-actor) en het lichaam daarin; nullptr bij de mannequin. */
@@ -160,6 +165,13 @@ private:
 	/** Hoe de mond van FaceMesh beweegt: morphs (Epic-MetaHumans met head_lod0) of RigLogic (geoptimaliseerde builds). */
 	enum class EFaceMode : uint8 { None, Morphs, RigLogic };
 	EFaceMode FaceMode = EFaceMode::None;
+	/** Glimlach: doel, linkerkant (loopt voorop) en rechterkant (volgt de linkerkant). */
+	float SmileTarget = 0.f;
+	float SmileLeft = 0.f;
+	float SmileRight = 0.f;
+	/** Zoekt het gezicht van het uiterlijk (en kiest FaceMode); false als het gezicht niet kan bewegen. */
+	bool EnsureFace();
+	void ApplySmile();
 	/** Kiest FaceMode voor een nieuw gezicht; waarschuwt als de mond niet kan bewegen. */
 	void SetupFace();
 	/** Mondopening 0..1 (0 = dicht) via FaceMode. */

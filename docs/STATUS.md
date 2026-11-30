@@ -21,7 +21,7 @@
   (`ew.Appearance Talora` / `TaloraHoog`): Medium 55, Hoog 48, Taro 45 fps. Advies: Medium in het spel, Hoog in
   tussenfilmpjes; **keuze gebruiker open**. Rennen en handen in rust goed;
   **mond beweegt nu via RigLogic** (`UEWFaceAnimInstance`, Medium en Hoog; test: `ew.TalkMouthHold 0..1` + `ew.Praat`,
-  -1 = normaal). Opnieuw gebouwde Medium in het spel bekeken: goed; fps daarna nog niet opnieuw gemeten. Nog: draaien/stoppen, gebaren, 15 m, en als metgezel naast de speler. Jeremy: gegevens van het gemaakte gezicht mogen naar Epic (foto's niet). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
+  -1 = normaal). **Glimlach** werkt ook (`ew.Glimlach 0..1`; `docs/lookdev/talora_glimlach_v1.jpg`). Opnieuw gebouwde Medium in het spel bekeken: goed; fps daarna nog niet opnieuw gemeten. Nog: draaien/stoppen, gebaren, 15 m, en als metgezel naast de speler. Jeremy: gegevens van het gemaakte gezicht mogen naar Epic (foto's niet). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
 - Keuzes 30-11 (DECISIONS): Latijnse school; overnemen start binnen 15 m, doorspringen naar anderen, geen dieren; kus;
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

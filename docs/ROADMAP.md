@@ -3041,10 +3041,15 @@ Het technische hart van het spel.
             voor gezichten zonder de morph, met ABP_Face en aan een lichaam; anders morphs (Taro en andere Epic-MetaHumans)
             of een waarschuwing. In het spel bekeken met `ew.TalkMouthHold 0/1`: Medium en Hoog openen de mond duidelijk,
             hoofd blijft vast, Taro werkt als eerst (`docs/lookdev/talora_mond_riglogic.jpg`).
-      - [ ] **M** Mond vervolg: filmpje van gewoon praten (ritme/sterkte 0,4 en 0,3 bijstellen), Ada en NPC's nakijken,
+      - [ ] **M** Mond vervolg: filmpje van gewoon praten (ritme/sterkte 0,4 en 0,3 bijstellen), NPC's nakijken (Ada als speler
+            gebruikt volgens het log nog morphs; op één foto is de beweging klein),
             praten op afstand (NPC-detail 1+ zet de nabewerking uit: dan staat een RigLogic-mond stil), fps meten.
-      - [ ] **M** Gezichtsuitdrukkingen met dezelfde klasse, eerst een glimlach (`CTRL_expressions_mouthCornerPullL/R`), later
-            gekoppeld aan de gevoelens.
+      - [x] **M** Glimlach (2026-11-30): `UEWAppearanceComponent::SetSmile(0..1)`, test `ew.Glimlach [0..1]`. Mondhoeken, wangen
+            en ogen; links is geprogrammeerd om iets voor te lopen (sheet); werkt samen met praten en gaat terug naar
+            neutraal. Bij wisselen van uiterlijk stoppen praten en glimlach. In het spel bekeken: Medium en Hoog goed
+            (`docs/lookdev/talora_glimlach_v1.jpg`). Ada heeft geen RigLogic-route: `SetSmile` geeft daar netjes false.
+      - [ ] **M** Gezichtsuitdrukkingen vervolg: overgang van de glimlach als filmpje (loopt links zichtbaar voor?), boos, bang,
+            verdrietig, verrast en knipperen; daarna koppelen aan de gevoelens en gesprekken (eerst Talora).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
