@@ -3,6 +3,7 @@
 #include "Animation/AnimInstance.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "EWDailyRoutineComponent.h"
+#include "EWFaceAnimInstance.h"
 #include "GroomComponent.h"
 #include "Engine/AssetManager.h"
 #include "Engine/StreamableManager.h"
@@ -73,7 +74,9 @@ UEWAppearanceComponent::UEWAppearanceComponent()
 }
 
 static TAutoConsoleVariable<float> CVarEWTalkMouth(TEXT("ew.TalkMouth"), 1.f,
-	TEXT("Sterkte van de mondbeweging bij praten (morphs jaw_open / lowerLipDepress); 0 = uit."));
+	TEXT("Sterkte van de mondbeweging bij praten (morphs jaw_open / lowerLipDepress, of RigLogic); 0 = uit."));
+static TAutoConsoleVariable<float> CVarEWTalkMouthHold(TEXT("ew.TalkMouthHold"), -1.f,
+	TEXT("Test: vaste mondopening 0..1 tijdens het praten (voor vergelijkbare opnames); -1 = normale beweging."));
 
 namespace EWTalkFace
 {
@@ -81,6 +84,70 @@ namespace EWTalkFace
 	// alleen een morph (het kaakbot blijft staan, dat zet RigLogic): de onderlip extra omlaag maakt de opening zichtbaar
 	static const FName LipL(TEXT("head_lod0_mesh__mouth_lowerLipDepress_left"));
 	static const FName LipR(TEXT("head_lod0_mesh__mouth_lowerLipDepress_right"));
+	// stuurwaarden van RigLogic (kaakbot en onderlip)
+	static const FName CtrlJaw(TEXT("CTRL_expressions_jawOpen"));
+	static const FName CtrlLipL(TEXT("CTRL_expressions_mouthLowerLipDepressL"));
+	static const FName CtrlLipR(TEXT("CTRL_expressions_mouthLowerLipDepressR"));
+}
+
+void UEWAppearanceComponent::SetupFace()
+{
+	FaceMode = EFaceMode::None;
+	USkeletalMeshComponent* Face = FaceMesh.Get();
+	const USkeletalMesh* Asset = Face ? Face->GetSkeletalMeshAsset() : nullptr;
+	if (!Asset)
+	{
+		return;
+	}
+	if (Asset->FindMorphTarget(EWTalkFace::JawOpen))
+	{
+		FaceMode = EFaceMode::Morphs;
+		return;
+	}
+	// Alleen ABP_Face vervangen: die doet niets anders dan de pose van het lichaam kopiëren (nagekeken 2026-11-30), net
+	// als UEWFaceAnimInstance. Een andere AnimBP kan meer doen. RigLogic zit in de nabewerking en blijft staan.
+	const UAnimInstance* Anim = Face->GetAnimInstance();
+	const bool bSimpleFace = Anim && Anim->GetClass()->GetName() == TEXT("ABP_Face_C");
+	const bool bOnBody = Cast<USkeletalMeshComponent>(Face->GetAttachParent()) != nullptr;
+	if (bSimpleFace && bOnBody && Face->GetPostProcessInstance())
+	{
+		Face->SetAnimInstanceClass(UEWFaceAnimInstance::StaticClass());
+		if (Cast<UEWFaceAnimInstance>(Face->GetAnimInstance()))
+		{
+			FaceMode = EFaceMode::RigLogic;
+			return;
+		}
+	}
+	UE_LOG(LogExoworld, Warning, TEXT("[EW] %s: de mond kan niet bewegen (%s: geen morph %s; AnimBP %s, aan lichaam %d, nabewerking %d)"),
+		*GetOwner()->GetName(), *Asset->GetName(), *EWTalkFace::JawOpen.ToString(), Anim ? *Anim->GetClass()->GetName() : TEXT("-"),
+		bOnBody ? 1 : 0, Face->GetPostProcessInstance() ? 1 : 0);
+}
+
+void UEWAppearanceComponent::ApplyMouth(float Open)
+{
+	USkeletalMeshComponent* Face = FaceMesh.Get();
+	if (!Face)
+	{
+		return;
+	}
+	const float K = CVarEWTalkMouth.GetValueOnGameThread() * Open;
+	if (FaceMode == EFaceMode::Morphs)
+	{
+		// gewichten boven 1 (de morph alleen is klein zonder het kaakbot; nagemeten met ew.Praat cam): ew.TalkMouth
+		Face->SetMorphTarget(EWTalkFace::JawOpen, 1.6f * K);
+		Face->SetMorphTarget(EWTalkFace::LipL, 1.2f * K);
+		Face->SetMorphTarget(EWTalkFace::LipR, 1.2f * K);
+	}
+	else if (FaceMode == EFaceMode::RigLogic)
+	{
+		if (UEWFaceAnimInstance* Anim = Cast<UEWFaceAnimInstance>(Face->GetAnimInstance()))
+		{
+			// hier beweegt het kaakbot zelf mee: veel kleinere waarden
+			Anim->SetControl(EWTalkFace::CtrlJaw, 0.4f * K);
+			Anim->SetControl(EWTalkFace::CtrlLipL, 0.3f * K);
+			Anim->SetControl(EWTalkFace::CtrlLipR, 0.3f * K);
+		}
+	}
 }
 
 void UEWAppearanceComponent::Talk(float Seconds)
@@ -97,17 +164,19 @@ void UEWAppearanceComponent::Talk(float Seconds)
 			if (M && M->GetFName() == TEXT("Face"))
 			{
 				FaceMesh = M;
+				SetupFace();
 				break;
 			}
 		}
 	}
-	if (!FaceMesh.IsValid())
+	if (!FaceMesh.IsValid() || FaceMode == EFaceMode::None)
 	{
-		return;
+		return;   // SetupFace heeft al gewaarschuwd
 	}
 	TalkLeft = FMath::Max(TalkLeft, Seconds);
 	SetComponentTickEnabled(true);
-	UE_LOG(LogExoworld, Display, TEXT("[EW] %s praat %.1f s (mond via %s)"), *GetOwner()->GetName(), Seconds, *EWTalkFace::JawOpen.ToString());
+	UE_LOG(LogExoworld, Display, TEXT("[EW] %s praat %.1f s (mond via %s)"), *GetOwner()->GetName(), Seconds,
+		FaceMode == EFaceMode::RigLogic ? *EWTalkFace::CtrlJaw.ToString() : *EWTalkFace::JawOpen.ToString());
 }
 
 void UEWAppearanceComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -118,12 +187,7 @@ void UEWAppearanceComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	TalkTime += DeltaTime;
 	if (!Face || TalkLeft <= 0.f)
 	{
-		if (Face)
-		{
-			Face->SetMorphTarget(EWTalkFace::JawOpen, 0.f);
-			Face->SetMorphTarget(EWTalkFace::LipL, 0.f);
-			Face->SetMorphTarget(EWTalkFace::LipR, 0.f);
-		}
+		ApplyMouth(0.f);
 		TalkLeft = 0.f;
 		SetComponentTickEnabled(false);
 		return;
@@ -132,12 +196,8 @@ void UEWAppearanceComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 	const float Syll = 0.5f + 0.5f * FMath::Sin(TalkTime * 2.f * PI * 4.5f);
 	const float Word = FMath::Clamp(0.55f + 0.6f * FMath::Sin(TalkTime * 2.f * PI * 0.8f + 1.3f), 0.f, 1.f);
 	const float Fade = FMath::Clamp(TalkLeft / 0.3f, 0.f, 1.f);
-	const float Open = Syll * Word * Fade;
-	// gewichten boven 1 (de morph alleen is klein zonder het kaakbot; nagemeten met ew.Praat cam): ew.TalkMouth
-	const float K = CVarEWTalkMouth.GetValueOnGameThread();
-	Face->SetMorphTarget(EWTalkFace::JawOpen, 1.6f * K * Open);
-	Face->SetMorphTarget(EWTalkFace::LipL, 1.2f * K * Open);
-	Face->SetMorphTarget(EWTalkFace::LipR, 1.2f * K * Open);
+	const float Hold = CVarEWTalkMouthHold.GetValueOnGameThread();
+	ApplyMouth(Hold >= 0.f ? FMath::Min(Hold, 1.f) : Syll * Word * Fade);
 }
 
 USkeletalMeshComponent* UEWAppearanceComponent::GetOwnerMesh() const

@@ -3031,15 +3031,20 @@ Het technische hart van het spel.
             blijft bij het rennen goed zitten (4 foto's, geen filmpje), handen in rust natuurlijk (FK 0/0), beeld op 8 m
             goed. **Nog:** haar bij draaien en stoppen (filmpje), 15 m (stond deels achter de muur), handen bij gebaren en
             vasthouden, en hetzelfde met Hoog. Ook meten **als metgezel naast de speler** (twee MetaHumans dichtbij): deze meting verving alleen de speler.
-      - [ ] **H** Praten: de mond beweegt bij Talora **niet zichtbaar** (`ew.Praat`, 1 foto ervoor, 3 tijdens; het log
+      - [x] **H** Praten (opgelost, zie het volgende punt): de mond bewoog bij Talora **niet zichtbaar** (`ew.Praat`, 1 foto ervoor, 3 tijdens; het log
             meldt wel "praat"). **Oorzaak gevonden 2026-11-30:** Taro/Ada hebben 822/821 morphs, Talora Medium en Hoog 0. Met een rig met
             blendshapes heeft de bewerkversie er 858, maar de opnieuw gebouwde Medium nog steeds 0: gezicht Medium = bron-LOD 3
             (4.067 punten), Hoog = bron-LOD 1 (19.285, nog de build van de oude rig), en `Talk` gebruikt morphs van
             `head_lod0`. Een andere rig helpt dus niet.
-      - [ ] **H** **Mond via RigLogic** in plaats van alleen morphs: een stuurwaarde (zoals `CTRL_expressions_jawOpen`, naam
-            nakijken) als animatiecurve vóór de RigLogic-nabewerking zetten, zodat de kaakbotten bewegen. Beide builds
-            hebben ABP_Face, ABP_Face_PostProcess en DNA; nog niet getest. Taro/Ada blijven op de oude manier
-            tot de nieuwe daar ook getest is. `Talk` waarschuwt als niets werkt. Zo mogelijk ook voor glimlach/gevoelens.
+      - [x] **H** **Mond via RigLogic (2026-11-30):** `UEWFaceAnimInstance` (C++) kopieert net als ABP_Face de pose van het
+            lichaam en zet `CTRL_expressions_jawOpen` + `mouthLowerLipDepressL/R` als curves vóór de nabewerking. Alleen
+            voor gezichten zonder de morph, met ABP_Face en aan een lichaam; anders morphs (Taro en andere Epic-MetaHumans)
+            of een waarschuwing. In het spel bekeken met `ew.TalkMouthHold 0/1`: Medium en Hoog openen de mond duidelijk,
+            hoofd blijft vast, Taro werkt als eerst (`docs/lookdev/talora_mond_riglogic.jpg`).
+      - [ ] **M** Mond vervolg: filmpje van gewoon praten (ritme/sterkte 0,4 en 0,3 bijstellen), Ada en NPC's nakijken,
+            praten op afstand (NPC-detail 1+ zet de nabewerking uit: dan staat een RigLogic-mond stil), fps meten.
+      - [ ] **M** Gezichtsuitdrukkingen met dezelfde klasse, eerst een glimlach (`CTRL_expressions_mouthCornerPullL/R`), later
+            gekoppeld aan de gevoelens.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken

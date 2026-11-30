@@ -51,6 +51,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   niets over de build; die laat gezichts-LOD's weg en daarmee de morphs. Kopie van Talora met de oude rig:
   `Saved/Backup/MHC_Talora_B5_2026-11-30_alleen_joints.uasset` (120 MB, niet in git). Het opslaan na de rig duurt
   nog even: pas doorgaan als het bestand op schijf is bijgewerkt.
+- **Mond van Talora opgelost met RigLogic** (C++-build in 50 s). Les: ABP_Face van een geoptimaliseerde build doet alleen
+  Copy Pose From Mesh, RigLogic zit in de nabewerking en leest curves; een eigen AnimInstance moet `CopyPose.PreUpdate`
+  zelf aanroepen. Met een vaste mondstand (`ew.TalkMouthHold`) zijn opnames vergelijkbaar, los van het praatritme.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

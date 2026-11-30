@@ -84,7 +84,8 @@ public:
 	void TickAnimRate(float DeltaSeconds);
 
 	/** Praten (2026-11-27, feedback 2026-11-26 (34) "de mond beweegt niet bij praten"): Seconds lang de kaak in een
-	 *  lettergreepritme open/dicht via de morphtarget jaw_open van het MetaHuman-gezicht (UEWSubtitleSubsystem roept dit
+	 *  lettergreepritme open/dicht via de morphtarget jaw_open van het MetaHuman-gezicht, of via RigLogic als het gezicht
+	 *  die morph niet heeft (geoptimaliseerde builds zoals Talora, 2026-11-30; UEWSubtitleSubsystem roept dit
 	 *  aan voor de spreker van een ondertitel). */
 	void Talk(float Seconds);
 
@@ -155,4 +156,12 @@ private:
 	float TalkLeft = 0.f;
 	float TalkTime = 0.f;
 	TWeakObjectPtr<USkeletalMeshComponent> FaceMesh;
+
+	/** Hoe de mond van FaceMesh beweegt: morphs (Epic-MetaHumans met head_lod0) of RigLogic (geoptimaliseerde builds). */
+	enum class EFaceMode : uint8 { None, Morphs, RigLogic };
+	EFaceMode FaceMode = EFaceMode::None;
+	/** Kiest FaceMode voor een nieuw gezicht; waarschuwt als de mond niet kan bewegen. */
+	void SetupFace();
+	/** Mondopening 0..1 (0 = dicht) via FaceMode. */
+	void ApplyMouth(float Open);
 };
