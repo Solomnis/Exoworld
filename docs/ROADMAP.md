@@ -3004,6 +3004,11 @@ Het technische hart van het spel.
             **MetaHuman Creator Core Data** installeren (gratis; de editor zelf is er al). De gebruiker zet het vinkje in de
             launcher (UE 5.8 > Opties). Daarna: `setup_player_metahuman.py` algemeen maken (naam als optie), drie
             gezichtsvarianten van Talora ter keuze, later Jeremy en NPC's. Kosten meten (een MetaHuman-speler kostte ~1,7 ms GPU)
+            **2026-11-30:** Core Data staat; 3 Talora-gezichten (mix van presets) gemaakt en gefotografeerd. Nog: haar,
+            wenkbrauwen en wimpers (grooms), kleding, keuze van de gebruiker, rig + build.
+      - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
+            gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
+            naar dezelfde punten op portretten van de MetaHuman; daarna haar (kort, donker, naar achteren), groengrijze ogen
       - [ ] *(2026-11-30, gevonden bij het onderzoek, in de code nagelezen)* **Economie geschikt maken voor twee regio's**, vóór
             de bouw: (a) voorraad per regio (nu `Economie.<goed>`, dus gedeeld in één save; oude saves moeten blijven
             werken); (b) munt en oogsttijd per regio (nu `DA_Item_Stuiver` en één vaste oogsttijd)
@@ -3017,6 +3022,8 @@ Het technische hart van het spel.
       één maand licenties nemen en in die maand alles uit de lijst hieronder afwerken. Lijst vooraf compleet
       maken, met per taak de bestanden/placeholders die vervangen moeten worden.
   - *(vul aan zodra een taak met een betaalde tool beter kan, bijv. stemmen/SFX via ElevenLabs)*
+  - *(2026-11-30, gebruiker)* **Stemmen van het verhaal met AI**, zo menselijk mogelijk (147 scènes in
+    `docs/design/verhaal/SCRIPT.md`), pas na de leesronde door kenners. Tot dan gratis/lokale placeholderstemmen.
   - Higgsfield (beeld-/videogeneratie; wens gebruiker 2026-11-11 bij Huizen v3): conceptbeelden van straten en
     huizen als lookdev-doel, en beelden voor de trailer. In sessie 19 niet gebruikt: geen koppeling/account in de
     sessie, en het is een betaalde dienst (regel hierboven).

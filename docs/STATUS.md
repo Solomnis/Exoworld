@@ -12,8 +12,13 @@
   verhaal klaar in `docs/design/verhaal/` (werktitel "Twee oevers": 24 hoofd-, 20 zijquests, 4 eindes; open keuzes in
   ORIGINALITEIT_EN_OPEN_VRAGEN.md §6).
 - **Metgezel Talora** (gebruiker: naam, romantiek, charme, oprecht tegen Jeremy): `docs/design/METGEZEL.md`; schrijver weet het.
-- **MetaHuman:** editor staat klaar; **wacht op Core Data** (gebruiker zet het vinkje in de Epic-launcher). Daarna Talora maken.
-- Open vragen: welke Lego Indiana Jones-locatie als sfeer; geldt de 10 m alleen bij het begin van een overname.
+- **MetaHuman:** Core Data geïnstalleerd (5,8 GB). Nieuwe scripts: `setup_metahuman_mix.py` (eigen gezicht door presets
+  te mengen + huid/ogen), `metahuman_portraits.py` + `Tools/Scripts/metahuman_shots.py` (portretten via de MCP-viewport).
+  Talora A/B/C staan in `/Game/Exoworld/Shared/Characters/MetaHumans/Talora` (`docs/lookdev/talora_v1_gezichten.jpg`), nog
+  zonder haar/wenkbrauwen. Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
+- Keuzes 30-11 (DECISIONS): Latijnse school; overnemen start binnen 15 m, doorspringen naar anderen, geen dieren; kus;
+  einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
+- Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
 
 ## Nieuw 2026-11-28
 - **Feedback 2026-11-26 afgerond** op wat op de gebruiker wacht na (slagboom Dijkpoort; ridders in harnas = kledingpakket).

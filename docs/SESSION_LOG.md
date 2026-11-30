@@ -21,6 +21,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   inspiratie (alleen zoeksamenvattingen), geen gelijkenis van echte actrices. Opdracht van de schrijver uitgebreid.
 - Gebruiker koos: naam Talora, romantiek ja, charme (oprecht tegen Jeremy), MetaHuman-editor. Les: de plugin staat er,
   maar zonder `MetaHumanCharacter/Content/Optional` (Core Data) ontbreken o.a. huidkleur en presets.
+- MetaHuman: Core Data binnen. Les: een SceneCapture2D in de editorwereld gaf alleen witte beelden (ook met fysieke
+  belichting); de MCP-viewportopname werkt wel. Bounds van een MetaHuman-actor tellen de onzichtbare driving actor mee
+  (hoofd via het bot FACIAL_C_FacialRoot). Gezichten mengen via get/set_face_model_coefficients (1397 getallen) +
+  commit_face_state werkt. Git Bash zet /Game-paden om: MSYS_NO_PATHCONV=1. `py @pad` werkt alleen bij het opstarten.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
   nagelopen (aantallen, intimiteit, einde 4, originaliteit). Gelijkenis met Quantum Break / Life is Strange / Farah benoemd.
 

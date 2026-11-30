@@ -18,7 +18,7 @@ De breuk heeft Jeremy's geest opengezet: hij hoort gedachten van mensen om hem h
 |---|---|---|---|
 | **Luisteren** | 10 m | Hoort een gedachte, gebaseerd op de behoeftes en gevoelens die de NPC al heeft | Weinig energie; een menigte door elkaar = ruis |
 | **Influisteren** | 10 m | Geeft een NPC een idee: kijk daarheen, ga naar huis, open de deur | Werkt niet als het tegen iemands karakter ingaat |
-| **Overnemen** | 10 m om te beginnen | De speler bestuurt de NPC; Jeremy blijft weerloos achter | Energie loopt door; max. ~20 s ❓; te ver weg = verbinding breekt ❓ |
+| **Overnemen** | 15 m om te beginnen (gebruiker 2026-11-30; doorspringen naar een volgende persoon kan) | De speler bestuurt de NPC; Jeremy blijft weerloos achter | Energie loopt door; max. ~20 s ❓; te ver weg = verbinding breekt ❓ |
 | **Duwen/trekken** | 10 m | Verplaatst voorwerpen met gedachten (gewicht telt) | Kost meer energie bij meer gewicht |
 
 - **Overnemen:** zichtlijn nodig om te beginnen. Wilskracht verschilt per NPC. De NPC houdt eigen kleding, spullen,

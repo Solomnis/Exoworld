@@ -1,0 +1,105 @@
+"""Portretten van MetaHuman Character-assets (ook zonder rig/build), om gezichten te vergelijken en te kiezen.
+
+Stap 1 (in de editor, via -EWExec of `py "<pad>" ...`): zet de characters tijdelijk naast elkaar in L_Proving_Flat
+(SpawnMetaHumanActor, transient: wordt niet in de kaart opgeslagen) en schrijft per character een regel met de
+camerapositie naar Saved/MetaHuman/<label>/camera.txt.
+Stap 2 (buiten de editor): Tools/Scripts/metahuman_shots.py <label> maakt de opnames via de Unreal-MCP (viewport).
+Stap 3: `py "<pad>" --cleanup` haalt de characters weer weg.
+
+Opties:
+  --presets          alle presets uit de MetaHuman Core Data (/MetaHumanCharacter/Optional/Presets)
+  --chars a,b        eigen character-assets
+  --label naam       uitvoermap onder Saved/MetaHuman (standaard portret)
+  --cleanup          alles weghalen wat dit script neerzette
+Les (2026-11-30): een SceneCapture2D in de editorwereld gaf alleen witte beelden (ook met fysieke belichting);
+de viewport-opname via de MCP werkt wel.
+Logregels: [EW] portret: ...
+"""
+import os
+import sys
+
+import unreal
+
+ARGS = list(sys.argv)
+MAP = "/Game/Exoworld/Maps/Debug/L_Proving_Flat"
+PRESET_DIR = "/MetaHumanCharacter/Optional/Presets"
+ORIGIN = unreal.Vector(0.0, -4000.0, 0.0)
+STEP = 250.0          # cm tussen de characters (langs X)
+CAM_DIST = 90.0       # cm voor het gezicht
+TAG = "EWPortret"
+
+
+def arg(name, default=None):
+    return ARGS[ARGS.index(name) + 1] if name in ARGS and ARGS.index(name) + 1 < len(ARGS) else default
+
+
+def log(msg):
+    unreal.log_warning(f"[EW] portret: {msg}")
+
+
+sub = unreal.get_editor_subsystem(unreal.MetaHumanCharacterEditorSubsystem)
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+
+
+def cleanup():
+    n = 0
+    for a in eas.get_all_level_actors():
+        if a.actor_has_tag(TAG):
+            eas.destroy_actor(a)
+            n += 1
+    for path in getattr(unreal, "_ew_portret_chars", []):
+        c = unreal.load_asset(path)
+        if c and sub.is_object_added_for_editing(c):
+            sub.remove_object_to_edit(c)
+    unreal._ew_portret_chars = []
+    log(f"opgeruimd: {n} actors")
+
+
+if "--cleanup" in ARGS:
+    cleanup()
+else:
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    reg.wait_for_completion()
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if unreal.EditorLevelLibrary.get_editor_world().get_path_name().split(".")[0] != MAP:
+        les.load_level(MAP)
+    cleanup()
+    if "--presets" in ARGS:
+        reg.scan_paths_synchronous([PRESET_DIR], True)
+        paths = sorted(str(a.package_name) for a in reg.get_assets_by_path(PRESET_DIR, False)
+                       if str(a.asset_class_path.asset_name) == "MetaHumanCharacter")
+    else:
+        paths = [p for p in (arg("--chars", "") or "").split(",") if p]
+    label = arg("--label", "portret")
+    out = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()), "MetaHuman", label)
+    os.makedirs(out, exist_ok=True)
+    lines = []
+    unreal._ew_portret_chars = []
+    for i, path in enumerate(paths):
+        char = unreal.load_asset(path)
+        if not char or not sub.try_add_object_to_edit(char):
+            log(f"{path}: kan niet bewerkt worden, overgeslagen")
+            continue
+        unreal._ew_portret_chars.append(path)
+        actor = sub.spawn_meta_human_actor(char, True)
+        if not actor:
+            log(f"{path}: geen actor")
+            continue
+        actor.set_actor_location(unreal.Vector(ORIGIN.x + i * STEP, ORIGIN.y, ORIGIN.z), False, False)
+        actor.tags = [TAG]
+        # hoofd = bot "head" van een skeletal mesh (de bounds tellen ook de onzichtbare driving actor mee)
+        head = None
+        for comp in actor.get_components_by_class(unreal.SkeletalMeshComponent):
+            if comp.does_socket_exist("FACIAL_C_FacialRoot") or comp.does_socket_exist("head"):
+                bone = "FACIAL_C_FacialRoot" if comp.does_socket_exist("FACIAL_C_FacialRoot") else "head"
+                head = comp.get_socket_location(bone)
+                break
+        if head is None:
+            loc = actor.get_actor_location()
+            head = unreal.Vector(loc.x, loc.y, loc.z + 160.0)
+            log(f"{char.get_name()}: geen head-bot, schatting gebruikt")
+        # MetaHumans kijken naar +Y; de camera staat dus op +Y en kijkt terug (yaw -90)
+        lines.append(f"{char.get_name()} {head.x:.1f} {head.y + CAM_DIST:.1f} {head.z:.1f} 0 -90")
+    with open(os.path.join(out, "camera.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    log(f"{len(lines)} characters neergezet; camera's in {out}/camera.txt")
