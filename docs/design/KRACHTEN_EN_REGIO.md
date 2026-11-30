@@ -98,8 +98,15 @@ De scheur is ontstaan door moderne technologie.
 - **Hattem:** één van de twee plekken waar het experiment de tijd raakt ❓. Daar krijgt Jeremy zijn krachten; de breuk
   wijst hem de weg naar het karavaanland, waar hij het astrolabium vindt.
 - **Schurk:** een onderzoeker van het herstelteam die eerst Jeremy's bondgenoot is, ziet hem terugdraaien en een eigen
-  verlies ongedaan wil maken (wie of wat ❓). Heeft zelf **geen krachten** (besluit 2026-11-27): gebruikt technologie,
+  verlies ongedaan wil maken (zie motief hieronder). Heeft zelf **geen krachten** (besluit 2026-11-27): gebruikt technologie,
   geld, smokkelaars en later de machine.
+- **Motief van de schurk (gekozen door de gebruiker 2026-11-30):** hij wil de dood ongedaan maken van zijn
+  jeugdvriendin, met wie hij een toekomst wilde opbouwen. Namen ❓.
+  - *Voorstel Claude ❓:* zij was mede-onderzoeker, ontdekte het gevaar en kwam om toen zij het experiment stopte; hij had
+    haar waarschuwing genegeerd. Haar daad hield de breuk klein: haar redden betekent dat de breuk niet meer te stoppen is.
+  - *Voorstel Claude ❓:* zij krijgt een eigen stem via notities en opnames (hoe de breuk te sluiten is) en een
+    kort moment in de finale via een scheur-venster, waarin zij zelf kiest. Het astrolabium alleen draait seconden
+    terug; pas samen met de machine jaren. Zo blijft de regel voor de speler gelden.
 - **Einde:** de breuk sluiten kost Jeremy zijn magie (sluit aan op WORLD.md); precieze keuzes ❓.
 - **Regio/tijd:** gaat uit van optie B en 1535 <-> 2026; beide nog te bevestigen ❓.
 

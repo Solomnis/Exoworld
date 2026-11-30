@@ -7,6 +7,7 @@
 - **Nieuwe ideeën vastgelegd, nog niets gebouwd:** gedachtenkracht (o.a. NPC's overnemen tot 10 m), tijd terugdraaien en
   een tweede regio (karavaanland). Zie `docs/design/KRACHTEN_EN_REGIO.md` en roadmap fase 6 en 11.
 - Verhaalidee van de gebruiker (voorwerp uit 1535, schurk in 2026, breuk door technologie) staat als voorstel in §5.
+  Motief van de schurk gekozen: de dood van zijn jeugdvriendin ongedaan maken.
 - Open vragen aan de gebruiker: regio A/B/C (advies B: Hattem als begin); welke Lego Indiana Jones-locatie als sfeer;
   breukastrolabium; of de 10 m alleen bij het begin van een overname geldt. Tot de keuze blijft de setting zoals die is.
 
