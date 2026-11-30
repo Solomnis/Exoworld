@@ -76,6 +76,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   uitlezen (`face_points3d.py`), (2) `face_map.py` koppelt de nummers (schaal 1,14: zijn hoofd is groter; punt 14 heeft
   geen tegenhanger) en een tekening nakijken, (3) `face_sculpt.py --dry`, (4) echt. De eerste poging zonder schaal vond
   niets en stopte zonder iets te bewaren. Na een verse editorstart was het haar weer te zien (nu drie keer).
+- Haarkleur per script (`setup_metahuman_haircolor.py`, melanine/roodheid via de preview-collectie, daarna
+  `on_edit_preview_collection`, en met `--check` teruglezen). Kopie van vóór de kleur:
+  `Saved/Backup/MHC_Jeremy_J2_voor_haarkleur.uasset` (lokaal/OneDrive).
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

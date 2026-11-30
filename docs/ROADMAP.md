@@ -3009,7 +3009,9 @@ Het technische hart van het spel.
             Gebruiker koos **B, jeugdiger en vriendelijker** -> B4/B5 (meer Celeste/Aera) staan klaar, met lichtere ogen en
             krullend haar (Hair_L_AfroCurly, Eyebrows_M_SlightArch). Gebruiker kiest B4 of B5; daarna rig + build.
             **Open:** haar/wenkbrauwen worden in de editoropname soms niet getekend. Nagekeken: grooms, bindingen en
-            zichtbaarheid kloppen, r.HairStrands.* aan, ~4 GB VRAM vrij, 80 opwarmbeelden helpen niet. Oorzaak onbekend;
+            zichtbaarheid kloppen, r.HairStrands.* aan, ~4 GB VRAM vrij, 80 opwarmbeelden helpen niet. Oorzaak onbekend (2026-11-30:
+            bij de eerste MetaHuman na een editorstart is het haar tot nu toe steeds te zien, bij latere meestal niet -> voor
+            haarfoto's de editor eerst opnieuw starten);
             opnieuw bekijken na een verse editorstart en na de build in het spel.
             **Vervolg 2026-11-30:** in een verse editor was het haar van de eerste MetaHuman meteen te zien (één proef, de
             oorzaak blijft onbekend). AfroCurly is een strakke afro en past niet bij de sheet -> voorlopig weer MessyClumps.
@@ -3078,8 +3080,8 @@ Het technische hart van het spel.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] **Jeremy J2 (2026-11-30, wacht op het oordeel van de gebruiker):** begint met Victor 0,6 + Orlando 0,4 (zonder
             Kelvin), daarna de 3D-punten verplaatst (`face_map.py` + `face_sculpt.py`): afwijking van voren 2,9 -> 1,0 % van de
-            oogafstand, hooguit 3,5 mm verplaatst. Gezicht natuurlijk, SlickBack-haar en stoppels te zien. Nog: haar
-            donkerder, neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
+            oogafstand, hooguit 3,5 mm verplaatst. Gezicht natuurlijk, SlickBack-haar en stoppels te zien. ~~Haar donkerder~~ (2026-11-30: bijna
+            zwart met `setup_metahuman_haircolor.py`, waarden teruggelezen en op de foto gezien). Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
       - [ ] **Jeremy, stand 2026-11-30 (bezig):** `face_fit.py` werkt voor elk personage (controle met J0: 0,01 mm). J0
             (Victor 0,6 + Orlando 0,4) is alleen de controle. **J1** (Kelvin 0,57 + Victor 0,30 + Orlando 0,12) past op de
