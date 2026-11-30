@@ -3097,9 +3097,15 @@ Het technische hart van het spel.
             **Kaak en huid vergeleken met de sheet in het spel (2026-11-30, `docs/lookdev/talora_b11_sheet_zon_schaduw.jpg`):**
             huid blijft zo (in de zon warm goudbruin; alleen in de schaduw te donker = belichting). Kaak iets voller, klein
             verschil, niet aangepast (camera dichtbij vertekent). B11 is klaar voor het oordeel van de gebruiker.
-      - [ ] **Gezichten in de schaduw te donker** (2026-11-30; gezien bij `TaloraTest` aan de Dijkpoort, 10 en 13 uur): eerst bij
+      - [x] **Gezichten in de schaduw te donker** (2026-11-30; gezien bij `TaloraTest` aan de Dijkpoort, 10 en 13 uur): eerst bij
             Taro en een NPC nakijken; dan belichting (bijv. indirect licht of zacht invullicht bij close-ups ❓, fps meten),
-            niet de huid lichter maken.
+            niet de huid lichter maken. **Klaar (2026-12-01):** Taro en Ada hadden het ook (zonnige achtergrond). Local
+            exposure van de schaduwdelen overdag 0,7 -> 0,5 (`ew.LocalExposureShadowDag`), 's nachts 0,7 gebleven;
+            `docs/lookdev/gezichten_schaduw_ab.jpg`. 0,35 werd vlak. Binnen vrijwel gelijk (104 -> 105). 's Nachts in een
+            run: dagwaarde 0,5/0,7 geeft 23,48/23,50 (controle nachtwaarde 0,5: 33,9). Geen extra lamp. Nog niet bekeken:
+            een NPC, schemering en regen; fps niet gemeten.
+      - [ ] **S** *(2026-12-01)* Bomen aan de overkant van de Dijkpoort soms veel lichter om 23 uur (een keer gezien, kort na
+            `ew.Time 13` -> `23`; niet door de dagwaarde hierboven): nakijken of het bij een gewone nacht ook gebeurt.
       - [ ] Talora-vervolg (tekst van vóór B11T): rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder

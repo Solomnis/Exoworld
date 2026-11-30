@@ -58,7 +58,10 @@ static TAutoConsoleVariable<float> CVarEWLensFlare(TEXT("ew.LensFlare"), 0.f,
 static TAutoConsoleVariable<float> CVarEWLocalExposureHighlight(TEXT("ew.LocalExposureHighlight"), 0.5f,
 	TEXT("Local exposure: contrast van de lichte delen (1 = uit, < 1 = felle zon in een schaduwrijke straat minder uitgebeten). Visuele review 2026-11-23: A/B 1 / 0,8 / 0,6 / 0,5 in een straat bij de Dijkpoort, 0,5 gekozen (met schaduw 0,7)."));
 static TAutoConsoleVariable<float> CVarEWLocalExposureShadow(TEXT("ew.LocalExposureShadow"), 0.7f,
-	TEXT("Local exposure: contrast van de schaduwdelen (1 = uit, < 1 = schaduwen iets opgehaald)."));
+	TEXT("Local exposure 's nachts: contrast van de schaduwdelen (1 = uit, < 1 = schaduwen iets opgehaald). Overdag: ew.LocalExposureShadowDag."));
+static TAutoConsoleVariable<float> CVarEWLocalExposureShadowDay(TEXT("ew.LocalExposureShadowDag"), 0.5f,
+	TEXT("Idem overdag; in de schemering geleidelijk. 2026-11-30: gezichten met een zonnige achtergrond waren te donker (Taro, Ada, ")
+	TEXT("Talora); A/B 0,7 / 0,5 / 0,35 aan de Dijkpoort, 0,5 gekozen (0,35 werd vlak). 's Nachts maakte 0,5 het beeld lichter (19 -> 26)."));
 static TAutoConsoleVariable<float> CVarEWBloomThreshold(TEXT("ew.BloomThreshold"), -1.f,
 	TEXT("Drempel voor bloom (-1 = engine-standaard, alles bloeit een beetje mee; > 0 = alleen pixels boven deze helderheid)."));
 static TAutoConsoleVariable<bool> CVarEWRainParticles(TEXT("ew.RainParticles"), true,
@@ -553,7 +556,8 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_BloomThreshold = true;          S.BloomThreshold = CVarEWBloomThreshold.GetValueOnGameThread();
 	S.bOverride_LensFlareIntensity = true;      S.LensFlareIntensity = CVarEWLensFlare.GetValueOnGameThread();
 	S.bOverride_LocalExposureHighlightContrastScale = true; S.LocalExposureHighlightContrastScale = CVarEWLocalExposureHighlight.GetValueOnGameThread();
-	S.bOverride_LocalExposureShadowContrastScale = true;    S.LocalExposureShadowContrastScale = CVarEWLocalExposureShadow.GetValueOnGameThread();
+	S.bOverride_LocalExposureShadowContrastScale = true;    S.LocalExposureShadowContrastScale =
+		FMath::Lerp(CVarEWLocalExposureShadow.GetValueOnGameThread(), CVarEWLocalExposureShadowDay.GetValueOnGameThread(), DayW);
 
 	// Nachtzicht: tussen -4 en -12 graden zonnestand verdwijnt de kleur grotendeels en krijgt het beeld een lichte
 	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.
