@@ -3027,9 +3027,13 @@ Het technische hart van het spel.
             (GPU 20,2 ms, VRAM-piek 7,1 GB), **Medium 55 fps (16,4 ms, 6,1 GB)**, **Hoog 48 fps (19,3 ms, 6,9 GB)**.
             VRAM is van de hele pc. Verslagen `docs/perf/2026-11-30_1815`, `_1819`, `_1823`. Advies: Medium tijdens het spelen,
             Hoog voor tussenfilmpjes; keuze gebruiker ❓. Beide builds blijven staan.
-      - [ ] **H** Talora verder testen: haar tijdens lopen en draaien (de loopfoto miste haar), handen, praten, detail op
-            afstand. Ook meten **als metgezel naast de speler** (twee MetaHumans dichtbij): deze meting verving alleen de speler.
-      - [ ] Rig met blendshapes proberen: het praten gebruikt nu morphs (`jaw_open`); nagaan of die er met alleen joints zijn.
+      - [ ] **H** Talora verder testen. **Gedaan 2026-11-30 (Medium, `docs/lookdev/talora_bewegen_praten_v1.jpg`):** haar
+            blijft bij het rennen goed zitten (4 foto's, geen filmpje), handen in rust natuurlijk (FK 0/0), beeld op 8 m
+            goed. **Nog:** haar bij draaien en stoppen (filmpje), 15 m (stond deels achter de muur), handen bij gebaren en
+            vasthouden, en hetzelfde met Hoog. Ook meten **als metgezel naast de speler** (twee MetaHumans dichtbij): deze meting verving alleen de speler.
+      - [ ] **H** Praten: de mond beweegt bij Talora **niet zichtbaar** (`ew.Praat`, 1 foto ervoor, 3 tijdens; het log
+            meldt wel "praat"). Eerst nagaan of haar gezicht de morphs `head_lod0_mesh__jaw_open` enz. heeft; zo niet, dan
+            riggen met joints + blendshapes, opnieuw bouwen en weer testen (`Talk` moet ook waarschuwen als de morph mist).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken

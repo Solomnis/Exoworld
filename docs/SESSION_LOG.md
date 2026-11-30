@@ -43,6 +43,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Les: na het aanpassen van het speler-blueprint staan BP_EW_NPC en geplaatste NPC's als "niet opgeslagen" (ze erven de
   lijst); nagekeken, hun eigen keuze bleef gelijk en niet opslaan is goed. `ew.TestWalk` werkt niet op L_Proving_Flat
   (wacht op een landschap). Start Run-PerfBaseline.ps1 vanuit PowerShell: Git Bash verandert het kaartpad.
+- Bewegingstest Talora: rennen goed, mond beweegt niet zichtbaar. Les: de logregel "praat ... (mond via jaw_open)"
+  bewijst niet dat de morph bestaat. Bij de Dijkpoort komt `ew.TestWalk` niet de stad in en staat de speler soms niet op
+  de verwachte plek; waarschijnlijk de tolcontrole (niet bevestigd). Voor looptests een route zonder tol kiezen.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
