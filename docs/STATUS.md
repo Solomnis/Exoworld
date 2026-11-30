@@ -37,10 +37,12 @@
   gemaakt (`docs/lookdev/talora_b10_sheet.jpg`, nog wenkbrauwen/kaak/huid). B5 blijft in het spel tot B10 af is.
   Jeremy's profiel is bijgewerkt in **J3** (ongerigd; portretten lokaal: `Saved/MetaHuman/jeremy_J3/`), de
   gebruiker vindt J3 nog niet lijken. **J4** (haar/wenkbrauwen/stoppels/huid) is beter en **J5** (lippen, mondhoeken,
-  wenkbrauwrand) duidelijk beter (`Saved/MetaHuman/jeremy_J5/`, lokaal). Nog: haarlijn, wenkbrauwkleur, huid. **Nacht van 2026-11-30:** gebruiker slaapt en gaf akkoord op open vragen; bij een crash
+  wenkbrauwrand) duidelijk beter . **J6** (haar, huid) is weer beter
+  (`Saved/MetaHuman/jeremy_J6/`, lokaal); nog: slapen en wenkbrauwvorm, daarna wacht hij op het oordeel van de gebruiker. **Nacht van 2026-11-30:** gebruiker slaapt en gaf akkoord op open vragen; bij een crash
   opnieuw starten. Foto's blijven buiten Epic en git. Talora **B11** = B10 met strakkere wenkbrauwen (leken te licht
-  door te dunne haartjes; 0,02 i.p.v. 0,01 lost het op in de editor, nog niet in het spel). **Volgende stap:**
-  wenkbrauwdikte op J5 testen, huid en haarlijn van Jeremy, daarna kaak en huid van B11 en een testbuild op een kopie.
+  door te dunne haartjes; 0,02 i.p.v. 0,01 lost het op in de editor, nog niet in het spel). Ook bij
+  Jeremy. **Volgende stap:** `SetUseCards` in `EWAppearanceComponent` nakijken, testbuild van een kopie van B11 (Hoog),
+  daarna kaak en huid van B11.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

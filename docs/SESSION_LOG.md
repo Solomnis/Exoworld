@@ -99,6 +99,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Te lichte wenkbrauwen opgelost (editor): haardikte 0,01 -> 0,02, niet de kleur. Les: verander één ding tegelijk in
   hetzelfde beeld; melanine, helderheid en verfkleur hielpen niet, dikte meteen. `unreal.ObjectIterator(GroomComponent)`
   vindt de haaronderdelen van een MetaHuman-preview (de gewone actorlijst niet).
+- Jeremy J6: ander kapsel en lichtere huid; foto vóór en na haardikte 0,02 met hetzelfde personage en licht.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
