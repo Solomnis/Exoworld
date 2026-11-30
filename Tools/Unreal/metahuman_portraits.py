@@ -8,7 +8,7 @@ Stap 3: `py "<pad>" --cleanup` haalt de characters weer weg.
 
 Opties:
   --presets          alle presets uit de MetaHuman Core Data (/MetaHumanCharacter/Optional/Presets)
-  --chars a,b        eigen character-assets (op 16 GB RAM: één tegelijk, anders kan de editor crashen)
+  --chars a,b        eigen character-assets of gebouwde blueprints BP_MHC_* (op 16 GB RAM: één tegelijk, anders kan de editor crashen)
   --label naam       uitvoermap onder Saved/MetaHuman (standaard portret)
   --cleanup          alles weghalen wat dit script neerzette
 Les (2026-11-30): een SceneCapture2D in de editorwereld gaf alleen witte beelden (ook met fysieke belichting);
@@ -43,9 +43,9 @@ eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
 def cleanup():
     n = released = 0
-    for a in eas.get_all_level_actors():
-        if a.actor_has_tag(TAG):
-            eas.destroy_actor(a)
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    for a in unreal.GameplayStatics.get_all_actors_with_tag(world, TAG):   # ook transient actors
+        if eas.destroy_actor(a):
             n += 1
     for path in getattr(unreal, "_ew_portret_chars", []):
         c = unreal.load_asset(path)
@@ -85,13 +85,17 @@ else:
     unreal._ew_portret_chars = []
     for i, path in enumerate(paths):
         char = unreal.load_asset(path)
-        if not char or not sub.try_add_object_to_edit(char):
+        built = isinstance(char, unreal.Blueprint)   # gebouwde MetaHuman (BP_MHC_...)
+        if not char or (not built and not sub.try_add_object_to_edit(char)):
             log(f"{path}: kan niet bewerkt worden, overgeslagen")
             continue
-        unreal._ew_portret_chars.append(path)
-        # zonder deze stap laat de editor-actor geen haar, wenkbrauwen of kleding zien
-        sub.assemble_for_preview(char)   # RunCharacterEditorPipelineForPreview
-        actor = sub.spawn_meta_human_actor(char, True)
+        if built:
+            actor = eas.spawn_actor_from_object(char, ORIGIN, unreal.Rotator(), True)
+        else:
+            unreal._ew_portret_chars.append(path)
+            # zonder deze stap laat de editor-actor geen haar, wenkbrauwen of kleding zien
+            sub.assemble_for_preview(char)   # RunCharacterEditorPipelineForPreview
+            actor = sub.spawn_meta_human_actor(char, True)
         if not actor:
             log(f"{path}: geen actor")
             continue

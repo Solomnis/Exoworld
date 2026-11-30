@@ -3010,7 +3010,16 @@ Het technische hart van het spel.
             krullend haar (Hair_L_AfroCurly, Eyebrows_M_SlightArch). Gebruiker kiest B4 of B5; daarna rig + build.
             **Open:** haar/wenkbrauwen worden in de editoropname soms niet getekend. Nagekeken: grooms, bindingen en
             zichtbaarheid kloppen, r.HairStrands.* aan, ~4 GB VRAM vrij, 80 opwarmbeelden helpen niet. Oorzaak onbekend;
-            opnieuw bekijken na een verse editorstart en na de build in het spel. AfroCurly is dus nog niet gezien.
+            opnieuw bekijken na een verse editorstart en na de build in het spel.
+            **Vervolg 2026-11-30:** in een verse editor was het haar van de eerste MetaHuman meteen te zien (één proef, de
+            oorzaak blijft onbekend). AfroCurly is een strakke afro en past niet bij de sheet -> voorlopig weer MessyClumps.
+            **Gebruiker koos B5.** Rig (alleen joints) + huidtexturen in 37 s via de Epic-dienst; gebouwd naar `.../Talora/Build`
+            (73 assets, 103 MB, kwaliteit Medium). Gezicht goed, **haar kapot**
+            (`docs/lookdev/talora_b5_build_haarfout.jpg`). Nog:
+      - [ ] **H** Haar van de build: eerst zonder draaien na het neerzetten en in het spel bekijken, dan zo nodig bouwen met
+            hogere kwaliteit (kosten meten). Wenkbrauwen ook nakijken.
+      - [ ] Rig met blendshapes proberen: het praten gebruikt nu morphs (`jaw_open`); nagaan of die er met alleen joints zijn.
+      - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
             naar dezelfde punten op portretten van de MetaHuman; daarna haar (kort, donker, naar achteren), groengrijze ogen

@@ -15,8 +15,9 @@
 - **MetaHuman:** Core Data geïnstalleerd (5,8 GB). Nieuwe scripts: `setup_metahuman_mix.py` (eigen gezicht door presets
   te mengen + huid/ogen), `metahuman_portraits.py` + `Tools/Scripts/metahuman_shots.py` (portretten via de MCP-viewport).
   Talora A/B/C staan in `/Game/Exoworld/Shared/Characters/MetaHumans/Talora` (`docs/lookdev/talora_v1_gezichten.jpg`).
-  Gebruiker koos B, jeugdiger/vriendelijker: B4/B5 in `talora_v2_jeugdiger.jpg`; **keuze B4 of B5 open**. Haar verschijnt
-  niet altijd in de opname (zie roadmap). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
+  Gebruiker koos B, jeugdiger/vriendelijker: B4/B5 in `talora_v2_jeugdiger.jpg`; **gebruiker koos B5**, gerigd en
+  gebouwd (`Talora/Build`, BP_MHC_Talora_B5). **Haar van de build is kapot: eerst oplossen** (zie roadmap), nog niet in
+  het spel gezet. Jeremy: gegevens van het gemaakte gezicht mogen naar Epic (foto's niet). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
 - Keuzes 30-11 (DECISIONS): Latijnse school; overnemen start binnen 15 m, doorspringen naar anderen, geen dieren; kus;
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

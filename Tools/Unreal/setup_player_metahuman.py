@@ -2,7 +2,9 @@
 
 Gebruik (editor dicht):
   UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_player_metahuman.py [opties] --quit"
-  --rebuild          character-asset opnieuw maken
+  --char <pad>       bestaand eigen character (standaard .../MetaHumans/MHC_Speler), bijv. Talora, Jeremy of een NPC
+  --out <map>        uitvoermap van --build (standaard .../MetaHumans/Speler); kies per character een eigen map
+  --rebuild          character-asset opnieuw maken (niet samen met --char)
   --body <type>      vast lichaamstype uit EMetaHumanBodyType (vereist MetaHuman Optional Content)
   --list             parametrische lichaamsmaten (constraints) loggen
   --shape A=1,B=2    parametrische maten zetten (naam=doelwaarde, cm; geen spaties: _ wordt spatie), werkt zonder Optional Content
@@ -18,11 +20,12 @@ import time
 
 import unreal
 
-DIR = "/Game/Exoworld/Shared/Characters/MetaHumans"
-NAME = "MHC_Speler"
-BUILD_DIR = f"{DIR}/Speler"
-RIG_TIMEOUT = 600.0
 ARGS = list(sys.argv)  # kopie: sys.argv is in latere tick-callbacks al van een ander script
+DIR = "/Game/Exoworld/Shared/Characters/MetaHumans"
+CHAR = ARGS[ARGS.index("--char") + 1] if "--char" in ARGS else f"{DIR}/MHC_Speler"
+BUILD_DIR = ARGS[ARGS.index("--out") + 1] if "--out" in ARGS else f"{DIR}/Speler"
+CHAR_DIR, NAME = CHAR.rsplit("/", 1)
+RIG_TIMEOUT = 600.0
 eal = unreal.EditorAssetLibrary
 sub = unreal.get_editor_subsystem(unreal.MetaHumanCharacterEditorSubsystem)
 
@@ -64,15 +67,18 @@ def build():
 
 def setup():
     global character
-    path = f"{DIR}/{NAME}"
-    if "--rebuild" in ARGS and eal.does_asset_exist(path):
+    path = CHAR
+    if "--char" in ARGS and not eal.does_asset_exist(path):
+        log(f"{path} bestaat niet")   # bij een eigen character nooit stilletjes een leeg character maken
+        return False
+    if "--rebuild" in ARGS and "--char" not in ARGS and eal.does_asset_exist(path):
         eal.delete_asset(path)
     if eal.does_asset_exist(path):
         character = eal.load_asset(path)
         log(f"{NAME} bestaat al")
     else:
         character = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-            asset_name=NAME, package_path=DIR, asset_class=unreal.MetaHumanCharacter,
+            asset_name=NAME, package_path=CHAR_DIR, asset_class=unreal.MetaHumanCharacter,
             factory=unreal.MetaHumanCharacterFactoryNew())
         log(f"{NAME} aangemaakt")
 
