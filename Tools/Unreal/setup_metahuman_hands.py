@@ -88,7 +88,8 @@ def arg(flag, default=None):
 # armen wijd van het lijf getrokken en kreeg de pols de stand van de mannequin (slap afhangende hand, gespreide vingers).
 # (plek, stand) per retargeter; niet genoemd = (1, 1).
 PER_RTG = {"RTG_EW_UEFN_naar_MetaHuman": (float(arg("--ada", 0.0)), float(arg("--ada-rot", 0.0))),
-           "RTG_EW_UEFN_naar_Talora": (0.0, 0.0)}   # ook een vrouwelijk lichaam (2026-11-30; nog in het spel nakijken)
+           "RTG_EW_UEFN_naar_Talora": (0.0, 0.0),
+           "RTG_EW_UEFN_naar_TaloraTest": (0.0, 0.0)}   # ook een vrouwelijk lichaam (2026-11-30; nog in het spel nakijken)
 
 
 def main():
@@ -102,7 +103,7 @@ def main():
             weight, rot = (0.0, 0.0) if off else PER_RTG.get(name, (1.0, 1.0))
             if rtg and hands_to_source(rtg, weight, rot):
                 n += 1
-    log(f"klaar: {n} retargeter(s) aangepast")
+    log(f"klaar: {n} retargeter(s) met handcorrectie aan (0/0 is ook opgeslagen, maar telt hier niet mee)")
 
 
 if __name__ == "__main__":

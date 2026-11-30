@@ -107,6 +107,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Alleen onze code zet kaarten (cards) aan bij NPC's met een dagritme; bij de speler niet.
 - TaloraTest: 0,016 vast (alle zes uiterlijken voor/na teruggelezen: alleen deze veranderde), gezicht getest, twee
   metingen direct na elkaar met dezelfde opstelling (rapporten 2306 en 2309 in `docs/perf/`).
+- TaloraTest: handen op 0/0 (`--only`; alleen haar retargeter veranderde, waarden gelijk aan B5 en Ada). Het script meldt
+  bij 0/0 "0 aangepast" terwijl het wel opslaat: logregel verduidelijkt. Twee filmpjes; de 450 losse beelden van deze
+  opname zijn opgeruimd (vooraf stonden er 0). Les: een donkere vlek op kleding eerst over meerdere beelden bekijken:
+  dit was een schaduwrand, geen gat in de kleding.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
