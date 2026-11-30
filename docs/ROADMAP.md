@@ -3037,6 +3037,15 @@ Het technische hart van het spel.
             maar VRAM ligt ook zonder Talora al boven het doel van ~6,5 GB. **Keuze gebruiker: Hoog als dat haalbaar is, anders Medium.** Wat fps
             betreft haalbaar; opnieuw meten met Jeremy Hoog + Talora Hoog (VRAM). Verslagen `_1919`, `_1922`, `_1925`, `_1929`, `_1932`.
       - [ ] **M** VRAM omlaag (al te hoog zonder metgezel): uitzoeken wat het meest gebruikt (texturen, haar/kleding van Taro).
+            **Uitgezocht 2026-12-01** (`rhi.DumpResourceMemory 70 all` + `Tools/Scripts/analyze_rhi_memory.py`, poort, Taro +
+            TaloraTest, 1440p): ~1,5 GB van de piek is Windows en andere programma's. Door Unreal bijgehouden 3,8 GB: Nanite
+            566, afstandsvelden 447, MetaHumans 425, Lumen 401, schaduwen (VSM) 345, virtuele texturen 324, haar 273,
+            landschapstexturen 246, beeld/TSR 212 MB (de rest: tijdelijk geheugen/stuurprogramma, niet uitgesplitst).
+            **Stap 1:** Nanite-voorraad 512 -> 384 MB (`DefaultEngine.ini`): precies 128 MB minder, beelden gelijk
+            (`docs/lookdev/nanite_voorraad_512_384.jpg`), geen Nanite-waarschuwing. Piek met TaloraTest 6,94 -> 6,62 GB
+            (losse runs: meer dan 128 MB is ruis). `landlat_4096` (85 MB) bewust ongecomprimeerd laten (straatgoot).
+            **Nog:** ~0,1 GB tot 6,5; in beweging op popping letten en fps meten; haar/MetaHuman-texturen (o.a.
+            `T_head_wm_msk_Array` 40 MB) en Jeremy Hoog + Talora Hoog samen.
       - [ ] **H** Talora verder testen. **Gedaan 2026-11-30 (Medium, `docs/lookdev/talora_bewegen_praten_v1.jpg`):** haar
             blijft bij het rennen goed zitten (4 foto's, geen filmpje), handen in rust natuurlijk (FK 0/0), beeld op 8 m
             goed. **Filmpje Medium (2026-11-30):** rennen,
