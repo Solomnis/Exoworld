@@ -3064,7 +3064,10 @@ Het technische hart van het spel.
             neutraal. Bij wisselen van uiterlijk stoppen praten en glimlach. In het spel bekeken: Medium en Hoog goed
             (`docs/lookdev/talora_glimlach_v1.jpg`). Ada heeft geen RigLogic-route: `SetSmile` geeft daar netjes false.
       - [ ] **M** Gezichtsuitdrukkingen vervolg: ~~overgang van de glimlach als filmpje~~ (2026-11-30: vloeiend, één kant begint zichtbaar
-            eerder). **H: knipperen** (zonder knipperen staart ze), daarna boos, bang, verdrietig en verrast; daarna koppelen aan de gevoelens en gesprekken (eerst Talora).
+            eerder). ~~**H: knipperen**~~ (2026-11-30: in `UEWFaceAnimInstance`, pauze 2,5-6 s, soms dubbel, uit met
+            `ew.Knipperen 0`; filmpje van 12 s Medium: 3 knippers met 4,0 en 3,7 s ertussen, ogen helemaal dicht, ook met
+            glimlach; `docs/lookdev/talora_knipperen.jpg`). Nog: dubbele knipper, Hoog en op afstand bekijken. Taro/Ada gaan
+            niet via deze klasse. Daarna boos, bang, verdrietig en verrast; daarna koppelen aan de gevoelens en gesprekken (eerst Talora).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken

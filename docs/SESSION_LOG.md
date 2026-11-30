@@ -63,6 +63,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - **Filmpjes zonder ffmpeg:** spel starten met `-benchmark -fps=30` (vast tempo), `r.DumpingMovie <aantal>` slaat dan elk
   beeld op (MovieFrame*.png), `Tools/Blender/frames_to_mp4.py` maakt er een mp4 van. `talora_rennen.mp4` (v1) is niet
   bruikbaar: de camera stond achter een muur; gebruik v2. Les: eerst één proefbeeld vanaf een nieuwe cameraplek bekijken.
+- Knipperen voor RigLogic-gezichten, in `NativeUpdateAnimation` van `UEWFaceAnimInstance` (geen extra component-tick).
+  Het gezicht wordt nu meteen bij het kiezen van het uiterlijk ingesteld, niet pas bij het eerste praten.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

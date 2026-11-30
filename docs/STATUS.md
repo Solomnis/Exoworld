@@ -26,7 +26,8 @@
 - Keuzes 30-11 (DECISIONS): Latijnse school; overnemen start binnen 15 m, doorspringen naar anderen, geen dieren; kus;
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
 - **Filmpjes van Talora** (lokaal `Saved/MetaHuman/film/`: `talora_gezicht.mp4`, `talora_rennen_v2.mp4`): praten, glimlach,
-  rennen, omdraaien en stoppen goed. **Volgende stap: knipperen**, daarna uiterlijk/kleding.
+  rennen, omdraaien en stoppen goed. **Knipperen werkt** (`talora_knipperen.mp4`, `ew.Knipperen 0/1`).
+  **Volgende stap: gezicht dichter bij de sheet**, daarna haar en kleding.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

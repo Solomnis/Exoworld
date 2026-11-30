@@ -31,6 +31,7 @@ private:
  * head_lod0; het gezicht beweegt daar via RigLogic, dat in de nabewerking (ABP_Face_PostProcess) staat en
  * animatiecurves zoals CTRL_expressions_jawOpen leest. ABP_Face doet alleen "Copy Pose From Mesh"; deze klasse doet
  * hetzelfde en zet daarna de curves. Alleen gebruiken op een gezicht dat onder het lichaam hangt.
+ * Knippert vanzelf (cvar ew.Knipperen): dat loopt mee met de animatie-update, dus op afstand even vaak als het gezicht.
  */
 UCLASS(Transient, NotBlueprintable)
 class EXOWORLDGAMEPLAY_API UEWFaceAnimInstance : public UAnimInstance
@@ -44,8 +45,15 @@ public:
 protected:
 	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;
 	virtual void DestroyAnimInstanceProxy(FAnimInstanceProxy* InProxy) override;
+	virtual void NativeInitializeAnimation() override;
+	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
 
 private:
 	friend struct FEWFaceAnimInstanceProxy;
 	TMap<FName, float> Controls;
+
+	/** Seconden tot de volgende knipper; onder 0 = bezig met knipperen (-tijd sinds het begin). */
+	float BlinkTimer = 0.f;
+	/** De vorige knipper was de tweede van een dubbele (dan niet nog een keer). */
+	bool bDoubleBlink = false;
 };

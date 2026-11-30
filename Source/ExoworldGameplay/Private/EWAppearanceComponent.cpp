@@ -476,6 +476,8 @@ bool UEWAppearanceComponent::SetAppearance(int32 Index)
 		}
 	}
 	Current = Index;
+	// meteen het gezicht kiezen (niet pas bij het praten): een RigLogic-gezicht knippert dan vanaf het begin
+	EnsureFace();
 	CollectExtras();
 	ApplyAnimDetail();
 	UE_LOG(LogExoworld, Display, TEXT("[EW] uiterlijk: %s (%d)"), *Appearance.Name.ToString(), Index);
