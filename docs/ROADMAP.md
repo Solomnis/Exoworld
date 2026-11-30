@@ -3077,6 +3077,10 @@ Het technische hart van het spel.
             huid; advies). `docs/lookdev/talora_gezicht_sheet_v3.jpg`. Huid nog niet eerlijk te vergelijken: alleen B5 heeft
             hoge-resolutietexturen. **Gebruiker koos B9 (2026-11-30)**; B5 blijft in het spel tot B9 af is. Nu gericht bijwerken
             (ogen, wenkbrauwen, kaak) met `translate_face_landmarks`; een portret zegt niets over de diepte.
+      - [ ] **Talora B10 (2026-11-30)** = B9 + verplaatste 3D-punten (`face_sculpt.py`, hooguit 4 mm): afwijking 2,1 -> 1,0 % van
+            de oogafstand; duidelijk dichter bij de sheet (`docs/lookdev/talora_b10_sheet.jpg`). Doelpunten eerst
+            symmetrisch gemaakt (hoofd op de sheet iets gedraaid) en mond/onderste oogleden licht gewogen (glimlach).
+            Nog: wenkbrauwen donkerder en strakker, kaak, huid; daarna rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet.
       - [ ] **Jeremy J2 (2026-11-30; gebruiker: "lijkt redelijk op mij", eerste versie, zijfoto's mogen):** begint met Victor 0,6 + Orlando 0,4 (zonder
             Kelvin), daarna de 3D-punten verplaatst (`face_map.py` + `face_sculpt.py`): afwijking van voren 2,9 -> 1,0 % van de
