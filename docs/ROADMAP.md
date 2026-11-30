@@ -3006,7 +3006,11 @@ Het technische hart van het spel.
             gezichtsvarianten van Talora ter keuze, later Jeremy en NPC's. Kosten meten (een MetaHuman-speler kostte ~1,7 ms GPU)
             **2026-11-30:** Core Data staat; 3 Talora-gezichten (mix van presets) gemaakt en gefotografeerd. Nog: haar,
             wenkbrauwen en wimpers (grooms), kleding, keuze van de gebruiker, rig + build.
-            Haar (Hair_L_MessyClumps) en wenkbrauwen (Eyebrows_M_Full) staan erin, maar zijn alleen na rig + build in het spel te zien.
+            Gebruiker koos **B, jeugdiger en vriendelijker** -> B4/B5 (meer Celeste/Aera) staan klaar, met lichtere ogen en
+            krullend haar (Hair_L_AfroCurly, Eyebrows_M_SlightArch). Gebruiker kiest B4 of B5; daarna rig + build.
+            **Open:** haar/wenkbrauwen worden in de editoropname soms niet getekend. Nagekeken: grooms, bindingen en
+            zichtbaarheid kloppen, r.HairStrands.* aan, ~4 GB VRAM vrij, 80 opwarmbeelden helpen niet. Oorzaak onbekend;
+            opnieuw bekijken na een verse editorstart en na de build in het spel. AfroCurly is dus nog niet gezien.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken
             naar dezelfde punten op portretten van de MetaHuman; daarna haar (kort, donker, naar achteren), groengrijze ogen

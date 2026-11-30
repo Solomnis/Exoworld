@@ -1,20 +1,21 @@
 """Portretten van MetaHuman Character-assets (ook zonder rig/build), om gezichten te vergelijken en te kiezen.
 
 Stap 1 (in de editor, via -EWExec of `py "<pad>" ...`): zet de characters tijdelijk naast elkaar in L_Proving_Flat
-(SpawnMetaHumanActor, transient: wordt niet in de kaart opgeslagen) en schrijft per character een regel met de
-camerapositie naar Saved/MetaHuman/<label>/camera.txt.
+(SpawnMetaHumanActor, transient: wordt niet in de kaart opgeslagen) en schrijft per character een regel
+"naam hoofd_x hoofd_y hoofd_z kijkhoek" naar Saved/MetaHuman/<label>/camera.txt.
 Stap 2 (buiten de editor): Tools/Scripts/metahuman_shots.py <label> maakt de opnames via de Unreal-MCP (viewport).
 Stap 3: `py "<pad>" --cleanup` haalt de characters weer weg.
 
 Opties:
   --presets          alle presets uit de MetaHuman Core Data (/MetaHumanCharacter/Optional/Presets)
-  --chars a,b        eigen character-assets
+  --chars a,b        eigen character-assets (op 16 GB RAM: één tegelijk, anders kan de editor crashen)
   --label naam       uitvoermap onder Saved/MetaHuman (standaard portret)
   --cleanup          alles weghalen wat dit script neerzette
 Les (2026-11-30): een SceneCapture2D in de editorwereld gaf alleen witte beelden (ook met fysieke belichting);
 de viewport-opname via de MCP werkt wel.
 Logregels: [EW] portret: ...
 """
+import math
 import os
 import sys
 
@@ -25,7 +26,6 @@ MAP = "/Game/Exoworld/Maps/Debug/L_Proving_Flat"
 PRESET_DIR = "/MetaHumanCharacter/Optional/Presets"
 ORIGIN = unreal.Vector(0.0, -4000.0, 0.0)
 STEP = 250.0          # cm tussen de characters (langs X)
-CAM_DIST = 90.0       # cm voor het gezicht
 TAG = "EWPortret"
 
 
@@ -42,7 +42,7 @@ eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
 
 def cleanup():
-    n = 0
+    n = released = 0
     for a in eas.get_all_level_actors():
         if a.actor_has_tag(TAG):
             eas.destroy_actor(a)
@@ -50,9 +50,10 @@ def cleanup():
     for path in getattr(unreal, "_ew_portret_chars", []):
         c = unreal.load_asset(path)
         if c and sub.is_object_added_for_editing(c):
-            sub.remove_object_to_edit(c)
+            sub.remove_object_to_edit(c)   # haalt ook de (transient) actor weg; die staat niet in get_all_level_actors
+            released += 1
     unreal._ew_portret_chars = []
-    log(f"opgeruimd: {n} actors")
+    log(f"opgeruimd: {released} characters losgelaten, {n} losse actors")
 
 
 if "--cleanup" in ARGS:
@@ -73,6 +74,13 @@ else:
     label = arg("--label", "portret")
     out = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()), "MetaHuman", label)
     os.makedirs(out, exist_ok=True)
+    # kijkrichting (graden t.o.v. +X); zonder draaiing kijkt een MetaHuman naar +Y (90)
+    FACE = 90.0
+    suns = unreal.GameplayStatics.get_all_actors_of_class(unreal.EditorLevelLibrary.get_editor_world(),
+                                                          unreal.DirectionalLight)
+    if suns:
+        f = suns[0].get_actor_forward_vector()
+        FACE = math.degrees(math.atan2(-f.y, -f.x)) + 30.0
     lines = []
     unreal._ew_portret_chars = []
     for i, path in enumerate(paths):
@@ -88,6 +96,8 @@ else:
             log(f"{path}: geen actor")
             continue
         actor.set_actor_location(unreal.Vector(ORIGIN.x + i * STEP, ORIGIN.y, ORIGIN.z), False, False)
+        # gezicht naar de zon (30 graden ernaast): geen harde schaduw over het halve gezicht
+        actor.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=FACE - 90.0), False)
         actor.tags = [TAG]
         # hoofd = bot "head" van een skeletal mesh (de bounds tellen ook de onzichtbare driving actor mee)
         head = None
@@ -100,8 +110,7 @@ else:
             loc = actor.get_actor_location()
             head = unreal.Vector(loc.x, loc.y, loc.z + 160.0)
             log(f"{char.get_name()}: geen head-bot, schatting gebruikt")
-        # MetaHumans kijken naar +Y; de camera staat dus op +Y en kijkt terug (yaw -90)
-        lines.append(f"{char.get_name()} {head.x:.1f} {head.y + CAM_DIST:.1f} {head.z:.1f} 0 -90")
+        lines.append(f"{char.get_name()} {head.x:.1f} {head.y:.1f} {head.z:.1f} {FACE:.1f}")
     with open(os.path.join(out, "camera.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     log(f"{len(lines)} characters neergezet; camera's in {out}/camera.txt")

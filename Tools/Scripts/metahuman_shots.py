@@ -2,7 +2,7 @@
 
     python Tools/Scripts/metahuman_shots.py <label> [--views f,l,r] [--warm 15]
 
-Leest Saved/MetaHuman/<label>/camera.txt (naam x y z pitch yaw; camera voor het gezicht, yaw -90) en schrijft
+Leest Saved/MetaHuman/<label>/camera.txt (naam hoofd_x hoofd_y hoofd_z kijkhoek) en schrijft
 <naam>_<kant>.png + overzicht.jpg (ImageMagick) in dezelfde map.
 """
 import math
@@ -22,11 +22,10 @@ pngs = []
 for line in (out / "camera.txt").read_text(encoding="utf-8").split("\n"):
     if not line.strip():
         continue
-    name, x, y, z, pitch, yaw = line.split()
-    x, y, z = float(x), float(y), float(z)
-    hx, hy = x, y - 90.0   # camera.txt staat 90 cm voor het gezicht op +Y
+    name, hx, hy, z, face = line.split()
+    hx, hy, z, face = float(hx), float(hy), float(z), float(face)
     for v in views:
-        a = math.radians(90.0 + TURN[v])          # +Y = voor
+        a = math.radians(face + TURN[v])
         cx, cy = hx + math.cos(a) * DIST, hy + math.sin(a) * DIST
         cyaw = math.degrees(math.atan2(hy - cy, hx - cx))
         png = out / f"{name}_{v}.png"

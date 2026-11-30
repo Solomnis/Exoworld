@@ -26,9 +26,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (hoofd via het bot FACIAL_C_FacialRoot). Gezichten mengen via get/set_face_model_coefficients (1397 getallen) +
   commit_face_state werkt. Git Bash zet /Game-paden om: MSYS_NO_PATHCONV=1. `py @pad` werkt alleen bij het opstarten.
 - Haar/wenkbrauwen: `setup_metahuman_wardrobe.py` zet ze in de slots (gecontroleerd: GroomComponents met de juiste
-  groom). Ze verschijnen niet in de MCP-viewportopname (ook wimpers niet, ook na 60 s); eerst rig + build en in het spel
-  bekijken. Voor de preview-pijplijn: `assemble_for_preview` (ScriptName van RunCharacterEditorPipelineForPreview).
+  groom). Ze verschijnen **soms wel, soms niet** in de MCP-viewportopname (eerst dacht ik "nooit", daarna "pas
+  als de binding in de cache staat": allebei fout). Zie het open punt op de roadmap. Voor de preview-pijplijn: `assemble_for_preview` (ScriptName van RunCharacterEditorPipelineForPreview).
   Les: een opruimcommando via EWCommands.txt na een mislukte stap kan later alsnog draaien en het werk weghalen.
+- **Editor gecrasht door geheugen** (16 GB, "wisselbestand te klein") met 4 MetaHumans + grooms tegelijk in beeld en
+  rond de 15 eerder bekeken characters in het geheugen. Regel: **één MetaHuman tegelijk** neerzetten/fotograferen en
+  daarna opruimen; editor af en toe herstarten. Gebruiker koos Talora **B**, jeugdiger en vriendelijker (B1-B6 gemaakt;
+  `docs/lookdev/talora_v2_jeugdiger.jpg`). Een gezicht naar de zon toe oogt veel vriendelijker dan met een halve
+  schaduw: portretten nu altijd met de zon van voren. Na remove_object_to_edit blijven geen actors achter (nagekeken).
+- Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
+  kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
   nagelopen (aantallen, intimiteit, einde 4, originaliteit). Gelijkenis met Quantum Break / Life is Strange / Farah benoemd.
 
