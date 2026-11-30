@@ -20,7 +20,8 @@
   builds: `Talora/Build` (Medium) en `Talora/Build_High` (mooier haar). In het spel getest en gemeten
   (`ew.Appearance Talora` / `TaloraHoog`): Medium 55, Hoog 48, Taro 45 fps. Advies: Medium in het spel, Hoog in
   tussenfilmpjes; **keuze gebruiker open**. Rennen en handen in rust goed;
-  **mond beweegt niet zichtbaar bij praten (eerst oplossen)**. Nog: draaien/stoppen, gebaren, 15 m, en als metgezel naast de speler. Jeremy: gegevens van het gemaakte gezicht mogen naar Epic (foto's niet). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
+  **mond beweegt niet bij praten: oorzaak gevonden (builds hebben geen morphs); volgende stap is C++: mond via
+  RigLogic (zie roadmap)**. Medium is opnieuw gebouwd met de blendshape-rig (nog niet opnieuw in het spel bekeken). Nog: draaien/stoppen, gebaren, 15 m, en als metgezel naast de speler. Jeremy: gegevens van het gemaakte gezicht mogen naar Epic (foto's niet). Maximaal één MetaHuman tegelijk in de editor (geheugencrash). Foto's voor Jeremy van de gebruiker: `Downloads/Foto's gezicht jeremy` (5 kanten).
 - Keuzes 30-11 (DECISIONS): Latijnse school; overnemen start binnen 15 m, doorspringen naar anderen, geen dieren; kus;
   einde 4 blijft; namen blijven; breuk = "Heaven's Wounds"; leesronde + AI-stemmen.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

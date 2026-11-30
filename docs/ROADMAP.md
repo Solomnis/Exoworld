@@ -3032,8 +3032,14 @@ Het technische hart van het spel.
             goed. **Nog:** haar bij draaien en stoppen (filmpje), 15 m (stond deels achter de muur), handen bij gebaren en
             vasthouden, en hetzelfde met Hoog. Ook meten **als metgezel naast de speler** (twee MetaHumans dichtbij): deze meting verving alleen de speler.
       - [ ] **H** Praten: de mond beweegt bij Talora **niet zichtbaar** (`ew.Praat`, 1 foto ervoor, 3 tijdens; het log
-            meldt wel "praat"). Eerst nagaan of haar gezicht de morphs `head_lod0_mesh__jaw_open` enz. heeft; zo niet, dan
-            riggen met joints + blendshapes, opnieuw bouwen en weer testen (`Talk` moet ook waarschuwen als de morph mist).
+            meldt wel "praat"). **Oorzaak gevonden 2026-11-30:** Taro/Ada hebben 822/821 morphs, Talora Medium en Hoog 0. Met een rig met
+            blendshapes heeft de bewerkversie er 858, maar de opnieuw gebouwde Medium nog steeds 0: gezicht Medium = bron-LOD 3
+            (4.067 punten), Hoog = bron-LOD 1 (19.285, nog de build van de oude rig), en `Talk` gebruikt morphs van
+            `head_lod0`. Een andere rig helpt dus niet.
+      - [ ] **H** **Mond via RigLogic** in plaats van alleen morphs: een stuurwaarde (zoals `CTRL_expressions_jawOpen`, naam
+            nakijken) als animatiecurve vóór de RigLogic-nabewerking zetten, zodat de kaakbotten bewegen. Beide builds
+            hebben ABP_Face, ABP_Face_PostProcess en DNA; nog niet getest. Taro/Ada blijven op de oude manier
+            tot de nieuwe daar ook getest is. `Talk` waarschuwt als niets werkt. Zo mogelijk ook voor glimlach/gevoelens.
       - [ ] Eigen lange krullen (Blender-groom) en kleding van de sheet; gezicht dichter bij de close-up.
       - [ ] *(2026-11-30, gebruiker)* **Jeremy naar de foto's van de gebruiker** (`Downloads/Foto's gezicht jeremy`):
             gezichtspunten in de foto's zoeken (`TrackFaceLandmarksFromImage`) en de gezichtscoëfficiënten laten toewerken

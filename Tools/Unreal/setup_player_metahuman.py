@@ -10,6 +10,7 @@ Gebruik (editor dicht):
   --list             parametrische lichaamsmaten (constraints) loggen
   --shape A=1,B=2    parametrische maten zetten (naam=doelwaarde, cm; geen spaties: _ wordt spatie), werkt zonder Optional Content
   --rig              auto-rigging aanvragen (Epic-clouddienst; opent zo nodig een inlogvenster) en wachten
+  --blendshapes      met --rig: ook gezichtsvormen (morphs); nodig voor praten (UEWAppearanceComponent::Talk)
   --textures         huidtexturen aanvragen (Epic-clouddienst; nodig voor assembleren)
   --build            assembleren (alleen als het character gerigd is)
 Uitvoer: /Game/Exoworld/Shared/Characters/MetaHumans/MHC_Speler (character) en de geassembleerde blueprint +
@@ -128,10 +129,16 @@ if not ready:
 elif "--rig" in ARGS or "--textures" in ARGS:
     # Cloudaanvragen (Epic-account): rig en/of huidtexturen; daarna wachten tot assembleren kan.
     if "--rig" in ARGS:
-        rp = unreal.MetaHumanCharacterAutoRiggingRequestParams()  # rig_type JointsOnly: genoeg voor animaties
+        rp = unreal.MetaHumanCharacterAutoRiggingRequestParams()  # standaard JointsOnly: geen morphs, mond beweegt niet
+        if "--blendshapes" in ARGS:
+            rp.rig_type = unreal.MetaHumanRigType.JOINTS_AND_BLEND_SHAPES
+        if sub.can_build_meta_human(character):
+            # oude rig eerst weg, anders lijkt de aanvraag meteen klaar (can_build is dan al waar)
+            sub.remove_face_rig(character)
+            log("oude rig weggehaald")
         rp.report_progress = True
         sub.request_auto_rigging(character, rp)
-        log("auto-rigging aangevraagd")
+        log(f"auto-rigging aangevraagd ({rp.rig_type})")
     if "--textures" in ARGS:
         tp = unreal.MetaHumanCharacterTextureRequestParams()
         tp.report_progress = True
