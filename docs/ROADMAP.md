@@ -3113,7 +3113,10 @@ Het technische hart van het spel.
             mondhoeken en wenkbrauwrand (`face_depth.py` met [x, y, z]) en `Hair_S_Messy`: duidelijk beter bij hetzelfde
             licht. Kaakbreedte klopte al bijna. **J6** = kopie van J5
             met `Hair_S_Casual` en lichtere huid: weer beter. Haardikte 0,02 maakt ook zijn wenkbrauwen donkerder (alleen
-            in de preview). Nog: haarlijn bij de slapen, strakkere wenkbrauwvorm; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
+            in de preview). **J7** = kopie van J6 met nettere
+            wenkbrauwen (`Eyebrows_M_Thick`, maar ronder; `M_Dense` was te zwaar): **gebruiker kiest J6 of J7**. Nog:
+            vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
+            mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
       - [ ] **Jeremy, stand 2026-11-30 (bezig):** `face_fit.py` werkt voor elk personage (controle met J0: 0,01 mm). J0
             (Victor 0,6 + Orlando 0,4) is alleen de controle. **J1** (Kelvin 0,57 + Victor 0,30 + Orlando 0,12) past op de

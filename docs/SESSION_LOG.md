@@ -113,6 +113,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   dit was een schaduwrand, geen gat in de kleding.
 - Talora B11 naast de sheet (ooghoeken gelijk gezet) en in zon/schaduw. Les: beoordeel huidskleur nooit in maar één
   belichting; in de schaduw leek een huid die in de zon klopt veel te donker.
+- Jeremy J7: twee wenkbrauwvormen vergeleken (Thick: netter, te rond; Dense: te zwaar). Thick behouden als keuze naast J6.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
