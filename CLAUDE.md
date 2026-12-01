@@ -75,6 +75,7 @@ staan als agents in `.claude/agents/`:
 | `ew-techart` | Blender-generators, Unreal-Python, materialen, terrein, procedurele 3D | `Tools/`, `Art/` |
 | `ew-qa` | Prestatiemetingen, logs/crashes, automatiseringstests | `docs/perf/`, `Tools/Scripts/`, `Saved/` |
 | `ew-designer` | Historisch onderzoek, levelontwerp, lore | `docs/WORLD.md`, `docs/research/`, `Art/Terrain/` |
+| `ew-writer` | Hoofdschrijver: script, dialoog, personages, quests (werkwijze: `docs/research/VERHAAL_SCHRIJVEN.md`) | `docs/design/verhaal/`, `docs/design/personages/` |
 
 Wanneer een agent inzetten (agents kosten extra tokens en beginnen zonder context):
 - Wel: losstaand werk dat parallel kan terwijl de hoofdsessie iets anders doet (onderzoek, een script schrijven,

@@ -190,6 +190,7 @@ mensen en cultuur → quests → meten.
 | **Feedback van de gebruiker** (`ew.Shot`) | Echt storende fouten meteen; de rest naar "Verfijnen" in Details |
 | **Jeremy en Talora** | Gezichten zijn klaar voor gebruik; kleding en haar in blok 2, daarna per blok verfijnen |
 | **Achtergrond van mensen** | Wens gebruiker (2026-12-01): iedereen met een rol krijgt vóór zijn of haar quest een complete achtergrond (`docs/design/ACHTERGROND_PERSONAGES.md`; onderzoek `docs/research/WAT_VORMT_EEN_MENS.md`) |
+| **Verhaal en script** | Wens gebruiker (2026-12-01): schrijversagent `ew-writer` herziet het script in `SCRIPT_V2.md`, per akte. Het huidige script blijft gelden tot de gebruiker kiest |
 | **NPC's** | Gedrag, gesprekken en animaties groeien mee met het blok dat ze nodig heeft |
 | **Geluid, UI en prestaties** | Per blok het nodige; de grote afronding in blok 6 en 11 (Details, fase 8-10) |
 
