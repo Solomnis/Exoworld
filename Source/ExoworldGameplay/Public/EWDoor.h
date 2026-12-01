@@ -79,6 +79,9 @@ public:
 	/** Zet de deur open of dicht (van Who af; Who == nullptr: naar binnen). */
 	void SetOpen(bool bOpen, const AActor* Who = nullptr);
 
+	/** Alleen voor ew.DeurKlem: zet het blad half open (90 graden), zet Pawn op At en draai het blad verder open. */
+	void TestTrap(APawn* Pawn, const FVector& At);
+
 protected:
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
@@ -123,6 +126,12 @@ private:
 	UPROPERTY(SaveGame)
 	bool bOpenedByNPC = false;
 	float CloseDelay = 0.f;
+
+	/** Hoe lang het blad al op een lichaam wacht (alleen met bRetryWhenBlocked). */
+	float BlockedTime = 0.f;
+
+	/** NPC's die klem stonden: zij en het blad gaan door elkaar tot ze het deurgebied uit zijn (nooit de speler). */
+	TArray<TWeakObjectPtr<APawn>> PassThrough;
 
 	/** Doelstand van het scharnier; 0 = dicht. Wordt opgeslagen. */
 	UPROPERTY(SaveGame)

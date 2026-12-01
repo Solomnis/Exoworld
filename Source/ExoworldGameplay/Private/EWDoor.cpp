@@ -188,6 +188,12 @@ void AEWDoor::HandleTriggerEnd(UPrimitiveComponent* Comp, AActor* Other, UPrimit
 	{
 		return;
 	}
+	if (PassThrough.Remove(const_cast<APawn*>(P)) > 0)
+	{
+		OtherComp->IgnoreComponentWhenMoving(Panel, false);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] deur %s: npc %s is het deurgebied uit, blad weer hard (stand %.0f)"), *GetName(),
+			*P->GetName(), Hinge->GetRelativeRotation().Yaw);
+	}
 	NPCsNear = FMath::Max(0, NPCsNear - 1);
 	if (NPCsNear == 0 && bOpenedByNPC)
 	{
@@ -222,15 +228,43 @@ void AEWDoor::Tick(float DeltaSeconds)
 	TArray<FOverlapResult> Overlaps;
 	FComponentQueryParams Params(SCENE_QUERY_STAT(EWDoorSwing), this);
 	GetWorld()->ComponentOverlapMulti(Overlaps, Panel, PanelWorld.GetLocation(), PanelWorld.GetRotation(), Params, FCollisionObjectQueryParams(ECC_Pawn));
-	const bool bBlockedByBody = Overlaps.ContainsByPredicate([](const FOverlapResult& Overlap)
+	const bool bBlockedByBody = Overlaps.ContainsByPredicate([this](const FOverlapResult& Overlap)
 	{
-		const APawn* Pawn = Cast<APawn>(Overlap.GetActor());
-		return Pawn && Overlap.GetComponent() == Pawn->GetRootComponent();
+		APawn* Pawn = Cast<APawn>(Overlap.GetActor());
+		return Pawn && Overlap.GetComponent() == Pawn->GetRootComponent() && !PassThrough.Contains(Pawn);
 	});
-	if (bBlockedByBody)
+	if (!bBlockedByBody)
+	{
+		BlockedTime = 0.f;
+	}
+	else
 	{
 		if (bRetryWhenBlocked)
 		{
+			// 2026-12-01: na de dienst stond de boerin minutenlang tussen het blad en de muur: het blad wachtte op haar en
+			// zij kon niet langs het blad. Na 2 s mogen een NPC in het deurgebied en het blad door elkaar.
+			BlockedTime += DeltaSeconds;
+			if (BlockedTime >= 2.f)
+			{
+				BlockedTime = 0.f;
+				for (const FOverlapResult& Overlap : Overlaps)
+				{
+					APawn* Pawn = Cast<APawn>(Overlap.GetActor());
+					UPrimitiveComponent* Root = Pawn ? Cast<UPrimitiveComponent>(Pawn->GetRootComponent()) : nullptr;
+					if (!Root || Overlap.GetComponent() != Root || Pawn->IsPlayerControlled() || PassThrough.Contains(Pawn) ||
+						!AutoTrigger || !AutoTrigger->IsOverlappingComponent(Root))
+					{
+						continue;
+					}
+					PassThrough.Add(Pawn);
+					// alleen het blad, niet de hele deur: anders ziet de NPC ook het deurgebied niet meer en vuurt
+					// HandleTriggerEnd meteen (test zb3: drie keer achter elkaar vrijgegeven)
+					Root->IgnoreComponentWhenMoving(Panel, true);
+					UE_LOG(LogExoworld, Display, TEXT("[EW] deur %s: npc %s stond klem op %s (stand %.0f van %.0f), mag erdoor"),
+						*GetName(), *Pawn->GetName(), *Pawn->GetActorLocation().ToCompactString(),
+						Hinge->GetRelativeRotation().Yaw, TargetYaw);
+				}
+			}
 			return;                                           // Tick blijft aan: verder zodra het lichaam weg is
 		}
 		TargetYaw = Hinge->GetRelativeRotation().Yaw;
@@ -255,6 +289,55 @@ void AEWDoor::UpdateApproach()
 	const float HandleYaw = IsOpen() && TargetYaw > 0.f ? 180.f : 0.f;
 	Handle->SetRelativeRotation(FRotator(0.f, HandleYaw, 0.f));
 }
+
+void AEWDoor::TestTrap(APawn* Pawn, const FVector& At)
+{
+	const float Dir = (PanelMesh && HingeY > 0.f) ? -1.f : 1.f;
+	Hinge->SetRelativeRotation(FRotator(0.f, 90.f * Dir, 0.f));
+	Pawn->SetActorLocation(At, false, nullptr, ETeleportType::TeleportPhysics);
+	TargetYaw = OpenAngle * Dir;
+	bOpenedByNPC = true;
+	SetActorTickEnabled(true);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] deur %s: klemtest met npc %s op %s"), *GetName(), *Pawn->GetName(), *At.ToCompactString());
+}
+
+static FAutoConsoleCommandWithWorldAndArgs GEWDoorTrapCommand(
+	TEXT("ew.DeurKlem"),
+	TEXT("ew.DeurKlem <x> <y> <z> - test: zet de dichtstbijzijnde lopende NPC op deze plek achter het halfopen blad van de ")
+	TEXT("dichtstbijzijnde deur met bRetryWhenBlocked."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World || Args.Num() < 3)
+		{
+			return;
+		}
+		const FVector At(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), FCString::Atof(*Args[2]));
+		AEWDoor* Door = nullptr;
+		for (TActorIterator<AEWDoor> It(World); It; ++It)
+		{
+			if (It->bRetryWhenBlocked && (!Door || FVector::DistSquared(It->GetActorLocation(), At) < FVector::DistSquared(Door->GetActorLocation(), At)))
+			{
+				Door = *It;
+			}
+		}
+		APawn* Pawn = nullptr;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			if (!It->IsPlayerControlled() && It->GetVelocity().Size2D() > 50.f &&
+				(!Pawn || FVector::DistSquared(It->GetActorLocation(), At) < FVector::DistSquared(Pawn->GetActorLocation(), At)))
+			{
+				Pawn = *It;
+			}
+		}
+		if (Door && Pawn)
+		{
+			Door->TestTrap(Pawn, At);
+		}
+		else
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] deur: klemtest kan niet (deur %d, lopende npc %d)"), Door != nullptr, Pawn != nullptr);
+		}
+	}));
 
 FString AEWDoor::GetDebugText() const
 {

@@ -659,7 +659,21 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       7. [ ] Subtiele hints over tijd terugdraaien en het verhaal (wens gebruiker 2026-12-01): voorstel in
              `docs/design/verhaal/KERK_HINTS.md`. Alleen in gewone dingen (touw, druppel, zonnestreep, stof, schrift van de
              koster), niet in het geloof of de mis; geen voorspelling en nooit nodig om verder te komen.
-- [ ] **M** *(2026-12-01, kerk; wacht op "Kerk van binnen")* **Stand:** `setup_church_spots.py` verdeelt nu op
+- [x] **M** *(2026-12-01, blok 1.2 klaar)* **Kerkgangers binnen** (`setup_church_inside.py`; het oude script draait alleen nog
+      met `--toch-buiten`). Zeven zondagstests, steeds 17 kerkgangers (22 NPC's hebben een kerkplek, niet iedereen komt om 8 uur):
+      in elke test 16 van de 17 op hun eigen plek toen gemeten werd (metselaar later), minstens 1,8 m uit elkaar. **Eerlijke telling** (alleen
+      kerkgangers, eerste 290 s): stilstaan 6-9x binnen tegen 23-24x op het kerkhof; echt vastlopen 2-3x tegen 4x.
+      De eerdere "27 en 29" zijn stilstaanregels en tellen anders; niet vergelijken met "echt vast". Vertrek is buiten nooit gemeten.
+      **Gevonden en opgelost:** (1) wie bij het laden al op zijn plek begint, zweefde 3-9 cm (`SnapToFloor`, overal in Hattem).
+      (2) Een NPC kon klem staan tussen het opengaande kerkdeurblad en de muur: blad en NPC wachtten op elkaar (gemeten bij
+      99-112 van 170 graden). Na 2 s mogen die NPC en het blad nu door elkaar, tot hij het deurgebied uit is; dat geldt niet voor de speler
+      (alleen deuren met `bRetryWhenBlocked`). Testopdracht: `ew.DeurKlem x y z`. Eindcode: klemtest goed (1 melding, 4 s later
+      weg), zondag 2x goed; in een daarvan stond iemand vanzelf klem, en ook die was 4 s later weg. In vier zondagstests met
+      een versie van de deuroplossing stond aan het eind niemand stil bij de kerk; de eindversie zelf is twee keer getest.
+- [ ] **S** *(2026-12-01, blok 1.2)* Verfijnen: wie de kerk in zijn vrije tijd kiest, kan nog op iemands plek komen; kijken of NPC's
+      minder dicht langs het deurblad kunnen lopen (dan is de noodoplossing zelden nodig); speler met de nieuwe deurcode
+      apart natesten (deur blokkeert en E).
+- [x] **M** *(2026-12-01; vervangen door "Kerkgangers binnen")* **Oude stand:** `setup_church_spots.py` verdeelt op
       aankomst (wie het eerst komt staat het verst van de poort). Zondag, 2 runs: 17/17 aangekomen, 27 en 29
       vastloopregels (was 43, een run; een herhaling van de vorige verdeling stopte door een crash in de renderer,
       oorzaak onbekend) en Eierboerin 18 -> 1x vast. Nog: 3-4 mensen per run 4-6 m van hun plek. Niet verder
