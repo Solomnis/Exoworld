@@ -61,7 +61,8 @@
 - **Boer van Zandkamp (2026-12-01):** liep vast onder de dakrand van het waakhuis; dakbotsing aangepast, loopt nu door.
   Slagboom gaat eerder open. Open slagbomen liggen bij alle drie de poorten naast de
   weg. **Open:** navmesh-hoogte 144 cm tegen NPC 180 cm
-  (afronding uitgezocht; proef met voor/na-telling staat op de roadmap).
+  (beginmeting met 144 klaar: 10 vastloopregels bij 3 NPC's in
+  2 runs, geen "geen pad" na de start; proef met 180 staat op de roadmap).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

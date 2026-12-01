@@ -540,6 +540,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       **Vervolg:** het geplaatste `RecastNavMesh` heeft zelf 144 (alleen config aanpassen is mogelijk niet genoeg ❓). Als
       proef met back-up op 180; dan trappen, binnendeuren, poortjes, bolwerk en routes van alle 38 NPC's vergelijken
       (vastlopers en "geen pad" tellen voor en na). Pas houden als niets slechter wordt.
+      **Beginmeting met 144 cm (2026-12-01, `Tools/Scripts/analyze_npc_routes.py`, 38 NPC's, vrijdag dag 134, normaal
+      tempo, ~7 min per run, speler (3500, 1500), `ew.Cam 3500 1500 2600 -25 45 75 show`; regels na de eerste 30 s):**
+      vanaf 11.54 uur vast 4 (Tuinvrouw), geen pad 0, omweg 6 (Boerin 5, Tuinvrouw 1); vanaf 16.54 uur vast 6 (Dienstmeid
+      3, Groenteboerin 3), geen pad 0, omweg 2. Aan het eind niemand onderweg met snelheid 0. Eén run per tijdstip, dus
+      kleine verschillen kunnen toeval zijn: voor de proef beide tijdstippen nog een keer met 144. Logs lokaal:
+      `Saved/Metingen/routes_2026-12-01/`. Deze runs dekken ochtend, nacht, zondag, regen en NPC's dichtbij niet.
 - [x] **S** *(2026-12-01, slagboom)* Open slagboom bij de Dorppoort nagekeken: **geen fout**. Recht van boven
       (`docs/lookdev/slagboom_open_van_boven.jpg`) ligt hij naast het karrenspoor (punt ~0,5 m ernaast); op een schuine
       foto leek de balk, die 1,15 m boven de grond hangt, over de weg te liggen. Hoenwaard en Dijkpoort ook goed.

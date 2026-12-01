@@ -154,6 +154,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   boven (`ew.Cam x y z -90 0 60 show`); op een schuine foto lijkt het verschoven.
 - Navmesh-hoogte uitgezocht (alleen gelezen). Les: controleer waar een maat vandaan komt: de deur van 185 cm waarvoor ik
   waarschuwde, was een schaalmodel en geen deur in de huizen.
+- Nieuw `analyze_npc_routes.py` (gecontroleerd met bekende logs: boer 15x en 0x) en beginmeting van de NPC-routes.
+  Les: tel ook om hoeveel NPC's het gaat, want één vastzittende NPC geeft elke ~9 s een regel.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
