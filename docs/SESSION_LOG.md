@@ -165,6 +165,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kerkplekken: back-up van de 22 NPC-actors in `Saved/Backup/kerkplekken_2026-12-01/` (nieuwe versie in `..._nieuw/`,
+  zelfde mappen). Voor de eerlijke vergelijking zijn de oude bestanden met de editor dicht tijdelijk teruggezet
+  (`trap ... EXIT` zet ze altijd terug) en daarna met `cmp` gecontroleerd. Les: meet de oude situatie voor je iets
+  aanpast; zonder die meting leken alle vastlopers nieuw. Les: een script met `--check` en een zelftest (grafkruis,
+  kerkmuur) voorkwam plekken buiten het hek en te smalle doorgangen.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

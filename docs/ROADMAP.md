@@ -563,6 +563,17 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       (2) *Dienstmeid*: om 17 uur gebruiken minstens 4 NPC's hetzelfde punt `kerk` in `setup_npcs.py`; ze staan zichtbaar
       door elkaar op het kerkhof, naast een grafkruis (blokkeren elkaar waarschijnlijk). Idee: kerkgangers over eigen
       plekken verdelen, zoals de koperplekken op de Markt; eerst bekijken of dat zonder alle NPC's opnieuw te maken kan.
+      **(2) grotendeels klaar 2026-12-01:** 22 van de 38 NPC's hadden hetzelfde kerkpunt. `setup_church_spots.py` geeft ze
+      elk een eigen plek (minstens 165 cm uit elkaar, binnen het hek, niet op een graf, kijkend naar de kerk; alleen de
+      Kerk-stops veranderd; na `setup_npcs.py` opnieuw draaien). Vrijdag 17 uur, camera dichtbij: dienstmeid vertrekt,
+      0x vast bij alle 38. Zondag rond 8 uur, oud tegen nieuw (een run per versie): paren < 70 cm uit elkaar 10 -> 0,
+      aangekomen 17/17 -> 16/17, vastloopregels 36 (15 NPC's) -> 43 (13 NPC's, waarvan Eierboerin 18).
+      `docs/lookdev/kerkplekken_voor_na.jpg`.
+- [ ] **M** *(2026-12-01, kerk)* Druk aankomen op zondag: Eierboerin bereikt haar plek niet (7 m te gaan; nieuw) en anderen
+      blokkeren elkaar (ook al in de oude situatie). Vier paren staan op 70 cm in plaats van 165, dus niet iedereen staat
+      op zijn eigen plek. Ideeën ❓: meer ruimte of looppaden tussen de plekken, plekken verder van de ingang voor wie het
+      eerst komt, of kerkgangers iets na elkaar laten vertrekken. Ook testen: vertrek na de dienst, en wie de kerk in
+      zijn vrije tijd kiest (krijgt de plek van een ander). Elke variant minstens twee keer meten.
 - [x] **S** *(2026-12-01, slagboom)* Open slagboom bij de Dorppoort nagekeken: **geen fout**. Recht van boven
       (`docs/lookdev/slagboom_open_van_boven.jpg`) ligt hij naast het karrenspoor (punt ~0,5 m ernaast); op een schuine
       foto leek de balk, die 1,15 m boven de grond hangt, over de weg te liggen. Hoenwaard en Dijkpoort ook goed.

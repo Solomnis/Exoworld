@@ -65,7 +65,8 @@
   2 runs, geen "geen pad" na de start; proef met 180 staat op de roadmap). Herhaling: dezelfde drie NPC's;
   Tuinvrouw en Dienstmeid op vaste plekken na hun vertrek. Bekeken: een half open
   tuinhekje, en minstens 4 kerkgangers op hetzelfde punt (ze staan door elkaar). Tuinhekje opgelost
-  (naar buiten en naar binnen getest). **Volgende stap:** eigen kerkplekken.
+  (naar buiten en naar binnen getest). Kerkgangers (22) hebben nu elk een eigen plek en staan niet meer
+  door elkaar. **Volgende stap:** druk aankomen op zondag (Eierboerin bereikt haar plek nog niet).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
