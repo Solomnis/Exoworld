@@ -150,6 +150,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   geplaatste waakhuizen werden na de import als gewijzigd gemarkeerd, niet opgeslagen: plek en stand waren gelijk).
   Les: houd de camera gelijk in een voor/na-test: buiten beeld (detail 3) kan een NPC anders bewegen. Les: een log
   "open voor een NPC" zegt niet of hij op tijd open is; foto's lieten zien dat de balk door de boer zwaaide.
+- Open slagboom Dorppoort: geen wijziging nodig. Les: beoordeel waar iets boven de grond ligt met een camera recht van
+  boven (`ew.Cam x y z -90 0 60 show`); op een schuine foto lijkt het verschoven.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

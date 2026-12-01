@@ -534,8 +534,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **M** *(2026-12-01, navmesh)* `AgentHeight` van de navmesh is 144 cm, NPC's zijn 180 cm: ook elders kunnen ze onder
       iets laags vastlopen. Niet zomaar op 180: door afronding kunnen deuren van 185 cm dichtvallen. Eerst meten
       (celhoogte, deuren, trappen, poortjes) en alle NPC-routes testen.
-- [ ] **S** *(2026-12-01, slagboom)* De open slagboom bij de Dorppoort ligt schuin over het karrenspoor (de weg buigt
-      daar): paal verplaatsen, of een eigen open stand per slagboom.
+- [x] **S** *(2026-12-01, slagboom)* Open slagboom bij de Dorppoort nagekeken: **geen fout**. Recht van boven
+      (`docs/lookdev/slagboom_open_van_boven.jpg`) ligt hij naast het karrenspoor (punt ~0,5 m ernaast); op een schuine
+      foto leek de balk, die 1,15 m boven de grond hangt, over de weg te liggen. Hoenwaard en Dijkpoort ook goed.
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
       voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
       *(Waar in de hand klaar 2026-11-28: na het kopen 4 s de WorldMesh van het voorwerp in de linkerhand
