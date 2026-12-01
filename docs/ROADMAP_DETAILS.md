@@ -713,7 +713,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
             schokkerig; zonder klokgeluid nog geen aanleiding (stap d).
             (oud plan:) **Knielen bij de elevatie:** er is geen rustige knielanimatie (alleen twee magische). Eigen korte animatie maken
             (omlaag, blijven, omhoog) en eerst op één NPC testen; niet iedereen precies tegelijk.
-         d. [ ] **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
+         d. [x] **Klok (2026-12-01):** eigen berekend geluid (`Tools/Audio/gen_kerkklok.py`: klokdeeltonen hum/prime/tierce/
+            quint/nominaal met zweving, prime 196 Hz; import `setup_church_bell.py`). `UEWChurchBellSubsystem` hangt de klok in
+            de toren (via SM_Kerk_Hattem_Hol, ~20 m hoog, hoorbaar tot ~1,5 km): zondag 9.00 luiden (40 slagen), 10.00 drie
+            slagen bij de elevatie (samen met het knielen), elke dag 6/12/18 uur angelus (3x3) ❓ kenners. Geen inhalen bij
+            een tijdsprong. Test `kl1` (zondag, tempo 30): beide zondagsreeksen in het log, toren gevonden, 15 knielden.
+            **Niet beluisterd** (Claude kan niet horen): gebruiker luistert naar `Art/Export/Audio/SW_Kerkklok.wav` of
+            `ew.Klok luiden` in het spel. Verfijnen: Jasper aan het touw tijdens het luiden.
+            (oud:) **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
          e. [ ] **Jasper en kleding:** Jasper heeft nu het uiterlijk van Ada. Mannelijk model en kleding voor koster en pastoor. Kleding
             volgens het onderzoek, ontwerp eerst laten zien. Nieuw MetaHuman-werk kost veel tijd en VRAM: eerst kijken wat kan.
          f. [ ] **Zacht praten** voor en na de mis, niet erin. Daarna zondagstest (twee runs), dag/nacht, fps en VRAM.
