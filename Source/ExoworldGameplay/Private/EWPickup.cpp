@@ -65,7 +65,7 @@ AEWPickup::AEWPickup()
 void AEWPickup::BeginPlay()
 {
 	Super::BeginPlay();
-	Interactable->OnInteracted.AddDynamic(this, &AEWPickup::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWPickup::HandleInteracted);
 	if (Item)
 	{
 		Interactable->ObjectName = Item->DisplayName;

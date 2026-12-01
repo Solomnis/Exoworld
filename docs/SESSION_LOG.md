@@ -135,6 +135,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   World Partition wordt uitgeladen zonder vernietigd te worden: stop timers in EndPlay, controleer `GetWorld()` en
   gebruik `AddUniqueDynamic` in BeginPlay; test elke nieuwe actor met "toestand veranderen, ver weg, terugkomen".
   De cellen laden rond de camera (`ew.Cam`), niet alleen rond de speler: zet de camera dus ook op de nieuwe plek.
+- Alle timers en `BeginPlay`-koppelingen nagelopen. Reproductie van dubbele koppelingen: met `ew.Cam` meerdere keren
+  snel heen en weer (3-12 s) tussen Dijkpoort en Dorppoort, daarna `Ensure condition failed` tellen in het log. Les: een
+  ensure wordt per plek maar een keer gemeld, dus 2 meldingen is geen 2 gevallen. Regel: koppel in `BeginPlay` altijd
+  met `AddUniqueDynamic`; in een lambda is een geldige weak pointer niet genoeg, controleer ook `GetWorld()`.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

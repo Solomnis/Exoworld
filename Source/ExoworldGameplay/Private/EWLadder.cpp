@@ -72,7 +72,7 @@ void AEWLadder::OnConstruction(const FTransform& Transform)
 void AEWLadder::BeginPlay()
 {
 	Super::BeginPlay();
-	Interactable->OnInteracted.AddDynamic(this, &AEWLadder::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWLadder::HandleInteracted);
 }
 
 void AEWLadder::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)

@@ -71,7 +71,7 @@ void AEWSwitch::OnConstruction(const FTransform& Transform)
 void AEWSwitch::BeginPlay()
 {
 	Super::BeginPlay();
-	Interactable->OnInteracted.AddDynamic(this, &AEWSwitch::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWSwitch::HandleInteracted);
 	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
 	{
 		Saves->RegisterSaveable(this);

@@ -115,7 +115,7 @@ void AEWReadable::BeginPlay()
 {
 	Super::BeginPlay();
 	ApplyText();
-	Interactable->OnInteracted.AddDynamic(this, &AEWReadable::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWReadable::HandleInteracted);
 }
 
 void AEWReadable::EndPlay(const EEndPlayReason::Type EndPlayReason)

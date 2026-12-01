@@ -102,11 +102,11 @@ void AEWDoor::OnConstruction(const FTransform& Transform)
 void AEWDoor::BeginPlay()
 {
 	Super::BeginPlay();
-	Interactable->OnInteracted.AddDynamic(this, &AEWDoor::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWDoor::HandleInteracted);
 	if (bAutoOpenForNPCs)
 	{
-		AutoTrigger->OnComponentBeginOverlap.AddDynamic(this, &AEWDoor::HandleTriggerBegin);
-		AutoTrigger->OnComponentEndOverlap.AddDynamic(this, &AEWDoor::HandleTriggerEnd);
+		AutoTrigger->OnComponentBeginOverlap.AddUniqueDynamic(this, &AEWDoor::HandleTriggerBegin);
+		AutoTrigger->OnComponentEndOverlap.AddUniqueDynamic(this, &AEWDoor::HandleTriggerEnd);
 	}
 	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
 	{

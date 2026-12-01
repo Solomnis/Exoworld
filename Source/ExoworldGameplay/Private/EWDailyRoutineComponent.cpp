@@ -1176,8 +1176,9 @@ void UEWDailyRoutineComponent::ChatGesture(bool bSpeaker, float Delay)
 	FTimerHandle Handle;
 	GetWorld()->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([WeakThis, bSpeaker]()
 	{
+		// uitgeladen door World Partition: het object bestaat nog even, maar zonder wereld (2026-12-01, crash van de slagboom)
 		UEWDailyRoutineComponent* R = WeakThis.Get();
-		if (R && R->CanGesture())
+		if (R && R->GetWorld() && R->CanGesture())
 		{
 			R->PlayGesture(bSpeaker ? TEXT("praten") : TEXT("knik"), FMath::RandRange(0, 1));
 			R->NextGesture = R->GetWorld()->GetTimeSeconds() + FMath::FRandRange(45.f, 150.f);   // niet meteen nog een
@@ -1219,7 +1220,7 @@ bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
 			return;
 		}
 		R->bGesturing = false;
-		if (!R->bDoingActivity || !R->ActivitySeq || R->IsSeated())
+		if (!R->GetWorld() || !R->bDoingActivity || !R->ActivitySeq || R->IsSeated())
 		{
 			return;
 		}

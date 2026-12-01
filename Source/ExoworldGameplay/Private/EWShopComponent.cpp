@@ -100,7 +100,7 @@ void UEWShopComponent::BeginPlay()
 	Interactable->SetRelativeLocation(FVector(0.f, 0.f, 40.f));
 	Owner->AddInstanceComponent(Interactable);
 	Interactable->RegisterComponent();
-	Interactable->OnInteracted.AddDynamic(this, &UEWShopComponent::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &UEWShopComponent::HandleInteracted);
 }
 
 void UEWShopComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)

@@ -90,8 +90,8 @@ void AEWHearth::BeginPlay()
 	{
 		FilledDay = TW->GetDayOfYear();
 	}
-	WarmPoint->OnInteracted.AddDynamic(this, &AEWHearth::HandleWarm);
-	PotPoint->OnInteracted.AddDynamic(this, &AEWHearth::HandleEat);
+	WarmPoint->OnInteracted.AddUniqueDynamic(this, &AEWHearth::HandleWarm);
+	PotPoint->OnInteracted.AddUniqueDynamic(this, &AEWHearth::HandleEat);
 	UpdatePrompts();
 }
 

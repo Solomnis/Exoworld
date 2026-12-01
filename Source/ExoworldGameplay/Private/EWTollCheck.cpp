@@ -28,7 +28,7 @@ AEWTollCheck::AEWTollCheck()
 void AEWTollCheck::BeginPlay()
 {
 	Super::BeginPlay();
-	Zone->OnComponentBeginOverlap.AddDynamic(this, &AEWTollCheck::HandleOverlap);
+	Zone->OnComponentBeginOverlap.AddUniqueDynamic(this, &AEWTollCheck::HandleOverlap);
 }
 
 void AEWTollCheck::HandleOverlap(UPrimitiveComponent* OverlappedComp, AActor* Other, UPrimitiveComponent* OtherComp,

@@ -133,7 +133,7 @@ void AEWSeat::BeginPlay()
 	Super::BeginPlay();
 	ApplyShape();
 	Sitters.SetNum(GetNumSlots());
-	Interactable->OnInteracted.AddDynamic(this, &AEWSeat::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWSeat::HandleInteracted);
 }
 
 void AEWSeat::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)

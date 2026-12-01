@@ -509,6 +509,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [x] **M** *(2026-12-01, slagboom)* Dubbele koppelingen na snel weggaan en terugkomen: World Partition laat dezelfde
+      actor opnieuw beginnen en `AddDynamic` koppelde dan nog een keer (gezien bij AEWPickup: E, en AEWDoor: NPC-detectie).
+      Alle 14 in `BeginPlay` zijn nu `AddUniqueDynamic`; zelfde 9 camerasprongen: 2 -> 0 ensures. Ook de twee
+      gebaar-timers van NPC's controleren nu of er nog een wereld is (uit voorzorg; geen crash gezien).
+- [ ] **M** *(2026-12-01, vervolg)* Nakijken wat er bij opnieuw beginnen nog meer dubbel kan gaan of blijft staan:
+      `UEWShopComponent` maakt zijn E-punt in `BeginPlay` (`NewObject`), `UEWTalkComponent` nakijken (tweede E-punt ❓);
+      teller `NPCsNear` in `AEWDoor` (deur blijft open ❓).
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
       voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
       *(Waar in de hand klaar 2026-11-28: na het kopen 4 s de WorldMesh van het voorwerp in de linkerhand

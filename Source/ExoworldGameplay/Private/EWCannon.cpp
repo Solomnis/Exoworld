@@ -65,7 +65,7 @@ void AEWCannon::BeginPlay()
 	Super::BeginPlay();
 	ShotSound = LoadObject<USoundBase>(nullptr, EWCannonAssets::Sound, nullptr, LOAD_Quiet | LOAD_NoWarn);
 	SmokeMaterial = LoadObject<UMaterialInterface>(nullptr, EWCannonAssets::Smoke, nullptr, LOAD_Quiet | LOAD_NoWarn);
-	Interactable->OnInteracted.AddDynamic(this, &AEWCannon::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWCannon::HandleInteracted);
 	UpdatePrompt();
 }
 

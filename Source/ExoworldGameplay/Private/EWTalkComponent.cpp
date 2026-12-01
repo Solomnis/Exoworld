@@ -61,7 +61,7 @@ void UEWTalkComponent::BeginPlay()
 	Interactable->SetRelativeLocation(FVector(0.f, 0.f, PromptHeight));
 	Owner->AddInstanceComponent(Interactable);
 	Interactable->RegisterComponent();
-	Interactable->OnInteracted.AddDynamic(this, &UEWTalkComponent::HandleInteracted);
+	Interactable->OnInteracted.AddUniqueDynamic(this, &UEWTalkComponent::HandleInteracted);
 
 	if (Profile->GreetRadius > 0.f)
 	{
