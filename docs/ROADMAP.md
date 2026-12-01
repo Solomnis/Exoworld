@@ -532,8 +532,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       waakhuizen niet apart getest. Tegelijk: detectievak van de slagboom groter (de balk zwaaide door de boer heen);
       nu is hij open voor de boer er is (`docs/lookdev/slagboom_boer_dorppoort.jpg`).
 - [ ] **M** *(2026-12-01, navmesh)* `AgentHeight` van de navmesh is 144 cm, NPC's zijn 180 cm: ook elders kunnen ze onder
-      iets laags vastlopen. Niet zomaar op 180: door afronding kunnen deuren van 185 cm dichtvallen. Eerst meten
-      (celhoogte, deuren, trappen, poortjes) en alle NPC-routes testen.
+      iets laags vastlopen. **Uitgezocht 2026-12-01 (code en config gelezen, niets veranderd, niet in het spel gemeten):**
+      celhoogte 10 cm (BaseEngine.ini, project zet niets anders); `walkableHeight = CeilToInt(AgentHeight / CellHeight)`,
+      dus 144 -> 150 en 180 -> 180 cm. De "deur van 185 cm" was het schaalmodel in `scale_refs.py`, geen huisdeur; gevonden
+      kit-deuren: 95x205 en 105x235, en voordeuren in `setup_npcs.py` gebruiken NavLinks. Ruimte wordt in stapjes van
+      10 cm gemeten, dus iets boven 180 kan toch te laag zijn.
+      **Vervolg:** het geplaatste `RecastNavMesh` heeft zelf 144 (alleen config aanpassen is mogelijk niet genoeg ❓). Als
+      proef met back-up op 180; dan trappen, binnendeuren, poortjes, bolwerk en routes van alle 38 NPC's vergelijken
+      (vastlopers en "geen pad" tellen voor en na). Pas houden als niets slechter wordt.
 - [x] **S** *(2026-12-01, slagboom)* Open slagboom bij de Dorppoort nagekeken: **geen fout**. Recht van boven
       (`docs/lookdev/slagboom_open_van_boven.jpg`) ligt hij naast het karrenspoor (punt ~0,5 m ernaast); op een schuine
       foto leek de balk, die 1,15 m boven de grond hangt, over de weg te liggen. Hoenwaard en Dijkpoort ook goed.
