@@ -556,6 +556,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       **Bekeken (2026-12-01, `docs/lookdev/npc_vastloopplekken.jpg`); met de camera erbij kwamen ze in de test niet los:**
       (1) *Tuinvrouw* zit klem in het half open `SM_Erf_Hekje` (horde tegen stijl), zie ook `setup_hattem_erven.py` (hekje
       telt niet mee voor de navmesh sinds 2026-11-23). Idee: botsing van de horde aanpassen of verder open, met back-up.
+      **(1) opgelost 2026-12-01** (`docs/lookdev/tuinhekje_voor_na.jpg`): ze liep tegen een stijl (gemeten: 42 cm van
+      midden tot midden = capsule 35 + halve stijl 7), want het hekje telde niet mee voor de navmesh; de horde had geen
+      botsing. Nu opening 1,3 m, horde 90 graden open met botsing, en het hekje telt weer mee. Er staat er een op de
+      kaart. Getest op vrijdag: 12 uur naar buiten (camera dichtbij) en 11 uur weer naar binnen, allebei 0x vast.
       (2) *Dienstmeid*: om 17 uur gebruiken minstens 4 NPC's hetzelfde punt `kerk` in `setup_npcs.py`; ze staan zichtbaar
       door elkaar op het kerkhof, naast een grafkruis (blokkeren elkaar waarschijnlijk). Idee: kerkgangers over eigen
       plekken verdelen, zoals de koperplekken op de Markt; eerst bekijken of dat zonder alle NPC's opnieuw te maken kan.

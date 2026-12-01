@@ -267,9 +267,9 @@ def spawn(name, x, y, ang, extra):
         a.static_mesh_component.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_YES)
     # 2026-11-23 (verfijnronde): ook de lage mortelbak (30 cm): de navmesh hield de metselaar 54 cm van zijn plek, ~1,2 m van
     # het midden van de bak, zodat zijn schop naast de bak schepte
-    if name in ("Erf_Hekje", "Erf_Mortelbak"):
-        # 2026-11-23: het open hekje (horde 35 graden open) sloot de navmesh af: de moestuin was een eiland en de tuinvrouw
-        # bleef buiten staan (gezien met 'show Navigation'). Botsing blijft (stijlen), alleen niet meer voor de navmesh.
+    # Het tuinhekje telt sinds 2026-12-01 weer mee. 2026-11-23 stond het uit (de opening van 1,0 m met een schuine horde
+    # sloot de moestuin af), maar dan liepen NPC's tegen de stijlen. De opening is nu 1,3 m, met de horde ernaast.
+    if name == "Erf_Mortelbak":
         a.static_mesh_component.set_editor_property("can_ever_affect_navigation", False)
     k = counter.get(name, 0)
     counter[name] = k + 1

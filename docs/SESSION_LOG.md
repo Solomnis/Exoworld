@@ -161,6 +161,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Vastloopplekken gefotografeerd vlak na het vertrek (`ew.Time 11.968 1` / `16.968 1`, camera op 3-5 m: detail 0, dus geen
   noodverplaatsing). Les: een meting van ver weg verbergt dit; de noodverplaatsing helpt NPC's buiten beeld, niet als je
   erbij staat. De foto's lieten ook overlappende kerkgangers zien, wat uit de tellingen niet bleek.
+- Tuinhekje: back-up (mesh, blend, export, actor) in `Saved/Backup/tuinhekje_2026-12-01/`; alleen mesh en een actor
+  opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
+  aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
+  mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

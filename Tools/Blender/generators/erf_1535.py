@@ -26,8 +26,8 @@ Werf:
                       leuning op 6,4 m, schoor, sjorringen van touw, ladder naar de eerste vloer aan +Y
 Hof / erf:
   SM_Erf_Heg_2m / _4m vlechtheg van wilgentenen, 1,2 m hoog, staken om de ~0,4 m, getwijnde kroon; lengte langs X
-  SM_Erf_Hekje        poortje: twee eiken stijlen (x = +-0,56), vrije opening 1,0 m langs X, gevlochten hekje (horde) met
-                      wilgen ringen als hengsels aan -X, 35 graden open naar +Y
+  SM_Erf_Hekje        poortje: twee eiken stijlen (x = +-0,72), vrije opening 1,3 m langs X, gevlochten hekje (horde) met
+                      wilgen ringen als hengsels aan -X, 90 graden open naar +Y (botsing: stijlen en horde)
   SM_Erf_Kippenren    ren 3 x 2 m (X x Y) van vlechtwerk (0,9 m) met een hok op palen aan -X (vloer 0,6 m, plankenwanden,
                       dakje), luikje aan +X met een kippenladder naar de grond, stro onder het hok
   SM_Erf_Houtstapel   brandhout 2,5 m (X) x 1,6 m hoog x ~0,5 m diep: gekloofde blokken (MI_Schors / MI_Eikenbalk /
@@ -629,27 +629,32 @@ def heg(name, L):
 def hekje():
     a = Asset("SM_Erf_Hekje")
     rng = a.rng
+    # 2026-12-01: was +-0,56 m met de horde 35 graden open. Het hekje telde niet mee voor de navmesh, dus de tuinvrouw liep
+    # recht tegen een stijl en bleef staan. Nu breed genoeg (1,3 m) om het weer mee te laten tellen; de horde staat
+    # 90 graden open naast de doorgang (setup_hattem_erven.py).
+    PX = 0.72
     for s in (-1, 1):
-        balk(a, (s * 0.56, 0.0, -0.4), (s * 0.56, 0.0, 1.35), 0.12, 0.12, "MI_Eiken", wob=0.5, up=(1, 0, 0))
-        a.ucx_box(s * 0.56 - 0.07, s * 0.56 + 0.07, -0.07, 0.07, 0.0, 1.35)
-    ang = math.radians(35)
-    hinge = V(-0.47, 0.0, 0.0)
+        balk(a, (s * PX, 0.0, -0.4), (s * PX, 0.0, 1.35), 0.12, 0.12, "MI_Eiken", wob=0.5, up=(1, 0, 0))
+        a.ucx_box(s * PX - 0.07, s * PX + 0.07, -0.07, 0.07, 0.0, 1.35)
+    ang = math.radians(90)
+    hinge = V(-0.61, 0.0, 0.0)
     d = V(math.cos(ang), math.sin(ang), 0.0)
     n = V(-math.sin(ang), math.cos(ang), 0.0)
-    W, H = 0.92, 1.1
-    for u in (0.03, 0.33, 0.62, W - 0.03):                                                   # staanders van de horde
-        stok(a, hinge + d * u + V(0, 0, 0.05), hinge + d * u + V(0, 0, H + 0.04), 0.022 if 0.1 < u < 0.8 else 0.028, 7, "MI_HoutGrijs")
+    W, H = 1.22, 1.1
+    a.ucx_box(hinge.x - 0.04, hinge.x + 0.04, 0.08, W, 0.05, H)
+    for u in (0.03, 0.33, 0.62, 0.91, W - 0.03):                                                   # staanders van de horde
+        stok(a, hinge + d * u + V(0, 0, 0.05), hinge + d * u + V(0, 0, H + 0.04), 0.022 if 0.1 < u < W - 0.1 else 0.028, 7, "MI_HoutGrijs")
     for r in range(17):
         z = 0.1 + r * 0.06
         pts = []
-        for k in range(22):
-            u = -0.02 + (W + 0.04) * k / 21
+        for k in range(29):
+            u = -0.02 + (W + 0.04) * k / 28
             ph = u / 0.3 * math.pi + r * math.pi
             pts.append(hinge + d * u + n * (0.026 * math.cos(ph)) + V(0, 0, z))
         a.add("MI_Vlechtwerk", og.rope(pts, 0.021 * rng.uniform(0.85, 1.1), strands=3, twist=40.0, sides=6), "zacht", uv="keep")
     for z in (0.25, 0.95):                                                                   # wilgen ringen als hengsel
-        c = (V(-0.56, 0, z) + hinge + d * 0.03) / 2
-        ax = (hinge + d * 0.03 - V(-0.56, 0, z))
+        c = (V(-PX, 0, z) + hinge + d * 0.03) / 2
+        ax = (hinge + d * 0.03 - V(-PX, 0, z))
         ax.z = 0
         r1 = ax.length / 2 + 0.07
         ax.normalize()
