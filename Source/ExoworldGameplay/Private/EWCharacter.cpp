@@ -922,7 +922,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestWalkCommand(
 
 static FAutoConsoleCommandWithWorldAndArgs GEWTestRouteCommand(
 	TEXT("ew.TestRoute"),
-	TEXT("ew.TestRoute <x0> <y0> <x1> <y1> ... [walk] [shots] - zet de speler op het eerste punt (op de grond) en laat hem langs de volgende punten lopen (bv. een wenteltrap op); logt per punt de hoogte en waar hij vastloopt."),
+	TEXT("ew.TestRoute <x0> <y0> <x1> <y1> ... [walk] [shots] [hier] - zet de speler op het eerste punt (op de grond) en laat hem langs de volgende punten lopen (bv. een wenteltrap op); logt per punt de hoogte en waar hij vastloopt."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -942,10 +942,15 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestRouteCommand(
 		const FVector2D P0 = (*Points)[0];
 		const FVector2D D0 = (*Points)[1] - P0;
 		const float Yaw0 = FMath::RadiansToDegrees(FMath::Atan2(D0.Y, D0.X));
-		// hoog boven de plek neerzetten en op de grond laten zakken (het eerste punt moet dus onder de open lucht liggen)
-		Character->SetActorLocationAndRotation(FVector(P0.X, P0.Y, Character->GetActorLocation().Z + 10000.f), FRotator(0.f, Yaw0, 0.f),
-			false, nullptr, ETeleportType::TeleportPhysics);
-		Character->WaitForGround(20000.f);
+		// "hier": niet verplaatsen maar lopen vanaf waar hij staat (het eerste punt telt dan niet mee). Nodig op kaarten zonder
+		// landschap (L_Test_Kerk): van bovenaf zoekt WaitForGround alleen landschap, dan blijft hij 100 m hoog hangen (2026-12-01)
+		if (!Args.Contains(TEXT("hier")))
+		{
+			// hoog boven de plek neerzetten en op de grond laten zakken (het eerste punt moet dus onder de open lucht liggen)
+			Character->SetActorLocationAndRotation(FVector(P0.X, P0.Y, Character->GetActorLocation().Z + 10000.f), FRotator(0.f, Yaw0, 0.f),
+				false, nullptr, ETeleportType::TeleportPhysics);
+			Character->WaitForGround(20000.f);
+		}
 		PC->SetControlRotation(FRotator(-15.f, Yaw0, 0.f));
 
 		struct FState { int32 Next = 1; float Elapsed = 0.f; float SinceProgress = 0.f; float Best = 1e9f; float MaxZ = -1e9f; float StartZ = 0.f; bool bStarted = false; };

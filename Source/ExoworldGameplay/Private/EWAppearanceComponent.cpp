@@ -707,6 +707,41 @@ static FAutoConsoleCommandWithWorldAndArgs GEWEyebrowWidthCommand(
 		UE_LOG(LogExoworld, Display, TEXT("[EW] wenkbrauwdikte %.4f: %d groom(s)"), Width, Count);
 	}));
 
+static FAutoConsoleCommandWithWorldAndArgs GEWHairWidthCommand(
+	TEXT("ew.HaarDikte"),
+	TEXT("ew.HaarDikte <cm|kaarten|los> - hoofdhaar van de speler: dikte van de losse haartjes (bv. 0.01 of 0.03), of haarkaarten ")
+	TEXT("aan/uit. Zonder argument: alleen loggen. Tijdelijk, voor tests (2026-12-01, hoofdhuid zichtbaar bij Jeremy)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* P = PC ? PC->GetPawn() : nullptr;
+		const UEWAppearanceComponent* App = P ? P->FindComponentByClass<UEWAppearanceComponent>() : nullptr;
+		const AActor* Look = App ? App->GetSpawnedActor() : nullptr;
+		if (!Look)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("[EW] haardikte: geen uiterlijk"));
+			return;
+		}
+		TInlineComponentArray<UGroomComponent*> LookGrooms(Look);
+		for (UGroomComponent* Groom : LookGrooms)
+		{
+			if (Groom->GroomAsset && Groom->GetFName() == TEXT("Hair") && Args.Num())
+			{
+				if (Args[0] == TEXT("kaarten") || Args[0] == TEXT("los"))
+				{
+					Groom->SetUseCards(Args[0] == TEXT("kaarten"));
+				}
+				else if (FCString::Atof(*Args[0]) > 0.f)
+				{
+					Groom->SetHairWidth(FCString::Atof(*Args[0]));
+				}
+			}
+			UE_LOG(LogExoworld, Display, TEXT("[EW] haardikte: %s (%s), zichtbaar %s, opdracht '%s'"), *Groom->GetName(),
+				Groom->GroomAsset ? *Groom->GroomAsset->GetName() : TEXT("geen asset"), Groom->IsVisible() ? TEXT("ja") : TEXT("nee"),
+				Args.Num() ? *Args[0] : TEXT(""));
+		}
+	}));
+
 static FAutoConsoleCommandWithWorldAndArgs GEWAppearanceCommand(
 	TEXT("ew.Appearance"),
 	TEXT("ew.Appearance [index|naam|-1] - wisselt het uiterlijk van de speler (zonder argument: het volgende; -1 = mannequin)."),

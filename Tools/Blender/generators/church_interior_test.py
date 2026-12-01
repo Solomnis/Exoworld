@@ -2,6 +2,8 @@
 
 Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/church_interior_test.py -- --out map
 Maakt <out>/kerk_binnen_proef.blend en vier beelden. Verandert niets aan Hattem_Kerk.blend of het spel.
+Met --asset <pad.blend> (bv. Art/Blender/Shared/Debug/KerkProef.blend) ook SM_KerkProef: een mesh met per vorm een
+UCX, voor de testkaart L_Test_Kerk (Tools/Unreal/setup_church_test_map.py). In Unreal: X = u * 100, Y = -v * 100.
 
 Buitenmaten en assen komen uit hattem_church.py (zelfde lokale assen: X = oost, Y = noord, 0 = middelpunt BAG-rechthoek).
 Aannames (❓, zie docs/research/KERK_INTERIEUR_1535.md): muurdikte, pijlers, doorgangen en vloerhoogte. Nog geen gewelven,
@@ -207,6 +209,41 @@ def make_meshes(cap=None):
         bpy.context.scene.collection.objects.link(ob)
 
 
+def make_asset(path):
+    """SM_KerkProef voor Unreal: alle vormen in een mesh en elke vorm ook als UCX (allemaal convex)."""
+    name = "SM_KerkProef"
+    hc.reset_scene()
+    mat = hc.material("M_Debug_Neutral", (0.5, 0.5, 0.5))
+    coll = hc.hw.new_asset(name, Vector((0.0, 0.0, 0.0)))
+    whole = bmesh.new()
+    for i, (_, plan, z0, z1) in enumerate(shapes):
+        part = bmesh.new()
+        for bm in (whole, part):
+            lo = [bm.verts.new((x, y, z0)) for x, y in plan]
+            hi = [bm.verts.new((x, y, z1)) for x, y in plan]
+            bm.faces.new(lo[::-1])
+            bm.faces.new(hi)
+            for k in range(len(plan)):
+                m = (k + 1) % len(plan)
+                bm.faces.new((lo[k], lo[m], hi[m], hi[k]))
+        bmesh.ops.recalc_face_normals(part, faces=part.faces)
+        me = bpy.data.meshes.new(f"UCX_{name}_{i:02d}")
+        part.to_mesh(me)
+        part.free()
+        coll.objects.link(bpy.data.objects.new(me.name, me))
+    bmesh.ops.recalc_face_normals(whole, faces=whole.faces)
+    whole.normal_update()
+    hc.box_uv(whole)
+    me = bpy.data.meshes.new(name)
+    whole.to_mesh(me)
+    whole.free()
+    me.materials.append(mat)
+    coll.objects.link(bpy.data.objects.new(name, me))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
+    print(f"[EW] kerkproef: {name} met {len(shapes)} UCX -> {path}")
+
+
 def render(out, name, loc, target, lens=18.0, ortho=None):
     cam = bpy.data.cameras.new(name)
     ob = bpy.data.objects.new(name, cam)
@@ -247,6 +284,8 @@ def main():
     render(out, "koor_naar_schip", (21.0, -0.1, eye), (-10.0, 1.0, 4.0))
     bpy.ops.wm.save_as_mainfile(filepath=str(out / "kerk_binnen_proef.blend"), compress=True)
     print(f"[EW] kerkproef: {len(shapes)} vormen, looptest {'goed' if good else 'NIET GOED'}, klaar")
+    if "--asset" in argv and good:
+        make_asset(Path(argv[argv.index("--asset") + 1]))
 
 
 if __name__ == "__main__":

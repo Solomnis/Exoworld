@@ -165,6 +165,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kerkproef in Unreal: de eerste spelertest was ongeldig. `WaitForGround` zoekt van bovenaf alleen landschap, dus op
+  een kaart zonder landschap bleef de speler 100 m hoog hangen. `ew.TestRoute` heeft nu `hier` (lopen vanaf de huidige
+  plek); het gedrag in het spel is niet veranderd. Daarna stopte hij bij punt 14, precies 70 cm voor het doel: daar
+  stond de test-NPC (nagekeken met `ew.NPCInfo`), geen muur. Les: bereken vooraf waar iemand hoort te stoppen.
+- Jeremy's haar: pas na de wissel van het standaarduiterlijk goed van achteren in de zon bekeken. Les: een uiterlijk
+  altijd ook met de gewone spelcamera, van achteren en in de zon bekijken vóór een advies.
 - Jeremy als standaard: `BP_EW_NPC` is een kind van `BP_ThirdPersonCharacter`. Alleen de ouder veranderen kan alle 25
   Taro-NPC's veranderen (0 was gelijk aan de ouder en hoefde niet opgeslagen te zijn). Daarom eerst de ouder en daarna het kind
   op de oude waarde zetten, herstarten en alle NPC's vergelijken. Daarna stonden 38 actors als "niet opgeslagen";

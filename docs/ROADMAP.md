@@ -580,7 +580,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          zuiddeur en doorgangen naar koor en kapellen (maten zijn aannames). 2D-looptest met straal 0,35 m: deur open
          10/10 doelen bereikbaar, smalste doorgang ~1,9 m (op een raster van 0,1 m); deur dicht 0/10. De test met de deur dicht
          vond eerst ontbrekende stukken muur aan de westkant van de kapellen. `docs/lookdev/kerk_binnen_proef.jpg`.
-         Nog niet getest in Unreal.
+         **Ook in Unreal getest (2026-12-01)** op de losse kaart `L_Test_Kerk` (`setup_church_test_map.py`; 44 van 44
+         UCX): speler 20/20 punten (deur, schip, koor, beide kapellen en terug; drempel van 12 cm gaat goed). Muren en
+         pijler houden hem tegen waar berekend (cm): noordmuur y -914,96 (-915), pijler 385,02 (385), westmuur zuidkapel
+         x 525,02 (525). Een NPC liep met de echte navmesh naar het koor, beide kapellen en weer naar buiten, zonder
+         vastloopmelding. Nog niet getest: deuren, meerdere NPC's tegelijk, alle andere muren en pijlers.
       2. [ ] Kerk hol maken (`hattem_church.py`, eerst back-up): muren met dikte, pijlers en bogen tussen schip en
              zijbeuken, vloer, gewelf of houten zoldering ❓, open zuidportaal. Buitenkant gelijk houden (foto's voor/na).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
@@ -3257,8 +3261,12 @@ Het technische hart van het spel.
             bruiner dan de rest (verfijnen). **Nog testen:** handen van dichtbij, film van de bewegingen, samen met
             Talora (fps en VRAM). **Standaard sinds 2026-12-01 (keuze gebruiker):**
             `setup_default_appearance.py --set JeremyTest`. `BP_EW_NPC` (kind van de speler) houdt 0 = Taro; na een
-            herstart zijn alle 38 NPC's gelijk (25 Taro, 13 Ada) en in het spel is alleen de speler Jeremy. **Nog:**
-            passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
+            herstart zijn alle 38 NPC's gelijk (25 Taro, 13 Ada) en in het spel is alleen de speler Jeremy. **Eerst oplossen:**
+            in de zon schijnt van achteren zijn hoofdhuid door zijn haar (gewone spelcamera, Hattem 13 uur; Taro niet). Test
+            met `ew.HaarDikte` (tijdelijk): 0,03 cm dekt bijna alles maar is nog vlekkerig, 0,05 is grover, met haarkaarten
+            was hij in deze test helemaal kaal (oorzaak onbekend; ook van belang als dit haar voor NPC's wordt gebruikt).
+            Nog: haarlijn van voren bij 0,03, donkerdere hoofdhuid of een ander kapsel, schaduw en nacht, fps; daarna de
+            dikte vast per uiterlijk opslaan. **Nog:** passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
