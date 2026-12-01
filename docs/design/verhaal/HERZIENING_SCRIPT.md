@@ -1,8 +1,7 @@
 # Herziening van het script - "Twee oevers"
 
-**Stand:** 2026-12-02, fase 1 t/m 6: oordeel over het hele script; HQ01-HQ23 en 11 zijquests (ZQ01-ZQ08, ZQ11, ZQ12
-en ZQ15) zijn herschreven in `SCRIPT_V2.md`, met de besluiten van 2026-12-02 (§7). De epiloog en de andere zijquests
-zijn nog oud. **Nog niet
+**Stand:** 2026-12-02, fase 1 t/m 7: **het hele script is herzien** in `SCRIPT_V2.md`, met de besluiten van 2026-12-02
+(§7). Wat jij nog moet lezen en kiezen staat aan het eind (§9.10). **Nog niet
 goedgekeurd.** `SCRIPT.md` blijft het echte script. Bevat spoilers. ❓ = voorstel, aanname of nog na te kijken.
 Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel: er is nog niets gespeeld of ingesproken.
 
@@ -24,7 +23,8 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
   als een lijst, en een paar details moeten nog worden hersteld (§9.6).
 - **Akte 4 is herschreven** met jouw besluiten (§7, §9.7). Rubens aanbod, Maud, de opnames en het terugdraaien kloppen nu.
 - **Akte 5 is herschreven** (§9.8). Lalehs 41 tellen passen nu bij besluit 1, en alle eindes tellen zoals HQ01.
-- **Nog open:** voorstel 5 en 6, de epiloog en de ❓ in §9.
+- **De epiloog en alle zijquests zijn herzien** (§9.9).
+- **Nog open:** voorstel 5 en 6 en de ❓ in §9. Zie de leeslijst in §9.10.
 
 ## 2. Wat moet blijven
 | Sterk punt | Waar |
@@ -388,7 +388,7 @@ De tabel hieronder is de oorspronkelijke vraag, ter uitleg.
   Karel van Geldrik, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
   niet te lezen en is niet omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
 
-## 9. Verslag: HQ01-HQ23 en zijquests (fase 1 t/m 6)
+## 9. Verslag: het hele script (fase 1 t/m 7)
 Deze tabellen gaan over de **huidige** tekst. Niets is gespeeld of hardop geoefend. De zijquests staan in §9.6; daar
 ontbreekt ook de volledige laatste leesronde.
 
@@ -400,6 +400,7 @@ ontbreekt ook de volledige laatste leesronde.
 | Elf zijquests (§9.6) | 2.071 | **2.272** | +9,7% (hooguit 10%) |
 | Akte 4 (HQ16-HQ19, §9.7) | 2.753 | **3.080** | +11,9% (hooguit 12%) |
 | Akte 5 (HQ20-HQ23, §9.8) | 4.947 | **4.893** | -1,1% (niet langer; HQ23 korter) |
+| Epiloog, 9 zijquests, 4 afloopscènes en losse teksten (§9.9) | 5.186 | **5.591** | +7,8% (hooguit 10%) |
 
 ### 9.1 HQ01-HQ08 in het kort
 | Scène | Belangrijkste verandering |
@@ -497,7 +498,7 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
      dus latere informatie mag pas na HQ16 verschijnen.
    - **ZQ14:** voorstel 4 is besloten; kies nog wat `Overname.Bekend` betekent (oplossing A of B).
 
-**Akte 5 en epiloog (HQ20-HQ24):** punt 1, 6 en 7 zijn in fase 6 verwerkt, punt 5 deels (§9.8). Nog open:
+**Akte 5 en epiloog (HQ20-HQ24):** punt 1, 6 en 7 zijn in fase 6 verwerkt; punt 2, 3 en 5 en de wachtende zijquests in fase 7 (§9.9). Nog open:
 1. **HQ22:** de knoop is terug bij `Banafsheh.Belofte = 2`. Of de vervanging in de winter werkt, blijft open ("Dat zien we dan").
 2. Laat Daryush en Yadgar ieder zelf op Talora's afwezigheid reageren. Als `ZQ19.Uitkomst = 2`, kiest zij 2026. Dan blijkt
    haar "Ik kom terug" tegen Daryush geen eenvoudige waarheid. Geef dat een eerlijk gesprek; de keuze zelf blijft gelijk.
@@ -529,8 +530,8 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
   **Advies:** A. Er is niets aan het effect veranderd.
 
 ### 9.5 Controle en onzekerheid
-Het programma geeft **0 fouten en 55 aandachtspunten**; 98 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
-hieronder gaat over de 28 punten van HQ01-HQ15. De nieuwe punten staan in §9.6-9.8. Twee
+Het programma geeft **0 fouten en 60 aandachtspunten**; 86 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
+hieronder gaat over de 28 punten van HQ01-HQ15. De nieuwe punten staan in §9.6-9.9. Twee
 koppen zijn bewust veranderd: S-HQ06-1 en S-ZQ11-A (Latijnse school).
 
 | Aandachtspunten | Beoordeling |
@@ -700,3 +701,35 @@ aandachtspunten: Sepideh in HQ20-1 (ook langer), Maryam in HQ22-2 en Ineke in HQ
 **Zwak of ❓:** het vel met drie regels moet op het scherm in één oogopslag leesbaar zijn. Of de opname 38 seconden ruis heeft
 of stilte, beslist het geluidsontwerp. HQ21-2 en R5 zijn niet veranderd. De epiloog (Daryush, Berend in HQ24) is nog oud.
 Er was geen volledige leesronde voor elke route; niets is gespeeld of hardop gelezen.
+
+### 9.9 Fase 7: epiloog, zijquests en losse teksten
+**Vergelijking:** HQ01-HQ23 zijn gelijk aan de kopie van vóór fase 7. Anders zijn alleen de kop, HQ24-1 t/m 4, ZQ03-C,
+ZQ05-C, ZQ07-C, ZQ10-B, ZQ11-C, ZQ14-A en -B, ZQ17-B, ZQ19-B, ZQ20-C en twee losse teksten. ZQ09, ZQ13, ZQ16 en ZQ18
+bleven gelijk: ze klopten al met de besluiten. Vijf nieuwe aandachtspunten: Daryush in HQ24-1 en ZQ19-B, Gijs in ZQ14-B,
+een langere ZQ14-A en het label SPELEN in ZQ05-C.
+
+| Waar | Wat is er veranderd? |
+|---|---|
+| **HQ24** | Berend krijgt zijn eigen regel: "De oever zie ik niet meer. Die hoor ik." Het dubbele geluid verdwijnt alleen in einde 1 en 2 (in 2 langzaam); in 3 en 4 blijft het. Daryush hoort Talora's keuze van haarzelf. De knoop gaat terug naar Berend als Hamani hem heeft. De data staan open. In einde 4 "hoort" Laleh geen gedachten meer |
+| **ZQ14** | De overgenomene voelt pijn van een beweging die hij niet koos en vraagt hoe dichtbij Hamani stond |
+| **ZQ17** | Talora vraagt zelf of Sohrab weleens nee zei. "Eén keer. U vroeg toen of ik nog thee had." Hij vergeeft niet |
+| **ZQ19, ZQ20, ZQ10** | Daryush: "Je zei dat je terugkwam." Shokufeh giet de oude melk weg in plaats van een slotgrap. Omid met kruk als hij in HQ16 gewond raakte |
+| **ZQ03, 05, 07, 11** | Een speelbaar slot: meespelen, eten uitdelen, met Zeynab meelopen, of bij Katrijn juist niets doen |
+
+**Voorstel voor QUESTS.md ❓ (niet uitgevoerd):** onder de regels voor krachten:
+"`Ruben.Band` -1 (min. 0) als Hamani zonder toestemming naar Ruben luistert terwijl Ruben meereist (HQ16-HQ19), hooguit één
+keer per scène. Bij andere reisgenoten geen feit, wel een reactie in het gesprek. Bij Talora kan luisteren zonder
+toestemming niet."
+
+**Zwak of ❓:** het gesprek met Daryush staat alleen in einde 1. ZQ09, ZQ13 en ZQ16 zijn alleen gecontroleerd, niet
+herschreven. Of `Overname.Bekend` oplossing A of B wordt, is nog open. Er was geen volledige leesronde per route.
+
+### 9.10 Wat jij moet lezen en kiezen voordat V2 `SCRIPT.md` wordt
+1. **Lezen:** HQ01-HQ05 (de toon), HQ08-2 (het speelmoment), HQ14 (de akte), HQ19-3 (de brief) en HQ23 (de 41 tellen). Dat
+   zijn de grootste veranderingen.
+2. **Kiezen:** `Overname.Bekend` bij alleen kijken in HQ06: oplossing A of B (§9.4).
+3. **Kiezen:** voorstel 5 en 6 in §7 (advies: allebei niet doen).
+4. **Kiezen:** de nieuwe koppen ❓ ("Een halve minuut weg" voor S-HQ13-4) en de nieuwe details ❓ uit §9.3, §9.6 en §9.8.
+5. **Laten aanpassen:** de regel over luisteren in QUESTS (hierboven), de oude school-❓ in QUESTS en het originaliteitsbestand,
+   en `KERK_HINTS.md` (Jasper, hint 5).
+6. **Laten testen:** HQ23 hardop met stemacteurs, en de vragen voor kenners in §8. Lezen is geen speeltest.
