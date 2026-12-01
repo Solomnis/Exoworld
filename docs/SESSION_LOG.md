@@ -165,6 +165,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Gebruiker akkoord met het kerkvoorstel en wil subtiele verhaalhints in de kerk: `docs/design/verhaal/KERK_HINTS.md`,
+  getoetst aan de tijdregels in VERHAALLIJN §3 (geen voorspelling, geen déjà vu bij NPC's, de kerk is geen anker).
 - Tick 10:21: het spel draaide al sinds 10:05 (niet door Claude gestart, waarschijnlijk speelt de gebruiker). Niet
   gesloten, niets gebouwd; de haartest is uitgesteld. In plaats daarvan onderzoek naar de mis (Dlabačová, Nederlandse
   teksten 14e-16e eeuw). Les: lees eerst waar een bron over gaat; het proefschrift over kerkelijke kleding bleek over

@@ -594,6 +594,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
              de dienst (nu slaat het praatjes-systeem de kerk over). Druk aankomen en vertrekken minstens twee keer
              meten. Daarna vervallen de plekken op het kerkhof.
+      7. [ ] Subtiele hints over tijd terugdraaien en het verhaal (wens gebruiker 2026-12-01): voorstel in
+             `docs/design/verhaal/KERK_HINTS.md`. Alleen in gewone dingen (touw, druppel, zonnestreep, stof, schrift van de
+             koster), niet in het geloof of de mis; geen voorspelling en nooit nodig om verder te komen.
 - [ ] **M** *(2026-12-01, kerk; wacht op "Kerk van binnen")* **Stand:** `setup_church_spots.py` verdeelt nu op
       aankomst (wie het eerst komt staat het verst van de poort). Zondag, 2 runs: 17/17 aangekomen, 27 en 29
       vastloopregels (was 43, een run; een herhaling van de vorige verdeling stopte door een crash in de renderer,
