@@ -58,6 +58,8 @@
 - **Dubbele koppelingen opgelost (2026-12-01):** na snel weggaan en terugkomen telden E of NPC-detectie soms dubbel
   (`AddUniqueDynamic` in alle 14 `BeginPlay`-koppelingen). Winkels/praten hebben dit niet (NPC's altijd geladen).
 - **Deuren (2026-12-01):** een door een NPC geopende deur sluit nu ook na laden; een door de speler geopende blijft open.
+- **Open (2026-12-01):** de boer van Zandkamp loopt zondag vast tegen het waakhuis bij de Dorppoort (niet door de
+  slagboom; zie "Verfijnen"). **Volgende stap:** botsing en navmesh van het waakhuis vergelijken.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

@@ -143,6 +143,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   huisdeur (5470,-7329), opslaan, metgezel weg (controle: deur dicht), laden. Testsaves `DeurNPC` en `DeurSpeler`.
   Les: controleer of de situatie die je test echt voorkwam (0 NPC's uitgeladen = niets bewezen over uitladen). Les: sla
   bij een stand ook de reden op als die bepaalt wat er daarna gebeurt.
+- Slagboom met echte kerkgangers getest (zondag, normaal tempo, ~8 min per run). Les: alleen "de boom ging open" is niet
+  genoeg; volg ook of elke NPC doorloopt. Een vastgelopen boer leek door de boom te komen; een controlerun met de boom
+  open liet zien dat hij ook dan tegen het waakhuis vastloopt.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
