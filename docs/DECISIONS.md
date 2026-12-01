@@ -128,3 +128,4 @@ Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `mar
 | 2026-12-02 | **Blog: Hamani mag in beeld; inhoud = de roadmap** (wat is er vandaag gebouwd, wat zijn de volgende stappen); Nederlands; een realistischere lokale AI-stem zoeken | Gebruiker (vraag 7-9) |
 | 2026-12-02 | **Plaatsnamen worden fictief** (lijkend op het origineel) | Gebruiker (vraag 10). Geldt zeker voor de blog; of ook het spel zelf hernoemd wordt is nog open ❓ |
 | 2026-12-02 | **Jasper en de pastoor zijn goed; niet iedereen hoeft op zondag naar de kerk** | Gebruiker (vraag 11). De pastoor krijgt een zelf verzonnen kerkelijke naam (vraag 12) |
+| 2026-12-02 | **Terugdraaien met de ring: tot 30 seconden** (was ~8 s) | Gebruiker (vraag 13). In SCRIPT en SCRIPT_V2 staat nog "acht tellen" (S-HQ13-4, Omid in HQ16): de schrijver past dat aan bij akte 4. Grote keuzes en vertrouwensmomenten draaien nog steeds nooit terug |

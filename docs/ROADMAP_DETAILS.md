@@ -3179,7 +3179,7 @@ Het technische hart van het spel.
       `docs/design/KRACHTEN_EN_REGIO.md`; eigen invulling, geen kopie van bestaande personages, voorwerpen of levels):
       - [ ] **Gedachtenkracht:** luisteren, influisteren, duwen/trekken en **NPC's overnemen tot 10 m**. Eerst een
             proef op L_Proving_Flat met één NPC; daarna wilskracht, energie en gevolgen via het Getuigensysteem
-      - [ ] **Tijd terugdraaien** (~8 s ❓) met een eigen voorwerp (voorstel: breukastrolabium ❓, geen tijddolk). Proef:
+      - [ ] **Tijd terugdraaien** (tot 30 s, gebruiker 2026-12-02; was ~8 s) met een eigen voorwerp (voorstel: breukastrolabium ❓, geen tijddolk). Proef:
             speler -> voorwerpen -> één NPC -> samen met overnemen; CPU/geheugen meten; causaliteit blijft vastliggen
 - [ ] **Getuigensysteem v1:** waarnemen → herinnering → reactie per tijdperk → verspreiding van
       nieuws → reputatie (1535: per stad; 2026: "online bekendheid")

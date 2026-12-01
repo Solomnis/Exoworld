@@ -482,7 +482,7 @@ hij dezelfde bewegingen gebruikt.
 | **Overnemen (starten binnen 10 m, max. ~20 s)** | De NPC houdt eigen wapen, munitie, kleding, snelheid en toegang. Voorstel: ook zijn eigen wapenvaardigheid | Zichtlijn nodig. Hamani blijft weerloos achter; schade aan hem verbreekt de band. NPC's met veel wilskracht weerstaan dit. Getuigen merken vreemd gedrag op |
 | **Duwen/trekken (10 m)** | Een los schild, wapen op de grond, plank of zak verplaatsen | Gewicht kost energie. Een stevig vastgehouden wapen komt pas los als de houding gebroken is. Geen kanon of paard |
 | **Duwen tegen een projectiel** | Een zichtbare speer of geworpen steen iets afbuigen | Losse pijlen pas als late uitbreiding. Bouten en kogels zijn te snel: gebruik dekking |
-| **Terugdraaien (max. ~8 s)** | Munitie, wapenstaat, positie, schade en houding gaan terug. Hamani onthoudt wat hij zag | Kost een lading van het **breukastrolabium**. Ladingen komen alleen terug bij breukplekken, niet door terug te draaien. Vastgelegde causaliteitsfeiten blijven |
+| **Terugdraaien (max. 30 s)** | Munitie, wapenstaat, positie, schade en houding gaan terug. Hamani onthoudt wat hij zag | Kost een lading van het **breukastrolabium**. Ladingen komen alleen terug bij breukplekken, niet door terug te draaien. Vastgelegde causaliteitsfeiten blijven |
 
 **Acht combinaties om te testen (spelkeuze)**
 1. **Windruiter lezen:** luister, stap opzij en breek met S08 zijn houding. Hij kan van plan veranderen.

@@ -34,7 +34,7 @@ Een messing sterrenkundig instrument met een splinter van de breuk erin. Een ast
 islamitische wereld van 1535, en sluit aan op sterrenkunde als les op de school. Het is bewust geen dolk: een dolk die
 de tijd terugdraait is te herkenbaar van een bestaand spel, zeker met Perzië als decor.
 
-- **Terugdraaien:** tot ~8 s ❓, de speler stopt waar hij wil. Kost ladingen; die komen terug bij breukplekken.
+- **Terugdraaien:** tot **30 s** (gebruiker 2026-12-02; was ~8 s), de speler stopt waar hij wil. Kost ladingen; die komen terug bij breukplekken.
 - **Eigen draai:** Hamani onthoudt wat er gebeurde. Luister gedachten af, draai terug en gebruik wat je weet.
 - **Echo ❓ (latere uitbreiding):** de teruggedraaide Hamani blijft even als echo achter en herhaalt zijn acties.
 - **Prijs:** elke keer trilt de breuk. Te veel op één plek laat kort iets uit het andere tijdperk doorlekken.

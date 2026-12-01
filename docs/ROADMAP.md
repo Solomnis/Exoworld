@@ -89,7 +89,7 @@ leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
 - [ ] **3.1 Gedachtenkracht:** luisteren, influisteren, duwen en trekken; energiemeter die door oefenen langer meegaat
 - [ ] **3.2 Mensen overnemen:** starten binnen 15 m en doorspringen; nooit dieren, kinderen of Talora. Bewakers elkaar
       laten aanvallen volgt in blok 5. Afstand tijdens het overnemen ❓
-- [ ] **3.3 Tijd terugdraaien:** eerst de speler, dan voorwerpen, dan één NPC (~8 s ❓); meten. In het verhaal krijgt
+- [ ] **3.3 Tijd terugdraaien:** eerst de speler, dan voorwerpen, dan één NPC (**tot 30 s**, keuze gebruiker 2026-12-02); meten (30 s opnemen kost meer geheugen dan 8). In het verhaal krijgt
       Hamani dit pas met het **breukastrolabium** (blok 7)
 
 **Klaar als:** luisteren, influisteren, duwen en trekken, overnemen en de proef met terugdraaien los van elkaar werken

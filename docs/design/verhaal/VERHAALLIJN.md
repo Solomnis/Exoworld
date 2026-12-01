@@ -134,7 +134,7 @@ de rand van de Zagros. Deze route en reistijd zijn een **aanname**. De haven en 
   venstergesprek en alles wat aan beide kanten al is gebeurd, worden niet gewist. Dit is alleen mogelijk in einde 4.
 
 ### 3.6 Terugdraaien
-- Het astrolabium draait hooguit ~8 s ❓ terug. Alleen Hamani stuurt het en alleen hij onthoudt het. Bij anderen zijn er
+- Het astrolabium draait hooguit **30 s** terug (gebruiker 2026-12-02; was ~8 s). Alleen Hamani stuurt het en alleen hij onthoudt het. Bij anderen zijn er
   alleen kleine, niet te sturen verschuivingen. Zo liep een waterkom heel soms "dubbel" vol, want niemand anders heeft krachten.
 - **Versie voor nu:** gebruik het niet tijdens een overname. Grote keuzes draaien niet terug.
 - **Persoonlijke vertrouwensmomenten draaien nooit terug.** Romantiek kun je dus niet door oefenen winnen. In het spel

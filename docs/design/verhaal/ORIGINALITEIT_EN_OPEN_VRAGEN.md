@@ -167,7 +167,7 @@ Bronnen met de labels [Z], [F] of [S] in de onderzoeksbestanden zijn in deze ver
 | 1 | Wat voor school? | **Latijnse school** bij de kerk (past bij de bron). Het script werkt met beide |
 | 2 | Overnemen: 10 m alleen bij de start, of de hele tijd binnen 10 m? | Alleen bij de start, met maximaal ~20 s. Verder weg = verbinding wordt zwakker en breekt |
 | 3 | Dieren beluisteren of overnemen? | **Overnemen nee.** Luisteren hooguit als één gevoel, later en optioneel. Nergens nodig |
-| 4 | Terugdraaien ~8 s? | Ja. Persoonlijke gesprekken en grote keuzes nooit |
+| 4 | Terugdraaien ~8 s? | **Besloten: tot 30 s** (gebruiker 2026-12-02). Persoonlijke gesprekken en grote keuzes nooit |
 | 5 | De relatiekeuze is besloten (ja). Hoe ver gaat intimiteit? | Hooguit een kus op beeld, verder een fade-out. Geen naakt |
 | 6 | Charme: welke vorm van spel? | Drie aanpakken (gesprek/bluf/afleiding), zonder gokken, met zichtbare kans en een andere route. Eerst testen bij twee charmesituaties (CH01, CH06) |
 | 7 | Einde 4 houden? | **Ja**, met twee bevestigingen. Het laat zien wat er gebeurt als je iemands keuze laat overschrijven |
