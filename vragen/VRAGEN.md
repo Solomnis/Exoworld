@@ -1,0 +1,24 @@
+# Vragen van Claude
+
+Schrijf je antwoord achter **Antwoord:**. Kort is genoeg. Weet je het niet, schrijf dan "jij kiest".
+
+## Script (de herziene versie `docs/design/verhaal/SCRIPT_V2.md`)
+**V1. Mag de nieuwe versie het echte script worden?** Lees eerst wat je wilt uit de leeslijst in §9.10 van
+`docs/design/verhaal/HERZIENING_SCRIPT.md` (vooral HQ01-05, HQ14, HQ19-3 en HQ23). Spoilers!
+Antwoord:
+
+**V2. Hamani kijkt in HQ06 alleen toe bij de oefening (hij neemt niemand over). Telt dat als "eerlijk over een overname"?**
+A: nee, dan wordt er niets bijgehouden *(advies)* · B: ja, het telt als eerlijk zijn over de proef.
+Antwoord:
+
+**V3. Mag Hamani in HQ05 een briefje houden met de oude tekst van het bord?** Dat is sterk bewijs dat het verleden
+veranderde, maar Ruben krijgt dan te vroeg hoop. *(advies: nee)*
+Antwoord:
+
+**V4. Hangt Talora's keuze om in 1535 of 2026 te blijven alleen af van zijquest ZQ19?** *(advies: ja, maar haar redenen
+worden beter voorbereid)*
+Antwoord:
+
+## Blog
+**V5. Stem:** morgen staan er proefzinnen met een nieuwe stem in `Saved/Social/` op je pc. Welke klinkt het best?
+Antwoord:
