@@ -48,7 +48,7 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 - [x] **1.1 Echt geplaatst in Hattem (2026-12-01)**, met back-up; verder is geen bestaand kaartbestand veranderd; speler
       (20/20 punten) en linkerdeur met E werken. 1440p, 12 uur, een meting per plek: buiten 58 fps (1% laag 51, piek 6065 MiB), binnen 60 fps (1% laag 53, piek 6167 MiB)
 - [x] **1.2 Kerkgangers naar binnen** *(klaar 2026-12-01)*: 22 NPC's op eigen plekken, aankomen en weggaan getest (`docs/lookdev/kerkgangers_binnen.jpg`)
-- [ ] **1.3 Inrichting en licht:** hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
+- [ ] **1.3 Inrichting en licht** *(bezig: voorwerpen gemaakt, nog niet in Unreal)*: hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
 - [ ] **1.4 Priester en mis:** eerst een achtergrond voor priester en koster (niveau B); eigen kleding, korte mis met klok en knielen (de metselaar komt nu na het begin van de dienst aan: oplossen), mensen praten zacht voor en na de mis
 - [ ] **1.5 Subtiele hints** over het verhaal (`docs/design/verhaal/KERK_HINTS.md`); wat de breuk nodig heeft, volgt in blok 4
 

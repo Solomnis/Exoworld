@@ -652,6 +652,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
              binnen. Testen: speler en NPC's in en uit, geen gaten in muren of vloer.
       4. [ ] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.
+         **v1 gemaakt en geëxporteerd (2026-12-01), nog niet in Unreal:** `church_furniture.py` (eigen ontwerpen ❓): hoofdaltaar
+         op een trede, zijaltaar, doopvont met water, kandelaar en staande kandelaar; `docs/lookdev/kerk_inrichting_v1.jpg`.
+         Zelfcontrole: vloer, maat, botsvormen, vlamhoogte, materialen en dubbele vlakken (vond de zwarte hoekjes van de
+         altaarpanelen: 44 per altaar, nu 0). Geen koorhek (alleen bekend van na 1535) en geen verhaalhints.
+         **Nog:** importeren en eerst op de testkaart plaatsen. Voorstel ❓ (kerkcoördinaten u, v in m): hoofdaltaar (25,4; -0,1),
+         zijaltaren (15,5; 7,85) en (19,3; -8,5), doopvont (-19,5; 1,2); bestaande banken (`SM_Prop_Bank`) langs de muren van de zijbeuken. Daarna looppaden,
+         botsing, kaarslicht (`UEWFlickerLightComponent`), dag/nacht, fps en VRAM testen.
       5. [ ] Licht: ramen en kaarsen, dag en nacht; fps en VRAM meten (30 fps is de ondergrens).
       6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
              de dienst (nu slaat het praatjes-systeem de kerk over). Druk aankomen en vertrekken minstens twee keer

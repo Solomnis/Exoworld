@@ -165,6 +165,7 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- **Blok 1.3 begonnen:** `church_furniture.py` maakt vijf voorwerpen voor de kerk (gecontroleerd en geëxporteerd, nog niet in Unreal).
 - **Blok 1.2 klaar:** kerkgangers binnen, zeven zondagstests. Zweven na het laden en klem staan bij de kerkdeur opgelost. Een
   eerste vergelijking met het kerkhof (3 tegen 27/29) was fout omdat twee soorten meldingen door elkaar liepen; overgeteld.
 - **Schrijversagent** `ew-writer` (wens gebruiker, met politiek als zevende kennisgebied), onderzoek `VERHAAL_SCHRIJVEN.md`

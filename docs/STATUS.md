@@ -85,7 +85,7 @@
   `setup_hattem_church.py --oud`). **Blok 1.2 is klaar:** kerkgangers staan binnen
   (`docs/lookdev/kerkgangers_binnen.jpg`), NPC's zweven niet meer na het laden en staan niet meer lang klem bij de kerkdeur.
   **Script:** schrijversagent `ew-writer` heeft HQ01-HQ15 en 11 zijquests herschreven in `SCRIPT_V2.md`; niet goedgekeurd,
-  vier keuzes staan open (`HERZIENING_SCRIPT.md` §7). Volgende stap kerk: blok 1.3, inrichting en licht. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  vier keuzes staan open (`HERZIENING_SCRIPT.md` §7). Kerk, blok 1.3: altaren, doopvont en kandelaars zijn gemaakt en geëxporteerd; volgende stap is de testkaart in Unreal. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
