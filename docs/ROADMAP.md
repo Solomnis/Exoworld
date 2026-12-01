@@ -3268,8 +3268,11 @@ Het technische hart van het spel.
             in de zon schijnt van achteren zijn hoofdhuid door zijn haar (gewone spelcamera, Hattem 13 uur; Taro niet). Test
             met `ew.HaarDikte` (tijdelijk): 0,03 cm dekt bijna alles maar is nog vlekkerig, 0,05 is grover, met haarkaarten
             was hij in deze test helemaal kaal (oorzaak onbekend; ook van belang als dit haar voor NPC's wordt gebruikt).
-            Nog: haarlijn van voren bij 0,03, donkerdere hoofdhuid of een ander kapsel, schaduw en nacht, fps; daarna de
-            dikte vast per uiterlijk opslaan. **Nog:** passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
+            **Grotendeels opgelost (2026-12-01): 0,03 staat vast bij Jeremy** (`FEWAppearance::HairWidth`,
+            `setup_appearance_add.py --hair`). Werkt zonder commando; hoofdhuid in de zon met de spelcamera bijna niet meer
+            zichtbaar, haarlijn van voren goed, achterkant en gezicht 's nachts goed. Een meting per dikte (1440p): 0,01 49
+            fps, 0,03 50 fps (VRAM-piek hele pc 6139 en 6478 MiB; losse metingen, oorzaak van het verschil onbekend). Nog:
+            schaduw overdag, wat vlekkerige glans in de zon, en waarom hij met haarkaarten kaal is. **Nog:** passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.

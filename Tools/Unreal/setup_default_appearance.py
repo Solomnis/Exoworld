@@ -49,7 +49,8 @@ def report(path):
     for p in [PLAYER_BP] + children():
         c = component(eal.load_asset(p))
         out["blueprints"][p] = [c.get_editor_property("default_appearance"),
-                                [str(a.get_editor_property("name")) for a in c.get_editor_property("appearances")]]
+                                [str(a.get_editor_property("name")) for a in c.get_editor_property("appearances")],
+                                [a.export_text() for a in c.get_editor_property("appearances")]]
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     if world.get_path_name().split(".")[0] != MAP_PATH:
         unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
@@ -62,7 +63,7 @@ def report(path):
     counts = {}
     for v in out["npcs"].values():
         counts[v] = counts.get(v, 0) + 1
-    for p, (v, names) in out["blueprints"].items():
+    for p, (v, names, _) in out["blueprints"].items():
         log(f"{p.split('/')[-1]}: standaard {v} van {names}")
     log(f"{len(out['npcs'])} NPC's, uiterlijk -> aantal: {counts}")
 

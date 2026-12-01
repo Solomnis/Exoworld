@@ -1,9 +1,10 @@
 """Voegt uiterlijken toe aan de speler (UEWAppearanceComponent) ZONDER de bestaande rigs, retargeters, AnimBP's,
 uiterlijken of het standaarduiterlijk te veranderen (anders dan setup_player_metahuman_link.py).
 
-  py "<pad>/setup_appearance_add.py" --rig Talora --add Talora=/Game/.../BP_A,TaloraHoog=/Game/.../BP_B [--brow 0.016]
+  py "<pad>/setup_appearance_add.py" --rig Talora --add Talora=/Game/.../BP_A,TaloraHoog=/Game/.../BP_B [--brow 0.016] [--hair 0.03]
   --rig <naam>  naam van de nieuwe IK-rig/retargeter/AnimBP (IK_EW_MH_<naam> enz.); bestaan ze al, dan worden ze hergebruikt
 --brow <cm>   dikte van de wenkbrauwhaartjes van de toegevoegde uiterlijken (0 of weglaten = standaard van de build)
+--hair <cm>   dikte van het hoofdhaar (0 of weglaten = standaard van de build)
 Een tweede skelet krijgt <naam>2, <naam>3. Een uiterlijk met dezelfde naam wordt vervangen. Handen: PER_RTG in
 setup_metahuman_hands.py. Maak eerst een kopie van BP_ThirdPersonCharacter (staat niet in git).
 Logregels: [EW] uiterlijk+: ...
@@ -61,6 +62,8 @@ def main():
         a.set_editor_property("body_anim_class", per_skeleton[key])
         if "--brow" in ARGS:
             a.set_editor_property("eyebrow_width", float(arg("--brow")))
+        if "--hair" in ARGS:
+            a.set_editor_property("hair_width", float(arg("--hair")))
         new.append(a)
         log(f"{name}: lichaam {body.get_name()}, skelet {key}")
 

@@ -36,6 +36,13 @@ struct FEWAppearance
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (ClampMin = "0.0", ClampMax = "0.1"))
 	float EyebrowWidth = 0.f;
+
+	/**
+	 * Dikte van het hoofdhaar in cm; 0 = niets veranderen (2026-12-01). Bij Jeremy scheen in de zon van achteren de hoofdhuid
+	 * door het haar; 0,03 dekt. Alleen voor losse haartjes (strands), niet voor kaarten (cards).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance", meta = (ClampMin = "0.0", ClampMax = "0.1"))
+	float HairWidth = 0.f;
 };
 
 /**

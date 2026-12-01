@@ -25,14 +25,14 @@ namespace
 	/** Met ew.NPCAnimInterp: één animatie-update per zoveel frames per animatiedetail (bij 60 fps: 30 / 15 Hz). */
 	constexpr int32 AnimDetailFrames[] = { 1, 2, 4, 1 };
 
-	/** Zet de dikte (cm) van de wenkbrauwhaartjes; geeft het aantal aangepaste grooms terug. */
-	int32 EWSetEyebrowWidth(const AActor* Look, float Width)
+	/** Zet de dikte (cm) van de haartjes van één groom ("Eyebrows" of "Hair"); geeft het aantal aangepaste grooms terug. */
+	int32 EWSetGroomWidth(const AActor* Look, const FName GroomName, float Width)
 	{
 		int32 Count = 0;
 		TInlineComponentArray<UGroomComponent*> LookGrooms(Look);
 		for (UGroomComponent* Groom : LookGrooms)
 		{
-			if (Groom->GroomAsset && Groom->GetFName() == TEXT("Eyebrows"))
+			if (Groom->GroomAsset && Groom->GetFName() == GroomName)
 			{
 				Groom->SetHairWidth(Width);
 				++Count;
@@ -493,7 +493,11 @@ bool UEWAppearanceComponent::SetAppearance(int32 Index)
 	}
 	if (Appearance.EyebrowWidth > 0.f)
 	{
-		EWSetEyebrowWidth(NewActor, Appearance.EyebrowWidth);
+		EWSetGroomWidth(NewActor, TEXT("Eyebrows"), Appearance.EyebrowWidth);
+	}
+	if (Appearance.HairWidth > 0.f)
+	{
+		EWSetGroomWidth(NewActor, TEXT("Hair"), Appearance.HairWidth);
 	}
 	Current = Index;
 	// meteen het gezicht kiezen (niet pas bij het praten): een RigLogic-gezicht knippert dan vanaf het begin
@@ -703,7 +707,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWEyebrowWidthCommand(
 		const UEWAppearanceComponent* App = P ? P->FindComponentByClass<UEWAppearanceComponent>() : nullptr;
 		const AActor* Look = App ? App->GetSpawnedActor() : nullptr;
 		const float Width = Args.Num() ? FCString::Atof(*Args[0]) : 0.f;
-		const int32 Count = Look && Width > 0.f ? EWSetEyebrowWidth(Look, Width) : 0;
+		const int32 Count = Look && Width > 0.f ? EWSetGroomWidth(Look, TEXT("Eyebrows"), Width) : 0;
 		UE_LOG(LogExoworld, Display, TEXT("[EW] wenkbrauwdikte %.4f: %d groom(s)"), Width, Count);
 	}));
 

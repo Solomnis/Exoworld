@@ -71,8 +71,9 @@
   `Talora`/`TaloraHoog` zijn nu B11 (Hoog) en Jeremy J7T is het uiterlijk `JeremyTest` (gezicht goed, nog niet
   standaard). Jeremy beweegt goed: 51 fps (Taro 45, Talora 46; een meting elk). **Jeremy is het standaarduiterlijk van de
   speler** (NPC's ongewijzigd; terug: `setup_default_appearance.py --set Taro`). Kerk: ruimteproef in Blender en in Unreal
-  (`L_Test_Kerk`) geslaagd voor speler en een NPC. **Eerst nu:** Jeremy's haar is van achteren in de zon te dun (hoofdhuid
-  zichtbaar; `ew.HaarDikte 0.03` is beter, nog niet vastgezet). **Daarna:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  (`L_Test_Kerk`) geslaagd voor speler en een NPC. Jeremy's haar is nu dikker
+  (0,03 staat vast; alleen nog de schaduw overdag nakijken). Kerkvoorstel en subtiele hints (`docs/design/verhaal/KERK_HINTS.md`):
+  kerk akkoord, invulling van de hints is een voorstel. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
