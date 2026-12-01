@@ -59,6 +59,17 @@ rotsgraven en bandieten. Werknaam van de stad: **Shekaf** (Perzisch voor kloof o
   met reizigers en handel. Rovers krijgen een reden (oorlog, honger, tol, ontslagen soldaten) en komen uit meerdere
   groepen. Bewoners zijn volwaardige personages, geen decor of standaardvijanden.
 
+### Sfeer (wens gebruiker 2026-12-01)
+De gebruiker noemde "streek van Prince of Persia, met de bandieten van Lego Indiana Jones". Dat gebruiken we als richting
+voor **genre en sfeer** en niet als voorbeeld om na te maken:
+- **Wel:** Perzisch geïnspireerde bouw, bergen, kloven en karavanen, avontuur, klimmen, hinderlagen en spanning met af en
+  toe luchtige momenten. Alles gebaseerd op eigen ontwerp en het onderzoek naar de jaren rond 1535.
+- **Niet:** personages, namen, bandieten, kleding, levels, puzzels, voorwerpen, muziek of de vormgeving van die games en
+  films; ook geen "bijna dezelfde" versie met een andere naam. Geen blokjesstijl: Exoworld blijft realistisch.
+- **Onze rovers** zijn mensen met een eigen verhaal (VERHAALLIJN, GEVECHTEN GV05-GV06): Ilyas (ontslagen soldaat, wacht op
+  loon), Parvin (schulden), Mansur (schrijver van het kamp), Murad (ontslagen soldaat) en Levon (oorlogsvluchteling).
+  Humor komt uit hun karakter, niet uit hun volk of geloof. Je kunt praten, betalen, sluipen, vluchten of vechten.
+
 ### Keuze: **B** (gebruiker 2026-11-30)
 | Optie | Wat het betekent | Oordeel |
 |---|---|---|
@@ -116,5 +127,6 @@ De scheur is ontstaan door moderne technologie.
   naamgenoten gevonden (korte zoektocht, geen juridische controle).
 
 ## Open keuzes ❓
-1. Welke Lego Indiana Jones-locatie bedoelde de gebruiker (bijv. Egypte, het Midden-Oosten of India)? Alleen voor sfeer.
+1. ~~Welke Lego Indiana Jones-locatie?~~ Niet meer nodig (2026-12-01): het gaat om avontuur met bandieten, alleen als
+   sfeer; zie §3 "Sfeer".
 2. Overnemen: 10 m alleen om te beginnen, of de hele tijd binnen 10 m van Jeremy blijven?

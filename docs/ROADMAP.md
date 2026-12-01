@@ -1,7 +1,7 @@
 # EXOWORLD — Roadmap (overzicht)
 
 > **Dit bestand bepaalt de volgorde: wat doen we nu, en wat komt daarna?** Herzien op 2026-12-01 (wens gebruiker: overzichtelijker, en
-> duidelijk wanneer de andere streken, steden en culturen komen).
+> duidelijk wanneer de andere streken, steden en culturen komen). **Volgorde akkoord door de gebruiker (2026-12-01).**
 > **Details en alle losse punten:** `docs/ROADMAP_DETAILS.md` (de oude roadmap; niets is verwijderd).
 > **Stand van vandaag:** `docs/STATUS.md` · **Keuzes:** `docs/DECISIONS.md` · ❓ = nog te kiezen of te controleren.
 
@@ -59,6 +59,8 @@ en buiten minstens 30 is.
 **Wat is het:** een eigen, verzonnen streek bij het Zagrosgebergte in 1535, op de grens van twee machten (Ottomanen en
 Safawiden). Het eerste gebied is ~500 x 500 m ❓, met een karavanserai, een waterhut, een kloof, een rotsgraf en een
 roverskamp. De stad **Shekaf** is in de verte te zien ❓; de hele stad komt in blok 9.
+**Wens gebruiker (2026-12-01):** een Perzische streek met bandieten. De genoemde games zijn alleen inspiratie voor
+sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van onszelf (zie KRACHTEN_EN_REGIO §3).
 *Ontwerp: `docs/design/KRACHTEN_EN_REGIO.md`. Onderzoek (klaar; onzekere bronnen nog nakijken): `docs/research/karavaanland/`.*
 
 - [ ] **2.1 Plan op één pagina:** plattegrond met maten, de vijf plekken en looproutes, sfeerbeelden en een bronnencheck;
@@ -73,7 +75,9 @@ roverskamp. De stad **Shekaf** is in de verte te zien ❓; de hele stad komt in 
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
 - [ ] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
-- [ ] **2.10 Kloof, rotsgraf en roverskamp** uitwerken; rovers met een eigen reden. De gevechten zelf komen in blok 5
+- [ ] **2.10 Kloof, rotsgraf en roverskamp** uitwerken, met **onze eigen roversbende** als belangrijk onderdeel: Ilyas,
+      Parvin, Mansur, Murad en Levon krijgen een eigen uiterlijk, dagritme en plek in het kamp, met uitkijkposten en
+      routes door de kloof. Rovers hebben verschillende achtergronden en redenen. De gevechten zelf komen in blok 5
 - [ ] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
 
 **Klaar als:** Jeremy een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven

@@ -165,6 +165,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Gebruiker: volgorde van de roadmap akkoord; gewenste streek = Perzisch met bandieten. Dat is blok 2 (karavaanland), dus
+  blok 10 blijft open. Vastgelegd wat we wel en niet overnemen (alleen genre en sfeer); onze rovers kregen in 2.10 een
+  grotere rol.
 - Kerk vast in Hattem: back-up `Saved/Backup/kerk_hattem_2026-12-01/` (kerk-actor en kaart). Het script deed eerst niets:
   een f-string met dezelfde aanhalingstekens binnenin werkt op de pc (nieuwere Python) maar niet in Unreal (3.11). Les:
   Unreal-scripts ook controleren met `Engine/Binaries/ThirdParty/Python3/Win64/python.exe`, en als er geen logregels komen

@@ -179,7 +179,7 @@ Bronnen met de labels [Z], [F] of [S] in de onderzoeksbestanden zijn in deze ver
 | 13 | Eerste vermaak: verhalenkring of boogspel? | Verhalenkring (minder animatie), boogspel komt in ZQ08 |
 | 14 | Slavernij in het eerste gebied? | **Nee**; later alleen als zelfstandig, onderzocht verhaal |
 | 15 | Een fantasy-luchtkoker in Shekaf? | Eén, klein, buiten de skyline |
-| 16 | Welke Lego Indiana Jones-locatie bedoelde de gebruiker? | Nog onbekend. Alleen voor sfeer; geen scènes |
+| 16 | Welke Lego Indiana Jones-locatie bedoelde de gebruiker? | Niet meer nodig (2026-12-01): avontuur met bandieten, alleen als sfeer. Geen scènes, personages of vormgeving overnemen |
 | 17 | Familie en beroep van Jeremy's ouders | Open laten tot na de slice. Het script gebruikt het niet |
 | 18 | Mirza Taleb hernoemen? | Optioneel naar "Taleb Qazvini" |
 | 19 | Engelse naam voor de breuk | Niet "fracture" (te dicht bij Quantum Break); voorstel "the Rift" of "the Seam" |
