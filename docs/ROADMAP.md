@@ -553,6 +553,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       (8364, 4580, 620), 3 regels per run. Ze komen los doordat ze buiten beeld een stap verder worden gezet en daarna een
       omweg zoeken; met de speler erbij helpt die stap niet. Groenteboerin (17 uur, 3x en 1x): kwam in de herhaling bij
       haar bed aan, andere run nog bekijken. Eerst fotograferen: botsing, navmesh of werkplek te dicht op iets (❓).
+      **Bekeken (2026-12-01, `docs/lookdev/npc_vastloopplekken.jpg`); met de camera erbij kwamen ze in de test niet los:**
+      (1) *Tuinvrouw* zit klem in het half open `SM_Erf_Hekje` (horde tegen stijl), zie ook `setup_hattem_erven.py` (hekje
+      telt niet mee voor de navmesh sinds 2026-11-23). Idee: botsing van de horde aanpassen of verder open, met back-up.
+      (2) *Dienstmeid*: om 17 uur gebruiken minstens 4 NPC's hetzelfde punt `kerk` in `setup_npcs.py`; ze staan zichtbaar
+      door elkaar op het kerkhof, naast een grafkruis (blokkeren elkaar waarschijnlijk). Idee: kerkgangers over eigen
+      plekken verdelen, zoals de koperplekken op de Markt; eerst bekijken of dat zonder alle NPC's opnieuw te maken kan.
 - [x] **S** *(2026-12-01, slagboom)* Open slagboom bij de Dorppoort nagekeken: **geen fout**. Recht van boven
       (`docs/lookdev/slagboom_open_van_boven.jpg`) ligt hij naast het karrenspoor (punt ~0,5 m ernaast); op een schuine
       foto leek de balk, die 1,15 m boven de grond hangt, over de weg te liggen. Hoenwaard en Dijkpoort ook goed.
