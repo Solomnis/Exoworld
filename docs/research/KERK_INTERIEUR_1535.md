@@ -10,7 +10,8 @@ Onderzoek voor het roadmappunt "Kerk van binnen" (stap 1, 2026-12-01, nog niet a
 2. **nl.wiki:** https://nl.wikipedia.org/wiki/Grote_of_Andreaskerk_(Hattem) (gebruikt o.a. Spoel 1999)
 3. **en.wiki** (vertaling van nl.wiki, met fouten): https://en.wikipedia.org/wiki/Grote_or_Andreaskerk_(Hattem)
 
-Bron 1-3 zijn helemaal gelezen door een hulpagent; de citaten zijn nog niet door de hoofdsessie nagekeken. Van 4-6 is
+Bron 1-3 zijn helemaal gelezen door een hulpagent; de belangrijkste passages uit 1 en 2 zijn daarna in de brontekst
+nagekeken (2026-12-01). Van 4-6 is
 **alleen de samenvatting van de zoekresultaten** gezien: eerst zelf lezen, dan pas als bron gebruiken.
 
 4. Over staan en meerdere altaren (algemeen): https://christianhistoryinstitute.org/magazine/article/seats-of-learning
@@ -43,13 +44,17 @@ Bron 1-3 zijn helemaal gelezen door een hulpagent; de citaten zijn nog niet door
   goed voor de looppaden van NPC's.
 - ❓ Kaarsen, beelden en altaarkleden: eigen ontwerp.
 - **Niet gebruiken** (later dan 1535): orgel 1614, preekstoel 1635, Tien Geboden 1636, koorhek en doophek 1645/1646,
-  portaal 1753.
+  portaal 1753, banken 1646 (zegt niets over banken in 1535).
 
 ## Mis en priester (nog niet af)
 - Verloop van de mis en een dorps- of stadspriester rond 1535: nog **geen goede bron** gevonden. Zoeken: Utrechts
   missaal, Pim Arts (Radboud Universiteit, mode en liturgie), Museum Catharijneconvent.
 - ⚠️ Kleding volgens een zoekresultaat (bron nog lezen): albe met een stola eroverheen, een kazuifel en een manipel
   om de linkeronderarm. Kleuren en vormen rond 1535 zijn nog niet gezocht.
+- ⚠️ Uit zoekresultaten (nog lezen): de hostie omhoogheffen was voor gewone mensen een belangrijk moment, vaak met
+  een bel: https://en.wikipedia.org/wiki/Elevation_(liturgy) ; studie over uitleg van de mis (Leiden):
+  https://scholarlypublications.universiteitleiden.nl/access/item%3A3281997/view ; proefschrift over borduurwerk op
+  kerkelijke kleding (Leiden): https://scholarlypublications.universiteitleiden.nl/access/item%3A2960393/view
 - De gebeden in het spel worden eigen, korte teksten of rustig gemompel; eerst nakijken wat past (leesronde door kenners).
 
 ## Gevolgen voor de bouw (stap 2)

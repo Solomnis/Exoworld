@@ -165,6 +165,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Jeremy als standaard: `BP_EW_NPC` is een kind van `BP_ThirdPersonCharacter`. Alleen de ouder veranderen kan alle 25
+  Taro-NPC's veranderen (0 was gelijk aan de ouder en hoefde niet opgeslagen te zijn). Daarom eerst de ouder en daarna het kind
+  op de oude waarde zetten, herstarten en alle NPC's vergelijken. Daarna stonden 38 actors als "niet opgeslagen";
+  gecontroleerd dat het precies de 38 NPC's waren en afgesloten zonder opslaan (op schijf alleen de twee blueprints
+  veranderd). Back-up: `Saved/Backup/standaard_jeremy_2026-12-01/`. `setup_player_metahuman_link.py` stopt nu als er
+  uiterlijken zouden verdwijnen (alleen gecompileerd, niet uitgevoerd).
+- Kerkproef: les: test ook het geval dat moet mislukken (deur dicht). Zonder die test leek 10/10 goed, terwijl er gaten
+  in de muren zaten. De aangehaalde passages over Hattem zijn in de brontekst nagekeken.
 - Meting Taro/Jeremy/Talora: `docs/perf/2026-12-01_0811`, `_0814` en `_0817` (in die volgorde). De eerste poging was
   ongeldig: vanuit Git Bash werd het kaartpad `C:/Program Files/Git/Game/...`. Les: `Run-PerfBaseline.ps1` echt altijd
   rechtstreeks vanuit PowerShell starten.

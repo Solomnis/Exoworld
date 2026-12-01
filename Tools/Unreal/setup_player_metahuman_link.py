@@ -141,6 +141,13 @@ def main():
 
     cdo = unreal.get_default_object(bp.generated_class())
     comp = cdo.get_editor_property("appearance")
+    # 2026-12-01: later toegevoegde uiterlijken (setup_appearance_add.py: TaloraTest, JeremyTest) en het standaarduiterlijk
+    # (setup_default_appearance.py) niet ongemerkt overschrijven; ook Talora wijst daar naar B11 en hier nog naar B5
+    lost = {str(a.get_editor_property("name")) for a in comp.get_editor_property("appearances")} - \
+        {str(a.get_editor_property("name")) for a in appearances}
+    if lost and "--force" not in ARGS:
+        raise RuntimeError(f"deze uiterlijken zouden verdwijnen: {sorted(lost)}; niets opgeslagen (alleen bewust met "
+                           "--force, daarna setup_appearance_add.py en setup_default_appearance.py opnieuw)")
     comp.set_editor_property("appearances", appearances)
     names = [str(a.get_editor_property("name")) for a in appearances]
     want = arg("--default")

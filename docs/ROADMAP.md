@@ -576,6 +576,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
              nog niet)* Onderzoek: katholieke parochiekerk rond 1535 (altaren, koorhek, doopvont, beelden, licht; stonden er al
              banken ❓), verloop van een mis, taak en kleding van de priester. Bronnen vastleggen; wat van de kerk van
              Hattem niet bekend is, als aanname (❓) noemen. Eigen ontwerp.
+         *Ruimteproef klaar (2026-12-01, `church_interior_test.py`, los van het spel):* muren 0,9 m, 8 pijlers,
+         zuiddeur en doorgangen naar koor en kapellen (maten zijn aannames). 2D-looptest met straal 0,35 m: deur open
+         10/10 doelen bereikbaar, smalste doorgang ~1,9 m (op een raster van 0,1 m); deur dicht 0/10. De test met de deur dicht
+         vond eerst ontbrekende stukken muur aan de westkant van de kapellen. `docs/lookdev/kerk_binnen_proef.jpg`.
+         Nog niet getest in Unreal.
       2. [ ] Kerk hol maken (`hattem_church.py`, eerst back-up): muren met dikte, pijlers en bogen tussen schip en
              zijbeuken, vloer, gewelf of houten zoldering ❓, open zuidportaal. Buitenkant gelijk houden (foto's voor/na).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
@@ -3250,7 +3255,10 @@ Het technische hart van het spel.
             foto's. 1440p, stilstaand en pratend aan de Dijkpoort (een meting per uiterlijk): **Jeremy 51 fps, piek 6476 MiB**;
             Taro 45 fps, 7039 MiB; Talora B11 46 fps, 6777 MiB (VRAM van de hele pc). Achterhoofd oogt in de schaduw
             bruiner dan de rest (verfijnen). **Nog testen:** handen van dichtbij, film van de bewegingen, samen met
-            Talora (fps en VRAM). **Vraag aan de gebruiker:** standaarduiterlijk in plaats van Taro? Later verfijnen:
+            Talora (fps en VRAM). **Standaard sinds 2026-12-01 (keuze gebruiker):**
+            `setup_default_appearance.py --set JeremyTest`. `BP_EW_NPC` (kind van de speler) houdt 0 = Taro; na een
+            herstart zijn alle 38 NPC's gelijk (25 Taro, 13 Ada) en in het spel is alleen de speler Jeremy. **Nog:**
+            passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
