@@ -87,6 +87,11 @@ keuze | gevolg tot nu. Rekent alles goed uit (leeftijd, reizen, oorlogen)? Wat d
 voor zijn mensen**. Geheim: hij wist dat Esters kist bewijs bevatte. Zijn stem is **zakelijk en uitgeput** (VERHAALLIJN §5.3).
 Hij is **geen eindbaas die dood moet** (GV06). HQ11 kan eindigen met werk en herstel, een oordeel van de
 bewoners of vertrek (`Rovers.Ilyas` 1-3).
+- **Het loon:** Ester betaalde haar **vennoot**, die Ilyas en zijn mensen zou betalen. Die vennoot deed dat niet; ze hadden
+  toen volgens Parvin al drie maanden loon verdiend (SCRIPT S-HQ11-1 en 2). Hun soldatendienst was dus iets anders.
+- **Wat hij anderen aandeed:** hij liet mensen stelen. Nazdar werd drie dagen in zijn kamp vastgehouden (HQ10). In HQ11 zegt
+  hij: "Ik heb mensen laten stelen. Ik heb ze ook in leven gehouden."
+- **Anderen:** Mahrokh gaf hem in het geheim brood. Hovsep verplaatste sporen van Ilyas om zijn eigen nicht te beschermen.
 
 ### Voorstel voor zijn achtergrond (alles hieronder is nieuw ❓)
 | Laag | Voorstel |
@@ -95,10 +100,10 @@ bewoners of vertrek (`Rovers.Ilyas` 1-3).
 | **Gezin** | Moeder verdeelde het eten eerlijk en vertelde grappige verhalen; vader was vaak weg voor werk. Een jongere zus, met wie hij nog een band heeft |
 | **Anderen** | Een oudere kameraad leerde hem voor een groep te zorgen. Die kameraad vindt nu dat Ilyas te ver is gegaan |
 | **Werk** | Goed in bevoorrading en wachtlijsten; trots als iedereen gegeten heeft. Hij kan lezen, maar laat het schrijven aan Mansur over |
-| **Plaats in de wereld** | Een tijd lang aanzien door zijn dienst; na zijn ontslag geen loon en minder bescherming. Zijn mensen rekenen op hem |
+| **Plaats in de wereld** | Een tijd lang aanzien door zijn dienst; na zijn ontslag minder bescherming. Daarna werk voor Esters vennoot, die niet betaalde (dat laatste staat vast). Zijn mensen rekenen op hem |
 | **Cultuur en geloof** | Zijn woord houden en eten delen zijn belangrijk. Geloof is een gewoon deel van zijn leven, **niet** de reden dat hij rooft (uitwerking met kenner) |
 | **Tijd** | Lange tijd van grensoorlogen. Zijn precieze dienst en plaatsen kiezen we pas na een bronnencheck |
-| **Keuzes** | Deelde zijn laatste geld met de groep. Koos daarna ook voor roof en voor het verzwijgen van Esters bewijs; **daar is hij zelf verantwoordelijk voor** |
+| **Keuzes** | Deelde zijn laatste geld met de groep. Koos daarna ook voor roof, Nazdar vasthouden en het verzwijgen van Esters bewijs; **daar is hij zelf verantwoordelijk voor** |
 
 **Levenslijn (schets; jaren volgen na de bronnencheck):**
 | Leeftijd | Moment | Wie | Eigen keuze en gevolg |
@@ -106,21 +111,24 @@ bewoners of vertrek (`Rovers.Ilyas` 1-3).
 | ~9 | Verdeelt voor het eerst het eten aan tafel en geeft zichzelf te weinig | Moeder en zus | Zijn moeder schuift lachend iets terug; *eerlijk* betekent sindsdien ook voor jezelf zorgen, wat hij vaak vergeet |
 | ~17 | Leert een bang paard rustig te maken (een **fijne** herinnering) | Oudere kameraad | Kiest geduld; kan nog steeds goed met paarden omgaan |
 | ~30 | Een gewone winter met wachtdiensten, soep en slechte grappen | Zijn groep | Begint een etenslijst; Mansur maakt die later netjes |
-| ~39 | Ontslag zonder al het beloofde loon | Groep en officier | Belooft te blijven tot iedereen betaald is; die belofte wordt een last |
-| ~40 | Eerste roof van een karavaan | Parvin, Mansur en reizigers | Noemt het "voorschot op loon"; voor de reizigers is het gewoon roof |
+| ~39 | Ontslag als soldaat | Een paar kameraden | Zoekt werk voor de hele groep in plaats van alleen voor zichzelf |
+| ~40 | Drie maanden werk zonder loon (staat vast; welk werk en wanneer ❓) | Zijn mensen, onder wie Parvin, en Esters vennoot | Belooft te blijven tot iedereen betaald is; die belofte wordt een last |
+| 40-41 | Eerste roof van een karavaan | Parvin, Mansur en reizigers | Noemt het "voorschot op loon"; voor de reizigers is het gewoon roof |
+| 41 | Nazdar wordt drie dagen vastgehouden (staat vast) | Nazdar | Ziet haar eerst als kostenpost. Wat haar dat kostte, vertelt **zij** zelf |
 | 41 | Houdt achter wat hij over de kist weet | Mansur en Ester | Hoopt op een betere ruil; maakt het verlies voor Ester groter |
 
 | Echt gebeurd | Wat Ilyas gelooft | Wat Ilyas vertelt |
 |---|---|---|
-| Hij kreeg niet al zijn loon **en** koos daarna zelf voor roof | "Als ik wegga, valt de groep uit elkaar" | "Wij halen alleen op wat ons toekomt" |
+| Esters vennoot betaalde de groep niet **en** Ilyas koos daarna zelf voor roof | "Als ik wegga, valt de groep uit elkaar" | "Wij halen alleen op wat ons toekomt" |
 
 **De mens van nu:**
 - **Wil:** loon en een veilige weg voor de groep. **Behoefte:** hulp vragen en de leiding durven delen.
-- **Angst:** dat zijn belofte niets waard was. **Grens:** hij laat geen gewonde achter, ook geen tegenstander. (Klopt dit met
-  GV05-GV06? Eerst nakijken.)
+- **Angst:** dat zijn belofte niets waard was. **Grens:** hij laat geen gewonde achter, ook geen tegenstander. (Niets in de
+  nagekeken stukken van GV05-GV06 spreekt dit tegen, maar de gevechten moeten het dan wel laten zien.)
 - **Klein geluk:** verse kruiden in eenvoudig eten. **Humor:** droog, vooral over zijn eigen lijsten.
 - **Relaties:** Mansur wil waardering en Ilyas vergeet die te geven. Parvin durft hem tegen te spreken; hij vindt dat lastig,
   maar luistert. Ester wil dat haar verlies serieus wordt genomen en hoeft hem **niet** te vergeven.
+  Dat geldt ook voor Nazdar: haar drie dagen horen bij elke regeling.
 
 **Wat merkt de speler?**
 1. Bij het avondeten schept hij als **laatste** voor zichzelf op, en Parvin zet soms ongevraagd een volle kom neer.
@@ -129,8 +137,10 @@ bewoners of vertrek (`Rovers.Ilyas` 1-3).
    (moet passen bij HQ11).
 4. Startwaarden als eerste gok ❓: MoodBase -0,25, UberIch 0,65 en CalmBase 0,6; later testen.
 
-**Nog controleren:** zijn naam en geschiedenis met een kenner, jaren en plaatsen, of de achtergrond past bij HQ10-HQ11 en GV05-GV06, en
-of de gebruiker deze richting goed vindt.
+**Nog controleren:** zijn naam en geschiedenis met een kenner, jaren en plaatsen, en of de gebruiker deze richting goed vindt.
+**Nagekeken (2026-12-01):** de stukken over Ilyas in VERHAALLIJN, HQ10-HQ11, de scènes van HQ10-HQ11 en GV05-GV06. De eerste versie
+zei dat zijn loon als soldaat wegbleef. Dat sprak het script tegen en is verbeterd. **Les:** lees altijd eerst **alle** scènes
+van een personage, niet alleen de personagelijst.
 
 ## 5. Volgorde
 1. Gebruiker bekijkt het formulier en het voorbeeld van Ilyas ❓.
