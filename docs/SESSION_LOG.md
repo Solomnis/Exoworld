@@ -139,6 +139,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   snel heen en weer (3-12 s) tussen Dijkpoort en Dorppoort, daarna `Ensure condition failed` tellen in het log. Les: een
   ensure wordt per plek maar een keer gemeld, dus 2 meldingen is geen 2 gevallen. Regel: koppel in `BeginPlay` altijd
   met `AddUniqueDynamic`; in een lambda is een geldige weak pointer niet genoeg, controleer ook `GetWorld()`.
+- Deuren en laden: `ew.DeurInfo` toont nu ook NPC-teller, "door NPC geopend", plek en yaw. Test: `ew.TestMetgezel` bij een
+  huisdeur (5470,-7329), opslaan, metgezel weg (controle: deur dicht), laden. Testsaves `DeurNPC` en `DeurSpeler`.
+  Les: controleer of de situatie die je test echt voorkwam (0 NPC's uitgeladen = niets bewezen over uitladen). Les: sla
+  bij een stand ook de reden op als die bepaalt wat er daarna gebeurt.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

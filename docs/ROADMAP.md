@@ -513,9 +513,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       actor opnieuw beginnen en `AddDynamic` koppelde dan nog een keer (gezien bij AEWPickup: E, en AEWDoor: NPC-detectie).
       Alle 14 in `BeginPlay` zijn nu `AddUniqueDynamic`; zelfde 9 camerasprongen: 2 -> 0 ensures. Ook de twee
       gebaar-timers van NPC's controleren nu of er nog een wereld is (uit voorzorg; geen crash gezien).
-- [ ] **M** *(2026-12-01, vervolg)* Nakijken wat er bij opnieuw beginnen nog meer dubbel kan gaan of blijft staan:
-      `UEWShopComponent` maakt zijn E-punt in `BeginPlay` (`NewObject`), `UEWTalkComponent` nakijken (tweede E-punt ❓);
-      teller `NPCsNear` in `AEWDoor` (deur blijft open ❓).
+- [x] **M** *(2026-12-01, vervolg)* Nagekeken wat er bij opnieuw beginnen nog meer mis kan gaan. **Winkels en praten:**
+      geen wijziging nodig, want NPC's zijn altijd geladen (`is_spatially_loaded` uit; 0 NPC-uitladingen in 8 logs). Zet je
+      dat ooit aan, kijk dan eerst naar de `NewObject`-punten met vaste naam. **Deuren: fout gevonden en opgelost:** een
+      deur die een NPC opende, bleef na laden open (`bOpenedByNPC` werd niet opgeslagen). Nu wel; hij sluit na 1,5 s als er
+      geen NPC staat, en `NPCsNear` begint bij `BeginPlay` op 0 (uit voorzorg). Getest met een huisdeur voor en na:
+      NPC-deur na laden open -> dicht, spelerdeur blijft open. Oude saves kennen de vlag niet: zo'n deur blijft daar open.
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
       voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
       *(Waar in de hand klaar 2026-11-28: na het kopen 4 s de WorldMesh van het voorwerp in de linkerhand

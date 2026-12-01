@@ -56,7 +56,8 @@
 - **Opslagfout opgelost (2026-12-01):** bij `ew.Load` overschreef de oude kaart de geladen stand van geplaatste actors
   (slagboom en een deur getest; bewaard als open, daarna gesloten, na laden weer open) (`LoadingFromWorld` in `UEWSaveSubsystem`).
 - **Dubbele koppelingen opgelost (2026-12-01):** na snel weggaan en terugkomen telden E of NPC-detectie soms dubbel
-  (`AddUniqueDynamic` in alle 14 `BeginPlay`-koppelingen). Vervolg op de roadmap ("Verfijnen"): E-punten van winkels/praten.
+  (`AddUniqueDynamic` in alle 14 `BeginPlay`-koppelingen). Winkels/praten hebben dit niet (NPC's altijd geladen).
+- **Deuren (2026-12-01):** een door een NPC geopende deur sluit nu ook na laden; een door de speler geopende blijft open.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

@@ -58,6 +58,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Door")
 	bool bAutoOpenForNPCs = false;
 
+	/** Tekst voor ew.DeurInfo: stand, of NPC's hem openen, hoeveel er bij staan en of een NPC hem open deed. */
+	FString GetDebugText() const;
+
 	/** Zet de deur open of dicht (van Who af; Who == nullptr: naar binnen). */
 	void SetOpen(bool bOpen, const AActor* Who = nullptr);
 
@@ -101,6 +104,8 @@ private:
 
 	/** Aantal NPC's in de trigger; >0 houdt de deur open. */
 	int32 NPCsNear = 0;
+	/** Een NPC deed hem open, dus hij sluit vanzelf. Wordt opgeslagen: anders bleef zo'n deur na laden open (2026-12-01). */
+	UPROPERTY(SaveGame)
 	bool bOpenedByNPC = false;
 	float CloseDelay = 0.f;
 

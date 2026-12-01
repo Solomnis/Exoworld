@@ -101,6 +101,8 @@ void AEWDoor::OnConstruction(const FTransform& Transform)
 
 void AEWDoor::BeginPlay()
 {
+	// World Partition kan dezelfde deur opnieuw laten beginnen; wie er nu bij staat, meldt zich daarna weer via de trigger
+	NPCsNear = 0;
 	Super::BeginPlay();
 	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWDoor::HandleInteracted);
 	if (bAutoOpenForNPCs)
@@ -129,6 +131,12 @@ void AEWDoor::OnStateLoaded()
 	Hinge->SetRelativeRotation(FRotator(0.f, TargetYaw, 0.f));
 	UpdatePrompt();
 	UpdateApproach();
+	// door een NPC geopend: weer dicht, tenzij er zo een NPC bij staat (HandleTriggerBegin zet CloseDelay dan op 0)
+	if (bOpenedByNPC && IsOpen())
+	{
+		CloseDelay = 1.5f;
+		SetActorTickEnabled(true);
+	}
 }
 
 void AEWDoor::HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor)
@@ -244,6 +252,12 @@ void AEWDoor::UpdateApproach()
 	Handle->SetRelativeRotation(FRotator(0.f, HandleYaw, 0.f));
 }
 
+FString AEWDoor::GetDebugText() const
+{
+	return FString::Printf(TEXT("%s, voor NPC's %d, NPC's erbij %d, door NPC geopend %d, op %s, yaw %.0f"), IsOpen() ? TEXT("open") : TEXT("dicht"),
+		bAutoOpenForNPCs, NPCsNear, bOpenedByNPC, *GetActorLocation().ToCompactString(), GetActorRotation().Yaw);
+}
+
 void AEWDoor::UpdatePrompt()
 {
 	Interactable->ActionText = IsOpen() ? LOCTEXT("DoorClose", "Sluiten") : LOCTEXT("DoorOpen", "Openen");
@@ -271,7 +285,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWDoorInfoCommand(
 		if (Best)
 		{
 			UE_LOG(LogExoworld, Display, TEXT("[EW] deur %s op %.0f cm: %s"), *Best->GetName(), Best->GetDistanceTo(Pawn),
-				Best->IsOpen() ? TEXT("open") : TEXT("dicht"));
+				*Best->GetDebugText());
 		}
 	}));
 
