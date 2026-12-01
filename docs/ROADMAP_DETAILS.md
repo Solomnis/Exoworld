@@ -651,7 +651,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          tegen 54.864).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
              binnen. Testen: speler en NPC's in en uit, geen gaten in muren of vloer.
-      4. [ ] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.
+      4. [x] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.
          **v1 gemaakt, geëxporteerd en geïmporteerd (2026-12-01); eerst op de testkaart, daarna in Hattem:** `church_furniture.py` (eigen ontwerpen ❓): hoofdaltaar
          op een trede, zijaltaar, doopvont met water, kandelaar en staande kandelaar; `docs/lookdev/kerk_inrichting_v1.jpg`.
          Zelfcontrole: vloer, maat, botsvormen, vlamhoogte, materialen en dubbele vlakken (vond de zwarte hoekjes van de
@@ -672,8 +672,27 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          (hele GPU, dus ook andere programma's). Terug: `setup_church_furniture.py --hattem --weg` (nog niet getest).
          **Nog:** Plekken, voorstel ❓ (kerkcoördinaten u, v in m): hoofdaltaar (25,4; -0,1),
          zijaltaren (15,2; 7,85) en (19,3; -8,5), doopvont (-19,5; 1,2); bestaande banken (`SM_Prop_Bank`) langs de muren van de zijbeuken. Daarna looppaden,
-         botsing, kaarslicht, dag/nacht, fps en VRAM zijn getest (zie hierboven); alleen de zondagsdienst nog.
-      5. [ ] Licht: ramen en kaarsen, dag en nacht; fps en VRAM meten (30 fps is de ondergrens).
+         botsing, kaarslicht, dag/nacht, fps en VRAM zijn getest (zie hierboven). **Zondagsdienst met inrichting (1 test):** 16/17 op hun
+         eigen plek, vertrek goed, aan het eind niemand stil bij de kerk; stilstaan/vast bij aankomst 6 en 2 (gelijk aan
+         zb7). Weer stond iemand klem bij de deur; de oplossing werkte (`docs/lookdev/kerkgangers_met_inrichting.jpg`).
+         **Verfijnen:** (a) zitten op de twee noordbanken testen; (b) schaduw van kruis en kandelaars komt van een lamp tussen
+         de kaarsen in, dus net niet van de vlammen zelf; (c) `setup_church_furniture.py --hattem --weg` en opnieuw plaatsen testen
+         op een kopie, of bij de volgende wijziging.
+      5. [x] Licht: ramen en kaarsen, dag en nacht; fps en VRAM meten (30 fps is de ondergrens).
+      **Plan blok 1.4 (2026-12-01, voorstel ❓), in deze volgorde:**
+         a. [ ] **Tijd:** pastoor ging om 8.30 naar huis terwijl de meeste kerkgangers (zondag) van 8 tot 11 blijven. Eén gedeeld misschema: aankomen,
+            mis, zacht praten, vertrekken. De metselaar vertrekt eerder (hij komt nu te laat).
+         b. [ ] **Pastoor bij het altaar** (u ~24,6, v -0,1; op de trede van 16 cm, kijkt naar het oosten). Dat is meer dan 20 m van de achterste kerkgangers: dan ziet
+            `BuildOptions` een tweede openbare kerk en kan iemand in vrije tijd naar het altaar lopen. Daarom een eigen activiteit
+            (bijv. "Mis") die **niet** in de openbare lijst staat. Eerst uitzoeken wat gevoelens, opslaan en gesprekken daarmee doen.
+         c. [ ] **Knielen bij de elevatie:** er is geen rustige knielanimatie (alleen twee magische). Eigen korte animatie maken
+            (omlaag, blijven, omhoog) en eerst op één NPC testen; niet iedereen precies tegelijk.
+         d. [ ] **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
+         e. [ ] **Jasper en kleding:** Jasper heeft nu het uiterlijk van Ada. Mannelijk model en kleding voor koster en pastoor. Kleding
+            volgens het onderzoek, ontwerp eerst laten zien. Nieuw MetaHuman-werk kost veel tijd en VRAM: eerst kijken wat kan.
+         f. [ ] **Zacht praten** voor en na de mis, niet erin. Daarna zondagstest (twee runs), dag/nacht, fps en VRAM.
+         Geen nagemaakte sacramentele teksten; terugdraaien uit tijdens de mis (`KERK_HINTS.md`, ❓). Profielen:
+         `docs/design/personages/JASPER_EN_DE_PASTOOR.md` (voorstel). a-d kunnen zonder de profielen; e wacht op akkoord.
       6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
              de dienst (nu slaat het praatjes-systeem de kerk over). Druk aankomen en vertrekken minstens twee keer
              meten. Daarna vervallen de plekken op het kerkhof.
