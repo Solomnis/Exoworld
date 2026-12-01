@@ -119,3 +119,7 @@ zodat elke texture opnieuw te maken is (bron in `Art/Textures/`, eindresultaat g
 - Trappen: echte treden voor beeld en voet-IK + een onzichtbare helling door de neuzen van de treden
   (collisionprofiel `InvisibleWall`) waar de capsule over glijdt. Zonder die helling haperen de voeten op de trap.
 - Echte schaal: 1 UU = 1 cm. In Blender werken we in meters (1 BU = 1 m); de export zet om naar cm. Z-up, +X forward.
+
+## Vragen op afstand
+De gebruiker beantwoordt vragen en zet ideeën in `vragen/` (VRAGEN.md, IDEEEN.md) via GitHub. Elke ronde: `git fetch`,
+bij wijzigingen van de gebruiker eerst `git pull --rebase`, dan verwerken (DECISIONS/roadmap) en met ✅ markeren.
