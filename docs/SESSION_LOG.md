@@ -165,6 +165,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Tick 10:21: het spel draaide al sinds 10:05 (niet door Claude gestart, waarschijnlijk speelt de gebruiker). Niet
+  gesloten, niets gebouwd; de haartest is uitgesteld. In plaats daarvan onderzoek naar de mis (Dlabačová, Nederlandse
+  teksten 14e-16e eeuw). Les: lees eerst waar een bron over gaat; het proefschrift over kerkelijke kleding bleek over
+  1830-1965 te gaan.
 - Kerkproef in Unreal: de eerste spelertest was ongeldig. `WaitForGround` zoekt van bovenaf alleen landschap, dus op
   een kaart zonder landschap bleef de speler 100 m hoog hangen. `ew.TestRoute` heeft nu `hier` (lopen vanaf de huidige
   plek); het gedrag in het spel is niet veranderd. Daarna stopte hij bij punt 14, precies 70 cm voor het doel: daar

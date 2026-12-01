@@ -572,8 +572,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **XL** *(2026-12-01, wens gebruiker)* **Kerk van binnen:** NPC's bidden en praten in de kerk in plaats van op het
       kerkhof, met inrichting en een priester. Nu: `SM_Kerk_Hattem` is massief, de botsing bestaat uit dichte blokken en
       de zuiddeur (2,0 m breed) zit vast in het model. Pastoor en Koster bestaan al, maar staan buiten. Stappen:
-      1. [ ] *(bezig: `docs/research/KERK_INTERIEUR_1535.md`; gebouw en inrichting op hoofdlijnen, mis en priester
-             nog niet)* Onderzoek: katholieke parochiekerk rond 1535 (altaren, koorhek, doopvont, beelden, licht; stonden er al
+      1. [ ] *(bezig: `docs/research/KERK_INTERIEUR_1535.md`; gebouw, inrichting, mis en
+             priester op hoofdlijnen; kleuren, preek en misdienaar nog onbekend)* Onderzoek: katholieke parochiekerk rond 1535 (altaren, koorhek, doopvont, beelden, licht; stonden er al
              banken ❓), verloop van een mis, taak en kleding van de priester. Bronnen vastleggen; wat van de kerk van
              Hattem niet bekend is, als aanname (❓) noemen. Eigen ontwerp.
          *Ruimteproef klaar (2026-12-01, `church_interior_test.py`, los van het spel):* muren 0,9 m, 8 pijlers,
