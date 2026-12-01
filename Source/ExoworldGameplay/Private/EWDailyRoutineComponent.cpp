@@ -264,6 +264,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 					ActiveStop = W;
 					Route.Reset();
 					ViaIndex = 0;
+					SnapToFloor();
 					Arrive();
 					UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: begint bij %s"), *GetOwner()->GetName(), *GetActivity().ToString());
 				}
@@ -1573,6 +1574,33 @@ void UEWDailyRoutineComponent::CaptureRecord(FEWSavedNPC& Out) const
 	}
 }
 
+void UEWDailyRoutineComponent::SnapToFloor()
+{
+	// 2026-12-01: een navmesh-punt ligt iets boven de vloer. Wie daar werd neergezet en meteen aan zijn activiteit begon
+	// (beweging slaapt), bleef ~8 cm zweven (zondagstest in de kerk: z 640 tegen 632 voor wie kwam aanlopen).
+	const ACharacter* Ch = Cast<ACharacter>(GetOwner());
+	const UCapsuleComponent* Cap = Ch ? Ch->GetCapsuleComponent() : nullptr;
+	if (!Cap || !GetWorld())
+	{
+		return;
+	}
+	const FVector From = GetOwner()->GetActorLocation();
+	FHitResult Hit;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(EWSnapFloor), false, GetOwner());
+	const bool bHit = GetWorld()->SweepSingleByChannel(Hit, From, From - FVector(0.f, 0.f, 30.f), FQuat::Identity, ECC_Pawn,
+		FCollisionShape::MakeCapsule(Cap->GetScaledCapsuleRadius(), Cap->GetScaledCapsuleHalfHeight()), Q);
+	if (!bHit || Hit.bStartPenetrating || Hit.ImpactNormal.Z < 0.7f || (Hit.GetActor() && Hit.GetActor()->IsA<APawn>()))
+	{
+		return;
+	}
+	const float Drop = Hit.Distance - 2.f;   // 2 cm boven de vloer, zoals de bewegingscomponent
+	if (Drop > 1.f)
+	{
+		GetOwner()->SetActorLocation(From - FVector(0.f, 0.f, Drop), false, nullptr, ETeleportType::TeleportPhysics);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: %.0f cm omlaag op de vloer gezet"), *GetOwner()->GetName(), Drop);
+	}
+}
+
 void UEWDailyRoutineComponent::TeleportTo(const FVector& Location, const FRotator& Rotation)
 {
 	SleepMovement(false);
@@ -1630,6 +1658,7 @@ bool UEWDailyRoutineComponent::RestoreFromPopulation(float Hour, int32 Day)
 		ActiveStop = Wanted;
 		Route.Reset();
 		ViaIndex = 0;
+		SnapToFloor();
 		Arrive();
 		UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: intussen bij %s (%.0f spelminuten weg)"), *GetOwner()->GetName(),
 			*GetActivity().ToString(), Elapsed / 60.0);

@@ -1,4 +1,6 @@
-"""Geeft elke kerkganger in Hattem 1535 een eigen plek bij het zuidportaal (2026-12-01).
+"""VERVANGEN door setup_church_inside.py (kerkgangers staan nu binnen). Draait alleen nog met --toch-buiten.
+
+Geeft elke kerkganger in Hattem 1535 een eigen plek bij het zuidportaal (2026-12-01).
 
   py "<repo>/Tools/Unreal/setup_church_spots.py" [--check]
 
@@ -22,6 +24,8 @@ import sys
 import unreal
 
 CHECK = "--check" in sys.argv
+if not CHECK and "--toch-buiten" not in sys.argv:
+    raise RuntimeError("[EW] vervangen door setup_church_inside.py; alleen met --toch-buiten zet dit iedereen weer buiten")
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 OLD = (8364.5, 4604.8)            # het oude gedeelde punt (Unreal, cm)
 CHURCH_Y = 2904.0                 # midden van de kerk: kerkgangers kijken naar -Y

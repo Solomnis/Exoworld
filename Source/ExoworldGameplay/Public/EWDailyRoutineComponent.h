@@ -264,6 +264,9 @@ private:
 	bool RestoreFromPopulation(float Hour, int32 Day);
 	void TeleportTo(const FVector& Location, const FRotator& Rotation);
 
+	/** Zet de NPC recht naar beneden op de vloer (hooguit 30 cm); geen vloer gevonden = niets veranderen. */
+	void SnapToFloor();
+
 	/** Loopt hij nu naar een tussenpunt (Via) van de actieve stop? */
 	bool OnVia() const { return Stops.IsValidIndex(ActiveStop) && Route.IsValidIndex(ViaIndex); }
 	/** Waar hij nu heen loopt: het volgende tussenpunt of de stop zelf. */
