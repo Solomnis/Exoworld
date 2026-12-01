@@ -611,9 +611,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          1,5 m vindt de traptest tot 113 cm) en de kappen hangen niet meer voor de vensters. Stralen-, obstakel- en
          venstertest goed, buitenkant gelijk op de deur na. De twee "niet convexe" UCX (een pijler en een stuk koormuur)
          wijken maar 1,2 en 1,5 mm af: laten zo. `docs/lookdev/kerk_gewelven_v2.jpg`.
-         **Nog:** golfjes in de kalk bij strijklicht naast de vensters iets te sterk; zandsteen binnen vrij ruw en met
-         gelige vlekjes; looproutes na deze wijziging nog niet opnieuw gelopen (botsing niet aangepast); vloer met zerken;
-         deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
+         **Vloer v1 (2026-12-01, `church_floor.py`, `gen_kerk_binnen.py`):** plavuizen van 22 cm en 84 zerken (plek, maat
+         en tekens verzonnen; geen namen, teksten of wapens). Zerkentest: geen overlap, niet onder een pijler, niet buiten
+         een ruimte (een expres foute zerk wordt gevonden). Eigen rustig zandsteen, golfjes in de kalk kleiner. Opnieuw
+         gelopen: 20/20 punten, noordmuur -914,30, pijler 384,60, westmuur zuidkapel 525,02. 559k driehoeken, 159 UCX.
+         `docs/lookdev/kerk_vloer_v1.jpg`.
+         **Nog:** tekens op de zerken bijna onzichtbaar (donkerder of dieper) en zerken iets te blauw; kalk naast de
+         vensters in fel strijklicht nog wat gestreept; deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
          23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370
          tegen 54.864).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar

@@ -165,6 +165,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kerkvloer: zerken als losse vormen met eigen toevalsgetallen (buitenkant blijft gelijk); botsing blijft de vlakke
+  vloer. Reliëf van 1-3 mm in dezelfde kleur is in het spel bijna niet te zien. Les: tekens hebben ook een kleurverschil
+  nodig. Andere bestaande materialen van Era1500: 0 veranderd.
 - Kalk binnen: eerst naar de textuur zelf gekeken (dat had meteen gemoeten). Eigen textuur; v1 leek op linnen door rechte
   kruisende streken, v2 heeft gebogen streken. Alle andere bestaande materialen van Era1500 zijn vergeleken: 0 veranderd.
 - Trapjes boven vensters: een steekkap hield op terwijl hij nog hoger was dan de ton. Geen gat, dus de stralentest zag

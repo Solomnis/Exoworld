@@ -42,7 +42,7 @@ def main():
     bumps = noise(0.035)
     wide = noise(0.20)
     # hoogte in meters: ruime golving, bobbels, kwaststreken en korrel
-    height = 0.0016 * wide + 0.0007 * bumps + 0.00020 * strokes + 0.00005 * grain
+    height = 0.0012 * wide + 0.00035 * bumps + 0.00010 * strokes + 0.00003 * grain
     gx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * px / 2
     gy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * px / 2
     n = np.dstack((-gx, -gy, np.ones_like(gx)))      # rij omlaag = groen omlaag (DirectX)

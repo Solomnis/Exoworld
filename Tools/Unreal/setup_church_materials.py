@@ -1,23 +1,24 @@
-"""Schone materialen voor de binnenkant van de kerk: MI_Kalk_Binnen en MI_Zandsteen_Binnen (2026-12-01).
+"""Schone materialen voor de binnenkant van de kerk: kalk, zandsteen, plavuizen en zerken (2026-12-01).
 
   py "<pad>/setup_church_materials.py"      (voor het importeren van SM_Kerk_Hattem_Hol: de import koppelt op naam)
 
-Het zijn kopieën van MI_Kalk en MI_Zandsteen zonder verwering (geen vuil, mos of vocht: dat is voor buiten) en met een
-eigen tint. De gewone materialen en de andere gebouwen veranderen niet. Bestaan ze al, dan worden alleen de waarden
-opnieuw gezet.
-MI_Kalk_Binnen krijgt eigen texturen (Tools/Textures/gen_kalk_binnen.py): de gewone Kalk is een scan van kapotte
-pleister. Zonder die texturen stopt het script voordat er iets verandert. Logregels: [EW] kerkmat: ...
+Het zijn kopieën van MI_Kalk of MI_Zandsteen zonder verwering (geen vuil, mos of vocht: dat is voor buiten), met eigen
+texturen en een eigen tint. De gewone materialen en de andere gebouwen veranderen niet. Bestaan ze al, dan worden alleen
+de waarden opnieuw gezet. Texturen: Tools/Textures/gen_kalk_binnen.py en gen_kerk_binnen.py; ontbreekt er een, dan stopt
+het script voordat er iets verandert. Logregels: [EW] kerkmat: ...
 """
 from pathlib import Path
 
 import unreal
 
-SRC = Path(__file__).resolve().parents[2] / "Art/Textures/Era1500/Kalk_Binnen"
-TEX_DIR = "/Game/Exoworld/Era1500/Textures/Kalk_Binnen"
-TILE_M = 3.0
+SRC = Path(__file__).resolve().parents[2] / "Art/Textures/Era1500"
+TEX_DIR = "/Game/Exoworld/Era1500/Textures"
 DIR = "/Game/Exoworld/Era1500/Materials"
-# naam -> (kopie van, tint-factor op de bestaande tint)
-MATERIALS = {"MI_Kalk_Binnen": ("MI_Kalk", (1.0, 1.0, 1.0)), "MI_Zandsteen_Binnen": ("MI_Zandsteen", (1.0, 1.0, 1.0))}
+# naam -> (kopie van, texturen, tegelmaat in m, tint (de kleur zit al in de textuur))
+MATERIALS = {"MI_Kalk_Binnen": ("MI_Kalk", "Kalk_Binnen", 3.0, (1.0, 1.0, 1.0)),
+             "MI_Zandsteen_Binnen": ("MI_Zandsteen", "Steen_Binnen", 2.0, (1.0, 1.0, 1.0)),
+             "MI_Plavuizen_Binnen": ("MI_Zandsteen", "Plavuizen_Binnen", 2.2, (1.0, 1.0, 1.0)),
+             "MI_Zerk_Binnen": ("MI_Zandsteen", "Steen_Binnen", 2.0, (0.42, 0.45, 0.50))}
 OFF = ("Verwering", "Verwering_Vuil", "Verwering_Mos", "Verwering_Roet", "Verwering_Vocht")
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 
@@ -26,15 +27,15 @@ def log(m):
     unreal.log_warning(f"[EW] kerkmat: {m}")
 
 
-def import_texture(key):
+def import_texture(folder, key):
     """Textuur importeren met dezelfde instellingen als setup_building_materials.py."""
     task = unreal.AssetImportTask()
-    task.filename, task.destination_path = str(SRC / f"T_Kalk_Binnen_{key}.png"), TEX_DIR
+    task.filename, task.destination_path = str(SRC / folder / f"T_{folder}_{key}.png"), f"{TEX_DIR}/{folder}"
     task.automated, task.replace_existing, task.save = True, True, False
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    tex = eal.load_asset(f"{TEX_DIR}/T_Kalk_Binnen_{key}")
+    tex = eal.load_asset(f"{TEX_DIR}/{folder}/T_{folder}_{key}")
     if not tex:
-        raise RuntimeError(f"textuur {key} niet geimporteerd")
+        raise RuntimeError(f"textuur {folder} {key} niet geimporteerd")
     if key != "D":
         tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP if key == "N"
                                 else unreal.TextureCompressionSettings.TC_MASKS)
@@ -44,11 +45,12 @@ def import_texture(key):
 
 
 def main():
-    missing = [k for k in ("D", "N", "ARM") if not (SRC / f"T_Kalk_Binnen_{k}.png").exists()]
+    folders = sorted({f for _, f, _, _ in MATERIALS.values()})
+    missing = [f"{f}_{k}" for f in folders for k in ("D", "N", "ARM") if not (SRC / f / f"T_{f}_{k}.png").exists()]
     if missing:
-        raise RuntimeError(f"texturen {missing} ontbreken in {SRC}: eerst gen_kalk_binnen.py; niets veranderd")
-    tex = {k: import_texture(k) for k in ("D", "N", "ARM")}
-    for name, (source, tint) in MATERIALS.items():
+        raise RuntimeError(f"texturen {missing} ontbreken in {SRC}: eerst de gen-scripts; niets veranderd")
+    tex = {f: {k: import_texture(f, k) for k in ("D", "N", "ARM")} for f in folders}
+    for name, (source, folder, tile, tint) in MATERIALS.items():
         src = eal.load_asset(f"{DIR}/{source}")
         if not src:
             raise RuntimeError(f"{source} ontbreekt")
@@ -59,18 +61,14 @@ def main():
         mel.set_material_instance_static_switch_parameter_value(mi, "GebruikVerwering", False)
         for prm in OFF:
             mel.set_material_instance_scalar_parameter_value(mi, prm, 0.0)
-        base = mel.get_material_instance_vector_parameter_value(src, "Tint")
-        mel.set_material_instance_vector_parameter_value(
-            mi, "Tint", unreal.LinearColor(base.r * tint[0], base.g * tint[1], base.b * tint[2], 1.0))
+        base = unreal.LinearColor(*tint, 1.0)
+        mel.set_material_instance_vector_parameter_value(mi, "Tint", base)
         mel.set_material_instance_scalar_parameter_value(mi, "Diepte", 0.0)          # geen reliëf van de oude textuur
         mel.set_material_instance_scalar_parameter_value(mi, "Variatie", 0.25)       # minder vlekken dan buiten
-        if name == "MI_Kalk_Binnen":
-            for prm, key in (("Kleur", "D"), ("Normal", "N"), ("ARM", "ARM")):
-                mel.set_material_instance_texture_parameter_value(mi, prm, tex[key])
-            for prm, value in (("TegelX", TILE_M), ("TegelY", TILE_M), ("Ruwheid", 1.0)):
-                mel.set_material_instance_scalar_parameter_value(mi, prm, value)
-            base = unreal.LinearColor(1.0, 1.0, 1.0, 1.0)                              # de kleur zit al in de textuur
-            mel.set_material_instance_vector_parameter_value(mi, "Tint", base)
+        for prm, key in (("Kleur", "D"), ("Normal", "N"), ("ARM", "ARM")):
+            mel.set_material_instance_texture_parameter_value(mi, prm, tex[folder][key])
+        for prm, value in (("TegelX", tile), ("TegelY", tile), ("Ruwheid", 1.0)):
+            mel.set_material_instance_scalar_parameter_value(mi, prm, value)
         mel.update_material_instance(mi)
         ok = eal.save_loaded_asset(mi, only_if_is_dirty=False)
         sw = mel.get_material_instance_static_switch_parameter_value(mi, "GebruikVerwering")

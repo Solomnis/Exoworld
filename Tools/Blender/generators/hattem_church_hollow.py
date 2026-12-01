@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hattem_church as hc  # noqa: E402
 import church_interior_test as plan  # noqa: E402
 import church_vaults as cv  # noqa: E402
+import church_floor as cf  # noqa: E402
 
 hw, STONE, OAK, IRON = hc.hw, hc.STONE, hc.OAK, hc.IRON
 NAME = "SM_Kerk_Hattem_Hol"
@@ -44,6 +45,8 @@ PASSAGES = [((C["u0"], C["vc"]), (1, 0), 2 * (C["r"] - W) - 1.4, 5.0, W + 0.15, 
             ((9.3, C["vc"] - C["r"]), (0, -1), 2.6, 2.4, W + 0.15, -W - 0.15)]                     # koor - zuidkapel
 
 STEEN = "MI_Zandsteen_Binnen"     # schoon zandsteen zonder verwering en zonder afgeschuinde randjes (veel driehoeken)
+PLAVUIS = "MI_Plavuizen_Binnen"
+ZERK = "MI_Zerk_Binnen"
 WINDOWS = []                                        # (punt, normaal, breedte, begin van de boog, soort) voor de gewelfcontrole
 
 
@@ -90,6 +93,19 @@ def make_vaults(fixed_depth=None):
 
 
 VAULTS = make_vaults()
+
+
+PILLARS = [(N["u0"] + plan.BAY * i, v) for v in (N["cs"] + W / 2, N["cn"] - W / 2) for i in range(1, hc.BAYS)]
+# zerken per gebied (u0, u1, v0, v1, kans ❓); vrij: achter de deur en de plek van het hoofdaltaar in het koor
+SLAB_AREAS = [(U0, U1, N["cs"] + W, N["cn"] - W, 0.55), (U0, U1, N["vs"] + W, N["cs"], 0.4), (U0, U1, N["cn"], N["vn"] - W, 0.4),
+              (C["u0"] + W, 21.0, C["vc"] - C["r"] + W, C["vc"] + C["r"] - W, 0.4),
+              (*NC_IN, 0.35), (SC["u0"] + W, 16.0, SC["vc"] - SC["r"] + W, SC["vc"] + SC["r"] - W, 0.35)]
+SLAB_FREE = [(plan.DOOR_U - 1.3, plan.DOOR_U + 1.3, N["vs"], N["vs"] + W + 1.2)]
+SLABS = cf.layout(SLAB_AREAS, PILLARS, plan.PILLAR, SLAB_FREE)
+
+
+def in_room(u, v):
+    return any(a <= u <= b and c <= v <= d for a, b, c, d, _ in SLAB_AREAS)
 
 
 class OnlyStone:
@@ -165,11 +181,13 @@ class HollowOpenings(hc.Openings):
                 (-0.2, -0.05, 0.12), (0.2, -0.05, 0.12), (-0.2, 0.26, 0.12), (0.2, 0.26, 0.12), (-0.2, 0.26, -0.05),
                 (0.2, 0.26, -0.05), (-0.08, -0.05, -0.5), (0.08, -0.05, -0.5), (-0.2, -0.05, -0.05), (0.2, -0.05, -0.05))])
         print(f"[EW] gewelven: {len(VAULTS)} kappen, {ribs} ribben, {len(spots)} kraagstenen")
-        z0, z1 = F - 0.08, F + 0.01
-        g.add(STEEN, hc.bm_box(U0 - 0.02, U1 + 0.02, N["vs"] + W - 0.02, N["vn"] - W + 0.02, z0, z1))
+        z0, z1 = F - 0.08, F + 0.006
+        g.add(PLAVUIS, hc.bm_box(U0 - 0.02, U1 + 0.02, N["vs"] + W - 0.02, N["vn"] - W + 0.02, z0, z1))
         for pl in (CHOIR_IN, SC_IN):
-            g.add(STEEN, hc.bm_prism(pl, z0, z1))
-        g.add(STEEN, hc.bm_box(*NC_IN, z0, z1))
+            g.add(PLAVUIS, hc.bm_prism(pl, z0, z1))
+        g.add(PLAVUIS, hc.bm_box(*NC_IN, z0, z1))
+        marks = cf.build(g, SLABS, z1, ZERK, hc.bm_prism)
+        print(f"[EW] zerken: {marks} reliefdelen")
         for p, n, w, _, d0, d1 in PASSAGES:
             f = hc.wall_frame(p, n)
             g.hull(STEEN, [f(t, d, z) for t in (-w / 2, w / 2) for d in (d0, d1) for z in (z0, z1 - 0.005)])
@@ -226,6 +244,9 @@ def patch():
     hw.MAT_RGB[STEEN] = hw.MAT_RGB[STONE]
     hw.BEVEL.setdefault(KALK, 0.0)
     hw.BEVEL.setdefault(STEEN, 0.0)
+    hw.MAT_RGB[PLAVUIS], hw.MAT_RGB[ZERK] = (0.36, 0.2, 0.14), (0.4, 0.4, 0.38)
+    hw.BEVEL.setdefault(PLAVUIS, 0.0)
+    hw.BEVEL.setdefault(ZERK, 0.0)
     plinth = hc.plinth_edge
 
     def plinth_edge(g, a, b, mat=STONE, gaps=(), ucx=True):
@@ -253,7 +274,7 @@ def patch():
             part.ucx[:] = collision(list(part.ucx))
 
         def inside(co, n, mat):                       # kalk binnen: geen mos of opspattend vuil
-            return (0.0, 0.0, 0.0, 0.0) if mat in (KALK, STEEN) else weather(co, n, mat)
+            return (0.0, 0.0, 0.0, 0.0) if mat in (KALK, STEEN, PLAVUIS, ZERK) else weather(co, n, mat)
         return original(part, coll, inside, *args, **kw)
     hw.finish = finish
 
@@ -367,6 +388,8 @@ if __name__ == "__main__":
     hc.build(target)
     cv.check_windows(VAULTS, WINDOWS, W, hc.arch_top)
     cv.check_steps(VAULTS)
+    cf.check(SLABS, PILLARS, plan.PILLAR, in_room)
+    cf.check(SLABS + [(*PILLARS[0], 2.0, 1.0)], PILLARS, plan.PILLAR, in_room)      # controle: moet NIET GOED zijn
     if "--test-oude-fout" in argv:                   # moet NIET GOED geven, anders werkt de traptest niet
         cv.check_steps(make_vaults(fixed_depth=1.5))
     ray_test()
