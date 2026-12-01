@@ -1808,6 +1808,33 @@
         "Niks is zeker.",
         "Niks is als het was."
       ]
+    },
+    "ctx_kerk": {
+      "_algemeen": [
+        "Zit mijn muts recht?",
+        "Uw kleine is flink gegroeid.",
+        "Jasper luidde vroeg vandaag.",
+        "Het is koud tussen die stenen.",
+        "Gaat gij straks nog langs de bakker?",
+        "Stil nou, de koster kijkt.",
+        "Mijn knieën zijn te oud voor die vloer.",
+        "Hoe is het met uw moeder?",
+        "Morgen weer vroeg het land op.",
+        "Het ruikt hier naar was en natte wol.",
+        "Hebt gij die nieuwe kaarsen gezien?",
+        "Blijft gij na afloop nog even?"
+      ]
+    },
+    "antwoord_kerk": {
+      "_algemeen": [
+        "Ssst. Straks.",
+        "Ja, ja.",
+        "Na afloop.",
+        "Goed, dank u.",
+        "Zachtjes, buur.",
+        "Dat zeg ik ook.",
+        "Hm."
+      ]
     }
   }
 }

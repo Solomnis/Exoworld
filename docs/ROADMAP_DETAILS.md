@@ -723,7 +723,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
             (oud:) **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
          e. [ ] **Jasper en kleding:** Jasper heeft nu het uiterlijk van Ada. Mannelijk model en kleding voor koster en pastoor. Kleding
             volgens het onderzoek, ontwerp eerst laten zien. Nieuw MetaHuman-werk kost veel tijd en VRAM: eerst kijken wat kan.
-         f. [ ] **Zacht praten** voor en na de mis, niet erin. Daarna zondagstest (twee runs), dag/nacht, fps en VRAM.
+         f. [~] **Zacht praten (2026-12-02):** `EWChurchChatTime` in `EWFeelingsComponent::MaybeChat`: bij "Mis" voor 9.25,
+            zondag bij "Kerk" 10.5-11.75; daar alleen eigen kerkzinnen (`ctx_kerk`, `antwoord_kerk` in EWZinnenBank.json,
+            12 + 7, met de hand geschreven), ondertitel pas binnen 6 m met "(zacht)". Test zp1 (tempo 30): 11 kerkpraatjes,
+            allemaal voor 9.25 (laatste 9.23), geen tijdens de mis. zp2: na de mis gaan de meesten naar huis; alleen
+            koster en koopman praatten nog. Verfijnen: antwoord past soms niet ("Hebt gij de kaarsen gezien?" / "Dat zeg
+            ik ook."); smid en knecht werken op zondag. **Nog te doen:** zondagstest twee runs, dag/nacht, fps en VRAM.
+            (oud:) **Zacht praten** voor en na de mis, niet erin. Daarna zondagstest (twee runs), dag/nacht, fps en VRAM.
          Geen nagemaakte sacramentele teksten; terugdraaien uit tijdens de mis (`KERK_HINTS.md`, ❓). Profielen:
          `docs/design/personages/JASPER_EN_DE_PASTOOR.md` (voorstel). a-d kunnen zonder de profielen; e wacht op akkoord.
       6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na

@@ -1267,6 +1267,23 @@ FString UEWFeelingsComponent::PickReply() const
 	return Lines && Lines->Num() ? (*Lines)[FMath::RandRange(0, Lines->Num() - 1)] : FString();
 }
 
+// Zacht praten in de kerk (2026-12-02, blok 1.4 f): niet tijdens de mis, wel ervoor (bij "Mis" voor 9.25) en
+// erna (zondag "Kerk" 10.5-11.75). Speelwaarden ❓. Daar alleen kerkzinnen, ondertitel pas binnen 6 m en "(zacht)".
+static bool EWChurchChatTime(const UWorld* World, FName Activity)
+{
+	const UEWTimeWeatherSubsystem* TW = World ? World->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
+	if (!TW)
+	{
+		return false;
+	}
+	const float H = TW->GetTimeOfDay();
+	if (Activity == FName(TEXT("Mis")))
+	{
+		return H < 9.25f;
+	}
+	return Activity == FName(TEXT("Kerk")) && TW->GetWeekday() == 0 && H >= 10.5f && H < 11.75f;
+}
+
 void UEWFeelingsComponent::MaybeChat()
 {
 	UWorld* World = GetWorld();
@@ -1281,12 +1298,14 @@ void UEWFeelingsComponent::MaybeChat()
 		return;
 	}
 	NextChatTime = T + ChatCheckSeconds * FMath::FRandRange(0.7f, 1.3f);
-	auto Free = [T](const UEWFeelingsComponent* F)
+	auto Free = [T, World](const UEWFeelingsComponent* F)
 	{
 		const FEWFeelingActivity* A = F->FindActivity(F->CurrentActivity);
 		const UEWDailyRoutineComponent* R = F->Routine.Get();
 		// op de plek bezig (markt, herberg, werk), niet slapend en niet in de kerk (daar is het stil)
-		return A && !A->bSleep && F->CurrentActivity != FName(TEXT("Kerk")) && F->CurrentActivity != FName(TEXT("Mis")) && R && R->IsDoingActivity() && T >= F->ChatBusyUntil;
+		const bool bChurch = F->CurrentActivity == FName(TEXT("Kerk")) || F->CurrentActivity == FName(TEXT("Mis"));
+		return A && !A->bSleep && (!bChurch || EWChurchChatTime(World, F->CurrentActivity)) && R && R->IsDoingActivity()
+			&& T >= F->ChatBusyUntil;
 	};
 	if (!Free(this) || (Mode < 2 && FMath::FRand() > ChatChance * (1.5f - State.Company)))
 	{
@@ -1314,8 +1333,25 @@ void UEWFeelingsComponent::MaybeChat()
 		Line[0] = FChar::ToUpper(Line[0]);
 	}
 	FString Reply = Other->PickReply();
+	const bool bChurchChat = CurrentActivity == FName(TEXT("Kerk")) || CurrentActivity == FName(TEXT("Mis"));
+	if (bChurchChat)
+	{
+		auto From = [](const TCHAR* Key) -> FString
+		{
+			const TMap<FString, TArray<FString>>* Roles = EWFeelLines::Bank.Find(Key);
+			const TArray<FString>* L = Roles ? Roles->Find(TEXT("_algemeen")) : nullptr;
+			return L && L->Num() ? (*L)[FMath::RandRange(0, L->Num() - 1)] : FString();
+		};
+		const FString A = From(TEXT("ctx_kerk")), B = From(TEXT("antwoord_kerk"));
+		if (A.IsEmpty() || B.IsEmpty())
+		{
+			return;   // geen kerkzinnen: dan liever stil
+		}
+		Line = A;
+		Reply = B;
+	}
 	// klaagt A over een nood (honger, bang, ...), dan reageert B daar soms op (2026-11-26; zinnenbank antwoord_<nood>)
-	if (const TMap<FString, TArray<FString>>* NeedRoles = EWFeelLines::Bank.Find(TEXT("antwoord_") + GetLineKey()))
+	if (const TMap<FString, TArray<FString>>* NeedRoles = bChurchChat ? nullptr : EWFeelLines::Bank.Find(TEXT("antwoord_") + GetLineKey()))
 	{
 		const TArray<FString>* L = NeedRoles->Find(TEXT("_algemeen"));
 		if (L && L->Num() && FMath::FRand() < 0.6f)
@@ -1368,12 +1404,13 @@ void UEWFeelingsComponent::MaybeChat()
 	}
 	// hoorbaar (ondertitel) als de speler in de buurt is, anders alleen "op papier"
 	const APawn* Player = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
-	if (Player && CVarEWNPCBarks.GetValueOnGameThread() && FVector::DistSquared(Player->GetActorLocation(), Here) < FMath::Square(1200.f))
+	if (Player && CVarEWNPCBarks.GetValueOnGameThread() && FVector::DistSquared(Player->GetActorLocation(), Here) < FMath::Square(bChurchChat ? 600.f : 1200.f))
 	{
 		if (UEWSubtitleSubsystem* Subtitles = UEWSubtitleSubsystem::Get(this))
 		{
-			Subtitles->ShowLine(SpeakerName, FText::FromString(Line));
-			Subtitles->ShowLine(Other->SpeakerName, FText::FromString(Reply));
+			const FString Soft = bChurchChat ? TEXT("(zacht) ") : TEXT("");
+			Subtitles->ShowLine(SpeakerName, FText::FromString(Soft + Line));
+			Subtitles->ShowLine(Other->SpeakerName, FText::FromString(Soft + Reply));
 		}
 	}
 	UE_LOG(LogExoworld, Display, TEXT("[EW] praatje %s -> %s: \"%s\" / \"%s\""), *SpeakerName.ToString(), *Other->SpeakerName.ToString(), *Line, *Reply);
