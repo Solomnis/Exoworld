@@ -62,7 +62,8 @@
   Slagboom gaat eerder open. Open slagbomen liggen bij alle drie de poorten naast de
   weg. **Open:** navmesh-hoogte 144 cm tegen NPC 180 cm
   (beginmeting met 144 klaar: 10 vastloopregels bij 3 NPC's in
-  2 runs, geen "geen pad" na de start; proef met 180 staat op de roadmap).
+  2 runs, geen "geen pad" na de start; proef met 180 staat op de roadmap). Herhaling: dezelfde drie NPC's;
+  Tuinvrouw en Dienstmeid op vaste plekken na hun vertrek. **Volgende stap:** die twee plekken van dichtbij bekijken.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

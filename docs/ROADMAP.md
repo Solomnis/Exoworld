@@ -546,6 +546,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       3, Groenteboerin 3), geen pad 0, omweg 2. Aan het eind niemand onderweg met snelheid 0. Eén run per tijdstip, dus
       kleine verschillen kunnen toeval zijn: voor de proef beide tijdstippen nog een keer met 144. Logs lokaal:
       `Saved/Metingen/routes_2026-12-01/`. Deze runs dekken ochtend, nacht, zondag, regen en NPC's dichtbij niet.
+      **Herhaling (zelfde opstelling, 144 cm):** 12 uur vast 4 -> 4, omweg 6 -> 2; 17 uur vast 6 -> 4, omweg 2 -> 1; "geen
+      pad" steeds 0. Dezelfde drie NPC's lopen vast; het aantal omwegen verschilt veel en is dus geen goede maat.
+- [ ] **M** *(2026-12-01, routemeting)* **Vaste vastloopplekken na het vertrek:** Tuinvrouw na het wieden op
+      (13412, 10240, 694), twee runs op 1 cm gelijk, 4 regels per run; Dienstmeid na de kerk (17 uur) op
+      (8364, 4580, 620), 3 regels per run. Ze komen los doordat ze buiten beeld een stap verder worden gezet en daarna een
+      omweg zoeken; met de speler erbij helpt die stap niet. Groenteboerin (17 uur, 3x en 1x): kwam in de herhaling bij
+      haar bed aan, andere run nog bekijken. Eerst fotograferen: botsing, navmesh of werkplek te dicht op iets (❓).
 - [x] **S** *(2026-12-01, slagboom)* Open slagboom bij de Dorppoort nagekeken: **geen fout**. Recht van boven
       (`docs/lookdev/slagboom_open_van_boven.jpg`) ligt hij naast het karrenspoor (punt ~0,5 m ernaast); op een schuine
       foto leek de balk, die 1,15 m boven de grond hangt, over de weg te liggen. Hoenwaard en Dijkpoort ook goed.

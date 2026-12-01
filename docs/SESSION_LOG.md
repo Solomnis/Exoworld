@@ -156,6 +156,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   waarschuwde, was een schaalmodel en geen deur in de huizen.
 - Nieuw `analyze_npc_routes.py` (gecontroleerd met bekende logs: boer 15x en 0x) en beginmeting van de NPC-routes.
   Les: tel ook om hoeveel NPC's het gaat, want één vastzittende NPC geeft elke ~9 s een regel.
+- Routemeting herhaald met dezelfde instellingen: dezelfde drie NPC's lopen vast, omwegen schommelen (6/2, 2/1). Les:
+  herhaal eerst een ongewijzigde meting; zo zie je wat toeval is en wat een vaste fout.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen
