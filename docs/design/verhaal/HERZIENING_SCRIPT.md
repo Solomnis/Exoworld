@@ -1,8 +1,8 @@
 # Herziening van het script - "Twee oevers"
 
-**Stand:** 2026-12-02, fase 1 t/m 5: oordeel over het hele script; HQ01-HQ19 en 11 zijquests (ZQ01-ZQ08, ZQ11, ZQ12
-en ZQ15) zijn herschreven in `SCRIPT_V2.md`, met de besluiten van 2026-12-02 (§7). Akte 5, de epiloog en de andere
-zijquests zijn nog oud. **Nog niet
+**Stand:** 2026-12-02, fase 1 t/m 6: oordeel over het hele script; HQ01-HQ23 en 11 zijquests (ZQ01-ZQ08, ZQ11, ZQ12
+en ZQ15) zijn herschreven in `SCRIPT_V2.md`, met de besluiten van 2026-12-02 (§7). De epiloog en de andere zijquests
+zijn nog oud. **Nog niet
 goedgekeurd.** `SCRIPT.md` blijft het echte script. Bevat spoilers. ❓ = voorstel, aanname of nog na te kijken.
 Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel: er is nog niets gespeeld of ingesproken.
 
@@ -23,7 +23,8 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
 - **Elf zijquests zijn herschreven**, met een duidelijker probleem en meer om te ontdekken. Sommige slotscènes lezen nog
   als een lijst, en een paar details moeten nog worden hersteld (§9.6).
 - **Akte 4 is herschreven** met jouw besluiten (§7, §9.7). Rubens aanbod, Maud, de opnames en het terugdraaien kloppen nu.
-- **Nog open:** voorstel 5 en 6, en de ❓ in §9.
+- **Akte 5 is herschreven** (§9.8). Lalehs 41 tellen passen nu bij besluit 1, en alle eindes tellen zoals HQ01.
+- **Nog open:** voorstel 5 en 6, de epiloog en de ❓ in §9.
 
 ## 2. Wat moet blijven
 | Sterk punt | Waar |
@@ -74,7 +75,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
   doet
   dat precies na. Einde 2 heeft geen ademhaling. Einde 3 begint pas bij veertig. In einde 4 wordt 41 nooit bereikt. Volgens
   VERHAALLIJN §3.5 wordt HQ01 dan niet gewist, maar de speler zal ernaar vragen.
-- **Aanpak:** eerst voorstel 1 in §7 beslissen. Los van die keuze wordt Lalehs tekst veel korter. Vóór het venster vertelt
+- **V2 (fase 6):** opgelost met besluit 1 = B; zie §9.8. **Oorspronkelijke aanpak:** eerst voorstel 1 in §7 beslissen. Los van die keuze wordt Lalehs tekst veel korter. Vóór het venster vertelt
   het team wat het al weet, zodat Laleh niet alles hoeft te horen. Laat haar vooral vragen, luisteren en kiezen. Maak opname
   4, HQ01 en de eindes gelijk. In einde 2 en 3 zegt zij dus ook 39, 40 en 41, met dezelfde ademhaling.
 
@@ -387,7 +388,7 @@ De tabel hieronder is de oorspronkelijke vraag, ter uitleg.
   Karel van Geldrik, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
   niet te lezen en is niet omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
 
-## 9. Verslag: HQ01-HQ19 en zijquests (fase 1 t/m 5)
+## 9. Verslag: HQ01-HQ23 en zijquests (fase 1 t/m 6)
 Deze tabellen gaan over de **huidige** tekst. Niets is gespeeld of hardop geoefend. De zijquests staan in §9.6; daar
 ontbreekt ook de volledige laatste leesronde.
 
@@ -398,6 +399,7 @@ ontbreekt ook de volledige laatste leesronde.
 | Akte 3 (HQ09-HQ15) | 5.422 | **5.792** | +6,8% (hooguit 12%) |
 | Elf zijquests (§9.6) | 2.071 | **2.272** | +9,7% (hooguit 10%) |
 | Akte 4 (HQ16-HQ19, §9.7) | 2.753 | **3.080** | +11,9% (hooguit 12%) |
+| Akte 5 (HQ20-HQ23, §9.8) | 4.947 | **4.893** | -1,1% (niet langer; HQ23 korter) |
 
 ### 9.1 HQ01-HQ08 in het kort
 | Scène | Belangrijkste verandering |
@@ -495,10 +497,8 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
      dus latere informatie mag pas na HQ16 verschijnen.
    - **ZQ14:** voorstel 4 is besloten; kies nog wat `Overname.Bekend` betekent (oplossing A of B).
 
-**Akte 5 en epiloog (HQ20-HQ24):**
-1. **HQ22:** Maryam geeft Berends knoop terug als Hamani het hele verhaal brengt, ook als dat via Yusof gebeurt. De schijf
-   zelf komt niet terug. Bij uitstel blijft de knoop wachten. Laat ook zien of de vervanging in de herfst en winter werkt. Pas
-   op dat het verhaal niet meer dan het oude feit `Banafsheh.Belofte = 2` verandert.
+**Akte 5 en epiloog (HQ20-HQ24):** punt 1, 6 en 7 zijn in fase 6 verwerkt, punt 5 deels (§9.8). Nog open:
+1. **HQ22:** de knoop is terug bij `Banafsheh.Belofte = 2`. Of de vervanging in de winter werkt, blijft open ("Dat zien we dan").
 2. Laat Daryush en Yadgar ieder zelf op Talora's afwezigheid reageren. Als `ZQ19.Uitkomst = 2`, kiest zij 2026. Dan blijkt
    haar "Ik kom terug" tegen Daryush geen eenvoudige waarheid. Geef dat een eerlijk gesprek; de keuze zelf blijft gelijk.
 3. De vraag "Zei Sohrab weleens nee?" hoort nog bij **ZQ17**. Talora mag iets hebben gemist zonder nu zeker te weten wat
@@ -506,11 +506,9 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
 4. Nazdar en Mahrokh hebben na HQ11 wantrouwen. Laat ze in HQ13 en HQ22 eventueel samenwerken zonder verzoening te
    tonen. Laat ook de prijs voor Murad, Yusof, Maryam, Hasan en Talebs broer niet zomaar verdwijnen. Er zijn geen extra
    feiten: pas alleen reacties bij de gekozen route aan. ZQ18 moet blijven werken met Hasans open wens.
-5. Laat het breukgeluid in HQ22 terugkomen. Alleen als de breuk echt sluit, hoort Berend in HQ24 weer normaal. Hij
+5. Berend hoort in HQ22 alles dubbel. Alleen als de breuk echt sluit, hoort Berend in HQ24 weer normaal. Hij
    blijft slecht zien; herstel zijn verkeerde regel. Gebruik het touw, Rubens vingers en de gesloten tulp opnieuw.
-6. De tijd en opname in HQ17 en HQ23 blijven fout tot een besluit over **voorstel 1**. Voorstel 2-6 zijn ook niet uitgevoerd.
-7. Evert zegt in HQ22 nog "u"; maak daar later "gij" van. In ZQ11 is dit opgelost, omdat beiden daar nu niemand aanspreken.
-8. **Wachtende zijquests:**
+6. **Wachtende zijquests:**
    - **ZQ14:** laat HQ21 duidelijk verschil maken tussen alleen kijken en echt overnemen.
    - **ZQ17:** bepaal wat Talora weet en welke keuzes zij nog heeft. Sohrabs antwoord hoort in de quest zelf en vergeven
      hoeft niet (punt 3).
@@ -531,8 +529,8 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
   **Advies:** A. Er is niets aan het effect veranderd.
 
 ### 9.5 Controle en onzekerheid
-Het programma geeft **0 fouten en 51 aandachtspunten**; 110 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
-hieronder gaat over de 28 punten van HQ01-HQ15. De nieuwe punten staan in §9.6 en §9.7. Twee
+Het programma geeft **0 fouten en 55 aandachtspunten**; 98 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
+hieronder gaat over de 28 punten van HQ01-HQ15. De nieuwe punten staan in §9.6-9.8. Twee
 koppen zijn bewust veranderd: S-HQ06-1 en S-ZQ11-A (Latijnse school).
 
 | Aandachtspunten | Beoordeling |
@@ -675,3 +673,30 @@ S-HQ16-4, S-HQ18-1 en S-HQ18-2, die gelijk bleven). Alles vanaf `# AKTE 5` is ge
 Ruben belde. Of Omid merkt dat hij werd overgenomen, en de getuigenregel daarbij, is nog niet vastgelegd. "Dank je" en
 "water" in Talora's taal komen in akte 4 nog niet voor. De Ruben-gedachten in HQ03 en HQ07 bleven zonder prijs, omdat
 hij daar nog geen reisgenoot is. Er was geen volledige leesronde voor elke route, en niets is gespeeld of hardop gelezen.
+
+### 9.8 Fase 6: akte 5
+**Woorden:** HQ20 708 -> 793, HQ21 981 -> 996, HQ22 679 -> 734, HQ23 2.579 -> 2.370 (geteld met koppen en spelregels).
+**Laleh in HQ23:** ~210 woorden bij één onderwerp en einde 1 (was 362-365), 250 als je alle varianten optelt. Bij 3 woorden
+per seconde is dat ruim een minuut; dat mag nu, want het venster rekt de tijd voor iedereen.
+
+**Vergelijking:** anders dan vóór fase 6 zijn alleen S-HQ17-2 (opname 4) en in akte 5: HQ20-1 t/m 3, HQ21-1, HQ21-3,
+HQ22-1, HQ22-2, HQ23-1, HQ23-3, HQ23-4, HQ23-5 en HQ23-7. Alles vanaf `# EPILOOG` is gelijk aan de kopie. Vier nieuwe
+aandachtspunten: Sepideh in HQ20-1 (ook langer), Maryam in HQ22-2 en Ineke in HQ23-1.
+
+| Punt | Wat staat er nu in V2? |
+|---|---|
+| **Besluit 1 (tijd)** | In het venster rekt elke tel, ook voor Laleh; Inekes scherm loopt in echte seconden. Opname 4: "Eén..." 38 seconden ruis, dan "negenendertig. Veertig. Eenenveertig." ademhaling, "Los." Einde 1, 2 en 3 eindigen precies zo, net als HQ01. Einde 4 komt bewust niet verder dan 37 |
+| **Laleh korter** | Het team schrijft vooraf drie regels op een vel en houdt dat tegen het venster. Laleh leest, vraagt en kiest. Na "Ik bén heel erg bang" geen grappen meer; de koekjes en "geen 'of'" blijven |
+| **HQ20** | Tijn bevestigt de kist uit akte 4 en de stop bij de pompkamer; Sepideh heeft de tijd in haar rapport. Maud krijgt het bericht "M.V." voorgelegd en zegt waarom ze alles bewaart. De back-up komt van Sepideh. Hamani zegt "je" tegen Maud |
+| **HQ21** | Melk op het aanrecht. R4: Talora noemt Rubens brief; Hamani kan ook bekennen dat hij zonder vragen naar Ruben luisterde |
+| **HQ22** | Evert zegt "gij", Katrijn stottert, Berend hoort het water dubbel. Maryam geeft de knoop terug als het hele verhaal is verteld |
+
+**Voor de hoofdsessie, VERHAALLIJN:**
+- §6, HQ23: "praat terwijl ze telt; voor haar zijn het 41 tellen, aan deze kant duurt het langer." wordt: "praat terwijl ze
+  telt; in het venster rekt de tijd voor iedereen, ook voor haar. Op de opname en de klok van 12 maart zijn het 41 seconden."
+- Begin (r. 37-38): "dit zijn de 41 seconden die op haar opname ontbreken" wordt: "dit gesprek ontbreekt op haar opname;
+  daar loopt tussen 'Eén' en 'negenendertig' alleen de klok door."
+
+**Zwak of ❓:** het vel met drie regels moet op het scherm in één oogopslag leesbaar zijn. Of de opname 38 seconden ruis heeft
+of stilte, beslist het geluidsontwerp. HQ21-2 en R5 zijn niet veranderd. De epiloog (Daryush, Berend in HQ24) is nog oud.
+Er was geen volledige leesronde voor elke route; niets is gespeeld of hardop gelezen.

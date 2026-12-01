@@ -34,8 +34,8 @@ steelt het astrolabium om Laleh weg te halen, vóór haar laatste tel. Maar haar
 eerder loslaat, is de breuk niet meer te stoppen.
 
 Hamani en Talora volgen het spoor, horen wat Laleh echt wist en brengen de waarheid naar haar moeder. In het station
-opent zich een venster naar 12 maart. Laleh blijkt **altijd al** van dat gesprek te hebben geweten: dit zijn de 41
-seconden die op haar opname ontbreken. Zij kiest. Daarna moet Hamani kiezen wat hij met háár keuze doet. De breuk
+opent zich een venster naar 12 maart. Laleh blijkt **altijd al** van dat gesprek te hebben geweten: dit gesprek ontbreekt op haar opname;
+daar loopt tussen 'Eén' en 'negenendertig' alleen de klok door. Zij kiest. Daarna moet Hamani kiezen wat hij met háár keuze doet. De breuk
 sluiten kost zijn magie, en ook het vanzelf verstaan van mensen. Er zijn **vier eindes**, met gevolgen in 1535 en 2026.
 
 **De zin waar alles om draait** staat in de achterkant van het astrolabium gekrast:
@@ -414,7 +414,7 @@ Voor elke hoofdquest staan de scènenummers in `SCRIPT.md` (bijvoorbeeld S-HQ03-
   kunnen twee steunpunten ontstaan. Talora geeft aan waar ze wil staan als de breuk sluit.
 - **HQ23 Twee oevers.** Ruben sluit zich op in het Veerhuis. Eerst kun je beide lijnen veilig rustig maken, dan luisteren
   en daarna kiezen. Het gevecht draait om **tijd geven, loslaten, bewijs en stoppen**. Het venster gaat open. Laleh
-  praat terwijl ze telt; voor haar zijn het 41 tellen, aan deze kant duurt het langer.
+  praat terwijl ze telt; in het venster rekt de tijd voor iedereen, ook voor haar. Op de opname en de klok van 12 maart zijn het 41 seconden (besluit gebruiker 2026-12-02).
 
 ### Epiloog
 - **HQ24 Wat blijft.** Een korte speelbare afloop in 1535 **en** 2026, met gevolgen van schuur, akte, getuigen, Ruben,
