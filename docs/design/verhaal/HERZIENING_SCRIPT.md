@@ -1,7 +1,8 @@
 # Herziening van het script - "Twee oevers"
 
-**Stand:** 2026-12-01, fase 1 t/m 4: oordeel over het hele script; HQ01-HQ15 en 11 zijquests (ZQ01-ZQ08, ZQ11, ZQ12
-en ZQ15) zijn herschreven in `SCRIPT_V2.md`. Akte 4 en 5 en de andere zijquests wachten op de gebruiker. **Nog niet
+**Stand:** 2026-12-02, fase 1 t/m 5: oordeel over het hele script; HQ01-HQ19 en 11 zijquests (ZQ01-ZQ08, ZQ11, ZQ12
+en ZQ15) zijn herschreven in `SCRIPT_V2.md`, met de besluiten van 2026-12-02 (§7). Akte 5, de epiloog en de andere
+zijquests zijn nog oud. **Nog niet
 goedgekeurd.** `SCRIPT.md` blijft het echte script. Bevat spoilers. ❓ = voorstel, aanname of nog na te kijken.
 Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel: er is nog niets gespeeld of ingesproken.
 
@@ -21,7 +22,8 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
   veranderd. Details staan in §9.
 - **Elf zijquests zijn herschreven**, met een duidelijker probleem en meer om te ontdekken. Sommige slotscènes lezen nog
   als een lijst, en een paar details moeten nog worden hersteld (§9.6).
-- **Jij beslist:** vooral voorstel 1 tot en met 4 in §7.
+- **Akte 4 is herschreven** met jouw besluiten (§7, §9.7). Rubens aanbod, Maud, de opnames en het terugdraaien kloppen nu.
+- **Nog open:** voorstel 5 en 6, en de ❓ in §9.
 
 ## 2. Wat moet blijven
 | Sterk punt | Waar |
@@ -79,10 +81,10 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 ### 3.2 Belangrijke gaten in oorzaak en gevolg
 | # | Wat klopt niet? | Waarom stoort het? | Aanpak |
 |---|---|---|---|
-| A | **S-HQ19-3:** Ruben doet Talora een ingewikkeld voorstel bij de pompkamer, zonder Hamani. Volgens VERHAALLIJN §3.4 praten zij dan langzaam, met gebaren en omwegen. Als Sepideh vertaalt, weet die het ook en kan ze bellen. Verder zijn Talora en Sepideh volgens S-HQ19-1 al **in K**, maar "komen" ze in S-HQ19-3 's ochtends pas in K "aan" | Het bewijs van haar eerlijkheid steunt op een gesprek dat niet kan | Geef haar een geschreven aanbod dat zij pas 's ochtends met Sepideh begrijpt, of kies voorstel 3. Haar weigering blijft |
-| B | **S-HQ10-4, S-HQ16-3 t/m S-HQ19-1:** Hamani belooft: "Als ik met iemand reis, luister ik niet." Toch horen we Nazdar en Ruben, ook als ze met hem meereizen | De speler verbreekt de belofte, maar niemand merkt het. Dat maakt ook Talora's uitzondering minder bijzonder | Alle aanwijzingen over Ruben worden zichtbaar. Voor de gedachten: voorstel 2 |
-| C | **S-HQ20-1 t/m 3:** Ruben gebruikt het netwerk van Maud. Nergens zie je hoe hij haar kent of betaalt. De ongeknipte opname staat bij haar, zonder uitleg | Toeval geeft het bewijs | Laat in HQ16-HQ17 een duur onderdeel zonder papieren aankomen. Maud bewaart zendingen en bestanden om zichzelf te beschermen. Dat staat al vast |
-| D | **Laleh sterft in Hadem, maar haar opnames liggen bij Shekaf** (S-HQ17). Bij opname 1 staat geen datum of plaats. Als zij die op 12 maart bij Shekaf maakte, kon zij om 18.41 uur niet in Hadem zijn. Het script zegt ook niet waarom opname 3 en 4 bij Zuid liggen | Plaats, datum en kopie zijn onduidelijk | Geef opname 1 en 2 een vroegere datum. Laat opname 3 en 4 automatisch naar Zuid gaan als kopie. Geef aan van welke plaats de kloktijd is |
+| A | **S-HQ19-3:** Ruben doet Talora een ingewikkeld voorstel bij de pompkamer, zonder Hamani. Volgens VERHAALLIJN §3.4 praten zij dan langzaam, met gebaren en omwegen. Als Sepideh vertaalt, weet die het ook en kan ze bellen. Verder zijn Talora en Sepideh volgens S-HQ19-1 al **in K**, maar "komen" ze in S-HQ19-3 's ochtends pas in K "aan" | Het bewijs van haar eerlijkheid steunt op een gesprek dat niet kan | **V2:** een uitgeprint aanbod onder de deur; Sepideh leest het 's ochtends voor en weet het dus ook. Haar weigering blijft |
+| B | **S-HQ10-4, S-HQ16-3 t/m S-HQ19-1:** Hamani belooft: "Als ik met iemand reis, luister ik niet." Toch horen we Nazdar en Ruben, ook als ze met hem meereizen | De speler verbreekt de belofte, maar niemand merkt het. Dat maakt ook Talora's uitzondering minder bijzonder | **V2:** Rubens tellen is ook zichtbaar. Luisteren zonder vragen mag, maar kost vertrouwen (besluit 2) |
+| C | **S-HQ20-1 t/m 3:** Ruben gebruikt het netwerk van Maud. Nergens zie je hoe hij haar kent of betaalt. De ongeknipte opname staat bij haar, zonder uitleg | Toeval geeft het bewijs | Laat in HQ16-HQ17 een duur onderdeel zonder papieren aankomen. Maud bewaart zendingen en bestanden om zichzelf te beschermen. Dat staat al vast. **V2:** Tijns kist zonder pakbon (HQ16-3), "M.V.: rest na levering" (HQ17-2); Sepideh bewaart een ruwe kopie |
+| D | **Laleh sterft in Hadem, maar haar opnames liggen bij Shekaf** (S-HQ17). Bij opname 1 staat geen datum of plaats. Als zij die op 12 maart bij Shekaf maakte, kon zij om 18.41 uur niet in Hadem zijn. Het script zegt ook niet waarom opname 3 en 4 bij Zuid liggen | Plaats, datum en kopie zijn onduidelijk | Geef opname 1 en 2 een vroegere datum. Laat opname 3 en 4 automatisch naar Zuid gaan als kopie. Geef aan van welke plaats de kloktijd is. **V2:** opname 1-2 zijn van oktober vorig jaar in de kloof; 3-4 gingen op 12 maart vanzelf naar Zuid, met de tijd van Hadem |
 | E | **S-HQ07-2:** uit een tekening en "twee legers" volgen direct het instrument en 1535. Dat het instrument in 2026 weg is, weten ze zonder zichtbaar bewijs | De belangrijkste aanwijzing lijkt geluk | **V2:** een breuklijn van 12 maart past op een oudere tekening. 1535 blijft een eerlijke aanname |
 | F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwaldor terug over de Ielse? | Hamani weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwaldor heen" |
 | G | **HQ02 begint op 13 maart**, maar gaat zonder tijdsprong over in 21 maart. Hamani zegt wel dat het negen dagen geleden is | Het klopt niet en zijn oefentijd lijkt één ochtend | **V2:** "Acht dagen later" in S-HQ02-3 |
@@ -307,7 +309,18 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 
 **Na akte 3:** de aandachtspunten voor akte 4, akte 5 en de epiloog staan in §9.4.
 
-## 7. Voorstellen die vaste feiten zouden veranderen (niet uitgevoerd)
+## 7. Voorstellen die vaste feiten zouden veranderen
+**Besloten op 2026-12-02** (`DECISIONS.md`):
+- **1 = B:** iedereen in het venster beleeft meer tijd; op de opname blijft het 41 seconden. Lalehs tekst wordt ~200
+  woorden. Pas in akte 5 uit te voeren (HQ23).
+- **2 = anders dan het advies:** Hamani mag naar reisgenoten luisteren, maar zonder toestemming kost het vertrouwen.
+  Talora's grens blijft absoluut; HQ18 blijft haar enige toestemming.
+- **3 = ja:** het aanbod komt op papier en Talora leest het 's ochtends met Sepideh (uitgevoerd in S-HQ19-3).
+- **4 = ja:** overnemen kan overal, behalve op een paar belangrijke momenten, en nooit bij Talora. De verbinding wordt
+  zwakker met afstand; er is voorlopig geen tijdslimiet.
+- **Ook:** terugdraaien tot 30 seconden; persoonlijke momenten en grote keuzes nooit. Voorstel 5 en 6 zijn **nog open**.
+
+De tabel hieronder is de oorspronkelijke vraag, ter uitleg.
 | # | Vraag aan gebruiker ❓ | Voordeel | Nadeel of gevolg |
 |---|---|---|---|
 | **1** | **Hoe werkt de tijd in het venster?** **A (geen nieuwe regel):** het gesprek past in echt 41 seconden; Laleh krijgt hooguit 110-120 woorden, met de getallen erbij. Telt ze alles hardop, dan zijn dat er nog minder. **B:** iedereen **in het venster**, ook Laleh, beleeft meer tijd. Buiten haar ruimte en op de opname gaan er precies 41 seconden voorbij. In beide gevallen vervangt het gat ook "Eén, twee" op opname 4 | A klopt het meest met de vaste regel en is heel spannend. B laat emotie toe en geeft een reden dat Laleh iedereen gewoon kan horen | A: bijna alles uit S-HQ23-4 moet korter of vooraf. B verandert de regel "voor haar zijn het 41 tellen" en past nu nog niet bij GV16. **Advies:** B, maar het gesprek toch sterk inkorten tot ongeveer 200 woorden. Zo duurt het niet te lang |
@@ -374,7 +387,7 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
   Karel van Geldrik, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
   niet te lezen en is niet omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
 
-## 9. Verslag: HQ01-HQ15 en zijquests (fase 1 t/m 4)
+## 9. Verslag: HQ01-HQ19 en zijquests (fase 1 t/m 5)
 Deze tabellen gaan over de **huidige** tekst. Niets is gespeeld of hardop geoefend. De zijquests staan in §9.6; daar
 ontbreekt ook de volledige laatste leesronde.
 
@@ -384,6 +397,7 @@ ontbreekt ook de volledige laatste leesronde.
 | Akte 2 (HQ06-HQ08) | 1.618 | **1.995** | HQ08 kreeg in fase 3 207 woorden extra (hooguit ~250) |
 | Akte 3 (HQ09-HQ15) | 5.422 | **5.792** | +6,8% (hooguit 12%) |
 | Elf zijquests (§9.6) | 2.071 | **2.272** | +9,7% (hooguit 10%) |
+| Akte 4 (HQ16-HQ19, §9.7) | 2.753 | **3.080** | +11,9% (hooguit 12%) |
 
 ### 9.1 HQ01-HQ08 in het kort
 | Scène | Belangrijkste verandering |
@@ -470,26 +484,16 @@ Vooral **de knoop als onderpand** en **de verloren nachtbeurt** vragen een uitbe
 er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nieuwe questfeiten.
 
 ### 9.4 Wat later moet kloppen
-**Akte 4 (HQ16-HQ19):**
-1. Talora weet dat verstaan ongeveer tot dertien passen werkt. Zij merkt in 2026 dus direct wanneer vertaling wegvalt.
-   Gebruik "water", "wacht" en "dank je" vóór S-HQ20-4. In de oude tekst van die scène is "wacht" een woord uit **hun** reisboekje.
-2. Laat haar satellietkaart (S-HQ16-1) haar aan het bewegende licht doen denken, zonder een lange uitleg. Zij weet niet
-   zeker of dat hetzelfde was. "Wie woont er stroomafwaarts?" volgt goed op haar vraag in HQ15.
-3. Talora's werkboek met **491** en haar gemiste beurt reizen mee. In HQ16 mag zij niet alleen blij en nieuwsgierig zijn.
-4. Rubens kastje werkt pas binnen een handbreedte. De meting van acht seconden (HQ16) komt uit stationapparatuur of de
-   splinter. Het kastje kan niemand volgen; in HQ19-HQ20 blijven gewone sporen nodig. Laat Rubens tellen steeds zien.
-5. Voorstel 2 blijft open: bestaande gedachten van Nazdar, Ruben en Niko zijn gelijk. Nazdars angst is nu zichtbaar.
-   Hamani noemt luisteren in HQ12 zijn eigen belofte. Talora wijst Ruben in HQ19 af, terwijl zij haar werk voor de reis heeft
-   achtergelaten; dat kan haar weigering sterker maken. De plaats, vertaling en berichten in HQ19 kloppen nog niet (§3.2 A).
-6. Hamani zegt in zijn oude dialoog vanaf HQ16 soms nog "u" (bijvoorbeeld tegen Maud in HQ20). Kies "je" of geef een reden.
-7. **Wachtende zijquests:**
+**Akte 4 (HQ16-HQ19):** punt 1-5 uit fase 3 zijn in fase 5 verwerkt (§9.7). Nog open:
+1. Hamani zegt in de oude dialoog vanaf HQ20 soms nog "u" (bijvoorbeeld tegen Maud). Kies "je" of geef een reden.
+2. **Wachtende zijquests:**
    - **ZQ09:** kies in HQ16 bij elke akte wat er met de kopieën gebeurde, wat Talora doet en wie vertaalt.
    - **ZQ10 en ZQ16:** Omid, Hana en Sepideh hebben in akte 4 een eigen stem en belang nodig. Laat ook zien hoe het met Omid
      gaat als hij in HQ16 gewond raakt. Daar bestaat geen feit voor: zorg dat ZQ10 en ZQ16 in beide gevallen kloppen, of doe
      later een voorstel ❓.
    - **ZQ13:** bepaal wat er op het filmpje staat, wie het kan zien, en wat Noor en Talora weten. De quest kan al vanaf HQ03,
      dus latere informatie mag pas na HQ16 verschijnen.
-   - **ZQ14:** besluit eerst waar overnemen kan (voorstel 4) en wat `Overname.Bekend` betekent (oplossing A of B).
+   - **ZQ14:** voorstel 4 is besloten; kies nog wat `Overname.Bekend` betekent (oplossing A of B).
 
 **Akte 5 en epiloog (HQ20-HQ24):**
 1. **HQ22:** Maryam geeft Berends knoop terug als Hamani het hele verhaal brengt, ook als dat via Yusof gebeurt. De schijf
@@ -527,8 +531,8 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
   **Advies:** A. Er is niets aan het effect veranderd.
 
 ### 9.5 Controle en onzekerheid
-Het programma geeft **0 fouten en 49 aandachtspunten**; 121 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
-hieronder gaat over de 28 punten van HQ01-HQ15. De 21 nieuwe punten en de vergelijking van fase 4 staan in §9.6. Twee
+Het programma geeft **0 fouten en 51 aandachtspunten**; 110 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
+hieronder gaat over de 28 punten van HQ01-HQ15. De nieuwe punten staan in §9.6 en §9.7. Twee
 koppen zijn bewust veranderd: S-HQ06-1 en S-ZQ11-A (Latijnse school).
 
 | Aandachtspunten | Beoordeling |
@@ -652,3 +656,22 @@ een paar regels levert hier het meeste op (**nog niet geschreven**):
 **Niet gedaan door de onderbreking:** er is geen volledige laatste leesronde geweest als redacteur, nieuwe speler en
 stemacteur, en de voor/na-tekst is niet voor elke route nagelopen. Bij het afronden zijn de 11 quests wel met hun tekst in QUESTS
 vergeleken; dat leverde een groot deel van de zwakke punten hierboven op. Niets is gespeeld, hardop gelezen of door een kenner bekeken.
+
+### 9.7 Fase 5: akte 4 en de besluiten
+**Vergelijking:** anders dan vóór fase 5 zijn alleen de kop, de leesregel, S-HQ10-4, S-HQ13-4 en HQ16-HQ19 (behalve
+S-HQ16-4, S-HQ18-1 en S-HQ18-2, die gelijk bleven). Alles vanaf `# AKTE 5` is gelijk aan `SCRIPT.md`; daar stond geen
+"acht tellen". Twee nieuwe aandachtspunten: Sepideh praat mee in S-HQ16-3 en Nazdars regel maakt S-HQ10-4 langer.
+
+| Besluit | Wat staat er nu in V2? |
+|---|---|
+| **Terugdraaien 30 s** | S-HQ13-4: "hooguit ~30 tellen". S-HQ16-3: hooguit dertig tellen; bij deze val zijn het er acht. Zo klopt de kop "Acht seconden te kort" nog. Kop S-HQ13-4 "Acht tellen weg" blijft voor het programma; voorstel ❓: "Een halve minuut weg" |
+| **Luisteren kost vertrouwen** | De leesregel zegt het; bij Ruben min één band per scène ❓ (zonder feitcode, want die zou een fout geven; nog in QUESTS zetten). Nazdar (HQ10-4) en Ruben (HQ16-3, HQ17-2, HQ19-1) reageren zichtbaar. Rubens tellen is ook zonder luisteren te zien |
+| **Aanbod op papier** | Ruben schuift 's nachts een vertaalde brief onder de deur. Sepideh leest hem voor, belt Ruben en zet het in haar rapport. Talora noemt de beurt die ze al liet liggen |
+| **Overnemen** | Kan bij Omid (HQ16-3) en bij een beveiliger (HQ19-4, zwakker op afstand). Nooit bij Talora; HQ18 blijft zonder overname |
+| **Maud en opnames (§3.2 C-D)** | Tijns kist zonder pakbon, een bericht van "M.V." en Sepidehs ruwe kopie. Datum en plaats bij opname 1-2; 3-4 kwamen vanzelf bij Zuid |
+| **Fase 3, punt 1-4** | Talora begint met haar gemiste beurt en 491, ziet de satelliet zonder uitleg, en roept "wacht" als Hamani te ver loopt. Rubens kastje meet alleen binnen een handbreedte; het gat komt van station Zuid en het kastje kan Ruben niet volgen |
+
+**Zwak of ❓:** het verlies aan band staat nog niet in QUESTS. HQ20 (oud) weet nog niet dat Sepideh het aanbod kent en
+Ruben belde. Of Omid merkt dat hij werd overgenomen, en de getuigenregel daarbij, is nog niet vastgelegd. "Dank je" en
+"water" in Talora's taal komen in akte 4 nog niet voor. De Ruben-gedachten in HQ03 en HQ07 bleven zonder prijs, omdat
+hij daar nog geen reisgenoot is. Er was geen volledige leesronde voor elke route, en niets is gespeeld of hardop gelezen.

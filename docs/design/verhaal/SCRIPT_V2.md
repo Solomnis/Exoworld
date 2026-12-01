@@ -1,13 +1,15 @@
 # Exoworld: script - "Twee oevers"
 
-**Stand:** 2026-12-01, herziening. HQ01-HQ15 en ZQ01-ZQ08, ZQ11, ZQ12 en ZQ15 zijn herschreven; de rest is nog de
-oude tekst. **Nog niet goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets ingesproken of gebouwd. Zie
-`HERZIENING_SCRIPT.md`. Hoort bij `VERHAALLIJN.md`, `QUESTS.md` en `GEVECHTEN.md`.
+**Stand:** 2026-12-02, herziening. HQ01-HQ19 en ZQ01-ZQ08, ZQ11, ZQ12 en ZQ15 zijn herschreven, met de besluiten
+van 2026-12-02; de rest is nog de oude tekst. **Nog niet goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets ingesproken
+of gebouwd. Zie `HERZIENING_SCRIPT.md`. Hoort bij `VERHAALLIJN.md`, `QUESTS.md` en `GEVECHTEN.md`.
 
 ## Zo lees je het script
 - `S-HQ03-2` = tweede scène van HQ03. Bij zijquests is **A** de start, **B** de keuze en **C** de afloop.
 - *Cursief* = beeld of handeling. **(GEDACHTE)** is alleen te horen als Hamani **luistert** (10 m). De scène werkt ook
-  zonder. **Talora en vaste reisgenoten hebben geen gedachteregels**, behalve het ene toegestane signaal in S-HQ18-2.
+  zonder. **Talora heeft geen gedachteregels**, behalve het ene toegestane signaal in S-HQ18-2. Luistert Hamani zonder
+  toestemming naar een andere reisgenoot, dan kost dat vertrouwen: de ander merkt het aan hem. Bij Ruben telt dat
+  als min één band (min. 0), hooguit één keer per scène ❓ (nog in QUESTS zetten).
 - **KEUZE** = de speler kiest. `Feit = waarde` wordt daar gezet. **[DIT BLIJFT]** = draait niet terug. Het astrolabium
   staat uit in alle scènes met een relatiemoment (**R1-R6**).
 - **In 1535 in Hadem** zeggen mensen vaak "gij". Berend en Hamani zeggen "je". In het karavaanland hoort iedereen zijn
@@ -853,6 +855,9 @@ knoop van de uitkijk. Ze wil iets zeggen, maar doet dat niet. Nazdar trekt hem m
 **NAZDAR (GEDACHTE):** *Als ze niet waren gekomen, had ik vannacht alleen gerend. Dat hoef ik ze niet te geven. Niet
 vandaag.*
 
+> *Luistert Hamani zonder te vragen, dan ziet Nazdar het aan zijn gezicht. "Kijk niet zo naar me." Ze loopt de rest van
+> de weg voor hem uit.*
+
 → `Verhaal.HQ = 10`
 
 ## HQ11 - De kist van Ester
@@ -1115,7 +1120,7 @@ terugbrengt.
 ### S-HQ13-4 - Acht tellen weg · HQ13 · kleine, veilige binnenplaats **[VERTROUWENSMOMENT - DIT BLIJFT]**
 *Hamani draait aan de koperen ring. De splinter wordt warm. Er rolt een lege kom van tafel.*
 
-> **UITLEG (oefenen of bekijken):** draai hooguit ~8 tellen terug en houd de kom op tafel. Alleen Hamani weet wat er
+> **UITLEG (oefenen of bekijken):** draai terug (hooguit ~30 tellen) en houd de kom op tafel. Alleen Hamani weet wat er
 > gebeurde. **Na de oefening gaat zijn hand van de ring.** Het gesprek hieronder draait nooit terug.
 
 **TALORA:** Waarom hou jij opeens de kom vast?
@@ -1347,58 +1352,69 @@ Banafsheh en Yadgar. De volgende ochtend zegt ze zelf opnieuw ja. Ze stappen sam
 ## HQ16 - Dezelfde poort
 
 ### S-HQ16-1 - Wie woont er stroomafwaarts? · HQ16 · oktober 2026, K en W
-*Dezelfde poort, nu met een winkel, een kraan en een bord. Talora draait de kraan open, kijkt en draait hem weer dicht.*
+*Dezelfde poort, nu met een winkel, een kraan en een bord. Talora draait de kraan open en weer dicht.*
 
 **HAMANI:** Gaat het?
-**TALORA:** Iemand duwt hier water omhoog zonder dat ik hem zie. Wie woont er stroomafwaarts?
-**SEPIDEH:** *(kruipt met een tang onder de leiding vandaan)* Eindelijk! Dat vraagt nooit iemand. Iedereen vraagt naar wifi.
+**TALORA:** Ik heb mijn nachtbeurt gemist. En hier vraagt niemand wiens beurt het is. *(Ze slaat haar werkboek open. Bovenaan
+staat nog 491.)* Iemand duwt dit water omhoog zonder dat ik hem zie. Wie woont er stroomafwaarts?
+**SEPIDEH:** *(kruipt met een tang onder de leiding vandaan)* Eindelijk iemand die dat vraagt. De rest vraagt naar wifi.
 **TALORA:** Is dat ook water?
-**SEPIDEH:** Nee. Daar krijg je alleen ruzie van, dus je kunt het wel vergelijken. *(Veegt haar hand af.)* Sepideh. Ik doe de pompen.
+**SEPIDEH:** Nee. Maar je krijgt er net zo goed ruzie over. Sepideh. Ik doe de pompen.
 **TALORA:** Talora. Ik doe de vragen.
-**SEPIDEH:** Dan krijg je hier minder betaald dan ik, en dat is moeilijk.
 
-*Op een satellietkaart wijst Talora naar een rij stippen.*
+*Op Sepidehs tablet staat een satellietkaart. Talora wijst naar een rij stippen.*
 
-**TALORA:** Daar zijn mijn schachten. Jullie hebben de putten geteld, maar niet de mensen die er water uit krijgen.
+**TALORA:** Daar zijn mijn schachten. Jullie hebben de putten geteld, maar niet de mensen die er water uit krijgen. Wie
+tekende dit?
+**SEPIDEH:** Een satelliet. Een machine die om de aarde draait.
+
+*Talora kijkt omhoog. Dan zet ze een streep onder een oude regel in haar werkboek.*
 
 ### S-HQ16-2 - Wat de akte werd · HQ16 · 2026, W en velden **[GEVOLG VAN S-HQ14-5]**
-- **`Shekaf.Akte = 3`:** *Er groeien bomen langs een smalle stroom.* **OMID:** "Onze buurt kan de afspraken laten zien. Daarna
-  begint de echte ruzie: wie is er deze week aan de beurt?" **TALORA:** "Dat is een goede ruzie. De namen staan er nog."
+- **`Shekaf.Akte = 3`:** *Er groeien bomen langs een smalle stroom.* **OMID:** "Onze buurt
+  kan de afspraken laten zien. Daarna begint de echte ruzie: wie is er deze week aan de beurt?" **TALORA:** "Dat is een
+  goede ruzie. De namen staan er nog."
 - **`Shekaf.Akte = 2`:** *Een dun stroompje en twee advocaten in de schaduw.* **SEPIDEH:** "Er is water. Alleen geen kopie die
   zegt voor wie." **TALORA:** "Dus hebben we Yusof eerst geloofd, toen gebruikt, en daarna niet meer gevraagd."
 - **`Shekaf.Akte = 1`:** *De karavanserai is netjes bewaard, de velden zijn droog.* **OMID:** "De lening is een paar keer
-  terugbetaald. Toen niet meer. Nu praten de mensen over een nieuw begin."
+  terugbetaald. Toen niet meer. Nu praten de mensen over een nieuw begin. Het praten gaat goed. Het begin nog niet."
 - **`Shekaf.Akte = 0`:** *Een leeg kader in de vitrine: "Herkomst onbekend."* **OMID:** "Er is een kopie opgedoken bij een
   handelaar. Zonder herkomst kan ons dorp er weinig mee." **TALORA:** "Niet onbekend. Verzwegen."
 
 ### S-HQ16-3 - Acht seconden te kort · HQ16 · 2026, steiger bij K
-*RUBEN komt aan met een rugzak. Hij is mager geworden. Hij slaat zijn armen om Hamani heen en laat meteen weer los.*
+*RUBEN komt aan met een rugzak en een nieuwe kist. Hij is mager geworden. Hij slaat zijn armen om Hamani heen en laat
+meteen weer los.*
 
-**RUBEN:** Sorry. Ik knuffel nooit mensen uit 1535. Niet als vast beleid, in elk geval. Je leeft nog.
+**RUBEN:** Sorry. Je leeft nog.
 **HAMANI:** Jij ook.
 **RUBEN:** Meestal. *(Ziet Talora.)* En jij bent?
 **TALORA:** Iemand die terugpraat. Talora.
 **RUBEN:** Dan mis ik Laleh nu al een beetje minder. Nee. Dat klonk verkeerd. Meer. Ik mis haar meer.
+**SEPIDEH:** *(tikt op de kist)* Waar is de pakbon?
+**RUBEN:** Onderweg. Net als ik.
 
-*OMID test een steiger. Er kraakt een plank.*
+*Op de kist zit alleen een koerierssticker: TIJN. OMID test een steiger. Er kraakt een plank.*
 
 > **KEUZE**
-> - **Red Omid zonder terugdraaien:** *Hamani of Sepideh roept; Omid springt naar een onderste plank.* Het astrolabium reageert
->   uit zichzelf op het gevaar, maar er wordt niet teruggedraaid. Rubens scherm meet **een korte sprong**.
-> - **Draai het ongeluk terug:** *De steiger breekt. De speler draait hooguit acht tellen terug en redt Omid op tijd.* Niemand anders
->   weet er nog van, maar Rubens meting begint acht seconden te vroeg. *Zag iemand of een camera Hamani's kracht vooraf? Dan geldt
->   de getuigenregel.*
+> - **Red Omid zonder terugdraaien:** *Hamani of Sepideh roept; Omid springt naar een onderste plank.* Of Hamani neemt Omid
+>   even over; daarna kijkt Omid lang naar zijn knieën. Het astrolabium reageert uit
+>   zichzelf op het gevaar, maar er wordt niet teruggedraaid. Rubens scherm meet **een korte sprong**.
+> - **Draai het ongeluk terug:** *De steiger breekt. De speler draait terug (hooguit dertig tellen) en redt Omid op tijd. Bij
+>   deze val is dat ongeveer acht tellen.* Niemand anders weet er nog van, maar station Zuid mist precies die acht seconden.
+>   *Zag iemand of een camera Hamani's kracht vooraf? Dan geldt de getuigenregel.*
 > - **Als je te laat bent:** *Omid valt op een lagere vloer en krijgt verzorging. Hij sterft niet.* Zelfs dan klopt Rubens meting niet.
 
-**RUBEN:** *(staart naar zijn scherm)* Dat kan niet. Acht seconden. Deed jij dat?
-**HAMANI:** Ik kan een klein stukje terugdraaien. Alleen ik weet het achteraf.
+**RUBEN:** *(staart naar zijn scherm, dat aan station Zuid hangt)* Dat kan niet. Hier springt de tijd. Deed jij dat?
+**HAMANI:** Ik kan een stukje terugdraaien. Hooguit een halve minuut. Alleen ik weet het achteraf.
 
 > *Liegen mag, maar Rubens meting is dan nog steeds vreemd. Talora hoort later van Hamani de waarheid. Een leugen hier
 > verlaagt haar vertrouwen niet nog een keer.*
 
-**RUBEN:** Alleen jij. En alleen maar acht. *(Hij lacht te luid.)* Geen idee waarom ik nu al bij acht ben. Eh... mooi. Goed.
-Pauze.
-**RUBEN (GEDACHTE):** *Acht. Acht is genoeg om te weten dat het kan. Eén tegel. Twee tegels. Drie.*
+**RUBEN:** Alleen jij. Een halve minuut. *(Hij lacht te luid. Zijn duim tikt de tegels van de steiger af.)* Eh... mooi.
+Goed. Pauze.
+**RUBEN (GEDACHTE):** *Dertig. Dertig is genoeg om te weten dat het kan. Eén tegel. Twee tegels. Drie.*
+
+> *Luistert Hamani zonder te vragen, dan ziet Ruben hem kijken. "Wat?" Hij gaat aan de andere kant van de steiger staan.*
 
 ### S-HQ16-4 - R3: Een getal zonder antwoord · HQ16 · 2026, dak van K, avond **[R3 - DIT BLIJFT]**
 *De hele stad is verlicht. Talora maakt een aantekening met een balpen. Hamani zit ernaast. Het astrolabium ligt op een
@@ -1429,22 +1445,27 @@ doek, buiten bereik.*
 ## HQ17 - Vier opnames
 
 ### S-HQ17-1 - Koffie, maar dan met modder · HQ17 · 2026, kloof en U
-*SEPIDEH zoekt vier kastjes met data van 12 maart. HANA komt met haar pick-up aan.*
+*SEPIDEH zoekt de kastjes van Lalehs meetnet. In de kloof hangen er twee met Lalehs veldopnames van vorig najaar. HANA
+komt met haar pick-up aan.*
 
 **HANA:** Route één is geblokkeerd. Route twee ook, maar door jouw bestelbus, Sepideh.
 **SEPIDEH:** Dat heet nuttig parkeren.
 **HANA:** Dat heet mijn overgrootmoeders pad.
 **TALORA:** Zara liep anders. *(Wijst.)* Als je bij die rots links gaat...
 **HANA:** Die is in 1984 ingestort. Maar ik vind het fijn dat je meedenkt.
-**TALORA:** Dank je. Een tien. *(Tegen Hamani.)* Iemand heeft een betere kaart dan ik. Ik had dat eerder moeten leren.
+**TALORA:** Dank je. *(Tegen Hamani.)* Iemand heeft een betere kaart dan ik. Ik had dat eerder moeten leren.
 
-> **OPNAME 1 - LALEH:** *"Opname één. Het is kwart over zes, ik heb koffie met modder en ik ben heel gelukkig. Dat eerste was
-> misschien ook gewoon thee. Als onze kaart goed is, kan een dorp zelf zien wat er onder hen gebeurt. Niet pas nadat een
-> bedrijf het heeft gekocht. Ruben, als jij dit transcribeert: zet geen komma achter 'gelukkig'. Laat het dóórlopen."*
+*Hamani loopt met Sepideh vooruit naar het eerste kastje. Na dertien passen verstaan Talora en Hana elkaar nog maar half.
+Talora roept hem iets na. Hamani hoort alleen: "Wacht."*
+
+> **OPNAME 1 - LALEH:** *"Opname één, negen oktober, de kloof bij Shekaf. Het is kwart over zes, ik heb koffie met modder
+> en ik ben heel gelukkig. Dat eerste was misschien ook gewoon thee. Als onze kaart goed is, kan een dorp zelf zien wat er
+> onder hen gebeurt. Niet pas nadat een bedrijf het heeft gekocht. Ruben, als jij dit transcribeert: zet geen komma achter
+> 'gelukkig'. Laat het dóórlopen."*
 >
-> **OPNAME 2 - LALEH:** *"Opname twee. Drie mensen vroegen vandaag of de data geheim moet blijven. Nee. Openbaar
-> maken is geen knop op de laatste dag. Je moet het vanaf het begin zo bouwen. Mijn bazen knikten. Dat is bijna hetzelfde als
-> niet luisteren, maar dan met broodjes."*
+> **OPNAME 2 - LALEH:** *"Opname twee, de dag erna. Drie mensen vroegen vandaag of de data geheim moet blijven. Nee.
+> Openbaar maken is geen knop op de laatste dag. Je moet het vanaf het begin zo bouwen. Mijn bazen knikten. Dat is bijna
+> hetzelfde als niet luisteren, maar dan met broodjes."*
 
 *Ruben lacht bij "broodjes", met natte ogen.*
 
@@ -1452,7 +1473,8 @@ doek, buiten bereik.*
 **RUBEN:** Ze corrigeert me. Dat waren bij ons twee verschillende talen.
 
 ### S-HQ17-2 - Een stilte die geen stilte is · HQ17 · 2026, kamp B
-*Na GV11 ligt een kastje open. Ruben draait aan de laptop. Hij doet een stuk sneller dan de rest.*
+*Na GV11 ligt het kastje van station Zuid open. Het station in Hadem stuurde op 12 maart alles vanzelf hierheen; de tijden
+zijn die van Hadem. Ruben werkt aan de laptop, naast Tijns open kist. Zijn telefoon licht op: "M.V.: rest na levering."*
 
 > **OPNAME 3, GEKNIPT - LALEH:** *"Opname drie. Derde melding van vandaag: als we nog een stap omhoog gaan, **[geluid
 > weg]** ...en dan gaan we naar huis. Echt. Iemand moet de katten eten geven."*
@@ -1463,7 +1485,12 @@ doek, buiten bereik.*
 **TALORA:** De ene stilte klinkt als een schaar. De andere is een gat in de opname.
 **RUBEN:** De apparatuur was beschadigd.
 **TALORA:** Dat zeg je over **allebei**.
+
+*Ruben telt op zijn vingers. Bij opname drie houdt hij zijn linkerhand stil.*
+
 **RUBEN (GEDACHTE):** *Vijf bladeren. Acht knopen in dat koord. Twaalf... Niet op die derde letten.*
+
+> *Luistert Hamani zonder te vragen, dan klapt Ruben de laptop half dicht. "Kijk naar het scherm. Niet naar mij."*
 
 > **KEUZE**
 > - **Vraag Ruben direct:** **RUBEN:** "Ik herinner me dat stuk niet." *Zijn linkerhand ligt op de knop van opname drie.*
@@ -1471,8 +1498,8 @@ doek, buiten bereik.*
 
 **SEPIDEH:** Mijn sensor gaf op 12 maart alarm. Ik dacht dat hij stuk was. Ik heb hem gereset.
 **RUBEN:** Jij kon het niet weten.
-**SEPIDEH:** Dat zeg ik ook tegen mezelf. En toch zet ik het in het rapport. *(Tegen Hamani.)* Anders blijft er een gat dat niemand
-iets kost, behalve de volgende.
+**SEPIDEH:** Dat zeg ik ook tegen mezelf. En toch zet ik het in het rapport. *(Ze steekt een stick in haar station.)* Dat
+bewaart alles ruw. Ik maak een kopie.
 
 *Help je de opname met Ruben te herstellen? → `Ruben.Band` +1. Laat Hamani Talora haar meetplan uitleggen voor de
 volgende proef? → `Talora.Vertrouwen` +1. Liegt hij over eerdere metingen? → `Talora.Vertrouwen` -1 (minimum 0).*
@@ -1525,6 +1552,9 @@ vraagt later nooit of dit nu altijd mag.
 18.41 uur.
 **HAMANI:** Dat is het moment van Laleh.
 **RUBEN:** Als je alleen kon kijken... *(Hij stopt. Talora kijkt hem aan.)* Laat maar. Moe. Ik zeg rare dingen.
+
+*Zijn verbonden hand tikt op de grond, in zevens.*
+
 **RUBEN (GEDACHTE):** *Zeven. Veertien. Eenentwintig. Eerst haar, dan... achtentwintig. Niet nu.*
 **TALORA:** Wat zou er voor jou veranderen, als het kon?
 **RUBEN:** Niets wat ik kan bewijzen. *(Te snel.)* Goedenacht.
@@ -1542,6 +1572,10 @@ als het lab.** Het astrolabium zit in zijn foedraal.*
 **RUBEN:** Wat bedoel je?
 **HAMANI:** Je zei gisteren: "Als je alleen kon kijken." Daarna stopte je.
 **RUBEN (GEDACHTE):** *Eén bloem. Twee bloemen. Drie. Hij weet het. Nee, hij weet het niet. Eerst haar. Dan mag iedereen mij haten.*
+
+> *Heeft Hamani eerder zonder vragen naar hem geluisterd, dan zegt Ruben eerst: "Je hoeft niet in mijn hoofd te kijken. Ik
+> zeg het je zelf." Daarna liegt hij toch.*
+
 **RUBEN:** Ik mis haar, Hamani. Dat is geen plan. Dat is gewoon mijn hele dag. Geef je me die ene nacht?
 
 > **KEUZE [DIT BLIJFT]**
@@ -1550,7 +1584,8 @@ als het lab.** Het astrolabium zit in zijn foedraal.*
 >   `Astrolabium.Gegeven = 2`. Als iedereen slaapt, wisselt hij het foedraal.
 
 ### S-HQ19-2 - De brief die te netjes klopte · HQ19 · 2026, kamp B, ochtend
-*Het foedraal ligt er nog. Leeg. Daarin zit een brief.*
+*Het foedraal ligt er nog. Leeg. Daarin zit een brief. Rubens bus is weg. Zijn kastje ligt op de slaapzak: het
+meet alleen binnen een handbreedte en kan hem niet volgen.*
 
 > **BRIEF VAN RUBEN:**
 > *"Hamani. Ik haal haar daar weg vóór tel eenenveertig. Daarna mag je me een dief noemen. Dat ben ik dan ook.*
@@ -1559,21 +1594,27 @@ als het lab.** Het astrolabium zit in zijn foedraal.*
 > **Extra als `Astrolabium.Gegeven = 1`:** *"Je gaf het aan mij. Dat maakt het erger, en ik heb het toch gedaan."*
 > **Extra als `Astrolabium.Gegeven = 2`:** *"Je zei nee. Dat was een echt nee. Ik heb net gedaan alsof het er niet was."*
 
-**HAMANI:** Hij telde de hele tijd. Ik vroeg het steeds aan de verkeerde kant van het getal.
+*Op zijn rekenpapier staan langs elke rand streepjes, in groepjes van vijf.*
+
+**HAMANI:** Hij telde de hele tijd.
 
 → `Astrolabium.Houder = 2`
 
 ### S-HQ19-3 - Twee dagen zwijgen · HQ19 · 2026, K **[VERTROUWENSMOMENT - DIT BLIJFT]**
-*TALORA en SEPIDEH komen aan. Talora heeft de kopie van haar kaart en een map. Ze wacht niet tot Hamani iets vraagt.*
+*Hamani komt bij de pompkamer in K. TALORA en SEPIDEH zitten al aan de werkbank. Tussen hen ligt een
+uitgeprinte brief. Talora wacht niet tot Hamani iets vraagt.*
 
-**TALORA:** Eerst iets over **mij**. Ruben kwam vannacht langs bij de pompkamer, met de motor nog aan. Hij bood me een
-studieplek aan, met mijn naam op een nieuwe kaart. Ik hoefde alleen twee dagen niets over zijn reis te zeggen. Hij noemde het
-"een kans". Ik zei nee. Hij reed weg en wij zijn meteen hierheen gekomen. Ik wil dat je het van **mij** hoort.
+**TALORA:** Eerst iets over **mij**. Ruben kwam vannacht langs, met de motor nog aan. Hij schoof dit onder de deur.
+**SEPIDEH:** Uit een vertaalprogramma. Ik las het haar vanochtend langzaam voor, met mijn handen erbij.
+**TALORA:** Een studieplek. Mijn naam op een nieuwe kaart. Als ik twee dagen niets tegen jou zeg. Hij noemt het "een kans".
+Ik zeg nee. Voor deze reis heb ik al een beurt laten liggen. Daar leg ik niet nog twee dagen bij. Ik wil dat je het van
+**mij** hoort.
 **HAMANI:** Je had een kaart met je eigen naam kunnen krijgen.
 **TALORA:** Ja. Twee dagen is niet zo lang. Behalve als iemand anders er een heel leven mee kwijtraakt. *(Ademt in.)* Vraag
 gerust of ik je dit vertel om iets van je te krijgen.
 **HAMANI:** Nee. Ik zie wat je hebt laten liggen.
 **TALORA:** *(zacht)* Dank je.
+**SEPIDEH:** Ik heb hem om zes uur gebeld. Zijn telefoon staat uit. Het staat nu in mijn rapport.
 
 > **Daarna vraagt ze hoe Ruben aan het astrolabium kwam. KEUZE**
 > - **Vertel eerlijk of je het gaf of weigerde.** **TALORA:** "Dan weten we wat we volgende keer anders moeten vragen."
@@ -1583,7 +1624,8 @@ gerust of ik je dit vertel om iets van je te krijgen.
 
 *Ze legt de map open. Daarin zitten de overgeschreven Perzische kanttekeningen van Laleh.*
 
-**TALORA:** Deze had ik al. Ik vroeg **Sepideh** of ik Lalehs notities uit het kamp mocht kopiëren. Vroeger mocht ik een kaart inzien tot iemand hem opeens weer dichtdeed. Ik maak nu dus liever een kopie.
+**TALORA:** Deze had ik al. Ik vroeg **Sepideh** of ik Lalehs notities uit het kamp mocht kopiëren. Vroeger mocht ik een
+kaart inzien tot iemand hem opeens weer dichtdeed. Ik maak nu dus liever een kopie.
 **SEPIDEH:** Ik had het scherm al klaarstaan voor ze klaar was met vragen. Goede gewoonte trouwens.
 **HAMANI:** Wat staat er?
 **TALORA:** Genoeg om te zien dat er iets ontbreekt.
@@ -1600,11 +1642,12 @@ gerust of ik je dit vertel om iets van je te krijgen.
 > → `Talora.Reputatie` +1
 >
 > **Andere route:** laat Omid uitleggen wat er mist, ga met Hana mee, wacht of neem de achteruitgang. Dan staat Koens
-> korte melding over Tijn in Sepidehs map.
+> korte melding over Tijn in Sepidehs map. Overnemen kan ook; hoe verder de beveiliger loopt, hoe zwakker het lukt.
 
 **TALORA:** Ik dacht dat flirten hier makkelijk zou zijn. Iedereen kijkt elkaar zo open aan.
 **HANA:** Dat heet kijken. Niet flirten.
-**TALORA:** Dat staat nergens op de borden.
+
+*Talora schrijft het op, onder 491.*
 
 → `Verhaal.HQ = 19`
 
