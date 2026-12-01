@@ -44,16 +44,18 @@ controleren, hardop lezen, spelers laten testen en kenners laten meelezen.
 | **Wetenschap** | Wat wordt gemeten, hoe zeker is het, en wie controleert dat? Klopt oorzaak en gevolg? | Echte kennis en verzonnen techniek scheiden; geen uitlegles |
 | **Sciencefiction** | Wat is het ene vreemde uitgangspunt, wat kost het en wat volgt er logisch uit? | 🧭 Suvin noemt vervreemding en "cognitie" samen de kern van sciencefiction [12]; andere schrijvers denken hier anders over ⚠️. Geen nieuwe regel om een probleem op te lossen |
 | **Sociologie** | Wie heeft macht, geld, aanzien of papieren? Wie betaalt voor deze keuze? Welke regels houden mensen gevangen of beschermen hen? | Systemen geven druk, maar bepalen niet alles; geen groep is "de slechte" |
+| **Politiek** | Wie beslist officieel en wie in het echt? Waar komt die macht vandaan (heer, stad, recht, geld, geloof, kennis, wapens)? Wie mag niet meepraten? Wat kost gehoorzamen, onderhandelen of weigeren? | Geen toespraken of boodschap over de politiek van nu; geen echte politici, partijen of lopende conflicten van nu, ook niet herkenbaar onder een andere naam. Geen staat, partij, volk of geloof is als geheel goed of slecht. Historische bestuurders mogen kloppend genoemd worden, maar krijgen geen verzonnen rol of uitspraken ❓ |
 | **Psychologie** | Wat wil iemand, wat voelt of verbergt iemand en waarom is dit **nu** lastig? Wat ziet iemand verkeerd? | Geen diagnose of therapietaal als dialoog; trauma verklaart niet alles (`WAT_VORMT_EEN_MENS.md`) |
 
-Die gebieden zijn **geen zes lagen uitleg** in één gesprek. Gebruik alleen wat een keuze, beeld, conflict of grap echter maakt.
+Politiek is later toegevoegd door de gebruiker (2026-12-01); de vragen en grenzen daarbij zijn een eigen uitwerking ❓.
+Die gebieden zijn **geen zeven lagen uitleg** in één gesprek. Gebruik alleen wat een keuze, beeld, conflict of grap echter maakt.
 
 ## 4. Onze werkwijze ❓
 1. **Alles lezen** en vastleggen wat vaststaat: gebeurtenissen, regels, keuzes, feiten, grenzen en stemmen.
 2. **Diagnose:** wat werkt al? Waar is een probleem, waarom en wat is het bewijs (scène of regel)? Grote problemen eerst.
 3. **Grote ronde:** oorzaak en gevolg, doelen, keuzes, spanning, rustmomenten, aanwijzingen en uitbetaling.
 4. **Mensenronde:** achtergrond, relaties, tegenstrijdigheden, eigen plannen en groei. Ook voor tegenspelers en bijfiguren.
-5. **Kennisronde:** de zes gebieden van §3; onzekere dingen krijgen ❓ voor een kenner.
+5. **Kennisronde:** de zeven gebieden van §3; onzekere dingen krijgen ❓ voor een kenner.
 6. **Gameronde:** kan de speler het doen, zien of ontdekken? Klopt het met quests, krachten en gevechten?
 7. **Taalronde:** stemmen, subtekst, stiltes, humor en inspreekbaarheid. Schrap uitleg, herhaling en mooie zinnen die niet bij
    de persoon horen. Lees de tekst hardop (een agent kan dit niet echt; een mens moet het later doen).
