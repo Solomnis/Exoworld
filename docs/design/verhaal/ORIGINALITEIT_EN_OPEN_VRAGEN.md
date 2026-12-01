@@ -123,7 +123,7 @@ voornamen en zijn niet afzonderlijk nagezocht. Doe dat vóór uitgave ❓.
 | Een astrolabium dat **waterbeurten meet** bij een mirab | **Aanname/fantasy** | Combinatie van de twee feiten hierboven; niet bewezen voor 1535 |
 | Behruz Esfahani (1409-1474), rekenaar voor Samarkand | **Fantasy** | Eigen personage, past in de tijd |
 | Chaldiran (1514), het besluit van najaar 1534, Ottomanen in Tabriz en Bagdad (1534-1535) | **Feit** | Uit de karavaanlandbestanden (bronnen staan daar) |
-| De reis IJssel-Venetië-Aleppo-Zagros in vijf maanden | **Aanname** | Route uit `KRACHTEN_EN_REGIO.md`; reistijd niet onderzocht |
+| De reis Ielse-Venetië-Aleppo-Zagros in vijf maanden | **Aanname** | Route uit `KRACHTEN_EN_REGIO.md`; reistijd niet onderzocht |
 | Een school bij de kerk van Hadem | **Feit** | `REFERENTIEBOEK_1500.md` §2.1 (stadsrekeningen) |
 | Wederdopers bij Bergklooster (1534) en een sfeer van vervolging | **Feit** | `REFERENTIEBOEK_1500.md` §1 |
 | Aleid en haar familie worden voor dopers aangezien | **Fantasy** | Geen bron voor dopers in Hadem; zij zijn dat ook niet |

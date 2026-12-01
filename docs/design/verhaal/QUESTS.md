@@ -170,7 +170,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ## 3. Hoofdquests
 
 ### HQ01 - De laatste overtocht
-- **Tijd/plek en voorwaarde:** 12 maart 1535; veerstoep aan de IJssel, Dijkpoort, Markt. Start van een nieuw spel.
+- **Tijd/plek en voorwaarde:** 12 maart 1535; veerstoep aan de Ielse, Dijkpoort, Markt. Start van een nieuw spel.
 - **Opdrachtgever/doel:** Berend vraagt Hamani om vóór de avond touw te halen en te helpen met een overtocht.
 - **Stappen:** 1) Kijk rond en praat met Berend. 2) Betaal tol of vraag Gerlach om uitstel. 3) Haal touw bij de markt en kies of
   je terugkomt via de dijk of langs de kade. 4) Roei een rustig stukje. 5) Help bij de golf en houd het touw vast.
@@ -211,7 +211,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Stappen:** 1) Hoor eerst wat er aan de hand is. 2) Vraag iedereen naar haar/zijn wens. 3) Kies één plan met voorbereiding. 4) Laat Aleid de
   keuze bevestigen. 5) Voer het uit. **Dit blijft.**
 - **Keuzes:** **1 - dijkrecht:** vind een oude gewoonte voor mensen buiten de poort en laat Alert die opschrijven. Aleid getuigt **zonder valse naam**.
-  **2 - oversteek:** Berend brengt hen voor zonsopgang over de IJssel. Aleid kiest wie mee wil. **3 - schout kiest:** Hamani doet niets of draagt het aan Alert over. Die laat hen weggaan,
+  **2 - oversteek:** Berend brengt hen voor zonsopgang over de Ielse. Aleid kiest wie mee wil. **3 - schout kiest:** Hamani doet niets of draagt het aan Alert over. Die laat hen weggaan,
   zonder gevangenis, executie of geweld in beeld. Eerder genoemde tegenargumenten blijven hoorbaar; de speler wordt niet als monster neergezet.
 - **Zonder geweld/krachten:** bewijs, een gunst van Gerlach, een omweg of Berends boot. Influisteren (alleen als het past), duwen of overnemen kan een probleem eenvoudiger, maar ook zichtbaarder maken.
 - **Dieren, wapens, gevechten:** GV02 is vermijdbaar; dr:Z11 op afstand; wp:S06, wp:S08 en wp:K09. Geen gevecht tegen vluchtelingen.

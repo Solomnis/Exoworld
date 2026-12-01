@@ -22,7 +22,7 @@ oude tekst. **Nog niet goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets inges
 ## HQ01 - De laatste overtocht
 
 ### S-HQ01-1 - Touw voor de avond · HQ01 · 12 maart 1535, veerstoep, middag
-*Grauw licht op de IJssel. Een platte veerschuit schuurt langs de stoep. BEREND gaat met zijn duim langs een rafelig
+*Grauw licht op de Ielse. Een platte veerschuit schuurt langs de stoep. BEREND gaat met zijn duim langs een rafelig
 meertouw. Hij kijkt er niet naar. HAMANI zit op een paal, met zijn reistas al op zijn rug.*
 
 **BEREND:** Je riem kraakt.
@@ -331,7 +331,7 @@ zijn.
 *Ze wil haar natte schoen uittrekken. Haar vingers krijgen geen grip. Aleid knielt en doet het voor haar. Hille legt
 even haar hand op Aleids haar.*
 
-**WOLTER:** Over de IJssel. Vannacht. Dan om Zwaldor heen. Daar voorbij hebben wij neven.
+**WOLTER:** Over de Ielse. Vannacht. Dan om Zwaldor heen. Daar voorbij hebben wij neven.
 **ALEID:** En hoe heet ik daar?
 **WOLTER:** Griet, net als vorige week. Het is maar een naam.
 **ALEID:** Dan heet gij voortaan Griet.

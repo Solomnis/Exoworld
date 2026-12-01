@@ -84,7 +84,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 | C | **S-HQ20-1 t/m 3:** Ruben gebruikt het netwerk van Maud. Nergens zie je hoe hij haar kent of betaalt. De ongeknipte opname staat bij haar, zonder uitleg | Toeval geeft het bewijs | Laat in HQ16-HQ17 een duur onderdeel zonder papieren aankomen. Maud bewaart zendingen en bestanden om zichzelf te beschermen. Dat staat al vast |
 | D | **Laleh sterft in Hadem, maar haar opnames liggen bij Shekaf** (S-HQ17). Bij opname 1 staat geen datum of plaats. Als zij die op 12 maart bij Shekaf maakte, kon zij om 18.41 uur niet in Hadem zijn. Het script zegt ook niet waarom opname 3 en 4 bij Zuid liggen | Plaats, datum en kopie zijn onduidelijk | Geef opname 1 en 2 een vroegere datum. Laat opname 3 en 4 automatisch naar Zuid gaan als kopie. Geef aan van welke plaats de kloktijd is |
 | E | **S-HQ07-2:** uit een tekening en "twee legers" volgen direct het instrument en 1535. Dat het instrument in 2026 weg is, weten ze zonder zichtbaar bewijs | De belangrijkste aanwijzing lijkt geluk | **V2:** een breuklijn van 12 maart past op een oudere tekening. 1535 blijft een eerlijke aanname |
-| F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwaldor terug over de IJssel? | Hamani weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwaldor heen" |
+| F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwaldor terug over de Ielse? | Hamani weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwaldor heen" |
 | G | **HQ02 begint op 13 maart**, maar gaat zonder tijdsprong over in 21 maart. Hamani zegt wel dat het negen dagen geleden is | Het klopt niet en zijn oefentijd lijkt één ochtend | **V2:** "Acht dagen later" in S-HQ02-3 |
 | H | **S-HQ05-3, uitkomst 3:** de schout doet hetzelfde als op het oude bord, maar nu zijn de namen wel bewaard. Waarom? | Een gevolg zonder oorzaak | **V2:** Hamani vroeg naar de namen. Aleid geeft ze daarna zelf aan Alert |
 | I | **S-HQ01-3:** Berend is bang dat Hamani dood is, terwijl ze al met elkaar praten | Het sterkste moment klopt niet | **V2:** Hamani kan eerst niet praten en Berend kan hem niet goed zien |
@@ -177,16 +177,16 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 ### Politiek
 | Plaats | Officiële macht en echte macht | Belangen, prijs en wie niet meepraat |
 |---|---|---|
-| **Hadem 1535** | Gelre en Habsburg waren twee machten (**feit**). Of Hadem na 1528 Gelders bleef, is ❓. Een raad bestond (**feit**, stadsrekeningen 1460-1487); de precieze rol van schout, raad en Zwaldor in 1535 is ❓. Gerlach heeft in de praktijk de sleutel | Alert wil rust. Gerlach riskeert zijn baan. Berend wil een opvolger; wie daarover mocht beslissen, is ❓. Aleid, Wolter en Hille hebben geen stem in de raad (**fantasy**). Zich verzetten, weggaan of een naam geven kost hun iets |
+| **Hadem 1535** | Geldrik en Habsburg waren twee machten (**feit**). Of Hadem na 1528 Geldriks bleef, is ❓. Een raad bestond (**feit**, stadsrekeningen 1460-1487); de precieze rol van schout, raad en Zwaldor in 1535 is ❓. Gerlach heeft in de praktijk de sleutel | Alert wil rust. Gerlach riskeert zijn baan. Berend wil een opvolger; wie daarover mocht beslissen, is ❓. Aleid, Wolter en Hille hebben geen stem in de raad (**fantasy**). Zich verzetten, weggaan of een naam geven kost hun iets |
 | **Shekaf 1535** | De oorlog en de plaatselijke machten in de Zagros staan in ons onderzoek (`HUIZEN_RANGEN_KLEDING.md` §1.2-1.4). Shekaf, de emir en de akte zijn **fantasy**. In het echt tellen ook waterkennis, papier, geld en wapens | Maryam wil water, Taleb loon voor wachters, Toghan een echt bevel, Ester bewijs en Abdolkarim recht. De velden, de karavaan en het garnizoen kunnen niet alles tegelijk krijgen. Tolregels voor Shekaf zijn niet bekend |
 | **2026** | Het instituut, de geldgever, Ineke, het dorp, het archief en erfgoed beslissen elk over een deel. Dit is **fantasy**; de precieze rechten zijn ❓ | Wie mag stoppen, data delen of erfgoed teruggeven? Een melding kan mensen beschermen, maar ook een baan of privacy kosten. Shokufeh, Sepideh en het dorp mogen niet pas aan het eind meepraten |
 
 - **V2:** de brief uit Zwaldor (nieuw ❓) laat Alert kiezen. Bij het dijkrecht vouwt hij hem dicht en schrijft hij een regel,
   maar de **raad** kan bezwaar maken. Bij keuze 3 stuurt hij hen weg, zodat hij kan schrijven dat ze er niet zijn. Geen
   van beiden geeft een toespraak. De keuzes en uitkomsten blijven gelijk.
-- **Let op:** het plakkaat in `Config/EWGesprekken.json` noemt de keizer "heer van deze landen". Als Hadem Gelders was,
+- **Let op:** het plakkaat in `Config/EWGesprekken.json` noemt de keizer "heer van deze landen". Als Hadem Geldriks was,
   past dat waarschijnlijk niet ❓. De tekst is een vrije navertelling en is niet aangepast. Zoeksamenvattingen
-  noemen een milde houding van Karel van Gelre tegenover dopers, maar ook een maatregel tegen hen in Gronings gebied ⚠️.
+  noemen een milde houding van Karel van Geldrik tegenover dopers, maar ook een maatregel tegen hen in Gronings gebied ⚠️.
   **Dat bewijst niets over Hadem.** De hertog krijgt geen rol of tekst.
 - **Beter:** HQ14 is het sterkste politieke deel. Laat wie kiest eerst zelf zien wie water en wie loon mist. Laat in
   HQ20-HQ21 het instituut en het dorp verschillende dingen vragen, zonder echte partijen, bestuurders of conflicten van nu.
@@ -319,7 +319,7 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 
 ## 8. Nog vragen en controleren
 ### Vragen voor kenners en meelezers
-1. **Hadem:** hoorde de stad in maart 1535 bij Gelre? Wie maakte regels, en wat mochten schout, raad en poortwachter?
+1. **Hadem:** hoorde de stad in maart 1535 bij Geldrik? Wie maakte regels, en wat mochten schout, raad en poortwachter?
 2. **Recht:** gold er een plakkaat voor dopers en voor mensen die onderdak gaven? Mocht Zwaldor Hadem om namen vragen?
 3. **Veer:** wie bepaalde wie mocht varen? Kon een veerman zelf zijn opvolger kiezen?
 4. **School:** betaalde de raad de school echt, en kon een meester zijn plek verliezen door te praten over vreemde zaken?
@@ -371,7 +371,7 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 - **Niet:** de overige onderzoeksdocumenten (zoals wapens en dieren), `STATUS.md`, `SESSION_LOG.md` en de roadmaps zelf
   (alleen een paar zoekresultaten). De bronnen achter ons onderzoek zijn niet opnieuw gelezen.
 - **Internet:** alleen de McGill-pagina over Ulugh Beg is via een ophaalhulp gelezen. Zoekopdrachten over plakkaten, Hadem,
-  Karel van Gelre, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
+  Karel van Geldrik, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
   niet te lezen en is niet omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
 
 ## 9. Verslag: HQ01-HQ15 en zijquests (fase 1 t/m 4)

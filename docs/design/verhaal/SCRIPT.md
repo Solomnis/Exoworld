@@ -21,7 +21,7 @@
 ## HQ01 - De laatste overtocht
 
 ### S-HQ01-1 - Touw voor de avond · HQ01 · 12 maart 1535, veerstoep, middag
-*Grauw licht op de IJssel. Een platte veerschuit schuurt langs de stoep. BEREND voelt met zijn duim aan een rafelig
+*Grauw licht op de Ielse. Een platte veerschuit schuurt langs de stoep. BEREND voelt met zijn duim aan een rafelig
 meertouw. HAMANI zit op een paal, met zijn reistas al op zijn rug.*
 
 **BEREND:** Wie zijn tas omhoudt als hij zit, zit niet. Die wacht.
@@ -249,7 +249,7 @@ Wolter, die nat is en dat van iedereen de schuld vindt.
 **WOLTER:** Waar dan?
 **HAMANI:** Op een plek waar ik niet goed mag wonen. Zeg maar wat je wilt. Ik kan vragen of meehelpen.
 **HILLE:** Ik wil droog zitten. Daarna wil ik gelijk krijgen. In die volgorde.
-**WOLTER:** Over de IJssel. Vannacht. Daar hebben we neven.
+**WOLTER:** Over de Ielse. Vannacht. Daar hebben we neven.
 **ALEID:** Ik wil niet weer met een andere naam slapen. Als ik hier een nacht mag zitten, dan als Aleid Wessels.
 **GERLACH (GEDACHTE):** *Mijn vader liet vroeger altijd mensen binnen. Hij noemde dat geen regel. Hij noemde dat regen.*
 

@@ -94,7 +94,7 @@ Deze regels gelden in alle bestanden. Ze zijn **fantasy** en bewust niet technis
 
 **Waarom hij Shekaf niet meteen via 2026 bereikt:** het astrolabium verdween in 1535 uit Shekaf en is in 2026 nergens
 te vinden. Het anker bij K blijft dicht tot de splinter daar in de buurt is geweest. Hamani moet dus **in 1535 over land
-en zee**. Hij reist van eind maart tot begin september: van de IJssel naar Venetië, dan Aleppo en met een karavaan naar
+en zee**. Hij reist van eind maart tot begin september: van de Ielse naar Venetië, dan Aleppo en met een karavaan naar
 de rand van de Zagros. Deze route en reistijd zijn een **aanname**. De haven en khan krijgen alleen kleine scènes.
 
 ### 3.4 Hoe mensen elkaar verstaan
@@ -284,7 +284,7 @@ Yadgar (uiterlijk en kleding: `../METGEZEL.md`). Ze heeft geen krachten.
 | Personage | Doel / geheim / ontwikkeling | Stem |
 |---|---|---|
 | **Berend**, 67, veerman (1535) | Wil iemand om het veer aan te geven. Geheim: hij ziet slecht en roeit al een jaar op geluid. Leert dat een opvolger zelf moet kiezen | Kort, "jong", schippertaal |
-| **Aleid Wessels**, 34, wever (1535) | Wil met broer Wolter (26) en tante Hille (61) veilig over de IJssel. Geheim: ze leest verboden boeken, maar is geen doper en ook geen rebel. Ze wil niet dat iemand voor haar liegt | Scherp, beleefd |
+| **Aleid Wessels**, 34, wever (1535) | Wil met broer Wolter (26) en tante Hille (61) veilig over de Ielse. Geheim: ze leest verboden boeken, maar is geen doper en ook geen rebel. Ze wil niet dat iemand voor haar liegt | Scherp, beleefd |
 | **Alert Hegeman**, 49, schout (1535) | Wil rust en is bang voor ingrijpen van hogerhand. Geheim: hij hield eerder iemand onterecht vast. Kan een bescherming op papier zetten | Vlak, ambtelijk "gij" |
 | **Gerlach**, 38, poortwachter (bestaat al als rol) | Wil niet kiezen. Geheim: hij laat soms mensen binnen | Mopperend "gij" |
 | **Evert Lamberts**, 54, docent (1535) | Leert Hamani grenzen. Geheim: hij vreest voor zijn baan als hij over de breuk praat. Krijgt in HQ06 als eerste met toestemming een overname | Droog, vragend "gij" |
@@ -576,7 +576,7 @@ de breuk wil helpen beperken. Haar eerste opdracht is: "Ga mensen waarschuwen."
 - **Prijs:** de breuk is **niet meer te stoppen**. Hamani heeft zijn krachten nog, maar ze zijn gevaarlijk en instabiel.
   Laleh leeft, maar is het besluit en het resultaat kwijt waarvoor ze koos. Ze gaat niet bij Ruben wonen en geeft Hamani
   geen dankbare vergeving.
-- **1535:** mensen verlaten de laagste delen bij de IJssel. De oude gegevens zijn steeds verkeerd. In Shekaf wisselen
+- **1535:** mensen verlaten de laagste delen bij de Ielse. De oude gegevens zijn steeds verkeerd. In Shekaf wisselen
   dag en nacht op sommige plekken. Yadgar en Zara brengen mensen weg.
 - **2026:** Hadem en de vallei krijgen noodwegen. Laleh, Shokufeh, Ineke en Sepideh helpen evacueren, maar kunnen de
   oorzaak niet wegnemen.

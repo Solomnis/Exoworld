@@ -51,10 +51,10 @@ rotsgraven en bandieten. Werknaam van de stad: **Shekaf** (Perzisch voor kloof o
 
 ### Historische aanknopingspunten (vóór gebruik controleren en bronnen vastleggen)
 - 1534-1535: oorlog tussen de Ottomanen (Süleyman) en de Safawiden (sjah Tahmasp); Bagdad valt in 1534 in
-  Ottomaanse handen. Net als de IJssel is dit een **grensgebied tussen twee machten**.
-- 1535: Karel V, ook heer van Overijssel, verovert Tunis. Dat geeft een band tussen onze streek en het Middellandse
+  Ottomaanse handen. Net als de Ielse is dit een **grensgebied tussen twee machten**.
+- 1535: Karel V, ook heer van Over-Ielse, verovert Tunis. Dat geeft een band tussen onze streek en het Middellandse
   Zeegebied.
-- Mogelijke reis: IJssel -> Venetië -> Aleppo -> karavaanroute -> het Zagrosgebergte.
+- Mogelijke reis: Ielse -> Venetië -> Aleppo -> karavaanroute -> het Zagrosgebergte.
 - Perzië, Egypte en de Levant zijn verschillende culturen. Kies één samenhangende streek; andere invloeden komen mee
   met reizigers en handel. Rovers krijgen een reden (oorlog, honger, tol, ontslagen soldaten) en komen uit meerdere
   groepen. Bewoners zijn volwaardige personages, geen decor of standaardvijanden.
