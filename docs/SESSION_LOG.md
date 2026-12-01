@@ -165,6 +165,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Holle kerk in Unreal: dezelfde looproutes en muurtests als bij de eerste proefkerk (afwijking minder dan 1 cm).
+  Nieuwe bestanden in Content: alleen `SM_Kerk_Hattem_Hol` (Shared/Debug) en `L_Test_Kerk_Hol`.
 - Holle kerk: eigen script dat `hattem_church.build()` gebruikt en alleen in het eigen proces onderdelen vervangt; de
   toevalsgetallen worden in dezelfde volgorde gebruikt, zodat de buitenkant gelijk blijft. De stralentest vond een gat
   boven het dak van de zijbeuk (koor is breder dan het hoge schip). Een balk in de doorgang koor-zuidkapel (oude plint,

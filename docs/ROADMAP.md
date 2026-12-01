@@ -592,8 +592,16 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          bogen, vensters van binnen open, triomfboog, kapellen en een open zuidportaal; plafonds nog vlak, toren dicht.
          373k driehoeken (gewone kerk 355k), 159 UCX. Stralentest: 7 plekken x 4000 stralen, 0 gaten en 0 omgekeerde
          vlakken. Obstakeltest van deur en doorgangen: goed. Buitenkant vergeleken op 7 beelden: het duidelijke verschil zit
-         bij de deur (nu open), elders bijna nul. `docs/lookdev/kerk_hol_v1.jpg`. Nog: gewelven, vloer met zerken, deuren,
-         testen in Unreal (materialen, licht, lopen, fps).
+         bij de deur (nu open), elders bijna nul. `docs/lookdev/kerk_hol_v1.jpg`. **In Unreal getest** op de
+         losse kaart `L_Test_Kerk_Hol` (`setup_church_test_map.py --hol`): 159/159 UCX, alle materiaalslots gekoppeld, speler
+         20/20 punten; stopt (cm) bij de noordmuur op y -914,33 (berekend -915), pijler 384,58 (385) en westmuur van de
+         zuidkapel x 525,04 (525). Zonlicht valt door het bestaande glas (uitgespaard materiaal).
+         `docs/lookdev/kerk_hol_unreal_v1.jpg`. De belichting van de testkaart past zich aan en is niet die van Hattem.
+         **Nog:** kalk binnen schoner en lichter (lijkt nu verweerd zoals buiten); het dak lijkt in koor en zijbeuken onder
+         het vlakke plafond uit te komen (oorzaak nakijken, de gewelven moeten eronder passen); gewelven; vloer met zerken
+         (nu zichtbare herhaling); deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
+         23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370
+         tegen 54.864).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
              binnen. Testen: speler en NPC's in en uit, geen gaten in muren of vloer.
       4. [ ] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.

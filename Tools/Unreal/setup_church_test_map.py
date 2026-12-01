@@ -1,10 +1,13 @@
 """Maakt de losse testkaart L_Test_Kerk met de proefkerk (SM_KerkProef) en een test-NPC (2026-12-01).
 
-  py "<pad>/setup_church_test_map.py" [--rebuild]
+  py "<pad>/setup_church_test_map.py" [--hol] [--rebuild]
 
 Eerst: church_interior_test.py -- --out <map> --asset Art/Blender/Shared/Debug/KerkProef.blend, dan
 Export-BlenderAssets.ps1 -Path <die blend> en import_assets.py --filter KerkProef. Raakt Hattem en L_Proving_Flat niet
 aan. Een bestaande testkaart blijft staan, tenzij --rebuild (dan wordt alleen deze kaart leeggemaakt).
+Met --hol: kaart L_Test_Kerk_Hol met SM_Kerk_Hattem_Hol (hattem_church_hollow.py -- --out
+Art/Blender/Shared/Debug/Hattem_Kerk_Hol.blend, exporteren, import_assets.py --filter Kerk_Hattem_Hol) en een belichting
+die zich aanpast (anders is het binnen zwart). Dat is niet de belichting van Hattem.
 De NPC loopt: 7 uur buiten, 8 uur koor, 9 uur noordkapel, 10 uur zuidkapel, 11 uur buiten (ew.Time <uur> 1).
 Logregels: [EW] kerkkaart: ...
 """
@@ -13,11 +16,12 @@ from pathlib import Path
 
 import unreal
 
-MAP_PATH = "/Game/Exoworld/Maps/Debug/L_Test_Kerk"
-MESH = "/Game/Exoworld/Shared/Debug/SM_KerkProef"
+HOL = "--hol" in sys.argv
+MAP_PATH = "/Game/Exoworld/Maps/Debug/" + ("L_Test_Kerk_Hol" if HOL else "L_Test_Kerk")
+MESH = "/Game/Exoworld/Shared/Debug/" + ("SM_Kerk_Hattem_Hol" if HOL else "SM_KerkProef")
 GROUND_MAT = "/Game/Exoworld/Shared/Debug/Materials/M_Debug_Grid"
 NPC_BP = "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"
-EXPECTED_UCX = 44
+EXPECTED_UCX = 159 if HOL else 44
 # (uur, u, v) in meters, zoals TARGETS in church_interior_test.py; Unreal: X = u * 100, Y = -v * 100
 STOPS = [(7.0, -9.25, -12.0), (8.0, 12.0, -0.1), (9.0, 11.0, 7.8), (10.0, 13.0, -8.5), (11.0, -9.25, -12.0)]
 ARGS = list(sys.argv)
@@ -42,6 +46,9 @@ def main():
         raise RuntimeError(f"{MESH} ontbreekt: eerst exporteren en importeren")
     geom = mesh.get_editor_property("body_setup").get_editor_property("agg_geom")
     n = {k: len(geom.get_editor_property(k)) for k in ("convex_elems", "box_elems", "sphere_elems", "sphyl_elems")}
+    slots = {str(m.material_slot_name): (m.material_interface.get_name() if m.material_interface else None)
+             for m in mesh.static_materials}
+    log(f"materialen: {slots}")
     log(f"botsing van {MESH.split('/')[-1]}: {n}")
     if sum(n.values()) != EXPECTED_UCX:
         raise RuntimeError(f"{EXPECTED_UCX} botsingsvormen verwacht: kaart niet gemaakt")
@@ -79,10 +86,13 @@ def main():
     ppv = spawn(unreal.PostProcessVolume, "PostProcess_Global")
     ppv.set_editor_property("unbound", True)
     pps = ppv.get_editor_property("settings")                # zelfde vaste belichting als L_Proving_Flat
-    for prop, value in (("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL),
+    exposure = (("auto_exposure_method", unreal.AutoExposureMethod.AEM_HISTOGRAM),
+                ("auto_exposure_min_brightness", 2.0), ("auto_exposure_max_brightness", 15.0)) if HOL else (
+                       ("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL),
                         ("auto_exposure_apply_physical_camera_exposure", True),
                         ("camera_iso", 100.0), ("camera_shutter_speed", 100.0),
-                        ("depth_of_field_fstop", 16.0), ("auto_exposure_bias", 0.0)):
+                        ("depth_of_field_fstop", 16.0), ("auto_exposure_bias", 0.0))
+    for prop, value in exposure:
         pps.set_editor_property("override_" + prop, True)
         pps.set_editor_property(prop, value)
     ppv.set_editor_property("settings", pps)
