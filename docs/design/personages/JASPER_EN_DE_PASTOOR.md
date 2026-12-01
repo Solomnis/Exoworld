@@ -1,6 +1,6 @@
 # Koster Jasper en de pastoor (niveau B)
 
-**Status:** voorstel (2026-12-01, roadmap blok 1.4), nog niet goedgekeurd. Volgens `../ACHTERGROND_PERSONAGES.md`; ook dat
+**Status:** goedgekeurd door de gebruiker (2026-12-02); details blijven ❓ voor kenners. Volgens `../ACHTERGROND_PERSONAGES.md`; ook dat
 formulier wacht nog op de gebruiker. Alles onder "Voorstel" is **verzonnen en ❓**. Het zijn geen echte mensen uit Hattem.
 Eerst mogen de leesronde en kenners meekijken. Hun geloof is een gewoon deel van hun leven: geen grap, puzzel of verklaring
 van wie ze zijn.
@@ -49,7 +49,7 @@ alleen werkt. Niemand heeft dat ooit gezegd. Ze zijn geen vijanden, en het hoeft
 - **Stem:** korte zinnen over wat er nu moet gebeuren. Niet over zijn gevoel. "Gij" volgens de afspraken in het script.
 
 ## 4. De pastoor
-**Kern:** naam open ❓ (pas kiezen na een namencheck; niet de naam van een echte pastoor uit Hattem), 46 jaar ❓ (rond 1489 geboren).
+**Kern:** **heer Ambrosius** (verzonnen kerkelijke naam, keuze gebruiker 2026-12-02 dat Claude die mag kiezen; "heer" als aanspreekvorm ❓ kenners), 46 jaar ❓ (rond 1489 geboren).
 **Wil nu:** dat mensen zonder angst naar de kerk komen. **Wat houdt hem tegen:** hij waarschuwt zelf zo vaak voor ketters dat
 mensen juist zwijgen. Hij ziet dat verband nog niet.
 

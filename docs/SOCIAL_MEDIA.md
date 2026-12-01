@@ -35,8 +35,8 @@ De uitwerking hieronder is een voorstel ❓.
 - **Eerlijk:** alleen wat echt gebeurd is. Testkaart, proefkleding en dingen die nog niet af zijn noemen we ook zo. Geen
   releasedatum, beloften, nepreacties, gekochte volgers of overdreven clickbait. We doen niet alsof de stem een mens is.
 - **Privé:** geen naam, e-mail, woonplaats, foto's, mappen, schermen met persoonlijke gegevens of privégesprekken van de gebruiker.
-  **Hamani lijkt op de gebruiker:** geen beelden van zijn gezicht of lichaam tot de gebruiker dat apart goedkeurt ❓.
-  Gebruik ook geen plaatsnamen die naar de gebruiker kunnen wijzen zonder akkoord.
+  **Hamani mag in beeld** (gebruiker 2026-12-02). **Plaatsnamen fictief**, lijkend op het origineel (gebruiker); in de blog
+  nooit Hattem of Zwolle noemen.
 - **Geen spoilers:** niets over Ruben, Laleh, de finale of andere geheimen uit het script, en niets van V2 dat nog niet
   goedgekeurd is.
 - **Respect:** geen grappen over geloof, volk, accent of beperking. Geen beelden, muziek of geluiden van anderen zonder
@@ -66,7 +66,8 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
 - **Proefvideo (2026-12-01):** "Vast achter de kerkdeur", 27 s, 1080 x 1920, stem Frank. Maken duurde 21 s. Lengte, beeldformaat en een
   beeld per scène zijn nagekeken; niemand heeft het geluid beluisterd. **Nog niet plaatsen** (stemlicentie). Later ook bewegende
   spelbeelden gebruiken.
-- **Open keuzes ❓:** welke stem; mag Hamani in beeld; mogen we Hattem of Zwolle noemen; Nederlands of ook Engels; accountnaam.
+- **Keuzes gebruiker (2026-12-02):** inhoud = de roadmap (wat is er vandaag gebouwd, wat komt hierna); Nederlands; Hamani mag in beeld;
+  fictieve plaatsnamen; zoek een realistischere **lokale** AI-stem. Nog open: accountnaam.
 - **Eerst nog:** Chatterbox testen als Unreal dicht is, of een andere stem kiezen. Pas daarna de eerste openbare video.
 
 ## Bronnen
