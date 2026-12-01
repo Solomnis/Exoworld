@@ -77,8 +77,9 @@
   `L_Test_Kerk_Hol` (`docs/lookdev/kerk_hol_unreal_v1.jpg`): lopen, botsing en licht door de ramen werken. Nog niet in
   Hattem (eerst foto's laten zien en vragen). **Gewelven, gekalkte muren en vloer met zerken** op de
   testkaart (`docs/lookdev/kerk_vloer_v1.jpg`). **Deuren** werken voor zes NPC's
-  tegelijk en voor de speler (ook opslaan/laden; `docs/lookdev/kerk_deuren_v1.jpg`). Volgende stap: een huisdeur
-  natesten en de kerk proberen in een kopie van Hattem (fps meten); daarna de gebruiker vragen. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  tegelijk en voor de speler (ook opslaan/laden; `docs/lookdev/kerk_deuren_v1.jpg`). Huisdeur nagetest. **Tijdelijk in Hattem
+  geprobeerd** (`ew.KerkProef nieuw`, niets opgeslagen): speler loopt overal door, buiten 1-2 fps langzamer dan de oude
+  kerk, binnen 53 fps (`docs/lookdev/kerk_in_hattem_proef.jpg`). **Wacht op de gebruiker:** mag hij echt in Hattem? **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.

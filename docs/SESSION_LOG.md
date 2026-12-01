@@ -165,6 +165,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kerk in Hattem zonder kopie: `ew.KerkProef` (`EWChurchTest.cpp`) wisselt de kerk alleen tijdens het spelen. De eerste
+  build mislukte; het spel draaide daarna met de oude code en beide foto's lieten dus de oude kerk zien (niet gebruikt).
+  Les: na een mislukte build niet testen, en eerst in het log kijken of het commando echt heeft gewerkt.
+- Metingen `docs/perf/2026-12-01_1514` (oud buiten), `_1517` (nieuw buiten), `_1520` (nieuw binnen), `_1523` (nieuw
+  buiten, herhaling) en `_1527` (oud buiten, herhaling). Tussen metingen eerst wachten tot Unreal dicht is (de vorige
+  sloot nog af); nooit afsluiten als het daarna nog draait.
 - Kerkdeuren: test met zes NPC's tegelijk vond meteen een blokkade die met een NPC niet te zien was. Oplossing met
   instellingen die standaard het oude gedrag houden. Les: een deur die naar binnen draait moet open zijn voordat iemand
   in de draairuimte is. `ew.DeurInfo` toont nu ook de echte stand. Testsave `KerkDeurTest` na de test verwijderd.

@@ -627,7 +627,18 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          `docs/lookdev/kerk_deuren_v1.jpg`.
          **Nog:** klampen aan de binnenkant van de deuren zijn in het spel niet te zien (nakijken); smalle lichtkier
          tussen de helften; een NPC was bij de eerste test op een foto even kaal (oorzaak onbekend); kalk naast de vensters
-         in fel strijklicht nog wat gestreept; bestaande huisdeuren niet opnieuw getest na de codewijziging; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
+         in fel strijklicht nog wat gestreept.
+         **Gewone huisdeur nagetest (2026-12-01):** (5470, -7329) gaat open voor een tweede personage zonder AI, sluit
+         daarna vanzelf en werkt met E; niets opgeslagen.
+         **Tijdelijk in Hattem geprobeerd (2026-12-01, `ew.KerkProef nieuw|oud|weg`):** vervangt de kerk alleen tijdens het
+         spelen (geen kopie van 5.566 losse bestanden nodig); 0 bestanden in Content veranderd, "weg" zet alles terug.
+         Speler: E opent de linkerdeur, daarna 20/20 punten door de kerk. 1440p, helder, 12 uur, beide kerken op dezelfde
+         tijdelijke manier geplaatst; buiten bij de zuiddeur: oud 60 en 56 fps, nieuw 58 en 55 fps (twee runs, omgekeerde
+         volgorde); VRAM-piek hele pc: oud 5767 en 5923 MiB, nieuw 5982 en 5952 MiB. Binnen (nieuw, een run): 53 fps,
+         1% laag 34, piek 6421 MiB. Boven 30 fps, nog onder het einddoel van 60. `docs/lookdev/kerk_in_hattem_proef.jpg`.
+         **Vraag aan de gebruiker:** mag de nieuwe kerk echt in Hattem (met back-up)? Pas daarna vast plaatsen.
+         **Nog te testen in Hattem:** echte kerkgangers binnen, nacht, de haperingen binnen (langste frame 58 ms, oorzaak
+         onbekend), en de kerk van veraf (HLOD); NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
          23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370
          tegen 54.864).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
