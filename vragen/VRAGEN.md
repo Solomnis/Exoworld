@@ -23,3 +23,10 @@ Antwoord:
 **V5. Stem:** luister op je pc naar `Saved/Social/stemtest/`: dezelfde drie zinnen met `frank_*.wav` (huidige stem) en
 `chatterbox_*.wav` (nieuwe lokale stem). Welke klinkt het best? Zijn de zinnen van Chatterbox helemaal af?
 Antwoord:
+
+## Grote wereld
+**V6. Zelf breuken maken om snel te reizen:** in het verhaal kan Hamani nu alleen bestaande **ankers** openen (Dijkpoort,
+veerstoep, poort van K), en dat kost hem iets. Mag hij later zelf nieuwe ankers maken (bijv. bij havens), of worden het vaste
+ankerplekken die hij één keer moet "openen" voordat je er snel heen kunt reizen? *(advies: vaste plekken die je eerst ontdekt en
+opent; dat past bij de regels van de breuk en geeft een reden om te reizen)*
+Antwoord:

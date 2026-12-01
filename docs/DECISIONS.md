@@ -136,3 +136,4 @@ Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `mar
 | 2026-12-02 | **Overnemen op afstand:** de verbinding wordt zwakker naarmate de ander verder weg is; **voorlopig geen tijdslimiet** | Gebruiker (start blijft binnen 15 m) |
 | 2026-12-02 | **Verbeterrondes:** na 3-4 afgeronde punten, hooguit 5 verbeterpunten per ronde | Gebruiker (eerder ❓) |
 | 2026-12-02 | **Blogaccount: exoworld.devlog** | Gebruiker; de gebruiker maakt het account zelf aan |
+| 2026-12-02 | **Langetermijndoel: 100+ uur hoofdverhaal; kaarten van Nederland, Perzië, Afrika en Azië van 83-175 km² elk; reizen en snel reizen via breuken bij havens** | Gebruiker (vragen/IDEEEN.md). Richting voor de lange termijn, zie blok 10; hoe de ankers werken is vraag V6 |

@@ -160,6 +160,11 @@ verandert het leven in een wijk. De zeven waterdeuren en de hele stad zijn **nie
 **Klaar als:** elke wijk in beide tijden een eigen sfeer en dagelijks leven heeft en minstens 30 fps haalt.
 
 ## Blok 10 — Nieuwe streken, steden en culturen
+**Langetermijndoel van de gebruiker (2026-12-02, via `vragen/IDEEEN.md`):** uiteindelijk **100+ uur** hoofdverhaal; kaarten van
+**Nederland, Perzië, Afrika en Azië**, elk **83-175 km²**; reizen tussen kaarten en snel reizen via **zelfgemaakte breuken bij
+havens** (ankers). Ter vergelijking: Hadem is nu ~5 km² en het script is grofweg 10-20 uur spelen ❓. Dit is dus een
+richting voor vele jaren, geen plan voor nu. Elke grote kaart krijgt eerst een plan op één pagina met wat de pc aankan
+(8 GB videogeheugen, World Partition, HLOD, procedureel landschap) en wat één persoon met AI-hulp kan vullen.
 **Nog niet gekozen; dit zijn ideeën, geen afspraken ❓.** Pas na blok 9, tenzij de gebruiker iets anders kiest. We kiezen
 er steeds één en volgen dan: onderzoek en bronnen → plan op één pagina → klein blokmodel → eerste mooie plek →
 mensen en cultuur → quests → meten.
