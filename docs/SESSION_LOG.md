@@ -122,6 +122,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   **Correctie:** een 128 MB kleinere voorraad is geen 128 MB minder voor het spel. Meet `GPUMem/LocalUsedMB` in de CSV
   (alleen het spel); 512 -> 256 MB scheelt ~80-125 MB. Popping in echte tijd meten, niet met `-benchmark -fps=30`. Les: kijk eerst
   waarom een grote textuur zo is opgeslagen (`landlat_4096` is bewust ongecomprimeerd).
+- Gezichtsbelichting ook bij schemering en regen bekeken; NPC's met `ew.CamNPC` (hoogte 75 = hoofd, 5 = romp). Les:
+  een NPC beweegt door, ook als de tijd stilstaat; twee foto's na elkaar zijn dan geen eerlijke vergelijking.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

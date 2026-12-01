@@ -3051,6 +3051,10 @@ Het technische hart van het spel.
             voorraad: route 4972/4924/4846 MB, met TaloraTest 5115 -> 5034 MB (512 -> 256), dus ~80-125 MB; oorzaak van het
             verschil onbekend, steeds een meting. Piek hele pc met TaloraTest 6,62 GB (bij 384 ook), 46 fps
             (`docs/perf/2026-12-01_0030_*`). Bij een nieuw gebied opnieuw meten. Gebruik voortaan `GPUMem/LocalUsedMB`.
+            **Haar en MetaHumans bekeken (2026-12-01, log met 384 MB):** direct bij Talora's build hoort ~17 MB (gedeelde
+            onderdelen, virtuele texturen en haarbuffers staan apart); gedeelde kledingmaterialen (o.a. moderne trui/jeans)
+            ~69 MB: opnieuw meten als de 1535-kleding er is (die kost zelf ook geheugen); haarbuffers samen 210 MB: niet
+            dunner maken voor 0,1 GB. Nu niet verder verkleinen.
             **Nog:** ~0,1 GB tot 6,5 (hele pc); haar/MetaHuman-texturen (o.a.
             `T_head_wm_msk_Array` 40 MB) en Jeremy Hoog + Talora Hoog samen.
       - [ ] **H** Talora verder testen. **Gedaan 2026-11-30 (Medium, `docs/lookdev/talora_bewegen_praten_v1.jpg`):** haar
@@ -3118,8 +3122,10 @@ Het technische hart van het spel.
             niet de huid lichter maken. **Klaar (2026-12-01):** Taro en Ada hadden het ook (zonnige achtergrond). Local
             exposure van de schaduwdelen overdag 0,7 -> 0,5 (`ew.LocalExposureShadowDag`), 's nachts 0,7 gebleven;
             `docs/lookdev/gezichten_schaduw_ab.jpg`. 0,35 werd vlak. Binnen vrijwel gelijk (104 -> 105). 's Nachts in een
-            run: dagwaarde 0,5/0,7 geeft 23,48/23,50 (controle nachtwaarde 0,5: 33,9). Geen extra lamp. Nog niet bekeken:
-            een NPC, schemering en regen; fps niet gemeten.
+            run: dagwaarde 0,5/0,7 geeft 23,48/23,50 (controle nachtwaarde 0,5: 33,9). Geen extra lamp. Ook
+            bekeken (`docs/lookdev/gezichten_schemering_regen_ab.jpg`): schemering (zon -1,9 graden) geen verschil, regen het
+            gezicht iets beter en nog vrij donker (somber). NPC's (kaasboer, bakker): geen vreemde randen gezien, maar ze
+            bewogen tussen de beelden, dus geen eerlijke A/B. Geen aparte fps-meting van deze instelling.
       - [ ] **S** *(2026-12-01)* Bomen aan de overkant van de Dijkpoort soms veel lichter om 23 uur (een keer gezien, kort na
             `ew.Time 13` -> `23`; niet door de dagwaarde hierboven): nakijken of het bij een gewone nacht ook gebeurt.
       - [ ] Talora-vervolg (tekst van vóór B11T): rig, huidtexturen en bouwen in Hoog (B5 blijft tot dan).
