@@ -689,7 +689,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          (4) `setup_church_mass.py`: 7.30 vertrek, pastoor 9.00-10.30 op de trede, koster blijft (alleen-zondagse markt omgezet naar kerk), huisvrouw
          en knecht niet meer om 10 uur weg. **Test zt2 (tempo 30, een run):** stad 12/12 om uiterlijk 8.57, pastoor 9.06-10.30 bij het
          altaar, 11.47 nog 4 mensen volgens schema, niemand klem bij de deur; `docs/lookdev/mis_pastoor_altaar.jpg` (zt1: 8/12 op tijd).
-         **Nog:** (i) drie dorpelingen komen niet door de Dorppoort; hun reistijden passen bij de buitenste brug (`setup_outer_bridge_via.py`),
+         **Bruggen (2026-12-01):** de bruggen laadden alleen dichtbij; met de speler bij de kerk liepen dorpelingen heen en
+         weer langs de gracht (de zweefstand komt sinds het altijd geladen landschap niet meer voor). Nu altijd geladen
+         (`setup_bridges_always_loaded.py`, back-up `Saved/Backup/bruggen_2026-12-01`, 6 bestanden veranderd). Dorpelingen vertrekken 4.30
+         (Zandkamp) en 5.15 (Het Dorp); bij tempo 30 kost hun weg ~4,5 spelluren ❓ (speelwaarde). **Test zt4 (hele ochtend vanaf 4.20, een run):**
+         16/16 in de kerk, stad uiterlijk 8.56 (behalve groenteboerin 9.16), Zandkamp 9.19 en 9.32, keuterboer 9.42, pastoor pas 9.37 bij het
+         altaar (3x stil onderweg). **Nog:** dorpelingen ~15 min eerder; pastoor eerder naar het altaar (of uitzoeken waarom hij
+         stilstond); smidsknecht stond die nacht 44x stil (los van de kerk, nakijken); fps/VRAM met bruggen; tweede run.
+         **Oud:** (i) drie dorpelingen komen niet door de Dorppoort; hun reistijden passen bij de buitenste brug (`setup_outer_bridge_via.py`),
          ze halen dorp_out en lopen daarna terug langs de gracht. (ii) Zij lopen 555-732 m hemelsbreed (3,5 tot ruim 4 spelluren): aparte
          oplossing nodig. (iii) Tweede run met dezelfde instellingen. (iv) Korte-routeregel en RouteGoal ook op een gewone dag testen.
          a. [ ] **Tijd:** pastoor ging om 8.30 naar huis terwijl de meeste kerkgangers (zondag) van 8 tot 11 blijven. Eén gedeeld misschema: aankomen,

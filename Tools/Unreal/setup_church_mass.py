@@ -8,7 +8,7 @@ script. Opnieuw draaien mag: wat al goed staat, blijft gelijk. Met --check wordt
 Tijden zijn speelwaarden ❓ (geen bron voor Hattem). Bij normaal tempo (30) duurt 100 s lopen 50 spelminuten, dus wie om 8 uur
 vertrekt, is er pas rond 9 uur. Mis ongeveer 9.30-10.30; om 11 uur gaan de meesten naar huis.
 - De zondagsstop "Kerk" van de kerkgangers wordt "Mis": zelfde gevoel en even stil, maar geen openbare plek (BuildOptions).
-- Iedereen met een eigen zondagsstop vertrekt om 7.30.
+- Iedereen met een eigen zondagsstop vertrekt om 7.30, de dorpelingen van buiten de stad veel eerder (FAR_START).
 - Elke kerk- en misstop krijgt RouteGoal buiten voor de deur, anders eindigt de straatroute soms achter de kerk.
 - Het zondagse marktbezoek van koster en pastoor wordt een kerkbezoek (SUNDAY_MARKET).
 - Gewone dagstops die op zondag door de mis heen liepen, gelden op zondag niet meer (NOT_SUNDAY).
@@ -30,6 +30,10 @@ LOOK = (25.6, -0.1)
 SUNDAY = 1                                          # FEWRoutineStop.Days: bit 0 = zondag, 0 = elke dag
 # iedereen in de stad om 7.30: om 8 uur waren wie eerst ging praten pas ~9.55 in de kerk, of niet (test zt1, 2026-12-01)
 MASS_START = 7.5
+# dorpelingen: bij tempo 30 kost de weg (555-732 m hemelsbreed) ongeveer 4 tot 4,5 spelluren (test zt3). Een speelwaarde door de
+# snelle klok ❓, geen echte reistijd. De poort gaat om 6 uur open; ze zijn daar pas rond 7 uur. Thuis begint daarom om 4.00.
+FAR_START = {"Zandkamp_Boer": 4.5, "Zandkamp_Boerin": 4.5, "Dorp_Keuterboer": 5.25}
+FAR_HOME = (5.5, 4.0)                               # begin van de zondagse "Thuis": oud, nieuw
 DOOR_OUT = (-9.25, -9.6)                            # (u, v) buiten voor de kerkdeur: einde van de straatroute (RouteGoal)
 EXPECTED = 15                                       # kerkgangers met een eigen zondagsstop (zonder pastoor en koster)
 # (NPC, begin, activiteit): geldt niet meer op zondag
@@ -108,10 +112,12 @@ def main():
         edits = {}                                  # nummer -> (veld, waarde)
         for i, s in enumerate(stops):
             start, act, days = info(s)
-            if days == SUNDAY and act in ("Kerk", "Mis") and 7.0 <= start <= 8.5 and name != "Pastoor":
+            if days == SUNDAY and act in ("Kerk", "Mis") and 4.0 <= start <= 8.5 and name != "Pastoor":
                 people += 1
-                want = [("activity", unreal.Name("Mis")), ("start_hour", MASS_START)]
+                want = [("activity", unreal.Name("Mis")), ("start_hour", FAR_START.get(name, MASS_START))]
                 edits[i] = [(k, v) for k, v in want if str(s.get_editor_property(k)) != str(v)]
+            elif name in FAR_START and days == SUNDAY and act == "Thuis" and start == FAR_HOME[0]:
+                edits[i] = [("start_hour", FAR_HOME[1])]
         for who, hour, act in NOT_SUNDAY:
             if who != name:
                 continue
