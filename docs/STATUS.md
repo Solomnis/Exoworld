@@ -50,7 +50,7 @@
   programma's; Nanite-voorraad 256 MB (spel zelf ~80-125 MB minder, fps en
   beelden gelijk); spel zelf ~5,0 GB, piek hele pc met TaloraTest 6,62 GB. **Volgende stap:** gezichten in de schaduw zijn
   overdag beter zichtbaar (`ew.LocalExposureShadowDag` 0,5; nachten ongewijzigd); Jeremy **J6 of J7** (alleen andere
-  wenkbrauwen; `Saved/MetaHuman/jeremy_J7/`, lokaal) wacht op de keuze van de gebruiker; niet riggen tot die tijd.
+  wenkbrauwen; `Saved/MetaHuman/jeremy_J7/`, lokaal) -> **gebruiker koos J7** (2026-12-01).
 - **Slagboom** bij de poorten draait (`AEWTurnBar`, `ew.Slagboom open|dicht`); begint open, opent zelf voor
   lopende NPC's; E werkt en de crash bij uitladen (commit 5c04036) is opgelost.
 - **Opslagfout opgelost (2026-12-01):** bij `ew.Load` overschreef de oude kaart de geladen stand van geplaatste actors
@@ -66,7 +66,9 @@
   Tuinvrouw en Dienstmeid op vaste plekken na hun vertrek. Bekeken: een half open
   tuinhekje, en minstens 4 kerkgangers op hetzelfde punt (ze staan door elkaar). Tuinhekje opgelost
   (naar buiten en naar binnen getest). Kerkgangers (22) hebben nu elk een eigen plek en staan niet meer
-  door elkaar. **Volgende stap:** druk aankomen op zondag (Eierboerin bereikt haar plek nog niet).
+  door elkaar. Verdeeld op aankomst: 17/17 komen aan (2 runs).
+  **Keuzes 2026-12-01:** Jeremy = J7 (riggen mag), B11 vervangt B5, slagboom is goed (blijft aan het begin open).
+  **Volgende stappen:** Talora omzetten, J7T riggen/bouwen/testen, daarna **de kerk van binnen** (roadmap, XL).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.

@@ -26,7 +26,13 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 OLD = (8364.5, 4604.8)            # het oude gedeelde punt (Unreal, cm)
 CHURCH_Y = 2904.0                 # midden van de kerk: kerkgangers kijken naar -Y
 SPACING, CLEAR, MAX_DIST, STEP = 165.0, 55.0, 1000.0, 15.0
-FIRST = ["EWNPC_Pastoor", "EWNPC_Koster"]     # dichtst bij het portaal
+ENTRANCE = (7500.0, 4900.0)       # hekpoort waar de kerkgangers binnenkomen (blockout.json kerkhof.gates)
+# Volgorde van aankomst op zondag (uit een spellog van 2026-12-01). Wie het eerst komt staat het verst van ENTRANCE,
+# zodat wie later komt niet tussen de anderen door hoeft. Achteraan (dichtst bij de poort) wie op zondag niet komt: die
+# plekken zijn dan vrij als looppad. Namen die hier niet in staan komen daar nog achter, op alfabet.
+ORDER = ["Pastoor", "Koster", "Zandkamp_Boer", "Zandkamp_Boerin", "Dorp_Keuterboer", "Knecht", "Bakker", "Pottenbakker",
+         "Groenteboerin", "Weduwe", "Kaasboer", "Timmerman", "Marktvrouw", "Visvrouw", "Metselaar", "Huisvrouw",
+         "Eierboerin", "Boerin", "Buurvrouw", "Dienstmeid", "Drost", "Tuinvrouw"]
 
 
 def log(m):
@@ -89,8 +95,8 @@ def main():
                         see_past.append(a)
                     if "_Kruis" in name:
                         crosses.append((o.x, o.y))
-    people.sort(key=lambda a: (FIRST.index(a.get_actor_label()) if a.get_actor_label() in FIRST else len(FIRST),
-                               a.get_actor_label()))
+    rank = {f"EWNPC_{name}": i for i, name in enumerate(ORDER)}
+    people.sort(key=lambda a: (rank.get(a.get_actor_label(), len(ORDER)), a.get_actor_label()))
     log(f"{len(people)} kerkgangers van {len(npcs)} NPC's, {len(obstacles)} voorwerpen in de buurt")
 
     base = ground(world, OLD[0], OLD[1], npcs)
@@ -132,6 +138,7 @@ def main():
     log(f"{len(spots)} plekken gevonden; afgekeurd: {why}")
     if len(spots) < len(people):
         raise RuntimeError("te weinig vrije plekken: niets veranderd")
+    spots.sort(key=lambda q: (-round(math.dist(q[:2], ENTRANCE), 1), q))
     gap = min(math.dist(a[:2], b[:2]) for i, a in enumerate(spots) for b in spots[:i])
     width = max(math.dist(a[:2], b[:2]) for i, a in enumerate(spots) for b in spots[:i])
     log(f"kleinste onderlinge afstand {gap:.0f} cm, grootste {width:.0f} cm (moet onder 2000 blijven)")

@@ -165,6 +165,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Keuzes van de gebruiker: zie DECISIONS 2026-12-01. Zes eigen testsaves van de nacht verwijderd (akkoord gebruiker):
+  `WinkelTest`, `SlagboomTest`, `SlagboomTest2`, `DeurTest`, `DeurNPC`, `DeurSpeler`; `Quick.sav` gelijk.
+- Kerkplekken op aankomst verdeeld: de eerste `--check` stopte zelf (capsule- en muurtest zagen niets), een herhaling in
+  dezelfde editor slaagde. Vermoeden: het kerkhof was nog niet geladen. Les: de zelftest heeft fout opslaan voorkomen.
 - Kerkplekken: back-up van de 22 NPC-actors in `Saved/Backup/kerkplekken_2026-12-01/` (nieuwe versie in `..._nieuw/`,
   zelfde mappen). Voor de eerlijke vergelijking zijn de oude bestanden met de editor dicht tijdelijk teruggezet
   (`trap ... EXIT` zet ze altijd terug) en daarna met `cmp` gecontroleerd. Les: meet de oude situatie voor je iets

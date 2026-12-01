@@ -569,7 +569,27 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       0x vast bij alle 38. Zondag rond 8 uur, oud tegen nieuw (een run per versie): paren < 70 cm uit elkaar 10 -> 0,
       aangekomen 17/17 -> 16/17, vastloopregels 36 (15 NPC's) -> 43 (13 NPC's, waarvan Eierboerin 18).
       `docs/lookdev/kerkplekken_voor_na.jpg`.
-- [ ] **M** *(2026-12-01, kerk)* Druk aankomen op zondag: Eierboerin bereikt haar plek niet (7 m te gaan; nieuw) en anderen
+- [ ] **XL** *(2026-12-01, wens gebruiker)* **Kerk van binnen:** NPC's bidden en praten in de kerk in plaats van op het
+      kerkhof, met inrichting en een priester. Nu: `SM_Kerk_Hattem` is massief, de botsing bestaat uit dichte blokken en
+      de zuiddeur (2,0 m breed) zit vast in het model. Pastoor en Koster bestaan al, maar staan buiten. Stappen:
+      1. [ ] Onderzoek: katholieke parochiekerk rond 1535 (altaren, koorhek, doopvont, beelden, licht; stonden er al
+             banken ❓), verloop van een mis, taak en kleding van de priester. Bronnen vastleggen; wat van de kerk van
+             Hattem niet bekend is, als aanname (❓) noemen. Eigen ontwerp.
+      2. [ ] Kerk hol maken (`hattem_church.py`, eerst back-up): muren met dikte, pijlers en bogen tussen schip en
+             zijbeuken, vloer, gewelf of houten zoldering ❓, open zuidportaal. Buitenkant gelijk houden (foto's voor/na).
+      3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
+             binnen. Testen: speler en NPC's in en uit, geen gaten in muren of vloer.
+      4. [ ] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.
+      5. [ ] Licht: ramen en kaarsen, dag en nacht; fps en VRAM meten (30 fps is de ondergrens).
+      6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
+             de dienst (nu slaat het praatjes-systeem de kerk over). Druk aankomen en vertrekken minstens twee keer
+             meten. Daarna vervallen de plekken op het kerkhof.
+- [ ] **M** *(2026-12-01, kerk; wacht op "Kerk van binnen")* **Stand:** `setup_church_spots.py` verdeelt nu op
+      aankomst (wie het eerst komt staat het verst van de poort). Zondag, 2 runs: 17/17 aangekomen, 27 en 29
+      vastloopregels (was 43, een run; een herhaling van de vorige verdeling stopte door een crash in de renderer,
+      oorzaak onbekend) en Eierboerin 18 -> 1x vast. Nog: 3-4 mensen per run 4-6 m van hun plek. Niet verder
+      schuiven, want de kerk van binnen vervangt dit.
+      Eerder: Druk aankomen op zondag: Eierboerin bereikt haar plek niet (7 m te gaan; nieuw) en anderen
       blokkeren elkaar (ook al in de oude situatie). Vier paren staan op 70 cm in plaats van 165, dus niet iedereen staat
       op zijn eigen plek. Ideeën ❓: meer ruimte of looppaden tussen de plekken, plekken verder van de ingang voor wie het
       eerst komt, of kerkgangers iets na elkaar laten vertrekken. Ook testen: vertrek na de dienst, en wie de kerk in
@@ -3194,7 +3214,8 @@ Het technische hart van het spel.
             (verfijnen); ook Jeremy.
             **Kaak en huid vergeleken met de sheet in het spel (2026-11-30, `docs/lookdev/talora_b11_sheet_zon_schaduw.jpg`):**
             huid blijft zo (in de zon warm goudbruin; alleen in de schaduw te donker = belichting). Kaak iets voller, klein
-            verschil, niet aangepast (camera dichtbij vertekent). B11 is klaar voor het oordeel van de gebruiker.
+            verschil, niet aangepast (camera dichtbij vertekent). **Gebruiker akkoord (2026-12-01): B11 vervangt B5, kaak is goed**
+            (B5-bestanden bewaren).
       - [x] **Gezichten in de schaduw te donker** (2026-11-30; gezien bij `TaloraTest` aan de Dijkpoort, 10 en 13 uur): eerst bij
             Taro en een NPC nakijken; dan belichting (bijv. indirect licht of zacht invullicht bij close-ups ❓, fps meten),
             niet de huid lichter maken. **Klaar (2026-12-01):** Taro en Ada hadden het ook (zonnige achtergrond). Local
@@ -3220,7 +3241,8 @@ Het technische hart van het spel.
             licht. Kaakbreedte klopte al bijna. **J6** = kopie van J5
             met `Hair_S_Casual` en lichtere huid: weer beter. Haardikte 0,02 maakt ook zijn wenkbrauwen donkerder (alleen
             in de preview). **J7** = kopie van J6 met nettere
-            wenkbrauwen (`Eyebrows_M_Thick`, maar ronder; `M_Dense` was te zwaar): **gebruiker kiest J6 of J7**. Nog:
+            wenkbrauwen (`Eyebrows_M_Thick`, maar ronder; `M_Dense` was te zwaar): **gebruiker koos J7 (2026-12-01) en vindt hem genoeg lijken:
+            riggen mag** (op een kopie, J7T). Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
