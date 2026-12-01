@@ -165,6 +165,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Meting Taro/Jeremy/Talora: `docs/perf/2026-12-01_0811`, `_0814` en `_0817` (in die volgorde). De eerste poging was
+  ongeldig: vanuit Git Bash werd het kaartpad `C:/Program Files/Git/Game/...`. Les: `Run-PerfBaseline.ps1` echt altijd
+  rechtstreeks vanuit PowerShell starten.
+- Kerkonderzoek begonnen (een hulpagent las drie pagina's): gewelven en doopvont staan in de monumentenlijst van 1917;
+  de bronnen spreken elkaar tegen over de plek van de Maria- en Annakapel.
 - Jeremy J7T: rig + huidtexturen bij Epic (103 s, alleen gegevens van het gemaakte gezicht, geen foto's) en build Hoog.
   SHA1 van 1202 bestaande bestanden: na het bouwen 0 gewijzigd, 97 nieuw; na `setup_appearance_add.py` is daarvan
   alleen `BP_ThirdPersonCharacter` anders. Back-up: `Saved/Backup/jeremy_J7T_2026-12-01/`. Beelden alleen lokaal.

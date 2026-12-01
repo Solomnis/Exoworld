@@ -572,7 +572,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **XL** *(2026-12-01, wens gebruiker)* **Kerk van binnen:** NPC's bidden en praten in de kerk in plaats van op het
       kerkhof, met inrichting en een priester. Nu: `SM_Kerk_Hattem` is massief, de botsing bestaat uit dichte blokken en
       de zuiddeur (2,0 m breed) zit vast in het model. Pastoor en Koster bestaan al, maar staan buiten. Stappen:
-      1. [ ] Onderzoek: katholieke parochiekerk rond 1535 (altaren, koorhek, doopvont, beelden, licht; stonden er al
+      1. [ ] *(bezig: `docs/research/KERK_INTERIEUR_1535.md`; gebouw en inrichting op hoofdlijnen, mis en priester
+             nog niet)* Onderzoek: katholieke parochiekerk rond 1535 (altaren, koorhek, doopvont, beelden, licht; stonden er al
              banken ❓), verloop van een mis, taak en kleding van de priester. Bronnen vastleggen; wat van de kerk van
              Hattem niet bekend is, als aanname (❓) noemen. Eigen ontwerp.
       2. [ ] Kerk hol maken (`hattem_church.py`, eerst back-up): muren met dikte, pijlers en bogen tussen schip en
@@ -3245,8 +3246,11 @@ Het technische hart van het spel.
             wenkbrauwen (`Eyebrows_M_Thick`, maar ronder; `M_Dense` was te zwaar): **gebruiker koos J7 (2026-12-01) en vindt hem genoeg lijken:
             riggen mag.** **J7T** (kopie) is gerigd en in Hoog gebouwd (`Jeremy/Build_J7T`) en is uiterlijk `JeremyTest`
             (wenkbrauwdikte 0,016; Taro blijft standaard). In het spel stilstaand bekeken, 10 uur: gezicht, glimlach,
-            pratende mond en lichaam goed. **Nog testen:** knipperen, lopen/rennen, handen, schaduw en nacht, fps en
-            VRAM (ook samen met Talora); daarna vragen of hij het standaarduiterlijk wordt. Later verfijnen:
+            pratende mond en lichaam goed. Rennen, omdraaien, lopen, knipperen en nacht: goed op losse
+            foto's. 1440p, stilstaand en pratend aan de Dijkpoort (een meting per uiterlijk): **Jeremy 51 fps, piek 6476 MiB**;
+            Taro 45 fps, 7039 MiB; Talora B11 46 fps, 6777 MiB (VRAM van de hele pc). Achterhoofd oogt in de schaduw
+            bruiner dan de rest (verfijnen). **Nog testen:** handen van dichtbij, film van de bewegingen, samen met
+            Talora (fps en VRAM). **Vraag aan de gebruiker:** standaarduiterlijk in plaats van Taro? Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
