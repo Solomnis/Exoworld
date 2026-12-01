@@ -20,5 +20,6 @@ worden beter voorbereid)*
 Antwoord:
 
 ## Blog
-**V5. Stem:** morgen staan er proefzinnen met een nieuwe stem in `Saved/Social/` op je pc. Welke klinkt het best?
+**V5. Stem:** luister op je pc naar `Saved/Social/stemtest/`: dezelfde drie zinnen met `frank_*.wav` (huidige stem) en
+`chatterbox_*.wav` (nieuwe lokale stem). Welke klinkt het best? Zijn de zinnen van Chatterbox helemaal af?
 Antwoord:

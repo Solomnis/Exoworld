@@ -68,7 +68,9 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   spelbeelden gebruiken.
 - **Keuzes gebruiker (2026-12-02):** inhoud = de roadmap (wat is er vandaag gebouwd, wat komt hierna); Nederlands; Hamani mag in beeld;
   fictieve plaatsnamen; zoek een realistischere **lokale** AI-stem. Accountnaam: **exoworld.devlog**.
-- **Eerst nog:** Chatterbox testen als Unreal dicht is, of een andere stem kiezen. Pas daarna de eerste openbare video.
+- **Chatterbox (2026-12-01):** geïnstalleerd in `C:/Users/<naam>/.ew-tools/tts-venv` (2,1 GB, torch 2.6 cu124; chatterbox-tts 0.1.7 zette eerst de
+  cpu-versie). Laden 18 s, daarna ~5 s per zin op de GPU. Twee van drie zinnen gaven "forcing EOS" (einde mogelijk afgekapt).
+  Proefzinnen naast Frank in `Saved/Social/stemtest/`; gebruiker kiest (vragen/VRAGEN.md V5). Niet tegelijk met Unreal gebruiken (VRAM). Pas daarna de eerste openbare video.
 
 ## Bronnen
 1. TikTok-voorwaarden EER/VK/Zwitserland (juli 2026): https://www.tiktok.com/legal/page/eea/terms-of-service/en
