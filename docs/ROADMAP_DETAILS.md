@@ -640,7 +640,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          tijdelijke manier geplaatst; buiten bij de zuiddeur: oud 60 en 56 fps, nieuw 58 en 55 fps (twee runs, omgekeerde
          volgorde); VRAM-piek hele pc: oud 5767 en 5923 MiB, nieuw 5982 en 5952 MiB. Binnen (nieuw, een run): 53 fps,
          1% laag 34, piek 6421 MiB. Boven 30 fps, nog onder het einddoel van 60. `docs/lookdev/kerk_in_hattem_proef.jpg`.
-         **Vraag aan de gebruiker:** mag de nieuwe kerk echt in Hattem (met back-up)? Pas daarna vast plaatsen.
+         **Vast geplaatst (2026-12-01, akkoord gebruiker):** `setup_hattem_church.py` (`--check`, `--oud` = terug). Van 5.611
+         kaartbestanden is er 1 veranderd (de kerk-actor) en zijn er 2 bij gekomen (deuren). Modellen staan in
+         `Era1500/Architecture`; `setup_hattem_blockout.py` gebruikt nu ook de holle kerk. Vers opgestart spel: 20/20
+         punten, E opent de linkerdeur. Een meting per plek: buiten 58 fps (1% laag 51, piek 6065 MiB), binnen 60 fps (1% laag 53, piek 6167 MiB). `ew.KerkProef` vindt de oude kerk
+         nu niet meer en doet in Hattem dus niets meer (later opruimen).
          **Nog te testen in Hattem:** echte kerkgangers binnen, nacht, de haperingen binnen (langste frame 58 ms, oorzaak
          onbekend), en de kerk van veraf (HLOD); NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
          23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370

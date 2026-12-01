@@ -250,6 +250,10 @@ def church(ch):
     g = ground(cx, cy)
     # echte kerk (Tools/Blender/generators/hattem_church.py): draaipunt = middelpunt van de BAG-rechthoek
     path = f"{HOUSE_DIR}/SM_Kerk_Hattem"
+    # sinds 2026-12-01 staat de holle kerk in Hattem; de deuren zet setup_hattem_church.py erbij (daarna altijd draaien)
+    if eal.does_asset_exist(f"{path}_Hol"):
+        path = f"{path}_Hol"
+        unreal.log_warning("[EW] LET OP: draai nu setup_hattem_church.py voor de deuren van de kerk")
     if eal.does_asset_exist(path):
         actor = actors_ss.spawn_actor_from_class(unreal.StaticMeshActor, world(cx, cy, g), unreal.Rotator(0, 0, rd_yaw(CHURCH_AXIS_DEG)))
         actor.static_mesh_component.set_static_mesh(eal.load_asset(path))

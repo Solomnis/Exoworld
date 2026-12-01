@@ -165,6 +165,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kerk vast in Hattem: back-up `Saved/Backup/kerk_hattem_2026-12-01/` (kerk-actor en kaart). Het script deed eerst niets:
+  een f-string met dezelfde aanhalingstekens binnenin werkt op de pc (nieuwere Python) maar niet in Unreal (3.11). Les:
+  Unreal-scripts ook controleren met `Engine/Binaries/ThirdParty/Python3/Win64/python.exe`, en als er geen logregels komen
+  eerst naar `LogPython: Error` zoeken voordat je een opdracht opnieuw stuurt. Metingen: `docs/perf/2026-12-01_1601_L_Hattem_1535_DoelPC.md` (buiten)
+  en `docs/perf/2026-12-01_1604_L_Hattem_1535_DoelPC.md` (binnen).
 - Roadmap herzien (wens gebruiker): `ROADMAP.md` is nu een kort overzicht met 11 blokken; de oude tekst staat ongewijzigd
   in `ROADMAP_DETAILS.md` (nagekeken: 3469 regels gelijk, 225 open en 335 klaar). Het karavaanland stond in fase 11 (na
   M7) en is nu blok 2. Verwijzingen naar oude regelnummers of fases in verslagen horen bij Details.

@@ -81,7 +81,8 @@
   testkaart (`docs/lookdev/kerk_vloer_v1.jpg`). **Deuren** werken voor zes NPC's
   tegelijk en voor de speler (ook opslaan/laden; `docs/lookdev/kerk_deuren_v1.jpg`). Huisdeur nagetest. **Tijdelijk in Hattem
   geprobeerd** (`ew.KerkProef nieuw`, niets opgeslagen): speler loopt overal door, buiten 1-2 fps langzamer dan de oude
-  kerk, binnen 53 fps (`docs/lookdev/kerk_in_hattem_proef.jpg`). **Gebruiker akkoord (2026-12-01):** echt plaatsen in Hattem (met back-up) = blok 1.1. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  kerk, binnen 53 fps (`docs/lookdev/kerk_in_hattem_proef.jpg`). **De nieuwe kerk staat sinds 2026-12-01 echt in Hattem** (blok 1.1 klaar; terug kan met
+  `setup_hattem_church.py --oud`). Volgende stap: blok 1.2, kerkgangers naar binnen. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.

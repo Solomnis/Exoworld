@@ -45,7 +45,8 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 
 - [x] Holle kerk met gewelven, gekalkte muren, plavuizen, zerken en werkende deuren (op een testkaart)
 - [x] Tijdelijk getest in Hattem (`ew.KerkProef`); **gebruiker akkoord om hem echt te plaatsen (2026-12-01)**
-- [ ] **1.1 Echt plaatsen in Hattem**, met back-up; controleren dat verder niets verandert; speler, deuren en fps opnieuw testen
+- [x] **1.1 Echt geplaatst in Hattem (2026-12-01)**, met back-up; verder is geen bestaand kaartbestand veranderd; speler
+      (20/20 punten) en linkerdeur met E werken. 1440p, 12 uur, een meting per plek: buiten 58 fps (1% laag 51, piek 6065 MiB), binnen 60 fps (1% laag 53, piek 6167 MiB)
 - [ ] **1.2 Kerkgangers naar binnen:** 22 NPC's op eigen plekken; druk aankomen en weggaan testen; plekken op het kerkhof vervallen
 - [ ] **1.3 Inrichting en licht:** hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
 - [ ] **1.4 Priester en mis:** eigen kleding, korte mis met klok en knielen, mensen praten zacht voor en na de mis
