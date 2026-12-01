@@ -165,6 +165,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Holle kerk: eigen script dat `hattem_church.build()` gebruikt en alleen in het eigen proces onderdelen vervangt; de
+  toevalsgetallen worden in dezelfde volgorde gebruikt, zodat de buitenkant gelijk blijft. De stralentest vond een gat
+  boven het dak van de zijbeuk (koor is breder dan het hoge schip). Een balk in de doorgang koor-zuidkapel (oude plint,
+  met botsing) zag ik pas op de foto; daarna een obstakeltest gemaakt die hem eerst vond, en de plint hersteld. Les: een
+  stralentest vindt gaten, maar geen voorwerpen in de weg; altijd ook zelf kijken.
+- Jeremy's haar (0,03) is ook in de schaduw overdag goed (zelfde plek en uur als de eerste foto).
 - Jeremy's haardikte 0,03 opgeslagen: na een herstart is bij alle uiterlijken alleen `HairWidth` van JeremyTest anders en
   zijn alle 38 NPC's gelijk. Back-up `Saved/Backup/haardikte_2026-12-01/`. In het geheugen stonden daarna 38 NPC's en
   `BP_EW_NPC` (erft de lijst) als "niet opgeslagen"; nagekeken dat `BP_EW_NPC` op schijf gelijk was aan de back-up en

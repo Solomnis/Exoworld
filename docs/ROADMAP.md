@@ -587,6 +587,13 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          vastloopmelding. Nog niet getest: deuren, meerdere NPC's tegelijk, alle andere muren en pijlers.
       2. [ ] Kerk hol maken (`hattem_church.py`, eerst back-up): muren met dikte, pijlers en bogen tussen schip en
              zijbeuken, vloer, gewelf of houten zoldering ❓, open zuidportaal. Buitenkant gelijk houden (foto's voor/na).
+         **Eerste holle kopie klaar in Blender (2026-12-01)**, nog niet in Unreal: `hattem_church_hollow.py` ->
+         `SM_Kerk_Hattem_Hol` (hattem_church.py en de echte kerk ongewijzigd). Gekalkte muren van 0,9 m, 8 pijlers met
+         bogen, vensters van binnen open, triomfboog, kapellen en een open zuidportaal; plafonds nog vlak, toren dicht.
+         373k driehoeken (gewone kerk 355k), 159 UCX. Stralentest: 7 plekken x 4000 stralen, 0 gaten en 0 omgekeerde
+         vlakken. Obstakeltest van deur en doorgangen: goed. Buitenkant vergeleken op 7 beelden: het duidelijke verschil zit
+         bij de deur (nu open), elders bijna nul. `docs/lookdev/kerk_hol_v1.jpg`. Nog: gewelven, vloer met zerken, deuren,
+         testen in Unreal (materialen, licht, lopen, fps).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
              binnen. Testen: speler en NPC's in en uit, geen gaten in muren of vloer.
       4. [ ] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.
@@ -3272,7 +3279,7 @@ Het technische hart van het spel.
             `setup_appearance_add.py --hair`). Werkt zonder commando; hoofdhuid in de zon met de spelcamera bijna niet meer
             zichtbaar, haarlijn van voren goed, achterkant en gezicht 's nachts goed. Een meting per dikte (1440p): 0,01 49
             fps, 0,03 50 fps (VRAM-piek hele pc 6139 en 6478 MiB; losse metingen, oorzaak van het verschil onbekend). Nog:
-            schaduw overdag, wat vlekkerige glans in de zon, en waarom hij met haarkaarten kaal is. **Nog:** passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
+            wat vlekkerige glans in de zon (schaduw overdag nu ook goed), en waarom hij met haarkaarten kaal is. **Nog:** passende kleding en schoenen (hij draagt een T-shirt en korte broek en heeft blote voeten). Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.
