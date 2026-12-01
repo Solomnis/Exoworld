@@ -1,8 +1,8 @@
 # Exoworld: script - "Twee oevers"
 
-**Stand:** 2026-12-01, herziening. HQ01-HQ15 zijn herschreven; de rest is nog de oude tekst. **Nog niet
-goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets ingesproken of gebouwd. Zie `HERZIENING_SCRIPT.md`. Hoort bij
-`VERHAALLIJN.md`, `QUESTS.md` en `GEVECHTEN.md`.
+**Stand:** 2026-12-01, herziening. HQ01-HQ15 en ZQ01-ZQ08, ZQ11, ZQ12 en ZQ15 zijn herschreven; de rest is nog de
+oude tekst. **Nog niet goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets ingesproken of gebouwd. Zie
+`HERZIENING_SCRIPT.md`. Hoort bij `VERHAALLIJN.md`, `QUESTS.md` en `GEVECHTEN.md`.
 
 ## Zo lees je het script
 - `S-HQ03-2` = tweede scène van HQ03. Bij zijquests is **A** de start, **B** de keuze en **C** de afloop.
@@ -2180,159 +2180,183 @@ Elke keuze onder **B** zet één uitkomst en blijft staan. Onder **C** staat wat
 ## ZQ01 - De lichte munt
 
 ### S-ZQ01-A - Start · ZQ01 · 1535, kraam bij K
-**PARI:** Mijn man is dood. Mijn munten zijn echt. En nu ben **ik** de oplichter?
-**RAHIM:** Uw munten zijn echt, mevrouw. Maar te licht. Dat zijn twee zinnen. De buurt heeft er één van gemaakt.
+*PARI heeft al meel in haar mand. RAHIM schuift haar munten terug. De rij kijkt mee.*
+**PARI:** Morgen herdenken twaalf mensen mijn man. Moet ik ze jouw weegschaal voorzetten?
+**RAHIM:** De munten zijn echt, maar te licht.
 
 ### S-ZQ01-B - Keuze · ZQ01
-*De bezorger, NAVID, bekent dat hij onderweg lichtere munten terugkreeg en niets durfde te zeggen.*
-> **Charme (CH07, optioneel):** **TALORA:** "Zo veel zorg in uw gewichten. Dat zie je zelden." **RAHIM:** "En jij wilt mijn
-> boek zien. Dat zie ik vaker." *Hij weegt alles hardop na, voor iedereen.* → `Talora.Reputatie` +1. **Zonder charme:**
-> wegen, vragen of Esters bonnetje.
+> **SPELEN:** weeg munten en volg ze langs drie kramen. *Bezorger NAVID nam ze aan en zweeg.*
+>
+> **Charme (CH07, optioneel, als Talora erbij is):** **TALORA:** "Zo veel zorg in uw gewichten. Dat zie je zelden."
+> **RAHIM:** "En jij wilt mijn boek zien. Dat zie ik vaker." *Hij weegt alles hardop na.* → `Talora.Reputatie` +1.
+> **Zonder charme:** wegen, vragen of Esters bonnetje.
 >
 > - **Rahim vult het verschil aan.** → `ZQ01.Uitkomst = 1`
 > - **Pari, Rahim en Navid delen het verlies.** → `ZQ01.Uitkomst = 2`
 > - **Rahim vertelt het op de markt.** → `ZQ01.Uitkomst = 3`
 
 ### S-ZQ01-C - Afloop · ZQ01
-**1: PARI:** "Ik wilde geen geld. Nou ja, ook geld." · **2: NAVID:** "Een derde van de schade. Dat is zwaarder dan
-een lichte munt." · **3: RAHIM:** "Niet Pari zat fout, maar het gewicht. En ik, omdat ik zweeg."
-**NOOR (2026):** "In een oud kasboek staan Pari's naam en het juiste gewicht naast elkaar."
+**1:** *Pari heeft genoeg meel. Rahims geldla is bijna leeg.* · **2:** *Pari kookt één pan minder. Navid bezorgt nu ook
+'s avonds.* · **3:** *Rahim moet alles nawegen. De rij maakt plaats voor Pari.*
+**NOOR (2026):** *toont per uitkomst het juiste gewicht, drie namen of Rahims bericht.*
 
 ## ZQ02 - Twintig tellen te lang
 
 ### S-ZQ02-A - Start · ZQ02 · 1535, W
-**MARYAM:** Deze kom loopt te traag vol. Twintig tellen. De ene familie krijgt te veel veldwater en de andere te weinig.
-**YADGAR:** Dan heb ik twintig tellen lang gelijk gehad terwijl ik fout zat.
+*YADGAR laat twee kommen tegelijk los. Die van MARYAMS BUURMAN zinkt eerst.*
+**BUURMAN:** Zie je? Jij krijgt mijn water.
+**MARYAM:** En jij hebt mijn emmer nog.
+**YADGAR:** Twintig tellen. Dat had ík moeten horen.
 
 ### S-ZQ02-B - Keuze · ZQ02
-*In het gaatje zit kalk. TALORA of Jeremy haalt het eruit met een naald. Daarna praten alle families mee.*
+> **SPELEN:** vergelijk de kommen en zoek de kalk in Maryams gaatje. Jeremy gebruikt een naald. Is Talora erbij, dan mag ze
+> helpen.
+
+*Maryams beurt duurde dus te lang. Alle families praten mee.*
 > - **Samen een inhaalbeurt maken.** → `ZQ02.Uitkomst = 1`
 > - **Vanaf nu gelijk, zonder inhaalbeurt.** → `ZQ02.Uitkomst = 2`
 > - **De fout op het bord van de ploeg zetten.** → `ZQ02.Uitkomst = 3`
 
 ### S-ZQ02-C - Afloop · ZQ02
-**1: MARYAM:** "Vannacht laat ik hun veld voorgaan. Dat vind ik eerlijk, en ik vind het vreselijk vroeg." · **2: MARYAM:**
-"Voor morgen is het eerlijk. Voor gisteren niet. Dat mag ik vinden." · **3: YADGAR:** "Er staat: 'Yadgar, twintig tellen'.
-Niemand lachte. Dat viel tegen, ik had een antwoord klaar." → `Shekaf.Water` +1 (max. 10)
-**SEPIDEH (2026):** "Deze oude kom heeft een gaatje. Het bordje zegt: 'Ook controleren.'"
+**1:** *Maryam slaapt niet en geeft het eerste water weg. De buurman brengt haar emmer vol terug.* · **2:** *De beurten
+zijn gelijk. Maryam vraagt niet meer om haar emmer.* · **3:** *Yadgars fout hangt op het bord. Een hele rij wil ook een
+test.* → `Shekaf.Water` +1 (max. 10)
+**SEPIDEH (2026):** *toont de kom en, per uitkomst, inhaallijst, beurtlijst of bord.*
 
 ## ZQ03 - Muziek achter drie deuren
 
 ### S-ZQ03-A - Start · ZQ03 · 1535, binnenplaats
-**MEHRI:** Iemand heeft mijn trommel verstopt.
-**FARID:** Ik. Sinds dat bevel krijgt de buurman heel scherpe oren.
-**MEHRI:** En jij heel lange armen.
+*FARID leunt tegen een kast. MEHRI tikt op de deur. Binnen trilt haar trommel mee.*
+**MEHRI:** Mijn nieuwe ritme is af. Ga eens opzij.
+**FARID:** Gisteren keek er iemand over de muur. Je kent het bevel.
 
 ### S-ZQ03-B - Keuze · ZQ03
-**FARID:** Ik wil niet dat je stopt. Ik wil dat je er morgen nog bent.
-**MEHRI:** Zonder spelen ben ik er morgen maar voor de helft.
+> **LUISTEREN:** spreek hen apart. Sluit deuren en luister buiten, of kijk naar het trillende water in een kom.
+
+**MEHRI:** Hij verstopte mijn trommel. Hij vroeg niets.
+**FARID:** Als er iemand komt, ga ik met hem mee.
 > - **Zacht spelen achter drie deuren, als beiden dat willen.** *Een kort ritme, met rustige stand.* → `ZQ03.Uitkomst = 1`
 > - **Deze week stilte; Mehri bewaart haar trommel zelf.** → `ZQ03.Uitkomst = 2`
-> - **Een klacht indienen.** **MEHRI:** "Dan was jij de luidste in dit huis." → `ZQ03.Uitkomst = 3`
+> - **Een klacht indienen.** *Farid doet dat. Mehri gaat niet mee.* → `ZQ03.Uitkomst = 3`
 
 ### S-ZQ03-C - Afloop · ZQ03
-**1: FARID:** "Ik tel nu mee. Dan ben ik tenminste nuttig bang." · **2: MEHRI:** "Acht dagen stilte. Ik ken het ritme ervan al." ·
-**3: FARID:** "Ze praten niet meer tegen mij. Nu is het hier pas echt stil."
-**NOOR (2026):** *1:* "In deze werkplaats hangt haar ritme aan de muur." *2:* "Er is een trommel met een briefje: 'Van Mehri.
-Afblijven, Farid.'" *3:* "De klacht is bewaard. Haar antwoord ook: één bladzijde vol."
+**1:** *Mehri speelt. Farid telt met zijn voet en blijft naar de muur kijken.* · **2:** *Er ligt een doek over de trommel.
+Na een week mist Mehri een slag en begint opnieuw.* · **3:** *De klacht wordt geweigerd. Mehri eet niet meer met Farid.*
+**NOOR (2026):** *toont per uitkomst ritme, trommel met doek of geweigerde klacht.*
 
 ## ZQ04 - De verkeerde maat
 
 ### S-ZQ04-A - Start · ZQ04 · 1535, K
-**ESTER:** Afgesproken: tien man wol.
-**ROSTAM:** En ik leverde tien man!
-**ESTER:** Tien van **jouw** man. Die is kleiner.
-**ROSTAM:** Die van jou is hebberig.
+*ESTER legt haar gewicht naast Rostams koperen kannen. De weegschaal zakt scheef.*
+**ESTER:** We spraken tien man kannen af.
+**ROSTAM:** Dit zijn er tien. Dat gewicht is van mijn opa.
+**ESTER:** Dan woog je opa te licht.
 
 ### S-ZQ04-B - Keuze · ZQ04
-*Achter een kist liggen twee oude ijkgewichten.*
+> **SPELEN:** weeg beide gewichten en vergelijk hun merk met oud gereedschap. *Opa maakte ze allebei: klein voor
+> de buurt, groot voor karavanen.*
+
+**ROSTAM:** Dan had hij allebei de keren gelijk.
 > - **Eén afgesproken stadsman.** → `ZQ04.Uitkomst = 1`
 > - **Twee maten, allebei duidelijk in het contract.** → `ZQ04.Uitkomst = 2`
 > - **Abdolkarim laat beiden eerst uitpraten.** → `ZQ04.Uitkomst = 3`
 
 ### S-ZQ04-C - Afloop · ZQ04
-**1: ROSTAM:** "Eén maat. Eindelijk iets waar we samen over kunnen klagen." · **2: ESTER:** "Twee maten, één
-handtekening. Dat is langer lezen en korter ruziemaken." · **3: ABDOLKARIM:** "Na drie uur wilden ze hetzelfde: weg bij mij."
-**NOOR (2026):** "Deze twee gewichten werden altijd samen bewaard. Nu snap ik waarom."
+**1:** *Rostam maakt kannen bij. Het kleine gewicht ligt niet meer op de weegschaal.* · **2:** *Ester betaalt minder. Elke
+verkoop wordt nu twee keer gewogen.* · **3:** *Na uren delen ze het verschil. Ester noteert opa's naam.*
+**NOOR (2026):** *toont de gewichten en, per uitkomst, één maat, twee lijsten of opa's naam.*
 
 ## ZQ05 - Brood voor de weg
 
 ### S-ZQ05-A - Start · ZQ05 · 1535, bakkerij bij K
-**DARYUSH:** De karavaan wil twaalf broden. Geef ik die mee, dan staan mijn buren straks voor een lege plank.
-**SALIM:** En zonder brood komt de karavaan tot de eerste bocht.
+*Achttien broden. Tien buren wachten. SALIM leest twaalf namen van dragers voor.*
+**DARYUSH:** Dan blijven er zes over voor tien buren.
+**SALIM:** Zonder brood komen mijn mensen tot de eerste bocht.
 
 ### S-ZQ05-B - Keuze · ZQ05
-**ZARA:** Er komt wind. Wie nu vertrekt, eet onderweg ook zand. Ik heb kaas. Geen wonderen.
+> **SPELEN:** verdeel het brood op proef, vraag wie wat kan missen en vraag bij N om hulp.
+
+**ZARA:** Er komt wind. Wie gaat, eet ook zand. Ik heb zes kazen.
+**BARAN:** Die waren voor ons.
 > - **Gelijk delen.** → `ZQ05.Uitkomst = 1`
 > - **Brood ruilen tegen kaas van de nomaden.** → `ZQ05.Uitkomst = 2`
 > - **De karavaan wacht op nieuw meel.** → `ZQ05.Uitkomst = 3`
 
 ### S-ZQ05-C - Afloop · ZQ05
-**1: DARYUSH:** "Iedereen kreeg te weinig. Dat was eerlijk én een beetje sneu." · **2: ZARA:** "Kaas tegen brood, en het
-weer krijg je gratis. Dat laatste was het meeste waard." · **3: SALIM:** "We wachten. Zes heeft hier jaren voor geoefend."
+**1:** *Buren en dragers eten samen op één doek. Voor onderweg is er weinig over.* · **2:** *De dragers nemen kaas mee.
+Zara geeft Baran haar laatste stukje.* · **3:** *Salim stuurt zijn zus bericht. De dragers missen
+een werkdag.*
 Bij 1 en 2: `Shekaf.Weg` +1 (max. 10).
-**HANA (2026):** *1/2:* "Elk najaar eten we samen met het dorp. Niemand weet wie er begon." *3:* "Bij harde wind wachten wij
-nog steeds. Dat heet bij ons gewoon verstand."
+**HANA (2026):** *wijst per uitkomst de eetdoek, ruilplek of wachtmuur aan.*
 
 ## ZQ06 - De stille schacht
 
 ### S-ZQ06-A - Start · ZQ06 · 1535, schachtplek [NIEUW]
-**HASAN:** Hij zingt niet meer.
-**JEREMY:** De schacht?
-**HASAN:** Water klinkt. Dit niet. En nee, jij gaat niet naar beneden om dapper te zijn.
+*HASAN houdt zijn oor bij de rand. Een JONGE GRAVER pakt een touw.*
+**HASAN:** Het water is stil.
+**JONGE GRAVER:** Of je hoort het niet meer.
+**HASAN:** Luister zelf. Maar niemand gaat naar beneden.
 
 ### S-ZQ06-B - Keuze · ZQ06
-*Van bovenaf laten ze een steentje, een lampje en een touw zakken. Er vliegt één vleermuis naar buiten: er is dus lucht,
-maar ook een nieuwe kier.*
+> **LUISTEREN:** laat bij drie schachten een steentje vallen en vergelijk; beeld en ondertitels helpen. Laat hier een
+> lampje zakken. *De vlam waait opzij en een vleermuis vliegt weg. Er is een nieuwe kier.*
+
+*De jonge graver legt zijn touw weg.*
 > - **De ploeg sluit de schacht.** → `ZQ06.Uitkomst = 1`
 > - **De ploeg steunt de rand van buitenaf.** → `ZQ06.Uitkomst = 2`
 > - **De ploeg leidt de veldbeurt om.** → `ZQ06.Uitkomst = 3`
 
 ### S-ZQ06-C - Afloop · ZQ06
-**1: HASAN:** "Een dichte schacht heeft nog nooit iemand begraven." · **2: HASAN:** "Nu zingt hij weer. Vals, maar dat
-deed hij altijd al." · **3: MARYAM:** "Het water komt nu van links. Mijn uien doen alsof ze beledigd zijn."
+**1:** *De schacht is dicht en levert geen water meer. De jonge graver krast in de steen: "Hasan zei nee."* · **2:** *Het
+water klinkt weer. De graver controleert elke week de balken.* · **3:** *Maryams veld krijgt water
+van links. Haar oude pad is nu een geul.*
 Bij 2 en 3: `Shekaf.Water` +1 (max. 10).
-**SEPIDEH (2026):** *1:* "Hier ligt een steen met 'Hasan zei nee'. Wij boren hier dus ook niet." *2:* "Dit oude meetpunt werkt
-nog. Het klinkt alleen vals." *3:* "Deze bocht volgt geen enkele helling. Nu weet ik van wie hij is."
+**SEPIDEH (2026):** *wijst per uitkomst de steen, een meetpunt met balksporen of een vreemde bocht aan.*
 
 ## ZQ07 - Het laatste loon
 
 ### S-ZQ07-A - Start · ZQ07 · 1535, weg bij K
-**ZEYNAB:** Drie wachters hebben mijn kar leeggehaald. **Wachters.** Ik had hun nog een goede dag gewenst.
+*ZEYNAB telt haar stoffen. Er missen er vier. De blauwe was voor een bruiloft.*
+**ZEYNAB:** Ik groette die wachters nog.
 **REZA:** *(op afstand)* Wij hebben vier maanden geen loon gehad!
-**ZEYNAB:** En dat geld zat in **mijn** zakken?
+**ZEYNAB:** Dat zat niet in **mijn** kar.
 
 ### S-ZQ07-B - Keuze · ZQ07
-*Het loonboek klopt niet. Als de speler vecht, volgt GV17. Praten kan altijd.*
-**ZEYNAB:** Ik wil drie dingen: mijn spullen, uitleg, en dat **ik** bepaal wat genoeg is.
+> **ZOEKEN:** volg blauwe draden naar de wachtpost. Als de speler vecht, volgt GV17. Praten kan altijd. *In het loonboek
+> staat vier keer "betaald", maar hun tekens ontbreken. Drie stoffen zijn heel. DAVIT verbond met de blauwe JAWADS voet.*
+
+**ZEYNAB:** **Ik** bepaal wat genoeg is.
 > - **Teruggeven, werken en alles uitleggen.** → `ZQ07.Uitkomst = 1`
 > - **Een officiële getuigenis over de diefstal en het loon.** → `ZQ07.Uitkomst = 2`
 > - **Eerst afstand, later praten over herstel.** → `ZQ07.Uitkomst = 3`
 
 ### S-ZQ07-C - Afloop · ZQ07
-**1: ZEYNAB:** "Davit draagt mijn stoffen. Hij laat ze vaak vallen, maar hij **draagt** ze." · **2: ZEYNAB:** "Mijn naam
-staat bovenaan, die van hen eronder. Zo hoort het." · **3: JAWAD:** "We komen terug." **ZEYNAB:** "Dat bepaal **ik** als het
-zover is." Bij 1 en 2: `Shekaf.Weg` +1 (max. 10) en `Shekaf.TolKas` -5 als dat kan.
-**NOOR (2026):** "Zeynab hield haar eigen handelsboek bij. Op één bladzijde staat alleen: 'Goed geregeld. Niet vergeten.'"
+**1:** *Davit draagt haar stoffen. Zij telt ze bij elke stop.* · **2:** *Reza raakt zijn wachtpost kwijt. Zeynabs
+getuigenis noemt stof én loon.* · **3:** *Jawad legt munten bij haar deur. Ze laat ze liggen.*
+Bij 1 en 2: `Shekaf.Weg` +1 (max. 10) en `Shekaf.TolKas` -5 als dat kan.
+**NOOR (2026):** *toont in Zeynabs boek gewerkte dagen (1), haar getuigenis (2) of een open bedrag (3).*
 
 ## ZQ08 - De appel die niet viel
 
 ### S-ZQ08-A - Start · ZQ08 · 1535, boogplek [NIEUW]
-*Een houten appel aan een mast hapert. Het publiek roept.*
-**SAMIR:** Ik deed niet vals! Hij **bewoog** niet eens!
-**KIANA:** Dan heb je daar mooi van geprofiteerd.
+*SAMIR (20) raakt de hangende appel weer. KIANA veegt zijn naam van de lijst met nieuwe karavaanwachters.*
+**SAMIR:** Hij **bewoog** niet eens!
+**KIANA:** En jij schoot gewoon door.
 
 ### S-ZQ08-B - Keuze · ZQ08
-*De as is gescheurd. In Kiana's werkplaats ligt een briefje van de maker: "As vervangen vóór de wedstrijd."*
+> **SPELEN:** schiet rustig of kijk alleen. *De appel hapert steeds op dezelfde plek: de as is gescheurd. Bij Kiana ligt
+> een briefje: "As vervangen vóór de wedstrijd." Ze legt haar hand erop.*
+
 **KIANA (GEDACHTE):** *Twee dagen. Ik dacht dat hij nog twee dagen meeging.*
 > - **Kiana herstelt de as en bekent.** → `ZQ08.Uitkomst = 1`
 > - **Samir vertelt eerst zijn kant.** → `ZQ08.Uitkomst = 2`
 > - **Het spel stopt tot iedereen het veilig vindt.** → `ZQ08.Uitkomst = 3`
 
 ### S-ZQ08-C - Afloop · ZQ08
-**1: KIANA:** "Het briefje hangt nu boven de mast. Onder mijn naam." · **2: SAMIR:** "Ze lachten. Daarna luisterden ze. In
-die volgorde, jammer genoeg." · **3: KIANA:** "Er schiet nu niemand. Maar er wordt ook niemand beschuldigd."
-**OMID (2026):** "Een houten appel met een scheve as. Je mag raden waarom er 'eerst controleren' op staat."
+**1:** *Samir staat weer op de lijst. Het briefje hangt aan de mast. Kiana verliest een klant.* · **2:** *Samir wijst de
+plek aan. Kiana legt het briefje neer. Niet iedereen gelooft hem.* · **3:** *De mast ligt plat. Samir en
+Kiana dragen samen de as, maar de lijst blijft leeg.*
+**OMID (2026):** *toont per uitkomst het briefje, Samirs doel of een mast zonder appel.*
 
 ## ZQ09 - Twee kopieën
 
@@ -2377,42 +2401,49 @@ Dat zijn drie eerlijke woorden." · **3: OMID:** "Kinderen leren nu dat een bars
 
 ## ZQ11 - De gelezen regel
 
-### S-ZQ11-A - Start · ZQ11 · 1535, school ❓
-*KATRIJN verstopt een papiertje.*
-**KATRIJN:** Ik heb één r-regel. Ik wil hem voorlezen. En ik wil hem n-nooit voorlezen.
-**JEREMY:** Hoe kan ik helpen?
-**KATRIJN:** Je v-vroeg het. Dat helpt al.
+### S-ZQ11-A - Start · ZQ11 · 1535, Latijnse school
+*KATRIJN schrijft stiekem op wat er in de les gebeurt. Ze houdt één regel achter haar rug. EVERT zit in de kamer ernaast.*
+**KATRIJN:** Ik wil dit voorlezen. Als n-niemand mijn zin afmaakt.
+**JEREMY:** Waar moet ik zitten?
+**KATRIJN:** Niet voor de d-deur.
 
 ### S-ZQ11-B - Keuze · ZQ11
 *Jeremy luistert niet naar haar gedachten. Katrijn bepaalt wat er gebeurt.*
 > - **Voorlezen voor een kleine groep.** → `ZQ11.Uitkomst = 1`
 > - **Het briefje laten rondgaan.** → `ZQ11.Uitkomst = 2`
 > - **Nog wachten; zij kiest later een dag.** → `ZQ11.Uitkomst = 3`
+>
+> **SPELEN (bij 1):** "Vul haar woord in" verschijnt. Niets doen geeft haar tijd. Druk je toch, dan stopt Evert je. Na
+> excuses beslist Katrijn of ze verdergaat.
 
 ### S-ZQ11-C - Afloop · ZQ11
-**1: KATRIJN:** "'Wie langzaam spreekt, heeft l-langer gelijk.' Dat was hem." **EVERT:** "Ik ga hem op de muur zetten." ·
-**2: EVERT:** "Iedereen las hem twee keer. Dat gebeurt bij mijn lessen nooit." · **3: KATRIJN:** "Niet v-vandaag. Maar
-het is nu **mijn** niet-vandaag." → `School.Vertrouwen` +1 (max. 3)
-**NOOR (2026):** "In deze vitrine ligt één regel van Katrijn. Bij uitkomst 3 staat er onder: 'Later voorgelezen, op mijn dag.'"
+**1: KATRIJN:** "'Meester Evert viel in slaap t-tijdens... zijn eigen vraag.'" *Iedereen wacht tot haar laatste woord.
+Dan lacht Evert als eerste.* · **2:** *In Everts handschrift staat eronder: "Het was een lange vraag."* ·
+**3:** *Katrijn sluit haar papier op en houdt de sleutel.* → `School.Vertrouwen` +1 (max. 3)
+**NOOR (2026):** *toont per uitkomst de regel, het blad met Everts zin of: "Later voorgelezen, op mijn dag."*
 
 ## ZQ12 - De klok die niet had geluid
 
 ### S-ZQ12-A - Start · ZQ12 · 1535, kerkplein
-**KOSTER JASPER:** De hele stad hoorde vannacht een bel. De mijne was het niet. Het touw was nog droog.
-**JEREMY:** Hoe klonk hij?
-**JASPER:** Kort. Schel. En daarna riep iemand iets over een fietspad.
+*Een BUURVROUW staat met haar dekens voor KOSTER JASPER.*
+**BUURVROUW:** Vannacht ging uw bel. Wij renden naar de hoge kant. Was er water?
+**KOSTER JASPER:** Nee. En mijn klok was het niet.
 
 ### S-ZQ12-B - Keuze · ZQ12
-*Het was een fietsbel, door de breuk heen. Er is geen religieus teken en niemand krijgt de schuld.*
+> **ONDERZOEKEN:** zoek voetstappen bij het klokkentouw. *Buiten is modder, hier geen spoor.* Laat twee buren wijzen waar
+> de bel klonk. *Hun lijnen kruisen op de dijk. Daar stopt een bandenspoor midden in de modder. Jeremy herkent een
+> fiets. Geen religieus teken; niemand krijgt de schuld.*
+
+**BUURVROUW:** En als ik hem vannacht weer hoor?
 > - **Vertel alleen wat zeker is: het was niet de kerkklok.** → `ZQ12.Uitkomst = 1`
 > - **Maak samen een rustig bericht voor de buurt.** → `ZQ12.Uitkomst = 2`
 > - **Zeg dat je nog niet alles begrijpt.** → `ZQ12.Uitkomst = 3`
 
 ### S-ZQ12-C - Afloop · ZQ12
-**1: JASPER:** "Dan hoef ik me alleen nog zorgen te maken over de rest." · **2: JASPER:** "Iedereen las het. Daarna ging
-iedereen slapen. Een goed bericht, dus." · **3: JASPER:** "'Ik weet het niet.' Ik werk al twintig jaar in deze kerk en hoorde dat
-nog nooit zo rustig." → `Getuige.Hattem1535` -1 (min. 0)
-**NOOR (2026):** "In 1535 schreef een koster: 'Een kleine bel, en iemand met haast.' Heel herkenbaar."
+**1:** *De buurvrouw slaapt met haar schoenen aan.* · **2:** *Op het bericht staat: "Lantaarn op de dijk?
+Ga naar de hoge kant." Jasper haalt elke avond olie.* · **3:** *Buren houden om de beurt de wacht. Overdag valt
+er een bij haar kraam in slaap.* → `Getuige.Hattem1535` -1 (min. 0)
+**NOOR (2026):** *toont in Jaspers boek "niet mijn klok" (1), een lantaarn (2) of de wachtlijst (3).*
 
 ## ZQ13 - Zestien seconden Jeremy
 
@@ -2460,19 +2491,24 @@ Bij 1 en bij een bekentenis na 3: `Getuige.Hattem1535` **of** `Getuige.Shekaf153
 ## ZQ15 - Drie wolven, één kudde
 
 ### S-ZQ15-A - Start · ZQ15 · 1535, N
-**BARAN:** Drie wolven, bij de drinkplek. Ze kijken niet naar ons. Ze kijken naar het water.
-**ZARA:** Ze hebben dorst. Dat hebben wij ook. Alleen dragen wij laarzen, dus doen wij alsof het van ons is.
+*Drie wolven staan boven de drinkplek. BARAN pakt een fakkel. ZARA houdt de hond tegen.*
+**BARAN:** Er missen twee geiten. Zij hebben ze.
+**ZARA:** Heb je al bij de rots gekeken?
 
 ### S-ZQ15-B - Keuze · ZQ15
+> **KIJKEN:** volg van een afstand de sporen. *De twee geiten staan veilig achter de rots. De wolven kijken naar het
+> water.* Is Talora erbij, dan mag ze helpen.
+
 *Zara kiest samen met de speler. GV18 is nooit nodig.*
 > - **Lok de wolven weg met vuur en geluid.** → `ZQ15.Uitkomst = 1`
 > - **Kies een ander pad voor de kudde.** → `ZQ15.Uitkomst = 2`
 > - **Breng de kudde een nacht naar K.** → `ZQ15.Uitkomst = 3`
 
 ### S-ZQ15-C - Afloop · ZQ15
-**1: BARAN:** "Ze zijn weg. Eén keek nog om. Dat deed ik ook." · **2: ZARA:** "Dit pad is langer. De schapen klagen. Dat
-doen ze ook bij kortere paden." · **3: HOVSEP:** "Zestig schapen op mijn binnenplaats. Morgen wil ik met jou praten."
-**HANA (2026):** "Bij die drinkplek stoppen wij nooit 's avonds. 'Daar drinken anderen,' zei mijn oma altijd."
+**1:** *De wolven vertrekken. Ook de kudde schrikt; Baran zoekt tot het licht is. De vuurplekken blijven.* · **2:** *Er
+ligt een nieuw, langer pad. De kudde is moe. 's Nachts drinken de wolven.* · **3:** *HOVSEP slaapt tussen de geiten.
+Zara betaalt met melk en heeft zelf minder.*
+**HANA (2026):** *wijst per uitkomst zwarte stenen, het lange pad of een geitenhek in K aan.*
 
 ## ZQ16 - Sporen die niemand verkoopt
 
