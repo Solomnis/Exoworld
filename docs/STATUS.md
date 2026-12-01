@@ -89,7 +89,8 @@
   oude regels houden de oude naam). Kerk, blok 1.3: de inrichting en het kaarslicht **staan in Hattem**
   (`docs/lookdev/kerk_inrichting_hattem.jpg`; nacht ongeveer 1 fps verschil); zondagstest goed: **blok 1.3 klaar**. Nu blok 1.4
   (plan a-f in ROADMAP_DETAILS; profielen van Jasper en de pastoor zijn een voorstel). Mis op tempo 30: stad 12/12 op tijd,
-  pastoor bij het altaar (`docs/lookdev/mis_pastoor_altaar.jpg`); met bruggen altijd geladen komen ook de dorpelingen (16/16, enkelen
+  pastoor bij het altaar (`docs/lookdev/mis_pastoor_altaar.jpg`); om 10.00 knielen de kerkgangers
+  (`docs/lookdev/mis_knielen.jpg`); met bruggen altijd geladen komen ook de dorpelingen (16/16, enkelen
   nog iets te laat). Fictieve namen in spel en blog (Hadem, Zwaldor, Ielse; zie `docs/WORLD.md`). Blog: `docs/SOCIAL_MEDIA.md` (proefvideo klaar, niets geplaatst). **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil

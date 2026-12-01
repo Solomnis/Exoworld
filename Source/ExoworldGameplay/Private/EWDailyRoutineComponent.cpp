@@ -276,6 +276,7 @@ void UEWDailyRoutineComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	const int32 Wanted = ChooseStop(FindStopForHour(Hour, Weekday), Hour, Weekday);
 	MaybeSwitchActivityAnim();
 	MaybeGesture();
+	MaybeKneel(Hour, TW ? TW->GetDayOfYear() : -1);
 	UpdateTorch();
 	RefreshAnimSingle();
 
@@ -1160,6 +1161,100 @@ void UEWDailyRoutineComponent::MaybeGesture()
 	TArray<FString> Names;
 	FString(Best->Names).ParseIntoArray(Names, TEXT(","));
 	PlayGesture(Names[FMath::RandRange(0, Names.Num() - 1)], FMath::RandRange(0, 1));
+}
+
+// Knielen bij de elevatie (speelwaarden ❓): de mis loopt ~9.30-10.30; om 10.00 knielt wie bij "Mis" is, een
+// paar echte seconden na elkaar. De pastoor (spreker "Pastoor") knielt niet: die staat aan het altaar.
+static TAutoConsoleVariable<float> CVarEWKneelHour(TEXT("ew.KneelHour"), 10.0f,
+	TEXT("Spelklok (uur) waarop kerkgangers bij de Mis knielen; < 0 = uit (2026-12-01)."));
+
+void UEWDailyRoutineComponent::MaybeKneel(float Hour, int32 Day)
+{
+	const float At = CVarEWKneelHour.GetValueOnGameThread();
+	if (At < 0.f || Day < 0 || Day == KneelDay || Hour < At || Hour > At + 0.25f || !CanGesture() || bOffWorld
+		|| !Stops.IsValidIndex(ActiveStop) || Stops[ActiveStop].Activity != FName(TEXT("Mis")) || !bArrived)
+	{
+		return;
+	}
+	const UEWFeelingsComponent* Fe = GetOwner()->FindComponentByClass<UEWFeelingsComponent>();
+	if (Fe && Fe->SpeakerName.ToString() == TEXT("Pastoor"))
+	{
+		KneelDay = Day;
+		return;
+	}
+	KneelDay = Day;
+	TWeakObjectPtr<UEWDailyRoutineComponent> WeakThis(this);
+	FTimerHandle Delay;
+	GetWorld()->GetTimerManager().SetTimer(Delay, FTimerDelegate::CreateLambda([WeakThis]()
+	{
+		if (UEWDailyRoutineComponent* R = WeakThis.Get(); R && R->GetWorld() && R->CanGesture())
+		{
+			R->PlayKneel(2);
+		}
+	}), FMath::FRandRange(0.1f, 2.5f), false);   // niet iedereen precies tegelijk
+}
+
+bool UEWDailyRoutineComponent::PlayKneel(int32 Loops)
+{
+	static const TCHAR* Names[] = { TEXT("kniel_neer_00"), TEXT("kniel_lus_00"), TEXT("kniel_op_02") };
+	UAnimSequenceBase* Seq[3] = {};
+	for (int32 i = 0; i < 3; ++i)
+	{
+		Seq[i] = LoadObject<UAnimSequenceBase>(nullptr, *FString::Printf(TEXT("/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_%s.AS_KM_%s"), Names[i], Names[i]));
+	}
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	if (!GetWorld() || !Seq[0] || !Seq[1] || !Seq[2] || !Character || !Character->GetMesh())
+	{
+		return false;
+	}
+	SleepMovement(false);
+	SetAnimSingle(false);
+	UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance();   // nieuw na SetAnimSingle (zie PlayGesture)
+	if (!Anim)
+	{
+		return false;
+	}
+	bGesturing = true;
+	Anim->PlaySlotAnimationAsDynamicMontage(Seq[0], TEXT("DefaultSlot"), 0.35f, 0.1f, 1.f, 1);
+	UE_LOG(LogExoworld, Display, TEXT("[EW] npc %s: knielt"), *GetOwner()->GetName());
+	TWeakObjectPtr<UEWDailyRoutineComponent> WeakThis(this);
+	const float T1 = FMath::Max(Seq[0]->GetPlayLength() - 0.1f, 0.2f);
+	const float T2 = T1 + Seq[1]->GetPlayLength() * Loops - 0.1f;
+	const float T3 = T2 + FMath::Max(Seq[2]->GetPlayLength() - 0.35f, 0.2f);
+	auto Play = [WeakThis](UAnimSequenceBase* S, float BlendIn, float BlendOut, int32 Count)
+	{
+		UEWDailyRoutineComponent* R = WeakThis.Get();
+		const ACharacter* C = R && R->GetWorld() ? Cast<ACharacter>(R->GetOwner()) : nullptr;
+		if (UAnimInstance* A = C && C->GetMesh() ? C->GetMesh()->GetAnimInstance() : nullptr)
+		{
+			A->PlaySlotAnimationAsDynamicMontage(S, TEXT("DefaultSlot"), BlendIn, BlendOut, 1.f, Count);
+		}
+	};
+	FTimerManager& TM = GetWorld()->GetTimerManager();
+	FTimerHandle H1, H2;
+	TM.SetTimer(H1, FTimerDelegate::CreateLambda([Play, S = Seq[1], Loops]() { Play(S, 0.1f, 0.1f, Loops); }), T1, false);
+	TM.SetTimer(H2, FTimerDelegate::CreateLambda([Play, S = Seq[2]]() { Play(S, 0.1f, 0.35f, 1); }), T2, false);
+	TM.SetTimer(KneelTimer, FTimerDelegate::CreateLambda([WeakThis]()
+	{
+		UEWDailyRoutineComponent* R = WeakThis.Get();
+		if (!R)
+		{
+			return;
+		}
+		R->bGesturing = false;
+		if (!R->GetWorld() || !R->bDoingActivity || !R->ActivitySeq || R->IsSeated())
+		{
+			return;
+		}
+		R->ActivityStartTime = R->GetWorld()->GetTimeSeconds();
+		const ACharacter* C = Cast<ACharacter>(R->GetOwner());
+		if (UAnimInstance* A = C && C->GetMesh() ? C->GetMesh()->GetAnimInstance() : nullptr)
+		{
+			A->PlaySlotAnimationAsDynamicMontage(R->ActivitySeq, TEXT("DefaultSlot"), 0.35f, 0.4f, 1.f, 10000);
+		}
+		R->RefreshMoveSleep();
+	}), T3, false);
+	return true;
 }
 
 bool UEWDailyRoutineComponent::CanGesture() const

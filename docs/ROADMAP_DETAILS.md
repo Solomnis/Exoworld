@@ -706,7 +706,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          b. [ ] **Pastoor bij het altaar** (u ~24,6, v -0,1; op de trede van 16 cm, kijkt naar het oosten). Dat is meer dan 20 m van de achterste kerkgangers: dan ziet
             `BuildOptions` een tweede openbare kerk en kan iemand in vrije tijd naar het altaar lopen. Daarom een eigen activiteit
             (bijv. "Mis") die **niet** in de openbare lijst staat. Eerst uitzoeken wat gevoelens, opslaan en gesprekken daarmee doen.
-         c. [ ] **Knielen bij de elevatie:** er is geen rustige knielanimatie (alleen twee magische). Eigen korte animatie maken
+         c. [x] **Knielen bij de elevatie (2026-12-01):** Kimodo (kniel_neer/lus/op, 3 varianten; gekozen op meting:
+            neer_00, lus_00 (heup 43-44 cm, 2 cm beweging), op_02). `MaybeKneel`/`PlayKneel`: om 10.00 (`ew.KneelHour`) knielt
+            wie bij "Mis" is, 0,1-2,5 s na elkaar, niet de pastoor. Test: 15 knielden en stonden weer op
+            (`docs/lookdev/mis_knielen.jpg`). Verfijnen: handen voor het gezicht in plaats van gevouwen voor de borst; opstaan iets
+            schokkerig; zonder klokgeluid nog geen aanleiding (stap d).
+            (oud plan:) **Knielen bij de elevatie:** er is geen rustige knielanimatie (alleen twee magische). Eigen korte animatie maken
             (omlaag, blijven, omhoog) en eerst op één NPC testen; niet iedereen precies tegelijk.
          d. [ ] **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
          e. [ ] **Jasper en kleding:** Jasper heeft nu het uiterlijk van Ada. Mannelijk model en kleding voor koster en pastoor. Kleding

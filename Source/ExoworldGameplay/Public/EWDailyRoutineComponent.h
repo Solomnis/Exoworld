@@ -346,6 +346,12 @@ private:
 	/** Non-verbaal (2026-11-26): af en toe een gebaar naar de laagste behoefte (gapen, armen wrijven, hand op de buik,
 	 *  zuchten); daarna weer de activiteit-lus. Kimodo-clips AS_KM_gebaar_*. */
 	void MaybeGesture();
+	/** Zondagsmis (2026-12-01, blok 1.4 c): kort knielen rond KneelHour als de NPC bij "Mis" is (niet de pastoor). */
+	void MaybeKneel(float Hour, int32 Day);
+	/** Knielen: neer, een paar keer de lus, weer op; daarna de gewone activiteit-lus. True als het begon. */
+	bool PlayKneel(int32 Loops);
+	int32 KneelDay = -1;
+	FTimerHandle KneelTimer;
 	/** 's Nachts buiten lopend een fakkel (roadmap "Fakkel in de hand" stap 6, 2026-11-26). */
 	void UpdateTorch();
 	double NextGesture = 0.0;
