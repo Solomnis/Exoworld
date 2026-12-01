@@ -21,6 +21,11 @@ def h(x):
     return math.sqrt(max((4.0 - (1.0 + x) ** 2) / 3.0, 0.0))
 
 
+def h_inverse(y):
+    """x waarvoor h(x) = y."""
+    return math.sqrt(max(4.0 - 3.0 * y * y, 0.0)) - 1.0
+
+
 class Cross:
     def __init__(self, name, u0, u1, v0, v1, zs, zc, walls="", clip=None):
         self.clip = clip                     # (u van, u tot): kap en ribben eindigen hier (in de muur, niet erbuiten)
@@ -80,8 +85,13 @@ class Cross:
 
 
 class Net:
-    def __init__(self, name, u0, uc, vc, r, zs, zc, lunettes, lines):
-        """lunettes: (punt op de muur, normaal naar buiten, breedte, tophoogte, diepte); lines: ribben in het vlak."""
+    def __init__(self, name, u0, uc, vc, r, zs, zc, lunettes, lines, fixed_depth=None):
+        """lunettes: (punt op de muur, normaal naar buiten, breedte, tophoogte); lines: ribben in het vlak.
+        Een steekkap moet eindigen waar de ton net zo hoog is als zijn top (afstand D van de muur). Hield hij eerder op
+        (vaste diepte 1,4-1,9 m, tot 2026-12-01), dan bleef er een trapje over boven het raam. Hij wordt daarom smaller
+        tot 2 x D en is bij D vanzelf verdwenen. fixed_depth: alleen om die oude fout te testen."""
+        lunettes = [(p, n, w, apex, fixed_depth or 2.0 * r * (1.0 - h_inverse((apex - zs) / (zc - zs))))
+                    for p, n, w, apex in lunettes]
         self.name, self.u0, self.uc, self.vc, self.r, self.zs, self.zc = name, u0, uc, vc, r, zs, zc
         self.lunettes, self.lines = lunettes, lines
         k = math.sqrt(0.5)
@@ -220,6 +230,28 @@ def build(g, vaults, kalk, stone, hull, prism):
                     for k in range(8)]
             g.add(stone, prism(plan, z - 0.24, z - 0.02))
     return count
+
+
+def check_steps(vaults, step=0.01, limit=0.05):
+    """Zoekt trapjes: plekken waar de hoogte van een netgewelf over 1 mm ineens meer dan `limit` (m) verspringt."""
+    ok = True
+    for vt in vaults:
+        if not isinstance(vt, Net):
+            continue
+        worst, where, n = 0.0, None, 0
+        for p, nrm, w, apex, depth in vt.lunettes:
+            d = 0.15                                 # dicht bij de muur is de kap vanzelf heel steil
+            while d < vt.r:
+                for t in (-0.3, -0.1, -0.02, 0.0, 0.02, 0.1, 0.3):
+                    u, v = p[0] - nrm[0] * d - nrm[1] * t, p[1] - nrm[1] * d + nrm[0] * t
+                    jump = abs(vt.z(u, v) - vt.z(u - nrm[0] * 0.001, v - nrm[1] * 0.001))
+                    n += jump > limit
+                    if jump > worst:
+                        worst, where = jump, (round(u, 2), round(v, 2))
+                d += 0.001
+        ok = ok and n == 0
+        print(f"[EW] trapjes {vt.name}: grootste sprong {worst * 100:.1f} cm bij {where}, {n} plekken -> {'goed' if n == 0 else 'NIET GOED'}")
+    return ok
 
 
 def check_windows(vaults, windows, wall, arch_top):

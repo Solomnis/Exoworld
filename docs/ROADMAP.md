@@ -604,9 +604,15 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          deur na. 545k driehoeken (eerst 895k door afgeschuinde ribranden). Opnieuw gelopen: 20/20 punten, noordmuur
          -914,31, pijler 384,58. Testkaart 1440p, binnen: 75 fps (een meting; zegt niets over Hattem).
          `docs/lookdev/kerk_gewelven_v1.jpg`.
-         **Nog:** muren zijn nog te vlekkerig: `MI_Kalk_Binnen` en `MI_Zandsteen_Binnen` (`setup_church_materials.py`)
-         hebben geen verwering meer, dus de kale plekken zitten waarschijnlijk in de kalktextuur zelf -> eigen schone
-         textuur; klein onregelmatig plekje boven het middelste koorvenster; vloer met zerken (nu zichtbare herhaling);
+         **Muren schoon en trapjes weg (2026-12-01):** de vlekken zaten in de textuur van `MI_Kalk` (scan van kapotte
+         pleister). `gen_kalk_binnen.py` maakt een eigen naadloze kalktextuur (3 m, kwaststreken; naden nagerekend);
+         `MI_Kalk_Binnen` gebruikt die, met `Variatie` 0,25 en zonder reliëf; `MI_Zandsteen_Binnen` ook `Variatie` 0,25 en
+         zonder reliëf. Steekkappen eindigen nu waar het gewelf even hoog is: grootste sprong 0,1 cm (met vaste diepte
+         1,5 m vindt de traptest tot 113 cm) en de kappen hangen niet meer voor de vensters. Stralen-, obstakel- en
+         venstertest goed, buitenkant gelijk op de deur na. De twee "niet convexe" UCX (een pijler en een stuk koormuur)
+         wijken maar 1,2 en 1,5 mm af: laten zo. `docs/lookdev/kerk_gewelven_v2.jpg`.
+         **Nog:** golfjes in de kalk bij strijklicht naast de vensters iets te sterk; zandsteen binnen vrij ruw en met
+         gelige vlekjes; looproutes na deze wijziging nog niet opnieuw gelopen (botsing niet aangepast); vloer met zerken;
          deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
          23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370
          tegen 54.864).

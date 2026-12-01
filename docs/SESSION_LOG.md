@@ -165,6 +165,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kalk binnen: eerst naar de textuur zelf gekeken (dat had meteen gemoeten). Eigen textuur; v1 leek op linnen door rechte
+  kruisende streken, v2 heeft gebogen streken. Alle andere bestaande materialen van Era1500 zijn vergeleken: 0 veranderd.
+- Trapjes boven vensters: een steekkap hield op terwijl hij nog hoger was dan de ton. Geen gat, dus de stralentest zag
+  niets. `check_steps` vindt de fout bij een vaste diepte (`--test-oude-fout`) en niet meer in de nieuwe versie.
 - Gewelven: de kap is een hoogtefunctie met overal dezelfde spitse doorsnede, zodat vooraf per venster te berekenen is
   of het vrij blijft. Steekkappen eerst met kartelrand (raster); nu worden driehoeken precies op de rand gesplitst
   (halveren). De buitenvergelijking liet zien dat de noordwestkant veranderd was (0,2 -> 53): de uiteinden van de kappen

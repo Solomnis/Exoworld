@@ -75,8 +75,8 @@
   (0,03 staat vast; ook goed in de schaduw). Kerkvoorstel en subtiele hints (`docs/design/verhaal/KERK_HINTS.md`):
   kerk akkoord, invulling van de hints is een voorstel. **Holle kerk v1** getest op de losse kaart
   `L_Test_Kerk_Hol` (`docs/lookdev/kerk_hol_unreal_v1.jpg`): lopen, botsing en licht door de ramen werken. Nog niet in
-  Hattem (eerst foto's laten zien en vragen). **Gewelven v1** klaar en getest op de testkaart
-  (`docs/lookdev/kerk_gewelven_v1.jpg`). Volgende stap: schone kalktextuur, daarna vloer met zerken en deuren. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  Hattem (eerst foto's laten zien en vragen). **Gewelven v2 met schone gekalkte muren** op de testkaart
+  (`docs/lookdev/kerk_gewelven_v2.jpg`). Volgende stap: vloer met zerken, deuren en meerdere NPC's. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
