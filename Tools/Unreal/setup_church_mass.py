@@ -27,12 +27,13 @@ WHERE = (8511.0, 2904.0)
 FLOOR, STEP = 12.6, 16.0                            # cm: vloer boven de oorsprong van de kerk, hoogte van de trede
 PRIEST = (24.30, -0.1)                              # (u, v) op de trede; de voorkant van het altaarkleed zit op u ~24,84
 LOOK = (25.6, -0.1)
+PRIEST_HOUR = 8.5                                   # zt4: om 9.00 vertrokken, pas 9.37 bij het altaar (stil tussen de mensen)
 SUNDAY = 1                                          # FEWRoutineStop.Days: bit 0 = zondag, 0 = elke dag
 # iedereen in de stad om 7.30: om 8 uur waren wie eerst ging praten pas ~9.55 in de kerk, of niet (test zt1, 2026-12-01)
 MASS_START = 7.5
 # dorpelingen: bij tempo 30 kost de weg (555-732 m hemelsbreed) ongeveer 4 tot 4,5 spelluren (test zt3). Een speelwaarde door de
 # snelle klok ❓, geen echte reistijd. De poort gaat om 6 uur open; ze zijn daar pas rond 7 uur. Thuis begint daarom om 4.00.
-FAR_START = {"Zandkamp_Boer": 4.5, "Zandkamp_Boerin": 4.5, "Dorp_Keuterboer": 5.25}
+FAR_START = {"Zandkamp_Boer": 4.25, "Zandkamp_Boerin": 4.25, "Dorp_Keuterboer": 4.75}   # zt4: 9.19-9.42 aan, mis 9.30
 FAR_HOME = (5.5, 4.0)                               # begin van de zondagse "Thuis": oud, nieuw
 DOOR_OUT = (-9.25, -9.6)                            # (u, v) buiten voor de kerkdeur: einde van de straatroute (RouteGoal)
 EXPECTED = 15                                       # kerkgangers met een eigen zondagsstop (zonder pastoor en koster)
@@ -145,9 +146,12 @@ def main():
             base = [s for s in stops if info(s) == (5.5, "Kerk", 0)]
             if len(base) != 1:
                 raise RuntimeError("pastoor: geen kerkstop om 5.30; niets veranderd")
-            for hour, act, loc, look in ((9.0, "Mis", p_altar, p_look),
+            for i, s in enumerate(stops):
+                if info(s) == (9.0, "Mis", SUNDAY):
+                    edits[i] = [("start_hour", PRIEST_HOUR)]
+            for hour, act, loc, look in ((PRIEST_HOUR, "Mis", p_altar, p_look),
                                          (10.5, "Kerk", base[0].get_editor_property("location"), base[0].get_editor_property("look_at"))):
-                if not any(info(s) == (hour, act, SUNDAY) for s in stops):
+                if not any(info(s)[1:] == (act, SUNDAY) and (info(s)[0] == hour or (act == "Mis" and info(s)[0] == 9.0)) for s in stops):
                     add.append((base[0], hour, act, loc, look))
         for i, s in enumerate(stops):
             g = s.get_editor_property("route_goal")

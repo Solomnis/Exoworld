@@ -695,7 +695,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          (Zandkamp) en 5.15 (Het Dorp); bij tempo 30 kost hun weg ~4,5 spelluren ❓ (speelwaarde). **Test zt4 (hele ochtend vanaf 4.20, een run):**
          16/16 in de kerk, stad uiterlijk 8.56 (behalve groenteboerin 9.16), Zandkamp 9.19 en 9.32, keuterboer 9.42, pastoor pas 9.37 bij het
          altaar (3x stil onderweg). **Nog:** dorpelingen ~15 min eerder; pastoor eerder naar het altaar (of uitzoeken waarom hij
-         stilstond); smidsknecht stond die nacht 44x stil (los van de kerk, nakijken); fps/VRAM met bruggen; tweede run.
+         stilstond). **Test zt5 (dorpelingen 4.15/4.45, pastoor 8.30):** iedereen voor 9.15 in de kerk (laatste keuterboer 9.13, pastoor 9.07
+         bij het altaar, metselaar 9.01). Zandkamp vertrok vóór het begin van de test (4.20) en werd bij het laden al in de kerk gezet;
+         zt4 liet hun wandeling wel zien (4,5 u). Pastoor stond nog 3x stil; smidsknecht stond die nacht 44x stil (los van de kerk, nakijken); fps/VRAM met bruggen; tweede run.
          **Oud:** (i) drie dorpelingen komen niet door de Dorppoort; hun reistijden passen bij de buitenste brug (`setup_outer_bridge_via.py`),
          ze halen dorp_out en lopen daarna terug langs de gracht. (ii) Zij lopen 555-732 m hemelsbreed (3,5 tot ruim 4 spelluren): aparte
          oplossing nodig. (iii) Tweede run met dezelfde instellingen. (iv) Korte-routeregel en RouteGoal ook op een gewone dag testen.
