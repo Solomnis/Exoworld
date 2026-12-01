@@ -521,11 +521,21 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       deur die een NPC opende, bleef na laden open (`bOpenedByNPC` werd niet opgeslagen). Nu wel; hij sluit na 1,5 s als er
       geen NPC staat, en `NPCsNear` begint bij `BeginPlay` op 0 (uit voorzorg). Getest met een huisdeur voor en na:
       NPC-deur na laden open -> dicht, spelerdeur blijft open. Oude saves kennen de vlag niet: zo'n deur blijft daar open.
-- [ ] **M** *(2026-12-01, slagboomtest)* **Boer van Zandkamp loopt vast tegen de zijmuur van het waakhuis bij de
+- [x] **M** *(2026-12-01, slagboomtest)* **Boer van Zandkamp loopt vast tegen de zijmuur van het waakhuis bij de
       Dorppoort** (zondag, dag 136, op weg naar de kerk; rond (-28925,-4695)): elke ~9 s "staat stil tijdens het lopen",
       ook na de omweg met grotere navmesh. Met de slagboom open en dicht hetzelfde, dus niet door de slagboom. Foto:
       `docs/lookdev/boer_vast_waakhuis_dorppoort.jpg`. Uitzoeken: botsing van `SM_Poort_Waakhuis` tegenover de navmesh,
       ook bij de andere twee waakhuizen. Test: `ew.Day 136`, `ew.Time 7.47 1`, camera bij de Dorppoort, ~5 min wachten.
+      **Opgelost 2026-12-01:** onder de dakoverstek was op de helling ~1,66 m vrij; de navmesh rekent met 1,44 m
+      (`AgentHeight`, standaard), een NPC is 1,80 m. De dakbotsing van `SM_Poort_Waakhuis` loopt nu tot de muren (zelfde
+      model voor alle drie; uiterlijk niet bedoeld anders). Zelfde camera, boer in beeld: 15x vast -> 0x. De andere twee
+      waakhuizen niet apart getest. Tegelijk: detectievak van de slagboom groter (de balk zwaaide door de boer heen);
+      nu is hij open voor de boer er is (`docs/lookdev/slagboom_boer_dorppoort.jpg`).
+- [ ] **M** *(2026-12-01, navmesh)* `AgentHeight` van de navmesh is 144 cm, NPC's zijn 180 cm: ook elders kunnen ze onder
+      iets laags vastlopen. Niet zomaar op 180: door afronding kunnen deuren van 185 cm dichtvallen. Eerst meten
+      (celhoogte, deuren, trappen, poortjes) en alle NPC-routes testen.
+- [ ] **S** *(2026-12-01, slagboom)* De open slagboom bij de Dorppoort ligt schuin over het karrenspoor (de weg buigt
+      daar): paal verplaatsen, of een eigen open stand per slagboom.
 - [ ] **S** *(2026-11-27, kopen)* Kopen zichtbaar maken: gekochte waar even in de hand (UEWHeldPropComponent) en de
       voorraad op de kraam die slinkt; kramers met meer dan één waar (keuzemenu met Praten erbij).
       *(Waar in de hand klaar 2026-11-28: na het kopen 4 s de WorldMesh van het voorwerp in de linkerhand

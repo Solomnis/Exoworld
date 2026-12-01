@@ -115,8 +115,10 @@ def waakhuis():
                                    for q in [i * math.pi / 4 for i in range(8)] for yy in (y, y + 0.9)]))
     a.ucx(bm_box(sx0, sx1 + 0.05, sy0 - 0.05, sy1 + 0.05, -0.6, sh1))
     a.ucx(bm_box(x0 - 0.05, x1 + 0.05, y0, y1 + 0.05, -0.6, eave))
-    a.ucx(bm_hull([(x, y, z) for x in (x0 - 0.3, x1 + 0.3) for y, z in ((y0 - 0.45, eave - 0.3), (y1 + 0.45, eave - 0.3),
-                                                                     ((y0 + y1) / 2, ridge))]))
+    # Dakbotsing alleen boven de muren, niet onder de overstek (2026-12-01): op de dijkhelling bij de Dorppoort is daar
+    # maar ~1,66 m vrij. De navmesh rekent met 1,44 m, een NPC is 1,80 m: de boer van Zandkamp liep met zijn hoofd vast.
+    a.ucx(bm_hull([(x, y, z) for x in (x0 - 0.05, x1 + 0.05) for y, z in ((y0, eave), (y1 + 0.05, eave),
+                                                                       ((y0 + y1) / 2, ridge))]))
     a.done()
     return a
 

@@ -146,6 +146,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Slagboom met echte kerkgangers getest (zondag, normaal tempo, ~8 min per run). Les: alleen "de boom ging open" is niet
   genoeg; volg ook of elke NPC doorloopt. Een vastgelopen boer leek door de boom te komen; een controlerun met de boom
   open liet zien dat hij ook dan tegen het waakhuis vastloopt.
+- Boer vast bij het waakhuis: back-up in `Saved/Backup/waakhuis_2026-12-01/`; alleen het model opgeslagen (de drie
+  geplaatste waakhuizen werden na de import als gewijzigd gemarkeerd, niet opgeslagen: plek en stand waren gelijk).
+  Les: houd de camera gelijk in een voor/na-test: buiten beeld (detail 3) kan een NPC anders bewegen. Les: een log
+  "open voor een NPC" zegt niet of hij op tijd open is; foto's lieten zien dat de balk door de boer zwaaide.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

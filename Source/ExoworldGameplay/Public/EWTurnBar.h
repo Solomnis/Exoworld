@@ -39,12 +39,16 @@ public:
 	UPROPERTY(EditAnywhere, Category = "TurnBar", meta = (ClampMin = 0.1, Units = "s"))
 	float TurnTime = 2.2f;
 
-	/** Gebied (lokaal) waarin een lopende NPC een dichte boom laat opengaan: ruimer aan de veldkant, want daar zwaait hij. */
+	/**
+	 * Gebied (lokaal) waarin een lopende NPC een dichte boom laat opengaan: ruimer aan de +X-kant, want daar zwaait hij, en
+	 * voorbij de rustpaal (y -520), want NPC's lopen daar ook omheen. 2026-12-01: met y tot -590 en x vanaf -500 zwaaide de
+	 * balk bij de Dorppoort door een boer heen. Openen duurt TurnTime (2,2 s); een NPC loopt ~1,5 m/s.
+	 */
 	UPROPERTY(EditAnywhere, Category = "TurnBar")
-	FVector SenseCenter = FVector(200.f, -260.f, 120.f);
+	FVector SenseCenter = FVector(100.f, -450.f, 120.f);
 
 	UPROPERTY(EditAnywhere, Category = "TurnBar")
-	FVector SenseExtent = FVector(700.f, 330.f, 160.f);
+	FVector SenseExtent = FVector(1000.f, 700.f, 250.f);
 
 	bool IsClosed() const { return bClosed; }
 	/** Echte stand van de boom nu (graden; 0 = open, ClosedYaw = dicht). */
