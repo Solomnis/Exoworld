@@ -1,7 +1,8 @@
 # Exoworld: script - "Twee oevers"
 
-**Stand:** 2026-11-30, eerste speelbare scriptversie. Nog niets ingesproken of gebouwd. Hoort bij `VERHAALLIJN.md`,
-`QUESTS.md` en `GEVECHTEN.md`.
+**Stand:** 2026-12-01, herziening. HQ01-HQ05 zijn herschreven; de rest is nog de oude tekst. **Nog niet
+goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets ingesproken of gebouwd. Zie `HERZIENING_SCRIPT.md`. Hoort bij
+`VERHAALLIJN.md`, `QUESTS.md` en `GEVECHTEN.md`.
 
 ## Zo lees je het script
 - `S-HQ03-2` = tweede scène van HQ03. Bij zijquests is **A** de start, **B** de keuze en **C** de afloop.
@@ -21,75 +22,114 @@
 ## HQ01 - De laatste overtocht
 
 ### S-HQ01-1 - Touw voor de avond · HQ01 · 12 maart 1535, veerstoep, middag
-*Grauw licht op de IJssel. Een platte veerschuit schuurt langs de stoep. BEREND voelt met zijn duim aan een rafelig
-meertouw. JEREMY zit op een paal, met zijn reistas al op zijn rug.*
+*Grauw licht op de IJssel. Een platte veerschuit schuurt langs de stoep. BEREND gaat met zijn duim langs een rafelig
+meertouw. Hij kijkt er niet naar. JEREMY zit op een paal, met zijn reistas al op zijn rug.*
 
-**BEREND:** Wie zijn tas omhoudt als hij zit, zit niet. Die wacht.
+**BEREND:** Je riem kraakt.
+**JEREMY:** Welke riem?
+**BEREND:** Van je tas. Wie zijn tas omhoudt als hij zit, zit niet. Die wacht.
 **JEREMY:** Ik rust uit.
 **BEREND:** Met je gezicht naar de weg.
 **JEREMY:** Daar is het uitzicht beter.
-**BEREND:** Daar staat een koe. *(Houdt het touw omhoog.)* Dit houdt nog één overtocht. Misschien twee, als jij niet
-meegaat. Haal nieuw touw op de markt, vóór het donker.
+**BEREND:** Daar staat een koe.
+
+*Jeremy ziet alleen een heg. Dan loeit er iets achter.*
+
+**JEREMY:** Hoe zie je dat?
+**BEREND:** *(houdt het touw omhoog)* Dit houdt nog één overtocht. Misschien twee, als jij niet meegaat. Haal nieuw
+touw op de markt, vóór het donker. Trek eraan voordat je betaalt.
 **JEREMY:** En daarna?
-**BEREND:** Daarna praten wij over het veer. Over wie het krijgt.
+**BEREND:** Daarna praten wij over het veer. Over wie het krijgt. De stad wil vóór Pasen een naam.
 
 > **KEUZE**
 > - **"Ik kom terug met touw. En dan praten we."** Berend knikt. *"Dat zijn twee beloften. Begin met het touw."*
 > - **"Ik ben geen veerman, Berend."** *"Dat was ik ook niet. Toen kwam er iemand aan de overkant roepen."*
-> - **(Zwijgen.)** *Berend knikt, alsof dat ook een antwoord is.* "Vóór het donker, jongen."
+> - **(Zwijgen.)** *Berend wacht. Dan rolt hij het oude touw op.* "Vóór het donker, jongen."
 
 ### S-HQ01-2 - Een stuiver weggeld · HQ01 · Dijkpoort, middag
-*De poort. GERLACH leunt op zijn speer. Vuurkorf, natte stenen.*
+*De poort. Een vuurkorf, natte stenen. GERLACH leunt op zijn speer. Achter hem hangt het plakkaat tegen de wederdopers.*
 
 **GERLACH:** Eerst het weggeld. Een stuiver.
 **JEREMY:** Vanmorgen ben ik hier ook al door gegaan.
-**GERLACH:** Toen gingt gij naar buiten. Naar buiten gaan is gratis. Dat doen er genoeg.
+**GERLACH:** Toen gingt gij naar buiten. Naar buiten gaan is gratis.
 
 > **KEUZE**
-> - **Betalen.** → `TolBetaald_Dijkpoort = 1`. **GERLACH:** "Zo. Nu zijt gij rijk aan toegang."
+> - **Betalen.** → `TolBetaald_Dijkpoort = 1`. **GERLACH:** *(telt die ene munt twee keer)* "Het klopt."
 > - **"Het touw is voor Berends veer. Jij vaart zondag ook."** **GERLACH:** *(zucht)* "Het touw mag erin. Gij zijt
 >   toevallig wat eraan vastzit. Dat kost u wel een emmer water."
 
 **GERLACH:** Om half tien gaat de poort dicht. Wie dan buiten staat, slaapt in de schuur aan de dijk.
 **JEREMY:** Wie slaapt daar dan?
+
+*Gerlach kijkt even naar het plakkaat.*
+
 **GERLACH:** Niemand. Elke nacht iemand anders.
 
-*Op de markt koopt Jeremy touw van een KRAMER.*
-**KRAMER:** Hennep. Houdt langer dan menig huwelijk.
-**JEREMY:** Dat heb je al eens gezegd.
-**KRAMER:** Het is ook al een oud touw... een oude grap, bedoel ik. Het touw is nieuw.
+*Op de markt trekt Jeremy hard aan een rol touw. De KRAMER houdt het andere eind vast.*
+**KRAMER:** Hennep. Daar hebt gij samen jaren plezier van.
+**JEREMY:** Samen?
+**KRAMER:** Gij en Berend. Gij neemt toch het veer over? Hij vertelt het al weken.
+
+*Jeremy laat het touw zakken. Hij kijkt naar de straat die de stad uit loopt. Dan betaalt hij en gaat terug naar Berend.*
 
 ### S-HQ01-3 - Eenenveertig · HQ01 · veerschuit, avondschemering
-*Jeremy knoopt het nieuwe touw aan de paal. Berend staat op de schuit. Het water is vlak. Dan zwijgen alle vogels.*
+*Na de overtocht roeit Jeremy terug. Het nieuwe touw ligt tussen zijn voeten. Berend zit voorin, met zijn oor naar het
+water.*
+
+> **SPEELMOMENT:** roei rustig naar de stoep en volg Berends aanwijzingen. Er is een rustige stand en je kunt Berend
+> laten roeien. Dan mompelt hij "links" en roeit hij zelf vlak langs de zandbank. Het gesprek gaat hetzelfde verder.
+
+**BEREND:** Naar links.
+**JEREMY:** Daar ligt toch niets?
+
+*Roeit Jeremy, dan schraapt een zandbank onder de schuit. Roeit Berend, dan ziet Jeremy de zandbank pas als ze er vlak
+langs varen.*
+
+**JEREMY:** De kramer zegt dat ik het veer overneem. Hij heeft dat van jou.
+**BEREND:** Je ademt alsof je kwaad bent.
+**JEREMY:** Heb je dat gezegd?
+**BEREND:** Daar is de stoep. Pas op je hand.
+
+*Jeremy stapt met het natte touw op de stoep. Berend blijft op de schuit. Het water is vlak.*
+
+**JEREMY:** Berend. Ik moet je iets zeggen.
+**BEREND:** Eerst de knoop.
+
+*Jeremy slaat het touw om de paal. Hij moet het uiteinde er nog één keer onderdoor halen. Dan zwijgen alle vogels.*
 
 **BEREND:** Hoor je dat?
 **JEREMY:** Ik hoor niets.
 **BEREND:** Dat bedoel ik.
 
 *Midden in de rivier komt het water omhoog, zonder wind. Even schijnt er wit, hard licht **onder** het water. De schuit
-slaat los. Het touw staat strak. Jeremy grijpt het met beide natte handen.*
+schiet weg. Het touw vliegt van de paal. Jeremy grijpt het met beide natte handen. De schuit slaat terug naar de stoep,
+maar het touw blijft strak staan.*
 
 **BEREND:** Laat los! Het trekt je erin!
 **JEREMY:** Dan ben jij weg!
 
 > **SPEELMOMENT:** vasthouden. *Er is maar één uitkomst, ook als de speler niet op tijd drukt. Dan doet Jeremy het zelf.*
 
-*Het geluid van de rivier valt weg. Een VROUWENSTEM, dichtbij, buiten adem. Iemand in de buurt telt.*
+*Het geluid van de rivier valt weg. Een VROUWENSTEM, dichtbij, buiten adem.*
 
 **VROUWENSTEM:** ...negenendertig. Veertig. Eenenveertig. *(Een ademhaling.)* Los.
 
-*Jeremy laat niet los. Het touw brandt door zijn handen. Dan is de rivier weer vlak. Berend ligt hoestend op de schuit.*
+*Jeremy's mond gaat wijd open, maar er klinkt niets. Hij laat niet los. Het touw brandt door zijn handen. Dan komt het
+geluid terug. De rivier is weer vlak. Berend ligt hoestend op de schuit.*
 
-**BEREND:** Wie riep daar?
-**JEREMY:** Heb jij haar ook gehoord?
-**BEREND:** Ik hoorde jou. Je riep: "Nee."
+*Door Jeremy's handpalmen loopt een dunne, lichte streep. Hij staat drie passen van Berend en krijgt geen woord over zijn
+lippen. Berend tast om zich heen. Zijn mond blijft dicht, maar Jeremy hoort zijn stem. (Deze gedachte hoor je altijd.)*
 
-*Jeremy kijkt naar zijn handen. Er loopt een dunne, lichte streep door beide handpalmen. Dan hoort hij Berends stem,
-maar Berends mond beweegt niet.*
-
-**BEREND (GEDACHTE):** *Laat die jongen niet dood zijn. Laat hem alsjeblieft niet dood zijn.*
+**BEREND (GEDACHTE):** *Zeg iets, jongen. Laat hem niet dood zijn. Zeg dan toch iets.*
 **JEREMY:** Ik ben niet dood.
-**BEREND:** *(schrikt)* Dat zei ik niet.
+**BEREND:** *(schrikt en voelt aan zijn eigen mond)* Dat zei ik niet.
+
+*Alleen het water tikt nog tegen het hout.*
+
+**JEREMY:** Wie riep daar?
+**BEREND:** Jij.
+**JEREMY:** Nee, die vrouw. Ze telde.
+**BEREND:** Ik hoorde alleen jou. Je riep: "Nee."
 
 *Titel: **TWEE OEVERS**.* → `Verhaal.HQ = 1`
 
@@ -100,79 +140,118 @@ maar Berends mond beweegt niet.*
 ## HQ02 - Te veel stemmen
 
 ### S-HQ02-1 - Ruis · HQ02 · 1535, Markt, ochtend
-*Jeremy komt de markt op. Gedachten vallen over elkaar heen. Ondertitels in verschillende richtingen.*
+*De volgende ochtend. Jeremy heeft niet geslapen. Berend stuurt hem naar meester Evert, die met stille dingen omgaat. Om
+Jeremy's pols zit een los eind van het nieuwe touw. Hij komt de markt op. Gedachten vallen over elkaar heen, met
+ondertitels in verschillende richtingen.*
 
-**VISVROUW (GEDACHTE):** *Nog drie, dan naar huis.* · **KRAMER (GEDACHTE):** *Touw dat hij niet losliet. Zou hij er
-nog meer willen?* · **DIENSTMEID (GEDACHTE):** *Mijn voeten.* · **KOSTER (GEDACHTE):** *Niet weer Münster. Niet hier.*
+**VISVROUW (GEDACHTE):** *Nog drie, dan naar huis.* · **KRAMER (GEDACHTE):** *Dat is mijn touw! Dat moet iedereen
+weten.* · **DIENSTMEID (GEDACHTE):** *Mijn voeten.* · **KOSTER (GEDACHTE):** *Eerst Münster. Nu een golf zonder wind.
+Niet hier. Alstublieft, niet hier.*
 
-**JEREMY:** Stil. Stil. Eén tegelijk.
-**DIENSTMEID:** Ik zei niets, heer.
-**JEREMY:** Nee. Jij niet. *(Grijpt zijn hoofd vast.)* Alleen jouw voeten.
+**JEREMY:** Stil. Eén tegelijk.
+**DIENSTMEID:** Ik zei niets.
+**JEREMY:** Ik hoorde iets over je voeten.
+**DIENSTMEID:** Wat is er met mijn voeten?
+
+*Jeremy grijpt naar zijn hoofd. Zij stapt achteruit. Achter haar houdt de visvrouw op met roepen.*
 
 > **UITLEG (oefenen of als tekst lezen):** kijk één persoon aan en haal rustig adem. Alle stemmen worden zachter,
 > behalve die ene. **Doel:** één gedachte kiezen en daarna zelf stoppen.
 
-### S-HQ02-2 - De man die vragen stelt · HQ02 · kerkplein
-*EVERT LAMBERTS veegt krijt van zijn mouw. Hij kijkt naar Jeremy's handen voordat hij iets vraagt.*
+*Jeremy loopt bij de mensen weg. Na tien passen hoort hij alleen zijn eigen adem. Hij kijkt naar de poort.*
 
-**EVERT:** Gij zijt de man van het touw.
-**JEREMY:** Er zijn meer mannen met touw.
-**EVERT:** Niet meer die antwoord geven voordat ik iets vraag. Dat deed u net al twee keer.
+### S-HQ02-2 - De man die vragen stelt · HQ02 · kerkplein
+*EVERT LAMBERTS veegt krijt van zijn mouw. Hij kijkt naar Jeremy's handen, maar zegt nog niets.*
+
+**JEREMY:** Nee, ze doen geen pijn.
+**EVERT:** Dat had ik nog niet gevraagd.
+
+*Evert trekt de schooldeur achter zich dicht.*
+
+**EVERT:** Berend zei dat gij zoudt komen. Hij zei niet waarom. Praat zacht. Ik wil hier morgen nog lesgeven.
 
 > **KEUZE**
-> - **"Ik hoor wat mensen denken."** → `School.Vertrouwen = 1`. **EVERT:** *(stil)* "Dan zult u eerst moeten leren
->   wanneer u **niet** luistert. Dat kunnen gewone mensen ook nauwelijks."
-> - **"Ik slaap slecht sinds gisteren."** **EVERT:** "Dat is waar. Maar het is niet het hele antwoord. Kom terug als u
->   er meer van durft te zeggen."
+> - **"Ik hoor wat mensen denken."** → `School.Vertrouwen = 1`. **EVERT:** *(doet een stap achteruit)* "Ook nu?"
+>   *Jeremy knikt.* "Dan moet gij eerst leren wanneer gij **niet** luistert."
+> - **"Ik slaap slecht sinds gisteren."** **EVERT:** "Dat zie ik. Maar daarvan geeft men nog geen antwoord op vragen die
+>   niemand stelt. Kom terug als gij meer durft te zeggen."
 
-**EVERT:** Zeg één ding bij uzelf voordat u naar iemand luistert: *van wie is dit?* Is het niet van u, vraag het dan
-eerst. Kunt u het niet vragen, laat het dan liggen.
-**JEREMY:** Als je geld op straat vindt, laat je dat ook niet liggen.
+**JEREMY:** Buiten de poort is het stil. Ik kan ook gewoon weggaan.
+**EVERT:** En in de volgende stad?
+
+*Jeremy draait het touw om zijn pols rond.*
+
+**EVERT:** Vraag u eerst af: *van wie is dit?* Is het niet van u, vraag dan of gij mag luisteren. Kunt gij dat niet
+vragen, laat het dan liggen.
+**JEREMY:** Geld op straat laat ik ook niet liggen.
 **EVERT:** Een gedachte ligt niet op straat. Die zit nog in iemands zak.
 
-> **UITLEG:** *"Kijk naar de klok."* Dat is een klein idee dat bij de koster past. *"Geef mij de sleutel"* werkt niet.
+*De KOSTER loopt langs. Jeremy probeert of hij ook iets terug kan zeggen, zonder zijn mond te gebruiken.*
+
+> **UITLEG (oefenen of als tekst lezen):** *"Kijk naar de klok."* Dat is een klein idee dat bij de koster past.
+> *"Geef mij de sleutel"* werkt niet.
 > **KOSTER:** "Vreemd. Ik dacht net dat ik moest opletten hoe laat het was."
+> **EVERT:** "Waart gij dat?" **JEREMY:** "Hij heeft er geen last van." **EVERT:** "Dat vroeg ik niet."
 
-*Bij de trap duwt Jeremy zonder handen een losse ton aan de kant. Een KNECHT laat zijn brood vallen.*
+*Op de trap begint een losse ton te rollen, recht op een KNECHT met een brood af. Jeremy houdt hem tegen met zijn staf of
+duwt hem opzij zonder hem aan te raken. In dat laatste geval laat de knecht zijn brood vallen.*
 
-> Als iemand dit ziet: `Getuige.Hattem1535` +1.
+> Als iemand de kracht ziet: `Getuige.Hattem1535` +1.
 
 ### S-HQ02-3 - Twee knechten · HQ02 · Dijkpoort
-*GEERT en LUBBERT trekken allebei aan dezelfde stalemmer. De speler kan GV01 vermijden.*
+*Acht dagen later, 21 maart. Er zitten twee nieuwe planken in de veerschuit. Overdag hielp Jeremy Berend; 's avonds
+oefende hij rustig ademen. Zijn ingepakte tas staat nog bij Berends deur. Bij de poort trekken GEERT en LUBBERT aan
+dezelfde stalemmer. De speler kan GV01 vermijden.*
 
 **GEERT:** Gij hebt mijn loon opgedronken!
 **LUBBERT:** Uw loon lag naast het mijne!
-**GEERT (GEDACHTE):** *Het was zijn verjaardag. Ik wilde hem ook iets geven.*
+**GEERT (GEDACHTE):** *En het is ook nog zijn naamdag. Ik wilde hem iets geven.*
 
 > **KEUZE**
 > - **Vraag wat er met de buidel gebeurde.** Gerlach vindt hem in Geerts laars. **LUBBERT:** "Wie bewaart loon nu in
 >   een laars?" **GEERT:** "Iemand met twee laarzen."
 > - **Haal Gerlach erbij.** **GERLACH:** "Wie eerst stopt, krijgt de emmer. Wie het laatst stopt, gebruikt hem."
-> - **Vecht met de staf (GV01).** Bij een lage houding geeft **GEERT** op: "Klaar! Het was trouwens mijn eigen laars."
+> - **Vecht met de staf (GV01).** Bij een lage houding geeft **GEERT** op: "Klaar! Wacht... er zit iets in mijn laars."
 
 ### S-HQ02-4 - Een straat in de muur · HQ02 · Dijkpoort, binnenkant
-*Achter een steen zit een stuk glad, grijs wegdek met witte verf. Het hoort hier niet. Jeremy steekt zijn hand uit. Het
-touw om zijn pols staat plotseling strak, alsof iemand er aan de andere kant aan trekt.*
+*Het touw om Jeremy's pols staat plotseling strak. Het wijst naar een losse steen in de poort. Erachter zit een stuk glad,
+grijs wegdek met witte verf. Het hoort hier niet.*
 
 **GERLACH:** Wat is dat?
 **JEREMY:** Een stuk weg.
 **GERLACH:** In mijn muur?
 **JEREMY:** Ik denk dat het omgekeerd is.
 
+*Het touw trekt nog een keer, net als bij de golf.*
+
+**JEREMY:** Misschien is zij daar. De vrouw die telde.
+**GERLACH:** Welke vrouw? Haal uw hand daar weg.
+
+*Jeremy kan de knoop om zijn pols losmaken. Hij legt zijn hand op het wegdek.*
+
 *Geluid: een motor, ver weg. Wit licht door de voegen.* → `Verhaal.HQ = 2`
 
 ## HQ03 - De weg zonder paarden
 
 ### S-HQ03-1 - Dezelfde poort · HQ03 · 21 maart 2026, Dijkpoort
-*Jeremy stapt door het licht en komt onder dezelfde bogen uit, nu zonder vuurkorf. Een fietser belt. Een auto rijdt
-langs. Een JONGEN VAN NEGENTIEN filmt hem.*
+*Jeremy stapt door het licht. Dezelfde bogen, maar de vuurkorf is weg. Het licht achter hem dooft. Hij legt zijn hand op
+een steen die daarnet nog een scherpe rand had. De rand is nu rond.*
 
-**JEREMY:** Een kar. Zonder paard. *(De auto is weg.)* En zonder haast om te vertellen waarom.
-**FIETSER:** Meneer, dit is een fietspad!
-**JEREMY:** Dan zijn jullie hier met veel zieken. Jullie trappen allemaal en gaan zitten.
+**JEREMY:** Gerlach?
+
+*Een auto rijdt langs. Jeremy drukt zich tegen de muur en kijkt hem na.*
+
+**JEREMY:** Waar is het paard?
+**FIETSER:** *(belt)* Meneer, dit is een fietspad!
+**JEREMY:** Een wát?
+
+*De fietser is al weg. Een JONGEN VAN NEGENTIEN filmt Jeremy. Aan de overkant houdt een jonge vrouw ook haar telefoon
+omhoog. Een MEVROUW met een boodschappentas blijft naast hem staan.*
+
+**MEVROUW (GEDACHTE):** *Zo keek Henk ook, toen hij de weg naar huis niet meer wist.*
 
 > **VEILIGE ROUTE:** volg de strepen bij het groene licht. **PERCEPTIE:** "Een lamp die 'nu mag je' zegt. Niemand groet
-> hem terug." Een MEVROUW wacht naast Jeremy en loopt rustig met hem over.
+> hem terug." *Jeremy knikt naar het licht.* De MEVROUW loopt rustig met hem over.
 >
 > **KEUZE (telefoon)**
 > - **Vraag of hij stopt.** **JONGEN:** "Oké. Maar cosplay je nou of niet?" **JEREMY:** "Ik weet niet wat dat is, dus
@@ -183,43 +262,60 @@ langs. Een JONGEN VAN NEGENTIEN filmt hem.*
 ### S-HQ03-2 - De man die lantaarnpalen telt · HQ03 · dijk bij de Dijkpoort
 *Bij een klein meetkastje zit RUBEN WESTERINK op de grond. Hij ziet bleek. Jeremy staat te dicht langs de weg.*
 
-**RUBEN:** Niet die kant op! Daar rijden ze tachtig! *(Trekt hem rustig de stoep op.)* Sorry. Ik dacht... Je bent
-hier niet van de evenementencommissie, hè?
+**RUBEN:** Niet die kant op! Daar rijden ze tachtig! *(Trekt hem de stoep op.)* Sorry. Hoor je bij een evenement?
 **JEREMY:** Ik kom van de veerstoep.
-**RUBEN:** Daar is het veer al heel lang weg. *(Zijn kastje tikt. Hij ziet Jeremy's handen.)* Wacht. Dat signaal is
-eenenveertig seconden lang. Hoe oud is die streep?
-**JEREMY:** Negen dagen. Een vrouw telde. Tot eenenveertig.
+**RUBEN:** Daar vertrekt al heel lang geen veer meer.
 
-*Ruben gaat weer zitten, alsof zijn knieën dat besluiten.*
+*Zijn kastje tikt. Bij Jeremy's handen gaat het tikken sneller.*
+
+**RUBEN:** Loop eens drie passen weg. *(Het tikken wordt langzamer.)* En terug. *(Sneller.)* Nog een keer, alsjeblieft.
+**JEREMY:** Is het kapot?
+**RUBEN:** Ik hoop het. Dit signaal duurt steeds eenenveertig seconden. Hoe lang heb je die strepen al?
+**JEREMY:** Negen dagen. Sinds twaalf maart. Een vrouw telde tot eenenveertig. Toen ademde ze in en zei: "Los."
+
+*Rubens vinger blijft boven het kastje hangen.*
+
+**RUBEN:** Welk jaar is het bij jou?
+**JEREMY:** Vijftienhonderdvijfendertig.
+
+*Ruben kijkt naar het kastje, naar de strepen en weer naar het kastje. Hij gaat zitten, alsof zijn knieën dat besluiten.*
 
 **RUBEN:** Hoe klonk ze?
-**JEREMY:** Moe. Maar ze wist waar ze was.
-**RUBEN:** *(lacht kort en breekt dan bijna)* Ja. Dat klinkt als Laleh. Laleh Rostami. Ze was mijn... Ze was mijn
-collega. We zijn hier samen opgegroeid.
-**JEREMY:** Was?
-**RUBEN:** Was. *(Wijst naar de dijk.)* Ons station staat daar. Ze probeerde het te stoppen. Ik heb haar niet gehoord.
+**JEREMY:** Buiten adem. Maar ze wist wat ze deed. Waar is ze? Zij moet me vertellen hoe dit ophoudt.
+**RUBEN:** *(lacht kort; zijn stem breekt)* Ja. Dat klinkt als Laleh. Laleh Rostami. We zijn samen opgegroeid. We
+werken samen.
+
+*Hij kijkt naar een gebouw verderop bij het water.*
+
+**RUBEN:** Werkten. Ze is dood. Dat is ons station. Ze probeerde het te stoppen. Ik heb haar niet gehoord.
 **RUBEN (GEDACHTE):** *Lantaarnpaal één. Twee. Drie. Vier. Niet denken. Vijf.*
 
 > **KEUZE**
-> - **"Dan ben jij ook achtergebleven."** → `Ruben.Band` +1. **RUBEN:** "Dat is een beleefd woord voor wat ik ben."
+> - **"Dan ben jij ook achtergebleven."** → `Ruben.Band` +1. **RUBEN:** "Ja." *Hij schuift opzij, zodat Jeremy naast hem
+>   kan zitten.*
 > - **"Wat heb je daar gedaan?"** **RUBEN:** "Gemeten. Te veel. En te hard." *Hij wrijft over zijn gezicht.*
-> - **"Help me terug."** → `Ruben.Band` +1. **RUBEN:** "Natuurlijk. Ik weet alleen nog niet waar 'terug' precies is."
+> - **"Help me terug."** → `Ruben.Band` +1. **RUBEN:** "Ja. Natuurlijk. Laat me zien waar je vandaan kwam."
 
-*Een agent komt kijken. Ruben zegt: "Hij hoort bij een historische rondleiding." Jeremy: "Dat wist ik nog niet, maar
-ik vind het een goede rondleiding." De AGENT lacht en loopt door.*
+*Een AGENT komt kijken. Ruben staat op en glimlacht meteen: "Hij hoort bij een historische rondleiding." Zijn duim tikt
+langs zijn vingers: één, twee, drie, vier. De agent knikt en loopt door.*
+
+**JEREMY:** Wat is een rondleiding?
+**RUBEN:** Een smoes. *(Hij merkt dat zijn duim nog beweegt en stopt zijn hand in zijn zak.)* Een kleine.
 
 ### S-HQ03-3 - Het bord bij de dijk · HQ03 · dijk
-*Een bord met glas ervoor. Ruben leest het hardop.*
+*Avond. Het anker moest rusten. Volgens Rubens kastje gaat het zo weer open. De straatlantaarns zijn aan. Ruben schijnt
+met zijn telefoon op een bord met glas ervoor en leest het hardop.*
 
 **RUBEN:** "Op deze plek stond tot 1535 een schuur. Volgens de overlevering werden hier in maart **drie mensen
 weggestuurd**. Hun namen zijn niet bewaard."
 **JEREMY:** Maart 1535. Dat is nu.
 **RUBEN:** Nee, dat was vijfhon... *(Hij stopt.)* Dat is voor jou nu.
-**JEREMY:** Wie waren die drie?
-**RUBEN:** Staat er niet. Voor de geschiedenis zijn het gewoon "drie".
-**JEREMY:** Voor hen vast niet.
+**JEREMY:** Gerlach zegt dat daar niemand slaapt. Elke nacht iemand anders. Wie waren die drie?
+**RUBEN:** Dat staat er niet.
+**JEREMY:** Maar jullie hebben er wel glas voor gezet.
+**RUBEN:** Tegen de regen.
 
-*Het anker in de poort licht op. Ruben geeft hem een papieren kaart.*
+*De eerste druppels vallen op het bord. Het anker in de poort licht op. Ruben geeft Jeremy een papieren kaart.*
 
 **RUBEN:** Als je nog eens terugkomt: hier vind je me. En kijk altijd twee keer naar links.
 **JEREMY:** En rechts?
@@ -230,56 +326,111 @@ weggestuurd**. Hun namen zijn niet bewaard."
 ## HQ04 - De schuur aan de dijk
 
 ### S-HQ04-1 - Drie mensen hebben namen · HQ04 · 1535, schuur, avond
-*Regen. In de schuur zitten ALEID WESSELS, haar broer WOLTER en hun tante HILLE. Aleid houdt haar schaar vast, maar wijst
-er niet mee.*
+*Regen. Jeremy komt aan de dijkkant van de gesloten poort uit het licht. Hij loopt meteen naar de schuur. Binnen brandt
+een lampje. ALEID WESSELS houdt haar schaar omlaag. Achter haar zitten haar broer WOLTER en hun tante HILLE.*
 
-**ALEID:** Als gij geld komt halen: we hebben wol. Als gij ons komt halen: we hebben meer wol.
-**JEREMY:** Ik kom om namen vragen.
-**WOLTER:** Waarom?
-**JEREMY:** Omdat iemand die later vergeet.
-**HILLE:** Dan bent u te laat. Dat hebben ze in Zwolle al gedaan. *(Steekt haar hand uit.)* Hille. Mijn nicht Aleid. Mijn neef
-Wolter, die nat is en dat van iedereen de schuld vindt.
-**ALEID:** Men noemt ons dopers. Dat zijn we niet. Maar ik ga dat niet bewijzen door te spugen op mensen die het wel zijn.
-**GERLACH:** *(bij de deur)* De poort is dicht. Om half tien. Dat weet iedereen.
-**JEREMY:** En de sleutel?
-**GERLACH:** Die is ook dicht. *(Kijkt naar Hille.)* Maar sloten zijn koude dingen. Ik niet altijd.
+**ALEID:** Blijf staan. Komt gij voor geld? Wij hebben alleen wol.
+
+*Jeremy kijkt langs haar heen.*
+
+**JEREMY:** Eén, twee... drie.
+**WOLTER:** Wat telt hij?
+**JEREMY:** Hoe heten jullie?
+
+*Nu wijst de schaar wel naar hem.*
+
+**ALEID:** Dat vroeg de schrijver in Zwolle ook. Daarna moesten wij weg.
+**JEREMY:** Ik schrijf niets op. *(Hij blijft in de regen staan.)* Ik ben Jeremy. Ik werk bij Berend, op het veer.
+**HILLE:** Laat hem binnen, Aleid. Zo wordt het hier nog natter. *(Steekt haar hand uit.)* Hille. Ik ga op mijn
+leeftijd geen nieuwe naam meer leren. Dit is mijn nicht Aleid. En dat is mijn neef Wolter. Hij is nat en geeft ons daar
+allemaal de schuld van.
+
+*Wolter duwt met zijn voet wol over de hoek van een boek in zijn mand.*
+
+**ALEID:** Men noemt ons dopers. Dat zijn wij niet. Maar ik ga dat niet bewijzen door te spugen op mensen die het wel
+zijn.
+**GERLACH:** *(bij de deur, met een lantaarn)* De poort is dicht. Om half tien. Dat weet iedereen.
+**JEREMY:** Jij hebt de sleutel.
+**GERLACH:** En de schout heeft een brief uit Zwolle gekregen. Vannacht loopt hij zelf de ronde.
+**JEREMY:** En andere nachten?
+
+*Gerlach legt zijn hand om de sleutel, zodat die niet meer rammelt.*
+
+**GERLACH:** Vraag mij dat niet waar zij bij zijn.
 
 ### S-HQ04-2 - Wat willen jullie zelf? · HQ04 · schuur
-**JEREMY:** Morgen schrijft iemand: "Drie mensen weggestuurd." Dat heb ik gelezen.
-**WOLTER:** Waar dan?
-**JEREMY:** Op een plek waar ik niet goed mag wonen. Zeg maar wat je wilt. Ik kan vragen of meehelpen.
-**HILLE:** Ik wil droog zitten. Daarna wil ik gelijk krijgen. In die volgorde.
-**WOLTER:** Over de IJssel. Vannacht. Daar hebben we neven.
-**ALEID:** Ik wil niet weer met een andere naam slapen. Als ik hier een nacht mag zitten, dan als Aleid Wessels.
-**GERLACH (GEDACHTE):** *Mijn vader liet vroeger altijd mensen binnen. Hij noemde dat geen regel. Hij noemde dat regen.*
+**JEREMY:** Er komt hier later een bord. Daarop staat dat er deze maand drie mensen zijn weggestuurd.
+**WOLTER:** Wie zegt dat?
+**JEREMY:** Iemand heeft het me voorgelezen.
+**ALEID:** Vertel dat niet in de stad. Ze zeggen dat er in Münster ook mannen zijn die weten wat er komt.
+**JEREMY:** Ik weet alleen wat er op dat bord staat.
+**HILLE:** Staan onze namen erop?
+**JEREMY:** Nee.
 
-*Komen er wachters aan, dan is GV02 te vermijden. Gerlach zegt: "De schout kijkt naar wie wegrent. Niet naar wie gewoon
-een antwoord geeft."*
+*De regen tikt op het dak. Aleid laat haar schaar zakken.*
+
+**JEREMY:** Wat willen jullie? Ik kan vragen of meehelpen.
+**HILLE:** Ik wil droog zitten. Daarna wil ik gelijk krijgen. In die volgorde.
+**WOLTER:** Over de IJssel. Vannacht. Dan om Zwolle heen. Daar voorbij hebben wij neven.
+**ALEID:** En hoe heet ik daar?
+**WOLTER:** Griet, net als vorige week. Het is maar een naam.
+**ALEID:** Dan heet gij voortaan Griet.
+
+*Wolter kijkt naar de grond.*
+
+**ALEID:** Als ik hier een nacht mag zitten, dan als Aleid Wessels.
+**WOLTER:** Dan weten ze morgen wie ze moeten zoeken.
+**GERLACH (GEDACHTE):** *Vader deed gewoon open. "Het regent," zei hij dan. Meer wilde hij niet weten.*
+
+*Komen er wachters aan, dan is GV02 te vermijden. Gerlach fluistert: "Niet rennen. De schout let op wie wegrent. Geef
+gewoon antwoord." Ook zonder luisteren kan Jeremy vragen wie hier vroeger sliep. **GERLACH:** "Wie te laat was. Mijn
+vader vroeg niet verder."*
 
 ### S-HQ04-3 - Drie wegen · HQ04 · schuur of schouthuis **[DIT BLIJFT]**
-> **KEUZE 1 - Het dijkrecht.** *Gerlach vertelt van de oude gewoonte. ALERT HEGEMAN heeft zijn pen al vast.*
+*Bij keuze 1 en 2 begint het plan pas als Aleid ja heeft gezegd. Bij keuze 3 beslist Alert zonder haar.*
+
+> **KEUZE 1 - Het dijkrecht.** *Aleid zegt ja. ALERT HEGEMAN heeft zijn pen al vast. Hille gaat op de mand met het boek
+> zitten.*
+> **GERLACH:** "Wie na het sluiten buiten stond, mocht tot de morgen in de schuur. Zo deed mijn vader het, en zijn vader."
 > **ALERT:** "Gewoonte is geen wet."
 > **HILLE:** "Regen is ook geen wet, en toch word ik nat."
-> **ALERT:** "Namen. Echte namen. En als ik bezwaar krijg, zijn zij uw zorg."
-> **ALEID:** "Aleid Wessels. Schrijft u dat zo dat iemand het later ook kan lezen."
+> **ALERT:** "Gerlach. Liet alleen uw vader mensen toe?"
+> *Gerlach kijkt naar de deur. Dan zet hij zijn lantaarn neer.*
+> **GERLACH:** "Nee. Ik ook."
+> **ALERT:** *(haalt een brief uit zijn mouw)* "Zwolle wil weten of deze drie hier zijn."
+> **HILLE:** "Eerst sturen ze ons weg, en nu zijn ze ons kwijt?"
+> **GERLACH:** "Beslist Zwolle nu ook in Hattem?"
+> *Alert vouwt de brief weer dicht.*
+> **ALERT:** "Namen. Echte namen. Met een verkeerde naam zit straks de verkeerde man vast." *Hij blijft even naar zijn pen
+> kijken. Dan, tegen Gerlach:* "Als de raad bezwaar maakt, zijn zij uw zorg."
+> **WOLTER:** *(zacht)* "Aleid..."
+> **ALEID:** "Aleid Wessels. Schrijf dat zo op dat iemand het later ook kan lezen."
 > **ALERT:** *(schrijft langzaam)* "'Wie na het sluiten van de poort buiten staat, is gast tot de morgen.' Tevreden?"
-> **HILLE:** "Pas als er stro ligt."
+> **HILLE:** "Pas als er stro ligt." *Ze blijft op de mand zitten tot hij weg is.*
 > → `Hattem.Schuur = 1`
 
-> **KEUZE 2 - De overtocht.** *Berend wacht bij de schuit, met zijn oor naar het water.*
+> **KEUZE 2 - De overtocht.** *Aleid zegt ja. Berend wacht bij de herstelde schuit, met zijn oor naar het water.*
 > **BEREND:** "Drie mensen?"
 > **ALEID:** "Drie mensen, vier manden en één tante die het roer wil."
 > **HILLE:** "Ik heb vaker mannen over water gestuurd."
+> **JEREMY:** *(tegen Berend)* "Je ziet geen hand voor ogen."
+> **BEREND:** "In het donker vaar ik net zo goed als overdag."
 > **WOLTER:** "Wat moet er met de schuur?"
 > **GERLACH:** "Die breekt de schout morgen af, zodat hij niet hoeft te vragen wie erin sliep."
-> **ALEID:** "Dan hoeft u niet te liegen. Zeg dat wij zelf zijn gegaan, want dat is zo."
+> **ALEID:** "Dan hoeft gij niet te liegen. Zeg dat wij zelf zijn gegaan, want dat is zo." *(Tegen Jeremy.)* "Als iemand
+> naar mij vraagt: hoe heet ik?" **JEREMY:** "Aleid Wessels." *Ze stapt in.*
 > → `Hattem.Schuur = 2`
 
 > **KEUZE 3 - De schout beslist** *(ook als de speler te laat is)*
-> **ALERT:** "Gij vertrekt vóór het middaguur. Geen cel en geen boete. Meer heb ik niet."
-> **ALEID:** "Dat is precies wat u hebt. Het is alleen niet genoeg."
-> **JEREMY:** "Ik had iets anders kunnen doen."
-> **ALEID:** "Ja. Onthoud dat dan. Maar gebruik ons niet om u schuldig te voelen. Wij moeten nog een heel eind lopen."
+> *ALERT HEGEMAN kijkt langs Aleid naar de weg. De brief uit Zwolle steekt uit het boek onder zijn arm.*
+> **ALERT:** "Gij vertrekt vóór het middaguur. Geen cel en geen boete. Dan kan ik Zwolle schrijven dat gij hier niet
+> zijt. Meer kan ik niet doen."
+> **ALEID:** "Gij kunt wel meer. Gij durft het niet."
+> *Alert slaat zijn boek open.*
+> **ALERT:** "Namen."
+> **ALEID:** "Aleid Wessels. Dit zijn Wolter en Hille. Er vroeg al eerder iemand naar. Nu mag het in uw boek."
+> **JEREMY** *(alleen als hij erbij is)*: "Ik had iets anders kunnen doen."
+> **ALEID:** "Ja." *(Ze tilt haar mand op.)* "Denk daar later maar over na. Wij moeten nog een heel eind lopen."
 > *Alert laat van de schuur een wachthuis maken.* → `Hattem.Schuur = 3`
 
 *Bij keuze 1 en 2 geeft Aleid Jeremy een kleine weefknoop. Bij keuze 3 bindt ze die om haar eigen tas.* → `Verhaal.HQ = 4`
@@ -287,52 +438,91 @@ een antwoord geeft."*
 ## HQ05 - Twee waterstanden
 
 ### S-HQ05-1 - Twee dijken · HQ05 · dijk, 1535 en 2026 door elkaar
-*De oude, lage dijk en de nieuwe, hoge dijk duwen door elkaar. Je ziet steeds een stuk asfalt, modder of gras. Niemand
-staat stil in de tijd. BEWONERS roepen. Aan de andere kant staat Ruben.*
+*De oude, lage dijk en de nieuwe, hoge dijk schuiven door elkaar. Waar net gras lag, ligt nu asfalt, en dan weer modder.
+BEWONERS roepen. Aan de andere kant staat Ruben. Hij staat droog, terwijl het water bij Jeremy stijgt.*
 
 **BEREND:** Jeremy! De dijk is hier weg! Nee, toch niet... Wat ís hier?
-**RUBEN:** *(aan de andere kant)* Kijk waar het in béíde tijden hoog is! De groene meetpaal en de oude eik!
+**RUBEN:** *(aan de andere kant)* Zoek waar het in béíde tijden hoog is! De groene meetpaal bij mij! De oude eik bij jullie!
 **BEWOONSTER MIENTJE:** Wie is die man in het droge?
-**JEREMY:** Iemand die in het water kijkt voordat hij erin stapt. Een begin.
+**JEREMY:** Ruben. Doe wat hij zegt!
+**MIENTJE:** Hoe lang kent gij hem?
+**JEREMY:** Nog niet zo lang.
+**MIENTJE:** Dan ga ik niet achter hem aan.
 
-> **GV03 begint.** Help drie groepen via planken, touw en veilige punten.
+*Het water loopt over haar schoenen. Ze pakt haar rokken op.*
+
+**MIENTJE:** Welke paal?
+**RUBEN:** Wacht! Het komt en gaat! Eerst kijken, dan tellen!
+**JEREMY:** ...tien. Elf. Twaalf. Nu zak je.
+
+*Het water zakt. Een paar bewoners kijken niet naar het water, maar naar Jeremy.*
+
+> **GV03 begint.** Help drie groepen via planken, touw en veilige punten. Let op het ritme van het water en steek over als
+> het zakt. Je hoeft niet zelf te tellen: geluid, beeld en ondertitels geven ook aan wanneer het veilig is.
 > **MIENTJE:** "Eerst de oude man!" · **OUDE LAMBERT:** "Ik ben niet oud! Ik ben al lang nat!" · **WOLTER**
 > *(alleen bij `Hattem.Schuur = 1`)*: "Hier is touw! Het is van ons allemaal, zegt Hille!"
 
 ### S-HQ05-2 - Wie hielp wie? · HQ05 · dijk, na afloop
-*Het water zakt. Mensen zitten op een wal. Berend houdt Jeremy stevig bij zijn mouw vast.*
+*Het water blijft laag. Mensen zitten op een wal. Berend houdt Jeremy stevig bij zijn mouw vast.*
 
 **BEREND:** Je zei tegen het water: "Nu zak je." En toen zakte het.
-**JEREMY:** Ik telde alleen de golven.
-**BEREND:** Zulke dingen begin je beter niet te vertellen in een kroeg.
+**JEREMY:** Er zat steeds evenveel tijd tussen.
+**BEREND:** Dat hoorde ik ook. *(Zachter.)* Zij niet. Vertel dit maar niet in de kroeg.
+
+*Vlakbij houden twee bewoners op met praten.*
+
+**JEREMY:** Je mag mijn mouw loslaten.
+**BEREND:** Zo meteen. *(Hij laat niet los.)* Je tas hangt te drogen.
+**JEREMY:** Die stond bij de deur.
+**BEREND:** Dat weet ik. Ik ben er drie keer over gestruikeld.
 
 > **KEUZE**
-> - **"Ruben heeft ook geholpen."** → `Ruben.Band` +1. **RUBEN:** *(aan de andere kant)* "Zij deden het zware werk. Ik riep maar wat."
+> - **"Ruben heeft ook geholpen."** → `Ruben.Band` +1. **RUBEN:** *(aan de andere kant)* "Zij deden het zware werk. Ik
+>   stond droog." *Mientje kijkt hem aan en knikt kort.*
 > - **"De mensen hier hebben elkaar geholpen."** *Mientje knikt en geeft Lambert een droge doek.*
 
 *Heeft iemand een bovennatuurlijk moment gezien, dan stijgt de passende getuigenwaarde één keer met 1.*
 
 ### S-HQ05-3 - Wat het bord nu zegt · HQ05 · 2026, schuurplek **[GEVOLG VAN S-HQ04-3]**
-*Ruben leest de plek opnieuw. Voor hem is dit altijd zo geweest. Alleen Jeremy weet dat het eerst anders was.*
+*Jeremy en Ruben staan weer op dezelfde plek. Er is bijna niets meer hetzelfde. Ruben leest rustig het bord. Voor hem is
+dit altijd zo geweest. Alleen Jeremy weet dat het eerst anders was.*
 
-- **`Hattem.Schuur = 1`:** *Een huis aan de dijk. WIL zet soep op tafel.* **WIL:** "Elke nacht, sinds 1535. Het
-  eerste gastenboek begint met ene Aleid Wessels. Wil je soep?" **JEREMY:** "Als het kan: de hele geschiedenis." **WIL:** "Die is heter."
-- **`Hattem.Schuur = 2`:** *Open gras, een bankje en een kopie van een brief.* **NOOR:** "Aleid heeft een brief gestuurd:
-  'Tante had het roer.' Haar weverij heeft het tot achttien... *(bladert)* Nou, héél lang gered."
-- **`Hattem.Schuur = 3`:** *Een gerestaureerd wachthuis.* **NOOR:** "In het boek van de schout staat: 'Aleid Wessels,
-  Wolter en Hille vertrokken.' Hij schreef wél hun namen op. Alleen keek er niemand naar."
+- **`Hattem.Schuur = 1`:** *Een huis aan de dijk. Op het bord staat: "Open voor wie 's nachts een slaapplek zoekt." WIL
+  zet soep op tafel.* **WIL:** "Al sinds 1535. Het is weleens dicht geweest, maar er begon steeds iemand opnieuw. Het
+  eerste gastenboek begint met ene Aleid Wessels. Kijk, het is nog goed te lezen." **JEREMY:** "Dat wilde ze." **WIL:**
+  "Wat zegt u?" **JEREMY:** "Soep. Graag."
+- **`Hattem.Schuur = 2`:** *Open gras, een bankje en een bord met een kopie van een brief.* **NOOR:** "Aleid heeft een
+  brief gestuurd: 'Tante had het roer.' Haar weverij heeft het tot achttien... *(bladert)* Nou, héél lang gered." *Jeremy
+  houdt de weefknoop in zijn zak vast.*
+- **`Hattem.Schuur = 3`:** *Een gerestaureerd wachthuis. Op het bord staat een bladzijde uit een oud boek.* **NOOR:**
+  "Dit schreef de schout: 'Aleid Wessels, Wolter en Hille vertrokken.' Ik zocht iets over de wacht en toen vond ik hen."
+  *Jeremy volgt de drie namen met zijn vinger.*
 
 **RUBEN:** Gaat het? Je kijkt alsof dat bord veranderd is.
-**JEREMY:** Dat is het ook.
-**RUBEN:** *(verbaasd)* Nee. Dat staat er al jaren.
-**JEREMY:** Precies.
+**JEREMY:** Dat is het ook. Jij hebt me iets anders voorgelezen.
+**RUBEN:** *(verbaasd)* Nee. Dit. Het staat er al jaren.
+
+*Jeremy wacht tot Ruben lacht. Dat doet hij niet.*
 
 ### S-HQ05-4 - Het tweede signaal · HQ05 · 2026, meetkastje
-**RUBEN:** Er is nog een plek. Station Zuid, bij Shekaf. Daar hadden we twaalf maart een tweede signaal. En er mist iets uit
-de machine. Een kristal, zo groot als mijn duim. Het ligt nergens.
-**JEREMY:** Misschien ligt het ergens waar jij nog niet geboren bent.
-**RUBEN:** *(kijkt hem aan)* Dat is het engste wat iemand deze week heeft gezegd. Ook het meest logische.
+*Ruben tekent een kristal op ware grootte. Hij legt zijn duim ernaast. Het is precies even groot.*
+
+**RUBEN:** Dit ontbreekt in de machine. Zonder dit weet ik niet hoe ik de breuk dichtkrijg.
+**JEREMY:** En als hij dicht is, houden de stemmen dan op?
+**RUBEN:** Dat weet ik niet. *(Zijn duim ligt stil.)* Ik heb overal gezocht. De oever, het water, onder de vloer.
+**JEREMY:** Wanneer?
+**RUBEN:** Elke dag sinds twaalf maart.
+**JEREMY:** Nee. In welk jaar heb je gezocht?
+
+*Ruben kijkt naar de natte klei op Jeremy's laarzen. Hij schrikt.*
+
 **RUBEN (GEDACHTE):** *Niet in 1535. Vroeger. Ze had het. Ze had het al.*
+
+**RUBEN:** *(te snel)* Er was op twaalf maart nog een signaal. Bij Station Zuid, in de buurt van Shekaf.
+**JEREMY:** Hoe ver is dat?
+
+*Ruben verschuift de kaart op zijn scherm. Hattem verdwijnt. Hij blijft schuiven. Het touw om Jeremy's pols komt langzaam
+strak te staan.*
 
 *Slot van de **verticale slice**: op de dijk en op Rubens scherm verschijnt hetzelfde signaal. "ZUID".*
 → `Verhaal.HQ = 5`
