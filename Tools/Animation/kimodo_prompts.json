@@ -119,5 +119,23 @@
   "duration": 6.0,
   "samples": 3,
   "seed": 1
+ },
+ "kniel_neer": {
+  "prompt": "A man standing still slowly kneels down on his right knee, folds his hands in front of his chest and bows his head.",
+  "duration": 3.0,
+  "samples": 3,
+  "seed": 11
+ },
+ "kniel_lus": {
+  "prompt": "A man kneels on his right knee with his hands folded in front of his chest and his head bowed, breathing calmly and staying still.",
+  "duration": 6.0,
+  "samples": 3,
+  "seed": 12
+ },
+ "kniel_op": {
+  "prompt": "A man kneeling on his right knee with folded hands raises his head and slowly stands up, then stands still with his arms at his sides.",
+  "duration": 3.0,
+  "samples": 3,
+  "seed": 13
  }
 }
