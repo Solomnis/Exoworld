@@ -1,6 +1,7 @@
 # Herziening van het script - "Twee oevers"
 
-**Stand:** 2026-12-01, fase 1 t/m 3: oordeel over het hele script; HQ01-HQ15 zijn herschreven in `SCRIPT_V2.md`. **Nog niet
+**Stand:** 2026-12-01, fase 1 t/m 4: oordeel over het hele script; HQ01-HQ15 en 11 zijquests (ZQ01-ZQ08, ZQ11, ZQ12
+en ZQ15) zijn herschreven in `SCRIPT_V2.md`. Akte 4 en 5 en de andere zijquests wachten op de gebruiker. **Nog niet
 goedgekeurd.** `SCRIPT.md` blijft het echte script. Bevat spoilers. ❓ = voorstel, aanname of nog na te kijken.
 Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel: er is nog niets gespeeld of ingesproken.
 
@@ -18,6 +19,8 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
 - **HQ01-HQ15 zijn herschreven.** Je ziet wat Jeremy wil, waarom hij gaat en wat het verstaan hem geeft. In HQ07 kun je het
   bewijs zelf controleren. Talora heeft het soms mis en haar vertrek kost haar iets. De keuzes en hun gevolgen zijn niet
   veranderd. Details staan in §9.
+- **Elf zijquests zijn herschreven**, met een duidelijker probleem en meer om te ontdekken. Sommige slotscènes lezen nog
+  als een lijst, en een paar details moeten nog worden hersteld (§9.6).
 - **Jij beslist:** vooral voorstel 1 tot en met 4 in §7.
 
 ## 2. Wat moet blijven
@@ -150,6 +153,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 - **School:** de gebruiker koos voor de Latijnse school (DECISIONS, 2026-11-30). V2 heeft die keuze in S-HQ06-1; zie §9.4
   voor de andere plekken.
 - **Zijquests:** het kleine probleem is vaak sterk. Vervang in de afloop een paar slotgrappen door een veranderde plek.
+  Bij 11 quests is dat gedaan, maar het slot is daar soms te kort (§9.6).
 
 ## 4. Zeven brillen: wat helpt het verhaal?
 **Feit** = in ons onderzoek of een gelezen pagina · ⚠️ = onzeker of alleen een zoeksamenvatting · **fantasy** = verzonnen.
@@ -296,7 +300,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 | **Akte 4** | Laleh wordt een mens en Ruben doet stap voor stap iets onherstelbaars | Herstel de opnames, de belofte over luisteren, Rubens plan en zijn band met Maud. Wie mag de machine stoppen? | S-HQ16-3, S-HQ17-1 en 2, S-HQ18-2 en 3, S-HQ19-1 t/m 3 |
 | **Akte 5** | Mensen beslissen samen, maar Jeremy moet nog iets kiezen | HQ21 ademruimte geven. Laat instituut, familie en dorp botsen over data en aansprakelijkheid. HQ23 sterk inkorten na besluit 1 | S-HQ20-2 en 3, S-HQ21-1 t/m 3, S-HQ22-3, S-HQ23-1 t/m 8 |
 | **Epiloog** | De speler merkt wat geleend en gekozen was | Einde 1: geef Berend zijn regel terug. Laat alle eindes meer doen dan uitleggen. Romantiek niet uitleggen bij het loslaten | S-HQ24-1 t/m 4 |
-| **Zijquests en losse tekst** | Kleine verschillen vullen elkaar aan | Haal de vaste slotzinnen weg, laat later een plaats reageren. Laat Laleh, Ruben en Talora van elkaar verschillen | ZQ14, ZQ17-ZQ20 en opmerkingen van omstanders |
+| **Zijquests en losse tekst** | Kleine verschillen vullen elkaar aan | Elf zijquests zijn herschreven; geef er later vier een speelbaar slot (§9.6). Haal bij de andere de vaste slotzinnen weg en laat later een plaats reageren. Laat Laleh, Ruben en Talora van elkaar verschillen | ZQ14, ZQ17-ZQ20 en opmerkingen van omstanders |
 
 **Volgorde per akte:** eerst wie wat wil en wat iets kost, dan de aanwijzingen en macht, daarna scènes met spel en pas aan
 het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de personageprofielen die bij HQ23 horen.
@@ -332,7 +336,12 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 9. **2026:** welke meldingen, opnames en privacyregels passen bij het verzonnen station? Wat kan er met bewijs gebeuren?
 10. **Rouw, hoofddoek, stotteren, slechtziendheid, blijven en weggaan:** laat mensen met ervaring vertellen wat kwetsend of
     vlak is. Zij geven geen garantie en spreken niet voor iedereen. Gebruik hun advies echt.
-11. **Acteren:** laat HQ01-HQ05 en Lalehs 41 tellen door vier stemacteurs hardop lezen. Klopt hun adem en zijn er nog grappen
+11. **Zijquests:** mag een koperslager zo werken met een buurt- en een karavaangewicht, en kloppen de merken? Hoe ging een
+    sarraf om met te lichte munten? Hoe ging een herdenking, en paste een privétrommel na het besluit van 1534? Wie hield
+    het loonboek van wachters bij? Klopt het dat een verstopte kom een **langere** waterbeurt geeft? Wat vertellen een
+    steentje en een lampje echt over een schacht? Wat doen dorstige wolven bij een kudde? Laat mensen die stotteren vooral
+    de knop in ZQ11 beoordelen. Klinkt een bel of lantaarn als alarm in Hattem geloofwaardig?
+12. **Acteren:** laat HQ01-HQ05 en Lalehs 41 tellen door vier stemacteurs hardop lezen. Klopt hun adem en zijn er nog grappen
     op de verkeerde plek? Laat iemand die het verhaal niet kent het begin spelen. **Lezen is geen speeltest.**
 
 ### Wat is gelezen?
@@ -346,29 +355,35 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 - **Voor fase 3 opnieuw, zonder afkapping:** alle scènes, quests en ontmoetingen van HQ09-HQ15 (GV05-GV10). Ook §1, §4.1-4.5
   van `HUIZEN_RANGEN_KLEDING.md`, en van `WERK_ECONOMIE_VERMAAK.md` de inleiding, delen van §1.1-1.2, §2, §3, §4a-4c en
   §5. METGEZEL helemaal, en uit VERHAALLIJN de personages, HQ14-HQ15, de sterrenregels en de relatie (§9).
-- **Deels:** `QUESTS.md` en `GEVECHTEN.md`. Van QUESTS zijn alle hoofdquests, de regels en feiten gelezen. Van de
-  zijquests en
-  van enkele gevechten is elke lange regel na een vast aantal tekens afgekapt. Uit `DECISIONS.md` is gezocht op verhaal en
+- **Voor fase 4 zonder afkapping:** alle 20 zijquests in V2 en QUESTS, GV17-GV19 en §4d-4e van
+  `WERK_ECONOMIE_VERMAAK.md`. Uit VERHAALLIJN, het originaliteitsbestand, `KERK_HINTS.md`, GEVECHTEN en
+  `DIEREN_BIJBEL.md` (wolven) alleen zoekresultaten.
+  **Niet opnieuw gelezen**, hoewel de opdracht ook om de passende stukken vroeg: `ACHTERGROND_PERSONAGES.md` (alleen in
+  fase 1), de personages in VERHAALLIJN (alleen in eerdere fasen) en het onderzoek over Hattem en de kerk. Over geld,
+  maten en muziek is geen ander onderzoek opnieuw gelezen dan de genoemde §4d-4e. In fase 4 is er niets op internet
+  opgezocht.
+- **Deels:** van QUESTS zijn ook alle hoofdquests, de regels en de feiten gelezen. `GEVECHTEN.md`: in fase 1 waren de lange regels van enkele gevechten afgekapt. Alleen GV04-GV10 en GV17-GV19
+  zijn later volledig gelezen. Uit `DECISIONS.md` is gezocht op verhaal en
   zijn de regels van 24 november tot en met 1 december gelezen (lange regels afgekapt). `MARKT_1535.md`, `DIJKEN_1535.md`,
   `IJSSELOEVER_1535.md`, `DIJKPOORT_VOORPOORT_ONTWERP.md`, `GEHUCHTEN_1535.md`, `POORTEN_1535_VERGELIJKING.md`,
   `WINKELS_1535.md`, `NPC_GROEPSGEDRAG.md`, `GEVOELENS_NPC.md`, `HUIZEN_RANGEN_KLEDING.md` en
   `WERK_ECONOMIE_VERMAAK.md` alleen in stukken. Uit de poort- en gesprekcode zijn een paar regels gelezen.
 - **Niet:** de overige onderzoeksdocumenten (zoals wapens en dieren), `STATUS.md`, `SESSION_LOG.md` en de roadmaps zelf
-  (alleen
-  een paar zoekresultaten). De bronnen achter ons onderzoek zijn niet opnieuw gelezen.
+  (alleen een paar zoekresultaten). De bronnen achter ons onderzoek zijn niet opnieuw gelezen.
 - **Internet:** alleen de McGill-pagina over Ulugh Beg is via een ophaalhulp gelezen. Zoekopdrachten over plakkaten, Hattem,
   Karel van Gelre, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
-  niet te lezen en is niet
-  omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
+  niet te lezen en is niet omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
 
-## 9. Verslag: HQ01-HQ15 (fase 1 t/m 3)
-Deze tabellen gaan over de **huidige** tekst. Alles is gelezen, maar niet gespeeld of hardop geoefend.
+## 9. Verslag: HQ01-HQ15 en zijquests (fase 1 t/m 4)
+Deze tabellen gaan over de **huidige** tekst. Niets is gespeeld of hardop geoefend. De zijquests staan in §9.6; daar
+ontbreekt ook de volledige laatste leesronde.
 
 | Deel (met koppen en spelregels) | Oud | Nu | Verschil |
 |---|---:|---:|---|
 | Proloog en akte 1 (HQ01-HQ05) | 2.894 | **3.796** | +31%; akkoord van de hoofdsessie |
 | Akte 2 (HQ06-HQ08) | 1.618 | **1.995** | HQ08 kreeg in fase 3 207 woorden extra (hooguit ~250) |
 | Akte 3 (HQ09-HQ15) | 5.422 | **5.792** | +6,8% (hooguit 12%) |
+| Elf zijquests (§9.6) | 2.071 | **2.272** | +9,7% (hooguit 10%) |
 
 ### 9.1 HQ01-HQ08 in het kort
 | Scène | Belangrijkste verandering |
@@ -418,8 +433,8 @@ Deze tabellen gaan over de **huidige** tekst. Alles is gelezen, maar niet gespee
 **Rekencontrole HQ12:** van 1451 tot 1535 is 84 jaar. 84 x 50,3 boogseconden = ongeveer 1,17 graad. Met 70 jaar per graad
 schat Talora 82 jaar; met 72 was dat 84. Zijn de krassen pas van 1458, dan is het verschil 1,08 graad en schat zij 75
 jaar. "Ruim zeventig, misschien ruim tachtig" past bij beide. De 84 jaar en "ruim een graad" in VERHAALLIJN blijven
-kloppen. De
-72 jaar daar is de moderne waarde. Dat Yadgar 70 gebruikt, is een aanname ❓. Let op: deze verschuiving gaat over posities aan
+kloppen.
+De 72 jaar daar is de moderne waarde. Dat Yadgar 70 gebruikt, is een aanname ❓. Let op: deze verschuiving gaat over posities aan
 de hemel. Door een kijkgat kan het verschil per ster anders zijn. Laat een sterrenkundige de drie sterren kiezen.
 
 **Brillen in akte 3:**
@@ -437,8 +452,7 @@ de hemel. Door een kijkgat kan het verschil per ster anders zijn. Laat een sterr
   weet geen antwoord over Sohrab en Daryush. Jeremy krijgt niet automatisch gelijk.
 
 **Geheimen:** Mahrokhs brood is nu een echte botsing. Hovseps sporen en de rover bij Zara blijven **bewust achtergrond**.
-Zonder
-eigen scène zouden ze hier alleen nieuwe, losse vragen geven. Salims zus geeft een bericht, maar hoeft niet op te treden.
+Zonder eigen scène zouden ze hier alleen nieuwe, losse vragen geven. Salims zus geeft een bericht, maar hoeft niet op te treden.
 
 ### 9.3 Nieuw en nog ❓
 - **Hattem en 2026:** het gerucht van de kramer en de rechtzetting, de brief uit Zwolle, schuilnaam Griet, acht dagen helpen,
@@ -458,8 +472,7 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
 ### 9.4 Wat later moet kloppen
 **Akte 4 (HQ16-HQ19):**
 1. Talora weet dat verstaan ongeveer tot dertien passen werkt. Zij merkt in 2026 dus direct wanneer vertaling wegvalt.
-   Gebruik
-   "water", "wacht" en "dank je" vóór S-HQ20-4. In de oude tekst van die scène is "wacht" een woord uit **hun** reisboekje.
+   Gebruik "water", "wacht" en "dank je" vóór S-HQ20-4. In de oude tekst van die scène is "wacht" een woord uit **hun** reisboekje.
 2. Laat haar satellietkaart (S-HQ16-1) haar aan het bewegende licht doen denken, zonder een lange uitleg. Zij weet niet
    zeker of dat hetzelfde was. "Wie woont er stroomafwaarts?" volgt goed op haar vraag in HQ15.
 3. Talora's werkboek met **491** en haar gemiste beurt reizen mee. In HQ16 mag zij niet alleen blij en nieuwsgierig zijn.
@@ -469,11 +482,18 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
    Jeremy noemt luisteren in HQ12 zijn eigen belofte. Talora wijst Ruben in HQ19 af, terwijl zij haar werk voor de reis heeft
    achtergelaten; dat kan haar weigering sterker maken. De plaats, vertaling en berichten in HQ19 kloppen nog niet (§3.2 A).
 6. Jeremy zegt in zijn oude dialoog vanaf HQ16 soms nog "u" (bijvoorbeeld tegen Maud in HQ20). Kies "je" of geef een reden.
+7. **Wachtende zijquests:**
+   - **ZQ09:** kies in HQ16 bij elke akte wat er met de kopieën gebeurde, wat Talora doet en wie vertaalt.
+   - **ZQ10 en ZQ16:** Omid, Hana en Sepideh hebben in akte 4 een eigen stem en belang nodig. Laat ook zien hoe het met Omid
+     gaat als hij in HQ16 gewond raakt. Daar bestaat geen feit voor: zorg dat ZQ10 en ZQ16 in beide gevallen kloppen, of doe
+     later een voorstel ❓.
+   - **ZQ13:** bepaal wat er op het filmpje staat, wie het kan zien, en wat Noor en Talora weten. De quest kan al vanaf HQ03,
+     dus latere informatie mag pas na HQ16 verschijnen.
+   - **ZQ14:** besluit eerst waar overnemen kan (voorstel 4) en wat `Overname.Bekend` betekent (oplossing A of B).
 
 **Akte 5 en epiloog (HQ20-HQ24):**
 1. **HQ22:** Maryam geeft Berends knoop terug als Jeremy het hele verhaal brengt, ook als dat via Yusof gebeurt. De schijf
-   zelf
-   komt niet terug. Bij uitstel blijft de knoop wachten. Laat ook zien of de vervanging in de herfst en winter werkt. Pas
+   zelf komt niet terug. Bij uitstel blijft de knoop wachten. Laat ook zien of de vervanging in de herfst en winter werkt. Pas
    op dat het verhaal niet meer dan het oude feit `Banafsheh.Belofte = 2` verandert.
 2. Laat Daryush en Yadgar ieder zelf op Talora's afwezigheid reageren. Als `ZQ19.Uitkomst = 2`, kiest zij 2026. Dan blijkt
    haar "Ik kom terug" tegen Daryush geen eenvoudige waarheid. Geef dat een eerlijk gesprek; de keuze zelf blijft gelijk.
@@ -485,13 +505,21 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
 5. Laat het breukgeluid in HQ22 terugkomen. Alleen als de breuk echt sluit, hoort Berend in HQ24 weer normaal. Hij
    blijft slecht zien; herstel zijn verkeerde regel. Gebruik het touw, Rubens vingers en de gesloten tulp opnieuw.
 6. De tijd en opname in HQ17 en HQ23 blijven fout tot een besluit over **voorstel 1**. Voorstel 2-6 zijn ook niet uitgevoerd.
-7. Evert zegt in HQ22 en ZQ11 nog "u" en Katrijn zegt in ZQ11 nog "je"; maak daar later "gij" van.
+7. Evert zegt in HQ22 nog "u"; maak daar later "gij" van. In ZQ11 is dit opgelost, omdat beiden daar nu niemand aanspreken.
+8. **Wachtende zijquests:**
+   - **ZQ14:** laat HQ21 duidelijk verschil maken tussen alleen kijken en echt overnemen.
+   - **ZQ17:** bepaal wat Talora weet en welke keuzes zij nog heeft. Sohrabs antwoord hoort in de quest zelf en vergeven
+     hoeft niet (punt 3).
+   - **ZQ18:** laat HQ21 kloppen met en zonder `Talora.Getuigenis` en met Talora's verschillende routes. Hasan vraagt zijn
+     naam alleen terug als zij in HQ14 heeft getuigd (punt 4).
+   - **ZQ19:** laat `Talora.Thuis`, HQ22 en "Ik kom terug" samen kloppen. Daryush krijgt een eerlijk gesprek als zij 2026
+     kiest (punt 2). Voorstel 6 is niet uitgevoerd.
+   - **ZQ20:** bepaal na HQ21 wat Shokufeh weet, hoe haar rouw verandert en wat er met de melk en het bord gebeurt.
 
 **Nog niet gekozen of elders aan te passen:**
 - **Wie maakte de oude reparatietekening?** Rostams familie past ❓, maar dat staat niet vast. De achterkant blijft dicht.
-- **QUESTS/VERHAALLIJN:** de oude school-❓, de brief van HQ07/HQ08, en Yadgars 70 naast de moderne 72. Het
-  originaliteitsbestand
-  heeft ook nog de oude schoolvraag. `KERK_HINTS.md` is niet aangepast. Er zijn in fase 3 alleen twee bestanden gewijzigd.
+- **QUESTS/VERHAALLIJN:** de oude school-❓ (in V2 is die in ZQ11 weg), de brief van HQ07/HQ08, en Yadgars 70 naast de moderne 72. Het
+  originaliteitsbestand heeft ook nog de oude schoolvraag. `KERK_HINTS.md` is niet aangepast. Er zijn in fase 3 en 4 alleen twee projectbestanden gewijzigd.
 - **❓ HQ06, alleen kijken:** nu kan `Overname.Bekend = 1` worden zonder overname.
   **Oplossing A:** zet het feit bij alleen kijken nooit. Dat past bij de betekenis van het feit, maar quest en script
   krijgen een voorwaarde. **Oplossing B:** laat het feit ook "eerlijk over de proef" betekenen. Dan hoeft de keuze niet te
@@ -499,8 +527,9 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
   **Advies:** A. Er is niets aan het effect veranderd.
 
 ### 9.5 Controle en onzekerheid
-Het programma geeft **0 fouten en 28 aandachtspunten**; 154 van de 206 blokken zijn gelijk. Alle tekst vanaf `# AKTE 4` is
-apart vergeleken en precies gelijk aan `SCRIPT.md`. Alleen de kop van S-HQ06-1 is bewust veranderd (Latijnse school).
+Het programma geeft **0 fouten en 49 aandachtspunten**; 121 van de 206 blokken zijn gelijk aan `SCRIPT.md`. De tabel
+hieronder gaat over de 28 punten van HQ01-HQ15. De 21 nieuwe punten en de vergelijking van fase 4 staan in §9.6. Twee
+koppen zijn bewust veranderd: S-HQ06-1 en S-ZQ11-A (Latijnse school).
 
 | Aandachtspunten | Beoordeling |
 |---|---|
@@ -511,14 +540,13 @@ apart vergeleken en precies gelijk aan `SCRIPT.md`. Alleen de kop van S-HQ06-1 i
 | **Nieuwe sprekers:** Murad, Salim, Levon en Mansur in HQ11; buurman in HQ13-3; Yadgar en Daryush in HQ15-2 | Dit zijn aanwezige mensen met een eigen belang, geen nieuwe hoofdrollen |
 | **"EERST ZIEN" in HQ14-1** | Dit is een spellabel dat het programma als spreker leest |
 
-**Nakijken:** bij deze leesronde herstelde ik onder meer een vroege onthulling van Ilyas, Talora's te snelle vertrouwen, de
+**Nakijken:** bij de leesronde van fase 3 herstelde ik onder meer een vroege onthulling van Ilyas, Talora's te snelle vertrouwen, de
 reden om de schrijfkist te bewaken, te veel getuigen bij de poort en een verkeerde plek voor de zin op het astrolabium.
 Een echte uitspraak-, speel- en kennerstest ontbreekt nog.
 
 **Zwak of onzeker:**
 - **Lengte en tempo:** HQ04-3, HQ08-2, HQ11-3 en HQ14 blijven vol, ook al zie je niet elke route. Het krijt, de breuklijn
-  en de
-  wandeling bij het vuur moeten op het scherm duidelijk zijn. De melk kan te opvallend zijn.
+  en de wandeling bij het vuur moeten op het scherm duidelijk zijn. De melk kan te opvallend zijn.
 - **HQ08:** Lena blijft klein. De grens van verstaan en de woorden moeten met geluid worden getest, zonder verzonnen
   Perzisch.
 - **HQ09-HQ11:** de misplaatste vraag over trouwen mag niet als flirt voelen. Vier meningen bij het kamp zijn kort; geef
@@ -529,3 +557,98 @@ Een echte uitspraak-, speel- en kennerstest ontbreekt nog.
   gesprek met Daryush moet ook goed voelen als Talora haar meetfout nog niet heeft verteld.
 - **Geschiedenis en cultuur:** het verlenen van water- en akterechten, boeien, het zegel, betaling en een nachtbeurt door een
   vrouw zijn niet voor deze plaats bewezen. Mensen uit de gemeenschappen moeten alle rollen en omgangsvormen bekijken.
+
+### 9.6 Fase 4: zijquests
+De "nu"-groep ging van **2.071 naar 2.272 woorden** (+9,7%, met koppen en spelregels; hooguit 10%). Alle uitkomsten en
+effecten zijn gelijk.
+
+| Quest | Keuze | Reden |
+|---|---|---|
+| ZQ01-ZQ04, ZQ08 | **nu** | Vanaf HQ13; een eigen probleem in K, W of een huis |
+| ZQ05, ZQ07 | **nu** | Vanaf HQ11; gebruikt Omars geval en Talebs broer niet als voorwaarde |
+| ZQ06 | **nu** | Vanaf HQ14; werkt bij elke akte |
+| ZQ11 | **nu** | Vanaf HQ06; Jeremy luistert niet naar Katrijn en de Latijnse school is gekozen |
+| ZQ12 | **nu** | Vanaf HQ05; gebruikt HQ06 niet |
+| ZQ15 | **nu** | Vanaf HQ10; werkt met en zonder Talora |
+| ZQ09 | wacht | Hangt aan de gevolgen van de akte in HQ16, Talora's rol en de vertaling |
+| ZQ10 | wacht | Vanaf HQ16; akte 4 vormt Omid, Hana en Sepideh. Omid kan daar gewond raken, maar er is geen feit voor |
+| ZQ13 | wacht | Kan vanaf HQ03, maar het filmpje, Noor en Talora krijgen pas vanaf HQ16 vorm |
+| ZQ14 | wacht | Voorstel 4, de open vraag over `Overname.Bekend` en HQ21 |
+| ZQ16 | wacht | Vanaf HQ17; dezelfde mensen uit 2026 als in akte 4 |
+| ZQ17 | wacht | "Zei Sohrab weleens nee?" en Talora's latere keuzes |
+| ZQ18 | wacht | `Talora.Getuigenis` (HQ14/HQ21), Talora's route en Hasans open wens |
+| ZQ19 | wacht | `Talora.Thuis`, HQ22 en "Ik kom terug" tegen Daryush |
+| ZQ20 | wacht | Na HQ21; rouw, melk en bord krijgen hun slot in akte 5 |
+
+| Quest | Wat is er veranderd? |
+|---|---|
+| **ZQ01** | Pari wil haar man herdenken en wordt voor de hele rij geweigerd; de speler weegt munten en volgt ze langs drie kramen |
+| **ZQ02** | Maryam blijkt zelf te veel water te krijgen, terwijl haar buurman haar emmer nog heeft |
+| **ZQ03** | Farid staat letterlijk tussen Mehri en haar trommel; je test met geluid of trillend water wat buiten merkbaar is |
+| **ZQ04** | Beide gewichten zijn door Rostams opa gemaakt: één voor de buurt en één voor karavanen |
+| **ZQ05** | Twaalf namen en tien buren moeten achttien broden delen; Zara biedt kaas aan die Baran voor hun gezin wilde houden |
+| **ZQ06** | Een jonge graver twijfelt aan Hasans gehoor; vergelijken vanaf de rand vindt de kier en niemand gaat naar beneden |
+| **ZQ07** | De draden leiden naar Jawads verband: de blauwe bruiloftsstof kan niet heel terug, dus Zeynab beslist wat genoeg is |
+| **ZQ08** | Samir verliest zijn kans op werk als wachter; je ziet Kiana het briefje bedekken, ook zonder te luisteren |
+| **ZQ11** | Katrijn kiest waar Jeremy zit; bij voorlezen help je door haar zin **niet** af te maken |
+| **ZQ12** | Een buurvrouw is in de nacht gevlucht; haar vraag wat ze de volgende keer moet doen geeft elke keuze gewicht |
+| **ZQ15** | Baran geeft de wolven de schuld van twee verdwenen geiten, maar de sporen laten zien dat ze nog leven |
+
+**Aandachtspunten:** er zijn er **21 nieuw** (28 -> 49), allemaal bij de nieuwe zijquests.
+- **Lengte (5):** ZQ04-B, 05-B, 11-B, 12-B en 15-B. Daar kwam speelbaar onderzoek of een handeling bij.
+- **Alleen een spellabel (8):** ZQ01-B, 02-B, 03-B, 06-B, 07-B, 08-B, 11-B en 15-B. Het programma ziet SPELEN, ZOEKEN,
+  LUISTEREN of KIJKEN als spreker.
+- **Andere sprekers (8):** buurman erbij in 02-A, Rostam in 04-B, Baran in 05-B en buurvrouw in 12-A en 12-B; in 06-A
+  kwam de jonge graver in plaats van Jeremy. In 07-C praat Zeynab niet meer en in 11-C Evert niet. Jeremy praat ook in
+  12-A niet meer; Jasper wel, maar hij heet daar nu steeds KOSTER JASPER. In 04-B, 05-B en 12-B telt ook het spellabel mee.
+
+**Vergelijking:** naast het blok met "Stand" zijn alleen de 33 scènes van deze 11 quests anders dan in de kopie van vóór
+fase 4. HQ01-HQ15 zijn gelijk aan die kopie. HQ16-HQ24 en de wachtende zijquests zijn gelijk aan `SCRIPT.md`. De enige
+andere kop is die van S-ZQ11-A (Latijnse school).
+
+**Nieuwe details ❓ (geen nieuwe questfeiten):**
+- **ZQ01-ZQ04:** twaalf mensen bij de herdenking, de buurman en de emmer, iemand die over de muur keek, trillend water als
+  hulpmiddel, en de gewichten van opa. **De wol uit `SCRIPT.md` is koper geworden**, omdat Rostam koperslager is.
+- **ZQ05-ZQ08:** achttien broden, tien buren, zes kazen, de jonge graver, de kapotte blauwe stof, Jawads voet, vier valse
+  regels in het loonboek en de lijst met nieuwe wachters.
+- **ZQ11, ZQ12, ZQ15:** Katrijns nieuwe regel over Evert, de vlucht naar de hoge kant, het bandenspoor, de lantaarn, de
+  wacht en de twee zoekgeraakte geiten.
+
+**Zwak: eerst herstellen als V2 weer open mag. Er is nu niets aangepast.**
+1. **Stemmen in 2026:** Noor, Hana, Sepideh en Omid zeggen aan het eind niets meer. Er staat alleen nog "toont per uitkomst...".
+   Dat is korter, maar vlakker dan de oude tekst.
+2. **ZQ01:** Navid vertelt het niet meer zelf, terwijl QUESTS dat wel vraagt. Je hoort ook niet meer dat hij lichte munten
+   terugkreeg en bang was. Dat de buurt Pari de schuld geeft, zie je alleen nog aan de rij die meekijkt.
+3. **ZQ02:** noem weer duidelijk dat het om **veldwater** gaat. **ZQ03:** volgens QUESTS verstopt Mehri haar trommel zelf, maar
+   in beide scripts doet Farid dat. Kies één versie.
+4. **ZQ04:** het is niet duidelijk van wie "dat gewicht" is. De speler vergelijkt merken in plaats van de papieren uit QUESTS.
+   **ZQ08:** het gesprek met de maker ontbreekt; alleen zijn briefje is er nog.
+5. **ZQ06:** bij sluiten "levert de schacht geen water meer", terwijl `Shekaf.Water` gelijk blijft. Maak duidelijk dat de schacht
+   al stil was.
+6. **ZQ07:** wie schreef de valse regels in het loonboek? Noem zonder bewijs geen dader. Zeynab vraagt niet meer hardop om haar
+   spullen en uitleg.
+7. **ZQ11:** "Vul haar woord in" kan als een flauwe valstrik voelen. Leg ook vast wat er met het schoolvertrouwen gebeurt als
+   iemand wel drukt. In de regel over Evert mag niemand om Katrijns stotteren lachen. Haar oude regel "Wie langzaam
+   spreekt..." is weg; de gebruiker mag kiezen welke regel beter is.
+8. **ZQ12:** de beschrijving van de bel (kort en schel) en de roep over een fietspad zijn weg. De herkenning hangt nu alleen aan
+   het bandenspoor, en dat kan een te tastbaar bewijs van de breuk zijn ❓. Noors oude citaat uit het boek is ook weg. QUESTS
+   laat `Getuige.Hattem1535` alleen dalen bij eerlijkheid; maak dat bij de afloop duidelijk. Vergelijk Jasper
+   opnieuw met hint 5 in `KERK_HINTS.md`.
+9. **ZQ15:** de twee verdwenen geiten lijken op de twee uit de verkoopruzie van HQ10, maar dat hoeven niet dezelfde te
+   zijn. Verander het aantal of maak dit duidelijk. De oude tekst had het bij de kudde over schapen. QUESTS noemt schapen én geiten.
+10. **Tempo:** de meeste quests hebben hetzelfde ritme (onderzoek, drie keuzes, kort slot). Er zit weinig humor in.
+
+**Redactiepunt voor later: de afloopscènes.** Veel C-scènes zijn erg kort en lezen als een lijst. Een speelbaar slot van
+een paar regels levert hier het meeste op (**nog niet geschreven**):
+1. **ZQ11:** de hele quest gaat over tijd krijgen. Laat de speler daarom zelf wachten, het blad doorgeven of Katrijn het
+   papier zien opsluiten. Zij houdt overal de leiding.
+2. **ZQ07:** hier is de schade blijvend. Loop met Zeynab langs de rollen, de getuigenis of Jawads munten en laat **haar** op de
+   wachters reageren. Vergeving is geen verplicht einde.
+3. **ZQ05:** honger en delen worden pas echt als je het eten uitdeelt of de karavaan ziet afladen. Buren, dragers, Zara en Baran
+   kunnen dan op elkaar reageren. Dit kan ook een warm slot zijn.
+4. **ZQ03:** speel het ritme, wacht een week of eet zonder Mehri. De speler **hoort** dan het verschil tussen samen spelen,
+   tijd geven en breken.
+
+**Niet gedaan door de onderbreking:** er is geen volledige laatste leesronde geweest als redacteur, nieuwe speler en
+stemacteur, en de voor/na-tekst is niet voor elke route nagelopen. Bij het afronden zijn de 11 quests wel met hun tekst in QUESTS
+vergeleken; dat leverde een groot deel van de zwakke punten hierboven op. Niets is gespeeld, hardop gelezen of door een kenner bekeken.
