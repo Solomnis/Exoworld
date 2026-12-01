@@ -129,3 +129,5 @@ Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `mar
 | 2026-12-02 | **Plaatsnamen worden fictief** (lijkend op het origineel) | Gebruiker (vraag 10). Geldt zeker voor de blog; of ook het spel zelf hernoemd wordt is nog open ❓ |
 | 2026-12-02 | **Jasper en de pastoor zijn goed; niet iedereen hoeft op zondag naar de kerk** | Gebruiker (vraag 11). De pastoor krijgt een zelf verzonnen kerkelijke naam (vraag 12) |
 | 2026-12-02 | **Terugdraaien met de ring: tot 30 seconden** (was ~8 s) | Gebruiker (vraag 13). In SCRIPT en SCRIPT_V2 staat nog "acht tellen" (S-HQ13-4, Omid in HQ16): de schrijver past dat aan bij akte 4. Grote keuzes en vertrouwensmomenten draaien nog steeds nooit terug |
+| 2026-12-02 | **Talora's grens blijft:** nooit luisteren, influisteren of overnemen zonder haar toestemming | Gebruiker; geldt naast de regel dat luisteren bij andere reisgenoten vertrouwen kost |
+| 2026-12-02 | **Plaatsnamen worden fictief, in de blog én in het spel** (lijkend op het origineel) | Gebruiker. Namenlijst eerst voorleggen; daarna in script, quests, spelteksten en docs |
