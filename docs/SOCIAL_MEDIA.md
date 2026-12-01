@@ -67,7 +67,7 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   beeld per scène zijn nagekeken; niemand heeft het geluid beluisterd. **Nog niet plaatsen** (stemlicentie). Later ook bewegende
   spelbeelden gebruiken.
 - **Keuzes gebruiker (2026-12-02):** inhoud = de roadmap (wat is er vandaag gebouwd, wat komt hierna); Nederlands; Hamani mag in beeld;
-  fictieve plaatsnamen; zoek een realistischere **lokale** AI-stem. Nog open: accountnaam.
+  fictieve plaatsnamen; zoek een realistischere **lokale** AI-stem. Accountnaam: **exoworld.devlog**.
 - **Eerst nog:** Chatterbox testen als Unreal dicht is, of een andere stem kiezen. Pas daarna de eerste openbare video.
 
 ## Bronnen

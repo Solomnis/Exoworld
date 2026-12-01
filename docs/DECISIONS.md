@@ -133,3 +133,6 @@ Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `mar
 | 2026-12-02 | **Plaatsnamen worden fictief, in de blog én in het spel** (lijkend op het origineel) | Gebruiker. Namenlijst eerst voorleggen; daarna in script, quests, spelteksten en docs |
 | 2026-12-02 | **Namen:** Hadem (Hattem), Zwaldor (Zwolle), Devendrecht (Deventer), Meesdorp (Kampen), Zandkuil (Zandkamp), Sint-Klearstkerk (Sint-Andreaskerk) | Gebruiker. Aangepast in verhaal, ontwerp, spelteksten en blog; onderzoek, roadmap en code houden de echte namen (zie WORLD.md). Rivieren, streken en Münster nog open |
 | 2026-12-02 | **Ielse** (IJssel), **Velaarde** (Veluwe), **Geldrik** (Gelre), **Over-Ielse** (Overijssel); **Münster blijft** | Gebruiker ("allemaal goed"; Münster is echte geschiedenis) |
+| 2026-12-02 | **Overnemen op afstand:** de verbinding wordt zwakker naarmate de ander verder weg is; **voorlopig geen tijdslimiet** | Gebruiker (start blijft binnen 15 m) |
+| 2026-12-02 | **Verbeterrondes:** na 3-4 afgeronde punten, hooguit 5 verbeterpunten per ronde | Gebruiker (eerder ❓) |
+| 2026-12-02 | **Blogaccount: exoworld.devlog** | Gebruiker; de gebruiker maakt het account zelf aan |
