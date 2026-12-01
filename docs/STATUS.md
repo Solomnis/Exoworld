@@ -76,7 +76,9 @@
   kerk akkoord, invulling van de hints is een voorstel. **Holle kerk v1** getest op de losse kaart
   `L_Test_Kerk_Hol` (`docs/lookdev/kerk_hol_unreal_v1.jpg`): lopen, botsing en licht door de ramen werken. Nog niet in
   Hattem (eerst foto's laten zien en vragen). **Gewelven, gekalkte muren en vloer met zerken** op de
-  testkaart (`docs/lookdev/kerk_vloer_v1.jpg`). Volgende stap: deuren en meerdere NPC's; daarna fps in Hattem meten. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  testkaart (`docs/lookdev/kerk_vloer_v1.jpg`). **Deuren** werken voor zes NPC's
+  tegelijk en voor de speler (ook opslaan/laden; `docs/lookdev/kerk_deuren_v1.jpg`). Volgende stap: een huisdeur
+  natesten en de kerk proberen in een kopie van Hattem (fps meten); daarna de gebruiker vragen. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.

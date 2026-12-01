@@ -616,8 +616,18 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          een ruimte (een expres foute zerk wordt gevonden). Eigen rustig zandsteen, golfjes in de kalk kleiner. Opnieuw
          gelopen: 20/20 punten, noordmuur -914,30, pijler 384,60, westmuur zuidkapel 525,02. 559k driehoeken, 159 UCX.
          `docs/lookdev/kerk_vloer_v1.jpg`.
-         **Nog:** tekens op de zerken bijna onzichtbaar (donkerder of dieper) en zerken iets te blauw; kalk naast de
-         vensters in fel strijklicht nog wat gestreept; deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
+         **Deuren v1 (2026-12-01, `church_doors.py`):** twee spitse helften (`AEWDoor`) aan de binnenkant van de muur, met
+         een stenen aanslag (de muur staat daar tot 4,2 cm uit het lood; gemeten). Eerste NPC-test mislukte: bij 92 graden
+         stak de deur een meter de kerk in en een geblokkeerde deur probeerde het niet opnieuw (5/6 binnen, 4/6 buiten).
+         Nu 170 graden, openen vanaf 4,2 m en wachten als er iemand in de weg staat. `AEWDoor` heeft daarvoor
+         `TriggerDepth` (170), `TriggerExtraWidth` (40) en `bRetryWhenBlocked` (uit); met die standaardwaarden blijven
+         andere deuren hetzelfde. Zes NPC's tegelijk in en uit, twee runs: 24/24 aangekomen, 0 vastloopmeldingen, deuren
+         daarna dicht. Speler (linkerhelft): dichte deur houdt tegen, E opent en sluit, opslaan/laden herstelt de stand,
+         erdoor lopen werkt. Tekens op de zerken zijn nu donker en goed te zien, zerken minder blauw.
+         `docs/lookdev/kerk_deuren_v1.jpg`.
+         **Nog:** klampen aan de binnenkant van de deuren zijn in het spel niet te zien (nakijken); smalle lichtkier
+         tussen de helften; een NPC was bij de eerste test op een foto even kaal (oorzaak onbekend); kalk naast de vensters
+         in fel strijklicht nog wat gestreept; bestaande huisdeuren niet opnieuw getest na de codewijziging; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
          23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370
          tegen 54.864).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar

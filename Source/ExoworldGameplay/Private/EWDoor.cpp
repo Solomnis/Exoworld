@@ -78,7 +78,7 @@ void AEWDoor::OnConstruction(const FTransform& Transform)
 		Handle->SetRelativeLocation(FVector(0.f, -2.f * HingeY + Sign * 10.f, 100.f));
 		Interactable->SetRelativeLocation(FVector(0.f, 0.f, 105.f));
 		Interactable->HandSurfaceOffset = 4.f;
-		AutoTrigger->SetBoxExtent(FVector(170.f, FMath::Abs(HingeY) + 40.f, 100.f));
+		AutoTrigger->SetBoxExtent(FVector(TriggerDepth, FMath::Abs(HingeY) + TriggerExtraWidth, 100.f));
 		AutoTrigger->SetRelativeLocation(FVector(0.f, 0.f, 100.f));
 		if (bAutoOpenForNPCs)
 		{
@@ -229,6 +229,10 @@ void AEWDoor::Tick(float DeltaSeconds)
 	});
 	if (bBlockedByBody)
 	{
+		if (bRetryWhenBlocked)
+		{
+			return;                                           // Tick blijft aan: verder zodra het lichaam weg is
+		}
 		TargetYaw = Hinge->GetRelativeRotation().Yaw;
 		UpdatePrompt();
 		UpdateApproach();
@@ -254,7 +258,8 @@ void AEWDoor::UpdateApproach()
 
 FString AEWDoor::GetDebugText() const
 {
-	return FString::Printf(TEXT("%s, voor NPC's %d, NPC's erbij %d, door NPC geopend %d, op %s, yaw %.0f"), IsOpen() ? TEXT("open") : TEXT("dicht"),
+	return FString::Printf(TEXT("%s (stand %.0f van %.0f), voor NPC's %d, NPC's erbij %d, door NPC geopend %d, op %s, yaw %.0f"), IsOpen() ? TEXT("open") : TEXT("dicht"),
+		Hinge->GetRelativeRotation().Yaw, TargetYaw,
 		bAutoOpenForNPCs, NPCsNear, bOpenedByNPC, *GetActorLocation().ToCompactString(), GetActorRotation().Yaw);
 }
 

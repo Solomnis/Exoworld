@@ -58,6 +58,21 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Door")
 	bool bAutoOpenForNPCs = false;
 
+	/**
+	 * Hoe ver voor en achter de deur NPC's hem openen (cm, alleen PanelMesh-deuren). Een grote deur die naar binnen draait
+	 * moet al open zijn voordat iemand in zijn draairuimte loopt (kerkdeur, 2026-12-01). 170 = zoals altijd.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Door", meta = (Units = "cm"))
+	float TriggerDepth = 170.f;
+
+	/** Extra breedte van dat gebied aan elke kant van de deur (cm). 40 = zoals altijd. */
+	UPROPERTY(EditAnywhere, Category = "Door", meta = (Units = "cm"))
+	float TriggerExtraWidth = 40.f;
+
+	/** Staat er iemand in de weg: wachten en daarna verder draaien. Uit = blijven staan waar hij is (zoals altijd). */
+	UPROPERTY(EditAnywhere, Category = "Door")
+	bool bRetryWhenBlocked = false;
+
 	/** Tekst voor ew.DeurInfo: stand, of NPC's hem openen, hoeveel er bij staan en of een NPC hem open deed. */
 	FString GetDebugText() const;
 

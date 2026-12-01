@@ -8,7 +8,8 @@ aan. Een bestaande testkaart blijft staan, tenzij --rebuild (dan wordt alleen de
 Met --hol: kaart L_Test_Kerk_Hol met SM_Kerk_Hattem_Hol (hattem_church_hollow.py -- --out
 Art/Blender/Shared/Debug/Hattem_Kerk_Hol.blend, exporteren, import_assets.py --filter Kerk_Hattem_Hol) en een belichting
 die zich aanpast (anders is het binnen zwart). Dat is niet de belichting van Hattem.
-De NPC loopt: 7 uur buiten, 8 uur koor, 9 uur noordkapel, 10 uur zuidkapel, 11 uur buiten (ew.Time <uur> 1).
+Met --hol ook de twee kerkdeuren (church_doors.py, import --filter Kerk_Deur) en zes NPC's (HOL_NPCS).
+De NPC loopt zonder --hol: 7 uur buiten, 8 uur koor, 9 uur noordkapel, 10 uur zuidkapel, 11 uur buiten (ew.Time <uur> 1).
 Logregels: [EW] kerkkaart: ...
 """
 import sys
@@ -24,6 +25,12 @@ NPC_BP = "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"
 EXPECTED_UCX = 159 if HOL else 44
 # (uur, u, v) in meters, zoals TARGETS in church_interior_test.py; Unreal: X = u * 100, Y = -v * 100
 STOPS = [(7.0, -9.25, -12.0), (8.0, 12.0, -0.1), (9.0, 11.0, 7.8), (10.0, 13.0, -8.5), (11.0, -9.25, -12.0)]
+# zes NPC's: allemaal tegelijk (8 uur) naar binnen en (9 uur) naar buiten; plek binnen en buiten in meters (u, v)
+HOL_NPCS = [((-16.0, 1.0), (-13.0, -13.0)), ((-12.0, 2.5), (-11.5, -14.5)), ((-6.0, 1.0), (-10.0, -13.0)),
+            ((-2.5, 2.6), (-8.5, -14.5)), ((11.0, 7.8), (-7.0, -13.0)), ((12.0, -8.5), (-5.5, -14.5))]
+# deurhelften: naam, midden u, HingeY (cm); plek gemeten (zie church_doors.py: PLANE_V, BOTTOM_Z, HALF)
+DOORS = [("L", -9.25 - 0.525, 52.5), ("R", -9.25 + 0.525, -52.5)]
+DOOR_V, DOOR_Z = -7.016, 0.134
 ARGS = list(sys.argv)
 eal = unreal.EditorAssetLibrary
 actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -52,6 +59,13 @@ def main():
     log(f"botsing van {MESH.split('/')[-1]}: {n}")
     if sum(n.values()) != EXPECTED_UCX:
         raise RuntimeError(f"{EXPECTED_UCX} botsingsvormen verwacht: kaart niet gemaakt")
+
+    # alles controleren voordat de kaart wordt leeggemaakt (2026-12-01: een ontbrekende deur liet een lege kaart achter)
+    panels = {side: eal.load_asset(f"/Game/Exoworld/Shared/Debug/SM_Kerk_Deur_{side}") for side, _, _ in DOORS} if HOL else {}
+    if not all(panels.values()):
+        raise RuntimeError(f"deuren ontbreken ({[k for k, v in panels.items() if not v]}): eerst church_doors.py, export en import")
+    if not eal.load_asset(NPC_BP):
+        raise RuntimeError(f"{NPC_BP} ontbreekt")
 
     umap = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())) / (MAP_PATH[6:] + ".umap")
     if umap.exists() or eal.does_asset_exist(MAP_PATH):
@@ -100,10 +114,26 @@ def main():
     nav = spawn(unreal.NavMeshBoundsVolume, "NavBounds", (0, 0, 300))
     nav.set_actor_scale3d(unreal.Vector(60, 40, 8))          # basisbrush 200 cm -> 120 x 80 x 16 m
 
-    u, v = STOPS[0][1:]
-    npc = spawn(eal.load_asset(NPC_BP).generated_class(), "EWNPC_Kerktest", (u * 100, -v * 100, 100))
+    if HOL:
+        for side, du, hinge in DOORS:
+            d = spawn(unreal.EWDoor, f"KerkDeur_{side}", (du * 100, -DOOR_V * 100, DOOR_Z * 100), yaw=90.0)      # +X = zuid, buiten
+            for prm, value in (("panel_mesh", panels[side]), ("hinge_y", hinge), ("inward_only", True), ("auto_open_for_np_cs", True),
+                               ("open_angle", 170.0), ("open_time", 1.6), ("trigger_depth", 420.0),
+                               ("trigger_extra_width", 150.0), ("retry_when_blocked", True)):      # zie EWDoor.h
+                d.set_editor_property(prm, value)
+        for k, (inside, outside) in enumerate(HOL_NPCS):
+            add_npc(f"EWNPC_Kerk{k}", [(7.0, *outside), (8.0, *inside), (9.0, *outside)])
+    else:
+        add_npc("EWNPC_Kerktest", STOPS)
+    ok = levels.save_current_level()
+    log(f"{MAP_PATH} met {len(actors.get_all_level_actors())} actors, opgeslagen: {ok}")
+
+
+def add_npc(label, plan):
+    u, v = plan[0][1:]
+    npc = spawn(eal.load_asset(NPC_BP).generated_class(), label, (u * 100, -v * 100, 100))
     stops = []
-    for hour, su, sv in STOPS:
+    for hour, su, sv in plan:
         s = unreal.EWRoutineStop()
         s.set_editor_property("start_hour", hour)
         s.set_editor_property("location", unreal.Vector(su * 100, -sv * 100, 100.0))
@@ -111,8 +141,9 @@ def main():
         s.set_editor_property("accept_radius", 20.0)
         stops.append(s)
     npc.get_component_by_class(unreal.EWDailyRoutineComponent).set_editor_property("stops", stops)
-    ok = levels.save_current_level()
-    log(f"{MAP_PATH} met {len(actors.get_all_level_actors())} actors, opgeslagen: {ok}")
+    feel = npc.get_component_by_class(unreal.EWFeelingsComponent)
+    if feel:                                          # naam in ew.NPCInfo
+        feel.set_editor_property("speaker_name", unreal.Text(label.replace("EWNPC_", "")))
 
 
 try:

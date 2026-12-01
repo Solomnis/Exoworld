@@ -165,6 +165,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Kerkdeuren: test met zes NPC's tegelijk vond meteen een blokkade die met een NPC niet te zien was. Oplossing met
+  instellingen die standaard het oude gedrag houden. Les: een deur die naar binnen draait moet open zijn voordat iemand
+  in de draairuimte is. `ew.DeurInfo` toont nu ook de echte stand. Testsave `KerkDeurTest` na de test verwijderd.
+- Het testkaartscript maakte de kaart (in het geheugen) leeg voordat het merkte dat een deur ontbrak; nu eerst alles
+  controleren. De export was mislukt door `\\$b` in Bash (letterlijk `$b`): in Bash gewone schuine strepen gebruiken.
 - Kerkvloer: zerken als losse vormen met eigen toevalsgetallen (buitenkant blijft gelijk); botsing blijft de vlakke
   vloer. Reliëf van 1-3 mm in dezelfde kleur is in het spel bijna niet te zien. Les: tekens hebben ook een kleurverschil
   nodig. Andere bestaande materialen van Era1500: 0 veranderd.

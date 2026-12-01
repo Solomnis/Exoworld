@@ -18,7 +18,8 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MATERIALS = {"MI_Kalk_Binnen": ("MI_Kalk", "Kalk_Binnen", 3.0, (1.0, 1.0, 1.0)),
              "MI_Zandsteen_Binnen": ("MI_Zandsteen", "Steen_Binnen", 2.0, (1.0, 1.0, 1.0)),
              "MI_Plavuizen_Binnen": ("MI_Zandsteen", "Plavuizen_Binnen", 2.2, (1.0, 1.0, 1.0)),
-             "MI_Zerk_Binnen": ("MI_Zandsteen", "Steen_Binnen", 2.0, (0.42, 0.45, 0.50))}
+             "MI_Zerk_Binnen": ("MI_Zandsteen", "Steen_Binnen", 2.0, (0.52, 0.51, 0.50)),
+             "MI_Zerk_Teken_Binnen": ("MI_Zandsteen", "Steen_Binnen", 2.0, (0.20, 0.195, 0.19))}
 OFF = ("Verwering", "Verwering_Vuil", "Verwering_Mos", "Verwering_Roet", "Verwering_Vocht")
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 

@@ -81,7 +81,7 @@ def check(slabs, pillars, pillar_r, inside):
     return bool(slabs) and not any(bad.values())
 
 
-def build(g, slabs, floor_z, mat, prism):
+def build(g, slabs, floor_z, mat, mark_mat, prism):
     rng = random.Random(SEED + 1)
     marks = 0
     for u, v, L, B in slabs:
@@ -89,6 +89,6 @@ def build(g, slabs, floor_z, mat, prism):
         g.add(mat, prism(rect(u - L / 2, u + L / 2, v - B / 2, v + B / 2), top - SLAB_T, top))
         for plan, h in slab_marks(rng, u, v, L, B):
             area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(plan, plan[1:] + plan[:1]))
-            g.add(mat, prism(plan if area > 0 else plan[::-1], top - 0.002, top + h))
+            g.add(mark_mat, prism(plan if area > 0 else plan[::-1], top - 0.002, top + h))      # donkerder: anders onzichtbaar
             marks += 1
     return marks

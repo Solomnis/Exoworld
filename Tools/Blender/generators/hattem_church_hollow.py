@@ -24,6 +24,7 @@ import hattem_church as hc  # noqa: E402
 import church_interior_test as plan  # noqa: E402
 import church_vaults as cv  # noqa: E402
 import church_floor as cf  # noqa: E402
+import church_doors as cd  # noqa: E402
 
 hw, STONE, OAK, IRON = hc.hw, hc.STONE, hc.OAK, hc.IRON
 NAME = "SM_Kerk_Hattem_Hol"
@@ -46,7 +47,7 @@ PASSAGES = [((C["u0"], C["vc"]), (1, 0), 2 * (C["r"] - W) - 1.4, 5.0, W + 0.15, 
 
 STEEN = "MI_Zandsteen_Binnen"     # schoon zandsteen zonder verwering en zonder afgeschuinde randjes (veel driehoeken)
 PLAVUIS = "MI_Plavuizen_Binnen"
-ZERK = "MI_Zerk_Binnen"
+ZERK, TEKEN = "MI_Zerk_Binnen", "MI_Zerk_Teken_Binnen"
 WINDOWS = []                                        # (punt, normaal, breedte, begin van de boog, soort) voor de gewelfcontrole
 
 
@@ -167,6 +168,8 @@ class HollowOpenings(hc.Openings):
                 g.add(STEEN, hc.bm_prism(octagon(u, v, plan.PILLAR - 0.07), F - 0.1, Z_CAP - 0.2))
                 g.add(STEEN, hc.bm_prism(octagon(u, v, plan.PILLAR), F - 0.1, F + 0.35))               # voet
                 g.add(STEEN, hc.bm_prism(octagon(u, v, plan.PILLAR + 0.12), Z_CAP - 0.25, Z_CAP + 0.05))  # kapiteel
+        for pts in cd.frame_pieces():                # stenen aanslag voor de deuren
+            g.hull(STEEN, pts)
         ribs = cv.build(g, VAULTS, KALK, STEEN, hc.bm_hull, hc.bm_prism)
         # kraagstenen onder de ribben op de muren (bij de pijlers in de zijbeuken rust de kap op het kapiteel)
         spots = [(N["u0"] + plan.BAY * i, v, nv, z) for i in range(1, hc.BAYS) for v, nv, z in (
@@ -186,7 +189,7 @@ class HollowOpenings(hc.Openings):
         for pl in (CHOIR_IN, SC_IN):
             g.add(PLAVUIS, hc.bm_prism(pl, z0, z1))
         g.add(PLAVUIS, hc.bm_box(*NC_IN, z0, z1))
-        marks = cf.build(g, SLABS, z1, ZERK, hc.bm_prism)
+        marks = cf.build(g, SLABS, z1, ZERK, TEKEN, hc.bm_prism)
         print(f"[EW] zerken: {marks} reliefdelen")
         for p, n, w, _, d0, d1 in PASSAGES:
             f = hc.wall_frame(p, n)
@@ -247,6 +250,8 @@ def patch():
     hw.MAT_RGB[PLAVUIS], hw.MAT_RGB[ZERK] = (0.36, 0.2, 0.14), (0.4, 0.4, 0.38)
     hw.BEVEL.setdefault(PLAVUIS, 0.0)
     hw.BEVEL.setdefault(ZERK, 0.0)
+    hw.MAT_RGB[TEKEN] = (0.2, 0.19, 0.18)
+    hw.BEVEL.setdefault(TEKEN, 0.0)
     plinth = hc.plinth_edge
 
     def plinth_edge(g, a, b, mat=STONE, gaps=(), ucx=True):
@@ -274,7 +279,7 @@ def patch():
             part.ucx[:] = collision(list(part.ucx))
 
         def inside(co, n, mat):                       # kalk binnen: geen mos of opspattend vuil
-            return (0.0, 0.0, 0.0, 0.0) if mat in (KALK, STEEN, PLAVUIS, ZERK) else weather(co, n, mat)
+            return (0.0, 0.0, 0.0, 0.0) if mat in (KALK, STEEN, PLAVUIS, ZERK, TEKEN) else weather(co, n, mat)
         return original(part, coll, inside, *args, **kw)
     hw.finish = finish
 
