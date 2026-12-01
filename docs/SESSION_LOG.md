@@ -130,6 +130,11 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   schreef dan de oude stand over de geladen stand (bewezen met een tijdelijke log: 52 -> 14 bytes). Nu niet meer voor
   de wereld waaruit geladen wordt; een latere gewone kaartwissel bewaart zijn standen nog wel. Les: verander bij een
   laadtest de stand na het opslaan, anders valt deze fout niet op. Test in beide richtingen.
+- Slagboom, vervolg: nieuwe testcommando's `ew.TestE` (precies de E-toets, met wat er in beeld is) en `ew.DeurInfo`. Les:
+  `ew.TestInteract` en eigen commando's slaan de zichtlijn over; test E altijd ook echt. **Les (crash):** een actor in
+  World Partition wordt uitgeladen zonder vernietigd te worden: stop timers in EndPlay, controleer `GetWorld()` en
+  gebruik `AddUniqueDynamic` in BeginPlay; test elke nieuwe actor met "toestand veranderen, ver weg, terugkomen".
+  De cellen laden rond de camera (`ew.Cam`), niet alleen rond de speler: zet de camera dus ook op de nieuwe plek.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

@@ -7,6 +7,7 @@
 #include "EWAbilitySystemComponent.h"
 #include "EWAttributeSet.h"
 #include "EWCameraRigComponent.h"
+#include "EWInteractableComponent.h"
 #include "EWInteractorComponent.h"
 #include "EWInventoryComponent.h"
 #include "EWSaveSubsystem.h"
@@ -332,6 +333,24 @@ void AEWCharacter::DoInteract()
 	}
 	Interactor->Interact();
 }
+
+static FAutoConsoleCommandWithWorldAndArgs GEWTestECommand(
+	TEXT("ew.TestE"),
+	TEXT("ew.TestE - precies wat de interactietoets (E) doet, vanaf waar de speler staat en kijkt; logt wat er in beeld is."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		AEWCharacter* Character = PC ? Cast<AEWCharacter>(PC->GetPawn()) : nullptr;
+		const UEWInteractorComponent* Interactor = Character ? Character->FindComponentByClass<UEWInteractorComponent>() : nullptr;
+		if (!Interactor)
+		{
+			return;
+		}
+		const UEWInteractableComponent* Target = Interactor->GetFocus();
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ew.TestE: %s (%s)"), Target ? *Target->GetPromptText().ToString() : TEXT("niets in beeld"),
+			Target ? *GetNameSafe(Target->GetOwner()) : TEXT("-"));
+		Character->DoInteract();
+	}));
 
 void AEWCharacter::DoPutDown()
 {

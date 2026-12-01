@@ -430,8 +430,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       begint open, speler opent/sluit, stand in de savegame, gaat even open voor een lopende NPC. Model in tweeen
       (`SM_Poort_Slagboom` = palen, `SM_Poort_Slagboom_Boom` = balk met botsing), drie stuks geplaatst met
       `setup_hattem_turnbars.py`; `docs/lookdev/slagboom_draait.jpg`. Getest aan de Dijkpoort: open/dicht, speler
-      geblokkeerd/erlangs, opslaan/laden beide kanten, lopend testpersonage. Niet getest: de E-toets zelf (zelfde code
-      als `ew.Slagboom`), stilstaande wachter, echte NPC, beeld bij Hoenwaard en Dorppoort (Dorppoort was niet geladen).
+      geblokkeerd/erlangs, opslaan/laden beide kanten, lopend testpersonage. **Vervolgtest:** E deed eerst niets (het
+      punt zat in het botsingsblok van de losse paal; nu 140 cm hoog) en werkt nu (`ew.TestE`). Speler in de weg: de balk
+      wacht (-72 graden) en draait daarna door. **Crash opgelost:** boom dicht en dan ver weg gaan -> de timer liep door
+      zonder wereld. Na uitladen en terugkomen is hij nog dicht. Alle drie de poorten bekeken
+      (`docs/lookdev/slagboom_drie_poorten.jpg`). Nog niet getest: stilstaande wachter en een echte NPC.
       Nog bij (2): binnenkant voor het waakhuis, pas dan doorzichtig glas.
       **(3) klaar 2026-11-27:** de losse stapel brandhout tegen de zijgevel is nu een houtschuurtje (aanbouw 1,0 x 2,6 m
       met lessenaardakje van riet en een plankendeurtje aan de wegkant, brandhout binnen gestapeld;

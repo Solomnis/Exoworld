@@ -39,10 +39,11 @@ AEWTurnBar::AEWTurnBar()
 	Bar->SetCollisionProfileName(TEXT("BlockAll"));
 	Bar->SetCanEverAffectNavigation(false);                // NPC's lopen door: de boom gaat voor hen open
 
-	// bij de draaipaal, bereikbaar vanaf de weg en de berm; geen eigen handanimatie
+	// Bij de draaipaal, bereikbaar vanaf de weg en de berm; geen eigen handanimatie. Net boven de paal: die is een losse
+	// mesh met botsing tot 125 cm en hield op 115 cm de zichtlijn tegen, dus E deed niets (2026-12-01).
 	Interactable = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Interactable"));
 	Interactable->SetupAttachment(Root);
-	Interactable->SetRelativeLocation(FVector(0.f, 0.f, 115.f));
+	Interactable->SetRelativeLocation(FVector(0.f, 0.f, 140.f));
 	Interactable->InteractionType = EWTags::Interaction_Door;
 	Interactable->ObjectName = LOCTEXT("TurnBarName", "Slagboom");
 	Interactable->bApproachFromAnySide = true;
@@ -58,7 +59,8 @@ void AEWTurnBar::OnConstruction(const FTransform& Transform)
 void AEWTurnBar::BeginPlay()
 {
 	Super::BeginPlay();
-	Interactable->OnInteracted.AddDynamic(this, &AEWTurnBar::HandleInteracted);
+	// Unique: World Partition kan dezelfde actor uitladen en later opnieuw laten beginnen
+	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWTurnBar::HandleInteracted);
 	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
 	{
 		Saves->RegisterSaveable(this);
@@ -68,6 +70,13 @@ void AEWTurnBar::BeginPlay()
 
 void AEWTurnBar::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	// Bij uitladen (World Partition) blijft de actor nog even bestaan, maar zonder wereld: een doorlopende timer liet het
+	// spel crashen als je de boom sloot en ver weg ging (2026-12-01).
+	if (const UWorld* World = GetWorld())
+	{
+		World->GetTimerManager().ClearTimer(SenseTimer);
+	}
+	SetActorTickEnabled(false);
 	if (UEWSaveSubsystem* Saves = UEWSaveSubsystem::Get(this))
 	{
 		Saves->UnregisterSaveable(this, EndPlayReason);
@@ -98,6 +107,11 @@ void AEWTurnBar::SetClosed(bool bInClosed)
 	UE_LOG(LogExoworld, Display, TEXT("[EW] %s: %s"), *GetName(), bClosed ? TEXT("dicht") : TEXT("open"));
 }
 
+float AEWTurnBar::GetBarYaw() const
+{
+	return Pivot->GetRelativeRotation().Yaw;
+}
+
 void AEWTurnBar::ApplyState()
 {
 	Interactable->ActionText = bClosed ? LOCTEXT("TurnBarOpen", "Openen") : LOCTEXT("TurnBarClose", "Sluiten");
@@ -122,6 +136,10 @@ void AEWTurnBar::ApplyState()
 void AEWTurnBar::SenseNPCs()
 {
 	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
 	const FTransform& T = GetActorTransform();
 	TArray<FOverlapResult> Hits;
 	World->OverlapMultiByObjectType(Hits, T.TransformPosition(SenseCenter), T.GetRotation(),
@@ -197,8 +215,8 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTurnBarCommand(
 			{
 				It->SetClosed(Args[0] == TEXT("dicht"));
 			}
-			UE_LOG(LogExoworld, Display, TEXT("[EW] slagboom %s op %s: %s"), *It->GetName(),
-				*It->GetActorLocation().ToCompactString(), It->IsClosed() ? TEXT("dicht") : TEXT("open"));
+			UE_LOG(LogExoworld, Display, TEXT("[EW] slagboom %s op %s: %s, hoek %.0f"), *It->GetName(),
+				*It->GetActorLocation().ToCompactString(), It->IsClosed() ? TEXT("dicht") : TEXT("open"), It->GetBarYaw());
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] slagboomen: %d"), Count);
 	}));

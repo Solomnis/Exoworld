@@ -47,6 +47,8 @@ public:
 	FVector SenseExtent = FVector(700.f, 330.f, 160.f);
 
 	bool IsClosed() const { return bClosed; }
+	/** Echte stand van de boom nu (graden; 0 = open, ClosedYaw = dicht). */
+	float GetBarYaw() const;
 	void SetClosed(bool bInClosed);
 
 protected:

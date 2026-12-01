@@ -8,7 +8,11 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
+#include "ExoworldCore.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -244,5 +248,31 @@ void AEWDoor::UpdatePrompt()
 {
 	Interactable->ActionText = IsOpen() ? LOCTEXT("DoorClose", "Sluiten") : LOCTEXT("DoorOpen", "Openen");
 }
+
+static FAutoConsoleCommandWithWorldAndArgs GEWDoorInfoCommand(
+	TEXT("ew.DeurInfo"),
+	TEXT("ew.DeurInfo - logt de dichtstbijzijnde deur bij de speler en of hij open of dicht is (voor tests)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+		if (!Pawn)
+		{
+			return;
+		}
+		const AEWDoor* Best = nullptr;
+		for (TActorIterator<AEWDoor> It(World); It; ++It)
+		{
+			if (!Best || It->GetSquaredDistanceTo(Pawn) < Best->GetSquaredDistanceTo(Pawn))
+			{
+				Best = *It;
+			}
+		}
+		if (Best)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] deur %s op %.0f cm: %s"), *Best->GetName(), Best->GetDistanceTo(Pawn),
+				Best->IsOpen() ? TEXT("open") : TEXT("dicht"));
+		}
+	}));
 
 #undef LOCTEXT_NAMESPACE
