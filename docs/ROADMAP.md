@@ -49,7 +49,7 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
       (20/20 punten) en linkerdeur met E werken. 1440p, 12 uur, een meting per plek: buiten 58 fps (1% laag 51, piek 6065 MiB), binnen 60 fps (1% laag 53, piek 6167 MiB)
 - [ ] **1.2 Kerkgangers naar binnen:** 22 NPC's op eigen plekken; druk aankomen en weggaan testen; plekken op het kerkhof vervallen
 - [ ] **1.3 Inrichting en licht:** hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
-- [ ] **1.4 Priester en mis:** eigen kleding, korte mis met klok en knielen, mensen praten zacht voor en na de mis
+- [ ] **1.4 Priester en mis:** eerst een achtergrond voor priester en koster (niveau B); eigen kleding, korte mis met klok en knielen, mensen praten zacht voor en na de mis
 - [ ] **1.5 Subtiele hints** over het verhaal (`docs/design/verhaal/KERK_HINTS.md`); wat de breuk nodig heeft, volgt in blok 4
 
 **Klaar als:** een zondagse mis werkt van aankomst tot vertrek zonder dat iemand vastloopt (twee runs) en de fps binnen
@@ -69,7 +69,7 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 - [ ] **2.3 Landschap en licht:** kalkrots, droge aarde, struiken, tuinen met water, stof, hitte en koude nachten
 - [ ] **2.4 Eerste mooie plek: de karavanserai** met eigen bouwset (leem, baksteen, bogen, hout) en binnenplaats
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
-- [ ] **2.6 Mensen en culturen:** 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
+- [ ] **2.6 Mensen en culturen:** eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Jeremy**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
@@ -189,6 +189,7 @@ mensen en cultuur → quests → meten.
 |---|---|
 | **Feedback van de gebruiker** (`ew.Shot`) | Echt storende fouten meteen; de rest naar "Verfijnen" in Details |
 | **Jeremy en Talora** | Gezichten zijn klaar voor gebruik; kleding en haar in blok 2, daarna per blok verfijnen |
+| **Achtergrond van mensen** | Wens gebruiker (2026-12-01): iedereen met een rol krijgt vóór zijn of haar quest een complete achtergrond (`docs/design/ACHTERGROND_PERSONAGES.md`; onderzoek `docs/research/WAT_VORMT_EEN_MENS.md`) |
 | **NPC's** | Gedrag, gesprekken en animaties groeien mee met het blok dat ze nodig heeft |
 | **Geluid, UI en prestaties** | Per blok het nodige; de grote afronding in blok 6 en 11 (Details, fase 8-10) |
 
