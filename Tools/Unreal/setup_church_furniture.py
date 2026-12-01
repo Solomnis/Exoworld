@@ -3,8 +3,8 @@
   py "<repo>/Tools/Unreal/setup_church_furniture.py" [--check] [--weg] [--hattem]
 
 Zonder --hattem: alleen de testkaart L_Test_Kerk_Hol. Met --hattem: L_Hattem_1535 (pas na de test op de testkaart).
---check verandert niets; --weg haalt alleen deze inrichting weg. Eerst church_furniture.py, export en
-import_assets.py --filter SM_Kerk_ . Alles krijgt tag EWKerkInrichting; opnieuw draaien vervangt alleen die actors.
+--check verandert niets; --weg haalt alleen deze inrichting weg. Eerst
+setup_church_furniture_materials.py, church_furniture.py, export en import_assets.py --filter SM_Kerk_ . Alles krijgt tag EWKerkInrichting; opnieuw draaien vervangt alleen die actors.
 
 Plekken in kerkcoördinaten (u = oost, v = noord, meters; Unreal lokaal X = u * 100, Y = -v * 100), omgerekend met de echte
 plek van de kerk. Alle plekken zijn een voorstel ❓ (docs/research/KERK_INTERIEUR_1535.md). Vooraf: modellen, materialen en
@@ -47,9 +47,10 @@ ON_ALTAR = [("Altaar_Hoofd", 0.23, 0.85, 1.20), ("Altaar_Hoofd", 0.23, -0.85, 1.
             ("Altaar_Noord", 0.18, 0.52, 1.02), ("Altaar_Noord", 0.18, -0.52, 1.02),
             ("Altaar_Zuid", 0.18, 0.52, 1.02), ("Altaar_Zuid", 0.18, -0.52, 1.02)]
 # lichten: naam, u, v, hoogte boven de vloer (m), sterkte (cd), bereik (cm)
-LIGHTS = [("Hoofd", 25.35, -0.1, 1.95, 6.0, 800.0), ("Noord", 15.1, 7.85, 1.75, 4.0, 600.0),
-          ("Zuid", 19.2, -8.5, 1.75, 4.0, 600.0), ("Kandelaar_N", 23.3, 2.4, 1.84, 5.0, 700.0),
-          ("Kandelaar_Z", 23.3, -2.6, 1.84, 5.0, 700.0)]
+# minstens ~1,1 m van een muur: op 0,7 m gaf het noordaltaar een felle gele vlek (testkaart, 2026-12-01)
+LIGHTS = [("Hoofd", 25.0, -0.1, 1.95, 5.0, 800.0), ("Noord", 14.65, 7.85, 1.75, 2.5, 600.0),
+          ("Zuid", 18.9, -8.5, 1.75, 2.5, 600.0), ("Kandelaar_N", 23.2, 2.3, 1.95, 3.0, 700.0),
+          ("Kandelaar_Z", 23.2, -2.5, 1.95, 3.0, 700.0)]
 # plekken van de kerkgangers in Hattem, zoals in setup_church_inside.py
 PEOPLE = [(7.0, -0.1), (2.2, 4.1)] + [(0.3 - 1.9 * i, v) for i in range(5) for v in (0.1, 2.3, -1.7, 4.1)]
 eal = unreal.EditorAssetLibrary
@@ -230,11 +231,20 @@ def main():
             light = spawn(unreal.EWFireLight, "Licht_" + name, place(u, v, h)).get_editor_property("light")
             for prop, value in (("base_intensity", cd), ("flicker_amount", 0.08), ("jitter_cm", 0.0), ("attenuation_radius", radius),
                                 ("cast_shadows", True), ("source_radius", 2.0), ("only_when_dark", True),
-                                ("light_color", unreal.Color(r=255, g=160, b=70, a=255))):
+                                ("light_color", unreal.Color(r=255, g=192, b=124, a=255))):
                 light.set_editor_property(prop, value)
             light.set_editor_property("intensity", cd)
     if HATTEM:
-        ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + old, False)
+        els = unreal.EditorLoadingAndSavingUtils
+        # ook de (nieuwe) outlinermappen: dat zijn eigen bestanden (2026-12-01: bleven onopgeslagen staan)
+        ext = [q for q in els.get_dirty_map_packages() if "/__ExternalObjects__/" in q.get_name()]
+        inside = {q.get_name(): [] for q in ext}
+        for f in unreal.ObjectIterator(unreal.Object):           # geen get_class(): die botst bij sommige objecten
+            q = f.get_outermost()
+            if q in ext and f != q:
+                inside[q.get_name()].append(f.get_name())
+        folders = [q for q in ext if inside[q.get_name()] and all(x.startswith("ActorFolder_UID_") for x in inside[q.get_name()])]
+        ok = els.save_packages([a.get_package() for a in made] + old + folders, False)
     else:
         ok = levels.save_current_level()
     log(f"{len(old)} oude actors weg, {len(made)} geplaatst, opgeslagen: {ok}")

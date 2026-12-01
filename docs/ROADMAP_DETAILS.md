@@ -652,18 +652,27 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
              binnen. Testen: speler en NPC's in en uit, geen gaten in muren of vloer.
       4. [ ] Inrichting (Blender-generator): minstens hoofdaltaar, doopvont en kaarsen; de rest volgens stap 1.
-         **v1 gemaakt, geëxporteerd en geïmporteerd (2026-12-01); staat alleen op de testkaart:** `church_furniture.py` (eigen ontwerpen ❓): hoofdaltaar
+         **v1 gemaakt, geëxporteerd en geïmporteerd (2026-12-01); eerst op de testkaart, daarna in Hattem:** `church_furniture.py` (eigen ontwerpen ❓): hoofdaltaar
          op een trede, zijaltaar, doopvont met water, kandelaar en staande kandelaar; `docs/lookdev/kerk_inrichting_v1.jpg`.
          Zelfcontrole: vloer, maat, botsvormen, vlamhoogte, materialen en dubbele vlakken (vond de zwarte hoekjes van de
          altaarpanelen: 44 per altaar, nu 0). Geen koorhek (alleen bekend van na 1535) en geen verhaalhints.
          **Testkaart (`setup_church_furniture.py`, 23 actors):** voorafcontrole goed (vloer, botsing, deur, plekken van kerkgangers).
          Speler liep 26/26 punten langs doopvont, altaren (ook op de trede van 16 cm) en de zuidbank. Nacht: op twee buitenbeelden geen
-         licht door muren, alleen door ramen en deur. **Te verbeteren:** (1) linnen, kaarsen en koper ogen te donker; (2) felle gele
-         vlek op de muur achter het noordaltaar; (3) zitten op de bank opnieuw testen (E zag niets, de speler keek
-         waarschijnlijk niet naar de bank). Daarna fps/VRAM meten en pas dan naar Hattem.
+         licht door muren, alleen door ramen en deur. **Opgelost:** (1) linnen en koper te donker: `MI_Linnen`
+         is 0,43 tegen 0,46 voor de steen (rood, lineair) en `MI_Koper` is getint ijzer (~0,07). Nieuw en alleen voor de kerk:
+         `MI_Altaarlinnen`, `MI_Kaarswas`, `MI_Messing` (`setup_church_furniture_materials.py`; originelen gelijk, SHA1). (2) Gele vlek: lamp van
+         0,7 naar ~1,1 m van de muur, zwakker en minder geel. (3) Zitten werkt, ook opstaan en weglopen (E kijkt 40 graden rond de
+         camera; de eerste test keek ernaast). De donkere zijkanten van het kleed zijn de binnenkant in de schaduw: de
+         doeken zijn rondom dicht en wijzen naar buiten.
+         **In Hattem (2026-12-01):** voorafcontrole goed (direct na het laden eerst gestopt: botsing nog niet klaar). 25 nieuwe
+         bestanden (23 actors, 2 outlinermappen), 0 van de 5.612 bestaande veranderd. Het script sloeg de mappen eerst niet
+         op; dat is aangepast (zelfde code los getest, nog niet met een nieuwe plaatsing). Speler 28/28 punten, zitten en weglopen
+         goed; `docs/lookdev/kerk_inrichting_hattem.jpg`. Meting vanuit het koor (1440p, DoelPC): dag leeg 62 fps (1 run), vol 64 en 62;
+         nacht leeg 57 (1 run), vol 56 en 56 (1% laag 48 en 44; leeg 48). VRAM-piek leeg 6549/6599, vol 6268-6337 MiB
+         (hele GPU, dus ook andere programma's). Terug: `setup_church_furniture.py --hattem --weg` (nog niet getest).
          **Nog:** Plekken, voorstel ❓ (kerkcoördinaten u, v in m): hoofdaltaar (25,4; -0,1),
          zijaltaren (15,2; 7,85) en (19,3; -8,5), doopvont (-19,5; 1,2); bestaande banken (`SM_Prop_Bank`) langs de muren van de zijbeuken. Daarna looppaden,
-         botsing, kaarslicht (`UEWFlickerLightComponent`), dag/nacht, fps en VRAM testen.
+         botsing, kaarslicht, dag/nacht, fps en VRAM zijn getest (zie hierboven); alleen de zondagsdienst nog.
       5. [ ] Licht: ramen en kaarsen, dag en nacht; fps en VRAM meten (30 fps is de ondergrens).
       6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
              de dienst (nu slaat het praatjes-systeem de kerk over). Druk aankomen en vertrekken minstens twee keer

@@ -6,7 +6,7 @@ Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/church_furnit
   SM_Kerk_Altaar_Hoofd      zandstenen altaar op een trede, twee linnen kleden, houten kruis
   SM_Kerk_Altaar_Zij        kleiner altaar zonder trede (zijkapellen)
   SM_Kerk_Doopvont          ronde zandstenen kuip op een voet en een lage trede, met water
-  SM_Kerk_Kandelaar         koperen kandelaar voor op het altaar (0,27 m, kaars tot 0,52 m)
+  SM_Kerk_Kandelaar         messing kandelaar voor op het altaar (0,27 m, kaars tot 0,52 m)
   SM_Kerk_Kandelaar_Groot   ijzeren staande kandelaar (kaars tot 1,75 m)
 Oorsprong = midden op de vloer (kandelaar: op het blad). Altaren: lange kant langs Y, de priester staat aan de -X-kant
 (west), dus met de draaiing van de kerk en zonder extra yaw staan ze goed. Er zitten geen verhaalhints in (KERK_HINTS.md).
@@ -25,8 +25,10 @@ import props_1535 as pr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Props/Kerk_1535.blend"
-STEEN, LINNEN, KOPER, IJZER = "MI_Zandsteen_Binnen", "MI_Linnen", "MI_Koper", "MI_IJzer"
-COLORS = {STEEN: (0.62, 0.55, 0.42), LINNEN: (0.8, 0.77, 0.69), KOPER: (0.55, 0.33, 0.16), IJZER: (0.12, 0.12, 0.13),
+# linnen, was en messing: eigen materialen (Tools/Unreal/setup_church_furniture_materials.py); MI_Linnen en MI_Koper
+# waren in de kerk veel te donker (testkaart, 2026-12-01)
+STEEN, LINNEN, WAS, KOPER, IJZER = "MI_Zandsteen_Binnen", "MI_Altaarlinnen", "MI_Kaarswas", "MI_Messing", "MI_IJzer"
+COLORS = {STEEN: (0.62, 0.55, 0.42), LINNEN: (0.8, 0.77, 0.69), WAS: (0.78, 0.68, 0.45), KOPER: (0.62, 0.45, 0.2), IJZER: (0.12, 0.12, 0.13),
           "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15), "MI_Vlam": (1.0, 0.5, 0.1),
           "MI_Pekel": (0.03, 0.04, 0.04)}
 # meters; top = bovenkant van de bovenste doek, flame = midden van de vlam
@@ -170,7 +172,7 @@ def candlestick():
         [(0.080, 0.0), (0.080, 0.010), (0.066, 0.022), (0.030, 0.036), (0.014, 0.055), (0.012, 0.090), (0.024, 0.106),
          (0.028, 0.118), (0.024, 0.130), (0.012, 0.146), (0.011, 0.205), (0.018, 0.222), (0.050, 0.232), (0.056, 0.246),
          (0.052, 0.247), (0.046, 0.238), (0.020, 0.236), (0.020, 0.268), (0.0001, 0.268)], seg=24)), "keep")
-    a.add(LINNEN, pr.smooth(pr.lathe([(0.015, 0.262), (0.0145, 0.50), (0.012, 0.515), (0.005, 0.511), (0.0001, 0.510)], seg=14)), "keep")
+    a.add(WAS, pr.smooth(pr.lathe([(0.015, 0.262), (0.0145, 0.50), (0.012, 0.515), (0.005, 0.511), (0.0001, 0.510)], seg=14)), "keep")
     wick(a, 0.505, 0.532)
     flame(a, SIZES[a.name]["flame"], 0.16)
     a.ucx(pr.bm_box(-0.08, 0.08, -0.08, 0.08, 0.0, 0.515))
@@ -189,7 +191,7 @@ def floor_candlestick():
         [(0.013, 0.20), (0.024, 0.27), (0.026, 0.31), (0.013, 0.34), (0.012, 0.76), (0.026, 0.79), (0.028, 0.81), (0.026, 0.83),
          (0.012, 0.86), (0.012, 1.19), (0.020, 1.21), (0.100, 1.225), (0.112, 1.25), (0.107, 1.252), (0.095, 1.235),
          (0.034, 1.233), (0.034, 1.29), (0.0001, 1.29)], seg=18)), "keep")
-    a.add(LINNEN, pr.smooth(pr.lathe([(0.027, 1.28), (0.025, 1.71), (0.021, 1.732), (0.009, 1.726), (0.0001, 1.724)], seg=16)), "keep")
+    a.add(WAS, pr.smooth(pr.lathe([(0.027, 1.28), (0.025, 1.71), (0.021, 1.732), (0.009, 1.726), (0.0001, 1.724)], seg=16)), "keep")
     wick(a, 1.72, 1.752)
     flame(a, SIZES[a.name]["flame"], 0.2)
     a.ucx(pr.bm_hull([(r * math.cos(t), r * math.sin(t), z) for t in [2 * math.pi * k / 3 for k in range(3)]

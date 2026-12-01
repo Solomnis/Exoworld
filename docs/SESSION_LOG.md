@@ -171,7 +171,10 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   bestandsnamen en de uiterlijkcode `JeremyTest` (staat mogelijk in opgeslagen spellen) blijven gelijk.
 - **Dagelijkse blog** (gebruiker): regels van TikTok onderzocht, `Tools/Social/make_clip.py` en een proefvideo van 27 s.
   Nog niets online gezet en geen account gemaakt; zie `docs/SOCIAL_MEDIA.md`.
-- **Blok 1.3:** `church_furniture.py` maakt vijf voorwerpen voor de kerk; ze staan op de testkaart (26/26 punten gelopen), nog niet in Hattem.
+- **Blok 1.3:** `church_furniture.py` maakt vijf voorwerpen voor de kerk; eerst op de testkaart, daarna in Hattem. Linnen, messing, gele
+  vlek en zitten opgelost; dag gelijk, nacht ongeveer 1 fps verschil. Een testopdracht met een onveilig
+  verwijderpatroon werd tegengehouden; die stap is uit de testscripts gehaald (er is niets verwijderd).
+- De gebruiker beantwoordt de open vragen over verhaal en blog op 2026-12-02 's avonds.
 - **Blok 1.2 klaar:** kerkgangers binnen, zeven zondagstests. Zweven na het laden en klem staan bij de kerkdeur opgelost. Een
   eerste vergelijking met het kerkhof (3 tegen 27/29) was fout omdat twee soorten meldingen door elkaar liepen; overgeteld.
 - **Schrijversagent** `ew-writer` (wens gebruiker, met politiek als zevende kennisgebied), onderzoek `VERHAAL_SCHRIJVEN.md`
