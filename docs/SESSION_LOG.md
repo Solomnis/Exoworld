@@ -124,6 +124,12 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   waarom een grote textuur zo is opgeslagen (`landlat_4096` is bewust ongecomprimeerd).
 - Gezichtsbelichting ook bij schemering en regen bekeken; NPC's met `ew.CamNPC` (hoogte 75 = hoofd, 5 = romp). Les:
   een NPC beweegt door, ook als de tijd stilstaat; twee foto's na elkaar zijn dan geen eerlijke vergelijking.
+- Slagboom (2026-12-01): back-up van mesh, blend en export in `Saved/Backup/slagboom_2026-12-01/`. Nieuw:
+  `ew.TestMetgezel ... loop` (12 s rechtdoor als niet-speler) om reacties op een lopende NPC te testen.
+- **Opslagfout:** na `LoadFromSlot` laadt World Partition de oude wereld uit met RemovedFromWorld; `UnregisterSaveable`
+  schreef dan de oude stand over de geladen stand (bewezen met een tijdelijke log: 52 -> 14 bytes). Nu niet meer voor
+  de wereld waaruit geladen wordt; een latere gewone kaartwissel bewaart zijn standen nog wel. Les: verander bij een
+  laadtest de stand na het opslaan, anders valt deze fout niet op. Test in beide richtingen.
 - Les: een achtergrondtaak liep na opnieuw inloggen nog door en stoorde de nieuwe opname (B5 en B6 op één plek). Eerst
   kijken of de oude taak klaar is, dan pas opnieuw beginnen.
 - Verhaal klaar (5 bestanden in `docs/design/verhaal/`), door de agent met scripts gecontroleerd, door mij op hoofdlijnen

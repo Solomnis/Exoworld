@@ -117,6 +117,7 @@ bool UEWSaveSubsystem::LoadFromSlot(const FString& Slot)
 	}
 
 	// de toestand staat klaar vóór de kaart opnieuw opent; actors halen hem op in BeginPlay
+	LoadingFromWorld = GetGameInstance()->GetWorld();
 	ActorStates = Save->Actors;
 	RemovedActors = Save->RemovedActors;
 	Facts = Save->Facts;
@@ -185,8 +186,10 @@ void UEWSaveSubsystem::UnregisterSaveable(AActor* Actor, EEndPlayReason::Type Re
 		// blijft in DynamicActors staan zolang hij bestaat; bij het wisselen van kaart is hij weg
 		return;
 	}
-	// alleen bij uitladen door streaming bewaren; bij het wisselen van kaart is de toestand al bijgewerkt
-	if (Actor && Reason == EEndPlayReason::RemovedFromWorld)
+	// Alleen bij uitladen door streaming bewaren. Bij ew.Load breekt de oude wereld af, ook met RemovedFromWorld: niet
+	// bewaren, anders krijgt bv. een slagboom of deur weer de stand van vlak voor het laden (2026-12-01).
+	const bool bOldWorldAfterLoad = Actor && LoadingFromWorld.IsValid() && Actor->GetWorld() == LoadingFromWorld.Get();
+	if (Actor && Reason == EEndPlayReason::RemovedFromWorld && !bOldWorldAfterLoad)
 	{
 		WriteActor(Actor, ActorStates.FindOrAdd(ActorKey(Actor)));
 	}
@@ -320,6 +323,7 @@ void UEWSaveSubsystem::HandlePostLoadMap(UWorld* World)
 	{
 		return;
 	}
+	LoadingFromWorld.Reset();
 	if (PendingDynamicActors.Num() > 0)
 	{
 		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UEWSaveSubsystem::SpawnPendingDynamicActors));

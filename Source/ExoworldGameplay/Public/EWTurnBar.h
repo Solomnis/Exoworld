@@ -1,0 +1,84 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/TimerHandle.h"
+#include "EWSaveable.h"
+#include "GameFramework/Actor.h"
+#include "EWTurnBar.generated.h"
+
+class UEWInteractableComponent;
+class UStaticMesh;
+class UStaticMeshComponent;
+
+/**
+ * Slagboom (draaiboom) bij een stadspoort (2026-12-01, feedback 2026-11-26 "de slagboom staat verkeerd georienteerd").
+ * Oorsprong = voet van de draaipaal (zelfde plek en stand als SM_Poort_Slagboom, dat alleen nog de palen heeft). Open
+ * ligt de boom langs +X (berm, van de stad af); dicht zwaait hij naar -Y over de weg, in de gaffel van de rustpaal.
+ *
+ * Begint open. De speler opent/sluit met de interactie; die keuze wordt opgeslagen. Is de boom dicht en loopt er een
+ * NPC aan, dan gaat hij even open (een stilstaande wachter telt niet). Alleen dan zoekt de actor naar NPC's.
+ * Console: ew.Slagboom [open|dicht] (alle slagboomen, voor tests).
+ */
+UCLASS(ClassGroup = (Exoworld))
+class EXOWORLDGAMEPLAY_API AEWTurnBar : public AActor, public IEWSaveable
+{
+	GENERATED_BODY()
+
+public:
+	AEWTurnBar();
+
+	/** Draaiend deel; oorsprong op de as van de draaipaal, op maaiveld. */
+	UPROPERTY(EditAnywhere, Category = "TurnBar")
+	TObjectPtr<UStaticMesh> BarMesh;
+
+	/** Stand t.o.v. open als de boom dicht is (graden). */
+	UPROPERTY(EditAnywhere, Category = "TurnBar")
+	float ClosedYaw = -90.f;
+
+	/** Seconden voor helemaal open of dicht. */
+	UPROPERTY(EditAnywhere, Category = "TurnBar", meta = (ClampMin = 0.1, Units = "s"))
+	float TurnTime = 2.2f;
+
+	/** Gebied (lokaal) waarin een lopende NPC een dichte boom laat opengaan: ruimer aan de veldkant, want daar zwaait hij. */
+	UPROPERTY(EditAnywhere, Category = "TurnBar")
+	FVector SenseCenter = FVector(200.f, -260.f, 120.f);
+
+	UPROPERTY(EditAnywhere, Category = "TurnBar")
+	FVector SenseExtent = FVector(700.f, 330.f, 160.f);
+
+	bool IsClosed() const { return bClosed; }
+	void SetClosed(bool bInClosed);
+
+protected:
+	virtual void OnConstruction(const FTransform& Transform) override;
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void Tick(float DeltaSeconds) override;
+	virtual void OnStateLoaded() override;
+
+private:
+	UFUNCTION()
+	void HandleInteracted(UEWInteractableComponent* InInteractable, AActor* InteractingActor);
+
+	/** Loopt er een NPC in het gebied? Elke 0,25 s, alleen als de speler de boom dicht heeft gezet. */
+	void SenseNPCs();
+	void ApplyState();
+
+	UPROPERTY(VisibleAnywhere, Category = "TurnBar")
+	TObjectPtr<USceneComponent> Pivot;
+
+	UPROPERTY(VisibleAnywhere, Category = "TurnBar")
+	TObjectPtr<UStaticMeshComponent> Bar;
+
+	UPROPERTY(VisibleAnywhere, Category = "TurnBar")
+	TObjectPtr<UEWInteractableComponent> Interactable;
+
+	/** Keuze van de speler; begint open. */
+	UPROPERTY(SaveGame)
+	bool bClosed = false;
+
+	/** Er loopt (of liep net) een NPC langs: de boom is dan open, ook al wil de speler hem dicht. */
+	bool bLetThrough = false;
+	double LastNPCTime = -100.0;
+	FTimerHandle SenseTimer;
+};

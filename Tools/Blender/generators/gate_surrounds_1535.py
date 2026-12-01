@@ -9,7 +9,8 @@ Nieuwstadpoort; vier poortwachters. Vorm en maten zijn een keuze ❓.
 
 Assets (lokaal: X = langs de weg, van de stad af; Y = dwars; draaipunt op maaiveld):
   SM_Poort_Waakhuis     houten wachthuisje 3,6 x 3,2 m, voorgevel (deur, bank, lantaarn) op y = 0, huis naar +Y
-  SM_Poort_Slagboom     draaiboom: paal op (0, 0), open boom horizontaal langs +X, rustpaal met gaffel op (0, 5,2)
+  SM_Poort_Slagboom     vaste palen van de draaiboom: draaipaal op (0, 0), rustpaal met gaffel op (0, 5,2)
+  SM_Poort_Slagboom_Boom  draaiende boom (los, AEWTurnBar; setup_hattem_turnbars.py): open langs +X, as op (0, 0)
   SM_Poort_Schampsteen  zandstenen schampsteen (beschermt hoeken en leuningen tegen wielen)
 De lantaarn van het waakhuis hangt op (0,2, -0,5, 1,95): daar zet setup_hattem_lights.py het licht.
 Plaatsing: Tools/Terrain/build_hattem_bridges.py (OUTWORKS -> bridges.json) en setup_hattem_walls.py.
@@ -147,15 +148,25 @@ def slagboom():
     a.add("MI_IJzer", bm_box(-0.16, 0.16, -0.16, 0.16, zb - 0.15, zb - 0.09))    # band
     a.add("MI_IJzer", bm_prism([(0.035 * math.cos(k * math.pi / 4), 0.035 * math.sin(k * math.pi / 4)) for k in range(8)],
                                zb - 0.12, zb + 0.16))                            # staande pen
-    a.add("MI_Eiken", bm_hull([(x, y, zb + dz) for x, h in ((-1.0, 0.09), (5.4, 0.06)) for y in (-h, h)
-                               for dz in (-h, h)]))                             # boom, naar de punt dunner
-    a.add("MI_IJzer", bm_box(-0.13, 0.13, -0.11, 0.11, zb - 0.1, zb + 0.1))      # beslag om de pen
-    a.add("MI_Tufsteen", bm_box(-1.0, -0.6, -0.17, 0.17, zb - 0.32, zb + 0.08))  # tegengewicht onder het korte eind
     a.add("MI_Eiken", bm_box(-0.12, 0.12, 5.08, 5.32, -0.5, zb - 0.1))           # rustpaal met een gaffel
     for dy in (-0.1, 0.1):
         a.add("MI_Eiken", bm_box(-0.04, 0.04, 5.2 + dy - 0.03, 5.2 + dy + 0.03, zb - 0.1, zb + 0.15))
     a.ucx(bm_box(-0.15, 0.15, -0.15, 0.15, -0.5, zb + 0.1))
     a.ucx(bm_box(-0.12, 0.12, 5.08, 5.32, -0.5, zb + 0.15))
+    a.done()
+    return a
+
+
+def slagboom_boom():
+    """Het draaiende deel (2026-12-01): los van de palen, zodat AEWTurnBar het over de weg kan zwaaien."""
+    a = Asset("SM_Poort_Slagboom_Boom")
+    zb = 1.15
+    a.add("MI_Eiken", bm_hull([(x, y, zb + dz) for x, h in ((-1.0, 0.09), (5.4, 0.06)) for y in (-h, h)
+                               for dz in (-h, h)]))                             # boom, naar de punt dunner
+    a.add("MI_IJzer", bm_box(-0.13, 0.13, -0.11, 0.11, zb - 0.1, zb + 0.1))      # beslag om de pen
+    a.add("MI_Tufsteen", bm_box(-1.0, -0.6, -0.17, 0.17, zb - 0.32, zb + 0.08))  # tegengewicht onder het korte eind
+    a.ucx(bm_hull([(x, y, zb + dz) for x, h in ((-1.0, 0.09), (5.4, 0.06)) for y in (-h, h) for dz in (-h, h)]))
+    a.ucx(bm_box(-1.0, -0.6, -0.17, 0.17, zb - 0.32, zb + 0.08))
     a.done()
     return a
 
@@ -183,6 +194,7 @@ def build():
                     ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23))):   # props_1535.Asset zet Eiken om naar *Prop
         hc.MATS[nm] = material(nm, rgb)
     for a, p in ((waakhuis(), dict(hx=-1.0, hy=1.8, top=2.2)), (slagboom(), dict(hx=-1.0, hy=1.0, top=1.2)),
+                 (slagboom_boom(), dict(hx=-1.0, hy=1.0, top=1.2)),
                  (schampsteen(), dict(hx=-1.0, hy=0.3, top=0.7)), (schuurdeurtje(), dict(hx=0.1, hy=0.4, top=1.2))):
         weather_and_finish(a.coll, p, sum(map(ord, a.name)))
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -426,9 +426,16 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       materiaallijst sinds props_1535 Eiken omzet) -> toegevoegd.
       2026-11-27 (4) nagekeken van bovenaf: de boom ligt open langs het begin van de weg (paal bij het veldeinde van de
       brug). ❓ Vraag aan de gebruiker wat er verkeerd is: dicht over de weg (tol) of aan de andere kant?
+      **(4) 2026-12-01 (keuze Claude, nacht met akkoord; ❓ oordeel gebruiker):** de boom kan nu draaien: `AEWTurnBar`,
+      begint open, speler opent/sluit, stand in de savegame, gaat even open voor een lopende NPC. Model in tweeen
+      (`SM_Poort_Slagboom` = palen, `SM_Poort_Slagboom_Boom` = balk met botsing), drie stuks geplaatst met
+      `setup_hattem_turnbars.py`; `docs/lookdev/slagboom_draait.jpg`. Getest aan de Dijkpoort: open/dicht, speler
+      geblokkeerd/erlangs, opslaan/laden beide kanten, lopend testpersonage. Niet getest: de E-toets zelf (zelfde code
+      als `ew.Slagboom`), stilstaande wachter, echte NPC, beeld bij Hoenwaard en Dorppoort (Dorppoort was niet geladen).
+      Nog bij (2): binnenkant voor het waakhuis, pas dan doorzichtig glas.
       **(3) klaar 2026-11-27:** de losse stapel brandhout tegen de zijgevel is nu een houtschuurtje (aanbouw 1,0 x 2,6 m
       met lessenaardakje van riet en een plankendeurtje aan de wegkant, brandhout binnen gestapeld;
-      gate_surrounds_1535.py `waakhuis`; `docs/lookdev/waakhuis_houtschuur.jpg`). Het deurtje gaat nog niet open.
+      gate_surrounds_1535.py `waakhuis`; `docs/lookdev/waakhuis_houtschuur.jpg`). Het deurtje werkt sinds 2026-11-28 (AEWDoor).
 - [x] **M** Stenen bij de brug hebben geen 3D-reliëf zoals de rest van de straat (5).
       **Klaar 2026-11-27:** MI_Straatkeien (bestrating van de Dijkpoort-doorgang en de oprit) kreeg dezelfde maat (3 m),
       tint (~28 % donkerder) en Nanite-displacement als de keien van het landschap (straatkeien_dispsoft, midden 0,62,

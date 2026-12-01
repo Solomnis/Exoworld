@@ -16,8 +16,8 @@ static const FName EWCompanionTestTag(TEXT("EW_TestMetgezel"));
 
 static FAutoConsoleCommandWithWorldAndArgs GEWTestCompanionCommand(
 	TEXT("ew.TestMetgezel"),
-	TEXT("ew.TestMetgezel <uiterlijk|weg> [opzij cm=90] [praat] - zet een tweede personage rechts naast de speler (zelfde klasse, ")
-	TEXT("zonder AI); 'praat' = 300 s praten en glimlachen zodra het uiterlijk geladen is; weg = weghalen. Een nieuw personage vervangt het vorige."),
+	TEXT("ew.TestMetgezel <uiterlijk|weg> [opzij cm=90] [praat] [loop] - zet een tweede personage rechts naast de speler (zelfde klasse, ")
+	TEXT("zonder AI); 'praat' = 300 s praten en glimlachen zodra het uiterlijk geladen is; 'loop' = 12 s rechtdoor lopen (bv. langs een slagboom); weg = weghalen. Een nieuw personage vervangt het vorige."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
@@ -98,6 +98,23 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestCompanionCommand(
 				}
 				Companion->GetWorldTimerManager().ClearTimer(Handle);
 			}), 1.f, true);
+		}
+		if (Args.Contains(TEXT("loop")))
+		{
+			TSharedRef<FTimerHandle> WalkTimer = MakeShared<FTimerHandle>();
+			const double EndTime = World->GetTimeSeconds() + 12.0;
+			World->GetTimerManager().SetTimer(*WalkTimer, FTimerDelegate::CreateWeakLambda(Companion, [Companion, WalkTimer, EndTime]()
+			{
+				if (Companion->GetWorld()->GetTimeSeconds() < EndTime)
+				{
+					Companion->AddMovementInput(Companion->GetActorForwardVector(), 1.f, true);
+					return;
+				}
+				UE_LOG(LogExoworld, Display, TEXT("[EW] testmetgezel klaar met lopen op %s"), *Companion->GetActorLocation().ToCompactString());
+				// kopie: ClearTimer verwijdert deze lambda (en wat hij vasthoudt)
+				FTimerHandle Handle = *WalkTimer;
+				Companion->GetWorldTimerManager().ClearTimer(Handle);
+			}), 0.01f, true);
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] testmetgezel %s op %s (speler op %s)"), *Args[0],
 			*Companion->GetActorLocation().ToCompactString(), *Player->GetActorLocation().ToCompactString());

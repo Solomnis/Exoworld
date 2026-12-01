@@ -68,6 +68,12 @@ private:
 	/** Geladen save is ouder dan versie 4 (sleutels zonder kaartnaam). */
 	bool bLegacyKeys = false;
 
+	/**
+	 * Wereld waaruit geladen wordt (LoadFromSlot), tot de nieuwe kaart er is. World Partition laadt bij het afbreken de
+	 * cellen uit met RemovedFromWorld; de oude stand mag de zojuist geladen stand dan niet overschrijven (2026-12-01).
+	 */
+	TWeakObjectPtr<UWorld> LoadingFromWorld;
+
 	static void WriteActor(AActor* Actor, FEWSavedActor& Out);
 	static void ReadActor(AActor* Actor, const FEWSavedActor& In);
 

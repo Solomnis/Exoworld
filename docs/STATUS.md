@@ -51,6 +51,9 @@
   beelden gelijk); spel zelf ~5,0 GB, piek hele pc met TaloraTest 6,62 GB. **Volgende stap:** gezichten in de schaduw zijn
   overdag beter zichtbaar (`ew.LocalExposureShadowDag` 0,5; nachten ongewijzigd); Jeremy **J6 of J7** (alleen andere
   wenkbrauwen; `Saved/MetaHuman/jeremy_J7/`, lokaal) wacht op de keuze van de gebruiker; niet riggen tot die tijd.
+- **Slagboom** bij de poorten draait (`AEWTurnBar`, `ew.Slagboom open|dicht`); begint open, opent zelf voor lopende NPC's.
+- **Opslagfout opgelost (2026-12-01):** bij `ew.Load` overschreef de oude kaart de geladen stand van geplaatste actors
+  (slagboom; deuren gebruiken dezelfde code, niet apart getest) (`LoadingFromWorld` in `UEWSaveSubsystem`).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
