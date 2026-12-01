@@ -7,8 +7,8 @@ Gebruikt hattem_church.build() ongewijzigd en vervangt alleen onderdelen in dit 
 - plinth_edge: opening in de plint bij de doorgang van het koor naar de zuidkapel;
 - hw.finish: de zes dichte botsingsvormen worden muren, pijlers, vloeren (church_interior_test.py) en plafonds.
 De toevalsgetallen worden in dezelfde volgorde gebruikt (ook voor de weggelaten deur), zodat de buitenkant gelijk blijft.
-Maten binnen zijn aannames (❓, docs/research/KERK_INTERIEUR_1535.md). Nog geen gewelven (vlakke plafonds), deuren of
-inrichting; de toren blijft dicht. Na het maken volgen een stralentest (gaten en vlakken die van binnen omgekeerd zijn) en
+Maten binnen zijn aannames (❓, docs/research/KERK_INTERIEUR_1535.md). Gewelven: church_vaults.py (net onder de
+vlakke plafonds en het massieve dak). Nog geen deuren of inrichting; de toren blijft dicht. Na het maken volgen een stralentest (gaten en vlakken die van binnen omgekeerd zijn) en
 een obstakeltest (botsing of zichtbare steen in deur en doorgangen; vond op 2026-12-01 de plint, daarna hersteld).
 """
 import math
@@ -22,10 +22,11 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hattem_church as hc  # noqa: E402
 import church_interior_test as plan  # noqa: E402
+import church_vaults as cv  # noqa: E402
 
 hw, STONE, OAK, IRON = hc.hw, hc.STONE, hc.OAK, hc.IRON
 NAME = "SM_Kerk_Hattem_Hol"
-KALK = "MI_Kalk"
+KALK = "MI_Kalk_Binnen"          # schone kalk zonder verwering (Tools/Unreal/setup_church_materials.py)
 W, F = plan.WALL, plan.FLOOR
 N, C, NC, SC, T = hc.NAVE, hc.CHOIR, hc.N_CHAPEL, hc.S_CHAPEL, hc.TOWER
 U0, U1 = N["u0"] + W, N["u1"] - W                    # binnenkant schip
@@ -41,6 +42,54 @@ PASSAGES = [((C["u0"], C["vc"]), (1, 0), 2 * (C["r"] - W) - 1.4, 5.0, W + 0.15, 
             ((4.0, -6.45), (1, 0), 1.2, 2.2, W + 0.15, -W - 0.1),                                  # zuidbeuk - kapel
             ((4.0, 7.65), (1, 0), 2.9, 2.6, W + 0.15, -W - 0.1),                                   # noordbeuk - kapel
             ((9.3, C["vc"] - C["r"]), (0, -1), 2.6, 2.4, W + 0.15, -W - 0.15)]                     # koor - zuidkapel
+
+STEEN = "MI_Zandsteen_Binnen"     # schoon zandsteen zonder verwering en zonder afgeschuinde randjes (veel driehoeken)
+WINDOWS = []                                        # (punt, normaal, breedte, begin van de boog, soort) voor de gewelfcontrole
+
+
+CLIP = (U0 - 0.15, U1 + 0.15)    # einde van kappen en ribben van schip en zijbeuken (in de muur)
+
+
+def make_vaults():
+    """Geboorte- en kruinhoogtes ❓. Grenzen (gemeten 2026-12-01): onderkant dak zijbeuken ~8,13 m, koor ~14,22 m;
+    vlakke plafonds schip ~16,47, noordkapel ~7,77 en zuidkapel ~7,98 m."""
+    out = []
+    for i in range(hc.BAYS):                        # hele traveeën, zodat kap en venster op een lijn liggen (de
+        a, b = N["u0"] + plan.BAY * i, N["u0"] + plan.BAY * (i + 1)      # eerste en laatste lopen in de muur door)
+        w = "w" if i == 0 else ""
+        out += [cv.Cross(f"zuidbeuk {i}", a, b, N["vs"] + W, N["cs"], 3.8, 8.0, w + "zn", CLIP),
+                cv.Cross(f"noordbeuk {i}", a, b, N["cn"], N["vn"] - W, 3.8, 8.0, w + "zn", CLIP),
+                cv.Cross(f"schip {i}", a, b, N["cs"] + W, N["cn"] - W, 10.5, 16.4, w + "zn", CLIP)]
+    u0, u1, v0, v1 = NC_IN
+    um = 10.3                                       # tussen de twee noordvensters (u = 7,2 en 13,4)
+    out += [cv.Cross("noordkapel 0", u0, um, v0, v1, 3.8, 7.75, "wzn"), cv.Cross("noordkapel 1", um, u1, v0, v1, 3.8, 7.75, "ezn")]
+    k = math.sqrt(0.5)
+
+    def apse(uc, vc, rr, width, apex, depth):
+        return [((uc + rr * a, vc + rr * b), (a, b), width, apex, depth) for a, b in ((1, 0), (k, k), (k, -k))]
+    # koor: noord- en zuidvenster liggen 1,8 m verspringend (21,0 en 22,8); daarom een verspringend net met stap 3,6 m
+    rr = C["r"] - W
+    north, south = C["vc"] + rr, C["vc"] - rr
+    ln = [21.0 - 3.6 * i for i in range(5)]
+    ls = [22.8 - 3.6 * i for i in range(5)]
+    lun = [((u, north), (0, 1), 3.0, 13.6, 1.9) for u in ln] + [((u, south), (0, -1), 3.0, 13.6, 1.9) for u in ls]
+    nn, ns = [22.8 - 3.6 * i for i in range(5)], [21.0 - 3.6 * i for i in range(5)]       # ribben beginnen tussen de kappen
+    lines = [((a, north), (b, south)) for a in nn for b in ns if abs(a - b) < 5.5]
+    lines += [((C["uc"], C["vc"]), q) for q in CHOIR_IN[1:5]]
+    out.append(cv.Net("koor", C["u0"] + W, C["uc"], C["vc"], rr, 9.0, 14.1,
+                      lun + apse(C["uc"], C["vc"], rr, 3.0, 13.6, 1.9), lines))
+    # zuidkapel: vensters zuid op 7,6 en 12,6; noord een steekkap boven de doorgang naar het koor (9,3)
+    rr = SC["r"] - W
+    north, south = SC["vc"] + rr, SC["vc"] - rr
+    lun = [((u, south), (0, -1), 2.9, 7.6, 1.5) for u in (7.6, 12.6)] + [((9.3, north), (0, 1), 3.4, 6.9, 1.5)]
+    pairs = ((5.1, 7.0), (10.1, 7.0), (10.1, 12.2), (15.1, 12.2), (15.1, 17.4), (5.1, 12.2), (10.1, 17.4), (15.1, 7.0))
+    lines = [((a, south), (b, north)) for a, b in pairs] + [((SC["uc"], SC["vc"]), q) for q in SC_IN[1:5]]
+    out.append(cv.Net("zuidkapel", SC["u0"] + W, SC["uc"], SC["vc"], rr, 3.8, 7.9,
+                      lun + apse(SC["uc"], SC["vc"], rr, 2.2, 7.35, 1.4), lines))
+    return out
+
+
+VAULTS = make_vaults()
 
 
 class OnlyStone:
@@ -77,7 +126,7 @@ class HollowOpenings(hc.Openings):
         for bm in rooms:
             self._cutter(bm, KALK)
         for p, n, w, spring, d0, d1 in PASSAGES:
-            self._cutter(hc.profile_prism(hc.wall_frame(p, n), hc.arch_profile(w, F, spring, "spits"), d0, d1), STONE)
+            self._cutter(hc.profile_prism(hc.wall_frame(p, n), hc.arch_profile(w, F, spring, "spits"), d0, d1), STEEN)
         # arcaden: onder Z_CAP de hele strook open (daar komen de pijlers), daarboven per travee een spitsboog
         for v, n in ((N["cs"], (0, -1)), (N["cn"], (0, 1))):
             lo, hi = sorted((v + n[1] * 0.1, v - n[1] * (W + 0.1)))
@@ -86,7 +135,7 @@ class HollowOpenings(hc.Openings):
                 a = U0 + 0.02 if i == 0 else N["u0"] + plan.BAY * i + plan.PILLAR
                 b = U1 - 0.02 if i == hc.BAYS - 1 else N["u0"] + plan.BAY * (i + 1) - plan.PILLAR
                 f = hc.wall_frame(((a + b) / 2, v), n)
-                self._cutter(hc.profile_prism(f, hc.arch_profile(b - a, Z_CAP - 0.1, Z_CAP + 0.2, "spits"), 0.1, -W - 0.1), STONE)
+                self._cutter(hc.profile_prism(f, hc.arch_profile(b - a, Z_CAP - 0.1, Z_CAP + 0.2, "spits"), 0.1, -W - 0.1), STEEN)
 
     def furnish(self, g):
         """Pijlers en vloeren (een keer, zodra de Group bekend is)."""
@@ -99,21 +148,37 @@ class HollowOpenings(hc.Openings):
         for v in (N["cs"] + W / 2, N["cn"] - W / 2):
             for i in range(1, hc.BAYS):
                 u = N["u0"] + plan.BAY * i
-                g.add(STONE, hc.bm_prism(octagon(u, v, plan.PILLAR - 0.07), F - 0.1, Z_CAP - 0.2))
-                g.add(STONE, hc.bm_prism(octagon(u, v, plan.PILLAR), F - 0.1, F + 0.35))               # voet
-                g.add(STONE, hc.bm_prism(octagon(u, v, plan.PILLAR + 0.12), Z_CAP - 0.25, Z_CAP + 0.05))  # kapiteel
+                g.add(STEEN, hc.bm_prism(octagon(u, v, plan.PILLAR - 0.07), F - 0.1, Z_CAP - 0.2))
+                g.add(STEEN, hc.bm_prism(octagon(u, v, plan.PILLAR), F - 0.1, F + 0.35))               # voet
+                g.add(STEEN, hc.bm_prism(octagon(u, v, plan.PILLAR + 0.12), Z_CAP - 0.25, Z_CAP + 0.05))  # kapiteel
+        ribs = cv.build(g, VAULTS, KALK, STEEN, hc.bm_hull, hc.bm_prism)
+        # kraagstenen onder de ribben op de muren (bij de pijlers in de zijbeuken rust de kap op het kapiteel)
+        spots = [(N["u0"] + plan.BAY * i, v, nv, z) for i in range(1, hc.BAYS) for v, nv, z in (
+            (N["vs"] + W, 1, 3.8), (N["vn"] - W, -1, 3.8), (N["cs"] + W, 1, 10.5), (N["cn"] - W, -1, 10.5))]
+        spots += [(10.3, NC_IN[2], 1, 3.8), (10.3, NC_IN[3], -1, 3.8)]
+        for vt in VAULTS:
+            if isinstance(vt, cv.Net):
+                ends = {q for line in vt.lines for q in line if abs(abs(q[1] - vt.vc) - vt.r) < 1e-6 and q[0] < vt.uc}
+                spots += [(u, v, 1 if v < vt.vc else -1, vt.zs) for u, v in sorted(ends)]
+        for u, v, nv, z in spots:
+            g.hull(STEEN, [(u + a, v + b * nv, z + c) for a, b, c in (
+                (-0.2, -0.05, 0.12), (0.2, -0.05, 0.12), (-0.2, 0.26, 0.12), (0.2, 0.26, 0.12), (-0.2, 0.26, -0.05),
+                (0.2, 0.26, -0.05), (-0.08, -0.05, -0.5), (0.08, -0.05, -0.5), (-0.2, -0.05, -0.05), (0.2, -0.05, -0.05))])
+        print(f"[EW] gewelven: {len(VAULTS)} kappen, {ribs} ribben, {len(spots)} kraagstenen")
         z0, z1 = F - 0.08, F + 0.01
-        g.add(STONE, hc.bm_box(U0 - 0.02, U1 + 0.02, N["vs"] + W - 0.02, N["vn"] - W + 0.02, z0, z1))
+        g.add(STEEN, hc.bm_box(U0 - 0.02, U1 + 0.02, N["vs"] + W - 0.02, N["vn"] - W + 0.02, z0, z1))
         for pl in (CHOIR_IN, SC_IN):
-            g.add(STONE, hc.bm_prism(pl, z0, z1))
-        g.add(STONE, hc.bm_box(*NC_IN, z0, z1))
+            g.add(STEEN, hc.bm_prism(pl, z0, z1))
+        g.add(STEEN, hc.bm_box(*NC_IN, z0, z1))
         for p, n, w, _, d0, d1 in PASSAGES:
             f = hc.wall_frame(p, n)
-            g.hull(STONE, [f(t, d, z) for t in (-w / 2, w / 2) for d in (d0, d1) for z in (z0, z1 - 0.005)])
+            g.hull(STEEN, [f(t, d, z) for t in (-w / 2, w / 2) for d in (d0, d1) for z in (z0, z1 - 0.005)])
 
     def window(self, g, p, n, w, sill, spring, kind="spits", depth=0.55, **kw):
         super().window(g, p, n, w, sill, spring, kind=kind, depth=depth, **kw)
         in_tower = T["u0"] - 0.01 <= p[0] <= T["u1"] + 0.01 and T["v0"] - 0.01 <= p[1] <= T["v1"] + 0.01
+        if not in_tower:
+            WINDOWS.append((p, n, w, spring, kind))
         if not in_tower:                              # achter het glas open tot in de kerk, iets smaller dan de nis buiten
             prof = hc.arch_profile(w - 0.04, sill + 0.02, spring, kind)
             self._cutter(hc.profile_prism(hc.wall_frame(p, n), prof, -depth + 0.01, -W - 0.15), KALK)
@@ -158,7 +223,9 @@ def patch():
     hc.NAME = NAME
     hc.Openings = HollowOpenings
     hw.MAT_RGB[KALK] = (0.82, 0.79, 0.72)
+    hw.MAT_RGB[STEEN] = hw.MAT_RGB[STONE]
     hw.BEVEL.setdefault(KALK, 0.0)
+    hw.BEVEL.setdefault(STEEN, 0.0)
     plinth = hc.plinth_edge
 
     def plinth_edge(g, a, b, mat=STONE, gaps=(), ucx=True):
@@ -186,7 +253,7 @@ def patch():
             part.ucx[:] = collision(list(part.ucx))
 
         def inside(co, n, mat):                       # kalk binnen: geen mos of opspattend vuil
-            return (0.06, 0.0, 0.0, 0.3) if mat == KALK else weather(co, n, mat)
+            return (0.0, 0.0, 0.0, 0.0) if mat in (KALK, STEEN) else weather(co, n, mat)
         return original(part, coll, inside, *args, **kw)
     hw.finish = finish
 
@@ -298,5 +365,6 @@ if __name__ == "__main__":
         raise SystemExit("nooit over de echte kerk heen schrijven")
     patch()
     hc.build(target)
+    cv.check_windows(VAULTS, WINDOWS, W, hc.arch_top)
     ray_test()
     obstacle_test()

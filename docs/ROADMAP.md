@@ -597,9 +597,17 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          20/20 punten; stopt (cm) bij de noordmuur op y -914,33 (berekend -915), pijler 384,58 (385) en westmuur van de
          zuidkapel x 525,04 (525). Zonlicht valt door het bestaande glas (uitgespaard materiaal).
          `docs/lookdev/kerk_hol_unreal_v1.jpg`. De belichting van de testkaart past zich aan en is niet die van Hattem.
-         **Nog:** kalk binnen schoner en lichter (lijkt nu verweerd zoals buiten); het dak lijkt in koor en zijbeuken onder
-         het vlakke plafond uit te komen (oorzaak nakijken, de gewelven moeten eronder passen); gewelven; vloer met zerken
-         (nu zichtbare herhaling); deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
+         **Gewelven v1 klaar (2026-12-01, `church_vaults.py`)**, ook op de testkaart: kruisribben in schip, zijbeuken en
+         noordkapel, netgewelven met steekkappen in koor en zuidkapel (hoogtes en patroon zijn aannames). Ze blijven onder
+         het massieve dak (onderkant gemeten: zijbeuken ~8,13 m, koor ~14,22 m; dat stak door de vlakke plafonds). 35/35
+         vensters vrij (krapst 2 cm, oostraam noordkapel), stralen- en obstakeltest goed, buitenkant weer gelijk op de
+         deur na. 545k driehoeken (eerst 895k door afgeschuinde ribranden). Opnieuw gelopen: 20/20 punten, noordmuur
+         -914,31, pijler 384,58. Testkaart 1440p, binnen: 75 fps (een meting; zegt niets over Hattem).
+         `docs/lookdev/kerk_gewelven_v1.jpg`.
+         **Nog:** muren zijn nog te vlekkerig: `MI_Kalk_Binnen` en `MI_Zandsteen_Binnen` (`setup_church_materials.py`)
+         hebben geen verwering meer, dus de kale plekken zitten waarschijnlijk in de kalktextuur zelf -> eigen schone
+         textuur; klein onregelmatig plekje boven het middelste koorvenster; vloer met zerken (nu zichtbare herhaling);
+         deuren; NPC's op deze kaart; fps in Hattem. Exportcontrole: 2 UCX "niet convex" (12 en
          23, nog uitzoeken); veel vlakken met bijna nul oppervlak, maar de gewone kerk heeft dat ook (zandsteen 57.370
          tegen 54.864).
       3. [ ] Botsing per muur, pijler en vloer in plaats van dichte blokken; losse kerkdeuren (`AEWDoor`) en navmesh naar
