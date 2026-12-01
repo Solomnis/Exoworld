@@ -26,7 +26,7 @@ Grote bestanden lees je in delen, helemaal. Meld wat je niet gelezen hebt.
 - Talora: geen telepathie, behalve haar eenmalige toestemming in HQ18. Haar grens is geen beloning. Romantiek is van twee
   kanten en gaat tot een kus, daarna fade-out. Charme alleen bij volwassenen en nooit met dwang.
 - Laleh kiest zelf en is geen beloning of heilige. Ruben is begrijpelijk, maar dat praat zijn daden niet goed.
-- Jeremy's leven is verzonnen. Gebruik niets uit het echte leven van de gebruiker.
+- Hamani's leven is verzonnen. Gebruik niets uit het echte leven van de gebruiker.
 
 ## Originaliteit en zorg
 - Alles is eigen werk. Geen personages, scènes, dialogen, levels, namen of herkenbare verhaalvolgorde uit bestaande

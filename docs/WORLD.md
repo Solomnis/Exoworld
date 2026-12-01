@@ -41,12 +41,12 @@ zijn de *ankers* waar de speler zich aan oriënteert. De scheuren openen bij voo
 
 ## Fantasy-laag
 - **Oorzaak van de breuk (besloten 2026-11-30):** een experiment in 2026. Een splinter van de machine kwam ruim vóór
-  1535 in het verleden terecht en zit in het breukastrolabium. Jeremy reist van Hattem naar het **karavaanland**
+  1535 in het verleden terecht en zit in het breukastrolabium. Hamani reist van Hattem naar het **karavaanland**
   (stad Shekaf), ook in 1535 <-> 2026. Verhaal, namen en regio: `docs/design/KRACHTEN_EN_REGIO.md`.
 - **Magie en de breuk (voorstel):** sinds de breuk ontstond neemt de magie sterk toe, omdat de breuk
-  energie "lekt". Magie en de scheur zijn zo hetzelfde probleem. Hoe meer Jeremy de breuk herstelt,
+  energie "lekt". Magie en de scheur zijn zo hetzelfde probleem. Hoe meer Hamani de breuk herstelt,
   hoe zwakker de magie wordt: een moreel dilemma voor het einde.
-- **Magie werkt in beide tijdperken (besloten).** Jeremy neemt zijn magie mee naar 2026. Het
+- **Magie werkt in beide tijdperken (besloten).** Hamani neemt zijn magie mee naar 2026. Het
   verschil zit in hoe de wereld reageert. Dat is een kernmechaniek (zie hieronder).
 
 ### Hoe de wereld reageert op magie (besloten: per tijdperk anders)
@@ -67,13 +67,13 @@ en persoonlijkheid, en het nieuws verspreidt zich met de snelheid van dat tijdpe
   lantaarnpaal in een akker).
 - **Wezens:** ontstaan uit de breuk; ze zijn een mengsel van beide tijden.
 
-## De hoofdpersoon: Jeremy, de Reiziger
+## De hoofdpersoon: Hamani, de Reiziger
 - **Man, 23 jaar**, geboren in de omgeving van Zwolle (exacte plek, familie en beroep van zijn
   ouders nog uit te werken).
 - **Een reiziger:** hij is al jong vertrokken en trekt langs steden en dorpen. Hij kent de streek,
   maar hoort nergens echt bij. In 2026 komt hij terug op plekken die hij kent, maar herkent hij ze
   bijna niet meer.
-- **Historisch detail:** in 1535 zou zijn naam in kerkelijke en officiële bronnen als
-  *Jeremias* geschreven worden; vrienden noemen hem Jeremy.
+- **Naam:** Hamani (gekozen door de gebruiker, 2026-12-01; eerst heette hij Jeremy). Herkomst van de naam en hoe die past
+  bij zijn familie en 1535: open ❓. De naam bepaalt niets over zijn karakter.
 - **Uiterlijk (voor MetaHuman, uit te werken):** iemand die veel buiten leeft, met een verweerde
   huid, kleding die versleten is van het reizen, een mantel, een reistas en een wandelstaf.

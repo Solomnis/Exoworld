@@ -302,9 +302,9 @@ Deze blijven **wel op de lijst** (zie hoofdstuk 7), maar krijgen een label en ge
 | Zwaard | Rechte snij-/steekzwaarden. Voorbeeld: **Duits** anderhalfhandszwaard ca. 1500-1525 van 127,6 cm en 1814 g; geen Gelders stuk [M 27169] | Rechte zwaarden én sabels met lichte kromming | Andere afstand en aanval, geen vaste rangorde van kwaliteit |
 | Dolk | Bijv. een **Franse** *ballock*-dolk ca. 1500: 33,6 cm [M 32172]; soort in Hattem: **aanname** | Recht of licht gebogen type; krommere vormen voorzichtig | Geen enkele dolk heeft tijdkracht |
 | Bescherming | Stoffen kleding, helm, plaatharnas bij wie het kan betalen (**algemene aanname**) | Maliën met platen, gewatteerd textiel, leer en plaat bij elite | Paard en hitte maken gewicht en warmte belangrijk; hitteregels zijn **spelkeuze** |
-| Vuurwapen | Lontslot-haakbus bij soldaten en vestingen [S12]; schietgaten voor geschut/haakbus bij Hattem zijn eerder onderzocht [P1] | Ottomanen, Safawiden en kastelen hebben ook lontwapens | Jeremy begrijpt het gevaar, maar is niet meteen een expert |
+| Vuurwapen | Lontslot-haakbus bij soldaten en vestingen [S12]; schietgaten voor geschut/haakbus bij Hattem zijn eerder onderzocht [P1] | Ottomanen, Safawiden en kastelen hebben ook lontwapens | Hamani begrijpt het gevaar, maar is niet meteen een expert |
 
-### 2.2 Wat kan Jeremy van huis meenemen?
+### 2.2 Wat kan Hamani van huis meenemen?
 
 De wetten over wapens dragen in Hattem zijn hier **niet onderzocht**. De eerste drie passen bij zijn reiziger-achtergrond
 (**aanname/spelkeuze**):
@@ -422,7 +422,7 @@ hij dezelfde bewegingen gebruikt.
 | **S04, S06** korte en voetspeer | 2-3 / 3 / 2-3 | Afstand, samenwerken | Als je langs de punt komt | **Pashouder:** dekt een ander; tegen dieren eerst afschrikken |
 | **S05** werpspeer | 2 of 4 / 3 / 2 | Openingsworp | Weinig munitie | **Werpruiter:** werpt en draait weg |
 | **S07** vaandel | - / - / 3 | Moed en herkenning; **geen schade** | Opvallend, hand bezet | **Vaandeldrager:** verlies kan de groep laten wijken |
-| **S08** staf | 2 / 4 / 1 | Niet-dodelijk, afstand, struikelen | Pantser, zware wapens | **Reiziger/herder:** Jeremy's eerste vechtstijl |
+| **S08** staf | 2 / 4 / 1 | Niet-dodelijk, afstand, struikelen | Pantser, zware wapens | **Reiziger/herder:** Hamani's eerste vechtstijl |
 | **K01, K02** zadel- en garde-bijl | 2 / 3 / 4 | Houding, schild | Traag herstel | **Bijlgarde:** kondigt een zware slag aan |
 | **K03** lange bijl | 3 / 2 / 5 | Brede zwaai | Krappe ruimte, dichtbij | **Poortwacht met bijl:** muren remmen zijn zwaai |
 | **K04, K05** lichte bijlen | 1-2 / 4 / 2 | Kort en wendbaar | Pantser, afstand | **Lichte bijlvechter:** K05 alleen bij een persoonlijk verhaal |
@@ -470,29 +470,29 @@ hij dezelfde bewegingen gebruikt.
 - **Paarden** zijn geen gewone doelwitten. Laat een paard schrikken of wegrennen, zonder bloederige details.
 - Vijanden mogen vluchten, zich overgeven of praten. Verslaan hoeft niet doden te zijn.
 
-### 4.3 Wapens en Jeremy's krachten
+### 4.3 Wapens en Hamani's krachten
 
-**Alleen Jeremy heeft krachten.** Ook tijdens een overname krijgt de NPC er geen. De afstand, 20 s en 8 s komen uit
+**Alleen Hamani heeft krachten.** Ook tijdens een overname krijgt de NPC er geen. De afstand, 20 s en 8 s komen uit
 `KRACHTEN_EN_REGIO.md` en zijn voorlopig. De andere regels hieronder zijn een **voorstel**.
 
 | Kracht | Samen met wapens | Grens en tegenspel |
 |---|---|---|
 | **Luisteren (10 m)** | Je hoort angst, plan of twijfel: "ik bewaak de linkerkant" of "mijn lont is nat" | Geen perfecte voorspelling; plannen veranderen. In een groep hoor je ruis |
 | **Influisteren (10 m)** | "Kijk naar de poort", "controleer je lont" of "ga terug" | Lukt alleen als het past bij iemands karakter. Een wacht gooit zijn wapen niet zomaar weg |
-| **Overnemen (starten binnen 10 m, max. ~20 s)** | De NPC houdt eigen wapen, munitie, kleding, snelheid en toegang. Voorstel: ook zijn eigen wapenvaardigheid | Zichtlijn nodig. Jeremy blijft weerloos achter; schade aan hem verbreekt de band. NPC's met veel wilskracht weerstaan dit. Getuigen merken vreemd gedrag op |
+| **Overnemen (starten binnen 10 m, max. ~20 s)** | De NPC houdt eigen wapen, munitie, kleding, snelheid en toegang. Voorstel: ook zijn eigen wapenvaardigheid | Zichtlijn nodig. Hamani blijft weerloos achter; schade aan hem verbreekt de band. NPC's met veel wilskracht weerstaan dit. Getuigen merken vreemd gedrag op |
 | **Duwen/trekken (10 m)** | Een los schild, wapen op de grond, plank of zak verplaatsen | Gewicht kost energie. Een stevig vastgehouden wapen komt pas los als de houding gebroken is. Geen kanon of paard |
 | **Duwen tegen een projectiel** | Een zichtbare speer of geworpen steen iets afbuigen | Losse pijlen pas als late uitbreiding. Bouten en kogels zijn te snel: gebruik dekking |
-| **Terugdraaien (max. ~8 s)** | Munitie, wapenstaat, positie, schade en houding gaan terug. Jeremy onthoudt wat hij zag | Kost een lading van het **breukastrolabium**. Ladingen komen alleen terug bij breukplekken, niet door terug te draaien. Vastgelegde causaliteitsfeiten blijven |
+| **Terugdraaien (max. ~8 s)** | Munitie, wapenstaat, positie, schade en houding gaan terug. Hamani onthoudt wat hij zag | Kost een lading van het **breukastrolabium**. Ladingen komen alleen terug bij breukplekken, niet door terug te draaien. Vastgelegde causaliteitsfeiten blijven |
 
 **Acht combinaties om te testen (spelkeuze)**
 1. **Windruiter lezen:** luister, stap opzij en breek met S08 zijn houding. Hij kan van plan veranderen.
 2. **Natte lont:** luister, fluister "controleer je lont" en gebruik de opening. De schutter kan ook terugtrekken.
-3. **Poort van binnenuit:** neem een wacht over die daar toegang heeft. Doe het werk en keer terug voordat iemand Jeremy
+3. **Poort van binnenuit:** neem een wacht over die daar toegang heeft. Doe het werk en keer terug voordat iemand Hamani
    vindt. De NPC gaat verder vanaf zijn nieuwe plek en mist een stukje geheugen.
 4. **Schot leren:** laat een boogschutter schieten, zoek dekking, draai terug en gebruik zijn tempo. Zijn pijl en
    munitie zijn ook terug.
 5. **Lasso:** stap uit de baan, snijd het touw door of duw een los uiteinde weg. Terugdraaien is geen verplichte uitweg.
-6. **Twee schutters:** neem er één alleen over als een bondgenoot of dekking Jeremy's lichaam beschermt. De tweede
+6. **Twee schutters:** neem er één alleen over als een bondgenoot of dekking Hamani's lichaam beschermt. De tweede
    schutter blijft een echt gevaar.
 7. **Mortier:** hoor waar de ploeg op richt en duw een los obstakel weg, zodat bewoners kunnen vluchten. Je vangt de
    kogel niet. Er is altijd ook een gewone route.
@@ -503,9 +503,9 @@ hij dezelfde bewegingen gebruikt.
 wapen, projectiel, lasso en afkoeltijd van een fantasyvoorwerp. Getuigenherinneringen binnen de buffer gaan ook terug.
 Paarden, grote groepen en kapotte omgeving horen **niet** in de eerste proef.
 
-**Overname en terugdraaien samen:** terugdraaien gebeurt door Jeremy zelf. Voorstel voor de eerste versie: gebruik het
+**Overname en terugdraaien samen:** terugdraaien gebeurt door Hamani zelf. Voorstel voor de eerste versie: gebruik het
 astrolabium **niet tijdens** een overname, maar pas erna. Ga je terug naar een moment **tijdens** die overname, dan eindigt
-de verbinding en krijgt Jeremy de besturing terug. Zo kan niemand "vast blijven zitten" in een andere NPC. De
+de verbinding en krijgt Hamani de besturing terug. Zo kan niemand "vast blijven zitten" in een andere NPC. De
 begintoestand van de overname moet ook zonder die verbinding geldig zijn; test dit apart.
 
 **Eerlijkheid:** elke gevaarlijke aanval heeft een zichtbaar startmoment en een gewone afweer. Doodgaan en terugdraaien
@@ -534,7 +534,7 @@ overgenomen. Er is **geen volledige controle** gedaan of elk los idee ergens al 
 opnieuw vóór publicatie.
 
 **Vaste regels**
-1. Elk voorwerp heeft één zichtbare eigenschap. Die werkt **hetzelfde voor Jeremy, een bondgenoot of een vijand**.
+1. Elk voorwerp heeft één zichtbare eigenschap. Die werkt **hetzelfde voor Hamani, een bondgenoot of een vijand**.
 2. De eigenschap zit in het voorwerp. De gebruiker krijgt geen gedachtenkracht, extra kracht of andere krachten.
 3. Geen voorwerp draait tijd terug, vervoert iemand tussen tijdperken of verandert de causaliteitsgraaf.
 4. Bij terugdraaien gaan effect, afkoeltijd en munitie mee terug. Een astrolabiumlading krijg je **niet** terug.
@@ -551,7 +551,7 @@ opnieuw vóór publicatie.
 | **6. Late donder** (V03): oude tofang met blauwgrijze rook | De **knal klinkt 2 s later bij de inslag**. Schot, licht en rook zijn normaal | Schutter blijft zichtbaar; gewone laadtijd, rook en weigering. Niet stiller bij een misser. Afkoeltijd = laden | Misleidende hinderlaag; toont dat geluid niet altijd klopt |
 | **7. Spiegelplaat** (A08): matte borstplaat met een scheef spiegelbeeld | Bij een gemarkeerde breukplek toont hij **2 s een vaste omgeving** uit het andere tijdperk | Geen mensen, gesprekken, codes of toekomst. Geen extra bescherming. Glans kan de drager verraden. Afkoeltijd 10 s | Zoekvoorwerp voor een gang, poort of verdwenen muur |
 
-**Voorbeelden:** Jeremy kan een wacht met het Stilteschild **influisteren**, maar niemand kan daar met geluid om hulp
+**Voorbeelden:** Hamani kan een wacht met het Stilteschild **influisteren**, maar niemand kan daar met geluid om hulp
 roepen. Een overgenomen wacht kan de Spiegelplaat dragen, maar ziet precies hetzelfde beeld als ieder ander. Na
 terugdraaien kan de Naslaglans opnieuw slaan, zonder dubbele tik uit de oude tijdlijn.
 
@@ -659,7 +659,7 @@ of minder**. De waarden hieronder zijn **start- en testwaarden, nog niet gemeten
 | Onderdeel | Startvoorstel |
 |---|---|
 | Eerste gevechtsproef | Maximaal 8 actieve vechters dichtbij; 3 of minder vallen tegelijk aan. Daarna meten |
-| Wapen van Jeremy | Maximaal 1 textuurset van 2K (2048 pixels) |
+| Wapen van Hamani | Maximaal 1 textuurset van 2K (2048 pixels) |
 | Gewone NPC-wapens | Gedeelde sets van 1K; waar het kan een trimsheet (één textuur voor meerdere voorwerpen) |
 | Geladen wapenkits | Alleen wat in de missie nodig is, **niet alle 108 tegelijk** |
 | Wapenlagen per NPC | Maximaal 1 hoofdwapen, 1 klein wapen en 1 schild of zichtbare achterwapen |

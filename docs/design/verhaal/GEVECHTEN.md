@@ -11,12 +11,12 @@ startwaarden die nog gemeten moeten worden. Hoort bij `QUESTS.md`, `SCRIPT.md` e
    houdingsbalk geeft een opening om te ontwapenen of vast te zetten. Geen afmaakanimaties, martelen of buit van doden.
 3. **Altijd een gewone afweer.** Elke gevaarlijke aanval heeft een zichtbaar en hoorbaar begin. Doodgaan en terugdraaien
    is nooit de bedoelde oplossing. **Terugdraaien kan pas na HQ13 en niet in HQ19 t/m HQ24.**
-4. **Krachten zijn extra.** Alleen Jeremy heeft ze. Tijdens een overname staat hij weerloos stil; schade verbreekt de band.
+4. **Krachten zijn extra.** Alleen Hamani heeft ze. Tijdens een overname staat hij weerloos stil; schade verbreekt de band.
    Het astrolabium werkt dan niet. Ruis, wilskracht, zichtlijn en getuigen blijven een risico. Breukwezens en dieren
    kun je in deze ontmoetingen niet overnemen. Kinderen zijn nooit tegenstander of doelwit.
 5. **Talora** (vanaf HQ09): **wegwijzen** (toont gevaar of een zijroute), **afleiden** (geluid, een fluitpijl wp:P07 of soms
    charme vóór het gevecht) of **boog** (wp:B01 met wp:P03, in 1535). Ze helpt hooguit eens per ~15 s ❓, kiest zelf een
-   veilige plek, blokkeert geen deur en raakt Jeremy nooit. Wordt ze geraakt, dan trekt ze zich **zelf** terug tot de
+   veilige plek, blokkeert geen deur en raakt Hamani nooit. Wordt ze geraakt, dan trekt ze zich **zelf** terug tot de
    volgende fase. Je hoeft haar nooit te redden, en zonder haar is elke ontmoeting te winnen. In 2026 gebruikt ze haar boog niet.
 6. **Charme** (CH01-CH07 in `QUESTS.md`) kan een ontmoeting alleen **vooraf** verkleinen of omzeilen. Als het gevecht al
    bezig is, werkt charme niet. Een mislukte poging maakt iemand alerter, maar sluit geen andere route.
@@ -26,7 +26,7 @@ startwaarden die nog gemeten moeten worden. Hoort bij `QUESTS.md`, `SCRIPT.md` e
    fantasywezens. Niemand in het spel koppelt ze aan een heilige tekst, gebed, geloof of vloek.
 
 **Prestatiegrens voor alles (RTX 2070 SUPER, 8 GB, 16 GB RAM):** nu minstens 30 fps, einddoel 60 fps op 1440p met upscaling.
-Hooguit **8 actieve deelnemers dichtbij** (met Jeremy en Talora), hooguit **3 aanvallers tegelijk**, één groot breukwezen,
+Hooguit **8 actieve deelnemers dichtbij** (met Hamani en Talora), hooguit **3 aanvallers tegelijk**, één groot breukwezen,
 2 lampen met schaduw en één groot Niagara-effect. Andere mensen staan stil, zijn ver weg of alleen te horen. Zakt het onder
 30 fps, dan gaan eerst aantallen, schaduwen en effecten omlaag. "Grens" in de tabel is de extra grens per ontmoeting.
 
@@ -34,7 +34,7 @@ Hooguit **8 actieve deelnemers dichtbij** (met Jeremy en Talora), hooguit **3 aa
 
 ★ = bijzondere ontmoeting of eindbaas (8 in totaal).
 
-| ID | Naam | Quest | Plek | Tegenover Jeremy | Grens |
+| ID | Naam | Quest | Plek | Tegenover Hamani | Grens |
 |---|---|---|---|---|---|
 | GV01 | Twee knechten en een stok | HQ02 | Dijkpoort 1535 | 2 boze knechten | 4 mensen dichtbij, geen effecten |
 | GV02 | De wacht bij de schuur | HQ04 | Dijk 1535 | 3 wachters, te vermijden | 7 mensen, 1 lamp met schaduw |
@@ -59,7 +59,7 @@ Hooguit **8 actieve deelnemers dichtbij** (met Jeremy en Talora), hooguit **3 aa
 ## 3. Gewone ontmoetingen
 
 ### GV01 - Twee knechten en een stok (HQ02)
-- **Groep en wapens:** Geert en Lubbert, boze stalknechten: wp:S08 en wp:K09. Jeremy heeft wp:S08.
+- **Groep en wapens:** Geert en Lubbert, boze stalknechten: wp:S08 en wp:K09. Hamani heeft wp:S08.
 - **Fases:** 1) ruzie en duwen; 2) één van hen zwaait met zijn stok; 3) bij een lage houding wil Geert praten. Lubbert volgt.
 - **Omgeving/tegenspel:** tonnen, muur en ruimte om weg te lopen. Een stap opzij of een blok met de staf geeft tijd.
 - **Krachten/metgezel:** luisteren onthult hun loonruzie; een losse ton duwen is mogelijk. Talora is nog niet bekend.
@@ -67,7 +67,7 @@ Hooguit **8 actieve deelnemers dichtbij** (met Jeremy en Talora), hooguit **3 aa
 
 ### GV02 - De wacht bij de schuur (HQ04)
 - **Groep en wapens:** 3 poortwachters van Alert: wp:S06, wp:S08 en wp:K09. Eén kan Aleid herkennen. Niemand valt de vluchtelingen aan.
-- **Fases:** 1) wachters zoeken; 2) als ze Jeremy zien, vragen ze een verklaring; 3) alleen na weigering proberen ze hem tegen te houden.
+- **Fases:** 1) wachters zoeken; 2) als ze Hamani zien, vragen ze een verklaring; 3) alleen na weigering proberen ze hem tegen te houden.
 - **Omgeving/tegenspel:** sloot, schuur, licht en twee paden. Opletten, hurken en om de lamp lopen werkt. De dijk is geen dodelijke val.
 - **Krachten/metgezel:** luisteren of een passend idee kan een wachter afleiden; overnemen is alleen mogelijk nadat het later is geleerd, en dus niet in de slice. Talora is nog niet bekend.
 - **Uitweg/falen:** dijkrecht, oversteek, Gerlach, overgave. Bij overgave komt Alert zelf en mag de speler alsnog kiezen. Laat de speler geen keuze meer toe, dan geldt 3.
@@ -95,7 +95,7 @@ Hooguit **8 actieve deelnemers dichtbij** (met Jeremy en Talora), hooguit **3 aa
 - **Fases:** 1) ze zoeken in het donker de kist; 2) één houdt de deur dicht, één loopt rond; 3) bij onthulde opdracht of verloren doorgang vluchten ze.
 - **Omgeving/tegenspel:** luiken, schuifdeur, lichtgrens, papieren die niet kapot mogen en twee gangen. Gebruik tafels als tijdelijke dekking; loop rond het knotsbereik.
 - **Krachten:** hoor de vluchtroute, fluister een passend "controleer de deur", of duw een los luik. Overnemen kan, maar wordt altijd gezien als het papier verplaatst wordt. Terugdraaien kan tot het vastgelegde besluit.
-- **Talora:** aanwezig. Beveiligt haar eigen kaart, niet Jeremy's papier. Gebruikt **CH03** bij Sohrab alleen **vooraf**; daarna komen zijn gevoelens terug in ZQ17.
+- **Talora:** aanwezig. Beveiligt haar eigen kaart, niet Hamani's papier. Gebruikt **CH03** bij Sohrab alleen **vooraf**; daarna komen zijn gevoelens terug in ZQ17.
 - **Uitweg/falen:** verplaats de kist met Yusof, zet bewoners op wacht, verberg een kopie of praat met de mannen over hun loon. Verlies = kopie van Yusof en een langere bespreking met Ester.
 
 ### GV11 - Naalden in de wind (HQ17)
@@ -150,7 +150,7 @@ Hooguit **8 actieve deelnemers dichtbij** (met Jeremy en Talora), hooguit **3 aa
 
 ### GV03 ★ - Twee waterstanden (HQ05)
 **Geen gevecht.** Een oude, lagere dijk en een nieuwe, hogere dijk schuiven in elkaar over. Dezelfde grond voelt op de ene
-plek hoog en op de andere laag. Er is **geen** bevroren tijd en Jeremy kan niet zelf tussen de beelden schakelen.
+plek hoog en op de andere laag. Er is **geen** bevroren tijd en Hamani kan niet zelf tussen de beelden schakelen.
 - **Groep en wapens:** zes bewoners in drie kleine groepen. Geen vijanden; wp:S08 is hooguit steun.
 - **Fases:** 1) **kijken:** markeer plekken die in beide tijden hoog zijn; 2) **helpen:** breng planken en een touw naar drie groepen; 3) **wachten:** laat het water
   in een zichtbaar ritme zakken en steek samen over; 4) **terugzien:** kijk wat `Hattem.Schuur` in 2026 heeft veranderd.
@@ -170,24 +170,24 @@ Anderen hebben gewone wapens, met wp:S06, wp:D05, wp:K09, wp:W03, wp:H01 en wp:A
 - **Tegenspel:** Ilyas kondigt zijn zware slag aan met een pas achteruit; breek zijn houding nadat hij slaat. Helpers stoppen als de kist of hun vluchtweg wordt veiliggesteld.
 - **Krachten:** luisteren kan twijfel over het loon verraden. Overnemen van Ilyas verbreekt het gesprek niet: daarna vragen mensen waarom hij anders deed. Terugdraaien is nog niet geleerd.
 - **Talora:** aanwezig, vergelijkt rekening en bewaakt haar eigen grens. **CH02** bij Mansur werkt alleen vóór het gesprek. Talora kan ook een waarschuwing of schot
-  geven, maar blijft uit de kring en is nooit verplicht. Jeremy ziet nu dat haar glimlach iets kan openen. Dat geeft hem echte twijfel.
+  geven, maar blijft uit de kring en is nooit verplicht. Hamani ziet nu dat haar glimlach iets kan openen. Dat geeft hem echte twijfel.
 - **Uitweg/falen:** Esters brief en Parvins briefje; werk, bewonersoverleg of vrije doortocht. Geef je je over, dan leidt Nazdar het gesprek. Bij nederlaag vertrekt niemand zomaar met de kist; je begint na dit gesprek opnieuw.
 
 ### GV07 ★ - Schaduw boven de kloof (HQ12)
 Een luipaard (dr:Z27) beschermt twee jongen. **Vecht nooit met de jongen.** Het gaat om ruimte geven, niet om een prooi doden.
-- **Groep en wapens:** één volwassen dier dichtbij en twee jongen buiten de kring. Jeremy heeft wp:S08; Talora gebruikt wp:B01 met wp:P07 alleen om een geluid te maken.
+- **Groep en wapens:** één volwassen dier dichtbij en twee jongen buiten de kring. Hamani heeft wp:S08; Talora gebruikt wp:B01 met wp:P07 alleen om een geluid te maken.
 - **Fases:** 1) sporen, vallend grind en waarschuwingsgeluid; 2) bij te dichtbij komen een duidelijke sprong en direct een terugtrekweg; 3) als je afstand houdt of het
   dier haar jongen kan bereiken, verdwijnt het naar boven.
 - **Omgeving:** vluchtpad, hoge rots, geluid aan de zijkant, uitgang naar G en een rustige plek. Je kunt ook omkeren en via het westen gaan.
 - **Tegenspel:** pauzeer, stap opzij, houd de staf voor je of maak afstandsgeluid. Een sprong heeft een aanloop, schaduw en ondertitel.
 - **Krachten:** duw een losse plank als scherm. Dieren niet overnemen of influisteren; luisteren is ❓ en niet nodig. Terugdraaien is nog niet geleerd.
-- **Talora:** aanwezig, ziet sporen en maakt geluid. Daarna is R1: haar enige goede kaart ligt al open vóór Jeremy zijn geheim deelt.
-- **Uitweg/falen:** wachten, omweg, geluid. Als Jeremy geraakt wordt, stapt hij met Talora achteruit; geen dood op beeld. Je begint bij de eerste sporen en hebt een rustigere route.
+- **Talora:** aanwezig, ziet sporen en maakt geluid. Daarna is R1: haar enige goede kaart ligt al open vóór Hamani zijn geheim deelt.
+- **Uitweg/falen:** wachten, omweg, geluid. Als Hamani geraakt wordt, stapt hij met Talora achteruit; geen dood op beeld. Je begint bij de eerste sporen en hebt een rustigere route.
 
 ### GV09 ★ - De tweede tik (HQ14)
 Toghan wil zeker weten dat de aktevergadering niet op geruchten draait. Hij gebruikt de **Naslaglans** (fantasyvoorwerp met wp:S01 als basis) en wp:A07 of wp:A11. Hij
 vecht te voet in een afgesproken kring met publiek op afstand. **Alleen het voorwerp** geeft één seconde na een rake steek een zwakke tik op **dezelfde plek in de ruimte**.
-- **Groep en wapens:** Toghan met de lans, Jeremy met wp:S08. Een scheidsrechter legt de afspraken uit.
+- **Groep en wapens:** Toghan met de lans, Hamani met wp:S08. Een scheidsrechter legt de afspraken uit.
 - **Fases:** 1) vraag eerst om bewijs. Of 2) ontdek de **tweede tik** met een rustig oefenmoment en blijf niet staan waar hij een steek plaatste. 3) Toghan draait om zijn eigen
   gemarkeerde plekken heen. Na een gebroken houding kijkt hij opnieuw naar de papieren. Hij vraagt voor zijn oordeel naar een getuige. Wat daarna gebeurt, hangt af van het gesprek.
 - **Omgeving:** markeringen op de vloer, ruimte aan de rand, publiek, uitgang. Een tweede tik volgt nooit iemand.
@@ -196,7 +196,7 @@ vecht te voet in een afgesproken kring met publiek op afstand. **Alleen het voor
   anders iets; één tik mag door terugdraaien **niet** opnieuw uit de oude tijd komen. Zijn magie-achtige voorwerp doet het voor iedereen hetzelfde.
 - **Talora:** aanwezig. **CH04 mislukt altijd.** Ze laat het zonder schaamte bij een gewone bewijsvraag of wijst gevaar aan; ze schiet niet in de kring. Haar keuze over de meetfout
   volgt na dit gevecht/gesprek. Haar gezicht als marktgezicht of echte gezicht staat nooit centraal in een aanval.
-- **Uitweg/falen:** akte/getuige kan hem laten meewerken (`Toghan.Kant = 1`), vragen om neutraliteit (`Toghan.Kant = 2`), of na een eerlijke kring vertrekken (`Toghan.Kant = 3`). Verliest Jeremy, dan mag hij
+- **Uitweg/falen:** akte/getuige kan hem laten meewerken (`Toghan.Kant = 1`), vragen om neutraliteit (`Toghan.Kant = 2`), of na een eerlijke kring vertrekken (`Toghan.Kant = 3`). Verliest Hamani, dan mag hij
   alsnog de papieren tonen. De akte gaat door.
 
 ### GV10 ★ - De drie stromen (HQ15)
@@ -214,21 +214,21 @@ geen krokodil, draak of religieus wezen. **Het doel is water rustig maken, niet 
 
 ### GV12 ★ - De derde tijd (HQ18)
 De **Drietorsie** (dr:F14) is **geen dier uit een godsdienstig visioen**. Zij heeft drie draaiende delen met een lege kern: één volgt 1535, één 2026 en één een moment tussen beide. Er zijn geen hoorns, kronen of
-teksten. Jeremy moet de drie delen in hetzelfde rustige ritme brengen.
-- **Groep en wapens:** één breukwachter in één kleine machinekamer. Jeremy, Talora, Sepideh en Ruben zijn aanwezig; geen wapens.
-- **Fases:** 1) zie en hoor welke ring het begin geeft; 2) breng twee delen gelijk met kleine veilige schakelaars; 3) wacht tot Ruben de overbelaste schakel vasthoudt, zodat Jeremy weg
+teksten. Hamani moet de drie delen in hetzelfde rustige ritme brengen.
+- **Groep en wapens:** één breukwachter in één kleine machinekamer. Hamani, Talora, Sepideh en Ruben zijn aanwezig; geen wapens.
+- **Fases:** 1) zie en hoor welke ring het begin geeft; 2) breng twee delen gelijk met kleine veilige schakelaars; 3) wacht tot Ruben de overbelaste schakel vasthoudt, zodat Hamani weg
   kan stappen. Zijn **daad is gemeend**; 4) breng de laatste ring gelijk. De Drietorsie wordt kleiner, en Ruben ziet een meting die tot jaren kan reiken.
 - **Omgeving:** drie kleuren **plus** drie vormen en geluiden, afgebakende ring, twee uitgangen en een noodzetting.
 - **Tegenspel:** elke slinger begint met een ringpatroon; wacht tussen twee uitslagen. Een fout geeft één extra ritmische cyclus, geen dodelijke straf.
 - **Krachten:** duwen kan een los deel op zijn plek houden. Dit wezen heeft geen gedachten om te beluisteren en is niet over te nemen. Terugdraaien kan hooguit één fase herstellen; Ruben ziet daarbij een meetsprong.
-- **Talora:** aanwezig, rekent de volgende veilige tussenpoos uit. **Alleen als zij dit aanbiedt**, kan Jeremy één kort ritmesignaal uit haar gedachten horen. Na twee tikken stopt het. Weigert
+- **Talora:** aanwezig, rekent de volgende veilige tussenpoos uit. **Alleen als zij dit aanbiedt**, kan Hamani één kort ritmesignaal uit haar gedachten horen. Na twee tikken stopt het. Weigert
   de speler, dan wisselen ze hetzelfde signaal met een meetkoord. Beide opties hebben dezelfde kans en beloning.
 - **Uitweg/falen:** Sepideh schakelt naar de langere, manuele volgorde. Iedereen trekt zich tussen fases terug. Het gevecht eindigt als de lijn stabiel is, niet als iemand sterft.
 
 ### GV14 ★ - De lege kist (HQ20)
-**Een gespreksontmoeting zonder wapens.** Maud en Felix weten iets over het transport. Ze zijn geen massaal bewapend misdaadleger. Jeremy en Talora willen weten waar het astrolabium,
+**Een gespreksontmoeting zonder wapens.** Maud en Felix weten iets over het transport. Ze zijn geen massaal bewapend misdaadleger. Hamani en Talora willen weten waar het astrolabium,
 de opname en de papieren heen gaan.
-- **Groep en wapens:** Maud, Felix, twee beveiligers, Jeremy en Talora; Tijn kan later meedoen. In 2026 geen open wapens en geen namaakwapens als pressiemiddel.
+- **Groep en wapens:** Maud, Felix, twee beveiligers, Hamani en Talora; Tijn kan later meedoen. In 2026 geen open wapens en geen namaakwapens als pressiemiddel.
 - **Fases:** 1) kijk welke twee beweringen over de herkomst elkaar tegenspreken; 2) laat iemand zelf een leverkopie erbij halen; 3) kies of Maud meehelpt, wordt gemeld of vertrekt. De gevonden kopie
   is in elk geval genoeg voor de handleiding.
 - **Omgeving:** lichte zaal, lege kist, etiketten, twee deuren en papieren. Geen dief-rol als beloning; stap naar achteren als iemand gespannen raakt.
@@ -241,7 +241,7 @@ de opname en de papieren heen gaan.
 ### GV16 ★ - Twee oevers (HQ23)
 **De finale is geen wapengevecht.** Ruben heeft twee verbindingen met de oude machine ingesteld: de **linkeroever** (12 maart) en de
 **rechteroever** (nu). Het uit elkaar gaan van beide kan een venster openen of losmaken wat Laleh veiligstelde. Ruben schreeuwt niet: hij legt uit waarom hij Laleh niet nog een keer wil laten gaan.
-- **Groep en wapens:** Ruben, Jeremy, Talora en Ineke op afstand, zonder wapens. Laleh verschijnt later in het venster. Geen enkel gewapend
+- **Groep en wapens:** Ruben, Hamani, Talora en Ineke op afstand, zonder wapens. Laleh verschijnt later in het venster. Geen enkel gewapend
   leger bewaakt de ruimte.
 - **Fases:**
   1. **Maak beide lijnen veilig:** lees rustige lampen, zet drie schakels in een goede volgorde en geef Ruben ruimte om weg te gaan. Als je zijn plan snel wilt tegenhouden, zet hij een extra stap terug en ontstaat een risico.
@@ -249,15 +249,15 @@ de opname en de papieren heen gaan.
      Vraag, toon, wacht of breek het gesprek af. Alleen tijdens de eerste waarschuwing in deze fase kun je hem overnemen; dan eindigt het als het overnemen stopt, en hij voelt dat iemand anders zijn stem gebruikte.
   3. **Houd de hendels rustig:** Ruben probeert door de tweede opening te gaan. Pak of duw losse kabels uit de weg, zet een stap terug bij een oplichtend teken en geef
      hem opnieuw ruimte. Een gewone knie-/duwaanval is geen route om het plan echt op te lossen.
-  4. **Luister naar Laleh:** het venster wordt helder. Haar 41 tellen gaan langzaam voorbij omdat haar tijd anders loopt. Talora houdt een teller bij, maar ze kan niet alles voor Jeremy
+  4. **Luister naar Laleh:** het venster wordt helder. Haar 41 tellen gaan langzaam voorbij omdat haar tijd anders loopt. Talora houdt een teller bij, maar ze kan niet alles voor Hamani
      opvangen. Laleh kiest om door te gaan. Vraag **haar** wat ze wil, niet wat Ruben graag hoort.
   5. **Kies en laat kiezen:** beslis Ruben's afhandeling, vraag Talora's mening als je wilt en kies een einde. Bij einde 4 bevestigt de speler tweemaal dat Ruben mag doorgaan. Talora verlaat op dat moment
-     haar meetplek, voordat Jeremy erachter komt of hij gelijk had. Laleh wordt **niet** teruggetrokken. Zij loopt zelf door het venster om te helpen met de schade.
+     haar meetplek, voordat Hamani erachter komt of hij gelijk had. Laleh wordt **niet** teruggetrokken. Zij loopt zelf door het venster om te helpen met de schade.
 - **Omgeving:** veilige loopruimte, twee grote maar eenvoudige hendels, één venster, ankerlijn en uitgang. Alles heeft een geluid, tekst en vorm. Er is geen tijd die zomaar bevriest, bruggenpuzzel of monsterleger.
 - **Tegenspel:** stap weg als een hendel brandt, verplaats een los kabelblok, gebruik de noodstop na fase 1. Elk gesprek gaat verder bij een van de twee veilige lijnen.
 - **Krachten:** luisteren bevestigt geen schuld; Ruben kan rekenen, denken of zwijgen. Duwen kan alleen losse kabels verplaatsen. Overnemen heeft gevolgen voor
   `Ruben.Lot` en hoe Talora en Laleh reageren. **Terugdraaien staat uit** omdat het astrolabium in de machine zit. Je kunt Laleh niet door het venster overnemen. De finale is zonder enige kracht uit te spelen.
-- **Talora:** aanwezig; ze spreekt Ruben en Jeremy aan, kijkt naar haar meetwerk en gebruikt **geen charme op Ruben**, want hij rouwt. Ze gaat bij einde 1-3 door met het meetwerk waaraan ze begonnen was. Bij einde 4 stopt ze direct. Haar keuze voor haar huis en relatie blijft van haar, ook als ze geliefden zijn (R6).
+- **Talora:** aanwezig; ze spreekt Ruben en Hamani aan, kijkt naar haar meetwerk en gebruikt **geen charme op Ruben**, want hij rouwt. Ze gaat bij einde 1-3 door met het meetwerk waaraan ze begonnen was. Bij einde 4 stopt ze direct. Haar keuze voor haar huis en relatie blijft van haar, ook als ze geliefden zijn (R6).
 - **Ruben:** kies voor tijd, bewijs en een echt gesprek om getuigenis (`Ruben.Lot = 1`) of zwijgen met bewijs (`Ruben.Lot = 2`) mogelijk te maken. Na een overname of als je hem zonder gesprek vastzet, kan hij vluchten (`Ruben.Lot = 3`). In einde 4 is
   het altijd `Ruben.Lot = 4`. Niemand hoeft te sterven.
 - **Uitweg/falen:** bij te veel onrust begin je opnieuw bij de laatste veilige lijn met de vastgelegde keuzes. Een gesprek zonder nieuwe bekentenis kan via de aanwezige bewijzen toch een afloop krijgen. Een per ongeluk aangeraakte

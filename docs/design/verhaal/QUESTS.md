@@ -44,19 +44,19 @@
 | `Verhaal.HQ` | 0-24 = hoogste voltooide hoofdquest | 0 | na elke hoofdquest |
 | `Hattem.Schuur` | 0 = nog niet gekozen, 1 = dijkrecht, 2 = geheime oversteek, 3 = schout kiest | 0 | HQ04 |
 | `Hattem.Berend` | 0 = nog niet, 1 = belofte om terug te komen, 2 = eerlijk "ik weet het niet" | 0 | HQ07 |
-| `School.Vertrouwen` | 0-3 = hoe de school Jeremy vertrouwt | 0 | HQ02, HQ06, ZQ11 |
+| `School.Vertrouwen` | 0-3 = hoe de school Hamani vertrouwt | 0 | HQ02, HQ06, ZQ11 |
 | `Overname.Aantal` | 0 of hoger = aantal geslaagde overnames van volwassenen | 0 | bij elke overname |
-| `Overname.Bekend` | 0 = verzwegen of niet gebeurd, 1 = Jeremy heeft het uit zichzelf aan een betrokkene verteld | 0 | HQ06, ZQ14, HQ21 |
+| `Overname.Bekend` | 0 = verzwegen of niet gebeurd, 1 = Hamani heeft het uit zichzelf aan een betrokkene verteld | 0 | HQ06, ZQ14, HQ21 |
 | `Getuige.Hattem1535` | 0-10 = bekendheid van vreemd gedrag in Hattem | 0 | getuigensysteem |
 | `Getuige.Shekaf1535` | 0-10 = bekendheid van vreemd gedrag rond Shekaf | 0 | getuigensysteem |
 | `Getuige.Online2026` | 0-10 = online bekendheid in 2026 | 0 | getuigensysteem |
 | `Ruben.Band` | 0-3 = van zakelijk tot vriendschap; vertrouwen voorkomt het verraad niet | 0 | HQ03, HQ05, HQ17, HQ18 |
-| `Ruben.Waarschuwing` | 0 = onbekend, 1 = Jeremy weet dat Ruben de derde waarschuwing wegklikte | 0 | HQ20 |
+| `Ruben.Waarschuwing` | 0 = onbekend, 1 = Hamani weet dat Ruben de derde waarschuwing wegklikte | 0 | HQ20 |
 | `Ruben.Lot` | 0 = open, 1 = getuigt, 2 = zwijgt en bewijs beslist, 3 = vlucht naar 1535, 4 = leeft met open breuk | 0 | HQ23 |
 | `Nazdar.Vrij` | 0 = nog niet, 1 = gepraat/betaald, 2 = geslopen, 3 = gevochten | 0 | HQ10 |
 | `Rovers.Ilyas` | 0 = open, 1 = werk en herstel, 2 = aan de bewoners overgedragen, 3 = vertrokken | 0 | HQ11 |
 | `Banafsheh.Belofte` | 0 = nog niet, 1 = beloofd het verhaal terug te brengen, 2 = verhaal terug bij haar | 0 | HQ13, HQ22 |
-| `Astrolabium.Houder` | 0 = gemeenschap, 1 = Jeremy leent het, 2 = Ruben, 3 = in de machine | 0 | HQ13, HQ19, HQ23 |
+| `Astrolabium.Houder` | 0 = gemeenschap, 1 = Hamani leent het, 2 = Ruben, 3 = in de machine | 0 | HQ13, HQ19, HQ23 |
 | `Astrolabium.Vervanging` | 0 = nog niet, 1 = koperen meetinstrument, 2 = sterrentabel met waterkom | 0 | HQ13 |
 | `Shekaf.Akte` | -1 = nog niet, 0 = vervalst/weg, 1 = lening voor wachters, 2 = hersteld zonder kopie, 3 = hersteld met twee kopieën | -1 | HQ14 |
 | `Shekaf.Water` | 0-10 = staat van qanat en veldwater | 6 | economieplan, HQ14, ZQ02, ZQ06, ZQ09 |
@@ -69,21 +69,21 @@
 | `Laleh.Opnames` | 0-4 = gevonden opnames; nummer 3 is eerst onvolledig | 0 | HQ17, HQ20 |
 | `Laleh.Handleiding` | 0 = onvolledig, 1 = volledige sluitinstructies | 0 | HQ20 |
 | `Smokkel.Maud` | 0 = open, 1 = werkt mee, 2 = gemeld, 3 = ontsnapt | 0 | HQ20 |
-| `Shokufeh.Waarheid` | 0 = nog niet, 1 = alles verteld, 2 = Jeremy zweeg | 0 | HQ21 |
-| `Bewijs.Openbaar` | 0 = nog niet, 1 = Ineke publiceert, 2 = Shokufeh beslist, 3 = Jeremy houdt het achter | 0 | HQ21 |
+| `Shokufeh.Waarheid` | 0 = nog niet, 1 = alles verteld, 2 = Hamani zweeg | 0 | HQ21 |
+| `Bewijs.Openbaar` | 0 = nog niet, 1 = Ineke publiceert, 2 = Shokufeh beslist, 3 = Hamani houdt het achter | 0 | HQ21 |
 | `Steunpunt.Hattem` | 0 = niet klaar, 1 = klaar om een jaar waar te nemen en te herstellen | 0 | HQ22 |
 | `Steunpunt.Shekaf` | 0 = niet klaar, 1 = klaar om een jaar waar te nemen en te herstellen | 0 | HQ22 |
 | `Talora.Grens` | 0 = nog niet besproken, 1 = haar altijd geldende grens is uitgesproken | 0 | HQ12 |
 | `Talora.Draaiboek` | 0 = nog niet, 1 = afspraak om terugdraaien te vertellen | 0 | HQ13 |
 | `Talora.Vertrouwen` | 0-4 = door eerlijk gedrag, niet door cadeaus | 0 | HQ09-HQ22, ZQ18, ZQ19 |
-| `Talora.Luisteren` | 0 = altijd uit en niet aangeboden, 1 = één keer met toestemming, 2 = Jeremy wees haar aanbod af | 0 | HQ18 |
+| `Talora.Luisteren` | 0 = altijd uit en niet aangeboden, 1 = één keer met toestemming, 2 = Hamani wees haar aanbod af | 0 | HQ18 |
 | `Talora.Getuigenis` | 0 = nog niet, 1 = zij vertelt haar fout in HQ14, 2 = zij vertelt die later | 0 | HQ14, HQ21 |
 | `Talora.Reputatie` | 0-10 = hoe bekend haar charmetrucs rond Shekaf zijn; hoger geeft meer wantrouwen, maar is geen score voor haar waarde | 0 | geslaagde of doorziene charme; daalt door ZQ17 |
-| `Talora.Interesse` | 0 = Jeremy heeft niets gezegd, 1 = Jeremy heeft zijn gevoel uitgesproken | 0 | HQ16 |
+| `Talora.Interesse` | 0 = Hamani heeft niets gezegd, 1 = Hamani heeft zijn gevoel uitgesproken | 0 | HQ16 |
 | `Talora.Band` | 0 = reisgenoten, 1 = vrienden, 2 = wederzijds geliefden | 0 | HQ21 |
 | `Talora.Thuis` | 0 = nog niet, 1 = zij kiest 1535, 2 = zij kiest 2026 | 0 | HQ22 |
 | `Einde.Keuze` | 0 = nog niet, 1 = loslaten, 2 = een jaar loslaten, 3 = breuk bewaken, 4 = losgetrokken knoop | 0 | HQ23 |
-| `Einde.Thuis` | 0 = geen vaste tijd, 1 = Jeremy kiest 1535, 2 = Jeremy kiest 2026 | 0 | HQ24 |
+| `Einde.Thuis` | 0 = geen vaste tijd, 1 = Hamani kiest 1535, 2 = Hamani kiest 2026 | 0 | HQ24 |
 | `ZQ01.Uitkomst` t/m `ZQ20.Uitkomst` | 0 = niet klaar; 1-3 = uitkomst die bij die zijquest staat | 0 | alleen de genoemde zijquest |
 
 **Talora's vertrouwen** kan met 1 stijgen bij: eerlijk luisteren naar haar plan (HQ09), eerlijk zijn over terugdraaien
@@ -95,7 +95,7 @@ HQ21 herstelt één punt. Elk moment telt één keer. Hulp in ZQ18 en ZQ19 kan o
 - Ze vertelt haar fout in HQ14 als `Talora.Vertrouwen` minstens 2 is. Anders vertelt ze hem in HQ21. Je kunt haar niet
   dwingen. Beide keuzes zijn eerlijk en leiden verder.
 - **Romantiek (keuze gebruiker: ja):** als `Talora.Interesse = 1` **en** `Talora.Vertrouwen` minstens 2 is, zegt ze in HQ21 dat
-  zij hetzelfde voelt. Ze vraagt daarna wat Jeremy **nu** wil. Alleen als hij ja zegt, worden ze geliefden. Bij te weinig
+  zij hetzelfde voelt. Ze vraagt daarna wat Hamani **nu** wil. Alleen als hij ja zegt, worden ze geliefden. Bij te weinig
   vertrouwen zegt ze dat ze er niet klaar voor is. Anders blijven ze vrienden, of reisgenoten als het vertrouwen 0 is.
   **Geen cadeaupunten; liefdesgesprekken draaien niet terug; vriendschap geeft dezelfde quests en beloningen.**
 - Ze kiest **2026** als `ZQ19.Uitkomst = 2`: in die quest besluit zij zelf om daar verder te leren. Anders kiest ze
@@ -106,7 +106,7 @@ HQ21 herstelt één punt. Elk moment telt één keer. Hulp in ZQ18 en ZQ19 kan o
 **Charme** is slim sociaal spel: flirten, zelfvertrouwen, afleiden, bluffen, onderhandelen en iemands ijdelheid zien. Het
 is **geen magie** en het mechaniek bestaat nog niet.
 
-1. **Vraag het haar.** De speler vraagt: "Zie jij een andere weg?" Talora stelt zelf iets voor of weigert. Jeremy kan haar
+1. **Vraag het haar.** De speler vraagt: "Zie jij een andere weg?" Talora stelt zelf iets voor of weigert. Hamani kan haar
    niet dwingen of bevelen om iemand te verleiden. Haar marktgezicht is haar eigen keuze.
 2. **Kijk eerst.** Een korte aanwijzing toont wat iemand wil, zoals erkenning of een gesprek. Dat komt uit gedrag, niet uit
    zijn gedachten. Je kiest een aanpak (**gesprek**, **bluf** of **afleiding**) of stopt. De uitkomst hangt af van de
@@ -122,17 +122,17 @@ is **geen magie** en het mechaniek bestaat nog niet.
 6. **Getuigensysteem:** omstanders maken een **gewone** herinnering van het type **charme** (wie, waar, wanneer en
    uitkomst). Dat telt **niet** als magie en verhoogt `Getuige.*` dus niet. In 1535 wordt het roddel in dezelfde
    buurt; in 2026 kan een collega een bericht sturen. Als het moment echt wordt teruggedraaid, verdwijnen die herinnering
-   en de reputatieverandering mee. Alleen Jeremy weet het nog en hij vertelt het haar volgens het draaiboek.
-7. **Eerlijk tegenover Jeremy:** hij is **geen charmedoel**. Een grap of flirt tussen hen geeft geen voordeel, beloning of
+   en de reputatieverandering mee. Alleen Hamani weet het nog en hij vertelt het haar volgens het draaiboek.
+7. **Eerlijk tegenover Hamani:** hij is **geen charmedoel**. Een grap of flirt tussen hen geeft geen voordeel, beloning of
    vertrouwenspunt.
 
 | ID | Quest | Volwassen man | Wat Talora kan doen | Kan misgaan / gevolg | **Andere route** |
 |---|---|---|---|---|---|
 | **CH01** | HQ10 | Parviz, 35, wacht bij B | Hem met een gesprek over zijn trouwe hond even van de oostpost weghouden | Te mooie vraag = hij roept een maat. Hij mag nee zeggen | Nazdars knoopcode, betalen, een andere sluiproute, vechten of wachten |
-| **CH02** | HQ11 | Mansur, 39, schrijver van Ilyas | Zijn handschrift prijzen en een verhaal over haar naam vertellen, zodat hij het loonboek laat zien | Hij laat maar één bladzijde zien of wantrouwt haar. Jeremy gaat aan haar verhaal twijfelen | Esters brief of Parvins schuldbewijs |
+| **CH02** | HQ11 | Mansur, 39, schrijver van Ilyas | Zijn handschrift prijzen en een verhaal over haar naam vertellen, zodat hij het loonboek laat zien | Hij laat maar één bladzijde zien of wantrouwt haar. Hamani gaat aan haar verhaal twijfelen | Esters brief of Parvins schuldbewijs |
 | **CH03** | HQ14 | Sohrab, 30, vroeger klerk | Opnieuw zijn kennis gebruiken om te horen wanneer de kist wordt verplaatst | Hij geeft de tijd, herkent dan het oude spel en voelt zich weer gebruikt. `Charme.Sohrab = 1` | Yusofs rooster, bewoners op wacht of de deur in het zicht houden |
 | **CH04** | HQ14 | Toghan, 34, ruiter | Zijn trots aanspreken om uitstel te krijgen | **Werkt nooit:** hij herkent het spel en vraagt om bewijs, zonder Talora te straffen | Papieren, getuigen, duel of neutraliteit |
-| **CH05** | HQ19 | Koen, 33, beveiliger | Zijn verhaal over zijn saaie nachtdienst laten uitvertellen terwijl Jeremy vertrekt | Hij vraagt snel naar een pasje. Andere omgangsvormen maken haar eerste grap onhandig | Omid, Hana, achteruitgang of rustig wachten |
+| **CH05** | HQ19 | Koen, 33, beveiliger | Zijn verhaal over zijn saaie nachtdienst laten uitvertellen terwijl Hamani vertrekt | Hij vraagt snel naar een pasje. Andere omgangsvormen maken haar eerste grap onhandig | Omid, Hana, achteruitgang of rustig wachten |
 | **CH06** | HQ20 | Felix, 45, medewerker van Maud | Zich voordoen als kritische koper die zijn oog voor kunst prijst | Maud herkent de truc; Felix moet uitleggen waarom hij zo veel zei | Vervoersbon van Tijn, erfgoedcontact of bewijs |
 | **CH07** | ZQ01 | Rahim, 51, sarraf | Zijn trots op eerlijke gewichten aanspreken | Hij leest haar spel en rekent voor iedereen hardop | Wegen, vragen en Esters bonnetje |
 
@@ -171,7 +171,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ01 - De laatste overtocht
 - **Tijd/plek en voorwaarde:** 12 maart 1535; veerstoep aan de IJssel, Dijkpoort, Markt. Start van een nieuw spel.
-- **Opdrachtgever/doel:** Berend vraagt Jeremy om vóór de avond touw te halen en te helpen met een overtocht.
+- **Opdrachtgever/doel:** Berend vraagt Hamani om vóór de avond touw te halen en te helpen met een overtocht.
 - **Stappen:** 1) Kijk rond en praat met Berend. 2) Betaal tol of vraag Gerlach om uitstel. 3) Haal touw bij de markt en kies of
   je terugkomt via de dijk of langs de kade. 4) Roei een rustig stukje. 5) Help bij de golf en houd het touw vast.
 - **Keuzes:** geld of gunst bij de tol; eerlijk praten of wegkijken als Berend over het veer begint. De golf zelf is niet te voorkomen.
@@ -183,7 +183,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ02 - Te veel stemmen
 - **Tijd/plek en voorwaarde:** volgende ochtend, 1535; Berends huis, Markt, Dijkpoort, kerkplein. `Verhaal.HQ = 1`.
-- **Opdrachtgever/doel:** Berend stuurt Jeremy naar Evert, omdat die "met stille dingen omgaat".
+- **Opdrachtgever/doel:** Berend stuurt Hamani naar Evert, omdat die "met stille dingen omgaat".
 - **Stappen:** 1) Loop door de ruis en leer één gedachte kiezen. 2) Probeer bij een volwassene een passend idee in te fluisteren.
   3) Duw een losse ton van een trap. 4) Kalmeer bij Gerlach een ruzie tussen twee knechten. 5) Vind het stuk straat in de poortsteen.
 - **Keuzes:** stappen met krachten of met oplettendheid; knechten sussen of vechten. Evert vertellen wat je hoorde (`School.Vertrouwen = 1`) of eerst zwijgen.
@@ -195,23 +195,23 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ03 - De weg zonder paarden
 - **Tijd/plek en voorwaarde:** 21 maart 2026; Dijkpoort en stuk dijk. `Verhaal.HQ = 2`.
-- **Opdrachtgever/doel:** de splitsing in de poort lokt Jeremy. Daarna wil hij heelhuids terug.
+- **Opdrachtgever/doel:** de splitsing in de poort lokt Hamani. Daarna wil hij heelhuids terug.
 - **Stappen:** 1) Raak een stuk touw bij de poort aan; het anker gaat kort open. 2) Steek rustig een straat over. Verkeerslichten, voetgangers en geluid helpen.
   3) Reageer op iemand met een telefoon of een politieauto. 4) Praat met Ruben. 5) Lees het bord bij de schuur. 6) Ga terug door de poort.
 - **Keuzes:** de waarheid zeggen, een verhaal verzinnen of zwijgen; je laten filmen, vriendelijk vragen te stoppen of wegstappen. Vraag wie Laleh was of laat Ruben met rust.
 - **Zonder geweld/krachten:** helemaal te spelen. Auto's zijn nooit een dodelijk doolhof. Het spel laat een veilige voetgangersroute en begrijpelijke hulp zien.
 - **Dieren, wapens, gevechten:** geen dieren nodig, geen gevecht. De staf kan beter in het waakhuis blijven; ook dan kom je verder.
 - **Beloning/feiten:** Rubens noodkaart op papier en eerste perceptienotities. Praten of hulp vragen geeft `Ruben.Band` +1. Een geplaatst filmpje geeft `Getuige.Online2026` +1. `Verhaal.HQ = 3`.
-- **Gevolgen:** 2026: het bord bij de schuur zegt eerst dat in 1535 **drie mensen werden weggestuurd**; er staat geen naam. 1535: Jeremy weet dit en kan anders kiezen.
+- **Gevolgen:** 2026: het bord bij de schuur zegt eerst dat in 1535 **drie mensen werden weggestuurd**; er staat geen naam. 1535: Hamani weet dit en kan anders kiezen.
 - **Falen:** verdwaald? Wil (of een museummedewerker) legt uit hoe je bij de poort komt. Als je door de politie wordt aangesproken, brengt Ruben je later met een uitgestelde afspraak weg. Er komt geen gevangenisquest.
 
 ### HQ04 - De schuur aan de dijk
 - **Tijd/plek en voorwaarde:** avond 1535; schuur buiten de Dijkpoort, dijk, schouthuis. `Verhaal.HQ = 3`.
-- **Opdrachtgever/doel:** Aleid vraagt drie plaatsen voor één nacht. Jeremy moet aan haar, Hille, Wolter en Gerlach vragen wat zij willen.
+- **Opdrachtgever/doel:** Aleid vraagt drie plaatsen voor één nacht. Hamani moet aan haar, Hille, Wolter en Gerlach vragen wat zij willen.
 - **Stappen:** 1) Hoor eerst wat er aan de hand is. 2) Vraag iedereen naar haar/zijn wens. 3) Kies één plan met voorbereiding. 4) Laat Aleid de
   keuze bevestigen. 5) Voer het uit. **Dit blijft.**
 - **Keuzes:** **1 - dijkrecht:** vind een oude gewoonte voor mensen buiten de poort en laat Alert die opschrijven. Aleid getuigt **zonder valse naam**.
-  **2 - oversteek:** Berend brengt hen voor zonsopgang over de IJssel. Aleid kiest wie mee wil. **3 - schout kiest:** Jeremy doet niets of draagt het aan Alert over. Die laat hen weggaan,
+  **2 - oversteek:** Berend brengt hen voor zonsopgang over de IJssel. Aleid kiest wie mee wil. **3 - schout kiest:** Hamani doet niets of draagt het aan Alert over. Die laat hen weggaan,
   zonder gevangenis, executie of geweld in beeld. Eerder genoemde tegenargumenten blijven hoorbaar; de speler wordt niet als monster neergezet.
 - **Zonder geweld/krachten:** bewijs, een gunst van Gerlach, een omweg of Berends boot. Influisteren (alleen als het past), duwen of overnemen kan een probleem eenvoudiger, maar ook zichtbaarder maken.
 - **Dieren, wapens, gevechten:** GV02 is vermijdbaar; dr:Z11 op afstand; wp:S06, wp:S08 en wp:K09. Geen gevecht tegen vluchtelingen.
@@ -233,15 +233,15 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ06 - Vraag het eerst
 - **Tijd/plek en voorwaarde:** 1535, school bij de kerk ❓. `Verhaal.HQ = 5`; wordt buiten de slice gebouwd.
-- **Opdrachtgever/doel:** Evert helpt Jeremy zijn kracht in te perken, **nadat** hij met Evert over risico's heeft gesproken.
+- **Opdrachtgever/doel:** Evert helpt Hamani zijn kracht in te perken, **nadat** hij met Evert over risico's heeft gesproken.
 - **Stappen:** 1) Kies rustig een gedachte, en stop op verzoek. 2) Laat Katrijn zelf kiezen of ze meedoet aan een raadspel met een open vraag. 3) **Evert** biedt zich vrijwillig aan. Neem hem
   kort over, loop door een veilige kamer, stop binnen 20 s en hoor wat hij kwijt is. 4) Maak zichtbaar wat toestemming betekent.
 - **Keuzes:** rustig stoppen of de oefening voortzetten terwijl Evert nog ja zegt; later **vertellen** (`Overname.Bekend = 1`) of weglaten wat er precies gebeurde. Een open, veilige uitkomst geeft `School.Vertrouwen` +1.
 - **Zonder geweld/krachten:** toegankelijkheidsstand: lees of bekijk de hele oefening. Je hoeft nooit iemand ongewild over te nemen om verder te komen.
 - **Dieren, wapens, gevechten:** geen; het is een veiligheidsoefening met een volwassen docent. **Uitleg van overnemen.**
 - **Beloning/feiten:** vaardigheid "stoppen op een teken" en een plek om vragen te stellen. Alleen een echte oefening geeft `Overname.Aantal` +1. `Verhaal.HQ = 6`.
-- **Gevolgen:** 1535: Katrijn spreekt Jeremy aan op wat hij vertelt of weglaat. 2026: het schoolarchief bevat haar notities. Jeremy zet luisteren **standaard uit** bij vaste reisgenoten.
-- **Falen:** de oefening mislukt altijd veilig: Evert verbreekt het teken, Katrijn loopt weg of Jeremy kiest niet mee te doen. Evert legt dan de regels uit.
+- **Gevolgen:** 1535: Katrijn spreekt Hamani aan op wat hij vertelt of weglaat. 2026: het schoolarchief bevat haar notities. Hamani zet luisteren **standaard uit** bij vaste reisgenoten.
+- **Falen:** de oefening mislukt altijd veilig: Evert verbreekt het teken, Katrijn loopt weg of Hamani kiest niet mee te doen. Evert legt dan de regels uit.
 
 ### HQ07 - De gedroogde tulp
 - **Tijd/plek en voorwaarde:** 2026, Rubens werkplek en huis van Shokufeh; daarna veerstoep 1535. `Verhaal.HQ = 6`.
@@ -252,12 +252,12 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Zonder geweld/krachten:** volledig gesprek en bewijs. Lees de Nederlandse tekst met hulp of laat iemand hem voorlezen.
 - **Dieren, wapens, gevechten:** geen gevecht; een gewone gedroogde tulp, geen magisch voorwerp.
 - **Beloning/feiten:** kopie van de schets en reisbrief aan een zus in Shekaf. `Hattem.Berend = 1` of `Hattem.Berend = 2`. `Verhaal.HQ = 7`.
-- **Gevolgen:** 1535: Berend gaat anders om met het veer. 2026: Ruben en Shokufeh houden contact. Dat Jeremy in **1535** de onbekende reiziger uit het verhaal wordt, staat nu vast.
+- **Gevolgen:** 1535: Berend gaat anders om met het veer. 2026: Ruben en Shokufeh houden contact. Dat Hamani in **1535** de onbekende reiziger uit het verhaal wordt, staat nu vast.
 - **Falen:** Shokufeh weigert eerst? Geef haar tijd; Ruben kan een openbaar verhaal laten zien. Het boek steel je nooit om verder te komen.
 
 ### HQ08 - De lange weg
 - **Tijd/plek en voorwaarde:** eind maart tot september 1535; kleine plekken in Venetië, Aleppo en langs de weg. `Verhaal.HQ = 7`.
-- **Opdrachtgever/doel:** Jeremy reist naar Shekaf; schrijver Lena, reiziger Salim en de karavaan helpen onderweg.
+- **Opdrachtgever/doel:** Hamani reist naar Shekaf; schrijver Lena, reiziger Salim en de karavaan helpen onderweg.
 - **Stappen:** 1) Laat een havenbrief overschrijven. 2) Ontmoet Salim in een khan en kies hoe jullie samen reizen. 3) Bescherm 's nachts een laadplek of
   deel eten. 4) Leer drie gewone woorden die niet van de breuk afhankelijk zijn. 5) Kom aan bij K.
 - **Keuzes:** bescheiden of gehaast reizen; goederen delen of verdedigen; een verhaal eerlijk of grappig vertellen. Geen route verandert de datum waarop je aankomt.
@@ -269,20 +269,20 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ09 - De Drie Lantaarns
 - **Tijd/plek en voorwaarde:** september 1535; weg, K en W. `Verhaal.HQ = 8`.
-- **Opdrachtgever/doel:** Mahrokh laat Jeremy en Salim binnen, zolang Jeremy helpt met een lagere waterstand. **Talora** meet juist waarom die daalt.
-- **Metgezel:** Talora is eerst hoorbaar onder een dakgoot. Ze is niet verloren, gevangen of onder de indruk van Jeremy. Na de meting mag hij zich aanmelden als vervanger voor haar koord.
+- **Opdrachtgever/doel:** Mahrokh laat Hamani en Salim binnen, zolang Hamani helpt met een lagere waterstand. **Talora** meet juist waarom die daalt.
+- **Metgezel:** Talora is eerst hoorbaar onder een dakgoot. Ze is niet verloren, gevangen of onder de indruk van Hamani. Na de meting mag hij zich aanmelden als vervanger voor haar koord.
 - **Stappen:** 1) Krijg toegang van Mahrokh. 2) Ontstop met Talora een goot. 3) Vergelijk drie watermerken bij W. 4) Vraag wie de laatste metingen deed. 5) Talora vertelt over Nazdars koord en het kamp; kies wat je eerst doet.
 - **Keuzes:** haar meetplan volgen (`Talora.Vertrouwen` +1) of zelf een snellere maar onzekere test doen; informatie met bewoners delen of alleen met haar.
-- **Zonder geweld/krachten:** stappen kunnen met emmer, koord, trap, uitleg en een tweede persoon. Talora zegt direct dat Jeremy **niet** in haar hoofd hoeft te kijken om iets te begrijpen. Hij zegt nog niets over zijn krachten.
-- **Dieren, wapens, gevechten:** dr:Z04, dr:Z08, dr:V29 als sfeer; Talora's wp:B01 staat rustig aan de muur en wp:S08 is Jeremy's staf. Geen gevecht.
+- **Zonder geweld/krachten:** stappen kunnen met emmer, koord, trap, uitleg en een tweede persoon. Talora zegt direct dat Hamani **niet** in haar hoofd hoeft te kijken om iets te begrijpen. Hij zegt nog niets over zijn krachten.
+- **Dieren, wapens, gevechten:** dr:Z04, dr:Z08, dr:V29 als sfeer; Talora's wp:B01 staat rustig aan de muur en wp:S08 is Hamani's staf. Geen gevecht.
 - **Beloning/feiten:** kamer voor drie nachten en Talora's voorlopige kaart. `Verhaal.HQ = 9`.
 - **Gevolgen:** 1535: K blijft open omdat de bewoners de goot herstellen. 2026: bij W staat haar vroegste meetmerk, eerst onder de naam van Yadgar.
-- **Falen:** goot kapot? Hovsep en Mahrokh slepen water met emmers. Jeremy krijgt minder kamerkorting; de quest gaat door.
+- **Falen:** goot kapot? Hovsep en Mahrokh slepen water met emmers. Hamani krijgt minder kamerkorting; de quest gaat door.
 
 ### HQ10 - De gids die niet wachtte
 - **Tijd/plek en voorwaarde:** september 1535; kloof, B, U en drie routes. `Verhaal.HQ = 9`.
 - **Opdrachtgever/doel:** Talora mist gids Nazdar; Nazdar bereidt in het kamp al haar eigen ontsnapping voor.
-- **Metgezel:** Talora leest het terrein en stelt twee routes voor. Ze kan afleiden met signalen of wp:B01, maar hoeft geen enkele stap te doen. Als Jeremy alleen gaat, wacht zij bij U met Nazdars koord. Zij wordt niet gevangen.
+- **Metgezel:** Talora leest het terrein en stelt twee routes voor. Ze kan afleiden met signalen of wp:B01, maar hoeft geen enkele stap te doen. Als Hamani alleen gaat, wacht zij bij U met Nazdars koord. Zij wordt niet gevangen.
 - **Stappen:** 1) Kies voorbereiding: informatie van Zara, prijs van Ilyas of een route bij Mahrokh. 2) Observeer B. 3) Laat Nazdar via een knoop weten dat hulp er is. 4) Volg **haar** plan of stel het samen bij. 5) Breng wie mee wil naar K.
 - **Keuzes:** **praten/betalen** (`Nazdar.Vrij = 1`), **sluipen** (`Nazdar.Vrij = 2`) of **vechten** (`Nazdar.Vrij = 3`). Wat uiteindelijk de doorslag geeft, bepaalt het feit. Nazdar kan na afloop zelf kiezen om te vertrekken.
 - **Zonder geweld/krachten:** meerdere fysieke routes, betalen met werk of onderhandelen. Overnemen of influisteren is nooit nodig en geeft extra getuigenrisico. **Charme (optioneel): CH01**; Parviz kan haar doorzien.
@@ -297,7 +297,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Metgezel:** Talora vergelijkt oude rekeningen en herkent "de koperen hemelschijf". Ze laat onderhandelen graag aan Ester en Nazdar over.
 - **Stappen:** 1) Vraag Ester, Parvin en Ilyas wat er misging. 2) Vind of open de kist met toestemming, waar dat kan. 3) Lees de loonafspraken. 4) Los eerst gevaar op en maak daarna afspraken. 5) Vraag wie de oude reparatie opschreef.
 - **Keuzes:** **werk/herstel**: teruggave, bewijs en een proef als wachters (`Rovers.Ilyas = 1`); **overdracht**: laat bewoners beslissen (`Rovers.Ilyas = 2`); **vertrek**: laat de groep gaan zonder belofte (`Rovers.Ilyas = 3`). **Dit blijft.**
-- **Zonder geweld/krachten:** met Esters brief, Parvins schuldbewijs en Nazdars getuigenis. Luisteren is geen bewijs in een gesprek; je mag iemand wel uitnodigen iets hardop te zeggen. **Charme (optioneel): CH02**. Daarna twijfelt Jeremy of haar verhaal over haar naam tegen **hem** wel eerlijk was. Zonder CH02 hoort hij van Nazdar over de verschillende versies.
+- **Zonder geweld/krachten:** met Esters brief, Parvins schuldbewijs en Nazdars getuigenis. Luisteren is geen bewijs in een gesprek; je mag iemand wel uitnodigen iets hardop te zeggen. **Charme (optioneel): CH02**. Daarna twijfelt Hamani of haar verhaal over haar naam tegen **hem** wel eerlijk was. Zonder CH02 hoort hij van Nazdar over de verschillende versies.
 - **Dieren, wapens, gevechten:** GV06; dr:Z06, dr:Z08 en dr:Z11; wp:Z01, wp:Z03, wp:D05, wp:D06, wp:S01, wp:S06, wp:K07, wp:K09, wp:B01, wp:W03, wp:A06, wp:A07, wp:A11, wp:A12, wp:H01, wp:H02.
 - **Beloning/feiten:** Esters vertrouwen, rekening voor de hemelschijf. Bij 1: `Shekaf.Weg` +1 (hooguit 10). Bij 3: -1 (minstens 1). `Verhaal.HQ = 11`.
 - **Gevolgen:** 1535: werk, rechtspraak of verplaatste dreiging op de weg. 2026: kleine namenlijst van mensen met en zonder loon. Geen groep draagt voor altijd het label rover.
@@ -306,19 +306,19 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ### HQ12 - Het oog in de rots
 - **Tijd/plek en voorwaarde:** 1535; oostroute en G. `Verhaal.HQ = 11`.
 - **Opdrachtgever/doel:** Banafsheh weet alleen dat Behruz "eerst in de rots zat en toen in het nut". Talora wil met hem de oude sterrenmerken controleren.
-- **Metgezel:** meet mee aan het kijkgat en zegt waar ze haar hand legt. **R1 Vertrouwen:** ze toont haar **enige goede kaart** vóór zij iets van hem vraagt. Na de luipaard vertelt Jeremy over al zijn krachten. **Zij stelt de grens.** Als hij eerst wil zwijgen, vraagt ze bij het gat in haar aantekeningen om eerlijkheid; hij vertelt het dan alsnog.
+- **Metgezel:** meet mee aan het kijkgat en zegt waar ze haar hand legt. **R1 Vertrouwen:** ze toont haar **enige goede kaart** vóór zij iets van hem vraagt. Na de luipaard vertelt Hamani over al zijn krachten. **Zij stelt de grens.** Als hij eerst wil zwijgen, vraagt ze bij het gat in haar aantekeningen om eerlijkheid; hij vertelt het dan alsnog.
 - **Stappen:** 1) Ga via een van twee routes naar G. 2) Wacht op een veilig moment bij de luipaard en haar jongen. 3) Vergelijk **drie echte sterposities** met Behruz' strepen; er komt geen lichtstraal door het gat. 4) Lees de droge notitie. 5) Voer het gesprek over krachten en toestemming. **Dit blijft.**
 - **Keuzes:** zelf rekenen of Talora/Yusof laten rekenen; de luipaard weglokken, wachten of via de westkant gaan. Bij haar grens kun je alleen **ja, duidelijk** of een vraag stellen voor je ja zegt. De grens zelf is geen keuze voor de speler.
 - **Zonder geweld/krachten:** stilte, geduld, geluid op afstand, schuilplek. Een rekenfout wordt rustig verbeterd en is geen val. Het kijkgat is geen gevaarlijke machine. Respecteer menselijke resten.
-- **Dieren, wapens, gevechten:** GV07; dr:Z22, dr:Z27, dr:Z36, dr:R11 en dr:I24; Talora heeft wp:B01 en wp:P07 alleen als signaal. Jeremy heeft wp:S08. Vecht niet met de jongen.
-- **Beloning/feiten:** Talora maakt ruimte in haar werkboek voor **haar** vragen aan Jeremy. `Talora.Grens = 1`. `Verhaal.HQ = 12`.
+- **Dieren, wapens, gevechten:** GV07; dr:Z22, dr:Z27, dr:Z36, dr:R11 en dr:I24; Talora heeft wp:B01 en wp:P07 alleen als signaal. Hamani heeft wp:S08. Vecht niet met de jongen.
+- **Beloning/feiten:** Talora maakt ruimte in haar werkboek voor **haar** vragen aan Hamani. `Talora.Grens = 1`. `Verhaal.HQ = 12`.
 - **Gevolgen:** 1535: de strepen blijven zitten en zijn opgetekend als meetgegevens. 2026: op een bord staat dat ze van een sterrenkundige waren, niet van een schatkaart.
 - **Falen:** luipaard blokkeert de route? Ga terug, gebruik de westelijke omweg of wacht tot dageraad. Puzzel fout? Talora geeft haar werkwijze en later ook het antwoord. Het gesprek gaat door.
 
 ### HQ13 - Het ding aan de spijker
 - **Tijd/plek en voorwaarde:** 1535; [NIEUW] klein afdak van de waterverdeler naast W, werkplaats in K. `Verhaal.HQ = 12`.
 - **Opdrachtgever/doel:** Yadgar laat zien dat het astrolabium bij de nachtelijke veldbeurten hoort. Banafsheh wil dat het vak overleeft voordat zij het uitleent.
-- **Metgezel:** Talora heeft er jaren naast gewerkt, maar dacht dat zo'n krom ding alleen een oud meetinstrument was. Als zij Yadgar met een vriendelijke leugen had kunnen overtuigen, vertelt ze hem toch eerlijk over de kist van Ester en de oude rekening. Ze vraagt om bewijs voor Jeremy's kracht. Na de eerste terugdraai laat ze hem uitleggen wat verdwenen is en begint het **draaiboek**.
+- **Metgezel:** Talora heeft er jaren naast gewerkt, maar dacht dat zo'n krom ding alleen een oud meetinstrument was. Als zij Yadgar met een vriendelijke leugen had kunnen overtuigen, vertelt ze hem toch eerlijk over de kist van Ester en de oude rekening. Ze vraagt om bewijs voor Hamani's kracht. Na de eerste terugdraai laat ze hem uitleggen wat verdwenen is en begint het **draaiboek**.
 - **Stappen:** 1) Vraag hoe het werk gebeurt; pak het instrument niet van de muur. 2) Vervang het bij bewoners. 3) Voer een nachttest zonder astrolabium uit. 4) Krijg het **op leenbasis**. 5) Oefen met maximaal ~8 s terugdraaien. 6) Spreek met Talora over eerlijkheid. **Dit blijft.**
 - **Keuzes:** **koperen meetinstrument** van Rostam en Sirvard (`Astrolabium.Vervanging = 1`) of **sterrentabel plus waterkom** van Yusof en Yadgar (`Astrolabium.Vervanging = 2`). Banafsheh beloven dat je het verhaal terugbrengt (`Banafsheh.Belofte = 1`); zo niet, dan leent zij het alleen tot haar onafhankelijke getuige akkoord is.
 - **Zonder geweld/krachten:** de vervanging en nachttest werken zonder. **Uitleg van terugdraaien:** veilige oefening, met lees- en kijkstand.
@@ -330,7 +330,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ### HQ14 - Wie het water toekomt
 - **Tijd/plek en voorwaarde:** 1535; K. Voor het schachtonderzoek is er een kleine plek **[NIEUW]** buiten de 500 m-kaart ❓. Als die ontbreekt, vertelt Yadgar bij K wat er is gemeten. `Verhaal.HQ = 13`.
 - **Opdrachtgever/doel:** Maryam en de qanatploeg willen een akte. Mirza Taleb wil hun geld lenen of nemen voor een garnizoen zonder loon.
-- **Metgezel:** Talora geeft haar kaart als bewijs. Zij kiest zelf of ze haar meetfout vertelt (zie §1). Daarna kiest **Hasan** of hij daar iets over wil zeggen. Jeremy kan haar geheim niet als drukmiddel gebruiken. **R2 Conflict:** ze maken ruzie over Sohrab, jaloezie en overnemen. Ze spreken af charme en overnames altijd te melden. Het gesprek komt er **ook als niemand is bespeeld of overgenomen**.
+- **Metgezel:** Talora geeft haar kaart als bewijs. Zij kiest zelf of ze haar meetfout vertelt (zie §1). Daarna kiest **Hasan** of hij daar iets over wil zeggen. Hamani kan haar geheim niet als drukmiddel gebruiken. **R2 Conflict:** ze maken ruzie over Sohrab, jaloezie en overnemen. Ze spreken af charme en overnames altijd te melden. Het gesprek komt er **ook als niemand is bespeeld of overgenomen**.
 - **Stappen:** 1) Onderzoek schacht/kaart en hoor Maryam, Daryush, Hasan, Yusof, Yadgar en Abdolkarim. 2) Is er minder dan 20 fels in de waqf-kas? Regel dan eerst betaalde buurthulp. 3) Bescherm de kist met papieren. 4) Hoor Taleb en Toghan. 5) Houd een open bijeenkomst en bevestig één uitkomst. **Dit blijft.**
 - **Keuzes:** zie de tabel hieronder. Daarnaast kan Toghan de echte akte steunen (`Toghan.Kant = 1`), neutraal blijven (`Toghan.Kant = 2`) of na een duel vertrekken (`Toghan.Kant = 3`).
 
@@ -339,7 +339,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 | **3** | Qanat herstellen; akte met getuigen en **twee kopieën**. Abdolkarim bewaart één kopie en Ester de andere | 20 fels waqf-kas; Water +2. Yusof of Ester maakt de tweede kopie |
 | **2** | Qanat herstellen, maar geen kopie bewaard | 20 fels waqf-kas; Water +2 |
 | **1** | **Lening** aan wachters met toestemming van beheerder, akte en betrokken bewoners | Waqf-kas -20 en Tolkas +20. De lening moet later worden terugbetaald |
-| **0** | Akte vervalst of weggehaald | Waqf-kas -20, Weg -1, Jeremy krijgt 8 fels; Talora geeft hem duidelijk tegengas |
+| **0** | Akte vervalst of weggehaald | Waqf-kas -20, Weg -1, Hamani krijgt 8 fels; Talora geeft hem duidelijk tegengas |
 
 - **Zonder geweld/krachten:** vergelijk vormen en data, laat getuigen spreken, regel geld en bescherm de papieren door mensen te spreiden. Luisteren levert nooit rechtsgeldig bewijs op. **Charme (optioneel): CH03** bij Sohrab (`Charme.Sohrab = 1` als het werkt) en **CH04** bij Toghan (werkt nooit).
 - **Dieren, wapens, gevechten:** GV08 (nacht bij de schrijfkist) en GV09 (Toghan); dr:Z05; wp:Z01, wp:S01, wp:S06, wp:D05, wp:K06, wp:H01, wp:H05, wp:A07, wp:A11, wp:A12. Toghans Naslaglans gebruikt wp:S01 en is een uniek fantasyvoorwerp. Geen beloning.
@@ -349,7 +349,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ15 - De drie stromen
 - **Tijd/plek en voorwaarde:** begin oktober 1535; S, **[NIEUW]** kleine oude bak onder S, daarna K. `Verhaal.HQ = 14`.
-- **Opdrachtgever/doel:** Yadgar vraagt waarom drie stromen samen slaan. Jeremy wil met het astrolabium het anker naar 2026 openen.
+- **Opdrachtgever/doel:** Yadgar vraagt waarom drie stromen samen slaan. Hamani wil met het astrolabium het anker naar 2026 openen.
 - **Metgezel:** Talora bestudeert de loop, markeert keuzes en leidt haar eigen schuif. Na de ontmoeting kiest ze of ze meegaat. Ze stelt de **handregel** voor en bewijst hem met een gewoon stuk touw. **Ze zegt zelf ja.**
 - **Stappen:** 1) Lees Yadgars drie waterstanden. 2) Ga veilig de bak in; kruipen of zwemmen is niet nodig. 3) Laat de drie stromen rustig lopen zonder K's drinkwater te gebruiken. 4) Keer terug naar K. 5) Vraag of Talora meegaat. 6) Gebruik het astrolabium bij de poort en steek samen over.
 - **Keuzes:** in welke volgorde schuiven en of Yadgar of Talora een eindstand instelt. Vraag eerst om een oefening met de handregel; maak nooit een verborgen oversteek. De quest gaat door als Talora eerst meer tijd vraagt; dan blijft ze die avond in K en steekt jullie de volgende ochtend samen over.
@@ -362,9 +362,9 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ### HQ16 - Dezelfde poort
 - **Tijd/plek en voorwaarde:** oktober 2026; K, W en N. `Verhaal.HQ = 15`.
 - **Opdrachtgever/doel:** Sepideh en Omid willen weten waarom de sensor bij W na jaren weer waarden geeft. Ruben komt om station Zuid te herstellen.
-- **Metgezel:** Talora bekijkt eerst waterleiding en kaart en vraagt naar benedenstroomse gebruikers. Ze onderzoekt zelf de satellietkaart. Na het ongeluk schrijft ze alleen op wat Jeremy haar eerlijk vertelt.
+- **Metgezel:** Talora bekijkt eerst waterleiding en kaart en vraagt naar benedenstroomse gebruikers. Ze onderzoekt zelf de satellietkaart. Na het ongeluk schrijft ze alleen op wat Hamani haar eerlijk vertelt.
 - **Stappen:** 1) Wen aan 2026 zonder grapstereotypen. 2) Zie wat `Shekaf.Akte` nu heeft veranderd. 3) Ontmoet Sepideh, Omid, Hana en Ruben. 4) Houd een geplande steiger veilig. 5) Als die toch breekt, red Omid zonder terugdraaien **of** draai het moment terug. 6) Rubens apparaten zien altijd een schommeling van de kracht. Wat hij precies begrijpt, ontstaat in het gesprek.
-- **Keuzes:** help eerst Omid of de steiger (allebei zijn te redden); wel of niet terugdraaien; eerlijk uitleggen of nog zwijgen. **R3 Gevoel:** Jeremy kan zijn gevoel uitspreken (`Talora.Interesse = 1`) **of** voor vriendschap kiezen. Talora vraagt tijd en hoeft nog niet te antwoorden. **Dit blijft.**
+- **Keuzes:** help eerst Omid of de steiger (allebei zijn te redden); wel of niet terugdraaien; eerlijk uitleggen of nog zwijgen. **R3 Gevoel:** Hamani kan zijn gevoel uitspreken (`Talora.Interesse = 1`) **of** voor vriendschap kiezen. Talora vraagt tijd en hoeft nog niet te antwoorden. **Dit blijft.**
 - **Zonder geweld/krachten:** Omid is te redden met een plank, waarschuwing en ladder. Ook dan laat het astrolabium bij een dreigende val een uitslag in Rubens metingen achter. Dit nare moment vraagt dus geen echte schade.
 - **Dieren, wapens, gevechten:** dr:Z02, dr:Z03, dr:V28 en dr:V29 als sfeer; geen gevecht of wapens.
 - **Beloning/feiten:** toegang tot Sepidehs meetdagboek en Hana's routekaart. Zag iemand de terugdraaikracht? Vul passend `Getuige.Online2026` aan. `Verhaal.HQ = 16`.
@@ -374,10 +374,10 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ### HQ17 - Vier opnames
 - **Tijd/plek en voorwaarde:** oktober 2026; B, kloof en U. `Verhaal.HQ = 16`.
 - **Opdrachtgever/doel:** Sepideh vond delen van Lalehs dataopslag. Ruben helpt ze technisch te herstellen, maar houdt één deel verborgen.
-- **Metgezel:** Talora vergelijkt echo's en landschapspunten en leest randnotities hardop voor. Vraag haar eerst wat ze van een riskante meting denkt. Zij helpt beslissen, zonder steeds Jeremy's plan te keuren.
+- **Metgezel:** Talora vergelijkt echo's en landschapspunten en leest randnotities hardop voor. Vraag haar eerst wat ze van een riskante meting denkt. Zij helpt beslissen, zonder steeds Hamani's plan te keuren.
 - **Stappen:** 1) Sepideh wijst vier veilige meetkastjes aan. 2) Vind opname 1 en 2. 3) Overleef of omzeil de Meetvliegen. 4) Hoor **een geknipte** derde melding en opname 4 met een ander soort stilte. 5) Vraag Ruben wat hij weet en vraag Talora wat zij anders hoort.
 - **Keuzes:** welke opname eerst; Ruben direct aanspreken of eerst bewijs verzamelen. Luister je vóór de meting naar Talora's plan, dan stijgt haar vertrouwen met 1. Liegen maakt het lager, maar kan later worden hersteld.
-- **Zonder geweld/krachten:** stil staan, kabels volgen, machines met Sepideh uitzetten. Talora's pijlen zijn niet nodig om kastjes te bereiken. Geen telefoon om een opname te openen zonder Jeremy's vertaalkracht.
+- **Zonder geweld/krachten:** stil staan, kabels volgen, machines met Sepideh uitzetten. Talora's pijlen zijn niet nodig om kastjes te bereiken. Geen telefoon om een opname te openen zonder Hamani's vertaalkracht.
 - **Dieren, wapens, gevechten:** GV11; Meetvliegen (dr:F12), gewone vliegen dr:I13 als sfeer. Talora heeft **geen** open wapen in 2026.
 - **Beloning/feiten:** vier opnames, waarbij nummer 3 nog niet compleet is: `Laleh.Opnames = 4`. Samen een foute meting met Ruben herstellen geeft `Ruben.Band` +1. `Verhaal.HQ = 17`.
 - **Gevolgen:** 2026: Sepideh en Laleh krijgen meer erkenning; Ruben zegt dat hij "zich bij één stuk iets niet herinnert". 1535: pas na terugkeer kan Talora haar eigen aantekeningen vergelijken.
@@ -385,9 +385,9 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ18 - De derde tijd
 - **Tijd/plek en voorwaarde:** oktober 2026; **[NIEUW]** afgesloten machinekamer onder B. `Verhaal.HQ = 17`.
-- **Opdrachtgever/doel:** Sepideh wil het station veiligstellen. Ruben wil de laatste meetdata. Jeremy moet de verbinding rustig maken.
-- **Metgezel:** Talora berekent wanneer elk van de drie ringen veilig is. In de herrie kan zij **aanbieden** dat Jeremy één kort signaal bij haar beluistert. Zij tikt twee keer als het voorbij is. Wijs je het af, dan communiceren jullie met het gewone koord. Ook zo lukt alles.
-- **Stappen:** 1) Schakel kamerlucht veilig in. 2) Meet de drie fasen. 3) Breng ze in gelijk ritme. 4) Ruben houdt een overbelaste schakel net lang genoeg vast om Jeremy te redden. 5) Lees samen de meetuitkomst. Ruben herkent een weg naar jaren.
+- **Opdrachtgever/doel:** Sepideh wil het station veiligstellen. Ruben wil de laatste meetdata. Hamani moet de verbinding rustig maken.
+- **Metgezel:** Talora berekent wanneer elk van de drie ringen veilig is. In de herrie kan zij **aanbieden** dat Hamani één kort signaal bij haar beluistert. Zij tikt twee keer als het voorbij is. Wijs je het af, dan communiceren jullie met het gewone koord. Ook zo lukt alles.
+- **Stappen:** 1) Schakel kamerlucht veilig in. 2) Meet de drie fasen. 3) Breng ze in gelijk ritme. 4) Ruben houdt een overbelaste schakel net lang genoeg vast om Hamani te redden. 5) Lees samen de meetuitkomst. Ruben herkent een weg naar jaren.
 - **Keuzes:** **haar aanbod toestaan** (`Talora.Luisteren = 1`) of **bedanken en weigeren** (`Talora.Luisteren = 2`); rekenwerk aan Sepideh of Ruben geven. Beide keuzes laten alle vier de personages meehelpen. **Dit gesprek blijft.**
 - **Zonder geweld/krachten:** ritme, lampen en schakelaars zijn zichtbaar en hoorbaar. De Drietorsie hoeft niet gedood te worden. Niemand krijgt een krachtbesturing.
 - **Dieren, wapens, gevechten:** GV12; breukwachter **Drietorsie** (dr:F14), geen echt dier. Geen wapen nodig.
@@ -398,7 +398,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ### HQ19 - Het lege foedraal
 - **Tijd/plek en voorwaarde:** eind oktober 2026; onderzoekskamp B en K. `Verhaal.HQ = 18`.
 - **Opdrachtgever/doel:** Ruben vraagt om het astrolabium voor **één testmeting** voor hij opruimt.
-- **Metgezel:** **Afwezig tijdens het gesprek en de diefstal.** Zij controleert met Sepideh of het dorp dezelfde kaart krijgt als het lab. Ruben bood haar die nacht, op weg naar buiten, een studieplek en haar naam op een kaart aan als ze twee dagen zou zwijgen. **Ze weigerde en vertelt het meteen aan Jeremy.** Haar kaartkopie blijkt nog te kloppen. Ze is nooit gevangen of in gevaar gebracht om Jeremy te lokken.
+- **Metgezel:** **Afwezig tijdens het gesprek en de diefstal.** Zij controleert met Sepideh of het dorp dezelfde kaart krijgt als het lab. Ruben bood haar die nacht, op weg naar buiten, een studieplek en haar naam op een kaart aan als ze twee dagen zou zwijgen. **Ze weigerde en vertelt het meteen aan Hamani.** Haar kaartkopie blijkt nog te kloppen. Ze is nooit gevangen of in gevaar gebracht om Hamani te lokken.
 - **Stappen:** 1) Beslis of je het instrument tijdelijk geeft of weigert. 2) Neem de rest van de avond op. 3) Ruben steelt het (meteen of via een lege kofferwissel). 4) Je vindt foedraal, brief en een spoor van een transport. 5) Praat met Talora; zij laat zien dat ze uit zichzelf Lalehs Perzische kanttekeningen kopieerde.
 - **Keuzes:** **geven** (`Astrolabium.Gegeven = 1`) of **weigeren** (`Astrolabium.Gegeven = 2`): de diefstal en het verhaal gaan door, maar zijn brief, jullie gesprek en HQ23 veranderen. Als Talora later vraagt hoe hij aan het instrument kwam, kun je eerlijk zijn, zwijgen of liegen. Liegen geeft -1 vertrouwen. **Dit blijft.**
 - **Zonder geweld/krachten:** gesprek en zoeken zijn genoeg. Met luisteren merk je dat Ruben telt, maar je kunt zijn volledige plan niet uit hem halen. Influisteren lukt niet tegen dit plan in. **Charme (optioneel, na haar terugkeer): CH05** bij Koen om GV13 te vermijden.
@@ -409,8 +409,8 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 
 ### HQ20 - Zonder herkomst
 - **Tijd/plek en voorwaarde:** begin november 2026; weg, K en **[NIEUW]** klein depot buiten de kaartrand. `Verhaal.HQ = 19`.
-- **Opdrachtgever/doel:** Talora en Sepideh willen bewijs en een veilige kopie. Jeremy volgt de kist om het astrolabium te vinden.
-- **Metgezel:** Talora leest de aantekeningen, zorgt voor veilige kopieën en geeft mensen de tijd om ze te lezen. Zij onderhandelt ook als Jeremy haar dat laat doen.
+- **Opdrachtgever/doel:** Talora en Sepideh willen bewijs en een veilige kopie. Hamani volgt de kist om het astrolabium te vinden.
+- **Metgezel:** Talora leest de aantekeningen, zorgt voor veilige kopieën en geeft mensen de tijd om ze te lezen. Zij onderhandelt ook als Hamani haar dat laat doen.
 - **Stappen:** 1) Spreek Tijn en volg zijn echte leveringen; hij is niet kwaadaardig. 2) Vergelijk vitrines en aktes. 3) Bereik Maud op basis van bewijs, met bluf of via een medewerker. 4) Vind het volledige bestand van de derde melding. 5) Leg opname, Talora's kopie en meetgegevens naast elkaar. Het resultaat: de sluitinstructies.
 - **Keuzes:** **samenwerking** met concrete teruggave (`Smokkel.Maud = 1`), **melden** bij bevoegde mensen (`Smokkel.Maud = 2`) of **ontsnapping** met alleen een kopie (`Smokkel.Maud = 3`). Niemand koopt of houdt gestolen erfgoed.
 - **Zonder geweld/krachten:** papieren, museum-/erfgoedcontact, medewerker en discrete uitweg. **Charme (optioneel): CH06** bij Felix; Maud doorziet het spel. Duwen is niet nodig. Een overname is hier uit voorzorg niet beschikbaar: er zijn camera's, veel ruis en iedereen heeft een eigen gesprek nodig.
@@ -422,43 +422,43 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 ### HQ21 - Twee borden
 - **Tijd/plek en voorwaarde:** 2026; Shokufehs keuken en Hattem. `Verhaal.HQ = 20`.
 - **Opdrachtgever/doel:** Shokufeh vraagt waarom haar dochter stierf. Ineke vraagt het hele team wat er met de gegevens moet gebeuren.
-- **Metgezel:** Talora krijgt in de keuken een eigen plek en luistert naar Shokufeh zonder een vervangdochter te worden. Ze bespreekt eventueel haar fout, en hoe zij naar Jeremy kijkt. **Haar gesprek kan nooit terug.**
-- **Stappen:** 1) Kies of je Shokufeh alles vertelt. 2) Laat haar kiezen wat ze nu wil weten. 3) Vraag Ineke wat openbaar kan of moet. 4) Talora vertelt als dat nog nodig is haar fout (`Talora.Getuigenis = 2`). 5) **R4:** Talora en Jeremy vertellen elkaar wat ze willen. Bij wederzijds ja volgen een liefdesverklaring, een eerste kus en een fade-out. Anders kiezen ze voor vriendschap. 6) Bekijk samen de instructies.
-- **Keuzes:** **Shokufeh alles vertellen** (`Shokufeh.Waarheid = 1`) of **zwijgen** (`Shokufeh.Waarheid = 2`). Bewijs **direct via Ineke** (`Bewijs.Openbaar = 1`), **via Shokufeh** (`Bewijs.Openbaar = 2`) of **achtergehouden door Jeremy** (`Bewijs.Openbaar = 3`). Jeremy en Talora volgen de regels uit §1. Hij kan zijn overname opbiechten (`Overname.Bekend = 1`). Een eerlijk gesprek over een fout kan haar vertrouwen met 1 herstellen. **Dit blijft.**
+- **Metgezel:** Talora krijgt in de keuken een eigen plek en luistert naar Shokufeh zonder een vervangdochter te worden. Ze bespreekt eventueel haar fout, en hoe zij naar Hamani kijkt. **Haar gesprek kan nooit terug.**
+- **Stappen:** 1) Kies of je Shokufeh alles vertelt. 2) Laat haar kiezen wat ze nu wil weten. 3) Vraag Ineke wat openbaar kan of moet. 4) Talora vertelt als dat nog nodig is haar fout (`Talora.Getuigenis = 2`). 5) **R4:** Talora en Hamani vertellen elkaar wat ze willen. Bij wederzijds ja volgen een liefdesverklaring, een eerste kus en een fade-out. Anders kiezen ze voor vriendschap. 6) Bekijk samen de instructies.
+- **Keuzes:** **Shokufeh alles vertellen** (`Shokufeh.Waarheid = 1`) of **zwijgen** (`Shokufeh.Waarheid = 2`). Bewijs **direct via Ineke** (`Bewijs.Openbaar = 1`), **via Shokufeh** (`Bewijs.Openbaar = 2`) of **achtergehouden door Hamani** (`Bewijs.Openbaar = 3`). Hamani en Talora volgen de regels uit §1. Hij kan zijn overname opbiechten (`Overname.Bekend = 1`). Een eerlijk gesprek over een fout kan haar vertrouwen met 1 herstellen. **Dit blijft.**
 - **Zonder geweld/krachten:** volledig. Romantiek vraagt geen actie, gift of statistiek en geeft hetzelfde aantal spelbeloningen als vriendschap. De zin "nee" krijgt geen boze straf.
 - **Dieren, wapens, gevechten:** geen.
-- **Beloning/feiten:** Shokufeh geeft Talora een boek met handgeschreven aantekeningen en Jeremy een ovenschaal. Het kan ook een briefje worden als hij weinig deelt. **`Talora.Band = 2`** bij wederzijdse liefde (nooit via charme of terugdraaien), anders **`Talora.Band = 1`** voor vriendschap, of **`Talora.Band = 0`** als het vertrouwen 0 is. `Verhaal.HQ = 21`.
+- **Beloning/feiten:** Shokufeh geeft Talora een boek met handgeschreven aantekeningen en Hamani een ovenschaal. Het kan ook een briefje worden als hij weinig deelt. **`Talora.Band = 2`** bij wederzijdse liefde (nooit via charme of terugdraaien), anders **`Talora.Band = 1`** voor vriendschap, of **`Talora.Band = 0`** als het vertrouwen 0 is. `Verhaal.HQ = 21`.
 - **Gevolgen:** 2026: onderzoek, rechtszaak of intern vervolg, afhankelijk van bewijs. 1535: geen instant verandering; jullie nemen alleen mee wat jullie opgeschreven of beleefd hebben.
 - **Falen:** Shokufeh stuurt je weg? Ineke helpt haar opnieuw contact te leggen. De juiste instructies blijven mogelijk. Talora gaat nooit tegen haar zin mee naar Hattem; zij kiest deze tocht zelf.
 
 ### HQ22 - Het natte land
 - **Tijd/plek en voorwaarde:** november 1535 en 2026; Hattem, school ❓, dijk, K en W. `Verhaal.HQ = 21`.
 - **Opdrachtgever/doel:** in beide tijden lekken dijken en waterplekken. Evert en Wil in Hattem en Yadgar en Sepideh in Shekaf zetten hun eigen teams klaar.
-- **Metgezel:** Talora regelt waar mensen eerst naartoe gaan. Zij kiest voor een spoor of opleiding in 2026, alleen als ze die met ZQ19 zelf mogelijk heeft gemaakt; anders kiest ze voor Shekaf. Haar keuze hangt niet af van Jeremy. **R5 Eigen leven:** hij mag verdrietig zijn, maar haar niet ompraten.
+- **Metgezel:** Talora regelt waar mensen eerst naartoe gaan. Zij kiest voor een spoor of opleiding in 2026, alleen als ze die met ZQ19 zelf mogelijk heeft gemaakt; anders kiest ze voor Shekaf. Haar keuze hangt niet af van Hamani. **R5 Eigen leven:** hij mag verdrietig zijn, maar haar niet ompraten.
 - **Stappen:** 1) Ontmoet de bestaande hulpgroepen. 2) Kies in beide regio's of je helpt om een steunpunt veilig te maken. 3) Verplaats mensen en verbind ze met voorraad. 4) Breng Banafsheh het volledige verhaal, of laat Yusof het voor haar optekenen. 5) Kijk of de extra hulp klaar is. 6) Open een veilige weg naar het Veerhuis.
 - **Keuzes:** **Hattem helpen voorbereiden** (`Steunpunt.Hattem = 1`) of overlaten (`Steunpunt.Hattem = 0`). Hetzelfde voor **Shekaf** (`Steunpunt.Shekaf = 1` of `Steunpunt.Shekaf = 0`). Als het nodig is, kunnen de andere bewoners dit zonder grote quest overnemen. Banafshehs belofte nakomen (`Banafsheh.Belofte = 2`) of later sturen (blijft 1). Talora zegt **1535** of **2026**: `Talora.Thuis = 1` of `Talora.Thuis = 2`.
 - **Zonder geweld/krachten:** zandzakken, schuiven, signaallampen, lokale kennis en wachten bieden voldoende steun. Een overname is niet nodig en brengt extra gevolgen.
 - **Dieren, wapens, gevechten:** GV15 tegen drie Braamlopers (dr:F08) als groeiende begroeiing uit de breuk; dr:Z01, dr:Z04 en dr:V22 in de buurt als aparte groepen. wp:S08 en gereedschap; breek de gezamenlijke wortel, niet elk lichaam.
-- **Beloning/feiten:** Talora geeft Jeremy een kopie van haar waarnemingen, **niet haar eigen werkboek**. Verder route, gereedschap en plannen voor een langere sluiting. `Verhaal.HQ = 22`.
+- **Beloning/feiten:** Talora geeft Hamani een kopie van haar waarnemingen, **niet haar eigen werkboek**. Verder route, gereedschap en plannen voor een langere sluiting. `Verhaal.HQ = 22`.
 - **Gevolgen:** 1535 en 2026: afhankelijk van bestaande keuzes zijn de ploegen anders samengesteld, maar ze lossen het zelf op. Einde 2 is alleen beschikbaar als beide steunpunten klaar zijn; mogelijke opties worden eerlijk getoond.
 - **Falen:** steunpunt niet klaar? De basisploeg kan mensen nog steeds veilig evacueren. Vóór je naar HQ23 gaat, mag je teruggaan om het ontbrekende steunpunt alsnog te helpen. Elk einde waarvoor je geen steunpunt nodig hebt, blijft open.
 
 ### HQ23 - Twee oevers
 - **Tijd/plek en voorwaarde:** 12 november 2026; Veerhuis bij Hattem, veerstoep als anker. `Verhaal.HQ = 22`.
 - **Opdrachtgever/doel:** stop Ruben vóór zijn venster een vaste knoop kapotmaakt en vraag Laleh wat zij wil.
-- **Metgezel:** Talora staat bij de lijnen, meet twee waterstanden en spreekt Ruben zelf aan. **R6:** zij geeft haar mening over het einde als Jeremy die vraagt, maar wil niet de reden voor zijn keuze zijn. Bij Ruben gebruikt ze geen charme. Zij helpt eerst mensen veilig te houden en kan **niet** het loslaten voor Jeremy doen. Als hij voor einde 4 kiest, trekt zij haar hand van de lijnen. Daarna gaat ze waarschuwen. Ze raakt niet gewond om het drama te vergroten.
+- **Metgezel:** Talora staat bij de lijnen, meet twee waterstanden en spreekt Ruben zelf aan. **R6:** zij geeft haar mening over het einde als Hamani die vraagt, maar wil niet de reden voor zijn keuze zijn. Bij Ruben gebruikt ze geen charme. Zij helpt eerst mensen veilig te houden en kan **niet** het loslaten voor Hamani doen. Als hij voor einde 4 kiest, trekt zij haar hand van de lijnen. Daarna gaat ze waarschuwen. Ze raakt niet gewond om het drama te vergroten.
 - **Stappen:** 1) Maak beide lijnen veilig. 2) Praat met Ruben; bewijs, vriendschap en Shokufehs waarheid kunnen helpen. 3) Overleef zijn sluitroute en open het venster. 4) Luister naar Laleh: zij kiest om door te tellen, ook als zij heel boos of bang is. 5) Kies wat je met Ruben doet. 6) Kies een einde met een duidelijke bevestiging. 7) Neem waar nodig afscheid.
 - **Keuzes:**
   - **Einde 1:** laat Laleh haar 41 tellen afmaken en laat daarna zelf los (`Einde.Keuze = 1`).
   - **Einde 2:** als beide steunpunten en de handleiding er zijn: laat Laleh afmaken, houd een jaar beperkt vast en laat stap voor stap los (`Einde.Keuze = 2`).
   - **Einde 3:** laat Laleh afmaken, stop Ruben, maar houd je eigen kant vast (`Einde.Keuze = 3`).
-  - **Einde 4:** wijk **na twee waarschuwingen** opzij en laat Ruben vóór tel 41 haar hendel losmaken (`Einde.Keuze = 4`). Jeremy en Ruben trekken Laleh **niet** naar zich toe. Ze kiest zelf om hulp te gaan bieden.
+  - **Einde 4:** wijk **na twee waarschuwingen** opzij en laat Ruben vóór tel 41 haar hendel losmaken (`Einde.Keuze = 4`). Hamani en Ruben trekken Laleh **niet** naar zich toe. Ze kiest zelf om hulp te gaan bieden.
 - **Ruben:** vraag hem om te stoppen en luister. Aanvaard zijn keuze: getuigen (`Ruben.Lot = 1`) of zwijgen (`Ruben.Lot = 2`). Een overname of brute sluiting zonder gesprek zorgt voor `Ruben.Lot = 3`. Bij einde 4 is het altijd `Ruben.Lot = 4`.
 - **Zonder geweld/krachten:** schakelaars veilig zetten, mensen aanspreken, bewijs, tijd geven. **Terugdraaien is niet beschikbaar.** De gevonden aanwijzingen en het gesprek zijn belangrijker dan een aanval.
 - **Dieren, wapens, gevechten:** GV16; geen dieren of wapens nodig. Beide lijnen zijn zichtbaar, en er is een rustige spelstand.
 - **Beloning/feiten:** een geloofwaardige afloop op basis van jouw keuzes. `Astrolabium.Houder = 3`; daarna één `Einde.Keuze` en één `Ruben.Lot`. `Verhaal.HQ = 23`.
 - **Gevolgen:** zie §11 in de verhaallijn. De breuk veroorzaakt niet plots een bevroren wereld. Elk einde verandert **beide tijden**.
-- **Falen:** hapert Jeremy of trekt Ruben het venster zelf te ver open? Je komt terug bij het laatste lijnpunt; keuzes daarvoor blijven. Eindigt een gesprek zonder oplossing, dan is zwijgen plus bewijs genoeg voor `Ruben.Lot = 2` en gaan beide eindes door. Je kunt nooit per ongeluk einde 4 starten.
+- **Falen:** hapert Hamani of trekt Ruben het venster zelf te ver open? Je komt terug bij het laatste lijnpunt; keuzes daarvoor blijven. Eindigt een gesprek zonder oplossing, dan is zwijgen plus bewijs genoeg voor `Ruben.Lot = 2` en gaan beide eindes door. Je kunt nooit per ongeluk einde 4 starten.
 
 ### HQ24 - Wat blijft
 - **Tijd/plek en voorwaarde:** direct daarna, of bij einde 2 één jaar later; Hattem 1535/2026 en Shekaf 1535/2026. `Verhaal.HQ = 23`.
@@ -488,7 +488,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 | ZQ10 | Te mooi voor de catalogus | 2026, K/museumhoek | HQ16 | Optioneel | 1 terugvragen, 2 onderzoeken, 3 verhaal in reparatiecursus |
 | ZQ11 | De gelezen regel | 1535, Hattem, school ❓ | HQ06 | Later | 1 voorlezen, 2 schrijven, 3 nog tijd nemen |
 | ZQ12 | De klok die niet had geluid | 1535, kerkplein/dijk | HQ05 | Optioneel | 1 gerust, 2 bericht, 3 eerlijke onzekerheid |
-| ZQ13 | Zestien seconden Jeremy | 2026, Hattem | HQ03 | Optioneel | 1 privé, 2 eigen uitleg, 3 archief met toestemming |
+| ZQ13 | Zestien seconden Hamani | 2026, Hattem | HQ03 | Optioneel | 1 privé, 2 eigen uitleg, 3 archief met toestemming |
 | ZQ14 | Het gat in de middag | 1535, Hattem of K | HQ06 + één extra overname | Optioneel | 1 bekend, 2 afstand, 3 later teruggekomen |
 | ZQ15 | Drie wolven, één kudde | 1535, N | HQ10 | Later | 1 weggelokt, 2 ander pad, 3 kudde verplaatst |
 | ZQ16 | Sporen die niemand verkoopt | 2026, kloof/N | HQ17 | Optioneel | 1 pad dicht, 2 publiek geïnformeerd, 3 route aangepast |
@@ -563,7 +563,7 @@ bij de andere quests.
 - **Start/plek/voorwaarde:** eerst 2026, archiefplek bij K; daarna 1535, K; na HQ16. Noor, Sepideh en Yusof vergelijken papieren. **De bestaande keuze `Shekaf.Akte` blijft vastliggen.**
 - **Stappen:** noteer welk papier of welke zin mist, zoek een getuige uit 1535, vraag wat zij mag laten bewaren en breng eerlijk verkregen notities terug.
 - **Keuzes/uitkomst:** **3:** de ontbrekende zin in één van de twee kopieën vinden (`ZQ09.Uitkomst = 1`). **1 of 2:** een getuigenis over lening of waterrecht bewaren (`ZQ09.Uitkomst = 2`). **0:** de herkomst van een vervalsing laten erkennen (`ZQ09.Uitkomst = 3`). Als iemand weigert, vraag je toestemming om alleen een beschrijving te maken; dat geeft dezelfde uitkomst. `Shekaf.Water` +1 één keer, omdat gebruik nu beter uit te leggen is (maximum 10).
-- **Krachten/anders:** kies hardop welk papier je meeneemt; neem niet zomaar iets mee. Alleen Jeremy kan steeds oversteken; Talora volgt **alleen met haar toestemming en de handregel**. Geen gevecht. **Beloning:** gedeelde kopie en gunst van Noor.
+- **Krachten/anders:** kies hardop welk papier je meeneemt; neem niet zomaar iets mee. Alleen Hamani kan steeds oversteken; Talora volgt **alleen met haar toestemming en de handregel**. Geen gevecht. **Beloning:** gedeelde kopie en gunst van Noor.
 - **Gevolgen/falen:** 1535: een extra getuige bewaart feiten; 2026: duidelijker wat bij de gekozen akte klopt. Papier weg? Gebruik echte herinneringen van meerdere mensen en zeg dat het een reconstructie is.
 
 ### ZQ10 - Te mooi voor de catalogus
@@ -577,7 +577,7 @@ bij de andere quests.
 - **Start/plek/voorwaarde:** 1535, school ❓, na HQ06. Katrijn, 19, wil een zelf bewaarde regel voorlezen, maar stottert. Geen magische genezing.
 - **Stappen:** vraag hoe zij geholpen wil worden, kies voorlezen/schrijven/pauze, laat anderen rustig luisteren.
 - **Keuzes/uitkomst:** `ZQ11.Uitkomst = 1` voor kleine groep lezen; `ZQ11.Uitkomst = 2` als briefje delen; `ZQ11.Uitkomst = 3` later zelf terugkomen. `School.Vertrouwen` +1 bij elke respectvolle keuze, één keer (maximum 3).
-- **Krachten/anders:** Jeremy luistert **niet** naar haar gedachten. Geen gevecht of wapens. **Beloning:** een zelfgeschreven regel om mee te nemen.
+- **Krachten/anders:** Hamani luistert **niet** naar haar gedachten. Geen gevecht of wapens. **Beloning:** een zelfgeschreven regel om mee te nemen.
 - **Gevolgen/falen:** 1535: meer mensen horen haar eigen stem; 2026: een regel in de schoolvitrine. Duwt de speler haar, dan stopt Evert het gesprek en kan de speler later excuses aanbieden.
 
 ### ZQ12 - De klok die niet had geluid
@@ -587,17 +587,17 @@ bij de andere quests.
 - **Krachten/anders:** eerlijke uitleg of gewone navraag werkt, en luisteren naar Jasper hoeft niet. Geen gevecht of religieuze vijand. **Beloning:** rustiger plein en lantaarnlicht.
 - **Gevolgen/falen:** 1535: minder of beter begrepen angst; 2026: oude notitie van het verkeerd verklaarde geluid. Een foute bewering maakt een gerucht groter; je kunt dit later corrigeren.
 
-### ZQ13 - Zestien seconden Jeremy
-- **Start/plek/voorwaarde:** 2026, Hattem, na HQ03. Anouk maakte een clip waarop Jeremy niet duidelijk ja zei.
-- **Stappen:** praat met Anouk, kies wat de clip mag laten zien, en overleg met Noor over wat Jeremy wil delen. Talora doet alleen mee na HQ16 en met **haar eigen toestemming**.
-- **Keuzes/uitkomst:** `ZQ13.Uitkomst = 1` clip privé; `ZQ13.Uitkomst = 2` nieuwe clip met Jeremy's uitleg; `ZQ13.Uitkomst = 3` zonder gezicht in het archief, **met toestemming**. `Getuige.Online2026` daalt met 1 bij alle drie (minimum 0).
+### ZQ13 - Zestien seconden Hamani
+- **Start/plek/voorwaarde:** 2026, Hattem, na HQ03. Anouk maakte een clip waarop Hamani niet duidelijk ja zei.
+- **Stappen:** praat met Anouk, kies wat de clip mag laten zien, en overleg met Noor over wat Hamani wil delen. Talora doet alleen mee na HQ16 en met **haar eigen toestemming**.
+- **Keuzes/uitkomst:** `ZQ13.Uitkomst = 1` clip privé; `ZQ13.Uitkomst = 2` nieuwe clip met Hamani's uitleg; `ZQ13.Uitkomst = 3` zonder gezicht in het archief, **met toestemming**. `Getuige.Online2026` daalt met 1 bij alle drie (minimum 0).
 - **Krachten/anders:** geen influisteren of telefoondiefstal; vraag vriendelijk, ook als het antwoord nee is. Geen gevecht. **Beloning:** perceptienotitie of contact met archief, geen fans als prijs.
 - **Gevolgen/falen:** 1535: later zijn perceptieregels anders; 2026: de online versie wordt duidelijker. Wijst Anouk alles af, dan mag je officieel vragen het te verwijderen. Daarna kan `Uitkomst = 1` volgen zonder dwang.
 
 ### ZQ14 - Het gat in de middag
 - **Start/plek/voorwaarde:** 1535, Hattem of K; alleen als `Overname.Aantal` na HQ06 nog een keer is gestegen, bij een **volwassene die daar nu veilig te spreken is**. De oefening met Evert telt niet als "extra" ongewilde overname. De quest verschijnt niet bij te weinig informatie.
 - **Stappen:** vind de betrokkene, vraag eerst of diegene erover wil praten, vertel of luister, kies een herstelvoorstel. De persoon beslist en mag wegblijven.
-- **Keuzes/uitkomst:** `ZQ14.Uitkomst = 1` Jeremy bekent en luistert; `ZQ14.Uitkomst = 2` hij houdt afstand op verzoek; `ZQ14.Uitkomst = 3` bij een later gesprek komt de persoon zelf terug. Een bekentenis zet `Overname.Bekend = 1` en geeft `Getuige.Hattem1535` **of** `Getuige.Shekaf1535` -1 (minimum 0), maar geen vergeving op bestelling.
+- **Keuzes/uitkomst:** `ZQ14.Uitkomst = 1` Hamani bekent en luistert; `ZQ14.Uitkomst = 2` hij houdt afstand op verzoek; `ZQ14.Uitkomst = 3` bij een later gesprek komt de persoon zelf terug. Een bekentenis zet `Overname.Bekend = 1` en geeft `Getuige.Hattem1535` **of** `Getuige.Shekaf1535` -1 (minimum 0), maar geen vergeving op bestelling.
 - **Krachten/anders:** geen nieuwe overname om te bewijzen hoe goed het was. Geen gevecht of dier. **Beloning:** een eerlijk gesprek, geen extra kracht.
 - **Gevolgen/falen:** 1535: iemand heeft meer controle over het eigen verhaal. 2026: een naamloos verslag over "missende tellen" als de persoon dat wil. Een weigering sluit andere quests niet af.
 
@@ -616,23 +616,23 @@ bij de andere quests.
 - **Gevolgen/falen:** 1535: in je notitieboek staat een luipaardspoor. 2026: gebied met bescherming en onzekerheid. Als een foto al online staat, vervaagt Hana het bord en waarschuwt Omid mensen zonder geheime plaats.
 
 ### ZQ17 - Wat hij dacht te horen
-- **Start/plek/voorwaarde:** 1535, K, na HQ14. Sohrab (30) verloor twee jaar geleden zijn baan, nadat hij Talora een archief liet zien. Hij vraagt **haar** om een gesprek, niet Jeremy. Als `Charme.Sohrab = 1`, is hij ook boos over HQ14.
-- **Stappen:** vraag of Jeremy welkom is; hoor wat Sohrab kwijt is en wat hij toen zelf koos; laat Talora zonder marktgezicht antwoorden; zoek een oplossing die **hij** wil.
-- **Keuzes/uitkomst:** `ZQ17.Uitkomst = 1` Talora vertelt openbaar wat zij deed en Yusof getuigt over zijn werk; `ZQ17.Uitkomst = 2` hij krijgt een eerlijk werkbewijs, maar wil afstand; `ZQ17.Uitkomst = 3` hij wil nu niet praten, en zij laat een bekentenis bij Mahrokh achter die hij zelf mag gebruiken. Jeremy kan advies geven, maar Talora spreekt zelf. Bij 1 of 2 wordt `Talora.Reputatie` 2 lager (minimum 0), bij 3 wordt die 1 lager.
+- **Start/plek/voorwaarde:** 1535, K, na HQ14. Sohrab (30) verloor twee jaar geleden zijn baan, nadat hij Talora een archief liet zien. Hij vraagt **haar** om een gesprek, niet Hamani. Als `Charme.Sohrab = 1`, is hij ook boos over HQ14.
+- **Stappen:** vraag of Hamani welkom is; hoor wat Sohrab kwijt is en wat hij toen zelf koos; laat Talora zonder marktgezicht antwoorden; zoek een oplossing die **hij** wil.
+- **Keuzes/uitkomst:** `ZQ17.Uitkomst = 1` Talora vertelt openbaar wat zij deed en Yusof getuigt over zijn werk; `ZQ17.Uitkomst = 2` hij krijgt een eerlijk werkbewijs, maar wil afstand; `ZQ17.Uitkomst = 3` hij wil nu niet praten, en zij laat een bekentenis bij Mahrokh achter die hij zelf mag gebruiken. Hamani kan advies geven, maar Talora spreekt zelf. Bij 1 of 2 wordt `Talora.Reputatie` 2 lager (minimum 0), bij 3 wordt die 1 lager.
 - **Krachten/anders:** geen charme, krachten of gevecht. dr:Z12 als sfeer. **Beloning:** een eerlijk getuigenis en een rustigere omgeving, geen vergeving op bestelling. Dezelfde beloning bij vriendschap en liefde.
-- **Gevolgen/falen:** 1535: Sohrab werkt weer, vertrekt met zijn werkbewijs of kiest later. 2026: Noor vindt zijn naam of de bekentenis in het archief. Praat Jeremy steeds voor Talora, dan vraagt Sohrab hem te wachten en gaat het gesprek verder.
+- **Gevolgen/falen:** 1535: Sohrab werkt weer, vertrekt met zijn werkbewijs of kiest later. 2026: Noor vindt zijn naam of de bekentenis in het archief. Praat Hamani steeds voor Talora, dan vraagt Sohrab hem te wachten en gaat het gesprek verder.
 
 ### ZQ18 - De kaart onder de kaart (Talora's lijn, deel 1)
 - **Start/plek/voorwaarde:** 1535, K, G en **[NIEUW]** kleine schachtplek, na HQ12. Talora vindt onder haar oude kaart de meetlijn waarmee ze haar fout verstopte. **Zij vertelt alleen wat ze zelf wil.**
 - **Stappen:** vergelijk kaartlagen, vraag Hasan wat **hij** wil terugkrijgen, spreek met Daryush en laat Talora beslissen over haar kaart. Je kunt niet alles met een krachtpuzzel oplossen.
-- **Keuzes/uitkomst:** `ZQ18.Uitkomst = 1` één versie met duidelijke correctie; `ZQ18.Uitkomst = 2` twee versies naast elkaar met uitleg; `ZQ18.Uitkomst = 3` Talora maakt een openbaar te bekijken kaart nadat Hasan akkoord is. Jeremy kan steunen of twijfels uitspreken, maar **zij tekent en kiest**.
+- **Keuzes/uitkomst:** `ZQ18.Uitkomst = 1` één versie met duidelijke correctie; `ZQ18.Uitkomst = 2` twee versies naast elkaar met uitleg; `ZQ18.Uitkomst = 3` Talora maakt een openbaar te bekijken kaart nadat Hasan akkoord is. Hamani kan steunen of twijfels uitspreken, maar **zij tekent en kiest**.
 - **Krachten/anders:** luisteren naar haar staat uit. Geen gevecht. wp:B01 en dr:V29 alleen als sfeer. **Beloning:** samenwerking, `Talora.Vertrouwen` +1 (maximum 4) en een nieuw meetpunt; ook bij vriendschap.
 - **Gevolgen/falen:** 1535: Hasan krijgt zijn werkplek of een publiek herstel terug; 2026: oude lagen tonen waarom veranderingen belangrijk waren. Als zij nog niet wil praten, stopt de quest **zonder verlies**. Ze pakt hem later weer op. Daryush hoeft geen excuses te aanvaarden om de quest af te ronden.
 
 ### ZQ19 - Een naam in de rand (Talora's lijn, deel 2)
 - **Start/plek/voorwaarde:** 1535 en 2026, K/archief, na HQ16 **en ZQ18**. In 2026 wordt haar kaart onder de naam van een oom bewaard. **Talora beslist wat er met haar werk gebeurt.**
 - **Stappen:** vergelijk met haar eigen meetpunt en papier, luister naar Noor, Sepideh en Yadgar, vraag waar zij haar werk wil bewaren en maak een correctie **die zij goedkeurt**. Alleen met haar toestemming volgt ze over de tijdgrens.
-- **Keuzes/uitkomst:** `ZQ19.Uitkomst = 1` archief krijgt haar naam terwijl zij haar werk thuis wil afmaken; `ZQ19.Uitkomst = 2` **zij** vindt in 2026 een opleiding en besluit daar verder te leren; `ZQ19.Uitkomst = 3` het originele papier blijft in Shekaf 1535 met een kopie voor het archief. Na een open gesprek laat Jeremy zien dat hij twee mogelijkheden kan ondersteunen, maar kiest **zij** één. `Talora.Vertrouwen` +1 (max. 4). In HQ22 kiest ze bij 2 **zelf 2026**; anders 1535.
+- **Keuzes/uitkomst:** `ZQ19.Uitkomst = 1` archief krijgt haar naam terwijl zij haar werk thuis wil afmaken; `ZQ19.Uitkomst = 2` **zij** vindt in 2026 een opleiding en besluit daar verder te leren; `ZQ19.Uitkomst = 3` het originele papier blijft in Shekaf 1535 met een kopie voor het archief. Na een open gesprek laat Hamani zien dat hij twee mogelijkheden kan ondersteunen, maar kiest **zij** één. `Talora.Vertrouwen` +1 (max. 4). In HQ22 kiest ze bij 2 **zelf 2026**; anders 1535.
 - **Krachten/anders:** lezen, bewijs en praten. Geen gevecht, dieren of geheime identiteit. **Beloning:** haar naam correct in een kaart en een kopie zoals zij wil. Geen romantiek nodig.
 - **Gevolgen/falen:** 1535: de gekozen kaart en kopieën blijven bewaard; 2026: een duidelijke naam, opleiding of herkomstbrief. Geeft iemand geen toestemming, dan kan ze een eigen beschrijving maken of het dossier sluiten. Als ze wegblijft, blijft `Talora.Thuis` in HQ22 gewoon 1.
 
@@ -641,7 +641,7 @@ bij de andere quests.
 - **Stappen:** kijk naar Lalehs lijst, kies een eenvoudig gerecht, vertel één fijne herinnering **alleen als Shokufeh daarom vraagt**. Talora kan haar eigen gerecht noemen zonder Laleh te vervangen.
 - **Keuzes/uitkomst:** `ZQ20.Uitkomst = 1` Shokufehs eigen aangepaste recept; `ZQ20.Uitkomst = 2` een boek met herinneringen dat **zij** bewaart; `ZQ20.Uitkomst = 3` het lege bord staat even op tafel en gaat dan terug in de kast.
 - **Krachten/anders:** niets nodig. Geen gevecht. **Beloning:** een kom soep, een persoonlijk verhaal en een leuke ruzie over hoe dik de plakken moeten zijn. Geen romantische druk.
-- **Gevolgen/falen:** 1535: nieuwe woorden in Jeremy's notitieboek; 2026: een grappig of stil stuk familiegeschiedenis. Brandt het eten aan, dan eet Shokufeh er alsnog een stukje van of haalt frietjes.
+- **Gevolgen/falen:** 1535: nieuwe woorden in Hamani's notitieboek; 2026: een grappig of stil stuk familiegeschiedenis. Brandt het eten aan, dan eet Shokufeh er alsnog een stukje van of haalt frietjes.
 
 ## 6. Wie is afhankelijk van wie?
 

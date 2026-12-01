@@ -165,7 +165,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
-- **Blok 1.3 begonnen:** `church_furniture.py` maakt vijf voorwerpen voor de kerk (gecontroleerd en geëxporteerd, nog niet in Unreal).
+- **Naam hoofdpersoon: Jeremy wordt Hamani** (gebruiker). Aangepast in verhaal, ontwerpen, onderzoek, roadmap, CLAUDE.md en
+  schrijversagent (1.042 plekken in 19 bestanden, nagerekend: alleen de naam veranderde). Daarna in WORLD.md de oude uitleg
+  bij de naam (Jeremias) vervangen. Dit logboek, oude besluiten en oude regels in STATUS/ROADMAP_DETAILS houden Jeremy. Modellen,
+  bestandsnamen en de uiterlijkcode `JeremyTest` (staat mogelijk in opgeslagen spellen) blijven gelijk.
+- **Dagelijkse blog** (gebruiker): regels van TikTok onderzocht, `Tools/Social/make_clip.py` en een proefvideo van 27 s.
+  Nog niets online gezet en geen account gemaakt; zie `docs/SOCIAL_MEDIA.md`.
+- **Blok 1.3:** `church_furniture.py` maakt vijf voorwerpen voor de kerk; ze staan op de testkaart (26/26 punten gelopen), nog niet in Hattem.
 - **Blok 1.2 klaar:** kerkgangers binnen, zeven zondagstests. Zweven na het laden en klem staan bij de kerkdeur opgelost. Een
   eerste vergelijking met het kerkhof (3 tegen 27/29) was fout omdat twee soorten meldingen door elkaar liepen; overgeteld.
 - **Schrijversagent** `ew-writer` (wens gebruiker, met politiek als zevende kennisgebied), onderzoek `VERHAAL_SCHRIJVEN.md`

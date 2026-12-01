@@ -1,6 +1,6 @@
 # Metgezel: Talora
 
-**Stand:** 2026-11-30. De gebruiker wil een beeldschone metgezel uit de streek, die met Jeremy op pad gaat. **Gekozen door de gebruiker:** de naam
+**Stand:** 2026-11-30. De gebruiker wil een beeldschone metgezel uit de streek, die met Hamani op pad gaat. **Gekozen door de gebruiker:** de naam
 Talora, romantiek, haar charme (zie §1) en MetaHuman. De rest is een **voorstel**. Haar verhaal en quests komen in `docs/design/verhaal/`; dit document gaat vooral over haar
 uiterlijk en de grenzen. Nog niets gebouwd. ❓ = keuze van de gebruiker.
 
@@ -12,9 +12,9 @@ uiterlijk en de grenzen. Nog niets gebouwd. ❓ = keuze van de gebruiker.
 - Waterwegkenner, kaartenmaakster en gids uit een familie van waterbeheerders. Goed met de boog. Geen krachten.
 - Slim, nieuwsgierig, droge humor, koppig. Ze vertrouwt haar eigen kaarten soms te veel. Ze heeft een eigen doel en
   maakt eigen keuzes. Geen prinses, uitverkorene, prijs of slachtoffer dat steeds gered moet worden.
-- Jeremy leest haar gedachten niet en neemt haar niet over zonder toestemming.
+- Hamani leest haar gedachten niet en neemt haar niet over zonder toestemming.
 - **Charme (keuze gebruiker):** ze gebruikt haar charme en sensualiteit om mannen te verleiden, zodat ze doen wat zij
-  wil. **Tegen Jeremy is ze oprecht.** Uitwerking (voorstel): flirten, bluffen, afleiden en onderhandelen; een eigen
+  wil. **Tegen Hamani is ze oprecht.** Uitwerking (voorstel): flirten, bluffen, afleiden en onderhandelen; een eigen
   keuze en vaardigheid, geen magie en niet haar enige talent. Het werkt niet bij iedereen, kan mislukken en heeft
   gevolgen. Alleen bij volwassenen; geen dwang, seks als betaling of expliciete scènes. Er is altijd een andere route.
 - **Romantiek: ja (keuze gebruiker).** Uitwerking (voorstel): langzaam en wederzijds, met echte keuzes; intieme momenten
@@ -84,7 +84,7 @@ verfijnd tot **B10** (`docs/lookdev/talora_b10_sheet.jpg`; nog niet in het spel)
 - Andere mensen in Shekaf zijn ook mooi, op verschillende manieren, leeftijden en met verschillende huidtinten.
 - Geen escortmissie: ze redt zichzelf, houdt het tempo bij en loopt niet in de weg. Ze wijst routes, leidt af en
   gebruikt haar boog. Een missie kan nooit vastlopen doordat zij vastzit.
-- Na terugdraaien herinnert alleen Jeremy zich wat er gebeurde. Liegen over een teruggedraaid gesprek heeft gevolgen.
+- Na terugdraaien herinnert alleen Hamani zich wat er gebeurde. Liegen over een teruggedraaid gesprek heeft gevolgen.
   Romantische keuzes mag je niet eindeloos opnieuw proberen met het astrolabium: vertrouwensmomenten liggen vast.
 
 ## 6. Maken (later)

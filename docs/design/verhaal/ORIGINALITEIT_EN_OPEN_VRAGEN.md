@@ -22,7 +22,7 @@ als feit gebruikt.
 | **Prince of Persia: The Sands of Time** (2010, Mike Newell) | Een dolk draait de tijd terug; een oom wil zijn verleden veranderen om koning te worden; aan het eind is alles teruggedraaid | Terugdraaien in een Perzische omgeving is een **bekend** concept, dus wees voorzichtig | Geen dolk maar een werkinstrument; maar ~8 s; grote keuzes draaien **niet** terug; geen koningshuis; einde zonder reset | Tijddolk, zandloper, tijdzand, prinsen, vizier of oom die naar de troon grijpt, heilige stad, prinses als bewaker |
 | **Aladdin** (1992, Musker en Clements) | Een vizier zoekt een wonderlamp; een straatjongen doet zich voor als prins; een prinses wil vrij zijn | Een levendige markt en humor | Een bazaar met **vaklieden die gewoon werken**: sarraf, smid, bakker. Humor komt uit beroepen en ruzies | Wonderlamp, geest, vliegend tapijt, prinses, slechte vizier, dief met een geheime identiteit |
 | **Dune** (2021, Denis Villeneuve) | Woestijnplaneet; spice; zandwormen; de Fremen nemen de held op; gefilmd o.a. in Wadi Rum | Water als macht; de omgeving bepaalt de cultuur | De waterorde van Shekaf: bron, zeven deuren, qanat, waterakte, kassen. **Gewone mensen** in 1535 | Woestijnvolk dat een uitverkorene volgt, visioenen van de toekomst, reuzenwormen, waterkleding, een messias |
-| **Theeb** (2014, Naji Abu Nowar) | Een bedoeïenenjongen gidst in 1916 een Britse officier; overvallers; hij overleeft alleen | De reis gezien door iemand van daar; rovers met eigen redenen | Nazdar, Zara en Talora kennen de route beter dan Jeremy. De rovers hebben **verschillende** achtergronden | Kind als gids in gevaar, wraakverhaal, Britse officier |
+| **Theeb** (2014, Naji Abu Nowar) | Een bedoeïenenjongen gidst in 1916 een Britse officier; overvallers; hij overleeft alleen | De reis gezien door iemand van daar; rovers met eigen redenen | Nazdar, Zara en Talora kennen de route beter dan Hamani. De rovers hebben **verschillende** achtergronden | Kind als gids in gevaar, wraakverhaal, Britse officier |
 | **A Time for Drunken Horses** (2000, Bahman Ghobadi) | Koerdische kinderen smokkelen in de winter met muildieren over de grens | Grensland, armoede en kou; werk met dieren | De muildieren en karavaanmensen zijn arbeiders met loon en schulden (ZQ07, GV04) | Kinderen die werken of smokkelen, gedrogeerde dieren |
 | **The Wind Will Carry Us** (1999, Abbas Kiarostami) | Mensen uit de stad wachten in een Koerdisch dorp op iets wat ze willen filmen; bereik alleen op een heuvel | Geduld; een buitenstaander die moet leren wachten en niet alles mag vastleggen | 2026: filmen zonder toestemming heeft gevolgen (ZQ13, ZQ16, Getuigensysteem) | Een filmmaker als hoofdpersoon, de heuvel met telefoonbereik, het wachten op een begrafenis |
 
@@ -36,7 +36,7 @@ uitdrukkelijk. Die beelden vermijden we toch, omdat ze algemeen bekend zijn.
 ### 2.1 Gelijkenis met games (ook buiten deze omgeving)
 | Game (gelezen) | Overeenkomst met ons | Risico | Wat we deden |
 |---|---|---|---|
-| **Quantum Break** (2016, Remedy): een experiment met een beste vriend; de vriend wordt de tegenstander; een "breuk" in de tijd; de held redt zijn broer met een tijdmachine en doodt zijn vriend | Experiment in 2026, collega als schurk, "breuk" | **Middel-hoog.** De basis is door de gebruiker gekozen (`KRACHTEN_EN_REGIO.md` §5) | Jeremy is **niet** de onderzoeker en komt uit 1535. Ruben heeft **geen krachten** en geen bedrijf. De tijd bevriest niet; er zijn geen "haperingen" met vijanden. Niemand reist om een broer te redden; het slachtoffer **zegt zelf nee**. De held doodt de schurk **niet**. Advies: noem de breuk in het Engels niet "fracture" ❓ |
+| **Quantum Break** (2016, Remedy): een experiment met een beste vriend; de vriend wordt de tegenstander; een "breuk" in de tijd; de held redt zijn broer met een tijdmachine en doodt zijn vriend | Experiment in 2026, collega als schurk, "breuk" | **Middel-hoog.** De basis is door de gebruiker gekozen (`KRACHTEN_EN_REGIO.md` §5) | Hamani is **niet** de onderzoeker en komt uit 1535. Ruben heeft **geen krachten** en geen bedrijf. De tijd bevriest niet; er zijn geen "haperingen" met vijanden. Niemand reist om een broer te redden; het slachtoffer **zegt zelf nee**. De held doodt de schurk **niet**. Advies: noem de breuk in het Engels niet "fracture" ❓ |
 | **Life is Strange** (2015, Dontnod): terugdraaien; eindkeuze tussen één persoon en een stad | Terugdraaien met gevolgen; einde 4 is "Laleh leeft, de breuk blijft" | **Middel** | De keuze ligt bij **Laleh**, niet bij de speler. In einde 4 neem je haar keuze niet over, maar stap je opzij, en zij loopt zelf door. Terugdraaien is kort en vrijwel nooit nodig. Liefdesscènes draaien niet terug |
 | **Steins;Gate** (2009): berichten naar het verleden; iemand moet gered worden; meerdere wereldlijnen | Iemand redden ontrafelt de wereld | Laag | Geen wereldlijnen. Er is één lijn met **vaste knopen**; geen geheime truc om iedereen te redden |
 | **Dishonored 2** (2016, Arkane): bezetten van mensen; tijdsapparaat in de Clockwork Mansion | Overnemen; twee tijden op één plek | Laag | Overnemen is ingrijpend en zichtbaar en heeft gevolgen (geheugengat, ZQ14, getuigen). Geen bezetting van dieren of lijken. GV03 is een overstromingsscène met twee dijken, geen wissel tussen tijden |
@@ -46,7 +46,7 @@ uitdrukkelijk. Die beelden vermijden we toch, omdat ze algemeen bekend zijn.
 | Onderdeel | Te dichtbij? | Wat er aangepast is |
 |---|---|---|
 | HQ01 touw en golf | Nee | Eigen beeld: veer, touw, 41 tellen |
-| HQ03 eerste keer 2026 | Algemeen genre (vreemdeling in de toekomst) | Humor uit Jeremy's nauwkeurigheid, niet uit domheid |
+| HQ03 eerste keer 2026 | Algemeen genre (vreemdeling in de toekomst) | Humor uit Hamani's nauwkeurigheid, niet uit domheid |
 | HQ07 familieverhaal en tulp | Nee | Tulp is gewoon en elk jaar nieuw; geen magisch voorwerp |
 | HQ10 bandietenkamp | Lijkt op de opzet in `KRACHTEN_EN_REGIO.md` §4 | De gids redt zichzelf; wij volgen **haar** plan |
 | HQ12 graf G | Risico op een Indiana Jones-graf | **Aangepast:** geen lichtstraal, kaartenkamer, vallen of schat. Alleen meetkrassen en een droge notitie over verhuizen |
@@ -61,14 +61,14 @@ uitdrukkelijk. Die beelden vermijden we toch, omdat ze algemeen bekend zijn.
 ### 2.3 Talora vergeleken met bekende metgezellen en verleidsters
 | Personage (gelezen) | Wat het is | Gelijkenis met Talora | Wat we deden |
 |---|---|---|---|
-| **Farah** (Prince of Persia: Sands of Time, 2003) | Prinses, boogschutter, metgezel; liefde; na het terugdraaien weet zij niets meer en de held bewijst het met een geheim woord | **Boog + terugdraaien + romantiek** | Geen prinses. De boog is bijzaak; haar vak is water en kaarten. **Geen geheim woord**: het draaiboek wordt pas ná het terugdraaien geschreven en Jeremy mag gewiste kennis niet gebruiken. Ze raakt nooit Jeremy en hoeft niet te worden beschermd |
+| **Farah** (Prince of Persia: Sands of Time, 2003) | Prinses, boogschutter, metgezel; liefde; na het terugdraaien weet zij niets meer en de held bewijst het met een geheim woord | **Boog + terugdraaien + romantiek** | Geen prinses. De boog is bijzaak; haar vak is water en kaarten. **Geen geheim woord**: het draaiboek wordt pas ná het terugdraaien geschreven en Hamani mag gewiste kennis niet gebruiken. Ze raakt nooit Hamani en hoeft niet te worden beschermd |
 | **Elika** (Prince of Persia, 2008) | Prinses met lichtkrachten die de speler redt; offert zich op; wordt weer tot leven gebracht | Vaste vrouwelijke metgezel | Geen krachten, ze redt de speler niet automatisch, ze offert zich niet op en sterft niet |
 | **Tamina** (Prince of Persia-film, 2010) | Prinses en bewaakster van een heilige dolk | - | Geen bewaakster, geen dolk, geen heilige stad |
 | **Kaileena** (Prince of Persia: Warrior Within) | Lijkt een dienares, blijkt de keizerin van de tijd en werkt hem tegen | Verborgen kant | Talora's "geheim" is een meetfout, **geen** verborgen identiteit. Geen verraad |
 | **Jasmine** (Aladdin, 1992) | Prinses die wil kiezen met wie ze trouwt | Eigen wil | Talora's wil gaat over werk, naam en woonplaats, niet over trouwen |
 | **Evelyn** (The Mummy, 1999) | Bibliothecaresse; vaak in gevaar | Geleerde vrouw | Geen ontvoering of offer; ze trekt zich zelf terug |
-| **Chani** (Dune) | Gids uit een woestijnvolk; geliefde van de uitverkorene | Lokale gids + liefde | Jeremy is **geen** uitverkorene; Talora vertegenwoordigt geen volk en kiest haar eigen tijd. *(Artikel niet geopend; algemeen bekend)* |
-| **Milady de Winter** (Dumas) | Spionne die verleidt om moord en verraad te regelen | Verleiden met een doel | Talora verleidt alleen om toegang of uitstel, nooit tegen een leven. Ze verraadt Jeremy niet, staat er zelf voor in (ZQ17) en krijgt geen straf als moraal |
+| **Chani** (Dune) | Gids uit een woestijnvolk; geliefde van de uitverkorene | Lokale gids + liefde | Hamani is **geen** uitverkorene; Talora vertegenwoordigt geen volk en kiest haar eigen tijd. *(Artikel niet geopend; algemeen bekend)* |
+| **Milady de Winter** (Dumas) | Spionne die verleidt om moord en verraad te regelen | Verleiden met een doel | Talora verleidt alleen om toegang of uitstel, nooit tegen een leven. Ze verraadt Hamani niet, staat er zelf voor in (ZQ17) en krijgt geen straf als moraal |
 | **Elsa Schneider** (Last Crusade) | Doet zich voor als geliefde en blijkt bij de vijand te horen | Twijfel of de liefde echt is | De twijfel wordt bewust opgeroepen (HQ11), maar beantwoord met **daden**: de kaart (HQ12), de waarheid tegen Yadgar (HQ13), haar bekentenis (HQ14/21) en het geweigerde aanbod (HQ19) |
 | **Catwoman** | Dievegge en femme fatale; liefde en haat met de held | Flirten als wapen | Geen dievegge; haar charme is een sociale vaardigheid met grenzen en een prijs |
 | **Isabela** (Dragon Age II) | Flirterige piratin; verdwijnt met een relikwie, komt soms terug | Flirt + relikwie | Talora neemt **niets** mee en vertrekt niet stiekem. Het relikwie wordt door Ruben gestolen |
@@ -171,7 +171,7 @@ Bronnen met de labels [Z], [F] of [S] in de onderzoeksbestanden zijn in deze ver
 | 5 | De relatiekeuze is besloten (ja). Hoe ver gaat intimiteit? | Hooguit een kus op beeld, verder een fade-out. Geen naakt |
 | 6 | Charme: welke vorm van spel? | Drie aanpakken (gesprek/bluf/afleiding), zonder gokken, met zichtbare kans en een andere route. Eerst testen bij twee charmesituaties (CH01, CH06) |
 | 7 | Einde 4 houden? | **Ja**, met twee bevestigingen. Het laat zien wat er gebeurt als je iemands keuze laat overschrijven |
-| 8 | Welke tijd kiest Jeremy standaard aan het eind? | Geen standaard: speler kiest. Talora kiest zelf (`ZQ19`) |
+| 8 | Welke tijd kiest Hamani standaard aan het eind? | Geen standaard: speler kiest. Talora kiest zelf (`ZQ19`) |
 | 9 | Komt de verticale slice met de school? | Nee. HQ01-HQ05 zonder school, metgezel of Shekaf |
 | 10 | Kleine nieuwe plekken (afdak bij W, schachtplek, oude bak, machinekamer, depot, boogplek) | Toevoegen als losse kleine ruimtes na het blokmodel van 500 x 500 m |
 | 11 | Ligging en hoogte van Shekaf | Zagros-rand, op ongeveer 1500 m (advies uit het onderzoek, nog te beslissen) |
@@ -180,7 +180,7 @@ Bronnen met de labels [Z], [F] of [S] in de onderzoeksbestanden zijn in deze ver
 | 14 | Slavernij in het eerste gebied? | **Nee**; later alleen als zelfstandig, onderzocht verhaal |
 | 15 | Een fantasy-luchtkoker in Shekaf? | Eén, klein, buiten de skyline |
 | 16 | Welke Lego Indiana Jones-locatie bedoelde de gebruiker? | Niet meer nodig (2026-12-01): avontuur met bandieten, alleen als sfeer. Geen scènes, personages of vormgeving overnemen |
-| 17 | Familie en beroep van Jeremy's ouders | Open laten tot na de slice. Het script gebruikt het niet |
+| 17 | Familie en beroep van Hamani's ouders | Open laten tot na de slice. Het script gebruikt het niet |
 | 18 | Mirza Taleb hernoemen? | Optioneel naar "Taleb Qazvini" |
 | 19 | Engelse naam voor de breuk | Niet "fracture" (te dicht bij Quantum Break); voorstel "the Rift" of "the Seam" |
 | 20 | Vast verschil van 491 jaar, zonder kalenderomrekening | Houden; in een codex één zin uitleg |

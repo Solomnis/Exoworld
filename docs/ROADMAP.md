@@ -11,7 +11,7 @@
 |---|---|---|---|
 | **1** | **De kerk van Hattem** | Hattem 1535 | **NU** |
 | **2** | **Eerste stuk karavaanland** | Karavaanland 1535 | **Hierna** |
-| **3** | Jeremy's krachten (proef) | Testkaart | Daarna |
+| **3** | Hamani's krachten (proef) | Testkaart | Daarna |
 | **4** | De breuk en een eerste stukje 2026 | Hattem 1535 ↔ 2026 | Later |
 | **5** | Spelbasis: gevechten, keuzes en quests | Beide streken | Later |
 | **6** | **Eerste speelbare deel (M7)**: HQ01-HQ05, 30-60 minuten | Hattem | Later |
@@ -48,7 +48,7 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 - [x] **1.1 Echt geplaatst in Hattem (2026-12-01)**, met back-up; verder is geen bestaand kaartbestand veranderd; speler
       (20/20 punten) en linkerdeur met E werken. 1440p, 12 uur, een meting per plek: buiten 58 fps (1% laag 51, piek 6065 MiB), binnen 60 fps (1% laag 53, piek 6167 MiB)
 - [x] **1.2 Kerkgangers naar binnen** *(klaar 2026-12-01)*: 22 NPC's op eigen plekken, aankomen en weggaan getest (`docs/lookdev/kerkgangers_binnen.jpg`)
-- [ ] **1.3 Inrichting en licht** *(bezig: voorwerpen gemaakt, nog niet in Unreal)*: hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
+- [ ] **1.3 Inrichting en licht** *(bezig: staat op de testkaart, nog niet in Hattem)*: hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
 - [ ] **1.4 Priester en mis:** eerst een achtergrond voor priester en koster (niveau B); eigen kleding, korte mis met klok en knielen (de metselaar komt nu na het begin van de dienst aan: oplossen), mensen praten zacht voor en na de mis
 - [ ] **1.5 Subtiele hints** over het verhaal (`docs/design/verhaal/KERK_HINTS.md`); wat de breuk nodig heeft, volgt in blok 4
 
@@ -71,7 +71,7 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
 - [ ] **2.6 Mensen en culturen:** eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
-- [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Jeremy**
+- [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
 - [ ] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
@@ -80,17 +80,17 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       routes door de kloof. Rovers hebben verschillende achtergronden en redenen. De gevechten zelf komen in blok 5
 - [ ] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
 
-**Klaar als:** Jeremy een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
+**Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
 leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
 
-## Blok 3 — Jeremy's krachten (proef op een testkaart)
+## Blok 3 — Hamani's krachten (proef op een testkaart)
 *Details: fase 6. Ontwerp: `docs/design/KRACHTEN_EN_REGIO.md`.*
 
 - [ ] **3.1 Gedachtenkracht:** luisteren, influisteren, duwen en trekken; energiemeter die door oefenen langer meegaat
 - [ ] **3.2 Mensen overnemen:** starten binnen 15 m en doorspringen; nooit dieren, kinderen of Talora. Bewakers elkaar
       laten aanvallen volgt in blok 5. Afstand tijdens het overnemen ❓
 - [ ] **3.3 Tijd terugdraaien:** eerst de speler, dan voorwerpen, dan één NPC (~8 s ❓); meten. In het verhaal krijgt
-      Jeremy dit pas met het **breukastrolabium** (blok 7)
+      Hamani dit pas met het **breukastrolabium** (blok 7)
 
 **Klaar als:** luisteren, influisteren, duwen en trekken, overnemen en de proef met terugdraaien los van elkaar werken
 en goed voelen. Deze onderdelen blijven ook na laden goed werken.
@@ -109,7 +109,7 @@ en goed voelen. Deze onderdelen blijven ook na laden goed werken.
 
 - [ ] **5.1** Gesprekken met echte keuzes, een questsysteem en NPC's die onthouden wat ze zien
 - [ ] **5.2** Gevechten en tegenstanders; ook sluipen, praten en vluchten. Bewakers met de krachten tegen elkaar inzetten
-- [ ] **5.3** Vaardigheden, reputatie en de kennis die Jeremy opdoet
+- [ ] **5.3** Vaardigheden, reputatie en de kennis die Hamani opdoet
 - [ ] **5.4** Kleine test in het karavaanland: één opdracht met minstens twee manieren om hem op te lossen
 
 **Klaar als:** één korte opdracht van begin tot eind speelbaar is, met gevolgen die na het laden blijven.
@@ -166,7 +166,7 @@ mensen en cultuur → quests → meten.
 
 | Idee ❓ | Waarom het bij ons verhaal kan passen |
 |---|---|
-| **Venetië** groter maken | Haven en handel; Jeremy komt er al langs in HQ08 |
+| **Venetië** groter maken | Haven en handel; Hamani komt er al langs in HQ08 |
 | **Aleppo** groter maken | Karavaansteden en veel handelaren; Salim komt ervandaan |
 | **Zwolle** | Al deel van onze setting, dicht bij Hattem; 1535 en 2026 op dezelfde plek |
 | **Noord-Afrika (rond Tunis)** | Karel V, ook heer van Overijssel, verovert Tunis in 1535 |
@@ -188,9 +188,10 @@ mensen en cultuur → quests → meten.
 | Onderdeel | Hoe |
 |---|---|
 | **Feedback van de gebruiker** (`ew.Shot`) | Echt storende fouten meteen; de rest naar "Verfijnen" in Details |
-| **Jeremy en Talora** | Gezichten zijn klaar voor gebruik; kleding en haar in blok 2, daarna per blok verfijnen |
+| **Hamani en Talora** | Gezichten zijn klaar voor gebruik; kleding en haar in blok 2, daarna per blok verfijnen |
 | **Achtergrond van mensen** | Wens gebruiker (2026-12-01): iedereen met een rol krijgt vóór zijn of haar quest een complete achtergrond (`docs/design/ACHTERGROND_PERSONAGES.md`; onderzoek `docs/research/WAT_VORMT_EEN_MENS.md`) |
 | **Verhaal en script** | Wens gebruiker (2026-12-01): schrijversagent `ew-writer` herziet het script in `SCRIPT_V2.md`, per akte. Het huidige script blijft gelden tot de gebruiker kiest |
+| **Dagelijkse blog** | Wens gebruiker (2026-12-01): korte TikTok-video's. **Het spel gaat voor:** hooguit één per dag, ~10 minuten, gratis en alleen met nieuws. Claude maakt de video, de gebruiker plaatst hem (`docs/SOCIAL_MEDIA.md`) |
 | **NPC's** | Gedrag, gesprekken en animaties groeien mee met het blok dat ze nodig heeft |
 | **Geluid, UI en prestaties** | Per blok het nodige; de grote afronding in blok 6 en 11 (Details, fase 8-10) |
 

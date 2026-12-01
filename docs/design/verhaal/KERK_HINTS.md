@@ -11,7 +11,7 @@ mist, mist niets wat nodig is. De hints gaan over **vasthouden en loslaten, klei
 ## Regels
 1. **Gewone dingen.** De hint zit in een touw, lekwater, zonlicht of een schrift. Nooit in het altaar, de doopvont, de
    hostie, wijwater, beelden, gebeden of de mis. Geloof is geen puzzel, vloek of bron van magie.
-2. **Geen voorspelling.** Niemand heeft Jeremy uitgekozen. Dus geen profetie, oude afbeelding van hem of geheim genootschap.
+2. **Geen voorspelling.** Niemand heeft Hamani uitgekozen. Dus geen profetie, oude afbeelding van hem of geheim genootschap.
 3. **Breukeffecten pas vanaf 12 maart 1535.** Wat ouder is, heeft een gewone oorzaak en lijkt alleen op iets uit het verhaal.
 4. **Niemand anders onthoudt een terugdraai.** NPC's zeggen dus nooit "dit heb ik al eens meegemaakt".
 5. **Het astrolabium en de splinter zijn er niet.** De kerk is geen anker en je kunt hier niet oversteken.
@@ -24,7 +24,7 @@ mist, mist niets wat nodig is. De hints gaan over **vasthouden en loslaten, klei
 ## De hints
 | # | Wat je ziet of hoort | Vanaf | Wat het later betekent |
 |---|---|---|---|
-| **1. Het klokkentouw** | Versleten touw. Koster: *"Rustig meegeven. Laat je te vroeg los, dan slaat het touw door."* Geen magie | HQ02 | Jeremy hield het meertouw vast; het uiteinde dat doorschoot; aan het einde moet hij loslaten |
+| **1. Het klokkentouw** | Versleten touw. Koster: *"Rustig meegeven. Laat je te vroeg los, dan slaat het touw door."* Geen magie | HQ02 | Hamani hield het meertouw vast; het uiteinde dat doorschoot; aan het einde moet hij loslaten |
 | **2. Eenenveertig** | In het schrift van de koster, bij de voorraad: *"Kaarseindjes voor de lantaarn: 41."* Hij zegt er niets over | HQ02 | Lalehs 41 tellen. Het is toeval; niemand in de kerk weet ervan |
 | **3. De druppel** | Regenwater lekt in een gewone emmer onder de toren. Heel soms gaat één druppel een handbreedte **omhoog** en valt dan opnieuw. Niemand anders ziet het | HQ05 | Eerste beeld van terugdraaien; het lijkt op de waterkom die soms "dubbel" vol liep |
 | **4. De zonnestreep** | De koster trok vroeger een streep naast een pijler waar de zon 's middags op viel. Nu valt het licht er net naast. *"Het raam is hersteld. De streep klopte. Het raam niet meer."* Gewone oorzaak | HQ02 | Een oude maat naast het licht van nu: oefent het kijken voor Behruz' oude strepen bij de sterren (HQ13). De oorzaak is daar anders |
@@ -40,7 +40,7 @@ koster die ernaar leert kijken (5), en pas laat in het verhaal het stof (6).
   `ZQ12.Uitkomst`; is ZQ12 niet gespeeld, dan is er alleen een gewone bladzijde over de streep.
 - Het schrift, de streep en het bordje zijn **verzonnen** en geen echte vondsten uit de kerk van Hattem.
 
-## Jeremy's reactie
+## Hamani's reactie
 Hooguit één korte gedachte per hint, alleen de eerste keer en alleen als de speler er echt naar kijkt:
 - Druppel: *"...Viel die nou omhoog?"*
 - Zonnestreep: *"Net ernaast."*

@@ -9,14 +9,14 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
 - **De basis is sterk.** Het touw, de 41 tellen, het instrument aan de spijker en Lalehs eigen keuze horen echt bij Exoworld.
 - **Grootste probleem: de finale past niet in de tijd.** Laleh zegt 362 tot 406 woorden in 41 tellen. Dat kan niet, ook
   niet als ze heel snel praat. Daarvoor moet het gesprek korter en moet jij een tijdregel kiezen (§7, voorstel 1).
-- **Een paar gebeurtenissen kloppen nog niet.** Zo praten Ruben en Talora uitgebreid zonder de vertaling van Jeremy, en
+- **Een paar gebeurtenissen kloppen nog niet.** Zo praten Ruben en Talora uitgebreid zonder de vertaling van Hamani, en
   duikt Maud op zonder dat je weet hoe Ruben haar kent.
-- **Jeremy belooft om reisgenoten niet te beluisteren**, maar hoort daarna toch gedachten van Nazdar en Ruben.
+- **Hamani belooft om reisgenoten niet te beluisteren**, maar hoort daarna toch gedachten van Nazdar en Ruben.
 - **Veel mensen praten even slim.** Scènes eindigen te vaak met een mooie zin of met uitleg over wat goed is.
 - **Lalehs humor moet blijven.** Er komen alleen te veel grappen vlak na haar angst.
 - **Politiek** (jouw aanvulling) zit nu in een brief uit Zwolle, de schout, de raad en een weg die door de oorlog dicht is.
   In akte 3 zie je wie water en wie loon mist. Elke akte kost iemand iets. Later volgen data en aansprakelijkheid.
-- **HQ01-HQ15 zijn herschreven.** Je ziet wat Jeremy wil, waarom hij gaat en wat het verstaan hem geeft. In HQ07 kun je het
+- **HQ01-HQ15 zijn herschreven.** Je ziet wat Hamani wil, waarom hij gaat en wat het verstaan hem geeft. In HQ07 kun je het
   bewijs zelf controleren. Talora heeft het soms mis en haar vertrek kost haar iets. De keuzes en hun gevolgen zijn niet
   veranderd. Details staan in §9.
 - **Elf zijquests zijn herschreven**, met een duidelijker probleem en meer om te ontdekken. Sommige slotscènes lezen nog
@@ -36,7 +36,7 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
 | **Het ding aan de spijker.** Mensen gebruiken het, dus meenemen kost hun iets | S-HQ13 |
 | **De soep van Daryush.** Talora zorgt voor hem om iets niet te hoeven zeggen. Dat is menselijk en pijnlijk | S-HQ14-4, ZQ18 |
 | **Talora herkent haar schachten** op een satellietkaart, niet als domme bezoeker maar als vakvrouw | S-HQ16-1 |
-| **Ruben redt Jeremy echt.** Dat maakt zijn verraad moeilijker | S-HQ18-3 |
+| **Ruben redt Hamani echt.** Dat maakt zijn verraad moeilijker | S-HQ18-3 |
 | **Sohrab loopt niet mee in een nette verzoening** | ZQ17 |
 | **Shokufeh en het derde bord, 14 gram zout.** Rouw en humor in één klein voorwerp | S-HQ21-1, ZQ20 |
 | **"Daar zat geen 'of' tussen."** Laleh hield van Ruben én koos haar werk | S-HQ23-4 |
@@ -68,7 +68,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
   In S-HQ23-3 staat tussen "Eén" en "Twee" een heel gesprek. Dat zou dan ook op de opname staan. Na twee tellen kunnen er
   bovendien geen 41 tellen meer ontbreken. VERHAALLIJN §8 geeft zelf beide versies: "41 tellen met een ontbrekend stuk" en
   een gat dat het hele gesprek was.
-- **De eindes tellen niet gelijk.** In HQ01 hoort Jeremy *negenendertig, veertig, eenenveertig, ademhaling, los*. Einde 1
+- **De eindes tellen niet gelijk.** In HQ01 hoort Hamani *negenendertig, veertig, eenenveertig, ademhaling, los*. Einde 1
   doet
   dat precies na. Einde 2 heeft geen ademhaling. Einde 3 begint pas bij veertig. In einde 4 wordt 41 nooit bereikt. Volgens
   VERHAALLIJN §3.5 wordt HQ01 dan niet gewist, maar de speler zal ernaar vragen.
@@ -79,18 +79,18 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 ### 3.2 Belangrijke gaten in oorzaak en gevolg
 | # | Wat klopt niet? | Waarom stoort het? | Aanpak |
 |---|---|---|---|
-| A | **S-HQ19-3:** Ruben doet Talora een ingewikkeld voorstel bij de pompkamer, zonder Jeremy. Volgens VERHAALLIJN §3.4 praten zij dan langzaam, met gebaren en omwegen. Als Sepideh vertaalt, weet die het ook en kan ze bellen. Verder zijn Talora en Sepideh volgens S-HQ19-1 al **in K**, maar "komen" ze in S-HQ19-3 's ochtends pas in K "aan" | Het bewijs van haar eerlijkheid steunt op een gesprek dat niet kan | Geef haar een geschreven aanbod dat zij pas 's ochtends met Sepideh begrijpt, of kies voorstel 3. Haar weigering blijft |
-| B | **S-HQ10-4, S-HQ16-3 t/m S-HQ19-1:** Jeremy belooft: "Als ik met iemand reis, luister ik niet." Toch horen we Nazdar en Ruben, ook als ze met hem meereizen | De speler verbreekt de belofte, maar niemand merkt het. Dat maakt ook Talora's uitzondering minder bijzonder | Alle aanwijzingen over Ruben worden zichtbaar. Voor de gedachten: voorstel 2 |
+| A | **S-HQ19-3:** Ruben doet Talora een ingewikkeld voorstel bij de pompkamer, zonder Hamani. Volgens VERHAALLIJN §3.4 praten zij dan langzaam, met gebaren en omwegen. Als Sepideh vertaalt, weet die het ook en kan ze bellen. Verder zijn Talora en Sepideh volgens S-HQ19-1 al **in K**, maar "komen" ze in S-HQ19-3 's ochtends pas in K "aan" | Het bewijs van haar eerlijkheid steunt op een gesprek dat niet kan | Geef haar een geschreven aanbod dat zij pas 's ochtends met Sepideh begrijpt, of kies voorstel 3. Haar weigering blijft |
+| B | **S-HQ10-4, S-HQ16-3 t/m S-HQ19-1:** Hamani belooft: "Als ik met iemand reis, luister ik niet." Toch horen we Nazdar en Ruben, ook als ze met hem meereizen | De speler verbreekt de belofte, maar niemand merkt het. Dat maakt ook Talora's uitzondering minder bijzonder | Alle aanwijzingen over Ruben worden zichtbaar. Voor de gedachten: voorstel 2 |
 | C | **S-HQ20-1 t/m 3:** Ruben gebruikt het netwerk van Maud. Nergens zie je hoe hij haar kent of betaalt. De ongeknipte opname staat bij haar, zonder uitleg | Toeval geeft het bewijs | Laat in HQ16-HQ17 een duur onderdeel zonder papieren aankomen. Maud bewaart zendingen en bestanden om zichzelf te beschermen. Dat staat al vast |
 | D | **Laleh sterft in Hattem, maar haar opnames liggen bij Shekaf** (S-HQ17). Bij opname 1 staat geen datum of plaats. Als zij die op 12 maart bij Shekaf maakte, kon zij om 18.41 uur niet in Hattem zijn. Het script zegt ook niet waarom opname 3 en 4 bij Zuid liggen | Plaats, datum en kopie zijn onduidelijk | Geef opname 1 en 2 een vroegere datum. Laat opname 3 en 4 automatisch naar Zuid gaan als kopie. Geef aan van welke plaats de kloktijd is |
 | E | **S-HQ07-2:** uit een tekening en "twee legers" volgen direct het instrument en 1535. Dat het instrument in 2026 weg is, weten ze zonder zichtbaar bewijs | De belangrijkste aanwijzing lijkt geluk | **V2:** een breuklijn van 12 maart past op een oudere tekening. 1535 blijft een eerlijke aanname |
-| F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwolle terug over de IJssel? | Jeremy weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwolle heen" |
-| G | **HQ02 begint op 13 maart**, maar gaat zonder tijdsprong over in 21 maart. Jeremy zegt wel dat het negen dagen geleden is | Het klopt niet en zijn oefentijd lijkt één ochtend | **V2:** "Acht dagen later" in S-HQ02-3 |
-| H | **S-HQ05-3, uitkomst 3:** de schout doet hetzelfde als op het oude bord, maar nu zijn de namen wel bewaard. Waarom? | Een gevolg zonder oorzaak | **V2:** Jeremy vroeg naar de namen. Aleid geeft ze daarna zelf aan Alert |
-| I | **S-HQ01-3:** Berend is bang dat Jeremy dood is, terwijl ze al met elkaar praten | Het sterkste moment klopt niet | **V2:** Jeremy kan eerst niet praten en Berend kan hem niet goed zien |
-| J | **S-HQ24-1:** "Ik zie het water toch niet door je heen" staat bij **Jeremy**, maar **Berend** is slecht gaan zien. "Je houdt hem recht" heeft geen duidelijke spreker | De uitbetaling van Berends geheim werkt niet | Geef Berend zijn eigen regel. V2 geeft al meerdere eerlijke aanwijzingen |
+| F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwolle terug over de IJssel? | Hamani weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwolle heen" |
+| G | **HQ02 begint op 13 maart**, maar gaat zonder tijdsprong over in 21 maart. Hamani zegt wel dat het negen dagen geleden is | Het klopt niet en zijn oefentijd lijkt één ochtend | **V2:** "Acht dagen later" in S-HQ02-3 |
+| H | **S-HQ05-3, uitkomst 3:** de schout doet hetzelfde als op het oude bord, maar nu zijn de namen wel bewaard. Waarom? | Een gevolg zonder oorzaak | **V2:** Hamani vroeg naar de namen. Aleid geeft ze daarna zelf aan Alert |
+| I | **S-HQ01-3:** Berend is bang dat Hamani dood is, terwijl ze al met elkaar praten | Het sterkste moment klopt niet | **V2:** Hamani kan eerst niet praten en Berend kan hem niet goed zien |
+| J | **S-HQ24-1:** "Ik zie het water toch niet door je heen" staat bij **Hamani**, maar **Berend** is slecht gaan zien. "Je houdt hem recht" heeft geen duidelijke spreker | De uitbetaling van Berends geheim werkt niet | Geef Berend zijn eigen regel. V2 geeft al meerdere eerlijke aanwijzingen |
 
-### 3.3 Jeremy weet wat hij moet doen, maar niet altijd wat hij wil
+### 3.3 Hamani weet wat hij moet doen, maar niet altijd wat hij wil
 - **Bewijs:** in HQ01 wil hij weg, daarna volgt hij vooral de quest. Zijn reden in S-HQ07-3 is algemeen: "Voor iemand die
   al dood is. En voor iedereen die dat nog niet is." Pas in S-HQ11-4 moet hij eerlijk zeggen waarom hij gekomen is.
 - **Waarom stoort het?** Loslaten kost zijn krachten en het verstaan. Dat doet alleen pijn als hij er ook van is gaan houden.
@@ -109,7 +109,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 - **Probleem:** ze legt vaak precies uit wat een ander verkeerd doet. S-HQ12-3: "Dan geloof je alleen jezelf." S-HQ14-2:
   "Je vraagt of ik van jou ben." Die ruzie eindigt ook meteen met een nette afspraak. In S-HQ15-2 laat ze haar werk en
   broer bijna zonder twijfel achter. Cijfergrappen staan in **minstens negen scènes** van de hoofdquests.
-- **Aanpak:** geef haar een verkeerde inschatting van Jeremy, een wens die met de reis botst en een gesprek dat open
+- **Aanpak:** geef haar een verkeerde inschatting van Hamani, een wens die met de reis botst en een gesprek dat open
   blijft. Laat haar cijfers bewust iets verbergen of helemaal weg. Haar grens blijft vast en is geen beloning.
 - **V2 (akte 3):** ze heeft het drie keer mis, het gesprek over Sohrab en dat met Daryush blijven open, en ze mist een eigen
   nachtbeurt. Na HQ09 geeft ze in akte 3 geen cijfers meer. De cijfers vanaf HQ16 staan nog in de oude tekst.
@@ -207,14 +207,14 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 
 ### Sociologie
 - **Sterk:** weggeld, loon, schulden, papieren en een naam op een kaart laten zien wie er mag meetellen.
-- **Beter:** vraag in HQ14 en HQ20 wie er betaalt als Jeremy een oplossing kiest. Kan een boer wachten? Kan Felix zijn
-  baan verliezen? Geef bijfiguren ook iets te doen wat niet bedoeld is om Jeremy een les te leren.
+- **Beter:** vraag in HQ14 en HQ20 wie er betaalt als Hamani een oplossing kiest. Kan een boer wachten? Kan Felix zijn
+  baan verliezen? Geef bijfiguren ook iets te doen wat niet bedoeld is om Hamani een les te leren.
 
 ### Psychologie
 - **Sterk:** Talora, Ruben en Laleh tellen om verschillende redenen. Sohrab hoeft niemand te vergeven.
 - **Let op:** HQ12, HQ14, HQ21 en HQ24 geven soms snel een volledig en juist inzicht in de ander.
 - **Beter:** laat mensen iets verkeerd begrijpen, afhaken en er later op terugkomen. Verdriet verklaart Rubens keuze deels,
-  maar maakt hem niet onschuldig. Jeremy hoeft niet steeds goede troost te geven.
+  maar maakt hem niet onschuldig. Hamani hoeft niet steeds goede troost te geven.
 
 [1] *Biographical Encyclopedia of Astronomers*, Ulugh Beg: https://islamsci.mcgill.ca/RASI/BEA/Ulugh_Beg_BEA.htm
 (de zin over 51,4 boogseconden is met een ophaalhulp gelezen, niet de hele pagina).
@@ -222,7 +222,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 ## 5. Stemkaarten
 **Basis** komt uit het script of VERHAALLIJN. Alles achter **Nieuw ❓** is een schrijfvoorstel en nog geen vast feit.
 
-- **Jeremy.** Praten (basis): kort, droog, kijkt precies en reageert soms te vroeg. In 2026 beschrijft hij wat hij ziet.
+- **Hamani.** Praten (basis): kort, droog, kijkt precies en reageert soms te vroeg. In 2026 beschrijft hij wat hij ziet.
   - **Verzwijgt:** wanneer hij vertrekt en hoe graag hij ergens wil blijven. Vraagt liever naar werk dan om hulp.
   - **Angst:** gaat naar een uitgang kijken of heeft al antwoord voordat de ander klaar is.
   - **Nieuw ❓:** praat onhandig en maakt zinnen niet af als hij iemand wil bedanken.
@@ -245,10 +245,10 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
   - **Nooit:** heilige, les voor Ruben of iemand die zegt dat ze haar dood mooi of eenvoudig vindt.
 - **Berend.** Praten (basis): kort, in opdrachten, en over touw, water en het veer. Hij zegt "je" en "jongen".
   - **Verzwijgt:** dat hij slecht ziet en bang is dat het veer stopt. **Nieuw ❓:** hij heeft de kramer te vroeg verteld dat
-    Jeremy het veer overneemt, en ontwijkt die vraag.
+    Hamani het veer overneemt, en ontwijkt die vraag.
   - **Humor:** een droge opmerking omdat hij iets heeft gehoord. In nood gebruikt hij geen mooie zin.
   - **Angst:** grijpt iets vast en praat over iets wat nog gedaan moet worden.
-  - **Nooit:** zeggen dat hij Jeremy vrijlaat, terwijl hij hem tegelijk dwingt om te blijven.
+  - **Nooit:** zeggen dat hij Hamani vrijlaat, terwijl hij hem tegelijk dwingt om te blijven.
 - **Gerlach.** Praten (basis): mopperend "gij", over weggeld, regels, poort en emmers. Wil niet kiezen.
   - **Verzwijgt:** dat hij soms mensen binnenlaat. Pakt eerst zijn sleutel, speer of lantaarn vast.
   - **Nieuw ❓:** praat meer over iets wat gratis is als hij niet wil zeggen dat iemand welkom was.
@@ -256,7 +256,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
   - **Nooit:** "Iedereen moet altijd welkom zijn", ook al helpt hij mensen.
 - **Evert.** Praten (basis): droog en vragend, met "gij" in Hattem. Wil dat iemand eerst nadenkt.
   - **Verzwijgt:** angst om zijn baan te verliezen door de breuk. Vraagt of de deur dicht is voordat hij antwoord geeft.
-  - **Humor:** één klein antwoord dat een fout van Jeremy laat zien; daarna weer gewoon les.
+  - **Humor:** één klein antwoord dat een fout van Hamani laat zien; daarna weer gewoon les.
   - **Nieuw ❓:** pakt krijt als hij iets persoonlijks wil vertellen, maar schrijft het niet op. Zijn verlies uit HQ06 blijft.
   - **Nooit:** een tovenaar, een man met alle antwoorden of iemand die zonder risico op toestemming vertrouwt.
 - **Shokufeh.** Praten (basis): hartelijk en streng, met bijtende humor over soep of gewone spullen.
@@ -294,11 +294,11 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 ## 6. Plan per akte
 | Deel | Doel | Belangrijkste verandering | Scènes met het meeste werk |
 |---|---|---|---|
-| **Proloog en akte 1** | Waarom kan Jeremy nog niet weg? Kan hij Ruben vertrouwen? | **Nu herschreven:** doelen, Berends geheim, machtsvraag en zichtbare aanwijzingen | Alle 17 scènes |
-| **Akte 2** | Van de 41 tellen naar een echte reisreden | **Nu herschreven:** toestemming gaat zichtbaar mis, het bewijs is te controleren, en Jeremy heeft een reden om te gaan en iets wat hij niet kwijt wil | S-HQ06-2 en 3, S-HQ07-1 t/m 3, S-HQ08-2 |
-| **Akte 3** | Mensen, loon en water botsen; Jeremy en Talora leren elkaar kennen | **Nu herschreven.** HQ14 is ontlast: je ziet eerst wie water of loon mist, en wie beslist. Talora heeft het soms mis. De breuk groeit en Taleb heeft een echt probleem | S-HQ11-3, S-HQ12-3, S-HQ13-2, S-HQ14-1 t/m 5 |
+| **Proloog en akte 1** | Waarom kan Hamani nog niet weg? Kan hij Ruben vertrouwen? | **Nu herschreven:** doelen, Berends geheim, machtsvraag en zichtbare aanwijzingen | Alle 17 scènes |
+| **Akte 2** | Van de 41 tellen naar een echte reisreden | **Nu herschreven:** toestemming gaat zichtbaar mis, het bewijs is te controleren, en Hamani heeft een reden om te gaan en iets wat hij niet kwijt wil | S-HQ06-2 en 3, S-HQ07-1 t/m 3, S-HQ08-2 |
+| **Akte 3** | Mensen, loon en water botsen; Hamani en Talora leren elkaar kennen | **Nu herschreven.** HQ14 is ontlast: je ziet eerst wie water of loon mist, en wie beslist. Talora heeft het soms mis. De breuk groeit en Taleb heeft een echt probleem | S-HQ11-3, S-HQ12-3, S-HQ13-2, S-HQ14-1 t/m 5 |
 | **Akte 4** | Laleh wordt een mens en Ruben doet stap voor stap iets onherstelbaars | Herstel de opnames, de belofte over luisteren, Rubens plan en zijn band met Maud. Wie mag de machine stoppen? | S-HQ16-3, S-HQ17-1 en 2, S-HQ18-2 en 3, S-HQ19-1 t/m 3 |
-| **Akte 5** | Mensen beslissen samen, maar Jeremy moet nog iets kiezen | HQ21 ademruimte geven. Laat instituut, familie en dorp botsen over data en aansprakelijkheid. HQ23 sterk inkorten na besluit 1 | S-HQ20-2 en 3, S-HQ21-1 t/m 3, S-HQ22-3, S-HQ23-1 t/m 8 |
+| **Akte 5** | Mensen beslissen samen, maar Hamani moet nog iets kiezen | HQ21 ademruimte geven. Laat instituut, familie en dorp botsen over data en aansprakelijkheid. HQ23 sterk inkorten na besluit 1 | S-HQ20-2 en 3, S-HQ21-1 t/m 3, S-HQ22-3, S-HQ23-1 t/m 8 |
 | **Epiloog** | De speler merkt wat geleend en gekozen was | Einde 1: geef Berend zijn regel terug. Laat alle eindes meer doen dan uitleggen. Romantiek niet uitleggen bij het loslaten | S-HQ24-1 t/m 4 |
 | **Zijquests en losse tekst** | Kleine verschillen vullen elkaar aan | Elf zijquests zijn herschreven; geef er later vier een speelbaar slot (§9.6). Haal bij de andere de vaste slotzinnen weg en laat later een plaats reageren. Laat Laleh, Ruben en Talora van elkaar verschillen | ZQ14, ZQ17-ZQ20 en opmerkingen van omstanders |
 
@@ -311,10 +311,10 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 | # | Vraag aan gebruiker ❓ | Voordeel | Nadeel of gevolg |
 |---|---|---|---|
 | **1** | **Hoe werkt de tijd in het venster?** **A (geen nieuwe regel):** het gesprek past in echt 41 seconden; Laleh krijgt hooguit 110-120 woorden, met de getallen erbij. Telt ze alles hardop, dan zijn dat er nog minder. **B:** iedereen **in het venster**, ook Laleh, beleeft meer tijd. Buiten haar ruimte en op de opname gaan er precies 41 seconden voorbij. In beide gevallen vervangt het gat ook "Eén, twee" op opname 4 | A klopt het meest met de vaste regel en is heel spannend. B laat emotie toe en geeft een reden dat Laleh iedereen gewoon kan horen | A: bijna alles uit S-HQ23-4 moet korter of vooraf. B verandert de regel "voor haar zijn het 41 tellen" en past nu nog niet bij GV16. **Advies:** B, maar het gesprek toch sterk inkorten tot ongeveer 200 woorden. Zo duurt het niet te lang |
-| **2** | Mag Jeremy na HQ06 gedachten van een reisgenoot horen, zoals Nazdar of Ruben? | Stoppen volgt echt uit zijn belofte | De extra aanwijzingen van Ruben worden gezichten, handen en geluiden. **Advies:** geen gedachten meer van mensen met wie hij reist. Houd alleen wat Talora uitdrukkelijk toestaat |
+| **2** | Mag Hamani na HQ06 gedachten van een reisgenoot horen, zoals Nazdar of Ruben? | Stoppen volgt echt uit zijn belofte | De extra aanwijzingen van Ruben worden gezichten, handen en geluiden. **Advies:** geen gedachten meer van mensen met wie hij reist. Houd alleen wat Talora uitdrukkelijk toestaat |
 | **3** | Mag Ruben Talora een geschreven studieaanbod geven via een vertaalhulp in de pompkamer? Vraag Sepideh wat ze ervan weet | Het gesprek klopt weer en Talora kan toch zelf weigeren | Sepideh wordt getuige; HQ19 en soms HQ20 moeten rekening houden met wat zij weet. Alternatief: het aanbod ligt er pas in de ochtend |
 | **4** | Waar blijft overnemen echt **in het hele spel** mogelijk, en waar zet het verhaal het veilig uit? | Dan passen DECISIONS, QUESTS en GEVECHTEN bij elkaar | Een verbod in HQ19-HQ20 botst met het besluit. Alles toestaan vraagt nieuwe reacties en misschien minder camera's. **Advies:** eerst per plek kiezen, daarna HQ16-HQ20 schrijven |
-| **5** | Mag Jeremy in HQ05 een briefje houden met de **oude** tekst, die Ruben niet meer kent? | Een heel sterk bewijs dat het verleden is veranderd | Ruben krijgt veel te vroeg een reden om Laleh te redden, en het breekt "alleen Jeremy weet dat het anders was". **Advies:** niet doen |
+| **5** | Mag Hamani in HQ05 een briefje houden met de **oude** tekst, die Ruben niet meer kent? | Een heel sterk bewijs dat het verleden is veranderd | Ruben krijgt veel te vroeg een reden om Laleh te redden, en het breekt "alleen Hamani weet dat het anders was". **Advies:** niet doen |
 | **6** | Mag Talora haar huis ook kiezen met iets anders dan `ZQ19.Uitkomst = 2`? | Er telt meer mee dan één vrije zijquest | Feiten, QUESTS §1, HQ22 en epiloog moeten anders. **Advies:** haar keuze niet veranderen, maar haar redenen beter voorbereiden |
 
 ## 8. Nog vragen en controleren
@@ -389,45 +389,45 @@ ontbreekt ook de volledige laatste leesronde.
 | Scène | Belangrijkste verandering |
 |---|---|
 | **HQ01-1 t/m 3** | Berends slechte zicht krijgt eerlijke aanwijzingen. De kramer verklapt zijn plan. "Ik moet je iets zeggen" / "Eerst de knoop" komt vóór de golf. De 41 tellen en "Los." zijn letterlijk gelijk |
-| **HQ02-1 t/m 4** | Evert bewaart geheimen uit brieven; daarom stuurt Berend Jeremy naar hem. Er gaan acht dagen voorbij. Op de mogelijke Palmzondag is er alleen paardenwerk. Jeremy zoekt de vrouw die telde |
+| **HQ02-1 t/m 4** | Evert bewaart geheimen uit brieven; daarom stuurt Berend Hamani naar hem. Er gaan acht dagen voorbij. Op de mogelijke Palmzondag is er alleen paardenwerk. Hamani zoekt de vrouw die telde |
 | **HQ03-1 t/m 3** | Ruben herhaalt een meting die alleen binnen een handbreedte werkt. "Werkten. Ze is dood." Hij telt zichtbaar op zijn vingers. "Tegen de regen" leidt naar HQ04 |
 | **HQ04-1 t/m 3** | Vragen naar namen is gevaarlijk. Hille is ook moe en vol liefde, met hooguit twee grappen per route. De brief uit Zwolle geeft Alert een keuze. Aleids boek blijft achtergrond |
 | **HQ05-1 t/m 4** | Eerst kijken, dan tellen. Berend struikelt over de tas. De drie uitkomsten kloppen met hun oorzaak. Ruben trekt de breuklijn van 12 maart over |
-| **HQ06-1 t/m 3** | De koster brengt Jeremy in verleiding. Wie is overgenomen, kan geen stop zeggen. Het krijt ligt op de stoel van Everts vrouw. Daarna luistert Jeremy uit zichzelf niet |
-| **HQ07-1** | Melk en "Eet eerst..." tonen Shokufehs rouw. Jeremy zegt nu "Ik vind het erg van Laleh": in HQ01-HQ15 zegt hij tegen iedereen **"je"**. Dat zegt niets over respect; andere mensen volgen hun eigen omgangsvormen |
+| **HQ06-1 t/m 3** | De koster brengt Hamani in verleiding. Wie is overgenomen, kan geen stop zeggen. Het krijt ligt op de stoel van Everts vrouw. Daarna luistert Hamani uit zichzelf niet |
+| **HQ07-1** | Melk en "Eet eerst..." tonen Shokufehs rouw. Hamani zegt nu "Ik vind het erg van Laleh": in HQ01-HQ15 zegt hij tegen iedereen **"je"**. Dat zegt niets over respect; andere mensen volgen hun eigen omgangsvormen |
 | **HQ07-2** | Ruben zag de tekening jaren geleden, maar de **breuklijn bestaat pas sinds 12 maart**. Het boek lag bij Shokufeh. Daarom kon hij ze nooit vergelijken. Dat past bij zijn oude gedachte "Ze had het al" |
-| **HQ07-3** | Berend hoort alles dubbel en Jeremy ziet dat hij slecht ziet. "Ken ik er een van?" / "Eén." Het gerucht van de kramer wordt rechtgezet |
-| **HQ08-1** | Lena durft haar **eigen brief** niet te versturen. Als Jeremy een thuisadres noemt, zet zij haar adres op die brief en stuurt ze hem mee |
-| **HQ08-2** | De plaats van beide reiskeuzes is nu duidelijk. Bij het asfalt komen de groepen samen. Daarna speel je: vuur en grappen -> weglopen -> klanken -> terug -> een woord leren. Jeremy krijgt een plek in de kring en doet zijn tas af |
+| **HQ07-3** | Berend hoort alles dubbel en Hamani ziet dat hij slecht ziet. "Ken ik er een van?" / "Eén." Het gerucht van de kramer wordt rechtgezet |
+| **HQ08-1** | Lena durft haar **eigen brief** niet te versturen. Als Hamani een thuisadres noemt, zet zij haar adres op die brief en stuurt ze hem mee |
+| **HQ08-2** | De plaats van beide reiskeuzes is nu duidelijk. Bij het asfalt komen de groepen samen. Daarna speel je: vuur en grappen -> weglopen -> klanken -> terug -> een woord leren. Hamani krijgt een plek in de kring en doet zijn tas af |
 | **HQ08-3** | Salim kent Omars naam niet. Na de omweg is er weinig eten. De oude keuzes en Niko's gedachte zijn gelijk |
 
 ### 9.2 Akte 3 per scène
 | Scène | Wat veranderde er en waarom? |
 |---|---|
-| **S-HQ09-1** | Mahrokh verbergt dat er twee broden weg zijn, Salims zus plaagt hem per bericht en Jeremy zet vanzelf zijn tas neer |
-| **S-HQ09-2** | Op afstand herkent Jeremy Talora's "wacht"; zij ontdekt dat verstaan een grens heeft en meet die |
-| **S-HQ09-3** | De twee verdwenen vingers water krijgen een uitbetaling in HQ15, en Talora denkt ten onrechte dat Jeremy haar over trouwen wil vragen |
+| **S-HQ09-1** | Mahrokh verbergt dat er twee broden weg zijn, Salims zus plaagt hem per bericht en Hamani zet vanzelf zijn tas neer |
+| **S-HQ09-2** | Op afstand herkent Hamani Talora's "wacht"; zij ontdekt dat verstaan een grens heeft en meet die |
+| **S-HQ09-3** | De twee verdwenen vingers water krijgen een uitbetaling in HQ15, en Talora denkt ten onrechte dat Hamani haar over trouwen wil vragen |
 | **S-HQ10-1** | Zara en Baran hebben al ruzie over hun geiten; Talora's drie cijfers zijn weg |
 | **S-HQ10-2** | Talora ziet een strakke knoop als boosheid; dat blijkt later verkeerd |
 | **S-HQ10-3** | Levon zag de losse boei en zweeg, maar Nazdar noemt dat geen hulp; het blijft haar plan |
 | **S-HQ10-4** | Nazdar zag Esters kist en werd daarom vastgehouden; haar trillende handen laten zonder gedachte zien dat ze bang was |
 | **S-HQ11-1** | Murad praat alleen over eten, maar Parvin wijst spottend op de gestolen stoffen; naast Murad ligt Mahrokhs brood |
-| **S-HQ11-2** | Mansur wil gezien worden, Salim vervangt "drie dragers" door Omars naam, en Jeremy blijft begrijpelijk twijfelen |
+| **S-HQ11-2** | Mansur wil gezien worden, Salim vervangt "drie dragers" door Omars naam, en Hamani blijft begrijpelijk twijfelen |
 | **S-HQ11-3** | Het gebroken zegel laat zien dat Ilyas de inhoud kende; Mansur, Levon, Mahrokh en Nazdar reageren anders, en niemand hoeft hem te vergeven |
-| **S-HQ11-4** | Talora beschuldigt Jeremy er ten onrechte van dat hij de schijf wil verkopen |
-| **S-HQ12-1** | Talora hoort één jong, maar het zijn er twee; Jeremy merkt dat eerder |
+| **S-HQ11-4** | Talora beschuldigt Hamani er ten onrechte van dat hij de schijf wil verkopen |
+| **S-HQ12-1** | Talora hoort één jong, maar het zijn er twee; Hamani merkt dat eerder |
 | **S-HQ12-2** | Ze rekent nu met ongeveer 70 jaar per graad en noemt een bereik; een bewegend lichtpunt hoort niet bij de krassen en niemand kan het verklaren |
-| **S-HQ12-3 (R1)** | Talora legt haar kaart neer terwijl ze Jeremy nog wantrouwt; haar grens en alle keuzes zijn gelijk, en haar nieuwe vraag is "491" |
+| **S-HQ12-3 (R1)** | Talora legt haar kaart neer terwijl ze Hamani nog wantrouwt; haar grens en alle keuzes zijn gelijk, en haar nieuwe vraag is "491" |
 | **S-HQ13-1** | Er is echt een beurt bezig; Talora kiest de waarheid en Yadgar zegt eerst nee |
 | **S-HQ13-2** | Een hoek van de reparatielijn past bij de kopie, maar de achterkant blijft dicht; Rostam wil erkenning voor zijn opa |
 | **S-HQ13-3** | Maryam vraagt naar de winter, en Berends knoop hangt als echte schuld op de plaats van de schijf |
-| **S-HQ13-4** | Talora voelt geen pijn van een stoot die ze volgens Jeremy wel kreeg; pas na dit bewijs geeft ze haar fout over hem toe |
+| **S-HQ13-4** | Talora voelt geen pijn van een stoot die ze volgens Hamani wel kreeg; pas na dit bewijs geeft ze haar fout over hem toe |
 | **S-HQ14-1** | De speler ziet eerst Maryams droge uien en daarna Talebs broer zonder loon; bij de kas hebben alleen Mahrokh, Taleb, Abdolkarim en Yusof het woord |
-| **S-HQ14-2 (R2)** | Jeremy vraagt of Sohrab ooit nee zei. Talora weet het niet; de afspraak komt er, maar dit antwoord blijft open |
+| **S-HQ14-2 (R2)** | Hamani vraagt of Sohrab ooit nee zei. Talora weet het niet; de afspraak komt er, maar dit antwoord blijft open |
 | **S-HQ14-3** | Steun kost Toghan uitleg aan zijn bevelhebber, en bij neutraliteit is hij de volgende dag niet beschikbaar |
 | **S-HQ14-4** | Talora's bekentenis is minder af, Hasan wil zijn naam terug en de zin van Daryush over soep is gelijk |
 | **S-HQ14-5** | Elke akte laat een verlies zien: werk, loon, een kopie, uien of namen; keuzes en effecten zijn gelijk |
-| **S-HQ15-1** | Yadgar geeft Talora eindelijk werk onder haar eigen naam; alleen vertrekken neemt dat weer weg. In de bak gebruikt Jeremy de geleerde woorden op afstand |
+| **S-HQ15-1** | Yadgar geeft Talora eindelijk werk onder haar eigen naam; alleen vertrekken neemt dat weer weg. In de bak gebruikt Hamani de geleerde woorden op afstand |
 | **S-HQ15-2** | Talora mist haar nachtbeurt en kan Daryush geen antwoord geven; de handregel en het hardop ja zeggen zijn gelijk |
 
 **Rekencontrole HQ12:** van 1451 tot 1535 is 84 jaar. 84 x 50,3 boogseconden = ongeveer 1,17 graad. Met 70 jaar per graad
@@ -448,8 +448,8 @@ de hemel. Door een kijkgat kan het verschil per ster anders zijn. Laat een sterr
 - *Wetenschap en sciencefiction:* Talora meet hoe ver verstaan werkt en schat een ouderdom met onzekerheid. De breuk groeit:
   bewegend licht -> ringen van steen en kabel met een spiegelbeeld dat er niet hoort. Het lichtpunt kan een satelliet uit
   2026 zijn ❓, maar niemand zegt dat. De breuk maakt de qanat niet kapot en verandert de akte niet.
-- *Psychologie:* Talora heeft het drie keer mis (de knoop, het aantal jongen en Jeremy's doel). Ze mist een eigen beurt en
-  weet geen antwoord over Sohrab en Daryush. Jeremy krijgt niet automatisch gelijk.
+- *Psychologie:* Talora heeft het drie keer mis (de knoop, het aantal jongen en Hamani's doel). Ze mist een eigen beurt en
+  weet geen antwoord over Sohrab en Daryush. Hamani krijgt niet automatisch gelijk.
 
 **Geheimen:** Mahrokhs brood is nu een echte botsing. Hovseps sporen en de rover bij Zara blijven **bewust achtergrond**.
 Zonder eigen scène zouden ze hier alleen nieuwe, losse vragen geven. Salims zus geeft een bericht, maar hoeft niet op te treden.
@@ -479,9 +479,9 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
 4. Rubens kastje werkt pas binnen een handbreedte. De meting van acht seconden (HQ16) komt uit stationapparatuur of de
    splinter. Het kastje kan niemand volgen; in HQ19-HQ20 blijven gewone sporen nodig. Laat Rubens tellen steeds zien.
 5. Voorstel 2 blijft open: bestaande gedachten van Nazdar, Ruben en Niko zijn gelijk. Nazdars angst is nu zichtbaar.
-   Jeremy noemt luisteren in HQ12 zijn eigen belofte. Talora wijst Ruben in HQ19 af, terwijl zij haar werk voor de reis heeft
+   Hamani noemt luisteren in HQ12 zijn eigen belofte. Talora wijst Ruben in HQ19 af, terwijl zij haar werk voor de reis heeft
    achtergelaten; dat kan haar weigering sterker maken. De plaats, vertaling en berichten in HQ19 kloppen nog niet (§3.2 A).
-6. Jeremy zegt in zijn oude dialoog vanaf HQ16 soms nog "u" (bijvoorbeeld tegen Maud in HQ20). Kies "je" of geef een reden.
+6. Hamani zegt in zijn oude dialoog vanaf HQ16 soms nog "u" (bijvoorbeeld tegen Maud in HQ20). Kies "je" of geef een reden.
 7. **Wachtende zijquests:**
    - **ZQ09:** kies in HQ16 bij elke akte wat er met de kopieën gebeurde, wat Talora doet en wie vertaalt.
    - **ZQ10 en ZQ16:** Omid, Hana en Sepideh hebben in akte 4 een eigen stem en belang nodig. Laat ook zien hoe het met Omid
@@ -492,7 +492,7 @@ er eenvoudig andere, neutrale versies mogelijk. De nieuwe details geven geen nie
    - **ZQ14:** besluit eerst waar overnemen kan (voorstel 4) en wat `Overname.Bekend` betekent (oplossing A of B).
 
 **Akte 5 en epiloog (HQ20-HQ24):**
-1. **HQ22:** Maryam geeft Berends knoop terug als Jeremy het hele verhaal brengt, ook als dat via Yusof gebeurt. De schijf
+1. **HQ22:** Maryam geeft Berends knoop terug als Hamani het hele verhaal brengt, ook als dat via Yusof gebeurt. De schijf
    zelf komt niet terug. Bij uitstel blijft de knoop wachten. Laat ook zien of de vervanging in de herfst en winter werkt. Pas
    op dat het verhaal niet meer dan het oude feit `Banafsheh.Belofte = 2` verandert.
 2. Laat Daryush en Yadgar ieder zelf op Talora's afwezigheid reageren. Als `ZQ19.Uitkomst = 2`, kiest zij 2026. Dan blijkt
@@ -536,7 +536,7 @@ koppen zijn bewust veranderd: S-HQ06-1 en S-ZQ11-A (Latijnse school).
 | **Lengte HQ01-HQ08:** HQ01-3, 02-1, 02-4, 04-2, 04-3, 05-4, 07-2, 08-1 en 08-2 | Bewust en getoetst aan de gekozen lengtes. HQ08-2 is nu echt speelbaar |
 | **Lengte akte 3:** HQ09-1, 11-3, 13-3, 14-1 en 15-1 | Meningen, schuld, eerst zien en de prijs van Talora's vertrek hebben ruimte nodig. Akte 3 blijft ruim onder +12% |
 | **Sprekers HQ01-HQ08:** Wolter, koster, Katrijn, reizigster en het label SPEELMOMENT | Wolter praat pas in HQ04-2. De andere rollen zijn nodig. SPEELMOMENT is geen persoon |
-| **Minder sprekers:** Jeremy in HQ10-1 en 10-2; Hasan en Yadgar in HQ14-5 | Anderen kennen de weg en het sein. In HQ14-5 handelen Hasan en anderen, met minder sprekers tegelijk |
+| **Minder sprekers:** Hamani in HQ10-1 en 10-2; Hasan en Yadgar in HQ14-5 | Anderen kennen de weg en het sein. In HQ14-5 handelen Hasan en anderen, met minder sprekers tegelijk |
 | **Nieuwe sprekers:** Murad, Salim, Levon en Mansur in HQ11; buurman in HQ13-3; Yadgar en Daryush in HQ15-2 | Dit zijn aanwezige mensen met een eigen belang, geen nieuwe hoofdrollen |
 | **"EERST ZIEN" in HQ14-1** | Dit is een spellabel dat het programma als spreker leest |
 
@@ -567,7 +567,7 @@ effecten zijn gelijk.
 | ZQ01-ZQ04, ZQ08 | **nu** | Vanaf HQ13; een eigen probleem in K, W of een huis |
 | ZQ05, ZQ07 | **nu** | Vanaf HQ11; gebruikt Omars geval en Talebs broer niet als voorwaarde |
 | ZQ06 | **nu** | Vanaf HQ14; werkt bij elke akte |
-| ZQ11 | **nu** | Vanaf HQ06; Jeremy luistert niet naar Katrijn en de Latijnse school is gekozen |
+| ZQ11 | **nu** | Vanaf HQ06; Hamani luistert niet naar Katrijn en de Latijnse school is gekozen |
 | ZQ12 | **nu** | Vanaf HQ05; gebruikt HQ06 niet |
 | ZQ15 | **nu** | Vanaf HQ10; werkt met en zonder Talora |
 | ZQ09 | wacht | Hangt aan de gevolgen van de akte in HQ16, Talora's rol en de vertaling |
@@ -590,7 +590,7 @@ effecten zijn gelijk.
 | **ZQ06** | Een jonge graver twijfelt aan Hasans gehoor; vergelijken vanaf de rand vindt de kier en niemand gaat naar beneden |
 | **ZQ07** | De draden leiden naar Jawads verband: de blauwe bruiloftsstof kan niet heel terug, dus Zeynab beslist wat genoeg is |
 | **ZQ08** | Samir verliest zijn kans op werk als wachter; je ziet Kiana het briefje bedekken, ook zonder te luisteren |
-| **ZQ11** | Katrijn kiest waar Jeremy zit; bij voorlezen help je door haar zin **niet** af te maken |
+| **ZQ11** | Katrijn kiest waar Hamani zit; bij voorlezen help je door haar zin **niet** af te maken |
 | **ZQ12** | Een buurvrouw is in de nacht gevlucht; haar vraag wat ze de volgende keer moet doen geeft elke keuze gewicht |
 | **ZQ15** | Baran geeft de wolven de schuld van twee verdwenen geiten, maar de sporen laten zien dat ze nog leven |
 
@@ -599,7 +599,7 @@ effecten zijn gelijk.
 - **Alleen een spellabel (8):** ZQ01-B, 02-B, 03-B, 06-B, 07-B, 08-B, 11-B en 15-B. Het programma ziet SPELEN, ZOEKEN,
   LUISTEREN of KIJKEN als spreker.
 - **Andere sprekers (8):** buurman erbij in 02-A, Rostam in 04-B, Baran in 05-B en buurvrouw in 12-A en 12-B; in 06-A
-  kwam de jonge graver in plaats van Jeremy. In 07-C praat Zeynab niet meer en in 11-C Evert niet. Jeremy praat ook in
+  kwam de jonge graver in plaats van Hamani. In 07-C praat Zeynab niet meer en in 11-C Evert niet. Hamani praat ook in
   12-A niet meer; Jasper wel, maar hij heet daar nu steeds KOSTER JASPER. In 04-B, 05-B en 12-B telt ook het spellabel mee.
 
 **Vergelijking:** naast het blok met "Stand" zijn alleen de 33 scènes van deze 11 quests anders dan in de kopie van vóór

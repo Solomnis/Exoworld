@@ -325,7 +325,7 @@ wel zien waarom een zijdekaravaan bewaking nodig heeft en een gewone klant geen 
 | Vermaak | Wat weten we? | Zo doen we het in Shekaf |
 |---|---|---|
 | **Verhalen en Shahnameh** | Het voordragen van de Shahnameh is veel ouder dan 1500. Safawidische bronnen noemen vertellers en Shahnameh-voordragers; de Hamza-verhalen en de Shahnameh waren bekende onderwerpen [V1, F16]. Een groot hofhandschrift van de Shahnameh werd in de 16e eeuw gemaakt; één blad is van ca. 1530-35 [F23] | Huisbinnenplaats, plein of ontvangst in de karavanserai. Gebruik een **zelf geschreven verhaal**, geen hele bewerkte Shahnameh-scène |
-| **Poëzie** | Perzische gedichten, boeken en voordracht hoorden bij geleerden en hof. Het gezelschap en onderwerp verschilden: algemeen aannemelijk, niet elk dagelijks gebruik los bewezen | Jeremy kan een goede regel kiezen of aandachtig luisteren. Geen "magische poëzie" |
+| **Poëzie** | Perzische gedichten, boeken en voordracht hoorden bij geleerden en hof. Het gezelschap en onderwerp verschilden: algemeen aannemelijk, niet elk dagelijks gebruik los bewezen | Hamani kan een goede regel kiezen of aandachtig luisteren. Geen "magische poëzie" |
 | **Muziek en dans** | Zangers en instrumenten waren er, maar het koninklijke verbod uit 1534 sluit muziekhuizen en een latere bron zegt dat veel muzikanten vertrokken [V1, F24]. Niet elke vorm van zang of instrument kun je uit dat besluit als overal "verboden" lezen. Precieze gewone instrumenten in 1535 nog uitzoeken | Besloten fluit- of trommeloefening; bekend lied buiten het verbod; risico komt van een klacht, niet van "geheime tovermuziek". Dans niet als misdaad of verleidingsbeeld gebruiken |
 | **Worstelen en kracht** | Worstelaars aan het hof van Uzun Hasan in de jaren 1470 [V4]. Een boek van vóór 1505 uit Herat noemt worstelaars als publiek vak [V1a]. Er is geen tekst- of gebouwbewijs voor een **zurkhana vóór de Safawiden**; de oudste bekende vermelding is Safawidisch en niet precies gedateerd [F25] | Afgezet stuk zand of mat, met één leraar. Geen grote moderne ring, klokken en vaste rituelen |
 | **Boogspel met appel** | Een verslag beschrijft hoe deelnemers in **1508** in het voorbijgaan een gouden of zilveren appel van een hoge mast schoten [V3, p. 110-111]. Dat was een hofspel | Een houten schijf op een paal, eerst **staand** schieten; een echt paard komt later |
@@ -412,7 +412,7 @@ voor kijken. Een knop als "Bidden" voor gemak of hogere statistieken is niet pas
 
 ## 4. Spelvertaling
 Alles in dit hoofdstuk is **spelontwerp**. Getallen zijn **speelwaarde**; namen van personen, gebouwen en groepen
-zijn **fantasy**. Alleen Jeremy heeft krachten (besluit 2026-11-27); er is dus geen winkel met magische spullen.
+zijn **fantasy**. Alleen Hamani heeft krachten (besluit 2026-11-27); er is dus geen winkel met magische spullen.
 
 **Plekken:** karavanserai *De Drie Lantaarns*, bazaarstraat, bakkerij, molen, waterverdeler, qanatschacht, veldjes,
 badhuis, moskee en school, plein, poort met tolhuis, nomadenkamp, kloof en verlaten wachtpost.
@@ -443,7 +443,7 @@ verschillend. De looptijd zit in het blok waarin iemand vertrekt. Nieuw werk kan
 **Controleregels**
 - Niemand staat op twee plekken tegelijk. Nachtwerk wordt door andere NPC's gedaan.
 - Gebruik liefst hooguit zes plekwisselingen per dag. Kleine bezigheden kunnen op dezelfde plek. Zo loopt er minder vast.
-- Een NPC die door Jeremy is **overgenomen**, gaat daarna verder vanaf zijn echte plek en tijd. Hij krijgt niet nog
+- Een NPC die door Hamani is **overgenomen**, gaat daarna verder vanaf zijn echte plek en tijd. Hij krijgt niet nog
   eens loon voor een stuk werk dat al is geteld.
 
 ### 4b. Eén economische kringloop: water, brood, weg
@@ -540,7 +540,7 @@ gewoonten helpen hen daarbij (**fantasy-verklaring**). Droogte en latere keuzes 
 | Qanat hersteld, akte met getuigen en **twee kopieën** | 3 | waqf-kas -20, water +2 | De oase leeft. Bewoners kunnen hun recht aantonen en geven zelf rondleidingen; water verdelen blijft lastig |
 | Qanat hersteld, maar geen kopie bewaard | 2 | waqf-kas -20, water +2 | Er stroomt nog een beetje water. Bewoners en een handelaar maken ruzie over het recht; de speler zoekt bewijs |
 | Wachters geholpen met een **afgesproken lening**, akte bewaard | 1 | waqf-kas -20, tolkas +20 | De karavanserai is beter bewaard, de qanat staat droog. Herstel vraagt onderzoek en overleg |
-| Akte vervalst of weggehaald | 0 | waqf-kas -20, Jeremy krijgt een kleine beloning, weg -1 | De akte duikt op bij smokkelaars. Zonder herkomst heeft het dorp er weinig aan; teruggave opent een nieuw spoor |
+| Akte vervalst of weggehaald | 0 | waqf-kas -20, Hamani krijgt een kleine beloning, weg -1 | De akte duikt op bij smokkelaars. Zonder herkomst heeft het dorp er weinig aan; teruggave opent een nieuw spoor |
 
 Begint de speler met minder dan 20 fels in de waqf-kas, dan moet hij eerst hulp regelen. Bij `Akte = 1` mag de lening
 alleen als beheerder, akte en betrokken bewoners dat toestaan. Het blijft een lening: volgende perioden moet de tolkas

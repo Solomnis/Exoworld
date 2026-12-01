@@ -157,7 +157,7 @@ pachter, een weggelopen knecht en een harde beroepsrover (**fantasy**). Gewone n
 | Geld en bescherming | Een aanbevelingsbrief opent deuren; een schuld of ruzie sluit ze |
 | Man en vrouw | Toegang hangt af van familie, dienst, leeftijd en plek. Klop, meld je of zoek een bemiddelaar |
 | Meerdere geloven | Mensen handelen samen. Na een bevel of gerucht kan het vertrouwen dalen, maar niet bij iedereen |
-| Overnemen | Jeremy krijgt toegang van de NPC, maar verkeerde houding, aanspreekvorm of plek valt op |
+| Overnemen | Hamani krijgt toegang van de NPC, maar verkeerde houding, aanspreekvorm of plek valt op |
 | Stijgen/dalen | Een gebeurtenis verandert ambt, schuld, eer of schuilplaats. Kleding en huis volgen later, niet meteen |
 | Vermomming | Alleen een ander hoofddeksel is niet genoeg: gezicht, spraak, stof, taak en gezelschap tellen mee |
 
@@ -400,7 +400,7 @@ als bewijs voor 1535. Onze groepen krijgen eigen, duidelijk verzonnen patronen.
 
 Geef doeken bij rennen, klimmen en rijden een korte/vastgezette variant. Een doek tegen stof is niet automatisch een
 vermomming of religieus teken.
-**Jeremy** houdt delen van zijn IJsselkleding en krijgt een lokale mantel, hoofddoek en goede schoenen (**fantasy**).
+**Hamani** houdt delen van zijn IJsselkleding en krijgt een lokale mantel, hoofddoek en goede schoenen (**fantasy**).
 Met lokale kleding valt hij op afstand minder op, maar spraak en gedrag verraden hem dichtbij nog steeds.
 
 ### 3.7 Kleding in 2026 (ontwerp)
@@ -497,7 +497,7 @@ gebouwen en vastgezette stukken 2026 zijn plaatselijke breukeffecten.
   2,8-3,2 m. Dit geeft de camera en NPC's ruimte; **nooit als historische maat citeren**.
 - Trappen: echte treden met onzichtbare helling, zoals in `CLAUDE.md`. Meet capsule, springen en klimmen eerst op
   `L_Proving_Flat`; pas daarna een standaard sprongafstand kiezen.
-- Zet na terugdraaien altijd een geldige vloer, deurstand en waterstand terug. Voorkom dat Jeremy in een dichte deur
+- Zet na terugdraaien altijd een geldige vloer, deurstand en waterstand terug. Voorkom dat Hamani in een dichte deur
   of in water terechtkomt.
 
 ### 4.5 Eerst bouwen: 500 x 500 m

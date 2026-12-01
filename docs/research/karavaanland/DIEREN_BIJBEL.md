@@ -373,7 +373,7 @@ of wegjagen telt ook als winst. De jacht geeft in 2026 geen beloning voor besche
 
 **Gedachtenkracht ❓ (niet besloten):**
 - **L ❓** = luisteren: alleen een simpel gevoel, zoals honger, angst, water of gevaar. Geen mensentaal.
-- **O ❓** = overnemen: alleen een latere proef bij een paar geschikte dieren. Jeremy blijft, net als bij mensen, weerloos achter.
+- **O ❓** = overnemen: alleen een latere proef bij een paar geschikte dieren. Hamani blijft, net als bij mensen, weerloos achter.
 - **S ❓** = één gevoel van een hele zwerm (bijvoorbeeld onrust). Je kunt losse insecten niet overnemen.
 - **-** = geen voorstel. Iedere quest heeft ook een oplossing zonder deze krachten.
 
@@ -645,7 +645,7 @@ Ze zijn extra streng omdat mensen, stad en licht ook tijd nodig hebben.
   vrij te gebruiken. We hebben hier geen los dierpakket goedgekeurd. Koop niets en bouw niet op een tijdelijke gratis maand.
 - Animatiebronnen voor mensen zijn geen goede basis voor viervoeters. Begin met zelfgemaakte korte loops en gebruik vrije videobeelden alleen als de licentie klopt.
 
-Controle per dier: juiste maat naast Jeremy, geen glijdende poten, goed beeld van dichtbij en ver weg, geen vast dier bij deuren, duidelijke aanval,
+Controle per dier: juiste maat naast Hamani, geen glijdende poten, goed beeld van dichtbij en ver weg, geen vast dier bij deuren, duidelijke aanval,
 passend geluid, dag/nacht, 1535/2026, opslaan en terugkomen. Test dieren samen met mensen en verkeer, niet alleen op een leeg veld.
 
 ## 8. Controlelijst
