@@ -10,7 +10,7 @@ oude tekst. **Nog niet goedgekeurd:** `SCRIPT.md` blijft gelden. Nog niets inges
   zonder. **Talora en vaste reisgenoten hebben geen gedachteregels**, behalve het ene toegestane signaal in S-HQ18-2.
 - **KEUZE** = de speler kiest. `Feit = waarde` wordt daar gezet. **[DIT BLIJFT]** = draait niet terug. Het astrolabium
   staat uit in alle scènes met een relatiemoment (**R1-R6**).
-- **In 1535 in Hattem** zeggen mensen vaak "gij". Berend en Hamani zeggen "je". In het karavaanland hoort iedereen zijn
+- **In 1535 in Hadem** zeggen mensen vaak "gij". Berend en Hamani zeggen "je". In het karavaanland hoort iedereen zijn
   eigen taal, hier in gewoon Nederlands. In 2026 praat iedereen modern. Er komt geen nep-Perzisch in voor. Perzische
   woorden van Laleh en Talora worden pas ingevuld na taalcontrole; tot die tijd staat er een Nederlandse vertaling.
 - Geeft de speler geen antwoord, dan geldt de rustigste keuze. Alleen bij de eindkeuze wacht het spel altijd.
@@ -308,13 +308,13 @@ schaar omlaag. Achter haar zitten haar broer WOLTER en hun tante HILLE.*
 
 *Nu wijst de schaar wel naar hem.*
 
-**ALEID:** Dat vroeg de schrijver in Zwolle ook. Daarna moesten wij weg.
+**ALEID:** Dat vroeg de schrijver in Zwaldor ook. Daarna moesten wij weg.
 **HAMANI:** Ik schrijf niets op. *(Hij blijft in de regen staan.)* Ik ben Hamani. Ik werk bij Berend, op het veer.
 **HILLE:** Laat hem binnen. Ik ben Hille. Dat zijn Aleid en Wolter. Ik leer geen andere naam meer.
 
 **ALEID:** Men noemt ons dopers. Dat zijn wij niet. Maar ik ga dat niet bewijzen door te spugen op mensen die het wel
 zijn.
-**GERLACH:** *(bij de deur)* De schout heeft een brief uit Zwolle gekregen. Vannacht loopt hij zelf de ronde.
+**GERLACH:** *(bij de deur)* De schout heeft een brief uit Zwaldor gekregen. Vannacht loopt hij zelf de ronde.
 **HAMANI:** En andere nachten? Laat jij dan iemand binnen?
 
 *Gerlach legt zijn hand om de sleutel, zodat die niet meer rammelt.*
@@ -331,7 +331,7 @@ zijn.
 *Ze wil haar natte schoen uittrekken. Haar vingers krijgen geen grip. Aleid knielt en doet het voor haar. Hille legt
 even haar hand op Aleids haar.*
 
-**WOLTER:** Over de IJssel. Vannacht. Dan om Zwolle heen. Daar voorbij hebben wij neven.
+**WOLTER:** Over de IJssel. Vannacht. Dan om Zwaldor heen. Daar voorbij hebben wij neven.
 **ALEID:** En hoe heet ik daar?
 **WOLTER:** Griet, net als vorige week. Het is maar een naam.
 **ALEID:** Dan heet gij voortaan Griet.
@@ -354,8 +354,8 @@ even haar hand op Aleids haar.*
 > **ALERT:** "Liet alleen uw vader mensen toe?"
 > *Gerlach zet zijn lantaarn neer.*
 > **GERLACH:** "Nee. Ik ook."
-> **ALERT:** *(haalt een brief uit zijn mouw)* "Zwolle wil weten of deze drie hier zijn."
-> **GERLACH:** "Beslist Zwolle nu ook in Hattem?"
+> **ALERT:** *(haalt een brief uit zijn mouw)* "Zwaldor wil weten of deze drie hier zijn."
+> **GERLACH:** "Beslist Zwaldor nu ook in Hadem?"
 > **ALERT:** *(vouwt de brief dicht)* "Namen. Echte namen. Gerlach, als de raad bezwaar maakt, zijn zij uw zorg."
 > **ALEID:** "Aleid Wessels. Schrijf dat zo op dat iemand het later ook kan lezen."
 > **ALERT:** *(schrijft langzaam)* "'Wie na het sluiten van de poort buiten staat, is gast tot de morgen.' Tevreden?"
@@ -374,8 +374,8 @@ even haar hand op Aleids haar.*
 > → `Hattem.Schuur = 2`
 
 > **KEUZE 3 - De schout beslist** *(ook als de speler te laat is)*
-> *ALERT HEGEMAN kijkt langs Aleid naar de weg. De brief uit Zwolle steekt uit het boek onder zijn arm.*
-> **ALERT:** "Gij vertrekt vóór het middaguur. Geen cel en geen boete. Dan kan ik Zwolle schrijven dat gij hier niet
+> *ALERT HEGEMAN kijkt langs Aleid naar de weg. De brief uit Zwaldor steekt uit het boek onder zijn arm.*
+> **ALERT:** "Gij vertrekt vóór het middaguur. Geen cel en geen boete. Dan kan ik Zwaldor schrijven dat gij hier niet
 > zijt. Meer kan ik niet doen."
 > **ALEID:** "Gij kunt wel meer. Gij durft het niet."
 > **ALERT:** *(slaat zijn boek open)* "Namen."
@@ -463,7 +463,7 @@ Hamani stijgt het water.*
 **RUBEN:** *(te snel)* Er was op twaalf maart nog een signaal. Bij Station Zuid, in de buurt van Shekaf.
 **HAMANI:** Hoe ver is dat?
 
-*Ruben verschuift de kaart op zijn scherm. Hattem verdwijnt. Hij blijft schuiven. Het touw om Hamani's pols komt langzaam
+*Ruben verschuift de kaart op zijn scherm. Hadem verdwijnt. Hij blijft schuiven. Het touw om Hamani's pols komt langzaam
 strak te staan.*
 
 *Slot van de **verticale slice**: op de dijk en op Rubens scherm verschijnt hetzelfde signaal. "ZUID".*
@@ -636,7 +636,7 @@ erop.*
 
 *Hamani kijkt naar de brief onder haar hand en raakt het touw om zijn pols aan.*
 
-**HAMANI:** Naar het veer bij Hattem. En die brief?
+**HAMANI:** Naar het veer bij Hadem. En die brief?
 **LENA:** Die is van mij.
 
 *Ze schrijft er haar eigen adres op en legt hem boven op de kist.*
@@ -1620,7 +1620,7 @@ gerust of ik je dit vertel om iets van je te krijgen.
 **TIJN:** "Meetapparatuur", stond er. Dat klopt toch? Er zat een schijf bij die vanzelf lauw werd. Dus ik dacht: duur. Daarna dacht
 ik: foute doos.
 **HAMANI:** Waarheen?
-**TIJN:** Naar een depot van mevrouw Verlinden. En toen naar Hattem. Ik wilde de gemeente bellen, maar mijn wagen is eigenlijk
+**TIJN:** Naar een depot van mevrouw Verlinden. En toen naar Hadem. Ik wilde de gemeente bellen, maar mijn wagen is eigenlijk
 op naam van mijn zus, en die... *(Hij ziet Talora wachten.)* Ik geef u gewoon de bon.
 **TALORA:** Dank u. U telde drie redenen om het niet te doen. En dan toch deze.
 
@@ -1634,7 +1634,7 @@ op naam van mijn zus, en die... *(Hij ziet Talora wachten.)* Ik geef u gewoon de
 > **Mogelijke hulp van Charme (CH06):** Talora kiest dit zelf, of verkiest de bon van Tijn, een erfgoedcontact of papieren.
 > **TALORA:** *(als strenge koper)* "Meneer Felix, u heeft het beste oog van deze kamer. Dan ziet u toch dat twee
 > herkomststempels elkaar tegenspreken?"
-> **FELIX:** *(glimt)* "Dat merkte ik al vóór de veiling. De eerste was van de rit naar Hattem, dat..." *(stopt)* "Ik had
+> **FELIX:** *(glimt)* "Dat merkte ik al vóór de veiling. De eerste was van de rit naar Hadem, dat..." *(stopt)* "Ik had
 > dat niet moeten zeggen."
 > **MAUD:** "Nee. Maar het was knap gedaan." *(Tegen Talora.)* "U wist precies waar Felix naar verlangde."
 > **TALORA:** "Net als u. Daarom praten wij nu over papieren."
@@ -1643,7 +1643,7 @@ op naam van mijn zus, en die... *(Hij ziet Talora wachten.)* Ik geef u gewoon de
 > *Felix schaamt zich en bekijkt de doos opnieuw.* → `Talora.Reputatie` +1
 >
 > **Andere route:** Tijn noemt zijn route hardop of een erfgoedmedewerker vraagt om het vervoersdocument. Felix geeft dan zelf toe
-> dat de rit naar Hattem ging.
+> dat de rit naar Hadem ging.
 
 **HAMANI:** We willen papieren die mensen zelf kunnen lezen. Niet alleen een nieuwe verkoopprijs.
 
@@ -1774,7 +1774,7 @@ haar ook niet te worden. Je weet alleen hoe je een bladzijde omslaat zonder er m
 **BEREND:** En ik zeg tegen mensen dat ze naar haar moeten luisteren. Ik ben oud genoeg om luid te zijn zonder gelijk te hoeven hebben.
 
 > **KEUZE**
-> - **Help het steunpunt in Hattem klaarzetten.** *Wil en Ineke verbinden hun ploeg met Evert en Katrijn.* → `Steunpunt.Hattem = 1`
+> - **Help het steunpunt in Hadem klaarzetten.** *Wil en Ineke verbinden hun ploeg met Evert en Katrijn.* → `Steunpunt.Hattem = 1`
 > - **Help alleen met evacueren.** *Katrijns basisploeg gaat door.* → `Steunpunt.Hattem = 0`
 
 > **GV15:** drie Braamlopers en hun wortel. **WIL** *(aan de andere kant, 2026)*: "De onderkant is hier leeg. Laat ze via de
@@ -1835,7 +1835,7 @@ alleen dicht als een steunpunt ontbreekt.*
 ## HQ23 - Twee oevers
 
 ### S-HQ23-1 - Het station aan het water · HQ23 · 12 november 2026, Veerhuis
-*Het Veerhuis bij Hattem. Twee lijnen over de vloer lopen als touwen naar dezelfde lege houder. In het midden zit de
+*Het Veerhuis bij Hadem. Twee lijnen over de vloer lopen als touwen naar dezelfde lege houder. In het midden zit de
 splinter, uit zijn koperen schijf gehaald. RUBEN heeft een verbonden hand. INEKE houdt mensen op een veilige afstand.*
 
 → `Astrolabium.Houder = 3`
@@ -2016,9 +2016,9 @@ getuigen kunnen geen einde vergrendelen. Einde 2 verschijnt alleen met de drie g
 - **Bij 1:** *Hamani probeert Ineke aan te horen, maar Talora's volgende zin is ineens vreemd.* **TALORA** *(in haar eigen
   taal; de ondertitel toont eerst "[Hamani verstaat dit niet]" en dan alleen het geleerde woord):* "...wacht."
   **HAMANI:** "Ik wacht." *Nog één gemarkeerde opening blijft tien minuten open. Wie weg wil, kiest die opening zelf.*
-- **Bij 2:** *Een dunne lijn hangt nog tussen zijn vingers.* **INEKE:** "Ploeg Hattem, melden." **KATRIJN** *(door de nog open
+- **Bij 2:** *Een dunne lijn hangt nog tussen zijn vingers.* **INEKE:** "Ploeg Hadem, melden." **KATRIJN** *(door de nog open
   lijn, uit 1535):*
-  "Hattem. We z-zijn er." **SEPIDEH:** "Shekaf ook. En we hebben geen idee wat we doen, maar we doen het samen."
+  "Hadem. We z-zijn er." **SEPIDEH:** "Shekaf ook. En we hebben geen idee wat we doen, maar we doen het samen."
 - **Bij 3:** **HAMANI:** "Sta achter mij." **INEKE:** "Nee. We maken iets zodat dat **niet** hoeft." **TALORA:** "Ik ga meten op de
   plek die ik zelf heb gekozen. Dat doe ik niet **voor** jou."
 - **Bij 4:** *Talora is al weg naar een evacuatieploeg. Laleh staat naast Ineke, met trillende handen.* **RUBEN:** "Ik wilde
@@ -2093,7 +2093,7 @@ behalve de woorden die hij leerde.)*
 
 > **KEUZE:** de laatste opening brengt hem naar **1535** (`Einde.Thuis = 1`) of **2026** (`Einde.Thuis = 2`).
 
-*1535: de vier ploegen bouwen in Hattem waarschuwingsplekken langs de dijk. In Shekaf gaat de bergbron geleidelijk normaler
+*1535: de vier ploegen bouwen in Hadem waarschuwingsplekken langs de dijk. In Shekaf gaat de bergbron geleidelijk normaler
 stromen. De stadsbewoners stellen zelf hun zeven waterdeuren bij. De qanat blijft zijn eigen onderhoud en verdeling nodig hebben.*
 
 *2026: Sepideh, Hana, Wil en Ineke beheren een openbare waarschuwingskaart. Er zitten foutieve metingen in, duidelijk aangegeven.
@@ -2125,7 +2125,7 @@ houdt de scheur kleiner. Zijn hand beeft.*
 *1535: mensen verplaatsen hun lage huizen en sommigen geven Hamani ongevraagd een reden om te blijven. De waterdeuren in Shekaf
 kunnen niet rustig worden ingesteld. Hamani kan niet overal tegelijk zijn. Yadgar en Nazdar maken een waarschuwingsronde.*
 
-*2026: bij Hattem komt een permanente afzetting. Laleh krijgt de erkenning voor haar 41 tellen. Op de open kaart bij haar naam
+*2026: bij Hadem komt een permanente afzetting. Laleh krijgt de erkenning voor haar 41 tellen. Op de open kaart bij haar naam
 staat ook: "Haar verzoek om de andere kant te sluiten is niet uitgevoerd." Shokufeh vraagt Hamani niet om vergeving. Ineke, Sepideh
 en Hana praten mét hem, maar zetten hun eigen meetsystemen op. Ruben getuigde, zweeg of vluchtte zoals eerder bepaald.*
 
@@ -2135,7 +2135,7 @@ en Hana praten mét hem, maar zetten hun eigen meetsystemen op. Ruben getuigde, 
 → `Einde.Thuis = 0`, `Verhaal.HQ = 24`
 
 ### S-HQ24-4 - Einde 4: De losgetrokken knoop · HQ24 · 1535 en 2026
-*Geen muziek. De hemel heeft stukken van twee kleuren. WIL roept in Hattem, NAZDAR in de kloof, HANA door een radio. In beide tijden
+*Geen muziek. De hemel heeft stukken van twee kleuren. WIL roept in Hadem, NAZDAR in de kloof, HANA door een radio. In beide tijden
 haasten groepen mensen naar hogere grond. Geen grote gevechten.*
 
 **LALEH:** Zonder kaart is ieder plan te laat. Wie kan een eerlijke schets maken?
@@ -2158,10 +2158,10 @@ spijt me wel dat mijn nee niet kon blijven. Beide moet kunnen.
 - **Reisgenoten (`Talora.Band = 0`):** **TALORA:** "Geen excuses op mijn kaart. Alleen wat eronder ligt." *Ze vertrekt naar haar
   post; de speler kan haar niet als helper kiezen.*
 
-*1535: lage delen van Hattem komen leeg te staan, omdat ze telkens veranderen. De Dijkpoort is soms geen poort. In Shekaf houden mensen
+*1535: lage delen van Hadem komen leeg te staan, omdat ze telkens veranderen. De Dijkpoort is soms geen poort. In Shekaf houden mensen
 zelf een noodregeling voor water bij, met of zonder bron. Yadgar, Banafsheh, Nazdar en Zara brengen families weg.*
 
-*2026: Hattem, Shekaf en tussengebieden moeten leven met wisselende delen. Noor en Hana delen een namenlijst van mensen die mogen
+*2026: Hadem, Shekaf en tussengebieden moeten leven met wisselende delen. Noor en Hana delen een namenlijst van mensen die mogen
 kiezen waar ze heen gaan. Ineke verandert haar rapport in een lijst met veilige plekken. Laleh werkt met Sepideh, en gaat die avond
 **met Shokufeh mee**, niet met Ruben. Daarna begint haar dienst opnieuw. De breuk is niet te sluiten.*
 
@@ -2447,7 +2447,7 @@ er een bij haar kraam in slaap.* → `Getuige.Hattem1535` -1 (min. 0)
 
 ## ZQ13 - Zestien seconden Hamani
 
-### S-ZQ13-A - Start · ZQ13 · 2026, Hattem
+### S-ZQ13-A - Start · ZQ13 · 2026, Hadem
 **ANOUK:** Jij bent "Man begroet stoplicht"! Zestien seconden en veertigduizend keer bekeken!
 **HAMANI:** Ik vond dat het stoplicht eenzaam leek. Zijn die veertigduizend mensen nu hier?
 **ANOUK:** Eh, nee. Meer op de bank.
@@ -2468,8 +2468,8 @@ bekeken, maar de reacties zijn opeens aardig." · **3: NOOR:** "Archieftitel: 'O
 
 ## ZQ14 - Het gat in de middag
 
-### S-ZQ14-A - Start · ZQ14 · 1535, Hattem of K
-*Een volwassene die eerder is overgenomen, **GIJS** (Hattem) of **BEHNAZ** (K), telt haar of zijn spullen. De tekst past zich
+### S-ZQ14-A - Start · ZQ14 · 1535, Hadem of K
+*Een volwassene die eerder is overgenomen, **GIJS** (Hadem) of **BEHNAZ** (K), telt haar of zijn spullen. De tekst past zich
 aan de persoon aan.*
 **GIJS / BEHNAZ:** Ik mis een stukje middag. Ik stond hier, en ineens stond ik daar. Mensen zeggen dat ik vreemd keek.
 Was jij erbij?
@@ -2702,7 +2702,7 @@ erbij."
 *Hooguit één reactie tegelijk, met een pauze ertussen. Ze hangen af van wat iemand **echt** zag, van karakter, plek en tijd en niet
 alleen van geloof. Zo reageert niet iedereen uit een groep hetzelfde.*
 
-**Hattem 1535, magie gezien**
+**Hadem 1535, magie gezien**
 - *Bang:* "Zag gij dat? Zeg mij dat gij dat zag." · *Nuchter:* "De ton bewoog. Tonnen bewegen. Mijn vrouw gelooft het ook niet."
 - *Gelovig en bezorgd:* "Ik zal voor hem bidden. Hij zag er bang uit." · *Streng:* "Dit moet de schout weten."
 - *Nieuwsgierig:* "Doe dat nog eens? ... Nee? Dan heb ik het niet gevraagd."
@@ -2721,7 +2721,7 @@ alleen van geloof. Zo reageert niet iedereen uit een groep hetzelfde.*
 - *`Getuige.Online2026` 5 of hoger:* "Ben jij niet van dat filmpje? Of is dat nep?"
 
 **Een overname gezien**
-- *Hattem 1535:* "Gijs keek door mij heen. Alsof hij even verhuisd was." · *Karavaanland 1535:* "Die vreemdeling
+- *Hadem 1535:* "Gijs keek door mij heen. Alsof hij even verhuisd was." · *Karavaanland 1535:* "Die vreemdeling
   stond stil. En Behnaz liep als hij. Dat onthoud ik."
 - *2026:* "Waarom loopt die man net als die andere, die daar stilstaat?"
 - *Na een bekentenis:* "Hij heeft het verteld. Dat maakt het niet goed. Wel een beetje minder eng."

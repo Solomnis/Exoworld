@@ -53,7 +53,7 @@ verschillen, ook binnen dezelfde groep, en laat hun kennis passen bij hun tijd e
   zwijgt, soort humor, gedrag bij angst en wat iemand nooit zou zeggen. **Niet iedereen is gevat of wijs.**
 - **Humor** komt uit iemands karakter. Op een zwaar moment mag een grap angst laten zien, maar hij mag de emotie niet wegnemen.
 - Zeg het thema zelden hardop. Laat niet elke scène met een slotzin eindigen en gebruik stiltes en handelingen.
-- Inspreekbaar Nederlands, korte ondertitels, geen Engelse zinsbouw of therapietaal. "Gij" in Hattem 1535 blijft natuurlijk
+- Inspreekbaar Nederlands, korte ondertitels, geen Engelse zinsbouw of therapietaal. "Gij" in Hadem 1535 blijft natuurlijk
   en foutloos (volg de afspraken voorin het script).
 - Laat goede regels staan. Anders is niet vanzelf beter. Maak een scène niet langer zonder duidelijke reden.
 

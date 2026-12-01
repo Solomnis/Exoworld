@@ -1,4 +1,4 @@
-# Hints in de kerk van Hattem
+# Hints in de kerk van Hadem
 
 **Status:** de gebruiker wil subtiele hints over tijd terugdraaien en de verhaallijn in de kerk (2026-12-01). De invulling
 hieronder is een **voorstel** ❓; er is nog niets gebouwd. Bevat spoilers voor het hele verhaal.
@@ -29,7 +29,7 @@ mist, mist niets wat nodig is. De hints gaan over **vasthouden en loslaten, klei
 | **3. De druppel** | Regenwater lekt in een gewone emmer onder de toren. Heel soms gaat één druppel een handbreedte **omhoog** en valt dan opnieuw. Niemand anders ziet het | HQ05 | Eerste beeld van terugdraaien; het lijkt op de waterkom die soms "dubbel" vol liep |
 | **4. De zonnestreep** | De koster trok vroeger een streep naast een pijler waar de zon 's middags op viel. Nu valt het licht er net naast. *"Het raam is hersteld. De streep klopte. Het raam niet meer."* Gewone oorzaak | HQ02 | Een oude maat naast het licht van nu: oefent het kijken voor Behruz' oude strepen bij de sterren (HQ13). De oorzaak is daar anders |
 | **5. De kleine afwijking** | Koster: *"Wat niet klopt, schrijf ik op. Anders zoekt de volgende zich suf."* | ZQ12 | Verwijst zacht naar het thema van de zin op het astrolabium, zonder hem te gebruiken. In 2026 kan Noor zijn notitie vinden (sluit aan op de oude notitie van ZQ12) |
-| **6. Het stof** | Stof in een zonnestraal hangt heel even stil en zweeft dan verder | na HQ15, terug in Hattem | Het breukeffect is nog klein, maar de speler herkent het nu. Geen gevolg van de vorige druk op de knop |
+| **6. Het stof** | Stof in een zonnestraal hangt heel even stil en zweeft dan verder | na HQ15, terug in Hadem | Het breukeffect is nog klein, maar de speler herkent het nu. Geen gevolg van de vorige druk op de knop |
 
 **Opbouw:** eerst alleen gewone, dubbelzinnige dingen (1, 2 en 4). Na HQ05 één zichtbaar breukeffect (3), daarna de
 koster die ernaar leert kijken (5), en pas laat in het verhaal het stof (6).
@@ -38,7 +38,7 @@ koster die ernaar leert kijken (5), en pas laat in het verhaal het stof (6).
 - De streep (4) is bijna weg en zit achter een latere laag verf. Een gewoon bordje zegt alleen *"Merkstreep, ouderdom onbekend"*.
 - Het schrift van de koster (5) ligt bij Noor in het archief, niet als schat in de kerk. Wat ze vindt, past bij
   `ZQ12.Uitkomst`; is ZQ12 niet gespeeld, dan is er alleen een gewone bladzijde over de streep.
-- Het schrift, de streep en het bordje zijn **verzonnen** en geen echte vondsten uit de kerk van Hattem.
+- Het schrift, de streep en het bordje zijn **verzonnen** en geen echte vondsten uit de kerk van Hadem.
 
 ## Hamani's reactie
 Hooguit één korte gedachte per hint, alleen de eerste keer en alleen als de speler er echt naar kijkt:

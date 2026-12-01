@@ -36,7 +36,7 @@ De uitwerking hieronder is een voorstel ❓.
   releasedatum, beloften, nepreacties, gekochte volgers of overdreven clickbait. We doen niet alsof de stem een mens is.
 - **Privé:** geen naam, e-mail, woonplaats, foto's, mappen, schermen met persoonlijke gegevens of privégesprekken van de gebruiker.
   **Hamani mag in beeld** (gebruiker 2026-12-02). **Plaatsnamen fictief**, lijkend op het origineel (gebruiker); in de blog
-  nooit Hattem of Zwolle noemen.
+  nooit Hadem of Zwaldor noemen.
 - **Geen spoilers:** niets over Ruben, Laleh, de finale of andere geheimen uit het script, en niets van V2 dat nog niet
   goedgekeurd is.
 - **Respect:** geen grappen over geloof, volk, accent of beperking. Geen beelden, muziek of geluiden van anderen zonder

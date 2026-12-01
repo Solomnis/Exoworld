@@ -22,7 +22,7 @@ vormt iemand ook. Van mensen die in hun jeugd een rol speelden (ouder, vriend, l
 4. Volk, geloof, gender, uiterlijk, rang of beperking bepaalt nooit het karakter. Wel kunnen regels en vooroordelen van
    anderen iemands kansen beïnvloeden.
 5. Pas tijd en plaats aan: gebruik geen gedachten of kansen uit 2026 in 1535, tenzij er een goede reden is. Historische
-   dingen krijgen een bron of ❓. Niet aannemen dat het leven overal was zoals in Hattem.
+   dingen krijgen een bron of ❓. Niet aannemen dat het leven overal was zoals in Hadem.
 6. Alles is **verzonnen**: geen levensverhaal van een echte persoon. Ook Hamani krijgt alleen het gezicht van de
    gebruiker, niet diens echte leven, familie of geheimen.
 7. Gevoelige onderwerpen respectvol en niet als sensatie. Geen seksueel geweld als achtergrond en niets seksueels met
@@ -148,5 +148,5 @@ van een personage, niet alleen de personagelijst.
 3. **Blok 2.6, 2.7 en 2.10:** de eerste bewoners, Talora, Hamani en de rovers. Eerst schrijven, daarna pas uiterlijk,
    dagritme en gesprekken maken. Vanaf Hamani en Talora ook meteen **hun onderlinge relatie**.
 4. **Per later blok:** iedereen met een rol krijgt een profiel voordat zijn of haar quest wordt gemaakt. Andere inwoners van
-   Hattem krijgen niveau C tijdens gewone verbeterrondes; dat houdt blok 2 niet tegen.
+   Hadem krijgen niveau C tijdens gewone verbeterrondes; dat houdt blok 2 niet tegen.
 5. Profielen komen in `docs/design/personages/<naam>.md`. Belangrijke wereldfeiten blijven in het bestaande questsysteem.

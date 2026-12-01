@@ -124,11 +124,11 @@ voornamen en zijn niet afzonderlijk nagezocht. Doe dat vóór uitgave ❓.
 | Behruz Esfahani (1409-1474), rekenaar voor Samarkand | **Fantasy** | Eigen personage, past in de tijd |
 | Chaldiran (1514), het besluit van najaar 1534, Ottomanen in Tabriz en Bagdad (1534-1535) | **Feit** | Uit de karavaanlandbestanden (bronnen staan daar) |
 | De reis IJssel-Venetië-Aleppo-Zagros in vijf maanden | **Aanname** | Route uit `KRACHTEN_EN_REGIO.md`; reistijd niet onderzocht |
-| Een school bij de kerk van Hattem | **Feit** | `REFERENTIEBOEK_1500.md` §2.1 (stadsrekeningen) |
+| Een school bij de kerk van Hadem | **Feit** | `REFERENTIEBOEK_1500.md` §2.1 (stadsrekeningen) |
 | Wederdopers bij Bergklooster (1534) en een sfeer van vervolging | **Feit** | `REFERENTIEBOEK_1500.md` §1 |
-| Aleid en haar familie worden voor dopers aangezien | **Fantasy** | Geen bron voor dopers in Hattem; zij zijn dat ook niet |
+| Aleid en haar familie worden voor dopers aangezien | **Fantasy** | Geen bron voor dopers in Hadem; zij zijn dat ook niet |
 | Dijkrecht "gast tot de morgen" | **Fantasy** | Verzonnen gewoonte |
-| Het veer bij Hattem | **Feit (bestaan)**, plek onbekend | `REFERENTIEBOEK_1500.md` §5.1 |
+| Het veer bij Hadem | **Feit (bestaan)**, plek onbekend | `REFERENTIEBOEK_1500.md` §5.1 |
 | Shekaf, de zeven waterdeuren, de akte, de waqf van Shekaf, de Drie Lantaarns | **Fantasy** | Uit de onderzoeksbestanden |
 | De breuk, het venster, de knopen, verstaan binnen 10 m | **Fantasy** | Eigen regels (`VERHAALLIJN.md` §3) |
 | Alle bijpersonages en hun daden | **Fantasy** | Geen echte personen |

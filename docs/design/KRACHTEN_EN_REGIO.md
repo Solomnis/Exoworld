@@ -73,18 +73,18 @@ voor **genre en sfeer** en niet als voorbeeld om na te maken:
 ### Keuze: **B** (gebruiker 2026-11-30)
 | Optie | Wat het betekent | Oordeel |
 |---|---|---|
-| **A. Alles verhuizen** | Hattem vervalt als speelgebied; nieuwe wereld voor 1535 en 2026 | Grootste verlies van gemaakt werk |
-| **B. Hattem als begin, dan het karavaanland** | Hamani krijgt zijn krachten in Hattem en volgt de breuk naar het oosten | **Advies** |
-| **C. Alleen een korte breukmissie** | Eén kleine woestijnlocatie, daarna terug naar Hattem | Goedkoopst, minder avontuur |
+| **A. Alles verhuizen** | Hadem vervalt als speelgebied; nieuwe wereld voor 1535 en 2026 | Grootste verlies van gemaakt werk |
+| **B. Hadem als begin, dan het karavaanland** | Hamani krijgt zijn krachten in Hadem en volgt de breuk naar het oosten | **Advies** |
+| **C. Alleen een korte breukmissie** | Eén kleine woestijnlocatie, daarna terug naar Hadem | Goedkoopst, minder avontuur |
 
-**Waarom B:** Hamani is al een reiziger, dus het verhaal klopt zonder zijn achtergrond te veranderen. Hattem houdt
+**Waarom B:** Hamani is al een reiziger, dus het verhaal klopt zonder zijn achtergrond te veranderen. Hadem houdt
 zijn waarde en het contrast tussen nat rivierland en woestijn wordt groot.
 
 - **Herbruikbaar:** personagebesturing, opslaan, inventaris, interactie, deuren, tijd/weer als basis, en de systemen
-  voor NPC's, winkels en economie. Hattem-specifieke aannames (routes, data, teksten, weer) moeten eruit.
+  voor NPC's, winkels en economie. Hadem-specifieke aannames (routes, data, teksten, weer) moeten eruit.
 - **Nieuw:** landschap, bouwset, materialen, begroeiing, kleding, NPC-uiterlijk, dieren, beroepen, gesprekken, geluid,
   woestijnklimaat (hitte, dorst, stof) en de 2026-versie van dezelfde plek.
-- **Aparte World Partition-kaart**, zodat Hattem en het karavaanland niet tegelijk in het geheugen hoeven te staan.
+- **Aparte World Partition-kaart**, zodat Hadem en het karavaanland niet tegelijk in het geheugen hoeven te staan.
 - **Eerste omvang:** ~500 x 500 m ❓: één karavanserai, één kloof, één rotsgraf en één bandietenkamp. Geen hele stad.
 - **Volgorde:** krachten eerst testen op `L_Proving_Flat`. De regio pas na de verticale slice (M7), tenzij de
   gebruiker de roadmap anders kiest. Een blokmodel kan eerder als proef ❓.
@@ -107,7 +107,7 @@ De scheur is ontstaan door moderne technologie.
   verleden terecht, ruim voor 1535; een Perzische sterrenkundige bouwt er het astrolabium omheen. Het is dus het
   ontbrekende deel van de machine. Vervangt de oude tempel als **oorsprong** van de breuk; de tempel kan de plek zijn
   waar de splinter bewaard werd.
-- **Hattem:** één van de twee plekken waar het experiment de tijd raakt. Daar krijgt Hamani zijn krachten; de breuk
+- **Hadem:** één van de twee plekken waar het experiment de tijd raakt. Daar krijgt Hamani zijn krachten; de breuk
   wijst hem de weg naar het karavaanland, waar hij het astrolabium vindt.
 - **Schurk:** een onderzoeker van het herstelteam die eerst Hamani's bondgenoot is, ziet hem terugdraaien en een eigen
   verlies ongedaan wil maken (zie motief hieronder). Heeft zelf **geen krachten** (besluit 2026-11-27): gebruikt technologie,
@@ -122,7 +122,7 @@ De scheur is ontstaan door moderne technologie.
 - **Einde:** de breuk sluiten kost Hamani zijn magie (sluit aan op WORLD.md); precieze keuzes ❓.
 - **Regio/tijd:** optie B, 1535 <-> 2026.
 - **Namen:** schurk **Ruben Westerink**; jeugdvriendin **Laleh Rostami** (laleh = tulp; Iraanse familie, samen met Ruben
-  opgegroeid in Hattem; familieverhalen over het astrolabium); sterrenkundige uit het verleden **Behruz Esfahani**.
+  opgegroeid in Hadem; familieverhalen over het astrolabium); sterrenkundige uit het verleden **Behruz Esfahani**.
   Steeds terugkerend beeld: een gedroogde tulp in haar notitieboek. Nagezocht 2026-11-30: geen bekende
   naamgenoten gevonden (korte zoektocht, geen juridische controle).
 

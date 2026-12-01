@@ -1,6 +1,7 @@
 # EXOWORLD — context voor Claude (lees dit eerst)
 
 Titel: **Exoworld**. Realistische fantasy-AAA-RPG in Unreal Engine 5.8, derde persoon.
+*(Fictieve namen in spel en blog: Hattem = Hadem, Zwolle = Zwaldor; zie `docs/WORLD.md`.)*
 **Hamani** (23), een reiziger uit de omgeving van Zwolle, leeft in 1535. Via een scheur in het
 universum raakt zijn wereld verbonden met 2026, en hij maakt het zijn doel die breuk te herstellen.
 Setting: Zwolle en Hattem aan de IJssel. 1535 is realistisch, maar met magie, skills en

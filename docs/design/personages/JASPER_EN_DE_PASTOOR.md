@@ -1,7 +1,7 @@
 # Koster Jasper en de pastoor (niveau B)
 
 **Status:** goedgekeurd door de gebruiker (2026-12-02); details blijven ❓ voor kenners. Volgens `../ACHTERGROND_PERSONAGES.md`; ook dat
-formulier wacht nog op de gebruiker. Alles onder "Voorstel" is **verzonnen en ❓**. Het zijn geen echte mensen uit Hattem.
+formulier wacht nog op de gebruiker. Alles onder "Voorstel" is **verzonnen en ❓**. Het zijn geen echte mensen uit Hadem.
 Eerst mogen de leesronde en kenners meekijken. Hun geloof is een gewoon deel van hun leven: geen grap, puzzel of verklaring
 van wie ze zijn.
 
@@ -38,7 +38,7 @@ alleen werkt. Niemand heeft dat ooit gezegd. Ze zijn geen vijanden, en het hoeft
 |---|---|---|
 | ~12 | Verkoopt met zijn moeder bijna alle kaarsen. Van het laatste eindje maken ze samen licht om te eten (een **fijne** herinnering) | Hij bewaart het druipbakje. Het staat nog in zijn kamer |
 | ~32 | Begint als koster. Hij luidt de eerste dag te laat, maar niemand straft hem | Hij gaat vanaf dan te vroeg van huis. Te vroeg zijn voelt voor hem veilig |
-| 51 (1534) | Hoort over de onrust rond Münster en de opgepakte groepen bij Zwolle. In de kerk wordt gefluisterd | Hij houdt de deur extra in de gaten, maar geeft geen namen door. Hij weet niet zeker of dat dapper is of gewoon stil |
+| 51 (1534) | Hoort over de onrust rond Münster en de opgepakte groepen bij Zwaldor. In de kerk wordt gefluisterd | Hij houdt de deur extra in de gaten, maar geeft geen namen door. Hij weet niet zeker of dat dapper is of gewoon stil |
 
 **De mens van nu**
 - **Temperament:** precies en stil. **Juist anders:** in de smidse praat hij aan één stuk door.
@@ -63,7 +63,7 @@ mensen juist zwijgen. Hij ziet dat verband nog niet.
 | Leeftijd | Moment | Eigen keuze en gevolg |
 |---|---|---|
 | ~9 | Zijn zus laat hem voor het eerst zelf een bladzijde voorlezen (een **fijne** herinnering) | Hij leest nog steeds zacht mee met zijn vinger |
-| ~38 | Komt in Hattem. Jasper helpt hem zonder iets te zeggen zijn boeken dragen (een **gewone** dag) | Hij wil hem bedanken, maar gaat eerst naar de kerk. Daarna durft hij er niet meer over te beginnen |
+| ~38 | Komt in Hadem. Jasper helpt hem zonder iets te zeggen zijn boeken dragen (een **gewone** dag) | Hij wil hem bedanken, maar gaat eerst naar de kerk. Daarna durft hij er niet meer over te beginnen |
 | 45 (1534) | Waarschuwt voor opstand en ketters. Een gezin komt daarna niet meer naar de kerk | Hij waarschuwt nog vaker in plaats van langs te gaan. **Dat is zijn eigen fout**, en anderen hebben er last van |
 
 **De mens van nu**
@@ -96,6 +96,6 @@ Zonder uitleg en zonder nieuwe wereldfeiten. Niet alles hoeft in één keer; eer
 - [x] Nagekeken (2026-12-01): alle vindplaatsen van koster, Jasper, pastoor en priester in SCRIPT, QUESTS, WORLD, KERK_HINTS,
       GEVOELENS en de spelteksten. In V2 zijn HQ02 en ZQ12 bekeken. Leeftijden zijn nagerekend voor maart 1535 (bij benadering).
 - [x] Steun, fijne en gewone momenten en eigen keuzes bij allebei. Geen van beiden is alleen maar goed of slecht.
-- [ ] Gebruiker: passen deze mensen bij Hattem? Naam voor de pastoor?
+- [ ] Gebruiker: passen deze mensen bij Hadem? Naam voor de pastoor?
 - [ ] Kenners: taken en woonplek van een koster, kaarsenverkoop, huishoudster en opleiding van een pastoor, omgang met geruchten,
-      en wat er in 1534-1535 in Hattem bekend was. Geen van deze details is een historisch feit.
+      en wat er in 1534-1535 in Hadem bekend was. Geen van deze details is een historisch feit.

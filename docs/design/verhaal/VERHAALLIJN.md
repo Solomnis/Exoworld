@@ -11,7 +11,7 @@ Zonder label is iets **fantasy**. Alle personen hieronder zijn verzonnen.
 
 ## 1. Samenvatting (1 pagina)
 
-**Hattem, 12 maart 1535.** Hamani is een reiziger die steeds vertrekt voordat iemand hem nodig heeft. Bij het veer slaat
+**Hadem, 12 maart 1535.** Hamani is een reiziger die steeds vertrekt voordat iemand hem nodig heeft. Bij het veer slaat
 zonder wind een vreemde golf over de schuit van de oude veerman Berend. Hamani grijpt het meertouw. Een vrouw telt in zijn
 hoofd: "...veertig, eenenveertig. Los." Hij laat niet los. Daarna hoort hij de gedachten van anderen.
 
@@ -67,7 +67,7 @@ Deze regels gelden in alle bestanden. Ze zijn **fantasy** en bewust niet technis
 
 ### 3.1 Wat de breuk doet
 1. Een machine in 2026, **de Vergelijker**, vergeleek heel kleine tijdsverschillen tussen twee plekken: station **Noord**
-   (het Veerhuis bij Hattem) en station **Zuid** (het kamp bij Shekaf, plek B). Laleh wilde zo diep grondwater in kaart
+   (het Veerhuis bij Hadem) en station **Zuid** (het kamp bij Shekaf, plek B). Laleh wilde zo diep grondwater in kaart
    brengen. Ruben maakte het signaal veel sterker om meer te kunnen meten. Daardoor ging het mis.
 2. De breuk verbindt **1535 en 2026 met een vast verschil van 491 jaar**. Een dag daar is een dag hier. De datums lopen
    gelijk op. Dit is een **spelkeuze**: het verschil tussen de juliaanse en de gregoriaanse kalender laten we weg.
@@ -88,7 +88,7 @@ Deze regels gelden in alle bestanden. Ze zijn **fantasy** en bewust niet technis
 | **Hamani opent** | Alleen hij kan een anker openen. Dat mislukt als hij overnemen gebruikt, gewond is of vecht. Daarna moet het anker even rusten (speelwaarde, nog te testen) |
 | **De handregel** | Hij kan **één volwassene** meenemen. Beiden houden hetzelfde stuk touw vast en zeggen **hardop ja**. Dat moet bij elke oversteek opnieuw, ook terug. Twijfelt iemand, dan blijft het anker dicht. Talora bedenkt deze afspraak; het blijkt ook echt te werken |
 | **Spullen** | Wat je draagt, gaat mee. Grote spullen en dieren niet |
-| **Naadpad** | Na HQ15 zijn de ankers in Hattem en Shekaf verbonden. Hamani en één ander kunnen **binnen dezelfde tijd** van het ene naar het andere anker lopen. Dit is er bewust nog niet bij de eerste reis |
+| **Naadpad** | Na HQ15 zijn de ankers in Hadem en Shekaf verbonden. Hamani en één ander kunnen **binnen dezelfde tijd** van het ene naar het andere anker lopen. Dit is er bewust nog niet bij de eerste reis |
 | **Ruben** | Kan zelf niet oversteken. Met het gestolen astrolabium kan zijn draagraam alleen een klein venster openhouden. Pas in het Veerhuis kan een mens door een venster |
 | **Bij het sluiten** | Wie aan een kant staat, blijft daar. In de laatste opening kan iedereen die dat wil nog één keer terug |
 
@@ -170,7 +170,7 @@ de rand van de Zagros. Deze route en reistijd zijn een **aanname**. De haven en 
 | 1474 | Behruz overlijdt gewoon op hoge leeftijd. **Banafsheh** is tien en heeft hem gekend | fantasy |
 | 1514, 1534 | Veldslag bij Chaldiran; in najaar 1534 sluit een besluit onder meer taveernen en muziekhuizen | feit |
 | **12 maart 1535** | Hamani houdt het touw vast (HQ01) | knoop 3 |
-| maart 1535 | Hattem-verhaal: HQ01-HQ07 | - |
+| maart 1535 | Hadem-verhaal: HQ01-HQ07 | - |
 | eind maart - begin september 1535 | De lange reis (HQ08) | aanname |
 | september - begin oktober 1535 | Karavaanland (HQ09-HQ15); de waterakte | - |
 | oktober 1535 / 2026 | Hamani en Talora nemen het instrument mee naar 2026 (HQ15-HQ19) | knoop 4 |
@@ -206,7 +206,7 @@ eerlijke puzzel. Zijn naam past in deze tijd; wie hij precies was, is fantasy.
 
 ### 5.1 Hoofdpersonen
 
-**Hamani, 23, reiziger uit de omgeving van Zwolle** (familie en beroep ouders ❓)
+**Hamani, 23, reiziger uit de omgeving van Zwaldor** (familie en beroep ouders ❓)
 - **Doel:** eerst zijn leven terug, later de breuk sluiten. **Geheim:** hij vertrekt altijd vóór een afscheid. Berend
   heeft hem het veer aangeboden, maar Hamani was van plan stil te vertrekken.
 - **Ontwikkeling:** van wegkijken en weggaan, naar vertellen, vragen en loslaten.
@@ -279,7 +279,7 @@ Yadgar (uiterlijk en kleding: `../METGEZEL.md`). Ze heeft geen krachten.
 - We ontmoeten hem **nooit**. We kennen hem via strepen, een gerepareerde klinknagel, tegenstrijdige verhalen en één regel.
   Banafsheh: "Hij was niet wijs. Hij was nauwkeurig. Dat is veel vermoeiender."
 
-### 5.2 Hattem
+### 5.2 Hadem
 
 | Personage | Doel / geheim / ontwikkeling | Stem |
 |---|---|---|
@@ -348,7 +348,7 @@ Voor elke hoofdquest staan de scènenummers in `SCRIPT.md` (bijvoorbeeld S-HQ03-
 - **HQ01 De laatste overtocht.** Een gewone dag in maart 1535: het veer, tol, de markt en Berends aanbod. Om 18.41 uur
   komt de golf. Hamani houdt het touw vast, hoort "eenenveertig. Los." en laat niet los.
 
-### Akte 1 - De andere oever (Hattem; HQ02-HQ05 zijn de verticale slice)
+### Akte 1 - De andere oever (Hadem; HQ02-HQ05 zijn de verticale slice)
 - **HQ02 Te veel stemmen.** Luisteren, influisteren, kleine spullen verplaatsen en vechten met de staf. Evert houdt hem rustig. In
   de steen van de Dijkpoort zit een stuk straat dat er niet hoort.
 - **HQ03 De weg zonder paarden.** 2026: asfalt, licht en telefoons. Hamani is de vreemde, maar niet dom. Hij ontmoet Ruben.
@@ -406,7 +406,7 @@ Voor elke hoofdquest staan de scènenummers in `SCRIPT.md` (bijvoorbeeld S-HQ03-
 ### Akte 5 - Wie telt mee?
 - **HQ20 Zonder herkomst.** Een kist, vervoerder Tijn en handelaar Maud leiden Hamani naar het bewijs. Zonder vuurgevecht.
   De aantekeningen geven samen de sluitinstructies. De weggeklikte waarschuwing wordt bewijs.
-- **HQ21 Twee borden.** In Hattem vertelt Hamani het aan Shokufeh, of kiest hij ervoor dat niet te doen. Ineke krijgt wel
+- **HQ21 Twee borden.** In Hadem vertelt Hamani het aan Shokufeh, of kiest hij ervoor dat niet te doen. Ineke krijgt wel
   of niet alle bewijs. Talora vertelt haar fout nu als ze dat nog niet deed. Ook zegt ze wat ze voor Hamani
   voelt: liefde met een eerste kus, of vriendschap (R4). Een "nee" van een van beiden is genoeg.
 - **HQ22 Het natte land.** In beide tijden overstroomt de dijk. Bewoners organiseren zelf mensen, kennis en hulp. Hamani
@@ -564,7 +564,7 @@ Hamani stopt Ruben en Laleh telt tot 41, maar Hamani laat zijn kant **niet** los
 magie. Laleh had gevraagd hem te sluiten. Haar daad telt, maar dit verzoek vervult hij niet.
 - **Prijs:** Hamani kan nooit lang weg bij de breuk. Steeds meer mensen zijn bang voor hem of willen hem gebruiken.
   `Einde.Thuis = 0`.
-- **1535:** Hattem krijgt steeds nieuwe vreemde plekken. Het stadsbestuur doet alsof men veilig is, want Hamani is "er
+- **1535:** Hadem krijgt steeds nieuwe vreemde plekken. Het stadsbestuur doet alsof men veilig is, want Hamani is "er
   toch". Sommigen verlaten de oever.
 - **2026:** rond het Veerhuis en in Shekaf komen permanente afzettingen. De open kaart blijft nodig, maar wordt steeds
   achterhaald doordat de breuk verandert. Er is geen geheime, veilige overwinning.
@@ -578,7 +578,7 @@ de breuk wil helpen beperken. Haar eerste opdracht is: "Ga mensen waarschuwen."
   geen dankbare vergeving.
 - **1535:** mensen verlaten de laagste delen bij de IJssel. De oude gegevens zijn steeds verkeerd. In Shekaf wisselen
   dag en nacht op sommige plekken. Yadgar en Zara brengen mensen weg.
-- **2026:** Hattem en de vallei krijgen noodwegen. Laleh, Shokufeh, Ineke en Sepideh helpen evacueren, maar kunnen de
+- **2026:** Hadem en de vallei krijgen noodwegen. Laleh, Shokufeh, Ineke en Sepideh helpen evacueren, maar kunnen de
   oorzaak niet wegnemen.
 - `Ruben.Lot = 4`, `Einde.Thuis = 0`. Dit is geen geheim "goed" einde. De spelregels en titels maken de prijs vooraf duidelijk.
 
@@ -607,7 +607,7 @@ Geen eindbaasgevecht, dood of gevangenis wordt als afsluiting gevierd. Wat Laleh
 ## 12. De school, zonder de open keuze vast te leggen
 
 In HQ06 en HQ22 gebruikt het script neutraal **de school bij de kerk**. In de rekeningen staat een school naast de kerk van
-Hattem (*feit uit het referentieboek*). Wat voor soort school het in het spel wordt, moet de gebruiker kiezen ❓.
+Hadem (*feit uit het referentieboek*). Wat voor soort school het in het spel wordt, moet de gebruiker kiezen ❓.
 
 | Als de gebruiker kiest voor... | Dan verandert dit | Wat blijft hetzelfde |
 |---|---|---|
@@ -623,7 +623,7 @@ gebruiken mensen er informatie uit HQ06. HQ01-HQ05 werken ook als de school nog 
 
 | Onderdeel | Bestaat al? | Hoe het verhaal het gebruikt |
 |---|---|---|
-| Hattem 1535, wandelen, deuren, veel NPC's en dagritmes | Ja, grotendeels (zie STATUS) | Slice speelt rond oever, Dijkpoort en markt; nog specifieke questplekken nodig |
+| Hadem 1535, wandelen, deuren, veel NPC's en dagritmes | Ja, grotendeels (zie STATUS) | Slice speelt rond oever, Dijkpoort en markt; nog specifieke questplekken nodig |
 | Wereldfeiten en eenvoudige dialoog | Ja (`SetFact/GetFact`, dialoog-v0); keuzes nog niet | Alle namen staan in `QUESTS.md`; dialoogkeuzes zijn nieuw |
 | Tol bij de Dijkpoort | Ja (`TolBetaald_Dijkpoort`) | Hergebruik in HQ01 en HQ02 |
 | Krachten, terugdraaien, causaliteit, getuigen, 2026 | Nee | Pas bouwen in volgorde van fase 4-6 |

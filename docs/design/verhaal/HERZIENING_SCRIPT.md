@@ -14,7 +14,7 @@ Citaten komen uit `SCRIPT.md`, tenzij er "V2" bij staat. Dit is een leesoordeel:
 - **Hamani belooft om reisgenoten niet te beluisteren**, maar hoort daarna toch gedachten van Nazdar en Ruben.
 - **Veel mensen praten even slim.** Scènes eindigen te vaak met een mooie zin of met uitleg over wat goed is.
 - **Lalehs humor moet blijven.** Er komen alleen te veel grappen vlak na haar angst.
-- **Politiek** (jouw aanvulling) zit nu in een brief uit Zwolle, de schout, de raad en een weg die door de oorlog dicht is.
+- **Politiek** (jouw aanvulling) zit nu in een brief uit Zwaldor, de schout, de raad en een weg die door de oorlog dicht is.
   In akte 3 zie je wie water en wie loon mist. Elke akte kost iemand iets. Later volgen data en aansprakelijkheid.
 - **HQ01-HQ15 zijn herschreven.** Je ziet wat Hamani wil, waarom hij gaat en wat het verstaan hem geeft. In HQ07 kun je het
   bewijs zelf controleren. Talora heeft het soms mis en haar vertrek kost haar iets. De keuzes en hun gevolgen zijn niet
@@ -82,9 +82,9 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 | A | **S-HQ19-3:** Ruben doet Talora een ingewikkeld voorstel bij de pompkamer, zonder Hamani. Volgens VERHAALLIJN §3.4 praten zij dan langzaam, met gebaren en omwegen. Als Sepideh vertaalt, weet die het ook en kan ze bellen. Verder zijn Talora en Sepideh volgens S-HQ19-1 al **in K**, maar "komen" ze in S-HQ19-3 's ochtends pas in K "aan" | Het bewijs van haar eerlijkheid steunt op een gesprek dat niet kan | Geef haar een geschreven aanbod dat zij pas 's ochtends met Sepideh begrijpt, of kies voorstel 3. Haar weigering blijft |
 | B | **S-HQ10-4, S-HQ16-3 t/m S-HQ19-1:** Hamani belooft: "Als ik met iemand reis, luister ik niet." Toch horen we Nazdar en Ruben, ook als ze met hem meereizen | De speler verbreekt de belofte, maar niemand merkt het. Dat maakt ook Talora's uitzondering minder bijzonder | Alle aanwijzingen over Ruben worden zichtbaar. Voor de gedachten: voorstel 2 |
 | C | **S-HQ20-1 t/m 3:** Ruben gebruikt het netwerk van Maud. Nergens zie je hoe hij haar kent of betaalt. De ongeknipte opname staat bij haar, zonder uitleg | Toeval geeft het bewijs | Laat in HQ16-HQ17 een duur onderdeel zonder papieren aankomen. Maud bewaart zendingen en bestanden om zichzelf te beschermen. Dat staat al vast |
-| D | **Laleh sterft in Hattem, maar haar opnames liggen bij Shekaf** (S-HQ17). Bij opname 1 staat geen datum of plaats. Als zij die op 12 maart bij Shekaf maakte, kon zij om 18.41 uur niet in Hattem zijn. Het script zegt ook niet waarom opname 3 en 4 bij Zuid liggen | Plaats, datum en kopie zijn onduidelijk | Geef opname 1 en 2 een vroegere datum. Laat opname 3 en 4 automatisch naar Zuid gaan als kopie. Geef aan van welke plaats de kloktijd is |
+| D | **Laleh sterft in Hadem, maar haar opnames liggen bij Shekaf** (S-HQ17). Bij opname 1 staat geen datum of plaats. Als zij die op 12 maart bij Shekaf maakte, kon zij om 18.41 uur niet in Hadem zijn. Het script zegt ook niet waarom opname 3 en 4 bij Zuid liggen | Plaats, datum en kopie zijn onduidelijk | Geef opname 1 en 2 een vroegere datum. Laat opname 3 en 4 automatisch naar Zuid gaan als kopie. Geef aan van welke plaats de kloktijd is |
 | E | **S-HQ07-2:** uit een tekening en "twee legers" volgen direct het instrument en 1535. Dat het instrument in 2026 weg is, weten ze zonder zichtbaar bewijs | De belangrijkste aanwijzing lijkt geluk | **V2:** een breuklijn van 12 maart past op een oudere tekening. 1535 blijft een eerlijke aanname |
-| F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwolle terug over de IJssel? | Hamani weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwolle heen" |
+| F | **S-HQ04-2:** "**Morgen** schrijft iemand..." terwijl het bord geen dag noemt. Waarom vlucht iemand uit Zwaldor terug over de IJssel? | Hamani weet te veel; Wolters route lijkt onlogisch | **V2:** geen datum. Wolter wil "om Zwaldor heen" |
 | G | **HQ02 begint op 13 maart**, maar gaat zonder tijdsprong over in 21 maart. Hamani zegt wel dat het negen dagen geleden is | Het klopt niet en zijn oefentijd lijkt één ochtend | **V2:** "Acht dagen later" in S-HQ02-3 |
 | H | **S-HQ05-3, uitkomst 3:** de schout doet hetzelfde als op het oude bord, maar nu zijn de namen wel bewaard. Waarom? | Een gevolg zonder oorzaak | **V2:** Hamani vroeg naar de namen. Aleid geeft ze daarna zelf aan Alert |
 | I | **S-HQ01-3:** Berend is bang dat Hamani dood is, terwijl ze al met elkaar praten | Het sterkste moment klopt niet | **V2:** Hamani kan eerst niet praten en Berend kan hem niet goed zien |
@@ -167,7 +167,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 
 ### Geschiedenis
 - **Feit** (`REFERENTIEBOEK_1500.md` §1, §2.1, §5.1): onrust bij Bergklooster in 1534, een school bij de kerk en een veer
-  bij Hattem. *Wechgelt* staat in `DIJKPOORT_VOORPOORT_ONTWERP.md`. De plek van het veer en dopers in Hattem zijn onzeker.
+  bij Hadem. *Wechgelt* staat in `DIJKPOORT_VOORPOORT_ONTWERP.md`. De plek van het veer en dopers in Hadem zijn onzeker.
 - **Pasen:** volgens een rekenregel was het op 28 maart 1535 (juliaans). 12 maart valt dan in de vasten en **21 maart op
   Palmzondag** ❓. Vraag of markt, werk en ruzie om loon dan kloppen. V2 gebruikt geen Pasendeadline of naamdag meer.
 - **Onzeker:** het gastenboek is fantasy. De "glazen schaal" en "een minuut" uit het oude S-HQ13-2 zijn in V2 weg.
@@ -177,17 +177,17 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
 ### Politiek
 | Plaats | Officiële macht en echte macht | Belangen, prijs en wie niet meepraat |
 |---|---|---|
-| **Hattem 1535** | Gelre en Habsburg waren twee machten (**feit**). Of Hattem na 1528 Gelders bleef, is ❓. Een raad bestond (**feit**, stadsrekeningen 1460-1487); de precieze rol van schout, raad en Zwolle in 1535 is ❓. Gerlach heeft in de praktijk de sleutel | Alert wil rust. Gerlach riskeert zijn baan. Berend wil een opvolger; wie daarover mocht beslissen, is ❓. Aleid, Wolter en Hille hebben geen stem in de raad (**fantasy**). Zich verzetten, weggaan of een naam geven kost hun iets |
+| **Hadem 1535** | Gelre en Habsburg waren twee machten (**feit**). Of Hadem na 1528 Gelders bleef, is ❓. Een raad bestond (**feit**, stadsrekeningen 1460-1487); de precieze rol van schout, raad en Zwaldor in 1535 is ❓. Gerlach heeft in de praktijk de sleutel | Alert wil rust. Gerlach riskeert zijn baan. Berend wil een opvolger; wie daarover mocht beslissen, is ❓. Aleid, Wolter en Hille hebben geen stem in de raad (**fantasy**). Zich verzetten, weggaan of een naam geven kost hun iets |
 | **Shekaf 1535** | De oorlog en de plaatselijke machten in de Zagros staan in ons onderzoek (`HUIZEN_RANGEN_KLEDING.md` §1.2-1.4). Shekaf, de emir en de akte zijn **fantasy**. In het echt tellen ook waterkennis, papier, geld en wapens | Maryam wil water, Taleb loon voor wachters, Toghan een echt bevel, Ester bewijs en Abdolkarim recht. De velden, de karavaan en het garnizoen kunnen niet alles tegelijk krijgen. Tolregels voor Shekaf zijn niet bekend |
 | **2026** | Het instituut, de geldgever, Ineke, het dorp, het archief en erfgoed beslissen elk over een deel. Dit is **fantasy**; de precieze rechten zijn ❓ | Wie mag stoppen, data delen of erfgoed teruggeven? Een melding kan mensen beschermen, maar ook een baan of privacy kosten. Shokufeh, Sepideh en het dorp mogen niet pas aan het eind meepraten |
 
-- **V2:** de brief uit Zwolle (nieuw ❓) laat Alert kiezen. Bij het dijkrecht vouwt hij hem dicht en schrijft hij een regel,
+- **V2:** de brief uit Zwaldor (nieuw ❓) laat Alert kiezen. Bij het dijkrecht vouwt hij hem dicht en schrijft hij een regel,
   maar de **raad** kan bezwaar maken. Bij keuze 3 stuurt hij hen weg, zodat hij kan schrijven dat ze er niet zijn. Geen
   van beiden geeft een toespraak. De keuzes en uitkomsten blijven gelijk.
-- **Let op:** het plakkaat in `Config/EWGesprekken.json` noemt de keizer "heer van deze landen". Als Hattem Gelders was,
+- **Let op:** het plakkaat in `Config/EWGesprekken.json` noemt de keizer "heer van deze landen". Als Hadem Gelders was,
   past dat waarschijnlijk niet ❓. De tekst is een vrije navertelling en is niet aangepast. Zoeksamenvattingen
   noemen een milde houding van Karel van Gelre tegenover dopers, maar ook een maatregel tegen hen in Gronings gebied ⚠️.
-  **Dat bewijst niets over Hattem.** De hertog krijgt geen rol of tekst.
+  **Dat bewijst niets over Hadem.** De hertog krijgt geen rol of tekst.
 - **Beter:** HQ14 is het sterkste politieke deel. Laat wie kiest eerst zelf zien wie water en wie loon mist. Laat in
   HQ20-HQ21 het instituut en het dorp verschillende dingen vragen, zonder echte partijen, bestuurders of conflicten van nu.
 
@@ -254,7 +254,7 @@ wat zij moet verstaan. De getallen die in de tekst staan, zijn al meegeteld.
   - **Nieuw ❓:** praat meer over iets wat gratis is als hij niet wil zeggen dat iemand welkom was.
   - **Humor:** eenvoudig, over de volgende taak. Geen spreuk over vrijheid of de macht van de poort.
   - **Nooit:** "Iedereen moet altijd welkom zijn", ook al helpt hij mensen.
-- **Evert.** Praten (basis): droog en vragend, met "gij" in Hattem. Wil dat iemand eerst nadenkt.
+- **Evert.** Praten (basis): droog en vragend, met "gij" in Hadem. Wil dat iemand eerst nadenkt.
   - **Verzwijgt:** angst om zijn baan te verliezen door de breuk. Vraagt of de deur dicht is voordat hij antwoord geeft.
   - **Humor:** één klein antwoord dat een fout van Hamani laat zien; daarna weer gewoon les.
   - **Nieuw ❓:** pakt krijt als hij iets persoonlijks wil vertellen, maar schrijft het niet op. Zijn verlies uit HQ06 blijft.
@@ -319,8 +319,8 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
 
 ## 8. Nog vragen en controleren
 ### Vragen voor kenners en meelezers
-1. **Hattem:** hoorde de stad in maart 1535 bij Gelre? Wie maakte regels, en wat mochten schout, raad en poortwachter?
-2. **Recht:** gold er een plakkaat voor dopers en voor mensen die onderdak gaven? Mocht Zwolle Hattem om namen vragen?
+1. **Hadem:** hoorde de stad in maart 1535 bij Gelre? Wie maakte regels, en wat mochten schout, raad en poortwachter?
+2. **Recht:** gold er een plakkaat voor dopers en voor mensen die onderdak gaven? Mocht Zwaldor Hadem om namen vragen?
 3. **Veer:** wie bepaalde wie mocht varen? Kon een veerman zelf zijn opvolger kiezen?
 4. **School:** betaalde de raad de school echt, en kon een meester zijn plek verliezen door te praten over vreemde zaken?
 5. **Taal en dagen:** klopt het "gij"? Was er gewoon markt, werk en nieuws op 13 en 21 maart? Kon een schoolmeester
@@ -340,7 +340,7 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
     sarraf om met te lichte munten? Hoe ging een herdenking, en paste een privétrommel na het besluit van 1534? Wie hield
     het loonboek van wachters bij? Klopt het dat een verstopte kom een **langere** waterbeurt geeft? Wat vertellen een
     steentje en een lampje echt over een schacht? Wat doen dorstige wolven bij een kudde? Laat mensen die stotteren vooral
-    de knop in ZQ11 beoordelen. Klinkt een bel of lantaarn als alarm in Hattem geloofwaardig?
+    de knop in ZQ11 beoordelen. Klinkt een bel of lantaarn als alarm in Hadem geloofwaardig?
 12. **Acteren:** laat HQ01-HQ05 en Lalehs 41 tellen door vier stemacteurs hardop lezen. Klopt hun adem en zijn er nog grappen
     op de verkeerde plek? Laat iemand die het verhaal niet kent het begin spelen. **Lezen is geen speeltest.**
 
@@ -359,7 +359,7 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
   `WERK_ECONOMIE_VERMAAK.md`. Uit VERHAALLIJN, het originaliteitsbestand, `KERK_HINTS.md`, GEVECHTEN en
   `DIEREN_BIJBEL.md` (wolven) alleen zoekresultaten.
   **Niet opnieuw gelezen**, hoewel de opdracht ook om de passende stukken vroeg: `ACHTERGROND_PERSONAGES.md` (alleen in
-  fase 1), de personages in VERHAALLIJN (alleen in eerdere fasen) en het onderzoek over Hattem en de kerk. Over geld,
+  fase 1), de personages in VERHAALLIJN (alleen in eerdere fasen) en het onderzoek over Hadem en de kerk. Over geld,
   maten en muziek is geen ander onderzoek opnieuw gelezen dan de genoemde §4d-4e. In fase 4 is er niets op internet
   opgezocht.
 - **Deels:** van QUESTS zijn ook alle hoofdquests, de regels en de feiten gelezen. `GEVECHTEN.md`: in fase 1 waren de lange regels van enkele gevechten afgekapt. Alleen GV04-GV10 en GV17-GV19
@@ -370,7 +370,7 @@ het eind de zinnen. In akte 4 en 5 eerst voorstel 1-4 beslissen. Daarna de perso
   `WERK_ECONOMIE_VERMAAK.md` alleen in stukken. Uit de poort- en gesprekcode zijn een paar regels gelezen.
 - **Niet:** de overige onderzoeksdocumenten (zoals wapens en dieren), `STATUS.md`, `SESSION_LOG.md` en de roadmaps zelf
   (alleen een paar zoekresultaten). De bronnen achter ons onderzoek zijn niet opnieuw gelezen.
-- **Internet:** alleen de McGill-pagina over Ulugh Beg is via een ophaalhulp gelezen. Zoekopdrachten over plakkaten, Hattem,
+- **Internet:** alleen de McGill-pagina over Ulugh Beg is via een ophaalhulp gelezen. Zoekopdrachten over plakkaten, Hadem,
   Karel van Gelre, spreeksnelheid, vasten en de granaatappeloogst gaven **alleen samenvattingen**. De Groningse PDF was
   niet te lezen en is niet omzeild. Deze resultaten zijn **geen feit** in dit verhaal. Er is niets over het project of de gebruiker in gezet.
 
@@ -391,7 +391,7 @@ ontbreekt ook de volledige laatste leesronde.
 | **HQ01-1 t/m 3** | Berends slechte zicht krijgt eerlijke aanwijzingen. De kramer verklapt zijn plan. "Ik moet je iets zeggen" / "Eerst de knoop" komt vóór de golf. De 41 tellen en "Los." zijn letterlijk gelijk |
 | **HQ02-1 t/m 4** | Evert bewaart geheimen uit brieven; daarom stuurt Berend Hamani naar hem. Er gaan acht dagen voorbij. Op de mogelijke Palmzondag is er alleen paardenwerk. Hamani zoekt de vrouw die telde |
 | **HQ03-1 t/m 3** | Ruben herhaalt een meting die alleen binnen een handbreedte werkt. "Werkten. Ze is dood." Hij telt zichtbaar op zijn vingers. "Tegen de regen" leidt naar HQ04 |
-| **HQ04-1 t/m 3** | Vragen naar namen is gevaarlijk. Hille is ook moe en vol liefde, met hooguit twee grappen per route. De brief uit Zwolle geeft Alert een keuze. Aleids boek blijft achtergrond |
+| **HQ04-1 t/m 3** | Vragen naar namen is gevaarlijk. Hille is ook moe en vol liefde, met hooguit twee grappen per route. De brief uit Zwaldor geeft Alert een keuze. Aleids boek blijft achtergrond |
 | **HQ05-1 t/m 4** | Eerst kijken, dan tellen. Berend struikelt over de tas. De drie uitkomsten kloppen met hun oorzaak. Ruben trekt de breuklijn van 12 maart over |
 | **HQ06-1 t/m 3** | De koster brengt Hamani in verleiding. Wie is overgenomen, kan geen stop zeggen. Het krijt ligt op de stoel van Everts vrouw. Daarna luistert Hamani uit zichzelf niet |
 | **HQ07-1** | Melk en "Eet eerst..." tonen Shokufehs rouw. Hamani zegt nu "Ik vind het erg van Laleh": in HQ01-HQ15 zegt hij tegen iedereen **"je"**. Dat zegt niets over respect; andere mensen volgen hun eigen omgangsvormen |
@@ -455,7 +455,7 @@ de hemel. Door een kijkgat kan het verschil per ster anders zijn. Laat een sterr
 Zonder eigen scène zouden ze hier alleen nieuwe, losse vragen geven. Salims zus geeft een bericht, maar hoeft niet op te treden.
 
 ### 9.3 Nieuw en nog ❓
-- **Hattem en 2026:** het gerucht van de kramer en de rechtzetting, de brief uit Zwolle, schuilnaam Griet, acht dagen helpen,
+- **Hadem en 2026:** het gerucht van de kramer en de rechtzetting, de brief uit Zwaldor, schuilnaam Griet, acht dagen helpen,
   struikelen over de tas, Evert als briefschrijver, Katrijn tijdens de proef, de stoel, het dubbele geluid, Gerlach die
   meevaart, het kleine bereik van het kastje, het stuk dat op 12 maart langs een unieke lijn afbrak, de reparatietekening
   (die Ruben jaren geleden al zag), melk en de nog gesloten tulp.

@@ -47,7 +47,7 @@
 | `School.Vertrouwen` | 0-3 = hoe de school Hamani vertrouwt | 0 | HQ02, HQ06, ZQ11 |
 | `Overname.Aantal` | 0 of hoger = aantal geslaagde overnames van volwassenen | 0 | bij elke overname |
 | `Overname.Bekend` | 0 = verzwegen of niet gebeurd, 1 = Hamani heeft het uit zichzelf aan een betrokkene verteld | 0 | HQ06, ZQ14, HQ21 |
-| `Getuige.Hattem1535` | 0-10 = bekendheid van vreemd gedrag in Hattem | 0 | getuigensysteem |
+| `Getuige.Hattem1535` | 0-10 = bekendheid van vreemd gedrag in Hadem | 0 | getuigensysteem |
 | `Getuige.Shekaf1535` | 0-10 = bekendheid van vreemd gedrag rond Shekaf | 0 | getuigensysteem |
 | `Getuige.Online2026` | 0-10 = online bekendheid in 2026 | 0 | getuigensysteem |
 | `Ruben.Band` | 0-3 = van zakelijk tot vriendschap; vertrouwen voorkomt het verraad niet | 0 | HQ03, HQ05, HQ17, HQ18 |
@@ -143,12 +143,12 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 | ID | Naam | Tijd / plek | Talora | Bouw | Belangrijkste vaste uitkomst |
 |---|---|---|---|---|---|
 | HQ01 | De laatste overtocht | 1535, veerstoep, Dijkpoort, Markt | Afwezig: nog niet ontmoet | Slice | Touw; krachten beginnen |
-| HQ02 | Te veel stemmen | 1535, Hattem | Afwezig: nog niet ontmoet | Slice | Eerste krachten onder controle |
+| HQ02 | Te veel stemmen | 1535, Hadem | Afwezig: nog niet ontmoet | Slice | Eerste krachten onder controle |
 | HQ03 | De weg zonder paarden | 2026, Dijkpoort/dijk | Afwezig: nog niet ontmoet | Slice | Ruben ontmoet |
 | HQ04 | De schuur aan de dijk | 1535, dijk | Afwezig: nog niet ontmoet | Slice | `Hattem.Schuur` |
 | HQ05 | Twee waterstanden | 1535/2026, dijk | Afwezig: nog niet ontmoet | Slice | Gevolg zichtbaar |
 | HQ06 | Vraag het eerst | 1535, school ❓ | Afwezig: nog niet ontmoet | Later | Toestemming en overname |
-| HQ07 | De gedroogde tulp | 2026/1535, Hattem | Afwezig: nog niet ontmoet | Later | Reisreden; `Hattem.Berend` |
+| HQ07 | De gedroogde tulp | 2026/1535, Hadem | Afwezig: nog niet ontmoet | Later | Reisreden; `Hattem.Berend` |
 | HQ08 | De lange weg | 1535, drie kleine reisplekken | Afwezig: nog niet ontmoet | Later | Naar het karavaanland |
 | HQ09 | De Drie Lantaarns | 1535, K/W/weg | **Aanwezig; eerste ontmoeting** | Later | Plan voor Nazdar |
 | HQ10 | De gids die niet wachtte | 1535, kloof/B/U | Aanwezig | Later | `Nazdar.Vrij` |
@@ -162,8 +162,8 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 | HQ18 | De derde tijd | 2026, [NIEUW] machinekamer onder B | Aanwezig | Later | Haar keuze over luisteren |
 | HQ19 | Het lege foedraal | 2026, B/K | **Bij de diefstal afwezig:** ze controleert bij Sepideh haar kaart; daarna aanwezig | Later | Astrolabium gestolen |
 | HQ20 | Zonder herkomst | 2026, weg/K/[NIEUW] depot | Aanwezig | Later | Handleiding en waarheid |
-| HQ21 | Twee borden | 2026, Hattem, huis van Shokufeh | Aanwezig | Later | Bewijs; liefde of vriendschap |
-| HQ22 | Het natte land | 1535/2026, Hattem/K | Aanwezig | Later | Steunpunten; `Talora.Thuis` |
+| HQ21 | Twee borden | 2026, Hadem, huis van Shokufeh | Aanwezig | Later | Bewijs; liefde of vriendschap |
+| HQ22 | Het natte land | 1535/2026, Hadem/K | Aanwezig | Later | Steunpunten; `Talora.Thuis` |
 | HQ23 | Twee oevers | 2026, Veerhuis | Aanwezig | Later | Eindkeuze en Ruben |
 | HQ24 | Wat blijft | 1535/2026, meerdere plekken | Afhankelijk van haar keuze; haar afloop is altijd te zien | Later | Epiloog |
 
@@ -188,7 +188,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
   3) Duw een losse ton van een trap. 4) Kalmeer bij Gerlach een ruzie tussen twee knechten. 5) Vind het stuk straat in de poortsteen.
 - **Keuzes:** stappen met krachten of met oplettendheid; knechten sussen of vechten. Evert vertellen wat je hoorde (`School.Vertrouwen = 1`) of eerst zwijgen.
 - **Zonder geweld/krachten:** twee stappen zijn een **uitlegquest**: je mag ze oefenen of als rustige uitlegscène bekijken. De ruzie en poort zijn altijd op te lossen door te praten, te kijken en een stok te gebruiken.
-- **Dieren, wapens, gevechten:** GV01; dr:V24, dr:Z11; wp:S08, wp:K09 en optioneel een kort zwaard als later Hattem-wapen.
+- **Dieren, wapens, gevechten:** GV01; dr:V24, dr:Z11; wp:S08, wp:K09 en optioneel een kort zwaard als later Hadem-wapen.
 - **Beloning/feiten:** rustoefening, kaartje van de poort. Een vreemde actie die iemand ziet geeft `Getuige.Hattem1535` +1. `Verhaal.HQ = 2`.
 - **Gevolgen:** 1535: andere groet van Evert en de knechten. 2026: op de plek in de poortsteen zitten twee straatstenen; een bord noemt een restauratie.
 - **Falen:** te lang bij de mensenmassa? Evert vindt je en legt het op een rustige plek uit. Als je in het gevecht verliest, komt Gerlach tussenbeide; de schade kost later een gunst.
@@ -356,7 +356,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Zonder geweld/krachten:** drie gewone schuiven met geluid en zichtbare waterstand. Duwen maakt een schuif lichter. Geen kwelling, slangen of val.
 - **Dieren, wapens, gevechten:** GV10; breukwezen **Stroomnaad** (dr:F03), dr:Z36, dr:I26 en dr:R16 als rustige aanwijzing. Geen wapengevecht.
 - **Beloning/feiten:** een veilig anker bij K en een notitie van Yadgar: "Dit zijn mijn cijfers, ook de foute." `Verhaal.HQ = 15`.
-- **Gevolgen:** 1535: K blijft drinkbaar; de Stroomnaad valt uiteen en laat een meetbaar spoor na. 2026: bij K ligt het anker, en er ontstaat een naadpad tussen Hattem en Shekaf.
+- **Gevolgen:** 1535: K blijft drinkbaar; de Stroomnaad valt uiteen en laat een meetbaar spoor na. 2026: bij K ligt het anker, en er ontstaat een naadpad tussen Hadem en Shekaf.
 - **Falen:** waterstand onhandig? Yadgar zet de schuiven terug naar het begin. Het anker mislukt bij twijfel of schade en wacht tot iedereen gereed is.
 
 ### HQ16 - Dezelfde poort
@@ -416,11 +416,11 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Zonder geweld/krachten:** papieren, museum-/erfgoedcontact, medewerker en discrete uitweg. **Charme (optioneel): CH06** bij Felix; Maud doorziet het spel. Duwen is niet nodig. Een overname is hier uit voorzorg niet beschikbaar: er zijn camera's, veel ruis en iedereen heeft een eigen gesprek nodig.
 - **Dieren, wapens, gevechten:** GV14; geen diergevecht of wapens. Historische wapens staan alleen als opgenomen museumstukken of replica's in beeld; niet stelen.
 - **Beloning/feiten:** `Ruben.Waarschuwing = 1` en **`Laleh.Handleiding = 1`**. `Verhaal.HQ = 20`.
-- **Gevolgen:** 2026: bij een open zaak kan Noor meer handelswaar met een herkomst checken. 1535: akte-uitkomst helpt te begrijpen waar een kopie ontbreekt, maar verandert niets automatisch. Het astrolabium blijkt al naar Hattem te zijn verplaatst.
+- **Gevolgen:** 2026: bij een open zaak kan Noor meer handelswaar met een herkomst checken. 1535: akte-uitkomst helpt te begrijpen waar een kopie ontbreekt, maar verandert niets automatisch. Het astrolabium blijkt al naar Hadem te zijn verplaatst.
 - **Falen:** Maud vlucht? Er ligt een kopie bij Sepideh, in een pakket van Tijn of bij Noor. Daarom zijn de laatste instructies altijd te vinden.
 
 ### HQ21 - Twee borden
-- **Tijd/plek en voorwaarde:** 2026; Shokufehs keuken en Hattem. `Verhaal.HQ = 20`.
+- **Tijd/plek en voorwaarde:** 2026; Shokufehs keuken en Hadem. `Verhaal.HQ = 20`.
 - **Opdrachtgever/doel:** Shokufeh vraagt waarom haar dochter stierf. Ineke vraagt het hele team wat er met de gegevens moet gebeuren.
 - **Metgezel:** Talora krijgt in de keuken een eigen plek en luistert naar Shokufeh zonder een vervangdochter te worden. Ze bespreekt eventueel haar fout, en hoe zij naar Hamani kijkt. **Haar gesprek kan nooit terug.**
 - **Stappen:** 1) Kies of je Shokufeh alles vertelt. 2) Laat haar kiezen wat ze nu wil weten. 3) Vraag Ineke wat openbaar kan of moet. 4) Talora vertelt als dat nog nodig is haar fout (`Talora.Getuigenis = 2`). 5) **R4:** Talora en Hamani vertellen elkaar wat ze willen. Bij wederzijds ja volgen een liefdesverklaring, een eerste kus en een fade-out. Anders kiezen ze voor vriendschap. 6) Bekijk samen de instructies.
@@ -429,14 +429,14 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Dieren, wapens, gevechten:** geen.
 - **Beloning/feiten:** Shokufeh geeft Talora een boek met handgeschreven aantekeningen en Hamani een ovenschaal. Het kan ook een briefje worden als hij weinig deelt. **`Talora.Band = 2`** bij wederzijdse liefde (nooit via charme of terugdraaien), anders **`Talora.Band = 1`** voor vriendschap, of **`Talora.Band = 0`** als het vertrouwen 0 is. `Verhaal.HQ = 21`.
 - **Gevolgen:** 2026: onderzoek, rechtszaak of intern vervolg, afhankelijk van bewijs. 1535: geen instant verandering; jullie nemen alleen mee wat jullie opgeschreven of beleefd hebben.
-- **Falen:** Shokufeh stuurt je weg? Ineke helpt haar opnieuw contact te leggen. De juiste instructies blijven mogelijk. Talora gaat nooit tegen haar zin mee naar Hattem; zij kiest deze tocht zelf.
+- **Falen:** Shokufeh stuurt je weg? Ineke helpt haar opnieuw contact te leggen. De juiste instructies blijven mogelijk. Talora gaat nooit tegen haar zin mee naar Hadem; zij kiest deze tocht zelf.
 
 ### HQ22 - Het natte land
-- **Tijd/plek en voorwaarde:** november 1535 en 2026; Hattem, school ❓, dijk, K en W. `Verhaal.HQ = 21`.
-- **Opdrachtgever/doel:** in beide tijden lekken dijken en waterplekken. Evert en Wil in Hattem en Yadgar en Sepideh in Shekaf zetten hun eigen teams klaar.
+- **Tijd/plek en voorwaarde:** november 1535 en 2026; Hadem, school ❓, dijk, K en W. `Verhaal.HQ = 21`.
+- **Opdrachtgever/doel:** in beide tijden lekken dijken en waterplekken. Evert en Wil in Hadem en Yadgar en Sepideh in Shekaf zetten hun eigen teams klaar.
 - **Metgezel:** Talora regelt waar mensen eerst naartoe gaan. Zij kiest voor een spoor of opleiding in 2026, alleen als ze die met ZQ19 zelf mogelijk heeft gemaakt; anders kiest ze voor Shekaf. Haar keuze hangt niet af van Hamani. **R5 Eigen leven:** hij mag verdrietig zijn, maar haar niet ompraten.
 - **Stappen:** 1) Ontmoet de bestaande hulpgroepen. 2) Kies in beide regio's of je helpt om een steunpunt veilig te maken. 3) Verplaats mensen en verbind ze met voorraad. 4) Breng Banafsheh het volledige verhaal, of laat Yusof het voor haar optekenen. 5) Kijk of de extra hulp klaar is. 6) Open een veilige weg naar het Veerhuis.
-- **Keuzes:** **Hattem helpen voorbereiden** (`Steunpunt.Hattem = 1`) of overlaten (`Steunpunt.Hattem = 0`). Hetzelfde voor **Shekaf** (`Steunpunt.Shekaf = 1` of `Steunpunt.Shekaf = 0`). Als het nodig is, kunnen de andere bewoners dit zonder grote quest overnemen. Banafshehs belofte nakomen (`Banafsheh.Belofte = 2`) of later sturen (blijft 1). Talora zegt **1535** of **2026**: `Talora.Thuis = 1` of `Talora.Thuis = 2`.
+- **Keuzes:** **Hadem helpen voorbereiden** (`Steunpunt.Hattem = 1`) of overlaten (`Steunpunt.Hattem = 0`). Hetzelfde voor **Shekaf** (`Steunpunt.Shekaf = 1` of `Steunpunt.Shekaf = 0`). Als het nodig is, kunnen de andere bewoners dit zonder grote quest overnemen. Banafshehs belofte nakomen (`Banafsheh.Belofte = 2`) of later sturen (blijft 1). Talora zegt **1535** of **2026**: `Talora.Thuis = 1` of `Talora.Thuis = 2`.
 - **Zonder geweld/krachten:** zandzakken, schuiven, signaallampen, lokale kennis en wachten bieden voldoende steun. Een overname is niet nodig en brengt extra gevolgen.
 - **Dieren, wapens, gevechten:** GV15 tegen drie Braamlopers (dr:F08) als groeiende begroeiing uit de breuk; dr:Z01, dr:Z04 en dr:V22 in de buurt als aparte groepen. wp:S08 en gereedschap; breek de gezamenlijke wortel, niet elk lichaam.
 - **Beloning/feiten:** Talora geeft Hamani een kopie van haar waarnemingen, **niet haar eigen werkboek**. Verder route, gereedschap en plannen voor een langere sluiting. `Verhaal.HQ = 22`.
@@ -444,7 +444,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Falen:** steunpunt niet klaar? De basisploeg kan mensen nog steeds veilig evacueren. Vóór je naar HQ23 gaat, mag je teruggaan om het ontbrekende steunpunt alsnog te helpen. Elk einde waarvoor je geen steunpunt nodig hebt, blijft open.
 
 ### HQ23 - Twee oevers
-- **Tijd/plek en voorwaarde:** 12 november 2026; Veerhuis bij Hattem, veerstoep als anker. `Verhaal.HQ = 22`.
+- **Tijd/plek en voorwaarde:** 12 november 2026; Veerhuis bij Hadem, veerstoep als anker. `Verhaal.HQ = 22`.
 - **Opdrachtgever/doel:** stop Ruben vóór zijn venster een vaste knoop kapotmaakt en vraag Laleh wat zij wil.
 - **Metgezel:** Talora staat bij de lijnen, meet twee waterstanden en spreekt Ruben zelf aan. **R6:** zij geeft haar mening over het einde als Hamani die vraagt, maar wil niet de reden voor zijn keuze zijn. Bij Ruben gebruikt ze geen charme. Zij helpt eerst mensen veilig te houden en kan **niet** het loslaten voor Hamani doen. Als hij voor einde 4 kiest, trekt zij haar hand van de lijnen. Daarna gaat ze waarschuwen. Ze raakt niet gewond om het drama te vergroten.
 - **Stappen:** 1) Maak beide lijnen veilig. 2) Praat met Ruben; bewijs, vriendschap en Shokufehs waarheid kunnen helpen. 3) Overleef zijn sluitroute en open het venster. 4) Luister naar Laleh: zij kiest om door te tellen, ook als zij heel boos of bang is. 5) Kies wat je met Ruben doet. 6) Kies een einde met een duidelijke bevestiging. 7) Neem waar nodig afscheid.
@@ -461,7 +461,7 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 - **Falen:** hapert Hamani of trekt Ruben het venster zelf te ver open? Je komt terug bij het laatste lijnpunt; keuzes daarvoor blijven. Eindigt een gesprek zonder oplossing, dan is zwijgen plus bewijs genoeg voor `Ruben.Lot = 2` en gaan beide eindes door. Je kunt nooit per ongeluk einde 4 starten.
 
 ### HQ24 - Wat blijft
-- **Tijd/plek en voorwaarde:** direct daarna, of bij einde 2 één jaar later; Hattem 1535/2026 en Shekaf 1535/2026. `Verhaal.HQ = 23`.
+- **Tijd/plek en voorwaarde:** direct daarna, of bij einde 2 één jaar later; Hadem 1535/2026 en Shekaf 1535/2026. `Verhaal.HQ = 23`.
 - **Opdrachtgever/doel:** afronden wat echt is veranderd, zonder een nieuwe vijand.
 - **Metgezel:** haar afloop volgt `Talora.Thuis`, `Talora.Band` en het gekozen einde (zie §11 in de verhaallijn). Bij einde 1 en 2 gaan ze samen verder of nemen ze afscheid. In einde 3 maakt zij het uit en in einde 4 is de relatie voorbij. Intieme momenten hebben een fade-out. **Deze wordt altijd getoond of verteld**, ook als ze elders is.
 - **Stappen:** bij eindes 1 en 2: zeg in een veilige scène vaarwel, kies na de laatste opening `Einde.Thuis = 1` of `Einde.Thuis = 2` en loop door twee korte plekken. Bij 3 en 4: kom aan bij hulp- of meetposten met `Einde.Thuis = 0`. Bekijk getuigen, schuur, akte, Shokufehs bewijs en Talora's kaart.
@@ -486,10 +486,10 @@ In de finale gebruikt Talora **bewust geen charme bij Ruben**. Hij rouwt en dat 
 | ZQ08 | De appel die niet viel | 1535, K/[NIEUW] boogplek ❓ | HQ13 | Optioneel | 1 maker herstelt, 2 schutter spreekt, 3 spel stopt |
 | ZQ09 | Twee kopieën | 1535 + 2026, K/archief | HQ16 | Later | 1 ontbrekende zin, 2 lening/recht, 3 herkomst teruggevonden |
 | ZQ10 | Te mooi voor de catalogus | 2026, K/museumhoek | HQ16 | Optioneel | 1 terugvragen, 2 onderzoeken, 3 verhaal in reparatiecursus |
-| ZQ11 | De gelezen regel | 1535, Hattem, school ❓ | HQ06 | Later | 1 voorlezen, 2 schrijven, 3 nog tijd nemen |
+| ZQ11 | De gelezen regel | 1535, Hadem, school ❓ | HQ06 | Later | 1 voorlezen, 2 schrijven, 3 nog tijd nemen |
 | ZQ12 | De klok die niet had geluid | 1535, kerkplein/dijk | HQ05 | Optioneel | 1 gerust, 2 bericht, 3 eerlijke onzekerheid |
-| ZQ13 | Zestien seconden Hamani | 2026, Hattem | HQ03 | Optioneel | 1 privé, 2 eigen uitleg, 3 archief met toestemming |
-| ZQ14 | Het gat in de middag | 1535, Hattem of K | HQ06 + één extra overname | Optioneel | 1 bekend, 2 afstand, 3 later teruggekomen |
+| ZQ13 | Zestien seconden Hamani | 2026, Hadem | HQ03 | Optioneel | 1 privé, 2 eigen uitleg, 3 archief met toestemming |
+| ZQ14 | Het gat in de middag | 1535, Hadem of K | HQ06 + één extra overname | Optioneel | 1 bekend, 2 afstand, 3 later teruggekomen |
 | ZQ15 | Drie wolven, één kudde | 1535, N | HQ10 | Later | 1 weggelokt, 2 ander pad, 3 kudde verplaatst |
 | ZQ16 | Sporen die niemand verkoopt | 2026, kloof/N | HQ17 | Optioneel | 1 pad dicht, 2 publiek geïnformeerd, 3 route aangepast |
 | ZQ17 | Wat hij dacht te horen | 1535, K | HQ14 | Later | 1 openbaar herstel, 2 werkbewijs en afstand, 3 nog geen gesprek |
@@ -588,14 +588,14 @@ bij de andere quests.
 - **Gevolgen/falen:** 1535: minder of beter begrepen angst; 2026: oude notitie van het verkeerd verklaarde geluid. Een foute bewering maakt een gerucht groter; je kunt dit later corrigeren.
 
 ### ZQ13 - Zestien seconden Hamani
-- **Start/plek/voorwaarde:** 2026, Hattem, na HQ03. Anouk maakte een clip waarop Hamani niet duidelijk ja zei.
+- **Start/plek/voorwaarde:** 2026, Hadem, na HQ03. Anouk maakte een clip waarop Hamani niet duidelijk ja zei.
 - **Stappen:** praat met Anouk, kies wat de clip mag laten zien, en overleg met Noor over wat Hamani wil delen. Talora doet alleen mee na HQ16 en met **haar eigen toestemming**.
 - **Keuzes/uitkomst:** `ZQ13.Uitkomst = 1` clip privé; `ZQ13.Uitkomst = 2` nieuwe clip met Hamani's uitleg; `ZQ13.Uitkomst = 3` zonder gezicht in het archief, **met toestemming**. `Getuige.Online2026` daalt met 1 bij alle drie (minimum 0).
 - **Krachten/anders:** geen influisteren of telefoondiefstal; vraag vriendelijk, ook als het antwoord nee is. Geen gevecht. **Beloning:** perceptienotitie of contact met archief, geen fans als prijs.
 - **Gevolgen/falen:** 1535: later zijn perceptieregels anders; 2026: de online versie wordt duidelijker. Wijst Anouk alles af, dan mag je officieel vragen het te verwijderen. Daarna kan `Uitkomst = 1` volgen zonder dwang.
 
 ### ZQ14 - Het gat in de middag
-- **Start/plek/voorwaarde:** 1535, Hattem of K; alleen als `Overname.Aantal` na HQ06 nog een keer is gestegen, bij een **volwassene die daar nu veilig te spreken is**. De oefening met Evert telt niet als "extra" ongewilde overname. De quest verschijnt niet bij te weinig informatie.
+- **Start/plek/voorwaarde:** 1535, Hadem of K; alleen als `Overname.Aantal` na HQ06 nog een keer is gestegen, bij een **volwassene die daar nu veilig te spreken is**. De oefening met Evert telt niet als "extra" ongewilde overname. De quest verschijnt niet bij te weinig informatie.
 - **Stappen:** vind de betrokkene, vraag eerst of diegene erover wil praten, vertel of luister, kies een herstelvoorstel. De persoon beslist en mag wegblijven.
 - **Keuzes/uitkomst:** `ZQ14.Uitkomst = 1` Hamani bekent en luistert; `ZQ14.Uitkomst = 2` hij houdt afstand op verzoek; `ZQ14.Uitkomst = 3` bij een later gesprek komt de persoon zelf terug. Een bekentenis zet `Overname.Bekend = 1` en geeft `Getuige.Hattem1535` **of** `Getuige.Shekaf1535` -1 (minimum 0), maar geen vergeving op bestelling.
 - **Krachten/anders:** geen nieuwe overname om te bewijzen hoe goed het was. Geen gevecht of dier. **Beloning:** een eerlijk gesprek, geen extra kracht.
@@ -672,10 +672,10 @@ van charme een eigen verhaal, ook als de speler charme nooit koos. Een groot of 
 
 ## 7. Wat bouwen we wanneer?
 
-### Eerst: verticale slice Hattem (30-60 minuten, FASE 7)
+### Eerst: verticale slice Hadem (30-60 minuten, FASE 7)
 - **HQ01-HQ05**, met een **eerste bezoek aan 2026** en de causaliteitsboog `Hattem.Schuur` met **drie echte uitkomsten**.
   Samen een begin en een afgerond einde, met daarna een zichtbaar open spoor.
-- **Alleen nodig:** Hattem 1535 (bestaat grotendeels), een klein stukje dijk/Dijkpoort 2026, veerstoep als scène, één
+- **Alleen nodig:** Hadem 1535 (bestaat grotendeels), een klein stukje dijk/Dijkpoort 2026, veerstoep als scène, één
   schuurplek, basisdialoog, causaliteit, oversteken, rustige krachten en GV01-GV03. Zet de gesprekken
   in het bestaande JSON-systeem om naar echte keuzes in fase 6. **Krachten, oversteken, 2026 en causaliteit bestaan nog niet.**
 - **Niet nodig:** de school, overnemen, astrolabium, terugdraaien, Talora, charme, romantiek, Shekaf, economie voor een tweede regio,
