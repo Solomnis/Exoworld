@@ -20,11 +20,12 @@ Details staan in `docs/WORLD.md`.
   die blijven lokaal in de projectmap (OneDrive is de back-up). Maak assets daarom zoveel mogelijk met een
   script in `Tools/` (dan zijn ze opnieuw te maken) en noteer in STATUS/SESSION_LOG welk script wat maakt.
   Handwerk in de editor bestaat alleen in OneDrive: noem het in SESSION_LOG.
-- **Volg de roadmap** (`docs/ROADMAP.md`), in volgorde. Is iets nodig wat er niet in staat (een fix,
+- **Volg de roadmap** in de volgorde van de blokken in `docs/ROADMAP.md`; de details en losse punten staan in
+  `docs/ROADMAP_DETAILS.md` (sinds 2026-12-01; bij verschil gaat de volgorde in ROADMAP.md voor). Is iets nodig wat er niet in staat (een fix,
   een extra stap, een omweg), zet het dan eerst als punt in de roadmap (met datum en reden) en
   werk het daarna af. Zo blijft de roadmap de enige bron van "wat moet er nog".
 - **Verfijnen (afspraak 2026-11-23):** na elk afgerond roadmappunt noem je 1-3 concrete verbeterpunten (wat je zag
-  of mat, met een prioriteit hoog/midden/laag) en zet je ze in de roadmap onder **"Verfijnen — doorlopend"**. Niet
+  of mat, met een prioriteit hoog/midden/laag) en zet je ze in `docs/ROADMAP_DETAILS.md` onder **"Verfijnen — doorlopend"**. Niet
   meteen oppakken: na elke 3-4 afgeronde roadmappunten een **verfijnronde** (de punten met prioriteit hoog eerst),
   of direct als iets echt storend is (kapot, valt meteen op in beeld, kost veel fps). Echte fouten blijven gewone
   roadmappunten die je meteen doet. Zo verbetert alles stap voor stap zonder dat we blijven hangen aan één onderdeel.

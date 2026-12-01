@@ -1,6 +1,8 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-11-30 (sessie 46, ontwerp)
+**Laatst bijgewerkt:** 2026-12-01
+**Nu:** blok 1 (kerk van Hattem) in `docs/ROADMAP.md`. Daarna **blok 2: eerste stuk karavaanland**. Details en losse punten:
+`docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
 ## Nieuw 2026-11-30
@@ -79,7 +81,7 @@
   testkaart (`docs/lookdev/kerk_vloer_v1.jpg`). **Deuren** werken voor zes NPC's
   tegelijk en voor de speler (ook opslaan/laden; `docs/lookdev/kerk_deuren_v1.jpg`). Huisdeur nagetest. **Tijdelijk in Hattem
   geprobeerd** (`ew.KerkProef nieuw`, niets opgeslagen): speler loopt overal door, buiten 1-2 fps langzamer dan de oude
-  kerk, binnen 53 fps (`docs/lookdev/kerk_in_hattem_proef.jpg`). **Wacht op de gebruiker:** mag hij echt in Hattem? **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  kerk, binnen 53 fps (`docs/lookdev/kerk_in_hattem_proef.jpg`). **Gebruiker akkoord (2026-12-01):** echt plaatsen in Hattem (met back-up) = blok 1.1. **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
