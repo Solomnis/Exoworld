@@ -3215,7 +3215,8 @@ Het technische hart van het spel.
             **Kaak en huid vergeleken met de sheet in het spel (2026-11-30, `docs/lookdev/talora_b11_sheet_zon_schaduw.jpg`):**
             huid blijft zo (in de zon warm goudbruin; alleen in de schaduw te donker = belichting). Kaak iets voller, klein
             verschil, niet aangepast (camera dichtbij vertekent). **Gebruiker akkoord (2026-12-01): B11 vervangt B5, kaak is goed**
-            (B5-bestanden bewaren).
+            (B5-bestanden bewaren). **Gedaan:** `Talora` en `TaloraHoog` gebruiken nu allebei B11T (Hoog);
+            `Talora` in het spel bekeken. Een Medium-build van B11 is er nog niet.
       - [x] **Gezichten in de schaduw te donker** (2026-11-30; gezien bij `TaloraTest` aan de Dijkpoort, 10 en 13 uur): eerst bij
             Taro en een NPC nakijken; dan belichting (bijv. indirect licht of zacht invullicht bij close-ups ❓, fps meten),
             niet de huid lichter maken. **Klaar (2026-12-01):** Taro en Ada hadden het ook (zonnige achtergrond). Local
@@ -3242,7 +3243,10 @@ Het technische hart van het spel.
             met `Hair_S_Casual` en lichtere huid: weer beter. Haardikte 0,02 maakt ook zijn wenkbrauwen donkerder (alleen
             in de preview). **J7** = kopie van J6 met nettere
             wenkbrauwen (`Eyebrows_M_Thick`, maar ronder; `M_Dense` was te zwaar): **gebruiker koos J7 (2026-12-01) en vindt hem genoeg lijken:
-            riggen mag** (op een kopie, J7T). Later verfijnen:
+            riggen mag.** **J7T** (kopie) is gerigd en in Hoog gebouwd (`Jeremy/Build_J7T`) en is uiterlijk `JeremyTest`
+            (wenkbrauwdikte 0,016; Taro blijft standaard). In het spel stilstaand bekeken, 10 uur: gezicht, glimlach,
+            pratende mond en lichaam goed. **Nog testen:** knipperen, lopen/rennen, handen, schaduw en nacht, fps en
+            VRAM (ook samen met Talora); daarna vragen of hij het standaarduiterlijk wordt. Later verfijnen:
             vlakke én nette wenkbrauwen, haarlijn bij de slapen (4 kapsels geprobeerd; waarschijnlijk eigen groom ❓),
             mond helemaal dicht; daarna oordeel gebruiker vóór de rig. Niet riggen zolang hij niet lijkt. Nog: neusvleugels (punten 67/45 onzeker, tellen weinig mee), neus/kin/kaak met de zijfoto's, huid.
             Niet riggen vóór akkoord. Dezelfde methode kan daarna bij Talora (B9) en NPC's.

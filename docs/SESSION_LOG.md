@@ -165,6 +165,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   opgeslagen. Les: reken de plek van een vastgelopen NPC om naar het stelsel van het voorwerp; dat wees precies de stijl
   aan (mijn eerste idee, de horde, klopte niet: die had geen botsing). Les: iets uit de navmesh halen maakt een route
   mogelijk, maar stuurt NPC's ook recht op wat nog wel botst. Test een doorgang altijd in beide richtingen.
+- Jeremy J7T: rig + huidtexturen bij Epic (103 s, alleen gegevens van het gemaakte gezicht, geen foto's) en build Hoog.
+  SHA1 van 1202 bestaande bestanden: na het bouwen 0 gewijzigd, 97 nieuw; na `setup_appearance_add.py` is daarvan
+  alleen `BP_ThirdPersonCharacter` anders. Back-up: `Saved/Backup/jeremy_J7T_2026-12-01/`. Beelden alleen lokaal.
 - Keuzes van de gebruiker: zie DECISIONS 2026-12-01. Zes eigen testsaves van de nacht verwijderd (akkoord gebruiker):
   `WinkelTest`, `SlagboomTest`, `SlagboomTest2`, `DeurTest`, `DeurNPC`, `DeurSpeler`; `Quick.sav` gelijk.
 - Kerkplekken op aankomst verdeeld: de eerste `--check` stopte zelf (capsule- en muurtest zagen niets), een herhaling in

@@ -68,7 +68,8 @@
   (naar buiten en naar binnen getest). Kerkgangers (22) hebben nu elk een eigen plek en staan niet meer
   door elkaar. Verdeeld op aankomst: 17/17 komen aan (2 runs).
   **Keuzes 2026-12-01:** Jeremy = J7 (riggen mag), B11 vervangt B5, slagboom is goed (blijft aan het begin open).
-  **Volgende stappen:** Talora omzetten, J7T riggen/bouwen/testen, daarna **de kerk van binnen** (roadmap, XL).
+  `Talora`/`TaloraHoog` zijn nu B11 (Hoog) en Jeremy J7T is het uiterlijk `JeremyTest` (gezicht goed, nog niet
+  standaard). **Volgende stappen:** Jeremy in beweging, fps en VRAM meten; daarna **de kerk van binnen** (roadmap, XL).
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.
 - Open vragen: welke Lego Indiana Jones-locatie als sfeer; tijdslimiet/afstand tijdens een overname.
