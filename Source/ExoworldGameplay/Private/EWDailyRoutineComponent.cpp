@@ -609,7 +609,8 @@ void UEWDailyRoutineComponent::BuildRoute()
 		return;
 	}
 	const FVector From = GetOwner()->GetActorLocation();
-	if (FVector::Dist2D(From, Stop.Location) < 6000.f)
+	const FVector To = Stop.RouteGoal.IsNearlyZero() ? Stop.Location : Stop.RouteGoal;
+	if (FVector::Dist2D(From, To) < 6000.f)
 	{
 		return;
 	}
@@ -619,7 +620,7 @@ void UEWDailyRoutineComponent::BuildRoute()
 		const UEWTimeWeatherSubsystem* TW = GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>();
 		const uint32 Day = TW ? static_cast<uint32>(TW->GetDayOfYear()) : 0u;
 		const uint32 Seed = HashCombine(GetTypeHash(GetOwner()->GetFName()), Day * 7919u + static_cast<uint32>(ActiveStop));
-		if (Graph->FindRoute(From, Stop.Location, Seed, Route))
+		if (Graph->FindRoute(From, To, Seed, Route))
 		{
 			UE_LOG(LogExoworld, Verbose, TEXT("[EW] npc %s: eigen route naar %s, %d tussenpunten"), *GetOwner()->GetName(),
 				*Stop.Activity.ToString(), Route.Num());

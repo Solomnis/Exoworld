@@ -363,8 +363,11 @@ UEWFeelingsComponent::UEWFeelingsComponent()
 		FEWFeelingActivity* A = Add(MakeAct(TEXT("Verkopen"), EEWNeed::Joy));
 		A->Company = 0.1f; A->Make = 0.05f; A->WorkReward = 0.3f;
 	}
+	// "Mis" (2026-12-01) = de zondagsmis: zelfde gevoel als "Kerk", maar geen openbare plek (BuildOptions), zodat niemand in zijn
+	// vrije tijd naar het altaar loopt
+	for (const TCHAR* Name : { TEXT("Kerk"), TEXT("Mis") })
 	{
-		FEWFeelingActivity* A = Add(MakeAct(TEXT("Kerk"), EEWNeed::NeedCalm));
+		FEWFeelingActivity* A = Add(MakeAct(Name, EEWNeed::NeedCalm));
 		A->bDuty = true; A->CalmOnStart = 0.05f; A->Calm = 0.1f; A->Company = 0.05f; A->bIndoors = true; A->BaseReward = 0.2f;
 	}
 	{
@@ -1283,7 +1286,7 @@ void UEWFeelingsComponent::MaybeChat()
 		const FEWFeelingActivity* A = F->FindActivity(F->CurrentActivity);
 		const UEWDailyRoutineComponent* R = F->Routine.Get();
 		// op de plek bezig (markt, herberg, werk), niet slapend en niet in de kerk (daar is het stil)
-		return A && !A->bSleep && F->CurrentActivity != FName(TEXT("Kerk")) && R && R->IsDoingActivity() && T >= F->ChatBusyUntil;
+		return A && !A->bSleep && F->CurrentActivity != FName(TEXT("Kerk")) && F->CurrentActivity != FName(TEXT("Mis")) && R && R->IsDoingActivity() && T >= F->ChatBusyUntil;
 	};
 	if (!Free(this) || (Mode < 2 && FMath::FRand() > ChatChance * (1.5f - State.Company)))
 	{

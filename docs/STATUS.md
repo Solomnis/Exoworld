@@ -88,7 +88,8 @@
   vier keuzes staan open (`HERZIENING_SCRIPT.md` §7). **De hoofdpersoon heet nu Hamani** (was Jeremy; bestandsnamen en
   oude regels houden de oude naam). Kerk, blok 1.3: de inrichting en het kaarslicht **staan in Hattem**
   (`docs/lookdev/kerk_inrichting_hattem.jpg`; nacht ongeveer 1 fps verschil); zondagstest goed: **blok 1.3 klaar**. Nu blok 1.4
-  (plan a-f in ROADMAP_DETAILS; profielen van Jasper en de pastoor zijn een voorstel). Blog: `docs/SOCIAL_MEDIA.md` (proefvideo klaar, niets geplaatst). **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
+  (plan a-f in ROADMAP_DETAILS; profielen van Jasper en de pastoor zijn een voorstel). Mis op tempo 30: stad 12/12 op tijd,
+  pastoor bij het altaar (`docs/lookdev/mis_pastoor_altaar.jpg`); **drie dorpelingen komen niet door de Dorppoort**. Blog: `docs/SOCIAL_MEDIA.md` (proefvideo klaar, niets geplaatst). **Nu:** **de kerk van binnen** (roadmap, XL): onderzoek afmaken (mis, priester; zie
   `docs/research/KERK_INTERIEUR_1535.md`), daarna een eenvoudige binnenkant om lopen te testen.
 - **Talora naast de speler** (`ew.TestMetgezel Talora 80 praat`): Taro alleen 50 fps, + Medium 48-50, + Hoog 45-47 (verschil
   van ~2 fps kan toeval zijn). VRAM is ook zonder Talora krap. De echte metgezel (volgen, AI) bestaat nog niet.

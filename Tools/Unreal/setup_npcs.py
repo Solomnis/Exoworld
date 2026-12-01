@@ -1008,7 +1008,7 @@ def main():
             fl.set_folder_path("NPC/Warmte")
         nw += 1
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    log("LET OP: draai nu setup_church_inside.py, anders staan alle kerkgangers weer buiten op hetzelfde punt")
+    log("LET OP: draai nu setup_church_inside.py, setup_outer_bridge_via.py en setup_church_mass.py (kerkplekken, brug, zondagsmis)")
     log(f"{key}: {nf} meubels (banken, aambeeld), {nw} warmtebronnen (vuurkorf, voetstoof)")
     log(f"{key}: {n} NPC's geplaatst, navmesh-volume gezet, {len(old)} oude verwijderd (uiterlijken: {names})")
 

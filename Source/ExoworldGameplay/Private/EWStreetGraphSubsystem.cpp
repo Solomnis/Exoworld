@@ -65,6 +65,7 @@ void UEWStreetGraphSubsystem::EnsureLoaded()
 		AB.To = B;
 		AB.Length = static_cast<float>(E[2]->AsNumber());
 		AB.bGate = bGate;
+		AB.bBridge = E[3]->AsString() == TEXT("brug");
 		AB.Id = Id;
 		FEdge BA = AB;
 		BA.To = A;
@@ -134,8 +135,10 @@ bool UEWStreetGraphSubsystem::FindRoute(const FVector& From, const FVector& To, 
 	// A* (afstand in een rechte lijn als schatting; ruis is >= 0,7 x lengte, dus 0,7 x hemelsbreed blijft onderschat)
 	TArray<float> Cost;
 	TArray<int32> Prev;
+	TArray<bool> PrevCrossing;                                     // laatste stuk was een poort of brug
 	Cost.Init(TNumericLimits<float>::Max(), Nodes.Num());
 	Prev.Init(INDEX_NONE, Nodes.Num());
+	PrevCrossing.Init(false, Nodes.Num());
 	struct FOpen
 	{
 		float F;
@@ -165,6 +168,7 @@ bool UEWStreetGraphSubsystem::FindRoute(const FVector& From, const FVector& To, 
 			{
 				Cost[E.To] = C;
 				Prev[E.To] = Cur.Node;
+				PrevCrossing[E.To] = E.bGate || E.bBridge;
 				Open.HeapPush({ C + 0.7f * static_cast<float>(FVector2D::Distance(Nodes[E.To], Nodes[G])), E.To });
 			}
 		}
@@ -177,6 +181,27 @@ bool UEWStreetGraphSubsystem::FindRoute(const FVector& From, const FVector& To, 
 	for (int32 N = G; N != INDEX_NONE; N = Prev[N])
 	{
 		Path.Insert(N, 0);
+	}
+	// 2026-12-01: de metselaar woont 74 m van zijn kerkplek, maar liep via het net ~316 m (437 s; gewoon over de navmesh
+	// 176 s): bij zijn huis lopen twee straten dood. Dichtbij en een grote omweg: dan geen straatroute. Niet als de route
+	// door een poort of over een brug gaat: dan zit er waarschijnlijk een muur of water tussen.
+	{
+		const float Direct = static_cast<float>(FVector::Dist2D(From, To));
+		float Length = DFrom + DTo;
+		bool bCrossing = false;
+		for (int32 i = 1; i < Path.Num(); ++i)
+		{
+			Length += static_cast<float>(FVector2D::Distance(Nodes[Path[i - 1]], Nodes[Path[i]]));
+			bCrossing |= PrevCrossing[Path[i]];
+		}
+		constexpr float NearDistance = 12000.f;
+		constexpr float MaxDetour = 2.5f;
+		if (!bCrossing && Direct < NearDistance && Length > MaxDetour * Direct)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] stratengraaf: %.0f m via straten voor %.0f m hemelsbreed (van %s), dus zonder straatroute"),
+				Length / 100.f, Direct / 100.f, *From.ToCompactString());
+			return false;
+		}
 	}
 	// uitdunnen; het eerste stuk (naar de straat) en het laatste (van de straat naar de stop) loopt de navmesh zelf
 	FVector2D Last(From.X, From.Y);

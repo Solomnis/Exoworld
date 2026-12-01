@@ -176,6 +176,9 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   verwijderpatroon werd tegengehouden; die stap is uit de testscripts gehaald (er is niets verwijderd).
 - **Blok 1.3 klaar:** zondagsdienst met inrichting goed (16/17 op hun plek, niemand stil bij de kerk aan het eind). Blok 1.4
   begonnen: profielen van koster Jasper en de pastoor (voorstel) en een plan in zes stappen.
+- Blok 1.4 a/b: zondagsmis op normaal tempo. De eerdere zondagstests (tempo 1) misten dat mensen in het gewone spel te laat
+  kwamen. Kortere routes, `RouteGoal`, activiteit "Mis" en nieuwe schema's; de dorpelingen zijn nog niet opgelost. Mijn
+  aannames over een ontbrekende straat (metselaar) en alleen de buitenste brug (dorpelingen) klopten niet.
 - De gebruiker beantwoordt de open vragen over verhaal en blog op 2026-12-02 's avonds.
 - **Blok 1.2 klaar:** kerkgangers binnen, zeven zondagstests. Zweven na het laden en klem staan bij de kerkdeur opgelost. Een
   eerste vergelijking met het kerkhof (3 tegen 27/29) was fout omdat twee soorten meldingen door elkaar liepen; overgeteld.

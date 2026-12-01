@@ -54,6 +54,12 @@ struct FEWRoutineStop
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	TArray<FVector> Via;
 
+	/** Waar de route over de stratengraaf eindigt (bijv. buiten voor de kerkdeur); nul = Location. Het laatste stuk loopt hij
+	 *  over de navmesh. 2026-12-01: de straat het dichtst bij een plek BINNEN kan aan de verkeerde kant van het gebouw liggen
+	 *  (de visvrouw liep om de kerk heen). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
+	FVector RouteGoal = FVector::ZeroVector;
+
 	/** Zoekt bij aankomst een vrije zitplek (AEWSeat) binnen SeatSearchRadius van de stop en gaat daar zitten. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Routine")
 	bool bUseSeat = false;

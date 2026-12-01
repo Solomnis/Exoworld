@@ -680,6 +680,18 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          op een kopie, of bij de volgende wijziging.
       5. [x] Licht: ramen en kaarsen, dag en nacht; fps en VRAM meten (30 fps is de ondergrens).
       **Plan blok 1.4 (2026-12-01, voorstel ❓), in deze volgorde:**
+         **Stand a en b (2026-12-01):** zondagstests liepen tot nu toe op tempo 1; het spel loopt op 30 (lopen kost dan 30x zoveel spelklok).
+         De eerdere "16/17 op tijd" zegt dus niets over het gewone spel: daar was de metselaar er ~11.38 (berekend uit 437 s lopen) en
+         begonnen de dorpelingen in die tests al in de kerk. **Vanaf nu zondag ook op tempo 30 testen.** Gedaan:
+         (1) Stratengraaf: dichtbij (< 120 m) met een omweg van meer dan 2,5x en zonder poort of brug = geen straatroute (metselaar
+         ~317 m via straten voor 74 m; geldt in heel Hattem). (2) Nieuw `RouteGoal` per stop: kerkroutes eindigen buiten voor de deur en niet bij de
+         straat achter de kerk. (3) Activiteit "Mis": gevoel en stilte van "Kerk", geen openbare plek (de 20 m-grens speelt niet meer).
+         (4) `setup_church_mass.py`: 7.30 vertrek, pastoor 9.00-10.30 op de trede, koster blijft (alleen-zondagse markt omgezet naar kerk), huisvrouw
+         en knecht niet meer om 10 uur weg. **Test zt2 (tempo 30, een run):** stad 12/12 om uiterlijk 8.57, pastoor 9.06-10.30 bij het
+         altaar, 11.47 nog 4 mensen volgens schema, niemand klem bij de deur; `docs/lookdev/mis_pastoor_altaar.jpg` (zt1: 8/12 op tijd).
+         **Nog:** (i) drie dorpelingen komen niet door de Dorppoort; hun reistijden passen bij de buitenste brug (`setup_outer_bridge_via.py`),
+         ze halen dorp_out en lopen daarna terug langs de gracht. (ii) Zij lopen 555-732 m hemelsbreed (3,5 tot ruim 4 spelluren): aparte
+         oplossing nodig. (iii) Tweede run met dezelfde instellingen. (iv) Korte-routeregel en RouteGoal ook op een gewone dag testen.
          a. [ ] **Tijd:** pastoor ging om 8.30 naar huis terwijl de meeste kerkgangers (zondag) van 8 tot 11 blijven. Eén gedeeld misschema: aankomen,
             mis, zacht praten, vertrekken. De metselaar vertrekt eerder (hij komt nu te laat).
          b. [ ] **Pastoor bij het altaar** (u ~24,6, v -0,1; op de trede van 16 cm, kijkt naar het oosten). Dat is meer dan 20 m van de achterste kerkgangers: dan ziet

@@ -42,6 +42,7 @@ private:
 		int32 To = INDEX_NONE;
 		float Length = 0.f;
 		uint8 bGate : 1;
+		uint8 bBridge : 1;
 		int32 Id = 0;
 	};
 	TArray<TArray<FEdge>> Adjacent;
