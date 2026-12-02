@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import ROUTES, SIZE, height  # noqa: E402
+from karavaan_gebied1 import ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -79,6 +79,52 @@ def serai(cx, cy, size=40.0, wall=1.2, hgt=6.0, gate=5.0):
     for i in range(6):                                # kamers langs de noord- en oostmuur
         made.append(block(f"Serai_Kamer_N{i}", cx - h + 4 + i * 6.2, cy + h - 4, 5.5, 5, 3.5))
     made.append(block("Serai_Waterbak", cx, cy, 3, 3, 0.8))
+    return made
+
+
+ARCH = "/Game/Exoworld/Era1500/Architecture"
+
+
+def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai"):
+    """Bouwsetstuk (karavanserai.py) op het terras: yaw in Unreal-graden, Y-schaal voor ingekorte muurdelen."""
+    m = eal.load_asset(f"{ARCH}/{mesh}")
+    a = spawn(unreal.StaticMeshActor, world(x, y, SERAI_Z), yaw_deg, label, folder)
+    a.static_mesh_component.set_static_mesh(m)
+    if scale_y != 1.0:
+        a.set_actor_scale3d(unreal.Vector(1.0, scale_y, 1.0))
+    a.set_editor_property("tags", [unreal.Name(TAG), unreal.Name("EWSerai")])
+    return a
+
+
+def serai_kit():
+    """De Drie Lantaarns uit de bouwset (2026-12-02, roadmap 2.4). Poort in het midden van de zuidmuur (de route).
+    Muren: buitenkant -X lokaal; yaw 0 = west, 180 = oost, 90 = noord, 270 = zuid (Unreal Y = zuid). Kamers: open kant
+    -X lokaal naar de hof. Geeft [] als de bouwset nog niet in Unreal staat (dan blokken)."""
+    if not eal.does_asset_exist(f"{ARCH}/SM_Serai_Muur10"):
+        return []
+    cx, cy = SERAI_C
+    h, o = 20.0, 20.0 - 0.6                                  # halve maat; hart van de muur
+    made = []
+    for i, t in enumerate((-15.0, -5.0, 5.0, 15.0)):
+        made.append(kit(f"Serai_Muur_W{i}", "SM_Serai_Muur10", cx - o, cy + t, 0.0))
+        made.append(kit(f"Serai_Muur_O{i}", "SM_Serai_Muur10", cx + o, cy + t, 180.0))
+        made.append(kit(f"Serai_Muur_N{i}", "SM_Serai_Muur10", cx + t, cy + o, 90.0))
+    for i, t in enumerate((-15.0, 15.0)):                    # zuid: de poort (8 m) in het midden
+        made.append(kit(f"Serai_Muur_Z{i}", "SM_Serai_Muur10", cx + t, cy - o, 270.0))
+    for i, t in enumerate((-7.0, 7.0)):
+        made.append(kit(f"Serai_Muur_Zk{i}", "SM_Serai_Muur10", cx + t, cy - o, 270.0, scale_y=0.6))
+    made.append(kit("Serai_Poort", "SM_Serai_Poort", cx, cy - h + 1.3, 270.0))
+    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        made.append(kit(f"Serai_Toren{i}", "SM_Serai_Toren", cx + sx * (h - 2.2), cy + sy * (h - 2.2), 0.0))
+    d = h - 1.2 - 2.5                                        # hart van een kamer (5 m diep) achter de muur
+    for k in range(7):
+        t = -13.2 + 4.4 * k
+        made.append(kit(f"Serai_Kamer_N{k}", "SM_Serai_Kamer", cx + t, cy + d, 270.0))
+    for k in range(6):
+        t = -11.0 + 4.4 * k
+        made.append(kit(f"Serai_Kamer_O{k}", "SM_Serai_Kamer", cx + d, cy + t, 0.0))
+        made.append(kit(f"Serai_Kamer_W{k}", "SM_Serai_Kamer", cx - d, cy + t, 180.0))
+    made.append(kit("Serai_Waterbak", "SM_Serai_Waterbak", cx, cy, 0.0))
     return made
 
 
@@ -153,7 +199,7 @@ def main(argv):
     made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
              block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
     made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
-    made += serai(275, 245)
+    made += serai_kit() or serai(275, 245)                   # bouwset als die er is, anders blokken
     k = 0
     for row, (y0, size, hgt) in enumerate(((300, (6, 7), 3.5), (318, (7, 8), 4.0), (336, (8, 9), 4.5))):
         for col in range(4):

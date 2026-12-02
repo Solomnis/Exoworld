@@ -27,8 +27,15 @@ def height(x, y):
     if 0.0 < u < 1.0 and d < 40:
         floor_ = 18 + 22 * u
         h = min(h, floor_ + max(0.0, d - 5) * 4.0)                     # steilere wanden
-    return h
+    # vlak terras onder de karavanserai (2026-12-02, bouwset 2.4): 46 x 46 m op SERAI_Z, 6 m zachte rand
+    dx, dy = max(0.0, abs(x - SERAI_C[0]) - 23.0), max(0.0, abs(y - SERAI_C[1]) - 23.0)
+    k = min(1.0, math.hypot(dx, dy) / 6.0)
+    k = k * k * (3 - 2 * k)
+    return SERAI_Z + (h - SERAI_Z) * k
 
+
+SERAI_C = (275.0, 245.0)                             # midden van De Drie Lantaarns (40 x 40 m)
+SERAI_Z = 44.0                                       # m, hoogte van het terras
 
 PLACES = {
     "Roverskamp (beneden, tussen duinen en rotsen)": ("rect", (55, 60, 110, 105), (170, 60, 50)),

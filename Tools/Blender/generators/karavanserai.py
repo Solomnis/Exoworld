@@ -1,0 +1,187 @@
+"""Bouwset karavanserai De Drie Lantaarns (karavaanland, roadmap 2.4, 2026-12-02). Eigen ontwerp ❓, gebaseerd op
+docs/research/karavaanland/HUIZEN_RANGEN_KLEDING.md §2.2 en §2.5 (klein, 40 x 40 m, één poort, kamers op platforms,
+kalksteen onder en leem/baksteen boven, platte daken met houten spuiers) en het conceptbeeld
+docs/design/karavaanland/concept/karavanserai_sdxl_1538.jpg (alleen vorm en verhoudingen). Geen kopie van een bekende
+karavanserai; geen windtorens, koepels of tegels.
+
+Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/karavanserai.py [-- --out <pad.blend>]
+
+  SM_Serai_Muur10     muurdeel 10 m (lengte langs Y), 1,2 m dik, 6,2 m hoog; buitenkant = -X; stenen voet 1,6 m
+  SM_Serai_Poort      poortgebouw 8 m breed, 2,6 m diep, 9 m hoog, spitsboogdoorgang 3,6 m met open houten deuren
+  SM_Serai_Toren      hoektoren 4,4 x 4,4 x 8 m
+  SM_Serai_Kamer      kamer achter een spitsboog op een platform (0,6 m): 4,4 m breed (Y), 5 m diep (X, open kant -X), 4,4 m hoog
+  SM_Serai_Waterbak   stenen waterbak 3 x 3 x 0,8 m met water
+Oorsprong: midden op de vloer. setup_karavanserai.py zet ze samen tot de 40 x 40 m serai.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import props_1535 as pr  # noqa: E402
+from church_kit_v1 import arch_profile  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "Art/Blender/Era1500/Architecture/Karavanserai_1535.blend"
+STEEN, LEEM, HOUT, BAK, WATER = "MI_Zandsteen", "MI_Leem", "MI_Eikenbalk", "MI_Baksteen_Klein", "MI_Pekel"
+COLORS = {STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
+          WATER: (0.03, 0.04, 0.04), "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15),
+          "MI_EikenbalkProp": (0.30, 0.23, 0.16)}
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return pr.bm_box(x0, x1, y0, y1, z0, z1)
+
+
+def cut(solid, cutter):
+    """Boolean: solid min cutter (beide bmesh), geeft een nieuwe bmesh terug."""
+    me_a, me_b = bpy.data.meshes.new("a"), bpy.data.meshes.new("b")
+    solid.to_mesh(me_a)
+    cutter.to_mesh(me_b)
+    solid.free()
+    cutter.free()
+    oa, ob = bpy.data.objects.new("a", me_a), bpy.data.objects.new("b", me_b)
+    bpy.context.scene.collection.objects.link(oa)
+    bpy.context.scene.collection.objects.link(ob)
+    mod = oa.modifiers.new("cut", "BOOLEAN")
+    mod.operation, mod.object, mod.solver = "DIFFERENCE", ob, "EXACT"
+    dg = bpy.context.evaluated_depsgraph_get()
+    res = bmesh.new()
+    res.from_mesh(oa.evaluated_get(dg).to_mesh())
+    oa.evaluated_get(dg).to_mesh_clear()
+    for o in (oa, ob):
+        bpy.data.objects.remove(o)
+    for m in (me_a, me_b):
+        bpy.data.meshes.remove(m)
+    return res
+
+
+def arch_cutter(w, sill, spring, x0, x1, yc=0.0, seg=10):
+    """Prisma met spitsboogprofiel door de muur (X van x0 tot x1), midden op Y = yc."""
+    prof = arch_profile(w, sill, spring, "spits", seg)
+    bm = bmesh.new()
+    a = [bm.verts.new((x0, yc + t, z)) for t, z in prof]
+    b = [bm.verts.new((x1, yc + t, z)) for t, z in prof]
+    bm.faces.new(a)
+    bm.faces.new(list(reversed(b)))
+    for i in range(len(prof)):
+        j = (i + 1) % len(prof)
+        bm.faces.new((a[i], b[i], b[j], a[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def spouts(a, ys, x_out, z):
+    for y in ys:                                    # houten spuiers door de borstwering naar buiten
+        a.add(HOUT, box(x_out - 0.55, x_out + 0.15, y - 0.08, y + 0.08, z - 0.08, z + 0.06))
+
+
+def muur():
+    a = pr.Asset("SM_Serai_Muur10")
+    L, T = 10.0, 1.2
+    a.add(STEEN, box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 1.6))     # voet iets breder
+    a.add(LEEM, box(-T / 2, T / 2, -L / 2, L / 2, 1.6, 5.6))
+    a.add(LEEM, box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2))           # borstwering aan de buitenkant
+    a.add(LEEM, box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6, 5.7))            # dakvlak
+    spouts(a, (-2.5, 2.5), -T / 2, 5.65)
+    a.ucx(box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 6.2))
+    a.done()
+
+
+def poort():
+    a = pr.Asset("SM_Serai_Poort")
+    W, D, H = 8.0, 2.6, 9.0
+    body = box(-D / 2, D / 2, -W / 2, W / 2, 1.8, H)
+    a.add(LEEM, cut(body, arch_cutter(3.6, -0.1, 3.8, -D, D)))
+    base = box(-D / 2 - 0.05, D / 2 + 0.05, -W / 2, W / 2, 0.0, 1.8)
+    a.add(STEEN, cut(base, arch_cutter(3.6, -0.1, 3.8, -D, D)))
+    # stenen omlijsting van de boog (iets naar voren), aan de buitenkant
+    rim = cut(cut(box(-D / 2 - 0.12, -D / 2 + 0.02, -2.6, 2.6, 0.0, 7.4), arch_cutter(3.6, -0.1, 3.8, -D, D)),
+              arch_cutter(5.6, 7.45, 7.45, -D, D))   # leeg: alleen een rechthoekige band (eenvoudig)
+    a.add(STEEN, rim)
+    a.add(LEEM, box(-D / 2, -D / 2 + 0.45, -W / 2, W / 2, H, H + 0.6))           # borstwering
+    spouts(a, (-3.0, 3.0), -D / 2, H + 0.05)
+    for s in (-1, 1):                                                          # open deuren tegen de dag
+        y = s * (1.8 - 0.06)
+        a.add("MI_Eiken", box(0.15, 1.15, y - 0.04, y + 0.04, 0.05, 3.6))
+    a.ucx(box(-D / 2 - 0.12, D / 2, -W / 2, -1.8, 0.0, H + 0.6))
+    a.ucx(box(-D / 2 - 0.12, D / 2, 1.8, W / 2, 0.0, H + 0.6))
+    a.ucx(box(-D / 2 - 0.12, D / 2, -1.8, 1.8, 6.95, H + 0.6))
+    a.done()
+
+
+def toren():
+    a = pr.Asset("SM_Serai_Toren")
+    S, H = 4.4, 8.0
+    a.add(STEEN, box(-S / 2 - 0.05, S / 2 + 0.05, -S / 2 - 0.05, S / 2 + 0.05, 0.0, 2.0))
+    a.add(LEEM, box(-S / 2, S / 2, -S / 2, S / 2, 2.0, H))
+    for x0, x1, y0, y1 in ((-S / 2, S / 2, -S / 2, -S / 2 + 0.4), (-S / 2, S / 2, S / 2 - 0.4, S / 2),
+                           (-S / 2, -S / 2 + 0.4, -S / 2 + 0.4, S / 2 - 0.4), (S / 2 - 0.4, S / 2, -S / 2 + 0.4, S / 2 - 0.4)):
+        a.add(LEEM, box(x0, x1, y0, y1, H, H + 0.7))
+    spouts(a, (0.0,), -S / 2, H + 0.05)
+    a.ucx(box(-S / 2 - 0.05, S / 2 + 0.05, -S / 2 - 0.05, S / 2 + 0.05, 0.0, H + 0.7))
+    a.done()
+
+
+def kamer():
+    a = pr.Asset("SM_Serai_Kamer")
+    W, D, H, P = 4.4, 5.0, 4.4, 0.6                 # breedte (Y), diepte (X), hoogte, platform
+    x0, x1 = -D / 2, D / 2                          # open kant (boog) bij x0 = hof
+    a.add(STEEN, box(x0, x1, -W / 2, W / 2, 0.0, P))                       # platform
+    front = box(x0, x0 + 0.6, -W / 2, W / 2, P, H)
+    a.add(LEEM, cut(front, arch_cutter(3.0, P - 0.05, P + 1.8, x0 - 0.1, x0 + 0.8)))
+    a.add(LEEM, box(x1 - 0.5, x1, -W / 2, W / 2, P, H))                    # achterwand
+    for s in (-1, 1):                                                       # zijwanden (half, buren delen)
+        a.add(LEEM, box(x0 + 0.6, x1 - 0.5, s * W / 2 - (0.25 if s > 0 else 0), s * W / 2 + (0 if s > 0 else 0.25), P, H))
+    a.add(LEEM, box(x0, x1, -W / 2, W / 2, H, H + 0.35))                   # plat dak
+    a.add(HOUT, box(x0 + 0.6, x1 - 0.5, -0.06, 0.06, H - 0.25, H))        # balk onder het dak
+    a.ucx(box(x0, x1, -W / 2, W / 2, 0.0, P))
+    a.ucx(box(x1 - 0.5, x1, -W / 2, W / 2, P, H + 0.35))
+    a.ucx(box(x0, x1, -W / 2, W / 2, H, H + 0.35))
+    for s in (-1, 1):
+        a.ucx(box(x0, x0 + 0.6, s * 1.5 if s > 0 else -W / 2, W / 2 if s > 0 else -1.5, P, H))
+        a.ucx(box(x0 + 0.6, x1 - 0.5, s * W / 2 - (0.25 if s > 0 else 0), s * W / 2 + (0 if s > 0 else 0.25), P, H))
+    a.done()
+
+
+def waterbak():
+    a = pr.Asset("SM_Serai_Waterbak")
+    S, H, R = 3.0, 0.8, 0.25
+    a.add(STEEN, cut(box(-S / 2, S / 2, -S / 2, S / 2, 0.0, H), box(-S / 2 + R, S / 2 - R, -S / 2 + R, S / 2 - R, 0.25, H + 0.1)))
+    a.add(WATER, box(-S / 2 + R, S / 2 - R, -S / 2 + R, S / 2 - R, 0.25, 0.62), "box")
+    a.ucx(box(-S / 2, S / 2, -S / 2, S / 2, 0.0, H))
+    a.done()
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
+    pr.reset_scene()
+    for name, rgb in COLORS.items():
+        pr.hc.MATS[name] = pr.material(name, rgb)
+    muur()
+    poort()
+    toren()
+    kamer()
+    waterbak()
+    bpy.context.view_layer.update()
+    for c in bpy.data.collections:
+        objs = [o for o in c.objects if o.type == "MESH" and not o.name.startswith("UCX_")]
+        if not objs:
+            continue
+        pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+        lo = [min(p[i] for p in pts) for i in range(3)]
+        hi = [max(p[i] for p in pts) for i in range(3)]
+        tris = sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
+        ucx = sum(1 for o in c.objects if o.name.startswith("UCX_"))
+        print(f"[EW] serai {c.name}: {hi[0]-lo[0]:.2f} x {hi[1]-lo[1]:.2f} x {hi[2]-lo[2]:.2f} m, z {lo[2]:.2f}, {tris} driehoeken, {ucx} UCX")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    print(f"[EW] serai: opgeslagen {out}")
+
+
+if __name__ == "__main__":
+    main()
