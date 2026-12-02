@@ -1,0 +1,57 @@
+"""Conceptbeelden met SDXL (lokaal, OpenRAIL++; geen account nodig), 2026-12-02. Wens gebruiker: eerst een beeld, dan
+pas het model in Blender (docs/research/BEELDEN_AI.md). Alleen als voorbeeld; de historische keuzes komen uit het
+onderzoek (HUIZEN_RANGEN_KLEDING.md), het beeld kan fouten maken. Geen kunstenaars, games of films in de opdrachten.
+
+Gebruik (venv buiten OneDrive; niet tegelijk met Unreal):
+  C:/Users/<naam>/.ew-tools/image-venv/Scripts/python.exe Tools/Concept/concept_beeld.py <onderwerp> [aantal=4]
+Uitvoer: Saved/Concept/<onderwerp>/<onderwerp>_<seed>.png + opdrachten.json (model, opdracht, seed). Niet in git.
+"""
+import json
+import sys
+import time
+from pathlib import Path
+
+import torch
+from diffusers import StableDiffusionXLPipeline
+
+REPO = Path(__file__).resolve().parents[2]
+MODEL = "stabilityai/stable-diffusion-xl-base-1.0"
+# algemene uitsluitingen: tijdfouten uit het onderzoek (H 2.1) en wat AI vaak verkeerd doet
+NEG_ALGEMEEN = ("modern, glass windows, wind tower, badgir, colorful tiles everywhere, blue dome, minaret, electric light, "
+                "cars, asphalt, text, watermark, signature, logo, people, fantasy castle, cartoon, anime, blurry, lowres")
+ONDERWERPEN = {
+    # v2 (2026-12-02): v1 was te lang (CLIP leest maar 77 tokens) en gaf lemen klompen; kort, belangrijkste eerst
+    "karavanserai": dict(
+        prompt=("aerial three-quarter view of a square fortified caravanserai, 16th century Persia, limestone and fired "
+                "brick walls, one large pointed-arch gateway, inner courtyard with arched rooms, small corner towers, flat "
+                "roofs, dry mountain valley, camels at the gate, realistic photograph"),
+        neg="melted, blob, mud cave, cave dwelling, ruins", steps=40, cfg=7.0),
+}
+
+
+def main():
+    name = sys.argv[1] if len(sys.argv) > 1 else "karavanserai"
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    spec = ONDERWERPEN[name]
+    out = REPO / "Saved" / "Concept" / name
+    out.mkdir(parents=True, exist_ok=True)
+    pipe = StableDiffusionXLPipeline.from_pretrained(MODEL, torch_dtype=torch.float16, variant="fp16", use_safetensors=True)
+    pipe.enable_model_cpu_offload()                  # 8 GB videogeheugen
+    log = []
+    for k in range(n):
+        seed = 1535 + k
+        t = time.time()
+        img = pipe(prompt=spec["prompt"], negative_prompt=", ".join(x for x in (NEG_ALGEMEEN, spec["neg"]) if x),
+                   num_inference_steps=spec["steps"], guidance_scale=spec["cfg"], width=1216, height=832,
+                   generator=torch.Generator("cpu").manual_seed(seed)).images[0]
+        path = out / f"{name}_{seed}.png"
+        img.save(path)
+        log.append({"model": MODEL, "opdracht": spec["prompt"], "niet": NEG_ALGEMEEN + spec["neg"], "seed": seed,
+                    "stappen": spec["steps"], "cfg": spec["cfg"], "bestand": str(path.relative_to(REPO)),
+                    "tijd_s": round(time.time() - t, 1)})
+        print(f"{path.name}: {time.time() - t:.0f} s", flush=True)
+    (out / "opdrachten.json").write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
