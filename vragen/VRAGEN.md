@@ -73,3 +73,11 @@ meer stappen, "geen synth/8-bit"), **B** = eigen melodie in noten, gespeeld met 
 (c) Er is geen vrije opname van een duduk gevonden; in B speelt een lage klarinet die rol. Goed genoeg, of zoeken we een
 echte duduk-opname (andere licentie of een muzikant)?
 ✅ *(verwerkt 2026-12-02: DECISIONS V11; proef 3 volgt)* Antwoord (in de chat): ace_sft_a_thema_hamani_72 en ace_turbo_a_thema_hamani_1535 klinken het beste; bij de rest lijkt het of de "muzikanten" met te veel instrumenten de context vergeten en tijdens het lied opnieuw gaan verzinnen, waardoor het net niet klinkt.
+
+**V12. Muziek, proef 3** (op basis van je favorieten). Luisterlijst: `docs/design/muziek/LUISTERLIJST_PROEF3.md`; bestanden in
+`Saved/Muziek/proef3/`. Minder instrumenten (3-4, duduk voorop) en je favoriet als voorbeeld. **In het spel** (karavaanland):
+overdag je twee favorieten, 's nachts `ace3_turbo_c_nacht_2026`; met `ew.Muziek actie` het actiestuk `ace3_turbo_b_actie_7`.
+(a) Hoor je bij de verlengde versies (`ace3_*_a_thema_verlengd_1535`, 110 s) de naad rond 50 s, of blijft het één stuk?
+(b) Klinken actie en nacht als dezelfde wereld als je favorieten, of weer "verzonnen"?
+(c) Zal de componist je favoriete thema ook als actie- en nachtversie maken met dezelfde melodie (functie "cover")?
+Antwoord:
