@@ -29,6 +29,18 @@ def box(x0, x1, y0, y1, z0, z1):
     return pr.bm_box(x0, x1, y0, y1, z0, z1)
 
 
+def wedge(x0, x1, y_low, y_high, h):
+    """Wig (helling) van hoogte 0 bij y_low naar h bij y_high, over x0..x1 (botsvorm voor een trap)."""
+    import bmesh
+    bm = bmesh.new()
+    v = [bm.verts.new(c) for c in ((x0, y_low, 0), (x1, y_low, 0), (x1, y_high, 0), (x0, y_high, 0),
+                                   (x0, y_high, h), (x1, y_high, h))]
+    for f in ((0, 1, 2, 3), (0, 3, 4), (1, 5, 2), (3, 2, 5, 4), (0, 4, 5, 1)):
+        bm.faces.new([v[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def room(a, x0, x1, y0, y1, z0, z1, door=None, windows=()):
     """Holle kamer met dikke leemmuren. door = (xc, w, h) in de voorkant (-Y); windows = [(muur, c, zc)] 0,35 x 0,35."""
     w = cut(box(x0, x1, y0, y1, z0, z1), box(x0 + T, x1 - T, y0 + T, y1 - T, z0 - 0.1, z1 + 0.1))
@@ -98,7 +110,10 @@ def huis_a():
         ya = 0.4 - i * run - run          # laag achteraan (y 0,4), hoog voor; bovenste treden naast de opening in de rand
         top = (i + 1) * rise
         a.add(LEEM, box(3.0, 3.9, ya, ya + run, 0.0, top))
-        a.ucx(box(3.0, 3.9, ya, ya + run, 0.0, top))
+    # botsing: één schuine helling (41 graden, onder de loopgrens van 44,8) i.p.v. losse treden; met treden als
+    # botsing klom de speler ze op als randjes (klimhouding, test 2026-12-02)
+    a.ucx(wedge(3.0, 3.9, 0.4, 0.4 - n * run, z))
+    a.ucx(box(3.0, 3.9, 0.4 - n * run, 0.4 - n * run + run, 0.0, z))       # bovenste trede vlak (stap naar het terras)
     a.done()
 
 
