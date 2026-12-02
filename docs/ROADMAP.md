@@ -133,7 +133,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       routes door de kloof. Rovers hebben verschillende achtergronden en redenen. De gevechten zelf komen in blok 5
       *v1 roverskamp (2026-12-02): conceptbeeld `concept/roverskamp_sdxl_1536.jpg`; `roverskamp.py` (SM_Tent_Zwart,
       SM_Kampvuur, SM_Paardenpaal, SM_Zakken); 3 tenten open naar het vuur in een kuil tussen de duinen, vuurlicht
-      (`docs/lookdev/roverskamp_v1.jpg`). Nog: uitkijkposten, rovers (NPC's), rotsgraf, kloof.*
+      (`docs/lookdev/roverskamp_v1.jpg`). 2026-12-03: tenten met scheerlijnen, 2 uitkijkposten (lage stenen kring met
+      paal en doek, `--uitkijk`). Achtergronden van de rovers: schrijver bezig. Nog: rovers (NPC's), rotsgraf, kloof.*
 - [ ] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven

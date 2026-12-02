@@ -117,6 +117,28 @@ def dorp_kit():
     return made
 
 
+def uitkijk_kit():
+    return [kit(f"Rovers_Uitkijk{i}", "SM_Uitkijk_Stenen", x, y, yaw, folder="Rovers",
+                z=lowest(x - 1.5, y - 1.5, x + 1.5, y + 1.5))
+            for i, (x, y, yaw) in enumerate(((108.0, 100.0, -40.0), (52.0, 102.0, 30.0)))]
+
+
+def vervang(prefix, maker, naam):
+    """Alleen actors met dit labelbegin opnieuw maken (rest van de kaart en de NPC's blijven staan)."""
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
+    wpl = unreal.WorldPartitionBlueprintLibrary
+    wpl.load_actors([d.guid for d in wpl.get_actor_descs()])
+    old = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith(prefix)]
+    pk = [a.get_package() for a in old]
+    eas.destroy_actors(old)
+    made = maker()
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + pk, False)
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"{naam}: {len(old)} oude weg, {len(made)} nieuw, opgeslagen {ok}")
+
+
 def alleen_dorp():
     """--dorp: alleen de dorpshuizen opnieuw (rest van de kaart en de NPC's blijven staan)."""
     if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
@@ -207,6 +229,8 @@ def main(argv):
         return alleen_goten()
     if "--dorp" in argv:
         return alleen_dorp()
+    if "--uitkijk" in argv:
+        return vervang("Rovers_Uitkijk", uitkijk_kit, "uitkijk")
     if eal.does_asset_exist(MAP_PATH):
         if "--rebuild" not in argv:
             log(f"{MAP_PATH} bestaat al; --rebuild om opnieuw te bouwen")
@@ -274,8 +298,11 @@ def main(argv):
     else:
         for i, (x, y, yaw) in enumerate(((62, 70, 20), (75, 66, -10), (90, 78, 40), (70, 90, 0), (95, 95, 70))):
             made.append(block(f"Rovers_Tent{i}", x, y, 4, 6, 2.2, yaw, "Blokmodel/Rovers"))
-    made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
-             block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
+    if eal.does_asset_exist(f"{ARCH}/SM_Uitkijk_Stenen"):    # uitkijkposten: lage stenen kring (roverskamp.py)
+        made += uitkijk_kit()
+    else:
+        made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
+                 block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
     made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
     made += serai_kit() or serai(275, 245)                   # bouwset als die er is, anders blokken
     if eal.does_asset_exist(f"{ARCH}/SM_Badhuis"):           # roadmap 2.4b; ingang aan de westkant (lokaal -X)

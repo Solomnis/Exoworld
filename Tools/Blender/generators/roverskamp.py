@@ -164,6 +164,30 @@ def zakken():
     a.done()
 
 
+def uitkijk():
+    """Uitkijkpost: lage ronde muur van opgestapelde stenen (binnen 2,2 m, 1 m hoog) met een paal en een doek als
+    schaduw; opening aan de achterkant (+Y). Laag en van ver nauwelijks te zien (geen toren)."""
+    a = pr.Asset("SM_Uitkijk_Stenen")
+    n = 22
+    for k in range(n):
+        ang = 2 * math.pi * k / n
+        if abs(math.sin(ang) - 1) < 0.08 or (math.sin(ang) > 0.95):
+            continue                                                                     # opening achter
+        for layer in range(3):
+            r = 1.35 + 0.05 * ((k + layer) % 3)
+            x, y = r * math.cos(ang + layer * 0.07), r * math.sin(ang + layer * 0.07)
+            a.add(STEEN, box(x - 0.22, x + 0.22, y - 0.18, y + 0.18, layer * 0.33, layer * 0.33 + 0.34))
+    a.add(HOUT, cyl(0.9, 0.9, 0.04, 0.0, 2.0))
+    a.add(DOEK, quad([(-0.4, -0.6, 1.9), (0.9, 0.9, 2.0), (0.3, 1.2, 1.6), (-1.0, -0.2, 1.5)]))
+    for k in range(8):
+        ang = 2 * math.pi * (k + 0.5) / 8
+        if math.sin(ang) > 0.8:
+            continue
+        x, y = 1.4 * math.cos(ang), 1.4 * math.sin(ang)
+        a.ucx(box(x - 0.4, x + 0.4, y - 0.4, y + 0.4, 0.0, 1.0))
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -174,8 +198,9 @@ def main():
     vuur()
     paal()
     zakken()
+    uitkijk()
     bpy.context.view_layer.update()
-    for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken"):
+    for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken", "SM_Uitkijk_Stenen"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
         pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
         lo = [min(p[i] for p in pts) for i in range(3)]
