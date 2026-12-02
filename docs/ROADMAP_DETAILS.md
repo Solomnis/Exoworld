@@ -515,7 +515,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
-- [ ] **S** *(2026-12-02, rijke huizen 2.4)* **Hof nog kaal:** boomvakken leeg (fruitboom/granaatappel), tegelpaneel boven de
+- [ ] **S** *(2026-12-02, rijke huizen 2.4)* **Hof nog kaal:** ~~boomvakken leeg~~ (2026-12-02: appelbomen met wind, `setup_karavaan_hofbomen.py`, `rijkhuis_v2_bomen.jpg`; later granaatappel), tegelpaneel boven de
       deur is nog steen (eigen tegelmateriaal, klein en diepblauw/turquoise, H 2.2), kamers leeg, geen tuin buiten het erf.
       Ook: de drie huizen zijn gelijk (variant met tuinmuur of tweede hof). `docs/lookdev/rijkhuis_v1.jpg`.
 - [ ] **M** *(2026-12-02, dorp 2.4, test als speler)* **Buitentrap dorpshuis A: speler klimt i.p.v. loopt.** Deur: binnen
