@@ -1,0 +1,39 @@
+"""Bouwmaterialen voor karavaanland (2026-12-02, roadmap 2.4).
+
+  py "<repo>/Tools/Unreal/setup_karavaan_materials.py"      (vóór het importeren van SM_Serai_*)
+
+Reden: de bouwmaterialen van Hadem (M_EW_Surface + MF_EW_Nat) lezen voor natheid en plassen de kaart landlat van Hattem
+op wereldpositie. Op een andere kaart geeft dat willekeurige natte, grijze plekken (gezien op de karavanserai: daken van
+dezelfde kamer half grijs, half bruin). Daarom eigen kopieën met natheid en verwering uit, en kalksteen warmer dan de
+grijze zandsteen van Hadem (HUIZEN_RANGEN_KLEDING §2.2: grijs/crème kalksteen, stoffig leem).
+Bestaat een kopie al, dan worden alleen de waarden opnieuw gezet. Logregels: [EW] karavaanmat: ...
+"""
+import unreal
+
+DIR = "/Game/Exoworld/Era1500/Materials"
+# naam -> (kopie van, tint (lineair, keer de textuur))
+MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
+        "MI_K_Kalksteen": ("MI_Zandsteen", (1.35, 1.2, 0.95)),
+        "MI_K_Hout": ("MI_EikenbalkProp", (1.0, 1.0, 1.0))}
+eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+
+
+def log(m):
+    unreal.log_warning(f"[EW] karavaanmat: {m}")
+
+
+for name, (src, tint) in MATS.items():
+    path = f"{DIR}/{name}"
+    mi = eal.load_asset(path) if eal.does_asset_exist(path) else eal.duplicate_asset(f"{DIR}/{src}", path)
+    if not mi:
+        log(f"FOUT: {name} niet gemaakt (bron {src})")
+        continue
+    mel.set_material_instance_scalar_parameter_value(mi, "Natgevoeligheid", 0.0)
+    mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", 0.0)
+    mel.set_material_instance_static_switch_parameter_value(mi, "GebruikVerwering", False)
+    mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1.0))
+    mel.update_material_instance(mi)
+    ok = eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    log(f"{name}: kopie van {src}, nat {mel.get_material_instance_scalar_parameter_value(mi, 'Natgevoeligheid')}, "
+        f"verwering {mel.get_material_instance_static_switch_parameter_value(mi, 'GebruikVerwering')}, opgeslagen {ok}")
+log("klaar")

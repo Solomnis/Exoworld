@@ -84,9 +84,12 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *Stap 1 (2026-12-02): conceptbeeld (SDXL) gekozen; bouwset v1 `Tools/Blender/generators/karavanserai.py` (muur 10 m,
       poort met spitsboog en open deuren, hoektoren, kamer op platform met spitsboog, waterbak); `setup_karavaan_map.py`
       zet 41 stukken neer op een vlak terras (44 m): 4 torens, poort in de zuidmuur, 19 kamers
-      (`docs/lookdev/karavanserai_bouwset_v1.jpg`). **Fout:** een deel van de vlakken toont het standaardmateriaal (grijze
-      ruitjes): waterbak, achterwanden, muurlichaam. De stukken met een uitgesneden boog zijn wel goed. Vermoeden: UV's of
-      materiaalslot bij de gewone blokken; nog uitzoeken. Nog: baksteen, herstelplekken, schaal, binnenkant poort.*
+      (`docs/lookdev/karavanserai_bouwset_v1.jpg`). **Grijze vlakken opgelost:** het waren oude blokken die bleven staan, omdat
+      `--rebuild` alleen geladen actors weggooide (World Partition); nu eerst alles laden. Ook eigen materialen
+      `MI_K_Leem/Kalksteen/Hout` (`setup_karavaan_materials.py`): de Hadem-materialen lezen natheid uit de kaart van Hattem.
+      Nog: baksteen, herstelplekken, schaal, binnenkant poort, trap naar het dak.*
+- [ ] **2.4b Badhuis** in het rijke deel (wens gebruiker 2026-12-02, vragen/IDEEEN.md): kleedruimte -> bocht -> warme
+      ruimte, stookplaats en personeelsgang; mannen en vrouwen op andere tijden ❓ (H 2.5). Eerst conceptbeeld, dan bouwset.
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
 - [ ] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓

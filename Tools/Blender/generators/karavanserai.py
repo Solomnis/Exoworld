@@ -26,8 +26,9 @@ from church_kit_v1 import arch_profile  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Karavanserai_1535.blend"
-STEEN, LEEM, HOUT, BAK, WATER = "MI_Zandsteen", "MI_Leem", "MI_Eikenbalk", "MI_Baksteen_Klein", "MI_Pekel"
-COLORS = {STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
+# eigen materialen zonder Hadem-natheid (setup_karavaan_materials.py, 2026-12-02)
+STEEN, LEEM, HOUT, BAK, WATER = "MI_K_Kalksteen", "MI_K_Leem", "MI_K_Hout", "MI_Baksteen_Klein", "MI_Pekel"
+COLORS = {"MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
           WATER: (0.03, 0.04, 0.04), "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15),
           "MI_EikenbalkProp": (0.30, 0.23, 0.16)}
 
@@ -106,7 +107,7 @@ def poort():
     spouts(a, (-3.0, 3.0), -D / 2, H + 0.05)
     for s in (-1, 1):                                                          # open deuren tegen de dag
         y = s * (1.8 - 0.06)
-        a.add("MI_Eiken", box(0.15, 1.15, y - 0.04, y + 0.04, 0.05, 3.6))
+        a.add(HOUT, box(0.15, 1.15, y - 0.04, y + 0.04, 0.05, 3.6))
     a.ucx(box(-D / 2 - 0.12, D / 2, -W / 2, -1.8, 0.0, H + 0.6))
     a.ucx(box(-D / 2 - 0.12, D / 2, 1.8, W / 2, 0.0, H + 0.6))
     a.ucx(box(-D / 2 - 0.12, D / 2, -1.8, 1.8, 6.95, H + 0.6))

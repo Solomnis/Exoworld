@@ -146,6 +146,12 @@ def main(argv):
         if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
             raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
         levels.load_level(MAP_PATH)
+        # 2026-12-02: eerst ALLE actors laden. destroy_actors raakt alleen geladen actors; niet-geladen blokken bleven
+        # staan en stapelden zich op (grijze blokken die door de bouwset heen staken, z-fighting bij de waterbak).
+        wpl = unreal.WorldPartitionBlueprintLibrary
+        descs = wpl.get_actor_descs()
+        wpl.load_actors([d.guid for d in descs])
+        log(f"opnieuw bouwen: {len(descs)} actors in de kaart, alle geladen")
         # 2026-12-02: niet alles weggooien. Zonder WorldDataLayers (en de andere World Partition-actors) crasht het opslaan
         # (CanResolveDataLayers, 08:13 en 09:19). Alleen landschap, licht, blokken en startpunt van dit script.
         keep = ("WorldSettings", "WorldDataLayers", "WorldPartition")
