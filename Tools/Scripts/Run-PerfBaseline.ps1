@@ -22,6 +22,7 @@ param(
     [int]$ResX = 2560,
     [int]$ResY = 1440,
     [string]$Engine = "C:\Program Files (x86)\UE_5.8",
+    [switch]$Windowed,         # in een venster i.p.v. volledig scherm (gebruiker werkt op de pc; 2026-12-02)
     [string]$Extra = ""        # extra commando's, bijv. "ew.After 25 BugItGo x y z p y r" (camera op een vaste plek)
 )
 
@@ -43,7 +44,7 @@ $before = @(Get-ChildItem $CsvDirs -Filter *.csv -ErrorAction SilentlyContinue |
 
 $exec = "ew.RenderProfile $Profile,r.VSync 0,t.MaxFPS 0"
 if ($Extra) { $exec = "$exec,$Extra" }
-$gameArgs = @("`"$Project`"", $Map, "-game", "-fullscreen", "-ResX=$ResX", "-ResY=$ResY",
+$gameArgs = @("`"$Project`"", $Map, "-game", $(if ($Windowed) { "-windowed" } else { "-fullscreen" }), "-ResX=$ResX", "-ResY=$ResY",
           "-csvCaptureFrames=$Frames", "-ExitAfterCsvProfiling", "-unattended", "-nosplash",
           "-ExecCmds=`"$exec`"", "-csvMetadata=`"profile=$Profile,map=$Map`"")
 
