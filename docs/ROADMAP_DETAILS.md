@@ -723,7 +723,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
             (oud:) **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
          e. [ ] **Jasper en kleding:** Jasper heeft nu het uiterlijk van Ada. Mannelijk model en kleding voor koster en pastoor. Kleding
             volgens het onderzoek, ontwerp eerst laten zien. Nieuw MetaHuman-werk kost veel tijd en VRAM: eerst kijken wat kan.
-         f. [~] **Zacht praten (2026-12-02):** `EWChurchChatTime` in `EWFeelingsComponent::MaybeChat`: bij "Mis" voor 9.25,
+         f. [x] **Slottest (2026-12-02):** twee zondagen vanaf 4.35 op tempo 30 (zs1, zs2): om 9.18 16 en 15 kerkgangers
+            binnen, pastoor 9.07 bij het altaar, klok om 9.00 in beide; geen crashes. De runs stoppen rond 9.50, dus knielen
+            en elevatieklok zaten er niet in (wel getest in kn1/kl1). Koor, dag/nacht: **63 / 56 fps** (1% low 56 / 48),
+            VRAM-piek **5,1 GB** (`docs/perf/2026-12-02_0140*`, `_0142*`). Open: smidsknecht stond 44 en 46 keer stil
+            (ook de smid 33/12) - apart uitzoeken.
+            **Zacht praten (2026-12-02):** `EWChurchChatTime` in `EWFeelingsComponent::MaybeChat`: bij "Mis" voor 9.25,
             zondag bij "Kerk" 10.5-11.75; daar alleen eigen kerkzinnen (`ctx_kerk`, `antwoord_kerk` in EWZinnenBank.json,
             12 + 7, met de hand geschreven), ondertitel pas binnen 6 m met "(zacht)". Test zp1 (tempo 30): 11 kerkpraatjes,
             allemaal voor 9.25 (laatste 9.23), geen tijdens de mis. zp2: na de mis gaan de meesten naar huis; alleen
