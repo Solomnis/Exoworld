@@ -515,6 +515,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [x] **M** *(2026-12-02, verfijnronde na knielen, klok, zacht praten, slottest, smidse en schrift)* (1) **Zondagsrust
+      smidse:** smid en knecht hamerden op zondag; hun vier werkstops gelden nu niet op zondag (`NOT_SUNDAY` in
+      `setup_church_mass.py`; back-up `Saved/Backup/npcs_2026-12-02_voor_zondagsrust`, 2 kaartbestanden veranderd).
+      Test: zondag 6.5-7.0 knecht thuis/eten, maandag 6.8 naar het werk. (2) **Kerkantwoorden** passen nu bij elke
+      vraag ("Ssst. Straks.", "Stil maar.", ...; "Dat zeg ik ook." en "Goed, dank u." eruit). Open: houtnerf tafelblad
+      koster, leren band schrift, knielen met handen voor het gezicht.
 - [x] **M** *(2026-12-01, slagboom)* Dubbele koppelingen na snel weggaan en terugkomen: World Partition laat dezelfde
       actor opnieuw beginnen en `AddDynamic` koppelde dan nog een keer (gezien bij AEWPickup: E, en AEWDoor: NPC-detectie).
       Alle 14 in `BeginPlay` zijn nu `AddUniqueDynamic`; zelfde 9 camerasprongen: 2 -> 0 ensures. Ook de twee

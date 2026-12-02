@@ -38,7 +38,9 @@ FAR_HOME = (5.5, 4.0)                               # begin van de zondagse "Thu
 DOOR_OUT = (-9.25, -9.6)                            # (u, v) buiten voor de kerkdeur: einde van de straatroute (RouteGoal)
 EXPECTED = 15                                       # kerkgangers met een eigen zondagsstop (zonder pastoor en koster)
 # (NPC, begin, activiteit): geldt niet meer op zondag
-NOT_SUNDAY = [("Pastoor", 8.5, "Thuis"), ("Huisvrouw", 10.0, "Thuis"), ("Knecht", 10.0, "Werken")]
+NOT_SUNDAY = [("Pastoor", 8.5, "Thuis"), ("Huisvrouw", 10.0, "Thuis"), ("Knecht", 10.0, "Werken"),
+              # 2026-12-02: op zondag werd niet gesmeed (zondagsrust); zs1-zs3 hamerden smid en knecht nog
+              ("Smid", 7.0, "Werken"), ("Smid", 13.0, "Werken"), ("Smidsknecht", 6.75, "Werken"), ("Smidsknecht", 13.0, "Werken")]
 # marktbezoek dat alleen op zondag geldt (de markt is dan dicht) wordt een kerkbezoek op de eigen kerkplek. Zondag weghalen
 # kan niet: dan wordt Days 0 en dat betekent elke dag. (NPC, begin, begin van de kerkstop waarvan de plek komt)
 SUNDAY_MARKET = [("Koster", 10.0, 6.0), ("Pastoor", 11.0, 5.5)]
