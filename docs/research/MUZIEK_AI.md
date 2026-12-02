@@ -50,3 +50,9 @@ generated music for commercial purposes"; getraind op gelicenseerde, rechtenvrij
 gedownload (`download_submodel`). Drie proefstukken met `Tools/Audio/muziek_proef.py` (turbo + 0,6B, CPU-offload), elk
 ~35 s rekentijd: 60 s, 48 kHz, gemiddeld -17 tot -21 dB, niet overstuurd. **Niet beluisterd** (Claude kan niet luisteren):
 vraag V10. FLUX schnell vraagt een eigen Hugging Face-login met akkoord: niet in naam van de gebruiker gedaan.
+
+**Proef 2 (2026-12-02, agent ew-componist, na V10 "klinkt 8-bit"):** proef 1 had shift 1,0 (turbo hoort 3,0). De RTX 2070
+Super kan geen bfloat16; ACE-Step koos daarom float16, en daarin gaf het sft-model alleen NaN (turbo ook, met sectielabels).
+`muziek_proef2.py` dwingt bfloat16 af: dat werkt op deze kaart. Instellingen: `acestep-v15-sft` (4,8 GB, MIT), 60 stappen,
+guidance 7, shift 3, taalmodel 1,7B, negatieve opdracht tegen synth/8-bit. ~3 min per stuk van 60 s. Route B: `midi_proef.py`
+(eigen melodie, samples VSCO 2 CE en VCSL, beide CC0). Geen vrije duduk/oud gevonden. Zie `docs/design/muziek/`.

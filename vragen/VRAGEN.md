@@ -64,3 +64,12 @@ elk, zonder zang): `thema_hamani_1535.wav` (filmisch, wereldorkest, duduk), `act
 7/8 met oud en duduk), `nacht_hadem_2026.wav` (rustig, luit en blokfluit). Welke komt het dichtst bij wat je wilt, en wat
 moet anders (meer orkest, meer rock, sneller, andere instrumenten)? Klinkt er iets te veel als een bestaand nummer?
 ✅ *(verwerkt 2026-12-02: DECISIONS V10; agent `ew-componist`; nieuwe proeven volgen)* Antwoord: de muziek klinkt 8 bit achtig en synthesizer achtig. kan je een muziek agent maken die als componist van game en ervaring in film muziek onder diverse culturen met klassiek en rock. weet hoe een lied opgebouwd moet worden wat bij welke scenes past en daarop organische passende muziek voor de spel kan maken
+
+**V11. Muziek, proef 2** (de componist-agent, 2026-12-02). Luisterlijst: `docs/design/muziek/LUISTERLIJST_2026-12-02.md`;
+de bestanden staan in `Saved/Muziek/proef2/` op je pc. Twee routes: **A** = AI (ACE-Step, nu beter ingesteld: groter model,
+meer stappen, "geen synth/8-bit"), **B** = eigen melodie in noten, gespeeld met opnames van echte instrumenten (vrije licentie).
+(a) Welke route komt het dichtst bij wat je wilt: A, B, of allebei (AI voor sfeer, B voor de thema's)?
+(b) Klinkt een van de AI-stukken nog synthesizerachtig? Zo ja: welk bestand en op welke seconde?
+(c) Er is geen vrije opname van een duduk gevonden; in B speelt een lage klarinet die rol. Goed genoeg, of zoeken we een
+echte duduk-opname (andere licentie of een muzikant)?
+Antwoord:
