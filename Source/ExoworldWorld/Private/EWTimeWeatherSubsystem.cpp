@@ -205,11 +205,23 @@ void UEWTimeWeatherSubsystem::FindActors()
 			for (const FName& Tag : It->Tags)
 			{
 				FString Key, Value;
-				if (Tag.ToString().Split(TEXT("="), &Key, &Value) && Key == TEXT("EWLatitude"))
+				if (!Tag.ToString().Split(TEXT("="), &Key, &Value))
+				{
+					continue;
+				}
+				if (Key == TEXT("EWLatitude"))
 				{
 					LatitudeDeg = FMath::Clamp(FCString::Atof(*Value), -66.f, 66.f);
-					UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: breedtegraad %.1f (tag op de zon)"), LatitudeDeg);
 				}
+				else if (Key == TEXT("EWDawnMist"))
+				{
+					DawnMist = FMath::Clamp(FCString::Atof(*Value), 0.f, 2.f);
+				}
+				else if (Key == TEXT("EWDust"))
+				{
+					Dust = FMath::Clamp(FCString::Atof(*Value), 0.f, 0.2f);
+				}
+				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: kaarttag %s = %s"), *Key, *Value);
 			}
 			bSunShadowsByDesign = C->CastShadows != 0;
 			// wolken werpen schaduw op het land (standaard uit; geen setter, dus eigenschap + render state)
@@ -384,7 +396,9 @@ void UEWTimeWeatherSubsystem::ApplyWeather(float DeltaTime)
 	{
 		// ochtendnevel: rond zonsopkomst extra mist boven de lage IJsselvlakte
 		const float Dawn = FMath::Clamp(1.f - FMath::Abs(TimeOfDay - 6.5f) / 2.5f, 0.f, 1.f);
-		const float Density = Current.FogDensity + 0.03f * Dawn * (1.f - Current.Rain);
+		// stof (droog land, tag EWDust): oplopend vanaf 10 uur, het meest rond 15 uur, weg na zonsondergang; niet bij regen
+		const float Heat = FMath::Clamp(1.f - FMath::Abs(TimeOfDay - 15.f) / 5.f, 0.f, 1.f);
+		const float Density = Current.FogDensity + (0.03f * DawnMist * Dawn + Dust * Heat) * (1.f - Current.Rain);
 		// niet elke frame de render state van de mist bijwerken: pas bij een merkbaar verschil (TW-5)
 		if (FMath::Abs(Density - LastFogDensity) > 0.0002f)
 		{

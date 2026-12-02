@@ -26,6 +26,8 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 GRID = "/Game/Exoworld/Shared/Debug/Materials/M_Debug_Grid"
 CUBE = "/Engine/BasicShapes/Cube.Cube"
 TAG = "EWKaravaanBlok"
+KAARTTAGS = ("EWLatitude=34", "EWDawnMist=0", "EWDust=0.03")
+DUST_COLOR = (0.62, 0.50, 0.36)                     # warme stofkleur van de mist (standaard blauwig)
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
@@ -119,14 +121,17 @@ def main(argv):
 
     # licht: middag, hoge zon uit het zuiden (droog en heet); verder zoals Hattem
     sun = spawn(unreal.DirectionalLight, unreal.Vector(0, 0, 20000), -90.0, "Sun", "Lighting", pitch=-55.0)
-    sun.set_editor_property("tags", [unreal.Name("EWLatitude=34")])   # Zagros ~34 graden N (EWTimeWeatherSubsystem)
+    # kaarttags voor EWTimeWeatherSubsystem: Zagros ~34 graden N, geen rivierochtendnevel, stof in de middag ❓
+    sun.set_editor_property("tags", [unreal.Name(t) for t in KAARTTAGS])
     sc = sun.get_component_by_class(unreal.DirectionalLightComponent)
     sc.set_mobility(unreal.ComponentMobility.MOVABLE)
     sc.set_editor_property("atmosphere_sun_light", True)
     sc.set_editor_property("intensity", 100000.0)
     spawn(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0), label="SkyAtmosphere", folder="Lighting")
     fog = spawn(unreal.ExponentialHeightFog, unreal.Vector(0, 0, 0), label="HeightFog", folder="Lighting")
-    fog.get_component_by_class(unreal.ExponentialHeightFogComponent).set_editor_property("fog_density", 0.01)
+    fc = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
+    fc.set_editor_property("fog_density", 0.01)
+    fc.set_editor_property("fog_inscattering_luminance", unreal.LinearColor(*DUST_COLOR, 1.0))
     sky = spawn(unreal.SkyLight, unreal.Vector(0, 0, 3000), label="SkyLight", folder="Lighting")
     skc = sky.get_component_by_class(unreal.SkyLightComponent)
     skc.set_mobility(unreal.ComponentMobility.MOVABLE)

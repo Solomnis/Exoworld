@@ -147,6 +147,9 @@ private:
 	float TimeScale = 30.f;
 	int32 DayOfYear = 135;          // 15 mei
 	float LatitudeDeg = 52.5f;
+	/** Per kaart via tags op de zon (2026-12-02): ochtendnevel (1 = Hadem, 0 = droog land) en stof overdag (extra mist). */
+	float DawnMist = 1.f;
+	float Dust = 0.f;
 	float SunElevationDeg = 0.f;
 	float SunAzimuthDeg = 0.f;
 	double GameClock = 0.0;
