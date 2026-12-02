@@ -146,3 +146,4 @@ Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `mar
 | 2026-12-02 | **V7: kerkkleding later**, samen met de eerste 1535-kleding van de andere NPC's (blok 2.6/6.2) | Gebruiker (A) |
 | 2026-12-02 | **V8: karavaanland loopt omhoog: hoe hoger, hoe rijker de mensen; beneden de rovers en een ruiger landschap met meer duinen** | Gebruiker; plan gebied 1 wordt herzien |
 | 2026-12-02 | **V9:** achtergronden bewoners akkoord; Jalal = buurman van Maryam (ZQ02); gebied 1 = De Drie Lantaarns (K) en de waterplaats (W); **later meer vrouwen toevoegen** | Gebruiker ("hierop alles ja") |
+| 2026-12-02 | **V10: proefmuziek klinkt 8-bit en synthesizerachtig; muziek moet organisch.** Nieuwe agent `ew-componist` (film- en gamemuziek, culturen, klassiek en rock; opbouw per scène); twee routes vergelijken: ACE-Step beter ingesteld (volle model, meer stappen) en MIDI met opnames van echte instrumenten (vrije licentie) | Gebruiker |

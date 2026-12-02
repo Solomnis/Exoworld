@@ -63,4 +63,4 @@ Antwoord: hierop alles ja en later meer vrouwen toevoegen
 elk, zonder zang): `thema_hamani_1535.wav` (filmisch, wereldorkest, duduk), `actie_karavaanland_7.wav` (zware gitaren in
 7/8 met oud en duduk), `nacht_hadem_2026.wav` (rustig, luit en blokfluit). Welke komt het dichtst bij wat je wilt, en wat
 moet anders (meer orkest, meer rock, sneller, andere instrumenten)? Klinkt er iets te veel als een bestaand nummer?
-Antwoord: de muziek klinkt 8 bit achtig en synthesizer achtig. kan je een muziek agent maken die als componist van game en ervaring in film muziek onder diverse culturen met klassiek en rock. weet hoe een lied opgebouwd moet worden wat bij welke scenes past en daarop organische passende muziek voor de spel kan maken
+✅ *(verwerkt 2026-12-02: DECISIONS V10; agent `ew-componist`; nieuwe proeven volgen)* Antwoord: de muziek klinkt 8 bit achtig en synthesizer achtig. kan je een muziek agent maken die als componist van game en ervaring in film muziek onder diverse culturen met klassiek en rock. weet hoe een lied opgebouwd moet worden wat bij welke scenes past en daarop organische passende muziek voor de spel kan maken
