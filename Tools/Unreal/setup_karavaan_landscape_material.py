@@ -107,10 +107,25 @@ def main():
         arm = import_texture(folder / f"{info['id']}_arm_2k.jpg", "masks")
         y = 400 + i * 600
         if layer != "Rots":
-            uv = custom(mat, f"return P.xy / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y)
-            cols.append(sampler(mat, diff, uv, -900, y, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR))
-            nors.append(sampler(mat, nor, uv, -900, y + 200, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL))
-            roughs.append(sampler(mat, arm, uv, -900, y + 400, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS))
+            # 2026-12-02: één schaal herhaalde zichtbaar om de 4 m (rijen gelijke vlekjes). Nu twee schalen (1x en 2,7x,
+            # gedraaid) gemengd met grote ruis, plus een zachte kleurvariatie op ~60 m.
+            uv1 = custom(mat, f"return P.xy / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y)
+            uv2 = custom(mat, f"float2 q = P.xy / {size_cm * 2.7:.1f}; return float2(q.x * 0.8 - q.y * 0.6, q.x * 0.6 + q.y * 0.8) + 0.37;",
+                         [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y + 100)
+            m = custom(mat, "float a = sin(P.x * 0.00041 + sin(P.y * 0.00029) * 2.0) * sin(P.y * 0.00037 + 1.7);"
+                            " float b = sin(P.x * 0.0013 - P.y * 0.0011) * 0.35; return saturate(0.5 + 0.55 * (a + b));",
+                       [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1200, y + 200)
+            pair = {}
+            for key, tex, st, dy in (("c", diff, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR, 0),
+                                     ("n", nor, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, 200),
+                                     ("r", arm, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS, 400)):
+                pair[key] = (sampler(mat, tex, uv1, -1000, y + dy, st), sampler(mat, tex, uv2, -950, y + dy + 60, st))
+            cols.append(custom(mat, "return lerp(A, B, M) * (0.9 + 0.2 * M);", [("A", pair["c"][0], "RGB"), ("B", pair["c"][1], "RGB"), ("M", m, "")],
+                               unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y))
+            nors.append(custom(mat, "return normalize(lerp(A, B, M));", [("A", pair["n"][0], "RGB"), ("B", pair["n"][1], "RGB"), ("M", m, "")],
+                               unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y + 200))
+            roughs.append(custom(mat, "return lerp(A, B, M);", [("A", pair["r"][0], "G"), ("B", pair["r"][1], "G"), ("M", m, "")],
+                                 unreal.CustomMaterialOutputType.CMOT_FLOAT1, -700, y + 400))
             continue
         # rots: van drie kanten geprojecteerd (2026-12-02: van boven geprojecteerd was de kloofwand verticaal uitgerekt)
         tri = custom(mat, "float3 a = pow(abs(N), 4.0); return a / (a.x + a.y + a.z);", [("N", nrm, "")],
