@@ -191,6 +191,17 @@ def karavaan_npcs():
                             (13.0, *res_deur, "Werken", [], {"look": res_kijk}),
                             (17.0, *hut_deur, "Thuis"),
                             (21.0, *hut_in, "Slapen")]),
+        # Jalal, pachter (BEWONERS §6): akkers onder het dorp (310-370 x 235-285), arm huis onderaan het dorp (blok
+        # Dorp_Huis0 op 300,300; voor de zuidkant). Woensdag (bit 3) klagen bij Yadgar aan het reservoir: om 15.15 weg (140 m klimmen), rond 16 uur daar.
+        ("Jalal", "Taro", [(0.0, *at(300.0, 295.5), "Slapen"),
+                           (5.5, *at(330.0, 262.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": at(330.0, 263.0, height(330.0, 263.0) - 0.6)}),
+                           (9.0, *at(348.0, 270.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": at(348.0, 271.0, height(348.0, 271.0) - 0.6)}),
+                           (12.0, *at(318.0, 250.0), "Eten", [], {"held": HELD["Eten"]}),
+                           (13.0, *at(356.0, 256.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": at(356.0, 257.0, height(356.0, 257.0) - 0.6)}),
+                           (15.25, *at(RES_C[0] - 6.4, RES_C[1] - 1.6, WATER_Z), "Markt", [],
+                            {"look": (res_deur[0], res_deur[1], res_deur[2] + 60.0), "days": 8}),
+                           (17.5, *at(300.0, 295.5), "Thuis"),
+                           (21.0, *at(300.0, 295.5), "Slapen")]),
     ] + serai_npcs(at, SERAI_C, SERAI_Z)
 
 

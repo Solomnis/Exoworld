@@ -111,7 +111,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Daarna zes bewoners van De Drie Lantaarns (`serai_npcs`): Mahrokh (poort), Hovsep (voeren), Kamran (vegen, voeren),
       Golnar (weven, nog zonder weefbank), Salim en Ahmed (praten bij de poort); eten rond de waterbak, slapen voor hun
       kamer. Getest om 8 en 12 uur, niemand vast (`docs/lookdev/serai_bewoners_v1.jpg`). Nog: Jalal (akkers), gesprekken,
-      bedden, stal en weefbank, eigen kleding.*
+      bedden, stal en weefbank, eigen kleding. **Jalal** (pachter): werkt op de akkers, eet daar, slaapt voor het eerste
+      dorpshuis; woensdag klaagt hij bij Yadgar (getest: hij vertrekt op tijd; de klim duurt ~80 s, dus vertrek 15.15).*
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
