@@ -56,6 +56,11 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 **Klaar als:** een zondagse mis werkt van aankomst tot vertrek zonder dat iemand vastloopt (twee runs) en de fps binnen
 en buiten minstens 30 is.
 
+**Werkwijze (wens gebruiker 2026-12-02): eerst een conceptbeeld.** Vóór een model, NPC, kleding, huis of stad eerst een
+(AI-)conceptbeeld maken als voorbeeld voor Blender, zodat het realistischer en sneller gaat. Lokaal beeldmodel uitzoeken en
+proberen (`docs/research/BEELDEN_AI.md`); geen beelden van bestaande games, films of kunstenaars nadoen; elk beeld met
+opdracht en seed bewaren. Eerste gebruik: de karavanserai (2.4).
+
 ## Blok 2 — Eerste stuk karavaanland (HIERNA)
 **Wat is het:** een eigen, verzonnen streek bij het Zagrosgebergte in 1535, op de grens van twee machten (Ottomanen en
 Safawiden). Het eerste gebied is ~500 x 500 m ❓, met een karavanserai, een waterhut, een kloof, een rotsgraf en een
@@ -127,6 +132,9 @@ en goed voelen. Deze onderdelen blijven ook na laden goed werken.
 
 - [ ] **6.1** HQ01-HQ05: veer, krachten, eerste bezoek aan 2026, de schuur (drie uitkomsten) en twee waterstanden
 - [ ] **6.2** Wat de slice nog nodig heeft uit M2 en M3 (waaronder 1535-kleding); tussenfilmpjes, muziek, menu's en polish
+      *(Muziek, wens gebruiker 2026-12-02: filmisch met een wereldorkest, bij actie rock met Midden-Oosterse klanken; eigen
+      muziek in die richting, geen artiesten nadoen. Onderzoek: `docs/research/MUZIEK_AI.md`, kandidaat ACE-Step 1.5 (MIT).
+      Eerst drie proefstukken laten beluisteren.)*
 - [ ] **6.3** Speeltest met anderen en verbeteren
 
 **Klaar als:** iemand anders 30-60 minuten kan spelen, met een begin, een keuze en een afgerond einde.
