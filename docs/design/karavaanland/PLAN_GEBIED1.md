@@ -1,55 +1,62 @@
 # Karavaanland, gebied 1: plan op één pagina (roadmap 2.1)
 
-**Status:** voorstel van 2026-12-02, wacht op de gebruiker (`vragen/VRAGEN.md` V8). Alles is **ontwerp** ❓, tenzij er een
-bron bij staat. Plattegrond: `plan_gebied1.png` (gemaakt met `Tools/Scripts/draw_karavaan_plan.py`; maten in dat script).
-Grondslag: `docs/design/KRACHTEN_EN_REGIO.md` §3 en `docs/research/karavaanland/HUIZEN_RANGEN_KLEDING.md` (H).
+**Status:** versie 2 van 2026-12-02, na het antwoord van de gebruiker op V8: *"ik wil dat het omhoog loopt: hoe hoger, hoe
+rijker de mensen, en beneden de rovers en een wat ruiger landschap met meer duinen."* Alles is **ontwerp** ❓, tenzij er
+een bron bij staat. Plattegrond: `plan_gebied1.png` (`Tools/Scripts/draw_karavaan_plan.py`; maten in dat script).
+Grondslag: `docs/design/KRACHTEN_EN_REGIO.md` §3, `docs/research/karavaanland/HUIZEN_RANGEN_KLEDING.md` (H) en
+`WERK_ECONOMIE_VERMAAK.md` (W). De personen: `docs/design/personages/KARAVAANLAND_BEWONERS.md` (akkoord V9).
 
 ![plattegrond](plan_gebied1.png)
 
 ## In één zin
-Een karavaanroute komt uit het westen door een droog dal, rust bij een oude karavanserai, en gaat dan door een smalle
-kloof naar Shekaf. Boven de kloof zitten de rovers; in de kloofwand ligt een oud rotsgraf; het water komt van een bron
-op de noordhelling.
+De karavaanroute komt uit het zuidwesten door ruw land met duinen, waar de rovers zitten, en klimt door een kloof naar
+De Drie Lantaarns. Daarboven liggen akkers en een dorp, nog hoger de waterplaats, en bovenaan de rijke huizen met tuinen
+en de weg naar Shekaf. **Hoe hoger je komt, hoe rijker de mensen.**
 
 ## Maten en hoogte
-- **500 x 500 m**, eigen World Partition-kaart (niet in Hadem). Dalbodem in het westen = 0 m; noordrug +60 m, zuidrug
-  +35 m, plateau in het oosten ~+35 m. De kloof snijdt door het plateau: 8-20 m breed, wanden 30-60 m.
-- **Lopen:** van de westrand naar de karavanserai ~2 minuten, van daar naar de kloof ~2 minuten, door de kloof ~2 minuten.
-- **Uitzicht:** vanaf het plateau zie je de route, de karavanserai en, in het noordoosten op een richel, het silhouet van
-  Shekaf (alleen in de verte; de stad komt in blok 9).
+- **500 x 500 m**, eigen World Partition-kaart (niet in Hadem). Het land loopt omhoog van zuidwest (0 m) naar noordoost
+  (~+110 m), in **drie terrassen**. Elke trede is ook een stap in rijkdom.
+- **Beneden (0-20 m):** duinen, droge geulen, losse rotsen, weinig groen. Ruig en gevaarlijk. Hier is het roverskamp.
+- **De kloof (18-40 m):** de route snijdt door de eerste terrasrand; smal, met het rotsgraf in de wand.
+- **Midden (40-70 m):** karavanserai, akkers met qanatwater, het dorp: arm onderaan bij de serai, wat beter hogerop.
+- **Boven (70-110 m):** de bron en waterplaats, daarboven de rijke huizen met muren, tuinen en schaduw.
+- **Lopen:** van de zuidwestrand tot de kloof ~2 minuten, tot de serai ~1 minuut, en van de serai naar boven ~3 minuten (trappen).
+- **Uitzicht:** vanaf de rijke huizen zie je het hele gebied, de duinen en, nog hoger in het noordoosten, Shekaf (blok 9).
 
-## De vijf plekken
+## De plekken (van laag naar hoog)
 | # | Plek | Wat je er doet | Bouwkeuze (bron) |
 |---|---|---|---|
-| 1 | **Karavanserai**, 40 x 40 m, hof 20 x 20 m | Rusten, handelen, mensen ontmoeten, karavaan zien aankomen | Klein, één ingang, lage stal, opslag, kamers op platforms, waterbak, oude herstelplekken. Geen kopie van een bekend plan; niet "Sjah Abbas"-volmaakt (H 2.5) |
-| 2 | **Waterhut en reservoir** bij de bron | Waterbeheerder (*mirab*) verdeelt water; goten naar de akkers en de karavanserai | Halfverdiept reservoir met lichte baksteenkap, overloop en trap; geen windtorens (H 2.1, 2.5) |
-| 3 | **Rotsgraf** in de noordelijke kloofwand, ~6 m boven de bodem | Klimmen, kijken, later een verhaalplek | Eenvoudige uitgehakte gevel met richel; eigen ontwerp, geen kopie van een bekend graf ❓ (bron nog zoeken) |
-| 4 | **Roverskamp** op het plateau | Uitkijkpost over route en kloof; Ilyas, Parvin, Mansur, Murad, Levon | Tenten en lage stenen hokken; geen vaste "rovershoofdstad". Gevechten pas in blok 5 |
-| 5 | **Kloof** | De gevaarlijke doorgang: hinderlaag, sluipen, klimmen | Kalkrots, puin, smalle stukken waar karavanen achter elkaar moeten |
+| 1 | **Roverskamp** tussen duinen en rotsen | Ilyas, Parvin, Mansur, Murad, Levon (blok 2.10). Uitkijken over de route; via een geul snel bij de kloof | Tenten en lage stenen hokken, in een droge geul uit de wind. Geen vaste "rovershoofdstad" |
+| 2 | **Kloof met rotsgraf** | De gevaarlijke doorgang: hinderlaag, sluipen, klimmen; het graf ~6 m hoog in de wand | Kalkrots en puin; eenvoudige uitgehakte gevel met richel, eigen ontwerp ❓ (bron nog zoeken) |
+| 3 | **De Drie Lantaarns** (40 x 40 m, hof 20 x 20 m) | Rusten, handelen, mensen ontmoeten: Mahrokh, Hovsep, Kamran, Golnar, reizigers als Salim en Ahmed | Klein, één ingang, lage stal, opslag, kamers op platforms, waterbak, oude herstelplekken (H 2.5) |
+| 4 | **Dorp** | Arme huizen onderaan bij de serai (pachters, zoals Jalal), hogerop betere huizen met een eigen hof | Dorpstype: onder dieren en opslag, boven wonen, platte daken met rol; het dak van het ene huis is soms de hof van het volgende (H 2.2, 2.3) |
+| 5 | **Waterplaats**: bron, waterhut, reservoir | Yadgar verdeelt het water; goten en qanat naar akkers, dorp en serai | Halfverdiept reservoir met lichte baksteenkap, overloop en trap; geen windtorens (H 2.1, 2.5) |
+| 6 | **Rijke huizen met tuinen** | Bovenaan: wie het water het eerst krijgt, is het rijkst | Rijk type: bocht in de ingang, ontvangsthof en familiehof, goed steenwerk, houten galerij, een klein stuk tegelmozaïek; tuin met water en bomen (H 2.3) |
+
+**Waarom dit klopt met het spel:** water komt van boven, dus wie hoger woont, heeft het eerst. Rijkdom en water liggen
+bij elkaar; de rovers leven beneden, waar niets groeit. Zo zie je de rangen (H 1.3) in het landschap.
 
 ## Routes
-- **Karavaanroute** (bruin): breed, platgelopen, met stenen langs de kant; het enige makkelijke pad.
-- **Geitenpad** (groen): van de karavanserai omhoog naar de bron; smal en steil.
-- **Qanatschachten** (blauw): een rij schachten met stenen rand vanaf de noordhelling naar de akkers (H 2.5: kleine
-  qanat uit een hogere puinhelling; de hoofdbron is een bergbron).
-- **Roverspad** (rood): een geul van het kamp naar de kloof; van beneden slecht te zien.
+- **Karavaanroute** (bruin): uit het zuidwesten door de duinen, door de kloof, langs de serai en met bochten omhoog naar Shekaf.
+- **Roverspad** (rood): een geul van het kamp naar de kloof; van boven slecht te zien.
+- **Watergoten en qanat** (blauw): van de bron omlaag naar dorp, akkers en serai.
+- **Trap** (groen): stenen trappen tussen de terrassen naar de rijke huizen.
 
 ## Licht, weer en sfeer
-Grijs-crème kalksteen, stoffig leem, grijsbruin hout, dof baksteenrood; klein beetje diepblauw en turquoise op belangrijke
-plekken. **Geen gele woestijnfilter:** de droge helling is een fantasy-keuze (regenschaduw); 's nachts koud (H 2.2).
-Groen alleen waar water is (akkers, tuin bij de serai).
+Beneden: zand, stof en gele rots, hete middagen. Hoger: grijs-crème kalksteen, leem, grijsbruin hout en meer groen bij
+het water. Kleine stukjes diepblauw en turquoise alleen bij de rijke huizen. **Geen gele filter over alles**; 's nachts koud.
+De duinen zijn een fantasy-keuze van de gebruiker (V8); de Zagros zelf is vaak rotsig en groen (H 2.2).
 
 ## Wat er (nog) niet in komt
 Geen windtorens in de skyline, geen koffie, tabak of waterpijp, geen grote gekleurde ramen, geen Isfahan-tegels
 (H 2.1). Geen personages, namen of plekken uit games of films (KRACHTEN_EN_REGIO §3).
 
 ## Bronnencheck
-- De keuzes hierboven komen uit H §2.1-2.5. Daar staat per punt wat bewezen is en wat ontwerp is.
-- **Nog te doen:** een bron voor rotsgraven in de Zagros; hoe een kleine karavanserai rond 1535 er echt uitzag (geen
-  bewaard, zuiver plan van vóór 1550 gevonden); hoe ver Shekaf zichtbaar mag zijn zonder dat de kaart groter wordt.
-- **Sfeerbeelden:** nog niet gemaakt. Eerst het blokmodel (2.2); daarvan maken we schermafdrukken als sfeerbeeld, in plaats
-  van beelden van anderen te gebruiken.
+- De bouwkeuzes komen uit H §2.1-2.5. Daar staat per punt wat bewezen is en wat ontwerp is.
+- **Nog te doen:** een bron voor rotsgraven in de Zagros; hoe een kleine karavanserai rond 1535 er echt uitzag; of
+  duinen zo dicht bij bewoonde terrassen geloofwaardig zijn (anders: zandige geulen en puinhellingen met losse duintjes).
+- **Sfeerbeelden:** komen uit het blokmodel (2.2), niet van anderen.
 
 ## Volgende stap
-Als de gebruiker akkoord is: **2.2 blokmodel** op een eigen kaart (hoogtes, kloof, blokken voor de gebouwen en routes) en
-er zelf doorheen lopen. Daarna meten (fps, VRAM).
+**2.2 blokmodel** op een eigen kaart: hoogtes en terrassen, duinen, kloof, blokken voor de gebouwen en routes; zelf
+erdoorheen lopen en meten (fps, VRAM).
