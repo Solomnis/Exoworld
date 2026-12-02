@@ -74,6 +74,13 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   best, maar "nog net niet helemaal menselijk". Volgende stap: instellingen proberen (expressie, tempo, kortere zinnen) en
   de afgekapte zinseinden oplossen. Niet tegelijk met Unreal gebruiken (VRAM). Daarna de eerste openbare video.
 
+- **Video 2026-12-02 "Van grijze blokken tot dorp"** (36 s, stem Chatterbox): **bewegend beeld** uit het spel (voorkeur gebruiker).
+  Opnemen: `ew.Cam` (begin) + `ew.CamTo <x y z pitch yaw seconden>` (camera glijdt) + `ew.Record <seconden> <map>` (elk spelbeeld als png,
+  vaste tijdstap 1/30 s, alleen het spelbeeld, geen bureaublad). Daarna ffmpeg naar mp4; `make_clip.py` kent nu `"video"` per scène.
+  Png's buiten OneDrive en meteen weg (~2,3 GB voor 45 s); losse clips de volgende dag weg, eindvideo bewaren. ffmpeg gdigrab gaf
+  zwart beeld (DX12) en het hele scherm opnemen kan privévensters tonen: niet gebruiken. Chatterbox: per zin tot 12 pogingen, kies
+  0,33-0,50 s per woord; de melding "forcing EOS" komt bijna altijd en zegt weinig. **Gebruiker luistert vóór plaatsen.**
+
 ## Bronnen
 1. TikTok-voorwaarden EER/VK/Zwitserland (juli 2026): https://www.tiktok.com/legal/page/eea/terms-of-service/en
 2. Content Sharing Guidelines (30 november 2026): https://developers.tiktok.com/doc/content-sharing-guidelines

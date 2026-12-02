@@ -1,4 +1,6 @@
 #include "Camera/CameraActor.h"
+#include "Misc/App.h"
+#include "UnrealClient.h"
 #include "Camera/CameraComponent.h"
 #include "Containers/Ticker.h"
 #include "GameFramework/Pawn.h"
@@ -59,6 +61,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWAfterCommand(
 		}), Delay);
 	}));
 
+// losse camera van ew.Cam (ook gebruikt door ew.CamTo)
+static TWeakObjectPtr<ACameraActor> GEWCamActor;
+
 /**
  * ew.Cam <x> <y> <z> <pitch> <yaw> [fov] [show] - zet het beeld op een losse camera en verbergt de speler (voor opnames:
  * met BugItGo hangt de derdepersoonscamera achter de speler, die dan in beeld staat of in een smalle straat in een
@@ -74,7 +79,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 		{
 			return;
 		}
-		static TWeakObjectPtr<ACameraActor> Camera;
+		TWeakObjectPtr<ACameraActor>& Camera = GEWCamActor;
 		APawn* Pawn = PC->GetPawn();
 		if (Args.Num() < 5)
 		{
@@ -143,6 +148,87 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamCommand(
 		}
 		PC->SetViewTarget(Camera.Get());
 		UE_LOG(LogExoworld, Display, TEXT("ew.Cam: %s %s"), *Location.ToString(), *Rotation.ToString());
+	}));
+
+/**
+ * ew.CamTo <x> <y> <z> <pitch> <yaw> <seconden> [fov] (2026-12-02, bewegende beelden voor de blog): laat de camera van
+ * ew.Cam rustig (zacht beginnen en stoppen) naar een nieuwe plek en kijkrichting glijden. Eerst ew.Cam voor het begin.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWCamToCommand(
+	TEXT("ew.CamTo"),
+	TEXT("ew.CamTo <x> <y> <z> <pitch> <yaw> <seconden> [fov] - camera van ew.Cam glijdt in zoveel seconden naar deze plek."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		ACameraActor* Camera = GEWCamActor.Get();
+		if (!Camera || Args.Num() < 6)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.CamTo: eerst ew.Cam; ew.CamTo <x> <y> <z> <pitch> <yaw> <seconden> [fov]"));
+			return;
+		}
+		const FVector From = Camera->GetActorLocation();
+		const FRotator FromRot = Camera->GetActorRotation();
+		const FVector To(FCString::Atod(*Args[0]), FCString::Atod(*Args[1]), FCString::Atod(*Args[2]));
+		const FRotator ToRot(FCString::Atod(*Args[3]), FCString::Atod(*Args[4]), 0.0);
+		const float Duration = FMath::Max(0.1f, FCString::Atof(*Args[5]));
+		const float FromFov = Camera->GetCameraComponent()->FieldOfView;
+		const float ToFov = Args.Num() > 6 ? FCString::Atof(*Args[6]) : FromFov;
+		TWeakObjectPtr<ACameraActor> Weak(Camera);
+		TSharedRef<float> Elapsed = MakeShared<float>(0.f);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=](float Dt)
+		{
+			ACameraActor* Cam = Weak.Get();
+			if (!Cam)
+			{
+				return false;
+			}
+			*Elapsed += Dt;
+			const float T = FMath::Clamp(*Elapsed / Duration, 0.f, 1.f);
+			const float S = T * T * (3.f - 2.f * T);
+			const FRotator Delta = (ToRot - FromRot).GetNormalized();
+			Cam->SetActorLocationAndRotation(FMath::Lerp(From, To, S), FromRot + Delta * S);
+			Cam->GetCameraComponent()->SetFieldOfView(FMath::Lerp(FromFov, ToFov, S));
+			return T < 1.f;
+		}));
+		UE_LOG(LogExoworld, Display, TEXT("ew.CamTo: %s in %.1f s"), *To.ToString(), Duration);
+	}));
+
+/**
+ * ew.Record <seconden> <map> [fps] (2026-12-02, bewegende beelden voor de blog): slaat zoveel seconden lang elk beeld op
+ * als <map>/f_00000.png enz. Tijdens de opname loopt het spel met een vaste stap (1/fps, standaard 30), zodat de beweging
+ * vloeiend blijft, ook al maakt het opslaan het spel trager. Alleen het spelbeeld, geen bureaublad. Daarna weer normaal.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWRecordCommand(
+	TEXT("ew.Record"),
+	TEXT("ew.Record <seconden> <map> [fps] - slaat elk spelbeeld op (vaste tijdstap) voor een filmpje."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
+	{
+		if (Args.Num() < 2)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.Record <seconden> <map> [fps]"));
+			return;
+		}
+		const float Fps = Args.Num() > 2 ? FMath::Clamp(FCString::Atof(*Args[2]), 10.f, 60.f) : 30.f;
+		const int32 Frames = FMath::Max(1, FMath::RoundToInt(FCString::Atof(*Args[0]) * Fps));
+		const FString Dir = Args[1];
+		const bool bWasFixed = FApp::UseFixedTimeStep();
+		const double OldDelta = FApp::GetFixedDeltaTime();
+		FApp::SetUseFixedTimeStep(true);
+		FApp::SetFixedDeltaTime(1.0 / Fps);
+		TSharedRef<int32> Index = MakeShared<int32>(0);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Record: %d beelden naar %s"), Frames, *Dir);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([=](float)
+		{
+			if (*Index >= Frames)
+			{
+				FApp::SetUseFixedTimeStep(bWasFixed);
+				FApp::SetFixedDeltaTime(OldDelta);
+				UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Record klaar: %d beelden in %s"), Frames, *Dir);
+				return false;
+			}
+			FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("%s/f_%05d.png"), *Dir, *Index), false, false);
+			++(*Index);
+			return true;
+		}));
 	}));
 
 /**

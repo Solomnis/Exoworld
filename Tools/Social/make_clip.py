@@ -9,6 +9,9 @@ eigen wav-bestanden ("wav" per scène, bijv. uit Chatterbox).
 verhaal.json: {"titel": "...", "scenes": [{"beeld": "pad.png", "zeg": "...", "pan": [0.2, 0.8], "wav": null,
 "uitsnede": [x0, y0, x1, y1]}]}. Paden zijn vanaf het jsonbestand. pan = plek van links (0) naar rechts (1) aan het begin en eind
 van de scène; uitsnede (optioneel) = deel van het beeld, in fracties van 0 tot 1.
+Bewegend beeld (2026-12-02, voorkeur gebruiker): "video": "clip.mp4" in plaats van "beeld", met optioneel "start" (s).
+Het filmpje vult de beeldstrook (midden of plek "pan"[0]); is het korter dan de zin, dan blijft het laatste beeld staan.
+Opnemen in het spel: ew.Cam + ew.CamTo + ew.Record (EWTestCommands.cpp), daarna ffmpeg van de png's naar mp4.
 """
 import json
 import re
@@ -83,6 +86,44 @@ def text_box(d, text, y, f, width, color="white"):
     return y
 
 
+def video_frames(path, start=0.0):
+    """Beelden van een filmpje als PIL-beelden (op FPS)."""
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    gen = imageio_ffmpeg.read_frames(str(path), input_params=["-ss", str(start)], output_params=["-r", str(FPS)])
+    meta = next(gen)
+    w, h = meta["size"]
+    for raw in gen:
+        yield Image.frombytes("RGB", (w, h), raw)
+
+
+def video_scene(enc, path, sc, n, spoken, title, f_title, f_sub, f_brand):
+    frames = video_frames(path, sc.get("start", 0.0))
+    first = next(frames)
+    scale = max(IMG_H / first.height, W / first.width)
+    size = (int(first.width * scale + 0.5), int(first.height * scale + 0.5))
+    px = sc.get("pan", [0.5, 0.5])[0]
+    x = int((size[0] - W) * px)
+    y = (size[1] - IMG_H) // 2
+    back = first.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BICUBIC)
+    back = Image.eval(back, lambda p: int(p * 0.38))
+    d = ImageDraw.Draw(back)
+    text_box(d, title, 150, f_title, W - 140, "#ffd479")
+    d.text((W / 2, IMG_Y + IMG_H + 50), "EXOWORLD - spel in ontwikkeling", font=f_brand, fill="#d8d8d8", anchor="ma")
+    parts = chunks(sc["zeg"])
+    weight = np.cumsum([len(p) + 3 for p in parts]) / sum(len(p) + 3 for p in parts)
+    cur = first
+    for k in range(n):
+        if k:
+            cur = next(frames, cur)
+        frame = back.copy()
+        frame.paste(cur.resize(size, Image.LANCZOS).crop((x, y, x + W, y + IMG_H)), (0, IMG_Y))
+        now = min(1.0, k / FPS / spoken)
+        text_box(ImageDraw.Draw(frame), parts[min(int(np.searchsorted(weight, now)), len(parts) - 1)], SUB_Y, f_sub, W - 160)
+        enc.stdin.write(frame.tobytes())
+    frames.close()
+    return n
+
+
 def main():
     story, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     data = json.loads(story.read_text(encoding="utf-8"))
@@ -115,6 +156,9 @@ def main():
     f_title, f_sub, f_brand = font(84), font(76), font(38, False)
     total = 0
     for sc, n, spoken in scenes:
+        if sc.get("video"):
+            total += video_scene(enc, story.parent / sc["video"], sc, n, spoken, data["titel"], f_title, f_sub, f_brand)
+            continue
         img = Image.open(story.parent / sc["beeld"]).convert("RGB")
         if sc.get("uitsnede"):
             x0, y0, x1, y1 = sc["uitsnede"]
