@@ -18,6 +18,16 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
   waterhut, rijke huizen, rovers.
 - **Nieuwe hulpmiddelen (lokaal, buiten OneDrive):** ACE-Step 1.5 voor muziek (MIT), SDXL voor conceptbeelden
   (`Tools/Concept/concept_beeld.py`; eerst een beeld, dan bouwen). Conceptbeelden: karavanserai en badhuis.
+- **Avond 2026-12-02:** badhuis (koepels met daklichten, bocht, stookruimte, warme lampjes), waterplaats (half verdiept
+  reservoir met trap, waterhut, goot zonder gaten), dorp (12 huizen type A/B op eigen terrassen, deur de helling af) en
+  **8 bewoners** met dagritme: Yadgar (water), Mahrokh, Hovsep, Kamran, Golnar, Salim, Ahmed (serai) en Jalal (akkers,
+  woensdag klagen bij Yadgar). Alles eerst als conceptbeeld (SDXL). Snelle opties: `setup_karavaan_map.py --goten/--dorp`.
+- **Blog:** eerste video met bewegend beeld (`ew.CamTo`, `ew.Record`; `make_clip.py` kan filmpjes), 36 s, stem Chatterbox;
+  staat in `Saved/Social/2026-12-02/`; **de gebruiker luistert eerst**. Losse clips morgen weg.
+- **Muziek (V10):** proef klonk 8-bit; nieuwe agent `ew-componist` probeert ACE-Step beter en MIDI met echte
+  instrumentopnames (bezig).
+- **Open:** trap dorpshuis A (speler klimt i.p.v. loopt), dorp te regelmatig, badhuis binnen te blauw, iedereen nog in
+  proefkleding.
 - **Lessen:** `--rebuild` moet eerst alle World Partition-actors laden en WorldDataLayers laten staan; Hadem-materialen
   lezen natheid uit de kaart van Hattem (andere kaarten: eigen kopieën).
 
