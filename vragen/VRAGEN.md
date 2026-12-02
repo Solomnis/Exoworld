@@ -38,3 +38,11 @@ Antwoord:
 A: samen met de eerste 1535-kleding voor alle NPC's, later *(advies)* · B: nu als proef twee eenvoudige gewaden ·
 C: alleen een lange mantel over de moderne kleding. Wil je iets anders aan het ontwerp (kleur, sleutelbos, schort)?
 Antwoord:
+
+## Karavaanland
+**V8. Plan voor het eerste stuk karavaanland (500 x 500 m):** zie `docs/design/karavaanland/PLAN_GEBIED1.md` met de
+plattegrond `plan_gebied1.png`. Een karavaanroute uit het westen, een kleine karavanserai, een bron met waterhut, een kloof
+naar Shekaf met een rotsgraf in de wand, en de rovers op het plateau erboven. Is dit goed om als blokmodel te bouwen, of
+wil je iets anders (plekken verschuiven, groter of kleiner, meer groen, iets toevoegen)?
+*(advies: zo bouwen als blokmodel; daarna samen rondlopen en aanpassen)*
+Antwoord:

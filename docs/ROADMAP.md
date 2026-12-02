@@ -64,8 +64,9 @@ roverskamp. De stad **Shekaf** is in de verte te zien ❓; de hele stad komt in 
 sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van onszelf (zie KRACHTEN_EN_REGIO §3).
 *Ontwerp: `docs/design/KRACHTEN_EN_REGIO.md`. Onderzoek (klaar; onzekere bronnen nog nakijken): `docs/research/karavaanland/`.*
 
-- [ ] **2.1 Plan op één pagina:** plattegrond met maten, de vijf plekken en looproutes, sfeerbeelden en een bronnencheck;
-      gebruiker kijkt mee
+- [~] **2.1 Plan op één pagina:** plattegrond met maten, de vijf plekken en looproutes, sfeerbeelden en een bronnencheck;
+      gebruiker kijkt mee. *Voorstel klaar (2026-12-02): `docs/design/karavaanland/PLAN_GEBIED1.md`; wacht op V8.
+      Sfeerbeelden volgen uit het blokmodel.*
 - [ ] **2.2 Blokmodel op een eigen kaart:** hoogteverschillen, kloof, gebouwen en routes; zelf erdoorheen lopen
 - [ ] **2.3 Landschap en licht:** kalkrots, droge aarde, struiken, tuinen met water, stof, hitte en koude nachten
 - [ ] **2.4 Eerste mooie plek: de karavanserai** met eigen bouwset (leem, baksteen, bogen, hout) en binnenplaats
