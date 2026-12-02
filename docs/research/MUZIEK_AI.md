@@ -44,4 +44,9 @@ Bronnen [1] zijn vooral blogs die het met elkaar oneens zijn; **altijd zelf de L
    https://github.com/ACE-Step/ACE-Step-1.5 ; artikel: https://arxiv.org/abs/2602.00744
 3. AMD over ACE-Step 1.5: https://www.amd.com/en/blogs/2026/commercial-grade-ai-music-generation-on-amd-ryzen-ai-and-radeon-ace-step-1-5.html
 
-Alleen zoekresultaten gelezen (2026-12-02); de licentiebestanden zelf nog niet. Niets geïnstalleerd.
+**Stand 2026-12-02 (avond):** LICENSE (MIT) en modelkaart van ACE-Step 1.5 zelf gelezen ("You can strictly use the
+generated music for commercial purposes"; getraind op gelicenseerde, rechtenvrije en synthetische muziek). Geïnstalleerd in
+`C:/Users/<naam>/.ew-tools/ACE-Step-1.5` (uv, 6,2 GB + modellen; torch 2.7.1 cu128). Het 0,6B-taalmodel werd niet vanzelf
+gedownload (`download_submodel`). Drie proefstukken met `Tools/Audio/muziek_proef.py` (turbo + 0,6B, CPU-offload), elk
+~35 s rekentijd: 60 s, 48 kHz, gemiddeld -17 tot -21 dB, niet overstuurd. **Niet beluisterd** (Claude kan niet luisteren):
+vraag V10. FLUX schnell vraagt een eigen Hugging Face-login met akkoord: niet in naam van de gebruiker gedaan.

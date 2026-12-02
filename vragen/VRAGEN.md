@@ -57,3 +57,10 @@ Kamran, pachter Jalal, zijdehandelaar Ahmed uit Bursa en weefster Golnar. Drie k
 *(advies: later een vrouw toevoegen; Kamran blijft)*
 (c) Klopt het dat gebied 1 de karavanserai De Drie Lantaarns (K) en de waterplaats (W) uit het verhaal is? *(advies: ja)*
 Antwoord: hierop alles ja en later meer vrouwen toevoegen
+
+## Muziek
+**V10. Luister naar de drie proefstukken** in `Saved/Muziek/proef/` op je pc (gemaakt met ACE-Step 1.5, lokaal, 1 minuut
+elk, zonder zang): `thema_hamani_1535.wav` (filmisch, wereldorkest, duduk), `actie_karavaanland_7.wav` (zware gitaren in
+7/8 met oud en duduk), `nacht_hadem_2026.wav` (rustig, luit en blokfluit). Welke komt het dichtst bij wat je wilt, en wat
+moet anders (meer orkest, meer rock, sneller, andere instrumenten)? Klinkt er iets te veel als een bestaand nummer?
+Antwoord:
