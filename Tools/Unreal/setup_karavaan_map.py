@@ -17,7 +17,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import SIZE, height  # noqa: E402
+from karavaan_gebied1 import ROUTES, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -96,7 +96,11 @@ def main(argv):
         if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
             raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
         levels.load_level(MAP_PATH)
-        eas.destroy_actors([a for a in eas.get_all_level_actors() if not isinstance(a, unreal.WorldSettings)])
+        # 2026-12-02: niet alles weggooien. Zonder WorldDataLayers (en de andere World Partition-actors) crasht het opslaan
+        # (CanResolveDataLayers, 08:13 en 09:19). Alleen landschap, licht, blokken en startpunt van dit script.
+        keep = ("WorldSettings", "WorldDataLayers", "WorldPartition")
+        eas.destroy_actors([a for a in eas.get_all_level_actors()
+                            if not any(k in a.get_class().get_name() for k in keep)])
     else:
         if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
             raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
@@ -152,6 +156,17 @@ def main(argv):
     for i, (x, y) in enumerate(((425, 445), (452, 462), (470, 440))):
         made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))
         made.append(block(f"Rijk_Tuinmuur{i}", x + 12, y + 2, 8, 0.6, 2.2, 45, "Blokmodel/Rijk"))
+
+    # routes zichtbaar maken: platte stenen elke 12 m langs elke route (alleen blokmodel)
+    for name, pts, _ in ROUTES:
+        k = 0
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, y1 - y0)
+            for i in range(int(L // 12) + 1):
+                f = i * 12 / L if L else 0
+                x, y = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+                made.append(block(f"Route_{name.split()[0]}_{k}", x, y, 1.6, 1.6, 0.12, 0, "Blokmodel/Routes", sink=0.05))
+                k += 1
 
     # startpunt: aan de zuidwestrand op de route, kijkend naar het noordoosten (de klim omhoog)
     sx, sy = 6.0, 64.0

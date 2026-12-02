@@ -19,12 +19,14 @@ def height(x, y):
     if t < 0.42:                                                     # duinen en ruwe grond beneden
         w = (0.42 - t) / 0.42
         h += w * (9.0 * math.sin(x / 23 + 1.3 * math.sin(y / 31)) ** 2 + 3.0 * math.sin(y / 13 + x / 41))
+    # rotsrug langs de eerste terrasrand (v1 had geen echte wanden: de kloof was bijna niet te zien, 2026-12-02)
+    h += 28 * math.exp(-((t - 0.40) / 0.035) ** 2)
     # kloof: de route snijdt door de eerste terrasrand, van (150, 140) naar (250, 230)
     u = max(0.0, min(1.0, ((x - 150) * 100 + (y - 140) * 90) / (100 ** 2 + 90 ** 2)))
     d = math.hypot(x - (150 + 100 * u), y - (140 + 90 * u))
     if 0.0 < u < 1.0 and d < 40:
         floor_ = 18 + 22 * u
-        h = min(h, floor_ + max(0.0, d - 6) * 2.2)
+        h = min(h, floor_ + max(0.0, d - 5) * 4.0)                     # steilere wanden
     return h
 
 

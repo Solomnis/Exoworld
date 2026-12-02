@@ -520,7 +520,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       opgeslagen; daarna crashte Unreal **bij elk laden** van die kaart (`CanResolveDataLayers`, 08:13 en 08:30). Oplossing:
       kapotte kaart naar `Saved/Backup/karavaan_kapot_2026-12-02`, de maat eerst controleren, dan pas een kaart maken;
       in één keer gebouwd. Na beide crashes startte de crashmelder de editor zelf opnieuw (zelfde opdrachtregel); die is
-      gesloten na de controle dat er niets onopgeslagen was. Nog doen: dezelfde controle in `setup_hattem_map.py`.
+      gesloten na de controle dat er niets onopgeslagen was. **Echte oorzaak (09:19, derde crash):** `--rebuild` gooide alle
+      actors weg, ook `WorldDataLayers`; daarna crasht het opslaan. Nu blijven WorldSettings/WorldDataLayers/WorldPartition-
+      actors staan; `--rebuild` daarna getest zonder crash. Nog doen: zelfde fout zit in `setup_hattem_map.py --rebuild` (niet gebruiken).
 - [ ] **K** *(2026-12-02)* **Grassprietje door de kerkvloer** bij de westmuur (`docs/lookdev/koster_bij_tafel.jpg`, linksonder).
       Oorzaak: Landscape Grass groeit onder de kerkvloer en steekt er net doorheen. De verspreide planten
       (`build_hattem_scatter.py`) slaan de kerk al over, het landschapsgras niet. Oplossing: in
