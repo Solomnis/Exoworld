@@ -44,6 +44,12 @@ ONDERWERPEN = {
                 "to the water, small mud brick hut beside it, stone water channel, terraced dry mountain slope, "
                 "realistic photograph"),
         neg="wind tower, badgir, swimming pool, fountain, palace, ruins, tiles", steps=40, cfg=7.0),
+    # dorpshuis (roadmap 2.4, arme huizen onderaan): H 2.2/2.3, onder dieren en opslag, boven wonen, platte daken
+    "dorpshuis": dict(
+        prompt=("small terraced mountain village, 16th century Persia, simple two storey mud brick houses, flat earthen "
+                "roofs with wooden beams, ground floor stable door, upper floor small windows, roof of one house is "
+                "the yard of the next, dry slope, realistic photograph"),
+        neg="wind tower, badgir, dome, mosque, palace, ruins, glass windows, tiles", steps=40, cfg=7.0),
 }
 
 

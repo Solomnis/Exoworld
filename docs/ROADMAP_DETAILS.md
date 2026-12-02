@@ -515,6 +515,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-12-02, dorp 2.4)* **Dorp te regelmatig:** 3 rijen van 4 op een raster, alle huizen even groot en
+      dezelfde draai. Wat schuiven en draaien, huizen tegen elkaar en tegen de helling (dak van de een = hof van de
+      ander), paadjes, binnen nog leeg (stal, kruiken, bed). `docs/lookdev/dorp_v1.jpg`.
 - [x] **S** *(2026-12-02, waterplaats 2.5; opgelost: elk stuk van punt naar punt op het land, lengte via schaal, 4% overlap;
       `setup_karavaan_map.py --goten` vervangt alleen de goot)* **Goot heeft gaten waar de helling verandert** (rechte stukken van 2 m
       met elk een eigen kanteling). Stukken laten overlappen of korter maken op knikken. `docs/lookdev/yadgar_v1.jpg`.

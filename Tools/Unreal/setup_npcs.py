@@ -169,7 +169,7 @@ def karavaan_npcs():
     kleding en gezicht volgen met de andere NPC's, V7)."""
     import math
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Terrain"))
-    from karavaan_gebied1 import HUT_C, RES_C, ROUTES, SERAI_C, SERAI_Z, SIZE, WATER_Z, height
+    from karavaan_gebied1 import DORP, DORP_YAW, DORP_Z, HUT_C, RES_C, ROUTES, SERAI_C, SERAI_Z, SIZE, WATER_Z, height
 
     def at(x, y, z=None):
         return ((x - SIZE / 2) * 100.0, -(y - SIZE / 2) * 100.0, (height(x, y) if z is None else z) * 100.0 + 100.0)
@@ -182,6 +182,12 @@ def karavaan_npcs():
     ux, uy = goot[0] - (RES_C[0] + 4.9), goot[1] - RES_C[1]
     d = math.hypot(ux, uy)
     langs = at(RES_C[0] + 4.9 + ux / d * 14.0 + uy / d * 1.2, RES_C[1] + uy / d * 14.0 - ux / d * 1.2)
+    # Jalals huis: DORP[0] (type B), deur lokaal (-0,9, -2,25); 0,8 m voor de deur, gedraaid met het huis
+    hx, hy = DORP[0][0], DORP[0][1]
+    th = math.radians(DORP_YAW[0])
+    lx, ly = -0.9, 2.25 + 0.8              # deur Blender (-0,9, -2,25); in Unreal is Y gespiegeld -> +Y; dan gebied-y omgekeerd
+    ux_, uy_ = lx * math.cos(th) - ly * math.sin(th), lx * math.sin(th) + ly * math.cos(th)
+    jalal_thuis = at(hx + ux_, hy - uy_, DORP_Z[0])
     langs_kijk = at(RES_C[0] + 4.9 + ux / d * 14.0, RES_C[1] + uy / d * 14.0)
     return [
         ("Yadgar", "Taro", [(0.0, *hut_in, "Slapen"),
@@ -193,15 +199,15 @@ def karavaan_npcs():
                             (21.0, *hut_in, "Slapen")]),
         # Jalal, pachter (BEWONERS §6): akkers onder het dorp (310-370 x 235-285), arm huis onderaan het dorp (blok
         # Dorp_Huis0 op 300,300; voor de zuidkant). Woensdag (bit 3) klagen bij Yadgar aan het reservoir: om 15.15 weg (140 m klimmen), rond 16 uur daar.
-        ("Jalal", "Taro", [(0.0, *at(300.0, 295.5), "Slapen"),
+        ("Jalal", "Taro", [(0.0, *jalal_thuis, "Slapen"),
                            (5.5, *at(330.0, 262.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": at(330.0, 263.0, height(330.0, 263.0) - 0.6)}),
                            (9.0, *at(348.0, 270.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": at(348.0, 271.0, height(348.0, 271.0) - 0.6)}),
                            (12.0, *at(318.0, 250.0), "Eten", [], {"held": HELD["Eten"]}),
                            (13.0, *at(356.0, 256.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": at(356.0, 257.0, height(356.0, 257.0) - 0.6)}),
                            (15.25, *at(RES_C[0] - 6.4, RES_C[1] - 1.6, WATER_Z), "Markt", [],
                             {"look": (res_deur[0], res_deur[1], res_deur[2] + 60.0), "days": 8}),
-                           (17.5, *at(300.0, 295.5), "Thuis"),
-                           (21.0, *at(300.0, 295.5), "Slapen")]),
+                           (17.5, *jalal_thuis, "Thuis"),
+                           (21.0, *jalal_thuis, "Slapen")]),
     ] + serai_npcs(at, SERAI_C, SERAI_Z)
 
 

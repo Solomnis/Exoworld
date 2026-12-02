@@ -54,6 +54,27 @@ WATER_Z = round(height(386.0, 402.0), 1)
 PADS.append(((384.0, 402.0), (10.0, 7.0), WATER_Z))
 PITS.append((RES_C, 4.5, WATER_Z - 2.6))
 
+# dorp (roadmap 2.4, 2026-12-02): 3 rijen van 4 huizen; onderste rij arm (type B, 1 laag), daarboven type A (2 lagen).
+# Elk huis een vlak terras; voorkant (deur) de helling af. (x, y, type)
+DORP = [(300.0 + col * 13 + row * 4, y0, "A" if row else "B")
+        for row, y0 in enumerate((300.0, 318.0, 336.0)) for col in range(4)]
+
+
+def _downhill_yaw(x, y):
+    """Unreal-yaw waarbij de voorkant van een huis (Blender -Y) de helling af wijst (land zonder huisterrassen)."""
+    gx = height(x + 2.0, y) - height(x - 2.0, y)
+    gy = height(x, y + 2.0) - height(x, y - 2.0)
+    dx, dy = -gx, gy                                  # helling af, in Unreal-richting (gebied-y omgekeerd)
+    # de FBX-import spiegelt Y: Blender -Y (voorkant) wordt Unreal +Y. Lokaal +Y na yaw t = (-sin t, cos t) = (dx, dy)
+    return round(math.degrees(math.atan2(-dx, dy)), 1)
+
+
+DORP_Z = [round(height(_x, _y), 1) for _x, _y, _t in DORP]
+DORP_YAW = [_downhill_yaw(_x, _y) for _x, _y, _t in DORP]
+for (_x, _y, _t), _z in zip(DORP, DORP_Z):
+    PADS.append(((_x, _y), (4.6, 4.0) if _t == "A" else (3.2, 3.0), _z))
+
+
 PLACES = {
     "Roverskamp (beneden, tussen duinen en rotsen)": ("rect", (55, 60, 110, 105), (170, 60, 50)),
     "Kloof met rotsgraf in de wand": ("dot", (205, 195), (120, 70, 140)),

@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, HUT_C, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_YAW, DORP_Z, HUT_C, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -106,6 +106,23 @@ def goten(n=12):
     return out
 
 
+def alleen_dorp():
+    """--dorp: alleen de dorpshuizen opnieuw (rest van de kaart en de NPC's blijven staan)."""
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
+    wpl = unreal.WorldPartitionBlueprintLibrary
+    wpl.load_actors([d.guid for d in wpl.get_actor_descs()])
+    old = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith("Dorp_Huis")]
+    pk = [a.get_package() for a in old]
+    eas.destroy_actors(old)
+    made = [kit(f"Dorp_Huis{k}", f"SM_Dorpshuis_{t}", x, y, yaw, folder="Dorp", z=z)
+            for k, ((x, y, t), z, yaw) in enumerate(zip(DORP, DORP_Z, DORP_YAW))]
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + pk, False)
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"dorp: {len(old)} oude weg, {len(made)} nieuw, opgeslagen {ok}")
+
+
 def alleen_goten():
     """--goten: alleen de goot opnieuw (rest van de kaart en de NPC's blijven staan)."""
     if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
@@ -178,6 +195,8 @@ def main(argv):
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if "--goten" in argv:
         return alleen_goten()
+    if "--dorp" in argv:
+        return alleen_dorp()
     if eal.does_asset_exist(MAP_PATH):
         if "--rebuild" not in argv:
             log(f"{MAP_PATH} bestaat al; --rebuild om opnieuw te bouwen")
@@ -247,11 +266,15 @@ def main(argv):
     made += serai_kit() or serai(275, 245)                   # bouwset als die er is, anders blokken
     if eal.does_asset_exist(f"{ARCH}/SM_Badhuis"):           # roadmap 2.4b; ingang aan de westkant (lokaal -X)
         made.append(kit("Badhuis", "SM_Badhuis", BAD_C[0], BAD_C[1], 0.0, folder="Rijk", z=BAD_Z))
-    k = 0
-    for row, (y0, size, hgt) in enumerate(((300, (6, 7), 3.5), (318, (7, 8), 4.0), (336, (8, 9), 4.5))):
-        for col in range(4):
-            made.append(block(f"Dorp_Huis{k}", 300 + col * 13 + row * 4, y0, size[0], size[1], hgt, 45, "Blokmodel/Dorp"))
-            k += 1
+    if eal.does_asset_exist(f"{ARCH}/SM_Dorpshuis_A"):       # dorpshuizen (dorpshuis.py, 2026-12-02)
+        for k, ((x, y, t), z, yaw) in enumerate(zip(DORP, DORP_Z, DORP_YAW)):
+            made.append(kit(f"Dorp_Huis{k}", f"SM_Dorpshuis_{t}", x, y, yaw, folder="Dorp", z=z))
+    else:
+        k = 0
+        for row, (y0, size, hgt) in enumerate(((300, (6, 7), 3.5), (318, (7, 8), 4.0), (336, (8, 9), 4.5))):
+            for col in range(4):
+                made.append(block(f"Dorp_Huis{k}", 300 + col * 13 + row * 4, y0, size[0], size[1], hgt, 45, "Blokmodel/Dorp"))
+                k += 1
     if eal.does_asset_exist(f"{ARCH}/SM_Reservoir"):         # roadmap 2.5; ingang reservoir west, deur hut west
         made.append(kit("Water_Reservoir", "SM_Reservoir", RES_C[0], RES_C[1], 0.0, folder="Water", z=WATER_Z))
         made.append(kit("Water_Hut", "SM_Waterhut", HUT_C[0], HUT_C[1], 0.0, folder="Water", z=WATER_Z))

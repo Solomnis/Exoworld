@@ -1,0 +1,134 @@
+"""Dorpshuizen in karavaanland (roadmap 2.4, 2026-12-02). Eigen ontwerp ❓ volgens HUIZEN_RANGEN_KLEDING.md §2.2/2.3
+(dorpstype: onder dieren en opslag, boven wonen, platte daken met rol; het dak van het ene huis is de hof van het volgende)
+en conceptbeeld docs/design/karavaanland/concept/dorpshuis_sdxl_1535.jpg (alleen vorm). Geen glas: kleine open ramen.
+
+Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/dorpshuis.py [-- --out <pad.blend>]
+
+  SM_Dorpshuis_A  6 x 5 m, twee lagen. Oorsprong midden op de grond; voorkant -Y (deur stal/opslag). Boven achteraan een
+                  woonkamer (deur naar het dakterras), voor het terras met een lage rand; buitentrap aan de +X-kant.
+  SM_Dorpshuis_B  5 x 4,5 m, één laag (arm): deur en raampje voor, plat dak met rand.
+Materialen: MI_K_Leem, MI_K_Hout (setup_karavaan_materials.py).
+"""
+import sys
+from pathlib import Path
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import props_1535 as pr  # noqa: E402
+from karavanserai import cut  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "Art/Blender/Era1500/Architecture/Dorpshuis_1535.blend"
+LEEM, HOUT = "MI_K_Leem", "MI_K_Hout"
+COLORS = {LEEM: (0.62, 0.52, 0.40), HOUT: (0.30, 0.23, 0.16)}
+T = 0.5                                              # muurdikte
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return pr.bm_box(x0, x1, y0, y1, z0, z1)
+
+
+def room(a, x0, x1, y0, y1, z0, z1, door=None, windows=()):
+    """Holle kamer met dikke leemmuren. door = (xc, w, h) in de voorkant (-Y); windows = [(muur, c, zc)] 0,35 x 0,35."""
+    w = cut(box(x0, x1, y0, y1, z0, z1), box(x0 + T, x1 - T, y0 + T, y1 - T, z0 - 0.1, z1 + 0.1))
+    if door:
+        xc, dw, dh = door
+        w = cut(w, box(xc - dw / 2, xc + dw / 2, y0 - 0.1, y0 + T + 0.1, z0, z0 + dh))
+    for wall, c, zc in windows:
+        if wall in ("-y", "+y"):
+            yy = y0 if wall == "-y" else y1 - T
+            w = cut(w, box(c - 0.18, c + 0.18, yy - 0.1, yy + T + 0.1, zc - 0.18, zc + 0.18))
+        else:
+            xx = x0 if wall == "-x" else x1 - T
+            w = cut(w, box(xx - 0.1, xx + T + 0.1, c - 0.18, c + 0.18, zc - 0.18, zc + 0.18))
+    a.add(LEEM, w)
+    a.add(LEEM, box(x0 + T, x1 - T, y0 + T, y1 - T, z0, z0 + 0.04))                    # aangestampte vloer
+    if door:                                                                          # houten latei boven de deur
+        xc, dw, dh = door
+        a.add(HOUT, box(xc - dw / 2 - 0.15, xc + dw / 2 + 0.15, y0 - 0.02, y0 + 0.12, z0 + dh, z0 + dh + 0.12))
+    # botsing: muren (voorkant in stukken naast en boven de deur)
+    a.ucx(box(x0, x1, y1 - T, y1, z0, z1))
+    a.ucx(box(x0, x0 + T, y0 + T, y1 - T, z0, z1))
+    a.ucx(box(x1 - T, x1, y0 + T, y1 - T, z0, z1))
+    if door:
+        xc, dw, dh = door
+        a.ucx(box(x0, xc - dw / 2, y0, y0 + T, z0, z1))
+        a.ucx(box(xc + dw / 2, x1, y0, y0 + T, z0, z1))
+        a.ucx(box(xc - dw / 2, xc + dw / 2, y0, y0 + T, z0 + dh, z1))
+    else:
+        a.ucx(box(x0, x1, y0, y0 + T, z0, z1))
+
+
+def roof(a, x0, x1, y0, y1, z, parapet=0.35, gap=None, beams=True):
+    """Plat leemdak op balken (uiteinden steken uit aan de voorkant) met een lage rand; gap = (x0, x1) open in de rand
+    aan de +X-kant voor een trap, als (y0, y1)."""
+    a.add(LEEM, box(x0 - 0.05, x1 + 0.05, y0 - 0.05, y1 + 0.05, z, z + 0.25))
+    a.ucx(box(x0, x1, y0, y1, z, z + 0.25))
+    if beams:
+        n = int((x1 - x0) / 0.6)
+        for k in range(n):
+            x = x0 + 0.3 + k * (x1 - x0 - 0.6) / max(1, n - 1)
+            a.add(HOUT, box(x - 0.06, x + 0.06, y0 - 0.3, y0 + 0.2, z - 0.06, z + 0.06))
+    if parapet:
+        top = z + 0.25 + parapet
+        rim = [(x0, x1, y0, y0 + 0.2), (x0, x1, y1 - 0.2, y1), (x0, x0 + 0.2, y0, y1)]
+        if gap:
+            g0, g1 = gap
+            rim += [(x1 - 0.2, x1, y0, g0), (x1 - 0.2, x1, g1, y1)]
+        else:
+            rim.append((x1 - 0.2, x1, y0, y1))
+        for rx0, rx1, ry0, ry1 in rim:
+            if rx1 - rx0 > 0.01 and ry1 - ry0 > 0.01:
+                a.add(LEEM, box(rx0, rx1, ry0, ry1, z + 0.25, top))
+                a.ucx(box(rx0, rx1, ry0, ry1, z + 0.25, top))
+
+
+def huis_a():
+    a = pr.Asset("SM_Dorpshuis_A")
+    room(a, -3.0, 3.0, -2.5, 2.5, 0.0, 2.4, door=(-1.2, 1.2, 1.85), windows=[("-y", 1.6, 1.6)])
+    roof(a, -3.0, 3.0, -2.5, 2.5, 2.4, gap=(-2.5, -1.4))
+    z = 2.65                                                                          # bovenkant dak = terras
+    room(a, -3.0, 1.0, -0.2, 2.5, z, z + 2.3, door=(-0.4, 0.9, 1.8), windows=[("-y", 0.5, z + 1.5), ("-x", 1.2, z + 1.5)])
+    roof(a, -3.0, 1.0, -0.2, 2.5, z + 2.3, parapet=0.25)
+    # buitentrap aan de +X-kant: van voor (y -2,5) omhoog naar het terras (opening in de rand bij y -2,5..-1,4)
+    n = 10
+    rise, run = z / n, 0.3
+    for i in range(n):
+        ya = 0.4 - i * run - run          # laag achteraan (y 0,4), hoog voor; bovenste treden naast de opening in de rand
+        top = (i + 1) * rise
+        a.add(LEEM, box(3.0, 3.9, ya, ya + run, 0.0, top))
+        a.ucx(box(3.0, 3.9, ya, ya + run, 0.0, top))
+    a.done()
+
+
+def huis_b():
+    a = pr.Asset("SM_Dorpshuis_B")
+    room(a, -2.5, 2.5, -2.25, 2.25, 0.0, 2.4, door=(-0.9, 1.0, 1.8), windows=[("-y", 1.2, 1.5), ("+x", 0.0, 1.5)])
+    roof(a, -2.5, 2.5, -2.25, 2.25, 2.4)
+    a.done()
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
+    pr.reset_scene()
+    for name, rgb in COLORS.items():
+        pr.hc.MATS[name] = pr.material(name, rgb)
+    huis_a()
+    huis_b()
+    bpy.context.view_layer.update()
+    for c in ("SM_Dorpshuis_A", "SM_Dorpshuis_B"):
+        objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
+        pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+        lo = [min(p[i] for p in pts) for i in range(3)]
+        hi = [max(p[i] for p in pts) for i in range(3)]
+        tris = sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
+        print(f"[EW] dorpshuis: {c} {hi[0]-lo[0]:.2f} x {hi[1]-lo[1]:.2f} x {hi[2]-lo[2]:.2f} m, {tris} driehoeken")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    print(f"[EW] dorpshuis: opgeslagen {out}")
+
+
+if __name__ == "__main__":
+    main()
