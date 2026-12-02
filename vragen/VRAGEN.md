@@ -30,3 +30,11 @@ veerstoep, poort van K), en dat kost hem iets. Mag hij later zelf nieuwe ankers 
 ankerplekken die hij één keer moet "openen" voordat je er snel heen kunt reizen? *(advies: vaste plekken die je eerst ontdekt en
 opent; dat past bij de regels van de breuk en geeft een reden om te reizen)*
 Antwoord:
+
+## Kerk
+**V7. Kleding voor koster Jasper en heer Ambrosius:** voorstel in `docs/design/personages/KLEDING_KERK_VOORSTEL.md`
+(toog en albe met kazuifel voor de pastoor; wollen tuniek, schort en sleutelbos voor Jasper). Jasper is nu al een man (foto
+`docs/lookdev/koster_jasper_taro.jpg`). Hoe bouwen we het?
+A: samen met de eerste 1535-kleding voor alle NPC's, later *(advies)* · B: nu als proef twee eenvoudige gewaden ·
+C: alleen een lange mantel over de moderne kleding. Wil je iets anders aan het ontwerp (kleur, sleutelbos, schort)?
+Antwoord:
