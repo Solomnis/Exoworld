@@ -38,6 +38,12 @@ ONDERWERPEN = {
                 "skylights with light beams through steam, stone benches, plastered walls, simple and modest, realistic "
                 "photograph"),
         neg="people, tiles everywhere, swimming pool, modern, gold", steps=40, cfg=7.0),
+    # waterplaats (roadmap 2.5): bron, waterhut van de waterbeheerder, half verdiept reservoir (H 2.1, 2.5); geen windtorens
+    "waterplaats": dict(
+        prompt=("small village water reservoir, 16th century Persia, half sunken cistern with low brick dome, steps down "
+                "to the water, small mud brick hut beside it, stone water channel, terraced dry mountain slope, "
+                "realistic photograph"),
+        neg="wind tower, badgir, swimming pool, fountain, palace, ruins, tiles", steps=40, cfg=7.0),
 }
 
 

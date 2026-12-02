@@ -37,4 +37,13 @@ for name, (src, tint) in MATS.items():
     ok = eal.save_loaded_asset(mi, only_if_is_dirty=False)
     log(f"{name}: kopie van {src}, nat {mel.get_material_instance_scalar_parameter_value(mi, 'Natgevoeligheid')}, "
         f"verwering {mel.get_material_instance_static_switch_parameter_value(mi, 'GebruikVerwering')}, opgeslagen {ok}")
+# water voor reservoir en goten: instantie van M_EW_Water (Hattem), stil en wat troebel
+WPATH = f"{DIR}/MI_K_Water"
+if not eal.does_asset_exist(WPATH):
+    f = unreal.MaterialInstanceConstantFactoryNew()
+    wmi = unreal.AssetToolsHelpers.get_asset_tools().create_asset("MI_K_Water", DIR, unreal.MaterialInstanceConstant, f)
+    wmi.set_editor_property("parent", eal.load_asset("/Game/Exoworld/Shared/Materials/Water/M_EW_Water"))
+    log(f"MI_K_Water gemaakt, opgeslagen {eal.save_loaded_asset(wmi, only_if_is_dirty=False)}")
+else:
+    log("MI_K_Water bestaat al")
 log("klaar")

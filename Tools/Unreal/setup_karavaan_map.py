@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, HUT_C, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -83,6 +83,26 @@ def serai(cx, cy, size=40.0, wall=1.2, hgt=6.0, gate=5.0):
 
 
 ARCH = "/Game/Exoworld/Era1500/Architecture"
+
+
+def goten(n=12):
+    """Stenen goot vanaf de overloop van het reservoir langs de waterroute omlaag (2 m per stuk, volgt het land)."""
+    import math
+    pts = [p for name, pp, _ in ROUTES if "water" in name for p in pp]
+    (x0, y0), (x1, y1) = (RES_C[0] + 4.9, RES_C[1]), pts[1]
+    out, d = [], math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    yaw = -math.degrees(math.atan2(uy, ux))                  # gebied-y loopt tegengesteld aan Unreal-y
+    for i in range(n):
+        ax, ay = x0 + ux * 2.0 * i, y0 + uy * 2.0 * i
+        za, zb = height(ax, ay), height(ax + ux * 2.0, ay + uy * 2.0)
+        if i == 0:
+            za = WATER_Z
+        a = kit(f"Water_Goot{i}", "SM_Goot_2m", ax, ay, yaw, folder="Water", z=za + 0.08)
+        pitch = math.degrees(math.atan2(zb - za, 2.0))
+        a.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw), False)
+        out.append(a)
+    return out
 
 
 def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai", z=None):
@@ -213,8 +233,13 @@ def main(argv):
         for col in range(4):
             made.append(block(f"Dorp_Huis{k}", 300 + col * 13 + row * 4, y0, size[0], size[1], hgt, 45, "Blokmodel/Dorp"))
             k += 1
-    made += [block("Water_Hut", 384, 404, 6, 6, 3, 45, "Blokmodel/Water"),
-             block("Water_Reservoir", 372, 392, 10, 10, 1.5, 45, "Blokmodel/Water")]
+    if eal.does_asset_exist(f"{ARCH}/SM_Reservoir"):         # roadmap 2.5; ingang reservoir west, deur hut west
+        made.append(kit("Water_Reservoir", "SM_Reservoir", RES_C[0], RES_C[1], 0.0, folder="Water", z=WATER_Z))
+        made.append(kit("Water_Hut", "SM_Waterhut", HUT_C[0], HUT_C[1], 0.0, folder="Water", z=WATER_Z))
+        made += goten()
+    else:
+        made += [block("Water_Hut", 384, 404, 6, 6, 3, 45, "Blokmodel/Water"),
+                 block("Water_Reservoir", 372, 392, 10, 10, 1.5, 45, "Blokmodel/Water")]
     for i, (x, y) in enumerate(((425, 445), (452, 462), (470, 440))):
         made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))
         made.append(block(f"Rijk_Tuinmuur{i}", x + 12, y + 2, 8, 0.6, 2.2, 45, "Blokmodel/Rijk"))

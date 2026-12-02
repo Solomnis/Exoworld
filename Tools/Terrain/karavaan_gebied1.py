@@ -33,6 +33,9 @@ def height(x, y):
         k = min(1.0, math.hypot(dx, dy) / 6.0)
         k = k * k * (3 - 2 * k)
         h = pz + (h - pz) * k
+    for (px, py), r, pz in PITS:                      # kuil voor een half verdiept reservoir (muur dekt de rand)
+        if math.hypot(x - px, y - py) < r:
+            h = min(h, pz)
     return h
 
 
@@ -41,9 +44,15 @@ SERAI_Z = 44.0                                       # m, hoogte van het terras
 BAD_C = (455.0, 415.0)                               # badhuis in het rijke deel (roadmap 2.4b), 15 x 7 m, ingang west
 BAD_Z = None                                         # wordt hieronder gezet: hoogte van het land op dat punt
 PADS = [(SERAI_C, (23.0, 23.0), SERAI_Z)]
+PITS = []                                            # (midden, straal m, bodem m)
 
 BAD_Z = round(height(*BAD_C), 1)                     # land zonder badterras (PADS heeft het nog niet)
 PADS.append((BAD_C, (10.0, 6.0), BAD_Z))
+# waterplaats (roadmap 2.5): reservoir (rond, buiten 9,2 m) en hut van de waterbeheerder op één terras
+RES_C, HUT_C = (379.0, 399.0), (388.0, 405.0)
+WATER_Z = round(height(386.0, 402.0), 1)
+PADS.append(((384.0, 402.0), (10.0, 7.0), WATER_Z))
+PITS.append((RES_C, 4.5, WATER_Z - 2.6))
 
 PLACES = {
     "Roverskamp (beneden, tussen duinen en rotsen)": ("rect", (55, 60, 110, 105), (170, 60, 50)),
@@ -53,6 +62,7 @@ PLACES = {
     "Waterplaats: bron, waterhut, reservoir": ("rect", (380, 395, 396, 408), (90, 140, 190)),
     "Rijke huizen met tuinen (bovenaan)": ("rect", (410, 430, 480, 485), (205, 185, 140)),
     "Badhuis": ("rect", (447, 411, 463, 419), (150, 120, 90)),
+    "Reservoir en waterhut": ("rect", (374, 395, 391, 408), (90, 140, 190)),
 }
 ROUTES = [  # (naam, punten, kleur)
     # 2026-12-02 (looptest): de route liep door de serai en door het dorp; nu langs de zuidkant van de serai en oostelijk om het dorp

@@ -98,6 +98,11 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       kleedruimte nu warm, gloed van de stookplaats zichtbaar door de deur; warme ruimte nog grijsblauw (overdag wint het
       hemellicht). Later: stoom, olielampjes als voorwerp, belichting binnen nakijken.*
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
+      *v1 (2026-12-02): conceptbeeld (`concept/waterplaats_sdxl_1535.jpg`); `Tools/Blender/generators/waterplaats.py`:
+      SM_Reservoir (rond, binnen 8 m, 2,5 m diep in een kuil in het land, trap tot in het water, lage baksteenkap met
+      gat, overloop), SM_Waterhut (leem, plat dak op balken), SM_Goot_2m (12 stuks volgen het land richting dorp);
+      MI_K_Water (M_EW_Water). Foto: `docs/lookdev/waterplaats_v1.jpg`. Nog: Yadgar (waterbeheerder) als NPC en
+      zijn dagritme, goot verder tot dorp/serai, hut meer karakter, rand van de kuil.*
 - [ ] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
