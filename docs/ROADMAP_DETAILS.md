@@ -515,6 +515,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **M** *(2026-12-02, karavaankaart)* **Crash bij een kaart zonder landschap:** `setup_karavaan_map.py` maakte eerst de
+      kaart (new_level) en daarna faalde het landschap (maat 1009 past niet: 127*n + 1). De lege kaart werd toch
+      opgeslagen; daarna crashte Unreal **bij elk laden** van die kaart (`CanResolveDataLayers`, 08:13 en 08:30). Oplossing:
+      kapotte kaart naar `Saved/Backup/karavaan_kapot_2026-12-02`, de maat eerst controleren, dan pas een kaart maken;
+      in één keer gebouwd. Na beide crashes startte de crashmelder de editor zelf opnieuw (zelfde opdrachtregel); die is
+      gesloten na de controle dat er niets onopgeslagen was. Nog doen: dezelfde controle in `setup_hattem_map.py`.
 - [ ] **K** *(2026-12-02)* **Grassprietje door de kerkvloer** bij de westmuur (`docs/lookdev/koster_bij_tafel.jpg`, linksonder).
       Oorzaak: Landscape Grass groeit onder de kerkvloer en steekt er net doorheen. De verspreide planten
       (`build_hattem_scatter.py`) slaan de kerk al over, het landschapsgras niet. Oplossing: in

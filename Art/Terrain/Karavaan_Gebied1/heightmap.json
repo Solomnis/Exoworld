@@ -1,0 +1,8 @@
+{
+ "width_px": 1017,
+ "height_px": 1017,
+ "zscale_cm": 100.0,
+ "margin_m": 258.0,
+ "size_m": 500.0,
+ "uitleg": "1 px = 1 m; rij 0 = noord; gebied-co\u00f6rdinaat (x, y) = (kolom - margin, size + margin - rij)"
+}

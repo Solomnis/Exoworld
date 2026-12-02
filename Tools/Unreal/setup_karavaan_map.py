@@ -1,0 +1,167 @@
+"""Blokmodel karavaanland, gebied 1 (2026-12-02, roadmap 2.2): eigen World Partition-kaart met landschap, licht,
+startpunt en grijze blokken voor de plekken uit docs/design/karavaanland/PLAN_GEBIED1.md.
+
+  python Tools/Terrain/build_karavaan_heightmap.py            (eerst, buiten Unreal)
+  py "<repo>/Tools/Unreal/setup_karavaan_map.py" [--rebuild]   (in de editor)
+
+Assen: X = oost, Y = zuid (Unreal), Z = hoogte. Het midden van het gebied (250, 250) is de oorsprong. Hoogtes komen uit
+Tools/Terrain/karavaan_gebied1.py, net als de plattegrond. Blokken: alleen vorm en maat (geen echte bouw); alles krijgt
+de tag EWKaravaanBlok, zodat 2.4 en later ze per plek kunnen vervangen. Logregels: [EW] karavaankaart: ...
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import unreal
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "Tools/Terrain"))
+from karavaan_gebied1 import SIZE, height  # noqa: E402
+
+TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
+MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
+GRID = "/Game/Exoworld/Shared/Debug/Materials/M_Debug_Grid"
+CUBE = "/Engine/BasicShapes/Cube.Cube"
+TAG = "EWKaravaanBlok"
+eal = unreal.EditorAssetLibrary
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+
+
+def log(m):
+    unreal.log_warning(f"[EW] karavaankaart: {m}")
+
+
+def world(x, y, z_m=0.0):
+    return unreal.Vector((x - SIZE / 2) * 100.0, -(y - SIZE / 2) * 100.0, z_m * 100.0)
+
+
+def spawn(cls, loc, yaw=0.0, label=None, folder=None, pitch=0.0):
+    a = eas.spawn_actor_from_class(cls, loc, unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw))
+    if label:
+        a.set_actor_label(label)
+    if folder:
+        a.set_folder_path(folder)
+    return a
+
+
+def lowest(x0, y0, x1, y1):
+    return min(height(x0 + (x1 - x0) * i / 4, y0 + (y1 - y0) * j / 4) for i in range(5) for j in range(5))
+
+
+def block(label, cx, cy, sx, sy, sz, yaw_deg=0.0, folder="Blokmodel", sink=0.5):
+    """Grijs blok van sx x sy x sz m (gebied-coördinaten, yaw in graden kompas-vrij: 0 = langs x/oost)."""
+    r = math.hypot(sx, sy) / 2
+    base = lowest(cx - r, cy - r, cx + r, cy + r) - sink
+    top = max(height(cx, cy), base) + sz
+    a = spawn(unreal.StaticMeshActor, world(cx, cy, (base + top) / 2), -yaw_deg, label, folder)
+    a.static_mesh_component.set_static_mesh(eal.load_asset(CUBE))
+    a.set_actor_scale3d(unreal.Vector(sx, sy, top - base))   # Cube is 1 m
+    a.set_editor_property("tags", [unreal.Name(TAG)])
+    return a
+
+
+def serai(cx, cy, size=40.0, wall=1.2, hgt=6.0, gate=5.0):
+    """Karavanserai als vier muren met een poortgat aan de zuidwestkant (de route komt daarvandaan) en hoektorens."""
+    h = size / 2
+    made = [block("Serai_Muur_N", cx, cy + h - wall / 2, size, wall, hgt),
+            block("Serai_Muur_O", cx + h - wall / 2, cy, wall, size, hgt)]
+    side = (size - gate) / 2                          # zuidmuur in twee stukken rond de poort
+    made += [block("Serai_Muur_Z1", cx - h + side / 2, cy - h + wall / 2, side, wall, hgt),
+             block("Serai_Muur_Z2", cx + h - side / 2, cy - h + wall / 2, side, wall, hgt),
+             block("Serai_Muur_W", cx - h + wall / 2, cy, wall, size, hgt)]
+    for i, (dx, dy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        made.append(block(f"Serai_Toren{i}", cx + dx * (h - 1.5), cy + dy * (h - 1.5), 4, 4, hgt + 2))
+    for i in range(6):                                # kamers langs de noord- en oostmuur
+        made.append(block(f"Serai_Kamer_N{i}", cx - h + 4 + i * 6.2, cy + h - 4, 5.5, 5, 3.5))
+    made.append(block("Serai_Waterbak", cx, cy, 3, 3, 0.8))
+    return made
+
+
+def main(argv):
+    meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
+    n = meta["width_px"]
+    raw_path = TERRAIN / f"heightmap_{n}x{n}.r16"
+    if not raw_path.exists():
+        raise RuntimeError(f"{raw_path} ontbreekt: eerst build_karavaan_heightmap.py")
+    if (n - 1) % 127 or raw_path.stat().st_size != n * n * 2:
+        # 2026-12-02: een kaart die na new_level zonder landschap werd opgeslagen, liet Unreal bij het laden crashen
+        # (CanResolveDataLayers); dus eerst de hoogtekaart controleren, pas dan een kaart maken
+        raise RuntimeError(f"hoogtekaart {n}x{n} past niet (127*n + 1, {n * n * 2} bytes): niets gemaakt")
+    levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if eal.does_asset_exist(MAP_PATH):
+        if "--rebuild" not in argv:
+            log(f"{MAP_PATH} bestaat al; --rebuild om opnieuw te bouwen")
+            return
+        if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+            raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
+        levels.load_level(MAP_PATH)
+        eas.destroy_actors([a for a in eas.get_all_level_actors() if not isinstance(a, unreal.WorldSettings)])
+    else:
+        if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+            raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
+        if not levels.new_level(MAP_PATH, is_partitioned_world=True):
+            raise RuntimeError(f"kon {MAP_PATH} niet aanmaken")
+
+    m = meta["margin_m"]
+    top_left = world(-m, SIZE + m)
+    land = unreal.EWEditorBlueprintLibrary.create_landscape_from_raw(
+        str(raw_path), n, n, unreal.Vector(top_left.x, top_left.y, 0.0), unreal.Vector(100.0, 100.0, meta["zscale_cm"]),
+        eal.load_asset(GRID), "Landscape_Karavaan_Gebied1", 4)
+    if not land:
+        raise RuntimeError("landschap niet gemaakt")
+
+    # licht: middag, hoge zon uit het zuiden (droog en heet); verder zoals Hattem
+    sun = spawn(unreal.DirectionalLight, unreal.Vector(0, 0, 20000), -90.0, "Sun", "Lighting", pitch=-55.0)
+    sc = sun.get_component_by_class(unreal.DirectionalLightComponent)
+    sc.set_mobility(unreal.ComponentMobility.MOVABLE)
+    sc.set_editor_property("atmosphere_sun_light", True)
+    sc.set_editor_property("intensity", 100000.0)
+    spawn(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0), label="SkyAtmosphere", folder="Lighting")
+    fog = spawn(unreal.ExponentialHeightFog, unreal.Vector(0, 0, 0), label="HeightFog", folder="Lighting")
+    fog.get_component_by_class(unreal.ExponentialHeightFogComponent).set_editor_property("fog_density", 0.01)
+    sky = spawn(unreal.SkyLight, unreal.Vector(0, 0, 3000), label="SkyLight", folder="Lighting")
+    skc = sky.get_component_by_class(unreal.SkyLightComponent)
+    skc.set_mobility(unreal.ComponentMobility.MOVABLE)
+    skc.set_editor_property("real_time_capture", True)
+    ppv = spawn(unreal.PostProcessVolume, unreal.Vector(0, 0, 0), label="PostProcess_Global", folder="Lighting")
+    ppv.set_editor_property("unbound", True)
+    pps = ppv.get_editor_property("settings")
+    for prop, value in (("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL),
+                        ("auto_exposure_apply_physical_camera_exposure", True), ("camera_iso", 100.0),
+                        ("camera_shutter_speed", 500.0), ("depth_of_field_fstop", 11.0), ("auto_exposure_bias", 0.0)):
+        pps.set_editor_property("override_" + prop, True)
+        pps.set_editor_property(prop, value)
+    ppv.set_editor_property("settings", pps)
+
+    # blokken (PLAN_GEBIED1.md): van laag naar hoog
+    made = []
+    for i, (x, y, yaw) in enumerate(((62, 70, 20), (75, 66, -10), (90, 78, 40), (70, 90, 0), (95, 95, 70))):
+        made.append(block(f"Rovers_Tent{i}", x, y, 4, 6, 2.2, yaw, "Blokmodel/Rovers"))
+    made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
+             block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
+    made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
+    made += serai(275, 245)
+    k = 0
+    for row, (y0, size, hgt) in enumerate(((300, (6, 7), 3.5), (318, (7, 8), 4.0), (336, (8, 9), 4.5))):
+        for col in range(4):
+            made.append(block(f"Dorp_Huis{k}", 300 + col * 13 + row * 4, y0, size[0], size[1], hgt, 45, "Blokmodel/Dorp"))
+            k += 1
+    made += [block("Water_Hut", 384, 404, 6, 6, 3, 45, "Blokmodel/Water"),
+             block("Water_Reservoir", 372, 392, 10, 10, 1.5, 45, "Blokmodel/Water")]
+    for i, (x, y) in enumerate(((425, 445), (452, 462), (470, 440))):
+        made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))
+        made.append(block(f"Rijk_Tuinmuur{i}", x + 12, y + 2, 8, 0.6, 2.2, 45, "Blokmodel/Rijk"))
+
+    # startpunt: aan de zuidwestrand op de route, kijkend naar het noordoosten (de klim omhoog)
+    sx, sy = 6.0, 64.0
+    spawn(unreal.PlayerStart, world(sx, sy, height(sx, sy) + 1.2), -45.0, "PlayerStart")
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"{MAP_PATH} klaar: landschap {n}x{n} m, {len(made)} blokken, speler op {height(sx, sy):.1f} m")
+
+
+try:
+    main(sys.argv[1:])
+except Exception as e:  # noqa: BLE001
+    log(f"FOUT: {type(e).__name__} {e}")
+log("klaar")
