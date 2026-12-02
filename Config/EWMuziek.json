@@ -1,0 +1,18 @@
+{
+ "_uitleg": "Muziek per kaart en stand (UEWMusicSubsystem). Stukken spelen een keer; daarna stilte (pauze_s). Bronnen: wav-bestand -> SoundWave, ingelezen met Tools/Unreal/setup_music.py. Keuze gebruiker V11 (2026-12-02).",
+ "volume": 0.35,
+ "fade_s": 4.0,
+ "pauze_s": [25, 70],
+ "bronnen": {
+  "SW_M_Hamani_Dag_A": "Saved/Muziek/proef2/ace_sft_a_thema_hamani_72.wav",
+  "SW_M_Hamani_Dag_B": "Saved/Muziek/proef2/ace_turbo_a_thema_hamani_1535.wav"
+ },
+ "kaarten": {
+  "L_Karavaan_Gebied1": {
+   "dag": ["/Game/Exoworld/Shared/Audio/Muziek/SW_M_Hamani_Dag_A.SW_M_Hamani_Dag_A",
+           "/Game/Exoworld/Shared/Audio/Muziek/SW_M_Hamani_Dag_B.SW_M_Hamani_Dag_B"],
+   "nacht": [],
+   "actie": []
+  }
+ }
+}
