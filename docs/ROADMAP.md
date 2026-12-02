@@ -71,7 +71,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *Eerste versie (2026-12-02): `L_Karavaan_Gebied1` (landschap 1017 x 1017 m, 44 grijze blokken; `setup_karavaan_map.py`,
       hoogtes uit `Tools/Terrain/karavaan_gebied1.py`), 112 fps / 3,3 GB; `docs/lookdev/karavaan_blokmodel_v1.jpg`. **v2:** rotsrug langs
       de eerste terrasrand met een ~20 m diepe kloof erdoor, stenen langs alle routes (139 blokken;
-      `docs/lookdev/karavaan_blokmodel_v2_kloof.jpg`). Nog: terrassen en trappen, zelf de hele klim lopen.*
+      `docs/lookdev/karavaan_blokmodel_v2_kloof.jpg`). **Looptest (2026-12-02):** de route liep door de serai en het dorp
+      (19% en 0% gehaald); nu langs de zuidkant van de serai met een pad naar de poort en oostelijk om het dorp. Hele klim
+      van 13 tot 108 m: elk stuk 86-99% gehaald, niets vast. Nog: echte trappen tussen de terrassen (nu een helling).*
 - [ ] **2.3 Landschap en licht:** kalkrots, droge aarde, struiken, tuinen met water, stof, hitte en koude nachten
 - [ ] **2.4 Eerste mooie plek: de karavanserai** met eigen bouwset (leem, baksteen, bogen, hout) en binnenplaats
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)

@@ -37,7 +37,7 @@ en de weg naar Shekaf. **Hoe hoger je komt, hoe rijker de mensen.**
 bij elkaar; de rovers leven beneden, waar niets groeit. Zo zie je de rangen (H 1.3) in het landschap.
 
 ## Routes
-- **Karavaanroute** (bruin): uit het zuidwesten door de duinen, door de kloof, langs de serai en met bochten omhoog naar Shekaf.
+- **Karavaanroute** (bruin): uit het zuidwesten door de duinen, door de kloof, langs de zuidkant van de serai (kort pad naar de poort), oostelijk om het dorp en met bochten omhoog naar Shekaf (looptest 2026-12-02).
 - **Roverspad** (rood): een geul van het kamp naar de kloof; van boven slecht te zien.
 - **Watergoten en qanat** (blauw): van de bron omlaag naar dorp, akkers en serai.
 - **Trap** (groen): stenen trappen tussen de terrassen naar de rijke huizen.

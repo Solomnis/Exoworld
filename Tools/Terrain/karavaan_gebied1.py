@@ -39,7 +39,10 @@ PLACES = {
     "Rijke huizen met tuinen (bovenaan)": ("rect", (410, 430, 480, 485), (205, 185, 140)),
 }
 ROUTES = [  # (naam, punten, kleur)
-    ("karavaanroute", [(0, 60), (60, 120), (150, 140), (205, 185), (250, 230), (275, 245), (330, 320), (420, 420), (500, 470)], (110, 80, 40)),
+    # 2026-12-02 (looptest): de route liep door de serai en door het dorp; nu langs de zuidkant van de serai en oostelijk om het dorp
+    ("karavaanroute", [(0, 60), (60, 120), (150, 140), (205, 185), (250, 230), (262, 218), (300, 218), (322, 262),
+                       (360, 292), (380, 330), (400, 380), (420, 420), (500, 470)], (110, 80, 40)),
+    ("poort van de serai", [(275, 214), (275, 232)], (110, 80, 40)),
     ("roverspad door een geul", [(110, 90), (160, 120), (190, 170)], (170, 60, 50)),
     ("watergoten en qanat", [(388, 400), (340, 340), (300, 280), (285, 262)], (90, 140, 190)),
     ("trap naar de rijke huizen", [(350, 345), (390, 400), (420, 432)], (60, 110, 60)),
