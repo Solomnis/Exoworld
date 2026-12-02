@@ -72,4 +72,4 @@ meer stappen, "geen synth/8-bit"), **B** = eigen melodie in noten, gespeeld met 
 (b) Klinkt een van de AI-stukken nog synthesizerachtig? Zo ja: welk bestand en op welke seconde?
 (c) Er is geen vrije opname van een duduk gevonden; in B speelt een lage klarinet die rol. Goed genoeg, of zoeken we een
 echte duduk-opname (andere licentie of een muzikant)?
-Antwoord:
+✅ *(verwerkt 2026-12-02: DECISIONS V11; proef 3 volgt)* Antwoord (in de chat): ace_sft_a_thema_hamani_72 en ace_turbo_a_thema_hamani_1535 klinken het beste; bij de rest lijkt het of de "muzikanten" met te veel instrumenten de context vergeten en tijdens het lied opnieuw gaan verzinnen, waardoor het net niet klinkt.
