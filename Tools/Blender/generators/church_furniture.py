@@ -205,18 +205,20 @@ def floor_candlestick():
 
 
 def koster_table():
-    """Eiken tafel, lange kant langs Y: blad 0,55 x 1,0 m op 0,78 m, vier poten met regels (eigen eenvoudig ontwerp)."""
+    """Eiken tafel, lange kant langs X: blad 1,0 x 0,55 m op 0,78 m, vier poten met regels (eigen eenvoudig ontwerp).
+    2026-12-02: eerst lag de lange kant langs Y; de houtnerf (boxprojectie) liep toen dwars en zag er uitgerekt uit.
+    setup_church_koster.py draait de tafel 90 graden, zodat hij in de kerk hetzelfde staat."""
     a = pr.Asset("SM_Kerk_Kostertafel")
-    hx, hy, top, t = 0.275, 0.50, SIZES["SM_Kerk_Kostertafel"]["top"], 0.04
+    hx, hy, top, t = 0.50, 0.275, SIZES["SM_Kerk_Kostertafel"]["top"], 0.04
     a.add("MI_Eiken", pr.bm_box(-hx, hx, -hy, hy, top - t, top))
-    lx, ly, w = hx - 0.06, hy - 0.07, 0.025
+    lx, ly, w = hx - 0.07, hy - 0.06, 0.025
     for sx in (-1, 1):
         for sy in (-1, 1):
             a.add("MI_Eiken", pr.bm_box(sx * lx - w, sx * lx + w, sy * ly - w, sy * ly + w, 0.0, top - t - 0.002))
-    for sx in (-1, 1):                              # regels onder het blad en laag bij de vloer, iets binnen de poten
-        a.add("MI_Eiken", pr.bm_box(sx * lx - 0.012, sx * lx + 0.012, -ly + w, ly - w, top - t - 0.10, top - t - 0.03))
-        a.add("MI_Eiken", pr.bm_box(sx * lx - 0.015, sx * lx + 0.015, -ly + w, ly - w, 0.10, 0.15))
-    a.add("MI_Eiken", pr.bm_box(-lx + w, lx - w, -0.015, 0.015, 0.11, 0.14))
+    for sy in (-1, 1):                              # regels onder het blad en laag bij de vloer, iets binnen de poten
+        a.add("MI_Eiken", pr.bm_box(-lx + w, lx - w, sy * ly - 0.012, sy * ly + 0.012, top - t - 0.10, top - t - 0.03))
+        a.add("MI_Eiken", pr.bm_box(-lx + w, lx - w, sy * ly - 0.015, sy * ly + 0.015, 0.10, 0.15))
+    a.add("MI_Eiken", pr.bm_box(-0.015, 0.015, -ly + w, ly - w, 0.11, 0.14))
     a.ucx(pr.bm_box(-hx, hx, -hy, hy, 0.0, top))
     a.done()
 
@@ -286,7 +288,7 @@ def check():
     """Maten, vloer, botsvormen (convex) en vlammen nameten. Geeft het aantal fouten terug."""
     limits = {"SM_Kerk_Altaar_Hoofd": (2.8, 4.0, 2.2), "SM_Kerk_Altaar_Zij": (1.1, 2.0, 1.8), "SM_Kerk_Doopvont": (1.75, 1.75, 1.2),
               "SM_Kerk_Kandelaar": (0.2, 0.2, 0.6), "SM_Kerk_Kandelaar_Groot": (0.6, 0.6, 1.9),
-              "SM_Kerk_Kostertafel": (0.6, 1.05, 0.8), "SM_Kerk_Schrift": (0.25, 0.37, 0.04)}
+              "SM_Kerk_Kostertafel": (1.05, 0.6, 0.8), "SM_Kerk_Schrift": (0.25, 0.37, 0.04)}
     bad = 0
     for name, lim in limits.items():
         objs = [o for o in bpy.data.collections[name].objects if o.type == "MESH"]

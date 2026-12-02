@@ -124,7 +124,9 @@ def main():
     if not REMOVE:
         u, v = spot
         rot = unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw0)
-        t = eas.spawn_actor_from_class(unreal.StaticMeshActor, place(u, v, 0.0), rot)
+        # model heeft de lange kant langs X (houtnerf, 2026-12-02): 90 graden draaien = lange kant langs v, zoals HALF
+        t = eas.spawn_actor_from_class(unreal.StaticMeshActor, place(u, v, 0.0),
+                                       unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw0 + 90.0))
         t.static_mesh_component.set_static_mesh(meshes["SM_Kerk_Kostertafel"])
         t.set_actor_label(PREFIX + "Tafel")
         # schrift iets naar de kant van de lezer (+u), licht schuin
