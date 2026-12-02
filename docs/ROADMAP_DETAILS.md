@@ -758,7 +758,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
              onder de toren) en 4 (streep bij de pijler), plus een gewone regel over het brevier van heer Ambrosius. Hint 5
              hoort bij ZQ12 en staat er nog niet in. Getest: `docs/lookdev/kerk_schrift_koster.jpg` (leespaneel werkt).
              Verfijnen: houtnerf van het tafelblad is uitgerekt en roodachtig; leren band nauwelijks te zien.
-             **Volgende:** klokkentouw in de toren (hint 1), emmer met druppel (3, vanaf HQ05), zonnestreep (4, eerst de zon meten).
+             **Toren (2026-12-02, bekeken):** de begane grond van de toren is van binnen niet af: geen plafond, de muren zijn
+             van binnen boven ~4 m niet zichtbaar (je ziet de tufblokken van buiten zweven) en de toren is één dichte
+             botsdoos; de westdeur is een vaste deur, en naar het schip toe zit een dichte muur. Een speler komt er dus niet
+             in en ziet dit niet (`docs/lookdev/kerktoren_binnen_open.jpg`: links vrije camera binnen, rechts de dichte
+             westdeur). **Gevolg:** geen zichtbaar klokkentouw; hint 1 staat alleen in het schrift. Als de toren later
+             open moet (Jasper aan het touw, de trap): eerst een plafond, binnenmuren en een eigen botsing in `hattem_church.py`.
+             **Volgende:** hint 3 (emmer met druppel) en het effect van hint 6 hangen af van het verhaal (`Verhaal.HQ`-feiten,
+             blok 4): nu nog niet zichtbaar te maken. Hint 4 (zonnestreep): eerst meten waar de middagzon in het schip valt.
              Subtiele hints over tijd terugdraaien en het verhaal (wens gebruiker 2026-12-01): voorstel in
              `docs/design/verhaal/KERK_HINTS.md`. Alleen in gewone dingen (touw, druppel, zonnestreep, stof, schrift van de
              koster), niet in het geloof of de mis; geen voorspelling en nooit nodig om verder te komen.
