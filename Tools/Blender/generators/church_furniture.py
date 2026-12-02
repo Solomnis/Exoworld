@@ -224,13 +224,14 @@ def koster_table():
 def koster_book():
     """Open schrift: leren band (twee helften, licht schuin naar de rug) met een blok papier erop. Rug langs X."""
     a = pr.Asset("SM_Kerk_Schrift")
-    hw, hd, c = 0.085, 0.11, 0.004                 # halve breedte van een helft (Y), halve diepte (X), dikte band
+    hw, hd, c = 0.085, 0.11, 0.006                 # halve breedte van een helft (Y), halve diepte (X), dikte band
+    # 2026-12-02: de band was van boven bijna niet te zien (8 mm rand); nu 14 mm rand rond het papier
     for s in (-1, 1):
         y0, y1 = (0.004, 0.004 + 2 * hw) if s > 0 else (-0.004 - 2 * hw, -0.004)
         lift = lambda y: 0.008 * (1 - abs(y) / (2 * hw + 0.004))          # naar de rug iets hoger
         a.add("MI_Leer", pr.bm_hull([(x, y, z + lift(y)) for x in (-hd, hd) for y in (y0, y1) for z in (0.0, c)]))
-        p0, p1 = (y0 + 0.006, y1 - 0.008) if s > 0 else (y0 + 0.008, y1 - 0.006)
-        a.add("MI_Papier", pr.bm_hull([(x, y, z + lift(y)) for x in (-hd + 0.008, hd - 0.008) for y in (p0, p1)
+        p0, p1 = (y0 + 0.006, y1 - 0.014) if s > 0 else (y0 + 0.014, y1 - 0.006)
+        a.add("MI_Papier", pr.bm_hull([(x, y, z + lift(y)) for x in (-hd + 0.014, hd - 0.014) for y in (p0, p1)
                                        for z in (c + 0.0005, c + 0.011)]))
     a.add("MI_Leer", pr.bm_box(-hd, hd, -0.006, 0.006, 0.0, 0.006))  # rug
     a.ucx(pr.bm_box(-hd, hd, -2 * hw - 0.004, 2 * hw + 0.004, 0.0, 0.025))

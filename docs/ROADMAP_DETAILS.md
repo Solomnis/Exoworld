@@ -769,7 +769,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
              hints 1 (touw: "als niemand te vroeg loslaat"), 2 ("Kaarseindjes voor de lantaarn: 41"), aanloop naar 3 (lek
              onder de toren) en 4 (streep bij de pijler), plus een gewone regel over het brevier van heer Ambrosius. Hint 5
              hoort bij ZQ12 en staat er nog niet in. Getest: `docs/lookdev/kerk_schrift_koster.jpg` (leespaneel werkt).
-             Verfijnen: houtnerf van het tafelblad is uitgerekt en roodachtig; leren band nauwelijks te zien.
+             Verfijnen: houtnerf van het tafelblad is uitgerekt en roodachtig. Leren band: **opgelost 2026-12-02** (rand
+             14 mm en band 6 mm dik; van opzij nu een bruine rand om het papier).
              **Toren (2026-12-02, bekeken):** de begane grond van de toren is van binnen niet af: geen plafond, de muren zijn
              van binnen boven ~4 m niet zichtbaar (je ziet de tufblokken van buiten zweven) en de toren is één dichte
              botsdoos; de westdeur is een vaste deur, en naar het schip toe zit een dichte muur. Een speler komt er dus niet
