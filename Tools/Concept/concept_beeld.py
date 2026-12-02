@@ -63,6 +63,12 @@ ONDERWERPEN = {
                 "overhang, small campfire, tethered horses, saddles and sacks, dry rocky gully between sand dunes, "
                 "dusk, realistic photograph"),
         neg="castle, fortress, modern tent, nylon, cars, people, soldiers, flags", steps=40, cfg=7.0),
+    # rotsgraf in de kloof (roadmap 2.10): oud graf uitgehakt in de rotswand, hoog boven de bodem; geen bekend graf nadoen
+    "rotsgraf": dict(
+        prompt=("ancient rock-cut tomb high in a narrow canyon wall, simple carved rectangular doorway with a plain "
+                "frame and small ledge, weathered limestone cliff, dry gorge floor below, worn footholds, realistic "
+                "photograph"),
+        neg="columns, temple facade, statues, inscriptions, modern, people, stairs railing", steps=40, cfg=7.0),
 }
 
 

@@ -81,3 +81,13 @@ overdag je twee favorieten, 's nachts `ace3_turbo_c_nacht_2026`; met `ew.Muziek 
 (b) Klinken actie en nacht als dezelfde wereld als je favorieten, of weer "verzonnen"?
 (c) Zal de componist je favoriete thema ook als actie- en nachtversie maken met dezelfde melodie (functie "cover")?
 Antwoord:
+
+## Rovers
+**V13. Achtergronden van de roversbende** (Ilyas, Parvin, Mansur, Murad, Levon) staan in
+`docs/design/personages/KARAVAANLAND_ROVERS.md` (voorstel van de schrijver; wat uit het script komt staat vast, nieuw = ❓).
+(a) Voor wie diende Ilyas? *(advies: een Turkssprekende ruiter in dienst van de sjah, geen Ottomaanse soldaat)*
+(b) Mogen twee geheimen zo ingevuld worden: Zara verborg de gewonde Murad, en Hovsep verplaatste Ilyas' hoefsporen bij de
+smidse van zijn nicht Sirvard? *(advies: ja, als achtergrond zonder nieuwe scène)*
+(c) Mag Levon elke ochtend openlijk drinkwater halen bij Yadgar, terwijl de paarden bij een eigen sijpelplek drinken (niet bij
+de kloofbron), zodat Talora's watermeting niet naar de rovers wijst? *(advies: ja)*
+Antwoord:
