@@ -515,6 +515,14 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **M** *(2026-12-02, badhuis 2.4b)* **Warme ruimte overdag grijsblauw:** hemellicht door de daklichten wint van de
+      lampjes (40 cd). Kijken naar belichting binnen (auto-exposure, Lumen-instellingen of zwakkere daklichten), stoom
+      als lichtbundels, olielampjes als voorwerp. Foto: `docs/lookdev/badhuis_v1.jpg`.
+- [ ] **S** *(2026-12-02, waterplaats 2.5)* **Rand van de kuil rond het reservoir** is een donkere naad (land 1 m
+      raster). Een stenen kraag om de voet of een ring van aangestampte aarde; ook de hut kaal (dakbalken nauwelijks
+      zichtbaar, geen dorpel of kruik). `docs/lookdev/waterplaats_v1.jpg`.
+- [ ] **S** *(2026-12-02, karavaanland)* **Grijze routestenen** van het blokmodel liggen nog overal; weg zodra de
+      paden echt zijn (aangestampt pad in het grondmateriaal of een eigen laag).
 - [x] **M** *(2026-12-02, karavaankaart)* **Verre bergen als losse ring lukte niet.** **Opgelost met het plan hieronder:**
       landschap 4065 x 4065 m (zscale 400, bergen tot 937 m via `height_outside`), alle 17 landschapsdelen altijd geladen
       (anders blauw achter de rand); 85-93 fps, VRAM-piek 4,3 GB (zelfde als 1 km); `docs/lookdev/karavaan_bergen_v1.jpg`. `build_karavaan_horizon.py` +
