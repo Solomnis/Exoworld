@@ -169,7 +169,7 @@ def karavaan_npcs():
     kleding en gezicht volgen met de andere NPC's, V7)."""
     import math
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Terrain"))
-    from karavaan_gebied1 import HUT_C, RES_C, ROUTES, SIZE, WATER_Z, height
+    from karavaan_gebied1 import HUT_C, RES_C, ROUTES, SERAI_C, SERAI_Z, SIZE, WATER_Z, height
 
     def at(x, y, z=None):
         return ((x - SIZE / 2) * 100.0, -(y - SIZE / 2) * 100.0, (height(x, y) if z is None else z) * 100.0 + 100.0)
@@ -191,6 +191,60 @@ def karavaan_npcs():
                             (13.0, *res_deur, "Werken", [], {"look": res_kijk}),
                             (17.0, *hut_deur, "Thuis"),
                             (21.0, *hut_in, "Slapen")]),
+    ] + serai_npcs(at, SERAI_C, SERAI_Z)
+
+
+def serai_npcs(at, c, z):
+    """De Drie Lantaarns (2026-12-02, KARAVAANLAND_BEWONERS.md): poort midden zuid (c.y - 20), hof ~25 x 25 m, kamers
+    langs noord, oost en west (open kant naar de hof), waterbak in het midden. Slapen voor de eigen kamer (nog geen
+    bedden). Geen weefgetouw en stal: Golnar en Hovsep werken voorlopig met wat er is ❓."""
+    cx, cy = c
+
+    def p(dx, dy):
+        return at(cx + dx, cy + dy, z)
+
+    def kijk(dx, dy, h=1.2):
+        x, y, zz = at(cx + dx, cy + dy, z)
+        return (x, y, zz + (h - 1.0) * 100.0)
+
+    noord = lambda k: p(-13.2 + 4.4 * k, 12.5)                  # voor kamer N k
+    oost = lambda k: p(12.5, -11.0 + 4.4 * k)
+    west = lambda k: p(-12.5, -11.0 + 4.4 * k)
+    poort_in = (0.0, -16.5)
+    eten = {"held": HELD["Eten"]}
+    return [
+        ("Mahrokh", "Ada", [(0.0, *noord(3), "Slapen"),
+                            (6.0, *p(-1.5, -15.5), "Markt", [], {"look": kijk(*poort_in)}),   # wie komt er binnen?
+                            (12.0, *p(0.0, -4.0), "Eten", [], eten),
+                            (13.0, *p(-1.5, -15.5), "Markt", [], {"look": kijk(*poort_in)}),
+                            (20.0, *noord(3), "Thuis"), (22.0, *noord(3), "Slapen")]),
+        ("Hovsep", "Taro", [(0.0, *west(0), "Slapen"),
+                            (5.0, *p(-10.5, 6.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": kijk(-12.5, 6.0, 0.4)}),
+                            (12.0, *p(-4.0, 0.0), "Eten", [], eten),
+                            (13.0, *p(-10.5, 6.0), "Werken", [], {"anim": BUKKEN_ANIM, "look": kijk(-12.5, 6.0, 0.4)}),
+                            (21.0, *west(0), "Slapen")]),
+        ("Kamran", "Taro", [(0.0, *west(1), "Slapen"),
+                            (5.5, *p(-5.0, -8.0), "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
+                            (9.0, *p(-10.5, 8.5), "Werken", [], {"anim": BUKKEN_ANIM, "look": kijk(-12.5, 8.5, 0.4)}),
+                            (12.5, *p(4.0, 0.0), "Eten", [], eten),
+                            (13.5, *p(5.0, 6.0), "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
+                            (20.0, *west(1), "Slapen")]),
+        ("Golnar", "Ada", [(0.0, *oost(2), "Slapen"),
+                           (7.0, *oost(1), "Werken", [], {"look": kijk(15.0, -6.6)}),          # weven (later een weefbank)
+                           (12.0, *p(0.0, 4.0), "Eten", [], eten),
+                           (13.0, *oost(1), "Werken", [], {"look": kijk(15.0, -6.6)}),
+                           (19.0, *oost(2), "Thuis"), (21.0, *oost(2), "Slapen")]),
+        ("Salim", "Taro", [(0.0, *noord(5), "Slapen"),
+                           (6.0, *p(3.0, -3.0), "Drinken", [], {"held": HELD["Drinken"]}),
+                           (8.0, *p(-2.0, -12.0), "Markt", [], {"look": kijk(2.0, -12.0, 1.6)}),
+                           (12.0, *p(-3.0, 3.0), "Eten", [], eten),
+                           (14.0, *p(-2.0, -12.0), "Markt", [], {"look": kijk(2.0, -12.0, 1.6)}),
+                           (21.0, *noord(5), "Slapen")]),
+        ("Ahmed", "Taro", [(0.0, *noord(1), "Slapen"),
+                           (8.0, *p(2.0, -12.0), "Markt", [], {"look": kijk(-2.0, -12.0, 1.6)}),
+                           (12.0, *p(3.0, 3.0), "Eten", [], eten),
+                           (14.0, *p(2.0, -12.0), "Markt", [], {"look": kijk(-2.0, -12.0, 1.6)}),
+                           (21.0, *noord(1), "Slapen")]),
     ]
 
 

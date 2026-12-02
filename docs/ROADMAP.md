@@ -107,7 +107,11 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
       *2026-12-02: eerste bewoner **Yadgar** (waterverdeler) staat op de kaart: `setup_npcs.py --map karavaan`
       (slapen in de hut, 5.30 water meten bij het reservoir, 8.00 goot nalopen en bukken, 11.30 eten, 13.00 weer meten,
-      17.00 thuis). Getest in het spel (`docs/lookdev/yadgar_v1.jpg`). Uiterlijk nog Taro (moderne kleding, V7).*
+      17.00 thuis). Getest in het spel (`docs/lookdev/yadgar_v1.jpg`). Uiterlijk nog Taro (moderne kleding, V7).
+      Daarna zes bewoners van De Drie Lantaarns (`serai_npcs`): Mahrokh (poort), Hovsep (voeren), Kamran (vegen, voeren),
+      Golnar (weven, nog zonder weefbank), Salim en Ahmed (praten bij de poort); eten rond de waterbak, slapen voor hun
+      kamer. Getest om 8 en 12 uur, niemand vast (`docs/lookdev/serai_bewoners_v1.jpg`). Nog: Jalal (akkers), gesprekken,
+      bedden, stal en weefbank, eigen kleding.*
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
