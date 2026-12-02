@@ -62,7 +62,10 @@ def main(argv):
             return
         levels.load_level(MAP_PATH)
         actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-        old = [a for a in actors.get_all_level_actors() if not isinstance(a, unreal.WorldSettings)]
+        # 2026-12-02: WorldDataLayers en andere World Partition-actors laten staan; anders crasht het opslaan
+        # (CanResolveDataLayers, gezien bij setup_karavaan_map.py --rebuild)
+        keep = ("WorldSettings", "WorldDataLayers", "WorldPartition")
+        old = [a for a in actors.get_all_level_actors() if not any(k in a.get_class().get_name() for k in keep)]
         actors.destroy_actors(old)
     elif not levels.new_level(MAP_PATH, is_partitioned_world=True):
         unreal.log_error(f"[EW] kon {MAP_PATH} niet aanmaken")
