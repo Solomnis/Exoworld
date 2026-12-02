@@ -153,6 +153,13 @@ def _plan_dorp():
 
 
 DORP_HUIZEN, DORP_TRAPPEN, DORP_MUREN = _plan_dorp()
+
+# rijke huizen bovenaan (roadmap 2.4, rijkhuis.py, 16 x 16 m erf): eigen vlak terras, voorkant de helling af
+RIJK = [(425.0, 445.0), (452.0, 465.0), (474.0, 442.0)]
+RIJK_Z = [round(height(_x, _y), 1) for _x, _y in RIJK]
+RIJK_YAW = [round(_YAW0 + d, 1) for d in (-3.0, 2.0, 5.0)]
+for (_x, _y), _z in zip(RIJK, RIJK_Z):
+    PADS.append(((_x, _y), (9.5, 9.5), _z))
 # oud formaat (x, y, type) + z + yaw voor scripts die het al gebruiken
 DORP = [(x, y, t) for x, y, t, z, yaw, k in DORP_HUIZEN]
 DORP_Z = [z for x, y, t, z, yaw, k in DORP_HUIZEN]

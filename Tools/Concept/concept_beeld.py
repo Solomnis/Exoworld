@@ -50,6 +50,13 @@ ONDERWERPEN = {
                 "roofs with wooden beams, ground floor stable door, upper floor small windows, roof of one house is "
                 "the yard of the next, dry slope, realistic photograph"),
         neg="wind tower, badgir, dome, mosque, palace, ruins, glass windows, tiles", steps=40, cfg=7.0),
+    # rijk huis (roadmap 2.4, bovenaan): H 2.3 rijk type: bocht in de ingang, hof met houten galerij, goed steenwerk,
+    # klein stuk tegelmozaïek, tuin met water en bomen
+    "rijkhuis": dict(
+        prompt=("courtyard of a wealthy merchant house, 16th century Persia, mountain town, dressed limestone and brick, "
+                "wooden columned veranda on one side, small pool with fruit trees, one modest tile panel above a door, "
+                "plastered walls, realistic photograph"),
+        neg="palace, mosque, minaret, blue dome, tiles everywhere, modern, glass windows, ruins", steps=40, cfg=7.0),
 }
 
 

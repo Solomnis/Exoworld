@@ -100,7 +100,10 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       **Dorp v2 (2026-12-02, vraag gebruiker "niet wiskundig, zoals echte dorpen"):** onderzoek `docs/research/karavaanland/
       DORPSVORM.md`; getrapte helling (4 terrassen van een verdieping, licht gebogen), 32 huizen in groepjes met de rug tegen de
       rand (dak = terras erboven), 7 trapsteegjes en keermuren (SM_Trap_Steeg, SM_Keermuur_4m). Getest: trapsteeg op tot het
-      volgende terras (`docs/lookdev/dorp_v2.jpg`).*
+      volgende terras (`docs/lookdev/dorp_v2.jpg`).
+      **Rijke huizen v1 (2026-12-02):** conceptbeeld (alleen opbouw; zuilen/pannendaken niet van de streek), `rijkhuis.py`:
+      erf 16 x 16 m, poort met bochtportaal, hof met waterbak en boomvakken, achterhuis met galerij op houten palen
+      (talar), zijvleugels; 3 stuks op eigen terras bovenaan (`docs/lookdev/rijkhuis_v1.jpg`).*
       Buiten, kleedruimte en warme ruimte goed (eerdere vreemde foto: camera stond in een bank). Binnen te blauw en donker
       (alleen hemellicht door de daklichten). 2026-12-02: `setup_karavaan_lights.py` (3 warme lampjes, tag EWKaravaanLicht):
       kleedruimte nu warm, gloed van de stookplaats zichtbaar door de deur; warme ruimte nog grijsblauw (overdag wint het

@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_MUREN, DORP_TRAPPEN, DORP_YAW, DORP_Z, HUT_C, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_MUREN, DORP_TRAPPEN, DORP_YAW, DORP_Z, HUT_C, RIJK, RIJK_YAW, RIJK_Z, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -291,9 +291,13 @@ def main(argv):
     else:
         made += [block("Water_Hut", 384, 404, 6, 6, 3, 45, "Blokmodel/Water"),
                  block("Water_Reservoir", 372, 392, 10, 10, 1.5, 45, "Blokmodel/Water")]
-    for i, (x, y) in enumerate(((425, 445), (452, 462), (470, 440))):
-        made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))
-        made.append(block(f"Rijk_Tuinmuur{i}", x + 12, y + 2, 8, 0.6, 2.2, 45, "Blokmodel/Rijk"))
+    if eal.does_asset_exist(f"{ARCH}/SM_Rijkhuis"):          # rijke huizen (rijkhuis.py, 2026-12-02)
+        for i, ((x, y), z, yaw) in enumerate(zip(RIJK, RIJK_Z, RIJK_YAW)):
+            made.append(kit(f"Rijk_Huis{i}", "SM_Rijkhuis", x, y, yaw, folder="Rijk", z=z))
+    else:
+        for i, (x, y) in enumerate(((425, 445), (452, 462), (470, 440))):
+            made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))
+            made.append(block(f"Rijk_Tuinmuur{i}", x + 12, y + 2, 8, 0.6, 2.2, 45, "Blokmodel/Rijk"))
 
     # routes zichtbaar maken: platte stenen elke 12 m langs elke route (alleen blokmodel)
     for name, pts, _ in ROUTES:
