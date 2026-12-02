@@ -57,12 +57,56 @@ def log_(x, y, z, length, r, yaw_deg, pitch_deg=0.0):
     return bm
 
 
+def sag_panel(p00, p10, p11, p01, sag, nu=12, nv=4, thick=0.04):
+    """Doekvlak tussen vier hoeken (rand p00-p10 hangt aan de nok), in het midden 'sag' m doorgezakt."""
+    bm = bmesh.new()
+    grid = []
+    for j in range(nv + 1):
+        row = []
+        v = j / nv
+        for i in range(nu + 1):
+            u = i / nu
+            a = [p00[k] + (p10[k] - p00[k]) * u for k in range(3)]
+            b = [p01[k] + (p11[k] - p01[k]) * u for k in range(3)]
+            q = [a[k] + (b[k] - a[k]) * v for k in range(3)]
+            # tussen de palen (elke 1/2 van de lengte) en tussen nok en rand iets omlaag
+            q[2] -= sag * abs(math.sin(math.pi * u * 2)) * math.sin(math.pi * v) + 0.5 * sag * math.sin(math.pi * v)
+            row.append(bm.verts.new(q))
+        grid.append(row)
+    for j in range(nv):
+        for i in range(nu):
+            bm.faces.new([grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]])
+    bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=thick)
+    return bm
+
+
+def rope(p0, p1, r=0.01):
+    """Touw van p0 naar p1 (dunne cilinder)."""
+    bm = bmesh.new()
+    d = [p1[k] - p0[k] for k in range(3)]
+    length = math.sqrt(sum(c * c for c in d))
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=r, radius2=r, depth=length)
+    from mathutils import Vector
+    rot = Vector((0, 0, 1)).rotation_difference(Vector(d).normalized()).to_matrix()
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=rot)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=[(p0[k] + p1[k]) / 2 for k in range(3)])
+    return bm
+
+
 def tent():
     a = pr.Asset("SM_Tent_Zwart")
     X, Y, RIDGE, EAVE = 3.0, 2.0, 2.2, 1.1
     # dak: twee schuine vlakken van de nok (y 0) naar de rand (y +-2), iets doorhangend is later
-    a.add(DOEK, quad([(-X, 0, RIDGE), (X, 0, RIDGE), (X, Y, EAVE), (-X, Y, EAVE)]))
-    a.add(DOEK, quad([(-X, -Y, EAVE + 0.15), (X, -Y, EAVE + 0.15), (X, 0, RIDGE), (-X, 0, RIDGE)]))
+    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, Y, EAVE), (-X, Y, EAVE), 0.12))
+    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, -Y, EAVE + 0.15), (-X, -Y, EAVE + 0.15), 0.12))
+    for cx in (-X, X):                                                                   # scheerlijnen met haringen
+        for cy, cz in ((Y, EAVE), (-Y, EAVE + 0.15)):
+            gx, gy = cx * 1.25, cy * 1.6
+            a.add(HOUT, rope((cx, cy, cz), (gx, gy, 0.05)))
+            a.add(HOUT, cyl(gx, gy, 0.025, -0.1, 0.12, 6))
+    for gx in (-1.5, 1.5):
+        a.add(HOUT, rope((gx, Y, EAVE), (gx, Y * 1.6, 0.05)))
+        a.add(HOUT, cyl(gx, Y * 1.6, 0.025, -0.1, 0.12, 6))
     a.add(DOEK, quad([(-X, Y, 0.0), (X, Y, 0.0), (X, Y, EAVE), (-X, Y, EAVE)]))             # achterwand
     for sx in (-1, 1):                                                                   # zijwanden (driehoek + rechthoek)
         x = sx * X
