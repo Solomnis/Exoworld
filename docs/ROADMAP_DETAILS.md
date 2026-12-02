@@ -729,7 +729,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
             (oud:) **Klok:** geen klokgeluid gevonden. Zelf een geluid maken (geen opname van een bestaande kerk) ❓. Bestaand geluid nagaan.
          e. [~] **2026-12-02:** Jasper is nu Taro (man; `setup_npc_look.py --npc Koster --look Taro`, back-up
             `Saved/Backup/npcs_2026-12-02_voor_koster_uiterlijk`, 1 kaartbestand veranderd; `docs/lookdev/koster_jasper_taro.jpg`;
-            hij staat in de kerk met zijn gezicht naar een muur: verfijnen). Kledingvoorstel in
+            hij stond in de kerk met zijn gezicht naar de koormuur: **opgelost** met `setup_koster_spot.py`: zijn 3 kerkstops
+            (6.0, zondag 10.0, 11.0) staan nu voor zijn eigen tafel en hij kijkt naar het schrift; back-up
+            `Saved/Backup/npcs_2026-12-02_voor_kosterplek`, 1 bestand veranderd; `docs/lookdev/koster_bij_tafel.jpg`.
+            Gezien: een grassprietje steekt door de kerkvloer bij de westmuur (verfijnen). Kledingvoorstel in
             `docs/design/personages/KLEDING_KERK_VOORSTEL.md`, vraag V7 in `vragen/VRAGEN.md`: **wacht op de gebruiker**.
             (oud:) **Jasper en kleding:** Jasper heeft nu het uiterlijk van Ada. Mannelijk model en kleding voor koster en pastoor. Kleding
             volgens het onderzoek, ontwerp eerst laten zien. Nieuw MetaHuman-werk kost veel tijd en VRAM: eerst kijken wat kan.
