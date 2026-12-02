@@ -515,6 +515,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **M** *(2026-12-02, karavaankaart)* **Verre bergen als losse ring lukte niet.** `build_karavaan_horizon.py` +
+      `setup_karavaan_horizon.py` (OBJ-ring 0,45-6 km, 32-1077 m) bleef in vijf pogingen als band in de lucht hangen met
+      blauw eronder. Gevonden en verholpen: Nanite gaf maar 265 van de 3328 punten (nu uit); ring sloot niet aan op het
+      vierkante landschap (nu randhoogte); vlakrichting en mogelijk gespiegelde Y bij OBJ-import (niet bewezen). De echte
+      oorzaak is **niet gevonden**; de ring is van de kaart gehaald (scripts blijven). **Plan:** het landschap zelf groter
+      maken (2033 of 4065 m) met de bergen in de hoogtekaart, zoals `height_outside`; dan zijn er geen naden.
 - [ ] **M** *(2026-12-02, karavaankaart)* **Crash bij een kaart zonder landschap:** `setup_karavaan_map.py` maakte eerst de
       kaart (new_level) en daarna faalde het landschap (maat 1009 past niet: 127*n + 1). De lege kaart werd toch
       opgeslagen; daarna crashte Unreal **bij elk laden** van die kaart (`CanResolveDataLayers`, 08:13 en 08:30). Oplossing:
