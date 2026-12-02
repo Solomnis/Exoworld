@@ -17,7 +17,10 @@ MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Hout": ("MI_EikenbalkProp", (1.0, 1.0, 1.0)),
         "MI_K_Baksteen": ("MI_Baksteen_Klein", (1.0, 0.95, 0.9)),      # badhuisgewelven (2026-12-02)
         "MI_K_Tentdoek": ("MI_Zeildoek", (0.07, 0.06, 0.055)),           # zwart geitenhaar (roverskamp)
-        "MI_K_Kleed": ("MI_Kleed", (1.0, 1.0, 1.0))}
+        "MI_K_Kleed": ("MI_Kleed", (1.0, 1.0, 1.0)),
+        "MI_K_Rots": ("MI_Zandsteen", (1.0, 1.0, 1.0))}                 # rotsgraf: zelfde rots als de kloofwand
+# eigen kleurtextuur (parameter "Kleur", zoals setup_church_furniture_materials.py)
+TEXTURES = {"MI_K_Rots": "/Game/Exoworld/Shared/Textures/Landscape_Karavaan/marble_cliff_01_diff_2k"}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 
 
@@ -35,6 +38,8 @@ for name, (src, tint) in MATS.items():
     mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", 0.0)
     mel.set_material_instance_static_switch_parameter_value(mi, "GebruikVerwering", False)
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1.0))
+    if name in TEXTURES:
+        mel.set_material_instance_texture_parameter_value(mi, "Kleur", eal.load_asset(TEXTURES[name]))
     mel.update_material_instance(mi)
     ok = eal.save_loaded_asset(mi, only_if_is_dirty=False)
     log(f"{name}: kopie van {src}, nat {mel.get_material_instance_scalar_parameter_value(mi, 'Natgevoeligheid')}, "
