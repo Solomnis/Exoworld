@@ -20,8 +20,8 @@ from karavanserai import cut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Dorpshuis_1535.blend"
-LEEM, HOUT = "MI_K_Leem", "MI_K_Hout"
-COLORS = {LEEM: (0.62, 0.52, 0.40), HOUT: (0.30, 0.23, 0.16)}
+LEEM, HOUT, STEEN = "MI_K_Leem", "MI_K_Hout", "MI_K_Kalksteen"
+COLORS = {LEEM: (0.62, 0.52, 0.40), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5)}
 T = 0.5                                              # muurdikte
 
 
@@ -124,6 +124,32 @@ def huis_b():
     a.done()
 
 
+def trap_steeg():
+    """Trap in een steegje naar het volgende terras (dorp v2): 1,4 m breed, klimt naar Blender +Y (helling op), van
+    y -4 (z 0) tot y 0 (z 2,65). Oorsprong boven aan de voet van de keermuur."""
+    a = pr.Asset("SM_Trap_Steeg")
+    n, h, run = 10, 2.65, 0.4
+    for i in range(n):
+        y0 = -4.0 + i * run
+        a.add(STEEN, box(-0.7, 0.7, y0, y0 + run, 0.0, (i + 1) * h / n))
+    a.add(STEEN, box(-0.85, -0.7, -4.0, 0.0, 0.0, h + 0.15))                       # lage zijmuurtjes
+    a.add(STEEN, box(0.7, 0.85, -4.0, 0.0, 0.0, h + 0.15))
+    a.ucx(wedge(-0.7, 0.7, -4.0, 0.0, h))
+    a.ucx(box(-0.85, -0.7, -4.0, 0.0, 0.0, h + 0.15))
+    a.ucx(box(0.7, 0.85, -4.0, 0.0, 0.0, h + 0.15))
+    a.done()
+
+
+def keermuur():
+    """Keermuur van 4 m langs een terrasrand (dorp v2): x -2..2, y -0,8..0,2 (dikke muur, dekt de schuine rand in de
+    hoogtekaart), z 0..2,65 + kleine kap. Voorkant (Blender -Y) naar het lagere terras."""
+    a = pr.Asset("SM_Keermuur_4m")
+    a.add(STEEN, box(-2.0, 2.0, -0.8, 0.2, 0.0, 2.65))
+    a.add(STEEN, box(-2.0, 2.0, -0.85, 0.25, 2.65, 2.72))
+    a.ucx(box(-2.0, 2.0, -0.8, 0.2, 0.0, 2.72))
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -132,8 +158,10 @@ def main():
         pr.hc.MATS[name] = pr.material(name, rgb)
     huis_a()
     huis_b()
+    trap_steeg()
+    keermuur()
     bpy.context.view_layer.update()
-    for c in ("SM_Dorpshuis_A", "SM_Dorpshuis_B"):
+    for c in ("SM_Dorpshuis_A", "SM_Dorpshuis_B", "SM_Trap_Steeg", "SM_Keermuur_4m"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
         pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
         lo = [min(p[i] for p in pts) for i in range(3)]

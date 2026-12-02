@@ -96,7 +96,11 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *Dorp v1 (2026-12-02): conceptbeeld `concept/dorpshuis_sdxl_1535.jpg`; `dorpshuis.py`: SM_Dorpshuis_A (2 lagen,
       stal/opslag onder, woonkamer boven, dakterras met rand, buitentrap) en _B (1 laag, arm); 12 huizen op eigen
       terrassen, voorkant de helling af (`docs/lookdev/dorp_v1.jpg`). `setup_karavaan_map.py --dorp` vervangt alleen
-      de huizen. Les: FBX spiegelt Y, de voorkant (Blender -Y) is in Unreal +Y.*
+      de huizen. Les: FBX spiegelt Y, de voorkant (Blender -Y) is in Unreal +Y.
+      **Dorp v2 (2026-12-02, vraag gebruiker "niet wiskundig, zoals echte dorpen"):** onderzoek `docs/research/karavaanland/
+      DORPSVORM.md`; getrapte helling (4 terrassen van een verdieping, licht gebogen), 32 huizen in groepjes met de rug tegen de
+      rand (dak = terras erboven), 7 trapsteegjes en keermuren (SM_Trap_Steeg, SM_Keermuur_4m). Getest: trapsteeg op tot het
+      volgende terras (`docs/lookdev/dorp_v2.jpg`).*
       Buiten, kleedruimte en warme ruimte goed (eerdere vreemde foto: camera stond in een bank). Binnen te blauw en donker
       (alleen hemellicht door de daklichten). 2026-12-02: `setup_karavaan_lights.py` (3 warme lampjes, tag EWKaravaanLicht):
       kleedruimte nu warm, gloed van de stookplaats zichtbaar door de deur; warme ruimte nog grijsblauw (overdag wint het

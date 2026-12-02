@@ -182,12 +182,9 @@ def karavaan_npcs():
     ux, uy = goot[0] - (RES_C[0] + 4.9), goot[1] - RES_C[1]
     d = math.hypot(ux, uy)
     langs = at(RES_C[0] + 4.9 + ux / d * 14.0 + uy / d * 1.2, RES_C[1] + uy / d * 14.0 - ux / d * 1.2)
-    # Jalals huis: DORP[0] (type B), deur lokaal (-0,9, -2,25); 0,8 m voor de deur, gedraaid met het huis
-    hx, hy = DORP[0][0], DORP[0][1]
-    th = math.radians(DORP_YAW[0])
-    lx, ly = -0.9, 2.25 + 0.8              # deur Blender (-0,9, -2,25); in Unreal is Y gespiegeld -> +Y; dan gebied-y omgekeerd
-    ux_, uy_ = lx * math.cos(th) - ly * math.sin(th), lx * math.sin(th) + ly * math.cos(th)
-    jalal_thuis = at(hx + ux_, hy - uy_, DORP_Z[0])
+    # Jalals huis: DORP[0] (onderste rij, type B), deur Blender (-0,9, -2,25); 0,8 m ervoor
+    from karavaan_gebied1 import local_to_area
+    jalal_thuis = at(*local_to_area(DORP[0][0], DORP[0][1], DORP_YAW[0], -0.9, -2.25 - 0.8), DORP_Z[0])
     langs_kijk = at(RES_C[0] + 4.9 + ux / d * 14.0, RES_C[1] + uy / d * 14.0)
     return [
         ("Yadgar", "Taro", [(0.0, *hut_in, "Slapen"),

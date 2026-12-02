@@ -27,6 +27,8 @@ def height(x, y):
     if 0.0 < u < 1.0 and d < 40:
         floor_ = 18 + 22 * u
         h = min(h, floor_ + max(0.0, d - 5) * 4.0)                     # steilere wanden
+    if "village_terraces" in globals():             # dorp v2 (wordt verderop in dit bestand gemaakt)
+        h = village_terraces(x, y, h)
     # vlak terras onder de karavanserai (2026-12-02, bouwset 2.4): 46 x 46 m op SERAI_Z, 6 m zachte rand
     for (px, py), (hw, hh), pz in PADS:              # vlakke terrassen onder gebouwen, 6 m zachte rand
         dx, dy = max(0.0, abs(x - px) - hw), max(0.0, abs(y - py) - hh)
@@ -54,32 +56,114 @@ WATER_Z = round(height(386.0, 402.0), 1)
 PADS.append(((384.0, 402.0), (10.0, 7.0), WATER_Z))
 PITS.append((RES_C, 4.5, WATER_Z - 2.6))
 
-# dorp (roadmap 2.4, 2026-12-02): 3 rijen van 4 huizen; onderste rij arm (type B, 1 laag), daarboven type A (2 lagen).
-# Elk huis een vlak terras; voorkant (deur) de helling af. (x, y, type)
-DORP = [(300.0 + col * 13 + row * 4, y0, "A" if row else "B")
-        for row, y0 in enumerate((300.0, 318.0, 336.0)) for col in range(4)]
+# dorp v2 (2026-12-02, onderzoek docs/research/karavaanland/DORPSVORM.md): getrapte helling. Vier terrassen langs de
+# hoogtelijnen, elk 2,65 m (een verdieping) hoger; ze buigen licht mee. Huizen met de rug tegen de terrasrand, zodat het dak
+# van een huis even hoog is als het terras (hof en straat) erboven. Groepjes van 2-4 huizen, steegjes met een trap ertussen.
+DORP_C = (322.0, 318.0)                               # midden van het dorp
+DORP_N = (math.sqrt(0.5), math.sqrt(0.5))             # helling op (gebied); het land klimt met (x + y)
+DORP_U = (math.sqrt(0.5), -math.sqrt(0.5))            # langs de hoogtelijn
+TER_D, TER_H, TER_N, TER_S0, TER_HALF = 11.0, 2.65, 4, -22.0, 32.0
+_TER_Z0 = None
 
 
-def _downhill_yaw(x, y):
-    """Unreal-yaw waarbij de voorkant van een huis (Blender -Y) de helling af wijst (land zonder huisterrassen)."""
-    gx = height(x + 2.0, y) - height(x - 2.0, y)
-    gy = height(x, y + 2.0) - height(x, y - 2.0)
-    dx, dy = -gx, gy                                  # helling af, in Unreal-richting (gebied-y omgekeerd)
-    # de FBX-import spiegelt Y: Blender -Y (voorkant) wordt Unreal +Y. Lokaal +Y na yaw t = (-sin t, cos t) = (dx, dy)
-    return round(math.degrees(math.atan2(-dx, dy)), 1)
+def _dorp_st(x, y):
+    dx, dy = x - DORP_C[0], y - DORP_C[1]
+    s = dx * DORP_N[0] + dy * DORP_N[1]
+    t = dx * DORP_U[0] + dy * DORP_U[1]
+    return s + 2.0 * math.sin(t / 9.0), t             # rijen buigen licht (geen rechte lijnen)
 
 
-DORP_Z = [round(height(_x, _y), 1) for _x, _y, _t in DORP]
-DORP_YAW = [_downhill_yaw(_x, _y) for _x, _y, _t in DORP]
-for (_x, _y, _t), _z in zip(DORP, DORP_Z):
-    PADS.append(((_x, _y), (4.6, 4.0) if _t == "A" else (3.2, 3.0), _z))
+def village_terraces(x, y, h):
+    """Getrapte terrassen in het dorp, met 6 m overgang naar het gewone land."""
+    if _TER_Z0 is None:
+        return h
+    sc, t = _dorp_st(x, y)
+    k = max(0, min(TER_N - 1, int(math.floor((sc - TER_S0) / TER_D))))
+    z = _TER_Z0 + TER_H * k
+    ds = max(0.0, TER_S0 - sc, sc - (TER_S0 + TER_N * TER_D))
+    dt = max(0.0, abs(t) - TER_HALF)
+    w = min(1.0, math.hypot(ds, dt) / 6.0)
+    w = w * w * (3 - 2 * w)
+    return z + (h - z) * w
+
+
+_TER_Z0 = round(height(*DORP_C) - TER_H * (TER_N / 2 - 0.5), 2)
+
+
+def dorp_point(s, t):
+    """Gebiedspunt bij (s, t) in het dorpsraster (zonder kromming)."""
+    return (DORP_C[0] + DORP_N[0] * s + DORP_U[0] * t, DORP_C[1] + DORP_N[1] * s + DORP_U[1] * t)
+
+
+def local_to_area(cx, cy, yaw, lx, ly):
+    """Blender-coördinaat (lx, ly) van een bouwstuk met Unreal-yaw -> gebiedspunt. FBX spiegelt Y (Unreal = -ly)."""
+    th = math.radians(yaw)
+    ux, uy = lx * math.cos(th) - (-ly) * math.sin(th), lx * math.sin(th) + (-ly) * math.cos(th)
+    return cx + ux / 1.0, cy - uy
+
+
+# voorkant (Blender -Y) de helling af: Unreal-richting helling af = (-nx, ny); lokaal +Y in Unreal na yaw t =
+# (-sin t, cos t) moet dat zijn
+_YAW0 = math.degrees(math.atan2(DORP_N[0], DORP_N[1]))
+_MAAT = {"A": (3.0, 3.9, 5.0), "B": (2.5, 2.5, 4.5)}     # Blender: x links, x rechts (incl. trap), diepte
+
+
+def _plan_dorp():
+    import random
+    rnd = random.Random(1535)
+    huizen, trappen, muren = [], [], []
+    e = (math.cos(math.radians(_YAW0)), -math.sin(math.radians(_YAW0)))    # lokaal +X als gebiedsrichting
+    sign = 1.0 if e[0] * DORP_U[0] + e[1] * DORP_U[1] > 0 else -1.0
+    for k in range(TER_N):
+        bank = TER_S0 + (k + 1) * TER_D                # rand naar het volgende terras (achter de huizen)
+        z = _TER_Z0 + TER_H * k
+        cur = -TER_HALF + 1.5 + rnd.uniform(0.0, 3.0)
+        while True:
+            n_groep = rnd.randint(2, 4)
+            placed = 0
+            for j in range(n_groep):
+                typ = "B" if k == 0 or (k == 1 and rnd.random() < 0.5) else "A"
+                xl, xr, d = _MAAT[typ]
+                lo, hi = (xl, xr) if sign > 0 else (xr, xl)
+                tc = cur + lo
+                if tc + hi > TER_HALF - 1.0:
+                    break
+                yaw = _YAW0 + rnd.uniform(-4.0, 4.0)
+                s_back = bank - 2.0 * math.sin(tc / 9.0)  # rand volgt de kromming
+                sc = s_back - d / 2 - 0.9 - rnd.uniform(0.0, 0.4)   # rand in de hoogtekaart is ~1 m schuin
+                x, y = dorp_point(sc, tc)
+                huizen.append((round(x, 2), round(y, 2), typ, round(z, 2), round(yaw, 1), k))
+                cur = tc + hi + (0.25 if typ == "B" else 0.3) + rnd.uniform(0.0, 0.4)
+                placed += 1
+            if placed == 0 or cur > TER_HALF - 5.0:
+                break
+            if k < TER_N - 1:                         # steegje met trap naar het volgende terras
+                ta = cur + 1.3
+                if ta < TER_HALF - 1.5:
+                    x, y = dorp_point(bank - 0.8 - 2.0 * math.sin(ta / 9.0), ta)   # voor de keermuur
+                    trappen.append((round(x, 2), round(y, 2), round(z, 2), round(_YAW0, 1)))
+            cur += 2.6 + rnd.uniform(0.0, 1.2)
+        if k < TER_N - 1:                             # keermuur langs de rand naar het volgende terras
+            t = -TER_HALF + 2.0
+            while t < TER_HALF - 1.0:
+                x, y = dorp_point(bank - 2.0 * math.sin(t / 9.0), t)
+                muren.append((round(x, 2), round(y, 2), round(z, 2), round(_YAW0 + math.degrees(math.atan(2.0 / 9.0 * math.cos(t / 9.0))) * (-sign), 1)))
+                t += 4.0
+    return huizen, trappen, muren
+
+
+DORP_HUIZEN, DORP_TRAPPEN, DORP_MUREN = _plan_dorp()
+# oud formaat (x, y, type) + z + yaw voor scripts die het al gebruiken
+DORP = [(x, y, t) for x, y, t, z, yaw, k in DORP_HUIZEN]
+DORP_Z = [z for x, y, t, z, yaw, k in DORP_HUIZEN]
+DORP_YAW = [yaw for x, y, t, z, yaw, k in DORP_HUIZEN]
 
 
 PLACES = {
     "Roverskamp (beneden, tussen duinen en rotsen)": ("rect", (55, 60, 110, 105), (170, 60, 50)),
     "Kloof met rotsgraf in de wand": ("dot", (205, 195), (120, 70, 140)),
     "Karavanserai De Drie Lantaarns (40 x 40 m)": ("rect", (255, 225, 295, 265), (196, 160, 110)),
-    "Dorp: arme huizen bij de serai, hoger midden": ("rect", (300, 300, 350, 345), (175, 150, 120)),
+    "Dorp: arme huizen bij de serai, hoger midden": ("rect", (288, 288, 358, 352), (175, 150, 120)),
     "Waterplaats: bron, waterhut, reservoir": ("rect", (380, 395, 396, 408), (90, 140, 190)),
     "Rijke huizen met tuinen (bovenaan)": ("rect", (410, 430, 480, 485), (205, 185, 140)),
     "Badhuis": ("rect", (447, 411, 463, 419), (150, 120, 90)),

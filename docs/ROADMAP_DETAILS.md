@@ -519,7 +519,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       lopen gaat goed (7 m rechtdoor tot in de kamer). Trap: hij komt boven (Z +2 m na 1,4 s), maar in klimhouding (handen
       op de treden), ook met één schuine botsvorm (41 graden) i.p.v. treden. Proberen: minder steil (35 graden, langere
       trap) of klimmen (GASP-traversal) uitzetten op trappen; ook nog testen: van de bovenste trede het terras op.
-- [ ] **S** *(2026-12-02, dorp 2.4)* **Dorp te regelmatig:** 3 rijen van 4 op een raster, alle huizen even groot en
+- [x] **S** *(2026-12-02, dorp 2.4; v2: getrapte helling en groepjes, zie DORPSVORM.md; nog: paadjes, binnen leeg, rijen nog vrij recht)* **Dorp te regelmatig:** 3 rijen van 4 op een raster, alle huizen even groot en
       dezelfde draai. Wat schuiven en draaien, huizen tegen elkaar en tegen de helling (dak van de een = hof van de
       ander), paadjes, binnen nog leeg (stal, kruiken, bed). `docs/lookdev/dorp_v1.jpg`.
 - [x] **S** *(2026-12-02, waterplaats 2.5; opgelost: elk stuk van punt naar punt op het land, lengte via schaal, 4% overlap;
