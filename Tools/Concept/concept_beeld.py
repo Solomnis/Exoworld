@@ -26,6 +26,18 @@ ONDERWERPEN = {
                 "brick walls, one large pointed-arch gateway, inner courtyard with arched rooms, small corner towers, flat "
                 "roofs, dry mountain valley, camels at the gate, realistic photograph"),
         neg="melted, blob, mud cave, cave dwelling, ruins", steps=40, cfg=7.0),
+    # badhuis (roadmap 2.4b, wens gebruiker 2026-12-02): klein, voor het rijke deel; H 2.5 (kleedruimte, warme ruimte,
+    # dakopeningen); geen bekend badhuis nadoen
+    "badhuis": dict(
+        prompt=("exterior of a small old Persian bathhouse, 16th century, low brick domes with small round skylights, "
+                "thick lime-plastered walls, modest arched doorway, smoke from a furnace at the back, terraced mountain "
+                "village, dry climate, realistic photograph"),
+        neg="tiles everywhere, blue dome, minaret, mosque, palace, ruins, swimming pool", steps=40, cfg=7.0),
+    "badhuis_binnen": dict(
+        prompt=("interior of a small old Persian bathhouse warm room, 16th century, brick vaults and low dome, round "
+                "skylights with light beams through steam, stone benches, plastered walls, simple and modest, realistic "
+                "photograph"),
+        neg="people, tiles everywhere, swimming pool, modern, gold", steps=40, cfg=7.0),
 }
 
 
