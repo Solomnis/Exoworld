@@ -106,7 +106,7 @@ void UEWMusicSubsystem::PlayFor(const FString& State)
 	}
 	// willekeurig, maar niet twee keer hetzelfde stuk achter elkaar
 	int32 Index = FMath::RandRange(0, List->Num() - 1);
-	if (List->Num() > 1 && (*List)[Index] == PlayingPath)
+	if (List->Num() > 1 && (*List)[Index] == LastPath)
 	{
 		Index = (Index + 1) % List->Num();
 	}
@@ -125,6 +125,8 @@ void UEWMusicSubsystem::PlayFor(const FString& State)
 		Playing->FadeIn(Fade, 1.f);
 		PlayingState = State;
 		PlayingPath = Path;
+		LastPath = Path;
+		LastState = State;
 		UE_LOG(LogExoworld, Display, TEXT("[EW] muziek: %s speelt %s (%.0f s)"), *State, *Path, Sound->GetDuration());
 	}
 }
@@ -141,6 +143,8 @@ void UEWMusicSubsystem::Tick(float DeltaTime)
 		if (!Playing->IsPlaying())                    // stuk is af: stilte
 		{
 			Playing = nullptr;
+			PlayingPath.Reset();
+			PlayingState.Reset();
 			WaitLeft = FMath::FRandRange(PauseMin, PauseMax);
 			UE_LOG(LogExoworld, Display, TEXT("[EW] muziek: stuk af, %.0f s stilte"), WaitLeft);
 		}
@@ -151,6 +155,11 @@ void UEWMusicSubsystem::Tick(float DeltaTime)
 			WaitLeft = Fade + 2.f;
 		}
 		return;
+	}
+	if (!LastState.IsEmpty() && State != LastState && WaitLeft > 3.f)   // stand gewisseld tijdens de stilte: sneller
+	{
+		WaitLeft = 3.f;
+		LastState = State;
 	}
 	WaitLeft -= DeltaTime;
 	if (WaitLeft <= 0.f)

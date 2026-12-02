@@ -42,6 +42,8 @@ private:
 	UPROPERTY() TObjectPtr<UAudioComponent> Playing;
 	FString PlayingState;
 	FString PlayingPath;
+	FString LastPath;                               // vorige stuk (niet twee keer achter elkaar)
+	FString LastState;                              // stand van het vorige stuk
 	FString Forced;
 	float Volume = 0.35f;
 	float Fade = 4.f;
