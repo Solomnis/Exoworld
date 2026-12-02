@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -85,10 +85,10 @@ def serai(cx, cy, size=40.0, wall=1.2, hgt=6.0, gate=5.0):
 ARCH = "/Game/Exoworld/Era1500/Architecture"
 
 
-def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai"):
+def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai", z=None):
     """Bouwsetstuk (karavanserai.py) op het terras: yaw in Unreal-graden, Y-schaal voor ingekorte muurdelen."""
     m = eal.load_asset(f"{ARCH}/{mesh}")
-    a = spawn(unreal.StaticMeshActor, world(x, y, SERAI_Z), yaw_deg, label, folder)
+    a = spawn(unreal.StaticMeshActor, world(x, y, SERAI_Z if z is None else z), yaw_deg, label, folder)
     a.static_mesh_component.set_static_mesh(m)
     if scale_y != 1.0:
         a.set_actor_scale3d(unreal.Vector(1.0, scale_y, 1.0))
@@ -206,6 +206,8 @@ def main(argv):
              block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
     made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
     made += serai_kit() or serai(275, 245)                   # bouwset als die er is, anders blokken
+    if eal.does_asset_exist(f"{ARCH}/SM_Badhuis"):           # roadmap 2.4b; ingang aan de westkant (lokaal -X)
+        made.append(kit("Badhuis", "SM_Badhuis", BAD_C[0], BAD_C[1], 0.0, folder="Rijk", z=BAD_Z))
     k = 0
     for row, (y0, size, hgt) in enumerate(((300, (6, 7), 3.5), (318, (7, 8), 4.0), (336, (8, 9), 4.5))):
         for col in range(4):

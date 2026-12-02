@@ -28,14 +28,22 @@ def height(x, y):
         floor_ = 18 + 22 * u
         h = min(h, floor_ + max(0.0, d - 5) * 4.0)                     # steilere wanden
     # vlak terras onder de karavanserai (2026-12-02, bouwset 2.4): 46 x 46 m op SERAI_Z, 6 m zachte rand
-    dx, dy = max(0.0, abs(x - SERAI_C[0]) - 23.0), max(0.0, abs(y - SERAI_C[1]) - 23.0)
-    k = min(1.0, math.hypot(dx, dy) / 6.0)
-    k = k * k * (3 - 2 * k)
-    return SERAI_Z + (h - SERAI_Z) * k
+    for (px, py), (hw, hh), pz in PADS:              # vlakke terrassen onder gebouwen, 6 m zachte rand
+        dx, dy = max(0.0, abs(x - px) - hw), max(0.0, abs(y - py) - hh)
+        k = min(1.0, math.hypot(dx, dy) / 6.0)
+        k = k * k * (3 - 2 * k)
+        h = pz + (h - pz) * k
+    return h
 
 
 SERAI_C = (275.0, 245.0)                             # midden van De Drie Lantaarns (40 x 40 m)
 SERAI_Z = 44.0                                       # m, hoogte van het terras
+BAD_C = (455.0, 415.0)                               # badhuis in het rijke deel (roadmap 2.4b), 15 x 7 m, ingang west
+BAD_Z = None                                         # wordt hieronder gezet: hoogte van het land op dat punt
+PADS = [(SERAI_C, (23.0, 23.0), SERAI_Z)]
+
+BAD_Z = round(height(*BAD_C), 1)                     # land zonder badterras (PADS heeft het nog niet)
+PADS.append((BAD_C, (10.0, 6.0), BAD_Z))
 
 PLACES = {
     "Roverskamp (beneden, tussen duinen en rotsen)": ("rect", (55, 60, 110, 105), (170, 60, 50)),
@@ -44,6 +52,7 @@ PLACES = {
     "Dorp: arme huizen bij de serai, hoger midden": ("rect", (300, 300, 350, 345), (175, 150, 120)),
     "Waterplaats: bron, waterhut, reservoir": ("rect", (380, 395, 396, 408), (90, 140, 190)),
     "Rijke huizen met tuinen (bovenaan)": ("rect", (410, 430, 480, 485), (205, 185, 140)),
+    "Badhuis": ("rect", (447, 411, 463, 419), (150, 120, 90)),
 }
 ROUTES = [  # (naam, punten, kleur)
     # 2026-12-02 (looptest): de route liep door de serai en door het dorp; nu langs de zuidkant van de serai en oostelijk om het dorp

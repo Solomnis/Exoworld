@@ -90,6 +90,10 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Nog: baksteen, herstelplekken, schaal, binnenkant poort, trap naar het dak.*
 - [ ] **2.4b Badhuis** in het rijke deel (wens gebruiker 2026-12-02, vragen/IDEEEN.md): kleedruimte -> bocht -> warme
       ruimte, stookplaats en personeelsgang; mannen en vrouwen op andere tijden ❓ (H 2.5). Eerst conceptbeeld, dan bouwset.
+      *v1 (2026-12-02): conceptbeelden (SDXL) gekozen; `Tools/Blender/generators/badhuis.py` (SM_Badhuis 14,5 x 6 m: twee
+      koepels met 4 en 6 daklichten, tussenruimte met bocht, stookruimte met schoorsteen en eigen deur, banken; buiten
+      MI_K_Leem, binnen MI_K_Baksteen); op een vlak terras (95 m) in het rijke deel (`docs/lookdev/badhuis_v1.jpg`).
+      Buiten en kleedruimte goed; foto's van de warme ruimte onduidelijk: nakijken.*
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
 - [ ] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓

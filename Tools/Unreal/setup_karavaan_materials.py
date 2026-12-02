@@ -14,7 +14,8 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 # naam -> (kopie van, tint (lineair, keer de textuur))
 MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Kalksteen": ("MI_Zandsteen", (1.35, 1.2, 0.95)),
-        "MI_K_Hout": ("MI_EikenbalkProp", (1.0, 1.0, 1.0))}
+        "MI_K_Hout": ("MI_EikenbalkProp", (1.0, 1.0, 1.0)),
+        "MI_K_Baksteen": ("MI_Baksteen_Klein", (1.0, 0.95, 0.9))}       # badhuisgewelven (2026-12-02)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 
 
