@@ -7,6 +7,8 @@ startpunt en grijze blokken voor de plekken uit docs/design/karavaanland/PLAN_GE
 Assen: X = oost, Y = zuid (Unreal), Z = hoogte. Het midden van het gebied (250, 250) is de oorsprong. Hoogtes komen uit
 Tools/Terrain/karavaan_gebied1.py, net als de plattegrond. Blokken: alleen vorm en maat (geen echte bouw); alles krijgt
 de tag EWKaravaanBlok, zodat 2.4 en later ze per plek kunnen vervangen. Logregels: [EW] karavaankaart: ...
+Let op: --rebuild maakt ook het landschap opnieuw; draai daarna setup_karavaan_landscape_material.py en
+setup_karavaan_scatter.py opnieuw (anders grijs raster en geen planten).
 """
 import json
 import math
@@ -117,6 +119,7 @@ def main(argv):
 
     # licht: middag, hoge zon uit het zuiden (droog en heet); verder zoals Hattem
     sun = spawn(unreal.DirectionalLight, unreal.Vector(0, 0, 20000), -90.0, "Sun", "Lighting", pitch=-55.0)
+    sun.set_editor_property("tags", [unreal.Name("EWLatitude=34")])   # Zagros ~34 graden N (EWTimeWeatherSubsystem)
     sc = sun.get_component_by_class(unreal.DirectionalLightComponent)
     sc.set_mobility(unreal.ComponentMobility.MOVABLE)
     sc.set_editor_property("atmosphere_sun_light", True)

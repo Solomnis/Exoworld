@@ -201,6 +201,16 @@ void UEWTimeWeatherSubsystem::FindActors()
 		{
 			Sun = *It;
 			SunBaseIntensity = C->Intensity;
+			// breedtegraad per kaart (2026-12-02, karavaanland ~34 graden N): tag "EWLatitude=34" op de zon; anders Hadem (52,5)
+			for (const FName& Tag : It->Tags)
+			{
+				FString Key, Value;
+				if (Tag.ToString().Split(TEXT("="), &Key, &Value) && Key == TEXT("EWLatitude"))
+				{
+					LatitudeDeg = FMath::Clamp(FCString::Atof(*Value), -66.f, 66.f);
+					UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: breedtegraad %.1f (tag op de zon)"), LatitudeDeg);
+				}
+			}
 			bSunShadowsByDesign = C->CastShadows != 0;
 			// wolken werpen schaduw op het land (standaard uit; geen setter, dus eigenschap + render state)
 			C->bCastCloudShadows = true;
