@@ -11,7 +11,8 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, KAMP_C, KAMP_Z, SIZE  # noqa: E402
+from karavaan_gebied1 import (BAD_C, BAD_Z, DORP_HUIZEN, KAMP_C, KAMP_Z, RIJK, RIJK_YAW, RIJK_Z, SERAI_C, SERAI_Z, SIZE,  # noqa: E402
+                              local_to_area)
 
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 TAG = "EWKaravaanLicht"
@@ -28,6 +29,19 @@ def log(m):
 
 def world(x, y, z_m):
     return unreal.Vector((x - SIZE / 2) * 100.0, -(y - SIZE / 2) * 100.0, z_m * 100.0)
+
+
+def fire(name, loc, cd, radius, shadows):
+    """Flakkerend vuurlicht (EWFireLight; brandt alleen als het donker wordt), zoals setup_hattem_lights.py."""
+    fl = eas.spawn_actor_from_class(unreal.EWFireLight, loc)
+    light = fl.get_editor_property("light")
+    for prop, val in (("base_intensity", cd), ("flicker_amount", 0.2), ("jitter_cm", 2.0), ("attenuation_radius", radius),
+                      ("cast_shadows", shadows), ("light_color", unreal.Color(r=255, g=142, b=40, a=255))):
+        light.set_editor_property(prop, val)
+    fl.set_actor_label(f"Licht_{name}")
+    fl.set_folder_path("Lighting/Karavaan")
+    fl.set_editor_property("tags", [unreal.Name(TAG)])
+    return fl
 
 
 def main():
@@ -67,6 +81,31 @@ def main():
     fl.set_folder_path("Lighting/Karavaan")
     fl.set_editor_property("tags", [unreal.Name(TAG)])
     made.append(fl)
+    # De Drie Lantaarns (2026-12-03): twee lantaarnpalen buiten naast de poort, een binnen; branden als het donker wordt
+    lantern = unreal.load_asset("/Game/Exoworld/Era1500/Props/SM_Prop_Lantaarn")   # arm naar +X, vlam x 0,5 / z 2,62
+    gy = SERAI_C[1] - 20.0
+    for k, (lx, ly, yaw) in enumerate(((SERAI_C[0] - 5.5, gy - 2.0, 0.0), (SERAI_C[0] + 5.5, gy - 2.0, 180.0),
+                                       (SERAI_C[0] - 3.0, gy + 3.5, 0.0))):
+        if lantern:
+            pole = eas.spawn_actor_from_class(unreal.StaticMeshActor, world(lx, ly, SERAI_Z),
+                                              unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw))
+            pole.static_mesh_component.set_static_mesh(lantern)
+            pole.set_actor_label(f"Licht_Lantaarn{k}_Paal")
+            pole.set_folder_path("Lighting/Karavaan")
+            pole.set_editor_property("tags", [unreal.Name(TAG)])
+            made.append(pole)
+        fx = lx + (0.5 if yaw == 0.0 else -0.5)
+        made.append(fire(f"Lantaarn{k}", world(fx, ly, SERAI_Z + 2.55), 8.0, 900.0, True))
+    # dorp: zacht lampje achter de deur van ongeveer een op de drie huizen (olielamp binnen)
+    for i, (x, y, t, z, yaw, row) in enumerate(DORP_HUIZEN):
+        if i % 3:
+            continue
+        dx, dy = local_to_area(x, y, yaw, -1.2 if t == "A" else -0.9, -1.2)
+        made.append(fire(f"Dorp{i}", world(dx, dy, z + 1.3), 3.0, 600.0, False))
+    # rijke huizen: licht in de galerij (talar)
+    for i, ((x, y), z, yaw) in enumerate(zip(RIJK, RIJK_Z, RIJK_YAW)):
+        gx, gy2 = local_to_area(x, y, yaw, 0.0, 3.0)
+        made.append(fire(f"Rijk{i}", world(gx, gy2, z + 2.6), 6.0, 900.0, False))
     ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + old_pk, False)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"{len(old)} oude weg, {len(made)} lampjes geplaatst, opgeslagen {ok}")
