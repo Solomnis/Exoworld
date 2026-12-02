@@ -11,7 +11,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, SIZE  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, KAMP_C, KAMP_Z, SIZE  # noqa: E402
 
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 TAG = "EWKaravaanLicht"
@@ -57,6 +57,16 @@ def main():
         lc.set_editor_property("light_color", unreal.Color(r=col[0], g=col[1], b=col[2], a=255))
         lc.set_editor_property("cast_shadows", False)
         made.append(a)
+    # kampvuur van de rovers: flakkerend vuurlicht (zoals de vuurkorven in setup_npcs.py)
+    fl = eas.spawn_actor_from_class(unreal.EWFireLight, world(KAMP_C[0], KAMP_C[1], KAMP_Z + 0.6))
+    light = fl.get_editor_property("light")
+    for prop, val in (("base_intensity", 20.0), ("flicker_amount", 0.3), ("jitter_cm", 4.0), ("attenuation_radius", 1400.0),
+                      ("cast_shadows", True), ("light_color", unreal.Color(r=255, g=140, b=50, a=255))):
+        light.set_editor_property(prop, val)
+    fl.set_actor_label("Licht_Kampvuur")
+    fl.set_folder_path("Lighting/Karavaan")
+    fl.set_editor_property("tags", [unreal.Name(TAG)])
+    made.append(fl)
     ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + old_pk, False)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"{len(old)} oude weg, {len(made)} lampjes geplaatst, opgeslagen {ok}")

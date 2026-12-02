@@ -88,7 +88,7 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       `--rebuild` alleen geladen actors weggooide (World Partition); nu eerst alles laden. Ook eigen materialen
       `MI_K_Leem/Kalksteen/Hout` (`setup_karavaan_materials.py`): de Hadem-materialen lezen natheid uit de kaart van Hattem.
       Nog: baksteen, herstelplekken, schaal, binnenkant poort, trap naar het dak.*
-- [ ] **2.4b Badhuis** in het rijke deel (wens gebruiker 2026-12-02, vragen/IDEEEN.md): kleedruimte -> bocht -> warme
+- [~] **2.4b Badhuis** in het rijke deel (wens gebruiker 2026-12-02, vragen/IDEEEN.md): kleedruimte -> bocht -> warme
       ruimte, stookplaats en personeelsgang; mannen en vrouwen op andere tijden ❓ (H 2.5). Eerst conceptbeeld, dan bouwset.
       *v1 (2026-12-02): conceptbeelden (SDXL) gekozen; `Tools/Blender/generators/badhuis.py` (SM_Badhuis 14,5 x 6 m: twee
       koepels met 4 en 6 daklichten, tussenruimte met bocht, stookruimte met schoorsteen en eigen deur, banken; buiten
@@ -108,13 +108,13 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       (alleen hemellicht door de daklichten). 2026-12-02: `setup_karavaan_lights.py` (3 warme lampjes, tag EWKaravaanLicht):
       kleedruimte nu warm, gloed van de stookplaats zichtbaar door de deur; warme ruimte nog grijsblauw (overdag wint het
       hemellicht). Later: stoom, olielampjes als voorwerp, belichting binnen nakijken.*
-- [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
+- [~] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
       *v1 (2026-12-02): conceptbeeld (`concept/waterplaats_sdxl_1535.jpg`); `Tools/Blender/generators/waterplaats.py`:
       SM_Reservoir (rond, binnen 8 m, 2,5 m diep in een kuil in het land, trap tot in het water, lage baksteenkap met
       gat, overloop), SM_Waterhut (leem, plat dak op balken), SM_Goot_2m (12 stuks volgen het land richting dorp);
       MI_K_Water (M_EW_Water). Foto: `docs/lookdev/waterplaats_v1.jpg`. Nog: Yadgar (waterbeheerder) als NPC en
       zijn dagritme, goot verder tot dorp/serai, hut meer karakter, rand van de kuil.*
-- [ ] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
+- [~] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
       *2026-12-02: eerste bewoner **Yadgar** (waterverdeler) staat op de kaart: `setup_npcs.py --map karavaan`
       (slapen in de hut, 5.30 water meten bij het reservoir, 8.00 goot nalopen en bukken, 11.30 eten, 13.00 weer meten,
@@ -128,9 +128,12 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
 - [ ] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
-- [ ] **2.10 Kloof, rotsgraf en roverskamp** uitwerken, met **onze eigen roversbende** als belangrijk onderdeel: Ilyas,
+- [~] **2.10 Kloof, rotsgraf en roverskamp** uitwerken, met **onze eigen roversbende** als belangrijk onderdeel: Ilyas,
       Parvin, Mansur, Murad en Levon krijgen een eigen uiterlijk, dagritme en plek in het kamp, met uitkijkposten en
       routes door de kloof. Rovers hebben verschillende achtergronden en redenen. De gevechten zelf komen in blok 5
+      *v1 roverskamp (2026-12-02): conceptbeeld `concept/roverskamp_sdxl_1536.jpg`; `roverskamp.py` (SM_Tent_Zwart,
+      SM_Kampvuur, SM_Paardenpaal, SM_Zakken); 3 tenten open naar het vuur in een kuil tussen de duinen, vuurlicht
+      (`docs/lookdev/roverskamp_v1.jpg`). Nog: uitkijkposten, rovers (NPC's), rotsgraf, kloof.*
 - [ ] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven

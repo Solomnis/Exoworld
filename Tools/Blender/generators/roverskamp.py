@@ -1,0 +1,147 @@
+"""Roverskamp beneden in karavaanland (roadmap 2.10, 2026-12-02). Eigen ontwerp ❓ volgens HUIZEN_RANGEN_KLEDING.md §2.4
+(eenvoudige donkere tenten van geitenhaar, ~4 x 6 m, hoogste punt 2,2 m; aanname, niet historisch bewezen) en
+conceptbeeld docs/design/karavaanland/concept/roverskamp_sdxl_1536.jpg (lage tent op palen, kleden, zakken; alleen vorm).
+
+Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/roverskamp.py [-- --out <pad.blend>]
+
+  SM_Tent_Zwart    6 x 4 m, nok 2,2 m op drie palen, dak schuin naar 1,1 m; achter- en zijwanden van doek tot de grond,
+                   voorkant (-Y) open met een kleed op de grond. Oorsprong midden op de grond.
+  SM_Kampvuur      kring van stenen met halfverbrand hout (vuurlicht zet setup_karavaan_lights.py).
+  SM_Paardenpaal   twee palen met een lijn ertussen (paarden vastbinden), 4 m.
+  SM_Zakken        stapel zakken en een zadel.
+Materialen: MI_K_Tentdoek (donker geitenhaar), MI_K_Hout, MI_K_Kalksteen, MI_K_Kleed (setup_karavaan_materials.py).
+"""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Matrix
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import props_1535 as pr  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "Art/Blender/Era1500/Architecture/Roverskamp_1535.blend"
+DOEK, HOUT, STEEN, KLEED = "MI_K_Tentdoek", "MI_K_Hout", "MI_K_Kalksteen", "MI_K_Kleed"
+COLORS = {DOEK: (0.08, 0.07, 0.06), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), KLEED: (0.45, 0.15, 0.10)}
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return pr.bm_box(x0, x1, y0, y1, z0, z1)
+
+
+def quad(pts, thick=0.04):
+    """Dun vlak (doek) door vier punten, met dikte langs de normaal."""
+    bm = bmesh.new()
+    v = [bm.verts.new(p) for p in pts]
+    f = bm.faces.new(v)
+    bmesh.ops.solidify(bm, geom=[f], thickness=thick)
+    return bm
+
+
+def cyl(x, y, r, z0, z1, seg=8):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=z1 - z0)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(x, y, (z0 + z1) / 2))
+    return bm
+
+
+def log_(x, y, z, length, r, yaw_deg, pitch_deg=0.0):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=r, radius2=r, depth=length)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0),
+                     matrix=Matrix.Rotation(math.radians(yaw_deg), 3, "Z") @ Matrix.Rotation(math.radians(90 - pitch_deg), 3, "Y"))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(x, y, z))
+    return bm
+
+
+def tent():
+    a = pr.Asset("SM_Tent_Zwart")
+    X, Y, RIDGE, EAVE = 3.0, 2.0, 2.2, 1.1
+    # dak: twee schuine vlakken van de nok (y 0) naar de rand (y +-2), iets doorhangend is later
+    a.add(DOEK, quad([(-X, 0, RIDGE), (X, 0, RIDGE), (X, Y, EAVE), (-X, Y, EAVE)]))
+    a.add(DOEK, quad([(-X, -Y, EAVE + 0.15), (X, -Y, EAVE + 0.15), (X, 0, RIDGE), (-X, 0, RIDGE)]))
+    a.add(DOEK, quad([(-X, Y, 0.0), (X, Y, 0.0), (X, Y, EAVE), (-X, Y, EAVE)]))             # achterwand
+    for sx in (-1, 1):                                                                   # zijwanden (driehoek + rechthoek)
+        x = sx * X
+        a.add(DOEK, quad([(x, -Y, 0.0), (x, Y, 0.0), (x, Y, EAVE), (x, -Y, EAVE + 0.15)]))
+        a.add(DOEK, quad([(x, -Y, EAVE + 0.15), (x, Y, EAVE), (x, 0.0, RIDGE), (x, -0.01, RIDGE)]))
+    for px in (-2.6, 0.0, 2.6):                                                          # palen onder de nok
+        a.add(HOUT, cyl(px, 0.0, 0.05, 0.0, RIDGE))
+    for px in (-2.8, 2.8):                                                               # voorpalen (open voorkant)
+        a.add(HOUT, cyl(px, -Y, 0.04, 0.0, EAVE + 0.15))
+    a.add(KLEED, box(-2.4, 2.4, -1.6, 1.6, 0.0, 0.02))                                   # kleed op de grond
+    a.add(KLEED, box(-2.2, -1.0, 1.0, 1.7, 0.02, 0.45))                                  # opgerolde dekens achterin
+    # botsing: achter- en zijwanden, dak (grof), palen
+    a.ucx(box(-X, X, Y - 0.05, Y + 0.05, 0.0, EAVE))
+    a.ucx(box(-X - 0.05, -X + 0.05, -Y, Y, 0.0, EAVE))
+    a.ucx(box(X - 0.05, X + 0.05, -Y, Y, 0.0, EAVE))
+    a.ucx(box(-X, X, -Y, Y, EAVE + 0.15, RIDGE))
+    for px in (-2.6, 0.0, 2.6):
+        a.ucx(box(px - 0.06, px + 0.06, -0.06, 0.06, 0.0, RIDGE))
+    a.done()
+
+
+def vuur():
+    a = pr.Asset("SM_Kampvuur")
+    for k in range(10):
+        ang = 2 * math.pi * k / 10
+        s = cyl(0.55 * math.cos(ang), 0.55 * math.sin(ang), 0.13 + 0.03 * (k % 3), 0.0, 0.16 + 0.05 * (k % 2), 6)
+        a.add(STEEN, s)
+    for k in range(5):
+        a.add(HOUT, log_(0.0, 0.0, 0.12, 0.8, 0.05, k * 72, 12))
+    a.add(STEEN, cyl(0.0, 0.0, 0.42, 0.0, 0.03, 12))                                     # as en zwarte grond
+    a.ucx(box(-0.7, 0.7, -0.7, 0.7, 0.0, 0.2))
+    a.done()
+
+
+def paal():
+    a = pr.Asset("SM_Paardenpaal")
+    for x in (-2.0, 2.0):
+        a.add(HOUT, cyl(x, 0.0, 0.07, 0.0, 1.3))
+        a.ucx(box(x - 0.08, x + 0.08, -0.08, 0.08, 0.0, 1.3))
+    a.add(HOUT, log_(0.0, 0.0, 1.15, 4.0, 0.015, 0, 0))                                  # lijn (touw)
+    a.done()
+
+
+def zakken():
+    a = pr.Asset("SM_Zakken")
+    for x, y, r, h in ((0.0, 0.0, 0.32, 0.55), (0.55, 0.1, 0.28, 0.5), (0.25, 0.45, 0.3, 0.5), (0.3, 0.2, 0.26, 1.0)):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r)
+        bmesh.ops.scale(bm, vec=(1.0, 0.85, (h / 2) / r), verts=bm.verts)
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(x, y, h / 2 if h < 0.9 else 0.75))
+        a.add(KLEED if x > 0.4 else DOEK, bm)
+    a.add(HOUT, box(-0.9, -0.3, -0.25, 0.25, 0.0, 0.35))                                 # zadel (grof)
+    a.add(KLEED, box(-0.95, -0.25, -0.3, 0.3, 0.35, 0.42))
+    a.ucx(box(-0.95, 0.85, -0.35, 0.8, 0.0, 0.6))
+    a.done()
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
+    pr.reset_scene()
+    for name, rgb in COLORS.items():
+        pr.hc.MATS[name] = pr.material(name, rgb)
+    tent()
+    vuur()
+    paal()
+    zakken()
+    bpy.context.view_layer.update()
+    for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken"):
+        objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
+        pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+        lo = [min(p[i] for p in pts) for i in range(3)]
+        hi = [max(p[i] for p in pts) for i in range(3)]
+        tris = sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
+        print(f"[EW] roverskamp: {c} {hi[0]-lo[0]:.2f} x {hi[1]-lo[1]:.2f} x {hi[2]-lo[2]:.2f} m, {tris} driehoeken")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    print(f"[EW] roverskamp: opgeslagen {out}")
+
+
+if __name__ == "__main__":
+    main()

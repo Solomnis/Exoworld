@@ -57,6 +57,12 @@ ONDERWERPEN = {
                 "wooden columned veranda on one side, small pool with fruit trees, one modest tile panel above a door, "
                 "plastered walls, realistic photograph"),
         neg="palace, mosque, minaret, blue dome, tiles everywhere, modern, glass windows, ruins", steps=40, cfg=7.0),
+    # roverskamp (roadmap 2.10): beneden tussen duinen en rotsen; nomadentent (H 2.4), verborgen, geen fantasy-kasteel
+    "roverskamp": dict(
+        prompt=("hidden camp of mountain bandits, 16th century Persia, three black goat-hair tents under a rock "
+                "overhang, small campfire, tethered horses, saddles and sacks, dry rocky gully between sand dunes, "
+                "dusk, realistic photograph"),
+        neg="castle, fortress, modern tent, nylon, cars, people, soldiers, flags", steps=40, cfg=7.0),
 }
 
 

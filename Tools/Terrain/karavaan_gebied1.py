@@ -154,6 +154,29 @@ def _plan_dorp():
 
 DORP_HUIZEN, DORP_TRAPPEN, DORP_MUREN = _plan_dorp()
 
+# roverskamp (roadmap 2.10, roverskamp.py): vlakke kuil tussen de duinen, vuur in het midden, tenten met de open kant
+# naar het vuur. Uitkijkposten blijven voorlopig blokken.
+KAMP_C = (80.0, 80.0)
+KAMP_Z = round(height(*KAMP_C), 1)
+PADS.append((KAMP_C, (13.0, 13.0), KAMP_Z))
+
+
+def _naar(x, y, tx, ty):
+    """Unreal-yaw waarbij Blender -Y (voorkant) van (x, y) naar (tx, ty) wijst (FBX spiegelt Y)."""
+    dxu, dyu = tx - x, -(ty - y)
+    return round(math.degrees(math.atan2(-dxu, dyu)), 1)
+
+
+KAMP = []                                             # (mesh, x, y, yaw)
+for _a, _r in ((100, 7.5), (205, 7.0), (330, 7.5)):
+    _x = KAMP_C[0] + _r * math.cos(math.radians(_a))
+    _y = KAMP_C[1] + _r * math.sin(math.radians(_a))
+    KAMP.append(("SM_Tent_Zwart", round(_x, 2), round(_y, 2), _naar(_x, _y, *KAMP_C)))
+KAMP += [("SM_Kampvuur", KAMP_C[0], KAMP_C[1], 0.0),
+         ("SM_Paardenpaal", KAMP_C[0] + 9.0, KAMP_C[1] + 6.0, 30.0),
+         ("SM_Zakken", KAMP_C[0] - 3.0, KAMP_C[1] + 9.5, 15.0),
+         ("SM_Zakken", KAMP_C[0] + 8.0, KAMP_C[1] - 5.0, 200.0)]
+
 # rijke huizen bovenaan (roadmap 2.4, rijkhuis.py, 16 x 16 m erf): eigen vlak terras, voorkant de helling af
 RIJK = [(425.0, 445.0), (452.0, 465.0), (474.0, 442.0)]
 RIJK_Z = [round(height(_x, _y), 1) for _x, _y in RIJK]

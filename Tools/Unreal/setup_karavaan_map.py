@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_MUREN, DORP_TRAPPEN, DORP_YAW, DORP_Z, HUT_C, RIJK, RIJK_YAW, RIJK_Z, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_MUREN, DORP_TRAPPEN, DORP_YAW, DORP_Z, HUT_C, KAMP, KAMP_Z, RIJK, RIJK_YAW, RIJK_Z, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -268,8 +268,12 @@ def main(argv):
 
     # blokken (PLAN_GEBIED1.md): van laag naar hoog
     made = []
-    for i, (x, y, yaw) in enumerate(((62, 70, 20), (75, 66, -10), (90, 78, 40), (70, 90, 0), (95, 95, 70))):
-        made.append(block(f"Rovers_Tent{i}", x, y, 4, 6, 2.2, yaw, "Blokmodel/Rovers"))
+    if eal.does_asset_exist(f"{ARCH}/SM_Tent_Zwart"):        # roverskamp (roverskamp.py, 2026-12-02)
+        for i, (mesh, x, y, yaw) in enumerate(KAMP):
+            made.append(kit(f"Rovers_{mesh[3:]}{i}", mesh, x, y, yaw, folder="Rovers", z=KAMP_Z))
+    else:
+        for i, (x, y, yaw) in enumerate(((62, 70, 20), (75, 66, -10), (90, 78, 40), (70, 90, 0), (95, 95, 70))):
+            made.append(block(f"Rovers_Tent{i}", x, y, 4, 6, 2.2, yaw, "Blokmodel/Rovers"))
     made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
              block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
     made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
