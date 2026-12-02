@@ -19,7 +19,7 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_MUREN, DORP_TRAPPEN, DORP_YAW, DORP_Z, HUT_C, KAMP, KAMP_Z, RIJK, RIJK_YAW, RIJK_Z, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
+from karavaan_gebied1 import BAD_C, BAD_Z, DORP, DORP_MUREN, DORP_TRAPPEN, DORP_YAW, DORP_Z, HUT_C, KAMP, KAMP_Z, RIJK, ROTSGRAF, RIJK_YAW, RIJK_Z, RES_C, WATER_Z, ROUTES, SERAI_C, SERAI_Z, SIZE, height  # noqa: E402
 
 TERRAIN = REPO / "Art/Terrain/Karavaan_Gebied1"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -303,7 +303,11 @@ def main(argv):
     else:
         made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
                  block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
-    made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
+    if eal.does_asset_exist(f"{ARCH}/SM_Rotsgraf"):          # rotsgraf (kloof.py, 2026-12-03)
+        gx, gy, gz, gyaw = ROTSGRAF
+        made.append(kit("Kloof_Rotsgraf", "SM_Rotsgraf", gx, gy, gyaw, folder="Kloof", z=gz))
+    else:
+        made.append(block("Kloof_Rotsgraf", 208, 198, 3, 1.5, 3.5, 45, "Blokmodel/Kloof", sink=-6.0))   # 6 m boven de bodem
     made += serai_kit() or serai(275, 245)                   # bouwset als die er is, anders blokken
     if eal.does_asset_exist(f"{ARCH}/SM_Badhuis"):           # roadmap 2.4b; ingang aan de westkant (lokaal -X)
         made.append(kit("Badhuis", "SM_Badhuis", BAD_C[0], BAD_C[1], 0.0, folder="Rijk", z=BAD_Z))

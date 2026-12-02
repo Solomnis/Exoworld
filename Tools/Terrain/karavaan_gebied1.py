@@ -168,14 +168,27 @@ def _naar(x, y, tx, ty):
 
 
 KAMP = []                                             # (mesh, x, y, yaw)
-for _a, _r in ((100, 7.5), (205, 7.0), (330, 7.5)):
+for _a, _r in ((90, 8.0), (155, 8.5), (215, 8.0), (280, 8.5), (340, 8.0)):   # 5 tenten (GV05, H 2.4; ROVERS.md)
     _x = KAMP_C[0] + _r * math.cos(math.radians(_a))
     _y = KAMP_C[1] + _r * math.sin(math.radians(_a))
     KAMP.append(("SM_Tent_Zwart", round(_x, 2), round(_y, 2), _naar(_x, _y, *KAMP_C)))
 KAMP += [("SM_Kampvuur", KAMP_C[0], KAMP_C[1], 0.0),
          ("SM_Paardenpaal", KAMP_C[0] + 9.0, KAMP_C[1] + 6.0, 30.0),
-         ("SM_Zakken", KAMP_C[0] - 3.0, KAMP_C[1] + 9.5, 15.0),
-         ("SM_Zakken", KAMP_C[0] + 8.0, KAMP_C[1] - 5.0, 200.0)]
+         ("SM_Zakken", KAMP_C[0] - 4.5, KAMP_C[1] + 10.5, 15.0),
+         ("SM_Zakken", KAMP_C[0] + 10.5, KAMP_C[1] - 4.0, 200.0)]
+
+# rotsgraf in de kloof (2.10, kloof.py): ~6 m boven de bodem in de wand, gevel naar het midden van de kloof
+def _rotsgraf():
+    x, y = 208.0, 198.0
+    u = ((x - 150) * 100 + (y - 140) * 90) / (100 ** 2 + 90 ** 2)
+    cx, cy = 150 + 100 * u, 140 + 90 * u
+    d = math.hypot(x - cx, y - cy)
+    nx, ny = (x - cx) / d, (y - cy) / d
+    gx, gy = cx + nx * 6.5, cy + ny * 6.5                     # wand: bodem + (d - 5) * 4 = bodem + 6 m
+    return round(gx, 2), round(gy, 2), round(18 + 22 * u + 6.0, 2), _naar(gx, gy, cx, cy)
+
+
+ROTSGRAF = _rotsgraf()
 
 # rijke huizen bovenaan (roadmap 2.4, rijkhuis.py, 16 x 16 m erf): eigen vlak terras, voorkant de helling af
 RIJK = [(425.0, 445.0), (452.0, 465.0), (474.0, 442.0)]

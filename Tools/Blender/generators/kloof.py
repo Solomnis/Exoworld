@@ -1,0 +1,71 @@
+"""Rotsgraf in de kloof (roadmap 2.10, PLAN_GEBIED1: ~6 m hoog in de wand, eenvoudige uitgehakte gevel met richel),
+2026-12-03. Eigen ontwerp ❓; vorm uit conceptbeeld docs/design/karavaanland/concept/rotsgraf_sdxl_1535.jpg (eenvoudige
+omlijste deuropening in de rots). Geen bekend graf nagemaakt, geen beelden of opschriften.
+
+Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/kloof.py [-- --out <pad.blend>]
+
+  SM_Rotsgraf  rotsblok (5 m breed, 3 m diep in de wand, van 6 m onder tot 5 m boven de richel). Oorsprong midden op
+               de richel aan de gevel; gevel kijkt naar Blender -Y, de rots loopt naar +Y de wand in. Uitgehakt paneel
+               met omlijsting, deur (1 x 1,7 m), grafkamer (2 x 2 m, 1,9 m hoog) met stenen bank, richel van 1 m.
+Materiaal: MI_K_Kalksteen.
+"""
+import sys
+from pathlib import Path
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import props_1535 as pr  # noqa: E402
+from karavanserai import cut  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "Art/Blender/Era1500/Architecture/Kloof_1535.blend"
+STEEN = "MI_K_Kalksteen"
+COLORS = {STEEN: (0.66, 0.6, 0.5)}
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return pr.bm_box(x0, x1, y0, y1, z0, z1)
+
+
+def graf():
+    a = pr.Asset("SM_Rotsgraf")
+    rock = box(-2.5, 2.5, 0.0, 3.0, -6.0, 5.0)
+    rock = cut(rock, box(-1.3, 1.3, -0.1, 0.15, 0.0, 3.0))                              # uitgehakt paneel
+    rock = cut(rock, box(-0.5, 0.5, -0.2, 0.6, 0.0, 1.7))                               # deur
+    rock = cut(rock, box(-1.0, 1.0, 0.55, 2.6, 0.0, 1.9))                               # grafkamer
+    a.add(STEEN, rock)
+    for x0, x1, z0, z1 in ((-0.75, -0.6, 0.0, 2.0), (0.6, 0.75, 0.0, 2.0), (-0.75, 0.75, 1.85, 2.0)):
+        a.add(STEEN, box(x0, x1, 0.15, 0.25, z0, z1))                                   # omlijsting om de deur
+    a.add(STEEN, box(-1.3, 1.3, 0.1, 0.2, 2.55, 2.75))                                  # lijst boven
+    a.add(STEEN, box(-1.8, 1.8, -1.0, 0.0, -0.3, 0.0))                                  # richel
+    a.add(STEEN, box(-0.9, 0.9, 1.95, 2.55, 0.0, 0.55))                                 # bank in de kamer
+    # botsing: rots rond de kamer (open deur), richel, bank
+    a.ucx(box(-2.5, -0.5, 0.15, 3.0, -6.0, 5.0))
+    a.ucx(box(0.5, 2.5, 0.15, 3.0, -6.0, 5.0))
+    a.ucx(box(-0.5, 0.5, 0.15, 3.0, 1.7, 5.0))
+    a.ucx(box(-0.5, 0.5, 2.6, 3.0, 0.0, 1.7))
+    a.ucx(box(-2.5, 2.5, 0.0, 3.0, -6.0, 0.0))
+    a.ucx(box(-1.8, 1.8, -1.0, 0.0, -0.3, 0.0))
+    a.ucx(box(-0.9, 0.9, 1.95, 2.55, 0.0, 0.55))
+    a.done()
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
+    pr.reset_scene()
+    for name, rgb in COLORS.items():
+        pr.hc.MATS[name] = pr.material(name, rgb)
+    graf()
+    bpy.context.view_layer.update()
+    objs = [o for o in bpy.data.collections["SM_Rotsgraf"].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
+    tris = sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
+    print(f"[EW] kloof: SM_Rotsgraf {tris} driehoeken")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    print(f"[EW] kloof: opgeslagen {out}")
+
+
+if __name__ == "__main__":
+    main()
