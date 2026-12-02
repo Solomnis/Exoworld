@@ -1,9 +1,25 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-12-01
-**Nu:** blok 1 (kerk van Hattem) in `docs/ROADMAP.md`. Daarna **blok 2: eerste stuk karavaanland**. Details en losse punten:
+**Laatst bijgewerkt:** 2026-12-02
+**Nu:** blok 1 (kerk) klaar op twee wachtpunten na (kerkkleding later met alle NPC's, V7; hints die het verhaal nodig
+hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse punten:
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-12-02
+- **Antwoorden V1-V9 verwerkt** (`docs/DECISIONS.md`): herzien script is nu `SCRIPT.md`; stem Chatterbox; vaste ankerpunten;
+  karavaanland loopt omhoog (hoe hoger hoe rijker, beneden rovers en duinen). Open: **V10** (proefmuziek beluisteren).
+- **Kerk afgerond (blok 1.4):** klok (eigen geluid), knielen, zacht praten, zondagsrust smidse, Jasper is een man en staat
+  bij zijn eigen tafel, schrift van de koster (eerste hints). Smidse/herberg: thuisplek voor de gevel (minder vastlopen).
+- **Karavaanland (blok 2):** plan v2 en 8 bewoners (voorstel, akkoord V9); eigen kaart `L_Karavaan_Gebied1`: landschap
+  4 x 4 km met bergen tot ~950 m (altijd geladen), grond op helling/hoogte (rots, zand, droge grond), 684 planten, stof
+  in de middag, breedtegraad 34 graden (tags op de zon), hele klim beloopbaar. **Karavanserai De Drie Lantaarns** uit een
+  eigen bouwset (`karavanserai.py`, `MI_K_*`) op een vlak terras; 85-93 fps, ~4,4 GB. Nog grijze blokken: dorp,
+  waterhut, rijke huizen, rovers.
+- **Nieuwe hulpmiddelen (lokaal, buiten OneDrive):** ACE-Step 1.5 voor muziek (MIT), SDXL voor conceptbeelden
+  (`Tools/Concept/concept_beeld.py`; eerst een beeld, dan bouwen). Conceptbeelden: karavanserai en badhuis.
+- **Lessen:** `--rebuild` moet eerst alle World Partition-actors laden en WorldDataLayers laten staan; Hadem-materialen
+  lezen natheid uit de kaart van Hattem (andere kaarten: eigen kopieën).
 
 ## Nieuw 2026-11-30
 - **Verhaal, namen en regio (optie B) akkoord; nog niets gebouwd:** gedachtenkracht (o.a. NPC's overnemen tot 10 m), tijd terugdraaien en
