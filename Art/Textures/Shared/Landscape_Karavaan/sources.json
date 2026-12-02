@@ -1,0 +1,47 @@
+{
+  "Rots": {
+    "id": "marble_cliff_01",
+    "name": "Marble Cliff 01",
+    "size_m": 4.3,
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/marble_cliff_01",
+    "avg_lin": [
+      0.4407,
+      0.2975,
+      0.1998
+    ]
+  },
+  "DrogeGrond": {
+    "id": "dry_ground_rocks",
+    "name": "Dry Ground Rocks",
+    "size_m": 4.0,
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/dry_ground_rocks",
+    "avg_lin": [
+      0.3119,
+      0.1796,
+      0.0779
+    ]
+  },
+  "Duinzand": {
+    "id": "gravelly_sand",
+    "name": "Gravelly Sand",
+    "size_m": 2.48,
+    "authors": [
+      "Dario Barresi"
+    ],
+    "license": "CC0 (Poly Haven)",
+    "url": "https://polyhaven.com/a/gravelly_sand",
+    "avg_lin": [
+      0.2937,
+      0.1601,
+      0.071
+    ]
+  }
+}

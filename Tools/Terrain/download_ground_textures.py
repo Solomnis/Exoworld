@@ -4,7 +4,8 @@ Downloadt de bodemtexturen voor het landschap van Poly Haven (CC0, https://polyh
 Per texture: kleur (diff), normal in DirectX-vorm (nor_dx), ARM (AO/ruwheid/metaal) en hoogte (disp), 2K JPG.
 Uitvoer: Art/Textures/Shared/Landscape/<id>/  +  sources.json (maat in m, auteurs, licentie).
 
-Gebruik:  python download_ground_textures.py [--bouw | --schors]
+Gebruik:  python download_ground_textures.py [--bouw | --schors | --karavaan]
+--karavaan (2026-12-02, roadmap 2.3): rots, droge grond en duinzand voor karavaanland -> Art/Textures/Shared/Landscape_Karavaan/
 """
 import json
 import urllib.request
@@ -23,6 +24,12 @@ LAYERS = {
     "Bosgrond": "forrest_ground_01",
     "Pad": "brown_mud_dry",
     "Akker": "forest_ground_06",     # losse donkere aarde: de enk (plaggenbodem), biodiversiteit 2026-11-07
+}
+# karavaanland, gebied 1 (roadmap 2.3): kloofwanden en steile hellingen, droge stenige grond, duinzand ❓ (eerst bekijken)
+KARAVAAN = {
+    "Rots": "marble_cliff_01",       # 2026-12-02: cliff_side was oranjerood; onderzoek: grijs-crème kalksteen
+    "DrogeGrond": "dry_ground_rocks",
+    "Duinzand": "gravelly_sand",      # aerial_sand had bandensporen (modern), forrest_sand_01 dennennaalden
 }
 # bouwmaterialen v1 (oud; --bouw roept nu Tools/Textures/download_building_textures.py aan)
 BUILD = {
@@ -64,6 +71,8 @@ def main():
         return
     if "--schors" in sys.argv:
         OUT, layers = REPO / "Art/Textures/Shared/Schors", BARK
+    if "--karavaan" in sys.argv:
+        OUT, layers = REPO / "Art/Textures/Shared/Landscape_Karavaan", KARAVAAN
     OUT.mkdir(parents=True, exist_ok=True)
     sources = {}
     for layer, asset in layers.items():

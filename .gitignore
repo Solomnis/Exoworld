@@ -56,6 +56,7 @@ Art/Terrain/**/*.r16
 Art/Terrain/**/*.npy
 # Bodemtexturen (Poly Haven, CC0): opnieuw te downloaden met Tools/Terrain/download_ground_textures.py
 Art/Textures/Shared/Landscape/*/
+Art/Textures/Shared/Landscape_Karavaan/*/
 Art/Terrain/**/landmask_4096.png
 Art/Terrain/**/landmask2_4096.png
 # grond v2: opnieuw te maken met Tools/Terrain/build_hattem_groundmask3.py
