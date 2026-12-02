@@ -71,7 +71,7 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 - [ ] **2.3 Landschap en licht:** kalkrots, droge aarde, struiken, tuinen met water, stof, hitte en koude nachten
 - [ ] **2.4 Eerste mooie plek: de karavanserai** met eigen bouwset (leem, baksteen, bogen, hout) en binnenplaats
 - [ ] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
-- [ ] **2.6 Mensen en culturen:** eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
+- [ ] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de

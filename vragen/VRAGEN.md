@@ -46,3 +46,12 @@ naar Shekaf met een rotsgraf in de wand, en de rovers op het plateau erboven. Is
 wil je iets anders (plekken verschuiven, groter of kleiner, meer groen, iets toevoegen)?
 *(advies: zo bouwen als blokmodel; daarna samen rondlopen en aanpassen)*
 Antwoord:
+
+**V9. Eerste bewoners van het karavaanland:** voorstel in `docs/design/personages/KARAVAANLAND_BEWONERS.md`. Vier bekende
+personages uit het verhaal krijgen een achtergrond (Mahrokh, Yadgar, Hovsep, Salim) en er komen vier nieuwe bij: staljongen
+Kamran, pachter Jalal, zijdehandelaar Ahmed uit Bursa en weefster Golnar. Drie keuzes:
+(a) Mag Jalal de naamloze buurman van Maryam uit ZQ02 worden? *(advies: ja)*
+(b) Er zijn nu maar twee vrouwen. Kamran een meisje maken, of later een vrouw toevoegen (bijv. de nachthulp van Yadgar)?
+*(advies: later een vrouw toevoegen; Kamran blijft)*
+(c) Klopt het dat gebied 1 de karavanserai De Drie Lantaarns (K) en de waterplaats (W) uit het verhaal is? *(advies: ja)*
+Antwoord:
