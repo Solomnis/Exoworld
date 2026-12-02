@@ -741,10 +741,19 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
             (oud:) **Zacht praten** voor en na de mis, niet erin. Daarna zondagstest (twee runs), dag/nacht, fps en VRAM.
          Geen nagemaakte sacramentele teksten; terugdraaien uit tijdens de mis (`KERK_HINTS.md`, ❓). Profielen:
          `docs/design/personages/JASPER_EN_DE_PASTOOR.md` (voorstel). a-d kunnen zonder de profielen; e wacht op akkoord.
-      6. [ ] NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
+      6. [x] *(2026-12-02, zie 1.4 a-f)* NPC's: eigen plekken binnen met looppaden, priester bij het altaar, mis op zondag; zacht praten voor en na
              de dienst (nu slaat het praatjes-systeem de kerk over). Druk aankomen en vertrekken minstens twee keer
              meten. Daarna vervallen de plekken op het kerkhof.
-      7. [ ] Subtiele hints over tijd terugdraaien en het verhaal (wens gebruiker 2026-12-01): voorstel in
+      7. [~] **Stap 1 (2026-12-02): schrift van de koster.** Eigen tafel en open schrift (`church_furniture.py`:
+             SM_Kerk_Kostertafel, SM_Kerk_Schrift; MI_Leer en MI_Papier in `setup_church_furniture_materials.py`),
+             geplaatst met `setup_church_koster.py` (eigen tag, zuidwesthoek bij de toren, u -21,0 v -5,4; 2 nieuwe
+             kaartbestanden, verder niets veranderd). Te lezen (AEWReadable, tekst `Schrift_Koster` in EWGesprekken.json):
+             hints 1 (touw: "als niemand te vroeg loslaat"), 2 ("Kaarseindjes voor de lantaarn: 41"), aanloop naar 3 (lek
+             onder de toren) en 4 (streep bij de pijler), plus een gewone regel over het brevier van heer Ambrosius. Hint 5
+             hoort bij ZQ12 en staat er nog niet in. Getest: `docs/lookdev/kerk_schrift_koster.jpg` (leespaneel werkt).
+             Verfijnen: houtnerf van het tafelblad is uitgerekt en roodachtig; leren band nauwelijks te zien.
+             **Volgende:** klokkentouw in de toren (hint 1), emmer met druppel (3, vanaf HQ05), zonnestreep (4, eerst de zon meten).
+             Subtiele hints over tijd terugdraaien en het verhaal (wens gebruiker 2026-12-01): voorstel in
              `docs/design/verhaal/KERK_HINTS.md`. Alleen in gewone dingen (touw, druppel, zonnestreep, stof, schrift van de
              koster), niet in het geloof of de mis; geen voorspelling en nooit nodig om verder te komen.
 - [x] **M** *(2026-12-01, blok 1.2 klaar)* **Kerkgangers binnen** (`setup_church_inside.py`; het oude script draait alleen nog

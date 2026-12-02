@@ -16,7 +16,10 @@ LINNEN, KALK = (0.43, 0.38, 0.26), (0.76, 0.73, 0.64)      # gemeten gemiddelden
 # naam -> (kopie van, kleurtextuur of None, gemiddelde van de kleurtextuur, doelkleur, ruwheid (keer de textuur))
 MATERIALS = {"MI_Altaarlinnen": ("MI_Linnen", None, LINNEN, (0.72, 0.69, 0.60), 1.0),
              "MI_Kaarswas": ("MI_Linnen", None, LINNEN, (0.72, 0.63, 0.42), 0.55),
-             "MI_Messing": ("MI_IJzer", "Kalk_Binnen/T_Kalk_Binnen_D", KALK, (0.78, 0.56, 0.26), 0.75)}
+             "MI_Messing": ("MI_IJzer", "Kalk_Binnen/T_Kalk_Binnen_D", KALK, (0.78, 0.56, 0.26), 0.75),
+             # 2026-12-02 (blok 1.5): schrift van de koster
+             "MI_Leer": ("MI_Linnen", None, LINNEN, (0.10, 0.055, 0.03), 0.6),
+             "MI_Papier": ("MI_Linnen", None, LINNEN, (0.66, 0.60, 0.46), 0.9)}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 
 

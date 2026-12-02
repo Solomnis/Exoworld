@@ -8,8 +8,11 @@ Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/church_furnit
   SM_Kerk_Doopvont          ronde zandstenen kuip op een voet en een lage trede, met water
   SM_Kerk_Kandelaar         messing kandelaar voor op het altaar (0,27 m, kaars tot 0,52 m)
   SM_Kerk_Kandelaar_Groot   ijzeren staande kandelaar (kaars tot 1,75 m)
+  SM_Kerk_Kostertafel       eenvoudige eiken tafel van de koster (blad 0,78 m), 2026-12-02 blok 1.5
+  SM_Kerk_Schrift           open schrift van de koster (leer en papier); oorsprong onder het boek, ligt op de tafel
 Oorsprong = midden op de vloer (kandelaar: op het blad). Altaren: lange kant langs Y, de priester staat aan de -X-kant
 (west), dus met de draaiing van de kerk en zonder extra yaw staan ze goed. Er zitten geen verhaalhints in (KERK_HINTS.md).
+Het schrift is het enige voorwerp met een verhaalhint (de tekst, Config/EWGesprekken.json "Schrift_Koster"; KERK_HINTS.md).
 Bladhoogte, vlamhoogte en dergelijke staan in SIZES; setup_church_furniture.py gebruikt dezelfde getallen.
 """
 import math
@@ -30,10 +33,11 @@ OUT = ROOT / "Art/Blender/Era1500/Props/Kerk_1535.blend"
 STEEN, LINNEN, WAS, KOPER, IJZER = "MI_Zandsteen_Binnen", "MI_Altaarlinnen", "MI_Kaarswas", "MI_Messing", "MI_IJzer"
 COLORS = {STEEN: (0.62, 0.55, 0.42), LINNEN: (0.8, 0.77, 0.69), WAS: (0.78, 0.68, 0.45), KOPER: (0.62, 0.45, 0.2), IJZER: (0.12, 0.12, 0.13),
           "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15), "MI_Vlam": (1.0, 0.5, 0.1),
-          "MI_Pekel": (0.03, 0.04, 0.04)}
+          "MI_Pekel": (0.03, 0.04, 0.04), "MI_Leer": (0.12, 0.07, 0.04), "MI_Papier": (0.7, 0.64, 0.5)}
 # meters; top = bovenkant van de bovenste doek, flame = midden van de vlam
 SIZES = {"SM_Kerk_Altaar_Hoofd": {"top": 1.20}, "SM_Kerk_Altaar_Zij": {"top": 1.02},
-         "SM_Kerk_Kandelaar": {"flame": 0.55}, "SM_Kerk_Kandelaar_Groot": {"flame": 1.78}}
+         "SM_Kerk_Kandelaar": {"flame": 0.55}, "SM_Kerk_Kandelaar_Groot": {"flame": 1.78},
+         "SM_Kerk_Kostertafel": {"top": 0.78}}
 CLOTH = 0.004                                       # dikte van een doek
 
 
@@ -200,6 +204,39 @@ def floor_candlestick():
     a.done(nanite=False)
 
 
+def koster_table():
+    """Eiken tafel, lange kant langs Y: blad 0,55 x 1,0 m op 0,78 m, vier poten met regels (eigen eenvoudig ontwerp)."""
+    a = pr.Asset("SM_Kerk_Kostertafel")
+    hx, hy, top, t = 0.275, 0.50, SIZES["SM_Kerk_Kostertafel"]["top"], 0.04
+    a.add("MI_Eiken", pr.bm_box(-hx, hx, -hy, hy, top - t, top))
+    lx, ly, w = hx - 0.06, hy - 0.07, 0.025
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add("MI_Eiken", pr.bm_box(sx * lx - w, sx * lx + w, sy * ly - w, sy * ly + w, 0.0, top - t - 0.002))
+    for sx in (-1, 1):                              # regels onder het blad en laag bij de vloer, iets binnen de poten
+        a.add("MI_Eiken", pr.bm_box(sx * lx - 0.012, sx * lx + 0.012, -ly + w, ly - w, top - t - 0.10, top - t - 0.03))
+        a.add("MI_Eiken", pr.bm_box(sx * lx - 0.015, sx * lx + 0.015, -ly + w, ly - w, 0.10, 0.15))
+    a.add("MI_Eiken", pr.bm_box(-lx + w, lx - w, -0.015, 0.015, 0.11, 0.14))
+    a.ucx(pr.bm_box(-hx, hx, -hy, hy, 0.0, top))
+    a.done()
+
+
+def koster_book():
+    """Open schrift: leren band (twee helften, licht schuin naar de rug) met een blok papier erop. Rug langs X."""
+    a = pr.Asset("SM_Kerk_Schrift")
+    hw, hd, c = 0.085, 0.11, 0.004                 # halve breedte van een helft (Y), halve diepte (X), dikte band
+    for s in (-1, 1):
+        y0, y1 = (0.004, 0.004 + 2 * hw) if s > 0 else (-0.004 - 2 * hw, -0.004)
+        lift = lambda y: 0.008 * (1 - abs(y) / (2 * hw + 0.004))          # naar de rug iets hoger
+        a.add("MI_Leer", pr.bm_hull([(x, y, z + lift(y)) for x in (-hd, hd) for y in (y0, y1) for z in (0.0, c)]))
+        p0, p1 = (y0 + 0.006, y1 - 0.008) if s > 0 else (y0 + 0.008, y1 - 0.006)
+        a.add("MI_Papier", pr.bm_hull([(x, y, z + lift(y)) for x in (-hd + 0.008, hd - 0.008) for y in (p0, p1)
+                                       for z in (c + 0.0005, c + 0.011)]))
+    a.add("MI_Leer", pr.bm_box(-hd, hd, -0.006, 0.006, 0.0, 0.006))  # rug
+    a.ucx(pr.bm_box(-hd, hd, -2 * hw - 0.004, 2 * hw + 0.004, 0.0, 0.025))
+    a.done()
+
+
 def bounds(objs):
     pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
@@ -247,7 +284,8 @@ def same_plane(objs):
 def check():
     """Maten, vloer, botsvormen (convex) en vlammen nameten. Geeft het aantal fouten terug."""
     limits = {"SM_Kerk_Altaar_Hoofd": (2.8, 4.0, 2.2), "SM_Kerk_Altaar_Zij": (1.1, 2.0, 1.8), "SM_Kerk_Doopvont": (1.75, 1.75, 1.2),
-              "SM_Kerk_Kandelaar": (0.2, 0.2, 0.6), "SM_Kerk_Kandelaar_Groot": (0.6, 0.6, 1.9)}
+              "SM_Kerk_Kandelaar": (0.2, 0.2, 0.6), "SM_Kerk_Kandelaar_Groot": (0.6, 0.6, 1.9),
+              "SM_Kerk_Kostertafel": (0.6, 1.05, 0.8), "SM_Kerk_Schrift": (0.25, 0.37, 0.04)}
     bad = 0
     for name, lim in limits.items():
         objs = [o for o in bpy.data.collections[name].objects if o.type == "MESH"]
@@ -300,11 +338,13 @@ def main():
     font()
     candlestick()
     floor_candlestick()
+    koster_table()
+    koster_book()
     bpy.context.view_layer.update()
     bad = check()
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
-    print(f"[EW] kerkinrichting: 5 assets, {bad} fouten -> {out}")
+    print(f"[EW] kerkinrichting: 7 assets, {bad} fouten -> {out}")
     if bad:
         sys.exit(1)
 
