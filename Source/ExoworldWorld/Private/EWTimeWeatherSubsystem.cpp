@@ -221,6 +221,16 @@ void UEWTimeWeatherSubsystem::FindActors()
 				{
 					Dust = FMath::Clamp(FCString::Atof(*Value), 0.f, 0.2f);
 				}
+				// koude, heldere nachten per kaart (2026-12-03, karavaanland): hoe blauw de nacht is (1 = Hadem) en
+				// hoeveel donkerder dan Hadem (EV, + = donkerder)
+				else if (Key == TEXT("EWNightCool"))
+				{
+					NightCool = FMath::Clamp(FCString::Atof(*Value), 0.f, 3.f);
+				}
+				else if (Key == TEXT("EWNightEV"))
+				{
+					NightEV = FMath::Clamp(FCString::Atof(*Value), -3.f, 3.f);
+				}
 				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: kaarttag %s = %s"), *Key, *Value);
 			}
 			bSunShadowsByDesign = C->CastShadows != 0;
@@ -565,7 +575,7 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// ew.ExposureMinEVDag (-3: A/B -1,5/-3/-4/-5 in een huis zonder ramen aan de zonkant: 39/56/66/73, -3 natuurlijk).
 	const float DayW = FMath::Clamp((Daylight - 0.2f) / 0.6f, 0.f, 1.f);
 	S.bOverride_AutoExposureMinBrightness = true;
-	S.AutoExposureMinBrightness = FMath::Lerp(CVarEWExposureMinEV.GetValueOnGameThread(), CVarEWExposureMinEVDay.GetValueOnGameThread(), DayW);
+	S.AutoExposureMinBrightness = FMath::Lerp(CVarEWExposureMinEV.GetValueOnGameThread() + NightEV, CVarEWExposureMinEVDay.GetValueOnGameThread(), DayW);
 	S.bOverride_AutoExposureMaxBrightness = true; S.AutoExposureMaxBrightness = 16.0f;
 	S.bOverride_HistogramLogMin = true;         S.HistogramLogMin = -8.f;
 	S.bOverride_HistogramLogMax = true;         S.HistogramLogMax = 18.f;
@@ -597,8 +607,8 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	const float Dm = CVarEWTwilightDemagenta.GetValueOnGameThread() * Twi;
 	// nachtzicht alleen in schaduwen en middentonen: heldere delen (vuur, kaarsen, maan op water) houden hun kleur,
 	// zoals het oog dichtbij een vlam weer kleur ziet (anders worden vlammen en vuurlicht bleek-roze)
-	const FVector4 NightGain(FMath::Lerp(1.f, 0.88f, Night) - Dm, FMath::Lerp(1.f, 0.95f, Night) + 0.5f * Dm,
-		FMath::Lerp(1.f, 1.12f, Night) - 0.5f * Dm, 1.f);
+	const FVector4 NightGain(FMath::Lerp(1.f, 1.f - 0.12f * NightCool, Night) - Dm, FMath::Lerp(1.f, 1.f - 0.05f * NightCool, Night) + 0.5f * Dm,
+		FMath::Lerp(1.f, 1.f + 0.12f * NightCool, Night) - 0.5f * Dm, 1.f);
 	S.bOverride_ColorSaturation = true;          S.ColorSaturation = FVector4(1.f, 1.f, 1.f, 1.f);
 	S.bOverride_ColorSaturationShadows = true;   S.ColorSaturationShadows = FVector4(Sat, Sat, Sat, 1.f);
 	S.bOverride_ColorSaturationMidtones = true;  S.ColorSaturationMidtones = FVector4(Sat, Sat, Sat, 1.f);

@@ -150,6 +150,8 @@ private:
 	/** Per kaart via tags op de zon (2026-12-02): ochtendnevel (1 = Hadem, 0 = droog land) en stof overdag (extra mist). */
 	float DawnMist = 1.f;
 	float Dust = 0.f;
+	float NightCool = 1.f;                         // EWNightCool: blauwheid van de nacht (1 = Hadem)
+	float NightEV = 0.f;                           // EWNightEV: nacht donkerder (+) of lichter (-) dan Hadem, in EV
 	float SunElevationDeg = 0.f;
 	float SunAzimuthDeg = 0.f;
 	double GameClock = 0.0;
