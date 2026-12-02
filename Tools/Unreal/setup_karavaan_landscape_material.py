@@ -1,0 +1,176 @@
+"""Landschapsmateriaal voor het blokmodel van karavaanland, gebied 1 (2026-12-02, roadmap 2.3, stap 2).
+
+  python Tools/Terrain/download_ground_textures.py --karavaan     (eerst, buiten Unreal)
+  py "<repo>/Tools/Unreal/setup_karavaan_landscape_material.py"   (in de editor; zet het ook op L_Karavaan_Gebied1)
+
+Geen verfwerk en geen maskers: de laag volgt uit de vorm van het land (automatisch materiaal ❓ speelwaarden):
+  - rots (marble_cliff_01) waar het steil is: normaal.z onder ~0,80 (steiler dan ~37 graden), zachte overgang;
+  - duinzand (gravelly_sand) laag: wereldhoogte onder ~20 m, met ruis in de grens;
+  - droge grond (dry_ground_rocks) overal daarboven.
+Textuurschaal uit sources.json (meters per tegel). Kleur, normaal en ruwheid (ARM.g); rots van drie kanten
+geprojecteerd (triplanair, normaal benaderd). Groen bij water komt later.
+Logregels: [EW] karavaangrond: ...
+"""
+import json
+from pathlib import Path
+
+import unreal
+
+REPO = Path(__file__).resolve().parents[2]
+SRC = REPO / "Art/Textures/Shared/Landscape_Karavaan"
+TEX_DIR = "/Game/Exoworld/Shared/Textures/Landscape_Karavaan"
+MAT_PATH = "/Game/Exoworld/Era1500/Materials/M_Landscape_Karavaan"
+MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
+ORDER = ["DrogeGrond", "Duinzand", "Rots"]
+eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+TS = unreal.TextureCompressionSettings
+
+
+def log(m):
+    unreal.log_warning(f"[EW] karavaangrond: {m}")
+
+
+def import_texture(path, kind):
+    asset_path = f"{TEX_DIR}/{path.stem}"
+    if not eal.does_asset_exist(asset_path):
+        t = unreal.AssetImportTask()
+        t.filename, t.destination_path = str(path), TEX_DIR
+        t.automated, t.save, t.replace_existing = True, False, True
+        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+    tex = eal.load_asset(asset_path)
+    if kind == "normal":
+        tex.set_editor_property("compression_settings", TS.TC_NORMALMAP)
+        tex.set_editor_property("srgb", False)
+    elif kind == "masks":
+        tex.set_editor_property("compression_settings", TS.TC_MASKS)
+        tex.set_editor_property("srgb", False)
+    eal.save_loaded_asset(tex)
+    return tex
+
+
+def expr(mat, cls, x, y):
+    return mel.create_material_expression(mat, cls, x, y)
+
+
+def custom(mat, code, inputs, out_type, x, y):
+    c = expr(mat, unreal.MaterialExpressionCustom, x, y)
+    c.set_editor_property("code", code)
+    c.set_editor_property("output_type", out_type)
+    cis = []
+    for n, _, _ in inputs:
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", n)
+        cis.append(ci)
+    c.set_editor_property("inputs", cis)
+    for n, e, o in inputs:
+        mel.connect_material_expressions(e, o, c, n)
+    return c
+
+
+def sampler(mat, tex, uv, x, y, stype):
+    s = expr(mat, unreal.MaterialExpressionTextureSample, x, y)
+    s.set_editor_property("texture", tex)
+    s.set_editor_property("sampler_type", stype)
+    s.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS)
+    mel.connect_material_expressions(uv, "", s, "UVs")
+    return s
+
+
+# gewichten (x = droge grond, y = zand, z = rots); N = wereldnormaal van het landschap, P = wereldpositie (cm)
+WEIGHTS = (
+    "float n = sin(P.x * 0.00071) * sin(P.y * 0.00053) + 0.5 * sin(P.x * 0.0023 + P.y * 0.0017);"
+    " float sand = saturate((2000.0 + n * 450.0 - P.z) / 600.0);"
+    " float rock = saturate((0.84 - N.z) / 0.10);"
+    " float3 w = float3((1 - sand) * (1 - rock), sand * (1 - rock), rock);"
+    " return w / max(w.x + w.y + w.z, 0.0001);"
+)
+MIX3 = "return A * W.x + B * W.y + C * W.z;"
+
+
+def main():
+    sources = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
+    mat = eal.load_asset(MAT_PATH) if eal.does_asset_exist(MAT_PATH) else \
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("M_Landscape_Karavaan", MAT_PATH.rsplit("/", 1)[0],
+                                                                 unreal.Material, unreal.MaterialFactoryNew())
+    mel.delete_all_material_expressions(mat)
+
+    wp = expr(mat, unreal.MaterialExpressionWorldPosition, -1600, 0)
+    nrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -1600, 150)
+    w = custom(mat, WEIGHTS, [("P", wp, ""), ("N", nrm, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1200, 0)
+    cols, nors, roughs = [], [], []
+    for i, layer in enumerate(ORDER):
+        info = sources[layer]
+        folder = SRC / info["id"]
+        size_cm = info["size_m"] * 100.0
+        diff = import_texture(folder / f"{info['id']}_diff_2k.jpg", "color")
+        nor = import_texture(folder / f"{info['id']}_nor_dx_2k.jpg", "normal")
+        arm = import_texture(folder / f"{info['id']}_arm_2k.jpg", "masks")
+        y = 400 + i * 600
+        if layer != "Rots":
+            uv = custom(mat, f"return P.xy / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y)
+            cols.append(sampler(mat, diff, uv, -900, y, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR))
+            nors.append(sampler(mat, nor, uv, -900, y + 200, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL))
+            roughs.append(sampler(mat, arm, uv, -900, y + 400, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS))
+            continue
+        # rots: van drie kanten geprojecteerd (2026-12-02: van boven geprojecteerd was de kloofwand verticaal uitgerekt)
+        tri = custom(mat, "float3 a = pow(abs(N), 4.0); return a / (a.x + a.y + a.z);", [("N", nrm, "")],
+                     unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1200, y - 150)
+        per = {"c": [], "n": [], "r": []}
+        for k, sw in enumerate(("P.xy", "P.xz", "P.yz")):
+            uv = custom(mat, f"return {sw} / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2,
+                        -1200, y + k * 120)
+            per["c"].append(sampler(mat, diff, uv, -1000 + k * 60, y + k * 50, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR))
+            per["n"].append(sampler(mat, nor, uv, -1000 + k * 60, y + 200 + k * 50, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL))
+            per["r"].append(sampler(mat, arm, uv, -1000 + k * 60, y + 400 + k * 50, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS))
+        code = "return A * T.z + B * T.y + C * T.x;"         # xy-vlak hoort bij N.z, xz bij N.y, yz bij N.x
+        for key, out, ot, dest in (("c", "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, cols),
+                                   ("n", "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, nors),
+                                   ("r", "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, roughs)):
+            a, b, c = per[key]
+            dest.append(custom(mat, code, [("A", a, out), ("B", b, out), ("C", c, out), ("T", tri, "")], ot, -700, y))
+        log(f"{layer}: {info['id']} ({info['size_m']} m)")
+
+    def mix(items, out, out_type, x, y):
+        outs = [("" if isinstance(it, unreal.MaterialExpressionCustom) else out) for it in items]
+        return custom(mat, MIX3, [("A", items[0], outs[0]), ("B", items[1], outs[1]), ("C", items[2], outs[2]), ("W", w, "")],
+                      out_type, x, y)
+
+    base = mix(cols, "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, -400, 0)
+    normal = mix(nors, "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, -400, 200)
+    rough = mix(roughs, "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, -400, 400)
+    mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    log(f"materiaal {MAT_PATH} opgeslagen")
+
+    # op de kaart zetten
+    ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    if ues.get_editor_world().get_path_name().split(".")[0] != MAP_PATH:
+        if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+            raise RuntimeError("er staat een onopgeslagen kaart open: materiaal wel gemaakt, niet op de kaart gezet")
+        unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
+    wpl = unreal.WorldPartitionBlueprintLibrary
+    res = wpl.get_intersecting_actor_descs(unreal.Box(unreal.Vector(-60000, -60000, -30000), unreal.Vector(60000, 60000, 40000)))
+    descs = res[1] if isinstance(res, tuple) else res
+    wpl.load_actors([d.guid for d in descs if "Landscape" in str(getattr(d, "native_class", ""))])
+    proxies = [a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+               if isinstance(a, unreal.LandscapeProxy)]
+    lands = [a for a in proxies if isinstance(a, unreal.Landscape)]
+    if len(lands) != 1:
+        raise RuntimeError(f"precies één landschap verwacht, gevonden {len(lands)}")
+    lands[0].set_editor_property("landscape_material", mat)
+    for proxy in proxies:                             # erven het materiaal (zoals setup_landscape_material.py)
+        if not isinstance(proxy, unreal.Landscape):
+            proxy.set_editor_property("landscape_material", None)
+    log(f"{len(proxies)} landschapsdelen")
+    ok = unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"op {MAP_PATH.split('/')[-1]} gezet, opgeslagen {ok}")
+
+
+try:
+    main()
+except Exception as e:  # noqa: BLE001
+    log(f"FOUT: {type(e).__name__} {e}")
+log("klaar")
