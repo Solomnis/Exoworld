@@ -515,6 +515,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **K** *(2026-12-02)* **Grassprietje door de kerkvloer** bij de westmuur (`docs/lookdev/koster_bij_tafel.jpg`, linksonder).
+      Oorzaak: Landscape Grass groeit onder de kerkvloer en steekt er net doorheen. De verspreide planten
+      (`build_hattem_scatter.py`) slaan de kerk al over, het landschapsgras niet. Oplossing: in
+      `setup_landscape_material.py` het gewicht van de Grass Output vermenigvuldigen met (1 - G "onder een dak" uit
+      landlat). Raakt alle gebouwen tegelijk (ook huizen met een vloer) en vraagt nieuwe shaders: daarna fps meten.
 - [x] **M** *(2026-12-02, verfijnronde na knielen, klok, zacht praten, slottest, smidse en schrift)* (1) **Zondagsrust
       smidse:** smid en knecht hamerden op zondag; hun vier werkstops gelden nu niet op zondag (`NOT_SUNDAY` in
       `setup_church_mass.py`; back-up `Saved/Backup/npcs_2026-12-02_voor_zondagsrust`, 2 kaartbestanden veranderd).
