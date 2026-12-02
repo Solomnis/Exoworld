@@ -86,23 +86,40 @@ ARCH = "/Game/Exoworld/Era1500/Architecture"
 
 
 def goten(n=12):
-    """Stenen goot vanaf de overloop van het reservoir langs de waterroute omlaag (2 m per stuk, volgt het land)."""
+    """Stenen goot vanaf de overloop van het reservoir langs de waterroute omlaag (stukken van 2 m, volgen het land).
+    2026-12-02 verfijnd: elk stuk loopt precies van punt a naar punt b op het land (lengte via X-schaal, 4% overlap),
+    zodat er op knikken in de helling geen gaten meer vallen."""
     import math
     pts = [p for name, pp, _ in ROUTES if "water" in name for p in pp]
     (x0, y0), (x1, y1) = (RES_C[0] + 4.9, RES_C[1]), pts[1]
     out, d = [], math.hypot(x1 - x0, y1 - y0)
     ux, uy = (x1 - x0) / d, (y1 - y0) / d
     yaw = -math.degrees(math.atan2(uy, ux))                  # gebied-y loopt tegengesteld aan Unreal-y
+    z = [WATER_Z if i == 0 else height(x0 + ux * 2.0 * i, y0 + uy * 2.0 * i) for i in range(n + 1)]
     for i in range(n):
         ax, ay = x0 + ux * 2.0 * i, y0 + uy * 2.0 * i
-        za, zb = height(ax, ay), height(ax + ux * 2.0, ay + uy * 2.0)
-        if i == 0:
-            za = WATER_Z
-        a = kit(f"Water_Goot{i}", "SM_Goot_2m", ax, ay, yaw, folder="Water", z=za + 0.08)
-        pitch = math.degrees(math.atan2(zb - za, 2.0))
-        a.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw), False)
+        dz = z[i + 1] - z[i]
+        a = kit(f"Water_Goot{i}", "SM_Goot_2m", ax, ay, yaw, folder="Water", z=z[i] + 0.08)
+        a.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=math.degrees(math.atan2(dz, 2.0)), yaw=yaw), False)
+        a.set_actor_scale3d(unreal.Vector(math.hypot(2.0, dz) / 2.0 * 1.04, 1.0, 1.0))
         out.append(a)
     return out
+
+
+def alleen_goten():
+    """--goten: alleen de goot opnieuw (rest van de kaart en de NPC's blijven staan)."""
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
+    wpl = unreal.WorldPartitionBlueprintLibrary
+    wpl.load_actors([d.guid for d in wpl.get_actor_descs()])
+    old = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith("Water_Goot")]
+    pk = [a.get_package() for a in old]
+    eas.destroy_actors(old)
+    made = goten()
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + pk, False)
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log(f"goten: {len(old)} oude weg, {len(made)} nieuw, opgeslagen {ok}")
 
 
 def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai", z=None):
@@ -159,6 +176,8 @@ def main(argv):
         # (CanResolveDataLayers); dus eerst de hoogtekaart controleren, pas dan een kaart maken
         raise RuntimeError(f"hoogtekaart {n}x{n} past niet (127*n + 1, {n * n * 2} bytes): niets gemaakt")
     levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if "--goten" in argv:
+        return alleen_goten()
     if eal.does_asset_exist(MAP_PATH):
         if "--rebuild" not in argv:
             log(f"{MAP_PATH} bestaat al; --rebuild om opnieuw te bouwen")

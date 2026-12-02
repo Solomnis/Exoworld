@@ -515,7 +515,8 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
-- [ ] **S** *(2026-12-02, waterplaats 2.5)* **Goot heeft gaten waar de helling verandert** (rechte stukken van 2 m
+- [x] **S** *(2026-12-02, waterplaats 2.5; opgelost: elk stuk van punt naar punt op het land, lengte via schaal, 4% overlap;
+      `setup_karavaan_map.py --goten` vervangt alleen de goot)* **Goot heeft gaten waar de helling verandert** (rechte stukken van 2 m
       met elk een eigen kanteling). Stukken laten overlappen of korter maken op knikken. `docs/lookdev/yadgar_v1.jpg`.
 - [ ] **M** *(2026-12-02, badhuis 2.4b)* **Warme ruimte overdag grijsblauw:** hemellicht door de daklichten wint van de
       lampjes (40 cd). Kijken naar belichting binnen (auto-exposure, Lumen-instellingen of zwakkere daklichten), stoom
