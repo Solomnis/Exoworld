@@ -381,6 +381,14 @@ def hattem_npcs():
             door_in = door_points.get(info["huis"][-6:])
             if door_in:
                 nx, ny, nz = door_in.x, door_in.y, door_in.z + 90.0
+            else:
+                # 2026-12-02: huis zonder binnenkant (geen NavLink, bv. de smidse 006379): het midden ligt in een dichte
+                # mesh. De padzoeker nam dan het dichtstbijzijnde punt, en dat lag binnen bij de buren (006375): smid en
+                # knecht stonden daar 12-46 keer per zondag vast. Nu 1 m voor het midden van de voorgevel.
+                own = [h for h in b["houses"] if h.get("id") == info["huis"]]
+                if len(own) == 1:
+                    nx, ny, nz = at(*front(own[0], 1.0, 0.0)[0])
+                    log(f"bewoners: {n} woont in {info['huis'][-6:]} zonder binnenkant: thuisplek voor de gevel")
             new_st = []
             for s_ in st:
                 if abs(s_[1] - ox) < 1.0 and abs(s_[2] - oy) < 1.0:

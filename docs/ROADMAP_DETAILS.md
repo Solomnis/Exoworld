@@ -726,8 +726,12 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
          f. [x] **Slottest (2026-12-02):** twee zondagen vanaf 4.35 op tempo 30 (zs1, zs2): om 9.18 16 en 15 kerkgangers
             binnen, pastoor 9.07 bij het altaar, klok om 9.00 in beide; geen crashes. De runs stoppen rond 9.50, dus knielen
             en elevatieklok zaten er niet in (wel getest in kn1/kl1). Koor, dag/nacht: **63 / 56 fps** (1% low 56 / 48),
-            VRAM-piek **5,1 GB** (`docs/perf/2026-12-02_0140*`, `_0142*`). Open: smidsknecht stond 44 en 46 keer stil
-            (ook de smid 33/12) - apart uitzoeken.
+            VRAM-piek **5,1 GB** (`docs/perf/2026-12-02_0140*`, `_0142*`). Smidsknecht stond 44 en 46 keer stil (smid
+            33/12). **Oorzaak:** smidse (006379) en herberg (006383) hebben geen binnenkant/NavLink; de thuisplek lag in de
+            dichte mesh en de padzoeker koos een punt binnen bij de buren (006375, achter Deur0). **Opgelost** met
+            `setup_home_front.py` (Thuis/Eten/Slapen 1 m voor de voorgevel; smid, knecht, waard, meid) en dezelfde regel
+            in `setup_npcs.py`. Test zs3: alle NPC's stil **35** / vast **8** (was 96-131 / 31-41), smidsknecht 0; 16 in de
+            kerk. (Geen reservekopie vooraf gemaakt: alleen stops van 4 NPC's, controle dat andere stops gelijk bleven.)
             **Zacht praten (2026-12-02):** `EWChurchChatTime` in `EWFeelingsComponent::MaybeChat`: bij "Mis" voor 9.25,
             zondag bij "Kerk" 10.5-11.75; daar alleen eigen kerkzinnen (`ctx_kerk`, `antwoord_kerk` in EWZinnenBank.json,
             12 + 7, met de hand geschreven), ondertitel pas binnen 6 m met "(zacht)". Test zp1 (tempo 30): 11 kerkpraatjes,
