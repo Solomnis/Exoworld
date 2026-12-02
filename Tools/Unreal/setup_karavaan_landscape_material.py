@@ -179,6 +179,10 @@ def main():
     for proxy in proxies:                             # erven het materiaal (zoals setup_landscape_material.py)
         if not isinstance(proxy, unreal.Landscape):
             proxy.set_editor_property("landscape_material", None)
+            # altijd geladen (2026-12-02, landschap van 4 km): anders laadt World Partition alleen de stukken dichtbij en
+            # zie je achter de rand blauwe lucht in plaats van bergen (zelfde oplossing als setup_hattem_horizon.py)
+            if proxy.get_editor_property("is_spatially_loaded"):
+                proxy.set_editor_property("is_spatially_loaded", False)
     log(f"{len(proxies)} landschapsdelen")
     ok = unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"op {MAP_PATH.split('/')[-1]} gezet, opgeslagen {ok}")

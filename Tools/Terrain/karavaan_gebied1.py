@@ -50,7 +50,13 @@ ROUTES = [  # (naam, punten, kleur)
 
 
 def height_outside(x, y):
-    """Buiten het gebied (blokmodel met rand): hoogte aan de rand vasthouden en naar bergen laten oplopen."""
+    """Buiten het gebied: hoogte aan de rand vasthouden en naar bergen laten oplopen (2026-12-02 v2: landschap van 4 km,
+    bergen tot ~1000 m in de hoogtekaart zelf; een losse bergring lukte niet). In het noordoosten een lager zadel (Shekaf)."""
     cx, cy = min(max(x, 0.0), SIZE), min(max(y, 0.0), SIZE)
     out = math.hypot(x - cx, y - cy)
-    return height(cx, cy) + 0.28 * out + 25.0 * (1 - math.exp(-out / 60.0))
+    a = math.atan2(y - SIZE / 2, x - SIZE / 2)
+    ridge = 0.5 + 0.5 * (0.55 * math.sin(3 * a + 0.7) + 0.3 * math.sin(7 * a + 2.1) + 0.15 * math.sin(13 * a + 0.4))
+    ne = math.exp(-((math.atan2(math.sin(a - math.pi / 4), math.cos(a - math.pi / 4))) / 0.35) ** 2)
+    rise = (0.22 * out + 420 * (1 - math.exp(-out / 450))) * (0.65 + 0.35 * ridge) * (1 - 0.5 * ne)
+    gully = 12 * math.sin(out / 37.0 + 9 * a) * min(1.0, out / 200)
+    return min(990.0, height(cx, cy) + rise + gully)

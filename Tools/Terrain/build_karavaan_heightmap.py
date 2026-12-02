@@ -18,9 +18,9 @@ from karavaan_gebied1 import SIZE, height, height_outside  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "Art/Terrain/Karavaan_Gebied1"
-N = 1017                                             # 8 x 127 + 1 (CreateLandscapeFromRaw: 127*n + 1)
+N = 4065                                             # 32 x 127 + 1; 4 km met de bergen erin (2026-12-02, was 1017)
 MARGIN = (N - 1 - SIZE) / 2.0                        # m rand rondom
-ZSCALE_CM = 100.0
+ZSCALE_CM = 400.0                                    # bereik +-1024 m (bergen tot ~1000 m), stap 3 cm
 
 
 def main():
@@ -32,7 +32,7 @@ def main():
             x = col - MARGIN
             inside = 0.0 <= x <= SIZE and 0.0 <= y <= SIZE
             h[row, col] = height(x, y) if inside else height_outside(x, y)
-    if h.max() > 250 or h.min() < -250:
+    if h.max() > 1000 or h.min() < -1000:
         raise SystemExit(f"hoogte buiten bereik: {h.min():.1f}..{h.max():.1f} m")
     raw = np.clip(np.round(32768 + h * 128.0 / (ZSCALE_CM / 100.0)), 0, 65535).astype("<u2")
     path = OUT / f"heightmap_{N}x{N}.r16"
