@@ -170,7 +170,10 @@ en goed voelen. Deze onderdelen blijven ook na laden goed werken.
 - [ ] **6.1** HQ01-HQ05: veer, krachten, eerste bezoek aan 2026, de schuur (drie uitkomsten) en twee waterstanden
 - [ ] **6.2** Wat de slice nog nodig heeft uit M2 en M3 (waaronder 1535-kleding); tussenfilmpjes, muziek, menu's en polish
       *2026-12-02 (V10): proef klonk 8-bit/synthesizerachtig. Agent `ew-componist` maakt muziekbrieven per scène en
-      vergelijkt ACE-Step (volle model, meer stappen) met MIDI + echte instrumentopnames (vrije licentie).*
+      vergelijkt ACE-Step (volle model, meer stappen) met MIDI + echte instrumentopnames (vrije licentie).
+      V11: favorieten = AI-route; proef 3 (minder instrumenten, favoriet als voorbeeld). **Muziek staat in het spel:**
+      `UEWMusicSubsystem` + `Config/EWMuziek.json` (per kaart dag/nacht/actie, stilte ertussen, `ew.Muziek`); karavaanland:
+      dag = 2 favorieten, nacht en actie = proef 3 (V12 open). Nog: Hattem-muziek, actie automatisch bij gevaar.*
       *(Muziek, wens gebruiker 2026-12-02: filmisch met een wereldorkest, bij actie rock met Midden-Oosterse klanken; eigen
       muziek in die richting, geen artiesten nadoen. Onderzoek: `docs/research/MUZIEK_AI.md`, kandidaat ACE-Step 1.5 (MIT).
       Eerst drie proefstukken laten beluisteren.)*
