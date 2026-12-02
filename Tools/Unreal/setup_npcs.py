@@ -20,7 +20,8 @@ ARGS = list(sys.argv)
 NPC_DIR = "/Game/Exoworld/Shared/Characters/NPC"
 NPC_BP = f"{NPC_DIR}/BP_EW_NPC"
 PARENT_BP = "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter"
-MAPS = {"proving": "/Game/Exoworld/Maps/Debug/L_Proving_Flat", "hattem": "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"}
+MAPS = {"proving": "/Game/Exoworld/Maps/Debug/L_Proving_Flat", "hattem": "/Game/Exoworld/Maps/Era1500/L_Hattem_1535",
+        "karavaan": "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"}
 LABEL = "EWNPC_"
 PROPS = "/Game/Exoworld/Era1500/Props"
 # Meubels bij de NPC-stops (gevuld door hattem_npcs): ("bank" | "aambeeld", x, y, z, yaw) in cm / graden (Unreal).
@@ -160,6 +161,37 @@ NPCS = {
                               (15.0, -1500, 1500, 100, "Thuis")]),
     ],
 }
+
+
+def karavaan_npcs():
+    """Karavaanland, gebied 1 (roadmap 2.6, 2026-12-02): eerst Yadgar, de waterverdeler (KARAVAANLAND_BEWONERS.md §3).
+    Posities uit karavaan_gebied1 (zelfde model als het land); z = maaiveld in cm. Uiterlijk voorlopig Taro ❓ (eigen
+    kleding en gezicht volgen met de andere NPC's, V7)."""
+    import math
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Terrain"))
+    from karavaan_gebied1 import HUT_C, RES_C, ROUTES, SIZE, WATER_Z, height
+
+    def at(x, y, z=None):
+        return ((x - SIZE / 2) * 100.0, -(y - SIZE / 2) * 100.0, (height(x, y) if z is None else z) * 100.0 + 100.0)
+
+    hut_in = at(HUT_C[0] + 0.4, HUT_C[1] + 0.6, WATER_Z)          # binnen in de hut (deur west)
+    hut_deur = at(HUT_C[0] - 2.6, HUT_C[1], WATER_Z)              # voor de deur
+    res_deur = at(RES_C[0] - 5.4, RES_C[1], WATER_Z)              # voor de ingang van het reservoir
+    res_kijk = (res_deur[0] + 600.0, res_deur[1], res_deur[2] - 200.0)
+    goot = [p for name, pp, _ in ROUTES if "water" in name for p in pp][1]
+    ux, uy = goot[0] - (RES_C[0] + 4.9), goot[1] - RES_C[1]
+    d = math.hypot(ux, uy)
+    langs = at(RES_C[0] + 4.9 + ux / d * 14.0 + uy / d * 1.2, RES_C[1] + uy / d * 14.0 - ux / d * 1.2)
+    langs_kijk = at(RES_C[0] + 4.9 + ux / d * 14.0, RES_C[1] + uy / d * 14.0)
+    return [
+        ("Yadgar", "Taro", [(0.0, *hut_in, "Slapen"),
+                            (5.5, *res_deur, "Werken", [], {"look": res_kijk}),        # de stand van het water meten
+                            (8.0, *langs, "Werken", [], {"look": langs_kijk, "anim": BUKKEN_ANIM}),  # goot nalopen
+                            (11.5, *hut_deur, "Eten", [], {"held": HELD["Eten"]}),
+                            (13.0, *res_deur, "Werken", [], {"look": res_kijk}),
+                            (17.0, *hut_deur, "Thuis"),
+                            (21.0, *hut_in, "Slapen")]),
+    ]
 
 
 def hattem_npcs():
@@ -867,6 +899,9 @@ def main():
     vol.set_actor_scale3d(unreal.Vector(1500, 1500, 50))          # basisbrush 200 cm -> 3 x 3 km, 100 m hoog
     if key == "hattem":
         vol.set_actor_location(unreal.Vector(0, 0, 500), False, False)
+    if key == "karavaan":                                         # land 0-111 m hoog: volume 0-140 m
+        vol.set_actor_location(unreal.Vector(0, 0, 7000), False, False)
+        vol.set_actor_scale3d(unreal.Vector(300, 300, 70))
     vol.set_folder_path("NPC")
     try:
         vol.set_editor_property("is_spatially_loaded", False)     # World Partition: altijd geladen
@@ -875,7 +910,7 @@ def main():
 
     names = None
     n = 0
-    plan = hattem_npcs() if key == "hattem" else NPCS.get(key, [])
+    plan = hattem_npcs() if key == "hattem" else karavaan_npcs() if key == "karavaan" else NPCS.get(key, [])
     if key == "proving":
         FURNITURE[:] = [("aambeeld", 1500.0, 1500.0, 0.0, 0.0),    # aambeeld voor de Testboer (hameren van dichtbij)
                         ("bank", -1500.0, 1650.0, 0.0, -90.0)]     # bank bij zijn drinkplek (zittend drinken)

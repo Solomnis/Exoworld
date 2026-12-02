@@ -105,6 +105,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       zijn dagritme, goot verder tot dorp/serai, hut meer karakter, rand van de kuil.*
 - [ ] **2.6 Mensen en culturen:** *(2026-12-02: 8 achtergronden als voorstel, `docs/design/personages/KARAVAANLAND_BEWONERS.md`, vraag V9)* eerst de achtergronden schrijven, dan pas bouwen; 6-8 eerste bewoners en reizigers met verschillende achtergronden; eigen kleding, rang,
       werk, dagritme, gesprekken en eten. Namen en Perzische woorden eerst laten controleren ❓
+      *2026-12-02: eerste bewoner **Yadgar** (waterverdeler) staat op de kaart: `setup_npcs.py --map karavaan`
+      (slapen in de hut, 5.30 water meten bij het reservoir, 8.00 goot nalopen en bukken, 11.30 eten, 13.00 weer meten,
+      17.00 thuis). Getest in het spel (`docs/lookdev/yadgar_v1.jpg`). Uiterlijk nog Taro (moderne kleding, V7).*
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
