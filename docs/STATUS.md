@@ -84,8 +84,8 @@
   kerk, binnen 53 fps (`docs/lookdev/kerk_in_hattem_proef.jpg`). **De nieuwe kerk staat sinds 2026-12-01 echt in Hattem** (blok 1.1 klaar; terug kan met
   `setup_hattem_church.py --oud`). **Blok 1.2 is klaar:** kerkgangers staan binnen
   (`docs/lookdev/kerkgangers_binnen.jpg`), NPC's zweven niet meer na het laden en staan niet meer lang klem bij de kerkdeur.
-  **Script:** schrijversagent `ew-writer` heeft HQ01-HQ15 en 11 zijquests herschreven in `SCRIPT_V2.md`; niet goedgekeurd,
-  vier keuzes staan open (`HERZIENING_SCRIPT.md` §7). **De hoofdpersoon heet nu Hamani** (was Jeremy; bestandsnamen en
+  **Script:** de herziene versie van `ew-writer` is **goedgekeurd (V1, 2026-12-02)** en is nu `SCRIPT.md`; de oude
+  staat in `docs/design/verhaal/archief/`. Besluiten V1-V9 in `docs/DECISIONS.md`. **De hoofdpersoon heet nu Hamani** (was Jeremy; bestandsnamen en
   oude regels houden de oude naam). Kerk, blok 1.3: de inrichting en het kaarslicht **staan in Hattem**
   (`docs/lookdev/kerk_inrichting_hattem.jpg`; nacht ongeveer 1 fps verschil); zondagstest goed: **blok 1.3 klaar**. Nu blok 1.4
   (plan a-f in ROADMAP_DETAILS; profielen van Jasper en de pastoor zijn een voorstel). Mis op tempo 30: stad 12/12 op tijd,

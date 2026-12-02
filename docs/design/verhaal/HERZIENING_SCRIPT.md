@@ -1,5 +1,8 @@
 # Herziening van het script - "Twee oevers"
 
+> **2026-12-02: goedgekeurd (V1).** `SCRIPT_V2.md` is nu `SCRIPT.md`; de oude versie staat in
+> `archief/SCRIPT_V1_2026-12-01.md`. Waar hieronder "SCRIPT.md" staat, is dus de **oude** versie bedoeld.
+
 **Stand:** 2026-12-02, fase 1 t/m 7: **het hele script is herzien** in `SCRIPT_V2.md`, met de besluiten van 2026-12-02
 (§7). Wat jij nog moet lezen en kiezen staat aan het eind (§9.10). **Nog niet
 goedgekeurd.** `SCRIPT.md` blijft het echte script. Bevat spoilers. ❓ = voorstel, aanname of nog na te kijken.

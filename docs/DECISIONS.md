@@ -137,3 +137,12 @@ Als er bronnen over de weekmarkt opduiken: `Days` van de stop "Verkopen" in `mar
 | 2026-12-02 | **Verbeterrondes:** na 3-4 afgeronde punten, hooguit 5 verbeterpunten per ronde | Gebruiker (eerder ❓) |
 | 2026-12-02 | **Blogaccount: exoworld.devlog** | Gebruiker; de gebruiker maakt het account zelf aan |
 | 2026-12-02 | **Langetermijndoel: 100+ uur hoofdverhaal; kaarten van Nederland, Perzië, Afrika en Azië van 83-175 km² elk; reizen en snel reizen via breuken bij havens** | Gebruiker (vragen/IDEEEN.md). Richting voor de lange termijn, zie blok 10; hoe de ankers werken is vraag V6 |
+| 2026-12-02 | **V1: de herziene versie wordt het echte script.** `SCRIPT_V2.md` is nu `SCRIPT.md`; de oude versie staat in `docs/design/verhaal/archief/SCRIPT_V1_2026-12-01.md` | Gebruiker ("ik vind het goed klinken wat ik lees") |
+| 2026-12-02 | **V2:** alleen toekijken bij de oefening in HQ06 telt **niet** als "eerlijk over een overname" (er wordt niets bijgehouden) | Gebruiker (advies gevolgd) |
+| 2026-12-02 | **V3:** Hamani houdt in HQ05 **geen** briefje met de oude tekst van het bord | Gebruiker (advies gevolgd) |
+| 2026-12-02 | **V4:** Talora's keuze (1535 of 2026) hangt alleen af van ZQ19. **Nieuw idee:** na het einde kun je via een easter egg nog steeds tussen beide werelden reizen | Gebruiker; uitwerking ❓ (roadmap blok 10) |
+| 2026-12-02 | **V5: stem voor de blog = Chatterbox** (proefzin 3 klonk het best, "nog net niet helemaal menselijk") | Gebruiker; instellingen verbeteren vóór de eerste openbare video |
+| 2026-12-02 | **V6: snel reizen via vaste ankerpunten** die je eerst moet vinden en openen; Hamani maakt zelf geen nieuwe | Gebruiker (advies gevolgd) |
+| 2026-12-02 | **V7: kerkkleding later**, samen met de eerste 1535-kleding van de andere NPC's (blok 2.6/6.2) | Gebruiker (A) |
+| 2026-12-02 | **V8: karavaanland loopt omhoog: hoe hoger, hoe rijker de mensen; beneden de rovers en een ruiger landschap met meer duinen** | Gebruiker; plan gebied 1 wordt herzien |
+| 2026-12-02 | **V9:** achtergronden bewoners akkoord; Jalal = buurman van Maryam (ZQ02); gebied 1 = De Drie Lantaarns (K) en de waterplaats (W); **later meer vrouwen toevoegen** | Gebruiker ("hierop alles ja") |

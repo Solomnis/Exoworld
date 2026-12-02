@@ -70,7 +70,9 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   fictieve plaatsnamen; zoek een realistischere **lokale** AI-stem. Accountnaam: **exoworld.devlog**.
 - **Chatterbox (2026-12-01):** geïnstalleerd in `C:/Users/<naam>/.ew-tools/tts-venv` (2,1 GB, torch 2.6 cu124; chatterbox-tts 0.1.7 zette eerst de
   cpu-versie). Laden 18 s, daarna ~5 s per zin op de GPU. Twee van drie zinnen gaven "forcing EOS" (einde mogelijk afgekapt).
-  Proefzinnen naast Frank in `Saved/Social/stemtest/`; gebruiker kiest (vragen/VRAGEN.md V5). Niet tegelijk met Unreal gebruiken (VRAM). Pas daarna de eerste openbare video.
+  Proefzinnen naast Frank in `Saved/Social/stemtest/`. **Keuze gebruiker (V5, 2026-12-02): Chatterbox**; proefzin 3 klonk het
+  best, maar "nog net niet helemaal menselijk". Volgende stap: instellingen proberen (expressie, tempo, kortere zinnen) en
+  de afgekapte zinseinden oplossen. Niet tegelijk met Unreal gebruiken (VRAM). Daarna de eerste openbare video.
 
 ## Bronnen
 1. TikTok-voorwaarden EER/VK/Zwitserland (juli 2026): https://www.tiktok.com/legal/page/eea/terms-of-service/en

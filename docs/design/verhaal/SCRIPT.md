@@ -1,12 +1,15 @@
 # Exoworld: script - "Twee oevers"
 
-**Stand:** 2026-11-30, eerste speelbare scriptversie. Nog niets ingesproken of gebouwd. Hoort bij `VERHAALLIJN.md`,
-`QUESTS.md` en `GEVECHTEN.md`.
+**Stand:** 2026-12-02. **Goedgekeurd door de gebruiker (V1, 2026-12-02): dit is het echte script.** De vorige versie
+staat in `archief/SCRIPT_V1_2026-12-01.md`. Nog niets ingesproken of gebouwd. Zie `HERZIENING_SCRIPT.md`. Hoort bij
+`VERHAALLIJN.md`, `QUESTS.md` en `GEVECHTEN.md`.
 
 ## Zo lees je het script
 - `S-HQ03-2` = tweede scène van HQ03. Bij zijquests is **A** de start, **B** de keuze en **C** de afloop.
 - *Cursief* = beeld of handeling. **(GEDACHTE)** is alleen te horen als Hamani **luistert** (10 m). De scène werkt ook
-  zonder. **Talora en vaste reisgenoten hebben geen gedachteregels**, behalve het ene toegestane signaal in S-HQ18-2.
+  zonder. **Talora heeft geen gedachteregels**, behalve het ene toegestane signaal in S-HQ18-2. Luistert Hamani zonder
+  toestemming naar een andere reisgenoot, dan kost dat vertrouwen: de ander merkt het aan hem. Bij Ruben telt dat
+  als min één band (min. 0), hooguit één keer per scène ❓ (nog in QUESTS zetten).
 - **KEUZE** = de speler kiest. `Feit = waarde` wordt daar gezet. **[DIT BLIJFT]** = draait niet terug. Het astrolabium
   staat uit in alle scènes met een relatiemoment (**R1-R6**).
 - **In 1535 in Hadem** zeggen mensen vaak "gij". Berend en Hamani zeggen "je". In het karavaanland hoort iedereen zijn
@@ -21,75 +24,107 @@
 ## HQ01 - De laatste overtocht
 
 ### S-HQ01-1 - Touw voor de avond · HQ01 · 12 maart 1535, veerstoep, middag
-*Grauw licht op de Ielse. Een platte veerschuit schuurt langs de stoep. BEREND voelt met zijn duim aan een rafelig
-meertouw. HAMANI zit op een paal, met zijn reistas al op zijn rug.*
+*Grauw licht op de Ielse. Een platte veerschuit schuurt langs de stoep. BEREND gaat met zijn duim langs een rafelig
+meertouw. Hij kijkt er niet naar. HAMANI zit op een paal, met zijn reistas al op zijn rug.*
 
-**BEREND:** Wie zijn tas omhoudt als hij zit, zit niet. Die wacht.
+**BEREND:** Je riem kraakt.
+**HAMANI:** Welke riem?
+**BEREND:** Van je tas. Wie zijn tas omhoudt als hij zit, zit niet. Die wacht.
 **HAMANI:** Ik rust uit.
 **BEREND:** Met je gezicht naar de weg.
 **HAMANI:** Daar is het uitzicht beter.
-**BEREND:** Daar staat een koe. *(Houdt het touw omhoog.)* Dit houdt nog één overtocht. Misschien twee, als jij niet
-meegaat. Haal nieuw touw op de markt, vóór het donker.
+**BEREND:** Daar staat een koe.
+
+*Hamani ziet alleen een heg. Dan loeit er iets achter.*
+
+**HAMANI:** Hoe zie je dat?
+**BEREND:** *(houdt het touw omhoog)* Dit houdt nog één overtocht. Misschien twee, als jij niet meegaat. Haal nieuw
+touw op de markt, vóór het donker.
 **HAMANI:** En daarna?
 **BEREND:** Daarna praten wij over het veer. Over wie het krijgt.
 
 > **KEUZE**
 > - **"Ik kom terug met touw. En dan praten we."** Berend knikt. *"Dat zijn twee beloften. Begin met het touw."*
 > - **"Ik ben geen veerman, Berend."** *"Dat was ik ook niet. Toen kwam er iemand aan de overkant roepen."*
-> - **(Zwijgen.)** *Berend knikt, alsof dat ook een antwoord is.* "Vóór het donker, jongen."
+> - **(Zwijgen.)** *Berend wacht. Dan rolt hij het oude touw op.* "Vóór het donker, jongen."
 
 ### S-HQ01-2 - Een stuiver weggeld · HQ01 · Dijkpoort, middag
-*De poort. GERLACH leunt op zijn speer. Vuurkorf, natte stenen.*
+*De poort. Een vuurkorf, natte stenen. GERLACH leunt op zijn speer. Achter hem hangt het plakkaat tegen de wederdopers.*
 
 **GERLACH:** Eerst het weggeld. Een stuiver.
 **HAMANI:** Vanmorgen ben ik hier ook al door gegaan.
-**GERLACH:** Toen gingt gij naar buiten. Naar buiten gaan is gratis. Dat doen er genoeg.
+**GERLACH:** Toen gingt gij naar buiten. Naar buiten gaan is gratis.
 
 > **KEUZE**
-> - **Betalen.** → `TolBetaald_Dijkpoort = 1`. **GERLACH:** "Zo. Nu zijt gij rijk aan toegang."
+> - **Betalen.** → `TolBetaald_Dijkpoort = 1`. **GERLACH:** *(telt die ene munt twee keer)* "Het klopt."
 > - **"Het touw is voor Berends veer. Jij vaart zondag ook."** **GERLACH:** *(zucht)* "Het touw mag erin. Gij zijt
 >   toevallig wat eraan vastzit. Dat kost u wel een emmer water."
 
 **GERLACH:** Om half tien gaat de poort dicht. Wie dan buiten staat, slaapt in de schuur aan de dijk.
 **HAMANI:** Wie slaapt daar dan?
+
+*Gerlach kijkt even naar het plakkaat.*
+
 **GERLACH:** Niemand. Elke nacht iemand anders.
 
-*Op de markt koopt Hamani touw van een KRAMER.*
-**KRAMER:** Hennep. Houdt langer dan menig huwelijk.
-**HAMANI:** Dat heb je al eens gezegd.
-**KRAMER:** Het is ook al een oud touw... een oude grap, bedoel ik. Het touw is nieuw.
+*Op de markt trekt Hamani aan een rol touw. De KRAMER houdt het andere eind vast.*
+**KRAMER:** Hennep. Daar hebt gij samen jaren plezier van.
+**HAMANI:** Samen?
+**KRAMER:** Gij en Berend. Gij neemt toch het veer over? Hij vertelt het al weken.
+
+*Hamani kijkt naar de straat die de stad uit loopt. Dan betaalt hij.*
 
 ### S-HQ01-3 - Eenenveertig · HQ01 · veerschuit, avondschemering
-*Hamani knoopt het nieuwe touw aan de paal. Berend staat op de schuit. Het water is vlak. Dan zwijgen alle vogels.*
+*Hamani roeit naar de stoep. Berend zit voorin, met zijn oor naar het water. De speler mag Berend laten roeien; dan
+mompelt hij de richting.*
+
+**BEREND:** Naar links.
+**HAMANI:** Daar ligt niets.
+
+*Vlak naast de schuit duikt een zandbank op.*
+
+**HAMANI:** De kramer zegt dat ik het veer overneem.
+**BEREND:** Je ademt alsof je kwaad bent.
+
+*Bij de stoep blijft Berend aan boord. Het nieuwe touw zit al aan de schuit vast. Hamani stapt met het losse eind op
+de kant.*
+
+**HAMANI:** Ik moet je iets zeggen.
+**BEREND:** Eerst de knoop.
+
+*Hamani slaat het natte touw om de paal op de kant. Dan zwijgen alle vogels.*
 
 **BEREND:** Hoor je dat?
 **HAMANI:** Ik hoor niets.
 **BEREND:** Dat bedoel ik.
 
 *Midden in de rivier komt het water omhoog, zonder wind. Even schijnt er wit, hard licht **onder** het water. De schuit
-slaat los. Het touw staat strak. Hamani grijpt het met beide natte handen.*
+schiet van de kant en trekt het touw van de paal. Hamani grijpt het met beide natte handen. De schuit drijft naar hem
+terug, maar het touw blijft strak.*
 
 **BEREND:** Laat los! Het trekt je erin!
 **HAMANI:** Dan ben jij weg!
 
 > **SPEELMOMENT:** vasthouden. *Er is maar één uitkomst, ook als de speler niet op tijd drukt. Dan doet Hamani het zelf.*
 
-*Het geluid van de rivier valt weg. Een VROUWENSTEM, dichtbij, buiten adem. Iemand in de buurt telt.*
+*Het geluid van de rivier valt weg. Een VROUWENSTEM, dichtbij, buiten adem.*
 
 **VROUWENSTEM:** ...negenendertig. Veertig. Eenenveertig. *(Een ademhaling.)* Los.
 
-*Hamani laat niet los. Het touw brandt door zijn handen. Dan is de rivier weer vlak. Berend ligt hoestend op de schuit.*
+*Hamani's mond gaat open, maar er klinkt niets. Het touw brandt door zijn handen. Dan komt het geluid terug. De rivier
+is vlak. De schuit ligt tegen de stoep, met Berend hoestend erin.*
 
-**BEREND:** Wie riep daar?
-**HAMANI:** Heb jij haar ook gehoord?
-**BEREND:** Ik hoorde jou. Je riep: "Nee."
+*Door Hamani's handpalmen loopt een dunne, lichte streep. Hij krijgt geen woord over zijn lippen. Berend tast om zich
+heen. Zijn mond blijft dicht, maar Hamani hoort zijn stem. (Deze gedachte hoor je altijd.)*
 
-*Hamani kijkt naar zijn handen. Er loopt een dunne, lichte streep door beide handpalmen. Dan hoort hij Berends stem,
-maar Berends mond beweegt niet.*
-
-**BEREND (GEDACHTE):** *Laat die jongen niet dood zijn. Laat hem alsjeblieft niet dood zijn.*
+**BEREND (GEDACHTE):** *Zeg iets, jongen. Laat hem niet dood zijn. Zeg dan toch iets.*
 **HAMANI:** Ik ben niet dood.
-**BEREND:** *(schrikt)* Dat zei ik niet.
+**BEREND:** *(voelt aan zijn eigen mond)* Dat zei ik niet.
+
+**HAMANI:** Wie riep daar?
+**BEREND:** Jij.
+**HAMANI:** Nee, die vrouw. Ze telde.
+**BEREND:** Ik hoorde alleen jou. Je riep: "Nee."
 
 *Titel: **TWEE OEVERS**.* → `Verhaal.HQ = 1`
 
@@ -100,79 +135,104 @@ maar Berends mond beweegt niet.*
 ## HQ02 - Te veel stemmen
 
 ### S-HQ02-1 - Ruis · HQ02 · 1535, Markt, ochtend
-*Hamani komt de markt op. Gedachten vallen over elkaar heen. Ondertitels in verschillende richtingen.*
+*Berend stuurt Hamani naar meester Evert. Die schrijft brieven voor anderen en vertelt nooit wat erin staat. Om Hamani's
+pols zit een eind van het nieuwe touw. Gedachten vallen over elkaar heen, met ondertitels in alle richtingen.*
 
-**VISVROUW (GEDACHTE):** *Nog drie, dan naar huis.* · **KRAMER (GEDACHTE):** *Touw dat hij niet losliet. Zou hij er
-nog meer willen?* · **DIENSTMEID (GEDACHTE):** *Mijn voeten.* · **KOSTER (GEDACHTE):** *Niet weer Münster. Niet hier.*
+**VISVROUW (GEDACHTE):** *Nog drie, dan naar huis.* · **KRAMER (GEDACHTE):** *Dat is mijn touw! Dat moet iedereen
+weten.* · **DIENSTMEID (GEDACHTE):** *Mijn voeten.* · **KOSTER (GEDACHTE):** *Eerst Münster. Nu een golf zonder wind.
+Niet hier. Alstublieft, niet hier.*
 
-**HAMANI:** Stil. Stil. Eén tegelijk.
-**DIENSTMEID:** Ik zei niets, heer.
-**HAMANI:** Nee. Jij niet. *(Grijpt zijn hoofd vast.)* Alleen jouw voeten.
+**HAMANI:** Stil. Eén tegelijk.
+**DIENSTMEID:** Ik zei niets.
+**HAMANI:** Ik hoorde iets over je voeten.
+**DIENSTMEID:** Wat is er met mijn voeten?
+
+*Ze stapt achteruit. Achter haar houdt de visvrouw op met roepen.*
 
 > **UITLEG (oefenen of als tekst lezen):** kijk één persoon aan en haal rustig adem. Alle stemmen worden zachter,
 > behalve die ene. **Doel:** één gedachte kiezen en daarna zelf stoppen.
 
 ### S-HQ02-2 - De man die vragen stelt · HQ02 · kerkplein
-*EVERT LAMBERTS veegt krijt van zijn mouw. Hij kijkt naar Hamani's handen voordat hij iets vraagt.*
+*EVERT LAMBERTS veegt krijt van zijn mouw. Hij kijkt naar Hamani's handen, maar zegt nog niets.*
 
-**EVERT:** Gij zijt de man van het touw.
-**HAMANI:** Er zijn meer mannen met touw.
-**EVERT:** Niet meer die antwoord geven voordat ik iets vraag. Dat deed u net al twee keer.
+**HAMANI:** Nee, ze doen geen pijn.
+**EVERT:** Dat had ik nog niet gevraagd. *(Trekt de schooldeur achter zich dicht.)* Praat zacht. Ik wil hier morgen nog
+lesgeven.
 
 > **KEUZE**
-> - **"Ik hoor wat mensen denken."** → `School.Vertrouwen = 1`. **EVERT:** *(stil)* "Dan zult u eerst moeten leren
->   wanneer u **niet** luistert. Dat kunnen gewone mensen ook nauwelijks."
-> - **"Ik slaap slecht sinds gisteren."** **EVERT:** "Dat is waar. Maar het is niet het hele antwoord. Kom terug als u
->   er meer van durft te zeggen."
+> - **"Ik hoor wat mensen denken."** → `School.Vertrouwen = 1`. **EVERT:** *(doet een stap achteruit)* "Ook nu?"
+>   *Hamani knikt.* "Dan moet gij eerst leren wanneer gij **niet** luistert."
+> - **"Ik slaap slecht sinds gisteren."** **EVERT:** "Dat zie ik. Maar dan geeft gij nog geen antwoord op een vraag die
+>   niemand stelt. Kom terug als gij meer durft te zeggen."
 
-**EVERT:** Zeg één ding bij uzelf voordat u naar iemand luistert: *van wie is dit?* Is het niet van u, vraag het dan
-eerst. Kunt u het niet vragen, laat het dan liggen.
-**HAMANI:** Als je geld op straat vindt, laat je dat ook niet liggen.
+**HAMANI:** Buiten de poort is het stil. Ik kan ook gewoon weggaan.
+**EVERT:** En in de volgende stad? *(Hamani zwijgt.)* Vraag u eerst af: *van wie is dit?* Is het niet van u, vraag dan
+of gij mag luisteren. Kunt gij dat niet vragen, laat het dan liggen.
+**HAMANI:** Geld op straat laat ik ook niet liggen.
 **EVERT:** Een gedachte ligt niet op straat. Die zit nog in iemands zak.
 
-> **UITLEG:** *"Kijk naar de klok."* Dat is een klein idee dat bij de koster past. *"Geef mij de sleutel"* werkt niet.
+*De KOSTER loopt langs. Hamani kijkt hem aan.*
+
+> **UITLEG (oefenen of als tekst lezen):** *"Kijk naar de klok."* Dat is een klein idee dat bij de koster past.
+> *"Geef mij de sleutel"* werkt niet.
 > **KOSTER:** "Vreemd. Ik dacht net dat ik moest opletten hoe laat het was."
+> **EVERT:** "Waart gij dat?" **HAMANI:** "Hij heeft er geen last van." **EVERT:** "Dat vroeg ik niet."
 
-*Bij de trap duwt Hamani zonder handen een losse ton aan de kant. Een KNECHT laat zijn brood vallen.*
+*Een ton rolt van de trap, op een KNECHT af. Hamani stopt hem met zijn staf of duwt hem zonder handen opzij. Na zo'n
+duw laat de knecht zijn brood vallen.*
 
-> Als iemand dit ziet: `Getuige.Hattem1535` +1.
+> Als iemand de kracht ziet: `Getuige.Hattem1535` +1.
 
 ### S-HQ02-3 - Twee knechten · HQ02 · Dijkpoort
-*GEERT en LUBBERT trekken allebei aan dezelfde stalemmer. De speler kan GV01 vermijden.*
+*Acht dagen later. Hamani heeft geoefend en de schuit helpen herstellen. Zijn tas staat ingepakt bij Berends deur. Ook
+vandaag hebben de paarden water nodig. GEERT en LUBBERT trekken aan dezelfde emmer. De speler kan GV01 vermijden.*
 
 **GEERT:** Gij hebt mijn loon opgedronken!
 **LUBBERT:** Uw loon lag naast het mijne!
-**GEERT (GEDACHTE):** *Het was zijn verjaardag. Ik wilde hem ook iets geven.*
+**GEERT (GEDACHTE):** *En ik wilde er nog wel iets voor hem van kopen.*
 
 > **KEUZE**
 > - **Vraag wat er met de buidel gebeurde.** Gerlach vindt hem in Geerts laars. **LUBBERT:** "Wie bewaart loon nu in
 >   een laars?" **GEERT:** "Iemand met twee laarzen."
 > - **Haal Gerlach erbij.** **GERLACH:** "Wie eerst stopt, krijgt de emmer. Wie het laatst stopt, gebruikt hem."
-> - **Vecht met de staf (GV01).** Bij een lage houding geeft **GEERT** op: "Klaar! Het was trouwens mijn eigen laars."
+> - **Vecht met de staf (GV01).** Bij een lage houding geeft **GEERT** op: "Klaar! Wacht... er zit iets in mijn laars."
 
 ### S-HQ02-4 - Een straat in de muur · HQ02 · Dijkpoort, binnenkant
-*Achter een steen zit een stuk glad, grijs wegdek met witte verf. Het hoort hier niet. Hamani steekt zijn hand uit. Het
-touw om zijn pols staat plotseling strak, alsof iemand er aan de andere kant aan trekt.*
+*Het touw om Hamani's pols staat plotseling strak. Het wijst naar een losse steen in de poort. Erachter zit een stuk glad,
+grijs wegdek met witte verf.*
 
 **GERLACH:** Wat is dat?
 **HAMANI:** Een stuk weg.
 **GERLACH:** In mijn muur?
 **HAMANI:** Ik denk dat het omgekeerd is.
 
+*Het touw trekt nog een keer, net als bij de golf.*
+
+**HAMANI:** Misschien is zij daar. De vrouw die telde.
+**GERLACH:** Welke vrouw? Haal uw hand daar weg.
+
+*Hamani kan de knoop om zijn pols losmaken. Hij legt zijn hand op het wegdek.*
+
 *Geluid: een motor, ver weg. Wit licht door de voegen.* → `Verhaal.HQ = 2`
 
 ## HQ03 - De weg zonder paarden
 
 ### S-HQ03-1 - Dezelfde poort · HQ03 · 21 maart 2026, Dijkpoort
-*Hamani stapt door het licht en komt onder dezelfde bogen uit, nu zonder vuurkorf. Een fietser belt. Een auto rijdt
-langs. Een JONGEN VAN NEGENTIEN filmt hem.*
+*Hamani stapt door het licht. Dezelfde bogen, maar de vuurkorf is weg. Hij legt zijn hand op een steen die daarnet nog
+een scherpe rand had. De rand is nu rond.*
 
-**HAMANI:** Een kar. Zonder paard. *(De auto is weg.)* En zonder haast om te vertellen waarom.
-**FIETSER:** Meneer, dit is een fietspad!
-**HAMANI:** Dan zijn jullie hier met veel zieken. Jullie trappen allemaal en gaan zitten.
+**HAMANI:** Gerlach?
+
+*Een auto rijdt langs. Hamani drukt zich tegen de muur en kijkt hem na.*
+
+**HAMANI:** Waar is het paard?
+**FIETSER:** *(belt)* Meneer, dit is een fietspad!
+**HAMANI:** Een wát?
+
+*De fietser is al weg. Een JONGEN VAN NEGENTIEN filmt Hamani. Aan de overkant filmt ook een jonge vrouw.*
 
 > **VEILIGE ROUTE:** volg de strepen bij het groene licht. **PERCEPTIE:** "Een lamp die 'nu mag je' zegt. Niemand groet
-> hem terug." Een MEVROUW wacht naast Hamani en loopt rustig met hem over.
+> hem terug." *Hamani knikt naar het licht.* Een MEVROUW loopt rustig met hem over.
 >
 > **KEUZE (telefoon)**
 > - **Vraag of hij stopt.** **JONGEN:** "Oké. Maar cosplay je nou of niet?" **HAMANI:** "Ik weet niet wat dat is, dus
@@ -183,43 +243,52 @@ langs. Een JONGEN VAN NEGENTIEN filmt hem.*
 ### S-HQ03-2 - De man die lantaarnpalen telt · HQ03 · dijk bij de Dijkpoort
 *Bij een klein meetkastje zit RUBEN WESTERINK op de grond. Hij ziet bleek. Hamani staat te dicht langs de weg.*
 
-**RUBEN:** Niet die kant op! Daar rijden ze tachtig! *(Trekt hem rustig de stoep op.)* Sorry. Ik dacht... Je bent
-hier niet van de evenementencommissie, hè?
+**RUBEN:** Niet die kant op! Daar rijden ze tachtig! *(Trekt hem de stoep op.)* Sorry. Hoor je bij een evenement?
 **HAMANI:** Ik kom van de veerstoep.
-**RUBEN:** Daar is het veer al heel lang weg. *(Zijn kastje tikt. Hij ziet Hamani's handen.)* Wacht. Dat signaal is
-eenenveertig seconden lang. Hoe oud is die streep?
-**HAMANI:** Negen dagen. Een vrouw telde. Tot eenenveertig.
+**RUBEN:** Daar vertrekt al heel lang geen veer meer.
 
-*Ruben gaat weer zitten, alsof zijn knieën dat besluiten.*
+*Hamani's hand strijkt langs het kastje. Het tikt. Ruben trekt het een handbreedte terug: stil. Terug tegen de lichte
+streep: getik. Hij doet het nog een keer.*
+
+**HAMANI:** Is het kapot?
+**RUBEN:** Ik hoop het. Dit signaal duurt steeds eenenveertig seconden. Hoe lang heb je die strepen al?
+**HAMANI:** Negen dagen. Een vrouw telde tot eenenveertig. Toen ademde ze in en zei: "Los."
+**RUBEN:** Welk jaar is het bij jou?
+**HAMANI:** Vijftienhonderdvijfendertig.
+
+*Ruben gaat zitten, alsof zijn knieën dat besluiten.*
 
 **RUBEN:** Hoe klonk ze?
-**HAMANI:** Moe. Maar ze wist waar ze was.
-**RUBEN:** *(lacht kort en breekt dan bijna)* Ja. Dat klinkt als Laleh. Laleh Rostami. Ze was mijn... Ze was mijn
-collega. We zijn hier samen opgegroeid.
-**HAMANI:** Was?
-**RUBEN:** Was. *(Wijst naar de dijk.)* Ons station staat daar. Ze probeerde het te stoppen. Ik heb haar niet gehoord.
+**HAMANI:** Buiten adem. Maar ze wist wat ze deed. Waar is ze? Zij moet me vertellen hoe dit ophoudt.
+**RUBEN:** *(lacht kort; zijn stem breekt)* Ja. Dat klinkt als Laleh. Laleh Rostami. We zijn samen opgegroeid. We
+werken samen. *(Kijkt naar een gebouw bij het water.)* Werkten. Ze is dood. Dat is ons station. Ze probeerde het te
+stoppen. Ik heb haar niet gehoord.
 **RUBEN (GEDACHTE):** *Lantaarnpaal één. Twee. Drie. Vier. Niet denken. Vijf.*
 
 > **KEUZE**
-> - **"Dan ben jij ook achtergebleven."** → `Ruben.Band` +1. **RUBEN:** "Dat is een beleefd woord voor wat ik ben."
+> - **"Dan ben jij ook achtergebleven."** → `Ruben.Band` +1. **RUBEN:** "Ja." *Hij schuift opzij, zodat Hamani naast hem
+>   kan zitten.*
 > - **"Wat heb je daar gedaan?"** **RUBEN:** "Gemeten. Te veel. En te hard." *Hij wrijft over zijn gezicht.*
-> - **"Help me terug."** → `Ruben.Band` +1. **RUBEN:** "Natuurlijk. Ik weet alleen nog niet waar 'terug' precies is."
+> - **"Help me terug."** → `Ruben.Band` +1. **RUBEN:** "Ja. Natuurlijk. Laat me zien waar je vandaan kwam."
 
-*Een agent komt kijken. Ruben zegt: "Hij hoort bij een historische rondleiding." Hamani: "Dat wist ik nog niet, maar
-ik vind het een goede rondleiding." De AGENT lacht en loopt door.*
+*Een AGENT komt kijken. Ruben staat op en glimlacht meteen: "Hij hoort bij een historische rondleiding." Zijn duim tikt
+langs zijn vingers: één, twee, drie, vier. De agent knikt en loopt door.*
+
+**HAMANI:** Wat is een rondleiding?
+**RUBEN:** Een smoes. *(Hij merkt dat zijn duim nog beweegt en stopt zijn hand in zijn zak.)* Een kleine.
 
 ### S-HQ03-3 - Het bord bij de dijk · HQ03 · dijk
-*Een bord met glas ervoor. Ruben leest het hardop.*
+*Avond; het anker moest rusten. Ruben schijnt met zijn telefoon op een bord met glas ervoor en leest
+hardop.*
 
 **RUBEN:** "Op deze plek stond tot 1535 een schuur. Volgens de overlevering werden hier in maart **drie mensen
 weggestuurd**. Hun namen zijn niet bewaard."
 **HAMANI:** Maart 1535. Dat is nu.
 **RUBEN:** Nee, dat was vijfhon... *(Hij stopt.)* Dat is voor jou nu.
-**HAMANI:** Wie waren die drie?
-**RUBEN:** Staat er niet. Voor de geschiedenis zijn het gewoon "drie".
-**HAMANI:** Voor hen vast niet.
+**HAMANI:** Geen namen. Maar jullie hebben er wel glas voor gezet.
+**RUBEN:** Tegen de regen.
 
-*Het anker in de poort licht op. Ruben geeft hem een papieren kaart.*
+*De eerste druppels vallen op het bord. Het anker licht op. Ruben geeft Hamani een papieren kaart.*
 
 **RUBEN:** Als je nog eens terugkomt: hier vind je me. En kijk altijd twee keer naar links.
 **HAMANI:** En rechts?
@@ -230,56 +299,91 @@ weggestuurd**. Hun namen zijn niet bewaard."
 ## HQ04 - De schuur aan de dijk
 
 ### S-HQ04-1 - Drie mensen hebben namen · HQ04 · 1535, schuur, avond
-*Regen. In de schuur zitten ALEID WESSELS, haar broer WOLTER en hun tante HILLE. Aleid houdt haar schaar vast, maar wijst
-er niet mee.*
+*Regen. Hamani komt buiten de gesloten poort uit het licht en loopt meteen naar de schuur. ALEID WESSELS houdt haar
+schaar omlaag. Achter haar zitten haar broer WOLTER en hun tante HILLE.*
 
-**ALEID:** Als gij geld komt halen: we hebben wol. Als gij ons komt halen: we hebben meer wol.
-**HAMANI:** Ik kom om namen vragen.
-**WOLTER:** Waarom?
-**HAMANI:** Omdat iemand die later vergeet.
-**HILLE:** Dan bent u te laat. Dat hebben ze in Zwaldor al gedaan. *(Steekt haar hand uit.)* Hille. Mijn nicht Aleid. Mijn neef
-Wolter, die nat is en dat van iedereen de schuld vindt.
-**ALEID:** Men noemt ons dopers. Dat zijn we niet. Maar ik ga dat niet bewijzen door te spugen op mensen die het wel zijn.
-**GERLACH:** *(bij de deur)* De poort is dicht. Om half tien. Dat weet iedereen.
-**HAMANI:** En de sleutel?
-**GERLACH:** Die is ook dicht. *(Kijkt naar Hille.)* Maar sloten zijn koude dingen. Ik niet altijd.
+**ALEID:** Blijf staan. Komt gij voor geld? Wij hebben alleen wol.
+
+*Hamani kijkt langs haar heen.*
+
+**HAMANI:** Eén, twee... drie. Hoe heten jullie?
+
+*Nu wijst de schaar wel naar hem.*
+
+**ALEID:** Dat vroeg de schrijver in Zwaldor ook. Daarna moesten wij weg.
+**HAMANI:** Ik schrijf niets op. *(Hij blijft in de regen staan.)* Ik ben Hamani. Ik werk bij Berend, op het veer.
+**HILLE:** Laat hem binnen. Ik ben Hille. Dat zijn Aleid en Wolter. Ik leer geen andere naam meer.
+
+**ALEID:** Men noemt ons dopers. Dat zijn wij niet. Maar ik ga dat niet bewijzen door te spugen op mensen die het wel
+zijn.
+**GERLACH:** *(bij de deur)* De schout heeft een brief uit Zwaldor gekregen. Vannacht loopt hij zelf de ronde.
+**HAMANI:** En andere nachten? Laat jij dan iemand binnen?
+
+*Gerlach legt zijn hand om de sleutel, zodat die niet meer rammelt.*
 
 ### S-HQ04-2 - Wat willen jullie zelf? · HQ04 · schuur
-**HAMANI:** Morgen schrijft iemand: "Drie mensen weggestuurd." Dat heb ik gelezen.
-**WOLTER:** Waar dan?
-**HAMANI:** Op een plek waar ik niet goed mag wonen. Zeg maar wat je wilt. Ik kan vragen of meehelpen.
-**HILLE:** Ik wil droog zitten. Daarna wil ik gelijk krijgen. In die volgorde.
-**WOLTER:** Over de Ielse. Vannacht. Daar hebben we neven.
-**ALEID:** Ik wil niet weer met een andere naam slapen. Als ik hier een nacht mag zitten, dan als Aleid Wessels.
-**GERLACH (GEDACHTE):** *Mijn vader liet vroeger altijd mensen binnen. Hij noemde dat geen regel. Hij noemde dat regen.*
+**HAMANI:** Er komt hier later een bord. Daarop staat dat er deze maand drie mensen zijn weggestuurd. Zonder namen.
+**ALEID:** Vertel dat niet in de stad. Ze zeggen dat er in Münster ook mannen zijn die weten wat er komt.
 
-*Komen er wachters aan, dan is GV02 te vermijden. Gerlach zegt: "De schout kijkt naar wie wegrent. Niet naar wie gewoon
-een antwoord geeft."*
+*Ze laat haar schaar zakken.*
+
+**HAMANI:** Wat willen jullie?
+**HILLE:** Ik wil droog zitten. Daarna wil ik gelijk krijgen. In die volgorde.
+
+*Ze wil haar natte schoen uittrekken. Haar vingers krijgen geen grip. Aleid knielt en doet het voor haar. Hille legt
+even haar hand op Aleids haar.*
+
+**WOLTER:** Over de Ielse. Vannacht. Dan om Zwaldor heen. Daar voorbij hebben wij neven.
+**ALEID:** En hoe heet ik daar?
+**WOLTER:** Griet, net als vorige week. Het is maar een naam.
+**ALEID:** Dan heet gij voortaan Griet.
+
+*Wolter kijkt naar de grond.*
+
+**ALEID:** Als ik hier een nacht mag zitten, dan als Aleid Wessels.
+**WOLTER:** Dan weten ze morgen wie ze moeten zoeken.
+**GERLACH (GEDACHTE):** *Vader deed gewoon open. "Het regent," zei hij dan. Meer wilde hij niet weten.*
+
+*Komen er wachters aan, dan is GV02 te vermijden. Gerlach fluistert: "Niet rennen. De schout let op wie wegrent."*
 
 ### S-HQ04-3 - Drie wegen · HQ04 · schuur of schouthuis **[DIT BLIJFT]**
-> **KEUZE 1 - Het dijkrecht.** *Gerlach vertelt van de oude gewoonte. ALERT HEGEMAN heeft zijn pen al vast.*
+*Bij keuze 1 en 2 zegt Aleid eerst ja.*
+
+> **KEUZE 1 - Het dijkrecht.** *ALERT HEGEMAN heeft zijn pen al vast.*
+> **GERLACH:** "Wie na het sluiten buiten stond, mocht tot de morgen in de schuur. Zo deed mijn vader het."
 > **ALERT:** "Gewoonte is geen wet."
 > **HILLE:** "Regen is ook geen wet, en toch word ik nat."
-> **ALERT:** "Namen. Echte namen. En als ik bezwaar krijg, zijn zij uw zorg."
-> **ALEID:** "Aleid Wessels. Schrijft u dat zo dat iemand het later ook kan lezen."
+> **ALERT:** "Liet alleen uw vader mensen toe?"
+> *Gerlach zet zijn lantaarn neer.*
+> **GERLACH:** "Nee. Ik ook."
+> **ALERT:** *(haalt een brief uit zijn mouw)* "Zwaldor wil weten of deze drie hier zijn."
+> **GERLACH:** "Beslist Zwaldor nu ook in Hadem?"
+> **ALERT:** *(vouwt de brief dicht)* "Namen. Echte namen. Gerlach, als de raad bezwaar maakt, zijn zij uw zorg."
+> **ALEID:** "Aleid Wessels. Schrijf dat zo op dat iemand het later ook kan lezen."
 > **ALERT:** *(schrijft langzaam)* "'Wie na het sluiten van de poort buiten staat, is gast tot de morgen.' Tevreden?"
-> **HILLE:** "Pas als er stro ligt."
+> **HILLE:** "Mag ik nu liggen?"
 > → `Hattem.Schuur = 1`
 
-> **KEUZE 2 - De overtocht.** *Berend wacht bij de schuit, met zijn oor naar het water.*
-> **BEREND:** "Drie mensen?"
+> **KEUZE 2 - De overtocht.** *Berend wacht bij de herstelde schuit, met zijn oor naar het water.*
+> **HAMANI:** "Je ziet geen hand voor ogen."
+> **BEREND:** "In het donker vaar ik net zo goed als overdag. Drie mensen?"
 > **ALEID:** "Drie mensen, vier manden en één tante die het roer wil."
 > **HILLE:** "Ik heb vaker mannen over water gestuurd."
 > **WOLTER:** "Wat moet er met de schuur?"
 > **GERLACH:** "Die breekt de schout morgen af, zodat hij niet hoeft te vragen wie erin sliep."
-> **ALEID:** "Dan hoeft u niet te liegen. Zeg dat wij zelf zijn gegaan, want dat is zo."
+> **ALEID:** "Dan hoeft gij niet te liegen. Zeg dat wij zelf zijn gegaan, want dat is zo." *(Tegen Hamani.)* "Als iemand
+> naar mij vraagt: hoe heet ik?" **HAMANI:** "Aleid Wessels." *Ze stapt in.*
 > → `Hattem.Schuur = 2`
 
 > **KEUZE 3 - De schout beslist** *(ook als de speler te laat is)*
-> **ALERT:** "Gij vertrekt vóór het middaguur. Geen cel en geen boete. Meer heb ik niet."
-> **ALEID:** "Dat is precies wat u hebt. Het is alleen niet genoeg."
-> **HAMANI:** "Ik had iets anders kunnen doen."
-> **ALEID:** "Ja. Onthoud dat dan. Maar gebruik ons niet om u schuldig te voelen. Wij moeten nog een heel eind lopen."
+> *ALERT HEGEMAN kijkt langs Aleid naar de weg. De brief uit Zwaldor steekt uit het boek onder zijn arm.*
+> **ALERT:** "Gij vertrekt vóór het middaguur. Geen cel en geen boete. Dan kan ik Zwaldor schrijven dat gij hier niet
+> zijt. Meer kan ik niet doen."
+> **ALEID:** "Gij kunt wel meer. Gij durft het niet."
+> **ALERT:** *(slaat zijn boek open)* "Namen."
+> **ALEID:** "Aleid Wessels. Dit zijn Wolter en Hille. Er vroeg al eerder iemand naar. Nu mag het in uw boek."
+> **HAMANI** *(alleen als hij erbij is)*: "Ik had iets anders kunnen doen."
+> **ALEID:** "Ja. Denk daar later maar over na. Wij moeten nog een heel eind lopen."
 > *Alert laat van de schuur een wachthuis maken.* → `Hattem.Schuur = 3`
 
 *Bij keuze 1 en 2 geeft Aleid Hamani een kleine weefknoop. Bij keuze 3 bindt ze die om haar eigen tas.* → `Verhaal.HQ = 4`
@@ -287,52 +391,82 @@ een antwoord geeft."*
 ## HQ05 - Twee waterstanden
 
 ### S-HQ05-1 - Twee dijken · HQ05 · dijk, 1535 en 2026 door elkaar
-*De oude, lage dijk en de nieuwe, hoge dijk duwen door elkaar. Je ziet steeds een stuk asfalt, modder of gras. Niemand
-staat stil in de tijd. BEWONERS roepen. Aan de andere kant staat Ruben.*
+*De oude, lage en de nieuwe, hoge dijk schuiven door elkaar. BEWONERS roepen. Aan de andere kant staat Ruben droog. Bij
+Hamani stijgt het water.*
 
 **BEREND:** Hamani! De dijk is hier weg! Nee, toch niet... Wat ís hier?
-**RUBEN:** *(aan de andere kant)* Kijk waar het in béíde tijden hoog is! De groene meetpaal en de oude eik!
-**BEWOONSTER MIENTJE:** Wie is die man in het droge?
-**HAMANI:** Iemand die in het water kijkt voordat hij erin stapt. Een begin.
+**RUBEN:** *(aan de andere kant)* Zoek waar het in béíde tijden hoog is! De groene meetpaal bij mij! De oude eik bij jullie!
+**BEWOONSTER MIENTJE:** Wie is die man in het droge? Daar ga ik niet achteraan!
 
-> **GV03 begint.** Help drie groepen via planken, touw en veilige punten.
+*Het water loopt over haar schoenen. Ze pakt haar rokken op.*
+
+**MIENTJE:** Welke paal?
+**RUBEN:** Wacht! Het komt en gaat! Eerst kijken, dan tellen!
+**HAMANI:** ...tien. Elf. Twaalf. Nu zak je.
+
+*Het water zakt. Een paar bewoners kijken niet naar het water, maar naar Hamani.*
+
+> **GV03 begint.** Help drie groepen via planken, touw en veilige punten. Steek over als het water zakt. Je hoeft niet
+> zelf te tellen: geluid, beeld en ondertitels geven aan wanneer het veilig is.
 > **MIENTJE:** "Eerst de oude man!" · **OUDE LAMBERT:** "Ik ben niet oud! Ik ben al lang nat!" · **WOLTER**
 > *(alleen bij `Hattem.Schuur = 1`)*: "Hier is touw! Het is van ons allemaal, zegt Hille!"
 
 ### S-HQ05-2 - Wie hielp wie? · HQ05 · dijk, na afloop
-*Het water zakt. Mensen zitten op een wal. Berend houdt Hamani stevig bij zijn mouw vast.*
+*Het water blijft laag. Mensen zitten op een wal. Berend houdt Hamani stevig bij zijn mouw vast.*
 
-**BEREND:** Je zei tegen het water: "Nu zak je." En toen zakte het.
-**HAMANI:** Ik telde alleen de golven.
-**BEREND:** Zulke dingen begin je beter niet te vertellen in een kroeg.
+**BEREND:** Je zei: "Nu zak je." En toen zakte het.
+**HAMANI:** Er zat steeds evenveel tijd tussen.
+**BEREND:** Dat hoorde ik ook. *(Zachter.)* Zij niet.
+**HAMANI:** Je mag mijn mouw loslaten.
+**BEREND:** Zo meteen. *(Hij laat niet los.)* Je tas hangt te drogen.
+**HAMANI:** Die stond bij de deur.
+**BEREND:** Dat weet ik. Ik ben er drie keer over gestruikeld.
 
 > **KEUZE**
-> - **"Ruben heeft ook geholpen."** → `Ruben.Band` +1. **RUBEN:** *(aan de andere kant)* "Zij deden het zware werk. Ik riep maar wat."
+> - **"Ruben heeft ook geholpen."** → `Ruben.Band` +1. **RUBEN:** *(aan de andere kant)* "Zij deden het zware werk. Ik
+>   stond droog."
 > - **"De mensen hier hebben elkaar geholpen."** *Mientje knikt en geeft Lambert een droge doek.*
 
 *Heeft iemand een bovennatuurlijk moment gezien, dan stijgt de passende getuigenwaarde één keer met 1.*
 
 ### S-HQ05-3 - Wat het bord nu zegt · HQ05 · 2026, schuurplek **[GEVOLG VAN S-HQ04-3]**
-*Ruben leest de plek opnieuw. Voor hem is dit altijd zo geweest. Alleen Hamani weet dat het eerst anders was.*
+*Hamani staat met Ruben bij de schuurplek. Alleen Hamani weet dat het eerst anders was.*
 
-- **`Hattem.Schuur = 1`:** *Een huis aan de dijk. WIL zet soep op tafel.* **WIL:** "Elke nacht, sinds 1535. Het
-  eerste gastenboek begint met ene Aleid Wessels. Wil je soep?" **HAMANI:** "Als het kan: de hele geschiedenis." **WIL:** "Die is heter."
-- **`Hattem.Schuur = 2`:** *Open gras, een bankje en een kopie van een brief.* **NOOR:** "Aleid heeft een brief gestuurd:
-  'Tante had het roer.' Haar weverij heeft het tot achttien... *(bladert)* Nou, héél lang gered."
-- **`Hattem.Schuur = 3`:** *Een gerestaureerd wachthuis.* **NOOR:** "In het boek van de schout staat: 'Aleid Wessels,
-  Wolter en Hille vertrokken.' Hij schreef wél hun namen op. Alleen keek er niemand naar."
+- **`Hattem.Schuur = 1`:** *Een huis aan de dijk. Op het bord staat: "Open voor wie 's nachts een slaapplek zoekt." WIL
+  zet soep op tafel.* **WIL:** "Al sinds 1535, met pauzes. Het eerste gastenboek begint met ene Aleid Wessels.
+  Nog goed te lezen." **HAMANI:** "Dat wilde ze." **WIL:** "Wat zegt u?" **HAMANI:** "Soep. Graag."
+- **`Hattem.Schuur = 2`:** *Open gras, een bankje en een bord met een kopie van een brief.* **NOOR:** "Aleid heeft een
+  brief gestuurd: 'Tante had het roer.' Haar weverij heeft het tot achttien... *(bladert)* Nou, héél lang gered." *Hamani
+  houdt de weefknoop in zijn zak vast.*
+- **`Hattem.Schuur = 3`:** *Een gerestaureerd wachthuis. Op het bord staat een bladzijde uit een oud boek.* **NOOR:**
+  "Dit schreef de schout: 'Aleid Wessels, Wolter en Hille vertrokken.' Ik zocht iets over de wacht en toen vond ik hen."
+  *Hamani volgt de drie namen met zijn vinger.*
 
 **RUBEN:** Gaat het? Je kijkt alsof dat bord veranderd is.
-**HAMANI:** Dat is het ook.
-**RUBEN:** *(verbaasd)* Nee. Dat staat er al jaren.
-**HAMANI:** Precies.
+**HAMANI:** Dat is het ook. Jij hebt me iets anders voorgelezen.
+**RUBEN:** *(verbaasd)* Nee. Dit. Het staat er al jaren.
+
+*Hamani wacht tot Ruben lacht. Dat doet hij niet.*
 
 ### S-HQ05-4 - Het tweede signaal · HQ05 · 2026, meetkastje
-**RUBEN:** Er is nog een plek. Station Zuid, bij Shekaf. Daar hadden we twaalf maart een tweede signaal. En er mist iets uit
-de machine. Een kristal, zo groot als mijn duim. Het ligt nergens.
-**HAMANI:** Misschien ligt het ergens waar jij nog niet geboren bent.
-**RUBEN:** *(kijkt hem aan)* Dat is het engste wat iemand deze week heeft gezegd. Ook het meest logische.
+*Ruben heeft de breuklijn van een kristal op ware grootte overgetrokken. Het missende stuk is zo groot als zijn duim.*
+
+**RUBEN:** Dit brak af op twaalf maart. Zonder dit krijg ik de breuk niet dicht.
+**HAMANI:** En als hij dicht is, houden de stemmen dan op?
+**RUBEN:** Dat weet ik niet. *(Zijn hand ligt stil.)* Ik heb overal gezocht. De oever, het water, onder de vloer.
+**HAMANI:** Wanneer?
+**RUBEN:** Elke dag sinds twaalf maart.
+**HAMANI:** Nee. In welk jaar heb je gezocht?
+
+*Ruben kijkt naar de natte klei op Hamani's laarzen. Hij legt zijn hand over de tekening.*
+
 **RUBEN (GEDACHTE):** *Niet in 1535. Vroeger. Ze had het. Ze had het al.*
+
+**RUBEN:** *(te snel)* Er was op twaalf maart nog een signaal. Bij Station Zuid, in de buurt van Shekaf.
+**HAMANI:** Hoe ver is dat?
+
+*Ruben verschuift de kaart op zijn scherm. Hadem verdwijnt. Hij blijft schuiven. Het touw om Hamani's pols komt langzaam
+strak te staan.*
 
 *Slot van de **verticale slice**: op de dijk en op Rubens scherm verschijnt hetzelfde signaal. "ZUID".*
 → `Verhaal.HQ = 5`
@@ -343,72 +477,85 @@ de machine. Een kristal, zo groot als mijn duim. Het ligt nergens.
 
 ## HQ06 - Vraag het eerst
 
-### S-HQ06-1 - Een gesprek met een hek ervoor · HQ06 · 1535, school bij de kerk ❓
-*KATRIJN (19) zit in een bank en telt stapels papier. EVERT legt een houten ring op tafel.*
+### S-HQ06-1 - Een gesprek met een hek ervoor · HQ06 · 1535, Latijnse school bij de kerk
+*KATRIJN (19) telt papier. EVERT legt een houten ring op tafel. Er wordt geklopt.*
 
-**EVERT:** Als ik die ring optil, stopt u. Altijd. Ook als u nog iets moois wilt horen.
-**HAMANI:** En als het belangrijk is?
-**EVERT:** Dan is stoppen ook belangrijk.
-**KATRIJN:** M-mag ik meedoen? Ik kies een g-getal. Jij mag luisteren. Eén keer. Dan weet ik of je eerlijk st-stopt.
+**KOSTER:** *(buiten)* Meester, is de man van de dijk bij u?
+**HAMANI:** *(zacht)* Ik kan hem een idee geven. Dan gaat hij weg.
+
+*Evert durft niet te antwoorden. Hij tilt de ring op.*
+
+**EVERT:** Als ik dit doe, stopt gij. Ook als het u goed uitkomt.
+
+*Hamani laat het. De voetstappen gaan verder.*
+
+**KATRIJN:** Ik kies een g-getal. Luister één keer. Dan weet ik of gij eerlijk st-stopt.
 
 > **KEUZE:** vraag vóór het luisteren: *"Weet je het zeker?"* of kijk toe. Als Katrijn meedoet, telt zij tot drie.
 > **KATRIJN (GEDACHTE, met toestemming):** *Vijf, zes, zeven.* *Evert tilt de ring op. De gedachte houdt meteen op.*
-> **KATRIJN:** "Goed. Je keek niet verder dan zeven."
+> **KATRIJN:** "Wat kwam d-daarna?" **HAMANI:** "Dat weet ik niet." **KATRIJN:** "Dat kunt gij ook zeggen als gij het
+> w-wel weet."
 
 ### S-HQ06-2 - De ander in jouw handen · HQ06 · veilige schoolkamer
 **EVERT:** Dan de moeilijke proef. Bij mij.
 **HAMANI:** Nee.
-**EVERT:** Goed dat je nee zegt. Nu zeg ik ja. Eén klein rondje door deze kamer. Katrijn telt. Als ik stop zeg, laat u los.
+**EVERT:** Liever bij mij dan bij iemand die niets weet. Leg mijn krijt ergens neer. Als ik stop zeg, laat gij los.
+**KATRIJN:** Dan kunt gij geen st-stop zeggen, meester.
+**EVERT:** *(schuift de ring naar haar toe)* Dan doet gij dat. Ja, ik wil het.
 
-> **UITLEG (oefenen of als filmpje bekijken):** Hamani stapt in Everts rol. Evert loopt langs een stoel en legt het krijt
-> neer. Hamani ziet zichzelf in de hoek staan, weerloos en met open ogen. Bij de ring keert hij terug. Een geslaagde
-> oefening geeft `Overname.Aantal` +1.
+> **UITLEG (oefenen of als filmpje bekijken):** Hamani stapt in Everts rol en ziet zichzelf weerloos staan. Alleen een
+> stoel is leeg. Daar legt hij het krijt. Bij de ring keert hij terug. Een geslaagde oefening geeft `Overname.Aantal` +1.
 
-*Evert pakt de tafelrand vast. Hij is twaalf tellen kwijt.*
+*Evert pakt de tafelrand vast. Hij is twaalf tellen kwijt. Hij ziet het krijt op de stoel.*
 
-**EVERT:** Waar is het krijt?
-**HAMANI:** Jij hebt het neergelegd.
-**EVERT:** Nee. *(Kijkt naar zijn witte vingers.)* Mijn **handen** hebben het neergelegd. Mijn vrouw overleed hier
-naast me, vijf jaar geleden. In die laatste tien tellen heb ik aan haar gedacht. Daar had ik net ook aan willen denken. Dat
-kan ik nu niet terugvragen.
-**HAMANI:** Het spijt me.
-**EVERT:** Ik gaf toestemming. Maar ik wist pas achteraf waarvoor. Onthoud dat allebei.
+**HAMANI:** Jij hebt het daar neergelegd.
+**EVERT:** Nee. Mijn **handen** hebben het neergelegd. Vijf jaar geleden stierf mijn vrouw in die stoel. Daar leg ik nooit
+iets op.
+**HAMANI:** Dat wist ik niet.
+**EVERT:** En ik was er niet om het te zeggen.
+
+*Hij reikt naar het krijt, maar raakt het niet aan.*
 
 ### S-HQ06-3 - Wat je vertelt · HQ06 · school **[DIT BLIJFT]**
-**KATRIJN:** Hij weet niet wat er gebeurde. Jij wel.
+**KATRIJN:** *(zacht)* Hij weet niet wat er gebeurde. Gij wel.
 
 > **KEUZE**
 > - **Vertel Evert precies wat je met zijn handen deed.** → `Overname.Bekend = 1`, `School.Vertrouwen` +1.
->   **EVERT:** "Dank u. Dan heb ik er tenminste een verhaal bij, ook al is het niet het mijne."
-> - **Zeg alleen dat het krijt op tafel ligt.** **KATRIJN:** "Dat is waar, maar je l-laat iets weg." *Evert knikt
->   langzaam. Je kunt er later op terugkomen.*
+>   **HAMANI:** "Het krijt viel bijna uit je linkerhand." *Evert kijkt naar die hand.* **EVERT:** "Dank u."
+> - **Zeg alleen dat het krijt op de stoel ligt.** **KATRIJN:** "Dat is waar, maar gij l-laat iets weg." *Je kunt er
+>   later op terugkomen.*
+
+*Evert zwijgt. De ring ligt op tafel. Niemand houdt Hamani tegen, maar hij luistert niet.*
 
 **HAMANI:** Als ik met iemand reis, luister ik niet. Tenzij die het zelf vraagt.
 **EVERT:** Dat is een regel.
 **HAMANI:** Nee. Dat is een belofte. Van regels heb ik meestal een omweg gevonden.
 
-*Deed de speler de overname niet als oefening, dan vertelt Evert hetzelfde verhaal na de demonstratie. `Overname.Aantal`
-verandert dan niet en de keuze gaat over eerlijk praten over de uitleg.* → `Verhaal.HQ = 6`
+*Er wordt weer geklopt. Evert doet zelf open.*
+
+*Keek de speler alleen, dan is niemand overgenomen: Katrijn legt het krijt op de stoel die Hamani kiest. Evert vertelt
+alleen van wie die was. De keuze is dan of Hamani dat kiezen toegeeft. `Overname.Aantal` blijft gelijk.* → `Verhaal.HQ = 6`
 
 ## HQ07 - De gedroogde tulp
 
 ### S-HQ07-1 - Een boek met modder · HQ07 · 2026, huis van Shokufeh
-*Bij het huis staat een fiets met een lege mand. SHOKUFEH ROSTAMI bekijkt Hamani's laarzen.*
+*SHOKUFEH ROSTAMI kijkt naar Hamani's laarzen. Op het aanrecht staan vijf pakken melk.*
 
-**SHOKUFEH:** Ruben, waarom heb je iemand uit een museum meegenomen?
-**RUBEN:** Hij hoort bij... Hij helpt met de breuk.
-**SHOKUFEH:** Dan mag hij zijn museum aan de kant zetten en zijn schoenen uitdoen. *(Tegen Hamani.)* Ik ben Lalehs moeder.
-**HAMANI:** Mijn naam is Hamani. Ik vind het erg van uw dochter.
-**SHOKUFEH:** *(bekijkt hem)* Jij zegt het tenminste tegen mij. Iedereen zegt het tegen de deur.
+**SHOKUFEH:** Schoenen uit. Ik ben Lalehs moeder.
+**HAMANI:** Ik ben Hamani. Ik vind het erg van Laleh.
+**SHOKUFEH:** Jij zegt het tenminste tegen mij. Iedereen zegt het tegen de deur. *(Pakt een bord.)* Eet eerst...
+
+*Ze zet het bord leeg op tafel.*
 
 > **KEUZE:** vertel over de vrouw die telde, of vraag om haar meer tijd te geven. Vertel je het, dan zegt Shokufeh:
 > **"Tot eenenveertig? Ze telde altijd hardop als ze bang was. Als kind al."** Anders wacht ze: "Goed. Straks dan."
 
-*Met haar toestemming legt ze Lalehs notitieboek neer. Eén rode tulp ligt plat tussen twee modderige pagina's.*
+*Hamani vraagt naar Lalehs notitieboek. Shokufeh slaat het open. Tussen twee modderige bladzijden ligt een
+rode tulp.*
 
-**SHOKUFEH:** Elk jaar drogen wij een nieuwe. Deze kwam uit mijn tuin. Dus geen grapjes over oude magie, alsjeblieft.
-**HAMANI:** Ik wilde vragen of hij nog rook.
-**SHOKUFEH:** Naar papier. Voor een tulp is dat geen slechte carrière.
+**SHOKUFEH:** Uit mijn tuin. Van vorig jaar. We drogen elk jaar een nieuwe.
+**HAMANI:** En die van dit jaar?
+**SHOKUFEH:** Die zit nog dicht.
 
 > **LALEH, NOTITIEBOEK - handgeschreven Nederlands:**
 > *"R. zegt dat een komma geen meetfout is. R. heeft ook geen gelijk over soep.*
@@ -416,95 +563,159 @@ verandert dan niet en de keuze gaat over eerlijk praten over de uitleg.* → `Ve
 > *Familieverhaal van oma, ongetoetst: 'Een man uit het natte land vertrok met de koperen hemel, in het jaar dat twee legers
 > de wegen veranderden. Of hij terugkwam, daar maken we al eeuwen ruzie over.' Grappig. Ook een hoop koper."*
 
+*Shokufeh leest het voor. Ruben kijkt naar de melk. Zijn vinger wijst de bloembladen één voor één aan.*
+
 **RUBEN:** Ik wist niet dat ze naar Shekaf wilde.
-**SHOKUFEH:** Dat staat er toch? Volgorde onzeker.
+**SHOKUFEH:** Ze wilde het zeggen. Het staat onder de melk.
 **RUBEN (GEDACHTE):** *Eén bloemblad. Twee. Drie. Ze wilde weg. Vier. Ze wilde weg zonder...*
 
 ### S-HQ07-2 - De man uit het natte land · HQ07 · 2026, keukentafel
-*Ruben legt zijn kaart naast de tekening van een koperen schijf.*
+*Achterin zit een oude reparatietekening van een koperen schijf, op ware grootte. In de open achterkant zit een grillige
+holte. Ruben pakt zijn overgetrokken breuklijn.*
 
-**RUBEN:** De splinter kwam in het verleden terecht. Iemand maakte er dit instrument omheen. En "twee legers die de wegen veranderden"...
-**SHOKUFEH:** Dat kan heel veel jaren zijn geweest.
-**RUBEN:** Maar in **1535** vochten twee legers in die streek. In 2026 is dit instrument weg. Dus we moeten het vinden
-**voordat** het verdween.
-**HAMANI:** En wie nam het volgens uw verhaal mee?
-**SHOKUFEH:** Een vreemdeling uit het natte land. Waarom?
-*Regenwater druipt nog uit Hamani's mantel. Shokufeh kijkt naar de plas.*
+> **SPEELMOMENT (met rustige stand):** leg de tekeningen op elkaar. *Elke hoek past.*
+
+**RUBEN:** Die tekening zag ik jaren geleden al. Maar deze breuklijn is pas van twaalf maart.
+**SHOKUFEH:** Hij hing al bij mijn oma in de keuken.
+**RUBEN:** *(meet het na)* Dan zat het vroeger al in die schijf. En in **1535** waren daar twee legers.
+**SHOKUFEH:** Dat kan in heel veel jaren zijn geweest.
+**RUBEN:** Ja. Maar alleen in 1535 kan Hamani zoeken.
+**SHOKUFEH:** Na die vreemdeling heeft niemand de schijf nog gezien. Dan moet je er vóór hem zijn.
+
+*Regenwater druipt uit Hamani's mantel. Shokufeh kijkt naar de plas.*
+
+**HAMANI:** Dat kan niet.
+**SHOKUFEH:** Waarom niet?
 **HAMANI:** Omdat ik denk dat ik die man nog niet ben geweest.
-**SHOKUFEH:** *(lang stil)* Als jij het wordt, kom dan terug met het hele verhaal. Niet alleen met het koper.
+**SHOKUFEH:** *(lang stil; geeft hem kopieën van beide bladzijden)* Als jij het wordt, kom dan terug met het
+hele verhaal. Niet alleen met het koper.
 
 ### S-HQ07-3 - Geen dag zonder oever · HQ07 · 1535, veerstoep **[DIT BLIJFT]**
-*Hamani heeft zijn tas om. Berend is al klaar met het veer, maar wacht.*
+*Aan de overkant roept een man. Berend zit in de schuit, maar vaart niet.*
 
 **BEREND:** Ik hoor je riemen. Je komt gedag zeggen. Dat heb je nog nooit gedaan.
-**HAMANI:** Ik moet naar het oosten. Ver weg.
+**HAMANI:** Daar roept iemand.
+**BEREND:** Links en rechts. Sinds het hoge water klinkt alles dubbel.
+
+*De man zwaait. Berend kijkt de verkeerde kant op. Hamani ziet het en zegt niets.*
+
+**BEREND:** Gerlach vaart zolang mee.
+**HAMANI:** Ik moet ver naar het oosten. Misschien kan ik dit laten ophouden.
 **BEREND:** Voor wie?
-**HAMANI:** Voor iemand die al dood is. En voor iedereen die dat nog niet is.
-**BEREND:** Dat klinkt onhandig. Dan zal het wel goed zijn. Kom je terug?
+**HAMANI:** Voor een paar mensen.
+**BEREND:** Ken ik er een van?
+**HAMANI:** Eén.
+
+*Berend vraagt niet wie.*
+
+**BEREND:** De kramer weet dat het veer niet van jou is. Ik had het eerst aan jou moeten vragen. Kom je terug?
 
 > **KEUZE**
 > - **"Ja. Dat beloof ik."** → `Hattem.Berend = 1`. **BEREND:** "Dan laat ik dit touw hangen. Jij moet later zelf maar
 >   weten of je het loshaalt."
-> - **"Ik weet het niet, maar ik wil het wel."** → `Hattem.Berend = 2`. **BEREND:** "Kijk. Daar heb ik meer aan dan aan een
->   mooie leugen. Dan zeg ik het ook zo: ik hoop het."
+> - **"Ik weet het niet, maar ik wil het wel."** → `Hattem.Berend = 2`. **BEREND:** "Daar heb ik meer aan dan aan een
+>   mooie leugen. Ik hoop het."
 
-*Berend stopt een knoop touw in Hamani's tas. Hamani kijkt deze keer wél achterom.* → `Verhaal.HQ = 7`
+*Berend stopt een knoop touw in Hamani's tas. Hamani kijkt deze keer wél achterom. Berend luistert hem na.*
+→ `Verhaal.HQ = 7`
 
 ## HQ08 - De lange weg
 
 ### S-HQ08-1 - De brief zonder adres · HQ08 · 1535, kleine havenkamer in Venetië
-*Regen op een raam. LENA, schrijfster van reisbrieven, snijdt haar pen bij. Buiten alleen het geluid van schepen.*
+*LENA schrijft brieven voor reizigers. Naast haar ligt een dichte brief waar niets op staat. Ze legt steeds haar hand
+erop.*
 
-**LENA:** Aan wie moet de brief?
+**LENA:** Aan wie?
 **HAMANI:** Aan een stad waar ik niemand ken.
-**LENA:** Dan schrijf ik: "Aan wie hem openmaakt."
-**HAMANI:** Werkt dat?
-**LENA:** Dat is bij brieven altijd zo. Wat wilt u dat diegene weet?
+**LENA:** Dus: "Aan wie hem openmaakt." Wat moet diegene weten?
 
 > **KEUZE**
-> - **"Dat ik geen geld heb, maar wel handen."** *Lena schrijft het precies zo op.*
-> - **"Dat ik iets kom lenen."** **LENA:** "Lenen. Dat horen ze vaker dan terugbrengen. Zet het er maar in."
+> - **"Dat ik geen geld heb, maar wel handen."** **LENA:** "Draag dan die kist naar het schip."
+> - **"Dat ik iets kom lenen."** **LENA:** "Wanneer brengt u het terug?" *Hij weet het niet. Ze wijst op een kist.*
+>   "Breng die vast naar het schip."
+
+**LENA:** Waar moet een antwoord heen? Zonder afzender neem ik niets aan.
+
+*Hamani kijkt naar de brief onder haar hand en raakt het touw om zijn pols aan.*
+
+**HAMANI:** Naar het veer bij Hadem. En die brief?
+**LENA:** Die is van mij.
+
+*Ze schrijft er haar eigen adres op en legt hem boven op de kist.*
+
+*Buiten klinkt een motor. Lena kijkt ook. Alleen roeiboten.*
 
 ### S-HQ08-2 - Een man met te veel details · HQ08 · 1535, khan in Aleppo
-*SALIM zit op een stapel balen en snijdt een granaatappel zo precies dat er geen pit op de grond valt.*
+*SALIM liet Hamani's brief voorlezen. Zijn ezel krijgt een gedroogde vijg.*
 
-**SALIM:** Je hebt een boekje. Dat is goed. En een verhaal. Dat is beter. Je hebt geen hoed. Dat is slecht.
-**HAMANI:** Ik heb een tas.
-**SALIM:** Niemand ziet een tas als hij zelf nog een ezel heeft. *(Wijst op een ezel.)* Dit is Zes. Vijf was sneller, maar Zes heeft geduld.
+**SALIM:** Dit is Zes. Vijf was sneller, maar Zes heeft geduld. Je brief is kort. Maak je nooit iets mee?
 **HAMANI:** Ga je naar Shekaf?
-**SALIM:** Naar mijn zus. Bij de derde berg. Of de vierde. Van onder lijken ze allemaal op de vierde.
+**SALIM:** Naar mijn zus. Bij de derde berg. Of de vierde. Van onder lijken ze allemaal op de vierde. *(Tekent een weg in
+het stof en veegt een stuk uit.)* Vorig jaar liep hij hier. Nu zit daar een leger. En daar nog een.
+
+*Hamani legt Shokufehs kopie ernaast, met zijn vinger bij "twee legers".*
 
 > **KEUZE:** reis met Salim en zijn langzame groep, of volg de snellere karavaan die hij aanraadt. Beide komen begin
-> september bij K aan. **SALIM:** "Geloof me: langzaam is niet hetzelfde als te laat. Ik heb dat vele malen bewezen."
+> september bij K aan. **SALIM:** "Langzaam is niet hetzelfde als te laat."
+>
+> *Met Salim laad je onderweg Zes. Met de snelle karavaan vertrek je eerder en blijft Salim achter. Weken later ligt er
+> warm asfalt dwars over de weg. Geen dier wil eroverheen. De snelle karavaan staat daar al stil als Salim en Zes
+> aankomen. Vanaf hier reist iedereen samen om.*
 
-*'s Avonds leren ze elkaar drie woorden, zonder hulp van de breuk: "water", "wacht" en "dank je". De bedoeling valt weg als
-Hamani een paar stappen opzij gaat. Het woord blijft.*
+*Na een paar dagen omlopen is er weinig eten. Aan het vuur vertelt Salim hoe Vijf ooit een bruiloft verstoorde.*
 
-**SALIM:** Zeg het nog eens. Zonder toveren.
-**HAMANI:** *(langzaam, vertaalde versie)* Dank je.
-**SALIM:** Slecht. Maar van jou. Dat kan niemand meer afpakken.
+**REIZIGSTER:** Gisteren at die ezel één taart. Nu zijn het er drie.
+**SALIM:** Gisteren had ik minder publiek.
+
+*De REIZIGSTER en een DRIJVER spreken een andere taal dan Salim. Toch lachen ze. De drijver schuift op. Voor Hamani is nu
+ook plaats.*
+
+> **SPEELMOMENT (met rustige stand):** haal water. *Na vijftien passen worden de ondertitels: [klanken]. Achter Hamani
+> houdt het lachen op. De speler mag heen en weer lopen. Dichtbij gaat het gesprek weer verder.*
+
+*Salim komt hem achterna.*
+
+**SALIM:** Midden in mijn verhaal verstond niemand mij meer.
+**HAMANI:** Dat komt doordat ik wegliep.
+**SALIM:** Gelukkig. Dan lag het niet aan mijn verhaal.
+
+*Salim leert hem "water", "wacht" en "dank je" uit de streek van zijn zus. Ook hij oefent nog.*
+
+> **SPEELMOMENT (met rustige stand):** ga vijftien passen uit elkaar. Luister naar een klank, kijk naar het gebaar en
+> herhaal hem. *Er zijn geen fouten met straf. Na het oefenen roept Hamani "wacht". Het klinkt te veel als "water", dus
+> Salim brengt hem water.*
+
+**HAMANI:** *(met het derde woord)* Dank je.
+**SALIM:** Slecht. Maar van jou.
+
+*Bij het vuur doet Hamani zijn tas af voordat hij gaat zitten.*
 
 ### S-HQ08-3 - Vier zakken en één honger · HQ08 · 1535, karavaanweg, nacht
-*OMAR, NIKO en SAMI staan bij de voorraad. Een lamp schijnt op hun gezichten.*
+*OMAR, NIKO en SAMI staan bij de laatste zakken eten. Niko kijkt bang naar Omar en dan naar Hamani.*
 
 **OMAR:** Wij hebben alle zakken gesjouwd. Nu zijn ze niet van ons.
-**SALIM:** Ik ken je. Jij droeg die van mij. Waar is je baas?
-**SAMI:** Waar zijn loon had moeten zijn: ver weg.
+**SALIM:** Ik ken je. Jij droeg die van mij.
+**OMAR:** Hoe heet ik?
+
+*Salim weet het niet.*
+
+**OMAR:** Omar.
+**SAMI:** Onze baas is weg. Met ons loon.
 **NIKO (GEDACHTE):** *Als die vreemde ja zegt, hoef ik niet bang te zijn voor Omar.*
 
 > **KEUZE**
-> - **Deel eten.** **NIKO:** "Dat wordt te weinig." **HAMANI:** "Voor iedereen, ja. Maar voor iedereen iets." *Ze
->   slapen bij de karavaan.*
-> - **Laat Salim licht maken en wacht samen.** **SALIM:** "Wie honger heeft, gaat zitten. Wie niets wil zeggen, mag
->   rustig nog harder snurken dan Zes." *De mannen lachen en lopen mee naar een volgende halteplaats.*
+> - **Deel eten.** **NIKO:** "Dat wordt te weinig." *Hamani breekt eerst zijn eigen brood. Ze slapen bij de karavaan.*
+> - **Laat Salim licht maken en wacht samen.** **SALIM:** "Omar, wil jij de lamp vasthouden?" *De mannen lopen
+>   mee naar de volgende halte.*
 > - **Verdedig de zakken (GV04).** *Bij overgave vraagt Salim naar hun loon. Verlies kost één zak eten.*
 
-*Beeld van een weg, lege rivieren, winteravonden die zomer worden. Geen kaart met bekende gebouwen. Aan de horizon een
-lage binnenplaats met drie hanglantaarns.*
+*Zomer. Aan de horizon ligt een lage binnenplaats.*
 
-**SALIM:** K. De Drie Lantaarns. Zullen ze hier zijn geweest?
+**SALIM:** De Drie Lantaarns.
 **HAMANI:** Er branden er twee.
-**SALIM:** Daarom vroeg ik het.
+**SALIM:** *(ziet de bergen en gaat langzamer lopen)* Zes is moe.
+
+*Zes loopt gewoon door.*
 
 → `Verhaal.HQ = 8`
 
@@ -515,16 +726,21 @@ lage binnenplaats met drie hanglantaarns.*
 ## HQ09 - De Drie Lantaarns
 
 ### S-HQ09-1 - Wie schenkt er in? · HQ09 · september 1535, poort van K
-*MAHROKH staat in de poort, met een sleutelbos en een halve emmer. HOVSEP voert een ezel.*
+*MAHROKH staat in de poort, met een sleutelbos en een halve emmer. HOVSEP telt broden. Een ezel snuffelt aan de mand.*
 
-**MAHROKH:** Twee mannen, één ezel. Wie betaalt?
-**SALIM:** De ezel heeft het meeste karakter.
-**MAHROKH:** Dan zet ik de rekening op zijn naam. *(Tegen Hamani.)* En u?
-**HAMANI:** Ik kan werken. Waar mag ik beginnen?
-**MAHROKH:** Bij het water. Daar is elke dag minder van. Kunt u een dak op zonder erdoor te zakken?
+**HOVSEP:** Tien gebakken. Acht in de mand. En hij hier was het niet. Hij laat altijd kruimels liggen.
+**MAHROKH:** Dan heb ik verkeerd geteld. *(Trekt snel de doek over de mand.)* Twee mannen, één ezel. Wie betaalt?
+**SALIM:** Is mijn zus hier?
+**MAHROKH:** In de stad. Ze liet een bericht achter. Als je bij de tweede berg bent omgedraaid, komt ze je halen.
+**SALIM:** Het was de eerste. En ik draaide weer terug.
+
+*Hamani zet zijn tas bij de poort neer.*
+
+**HAMANI:** Ik kan werken.
+**MAHROKH:** Dan begin je bij het water. Daar is elke dag minder van. Kun je een dak op zonder erdoor te zakken?
 **HOVSEP:** De vorige zei ook ja.
 **HAMANI:** Waar is hij nu?
-**HOVSEP:** Beneden. Wij allemaal. Dat is het hele punt van een dak.
+**HOVSEP:** Beneden.
 
 ### S-HQ09-2 - Een stem uit de goot · HQ09 · dak van K
 *Een vrouwenstem komt onder een dakgoot vandaan. Er steken alleen twee stevige laarzen uit. Een boog hangt aan een
@@ -532,180 +748,215 @@ spijker, buiten bereik.*
 
 **TALORA:** Vierendertig... min twee voor de mus... tweeëndertig. Nee, die mus zit er nog. Vierendertig.
 **HAMANI:** Hulp nodig?
-**TALORA:** Van iemand die kan zwijgen tot veertig.
-*Hamani wacht. Het koord trekt één keer strak.*
-**TALORA:** Nu mag je.
-**HAMANI:** Met wie praat ik?
+
 *TALORA schuift onder de goot vandaan. Er zit inkt op haar vingers, modder op haar wang en een koord tussen haar tanden. Ze
 kijkt naar zijn handen en dan naar de goot.*
+
 **TALORA:** Talora. Nee, niet naar een schip. Ook niet naar een ster. Mijn grootmoeder vond het mooi klinken. Dat is het
 hele verhaal. Pak dat uiteinde.
 **HAMANI:** Hamani.
 **TALORA:** Ook niet naar een schip?
 **HAMANI:** Voor zover ik weet niet.
-**TALORA:** Dan hebben we allebei een saaie naam. Trek.
+
+*Hij loopt met het koord weg. Na vijftien passen roept Talora iets. De ondertitel toont alleen [klanken]. Dan herkent hij
+het woord: "Wacht." Hij stopt. Ze kijkt verbaasd op.*
+
+*Hij zegt het terug. Het klinkt weer te veel als "water". Talora lacht, één mondhoek eerst, en wijst naar de waterzak bij
+zijn voeten. Dan loopt ze naar hem toe. Halverwege blijft ze staan: nu verstaat ze hem wél. Ze telt haar passen terug.*
 
 > **SPELREGEL:** *Bij Talora verschijnt geen luisterknop.* **HAMANI (in zichzelf):** "Nee. Eerst vragen."
 >
 > **KEUZE**
-> - **Volg haar meting, ook al duurt die langer.** → `Talora.Vertrouwen` +1. **TALORA:** "Een acht. Je houdt het koord
->   alsof je het al eens ergens voor nodig hebt gehad."
+> - **Volg haar meting, ook al duurt die langer.** → `Talora.Vertrouwen` +1. **TALORA:** "Een acht. Je houdt dat koord
+>   niet voor het eerst vast."
 > - **Probeer een snelle test met een emmer.** *Het water loopt over de rand, op Hovsep.* **HOVSEP:** "De goot is
->   schoon! Ik niet." **TALORA:** "Een vier. Wel een vrolijke vier."
+>   schoon! Ik niet." **TALORA:** "Een vier."
 
 ### S-HQ09-3 - Drie merktekens · HQ09 · waterbak W
 *Drie lage merktekens op de wand van W. Talora legt drie draden over haar kaart.*
 
-**TALORA:** De goot lekt, maar dat verklaart maar één vinger. Er zijn drie vingers weg. Het komt van de kloofbron bij S, niet van
-hier. En niet van de bergbron van de stad. Die heeft zeven waterdeuren en een heel eigen hoofdpijn.
+**TALORA:** Er zijn drie vingers water weg. De goot kost ons er één. De andere twee verdwijnen al bij de kloofbron. Niet bij
+de bergbron. Die is voor de stad.
 **HAMANI:** Wie mat dit hiervoor?
-**TALORA:** Nazdar. Een gids. Zij had mijn langste koord. Ze is al drie dagen niet teruggekomen uit de kloof. Daar heeft Ilyas
-zijn kamp.
+**TALORA:** Nazdar. Een gids, met mijn langste koord. Ze is drie dagen geleden de kloof in gegaan. Daar heeft Ilyas zijn
+kamp.
 **HAMANI:** Moeten we haar redden?
-**TALORA:** Nazdar? Als je dat woord tegen haar gebruikt, moet iemand jóú redden. We gaan kijken of ze hulp wil. En ik
-wil mijn koord terug. Dat tweede vind ik iets minder belangrijk, maar ik ben er wel eerlijk over.
+**TALORA:** Als je dat tegen haar zegt, moet iemand jóú redden. We vragen of ze hulp wil. En ik wil mijn koord terug.
 
 > **KEUZE:** vertel de cijfers ook aan Mahrokh en Hovsep, of eerst alleen met Talora verder rekenen. **MAHROKH:** "Als
-> ik niet weet hoeveel water er is, zeg ik tegen iedereen 'genoeg'. Dat is een dure leugen." Bij geheimhouden hoort ze het
-> de volgende dag van Salim.
+> ik niet weet hoeveel er is, geef ik gasten water dat er morgen niet is." Bij geheimhouden hoort ze het de volgende dag
+> van Salim.
 
-**TALORA:** Er staat nog iets op je gezicht. Een vraag.
-**HAMANI:** Hoe weet je dat?
-**TALORA:** Je hebt een heel duidelijk gezicht. Dat is voor een koopman een ramp, en voor een metgezel best prettig.
+**TALORA:** Je wilt weten of ik getrouwd ben.
+**HAMANI:** Ik wilde weten waar ik slaap.
+
+*Talora rolt haar kaart veel te strak op.*
+
+**TALORA:** Vraag Mahrokh. Nee, dat ben ik niet. Voor als je dat alsnog wilde weten.
 
 → `Verhaal.HQ = 9`
 
 ## HQ10 - De gids die niet wachtte
 
 ### S-HQ10-1 - Drie wegen · HQ10 · kloof en U
-*Talora tekent drie wegen in het stof. ZARA en haar zoon BARAN staan erbij. Zara kijkt naar de lucht.*
+*ZARA en haar zoon BARAN jagen geiten bij een droge bak vandaan. Talora tekent drie wegen in het stof.*
 
-**ZARA:** Vandaag is het stof. Morgen is het ruzie. Wacht je tot morgen?
-**HAMANI:** Is dat een weerbericht?
-**BARAN:** Bij ons wel.
-**TALORA:** Middenpad: snel, zichtbaar, een zes. West: langs U, zeven en een half. Oost: smal, maar mooi. Daarom kiezen
-mensen dat. Een vijf.
-**ZARA:** Nazdar heeft de hele week niet over hulp geroepen. Dus ze heeft een plan. Vraag eerst hoe dat gaat voordat
-jullie er nog één overheen gooien.
+**BARAN:** Als we er twee verkopen, hebben we voer tot de winter.
+**ZARA:** En na de winter twee geiten minder. *(Tegen Talora, die op het geitenpad staat.)* Daar
+moeten ze vanavond nog langs.
+**TALORA:** Midden is snel, maar ze zien ons. West gaat langs U. Oost is smal.
+**ZARA:** Morgen is er stof. Nazdar heeft in drie dagen niet om hulp geroepen. Ze heeft dus een plan. Vraag haar
+ernaar, of bedenk er nog een en loop haar in de weg.
 
 ### S-HQ10-2 - Een knoop door het kamp · HQ10 · uitkijk U en kamp B
-*NAZDAR zit tussen tenten. Haar voetboei hangt al los. Ze geeft met het koord het teken: twee knopen en één lus.*
+*NAZDAR zit tussen tenten. Haar voetboei hangt al los. Ze geeft met het koord het teken: twee knopen en één lus. De knopen
+zijn heel strak aangetrokken.*
 
-**TALORA:** Twee knopen: "ik heb iets gezien". Eén lus: "niet meteen komen". *(Glimlacht.)* Ze is nog boos ook. Dat is een
+**TALORA:** Twee knopen: "ik heb iets gezien". Eén lus: "niet meteen komen". Kijk hoe strak. Ze is nog boos ook. Dat is een
 goed teken.
-**HAMANI:** Ik zie geen boze knoop.
-**TALORA:** Dat zie je aan hoe strak ze hem trok.
 
 > **Mogelijke hulp van Charme (CH01):** Hamani vraagt: *"Zie jij een andere weg?"* Talora zegt uit zichzelf: "Parviz
-> zoekt gezelschap voor zijn hond. Niet om hem kwaad te doen. Hij mag altijd nee zeggen." De speler kan weigeren.
-> - **Gesprek:** *Talora kijkt rustig naar de hond en glimlacht langzaam.* "Hij luistert beter dan jij, hè?" **PARVIZ:**
->   "Hij is mijn enige nette collega." *Parviz loopt twintig passen met haar mee.* → `Talora.Reputatie` +1.
-> - **Bluf:** *Ze doet of ze de hond kent.* **PARVIZ:** "Hoe heet hij dan?" *Ze zwijgt te lang. Hij roept een tweede wacht.* →
->   `Talora.Reputatie` +1; de oostpost is iets beter bewaakt.
+> praat graag over zijn hond. Ik vraag ernaar. Als hij niet wil, kom ik terug." De speler kan weigeren.
+> - **Gesprek:** *Talora kijkt rustig naar de hond en glimlacht langzaam.* "Luistert hij naar je?" **PARVIZ:** "Als ik
+>   eten heb." *Parviz loopt twintig passen met haar mee.* → `Talora.Reputatie` +1.
+> - **Bluf:** *Ze doet of ze de hond kent.* **PARVIZ:** "Hoe heet hij dan?" *Ze zwijgt te lang. Hij roept een tweede
+>   wacht.* → `Talora.Reputatie` +1; de oostpost is iets beter bewaakt.
 > - **Geen charme:** gebruik Nazdars code, een route, betaling, gesprek, geduld of gevecht.
 
 ### S-HQ10-3 - Haar plan · HQ10 · kamp B **[DIT BLIJFT]**
-**NAZDAR:** Drie dingen: ik ben niet in nood, mijn voet slaapt en jullie staan op mijn uitgang.
-**HAMANI:** Hoe is je plan?
-**NAZDAR:** Beter nu iemand naar me luistert. Bij de wissel van de wacht ga ik weg. Wie wil betalen, praat met Ilyas. Wie
-wil sluipen, loopt achter mij. Wie wil vechten, doet dat weg van de slapende mensen.
+*Verderop staat LEVON op wacht. Hij ziet de losse boei en kijkt dan naar zijn kom.*
+
+**NAZDAR:** Hij zag hem vannacht al. Hij zweeg. Dat is nog geen hulp. En jullie staan op mijn uitgang.
+**HAMANI:** Wat is je plan?
+**NAZDAR:** Bij de wissel van de wacht ga ik weg. Wie wil betalen, praat met Ilyas. Wie wil sluipen, loopt achter mij.
+Wie wil vechten, doet dat weg van de slapende mensen.
 
 > **KEUZE**
-> - **Praten of betalen.** **ILYAS:** "Drie dagen eten voor een gids die ook nog terugpraatte." **NAZDAR:** "Ik reken dat terugpraten
->   apart." → `Nazdar.Vrij = 1`
-> - **Sluipen.** **NAZDAR:** "Jij, Hamani, ademt te hard." **HAMANI:** "Ik adem normaal!" **TALORA:** "Dan is normaal te
->   hard." → `Nazdar.Vrij = 2`
+> - **Praten of betalen.** **ILYAS:** "Drie dagen eten." *Nazdar schuift haar lege kom naar hem toe.* **NAZDAR:** "Drie
+>   dagen van mij." → `Nazdar.Vrij = 1`
+> - **Sluipen.** **NAZDAR:** "Hamani, je ademt te hard." **HAMANI:** "Ik adem normaal!" **TALORA:** "Dan
+>   is normaal te hard." → `Nazdar.Vrij = 2`
 > - **Vechten (GV05).** *Bij het terugtrekken:* **MURAD:** "We kregen geen loon! Dachten jullie dat wij hier voor de
->   bergen zaten?" **HAMANI:** "Nee. Maar Nazdar zit hier ook niet voor jullie loon." → `Nazdar.Vrij = 3`
+>   bergen zaten?" **NAZDAR:** "Ik had jouw loon niet." → `Nazdar.Vrij = 3`
 
 ### S-HQ10-4 - Alles op de kaart · HQ10 · vuurplaats bij K
-**NAZDAR:** Mijn koord. *(Geeft het aan Talora.)* Je hebt twee knopen van mij verplaatst.
-**TALORA:** Drie. Jij miste de scheur bij U.
-**NAZDAR:** Die vergat ik omdat ik gevangen zat.
-**TALORA:** Dat accepteer ik als half punt.
+**NAZDAR:** Esters kist staat bij Ilyas. Dat had ik gezien. Daarom mocht ik niet weg.
+**TALORA:** En mijn koord?
 
-*Nazdar zet haar naam zelf onder een loonafspraak met Mahrokh.*
+*Nazdar geeft het terug. Ze krijgt haar laatste knoop niet los. Haar vingers trillen. Talora herkent de strakke
+knoop van de uitkijk. Ze wil iets zeggen, maar doet dat niet. Nazdar trekt hem met haar tanden los.*
+
+**NAZDAR:** Nu is hij van jou.
+
+*Ze zet zelf haar naam onder een loonafspraak met Mahrokh.*
 
 **HAMANI:** Je was al los toen we kwamen.
 **NAZDAR:** Natuurlijk. Anders had ik nooit mijn mooiste wandeling gemist.
 **NAZDAR (GEDACHTE):** *Als ze niet waren gekomen, had ik vannacht alleen gerend. Dat hoef ik ze niet te geven. Niet
 vandaag.*
 
+> *Luistert Hamani zonder te vragen, dan ziet Nazdar het aan zijn gezicht. "Kijk niet zo naar me." Ze loopt de rest van
+> de weg voor hem uit.*
+
 → `Verhaal.HQ = 10`
 
 ## HQ11 - De kist van Ester
 
 ### S-HQ11-1 - Loon en lading · HQ11 · binnenplaats K en kamp B
-*ESTER KASHANI draait een lege sleutel rond. ILYAS zit aan de andere kant van het vuur. Naast hem PARVIN en schrijver MANSUR.*
+*ESTER KASHANI draait een lege sleutel rond. ILYAS zit aan de andere kant van het vuur, met PARVIN, MURAD en schrijver
+MANSUR. Naast Murad ligt brood uit Mahrokhs oven.*
 
 **ESTER:** In die kist zitten de namen van mijn klanten.
 **ILYAS:** En ons loon.
-**ESTER:** Dat heb ik aan mijn vennoot betaald. Hij zei dat hij jullie zou betalen.
+**ESTER:** Dat loon heb ik aan mijn vennoot betaald. Hij zei dat hij jullie zou betalen.
 **PARVIN:** Hij zei dat wij het eerst moesten **verdienen**. We hadden het toen al drie maanden verdiend.
+**MURAD:** We hadden honger. Dus haalden we eten.
+**PARVIN:** En stoffen. Heel voedzaam.
 **ILYAS (GEDACHTE):** *Als ik nu zwijg, krijgt niemand loon. Als ik praat, weet iedereen hoe lang ik al wist dat het niet
 goed was.*
+
+*Ilyas' hand ligt op het slot. Hij neemt hem niet weg.*
 
 ### S-HQ11-2 - Het mooiste handschrift van het kamp · HQ11 · kamp B
 *Mansur strijkt een papier glad. Talora kijkt niet naar de kist, maar naar zijn letters.*
 
 > **Mogelijke hulp van Charme (CH02):** Talora stelt het voor en Hamani mag nee zeggen.
-> **TALORA:** *(langzamer, warm, met een brede glimlach)* "Wie die letters schrijft, moet een geduldige hand hebben."
-> **MANSUR:** "Een mooie hand is nutteloos als niemand het loonboek leest."
-> **TALORA:** "Dan zou ik het zonde vinden als ik het niet mocht lezen. Mijn familie noemde mij naar een schip. Ook
-> niemand wilde de vracht zien, alleen de mooie zeilen."
+> **TALORA:** *(langzamer, warm, met een brede glimlach)* "Wie zulke letters schrijft, heeft een geduldige hand."
+> **MANSUR:** "Ilyas kijkt alleen of het totaal klopt."
+> **TALORA:** "Mij noemden ze naar een schip. Niemand vroeg naar de vracht, alleen naar de mooie zeilen. Mag ik de hele
+> bladzijde zien?"
 > - **Het lukt:** *Mansur wordt rood en laat het hele loonboek zien.* → `Talora.Reputatie` +1
-> - **Het lukt half, bij een te grote bluf:** *Mansur vouwt de meeste bladzijden dicht.* **MANSUR:** "Je was net niet goed genoeg,
->   maar wel aardig." → `Talora.Reputatie` +1
+> - **Het lukt half, bij een te grote bluf:** *Mansur vouwt de meeste bladzijden dicht.* **MANSUR:** "Je kijkt naar
+>   mij, maar je vinger zoekt het loon." → `Talora.Reputatie` +1
 > - **Andere route (geen charme):** Ester legt haar brief op tafel of Parvin toont haar schuldbewijs.
 >
 > *Alles bevestigt hetzelfde: de vennoot heeft hen niet betaald.*
 
-**HAMANI:** *(even later)* Dat schip... Tegen mij zei je dat je grootmoeder de naam mooi vond. **(Als CH02 niet is gebruikt,
-vertelt Nazdar dat er "minstens vijf verhalen" over Talora's naam rondgaan.)**
+**SALIM:** *(wijst naar de namen in Mansurs loonboek)* Ik schreef alleen: drie dragers. Nu weet ik er één. Omar.
+
+*Hij pakt zijn eigen lijst en streept de "drie" door.*
+
+**HAMANI:** *(even later)* Dat schip... Tegen mij zei je dat je grootmoeder de naam mooi vond. **(Als CH02 niet is
+gebruikt, vertelt Nazdar dat er "minstens vijf verhalen" over Talora's naam rondgaan.)**
 
 > **KEUZE**
-> - **"Welk verhaal is waar?"** **TALORA:** "Het saaie." **HAMANI:** "Dat zou een heel goede leugen zijn." **TALORA:**
->   *(kijkt hem recht aan)* "Ja. Dat maakt de waarheid zo onhandig."
+> - **"Welk verhaal is waar?"** **TALORA:** "Het saaie." **HAMANI:** "Dat zou een heel goede leugen zijn." **TALORA:** "Ja."
 > - **"Mooi schip."** **TALORA:** "Laten we hopen dat je beter vaart dan dat je liegt."
 > - **(Zwijgen.)** *Talora merkt het wel. Ze zegt niets.*
 
 ### S-HQ11-3 - Wat kan teruggegeven worden? · HQ11 · kampvuur **[DIT BLIJFT]**
 *Als er gevaar is, kan GV06 nodig zijn, maar die is te vermijden. Na een gevecht houdt Ilyas zijn wapen met de punt naar de
-grond.*
+grond. Daarna draait Ester het slot naar het licht.*
+
+**ESTER:** Dit zegel is gebroken en weer dichtgemaakt.
+**PARVIN:** Ilyas. Wist jij wat erin zat?
+**ILYAS:** Ja.
+**MANSUR:** Ik moest van jou alles opschrijven. Behalve dat.
+
+*Hij legt zijn pen neer. Niemand praat voor Ilyas.*
 
 **ILYAS:** Ik heb mensen laten stelen. Ik heb ze ook in leven gehouden. Vraag me niet om één van die dingen te vergeten.
-**ESTER:** Dat vraag ik niet. Ik vraag mijn kist, mijn klantnamen en betaling van wie jullie beroofden.
+**LEVON:** De reizigers wilden ook in leven blijven.
+**ESTER:** Ik wil mijn kist, mijn klantnamen en betaling van wie jullie beroofden.
 **NAZDAR:** En mijn drie dagen.
 **PARVIN:** En mijn eigen schuldpapier. Ik wil er niets nieuws op.
+**MAHROKH:** Ik heb ze brood gegeven. Ook toen Nazdar vastzat.
+
+*Nazdar schuift van haar weg. Mahrokh zoekt naar woorden, maar zegt niets.*
 
 > **KEUZE**
-> - **Werk en herstel.** *Ilyas en drie anderen gaan een proeftijd in. De getroffen karavaan beslist mee.* **ESTER:** "Ik
->   vertrouw jullie niet. Daarom schrijf ik het op." **ILYAS:** "Dat is meer dan mijn vorige baas deed." →
+> - **Werk en herstel.** *Ilyas en drie anderen gaan een proeftijd in. De getroffen karavaan beslist mee. Murad wil geen
+>   wacht meer zijn en gaat niet mee.* **ESTER:** "Ik vertrouw jullie niet. Daarom schrijf ik het op." →
 >   `Rovers.Ilyas = 1`, `Shekaf.Weg` +1 (maximum 10).
-> - **De bewoners oordelen.** **MAHROKH:** "Geen kuil. Geen zweep. We luisteren en leggen vast wat zij teruggeven." →
->   `Rovers.Ilyas = 2`.
-> - **Laat hen vertrekken met een deel van hun eten.** **ESTER:** "Dan blijf ik met mijn verlies zitten." **HAMANI:** "Ja. En
->   zij met het hunne." **ESTER:** "Zeg niet dat dat hetzelfde is." → `Rovers.Ilyas = 3`, `Shekaf.Weg` -1 (minimum 1).
+> - **De bewoners oordelen.** **MAHROKH:** "Geen kuil. Geen zweep. We leggen vast wat zij teruggeven. Ik beslis niet
+>   mee." **PARVIN:** "En wie van ons mag dan iets zeggen?" → `Rovers.Ilyas = 2`.
+> - **Laat hen vertrekken met een deel van hun eten.** **ESTER:** "Dan blijf ik met mijn verlies zitten." **HAMANI:**
+>   "Ja. En zij met het hunne." **ESTER:** "Dat is niet hetzelfde." → `Rovers.Ilyas = 3`, `Shekaf.Weg` -1 (minimum 1).
 
 ### S-HQ11-4 - Koperen hemelschijf · HQ11 · binnenplaats K
 *Ester bladert in oude rekeningen. Talora leest mee, met haar gewone, snelle stem.*
 
 **ESTER:** "Voor het repareren van één koperen hemelschijf. Eigenaar: het huis van Banafsheh." Dat is dertig jaar oud.
-**HAMANI:** Het astrolabium.
-**TALORA:** Dat krijg ik niet met die naam op mijn kaart. *(Ziet zijn gezicht.)* Jij zoekt het. Jij kwam hier **voor** dat ding.
-**HAMANI:** Ja.
-**TALORA:** Hm. Ik dacht dat ik de enige was die niet alles vertelde. Een zes.
+**HAMANI:** Dat is hem.
+**TALORA:** Jij kwam hier **voor** dat ding. Aan wie wil je het verkopen?
+**HAMANI:** Aan niemand.
+**TALORA:** Dat zegt iedereen met een goede koper. *(Leest te snel door en slaat een regel over.)* Ik vraag het morgen nog
+een keer.
 
 → `Verhaal.HQ = 11`
 
 ## HQ12 - Het oog in de rots
 
 ### S-HQ12-1 - Twee gele ogen · HQ12 · oostroute, schemering
-*Grind valt. Op een richel ligt een luipaard. Achter haar piept iets. Talora steekt haar hand op.*
+*Grind valt. Op een richel ligt een luipaard. Talora steekt haar hand op.*
 
-**TALORA:** Drie sporen. Het grote gaat heen en weer. De kleine springen over zichzelf heen. Zij heeft jongen.
-**HAMANI:** Dus ze wil dat we weggaan.
-**TALORA:** Dat kan ze heel duidelijk zeggen, zonder namen.
+**TALORA:** Ze heeft een jong.
+
+*Er piept iets links. Daarna ook rechts.*
+
+**HAMANI:** Twee.
+
+*Talora schuift zonder iets te zeggen nog een stap achteruit.*
 
 > **GV07:** wacht, loop om via de westkant of geef haar met geluid en afstand ruimte. *Als het luipaard naar de jongen gaat,
 > verdwijnt ze in het donker. Niemand raakt gewond.*
@@ -714,149 +965,184 @@ grond.*
 *Hamani en Talora staan bij een gat in de rots. Geen lichtstraal, geen schat, geen vallen. Er zit een leeg haakje naast
 krassen bij drie sterren. Menselijke resten achter een stenen rand blijven met rust.*
 
-**TALORA:** Hou je gezicht hier, kijk naar de bovenste ster. De kras moet erachter zitten.
+**TALORA:** Kijk door het gat naar de bovenste ster. De kras hoort erachter te zitten.
 **HAMANI:** Hij zit ernaast.
-**TALORA:** Meer dan een graad. Bij alle drie. Mijn oom zou zeggen dat die oude man slecht kon meten.
-**HAMANI:** En jij?
-**TALORA:** Als drie sterren dezelfde fout maken, is het geen fout. Dan zijn ze verschoven. Eén graad is ongeveer 72 jaar. Dit
-is ruim tachtig jaar oud.
+**TALORA:** Iets meer dan een graad. Bij alle drie. Dan heeft niemand slecht gemeten. De sterren zijn verschoven.
+Mijn oom rekent ongeveer zeventig jaar per graad. Dus ruim zeventig jaar geleden. Misschien ruim tachtig. Zo precies is
+mijn duim niet.
 
-> *De speler kiest drie paren van ster en kras. Lukt dat niet, dan laat Talora eerst haar methode en later de uitkomst zien.*
+*Een vierde lichtpunt komt in beeld. Het schuift in een rechte lijn langs de sterren en dooft.*
+
+**TALORA:** Zag jij die ook?
+**HAMANI:** Ja.
+**TALORA:** Sterren lopen niet weg.
+
+*Ze zoekt lang naar het punt, maar het komt niet terug.*
+
+> *De speler kiest drie paren van ster en kras. Lukt dat niet, dan laat Talora eerst haar methode en later de uitkomst zien.
+> Het bewegende punt hoort niet bij de puzzel.*
 > Onder de krassen staat iets in **Behruz' handschrift**. Talora leest het voor:
 >
 > *"Hier zag ik de afwijking. Het instrument is nu bij de waterverdelers, want boven hoort niemand wat het kost."*
 
-**HAMANI:** Geen schat?
-**TALORA:** Een briefje over verkeerd opruimen. Veel nuttiger.
+**TALORA:** Bij mijn oom.
 
 ### S-HQ12-3 - R1: De enige goede kaart · HQ12 · kloof, nacht **[R1 - DIT BLIJFT]**
 *Talora maakt geen vuur. Ze haalt **eerst haar enige goede kaart** uit de koker en legt die open tussen hen in. Er zit een
 donkere vlek over één lijn.*
 
-**TALORA:** Hier. Als je hem verliest, kan ik veertien maanden werk opnieuw doen. Als je hem aan mijn oom geeft, ook.
+**TALORA:** Als je hem verliest, kan ik veertien maanden werk opnieuw doen. Als je hem aan mijn oom geeft, ook.
 **HAMANI:** Waarom laat je hem zien?
-**TALORA:** Omdat jij gisteren dacht: "Welk verhaal krijg ik nu?" Ja, dat stond op je gezicht. Daar helpen mooie woorden niet
-tegen. Je mag zien wat mij kan schaden. Dit is zoiets.
+**TALORA:** Ik denk nog steeds dat je die schijf wilt verkopen. En jij denkt dat ik steeds een ander verhaal vertel. Dit
+kan ik niet mooier maken.
 **HAMANI:** Wat zit er onder die vlek?
-**TALORA:** Iets wat ik nog niet durf te zeggen. Dat is geen grap en ook geen verhaal voor een man bij een poort.
+**TALORA:** Iets wat ik nog niet durf te zeggen.
 
-*Stilte. Hamani legt zijn handen met de lichte strepen naast de kaart.*
+*Hamani legt zijn handen met de lichte strepen naast de kaart.*
 
-**HAMANI:** Ik hoor soms gedachten. Ik kan ideeën geven. Ik kan een volwassene een paar tellen bewegen, terwijl mijn eigen
-lichaam stil blijft staan. Ik weet niet hoe ik dat zo moet zeggen dat het goed klinkt.
-**TALORA:** Nee. Dat lukt niet. *(Ze schuift niet weg, maar haar hand ligt nu op haar kaart.)* Heb je bij mij geluisterd?
-**HAMANI:** Nooit. Ik versta alleen wat je hardop zegt, net als iedereen bij mij in de buurt. Dat komt door de breuk. Ik heb
-Evert beloofd dat ik bij reisgenoten eerst vraag.
-**TALORA:** En wat wil je nu?
+**HAMANI:** Een man in 2026 heeft een stuk uit die schijf nodig om de breuk te sluiten. Vierhonderdeenennegentig jaar na
+nu. Daar kwam ik ook al. Door de breuk hoor ik soms gedachten. Ik kan ideeën geven en dingen verplaatsen. Ik kan een
+volwassene een paar tellen bewegen, terwijl mijn eigen lichaam stilstaat.
+
+*Talora schuift niet weg, maar legt haar hand op de kaart.*
+
+**TALORA:** Heb je bij mij geluisterd?
+**HAMANI:** Nooit. Ik versta alleen wat je hardop zegt, net als anderen dicht bij mij. Dat komt ook door de breuk. Ik heb
+beloofd dat ik reisgenoten eerst vraag.
+**TALORA:** Tot dertien passen. Dat heb ik bij de goot gemeten. *(Stil.)* Een koper verzinnen was makkelijker geweest.
+Misschien zat ik ernaast. Wat wil je nu?
 **HAMANI:** Soms? Heel graag weten of ik ook maar een poort voor je ben.
-**TALORA:** *(lang stil)* Dat zou je in mijn hoofd misschien zien. Maar als je in mijn hoofd moet kijken om mij te
-geloven, geloof je mij niet. Dan geloof je alleen jezelf.
-**HAMANI:** Hoe dan?
-**TALORA:** Dat kun je alleen zien aan wat ik doe. Morgen. En daarna weer. Vervelend langzaam, ik weet het. Nu mijn kant. Je
-luistert niet. Je fluistert niets. En jij bent **nooit** in mijn lichaam. Niet om mij te redden en niet omdat je denkt dat je het
-beter weet. Als dat ooit gebeurt, houdt deze weg voor mij op.
+**TALORA:** *(lang stil)* Als je in mijn hoofd moet kijken om mij te geloven, geloof je mij niet.
+**HAMANI:** Hoe weet ik het dan?
+**TALORA:** Dat kun je alleen zien aan wat ik doe. Morgen. En daarna weer. Nu mijn grens. Je luistert niet. Je fluistert
+niets. En jij bent **nooit** in mijn lichaam. Niet om mij te redden en niet omdat je denkt dat je het beter weet. Als dat
+ooit gebeurt, houdt deze weg voor mij op.
 
 > **KEUZE**
 > - **"Nooit zonder jouw toestemming luisteren. Overnemen of influisteren helemaal nooit."** **TALORA:** "Goed.
->   En als ik ooit toestemming geef, geldt dat één keer. Zeg daarna niet dat ik het altijd goed vind."
+>   En als ik ooit toestemming geef, geldt dat één keer."
 > - **"Mag ik je één ding vragen?"** **HAMANI:** "En als je in gevaar bent?" **TALORA:** "Dan help je me met je handen.
 >   Je eigen handen." **HAMANI:** "Dat begrijp ik. Ja." *De afspraak is hetzelfde.*
 >
 > **De grens staat vast.** → `Talora.Grens = 1` · **De speler kan haar nooit negeren, ook niet met een hogere stat.**
 
-*Talora rolt haar kaart op. Dan geeft ze de koker toch aan Hamani.*
+*Talora schrijft "491" in haar werkboek. Daarachter laat ze een halve bladzijde leeg. Dan geeft ze de kaartkoker aan
+Hamani.*
 
-**TALORA:** Draag jij hem tot K.
-**HAMANI:** Waarom?
-**TALORA:** Ik ben moe. En nu hoef ik niet te doen alsof dat de enige reden is.
+**TALORA:** Draag jij hem tot K. Ik ben moe.
 
 → `Verhaal.HQ = 12`
 
 ## HQ13 - Het ding aan de spijker
 
 ### S-HQ13-1 - Daar? · HQ13 · afdak van de waterverdeler naast W
-*Een kom zinkt langzaam in een bak met water. Aan een gewone spijker hangt een gedeukte, koperen schijf. YADGAR telt.*
+*Een kom zinkt langzaam in een bak met water. Een boer wacht bij de schuif. Aan een gewone spijker hangt een gedeukte,
+koperen schijf. YADGAR telt.*
 
 **HAMANI:** Is dat... het?
-**YADGAR:** Dat is de schijf. Van 's avonds laat tot het eerste licht zeggen de sterren hoe lang een beurt duurt. Overdag
-gebruiken we de kom. Raak hem alsjeblieft niet aan.
-**TALORA:** Daar heb ik drie jaar naast gestaan. Ik dacht altijd dat die spijker sterk was.
-**NAZDAR:** Daar ben ik dus voor gevangengenomen. Voor een spijker?
-**HAMANI:** Strikt genomen voor jouw koord.
-**NAZDAR:** Ik vertel nooit meer iets aan een kaartenmaakster.
+**YADGAR:** *(houdt een vinger op tot de kom zinkt; de boer trekt de schuif dicht)* Nu mag je praten. Overdag gebruiken we
+de kom. 's Nachts die schijf. Raak hem alsjeblieft niet aan.
+**TALORA:** Daar heb ik drie jaar naast gestaan.
+**NAZDAR:** Daar heb ik weleens mijn jas overheen gehangen.
 
-*YADGAR kijkt Talora aan. Een zacht, beleefd marktgezicht verschijnt. Dan zet ze het weer af.*
+*Yadgar kijkt naar Nazdar. Daarna kijkt hij naar Talora. Haar zachte, beleefde marktgezicht verschijnt. Dan zet ze
+het weer af.*
 
-**TALORA:** Oom, ik kan zeggen dat Ester het heeft gestuurd. Dat zou het makkelijk maken. Maar ik heb zelf in haar kist naar de rekening
-gekeken, en Hamani wil de schijf lenen. Daar is nog meer over te vertellen.
-**YADGAR:** Dat maakt het niet makkelijk.
-**TALORA:** Nee. Maar u kunt nu wel nee zeggen tegen iets wat waar is.
+**TALORA:** Oom, het zou makkelijker zijn als Ester dit had gevraagd. Maar ik las de rekening uit haar kist. En Hamani wil
+de schijf lenen.
+**YADGAR:** Nee.
+**TALORA:** U weet nog niet waarom.
+**YADGAR:** Ik weet wie er vannacht water krijgt. Vraag eerst Banafsheh. En daarna Maryam.
 
 ### S-HQ13-2 - Behruz had een slecht humeur · HQ13 · huis van Banafsheh
-*BANAFSHEH (71) steekt een paar droge takken in een pot. Haar zoon ROSTAM zet een koperen kan neer. Onder een glazen schaal
-ligt een droge tulp van dit voorjaar.*
+*Het is dag. Yadgar heeft de schijf op een doek gelegd en blijft ernaast staan. BANAFSHEH (71) steekt droge takken in een
+pot. Haar zoon ROSTAM poetst een kan. In een open doosje ligt een droge tulp van dit voorjaar.*
 
 **BANAFSHEH:** Iedereen vraagt of Behruz wijs was. Hij was niet wijs. Hij was nauwkeurig. Dat is veel vermoeiender.
-**HAMANI:** Hebt u hem gekend?
-**BANAFSHEH:** Ik was tien. Ik mocht zijn lamp vasthouden en op geen enkel haar gaan zitten. Hij vond iets gloeiends in de rots. Later
-deed de schijf soms dingen die niet klopten. De kom liep twee keer vol of een minuut was ineens weg. Hij kon het niet sturen. Niemand hier kan dat.
-**ROSTAM:** En toen dacht iedereen dat **hij** het had gemaakt. Mijn opa heeft de rand gesmeed. Van hem kwam geen verhaal.
-**BANAFSHEH:** Daarom staat op de rand geen vloek. Lees maar voor, Talora.
+**HAMANI:** Heb je hem gekend?
+**BANAFSHEH:** Ik was tien. Ik mocht zijn lamp vasthouden, als ik hem niet te veel bewoog. Hij vond iets gloeiends in de
+rots. Later liep de kom soms twee keer vol, of was een halve beurt ineens weg. Hij kon het niet sturen. Niemand hier kan
+dat.
+**ROSTAM:** Iedereen vertelt over Behruz. Mijn opa smeedde de rand. Van hem kent niemand een verhaal.
+
+*Hamani legt Shokufehs kopie ernaast. Op de dichte achterkant loopt een oude reparatielijn. De scheve hoek staat ook op de
+tekening.*
+
+**ROSTAM:** Die hoek is van ons.
+**BANAFSHEH:** Lees de woorden ernaast, Talora.
 **TALORA:** *"Meld de afwijking. Wat jij verzwijgt, komt bij een ander terecht."*
 
-*Niemand zegt iets. Talora trekt haar vinger van de krassen.*
+*Talora trekt haar vinger van de krassen.*
 
-**HAMANI:** Als ik het niet meeneem naar mijn andere kant, wordt de breuk steeds groter. Ik weet niet of ik het terug kan brengen. Het zit erin.
-**BANAFSHEH:** Dan neem je **geen** schat mee. Je leent iets dat vannacht werkt. Wat krijgt vannacht zijn plaats?
+**HAMANI:** Zonder het stuk dat erin zit, kunnen we de breuk niet sluiten. Hij wordt steeds groter. Misschien kan ik de
+schijf niet terugbrengen.
+**BANAFSHEH:** *(tegen de schijf)* Dan kun jij vannacht niet werken. *(Tegen Hamani.)* Wat doet dan zijn werk?
 
 > **KEUZE**
 > - **Een gewoon koperen meetinstrument van ROSTAM en smid SIRVARD.** **ROSTAM:** "Eindelijk iets nieuws met **onze**
->   naam erop." **SIRVARD:** "Voor een normale prijs. En voor rust in mijn werkplaats." → `Astrolabium.Vervanging = 1`
-> - **Een sterrentabel van YUSOF met Yadgars kom.** **YUSOF:** "Ik schrijf het twee keer. Papier valt altijd op het natste
->   moment in het water." → `Astrolabium.Vervanging = 2`
+>   naam erop." **SIRVARD:** "Voor een normale prijs. En jij blijft uit mijn werkplaats." → `Astrolabium.Vervanging = 1`
+> - **Een sterrentabel van YUSOF met Yadgars kom.** **YUSOF:** "Ik schrijf hem twee keer. De eerste wordt altijd nat." →
+>   `Astrolabium.Vervanging = 2`
 
 ### S-HQ13-3 - Een nacht zonder koper · HQ13 · afdak bij W, nacht
-*Maryam staat klaar bij haar veldbeurt. Yadgar, Rostam, Sirvard, Yusof en de buren vergelijken de nieuwe methode. Alleen
-gewone sterren, het koperwerk of de kom.*
+*MARYAM staat klaar voor haar veldbeurt. Ze heeft die dag al gewerkt en kan haar ogen bijna niet openhouden. Yadgar,
+Rostam, Sirvard, Yusof en de buren vergelijken de nieuwe methode. Ze gebruiken alleen gewone sterren, het koperwerk of
+de kom. Yadgar reikt uit gewoonte naar de lege spijker.*
 
-**MARYAM:** Als dit misgaat, krijgt **mijn** veld geen water. Niet zijn mooie idee.
+**MARYAM:** Als dit misgaat, krijgt **mijn** veld geen water.
 **HAMANI:** Vertel me waar ik moet staan.
-**MARYAM:** Uit het licht. En zeg mij wanneer **jij** iets fout ziet.
+**MARYAM:** Uit het licht. En zeg het als **jij** iets fout ziet.
 
 > *Fout bij de nachttest: Maryam en Yadgar geven iedereen zijn eerlijke beurt terug. De test gaat door met hulp.*
 
-**YADGAR:** De beurt klopt. Geen grote afwijking.
-**BANAFSHEH:** Geef hem de schijf te leen. *(Tegen Hamani.)* Niet mijn instrument. Niet jouw instrument. Het is van de nachtbeurten. Breng het **verhaal** terug. Ook als je de vorm niet terugbrengt.
+**BUURMAN:** Als het klopt, ben ik na Maryam.
+**MARYAM:** Je was gisteren al na mij. En je hebt mijn emmer nog.
+
+*Iedereen wacht tot de laatste telling.*
+
+**YADGAR:** De beurt klopt. Maryam?
+**MARYAM:** Vannacht wel. In de winter sta ik hier weer. Is hij dan terug?
+
+*Hamani kan geen ja zeggen. Hij haalt Berends knoop uit zijn tas en legt die voor haar neer.*
+
+**HAMANI:** Deze moet ook terug naar waar hij vandaan komt.
+
+*Maryam hangt het touw aan de lege spijker.*
+
+**BANAFSHEH:** Dan leen je hem. Van de nachtbeurten, niet van mij. Breng het **verhaal** terug. Ook als je de schijf niet
+terugbrengt.
 
 > **KEUZE**
 > - **"Dat beloof ik."** → `Banafsheh.Belofte = 1`, `Astrolabium.Houder = 1`
-> - **"Ik weet niet of ik terugkom."** *Yusof wordt als onafhankelijke getuige gevraagd.* **YUSOF:** "Dan brengt iemand het
->   verhaal. Als je het aan mij vertelt, kan ik het ook opschrijven." → `Banafsheh.Belofte = 1`, `Astrolabium.Houder = 1`
+> - **"Ik weet niet of ik terugkom."** *Yusof wordt als onafhankelijke getuige gevraagd.* **YUSOF:** "Vertel het dan
+>   aan mij als het lukt. Ik schrijf het op." → `Banafsheh.Belofte = 1`, `Astrolabium.Houder = 1`
 
 ### S-HQ13-4 - Acht tellen weg · HQ13 · kleine, veilige binnenplaats **[VERTROUWENSMOMENT - DIT BLIJFT]**
 *Hamani draait aan de koperen ring. De splinter wordt warm. Er rolt een lege kom van tafel.*
 
-> **UITLEG (oefenen of bekijken):** draai hooguit ~8 tellen terug en houd de kom op tafel. Alleen Hamani weet wat er
+> **UITLEG (oefenen of bekijken):** draai terug (hooguit ~30 tellen) en houd de kom op tafel. Alleen Hamani weet wat er
 > gebeurde. **Na de oefening gaat zijn hand van de ring.** Het gesprek hieronder draait nooit terug.
 
 **TALORA:** Waarom hou jij opeens de kom vast?
-**HAMANI:** Hij viel. Ik heb het teruggedraaid. Je zei: "Nee!" en je liep tegen de tafel.
-**TALORA:** Dat weet ik niet meer.
-**HAMANI:** Jij niet. Ik wel.
-**TALORA:** *(langzaam)* Dat betekent dat jij een avond met mij kan hebben die ik niet heb gehad. Je kunt iets van mij
-weten dat ik je nooit vertelde. Je kunt liegen over die acht tellen. Het klinkt klein. Dat is het niet.
+**HAMANI:** Hij viel. Ik heb het teruggedraaid. Je zei: "Nee!"
+**TALORA:** Dat weet ik niet meer. Wat deed ik nog meer?
 
 > **KEUZE**
-> - **"Dat wil ik niet. Help me dit op te schrijven."** → `Talora.Draaiboek = 1`, `Talora.Vertrouwen` +1
-> - **"Er is verder niets gebeurd."** *Ze kijkt naar zijn hand.* **TALORA:** "Je pakte de
->   kom al vast voordat hij rolde, en je kijkt naar mijn heup. Acht tellen en nu al een leugen?"
->   → `Talora.Vertrouwen` -1 (minimum 0). **HAMANI:** "Het spijt me. Je stootte tegen de tafel. Ik wilde je niet bang maken."
->   *Ze maken alsnog de afspraak.* → `Talora.Draaiboek = 1`
+> - **"Je stootte je heup. Help me dit op te schrijven."** *Talora drukt op haar heup. Die doet geen pijn. Daar schrikt ze
+>   juist van.* → `Talora.Draaiboek = 1`, `Talora.Vertrouwen` +1
+> - **"Er is verder niets gebeurd."** **TALORA:** "Je hield de kom al vast voordat hij rolde. En nu kijk je naar mijn
+>   heup." → `Talora.Vertrouwen` -1 (minimum 0). **HAMANI:** "Het spijt me. Je stootte tegen de tafel." *Talora drukt op
+>   haar heup. Ze voelt niets. Ze maken alsnog de afspraak.* → `Talora.Draaiboek = 1`
 
-**TALORA:** We noemen het een draaiboek. Na een terugdraai die mij raakt, vertel je alles. Ik kies of ik het opschrijf. Geen
-geheimpje uit zo'n gewiste avond gebruiken om mij over te halen. Ook niet als je denkt dat je gelijk hebt.
-**HAMANI:** En als ik geen terugdraai wil gebruiken?
-**TALORA:** Dan schrijf ik: "Er was een gewone dag." Dat worden mijn lievelingsbladzijden.
+**TALORA:** Dan is je verhaal over de schijf waar. Ik had het mis. *(Kijkt naar de ring.)* En jij kunt een hele
+avond met mij hebben die ik nooit heb gehad.
+
+*Hamani schuift het astrolabium verder weg. Ze slaat haar werkboek open.*
+
+**TALORA:** We maken een draaiboek. Na een terugdraai die mij raakt, vertel je alles. Ik kies of ik het opschrijf. En je
+gebruikt niets uit zo'n avond om mij over te halen.
+**HAMANI:** En als ik niets terugdraai?
+**TALORA:** Dan schrijf ik: "Er was een gewone dag."
 
 *Ze zet haar hand onder de afspraak. Dan schuift ze de pen naar Hamani. Zonder betekenisvolle aanraking, zonder muziek.*
 → `Verhaal.HQ = 13`
@@ -864,18 +1150,32 @@ geheimpje uit zo'n gewiste avond gebruiken om mij over te halen. Ook niet als je
 ## HQ14 - Wie het water toekomt
 
 ### S-HQ14-1 - Een geldkist met twee problemen · HQ14 · K
-*YADGAR, MARYAM, HASAN, DARYUSH en ABDOLKARIM staan om een kaart. MIRZA TALEB legt een loonlijst neer.*
+> **EERST ZIEN (speelbaar, volgorde vrij; zonder losse plekken vertellen de mensen dit in K):**
+> 1. **Wie water mist:** *MARYAM giet een halve emmer over een rij uien. De volgende rij blijft droog. HASAN luistert
+>    bij de qanat.* **HASAN:** "Hij verzakt." **MARYAM:** "Die rij was voor deze winter."
+> 2. **Wie loon mist:** *Bij de poort staan vier haken voor wachters. Er hangt nog één mantel. MIRZA TALEB geeft
+>    zijn broer zijn eigen brood. De broer trekt zijn riem twee gaten strakker en loopt naar zijn paard.* **TALEB:** "Hij
+>    heeft al drie maanden geen loon gehad."
 
-**MARYAM:** De qanat verzakt. Zonder herstel hebben de velden straks te weinig water.
-**TALEB:** En zonder loon heeft de weg straks geen wachters. Mijn broer is een van hen. Hij heeft al drie maanden
-niets gekregen. U mag zeggen dat mijn oplossing fout is. Niet dat mijn probleem niet bestaat.
-**MAHROKH:** U wilt geld uit de waqf-kas. Dat is niet uw geld.
-**TALEB:** Nee. Daarom vroeg ik eerst om een lening. *(Kijkt weg.)* Daarna ging ik iets anders overwegen.
+*Binnen ligt een papier met een zegel bij de waqf-kas. MAHROKH houdt de kas dicht.*
+
+**MAHROKH:** Volgens dit papier mag u bij het geld voor de qanat.
+**TALEB:** De emir wil een bewaakte weg, maar stuurt geen geld. Sinds de legers op de weg zitten, komt er ook minder tol
+binnen. Zonder wachters komen er straks geen karavanen. Waar betaalt u uw qanat dan van?
 **TALEB (GEDACHTE):** *Als de akte zegt wat ik nodig heb, hoeft mijn broer vannacht niet op een paard te stappen.*
-**ABDOLKARIM:** Een goed doel maakt van een verzonnen zegel geen echt recht.
-**YUSOF:** *(zacht)* Ik heb dat zegel gezien. Het was nog nat.
+**ABDOLKARIM:** Wie stond erbij toen dit zegel werd gezet?
 
-*Daryush leunt op zijn stok. Hasan kijkt naar de donkere vlek op Talora's kaart.*
+*YUSOF verstopt zijn vinger vol inkt. Taleb kijkt hem smekend aan.*
+
+**YUSOF:** *(zacht)* Ik. Het was nog nat.
+**TALEB:** Ik vroeg eerst om een lening.
+**ABDOLKARIM:** Morgen leggen we samen vast waar dit geld heen gaat en wie recht heeft op veldwater. Tot dan blijft alles in
+de schrijfkist.
+
+*Taleb kijkt net te lang naar de kist.*
+
+*Maryam en Taleb vertrekken. Talora zet een kom soep voor DARYUSH neer. Hij leunt op zijn stok en eet niet. Hasan kijkt
+naar de donkere vlek op Talora's kaart.*
 
 **HASAN:** Die lijn loopt verkeerd.
 **TALORA:** Dat weet ik.
@@ -888,100 +1188,105 @@ niets gekregen. U mag zeggen dat mijn oplossing fout is. Niet dat mijn probleem 
 *Een man met een nette map kijkt vanaf de overkant: SOHRAB, vroeger klerk. Talora ziet hem en wordt stil.*
 
 **HAMANI:** Ken je hem?
-**TALORA:** Sohrab. Twee jaar geleden moest ik in een archief zijn. Hij was eenzaam en trots op een lijst die niemand
-las. Ik gaf hem één middag het gevoel dat ik voor **hem** terugkwam. Ik kreeg mijn lijst. Hij verloor zijn werk.
-**HAMANI:** Je zei dat je alleen doet wat mensen toch al willen.
-**TALORA:** Dat dacht ik. Het klonk heel volwassen. *(Ze trekt haar sjerp strak.)* Vannacht weet hij misschien wanneer
-Talebs mannen de papieren verplaatsen. Ik kan het opnieuw doen.
+**TALORA:** Sohrab. Twee jaar geleden wilde ik een lijst uit een archief. Hij was eenzaam. Ik deed een middag alsof ik voor
+**hem** terugkwam. Ik kreeg de lijst. Hij verloor zijn werk.
+
+*Ze trekt haar sjerp strak.*
+
+**TALORA:** Misschien weet hij wanneer Talebs mannen de papieren verplaatsen. Ik kan het opnieuw doen.
 **HAMANI:** Wil je dat?
-**TALORA:** Een deel van mij wil weten of ik het nog kan. Dat is geen goede reden, maar wel een eerlijke.
+**TALORA:** Ik wil weten of ik het nog kan. Ik wou dat ik een betere reden had.
 
-> **Als Hamani jaloers of boos reageert** *(keuze)*: **HAMANI:** "Keek je zo ook naar mij?" **TALORA:** "Nee. En ik ga
-> niet de hele nacht bewijzen dat ik niet lieg. Je vraagt niet of ik veilig ben. Je vraagt of ik van jou ben."
-> **HAMANI:** "Dat was niet mooi." **TALORA:** "Nee. Maar nu heb je het tenminste hardop gezegd."
+> **Als Hamani jaloers of boos reageert** *(keuze)*: **HAMANI:** "Keek je zo ook naar mij?" **TALORA:** "Nee. En dat ga ik
+> niet de hele nacht bewijzen." *Ze kijkt weg.* "Vraag het nog eens als je niet boos bent." *Hamani vraagt het niet.*
 >
-> **Als Hamani niet jaloers is** *(keuze)*: **HAMANI:** "Wat denkt hij dat je hem geeft?" **TALORA:** "Dat is precies de
-> goede vraag. En precies de vraag waar ik die middag omheen liep."
+> **Als Hamani niet jaloers is** *(keuze)*: **HAMANI:** "Wat denkt hij dat je hem geeft?" *Talora kijkt naar Sohrab.*
+> **TALORA:** "Dat heb ik hem toen niet gevraagd."
 
-**TALORA:** Maar jij mag ook antwoorden. Als jij iemand overneemt, wat denkt **hij** dan achteraf?
+**TALORA:** Als jij iemand overneemt, wat denkt **hij** dan achteraf?
 
-> **Als `Overname.Aantal` hoger is dan 0:** **HAMANI:** "Dat hij even stond te dromen. Of dat hij gek wordt."
-> **Als `Overname.Aantal` 0 is:** **HAMANI:** "Dat ik het nooit heb gedaan, maakt me nog niet beter. Ik kan het wel."
+> **Als `Overname.Aantal` hoger is dan 0:** **HAMANI:** "Dat er een stuk van hem weg is."
+> **Als `Overname.Aantal` 0 is:** **HAMANI:** "Dat heb ik nog nooit hoeven vragen. Maar ik kan het wel."
 
 **TALORA:** Jij pakt iemands handen af. Ik laat hem zijn eigen handen gebruiken.
 **HAMANI:** Maar je laat hem hopen op iets wat niet komt.
 **TALORA:** En jij laat hem denken dat er niets is gebeurd.
+
 *Stilte.*
-**HAMANI:** Is het hetzelfde?
-**TALORA:** Nee. Bij mij kan hij nog nee zeggen, als ik dat tenminste hoor. Bij jou niet. Jij gaat verder. Maar ik heb ook niet
-altijd geluisterd naar een nee. Dat maakt mij niet de goede van ons twee.
-**HAMANI:** Meld de afwijking.
-**TALORA:** Allebei. Vooraf zeggen we wat we gaan doen. Achteraf melden we wie er iets van heeft gemerkt. En jij "gebruikt"
-mijn marktgezicht niet. **Ik** kies of ik ga.
-**HAMANI:** En jij vraagt me nooit om iemand over te nemen omdat het sneller is.
-**TALORA:** Dat wilde ik morgen net doen. *(Hij kijkt geschrokken.)* Dat was een grap. Een drie.
+
+**TALORA:** Bij mij kan hij nog nee zeggen. Bij jou niet.
+**HAMANI:** Zei Sohrab weleens nee?
+
+*Talora kijkt naar de man aan de overkant. Ze weet het niet. Ze loopt naar de trap, maar komt terug.*
+
+**TALORA:** Vooraf zeggen we wat we gaan doen. Achteraf vertellen we wie er iets van merkte. Allebei, in het draaiboek. Over
+mijn marktgezicht beslis **ik**.
+**HAMANI:** En vraag mij niet om iemand over te nemen omdat dat sneller is.
+**TALORA:** Goed. Ik heb nog geen antwoord over Sohrab.
 
 > **Daarna, voor de schrijfkist:** Talora kan **zelf** CH03 aanbieden. De speler mag haar vragen het niet te doen.
-> - **Ja (CH03):** ze prijst Sohrabs oude archief en vraagt wanneer "belangrijke mannen" langskomen. **SOHRAB:** "Aan het eind
->   van de tweede wacht." *Dan zakt zijn glimlach.* "Je vroeg het vroeger precies zo." → `Charme.Sohrab = 1`,
+> - **Ja (CH03):** ze prijst Sohrabs oude archief en vraagt wanneer "belangrijke mannen" langskomen. **SOHRAB:** "Aan het
+>   eind van de tweede wacht." *Dan zakt zijn glimlach.* "Je vroeg het vroeger precies zo." → `Charme.Sohrab = 1`,
 >   `Talora.Reputatie` +1
 > - **Nee:** Yusof geeft zijn rooster, of de bewoners houden de wacht.
 
 ### S-HQ14-3 - Toghans vraag · HQ14 · binnenhof K
 *TOGHAN staat rechtop, met de matte lans naast zich. Talebs mannen zijn verdwenen, of GV08 is net gebeurd.*
 
-**TOGHAN:** Ik verdedig een bevel. Geen gerucht.
+**TOGHAN:** Ik kreeg een bevel met dit zegel. Als het vals is, wil ik bewijs zien. Geen gerucht.
 
 > **Mogelijke hulp van Charme (CH04):** **TALORA:** *(met haar marktgezicht)* "Een man als u wil toch niet dat een haastige
-> schrijver op zijn naam stempelt?" **TOGHAN:** *(vriendelijk)* "Dat was bijna een compliment. Bewaar het. Breng mij
-> liever bewijs." *Talora knikt. Ze is niet gekwetst; ze is verrast.* → `Talora.Reputatie` +1
+> schrijver op zijn naam stempelt?" **TOGHAN:** *(vriendelijk)* "Nee. Daarom vroeg ik om bewijs." *Talora knikt. Ze is
+> niet gekwetst; ze is verrast.* → `Talora.Reputatie` +1
 > **Andere route:** de drie keuzes hieronder werken allemaal zonder charme.
 >
 > **KEUZE**
-> - **Toon Yusofs getuigenis over het natte zegel.** **TOGHAN:** "Dat kan ik naast het bevel leggen. Ik sta achter
->   wat echt is." → `Toghan.Kant = 1`
-> - **Vraag alleen of hij neutraal wil blijven.** **TOGHAN:** "Ik zeg niets wat ik niet weet. Dat moet genoeg zijn." →
->   `Toghan.Kant = 2`
-> - **Neem de uitdaging aan (GV09).** *De Naslaglans geeft een tweede tik op dezelfde plek.* **TOGHAN:** "U leerde kijken waar
->   de vorige slag was. Geen mens, alleen een lans die traag is. Ik vertrek. Vertel Taleb dat ik geen vals zegel bewaak." →
+> - **Toon Yusofs getuigenis over het natte zegel.** **TOGHAN:** "Dat leg ik naast het bevel. Dan bewaak ik de
+>   echte akte. Mijn bevelhebber zal vragen waarom." → `Toghan.Kant = 1`
+> - **Vraag alleen of hij neutraal wil blijven.** **TOGHAN:** "Dan kies ik geen kant. Reken morgen dan ook niet op
+>   mij." → `Toghan.Kant = 2`
+> - **Neem de uitdaging aan (GV09).** *De Naslaglans geeft een tweede tik op dezelfde plek.* **TOGHAN:** "U leerde waar u
+>   niet moest blijven staan. Zeg Taleb dat ik geen vals zegel bewaak." *Hij vertrekt zonder zijn bevel uit te voeren.* →
 >   `Toghan.Kant = 3`
 
 ### S-HQ14-4 - Een fout met een naam · HQ14 · open bijeenkomst in K **[DIT BLIJFT]**
-**ABDOLKARIM:** Voordat iemand kiest, wil ik horen wie deze kaart maakte, en waar de vlek vandaan komt.
+**ABDOLKARIM:** Wie maakte deze kaart? En waar komt die vlek vandaan?
 
 > **Vóór de bijeenkomst** mag Hamani haar zonder onderbreken haar woorden laten oefenen: `Talora.Vertrouwen` +1. Hij mag ook
 > zeggen dat hij buiten blijft. **De speler kan haar geheim niet onthullen.**
 >
 > **Als `Talora.Vertrouwen` minstens 2 is:** Talora schuift haar kaart onder ieders licht.
-> **TALORA:** "Die vlek is van mij. Twee jaar geleden heb ik het verval verkeerd gemeten. Door mij ging Daryush in die schacht.
-> Hasan zei dat de lijn niet klopte. Ik zei niets. Hij kreeg de schuld." *(Ze telt: "Vier stenen. Vijf. Zes.")* "Sorry. Ik tel
-> als ik bang ben. Hasan, u hebt mij niet mijn kaart gekost. Ik heb uw werk gekost."
-> **HASAN:** "Ik wil geen excuus dat mooier klinkt dan mijn naam op de ploeglijst."
-> **TALORA:** "Dan schrijf ik uw naam nu op. Als de ploeg dat wil."
+> **TALORA:** "Die vlek is van mij. Twee jaar geleden heb ik het verval verkeerd gemeten. Door mij ging Daryush in die
+> schacht. Hasan zei dat de lijn niet klopte. Ik zei niets. Hij kreeg de schuld." *(Ze telt: "Vier stenen. Vijf.
+> Zes.")* "Door mij... Hasan, u bent uw werk kwijtgeraakt."
+> **HASAN:** "Dat weet ik. Zet mijn naam terug op de ploeglijst."
+> **TALORA:** "Als de ploeg dat ook wil, schrijf ik hem nu op."
 > **DARYUSH:** "Ik wist dat je iets verborg. Ik haatte het dat je me soep bleef brengen in plaats van dit te zeggen." →
 > `Talora.Getuigenis = 1`
 >
-> **Anders:** **TALORA:** "Mijn kaart klopt voor wat we vandaag nodig hebben. Er zit een fout in de oude route. Die ga ik later
-> zelf uitleggen." **HASAN:** "Doe dat." *Deze waarheid komt in HQ21.*
+> **Anders:** **TALORA:** "Mijn kaart klopt voor wat we vandaag nodig hebben. Er zit een fout in de oude route. Die ga ik
+> later zelf uitleggen." **HASAN:** "Doe dat." *Daryush schuift zijn kom soep van haar weg. Deze waarheid komt in HQ21.*
 
 ### S-HQ14-5 - De akte · HQ14 · open bijeenkomst in K **[DIT BLIJFT]**
-*Iedereen kijkt naar de akte. Wie hulp nodig heeft bij de 20 fels, krijgt die eerst. Niemand bepaalt de waterdeuren van de stad.*
+*Iedereen kijkt naar de akte. Wie hulp nodig heeft bij de 20 fels, krijgt die eerst. Niemand bepaalt de waterdeuren van de
+stad.*
 
-> **KEUZE - 3: herstel met getuigen en twee kopieën.** **ABDOLKARIM:** "Eén kopie bij mij." **ESTER:** "De andere bij mij. Als
-> hij kwijtraakt, hebben we twee verschillende mensen om boos op te zijn." **MARYAM:** "En onze namen staan er al op."
-> → `Shekaf.Akte = 3`, `Shekaf.WaqfKas` -20, `Shekaf.Water` +2 (max. 10)
+> **KEUZE - 3: herstel met getuigen en twee kopieën.** **ABDOLKARIM:** "Eén kopie bij mij." **ESTER:** "De andere bij mij."
+> *Yusof schrijft zijn naam als getuige. Taleb neemt zijn werkpen terug.* **TALEB:** "Voor mij schrijf je niet meer. En mijn
+> broer rijdt vannacht weer zonder loon." → `Shekaf.Akte = 3`, `Shekaf.WaqfKas` -20, `Shekaf.Water` +2 (max. 10)
 
-> **KEUZE - 2: herstel zonder kopie.** **MARYAM:** "Eerst water." **YUSOF:** "En later papier?" *Niemand geeft meteen
-> antwoord.* **YADGAR:** "Later is een lang woord." → `Shekaf.Akte = 2`, `Shekaf.WaqfKas` -20, `Shekaf.Water` +2 (max. 10)
+> **KEUZE - 2: herstel zonder kopie.** **MARYAM:** "Eerst water." **YUSOF:** "En als dit papier kwijtraakt?" *Niemand
+> geeft antwoord. Buiten rijdt Talebs broer weg met een lege voerzak.* → `Shekaf.Akte = 2`, `Shekaf.WaqfKas` -20,
+> `Shekaf.Water` +2 (max. 10)
 
-> **KEUZE - 1: een lening met toestemming.** **MARYAM:** "Elke vijf fels terug. En op een dag krijgt onze qanat die wél." **TALEB:**
-> "Dank u. Mijn broer krijgt deze week eten." **HASAN:** "Zet dat erbij. En ook wat wij vandaag geven." →
-> `Shekaf.Akte = 1`, `Shekaf.WaqfKas` -20, `Shekaf.TolKas` +20
+> **KEUZE - 1: een lening met toestemming.** *De beheerder en de betrokken buren tekenen.* **MARYAM:** "Elke keer vijf fels
+> terug. Voor de qanat." *Taleb geeft zijn broer een vol brood. Hasan legt zijn houweel terug. Maryam trekt de droge
+> rij uien eruit.* → `Shekaf.Akte = 1`, `Shekaf.WaqfKas` -20, `Shekaf.TolKas` +20
 
-> **KEUZE - 0: vervals of verstop de akte.** *Taleb geeft Hamani acht munten, die hij laat liggen of oppakt.* **TALORA:** "Er
-> stonden namen onder. Jij hebt ze eruit gehaald." **HAMANI:** "Het garnizoen..." **TALORA:** "Krijgt nu geld. Dat snap ik. Wie
-> krijgt later de rekening? Dat weten we nu niet. Precies daarom heb je papier."
-> → `Shekaf.Akte = 0`, `Shekaf.WaqfKas` -20, `Shekaf.Weg` -1 (min. 1), Hamani krijgt 8 fels
+> **KEUZE - 0: vervals of verstop de akte.** *Taleb geeft Hamani acht munten, die hij laat liggen of oppakt. Talebs broer
+> krijgt te eten. Yusof durft Maryam niet aan te kijken.* **HAMANI:** "De wachters krijgen nu eten." **TALORA:** "Ja. Lees
+> jij Maryam dan voor waar haar naam staat." *Op die plek staat niets meer.* → `Shekaf.Akte = 0`, `Shekaf.WaqfKas` -20,
+> `Shekaf.Weg` -1 (min. 1), Hamani krijgt 8 fels
 
 *Als de speler niet kiest, zegt Abdolkarim: "Dan herstellen we eerst wat stuk is." Dat is akte 2.* → `Verhaal.HQ = 14`
 
@@ -991,34 +1296,52 @@ mijn marktgezicht niet. **Ik** kies of ik ga.
 *Yadgar geeft Talora een stapel oude metingen. Er staan grote strepen door de fout gemeten cijfers.*
 
 **YADGAR:** Mijn metingen. Ook de foute. Jij maakte er een kaart van, Talora. Ik zette mijn naam eronder.
-**TALORA:** *(stil)* Dat noemde u altijd voorzichtigheid.
-**YADGAR:** Ja. En toen werd voorzichtig een ander woord voor mijn naam. *(Geeft haar de papieren.)* Vandaag is dat te laat. Maar
-niet onmogelijk.
+**TALORA:** Dat noemde u altijd voorzichtigheid.
+**YADGAR:** Ja. En toen werd voorzichtig een ander woord voor mijn naam. *(Geeft haar de papieren.)* Wil jij morgen de
+nachtbeurt leiden? Onder jouw naam?
+
+*Talora houdt de papieren met beide handen vast.*
+
+**TALORA:** Ja.
+
+*In de bak draaien ringen van steen en kabel boven het water. Even weerspiegelt het water een verlichte kamer die er niet
+is. Yadgar kijkt om waar dat licht vandaan komt.*
 
 > **GV10 begint.** *Talora maakt één verkeerde schuifstand.*
-> **TALORA:** "Links. Nee, niet links. Ik zag de terugslag te laat. Rechts. Fout gemeld." **YADGAR:** "Dank je."
-> *De speler kan schuiven met handen, Talora's of Yadgars hulp, of duwen. De drie stromen worden rustig. De Stroomnaad
-> valt uiteen; K's drinkwater blijft schoon.*
+> **TALORA:** "Links. Nee... rechts. Dat was mijn fout." **YADGAR:** "Dank je."
+> *Yadgar staat te ver weg om verstaan te worden. Hamani herkent zijn "wacht" en "water". Gebaren, lampen en geluid
+> geven hetzelfde aan. De speler kan schuiven met handen, Talora's of Yadgars hulp, of duwen. De drie stromen worden
+> rustig. De Stroomnaad valt uiteen; K's drinkwater blijft schoon. Bij W staat het water weer twee vingers hoger.*
 
 ### S-HQ15-2 - De handregel · HQ15 · poort van K, schemering **[DIT BLIJFT]**
-*Hamani heeft het astrolabium. Een dunne lijn licht op tussen zijn hand en de poort. Talora houdt een gewoon stuk touw vast.*
+*Hamani heeft het astrolabium. Een dunne lijn licht op tussen zijn hand en de poort. Talora houdt een gewoon stuk touw vast.
+Yadgar en Daryush staan bij haar.*
 
-**TALORA:** Op mijn kaart loopt een lijn van S naar hier. Daarna is er geen lijn. Dan is er 491 jaar niets. Wie maakt er nou zo'n kaart?
-**HAMANI:** Iemand die kan stoppen.
-**TALORA:** Dat was een goede zet. En geen goed antwoord. *(Houdt het touw omhoog.)* Ik wil mee. Niet om op jou te passen en
-niet omdat jij op mij moet passen. Ik wil zien wat die afwijking met mijn kaart doet.
-**HAMANI:** Ik weet niet hoe het daar voor je is.
-**TALORA:** Goed. Zeg dat nog eens als we aan de andere kant staan. Dan hebben we tenminste één waarheid.
+**TALORA:** Ik ga mee. Ik heb ja gezegd op de nachtbeurt, maar daar ben ik dan niet.
+**YADGAR:** Dan moet mijn naam weer onder de lijst.
 
-> **Oefening:** allebei één uiteinde vasthouden. *De lijn wacht.* **TALORA:** "Ik hou vast. Dat is geen ja." **HAMANI:** "En als je
-> loslaat?" **TALORA:** "Dan is dat nee, ook al heb ik net ja gezegd."
+*Talora slikt. Ze knikt.*
+
+**DARYUSH:** Wie zit er morgen bij me aan tafel?
+**TALORA:** Ik kom terug.
+**DARYUSH:** Dat vroeg ik niet.
+
+*Ze heeft geen antwoord. Daryush loopt weg. Zij gaat hem niet achterna. Yadgar neemt de beurtlijst mee en gaat ook.*
+
+**HAMANI:** Je hoeft niet mee.
+**TALORA:** Dat weet ik. *(Laat de halflege bladzijde met "491" zien.)* Hier houdt mijn kaart op. Ik wil weten waar het
+water daarna heen gaat. Vraag me niet of het dit waard is.
+**HAMANI:** Ik weet ook niet hoe het daar voor je is.
+
+> **Oefening:** allebei één uiteinde vasthouden. *De lijn wacht.* **TALORA:** "Ik hou vast. Dat is geen ja." **HAMANI:**
+> "En als je loslaat?" **TALORA:** "Dan is dat nee, ook al heb ik net ja gezegd."
 
 **HAMANI:** Ga je mee?
 **TALORA:** Ja. En jij?
 **HAMANI:** Ja.
 
-*Pas als beiden hardop ja hebben gezegd, opent de poort. Kiest Talora eerst om nog een nacht te wachten, dan praat ze met Banafsheh
-en Yadgar. De volgende ochtend zegt ze zelf opnieuw ja. Ze stappen samen over, zonder elkaar te trekken.*
+*Pas als beiden hardop ja hebben gezegd, opent de poort. Kiest Talora eerst om nog een nacht te wachten, dan praat ze met
+Banafsheh en Yadgar. De volgende ochtend zegt ze zelf opnieuw ja. Ze stappen samen over, zonder elkaar te trekken.*
 
 → `Verhaal.HQ = 15`
 
@@ -1029,58 +1352,69 @@ en Yadgar. De volgende ochtend zegt ze zelf opnieuw ja. Ze stappen samen over, z
 ## HQ16 - Dezelfde poort
 
 ### S-HQ16-1 - Wie woont er stroomafwaarts? · HQ16 · oktober 2026, K en W
-*Dezelfde poort, nu met een winkel, een kraan en een bord. Talora draait de kraan open, kijkt en draait hem weer dicht.*
+*Dezelfde poort, nu met een winkel, een kraan en een bord. Talora draait de kraan open en weer dicht.*
 
 **HAMANI:** Gaat het?
-**TALORA:** Iemand duwt hier water omhoog zonder dat ik hem zie. Wie woont er stroomafwaarts?
-**SEPIDEH:** *(kruipt met een tang onder de leiding vandaan)* Eindelijk! Dat vraagt nooit iemand. Iedereen vraagt naar wifi.
+**TALORA:** Ik heb mijn nachtbeurt gemist. En hier vraagt niemand wiens beurt het is. *(Ze slaat haar werkboek open. Bovenaan
+staat nog 491.)* Iemand duwt dit water omhoog zonder dat ik hem zie. Wie woont er stroomafwaarts?
+**SEPIDEH:** *(kruipt met een tang onder de leiding vandaan)* Eindelijk iemand die dat vraagt. De rest vraagt naar wifi.
 **TALORA:** Is dat ook water?
-**SEPIDEH:** Nee. Daar krijg je alleen ruzie van, dus je kunt het wel vergelijken. *(Veegt haar hand af.)* Sepideh. Ik doe de pompen.
+**SEPIDEH:** Nee. Maar je krijgt er net zo goed ruzie over. Sepideh. Ik doe de pompen.
 **TALORA:** Talora. Ik doe de vragen.
-**SEPIDEH:** Dan krijg je hier minder betaald dan ik, en dat is moeilijk.
 
-*Op een satellietkaart wijst Talora naar een rij stippen.*
+*Op Sepidehs tablet staat een satellietkaart. Talora wijst naar een rij stippen.*
 
-**TALORA:** Daar zijn mijn schachten. Jullie hebben de putten geteld, maar niet de mensen die er water uit krijgen.
+**TALORA:** Daar zijn mijn schachten. Jullie hebben de putten geteld, maar niet de mensen die er water uit krijgen. Wie
+tekende dit?
+**SEPIDEH:** Een satelliet. Een machine die om de aarde draait.
+
+*Talora kijkt omhoog. Dan zet ze een streep onder een oude regel in haar werkboek.*
 
 ### S-HQ16-2 - Wat de akte werd · HQ16 · 2026, W en velden **[GEVOLG VAN S-HQ14-5]**
-- **`Shekaf.Akte = 3`:** *Er groeien bomen langs een smalle stroom.* **OMID:** "Onze buurt kan de afspraken laten zien. Daarna
-  begint de echte ruzie: wie is er deze week aan de beurt?" **TALORA:** "Dat is een goede ruzie. De namen staan er nog."
+- **`Shekaf.Akte = 3`:** *Er groeien bomen langs een smalle stroom.* **OMID:** "Onze buurt
+  kan de afspraken laten zien. Daarna begint de echte ruzie: wie is er deze week aan de beurt?" **TALORA:** "Dat is een
+  goede ruzie. De namen staan er nog."
 - **`Shekaf.Akte = 2`:** *Een dun stroompje en twee advocaten in de schaduw.* **SEPIDEH:** "Er is water. Alleen geen kopie die
   zegt voor wie." **TALORA:** "Dus hebben we Yusof eerst geloofd, toen gebruikt, en daarna niet meer gevraagd."
 - **`Shekaf.Akte = 1`:** *De karavanserai is netjes bewaard, de velden zijn droog.* **OMID:** "De lening is een paar keer
-  terugbetaald. Toen niet meer. Nu praten de mensen over een nieuw begin."
+  terugbetaald. Toen niet meer. Nu praten de mensen over een nieuw begin. Het praten gaat goed. Het begin nog niet."
 - **`Shekaf.Akte = 0`:** *Een leeg kader in de vitrine: "Herkomst onbekend."* **OMID:** "Er is een kopie opgedoken bij een
   handelaar. Zonder herkomst kan ons dorp er weinig mee." **TALORA:** "Niet onbekend. Verzwegen."
 
 ### S-HQ16-3 - Acht seconden te kort · HQ16 · 2026, steiger bij K
-*RUBEN komt aan met een rugzak. Hij is mager geworden. Hij slaat zijn armen om Hamani heen en laat meteen weer los.*
+*RUBEN komt aan met een rugzak en een nieuwe kist. Hij is mager geworden. Hij slaat zijn armen om Hamani heen en laat
+meteen weer los.*
 
-**RUBEN:** Sorry. Ik knuffel nooit mensen uit 1535. Niet als vast beleid, in elk geval. Je leeft nog.
+**RUBEN:** Sorry. Je leeft nog.
 **HAMANI:** Jij ook.
 **RUBEN:** Meestal. *(Ziet Talora.)* En jij bent?
 **TALORA:** Iemand die terugpraat. Talora.
 **RUBEN:** Dan mis ik Laleh nu al een beetje minder. Nee. Dat klonk verkeerd. Meer. Ik mis haar meer.
+**SEPIDEH:** *(tikt op de kist)* Waar is de pakbon?
+**RUBEN:** Onderweg. Net als ik.
 
-*OMID test een steiger. Er kraakt een plank.*
+*Op de kist zit alleen een koerierssticker: TIJN. OMID test een steiger. Er kraakt een plank.*
 
 > **KEUZE**
-> - **Red Omid zonder terugdraaien:** *Hamani of Sepideh roept; Omid springt naar een onderste plank.* Het astrolabium reageert
->   uit zichzelf op het gevaar, maar er wordt niet teruggedraaid. Rubens scherm meet **een korte sprong**.
-> - **Draai het ongeluk terug:** *De steiger breekt. De speler draait hooguit acht tellen terug en redt Omid op tijd.* Niemand anders
->   weet er nog van, maar Rubens meting begint acht seconden te vroeg. *Zag iemand of een camera Hamani's kracht vooraf? Dan geldt
->   de getuigenregel.*
+> - **Red Omid zonder terugdraaien:** *Hamani of Sepideh roept; Omid springt naar een onderste plank.* Of Hamani neemt Omid
+>   even over; daarna kijkt Omid lang naar zijn knieën. Het astrolabium reageert uit
+>   zichzelf op het gevaar, maar er wordt niet teruggedraaid. Rubens scherm meet **een korte sprong**.
+> - **Draai het ongeluk terug:** *De steiger breekt. De speler draait terug (hooguit dertig tellen) en redt Omid op tijd. Bij
+>   deze val is dat ongeveer acht tellen.* Niemand anders weet er nog van, maar station Zuid mist precies die acht seconden.
+>   *Zag iemand of een camera Hamani's kracht vooraf? Dan geldt de getuigenregel.*
 > - **Als je te laat bent:** *Omid valt op een lagere vloer en krijgt verzorging. Hij sterft niet.* Zelfs dan klopt Rubens meting niet.
 
-**RUBEN:** *(staart naar zijn scherm)* Dat kan niet. Acht seconden. Deed jij dat?
-**HAMANI:** Ik kan een klein stukje terugdraaien. Alleen ik weet het achteraf.
+**RUBEN:** *(staart naar zijn scherm, dat aan station Zuid hangt)* Dat kan niet. Hier springt de tijd. Deed jij dat?
+**HAMANI:** Ik kan een stukje terugdraaien. Hooguit een halve minuut. Alleen ik weet het achteraf.
 
 > *Liegen mag, maar Rubens meting is dan nog steeds vreemd. Talora hoort later van Hamani de waarheid. Een leugen hier
 > verlaagt haar vertrouwen niet nog een keer.*
 
-**RUBEN:** Alleen jij. En alleen maar acht. *(Hij lacht te luid.)* Geen idee waarom ik nu al bij acht ben. Eh... mooi. Goed.
-Pauze.
-**RUBEN (GEDACHTE):** *Acht. Acht is genoeg om te weten dat het kan. Eén tegel. Twee tegels. Drie.*
+**RUBEN:** Alleen jij. Een halve minuut. *(Hij lacht te luid. Zijn duim tikt de tegels van de steiger af.)* Eh... mooi.
+Goed. Pauze.
+**RUBEN (GEDACHTE):** *Dertig. Dertig is genoeg om te weten dat het kan. Eén tegel. Twee tegels. Drie.*
+
+> *Luistert Hamani zonder te vragen, dan ziet Ruben hem kijken. "Wat?" Hij gaat aan de andere kant van de steiger staan.*
 
 ### S-HQ16-4 - R3: Een getal zonder antwoord · HQ16 · 2026, dak van K, avond **[R3 - DIT BLIJFT]**
 *De hele stad is verlicht. Talora maakt een aantekening met een balpen. Hamani zit ernaast. Het astrolabium ligt op een
@@ -1111,22 +1445,27 @@ doek, buiten bereik.*
 ## HQ17 - Vier opnames
 
 ### S-HQ17-1 - Koffie, maar dan met modder · HQ17 · 2026, kloof en U
-*SEPIDEH zoekt vier kastjes met data van 12 maart. HANA komt met haar pick-up aan.*
+*SEPIDEH zoekt de kastjes van Lalehs meetnet. In de kloof hangen er twee met Lalehs veldopnames van vorig najaar. HANA
+komt met haar pick-up aan.*
 
 **HANA:** Route één is geblokkeerd. Route twee ook, maar door jouw bestelbus, Sepideh.
 **SEPIDEH:** Dat heet nuttig parkeren.
 **HANA:** Dat heet mijn overgrootmoeders pad.
 **TALORA:** Zara liep anders. *(Wijst.)* Als je bij die rots links gaat...
 **HANA:** Die is in 1984 ingestort. Maar ik vind het fijn dat je meedenkt.
-**TALORA:** Dank je. Een tien. *(Tegen Hamani.)* Iemand heeft een betere kaart dan ik. Ik had dat eerder moeten leren.
+**TALORA:** Dank je. *(Tegen Hamani.)* Iemand heeft een betere kaart dan ik. Ik had dat eerder moeten leren.
 
-> **OPNAME 1 - LALEH:** *"Opname één. Het is kwart over zes, ik heb koffie met modder en ik ben heel gelukkig. Dat eerste was
-> misschien ook gewoon thee. Als onze kaart goed is, kan een dorp zelf zien wat er onder hen gebeurt. Niet pas nadat een
-> bedrijf het heeft gekocht. Ruben, als jij dit transcribeert: zet geen komma achter 'gelukkig'. Laat het dóórlopen."*
+*Hamani loopt met Sepideh vooruit naar het eerste kastje. Na dertien passen verstaan Talora en Hana elkaar nog maar half.
+Talora roept hem iets na. Hamani hoort alleen: "Wacht."*
+
+> **OPNAME 1 - LALEH:** *"Opname één, negen oktober, de kloof bij Shekaf. Het is kwart over zes, ik heb koffie met modder
+> en ik ben heel gelukkig. Dat eerste was misschien ook gewoon thee. Als onze kaart goed is, kan een dorp zelf zien wat er
+> onder hen gebeurt. Niet pas nadat een bedrijf het heeft gekocht. Ruben, als jij dit transcribeert: zet geen komma achter
+> 'gelukkig'. Laat het dóórlopen."*
 >
-> **OPNAME 2 - LALEH:** *"Opname twee. Drie mensen vroegen vandaag of de data geheim moet blijven. Nee. Openbaar
-> maken is geen knop op de laatste dag. Je moet het vanaf het begin zo bouwen. Mijn bazen knikten. Dat is bijna hetzelfde als
-> niet luisteren, maar dan met broodjes."*
+> **OPNAME 2 - LALEH:** *"Opname twee, de dag erna. Drie mensen vroegen vandaag of de data geheim moet blijven. Nee.
+> Openbaar maken is geen knop op de laatste dag. Je moet het vanaf het begin zo bouwen. Mijn bazen knikten. Dat is bijna
+> hetzelfde als niet luisteren, maar dan met broodjes."*
 
 *Ruben lacht bij "broodjes", met natte ogen.*
 
@@ -1134,18 +1473,25 @@ doek, buiten bereik.*
 **RUBEN:** Ze corrigeert me. Dat waren bij ons twee verschillende talen.
 
 ### S-HQ17-2 - Een stilte die geen stilte is · HQ17 · 2026, kamp B
-*Na GV11 ligt een kastje open. Ruben draait aan de laptop. Hij doet een stuk sneller dan de rest.*
+*Na GV11 ligt het kastje van station Zuid open. Het station in Hadem stuurde op 12 maart alles vanzelf hierheen; de tijden
+zijn die van Hadem. Ruben werkt aan de laptop, naast Tijns open kist. Zijn telefoon licht op: "M.V.: rest na levering."*
 
 > **OPNAME 3, GEKNIPT - LALEH:** *"Opname drie. Derde melding van vandaag: als we nog een stap omhoog gaan, **[geluid
 > weg]** ...en dan gaan we naar huis. Echt. Iemand moet de katten eten geven."*
 >
-> **OPNAME 4 - LALEH:** *"Opname vier, 18.41 uur. Scheiding begint. Eén, twee... **[eenenveertig seconden ontbreken]** ...los."*
+> **OPNAME 4 - LALEH:** *"Opname vier, 18.41 uur. Scheiding begint. Eén..." **[ruis; de klok loopt 38
+> seconden door]** "...negenendertig. Veertig. Eenenveertig." (Een ademhaling.) "Los."*
 > *Daarna alleen ruis. Hamani herkent de stem van het veer.*
 
 **TALORA:** De ene stilte klinkt als een schaar. De andere is een gat in de opname.
 **RUBEN:** De apparatuur was beschadigd.
 **TALORA:** Dat zeg je over **allebei**.
+
+*Ruben telt op zijn vingers. Bij opname drie houdt hij zijn linkerhand stil.*
+
 **RUBEN (GEDACHTE):** *Vijf bladeren. Acht knopen in dat koord. Twaalf... Niet op die derde letten.*
+
+> *Luistert Hamani zonder te vragen, dan klapt Ruben de laptop half dicht. "Kijk naar het scherm. Niet naar mij."*
 
 > **KEUZE**
 > - **Vraag Ruben direct:** **RUBEN:** "Ik herinner me dat stuk niet." *Zijn linkerhand ligt op de knop van opname drie.*
@@ -1153,8 +1499,8 @@ doek, buiten bereik.*
 
 **SEPIDEH:** Mijn sensor gaf op 12 maart alarm. Ik dacht dat hij stuk was. Ik heb hem gereset.
 **RUBEN:** Jij kon het niet weten.
-**SEPIDEH:** Dat zeg ik ook tegen mezelf. En toch zet ik het in het rapport. *(Tegen Hamani.)* Anders blijft er een gat dat niemand
-iets kost, behalve de volgende.
+**SEPIDEH:** Dat zeg ik ook tegen mezelf. En toch zet ik het in het rapport. *(Ze steekt een stick in haar station.)* Dat
+bewaart alles ruw. Ik maak een kopie.
 
 *Help je de opname met Ruben te herstellen? → `Ruben.Band` +1. Laat Hamani Talora haar meetplan uitleggen voor de
 volgende proef? → `Talora.Vertrouwen` +1. Liegt hij over eerdere metingen? → `Talora.Vertrouwen` -1 (minimum 0).*
@@ -1207,6 +1553,9 @@ vraagt later nooit of dit nu altijd mag.
 18.41 uur.
 **HAMANI:** Dat is het moment van Laleh.
 **RUBEN:** Als je alleen kon kijken... *(Hij stopt. Talora kijkt hem aan.)* Laat maar. Moe. Ik zeg rare dingen.
+
+*Zijn verbonden hand tikt op de grond, in zevens.*
+
 **RUBEN (GEDACHTE):** *Zeven. Veertien. Eenentwintig. Eerst haar, dan... achtentwintig. Niet nu.*
 **TALORA:** Wat zou er voor jou veranderen, als het kon?
 **RUBEN:** Niets wat ik kan bewijzen. *(Te snel.)* Goedenacht.
@@ -1224,6 +1573,10 @@ als het lab.** Het astrolabium zit in zijn foedraal.*
 **RUBEN:** Wat bedoel je?
 **HAMANI:** Je zei gisteren: "Als je alleen kon kijken." Daarna stopte je.
 **RUBEN (GEDACHTE):** *Eén bloem. Twee bloemen. Drie. Hij weet het. Nee, hij weet het niet. Eerst haar. Dan mag iedereen mij haten.*
+
+> *Heeft Hamani eerder zonder vragen naar hem geluisterd, dan zegt Ruben eerst: "Je hoeft niet in mijn hoofd te kijken. Ik
+> zeg het je zelf." Daarna liegt hij toch.*
+
 **RUBEN:** Ik mis haar, Hamani. Dat is geen plan. Dat is gewoon mijn hele dag. Geef je me die ene nacht?
 
 > **KEUZE [DIT BLIJFT]**
@@ -1232,7 +1585,8 @@ als het lab.** Het astrolabium zit in zijn foedraal.*
 >   `Astrolabium.Gegeven = 2`. Als iedereen slaapt, wisselt hij het foedraal.
 
 ### S-HQ19-2 - De brief die te netjes klopte · HQ19 · 2026, kamp B, ochtend
-*Het foedraal ligt er nog. Leeg. Daarin zit een brief.*
+*Het foedraal ligt er nog. Leeg. Daarin zit een brief. Rubens bus is weg. Zijn kastje ligt op de slaapzak: het
+meet alleen binnen een handbreedte en kan hem niet volgen.*
 
 > **BRIEF VAN RUBEN:**
 > *"Hamani. Ik haal haar daar weg vóór tel eenenveertig. Daarna mag je me een dief noemen. Dat ben ik dan ook.*
@@ -1241,21 +1595,27 @@ als het lab.** Het astrolabium zit in zijn foedraal.*
 > **Extra als `Astrolabium.Gegeven = 1`:** *"Je gaf het aan mij. Dat maakt het erger, en ik heb het toch gedaan."*
 > **Extra als `Astrolabium.Gegeven = 2`:** *"Je zei nee. Dat was een echt nee. Ik heb net gedaan alsof het er niet was."*
 
-**HAMANI:** Hij telde de hele tijd. Ik vroeg het steeds aan de verkeerde kant van het getal.
+*Op zijn rekenpapier staan langs elke rand streepjes, in groepjes van vijf.*
+
+**HAMANI:** Hij telde de hele tijd.
 
 → `Astrolabium.Houder = 2`
 
 ### S-HQ19-3 - Twee dagen zwijgen · HQ19 · 2026, K **[VERTROUWENSMOMENT - DIT BLIJFT]**
-*TALORA en SEPIDEH komen aan. Talora heeft de kopie van haar kaart en een map. Ze wacht niet tot Hamani iets vraagt.*
+*Hamani komt bij de pompkamer in K. TALORA en SEPIDEH zitten al aan de werkbank. Tussen hen ligt een
+uitgeprinte brief. Talora wacht niet tot Hamani iets vraagt.*
 
-**TALORA:** Eerst iets over **mij**. Ruben kwam vannacht langs bij de pompkamer, met de motor nog aan. Hij bood me een
-studieplek aan, met mijn naam op een nieuwe kaart. Ik hoefde alleen twee dagen niets over zijn reis te zeggen. Hij noemde het
-"een kans". Ik zei nee. Hij reed weg en wij zijn meteen hierheen gekomen. Ik wil dat je het van **mij** hoort.
+**TALORA:** Eerst iets over **mij**. Ruben kwam vannacht langs, met de motor nog aan. Hij schoof dit onder de deur.
+**SEPIDEH:** Uit een vertaalprogramma. Ik las het haar vanochtend langzaam voor, met mijn handen erbij.
+**TALORA:** Een studieplek. Mijn naam op een nieuwe kaart. Als ik twee dagen niets tegen jou zeg. Hij noemt het "een kans".
+Ik zeg nee. Voor deze reis heb ik al een beurt laten liggen. Daar leg ik niet nog twee dagen bij. Ik wil dat je het van
+**mij** hoort.
 **HAMANI:** Je had een kaart met je eigen naam kunnen krijgen.
 **TALORA:** Ja. Twee dagen is niet zo lang. Behalve als iemand anders er een heel leven mee kwijtraakt. *(Ademt in.)* Vraag
 gerust of ik je dit vertel om iets van je te krijgen.
 **HAMANI:** Nee. Ik zie wat je hebt laten liggen.
 **TALORA:** *(zacht)* Dank je.
+**SEPIDEH:** Ik heb hem om zes uur gebeld. Zijn telefoon staat uit. Het staat nu in mijn rapport.
 
 > **Daarna vraagt ze hoe Ruben aan het astrolabium kwam. KEUZE**
 > - **Vertel eerlijk of je het gaf of weigerde.** **TALORA:** "Dan weten we wat we volgende keer anders moeten vragen."
@@ -1265,7 +1625,8 @@ gerust of ik je dit vertel om iets van je te krijgen.
 
 *Ze legt de map open. Daarin zitten de overgeschreven Perzische kanttekeningen van Laleh.*
 
-**TALORA:** Deze had ik al. Ik vroeg **Sepideh** of ik Lalehs notities uit het kamp mocht kopiëren. Vroeger mocht ik een kaart inzien tot iemand hem opeens weer dichtdeed. Ik maak nu dus liever een kopie.
+**TALORA:** Deze had ik al. Ik vroeg **Sepideh** of ik Lalehs notities uit het kamp mocht kopiëren. Vroeger mocht ik een
+kaart inzien tot iemand hem opeens weer dichtdeed. Ik maak nu dus liever een kopie.
 **SEPIDEH:** Ik had het scherm al klaarstaan voor ze klaar was met vragen. Goede gewoonte trouwens.
 **HAMANI:** Wat staat er?
 **TALORA:** Genoeg om te zien dat er iets ontbreekt.
@@ -1282,11 +1643,12 @@ gerust of ik je dit vertel om iets van je te krijgen.
 > → `Talora.Reputatie` +1
 >
 > **Andere route:** laat Omid uitleggen wat er mist, ga met Hana mee, wacht of neem de achteruitgang. Dan staat Koens
-> korte melding over Tijn in Sepidehs map.
+> korte melding over Tijn in Sepidehs map. Overnemen kan ook; hoe verder de beveiliger loopt, hoe zwakker het lukt.
 
 **TALORA:** Ik dacht dat flirten hier makkelijk zou zijn. Iedereen kijkt elkaar zo open aan.
 **HANA:** Dat heet kijken. Niet flirten.
-**TALORA:** Dat staat nergens op de borden.
+
+*Talora schrijft het op, onder 491.*
 
 → `Verhaal.HQ = 19`
 
@@ -1297,21 +1659,24 @@ gerust of ik je dit vertel om iets van je te krijgen.
 ## HQ20 - Zonder herkomst
 
 ### S-HQ20-1 - Een mooie rit met een rare doos · HQ20 · november 2026, wegrestaurant
-*TIJN eet frietjes boven een leverlijst.*
+*TIJN eet frietjes boven een leverlijst. SEPIDEH zit naast hem, met haar rapport.*
 
-**TIJN:** "Meetapparatuur", stond er. Dat klopt toch? Er zat een schijf bij die vanzelf lauw werd. Dus ik dacht: duur. Daarna dacht
-ik: foute doos.
-**HAMANI:** Waarheen?
+**TIJN:** "Meetapparatuur", stond er. Eerst een kist naar dat kamp, zonder pakbon. Daarna, in de nacht, een doos met een
+schijf die vanzelf lauw werd. Dus ik dacht: duur. Daarna dacht ik: foute doos.
+**SEPIDEH:** En onderweg stopte je bij mijn pompkamer.
+**TIJN:** Hij liet de motor draaien. Hij was zo terug.
+**SEPIDEH:** Tien over twee. Het staat in mijn rapport.
+**HAMANI:** Waar ging de doos heen?
 **TIJN:** Naar een depot van mevrouw Verlinden. En toen naar Hadem. Ik wilde de gemeente bellen, maar mijn wagen is eigenlijk
 op naam van mijn zus, en die... *(Hij ziet Talora wachten.)* Ik geef u gewoon de bon.
 **TALORA:** Dank u. U telde drie redenen om het niet te doen. En dan toch deze.
-
 ### S-HQ20-2 - Twee mensen die spelen · HQ20 · 2026, depot
 *Een lichte kamer. Een lege kist. MAUD VERLINDEN staat naast FELIX, haar rechterhand. Er staan beveiligers bij de deur.*
 
 **MAUD:** Die kist is helaas leeg.
-**HAMANI:** Er stond iets in dat u niet mocht meenemen.
-**MAUD:** Dan begint u met een kwestie van herkomst. Die duurt gewoonlijk eeuwen.
+**HAMANI:** Er stond iets in wat jij niet mocht meenemen. *(Hij laat het bericht op Rubens oude telefoonscherm zien: "M.V.:
+rest na levering.")*
+**MAUD:** Ik stuur veel berichten. Dan begint u met een kwestie van herkomst. Die duurt gewoonlijk eeuwen.
 
 > **Mogelijke hulp van Charme (CH06):** Talora kiest dit zelf, of verkiest de bon van Tijn, een erfgoedcontact of papieren.
 > **TALORA:** *(als strenge koper)* "Meneer Felix, u heeft het beste oog van deze kamer. Dan ziet u toch dat twee
@@ -1327,6 +1692,7 @@ op naam van mijn zus, en die... *(Hij ziet Talora wachten.)* Ik geef u gewoon de
 > **Andere route:** Tijn noemt zijn route hardop of een erfgoedmedewerker vraagt om het vervoersdocument. Felix geeft dan zelf toe
 > dat de rit naar Hadem ging.
 
+**MAUD:** Ik bewaar alles: bonnen, bestanden, opnames. Niet uit deugd. Wie mij later aanklaagt, neem ik mee.
 **HAMANI:** We willen papieren die mensen zelf kunnen lezen. Niet alleen een nieuwe verkoopprijs.
 
 > **KEUZE [DIT BLIJFT]**
@@ -1336,9 +1702,8 @@ op naam van mijn zus, en die... *(Hij ziet Talora wachten.)* Ik geef u gewoon de
 >   `Smokkel.Maud = 2`
 > - **Laat haar gaan, alleen een kopie mee.** **MAUD:** "Een kopie is vaak belangrijker dan het ding." **TALORA:** "Als u dat
 >   gelooft, dan maak ik er twee." → `Smokkel.Maud = 3`
-
 ### S-HQ20-3 - De derde melding, heel · HQ20 · 2026, archiefhoek K
-*Tussen Mauds bestanden staat de ongeknipte opname. Als Maud weg is, heeft Tijn of Sepideh dezelfde back-up.*
+*Tussen Mauds bestanden staat de ongeknipte opname. Als Maud weg is, staat dezelfde opname op Sepidehs ruwe kopie uit kamp B.*
 
 > **OPNAME 3, VOLLEDIG - LALEH:** *"Opname drie. Derde melding van vandaag. Als we nog één stap omhoog gaan, beweegt
 > het afstelpunt mee. Dan is dit niet langer een meting. Dan maak je een verbinding. Stop de proef. Ruben, je ziet deze
@@ -1370,8 +1735,8 @@ reisboekje.)* Wacht.
 ## HQ21 - Twee borden
 
 ### S-HQ21-1 - De moeder vraagt het zelf · HQ21 · 2026, keuken van Shokufeh **[DIT BLIJFT]**
-*SHOKUFEH zet twee borden op tafel en loopt automatisch naar de kast voor een derde. Ze blijft staan. Talora doet de kast niet
-voor haar dicht.*
+*SHOKUFEH zet twee borden op tafel en loopt automatisch naar de kast voor een derde. Op het aanrecht staat een pak melk.
+Ze blijft staan. Talora doet de kast niet voor haar dicht.*
 
 **SHOKUFEH:** Ik ga mijn dochter niet met jullie oplossen. Maar ik wil weten wat er gebeurd is. Niet alleen het deel dat
 makkelijk te zeggen is.
@@ -1407,12 +1772,12 @@ natte handen.*
 > gemeten. Door mijn fout raakte Daryush gewond. Hasan kreeg de schuld, en ik zei niets. Ik ga het op de kaart zetten. Daar is mijn
 > naam dan ook te lezen." → `Talora.Getuigenis = 2`
 >
-> **Als Hamani nog iets verzweeg:** hij mag het nu eerlijk zeggen, bijvoorbeeld hoe Ruben het astrolabium kreeg →
-> `Talora.Vertrouwen` +1 (maximum 4, één keer). Geeft hij een oprecht antwoord, dan krijgt hij de tijd om te stoppen of te
+> **Als Hamani nog iets verzweeg:** hij mag het nu eerlijk zeggen, bijvoorbeeld hoe Ruben het astrolabium kreeg, of dat
+> hij zonder vragen naar Ruben luisterde → `Talora.Vertrouwen` +1 (maximum 4, één keer). Geeft hij een oprecht antwoord, dan krijgt hij de tijd om te stoppen of te
 > praten.
 
-**TALORA:** Toen Ruben me die studieplek gaf, was mijn eerste gedachte niet aan jou. Ik vond het eerst gewoon leuk. Toen dacht ik aan
-iedereen op de kaart. En daarna aan jou. Dat is een volgorde. Ik wilde niet liegen dat jij meteen nummer één was.
+**TALORA:** Toen Sepideh me Rubens brief voorlas, was mijn eerste gedachte niet aan jou. Ik vond het eerst gewoon leuk.
+Toen dacht ik aan iedereen op de kaart. En daarna aan jou. Dat is een volgorde. Ik wilde niet liegen dat jij meteen nummer één was.
 **HAMANI:** Derde is best goed.
 **TALORA:** Er waren twee hele steden en een qanat vóór je.
 
@@ -1449,11 +1814,13 @@ haar ook niet te worden. Je weet alleen hoe je een bladzijde omslaat zonder er m
 ## HQ22 - Het natte land
 
 ### S-HQ22-1 - Niet alleen Hamani · HQ22 · 1535, school en dijk
-*EVERT legt lantaarns op tafel. KATRIJN heeft lijsten met groepen gemaakt. BEREND luistert naar het water.*
+*EVERT legt lantaarns op tafel. KATRIJN heeft lijsten met groepen gemaakt. BEREND houdt zijn hoofd schuin. Hij hoort het
+water twee keer: hier, en een tel later nog eens.*
 
-**EVERT:** Na uw vertrek zijn wij niet gaan wachten tot u zou terugkomen.
-**KATRIJN:** *(rustig)* Drie groepen. Eén plek bij de kerk, één bij de poort. Ik lees voor wie waarheen gaat.
-**BEREND:** En ik zeg tegen mensen dat ze naar haar moeten luisteren. Ik ben oud genoeg om luid te zijn zonder gelijk te hoeven hebben.
+**EVERT:** Na uw vertrek zijn wij niet gaan wachten tot gij terug zoudt komen.
+**KATRIJN:** Drie groepen. Eén plek bij de kerk, één bij de p-poort. Ik lees voor wie waarheen gaat.
+**BEREND:** En ik zeg tegen mensen dat ze naar haar moeten luisteren. *(Tikt tegen zijn oor.)* Ik hoor alles nu dubbel. Dan
+hoor ik haar ook twee keer.
 
 > **KEUZE**
 > - **Help het steunpunt in Hadem klaarzetten.** *Wil en Ineke verbinden hun ploeg met Evert en Katrijn.* → `Steunpunt.Hattem = 1`
@@ -1464,10 +1831,9 @@ haar ook niet te worden. Je weet alleen hoe je een bladzijde omslaat zonder er m
 
 *Bij `Hattem.Berend = 1`:* **BEREND:** "Je bent teruggekomen. Ik had het touw bijna verkocht. Voor de vorm."
 *Bij `Hattem.Berend = 2`:* **BEREND:** "Je wist het niet. Nu weten we het allebei. Pak een stok."
-
 ### S-HQ22-2 - Het verhaal, niet het koper · HQ22 · 1535 en 2026, K en W
-*YADGAR, NAZDAR, SEPIDEH en HANA zijn al bezig. Banafsheh zit tussen hen in. Een gewone kom op tafel. Hamani en Talora gebruiken
-het naadpad en de handregel: hardop, met één stuk touw.*
+*YADGAR, NAZDAR, MARYAM, SEPIDEH en HANA zijn al bezig. Banafsheh zit tussen hen in. Een gewone kom op tafel. Aan de spijker
+hangt nog Berends knoop. Hamani en Talora gebruiken het naadpad en de handregel: hardop, met één stuk touw.*
 
 **HAMANI:** Ga je mee terug?
 **TALORA:** Ja. En jij?
@@ -1484,9 +1850,11 @@ het naadpad en de handregel: hardop, met één stuk touw.*
 
 > **KEUZE**
 > - **Vertel alles.** *Yusof en Rostam luisteren mee. Het gaat over Laleh, de steigers, de diefstal en Hamani's eigen fouten.* **ROSTAM:**
->   "En ons eigen nieuwe instrument?" **HAMANI:** "Dat doet wat het moet. Elke nacht." → `Banafsheh.Belofte = 2`
-> - **Laat Yusof het binnenkort voor haar opschrijven.** **BANAFSHEH:** "Dan wacht ik nog even." → `Banafsheh.Belofte = 1`
-
+>   "En ons eigen nieuwe instrument?" **HAMANI:** "Dat doet wat het moet. Elke nacht." **MARYAM:** "Ook in de winter?"
+>   **ROSTAM:** "Dat zien we dan. Samen." *Maryam haalt de knoop van de spijker en legt hem in Hamani's hand.* →
+>   `Banafsheh.Belofte = 2`
+> - **Laat Yusof het binnenkort voor haar opschrijven.** **BANAFSHEH:** "Dan wacht ik nog even." *De knoop blijft hangen.* →
+>   `Banafsheh.Belofte = 1`
 ### S-HQ22-3 - R5: Waar ik wil leven · HQ22 · rand van W, avond **[R5 - DIT BLIJFT]**
 **HAMANI:** Als de breuk sluit, kun je niet meer tussen hier en daar.
 **TALORA:** Weet ik. *(Telt drie stenen.)* Niet omdat ik vlucht. Ik ben zenuwachtig. Ik wil dat je dat verschil kent.
@@ -1530,11 +1898,14 @@ keer doorgerekend. *(Hij telt op zijn vingers en stopt bij vier.)* Vier keer. Da
 **RUBEN:** Als ze eenmaal leeft, mag ze boos op me zijn.
 **HAMANI:** Waarom moet jij kiezen of zij die kans krijgt?
 **RUBEN:** Omdat ik de kans heb die zij niet had!
-**TALORA:** Dat is geen antwoord. Dat is een machine met verdriet erachter.
+
+*Ineke schrijft met een stift op een vel wat het team al weet, in drie korte regels. Talora streept een woord door en maakt
+het korter.*
+
+**INEKE:** Als het venster opengaat, kent zij ons niet. Ze moet kunnen kiezen zonder ons hele verhaal.
 
 > **GV16, fase 1:** maak de lijnen rustig, zet drie hendels veilig en geef Ruben ruimte om te stoppen. De speler kan het gesprek
 > steeds hervatten. **Niemand hoeft te slaan.**
-
 ### S-HQ23-2 - Gelezen, 18.37 uur · HQ23 · bij de lijnen
 > **KEUZE: wat leg je als eerste voor?** De gekozen bewijzen of gesprekken hebben allemaal hun eigen reactie, en je kunt er meer gebruiken.
 >
@@ -1559,65 +1930,57 @@ keer doorgerekend. *(Hij telt op zijn vingers en stopt bij vier.)* Vier keer. Da
 
 ### S-HQ23-3 - Eenenveertig tellen · HQ23 · Veerhuis, venster naar 12 maart
 *Een smal venster, boven de lijn. Aan de andere kant staat LALEH ROSTAMI met haar haar los, modder op haar mouw en een
-thermosfles naast haar laars. Haar hand ligt op een hendel. Elke tel duurt voor iedereen in november veel langer.*
+thermosfles naast haar laars. Haar hand ligt op een hendel. In het venster rekt elke tel, voor haar en voor hen. Op Inekes
+scherm loopt de klok van 12 maart gewoon door: één seconde per tel.*
 
-**LALEH:** Eén. *(Kijkt op.)* Ik had zo gezegd: geen bezoek tijdens een proef.
+**LALEH:** Eén. *(Kijkt op.)* Geen bezoek tijdens een proef.
 **RUBEN:** *(fluistert)* Het is november.
-**LALEH:** Dan zijn jullie óf heel laat, óf veel te vroeg. Twee. Wie zijn jullie? En wie kijkt er naast hem alsof hij
-mij al een tijdje kent?
+**LALEH:** Twee. Wie zijn jullie?
 **HAMANI:** Hamani. Op jouw twaalfde maart hield ik in 1535 een touw vast. Ik hoorde je tot eenenveertig tellen.
-**LALEH:** *(slikt)* Drie. Hm. Dus daar ging dat uiteinde heen. Sorry, Hamani. Dat stond niet in mijn rekening. Ik had
-willen vragen of je het goed vond.
-**RUBEN:** Laleh. Kom hierheen. Deze kant is veilig. Ik heb...
-**LALEH:** Vier. Heb je de derde melding gelezen?
-*Ruben zegt niets. Een metalen deur klapt in haar ruimte. Zij schrikt, maar laat haar hand liggen.*
+**LALEH:** *(slikt)* Drie. Dus daar ging dat uiteinde heen. Sorry. Dat had ik je willen vragen.
+
+*Ineke houdt het vel tegen het venster: de gelezen melding van 18.37 uur, het onderstreepte "misschien", en wat haar moeder
+weet. Laleh leest. Een metalen deur klapt in haar ruimte. Ze schrikt, maar laat haar hand liggen.*
+
+**LALEH:** Vier. Ruben. Heb je de derde melding gelezen?
 
 > **Afhankelijk van wat al bekend is:**
-> - *Na een gesprek of bewijs:* **RUBEN:** "Ja. Om 18.37 uur. Ik klikte je weg." **LALEH:** "Vijf. Dank je." *(Een
->   hoorbaar korte adem.)* "Ik wilde alleen nooit gelijk hebben over zoiets."
-> - *Anders speelt Ineke de melding af. **LALEH:** "Vijf. Oké. De computer vond het dus moeilijker om te liegen dan jij."
-
-*Het duurt. Laleh blijft tellen, maar niet elk gesproken getal krijgt een eigen scène. De ondertitel toont rustig waar zij is.*
-
+> - *Na een gesprek of bewijs:* **RUBEN:** "Ja. Om 18.37 uur. Ik klikte je weg." **LALEH:** "Vijf. Dank je."
+> - *Anders wijst Ineke naar de eerste regel.* **LALEH:** "Vijf. Dan zegt het papier het maar."
 ### S-HQ23-4 - Niet jouw laatste zin · HQ23 · Veerhuis, het gesprek
-**LALEH:** Zeven. Vat het samen. Ik heb letterlijk een halve minuut en jullie hebben zo te zien koffie.
+**LALEH:** Zeven. Zeg het kort.
 
 > **KEUZE: vertel dit gesprek op jouw manier; alle belangrijke feiten komen aan bod.**
-> - **Over haar werk:** **HAMANI:** "We vonden opnames, jouw meting en de randnotities. Sepideh, Talora en je moeder hielpen om
->   het te lezen." **TALORA:** "We weten ook dat er een mogelijkheid is om langzaam te sluiten." **LALEH:** "Elf. 'Misschien' stond
->   daar drie keer onderstreept. Drie! Jullie komen wel goed. Mijn wetenschappelijke ik vindt dat een enorm compliment."
+> - **Over haar werk:** **HAMANI:** "We vonden je opnames, je meting en je randnotities." **TALORA:** "Langzaam sluiten kan
+>   misschien." **LALEH:** "Elf. Drie keer onderstreept."
 > - **Over haar moeder:** **HAMANI:** "Shokufeh wil jou terug. Maar ze wil ook dat jij dat kiest." *Als alles is verteld:* **LALEH:**
->   "Veertien. Zeg dat ik wél iets heb gegeten. Twee koekjes en een heel onverantwoorde hoeveelheid thee. Ze weet dat ik dan bang was."
->   *Als zij nog niet alles weet:* **LALEH:** "Wat ze nog niet weet, moet van iemand komen die ook antwoord geeft als ze doorvraagt."
-> - **Over de andere tijd:** **HAMANI:** "Die splinter heeft iemand eeuwenlang een instrument gegeven. Jouw familie kent er een verhaal
->   over." **LALEH:** "Zeventien. Van die man uit het natte land? Als dat **jij** bent, gaat mijn oma mij veel te vaak gelijk geven."
+>   "Veertien. Zeg dat ik wél iets heb gegeten. Twee koekjes en veel te veel thee. Dan weet ze dat ik bang was."
+>   *Als zij nog niet alles weet:* **LALEH:** "Vertel haar de rest. En blijf als ze doorvraagt."
+> - **Over de andere tijd:** **HAMANI:** "Die splinter gaf iemand eeuwenlang een instrument. Jouw familie kent het verhaal."
+>   **LALEH:** "Zeventien. De man uit het natte land? Dan krijgt mijn oma gelijk."
 
-**RUBEN:** Als je deze kant op komt, dan redden we je. Daarna vinden we een manier om de breuk te stoppen. Samen. Dat is wat we altijd...
+**RUBEN:** Als je deze kant op komt, redden we je. Daarna vinden we samen een manier om de breuk te stoppen.
 **LALEH:** Eenentwintig. Is er een manier?
 **INEKE:** We hebben geen berekening die daarna nog werkt. Alle proefuitkomsten geven een open breuk.
-**LALEH:** Dank je dat je niet "misschien" zegt omdat ik er nu heel erg bang uitzie. Ik bén heel erg bang. Tweeëntwintig.
+**LALEH:** Dank je dat je niet "misschien" zegt. *(Haar stem zakt.)* Ik bén heel erg bang. Tweeëntwintig.
 
-*Talora houdt haar teller vast. Ze geeft Laleh een kort knikje, maar spreekt niet voor haar.*
+*Niemand vult de stilte. Talora houdt haar teller vast en knikt, maar spreekt niet voor haar.*
 
-**RUBEN:** Mag ik dan vragen... Hield je ook van mij? Of was dat een baan voor twee jaar zonder mij?
-**LALEH:** *(Haar mondhoek trekt even omhoog.)* Vijfentwintig. Ja, Ruben. Ik hield van je. En ja, ik had die baan genomen. Daar
-zat geen "of" tussen. Ik wilde het na de proef zeggen. Zo veel voor mijn gevoel voor timing.
+**RUBEN:** Hield je ook van mij? Of was het een baan voor twee jaar zonder mij?
+**LALEH:** Vijfentwintig. Ja, ik hield van je. En ja, ik had die baan genomen. Daar zat geen "of" tussen. Ik wilde het na
+de proef zeggen.
 **RUBEN:** Dan kom je toch...
-**LALEH:** Nee. Je hoort nu een "ja" en wilt dat het ook een ja is op je **andere** vraag. Van jou houden betekent niet dat
-jij mijn laatste zin mag schrijven. Dertig. Ik ga dit afmaken. Ik wil heel graag leven. En ik kies dit. Die twee zinnen horen
-allebei in het verslag. Ook als jij er een komma tussen zet.
+**LALEH:** Nee. Van mij houden betekent niet dat jij mijn laatste zin schrijft. Dertig. Ik wil heel graag leven. En ik maak
+dit af. Allebei waar.
 
-*Ruben lacht en breekt. Laleh kijkt naar Hamani.*
+*Ruben breekt. Laleh kijkt naar Hamani.*
 
-**LALEH:** En jij, met dat touw. Als ik los zeg, wil ik dat **jij** later ook loslaat. Zodra je kunt. Ik vraag het. Ik kan
-niet voor jou kiezen, dat zou nu knap onhandig zijn. Begrijp je wat het jou kost?
-**HAMANI:** De krachten. En dat ik mensen die een andere taal spreken begrijp.
-**LALEH:** *(zacht)* Ja. Dat is veel. Beantwoord niet meteen omdat ik doodga. Vierendertig. Drie dingen voor later, dan:
-geen standbeeld, want dat krijg je nooit meer van mij af. **De waterdata open.** Alles. En Ruben vertelt **zelf** wat hij wegklikte, als
-hij daar op eigen voeten voor kan staan.
+**LALEH:** En jij, met dat touw. Als ik "los" zeg, vraag ik je om later ook los te laten. Weet je wat dat kost?
+**HAMANI:** De krachten. En dat ik mensen in een andere taal versta.
+**LALEH:** *(zacht)* Dat is veel. Zeg niet ja omdat ik doodga. Vierendertig. Nog drie dingen: geen standbeeld. **De
+waterdata open.** En Ruben vertelt **zelf** wat hij wegklikte, als hij dat kan.
 **RUBEN:** Ik kan niet...
-**LALEH:** Dat is nog geen antwoord. Er is ook een leven ná deze zin. Maak daar iets van.
-
+**LALEH:** Nog niet.
 ### S-HQ23-5 - R6: Als ik van je houd, kies ik niet voor jou · HQ23 · naast de lijn **[R6 - DIT BLIJFT]**
 *Ruben staat nu bij de grens van zijn eigen lijn. Talora stapt naast Hamani. Het astrolabium zit vast in de machine; hier valt
 niets terug te draaien.*
@@ -1635,7 +1998,7 @@ niets terug te draaien.*
 
 *De teller van Laleh staat op **zesendertig**. Ruben weet dat hij haar hendel los kan maken, voordat ze klaar is.*
 
-**LALEH:** Zesendertig. Wie blijft er mijn hand vasthouden? Ik bedoel niet letterlijk. Dat zou technisch rampzalig zijn.
+**LALEH:** Zesendertig. Wie blijft er mijn hand vasthouden? *(Kleiner.)* Niet letterlijk.
 
 ### S-HQ23-6 - Rubens eigen antwoord · HQ23 · Veerhuis **[DIT BLIJFT]**
 > **Weg naar `Ruben.Lot = 1` (getuigen):** de speler heeft het bewijs laten zien, gevraagd naar Lalehs wens, Ruben tijd gegeven en hem niet
@@ -1662,22 +2025,23 @@ getuigen kunnen geen einde vergrendelen. Einde 2 verschijnt alleen met de drie g
 
 > **EINDE 1 - LAAT LOS**
 > **HAMANI:** "Maak af wat **jij** wilt. Daarna laat ik los." *Ze knikt. Zijn hand blijft rustig bij zijn eigen lijn.*
-> **LALEH:** "Zevenendertig. Achtendertig. Negenendertig. Veertig. Eenenveertig." *(Een ademhaling, dezelfde als aan het
-> begin.)* "Los."
+> **LALEH:** "Zevenendertig. Achtendertig. Negenendertig. Veertig. Eenenveertig." *(Een ademhaling.)* "Los."
 > *Haar hendel klikt. **Pas daarna** laat Hamani zijn kant van de lichte lijn los. Geluid en gedachten vallen weg. Het venster
 > wordt dicht water. De splinter breekt in gewoon kristal.* → `Einde.Keuze = 1`
 
 > **EINDE 2 - EEN JAAR LOSLATEN** *(alleen als `Laleh.Handleiding = 1`, `Steunpunt.Hattem = 1` en `Steunpunt.Shekaf = 1`)*
 > **TALORA:** "Vier ploegen. Een jaar waarin het nog mis kan gaan." **INEKE:** "Dat **misschien** zeker niet lichter maakt."
 > **HAMANI:** "Ik laat los. Alleen niet alles tegelijk. En niemand doet alsof dat vanzelf goed gaat."
-> **LALEH:** "Zevenendertig. Achtendertig. Dat is **een manier**. Geen wonder. Negenendertig. Veertig. Eenenveertig. Los." *Haar hendel klikt.
-> Hamani voelt voor het eerst één dunne draad tussen zijn vingers wegglijden. De rest blijft, tijdelijk.* → `Einde.Keuze = 2`
+> **LALEH:** "Zevenendertig. Achtendertig. Dat is een manier. Geen wonder. Negenendertig. Veertig. Eenenveertig." *(Een
+> ademhaling.)* "Los." *Haar hendel klikt. Hamani voelt voor het eerst één dunne draad tussen zijn vingers wegglijden. De rest
+> blijft, tijdelijk.* → `Einde.Keuze = 2`
 
 > **EINDE 3 - DE SCHEUR BEWAKEN**
-> **HAMANI:** "Jij mag jouw kant afmaken. Maar ik kan mijn kant niet loslaten." **LALEH:** "Niet of **nog** niet?"
-> **HAMANI:** "Niet." **LALEH:** *(teleurgesteld, niet verbaasd)* "Dat is jouw antwoord. Dan zeg ik ook het mijne: ik wil
-> dat je stopt. Doe nooit alsof ik hiervoor toestemming gaf. Veertig. Eenenveertig. Los." *Haar hendel klikt. Hamani houdt
-> zijn eigen lijn vast. Ruben kan haar niet meer bereiken. De breuk blijft open.* → `Einde.Keuze = 3`
+> **HAMANI:** "Jij mag jouw kant afmaken. Maar ik kan mijn kant niet loslaten." **LALEH:** "Zevenendertig. Niet, of **nog**
+> niet?" **HAMANI:** "Niet." **LALEH:** *(teleurgesteld, niet verbaasd)* "Achtendertig. Dan zeg ik het mijne: ik wil dat je
+> stopt. Doe nooit alsof ik hiervoor toestemming gaf. Negenendertig. Veertig. Eenenveertig." *(Een ademhaling.)* "Los." *Haar
+> hendel klikt. Hamani houdt zijn eigen lijn vast. Ruben kan haar niet meer bereiken. De breuk blijft open.* →
+> `Einde.Keuze = 3`
 
 > **EINDE 4 - DE LOSGETROKKEN KNOOP**
 > *Eerste bevestiging:* **SPELTEKST:** "Laleh heeft **nee** gezegd. Als Ruben haar hendel losmaakt vóór tel 41, is de breuk
@@ -1691,7 +2055,6 @@ getuigen kunnen geen einde vergrendelen. Einde 2 verschijnt alleen met de drie g
 > **RUBEN:** "Laleh, kom..." **LALEH:** "Jij hebt me niet gered. Je hebt mijn werk stukgemaakt." *Ze pakt haar waarschuwingskaart
 > en loopt **zelf** door het venster.* **LALEH:** "Wie hier weet hoe je mensen weghaalt: begin. **Nu.**" → `Einde.Keuze = 4`,
 > `Ruben.Lot = 4`, `Einde.Thuis = 0`
-
 ### S-HQ23-8 - Na het water · HQ23 · Veerhuis
 *Afhankelijk van het einde blijven er water, schemering of brekende lijnen over.*
 
@@ -1738,12 +2101,18 @@ Praten ze vloeiend, dan is dat maanden later, na echte taalles. Wat hij zegt, be
 - **Als reisgenoten (`Talora.Band = 0`):** *Ze delen de meetkaart en nemen beleefd, eerlijk afscheid of gaan elk aan hun
   werk in dezelfde tijd.* **TALORA:** "We hebben de afwijking gemeld. Dat was werkelijk iets."
 
-*In 1535: **BEREND** laat de schuit door het kalme water glijden. Bij `Einde.Thuis = 1` geeft hij Hamani het roer.* "Je houdt
-hem recht." **HAMANI:** "Ik zie het water toch niet door je heen." **BEREND:** "Daarom geef ik jou het roer." *Bij
-`Einde.Thuis = 2` pakt een nieuwe leerling het touw. In Shekaf zetten waterbewoners hun vaste rooster voor de zeven deuren weer
+*Kiest Talora 2026, dan staat ze vóór de laatste opening nog één keer bij Daryush.* **DARYUSH:** "Je zei dat je
+terugkwam." **TALORA:** "Dat meende ik. Nu kies ik anders, en dat zeg ik je zelf." **DARYUSH:** "Dan weeg ik voortaan voor
+één." *Kiest ze 1535, dan zet hij twee kommen neer en vraagt niets.*
+
+*In 1535: **BEREND** laat de schuit door het kalme water glijden. Hij hoort het water weer één keer. Heeft Hamani de knoop
+terug (HQ22), dan legt hij die in Berends hand. Bij `Einde.Thuis = 1` geeft Berend hem het roer.* **BEREND:** "De oever zie ik
+niet meer. Die hoor ik. Houd jij hem recht." *Bij `Einde.Thuis = 2` pakt een nieuwe leerling het touw. In Shekaf zetten
+waterbewoners hun vaste rooster voor de zeven deuren weer
 goed, omdat de bron niet meer breukachtig klopt. Banafsheh hoort het complete verhaal, of krijgt dat van Yusof.*
 
-*In 2026 laat **SHOKUFEH** geen standbeeld neerzetten. Naast de open kaart staat: "Laleh Rostami koos. Ruben Westerink klikte haar
+*In 2026 laat **SHOKUFEH** geen standbeeld neerzetten. De waterdata staan open, met de foute metingen erbij. Naast de kaart
+staat: "Laleh Rostami koos. Ruben Westerink klikte haar
 waarschuwing weg." Als Ruben getuigde, vertelt hij het publiek nu zelf. Anders vertellen de opnames en het rapport het.
 Noor bewaart de afspraken van de schuur en de akte, met gaten die eerlijk gemarkeerd zijn.*
 
@@ -1759,7 +2128,7 @@ SEPIDEH zijn het oneens over welke meting hardop moet. NAZDAR zet een streep doo
 **KATRIJN:** Nog niet. Maar het is **genoeg voor vanavond**.
 
 *Elke maand pakt Hamani minder kracht. Eerst valt luisteren weg, dan duwen. Het verstaan gaat haperen. Op de laatste dag houdt hij een dun
-lichtdraadje tussen duim en wijsvinger.*
+lichtdraadje tussen duim en wijsvinger. Berend hoort het water elke maand iets minder dubbel.*
 
 - **Als vrienden:** **TALORA:** "Dit jaar werd het vaak een vier. Soms een negen. Maar altijd **gemeten**." *Ze lachen,
   delen eten en nemen of dezelfde, of verschillende wegen. In beide gevallen zeggen ze het eerlijk.*
@@ -1805,7 +2174,9 @@ houdt de scheur kleiner. Zijn hand beeft.*
 - **Reisgenoten (`Talora.Band = 0`):** **TALORA:** "Ik blijf meten. Niet onder jouw bevel." *Daarna gaat ze naar haar post.*
 
 *1535: mensen verplaatsen hun lage huizen en sommigen geven Hamani ongevraagd een reden om te blijven. De waterdeuren in Shekaf
-kunnen niet rustig worden ingesteld. Hamani kan niet overal tegelijk zijn. Yadgar en Nazdar maken een waarschuwingsronde.*
+kunnen niet rustig worden ingesteld. Hamani kan niet overal tegelijk zijn. Yadgar en Nazdar maken een waarschuwingsronde.
+Berend hoort het water nog steeds
+dubbel en vaart alleen nog overdag.*
 
 *2026: bij Hadem komt een permanente afzetting. Laleh krijgt de erkenning voor haar 41 tellen. Op de open kaart bij haar naam
 staat ook: "Haar verzoek om de andere kant te sluiten is niet uitgevoerd." Shokufeh vraagt Hamani niet om vergeving. Ineke, Sepideh
@@ -1829,7 +2200,7 @@ spijt me wel dat mijn nee niet kon blijven. Beide moet kunnen.
 *Laleh trekt haar jas aan en gaat een kaart ophangen. Ruben wil meelopen, maar Ineke stuurt hem naar een aparte ploeg.*
 
 **RUBEN:** Ik zou het terugdraaien.
-**LALEH:** Dat hoor ik je nu voor de tweede keer denken. Blijf hier en kijk naar wat er nog wel gedaan kan worden.
+**LALEH:** Dat zeg je nu voor de tweede keer. Blijf hier en kijk naar wat er nog wel gedaan kan worden.
 
 - **Vrienden:** *TALORA komt met een evacuatiekaart terug bij een drukke post. Hamani staat op.* **TALORA:** "Ik werk met mensen
   samen. Dat betekent niet dat **wij** goed zijn." **HAMANI:** "Het spijt me." **TALORA:** "Daar mag spijt van zijn. Het hoeft geen
@@ -1841,7 +2212,8 @@ spijt me wel dat mijn nee niet kon blijven. Beide moet kunnen.
   post; de speler kan haar niet als helper kiezen.*
 
 *1535: lage delen van Hadem komen leeg te staan, omdat ze telkens veranderen. De Dijkpoort is soms geen poort. In Shekaf houden mensen
-zelf een noodregeling voor water bij, met of zonder bron. Yadgar, Banafsheh, Nazdar en Zara brengen families weg.*
+zelf een noodregeling voor water bij, met of zonder bron. Yadgar, Banafsheh, Nazdar en Zara brengen families weg. Berend
+hoort alles dubbel en legt de schuit stil.*
 
 *2026: Hadem, Shekaf en tussengebieden moeten leven met wisselende delen. Noor en Hana delen een namenlijst van mensen die mogen
 kiezen waar ze heen gaan. Ineke verandert haar rapport in een lijst met veilige plekken. Laleh werkt met Sepideh, en gaat die avond
@@ -1862,159 +2234,187 @@ Elke keuze onder **B** zet één uitkomst en blijft staan. Onder **C** staat wat
 ## ZQ01 - De lichte munt
 
 ### S-ZQ01-A - Start · ZQ01 · 1535, kraam bij K
-**PARI:** Mijn man is dood. Mijn munten zijn echt. En nu ben **ik** de oplichter?
-**RAHIM:** Uw munten zijn echt, mevrouw. Maar te licht. Dat zijn twee zinnen. De buurt heeft er één van gemaakt.
+*PARI heeft al meel in haar mand. RAHIM schuift haar munten terug. De rij kijkt mee.*
+**PARI:** Morgen herdenken twaalf mensen mijn man. Moet ik ze jouw weegschaal voorzetten?
+**RAHIM:** De munten zijn echt, maar te licht.
 
 ### S-ZQ01-B - Keuze · ZQ01
-*De bezorger, NAVID, bekent dat hij onderweg lichtere munten terugkreeg en niets durfde te zeggen.*
-> **Charme (CH07, optioneel):** **TALORA:** "Zo veel zorg in uw gewichten. Dat zie je zelden." **RAHIM:** "En jij wilt mijn
-> boek zien. Dat zie ik vaker." *Hij weegt alles hardop na, voor iedereen.* → `Talora.Reputatie` +1. **Zonder charme:**
-> wegen, vragen of Esters bonnetje.
+> **SPELEN:** weeg munten en volg ze langs drie kramen. *Bezorger NAVID nam ze aan en zweeg.*
+>
+> **Charme (CH07, optioneel, als Talora erbij is):** **TALORA:** "Zo veel zorg in uw gewichten. Dat zie je zelden."
+> **RAHIM:** "En jij wilt mijn boek zien. Dat zie ik vaker." *Hij weegt alles hardop na.* → `Talora.Reputatie` +1.
+> **Zonder charme:** wegen, vragen of Esters bonnetje.
 >
 > - **Rahim vult het verschil aan.** → `ZQ01.Uitkomst = 1`
 > - **Pari, Rahim en Navid delen het verlies.** → `ZQ01.Uitkomst = 2`
 > - **Rahim vertelt het op de markt.** → `ZQ01.Uitkomst = 3`
 
 ### S-ZQ01-C - Afloop · ZQ01
-**1: PARI:** "Ik wilde geen geld. Nou ja, ook geld." · **2: NAVID:** "Een derde van de schade. Dat is zwaarder dan
-een lichte munt." · **3: RAHIM:** "Niet Pari zat fout, maar het gewicht. En ik, omdat ik zweeg."
-**NOOR (2026):** "In een oud kasboek staan Pari's naam en het juiste gewicht naast elkaar."
+**1:** *Pari heeft genoeg meel. Rahims geldla is bijna leeg.* · **2:** *Pari kookt één pan minder. Navid bezorgt nu ook
+'s avonds.* · **3:** *Rahim moet alles nawegen. De rij maakt plaats voor Pari.*
+**NOOR (2026):** *toont per uitkomst het juiste gewicht, drie namen of Rahims bericht.*
 
 ## ZQ02 - Twintig tellen te lang
 
 ### S-ZQ02-A - Start · ZQ02 · 1535, W
-**MARYAM:** Deze kom loopt te traag vol. Twintig tellen. De ene familie krijgt te veel veldwater en de andere te weinig.
-**YADGAR:** Dan heb ik twintig tellen lang gelijk gehad terwijl ik fout zat.
+*YADGAR laat twee kommen tegelijk los. Die van MARYAMS BUURMAN zinkt eerst.*
+**BUURMAN:** Zie je? Jij krijgt mijn water.
+**MARYAM:** En jij hebt mijn emmer nog.
+**YADGAR:** Twintig tellen. Dat had ík moeten horen.
 
 ### S-ZQ02-B - Keuze · ZQ02
-*In het gaatje zit kalk. TALORA of Hamani haalt het eruit met een naald. Daarna praten alle families mee.*
+> **SPELEN:** vergelijk de kommen en zoek de kalk in Maryams gaatje. Hamani gebruikt een naald. Is Talora erbij, dan mag ze
+> helpen.
+
+*Maryams beurt duurde dus te lang. Alle families praten mee.*
 > - **Samen een inhaalbeurt maken.** → `ZQ02.Uitkomst = 1`
 > - **Vanaf nu gelijk, zonder inhaalbeurt.** → `ZQ02.Uitkomst = 2`
 > - **De fout op het bord van de ploeg zetten.** → `ZQ02.Uitkomst = 3`
 
 ### S-ZQ02-C - Afloop · ZQ02
-**1: MARYAM:** "Vannacht laat ik hun veld voorgaan. Dat vind ik eerlijk, en ik vind het vreselijk vroeg." · **2: MARYAM:**
-"Voor morgen is het eerlijk. Voor gisteren niet. Dat mag ik vinden." · **3: YADGAR:** "Er staat: 'Yadgar, twintig tellen'.
-Niemand lachte. Dat viel tegen, ik had een antwoord klaar." → `Shekaf.Water` +1 (max. 10)
-**SEPIDEH (2026):** "Deze oude kom heeft een gaatje. Het bordje zegt: 'Ook controleren.'"
+**1:** *Maryam slaapt niet en geeft het eerste water weg. De buurman brengt haar emmer vol terug.* · **2:** *De beurten
+zijn gelijk. Maryam vraagt niet meer om haar emmer.* · **3:** *Yadgars fout hangt op het bord. Een hele rij wil ook een
+test.* → `Shekaf.Water` +1 (max. 10)
+**SEPIDEH (2026):** *toont de kom en, per uitkomst, inhaallijst, beurtlijst of bord.*
 
 ## ZQ03 - Muziek achter drie deuren
 
 ### S-ZQ03-A - Start · ZQ03 · 1535, binnenplaats
-**MEHRI:** Iemand heeft mijn trommel verstopt.
-**FARID:** Ik. Sinds dat bevel krijgt de buurman heel scherpe oren.
-**MEHRI:** En jij heel lange armen.
+*FARID leunt tegen een kast. MEHRI tikt op de deur. Binnen trilt haar trommel mee.*
+**MEHRI:** Mijn nieuwe ritme is af. Ga eens opzij.
+**FARID:** Gisteren keek er iemand over de muur. Je kent het bevel.
 
 ### S-ZQ03-B - Keuze · ZQ03
-**FARID:** Ik wil niet dat je stopt. Ik wil dat je er morgen nog bent.
-**MEHRI:** Zonder spelen ben ik er morgen maar voor de helft.
+> **LUISTEREN:** spreek hen apart. Sluit deuren en luister buiten, of kijk naar het trillende water in een kom.
+
+**MEHRI:** Hij verstopte mijn trommel. Hij vroeg niets.
+**FARID:** Als er iemand komt, ga ik met hem mee.
 > - **Zacht spelen achter drie deuren, als beiden dat willen.** *Een kort ritme, met rustige stand.* → `ZQ03.Uitkomst = 1`
 > - **Deze week stilte; Mehri bewaart haar trommel zelf.** → `ZQ03.Uitkomst = 2`
-> - **Een klacht indienen.** **MEHRI:** "Dan was jij de luidste in dit huis." → `ZQ03.Uitkomst = 3`
+> - **Een klacht indienen.** *Farid doet dat. Mehri gaat niet mee.* → `ZQ03.Uitkomst = 3`
 
 ### S-ZQ03-C - Afloop · ZQ03
-**1: FARID:** "Ik tel nu mee. Dan ben ik tenminste nuttig bang." · **2: MEHRI:** "Acht dagen stilte. Ik ken het ritme ervan al." ·
-**3: FARID:** "Ze praten niet meer tegen mij. Nu is het hier pas echt stil."
-**NOOR (2026):** *1:* "In deze werkplaats hangt haar ritme aan de muur." *2:* "Er is een trommel met een briefje: 'Van Mehri.
-Afblijven, Farid.'" *3:* "De klacht is bewaard. Haar antwoord ook: één bladzijde vol."
-
+**1:** *SPELEN: speel op de rustige stand een kort ritme met Mehri mee. Farid telt met zijn voet en kijkt naar de muur. Bij de
+laatste maat tikt hij één slag mee.* · **2:** *Een week later vouw je samen met Mehri de doek van de trommel. Ze mist een
+slag,
+lacht niet en begint opnieuw.* · **3:** *Breng Mehri haar kom. Ze eet aan de andere kant van de binnenplaats. Farid zet zijn
+kom naast de hare, wacht en loopt weg.*
+**NOOR (2026):** *toont per uitkomst ritme, trommel met doek of geweigerde klacht.*
 ## ZQ04 - De verkeerde maat
 
 ### S-ZQ04-A - Start · ZQ04 · 1535, K
-**ESTER:** Afgesproken: tien man wol.
-**ROSTAM:** En ik leverde tien man!
-**ESTER:** Tien van **jouw** man. Die is kleiner.
-**ROSTAM:** Die van jou is hebberig.
+*ESTER legt haar gewicht naast Rostams koperen kannen. De weegschaal zakt scheef.*
+**ESTER:** We spraken tien man kannen af.
+**ROSTAM:** Dit zijn er tien. Dat gewicht is van mijn opa.
+**ESTER:** Dan woog je opa te licht.
 
 ### S-ZQ04-B - Keuze · ZQ04
-*Achter een kist liggen twee oude ijkgewichten.*
+> **SPELEN:** weeg beide gewichten en vergelijk hun merk met oud gereedschap. *Opa maakte ze allebei: klein voor
+> de buurt, groot voor karavanen.*
+
+**ROSTAM:** Dan had hij allebei de keren gelijk.
 > - **Eén afgesproken stadsman.** → `ZQ04.Uitkomst = 1`
 > - **Twee maten, allebei duidelijk in het contract.** → `ZQ04.Uitkomst = 2`
 > - **Abdolkarim laat beiden eerst uitpraten.** → `ZQ04.Uitkomst = 3`
 
 ### S-ZQ04-C - Afloop · ZQ04
-**1: ROSTAM:** "Eén maat. Eindelijk iets waar we samen over kunnen klagen." · **2: ESTER:** "Twee maten, één
-handtekening. Dat is langer lezen en korter ruziemaken." · **3: ABDOLKARIM:** "Na drie uur wilden ze hetzelfde: weg bij mij."
-**NOOR (2026):** "Deze twee gewichten werden altijd samen bewaard. Nu snap ik waarom."
+**1:** *Rostam maakt kannen bij. Het kleine gewicht ligt niet meer op de weegschaal.* · **2:** *Ester betaalt minder. Elke
+verkoop wordt nu twee keer gewogen.* · **3:** *Na uren delen ze het verschil. Ester noteert opa's naam.*
+**NOOR (2026):** *toont de gewichten en, per uitkomst, één maat, twee lijsten of opa's naam.*
 
 ## ZQ05 - Brood voor de weg
 
 ### S-ZQ05-A - Start · ZQ05 · 1535, bakkerij bij K
-**DARYUSH:** De karavaan wil twaalf broden. Geef ik die mee, dan staan mijn buren straks voor een lege plank.
-**SALIM:** En zonder brood komt de karavaan tot de eerste bocht.
+*Achttien broden. Tien buren wachten. SALIM leest twaalf namen van dragers voor.*
+**DARYUSH:** Dan blijven er zes over voor tien buren.
+**SALIM:** Zonder brood komen mijn mensen tot de eerste bocht.
 
 ### S-ZQ05-B - Keuze · ZQ05
-**ZARA:** Er komt wind. Wie nu vertrekt, eet onderweg ook zand. Ik heb kaas. Geen wonderen.
+> **SPELEN:** verdeel het brood op proef, vraag wie wat kan missen en vraag bij N om hulp.
+
+**ZARA:** Er komt wind. Wie gaat, eet ook zand. Ik heb zes kazen.
+**BARAN:** Die waren voor ons.
 > - **Gelijk delen.** → `ZQ05.Uitkomst = 1`
 > - **Brood ruilen tegen kaas van de nomaden.** → `ZQ05.Uitkomst = 2`
 > - **De karavaan wacht op nieuw meel.** → `ZQ05.Uitkomst = 3`
 
 ### S-ZQ05-C - Afloop · ZQ05
-**1: DARYUSH:** "Iedereen kreeg te weinig. Dat was eerlijk én een beetje sneu." · **2: ZARA:** "Kaas tegen brood, en het
-weer krijg je gratis. Dat laatste was het meeste waard." · **3: SALIM:** "We wachten. Zes heeft hier jaren voor geoefend."
+**SPELEN:** *deel zelf uit; elke drager en elke buur krijgt een stuk.*
+**1:** *Buren en dragers eten op één doek. Het laatste stuk blijft liggen tot Daryush het in tweeën breekt.* · **2:** *Baran
+schuift de kaas weg. Zara legt haar laatste stukje terug voor hem neer. Hij eet het pas als zij kijkt naar de lucht.* ·
+**3:** *Help Salim de dieren afladen. Hij leest zijn zus het bericht hardop voor: "Wij wachten. Lach maar." De dragers missen
+een werkdag.*
 Bij 1 en 2: `Shekaf.Weg` +1 (max. 10).
-**HANA (2026):** *1/2:* "Elk najaar eten we samen met het dorp. Niemand weet wie er begon." *3:* "Bij harde wind wachten wij
-nog steeds. Dat heet bij ons gewoon verstand."
-
+**HANA (2026):** *wijst per uitkomst de eetdoek, ruilplek of wachtmuur aan.*
 ## ZQ06 - De stille schacht
 
 ### S-ZQ06-A - Start · ZQ06 · 1535, schachtplek [NIEUW]
-**HASAN:** Hij zingt niet meer.
-**HAMANI:** De schacht?
-**HASAN:** Water klinkt. Dit niet. En nee, jij gaat niet naar beneden om dapper te zijn.
+*HASAN houdt zijn oor bij de rand. Een JONGE GRAVER pakt een touw.*
+**HASAN:** Het water is stil.
+**JONGE GRAVER:** Of je hoort het niet meer.
+**HASAN:** Luister zelf. Maar niemand gaat naar beneden.
 
 ### S-ZQ06-B - Keuze · ZQ06
-*Van bovenaf laten ze een steentje, een lampje en een touw zakken. Er vliegt één vleermuis naar buiten: er is dus lucht,
-maar ook een nieuwe kier.*
+> **LUISTEREN:** laat bij drie schachten een steentje vallen en vergelijk; beeld en ondertitels helpen. Laat hier een
+> lampje zakken. *De vlam waait opzij en een vleermuis vliegt weg. Er is een nieuwe kier.*
+
+*De jonge graver legt zijn touw weg.*
 > - **De ploeg sluit de schacht.** → `ZQ06.Uitkomst = 1`
 > - **De ploeg steunt de rand van buitenaf.** → `ZQ06.Uitkomst = 2`
 > - **De ploeg leidt de veldbeurt om.** → `ZQ06.Uitkomst = 3`
 
 ### S-ZQ06-C - Afloop · ZQ06
-**1: HASAN:** "Een dichte schacht heeft nog nooit iemand begraven." · **2: HASAN:** "Nu zingt hij weer. Vals, maar dat
-deed hij altijd al." · **3: MARYAM:** "Het water komt nu van links. Mijn uien doen alsof ze beledigd zijn."
+**1:** *De schacht is dicht en levert geen water meer. De jonge graver krast in de steen: "Hasan zei nee."* · **2:** *Het
+water klinkt weer. De graver controleert elke week de balken.* · **3:** *Maryams veld krijgt water
+van links. Haar oude pad is nu een geul.*
 Bij 2 en 3: `Shekaf.Water` +1 (max. 10).
-**SEPIDEH (2026):** *1:* "Hier ligt een steen met 'Hasan zei nee'. Wij boren hier dus ook niet." *2:* "Dit oude meetpunt werkt
-nog. Het klinkt alleen vals." *3:* "Deze bocht volgt geen enkele helling. Nu weet ik van wie hij is."
+**SEPIDEH (2026):** *wijst per uitkomst de steen, een meetpunt met balksporen of een vreemde bocht aan.*
 
 ## ZQ07 - Het laatste loon
 
 ### S-ZQ07-A - Start · ZQ07 · 1535, weg bij K
-**ZEYNAB:** Drie wachters hebben mijn kar leeggehaald. **Wachters.** Ik had hun nog een goede dag gewenst.
+*ZEYNAB telt haar stoffen. Er missen er vier. De blauwe was voor een bruiloft.*
+**ZEYNAB:** Ik groette die wachters nog.
 **REZA:** *(op afstand)* Wij hebben vier maanden geen loon gehad!
-**ZEYNAB:** En dat geld zat in **mijn** zakken?
+**ZEYNAB:** Dat zat niet in **mijn** kar.
 
 ### S-ZQ07-B - Keuze · ZQ07
-*Het loonboek klopt niet. Als de speler vecht, volgt GV17. Praten kan altijd.*
-**ZEYNAB:** Ik wil drie dingen: mijn spullen, uitleg, en dat **ik** bepaal wat genoeg is.
+> **ZOEKEN:** volg blauwe draden naar de wachtpost. Als de speler vecht, volgt GV17. Praten kan altijd. *In het loonboek
+> staat vier keer "betaald", maar hun tekens ontbreken. Drie stoffen zijn heel. DAVIT verbond met de blauwe JAWADS voet.*
+
+**ZEYNAB:** **Ik** bepaal wat genoeg is.
 > - **Teruggeven, werken en alles uitleggen.** → `ZQ07.Uitkomst = 1`
 > - **Een officiële getuigenis over de diefstal en het loon.** → `ZQ07.Uitkomst = 2`
 > - **Eerst afstand, later praten over herstel.** → `ZQ07.Uitkomst = 3`
 
 ### S-ZQ07-C - Afloop · ZQ07
-**1: ZEYNAB:** "Davit draagt mijn stoffen. Hij laat ze vaak vallen, maar hij **draagt** ze." · **2: ZEYNAB:** "Mijn naam
-staat bovenaan, die van hen eronder. Zo hoort het." · **3: JAWAD:** "We komen terug." **ZEYNAB:** "Dat bepaal **ik** als het
-zover is." Bij 1 en 2: `Shekaf.Weg` +1 (max. 10) en `Shekaf.TolKas` -5 als dat kan.
-**NOOR (2026):** "Zeynab hield haar eigen handelsboek bij. Op één bladzijde staat alleen: 'Goed geregeld. Niet vergeten.'"
-
+*Loop met Zeynab langs de kar. Zij spreekt, de wachters niet.*
+**1:** *Davit draagt de rollen. Hij laat er één vallen; Zeynab telt opnieuw en zegt niets.* · **2:** *Bij de poort leest
+Zeynab haar getuigenis voor. Ze noemt de stof én het loon. Reza luistert en gaat weg.* · **3:** *Jawad legt munten bij haar
+deur. Je kunt ze naar haar brengen.* **ZEYNAB:** "Laat liggen. Ik kies wanneer."
+Bij 1 en 2: `Shekaf.Weg` +1 (max. 10) en `Shekaf.TolKas` -5 als dat kan.
+**NOOR (2026):** *toont in Zeynabs boek gewerkte dagen (1), haar getuigenis (2) of een open bedrag (3).*
 ## ZQ08 - De appel die niet viel
 
 ### S-ZQ08-A - Start · ZQ08 · 1535, boogplek [NIEUW]
-*Een houten appel aan een mast hapert. Het publiek roept.*
-**SAMIR:** Ik deed niet vals! Hij **bewoog** niet eens!
-**KIANA:** Dan heb je daar mooi van geprofiteerd.
+*SAMIR (20) raakt de hangende appel weer. KIANA veegt zijn naam van de lijst met nieuwe karavaanwachters.*
+**SAMIR:** Hij **bewoog** niet eens!
+**KIANA:** En jij schoot gewoon door.
 
 ### S-ZQ08-B - Keuze · ZQ08
-*De as is gescheurd. In Kiana's werkplaats ligt een briefje van de maker: "As vervangen vóór de wedstrijd."*
+> **SPELEN:** schiet rustig of kijk alleen. *De appel hapert steeds op dezelfde plek: de as is gescheurd. Bij Kiana ligt
+> een briefje: "As vervangen vóór de wedstrijd." Ze legt haar hand erop.*
+
 **KIANA (GEDACHTE):** *Twee dagen. Ik dacht dat hij nog twee dagen meeging.*
 > - **Kiana herstelt de as en bekent.** → `ZQ08.Uitkomst = 1`
 > - **Samir vertelt eerst zijn kant.** → `ZQ08.Uitkomst = 2`
 > - **Het spel stopt tot iedereen het veilig vindt.** → `ZQ08.Uitkomst = 3`
 
 ### S-ZQ08-C - Afloop · ZQ08
-**1: KIANA:** "Het briefje hangt nu boven de mast. Onder mijn naam." · **2: SAMIR:** "Ze lachten. Daarna luisterden ze. In
-die volgorde, jammer genoeg." · **3: KIANA:** "Er schiet nu niemand. Maar er wordt ook niemand beschuldigd."
-**OMID (2026):** "Een houten appel met een scheve as. Je mag raden waarom er 'eerst controleren' op staat."
+**1:** *Samir staat weer op de lijst. Het briefje hangt aan de mast. Kiana verliest een klant.* · **2:** *Samir wijst de
+plek aan. Kiana legt het briefje neer. Niet iedereen gelooft hem.* · **3:** *De mast ligt plat. Samir en
+Kiana dragen samen de as, maar de lijst blijft leeg.*
+**OMID (2026):** *toont per uitkomst het briefje, Samirs doel of een mast zonder appel.*
 
 ## ZQ09 - Twee kopieën
 
@@ -2046,7 +2446,8 @@ vals. Het spoor niet." → `Shekaf.Water` +1 (max. 10)
 **OMID:** Dat werd hem een te gedetailleerde vraag.
 
 ### S-ZQ10-B - Keuze · ZQ10
-*Een reparatie past bij een werkplaats uit 1535. Dat bewijst nog niet van wie de kom was.*
+*Een reparatie past bij een werkplaats uit 1535. Dat bewijst nog niet van wie de kom was. Raakte Omid in HQ16 gewond, dan
+wijst hij met zijn kruk.*
 **TALORA** *(als ze erbij is):* Rostam zou die rand nooit zo laten. Tenzij het drie dagen regende. En het regende drie dagen.
 > - **Het museum vraagt de kom officieel terug.** → `ZQ10.Uitkomst = 1`
 > - **Er komt meer onderzoek naar de herkomst.** → `ZQ10.Uitkomst = 2`
@@ -2059,42 +2460,49 @@ Dat zijn drie eerlijke woorden." · **3: OMID:** "Kinderen leren nu dat een bars
 
 ## ZQ11 - De gelezen regel
 
-### S-ZQ11-A - Start · ZQ11 · 1535, school ❓
-*KATRIJN verstopt een papiertje.*
-**KATRIJN:** Ik heb één r-regel. Ik wil hem voorlezen. En ik wil hem n-nooit voorlezen.
-**HAMANI:** Hoe kan ik helpen?
-**KATRIJN:** Je v-vroeg het. Dat helpt al.
+### S-ZQ11-A - Start · ZQ11 · 1535, Latijnse school
+*KATRIJN schrijft stiekem op wat er in de les gebeurt. Ze houdt één regel achter haar rug. EVERT zit in de kamer ernaast.*
+**KATRIJN:** Ik wil dit voorlezen. Als n-niemand mijn zin afmaakt.
+**HAMANI:** Waar moet ik zitten?
+**KATRIJN:** Niet voor de d-deur.
 
 ### S-ZQ11-B - Keuze · ZQ11
 *Hamani luistert niet naar haar gedachten. Katrijn bepaalt wat er gebeurt.*
 > - **Voorlezen voor een kleine groep.** → `ZQ11.Uitkomst = 1`
 > - **Het briefje laten rondgaan.** → `ZQ11.Uitkomst = 2`
 > - **Nog wachten; zij kiest later een dag.** → `ZQ11.Uitkomst = 3`
+>
+> **SPELEN (bij 1):** "Vul haar woord in" verschijnt. Niets doen geeft haar tijd. Druk je toch, dan stopt Evert je. Na
+> excuses beslist Katrijn of ze verdergaat.
 
 ### S-ZQ11-C - Afloop · ZQ11
-**1: KATRIJN:** "'Wie langzaam spreekt, heeft l-langer gelijk.' Dat was hem." **EVERT:** "Ik ga hem op de muur zetten." ·
-**2: EVERT:** "Iedereen las hem twee keer. Dat gebeurt bij mijn lessen nooit." · **3: KATRIJN:** "Niet v-vandaag. Maar
-het is nu **mijn** niet-vandaag." → `School.Vertrouwen` +1 (max. 3)
-**NOOR (2026):** "In deze vitrine ligt één regel van Katrijn. Bij uitkomst 3 staat er onder: 'Later voorgelezen, op mijn dag.'"
-
+**1:** *Katrijn leest. Bij haar stilte doe je niets; dat is de hele hulp.* **KATRIJN:** "'Meester Evert viel in slaap
+t-tijdens... zijn eigen vraag.'" *Iedereen wacht tot haar laatste woord. Dan lacht Evert als eerste.* · **2:** *Geef het blad
+door. Het komt terug met Everts handschrift: "Het was een lange vraag."* · **3:** *Katrijn sluit haar papier op. De sleutel
+houdt ze in haar vuist; jij hoeft hem niet te zien.* → `School.Vertrouwen` +1 (max. 3)
+**NOOR (2026):** *toont per uitkomst de regel, het blad met Everts zin of: "Later voorgelezen, op mijn dag."*
 ## ZQ12 - De klok die niet had geluid
 
 ### S-ZQ12-A - Start · ZQ12 · 1535, kerkplein
-**KOSTER JASPER:** De hele stad hoorde vannacht een bel. De mijne was het niet. Het touw was nog droog.
-**HAMANI:** Hoe klonk hij?
-**JASPER:** Kort. Schel. En daarna riep iemand iets over een fietspad.
+*Een BUURVROUW staat met haar dekens voor KOSTER JASPER.*
+**BUURVROUW:** Vannacht ging uw bel. Wij renden naar de hoge kant. Was er water?
+**KOSTER JASPER:** Nee. En mijn klok was het niet.
 
 ### S-ZQ12-B - Keuze · ZQ12
-*Het was een fietsbel, door de breuk heen. Er is geen religieus teken en niemand krijgt de schuld.*
+> **ONDERZOEKEN:** zoek voetstappen bij het klokkentouw. *Buiten is modder, hier geen spoor.* Laat twee buren wijzen waar
+> de bel klonk. *Hun lijnen kruisen op de dijk. Daar stopt een bandenspoor midden in de modder. Hamani herkent een
+> fiets. Geen religieus teken; niemand krijgt de schuld.*
+
+**BUURVROUW:** En als ik hem vannacht weer hoor?
 > - **Vertel alleen wat zeker is: het was niet de kerkklok.** → `ZQ12.Uitkomst = 1`
 > - **Maak samen een rustig bericht voor de buurt.** → `ZQ12.Uitkomst = 2`
 > - **Zeg dat je nog niet alles begrijpt.** → `ZQ12.Uitkomst = 3`
 
 ### S-ZQ12-C - Afloop · ZQ12
-**1: JASPER:** "Dan hoef ik me alleen nog zorgen te maken over de rest." · **2: JASPER:** "Iedereen las het. Daarna ging
-iedereen slapen. Een goed bericht, dus." · **3: JASPER:** "'Ik weet het niet.' Ik werk al twintig jaar in deze kerk en hoorde dat
-nog nooit zo rustig." → `Getuige.Hattem1535` -1 (min. 0)
-**NOOR (2026):** "In 1535 schreef een koster: 'Een kleine bel, en iemand met haast.' Heel herkenbaar."
+**1:** *De buurvrouw slaapt met haar schoenen aan.* · **2:** *Op het bericht staat: "Lantaarn op de dijk?
+Ga naar de hoge kant." Jasper haalt elke avond olie.* · **3:** *Buren houden om de beurt de wacht. Overdag valt
+er een bij haar kraam in slaap.* → `Getuige.Hattem1535` -1 (min. 0)
+**NOOR (2026):** *toont in Jaspers boek "niet mijn klok" (1), een lantaarn (2) of de wachtlijst (3).*
 
 ## ZQ13 - Zestien seconden Hamani
 
@@ -2122,11 +2530,15 @@ bekeken, maar de reacties zijn opeens aardig." · **3: NOOR:** "Archieftitel: 'O
 ### S-ZQ14-A - Start · ZQ14 · 1535, Hadem of K
 *Een volwassene die eerder is overgenomen, **GIJS** (Hadem) of **BEHNAZ** (K), telt haar of zijn spullen. De tekst past zich
 aan de persoon aan.*
-**GIJS / BEHNAZ:** Ik mis een stukje middag. Ik stond hier, en ineens stond ik daar. Mensen zeggen dat ik vreemd keek.
-Was jij erbij?
+**GIJS / BEHNAZ:** Ik mis een stukje middag. Ik stond hier, en ineens stond ik daar. Mijn schouder doet pijn van iets wat
+ik niet deed. Mensen zeggen dat ik vreemd keek. Was jij erbij?
+
+*Wie is overgenomen, mist een stuk tijd en voelt soms een beweging die hij niet koos. Hoe verder Hamani stond, hoe
+schokkeriger het ging.*
 
 ### S-ZQ14-B - Keuze · ZQ14
 **HAMANI:** Mag ik er iets over vertellen? Je mag ook nee zeggen.
+**GIJS / BEHNAZ:** Eerst één ding. Stond je dichtbij?
 > - **De ander zegt ja en Hamani bekent.** **HAMANI:** "Ik heb je een paar tellen overgenomen. Ik wist dat ik het niet
 >   gevraagd had." → `ZQ14.Uitkomst = 1`, `Overname.Bekend = 1`
 > - **De ander wil dat hij wegblijft.** **HAMANI:** "Dan blijf ik weg." → `ZQ14.Uitkomst = 2`
@@ -2142,19 +2554,24 @@ Bij 1 en bij een bekentenis na 3: `Getuige.Hattem1535` **of** `Getuige.Shekaf153
 ## ZQ15 - Drie wolven, één kudde
 
 ### S-ZQ15-A - Start · ZQ15 · 1535, N
-**BARAN:** Drie wolven, bij de drinkplek. Ze kijken niet naar ons. Ze kijken naar het water.
-**ZARA:** Ze hebben dorst. Dat hebben wij ook. Alleen dragen wij laarzen, dus doen wij alsof het van ons is.
+*Drie wolven staan boven de drinkplek. BARAN pakt een fakkel. ZARA houdt de hond tegen.*
+**BARAN:** Er missen twee geiten. Zij hebben ze.
+**ZARA:** Heb je al bij de rots gekeken?
 
 ### S-ZQ15-B - Keuze · ZQ15
+> **KIJKEN:** volg van een afstand de sporen. *De twee geiten staan veilig achter de rots. De wolven kijken naar het
+> water.* Is Talora erbij, dan mag ze helpen.
+
 *Zara kiest samen met de speler. GV18 is nooit nodig.*
 > - **Lok de wolven weg met vuur en geluid.** → `ZQ15.Uitkomst = 1`
 > - **Kies een ander pad voor de kudde.** → `ZQ15.Uitkomst = 2`
 > - **Breng de kudde een nacht naar K.** → `ZQ15.Uitkomst = 3`
 
 ### S-ZQ15-C - Afloop · ZQ15
-**1: BARAN:** "Ze zijn weg. Eén keek nog om. Dat deed ik ook." · **2: ZARA:** "Dit pad is langer. De schapen klagen. Dat
-doen ze ook bij kortere paden." · **3: HOVSEP:** "Zestig schapen op mijn binnenplaats. Morgen wil ik met jou praten."
-**HANA (2026):** "Bij die drinkplek stoppen wij nooit 's avonds. 'Daar drinken anderen,' zei mijn oma altijd."
+**1:** *De wolven vertrekken. Ook de kudde schrikt; Baran zoekt tot het licht is. De vuurplekken blijven.* · **2:** *Er
+ligt een nieuw, langer pad. De kudde is moe. 's Nachts drinken de wolven.* · **3:** *HOVSEP slaapt tussen de geiten.
+Zara betaalt met melk en heeft zelf minder.*
+**HANA (2026):** *wijst per uitkomst zwarte stenen, het lange pad of een geitenhek in K aan.*
 
 ## ZQ16 - Sporen die niemand verkoopt
 
@@ -2193,7 +2610,11 @@ Je zou er een... *paw-verhaal* van kunnen maken." **HANA:** "Nee."
 **TALORA:** Ik vond u aardig. Ik vond uw lijsten goed. Dat was waar. Maar ik kwam niet terug voor **u**, en ik liet u dat wel
 hopen. Dat deed ik expres. Toen u werd ontslagen, hoorde ik dat en ben ik twee straten omgelopen. Elke week.
 **SOHRAB:** Ik heb zelf de deur geopend. Dat weet ik. Maar ik wist niet wat u ervoor kwam doen.
-**TALORA:** Nee. Dat wist alleen ik. Wat hebt u nu nodig?
+**TALORA:** Nee. Dat wist alleen ik. *(Stil.)* Zei u toen weleens nee? Tegen mij?
+**SOHRAB:** Eén keer. Bij de tweede kast. U vroeg toen of ik nog thee had. *(Hij kijkt haar aan.)* Ik vertel het u niet om
+u te
+vergeven.
+**TALORA:** Wat hebt u nu nodig?
 
 > - **Een openbaar verhaal. Yusof getuigt over zijn goede werk.** → `ZQ17.Uitkomst = 1`
 > - **Een eerlijk werkbewijs en daarna afstand.** → `ZQ17.Uitkomst = 2`
@@ -2262,6 +2683,8 @@ bedankt. → `Talora.Vertrouwen` +1 (max. 4)
 **TALORA:** Tegen wie?
 **YADGAR:** *(lang stil)* Tegen het moment dat iemand jou meer zou geloven dan mij. Zet mijn naam eronder, als jij dat wilt.
 Niet erboven.
+**DARYUSH (1535):** Je zei dat je terugkwam.
+**TALORA:** Dat zei ik. Wat ik nu kies, hoor je van mij. Ook als het anders is.
 **SEPIDEH (2026):** Er is hier een opleiding. Vier dagen per week, met slechte koffie. Je kunt ook op afstand... Nee. Vijf eeuwen is
 te ver voor videobellen.
 
@@ -2307,8 +2730,8 @@ koffie." · **3: DARYUSH (1535):** "Je naam hangt in de gang. Ik heb hem recht g
 **1: SHOKUFEH:** "Dertien gram. Dat is mijn laatste bod, Laleh." · **2: SHOKUFEH:** "Dit boek blijft bij mij. Jullie mogen komen
 lezen, als jullie handen schoon zijn." · **3:** *Ze zet het bord in de kast, bovenop de andere.* **SHOKUFEH:** "Daar. Dan kan ik
 erbij."
-**HAMANI:** *(schrijft iets op)* Hoe schrijf je "standpunt"?
-**SHOKUFEH:** Met zout.
+*Daarna pakt Shokufeh het oude pak melk van het aanrecht. Ze ruikt eraan, giet het leeg in de gootsteen en spoelt het
+pak om.*
 
 ---
 
@@ -2327,15 +2750,17 @@ erbij."
 | **N6, recept** | ZQ20 | In S-ZQ20-B: veertien gram zout |
 
 ## Ruben: eerlijke aanwijzingen vóór het verraad
-*De woorden zijn voor iedereen te horen. De gedachten hoor je alleen als je luistert. Ook zonder luisteren kun je dus iets merken.*
+*De woorden zijn voor iedereen te horen. De gedachten hoor je alleen als je luistert. Ook zonder luisteren kun je dus iets
+merken.
+Vanaf HQ16 reist Ruben mee: luisteren zonder te vragen kost dan band.*
 
 | Scène | Wat hij zegt of doet | Gedachte (optioneel) |
 |---|---|---|
 | S-HQ03-2 | "Ik heb haar niet **gehoord**." | Hij telt lantaarnpalen |
 | S-HQ05-4 | Hij schrikt als Hamani over een andere tijd praat | *"Ze had het. Ze had het al."* |
 | S-HQ07-1 | Hij blijft hangen bij Lalehs baan in Shekaf | *"Ze wilde weg zonder..."* |
-| S-HQ16-3 | Hij herhaalt hardop "acht" en lacht te hard | *"Acht is genoeg om te weten dat het kan."* |
-| S-HQ17-2 | Zijn hand ligt op de knop van opname 3 | *"Op die derde niet letten."* |
+| S-HQ16-3 | Hij herhaalt "een halve minuut", lacht te hard en tikt de tegels af | *"Dertig is genoeg om te weten dat het kan."* |
+| S-HQ17-2 | Hij telt op zijn vingers; zijn hand ligt op de knop van opname 3 | *"Op die derde niet letten."* |
 | S-HQ18-3 | Hij noemt 12 maart en breekt zijn zin af | *"Eerst haar, dan..."* |
 | S-HQ19-1 | "Dat is geen plan. Dat is gewoon mijn hele dag." | *"Eerst haar. Dan mag iedereen mij haten."* |
 
@@ -2371,6 +2796,7 @@ alleen van geloof. Zo reageert niet iedereen uit een groep hetzelfde.*
   stond stil. En Behnaz liep als hij. Dat onthoud ik."
 - *2026:* "Waarom loopt die man net als die andere, die daar stilstaat?"
 - *Na een bekentenis:* "Hij heeft het verteld. Dat maakt het niet goed. Wel een beetje minder eng."
+- *Wie zelf werd overgenomen:* "Ik stond ineens bij de put. Mijn emmer niet."
 
 **Charme gezien of besproken (gewone roddel, geen magie)**
 - *Geamuseerd:* "Parviz lette weer op zijn hond. Zo noemen we dat nu." · *Jaloers:* "Tegen mij zei ze dat ze naar een ster was genoemd."

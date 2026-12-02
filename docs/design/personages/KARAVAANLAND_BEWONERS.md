@@ -5,7 +5,7 @@
 echte mensen. Bevat spoilers uit akte 3. Namen en woorden staan in §10 "Laten controleren"; daar zeg ik niet dat ze kloppen.
 
 Bronnen: `PLAN_GEBIED1.md`, `HUIZEN_RANGEN_KLEDING.md` (H), `WERK_ECONOMIE_VERMAAK.md` (W), `KRACHTEN_EN_REGIO.md` §3,
-`WAT_VORMT_EEN_MENS.md`, en voor wat vaststaat: VERHAALLIJN §5, QUESTS en `SCRIPT_V2.md` (HQ09-HQ15, zijquests).
+`WAT_VORMT_EEN_MENS.md`, en voor wat vaststaat: VERHAALLIJN §5, QUESTS en `SCRIPT.md` (toen nog `SCRIPT_V2.md`; HQ09-HQ15, zijquests).
 
 ## 1. Eerst: wie zijn het, en waarom deze acht?
 Gebied 1 is in het verhaal al een bekende plek: de karavanserai **De Drie Lantaarns** (K, W §4) met de waterplaats (W) en de

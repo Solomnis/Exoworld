@@ -49,8 +49,8 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
       (20/20 punten) en linkerdeur met E werken. 1440p, 12 uur, een meting per plek: buiten 58 fps (1% laag 51, piek 6065 MiB), binnen 60 fps (1% laag 53, piek 6167 MiB)
 - [x] **1.2 Kerkgangers naar binnen** *(klaar 2026-12-01)*: 22 NPC's op eigen plekken, aankomen en weggaan getest (`docs/lookdev/kerkgangers_binnen.jpg`)
 - [x] **1.3 Inrichting en licht** *(klaar 2026-12-01; `docs/lookdev/kerk_inrichting_hattem.jpg`)*: hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
-- [ ] **1.4 Priester en mis:** eerst een achtergrond voor priester en koster (niveau B; **voorstel klaar**: `docs/design/personages/JASPER_EN_DE_PASTOOR.md`); eigen kleding, korte mis met klok en knielen (de metselaar komt nu na het begin van de dienst aan: oplossen), mensen praten zacht voor en na de mis
-- [ ] **1.4** verder klaar (klok, knielen, zacht praten, slottest 2 runs: 63/56 fps, 5,1 GB) behalve **e: Jasper en kleding** (eerst ontwerp laten zien)
+- [x] **1.4 Priester en mis:** eerst een achtergrond voor priester en koster (niveau B; **voorstel klaar**: `docs/design/personages/JASPER_EN_DE_PASTOOR.md`); eigen kleding, korte mis met klok en knielen (de metselaar komt nu na het begin van de dienst aan: oplossen), mensen praten zacht voor en na de mis
+- [x] **1.4** klaar *(2026-12-02)*: klok, knielen, zacht praten, slottest 2 runs (63/56 fps, 5,1 GB); Jasper is een man en staat bij zijn eigen tafel. **Kleding (e) later, samen met de andere NPC's (V7)**
 - [ ] **1.5 Subtiele hints** over het verhaal (`docs/design/verhaal/KERK_HINTS.md`); wat de breuk nodig heeft, volgt in blok 4. *Stap 1 klaar: schrift van de koster om te lezen.*
 
 **Klaar als:** een zondagse mis werkt van aankomst tot vertrek zonder dat iemand vastloopt (twee runs) en de fps binnen
@@ -64,7 +64,7 @@ roverskamp. De stad **Shekaf** is in de verte te zien ❓; de hele stad komt in 
 sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van onszelf (zie KRACHTEN_EN_REGIO §3).
 *Ontwerp: `docs/design/KRACHTEN_EN_REGIO.md`. Onderzoek (klaar; onzekere bronnen nog nakijken): `docs/research/karavaanland/`.*
 
-- [~] **2.1 Plan op één pagina:** plattegrond met maten, de vijf plekken en looproutes, sfeerbeelden en een bronnencheck;
+- [~] **2.1 Plan op één pagina** *(V8, 2026-12-02: herzien: hoe hoger, hoe rijker; beneden de rovers in een ruiger landschap met duinen)*: plattegrond met maten, de vijf plekken en looproutes, sfeerbeelden en een bronnencheck;
       gebruiker kijkt mee. *Voorstel klaar (2026-12-02): `docs/design/karavaanland/PLAN_GEBIED1.md`; wacht op V8.
       Sfeerbeelden volgen uit het blokmodel.*
 - [ ] **2.2 Blokmodel op een eigen kaart:** hoogteverschillen, kloof, gebouwen en routes; zelf erdoorheen lopen
@@ -164,7 +164,9 @@ verandert het leven in een wijk. De zeven waterdeuren en de hele stad zijn **nie
 ## Blok 10 — Nieuwe streken, steden en culturen
 **Langetermijndoel van de gebruiker (2026-12-02, via `vragen/IDEEEN.md`):** uiteindelijk **100+ uur** hoofdverhaal; kaarten van
 **Nederland, Perzië, Afrika en Azië**, elk **83-175 km²**; reizen tussen kaarten en snel reizen via **zelfgemaakte breuken bij
-havens** (ankers). Ter vergelijking: Hadem is nu ~5 km² en het script is grofweg 10-20 uur spelen ❓. Dit is dus een
+havens** (ankers; **V6, 2026-12-02: vaste ankerpunten** die je eerst vindt en opent, Hamani maakt zelf geen nieuwe).
+**V4 (2026-12-02):** na het einde blijft reizen tussen beide werelden mogelijk via een easter egg ❓ (uitwerken bij het einde).
+Ter vergelijking: Hadem is nu ~5 km² en het script is grofweg 10-20 uur spelen ❓. Dit is dus een
 richting voor vele jaren, geen plan voor nu. Elke grote kaart krijgt eerst een plan op één pagina met wat de pc aankan
 (8 GB videogeheugen, World Partition, HLOD, procedureel landschap) en wat één persoon met AI-hulp kan vullen.
 **Nog niet gekozen; dit zijn ideeën, geen afspraken ❓.** Pas na blok 9, tenzij de gebruiker iets anders kiest. We kiezen
@@ -197,7 +199,7 @@ mensen en cultuur → quests → meten.
 | **Feedback van de gebruiker** (`ew.Shot`) | Echt storende fouten meteen; de rest naar "Verfijnen" in Details |
 | **Hamani en Talora** | Gezichten zijn klaar voor gebruik; kleding en haar in blok 2, daarna per blok verfijnen |
 | **Achtergrond van mensen** | Wens gebruiker (2026-12-01): iedereen met een rol krijgt vóór zijn of haar quest een complete achtergrond (`docs/design/ACHTERGROND_PERSONAGES.md`; onderzoek `docs/research/WAT_VORMT_EEN_MENS.md`) |
-| **Verhaal en script** | Wens gebruiker (2026-12-01): schrijversagent `ew-writer` herziet het script in `SCRIPT_V2.md`, per akte. Het huidige script blijft gelden tot de gebruiker kiest |
+| **Verhaal en script** | Wens gebruiker (2026-12-01): schrijversagent `ew-writer` heeft het script herzien; **goedgekeurd 2026-12-02 (V1)**: de herziene versie is nu `SCRIPT.md` (oude versie in `docs/design/verhaal/archief/`) |
 | **Dagelijkse blog** | Wens gebruiker (2026-12-01): korte TikTok-video's. **Het spel gaat voor:** hooguit één per dag, ~10 minuten, gratis en alleen met nieuws. Claude maakt de video, de gebruiker plaatst hem (`docs/SOCIAL_MEDIA.md`) |
 | **NPC's** | Gedrag, gesprekken en animaties groeien mee met het blok dat ze nodig heeft |
 | **Geluid, UI en prestaties** | Per blok het nodige; de grote afronding in blok 6 en 11 (Details, fase 8-10) |
