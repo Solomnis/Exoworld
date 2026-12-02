@@ -59,4 +59,11 @@ def height_outside(x, y):
     ne = math.exp(-((math.atan2(math.sin(a - math.pi / 4), math.cos(a - math.pi / 4))) / 0.35) ** 2)
     rise = (0.22 * out + 420 * (1 - math.exp(-out / 450))) * (0.65 + 0.35 * ridge) * (1 - 0.5 * ne)
     gully = 12 * math.sin(out / 37.0 + 9 * a) * min(1.0, out / 200)
-    return min(990.0, height(cx, cy) + rise + gully)
+    # ruiger (2026-12-02, verfijnronde): kammen en geulen op meerdere schalen, sterker naarmate het hoger wordt
+    px, py = x * 0.013, y * 0.013
+    crag = 0.0
+    for k, amp in ((1.0, 1.0), (2.3, 0.5), (5.1, 0.25)):
+        crag += amp * abs(math.sin(px * k + 1.7 * math.sin(py * k * 0.8)) * math.cos(py * k * 1.1 + 0.6))
+    crag = crag / 1.75 - 0.4
+    w = min(1.0, out / 300)
+    return min(990.0, height(cx, cy) + rise + gully + 70 * crag * w * (0.4 + 0.6 * min(1.0, rise / 500)))

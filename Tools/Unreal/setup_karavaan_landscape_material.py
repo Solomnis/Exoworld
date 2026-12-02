@@ -81,6 +81,8 @@ WEIGHTS = (
     "float n = sin(P.x * 0.00071) * sin(P.y * 0.00053) + 0.5 * sin(P.x * 0.0023 + P.y * 0.0017);"
     " float sand = saturate((2000.0 + n * 450.0 - P.z) / 600.0);"
     " float rock = saturate((0.84 - N.z) / 0.10);"
+    # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen
+    " rock = max(rock, saturate((P.z - 15000.0) / 25000.0) * saturate(0.55 + 0.6 * n));"
     " float3 w = float3((1 - sand) * (1 - rock), sand * (1 - rock), rock);"
     " return w / max(w.x + w.y + w.z, 0.0001);"
 )
