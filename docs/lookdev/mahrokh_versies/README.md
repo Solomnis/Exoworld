@@ -80,3 +80,4 @@ op 0,85 m en stil. Mouwranden en voorband zijn nu vlakken van het patroon zelf (
 `blender -b --factory-startup -P Tools/Blender/kleding/mahrokh_kleding.py -- --wie mahrokh --stof --patroon`.
 Lessen: zie `docs/research/kleding/KLEDING_BLENDER.md` §10 (gusset nodig, netlijnen door naadeinden, rustvorm-sleutel).
 
+| v13 | **genaaide tuniek** (`patroon.py`, door de agent ew-kleding): voor- en achterpand, mouwen en okselstukken als patroon, eerst naaien zonder zwaartekracht, dan laten vallen op een gesloten botslichaam; botten gecontroleerd (schaal 1). `v13_patroon_blender.jpg` (Blender), `v13_patroon.jpg` (spel) | ziet eruit als textiel: mouwen, plooien, halslijn, stof bolt boven de sjerp; nog: hoofddoek bij de schouders rafelig/korter, wol wat stijf, looptest (gewichten) nog niet gedaan |

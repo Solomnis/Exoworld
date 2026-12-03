@@ -134,11 +134,15 @@ def main():
             # textuur herhaalden anders als raster van grote hoogte. De grote kleurvariatie (macro) komt er later overheen.
             avg = AVG.get(info["id"], (0.3, 0.18, 0.08))
             cols.append(custom(mat, "float3 c = lerp(A, B, M) * (0.9 + 0.2 * M);"
-                                    " float f = saturate((length(P - C) - 6000.0) / 18000.0) * 0.8;"
+                                    # speeltest 2026-12-03 ("gerasterd gebied" van grote hoogte): helemaal naar de
+                                    # gemiddelde kleur (was 80 %), al vanaf ~180 m
+                                    " float f = saturate((length(P - C) - 4000.0) / 14000.0);"
                                     f" return lerp(c, float3({avg[0]}, {avg[1]}, {avg[2]}), f);",
                                [("A", pair["c"][0], "RGB"), ("B", pair["c"][1], "RGB"), ("M", m, ""), ("P", wp, ""), ("C", cam, "")],
                                unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y))
-            nors.append(custom(mat, "return normalize(lerp(A, B, M));", [("A", pair["n"][0], "RGB"), ("B", pair["n"][1], "RGB"), ("M", m, "")],
+            nors.append(custom(mat, "float f = saturate((length(P - C) - 4000.0) / 14000.0);"   # ver weg vlak (raster)
+                                    " return normalize(lerp(normalize(lerp(A, B, M)), float3(0, 0, 1), f));",
+                               [("A", pair["n"][0], "RGB"), ("B", pair["n"][1], "RGB"), ("M", m, ""), ("P", wp, ""), ("C", cam, "")],
                                unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y + 200))
             roughs.append(custom(mat, "return lerp(A, B, M);", [("A", pair["r"][0], "G"), ("B", pair["r"][1], "G"), ("M", m, "")],
                                  unreal.CustomMaterialOutputType.CMOT_FLOAT1, -700, y + 400))
