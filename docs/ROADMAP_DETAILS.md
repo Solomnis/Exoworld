@@ -515,6 +515,9 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [~] **S** *(2026-12-03, dorp 2.4)* **Dorpshuizen binnen leeg:** v1 ingericht (stal: voerbak, hooi met MI_K_Stro, kruiken;
+      wonen: slaapmat, dekens, kist, kruiken; `dorpshuis_binnen_v1.jpg`). Nog: hooi is een strak blok, binnen koel en grijs
+      licht (zoals eerst in het badhuis: warm lampje of haardvuur), geen deuren.
 - [x] **S** *(2026-12-03, karavanserai; opgelost: rijen baksteen met rafelige, verspringende randen, donkerder; `serai_herstel_v2.jpg`)* **Herstelplekken te strak:** strakke roze rechthoeken op de leem; rafelige rand,
       iets donkerder baksteen, een paar losse stenen en scheuren eromheen. `docs/lookdev/serai_herstel_v1.jpg`.
 - [x] **M** *(2026-12-03, karavaanland)* **Bergen leken regelmatige bulten:** oorzaak: sinus-kammen in height_outside

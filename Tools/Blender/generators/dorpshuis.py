@@ -20,8 +20,8 @@ from karavanserai import cut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Dorpshuis_1535.blend"
-LEEM, HOUT, STEEN = "MI_K_Leem", "MI_K_Hout", "MI_K_Kalksteen"
-COLORS = {LEEM: (0.62, 0.52, 0.40), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5)}
+LEEM, HOUT, STEEN, STRO, KLEED = "MI_K_Leem", "MI_K_Hout", "MI_K_Kalksteen", "MI_K_Stro", "MI_K_Kleed"
+COLORS = {LEEM: (0.62, 0.52, 0.40), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), STRO: (0.75, 0.62, 0.35), KLEED: (0.45, 0.15, 0.10)}
 T = 0.5                                              # muurdikte
 
 
@@ -96,12 +96,48 @@ def roof(a, x0, x1, y0, y1, z, parapet=0.35, gap=None, beams=True):
                 a.ucx(box(rx0, rx1, ry0, ry1, z + 0.25, top))
 
 
+def jar(a, x, y, z=0.0, r=0.17):
+    """Voorraadkruik (bolle pot met hals)."""
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=7, radius=r)
+    bmesh.ops.scale(bm, vec=(1.0, 1.0, 1.3), verts=bm.verts)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(x, y, z + r * 1.3))
+    a.add(LEEM, bm)
+    a.add(LEEM, box(x - r * 0.35, x + r * 0.35, y - r * 0.35, y + r * 0.35, z + r * 2.4, z + r * 2.75))
+
+
+def stal(a, x0, x1, y0, y1):
+    """Benedenverdieping: voerbak langs de achtermuur, hooi in de hoek, zakken (2026-12-03, verfijnen: binnen leeg)."""
+    a.add(HOUT, box(x0 + 0.6, x0 + 2.4, y1 - 0.95, y1 - 0.55, 0.0, 0.55))           # voerbak
+    a.add(LEEM, box(x0 + 0.7, x0 + 2.3, y1 - 0.9, y1 - 0.6, 0.45, 0.5))
+    a.add(STRO, box(x1 - 1.4, x1 - 0.6, y1 - 1.4, y1 - 0.6, 0.0, 0.7))             # hooi
+    a.add(STRO, box(x1 - 1.6, x1 - 0.6, y1 - 1.6, y1 - 1.3, 0.0, 0.35))
+    a.add(STRO, box(x0 + 0.7, x0 + 2.3, y1 - 0.9, y1 - 0.6, 0.5, 0.58))             # hooi in de voerbak
+    for k, (x, y) in enumerate(((x1 - 0.9, y0 + 0.9), (x1 - 1.4, y0 + 0.85))):
+        jar(a, x, y, 0.0, 0.2 - 0.03 * k)
+    a.ucx(box(x0 + 0.6, x0 + 2.4, y1 - 0.95, y1 - 0.55, 0.0, 0.55))
+    a.ucx(box(x1 - 1.6, x1 - 0.6, y1 - 1.6, y1 - 0.6, 0.0, 0.7))
+
+
+def woonkamer(a, x0, x1, y0, y1, z):
+    """Wonen: slaapmat met opgerolde dekens, kist, kruiken (2026-12-03)."""
+    a.add(KLEED, box(x0 + 0.3, x0 + 2.2, y1 - 1.3, y1 - 0.5, z, z + 0.06))          # slaapmat
+    a.add(HOUT, box(x0 + 0.3, x0 + 0.8, y1 - 1.25, y1 - 0.55, z + 0.06, z + 0.3))   # opgerolde dekens
+    a.add(HOUT, box(x1 - 1.0, x1 - 0.35, y1 - 0.9, y1 - 0.5, z, z + 0.45))          # kist
+    a.ucx(box(x1 - 1.0, x1 - 0.35, y1 - 0.9, y1 - 0.5, z, z + 0.45))
+    jar(a, x1 - 0.55, y0 + 0.75, z, 0.16)
+    jar(a, x1 - 0.95, y0 + 0.7, z, 0.13)
+
+
 def huis_a():
     a = pr.Asset("SM_Dorpshuis_A")
     room(a, -3.0, 3.0, -2.5, 2.5, 0.0, 2.4, door=(-1.2, 1.2, 1.85), windows=[("-y", 1.6, 1.6)])
     roof(a, -3.0, 3.0, -2.5, 2.5, 2.4, gap=(-2.5, -1.4))
     z = 2.65                                                                          # bovenkant dak = terras
     room(a, -3.0, 1.0, -0.2, 2.5, z, z + 2.3, door=(-0.4, 0.9, 1.8), windows=[("-y", 0.5, z + 1.5), ("-x", 1.2, z + 1.5)])
+    stal(a, -2.5, 2.5, -2.0, 2.0)
+    woonkamer(a, -2.5, 0.5, 0.3, 2.0, z)
     roof(a, -3.0, 1.0, -0.2, 2.5, z + 2.3, parapet=0.25)
     # buitentrap aan de +X-kant: van voor (y -2,5) omhoog naar het terras (opening in de rand bij y -2,5..-1,4)
     n = 10
@@ -120,6 +156,7 @@ def huis_a():
 def huis_b():
     a = pr.Asset("SM_Dorpshuis_B")
     room(a, -2.5, 2.5, -2.25, 2.25, 0.0, 2.4, door=(-0.9, 1.0, 1.8), windows=[("-y", 1.2, 1.5), ("+x", 0.0, 1.5)])
+    woonkamer(a, -2.0, 2.0, -1.75, 1.75, 0.04)                                      # arm: wonen en voorraad in één kamer
     roof(a, -2.5, 2.5, -2.25, 2.25, 2.4)
     a.done()
 
