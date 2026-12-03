@@ -184,7 +184,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       (`docs/lookdev/ezel_vorm_v1.jpg`). In Unreal: SK_Ezel (eigen skelet, zelfde animaties via
       `paard_anim.py -- --dier Ezel`), vacht Ezel (grijsbruin); 2 ezels (`--ezels`): grazend bij de waterhut van Yadgar
       (`docs/lookdev/ezel_waterhut_v1.jpg`), staand bij de serai-poort. v2: oren 2,3x, lichte snuit/oogringen/buik via
-      vertexkleur + 'Lichtheid' in M_EW_Paard (`docs/lookdev/ezels_v2.jpg`). Nog: dunne staart met kwast (nu paardenstaart).*
+      vertexkleur + 'Lichtheid' in M_EW_Paard (`docs/lookdev/ezels_v2.jpg`). Staart dun (1 op 5 kaarten), kuif weg
+      (`docs/lookdev/ezel_staart_v1.jpg`). Verfijnen: staart plat/streperig, kwast aan het eind, losse strengen bij de snuit.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

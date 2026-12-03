@@ -10,6 +10,7 @@ Uit: Art/Blender/Era1500/Animals/Ezel_spel.blend + Art/Export/Era1500/Animals/SK
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT_BLEND = ROOT / "Art/Blender/Era1500/Animals/Ezel_spel.blend"
@@ -29,6 +30,45 @@ for kant in ("L", "R"):
 
 def log(m):
     print(f"[EW] ezel: {m}")
+
+
+def ezel_haar(arm, body):
+    """Ezelhaar (2026-12-03): dunne staart (1 op de 5 haarkaarten van de staart blijft) en geen kuif."""
+    import bmesh
+    mw = arm.matrix_world
+    staart_y = (mw @ arm.data.bones["DEF-thigh.L"].head_local).y + 0.05
+    kop = mw @ arm.data.bones["DEF-head"].head_local
+    me = body.data
+    haar = {i for i, m in enumerate(me.materials) if m and m.name == "horse hair"}
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    seen, weg, staart, kuif = set(), [], 0, 0
+    for f in bm.faces:
+        if f.index in seen or f.material_index not in haar:
+            continue
+        island, stack = [], [f]
+        seen.add(f.index)
+        while stack:
+            g = stack.pop()
+            island.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h.index not in seen and h.material_index in haar:
+                        seen.add(h.index)
+                        stack.append(h)
+        c = sum((v.co for g in island for v in g.verts), Vector()) / sum(len(g.verts) for g in island)
+        if c.y > staart_y:
+            staart += 1
+            if staart % 5:
+                weg += island
+        elif (c - kop).length < 0.35:
+            kuif += 1
+            weg += island
+    bmesh.ops.delete(bm, geom=list(set(weg)), context="FACES")
+    bm.to_mesh(me)
+    bm.free()
+    log(f"haar: staart {staart} kaarten -> {staart // 5}, kuif {kuif} weg")
 
 
 def licht_masker(arm, body):
@@ -98,6 +138,7 @@ def main():
     body.matrix_parent_inverse.identity()
     body.matrix_basis.identity()
     body.name = "SK_Ezel"
+    ezel_haar(arm, body)
     licht_masker(arm, body)
     bpy.context.view_layer.update()
     d = body.dimensions
