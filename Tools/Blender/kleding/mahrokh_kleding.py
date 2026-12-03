@@ -386,6 +386,124 @@ def hoofddoek(arm, face, shirt):
     return o
 
 
+def kopieer_gewichten(src, dst):
+    """Gewichten van het dichtstbijzijnde punt van src (v07: borduurranden volgen de mantel precies)."""
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(src.data.vertices))
+    for v in src.data.vertices:
+        kd.insert(v.co, v.index)
+    kd.balance()
+    namen = {g.index: g.name for g in src.vertex_groups}
+    groepen = {}
+    for v in dst.data.vertices:
+        _, i, _ = kd.find(v.co)
+        for g in src.data.vertices[i].groups:
+            n = namen[g.group]
+            if n not in groepen:
+                groepen[n] = dst.vertex_groups.get(n) or dst.vertex_groups.new(name=n)
+            groepen[n].add([v.index], g.weight, "REPLACE")
+
+
+def mouwranden(arm, shell):
+    """Borduurrand om elke mouw (v07), 6 cm breed, net boven het einde van de mouw; buis langs de onderarm."""
+    uit = []
+    mw = arm.matrix_world
+    for side in ("l", "r"):
+        A = mw @ arm.data.bones[f"lowerarm_{side}"].head_local
+        B = mw @ arm.data.bones[f"hand_{side}"].head_local
+        d = (B - A).normalized()
+        L = (B - A).length
+        pts = []
+        for v in shell.data.vertices:
+            q = v.co - A
+            t = q.dot(d)
+            r = (q - d * t).length
+            if 0.4 * L < t < 1.3 * L and r < 0.09:
+                pts.append((t, r, q - d * t))
+        if not pts:
+            continue
+        t_end = max(t for t, _, _ in pts)
+        e1 = d.cross(Vector((0, 0, 1))).normalized()
+        e2 = d.cross(e1).normalized()
+        seg = 32
+        ts = [t_end - 0.065 + 0.012 * k for k in range(6)]
+        straal = []
+        for tt in ts:
+            rr = [0.0] * seg
+            for t, r, perp in pts:
+                if abs(t - tt) < 0.012:
+                    a = math.atan2(perp.dot(e2), perp.dot(e1)) % (2 * math.pi)
+                    i = int(round(a / (2 * math.pi) * seg)) % seg
+                    rr[i] = max(rr[i], r)
+            m = max(rr) if max(rr) > 0 else 0.04
+            straal.append([max(x, m * 0.85) + 0.005 for x in rr])
+        bm = bmesh.new()
+        uv = bm.loops.layers.uv.new(UV)
+        grid = [[bm.verts.new(A + d * tt + (e1 * math.cos(2 * math.pi * i / seg) + e2 * math.sin(2 * math.pi * i / seg))
+                              * straal[j][i]) for i in range(seg)] for j, tt in enumerate(ts)]
+        for j in range(len(ts) - 1):
+            for i in range(seg):
+                k = (i + 1) % seg
+                f = bm.faces.new([grid[j][i], grid[j][k], grid[j + 1][k], grid[j + 1][i]])
+                f.smooth = True
+                for loop, (u, v) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                    loop[uv].uv = (u / seg * 0.25, v / (len(ts) - 1))     # omtrek ~0,25 m -> zelfde motiefmaat
+        bm.normal_update()
+        for f in bm.faces:
+            c = f.calc_center_median() - A
+            if f.normal.dot(c - d * c.dot(d)) < 0:
+                f.normal_flip()
+        me = bpy.data.meshes.new(f"Mouwrand_{side}")
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(f"Mouwrand_{side}", me)
+        bpy.context.collection.objects.link(o)
+        o.parent = arm
+        kopieer_gewichten(shell, o)
+        uit.append(o)
+    return uit
+
+
+def voorband(arm, shell):
+    """Borduurband langs de voorkant van het bovenstuk (v07), 6 cm breed, van onder de hoofddoek tot onder de sjerp."""
+    zs = [1.30 - 0.0125 * k for k in range(29)]          # 1,30 .. 0,95
+    xs = [-0.03 + 0.015 * k for k in range(5)]
+    front = {}
+    for v in shell.data.vertices:
+        for j, z in enumerate(zs):
+            if abs(v.co.z - z) < 0.01:
+                for i, x in enumerate(xs):
+                    if abs(v.co.x - x) < 0.012:
+                        front[(j, i)] = min(front.get((j, i), 1.0), v.co.y)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new(UV)
+    grid = []
+    for j, z in enumerate(zs):
+        rij = []
+        for i, x in enumerate(xs):
+            y = front.get((j, i), front.get((j, 2), -0.12)) - 0.005
+            rij.append(bm.verts.new((x, y, z)))
+        grid.append(rij)
+    for j in range(len(zs) - 1):
+        for i in range(len(xs) - 1):
+            f = bm.faces.new([grid[j][i], grid[j + 1][i], grid[j + 1][i + 1], grid[j][i + 1]])
+            f.smooth = True
+            for loop, (jj, ii) in zip(f.loops, ((j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1))):
+                loop[uv].uv = ((1.30 - zs[jj]) / 2.3 * 2.0, ii / (len(xs) - 1))   # langs de band = u
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.y > 0:
+            f.normal_flip()
+    me = bpy.data.meshes.new("Voorband")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Voorband", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    kopieer_gewichten(shell, o)
+    return o
+
+
 def materiaal(objs, naam, rgb):
     m = bpy.data.materials.get(naam) or bpy.data.materials.new(naam)
     m.diffuse_color = (*rgb, 1.0)
@@ -439,16 +557,32 @@ def main():
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
+    randen = mouwranden(arm, boven) + [voorband(arm, boven)]
     materiaal([boven, onder], "MI_Mahrokh_Mantel", (0.10, 0.012, 0.010))
     bor = bpy.data.materials.get("MI_Mahrokh_Borduur") or bpy.data.materials.new("MI_Mahrokh_Borduur")
     bor.diffuse_color = (0.5, 0.35, 0.08, 1.0)
     onder.data.materials.append(bor)                  # slot 1 van de rok: de band
+    uvl = onder.data.uv_layers[UV]
     for poly in onder.data.polygons:                  # pas nu: zonder materialen zette Blender de nummers op 0
         if BAND[0] - 0.01 <= poly.center.z <= BAND[1] + 0.01 and abs(poly.normal.z) < 0.7:
             poly.material_index = 1
+        elif poly.center.z > BAND[1] and abs(math.degrees(math.atan2(poly.center.y, poly.center.x)) + 90) < 7.6:
+            poly.material_index = 1                   # v07: voorband loopt door over de rok tot de zoomband
+            for li in poly.loop_indices:
+                co = onder.data.vertices[onder.data.loops[li].vertex_index].co
+                a = math.degrees(math.atan2(co.y, co.x)) + 90
+                uvl.data[li].uv = ((0.98 - co.z) / 2.3 * 2.0 + 0.33, min(1.0, max(0.0, (a + 7.5) / 15.0)))
     materiaal([band, doek], "MI_Mahrokh_Linnen", (0.78, 0.75, 0.66))
     # mantel + sjerp = één mesh (blueprint-onderdeel Torso, twee materialen); hoofddoek apart (onderdeel Legs)
-    for o in (boven, onder, band):
+    for o in randen:
+        o.data.materials.append(bor)
+        sol = o.modifiers.new("Dikte", "SOLIDIFY")
+        sol.thickness = 0.002
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.modifier_apply(modifier="Dikte")
+        o.select_set(False)
+    for o in (boven, onder, band, *randen):
         o.select_set(True)
     bpy.context.view_layer.objects.active = boven
     bpy.ops.object.join()
