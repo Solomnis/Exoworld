@@ -109,3 +109,12 @@ Je hebt `horse+blendfile.zip` gedownload; ik ga het paard voor het spel ombouwen
 ik weten **van welke site** het komt en **welke licentie** erbij hoort (bijv. CC0, CC-BY met naamsvermelding, of
 "alleen persoonlijk gebruik"). Schrijf de site en de licentie hieronder; dan zet ik de naamsvermelding in de credits.
 Antwoord: ik heb het gratis gedownload er zat geen licentie bij 
+
+**V16. Een kameel voor het karavaanland?** (2026-12-03) Een gratis kameel met vrije licentie heb ik niet gevonden; de ezel
+heb ik uit het paard gemaakt, maar een kameel is te anders van bouw. Keuzes:
+(A) **Kopen**: bijv. een Bactrische kameel met 7 animaties voor ~$8 (TurboSquid) of een eenvoudige kameel voor ~$5
+(CGTrader). Jij koopt en downloadt hem zelf; ik bouw hem om zoals het paard. *(advies: A, de $8-versie)*
+(B) **Zelf maken in Blender** uit het paard als basis (bult, lange hals en benen): gratis, maar minder echt en veel werk.
+(C) **Nog geen kameel**; eerst andere dingen.
+Antwoord:
+

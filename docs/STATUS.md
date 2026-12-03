@@ -6,6 +6,17 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
+## Nieuw 2026-12-03 (ochtend)
+- **Paarden (2.8):** jouw paardmodel omgebouwd (spelskelet, echte maat, haarkaarten voor manen/staart, 5 vachten: vos,
+  bruin, zwart, appelschimmel, valk; bouw per paard) en **animaties** staan, grazen en stappen. Vijf paarden aan de paal
+  in het roverskamp. Werkmodel tot de licentie bekend is (V15).
+- **Ezels:** gemaakt uit het paard (lange oren, kortere benen, lichte snuit/buik, dunne staart); een bij de waterhut, een
+  bij de serai-poort. Kameel: geen vrije versie gevonden (**V16**).
+- **Serai ingericht:** slaapmatten in de kamers, voerbakken (Hovsep, Kamran), grondweefgetouw (Golnar). Dorpshuizen met
+  houten deuren en hooihopen; olielampjes in het badhuis; kleden warm rood.
+- **Economie:** Mahrokh verkoopt *nan* en bakt het zelf; Jalal oogst graan voor het dorp (jaarbalans klopt).
+- **Blogvideo** `Saved/Social/2026-12-03/exoworld_2026-12-03.mp4` (24 s, bewegend beeld): eerst luisteren.
+
 ## Nieuw 2026-12-03 (vroege ochtend)
 - **Economie per streek (2.9):** karavaanland heeft een eigen voorraad, oogsttijd (eind mei-juli ❓) en munt (*shahi* ❓);
   Hattem blijft zoals het was (oude saves werken). **Mahrokh verkoopt brood** bij de serai-poort (getest: "Dat is 1 shahi").
