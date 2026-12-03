@@ -6,6 +6,16 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
+## Nieuw 2026-12-03 (vroege ochtend)
+- **Economie per streek (2.9):** karavaanland heeft een eigen voorraad, oogsttijd (eind mei-juli ❓) en munt (*shahi* ❓);
+  Hattem blijft zoals het was (oude saves werken). **Mahrokh verkoopt brood** bij de serai-poort (getest: "Dat is 1 shahi").
+- **Fout opgelost:** de sterrenbol botste nog en duwde alle bewoners weg uit de serai; nu zonder botsing.
+- **Metingen (2.11):** serai 84 fps, dorp 90, kloof 104 (1600x900 venster); VRAM ~4,2-4,4 GB; rem = CPU (veel losse stukken).
+  Reizen Hattem -> karavaan 17,6 s, terug 25,7 s (editor); voorraad per streek blijft goed.
+- **Kampvuur met vlammen** (bewegend, zachte randen; zelfde materiaal als fakkels/lantaarns, nagekeken).
+- **Dieren (V14):** onderzoek naar pakketten en Fab-licentie in `docs/research/karavaanland/DIEREN_BRONNEN.md`.
+- Open vragen: **V12** (muziek proef 3), **V13** (rovers), **V14** (dieren).
+
 ## Nieuw 2026-12-03 (nacht)
 - **Dorp v2** op een getrapte helling (onderzoek `docs/research/karavaanland/DORPSVORM.md`, vraag gebruiker): 32 huizen in
   groepjes, dak = terras erboven, trapsteegjes en keermuren; als speler een steeg op getest. **Rijke huizen** (erf met
