@@ -38,6 +38,9 @@ namespace
 		{ TEXT("Bakker"), Meel, Brood, 2, 12 },                        // bakken: een baksel broden
 		// karavaanland (2026-12-03): geen molen; graan wordt thuis met een handmolen gemalen en meteen tot nan gebakken
 		{ TEXT("Thuisbakker"), Graan, Brood, 2, 10 },
+		// Jalal staat voor de akkers van het hele dorp: 8 zakken per stuk werk, 3 per dag x ~61 oogstdagen = ~1460 zakken,
+		// genoeg voor Mahrokh (2 x 2 per dag = ~1460 per jaar) samen met de beginvoorraad (2026-12-03, narekening)
+		{ TEXT("Pachter"), NAME_None, Graan, 0, 8 },
 	};
 
 	/** Karavaanland: bewoners hebben persoonsnamen, geen beroepsnamen. Beroep per naam (2026-12-03, roadmap 2.9). */
@@ -45,7 +48,7 @@ namespace
 	{
 		if (RegionKey == TEXT("karavaan"))
 		{
-			if (Who.Contains(TEXT("Jalal"))) { return TEXT("Boer"); }             // pachter op de akkers
+			if (Who.Contains(TEXT("Jalal"))) { return TEXT("Pachter"); }          // pachter op de akkers
 			if (Who.Contains(TEXT("Mahrokh"))) { return TEXT("Thuisbakker"); }    // bakt 's ochtends en 's middags voor de serai
 		}
 		return Who;
