@@ -51,7 +51,17 @@ def new_material(name):
     return tools.create_asset(name, DEST, unreal.Material, unreal.MaterialFactoryNew())
 
 
-def skin_material(huid, ruw):
+def normal_texture():
+    """T_Paard_Normaal (paard_normaal.py, v03): normal map; Blender = OpenGL -> groen omkeren voor Unreal."""
+    tex = import_texture("T_Paard_Normaal", srgb=False)
+    if tex:
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+        tex.set_editor_property("flip_green_channel", True)
+        eal.save_loaded_asset(tex)
+    return tex
+
+
+def skin_material(huid, ruw, normaal=None):
     m = new_material("M_EW_Paard")
     t = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
     t.set_editor_property("parameter_name", "Huid")
@@ -83,6 +93,12 @@ def skin_material(huid, ruw):
     r.set_editor_property("texture", ruw)
     r.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
     mel.connect_material_property(r, "R", unreal.MaterialProperty.MP_ROUGHNESS)
+    if normaal:                                                    # v03: spier- en huiddetail uit de multires
+        nm = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 1050)
+        nm.set_editor_property("parameter_name", "Normaal")
+        nm.set_editor_property("texture", normaal)
+        nm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+        mel.connect_material_property(nm, "RGB", unreal.MaterialProperty.MP_NORMAL)
     m.set_editor_property("used_with_skeletal_mesh", True)
     mel.recompile_material(m)
     eal.save_loaded_asset(m)
@@ -255,7 +271,7 @@ def main():
         return
     huid = import_texture("T_Paard_Huid")
     ruw = import_texture("T_Paard_Ruwheid", srgb=False)
-    skin = skin_material(huid, ruw)
+    skin = skin_material(huid, ruw, normal_texture())
     valk = instance("MI_Paard_Valk", skin)                          # de bronvacht (valk/bruin)
     oog = flat_material("M_EW_PaardOog", (0.035, 0.022, 0.015), 0.08, 0.8)
     haar = hair_material(import_texture("T_Paard_Haar"))
