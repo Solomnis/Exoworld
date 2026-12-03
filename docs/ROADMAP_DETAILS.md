@@ -539,7 +539,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [x] **M** *(2026-12-02, badhuis 2.4b; opgelost 2026-12-03: lamp 160 cd + vloergloed 80 cd, warm met zonnevlek door het daklicht, `badhuis_warm_voor_na.jpg`; stoom en olielampjes blijven wens)* **Warme ruimte overdag grijsblauw:** hemellicht door de daklichten wint van de
       lampjes (40 cd). Kijken naar belichting binnen (auto-exposure, Lumen-instellingen of zwakkere daklichten), stoom
       als lichtbundels, olielampjes als voorwerp. Foto: `docs/lookdev/badhuis_v1.jpg`.
-- [ ] **S** *(2026-12-02, waterplaats 2.5)* **Rand van de kuil rond het reservoir** is een donkere naad (land 1 m
+- [x] **S** *(2026-12-02, waterplaats 2.5; opgelost 2026-12-03: stenen kraag rond de voet; hut met deur, drempel en 2 waterkruiken; `waterplaats_v2.jpg`)* **Rand van de kuil rond het reservoir** is een donkere naad (land 1 m
       raster). Een stenen kraag om de voet of een ring van aangestampte aarde; ook de hut kaal (dakbalken nauwelijks
       zichtbaar, geen dorpel of kruik). `docs/lookdev/waterplaats_v1.jpg`.
 - [x] **S** *(2026-12-02, karavaanland; opgelost 2026-12-03: padmasker `build_karavaan_paden.py` -> aangestampte aarde in het grondmateriaal, 103 stenen weg met `--geenroutes`; `karavaan_paden_v1.jpg`)* **Grijze routestenen** van het blokmodel liggen nog overal; weg zodra de

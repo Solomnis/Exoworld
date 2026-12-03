@@ -70,6 +70,10 @@ def reservoir():
         top = -0.25 * i
         a.add(STEEN, box(x0, x0 + 0.3, -0.6, 0.6, BOTTOM, top))
     a.add(STEEN, box(-R_IN - 0.6, -R_IN, -0.65, 0.65, -0.05, 0.0))                       # drempel in de muur
+    # stenen kraag rond de voet (2026-12-03, verfijnen): dekt de rand van de kuil in de hoogtekaart (1 m raster)
+    kraag = cut(cyl_z(0, 0, R_OUT + 0.9, -0.35, 0.12), cyl_z(0, 0, R_OUT - 0.05, -0.5, 0.3))
+    kraag = cut(kraag, box(-R_OUT - 1.0, -R_OUT + 0.6, -0.7, 0.7, -0.4, 0.3))         # open bij de ingang
+    a.add(STEEN, kraag)
     # overloop: stenen tuit aan de oostkant op maaiveld
     a.add(STEEN, box(R_OUT - 0.05, R_OUT + 0.6, -0.15, 0.15, 0.0, 0.1))
     # botsing: ring in 16 stukken met een gat bij de ingang, trap als helling in stappen, kap grof
@@ -110,6 +114,17 @@ def hut():
         bmesh.ops.translate(bm, verts=bm.verts, vec=(0, y, h + 0.06))
         a.add(HOUT, bm)
     a.add(HOUT, box(x0 - 0.02, x0 + 0.06, -0.5, 0.5, 1.85, 1.95))                         # latei
+    # 2026-12-03 (verfijnen, hut kaal): houten deur half open, stenen drempel, twee waterkruiken bij de deur
+    a.add(HOUT, box(x0 + 0.05, x0 + 0.1, 0.42, 1.28, 0.05, 1.82))                         # deur, open naar binnen
+    a.add(STEEN, box(x0 - 0.25, x0 + t, -0.5, 0.5, 0.0, 0.06))                            # drempel
+    for ky in (-0.95, -1.35):
+        kr = bmesh.new()
+        bmesh.ops.create_uvsphere(kr, u_segments=12, v_segments=8, radius=0.2)
+        bmesh.ops.scale(kr, vec=(1.0, 1.0, 1.35), verts=kr.verts)
+        bmesh.ops.translate(kr, verts=kr.verts, vec=(x0 - 0.35, ky, 0.27))
+        a.add(LEEM, kr)
+        a.add(LEEM, cyl_z(x0 - 0.35, ky, 0.07, 0.5, 0.6, 8))                            # hals
+    a.ucx(box(x0 - 0.6, x0 - 0.1, -1.6, -0.7, 0.0, 0.6))
     a.add(STEEN, box(x0 + t, x1 - t, y0 + t, y1 - t, 0.0, 0.03))
     a.ucx(box(x0, x1, y0, y0 + t, 0, h + 0.32))
     a.ucx(box(x0, x1, y1 - t, y1, 0, h + 0.32))
