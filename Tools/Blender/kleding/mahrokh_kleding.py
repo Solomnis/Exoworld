@@ -234,11 +234,11 @@ def ring_mesh(naam, arm, rings, seg, straal, smooth=True):
 
 def sjerp(arm, body):
     """Witte sjerp om de taille (v03, conceptbeeld): dekt ook de overgang van bovenstuk naar rok."""
-    zs = [0.905 + 0.0125 * k for k in range(11)]
+    zs = [0.915 + 0.0125 * k for k in range(7)]        # v04: 7,5 cm breed (was 12,5)
 
     def straal(z, a):
         cx, cy, rx, ry = doorsnede(body, min(z, 0.95))
-        return cx + (rx + 0.033) * math.cos(a), cy + (ry + 0.033) * math.sin(a)   # net over de rok (+0,025)
+        return cx + (rx + 0.029) * math.cos(a), cy + (ry + 0.029) * math.sin(a)   # net over de rok (+0,025)
     o = ring_mesh("Sjerp", arm, zs, 48, straal)
     g1, g2 = o.vertex_groups.new(name="pelvis"), o.vertex_groups.new(name="spine_01")
     for v in o.data.vertices:
@@ -289,7 +289,7 @@ def hoofddoek(arm, face, shirt):
                 ring = [math.hypot(q.x - cx, q.y - cy) for q in sh if abs(q.z - z) < 0.02 and
                         abs((math.atan2(q.y - cy, q.x - cx) - a + math.pi) % (2 * math.pi) - math.pi) < 0.2]
                 if ring:
-                    raw[jj][ii] = max(raw[jj][ii], max(ring) + 0.02)
+                    raw[jj][ii] = max(raw[jj][ii], max(ring) + 0.03)   # v04: 3 cm (gaatje bij de schouder)
     r = [[x for x in row] for row in raw]
     for _ in range(14):                                   # gladstrijken (box 3x3), nooit binnen het hoofd
         n = [[0.0] * seg for _ in zs]
@@ -312,6 +312,16 @@ def hoofddoek(arm, face, shirt):
         return cx + rij[jj][ii] * math.cos(a), cy + rij[jj][ii] * math.sin(a)
 
     o = ring_mesh("Hoofddoek", arm, alle_z, seg, straal)
+    # v04: zoom niet als een plank: voor en achter tot 6 cm langer dan opzij, en naar buiten vallend
+    for v in o.data.vertices:
+        if v.co.z < 1.345:
+            t = (1.345 - v.co.z) / (1.345 - 1.29)
+            a = math.atan2(v.co.y - cy, v.co.x - cx)
+            lang = (1.0 - math.cos(2 * a)) / 2.0             # 1 = voor/achter, 0 = opzij
+            v.co.z -= 0.06 * lang * t
+            d = Vector((v.co.x - cx, v.co.y - cy, 0.0))
+            if d.length > 1e-6:
+                v.co += d.normalized() * 0.012 * t * lang
     bm = bmesh.new()
     bm.from_mesh(o.data)
     weg = []
@@ -408,7 +418,7 @@ def main():
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
-    materiaal([boven, onder], "MI_Mahrokh_Mantel", (0.20, 0.02, 0.018))
+    materiaal([boven, onder], "MI_Mahrokh_Mantel", (0.10, 0.012, 0.010))
     materiaal([band, doek], "MI_Mahrokh_Linnen", (0.78, 0.75, 0.66))
     # mantel + sjerp = één mesh (blueprint-onderdeel Torso, twee materialen); hoofddoek apart (onderdeel Legs)
     for o in (boven, onder, band):

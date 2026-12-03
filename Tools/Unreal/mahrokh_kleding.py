@@ -22,8 +22,8 @@ STOF = "/Game/Exoworld/Shared/Materials/M_EW_Stof"
 CHAR_BPS = ["/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter", "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"]
 KLEDING = {"SK_Mahrokh_Mantel": "Torso",                 # mantel + sjerp (v03)
            "SK_Mahrokh_Hoofddoek": "Legs"}              # v03: Legs was vrij (broek valt onder de mantel)
-MATS = {"MI_Mahrokh_Mantel": ((0.20, 0.02, 0.018), 0.85),   # meekraprood
-        "MI_Mahrokh_Linnen": ((0.78, 0.75, 0.66), 0.90)}    # ongebleekt wit linnen
+MATS = {"MI_Mahrokh_Mantel": ((0.10, 0.012, 0.010), 0.88),  # meekraprood (v04: was 0,20 -> zalm in de zon)
+        "MI_Mahrokh_Linnen": ((0.60, 0.56, 0.48), 0.92)}    # ongebleekt linnen (v04: minder fel)
 LEEG = ()
 GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
