@@ -148,6 +148,23 @@ def import_mesh():
     return unreal.load_asset(f"{DEST}/SK_Paard")
 
 
+def coats(skin, haar):
+    """Vachten (Tools/Textures/paard_vachten.py): per vacht een huid-instantie met eigen textuur en een haar-instantie."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("paard_vachten", REPO / "Tools/Textures/paard_vachten.py")
+    pv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pv)
+    made = []
+    for naam, (_, _, hair_rgb, _) in pv.VACHTEN.items():
+        tex = import_texture(f"T_Paard_Huid_{naam}")
+        mi = instance(f"MI_Paard_{naam}", skin)
+        mel.set_material_instance_texture_parameter_value(mi, "Huid", tex)
+        eal.save_loaded_asset(mi)
+        hi = instance(f"MI_Paard_Haar_{naam}", haar, hair_rgb)
+        made.append(naam)
+    log(f"vachten: {made}")
+
+
 def main():
     huid = import_texture("T_Paard_Huid")
     ruw = import_texture("T_Paard_Ruwheid", srgb=False)
@@ -155,6 +172,7 @@ def main():
     valk = instance("MI_Paard_Valk", skin)                          # de bronvacht (valk/bruin)
     oog = flat_material("M_EW_PaardOog", (0.035, 0.022, 0.015), 0.08, 0.8)
     haar = hair_material(import_texture("T_Paard_Haar"))
+    coats(skin, haar)
     mesh = import_mesh()
     if not isinstance(mesh, unreal.SkeletalMesh):
         log(f"FOUT: geen skeletmesh ({mesh})")

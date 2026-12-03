@@ -166,7 +166,10 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Stap 3 (bezig): manen, kuif en staart als haarkaarten uit het
       deeltjeshaar (`paard_spel.py hair_cards`: 316 + 300 + 120 strengen, T_Paard_Haar); zichtbaar na een UV-fix (de
       haar-UV's kwamen bij join in een tweede laag): donkere staart, manen en kuif (`docs/lookdev/paard_kamp_v2.jpg`).
-      Verfijnen: manen kort en stijf, vallen naar de verre kant; staart meer volume. Volgende: vachten, dan animaties.*
+      Verfijnen: manen kort en stijf, vallen naar de verre kant; staart meer volume.
+      Stap 4: vachten (`Tools/Textures/paard_vachten.py`: helderheid van de bron blijft, kleur per vacht; vos, bruin,
+      zwart, appelschimmel + de bronvacht valk; haarkleur per vacht) -> MI_Paard_<Vacht>/MI_Paard_Haar_<Vacht>; vijf
+      paarden voor de vijf rovers aan de paal (`docs/lookdev/paarden_vachten_v1.jpg`). Volgende: bouw (slank/zwaar), animaties.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

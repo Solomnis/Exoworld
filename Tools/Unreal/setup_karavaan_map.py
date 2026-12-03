@@ -138,10 +138,17 @@ def kamp_paarden():
     base = world(px, py, KAMP_Z)
     made = []
     r = math.radians(pyaw)
-    for i, (lx, ly, dyaw) in enumerate(((-1.2, 1.9, 4.0), (1.3, 2.0, -6.0))):
+    # vijf rovers, vijf paarden (2026-12-03): drie aan de ene kant van de lijn, twee aan de andere; elk een eigen vacht
+    spots = ((-1.9, 2.5, 6.0, "Bruin"), (0.1, 2.7, -3.0, "Zwart"), (2.0, 2.5, -9.0, "Vos"),
+             (-1.1, -2.5, 185.0, "Schimmel"), (1.2, -2.6, 174.0, None))
+    pdir = PAARD.rsplit("/", 1)[0]
+    for i, (lx, ly, dyaw, vacht) in enumerate(spots):
         off = unreal.Vector((lx * math.cos(r) - ly * math.sin(r)) * 100.0, (lx * math.sin(r) + ly * math.cos(r)) * 100.0, 0.0)
         a = spawn(unreal.SkeletalMeshActor, base + off, pyaw + 180.0 + dyaw, f"Rovers_Paard{i}", "Rovers")
         a.skeletal_mesh_component.set_skinned_asset_and_update(mesh)
+        if vacht and eal.does_asset_exist(f"{pdir}/MI_Paard_{vacht}"):
+            a.skeletal_mesh_component.set_material(0, eal.load_asset(f"{pdir}/MI_Paard_{vacht}"))
+            a.skeletal_mesh_component.set_material(1, eal.load_asset(f"{pdir}/MI_Paard_Haar_{vacht}"))
         a.set_editor_property("tags", [unreal.Name(TAG)])
         made.append(a)
     return made
