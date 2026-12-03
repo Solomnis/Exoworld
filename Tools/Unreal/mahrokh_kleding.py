@@ -22,8 +22,11 @@ STOF = "/Game/Exoworld/Shared/Materials/M_EW_Stof"
 CHAR_BPS = ["/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter", "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"]
 KLEDING = {"SK_Mahrokh_Mantel": "Torso",                 # mantel + sjerp (v03)
            "SK_Mahrokh_Hoofddoek": "Legs"}              # v03: Legs was vrij (broek valt onder de mantel)
-MATS = {"MI_Mahrokh_Mantel": ((0.10, 0.012, 0.010), 0.88),  # meekraprood (v04: was 0,20 -> zalm in de zon)
-        "MI_Mahrokh_Linnen": ((0.60, 0.56, 0.48), 0.92)}    # ongebleekt linnen (v04: minder fel)
+WEEFSEL = "/Game/Exoworld/Shared/Materials/M_EW_Weefsel"     # v06: stof met kleurvariatie en fijn weefsel
+BORDUUR = "/Game/Exoworld/Shared/Materials/M_EW_Borduur"     # v06: geborduurde band (ruitjes tussen twee randen)
+MATS = {"MI_Mahrokh_Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),  # meekraprood
+        "MI_Mahrokh_Linnen": (WEEFSEL, (0.60, 0.56, 0.48), 0.92),    # ongebleekt linnen
+        "MI_Mahrokh_Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80)} # grond = mantelkleur, draad = Draad (goudgeel)
 LEEG = ()
 GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -54,6 +57,96 @@ def stof():
     mel.recompile_material(m)
     eal.save_loaded_asset(m)
     return m
+
+
+# Stof (v06): kleur x zachte vlekken (waarde-ruis op UV), fijn weefsel als normal dat vervaagt waar het te fijn wordt
+# (fwidth), zodat het op afstand niet flikkert. Schaal = draden per UV-eenheid (rok: 1 UV ~ 1,1 m omtrek).
+CODE_WEEF_KLEUR = (
+    "float2 p = uv * 7.0; float2 i = floor(p); float2 f = frac(p); f = f * f * (3.0 - 2.0 * f);"
+    " float a = frac(sin(dot(i, float2(12.9898, 78.233))) * 43758.5453);"
+    " float b = frac(sin(dot(i + float2(1, 0), float2(12.9898, 78.233))) * 43758.5453);"
+    " float c = frac(sin(dot(i + float2(0, 1), float2(12.9898, 78.233))) * 43758.5453);"
+    " float d = frac(sin(dot(i + float2(1, 1), float2(12.9898, 78.233))) * 43758.5453);"
+    " float n = lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);"
+    " return kleur * (0.86 + 0.22 * n);")
+CODE_WEEF_NORMAAL = (
+    "float2 q = uv * schaal; float w = saturate(1.0 - max(fwidth(q.x), fwidth(q.y)) * 1.5);"
+    " float sx = cos(q.x * 6.2832) * (0.5 + 0.5 * sin(q.y * 3.1416));"
+    " float sy = cos(q.y * 6.2832) * (0.5 + 0.5 * sin(q.x * 3.1416));"
+    " return normalize(float3(sx * 0.35 * w, sy * 0.35 * w, 1.0));")
+CODE_BORDUUR = (
+    "float x = frac(uv.x * 64.0); float y = saturate(uv.y);"
+    " float rand = step(y, 0.14) + step(0.86, y);"
+    " float d = abs(x - 0.5) * 1.6 + abs(y - 0.5);"
+    " float ruit = step(d, 0.30) * step(0.17, d) + step(d, 0.07);"
+    " float m = saturate(rand + ruit);"
+    " return lerp(grond, draad, m);")
+
+
+def custom(m, code, ins, out_type, x, y):
+    c = mel.create_material_expression(m, unreal.MaterialExpressionCustom, x, y)
+    c.set_editor_property("code", code)
+    c.set_editor_property("output_type", out_type)
+    lst = []
+    for n in ins:
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", n)
+        lst.append(ci)
+    c.set_editor_property("inputs", lst)
+    return c
+
+
+def nieuw_materiaal(path):
+    if eal.does_asset_exist(path):
+        return None
+    d, name = path.rsplit("/", 1)
+    m = tools.create_asset(name, d, unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("used_with_skeletal_mesh", True)
+    m.set_editor_property("two_sided", True)
+    return m
+
+
+def param(m, cls, name, val, x, y):
+    p = mel.create_material_expression(m, cls, x, y)
+    p.set_editor_property("parameter_name", name)
+    p.set_editor_property("default_value", val)
+    return p
+
+
+def weefsel_materialen():
+    m = nieuw_materiaal(WEEFSEL)
+    if m:
+        uv = mel.create_material_expression(m, unreal.MaterialExpressionTextureCoordinate, -900, 0)
+        k = param(m, unreal.MaterialExpressionVectorParameter, "Kleur", unreal.LinearColor(0.5, 0.5, 0.5, 1), -900, 150)
+        sc = param(m, unreal.MaterialExpressionScalarParameter, "Schaal", 900.0, -900, 300)
+        r = param(m, unreal.MaterialExpressionScalarParameter, "Ruwheid", 0.88, -900, 450)
+        ck = custom(m, CODE_WEEF_KLEUR, ("uv", "kleur"), unreal.CustomMaterialOutputType.CMOT_FLOAT3, -500, 0)
+        mel.connect_material_expressions(uv, "", ck, "uv")
+        mel.connect_material_expressions(k, "", ck, "kleur")
+        cn = custom(m, CODE_WEEF_NORMAAL, ("uv", "schaal"), unreal.CustomMaterialOutputType.CMOT_FLOAT3, -500, 250)
+        mel.connect_material_expressions(uv, "", cn, "uv")
+        mel.connect_material_expressions(sc, "", cn, "schaal")
+        mel.connect_material_property(ck, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        mel.connect_material_property(cn, "", unreal.MaterialProperty.MP_NORMAL)
+        mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+        mel.recompile_material(m)
+        eal.save_loaded_asset(m)
+        log("M_EW_Weefsel gemaakt")
+    m = nieuw_materiaal(BORDUUR)
+    if m:
+        uv = mel.create_material_expression(m, unreal.MaterialExpressionTextureCoordinate, -900, 0)
+        g = param(m, unreal.MaterialExpressionVectorParameter, "Kleur", unreal.LinearColor(0.1, 0.012, 0.01, 1), -900, 150)
+        dr = param(m, unreal.MaterialExpressionVectorParameter, "Draad", unreal.LinearColor(0.55, 0.36, 0.08, 1), -900, 300)
+        r = param(m, unreal.MaterialExpressionScalarParameter, "Ruwheid", 0.8, -900, 450)
+        cb = custom(m, CODE_BORDUUR, ("uv", "grond", "draad"), unreal.CustomMaterialOutputType.CMOT_FLOAT3, -500, 0)
+        mel.connect_material_expressions(uv, "", cb, "uv")
+        mel.connect_material_expressions(g, "", cb, "grond")
+        mel.connect_material_expressions(dr, "", cb, "draad")
+        mel.connect_material_property(cb, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+        mel.recompile_material(m)
+        eal.save_loaded_asset(m)
+        log("M_EW_Borduur gemaakt")
 
 
 def instance(name, parent, rgb, rough):
@@ -168,8 +261,8 @@ def uiterlijk(bp):
 
 
 def main():
-    parent = stof()
-    mis = {k: instance(k, parent, rgb, rough) for k, (rgb, rough) in MATS.items()}
+    weefsel_materialen()
+    mis = {k: instance(k, unreal.load_asset(par), rgb, rough) for k, (par, rgb, rough) in MATS.items()}
     meshes = {}
     for name, slot in KLEDING.items():
         mesh = import_mesh(name)

@@ -26,6 +26,7 @@ SHELL_MIN_Z = 0.80          # onderkant bovenstuk (onder de taille, de rok valt 
 NECK_MAX_Z = 1.335          # halslijn (kraag van de blouse eraf)
 OFFSET = 0.008              # schil naar buiten over de blouse (m)
 SKIRT_TOP, SKIRT_BOT = 0.98, 0.07
+BAND = (0.097, 0.204)       # v06: geborduurde band boven de zoom (hoogte in m, op ringgrenzen)
 HAND_GROUPS = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_")
 
 
@@ -174,10 +175,17 @@ def rok(arm, body):
             plooi = 0.012 * math.sin(a * 9) * t        # zachte plooien naar onderen
             row.append(bm.verts.new((cx + (rx + plooi) * math.cos(a), cy + (ry + plooi) * math.sin(a), z)))
         grid.append(row)
+    zrow = [SKIRT_TOP + (SKIRT_BOT - SKIRT_TOP) * j / rings for j in range(rings + 1)]
     for j in range(rings):
         for i in range(seg):
             k = (i + 1) % seg
             f = bm.faces.new([grid[j][i], grid[j][k], grid[j + 1][k], grid[j + 1][i]])
+            zc = (zrow[j] + zrow[j + 1]) / 2
+            if BAND[0] <= zc <= BAND[1]:              # v06: geborduurde band: eigen materiaal, UV v = 0..1 over de band
+                f.material_index = 1
+                for loop, (u, zz) in zip(f.loops, ((i, zrow[j]), (i + 1, zrow[j]), (i + 1, zrow[j + 1]), (i, zrow[j + 1]))):
+                    loop[uv].uv = (u / seg, (zz - BAND[0]) / (BAND[1] - BAND[0]))
+                continue
             for loop, (u, v) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
                 loop[uv].uv = (u / seg * 2.0, 1.0 - v / rings * 2.0)
     bm.normal_update()
@@ -432,6 +440,12 @@ def main():
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
     materiaal([boven, onder], "MI_Mahrokh_Mantel", (0.10, 0.012, 0.010))
+    bor = bpy.data.materials.get("MI_Mahrokh_Borduur") or bpy.data.materials.new("MI_Mahrokh_Borduur")
+    bor.diffuse_color = (0.5, 0.35, 0.08, 1.0)
+    onder.data.materials.append(bor)                  # slot 1 van de rok: de band
+    for poly in onder.data.polygons:                  # pas nu: zonder materialen zette Blender de nummers op 0
+        if BAND[0] - 0.01 <= poly.center.z <= BAND[1] + 0.01 and abs(poly.normal.z) < 0.7:
+            poly.material_index = 1
     materiaal([band, doek], "MI_Mahrokh_Linnen", (0.78, 0.75, 0.66))
     # mantel + sjerp = één mesh (blueprint-onderdeel Torso, twee materialen); hoofddoek apart (onderdeel Legs)
     for o in (boven, onder, band):
