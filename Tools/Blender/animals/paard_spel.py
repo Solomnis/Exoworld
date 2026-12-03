@@ -42,30 +42,37 @@ def save_textures():
 
 
 # haarkaarten (2026-12-03): (deeltjessysteem, kinderen per haar, breedte m in bron, kruis) -> stroken met T_Paard_Haar
-CARDS = {"mane": (9, 0.13, False), "tail": (24, 0.14, True), "head": (3, 0.08, False)}   # manen voller (2026-12-03)
+CARDS = {"mane": (14, 0.08, False), "tail": (30, 0.11, True), "head": (4, 0.06, False)}   # v02: dunner en meer (2026-12-03)
 
 
 def hair_texture():
-    """Haarkaart-textuur: losse donkere strengen met alfa (256 x 1024), v = lengte (wortel onder)."""
+    """Haarkaart-textuur (v02, 2026-12-03): 900 fijne strengen (1-2 px) met eigen helderheid en dekking, dicht bij de
+    wortel, dun uitlopend naar de punt; 256 x 1024, v = lengte (wortel onder)."""
     import random
     rnd = random.Random(7)
     w, h = 256, 1024
     img = bpy.data.images.new("T_Paard_Haar", w, h, alpha=True)
     px = [0.0] * (w * h * 4)
-    for _ in range(420):                                                    # vol genoeg: alfa blijft ook in de kleine mips
-        x0 = rnd.uniform(4, w - 4)
-        drift = rnd.uniform(-10, 10)
-        length = rnd.uniform(0.7, 1.0)
-        shade = rnd.uniform(0.6, 1.0)
+    for _ in range(900):
+        x0 = rnd.uniform(1, w - 2)
+        drift = rnd.uniform(-14, 14)
+        length = rnd.uniform(0.55, 1.0)
+        shade = rnd.uniform(0.55, 1.0)
+        dek = rnd.uniform(0.45, 1.0)
+        dik = 1 if rnd.random() < 0.6 else 2
         for y in range(int(h * length)):
             t = y / h
-            x = int(x0 + drift * t * t)
-            a = 1.0 - max(0.0, (t - length + 0.25) / 0.25)                  # punt loopt dun uit
-            for dx, f in ((-2, 0.5), (-1, 0.9), (0, 1.0), (1, 0.9), (2, 0.5)):
-                xi = min(w - 1, max(0, x + dx))
+            x = x0 + drift * t * t
+            a = dek * (1.0 - max(0.0, (t - length + 0.35) / 0.35))
+            for dx in range(-dik, dik + 1):
+                xi = int(x) + dx
+                if not 0 <= xi < w:
+                    continue
+                f = 1.0 if dx == 0 else 0.45
                 i = (y * w + xi) * 4
-                px[i:i + 3] = [shade] * 3
-                px[i + 3] = max(px[i + 3], a * f)
+                if a * f > px[i + 3]:
+                    px[i:i + 3] = [shade] * 3
+                    px[i + 3] = a * f
     img.pixels = px
     TEX_DIR.mkdir(parents=True, exist_ok=True)
     img.filepath_raw = str(TEX_DIR / "T_Paard_Haar.png")

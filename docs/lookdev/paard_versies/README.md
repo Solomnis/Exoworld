@@ -11,3 +11,4 @@ Elke versie: dezelfde drie beelden in het roverskamp om 10.00 uur (spel, 1280x80
 | Versie | Wat veranderde | Grootste zwakte daarna |
 |---|---|---|
 | v01 | uitgangspunt: vachten, haarkaarten, animaties, vollere manen | manen zijn harde, blokkerige stroken |
+| v02 | manen/staart: meer en dunnere kaarten (1106 manen), fijnere haartextuur (900 strengen, uitlopende punten) | verschil klein op deze afstand; lijf ziet er glad/plastic uit (spierdetail uit Blender-multires zit niet in het spel) |
