@@ -17,3 +17,7 @@ vormen (torens: lathe-UV's) uitgerekte strepen.
 **Plan v02:** eigen muurmateriaal `M_EW_Muur` met **wereldgebonden projectie (triplanar)**: de textuur wordt vanuit
 drie richtingen in echte wereldmaat op elke muur gelegd, dus naadloos over alle stukken en niet uitgerekt.
 | v02 | **M_EW_Muur** (`Tools/Unreal/setup_muur_material.py`): wereldgebonden projectie vanuit drie richtingen (kleur, normal in wereldruimte, ARM), tegelmaat leem 2,4 m / kalksteen 1,6 m / baksteen 1,2 m, sterkere normal (1,5-1,8), grote vlekken 7 m, vuil onderaan via vertexkleur; MI_K_Leem/Kalksteen/Baksteen eronder (`--terug` zet het terug) | naden tussen muurdelen en uitgerekte torenvoet weg, voet en muur zelfde schaal; nog: herhaalde baksteenplekken, rasterherhaling van ver, overgang voet-muur scherp |
+| v03 | **baksteen-herstelplekken weg**: drie muurvarianten (SM_Serai_Muur10, _B, _C) met elk eigen onregelmatige lemen pleisterplekken (golvende rand, 1,5-3 cm dik, afgeschuind), afgewisseld; nieuw MI_K_Pleister (zelfde muurmateriaal, iets lichter); `--muren` zet alleen de muurdelen opnieuw | natuurlijk en niet meer herhaald; nog: van ver een rasterpatroon (texturen niet naadloos/herhaling), overgang voet-muur scherp, weinig echte diepte (geen uitstekende stenen) |
+
+**Lessen (v03):** M_EW_Muur opnieuw maken wist de eigen waarden van de instanties (tint werd 0: muren zwart/grijs);
+texturen daarom uit de oude ouders lezen en de tint vast in het script.

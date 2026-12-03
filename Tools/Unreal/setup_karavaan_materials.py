@@ -20,7 +20,8 @@ MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Kleed": ("MI_Kleed", (1.5, 0.62, 0.45)),                     # warm rood (2026-12-03: was grijs)
         "MI_K_Rots": ("MI_Zandsteen", (1.0, 1.0, 1.0)),
         "MI_K_Stro": ("MI_Stro", (1.55, 1.2, 0.62)),                       # hooi in de dorpsstallen (2026-12-03)
-        "MI_K_Leer": ("MI_Leer", (0.42, 0.3, 0.22))}                        # v06: donkerder (v05 was grijs)                        # halsters van paarden en ezels (v05)                       # hooi in de dorpsstallen (2026-12-03)
+        "MI_K_Leer": ("MI_Leer", (0.42, 0.3, 0.22)),
+        "MI_K_Pleister": ("MI_Leem", (1.04, 0.96, 0.86))}                  # muren v03: aangesmeerde pleisterplekken                        # v06: donkerder (v05 was grijs)                        # halsters van paarden en ezels (v05)                       # hooi in de dorpsstallen (2026-12-03)
 VERWERING = {"MI_K_Leem": 1.0, "MI_K_Kalksteen": 0.9, "MI_K_Baksteen": 0.8, "MI_K_Hout": 1.0}
 # eigen kleurtextuur (parameter "Kleur", zoals setup_church_furniture_materials.py)
 TEXTURES = {"MI_K_Rots": "/Game/Exoworld/Shared/Textures/Landscape_Karavaan/marble_cliff_01_diff_2k"}

@@ -21,7 +21,11 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
 MI = {"MI_K_Leem": ("MI_Leem", 2.4, 1.6), "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
-      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5)}
+      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 1.8, 1.4)}
+# tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
+# instanties (muren v03: tint werd 0 en de muren grijs/zwart)
+TINT = {"MI_K_Leem": (1.0, 0.92, 0.82), "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.84, 0.70, 0.52),
+        "MI_K_Pleister": (1.04, 0.96, 0.86)}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -153,8 +157,11 @@ def main():
             mel.set_material_instance_parent(mi, unreal.load_asset(f"{DIR}/{oud}"))
             log(f"{name}: terug naar {oud}")
         else:
-            waarden = {p: mel.get_material_instance_texture_parameter_value(mi, p) for p in ("Kleur", "Normal", "ARM")}
-            tint = mel.get_material_instance_vector_parameter_value(mi, "Tint")
+            # texturen altijd uit de oude ouder (onveranderd): na een eerdere run hangt mi al onder M_EW_Muur en gaf
+            # het uitlezen niets terug (muren werden zwart, muren v03)
+            bron = unreal.load_asset(f"{DIR}/{oud}")
+            waarden = {p: mel.get_material_instance_texture_parameter_value(bron, p) for p in ("Kleur", "Normal", "ARM")}
+            tint = unreal.LinearColor(*TINT[name], 1.0)
             mel.set_material_instance_parent(mi, m)
             for p, t in waarden.items():
                 if t:

@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Karavanserai_1535.blend"
 # eigen materialen zonder Hadem-natheid (setup_karavaan_materials.py, 2026-12-02)
 STEEN, LEEM, HOUT, BAK, WATER = "MI_K_Kalksteen", "MI_K_Leem", "MI_K_Hout", "MI_Baksteen_Klein", "MI_Pekel"
-COLORS = {"MI_K_Baksteen": (0.55, 0.32, 0.22), "MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
+COLORS = {"MI_K_Pleister": (0.62, 0.52, 0.40), "MI_K_Baksteen": (0.55, 0.32, 0.22), "MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
           WATER: (0.03, 0.04, 0.04), "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15),
           "MI_EikenbalkProp": (0.30, 0.23, 0.16)}
 
@@ -80,8 +80,8 @@ def spouts(a, ys, x_out, z):
         a.add(HOUT, box(x_out - 0.55, x_out + 0.15, y - 0.08, y + 0.08, z - 0.08, z + 0.06))
 
 
-def muur():
-    a = pr.Asset("SM_Serai_Muur10")
+def muur(variant=""):
+    a = pr.Asset(f"SM_Serai_Muur10{variant}")
     L, T = 10.0, 1.2
     a.add(STEEN, box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 1.6))     # voet iets breder
     # v09: ondiepe blinde boognis in het midden van de buitenkant (ritme langs de lange muren)
@@ -89,20 +89,37 @@ def muur():
     a.add(LEEM, box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2))           # borstwering aan de buitenkant
     a.add(LEEM, box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6, 5.7))            # dakvlak
     spouts(a, (-2.5, 2.5), -T / 2, 5.65)
-    # herstelplekken (2026-12-03, verfijnen): later met baksteen gerepareerde stukken, buiten en binnen; de kaart spiegelt
-    # om en om (schaal Y -1), zodat ze niet op elke muur op dezelfde plek zitten
-    for yc, z0, w, h, side in ((-3.1, 2.3, 1.6, 1.1, -1), (2.7, 3.7, 1.2, 0.8, -1), (0.9, 1.9, 1.4, 1.0, 1), (-1.8, 4.0, 1.0, 0.7, 1)):
-        x = side * (T / 2 + 0.01)
-        # rijen van ~0,15 m met verspringende, rafelige uiteinden i.p.v. een strakke rechthoek (2026-12-03)
-        rows = max(3, int(h / 0.15))
-        for r in range(rows):
-            zr = z0 + r * h / rows
-            k = (r * 7 + int(yc * 10)) % 5
-            shrink = abs(r - rows / 2) / (rows / 2) * 0.35 * w        # smaller naar boven en onder (rond, niet vierkant)
-            l0 = yc - w / 2 + shrink * 0.5 + 0.06 * (k - 2)
-            l1 = yc + w / 2 - shrink * 0.5 + 0.05 * ((k * 3) % 5 - 2)
-            d = 0.03 + 0.01 * (r % 2)
-            a.add("MI_K_Baksteen", box(min(x, x + side * d), max(x, x + side * d), l0, l1, zr, zr + h / rows - 0.012))
+    # muren v03 (speeltest 2026-12-03: "bakstenen hergebruikt, zoek iets anders"): onregelmatige lemen pleisterplekken
+    # (opnieuw aangesmeerd leem, iets lichter), 2-3 cm op de muur, golvende rand; drie varianten (A/B/C) met elk eigen
+    # plekken, buiten en binnen. De kaart wisselt de varianten af.
+    import math
+    import random
+    rnd = random.Random({"": 11, "_B": 23, "_C": 37}[variant])
+    for side in (-1, 1):
+        for _ in range(rnd.randint(2, 4)):
+            yc, zc = rnd.uniform(-4.2, 4.2), rnd.uniform(2.0, 5.0)
+            if abs(yc) < 1.4 and side < 0 and 2.0 < zc < 4.4:            # niet in de blinde nis
+                continue
+            r0 = rnd.uniform(0.35, 0.9)
+            sx, sz = rnd.uniform(0.9, 1.6), rnd.uniform(0.6, 1.0)        # breder dan hoog
+            fase = [rnd.uniform(0, 6.3) for _ in range(3)]
+            n = 28
+            bm = bmesh.new()
+            x0 = side * (T / 2)
+            ring = []
+            for k in range(n):
+                t = 2 * math.pi * k / n
+                r = r0 * (1.0 + 0.18 * math.sin(3 * t + fase[0]) + 0.10 * math.sin(5 * t + fase[1])
+                          + 0.06 * math.sin(9 * t + fase[2]))
+                ring.append(bm.verts.new((x0, yc + r * sx * math.cos(t), zc + r * sz * math.sin(t))))
+            f = bm.faces.new(ring if side > 0 else ring[::-1])
+            ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+            dik = rnd.uniform(0.015, 0.03)
+            bmesh.ops.translate(bm, verts=[v for v in ex["geom"] if isinstance(v, bmesh.types.BMVert)],
+                                vec=(side * dik, 0, 0))
+            bmesh.ops.bevel(bm, geom=[e for e in bm.edges if all(abs(v.co.x - x0) > 0.001 for v in e.verts)],
+                            offset=dik * 0.8, segments=2, affect="EDGES")
+            a.add("MI_K_Pleister", bm)
     a.ucx(box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 6.2))
     a.done()
 
@@ -239,7 +256,8 @@ def main():
     pr.reset_scene()
     for name, rgb in COLORS.items():
         pr.hc.MATS[name] = pr.material(name, rgb)
-    muur()
+    for v in ("", "_B", "_C"):
+        muur(v)
     poort()
     toren()
     kamer()

@@ -285,6 +285,25 @@ def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai", z=None, scale_x
     return a
 
 
+def serai_muren():
+    """Muurdelen van de serai (muren v03: drie varianten met eigen pleisterplekken, afgewisseld en om en om gespiegeld)."""
+    cx, cy = SERAI_C
+    o = 20.0 - 0.6
+    made = []
+    drie = eal.does_asset_exist(f"{ARCH}/SM_Serai_Muur10_B")
+    var = lambda k: "SM_Serai_Muur10" + (("", "_B", "_C")[k % 3] if drie else "")
+    for i, t in enumerate((-15.0, -5.0, 5.0, 15.0)):
+        sy = -1.0 if i % 2 else 1.0
+        made.append(kit(f"Serai_Muur_W{i}", var(i), cx - o, cy + t, 0.0, scale_y=sy))
+        made.append(kit(f"Serai_Muur_O{i}", var(i + 1), cx + o, cy + t, 180.0, scale_y=-sy))
+        made.append(kit(f"Serai_Muur_N{i}", var(i + 2), cx + t, cy + o, 90.0, scale_y=sy))
+    for i, t in enumerate((-15.0, 15.0)):                    # zuid: de poort (8 m) in het midden
+        made.append(kit(f"Serai_Muur_Z{i}", var(i), cx + t, cy - o, 270.0, scale_y=-1.0 if i else 1.0))
+    for i, t in enumerate((-7.0, 7.0)):
+        made.append(kit(f"Serai_Muur_Zk{i}", var(i + 1), cx + t, cy - o, 270.0, scale_y=0.6))
+    return made
+
+
 def serai_kit():
     """De Drie Lantaarns uit de bouwset (2026-12-02, roadmap 2.4). Poort in het midden van de zuidmuur (de route).
     Muren: buitenkant -X lokaal; yaw 0 = west, 180 = oost, 90 = noord, 270 = zuid (Unreal Y = zuid). Kamers: open kant
@@ -294,15 +313,7 @@ def serai_kit():
     cx, cy = SERAI_C
     h, o = 20.0, 20.0 - 0.6                                  # halve maat; hart van de muur
     made = []
-    for i, t in enumerate((-15.0, -5.0, 5.0, 15.0)):          # om en om gespiegeld (herstelplekken niet overal gelijk)
-        sy = -1.0 if i % 2 else 1.0
-        made.append(kit(f"Serai_Muur_W{i}", "SM_Serai_Muur10", cx - o, cy + t, 0.0, scale_y=sy))
-        made.append(kit(f"Serai_Muur_O{i}", "SM_Serai_Muur10", cx + o, cy + t, 180.0, scale_y=-sy))
-        made.append(kit(f"Serai_Muur_N{i}", "SM_Serai_Muur10", cx + t, cy + o, 90.0, scale_y=sy))
-    for i, t in enumerate((-15.0, 15.0)):                    # zuid: de poort (8 m) in het midden
-        made.append(kit(f"Serai_Muur_Z{i}", "SM_Serai_Muur10", cx + t, cy - o, 270.0, scale_y=-1.0 if i else 1.0))
-    for i, t in enumerate((-7.0, 7.0)):
-        made.append(kit(f"Serai_Muur_Zk{i}", "SM_Serai_Muur10", cx + t, cy - o, 270.0, scale_y=0.6))
+    made += serai_muren()
     made.append(kit("Serai_Poort", "SM_Serai_Poort", cx, cy - h + 1.3, 270.0))
     for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
         made.append(kit(f"Serai_Toren{i}", "SM_Serai_Toren", cx + sx * (h - 2.2), cy + sy * (h - 2.2), 0.0))
@@ -538,6 +549,8 @@ def main(argv):
     if "--paarden" in argv:
         vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
         return vervang("Rovers_Ros", kamp_paarden, "paarden")
+    if "--muren" in argv:                                   # muren v03: alleen de muurdelen opnieuw
+        return vervang("Serai_Muur_", serai_muren, "muren")
     if "--buiten" in argv:
         return vervang("Serai_Buiten", serai_buiten, "buiten")
     if "--gordijnen" in argv:
