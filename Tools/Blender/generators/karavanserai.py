@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Karavanserai_1535.blend"
 # eigen materialen zonder Hadem-natheid (setup_karavaan_materials.py, 2026-12-02)
 STEEN, LEEM, HOUT, BAK, WATER = "MI_K_Kalksteen", "MI_K_Leem", "MI_K_Hout", "MI_Baksteen_Klein", "MI_Pekel"
-COLORS = {"MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
+COLORS = {"MI_K_Baksteen": (0.55, 0.32, 0.22), "MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
           WATER: (0.03, 0.04, 0.04), "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15),
           "MI_EikenbalkProp": (0.30, 0.23, 0.16)}
 
@@ -88,6 +88,11 @@ def muur():
     a.add(LEEM, box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2))           # borstwering aan de buitenkant
     a.add(LEEM, box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6, 5.7))            # dakvlak
     spouts(a, (-2.5, 2.5), -T / 2, 5.65)
+    # herstelplekken (2026-12-03, verfijnen): later met baksteen gerepareerde stukken, buiten en binnen; de kaart spiegelt
+    # om en om (schaal Y -1), zodat ze niet op elke muur op dezelfde plek zitten
+    for yc, z0, w, h, side in ((-3.1, 2.3, 1.6, 1.1, -1), (2.7, 3.7, 1.2, 0.8, -1), (0.9, 1.9, 1.4, 1.0, 1), (-1.8, 4.0, 1.0, 0.7, 1)):
+        x = side * (T / 2 + 0.01)
+        a.add("MI_K_Baksteen", box(min(x, x + side * 0.03), max(x, x + side * 0.03), yc - w / 2, yc + w / 2, z0, z0 + h))
     a.ucx(box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 6.2))
     a.done()
 
