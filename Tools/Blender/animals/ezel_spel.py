@@ -23,9 +23,11 @@ VORM = {
     "DEF-neck.001": (1.05, 0.9, 1.05), "DEF-neck.002": (1.0, 0.9, 1.0),
     "DEF-spine.003": (1.08, 1.0, 1.08), "DEF-spine.004": (1.08, 1.0, 1.08),
 }
-for kant in ("L", "R"):
-    for b in ("forearm", "forefoot", "lower_leg", "hind_foot"):
-        VORM[f"DEF-{b}.{kant}"] = (1.0, 0.84, 1.0)
+# poten: speeltest 2026-12-03 ("achterpoten korter dan de voorpoten"). Vroeger alle onderbeenstukken x0,84; het
+# achteronderbeen is langer dan het voorste, dus achter ging er meer af. Nu per been dezelfde absolute verkorting
+# (zie poten_korter): alleen het bovenste onderbeenstuk schalen, de rest volgt.
+KORTER = 0.16                                            # verkorting = 16 % van het voorste onderbeen (onderarm+voet)
+ACHTER_FACTOR = -0.3                                     # deel van die verkorting achter (gemeten, zie poten_korter)
 
 
 def log(m):
@@ -104,9 +106,33 @@ def licht_masker(arm, body):
     log(f"lichte delen: {sum(1 for x in val if x > 0.5)} punten")
 
 
+def keten(arm, start):
+    """Lengte van een poot vanaf `start` naar de hoef (bot + kinderen langs het been)."""
+    b = arm.data.bones[start]
+    L = 0.0
+    while b is not None:
+        L += b.length
+        kids = [c for c in b.children if c.name.startswith("DEF-")]
+        b = kids[0] if kids else None
+    return L
+
+
+def poten_korter(arm):
+    for kant in ("L", "R"):
+        voor, achter = keten(arm, f"DEF-forearm.{kant}"), keten(arm, f"DEF-lower_leg.{kant}")
+        drop = KORTER * voor
+        VORM[f"DEF-forearm.{kant}"] = (1.0, 1.0 - drop / voor, 1.0)
+        # gemeten (2026-12-03): met dezelfde absolute verkorting hingen de achterhoeven nog 13 cm hoger dan de voorste
+        # (de achterbenen staan in dit model gebogen/hoger); achter daarom bijna niet verkorten (ACHTER_FACTOR)
+        VORM[f"DEF-lower_leg.{kant}"] = (1.0, 1.0 - ACHTER_FACTOR * drop / achter, 1.0)
+        log(f"poot {kant}: voor {voor:.3f} m -> {drop:.3f} m korter, achter {achter:.3f} m -> "
+            f"{ACHTER_FACTOR * drop:.3f} m korter (schaal {1 - drop / voor:.3f} / {1 - ACHTER_FACTOR * drop / achter:.3f})")
+
+
 def main():
     arm = bpy.data.objects["Armature"]
     body = bpy.data.objects["SK_Paard"]
+    poten_korter(arm)
     if body.data.shape_keys:                              # 'Key 1' stond op 0 en verschoof max 2 cm: weg
         body.shape_key_clear()
     pb = arm.pose.bones
