@@ -214,6 +214,7 @@ def serai_kit():
         made.append(kit(f"Serai_Kamer_W{k}", "SM_Serai_Kamer", cx - d, cy + t, 180.0))
     made.append(kit("Serai_Waterbak", "SM_Serai_Waterbak", cx, cy, 0.0))
     made += serai_trap()
+    made += serai_weefgetouw()
     return made
 
 
@@ -223,6 +224,14 @@ def serai_trap():
         return []
     cx, cy = SERAI_C
     return [kit("Serai_Trap", "SM_Serai_Trap", cx - 15.3, cy - 18.2, 0.0)]
+
+
+def serai_weefgetouw():
+    """Grondweefgetouw van Golnar in de hof voor haar kamer (oost 1), geweven kant naar haar toe (2026-12-03)."""
+    if not eal.does_asset_exist(f"{ARCH}/SM_K_Weefgetouw"):
+        return []
+    cx, cy = SERAI_C
+    return [kit("Serai_Weefgetouw", "SM_K_Weefgetouw", cx + 10.2, cy - 6.6, 180.0)]
 
 
 def main(argv):
@@ -242,6 +251,8 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--weefgetouw" in argv:
+        return vervang("Serai_Weefgetouw", serai_weefgetouw, "weefgetouw")
     if "--seraitrap" in argv:
         return vervang("Serai_Trap", serai_trap, "seraitrap")
     if "--uitkijk" in argv:

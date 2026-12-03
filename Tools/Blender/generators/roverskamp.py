@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Roverskamp_1535.blend"
 DOEK, HOUT, STEEN, KLEED = "MI_K_Tentdoek", "MI_K_Hout", "MI_K_Kalksteen", "MI_K_Kleed"
 COLORS = {DOEK: (0.08, 0.07, 0.06), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), KLEED: (0.45, 0.15, 0.10),
-          "MI_Vlam": (1.0, 0.55, 0.15)}
+          "MI_Vlam": (1.0, 0.55, 0.15), "MI_Linnen": (0.8, 0.75, 0.65)}
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -198,6 +198,29 @@ def uitkijk():
     a.done()
 
 
+def weefgetouw():
+    """SM_K_Weefgetouw (2026-12-03, Golnar weeft "nog zonder weefbank"): plat grondweefgetouw zoals rondtrekkende en
+    dorpsvrouwen het gebruiken: twee boomstammen (boven/onder) aan vier paaltjes, kettingdraden ertussen, onderaan al een
+    stuk geweven kleed, een schachtstok op twee steentjes en een kluwen. ~2,2 x 1,1 m, plat op de grond (oorsprong midden).
+    Lengte langs X (Golnar zit/staat aan de -X-kant, bij het geweven stuk)."""
+    a = pr.Asset("SM_K_Weefgetouw")
+    L, W = 1.1, 0.55
+    for x in (-L, L):
+        a.add(HOUT, log_(x, 0.0, 0.07, 2 * W + 0.3, 0.04, 90, 0))                        # boom (dwars, langs Y)
+        for y in (-W - 0.1, W + 0.1):
+            a.add(HOUT, cyl(x + (-0.12 if x < 0 else 0.12), y, 0.025, 0.0, 0.22, 6))      # paaltje in de grond
+    for k in range(23):                                                                  # kettingdraden
+        y = -W + 0.05 + k * (2 * W - 0.1) / 22
+        a.add("MI_Linnen", box(-L + 0.55, L - 0.03, y - 0.004, y + 0.004, 0.065, 0.073))   # ongeverfde wol
+    a.add(KLEED, box(-L + 0.03, -L + 0.58, -W + 0.03, W - 0.03, 0.05, 0.075))             # al geweven stuk
+    a.add(HOUT, log_(-L + 0.75, 0.0, 0.14, 2 * W + 0.1, 0.018, 90, 0))                    # schachtstok
+    for y in (-W - 0.02, W + 0.02):
+        a.add(STEEN, cyl(-L + 0.75, y, 0.06, 0.0, 0.12, 6))
+    a.add(KLEED, cyl(-L - 0.25, W - 0.1, 0.07, 0.0, 0.11, 8))                             # kluwen garen
+    a.ucx(box(-L - 0.15, L + 0.15, -W - 0.15, W + 0.15, 0.0, 0.15))
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -209,6 +232,7 @@ def main():
     paal()
     zakken()
     uitkijk()
+    weefgetouw()
     bpy.context.view_layer.update()
     for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken", "SM_Uitkijk_Stenen"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
