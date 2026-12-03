@@ -322,6 +322,7 @@ def serai_kit():
     made += serai_inrichting()
     made += serai_bomen()
     made += serai_gordijnen()
+    made += serai_buiten()
     return made
 
 
@@ -427,6 +428,30 @@ def serai_gordijnen():
     return made
 
 
+# serai v07: buiten de poort (lokaal t.o.v. SERAI_C; z = grond): handelaar onder een zonnescherm, drinkbak, bagage
+SERAI_BUITEN = [
+    (f"{ARCH}/SM_K_Luifel", -7.0, -25.0, 0.0), (f"{PROPS}/SM_Markt_Kleed", -7.0, -25.0, 0.0),
+    (f"{ARCH}/SM_Zakken", -8.0, -24.3, 15.0), (f"{PROPS}/SM_Markt_Manden_Stapel", -6.0, -24.2, -20.0),
+    (f"{PROPS}/SM_Prop_Kruik", -5.8, -25.8, 0.0), (f"{PROPS}/SM_Markt_Aardewerk_Stapel", -8.2, -25.9, 40.0),
+    (f"{ARCH}/SM_K_Voerbak", 4.2, -23.4, 0.0), (f"{PROPS}/SM_Prop_KuipWater", 2.9, -23.0, 0.0),
+    (f"{ARCH}/SM_Zakken", 8.6, -26.2, 120.0), (f"{PROPS}/SM_Prop_Zak", 9.3, -25.0, 40.0),
+]
+
+
+def serai_buiten():
+    cx, cy = SERAI_C
+    made = []
+    for i, (path, dx, dy, yaw) in enumerate(SERAI_BUITEN):
+        if not eal.does_asset_exist(path):
+            continue
+        x, y = cx + dx, cy + dy
+        a = spawn(unreal.StaticMeshActor, world(x, y, height(x, y)), yaw, f"Serai_Buiten{i}", "Serai")
+        a.static_mesh_component.set_static_mesh(eal.load_asset(path))
+        a.set_editor_property("tags", [unreal.Name(TAG)])
+        made.append(a)
+    return made
+
+
 def serai_weefgetouw():
     """Grondweefgetouw van Golnar in de hof voor haar kamer (oost 1), geweven kant naar haar toe (2026-12-03)."""
     if not eal.does_asset_exist(f"{ARCH}/SM_K_Weefgetouw"):
@@ -488,6 +513,8 @@ def main(argv):
     if "--paarden" in argv:
         vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
         return vervang("Rovers_Ros", kamp_paarden, "paarden")
+    if "--buiten" in argv:
+        return vervang("Serai_Buiten", serai_buiten, "buiten")
     if "--gordijnen" in argv:
         return vervang("Serai_Gordijn", serai_gordijnen, "gordijnen")
     if "--inrichting" in argv:

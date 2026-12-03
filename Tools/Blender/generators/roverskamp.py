@@ -280,6 +280,22 @@ def gordijn(naam, mat):
     a.done()
 
 
+def luifel():
+    """SM_K_Luifel (serai v07, 2026-12-03): zonnescherm van een handelaar bij de poort: 3,2 x 2,6 m doek op vier
+    palen (voor 2,1 m, achter 2,6 m), doorhangend, met scheerlijnen naar voren. Oorsprong midden op de grond, voorkant -Y."""
+    a = pr.Asset("SM_K_Luifel")
+    X, Y = 1.6, 1.3
+    for x in (-X, X):
+        for y, h in ((-Y, 2.1), (Y, 2.6)):
+            a.add(HOUT, cyl(x, y, 0.045, 0.0, h + 0.05, 7))
+            a.ucx(box(x - 0.06, x + 0.06, y - 0.06, y + 0.06, 0.0, h))
+    a.add("MI_Linnen", sag_panel((-X, Y, 2.6), (X, Y, 2.6), (X, -Y, 2.1), (-X, -Y, 2.1), 0.12, nu=10, nv=6, thick=0.02))
+    for x in (-X, X):
+        a.add(HOUT, rope((x, -Y, 2.1), (x * 1.25, -Y - 1.1, 0.05)))
+        a.add(HOUT, cyl(x * 1.25, -Y - 1.1, 0.025, -0.1, 0.12, 6))
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -296,6 +312,7 @@ def main():
     voerbak()
     gordijn("SM_K_Gordijn_Rood", KLEED)
     gordijn("SM_K_Gordijn_Licht", "MI_Linnen")
+    luifel()
     bpy.context.view_layer.update()
     for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken", "SM_Uitkijk_Stenen"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
