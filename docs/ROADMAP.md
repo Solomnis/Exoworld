@@ -169,7 +169,13 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Verfijnen: manen kort en stijf, vallen naar de verre kant; staart meer volume.
       Stap 4: vachten (`Tools/Textures/paard_vachten.py`: helderheid van de bron blijft, kleur per vacht; vos, bruin,
       zwart, appelschimmel + de bronvacht valk; haarkleur per vacht) -> MI_Paard_<Vacht>/MI_Paard_Haar_<Vacht>; vijf
-      paarden voor de vijf rovers aan de paal (`docs/lookdev/paarden_vachten_v1.jpg`). Volgende: bouw (slank/zwaar), animaties.*
+      paarden voor de vijf rovers aan de paal (`docs/lookdev/paarden_vachten_v1.jpg`). Stap 5: animaties
+      (`Tools/Blender/animals/paard_anim.py`: AS_Paard_Staan 8 s, AS_Paard_Grazen 6 s, lussen uit langzame golven;
+      graaspose gezocht tot de neus ~9 cm boven de grond). Om en om staan/grazen in het kamp (`paarden_animatie_v1.jpg`).
+      Lessen: (1) een kring in het skelet gaf twee wortels -> Unreal hield maar 2 botten; (2) mesh en animatie met
+      dezelfde schaal exporteren (FBX_SCALE_ALL) en met schaal 100 inlezen, anders is het paard onzichtbaar klein;
+      (3) de oude FBX-importeur (`Interchange.FeatureFlags.Import.FBX 0`) geeft duidelijke foutmeldingen.
+      Volgende: stappen/draven (loopcyclus), bouw (slank/zwaar), manen voller.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

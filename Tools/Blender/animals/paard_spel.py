@@ -186,6 +186,7 @@ def main():
     def_names = {b.name for b in defs}
 
     def def_parent(b):
+        # (DEF-spine.001 wordt apart aan root gehangen)
         p = b.parent
         while p:
             if p.name in def_names:
@@ -195,7 +196,8 @@ def main():
                 return f"DEF-{base}"
             p = p.parent
         # dichtstbijzijnde romp-/hoofdbot
-        cands = [n for n in def_names if n.startswith(("DEF-spine", "DEF-neck", "DEF-head")) and n != b.name]
+        cands = [n for n in def_names if n.startswith(("DEF-spine", "DEF-neck", "DEF-head")) and n != b.name
+                 and n != "DEF-spine.001" or n == "DEF-spine.001" and b.name.startswith(("DEF-pelvis", "DEF-thigh"))]
         return min(cands, key=lambda n: (bones[n].head_local - b.head_local).length)
 
     arm_data = bpy.data.armatures.new("SK_Paard_skelet")
@@ -214,7 +216,12 @@ def main():
         e.roll = 0.0
         e.align_roll((src_mat.to_3x3() @ b.z_axis).normalized())
     parents = {}
+    # DEF-spine.001 = heup, hangt aan root. Eerst zetten: anders koos def_parent spine.002 als dichtstbijzijnde en ontstond
+    # een kring (spine.001 <-> spine.002) die Blender brak -> twee wortels -> Unreal hield maar 2 botten (2026-12-03)
     for b in defs:
+        if b.name == "DEF-spine.001":
+            parents[b.name] = None
+            continue
         pn = def_parent(b) if b.parent is None or b.parent.name not in def_names else b.parent.name
         parents[b.name] = pn
         eb[b.name].parent = eb[pn] if pn else root
@@ -222,6 +229,8 @@ def main():
             eb[b.name].use_connect = True
     eb["DEF-spine.001"].parent = root
     bpy.ops.object.mode_set(mode="OBJECT")
+    wortels = [b.name for b in arm_data.bones if b.parent is None]
+    assert wortels == ["root"], f"meer dan één wortel: {wortels}"
     orphans = [n for n, p in parents.items() if p is None]
     log(f"{len(defs)} DEF-botten + root; zonder ouder (aan root): {orphans}")
 
@@ -291,6 +300,7 @@ def main():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.export_scene.fbx(filepath=str(OUT_FBX), use_selection=True, object_types={"ARMATURE", "MESH"},
                              add_leaf_bones=False, bake_anim=False, mesh_smooth_type="FACE", apply_unit_scale=True,
+                             apply_scale_options="FBX_SCALE_ALL",   # botten in cm met schaal 1 (anders root x100 in de mesh, x1 in de animatie)
                              armature_nodetype="NULL", primary_bone_axis="Y", secondary_bone_axis="X")
     log(f"klaar: {OUT_FBX}")
 

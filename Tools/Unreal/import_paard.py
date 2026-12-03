@@ -5,7 +5,7 @@ Tools/Blender/animals/paard_spel.py) en de textures in Art/Textures/Era1500/Anim
   M_EW_Paard (huid: textuur x vachtkleur 'Kleur', ruwheid) + MI_Paard_Valk (de bronvacht)
   M_EW_PaardOog (donker, glanzend), MI_Paard_Haar (donker, voor de haarkaarten later)
 
-  py "<repo>/Tools/Unreal/import_paard.py"
+  py "<repo>/Tools/Unreal/import_paard.py" [--anim]      (--anim: alleen de animaties AS_Paard_*)
 Logregels: [EW] paard-import: ...
 """
 from pathlib import Path
@@ -125,6 +125,11 @@ def instance(name, parent, kleur=None):
     return mi
 
 
+def legacy_fbx(on):
+    """Oude FBX-importeur aan/uit (2026-12-03): via Interchange hield SK_Paard maar 2 van de 64 botten over."""
+    unreal.SystemLibrary.execute_console_command(None, f"Interchange.FeatureFlags.Import.FBX {0 if on else 1}")
+
+
 def import_mesh():
     ui = unreal.FbxImportUI()
     ui.set_editor_property("import_mesh", True)
@@ -136,6 +141,7 @@ def import_mesh():
     ui.set_editor_property("create_physics_asset", True)
     sk = ui.get_editor_property("skeletal_mesh_import_data")
     sk.set_editor_property("import_morph_targets", True)
+    sk.set_editor_property("import_uniform_scale", 100.0)          # FBX_SCALE_ALL schrijft meters; Unreal = cm
     t = unreal.AssetImportTask()
     t.set_editor_property("filename", str(FBX))
     t.set_editor_property("destination_path", DEST)
@@ -144,7 +150,11 @@ def import_mesh():
     t.set_editor_property("automated", True)
     t.set_editor_property("save", True)
     t.set_editor_property("options", ui)
-    tools.import_asset_tasks([t])
+    legacy_fbx(True)
+    try:
+        tools.import_asset_tasks([t])
+    finally:
+        legacy_fbx(False)
     return unreal.load_asset(f"{DEST}/SK_Paard")
 
 
@@ -165,7 +175,43 @@ def coats(skin, haar):
     log(f"vachten: {made}")
 
 
+ANIMS = ("Staan", "Grazen")                     # Tools/Blender/animals/paard_anim.py
+
+
+def import_anims():
+    skel = unreal.load_asset(f"{DEST}/SK_Paard_Skeleton")
+    for naam in ANIMS:
+        ui = unreal.FbxImportUI()
+        ui.set_editor_property("import_mesh", False)
+        ui.set_editor_property("import_animations", True)
+        ui.set_editor_property("import_materials", False)
+        ui.set_editor_property("import_textures", False)
+        ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION)
+        ui.set_editor_property("skeleton", skel)
+        ui.get_editor_property("anim_sequence_import_data").set_editor_property("import_uniform_scale", 100.0)
+        t = unreal.AssetImportTask()
+        t.set_editor_property("filename", str(FBX.parent / f"AS_Paard_{naam}.fbx"))
+        t.set_editor_property("destination_path", DEST)
+        t.set_editor_property("destination_name", f"AS_Paard_{naam}")
+        t.set_editor_property("replace_existing", True)
+        t.set_editor_property("automated", True)
+        t.set_editor_property("save", True)
+        t.set_editor_property("options", ui)
+        legacy_fbx(True)
+        try:
+            tools.import_asset_tasks([t])
+        finally:
+            legacy_fbx(False)
+        a = unreal.load_asset(f"{DEST}/AS_Paard_{naam}")
+        log(f"animatie {naam}: {type(a).__name__ if a else 'MISLUKT'}"
+            + (f", {a.get_editor_property('sequence_length'):.1f} s" if isinstance(a, unreal.AnimSequence) else ""))
+
+
 def main():
+    import sys
+    if "--anim" in sys.argv:
+        import_anims()
+        return
     huid = import_texture("T_Paard_Huid")
     ruw = import_texture("T_Paard_Ruwheid", srgb=False)
     skin = skin_material(huid, ruw)
@@ -184,7 +230,8 @@ def main():
     for old in mesh.get_editor_property("materials"):
         slot = old.get_editor_property("material_slot_name")
         sm = unreal.SkeletalMaterial()
-        sm.set_editor_property("material_interface", pick.get(str(slot)) or old.get_editor_property("material_interface"))
+        key = str(slot).replace(" ", "_")                                       # oude importeur houdt spaties
+        sm.set_editor_property("material_interface", pick.get(key) or old.get_editor_property("material_interface"))
         sm.set_editor_property("material_slot_name", slot)
         mats.append(sm)
     mesh.modify()

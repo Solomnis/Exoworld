@@ -146,6 +146,20 @@ def kamp_paarden():
         off = unreal.Vector((lx * math.cos(r) - ly * math.sin(r)) * 100.0, (lx * math.sin(r) + ly * math.cos(r)) * 100.0, 0.0)
         a = spawn(unreal.SkeletalMeshActor, base + off, pyaw + 180.0 + dyaw, f"Rovers_Paard{i}", "Rovers")
         a.skeletal_mesh_component.set_skinned_asset_and_update(mesh)
+        # animatie (2026-12-03): om en om staan en grazen, elk op een ander moment in de lus
+        anim = eal.load_asset(f"{pdir}/AS_Paard_{'Grazen' if i % 2 else 'Staan'}") if eal.does_asset_exist(
+            f"{pdir}/AS_Paard_Staan") else None
+        if anim:
+            # opgeslagen afspeelgegevens (override_animation_data in de editor werd niet bewaard, 2026-12-03)
+            smc = a.skeletal_mesh_component
+            smc.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+            ad = smc.get_editor_property("animation_data")
+            ad.set_editor_property("anim_to_play", anim)
+            ad.set_editor_property("saved_looping", True)
+            ad.set_editor_property("saved_playing", True)
+            ad.set_editor_property("saved_position", 1.3 * i)
+            ad.set_editor_property("saved_play_rate", 0.9 + 0.05 * i)
+            smc.set_editor_property("animation_data", ad)
         if vacht and eal.does_asset_exist(f"{pdir}/MI_Paard_{vacht}"):
             a.skeletal_mesh_component.set_material(0, eal.load_asset(f"{pdir}/MI_Paard_{vacht}"))
             a.skeletal_mesh_component.set_material(1, eal.load_asset(f"{pdir}/MI_Paard_Haar_{vacht}"))
