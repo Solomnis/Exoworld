@@ -143,6 +143,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *Slaapmatten (SM_K_Slaapmat: vilt, kleed, opgerolde deken, kussen) tegen de achterwand van de kamer van elk van de
       zes serai-bewoners (`--bedden`, `docs/lookdev/serai_slaapmat_v1.jpg`). Slapende NPC's worden nog verborgen; later
       liggend op de mat.*
+      *Twee voerbakken (SM_K_Voerbak: leem op stenen voet, hooi, paal met ring) aan de westkant van de hof waar Hovsep en
+      Kamran voeren (`--voerbakken`, `docs/lookdev/serai_voerbakken_v1.jpg`); dieren zelf na V14.*
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld

@@ -216,6 +216,7 @@ def serai_kit():
     made += serai_trap()
     made += serai_weefgetouw()
     made += serai_bedden()
+    made += serai_voerbakken()
     return made
 
 
@@ -255,6 +256,14 @@ def serai_bedden():
     return made
 
 
+def serai_voerbakken():
+    """Voerbakken langs de westkant van de hof waar Hovsep en Kamran voeren (setup_npcs.py: p(-10.5, 6.0/8.5), 2026-12-03)."""
+    if not eal.does_asset_exist(f"{ARCH}/SM_K_Voerbak"):
+        return []
+    cx, cy = SERAI_C
+    return [kit(f"Serai_Voerbak{k}", "SM_K_Voerbak", cx - 12.0, cy + y, 90.0) for k, y in enumerate((6.0, 8.6))]
+
+
 def main(argv):
     meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
     n = meta["width_px"]
@@ -272,6 +281,8 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--voerbakken" in argv:
+        return vervang("Serai_Voerbak", serai_voerbakken, "voerbakken")
     if "--bedden" in argv:
         return vervang("Serai_Bed_", serai_bedden, "bedden")
     if "--weefgetouw" in argv:

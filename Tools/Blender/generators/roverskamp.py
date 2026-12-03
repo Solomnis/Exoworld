@@ -25,7 +25,7 @@ import props_1535 as pr  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Roverskamp_1535.blend"
 DOEK, HOUT, STEEN, KLEED = "MI_K_Tentdoek", "MI_K_Hout", "MI_K_Kalksteen", "MI_K_Kleed"
-COLORS = {DOEK: (0.08, 0.07, 0.06), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), KLEED: (0.45, 0.15, 0.10),
+COLORS = {"MI_K_Leem": (0.62, 0.52, 0.40), "MI_K_Stro": (0.75, 0.62, 0.35), DOEK: (0.08, 0.07, 0.06), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), KLEED: (0.45, 0.15, 0.10),
           "MI_Vlam": (1.0, 0.55, 0.15), "MI_Linnen": (0.8, 0.75, 0.65)}
 
 
@@ -232,6 +232,23 @@ def slaapmat():
     a.done()
 
 
+def voerbak():
+    """SM_K_Voerbak (2026-12-03, Hovsep/Kamran voeren "zonder stal"): lemen voerbak op een stenen voet, 2 m lang (X),
+    met hooi erin en een paal met ring om dieren vast te binden. Oorsprong midden op de grond."""
+    a = pr.Asset("SM_K_Voerbak")
+    a.add(STEEN, box(-1.0, 1.0, -0.3, 0.3, 0.0, 0.25))                                  # voet
+    a.add("MI_K_Leem", box(-1.0, 1.0, -0.3, -0.22, 0.25, 0.6))                           # wanden
+    a.add("MI_K_Leem", box(-1.0, 1.0, 0.22, 0.3, 0.25, 0.6))
+    a.add("MI_K_Leem", box(-1.0, -0.92, -0.22, 0.22, 0.25, 0.6))
+    a.add("MI_K_Leem", box(0.92, 1.0, -0.22, 0.22, 0.25, 0.6))
+    a.add("MI_K_Stro", box(-0.92, 0.92, -0.22, 0.22, 0.25, 0.52))                        # hooi
+    a.add(HOUT, cyl(1.25, 0.0, 0.05, 0.0, 1.2, 7))                                       # paal
+    a.add(STEEN, cyl(1.25, -0.06, 0.03, 0.95, 1.0, 6))                                   # ijzeren ring (benadering)
+    a.ucx(box(-1.0, 1.0, -0.3, 0.3, 0.0, 0.6))
+    a.ucx(box(1.19, 1.31, -0.06, 0.06, 0.0, 1.2))
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -245,6 +262,7 @@ def main():
     uitkijk()
     weefgetouw()
     slaapmat()
+    voerbak()
     bpy.context.view_layer.update()
     for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken", "SM_Uitkijk_Stenen"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
