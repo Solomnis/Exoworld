@@ -844,7 +844,110 @@ def arm_hulp(arm, shell):
     return uit
 
 
-def laat_vallen(o, botsers, frames=120, vast_boven=None, zelf=False):
+def tuniek(arm, shirt):
+    """Bovenstuk als genaaide T-tuniek (2026-12-03, na de mislukte proef met de blouse): voor- en achterpand als
+    regelmatig net (1,2 cm) in de vorm van romp + mouwen langs de armen (A-houding), elk 2,5 cm voor/achter de vorm
+    van de blouse of de arm. Naden (losse randen) verbinden voor en achter langs schouders, mouwen en zijkanten; de
+    stofsimulatie trekt ze dicht (sewing springs) en laat het geheel vallen. Halsgat, zoom en mouwopeningen blijven open."""
+    from mathutils.kdtree import KDTree
+    mw = arm.matrix_world
+    armen = {}
+    for side, sx in (("l", 1), ("r", -1)):
+        S = mw @ arm.data.bones[f"upperarm_{side}"].head_local
+        W = mw @ arm.data.bones[f"hand_{side}"].head_local
+        S.z, W.z = naar_vrouw(S.z), naar_vrouw(W.z)
+        armen[sx] = (S, W)
+    pts = [v.co.copy() for v in shirt.data.vertices if v.co.z > 0.78]
+    kd = KDTree(len(pts))
+    for i, q in enumerate(pts):
+        kd.insert(q, i)
+    kd.balance()
+    st = 0.012
+    xs = [-0.46 + st * i for i in range(int(0.92 / st) + 1)]
+    zs = [0.80 + st * j for j in range(int(0.56 / st) + 1)]
+
+    def binnen(x, z):
+        """In de T-vorm: romp (|x| < 0,19, tot de schouderlijn) of een mouw langs de arm (8,5 cm om de as)."""
+        sx = 1 if x >= 0 else -1
+        S, W = armen[sx]
+        schouder = 1.31 - 0.25 * max(0.0, abs(x) - 0.07)          # schouderlijn loopt naar buiten iets af
+        if abs(x) < 0.19 and z < schouder and not (abs(x) < 0.075 and z > 1.27):   # halsgat
+            return True
+        d = (W - S).normalized()
+        q = Vector((x, 0, z)) - Vector((S.x, 0, S.z))
+        t = q.x * d.x + q.z * d.z
+        L = math.hypot(W.x - S.x, W.z - S.z)
+        afst = abs(q.x * d.z - q.z * d.x)
+        return -0.06 < t < L - 0.02 and afst < 0.085
+
+    def plaats(x, z, kant):
+        """Diepte (y) van een punt van het pand: net voor (kant -1) of achter (+1) de blouse of de arm."""
+        sx = 1 if x >= 0 else -1
+        S, W = armen[sx]
+        _, i, d = kd.find(Vector((x, 0.0, z)))
+        if abs(x) < 0.2 and d < 0.1:
+            near = [pts[j] for (_, j, _) in kd.find_range(Vector((x, pts[i].y, z)), 0.03)]
+            ys = [q.y for q in near] or [pts[i].y]
+            return (min(ys) - 0.025) if kant < 0 else (max(ys) + 0.025)
+        ay = S.y + (W.y - S.y) * min(1.0, max(0.0, (abs(x) - abs(S.x)) / max(1e-3, abs(W.x - S.x))))
+        return ay + kant * 0.075
+
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new(UV)
+    grids = {}
+    for kant in (-1, 1):
+        g = {}
+        for j, z in enumerate(zs):
+            for i, x in enumerate(xs):
+                if binnen(x, z):
+                    g[(i, j)] = bm.verts.new((x, plaats(x, z, kant), z))
+        for (i, j), v in g.items():
+            if (i + 1, j) in g and (i + 1, j + 1) in g and (i, j + 1) in g:
+                quad = [v, g[(i + 1, j)], g[(i + 1, j + 1)], g[(i, j + 1)]]
+                f = bm.faces.new(quad if kant < 0 else quad[::-1])
+                f.smooth = True
+                for loop, (a, b) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)) if kant < 0
+                                        else ((i, j + 1), (i + 1, j + 1), (i + 1, j), (i, j))):
+                    loop[uv].uv = (a * st / 0.9 + (0.0 if kant < 0 else 1.0), b * st / 0.9)
+        grids[kant] = g
+    # naden: rand-punten die voor en achter allebei bestaan, behalve halsgat, zoom (onderste rij) en mouwopening
+    bm.verts.ensure_lookup_table()
+    naden = 0
+    for key, vf in grids[-1].items():
+        vb = grids[1].get(key)
+        if vb is None:
+            continue
+        i, j = key
+        rand = any((i + di, j + dj) not in grids[-1] for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        if not rand or j == 0:
+            continue
+        x, z = xs[i], zs[j]
+        if abs(x) < 0.09 and z > 1.25:                     # halsgat open
+            continue
+        sx = 1 if x >= 0 else -1
+        S, W = armen[sx]
+        L = math.hypot(W.x - S.x, W.z - S.z)
+        d = Vector((W.x - S.x, 0, W.z - S.z)).normalized()
+        t = (x - S.x) * d.x + (z - S.z) * d.z
+        if t > L - 0.045:                                  # mouwopening bij de pols open
+            continue
+        bm.edges.new((vf, vb))
+        naden += 1
+    los = [v for v in bm.verts if not v.link_faces]   # losse punten zonder vlak vallen eindeloos door
+    bmesh.ops.delete(bm, geom=los, context="VERTS")
+    bm.normal_update()
+    me = bpy.data.meshes.new("Tuniek")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Tuniek", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    kopieer_gewichten(shirt, o)
+    print(f"TUNIEK: {len(me.vertices)} punten, {naden} naden")
+    return o
+
+
+def laat_vallen(o, botsers, frames=120, vast_boven=None, zelf=False, naaien=False):
     """Stofsimulatie (Blender cloth, gratis): o hangt aan de bovenste 6 cm (vast), de rest valt onder de zwaartekracht
     langs de botsers (benen, heupen). Daarna de vorm van het laatste beeld vastzetten. Gewichten blijven per punt."""
     vast = o.vertex_groups.new(name="Vast")
@@ -866,6 +969,10 @@ def laat_vallen(o, botsers, frames=120, vast_boven=None, zelf=False):
     cs.bending_stiffness = 0.4
     cs.air_damping = 1.5
     cs.vertex_group_mass = "Vast"
+    if naaien:                                       # naden (losse randen) dichttrekken
+        cs.use_sewing_springs = True
+        cs.sewing_force_max = 8.0
+        cs.shrink_min = 0.0
     m.collision_settings.distance_min = 0.006
     m.collision_settings.use_self_collision = zelf    # rok: uit (gaf kreukels bij zachte stof); kap: aan (anders gaten)
     m.collision_settings.self_distance_min = 0.004
@@ -956,7 +1063,23 @@ def main():
     # bovenstuk met stof (proef 2026-12-03, -- --stof-boven): mislukt, mouwen verfrommelen (net van de blouse te
     # onregelmatig); standaard uit. Betere aanpak later: genaaide patroonstukken (cloth met naden).
     STOF_BOVEN = STOF and "--stof-boven" in _A
+    TUNIEK = STOF and "--tuniek" in _A
     boven = bovenstuk(arm, shirt, offset=0.020 if STOF_BOVEN else None)
+    if TUNIEK:                                        # genaaide T-tuniek i.p.v. de schil van de blouse
+        oud = boven
+        boven = tuniek(arm, oud)
+        boven.name = "Mantel_Boven"
+        laat_vallen(boven, [romp_hulp(arm, shirt)] + arm_hulp(arm, shirt), frames=90, vast_boven=1.27, naaien=True)
+        # naden: losse randen weg, voor- en achterpand samenvoegen waar ze elkaar raken
+        bm = bmesh.new()
+        bm.from_mesh(boven.data)
+        bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES_FACES")
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.008)
+        bm.to_mesh(boven.data)
+        bm.free()
+        sol = boven.modifiers.new("Dikte", "SOLIDIFY")
+        sol.thickness = 0.003
+        bpy.data.objects.remove(oud)
     onder = rok(arm, body)
     if STOF_BOVEN:                                    # bovenstuk: hals en schouders vast, mouwen en romp vallen
         laat_vallen(boven, [romp_hulp(arm, shirt)] + arm_hulp(arm, shirt), frames=80, vast_boven=1.20)

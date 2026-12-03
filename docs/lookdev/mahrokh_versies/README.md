@@ -61,3 +61,12 @@ samengevoegd (4308 punten), dan laten vallen tegen buizen om de armen: de mouwen
 kreukelde. Te onregelmatig net voor stof. **Betere aanpak (later):** het bovenstuk als echte patroonstukken
 (voorpand, achterpand, mouwen als nette rechthoekige netten) die Blender met naden (sewing springs) om het lichaam
 trekt, zoals kleding echt gemaakt wordt. Vlag `-- --stof-boven` bewaard voor die proef.
+
+**Proef 2: genaaide T-tuniek (2026-12-03, mislukt, uit; vlag `-- --tuniek`):** voor- en achterpand als regelmatig net
+(1,2 cm) in T-vorm, 2,5 cm voor/achter de blouse en de armen, 130 naden met sewing springs, 90 beelden laten vallen
+(`proef_tuniek_mislukt.jpg`). Uitkomst: gerafeld en opgekreukeld, de zoom kroop omhoog. Vermoedelijke oorzaken: de
+panden starten te dicht bij/in de hulplichamen van de armen (stof wordt bij de start weggeschoten), te weinig naden
+(alleen randpunten die voor en achter op dezelfde rasterplek liggen) en samenvoegen na afloop.
+**Volgende poging (later):** panden plat en vrij op 10-15 cm van het lichaam starten, naden langs de hele omtrek
+(randen paarsgewijs langs de lengte), eerst 30 beelden alleen naaien zonder zwaartekracht, dan pas laten vallen;
+hulplichamen dunner. Tot dan blijft het bovenstuk de gladde schil (v12).
