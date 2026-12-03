@@ -82,7 +82,9 @@ void UEWShopComponent::AttachIfVendor(AActor* Owner, const FText& Speaker)
 		Shop->BeginPlay();
 		Shop->RegisterComponentTickFunctions(true);       // idem de tick (zet de koopknop aan tijdens "Verkopen")
 	}
-	UE_LOG(LogExoworld, Display, TEXT("[EW] winkel: %s verkoopt %s voor %d stuiver"), *Speaker.ToString(), *Shop->Good, Shop->Price);
+	const UEWEconomySubsystem* EcoLog = Owner->GetWorld() ? Owner->GetWorld()->GetSubsystem<UEWEconomySubsystem>() : nullptr;
+	UE_LOG(LogExoworld, Display, TEXT("[EW] winkel: %s verkoopt %s voor %s"), *Speaker.ToString(), *Shop->Good,
+		EcoLog ? *EcoLog->CoinText(Shop->Price) : *FString::Printf(TEXT("%d stuiver"), Shop->Price));
 }
 
 void UEWShopComponent::BeginPlay()
@@ -175,7 +177,7 @@ void UEWShopComponent::BuyFor(AActor* InteractingActor)
 		}
 		Line = FText::Format(LOCTEXT("ShopSold", "Alstublieft, {0}. Dat is {1}."), FText::FromString(Good.ToLower()),
 			FText::FromString(Eco ? Eco->CoinText(Cost) : FString::Printf(TEXT("%d stuiver"), Cost)));
-		UE_LOG(LogExoworld, Display, TEXT("[EW] speler koopt %s bij %s voor %d stuiver (over: %d; verkoper %d -> %d)"), *Good, *Speaker.ToString(), Cost,
+		UE_LOG(LogExoworld, Display, TEXT("[EW] speler koopt %s bij %s voor %s (over: %d; verkoper %d -> %d)"), *Good, *Speaker.ToString(), Eco ? *Eco->CoinText(Cost) : *FString::Printf(TEXT("%d stuiver"), Cost),
 			Inv->CountItem(Coin), SellerBefore, F->GetCoins());
 		// de waar even in de hand (2026-11-28, verfijnen "kopen zichtbaar"): 4 s in de linkerhand, dan weer weg
 		if (UStaticMesh* Mesh = Item->WorldMesh.LoadSynchronous())
