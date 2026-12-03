@@ -42,7 +42,7 @@ def save_textures():
 
 
 # haarkaarten (2026-12-03): (deeltjessysteem, kinderen per haar, breedte m in bron, kruis) -> stroken met T_Paard_Haar
-CARDS = {"mane": (4, 0.10, False), "tail": (24, 0.14, True), "head": (3, 0.08, False)}
+CARDS = {"mane": (9, 0.13, False), "tail": (24, 0.14, True), "head": (3, 0.08, False)}   # manen voller (2026-12-03)
 
 
 def hair_texture():

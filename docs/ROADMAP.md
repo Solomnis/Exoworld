@@ -178,7 +178,7 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       AS_Paard_Stappen (viertakt, 1,1 s per pas, ter plekke; `paard_stappen_v1.jpg`):
       voorbenen goed, achterbenen buigen nog te weinig. Nog niet gebruikt (vastgebonden paarden lopen niet); later met een
       lopend paard (rover te paard, karavaan). Bouw v1: per paard een schaal (breedte/lengte/hoogte), schimmel
-      slank, zwart zwaarder (`paarden_avond_bouw_v1.jpg`). Volgende: echte bouwvarianten met vormsleutels, manen voller, draf.*
+      slank, zwart zwaarder (`paarden_avond_bouw_v1.jpg`). Manen voller (711 strengen, breder; `paard_manen_v2.jpg`). Volgende: echte bouwvarianten met vormsleutels, draf.*
       *Ezel v1 (geen vrije ezel gevonden): `Tools/Blender/animals/ezel_spel.py` vervormt het paard met het skelet (oren
       1,9x, hoofd groter, onderbenen korter, romp ronder), pose als ruststand, schoft 1,15 m, `SK_Ezel.fbx`
       (`docs/lookdev/ezel_vorm_v1.jpg`). In Unreal: SK_Ezel (eigen skelet, zelfde animaties via
