@@ -127,3 +127,11 @@ antwoord begin ik nu met (B) **Mahrokh**. Liever iets anders? Schrijf het hier, 
 (E) **de andere zeven bewoners** elk eigen kleding met dezelfde werkwijze (sneller nu het gereedschap er is), of (C) het dorp.
 Antwoord:
 
+**V18. Hoe groot wordt het karavaanland?** (2026-12-03, uit je speeltest) Je schreef: badhuis veel groter, een grote stad
+groter dan Hattem, veel soorten huizen voor rijk en arm, en je vroeg of de kom met bergen één groot open land wordt.
+Voorstel: (A) **dit gebied blijft het dorp met de serai** (klein, zoals nu) en de **grote stad Shekaf** komt als eigen
+kaart in blok 9, groter dan Hattem, met rijke en arme wijken en een groot badhuis *(advies: dan blijft elke kaart
+snel)*; de kom gaat open naar een tweede gebied (karavaanweg). (B) de stad komt **hier**, in dit gebied, en het land
+wordt groter. (C) iets anders: schrijf het hieronder.
+Antwoord:
+
