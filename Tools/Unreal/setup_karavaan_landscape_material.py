@@ -22,6 +22,8 @@ TEX_DIR = "/Game/Exoworld/Shared/Textures/Landscape_Karavaan"
 MAT_PATH = "/Game/Exoworld/Era1500/Materials/M_Landscape_Karavaan"
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 ORDER = ["DrogeGrond", "Duinzand", "Rots"]
+# gemiddelde lineaire kleur van de kleurtexturen (gemeten 2026-12-03), voor de verte
+AVG = {"dry_ground_rocks": (0.325, 0.19, 0.086), "gravelly_sand": (0.299, 0.165, 0.075)}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 TS = unreal.TextureCompressionSettings
 
@@ -101,6 +103,7 @@ def main():
 
     wp = expr(mat, unreal.MaterialExpressionWorldPosition, -1600, 0)
     nrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -1600, 150)
+    cam = expr(mat, unreal.MaterialExpressionCameraPositionWS, -1600, 300)
     w = custom(mat, WEIGHTS, [("P", wp, ""), ("N", nrm, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1200, 0)
     cols, nors, roughs = [], [], []
     for i, layer in enumerate(ORDER):
@@ -115,17 +118,25 @@ def main():
             # 2026-12-02: één schaal herhaalde zichtbaar om de 4 m (rijen gelijke vlekjes). Nu twee schalen (1x en 2,7x,
             # gedraaid) gemengd met grote ruis, plus een zachte kleurvariatie op ~60 m.
             uv1 = custom(mat, f"return P.xy / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y)
-            uv2 = custom(mat, f"float2 q = P.xy / {size_cm * 2.7:.1f}; return float2(q.x * 0.8 - q.y * 0.6, q.x * 0.6 + q.y * 0.8) + 0.37;",
+            uv2 = custom(mat, f"float2 q = P.xy / {size_cm * 5.3:.1f}; return float2(q.x * 0.8 - q.y * 0.6, q.x * 0.6 + q.y * 0.8) + 0.37;",
                          [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y + 100)
+            # 2026-12-03: op afstand (30-90 m) alleen de grote schaal; de kleine herhaalde van grote hoogte als vlekkenraster
             m = custom(mat, "float a = sin(P.x * 0.00041 + sin(P.y * 0.00029) * 2.0) * sin(P.y * 0.00037 + 1.7);"
-                            " float b = sin(P.x * 0.0013 - P.y * 0.0011) * 0.35; return saturate(0.5 + 0.55 * (a + b));",
-                       [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1200, y + 200)
+                            " float b = sin(P.x * 0.0013 - P.y * 0.0011) * 0.35; float mm = saturate(0.5 + 0.55 * (a + b));"
+                            " float f = saturate((length(P - C) - 3000.0) / 6000.0); return lerp(mm, 1.0, f);",
+                       [("P", wp, ""), ("C", cam, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1200, y + 200)
             pair = {}
             for key, tex, st, dy in (("c", diff, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR, 0),
                                      ("n", nor, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, 200),
                                      ("r", arm, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS, 400)):
                 pair[key] = (sampler(mat, tex, uv1, -1000, y + dy, st), sampler(mat, tex, uv2, -950, y + dy + 60, st))
-            cols.append(custom(mat, "return lerp(A, B, M) * (0.9 + 0.2 * M);", [("A", pair["c"][0], "RGB"), ("B", pair["c"][1], "RGB"), ("M", m, "")],
+            # 2026-12-03: hoe verder weg, hoe meer de gemiddelde kleur van de textuur (gemeten, lineair); de vlekken van de
+            # textuur herhaalden anders als raster van grote hoogte. De grote kleurvariatie (macro) komt er later overheen.
+            avg = AVG.get(info["id"], (0.3, 0.18, 0.08))
+            cols.append(custom(mat, "float3 c = lerp(A, B, M) * (0.9 + 0.2 * M);"
+                                    " float f = saturate((length(P - C) - 6000.0) / 18000.0) * 0.8;"
+                                    f" return lerp(c, float3({avg[0]}, {avg[1]}, {avg[2]}), f);",
+                               [("A", pair["c"][0], "RGB"), ("B", pair["c"][1], "RGB"), ("M", m, ""), ("P", wp, ""), ("C", cam, "")],
                                unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y))
             nors.append(custom(mat, "return normalize(lerp(A, B, M));", [("A", pair["n"][0], "RGB"), ("B", pair["n"][1], "RGB"), ("M", m, "")],
                                unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y + 200))
