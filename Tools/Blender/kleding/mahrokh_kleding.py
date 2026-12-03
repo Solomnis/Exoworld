@@ -58,6 +58,27 @@ def load_body():
         if arm is None:
             arm = a
         else:
+            # v09: blouse/broek hebben eigen botten die het lichaam niet heeft (bewegen in het spel niet mee: de mouw
+            # rekte uit naar de schouder). Gewichten naar de dichtstbijzijnde voorouder die het lichaam wel heeft.
+            bekend = set(arm.data.bones.keys())
+            naar = {}
+            for b in a.data.bones:
+                if b.name in bekend:
+                    continue
+                q = b.parent
+                while q is not None and q.name not in bekend:
+                    q = q.parent
+                naar[b.name] = q.name if q else "pelvis"
+            for g in list(m.vertex_groups):
+                if g.name in naar:
+                    doel = m.vertex_groups.get(naar[g.name]) or m.vertex_groups.new(name=naar[g.name])
+                    for v in m.data.vertices:
+                        for vg in v.groups:
+                            if vg.group == g.index and vg.weight > 0:
+                                doel.add([v.index], vg.weight, "ADD")
+                    m.vertex_groups.remove(g)
+            if naar:
+                print(f"BOTTEN: {naam}: {len(naar)} eigen botten omgezet, bv. {list(naar.items())[:4]}")
             bpy.data.objects.remove(a)
         m.parent = arm
         md = m.modifiers.get("Armature") or m.modifiers.new("Armature", "ARMATURE")
@@ -208,9 +229,11 @@ def rok(arm, body):
             groups["spine_01"].add([v.index], min(1.0, (z - 0.90) / 0.08), "REPLACE")
             groups["pelvis"].add([v.index], 1.0 - min(1.0, (z - 0.90) / 0.08), "REPLACE")
             continue
-        leg = min(0.55, max(0.0, (0.88 - z) / 0.6) * 0.75)
-        s = min(1.0, max(0.0, 0.5 + x / 0.14))          # 1 = links (+X)
-        calf = min(0.5, max(0.0, (0.45 - z) / 0.35))
+        # v09 (looptest): onderaan volgt de rok de benen sterker (was max 55 %): het achterste been kwam bij een
+        # grote stap met kuit en schoen achter de rok uit. Bovenaan blijft het bekken leidend (geen broekspijpen).
+        leg = min(0.78, max(0.0, (0.88 - z) / 0.55))
+        s = min(1.0, max(0.0, 0.5 + x / 0.12))          # 1 = links (+X)
+        calf = min(0.65, max(0.0, (0.50 - z) / 0.35))
         groups["pelvis"].add([v.index], 1.0 - leg, "REPLACE")
         for side, sw in (("l", s), ("r", 1.0 - s)):
             if sw > 0.0:
