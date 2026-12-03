@@ -1,0 +1,174 @@
+"""Muurmateriaal met wereldgebonden projectie voor karavaanland (muren v02, speeltest 2026-12-03, groep B).
+
+  py "<repo>/Tools/Unreal/setup_muur_material.py" [--terug]
+
+Waarom: M_EW_Surface legt de textuur via de UV's van elk los stuk met per stuk een willekeurige verschuiving. Op de
+karavanserai gaf dat naden tussen muurdelen ("textures lopen in elkaar"), kleurverschil, en uitgerekte strepen op ronde
+vormen (torens). M_EW_Muur legt de textuur **vanuit drie richtingen in echte wereldmaat** (triplanar, overvloeiend op
+de normaal), dus naadloos over alle stukken en nergens uitgerekt; de normal map gaat mee (whiteout-menging, in
+wereldruimte). Extra: grote vlekken (wereldruis 7 en 23 m) tegen herhaling, vuil onderaan via vertexkleur R
+(props_1535.weather_props), sterkere normal (NormaalSterkte) voor meer diepte.
+
+MI_K_Leem, MI_K_Kalksteen en MI_K_Baksteen krijgen M_EW_Muur als ouder; hun texturen en tint worden eerst uitgelezen
+en daarna als eigen waarde gezet. --terug zet de ouder terug naar MI_Leem / MI_Zandsteen / MI_Baksteen_Klein.
+Logregels: [EW] muurmat: ...
+"""
+import sys
+
+import unreal
+
+DIR = "/Game/Exoworld/Era1500/Materials"
+MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
+# naam -> (oude ouder, tegelmaat in m, normaalsterkte)
+MI = {"MI_K_Leem": ("MI_Leem", 2.4, 1.6), "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
+      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5)}
+eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+
+TRI = (
+    "float3 n = normalize(N); float3 w = pow(abs(n), 4.0); w /= (w.x + w.y + w.z);"
+    " float2 ux = P.yz / S; float2 uy = P.xz / S; float2 uz = P.xy / S;"
+    " return Texture2DSample(T, TSampler, ux).rgb * w.x + Texture2DSample(T, TSampler, uy).rgb * w.y"
+    " + Texture2DSample(T, TSampler, uz).rgb * w.z;")
+TRI_N = (
+    "float3 n = normalize(N); float3 w = pow(abs(n), 4.0); w /= (w.x + w.y + w.z);"
+    " float2 ux = P.yz / S; float2 uy = P.xz / S; float2 uz = P.xy / S;"
+    " float3 tx = Texture2DSample(T, TSampler, ux).xyz * 2.0 - 1.0;"
+    " float3 ty = Texture2DSample(T, TSampler, uy).xyz * 2.0 - 1.0;"
+    " float3 tz = Texture2DSample(T, TSampler, uz).xyz * 2.0 - 1.0;"
+    " tx.xy *= K; ty.xy *= K; tz.xy *= K;"
+    " float3 nx = float3(tx.xy + n.zy, abs(tx.z) * n.x);"
+    " float3 ny = float3(ty.xy + n.xz, abs(ty.z) * n.y);"
+    " float3 nz = float3(tz.xy + n.xy, abs(tz.z) * n.z);"
+    " return normalize(nx.zyx * w.x + ny.xzy * w.y + nz.xyz * w.z);")
+VLEK = (
+    "float3 p = P / 700.0; float3 i = floor(p); float3 f = frac(p); f = f * f * (3.0 - 2.0 * f);"
+    " float h000 = frac(sin(dot(i, float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h100 = frac(sin(dot(i + float3(1,0,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h010 = frac(sin(dot(i + float3(0,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h110 = frac(sin(dot(i + float3(1,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h001 = frac(sin(dot(i + float3(0,0,1), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h101 = frac(sin(dot(i + float3(1,0,1), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h011 = frac(sin(dot(i + float3(0,1,1), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float h111 = frac(sin(dot(i + float3(1,1,1), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float a = lerp(lerp(lerp(h000, h100, f.x), lerp(h010, h110, f.x), f.y),"
+    "                lerp(lerp(h001, h101, f.x), lerp(h011, h111, f.x), f.y), f.z);"
+    " float vuil = saturate(V);"
+    " return C * T * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil);")
+
+
+def log(m):
+    unreal.log_warning(f"[EW] muurmat: {m}")
+
+
+def e(m, cls, x, y):
+    return mel.create_material_expression(m, cls, x, y)
+
+
+def custom(m, code, ins, typ, x, y):
+    c = e(m, unreal.MaterialExpressionCustom, x, y)
+    c.set_editor_property("code", code)
+    c.set_editor_property("output_type", typ)
+    lst = []
+    for n in ins:
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", n)
+        lst.append(ci)
+    c.set_editor_property("inputs", lst)
+    return c
+
+
+def maak_materiaal():
+    if eal.does_asset_exist(MUUR):
+        eal.delete_asset(MUUR)
+    d, name = MUUR.rsplit("/", 1)
+    m = tools.create_asset(name, d, unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("tangent_space_normal", False)          # normal in wereldruimte (triplanar)
+    wp = e(m, unreal.MaterialExpressionWorldPosition, -1600, 0)
+    vn = e(m, unreal.MaterialExpressionVertexNormalWS, -1600, 150)
+    vc = e(m, unreal.MaterialExpressionVertexColor, -1600, 300)
+    maat = e(m, unreal.MaterialExpressionScalarParameter, -1600, 450)
+    maat.set_editor_property("parameter_name", "TegelMaat")
+    maat.set_editor_property("default_value", 2.0)
+    cm = e(m, unreal.MaterialExpressionMultiply, -1400, 450)
+    mel.connect_material_expressions(maat, "", cm, "A")
+    cm.set_editor_property("const_b", 100.0)                          # m -> cm
+    tex = {}
+    for k, (pn, y) in enumerate((("Kleur", -300), ("Normal", 0), ("ARM", 300))):
+        t = e(m, unreal.MaterialExpressionTextureObjectParameter, -1400, y)
+        t.set_editor_property("parameter_name", pn)
+        tex[pn] = t
+    ns = e(m, unreal.MaterialExpressionScalarParameter, -1400, 650)
+    ns.set_editor_property("parameter_name", "NormaalSterkte")
+    ns.set_editor_property("default_value", 1.5)
+    tint = e(m, unreal.MaterialExpressionVectorParameter, -1400, 800)
+    tint.set_editor_property("parameter_name", "Tint")
+    tint.set_editor_property("default_value", unreal.LinearColor(1, 1, 1, 1))
+    rk = e(m, unreal.MaterialExpressionScalarParameter, -1400, 950)
+    rk.set_editor_property("parameter_name", "Ruwheidsfactor")
+    rk.set_editor_property("default_value", 1.0)
+    f3 = unreal.CustomMaterialOutputType.CMOT_FLOAT3
+    kleur = custom(m, TRI, ("P", "N", "S", "T"), f3, -1000, -300)
+    norm = custom(m, TRI_N, ("P", "N", "S", "T", "K"), f3, -1000, 0)
+    arm = custom(m, TRI, ("P", "N", "S", "T"), f3, -1000, 300)
+    for c, t in ((kleur, "Kleur"), (norm, "Normal"), (arm, "ARM")):
+        mel.connect_material_expressions(wp, "", c, "P")
+        mel.connect_material_expressions(vn, "", c, "N")
+        mel.connect_material_expressions(cm, "", c, "S")
+        mel.connect_material_expressions(tex[t], "", c, "T")
+    mel.connect_material_expressions(ns, "", norm, "K")
+    vlek = custom(m, VLEK, ("C", "T", "P", "V"), f3, -600, -300)
+    mel.connect_material_expressions(kleur, "", vlek, "C")
+    mel.connect_material_expressions(tint, "", vlek, "T")
+    mel.connect_material_expressions(wp, "", vlek, "P")
+    mel.connect_material_expressions(vc, "R", vlek, "V")
+    ao = e(m, unreal.MaterialExpressionComponentMask, -600, 250)
+    ao.set_editor_property("r", True)
+    ruw = e(m, unreal.MaterialExpressionComponentMask, -600, 350)
+    ruw.set_editor_property("g", True)
+    mel.connect_material_expressions(arm, "", ao, "")
+    mel.connect_material_expressions(arm, "", ruw, "")
+    ruw2 = e(m, unreal.MaterialExpressionMultiply, -400, 350)
+    mel.connect_material_expressions(ruw, "", ruw2, "A")
+    mel.connect_material_expressions(rk, "", ruw2, "B")
+    mel.connect_material_property(vlek, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(norm, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.connect_material_property(ao, "", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
+    mel.connect_material_property(ruw2, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    log("M_EW_Muur gemaakt")
+    return m
+
+
+def main():
+    terug = "--terug" in sys.argv
+    m = None if terug else maak_materiaal()
+    for name, (oud, maat, sterkte) in MI.items():
+        mi = unreal.load_asset(f"{DIR}/{name}")
+        if not mi:
+            log(f"FOUT: {name} bestaat niet")
+            continue
+        if terug:
+            mel.set_material_instance_parent(mi, unreal.load_asset(f"{DIR}/{oud}"))
+            log(f"{name}: terug naar {oud}")
+        else:
+            waarden = {p: mel.get_material_instance_texture_parameter_value(mi, p) for p in ("Kleur", "Normal", "ARM")}
+            tint = mel.get_material_instance_vector_parameter_value(mi, "Tint")
+            mel.set_material_instance_parent(mi, m)
+            for p, t in waarden.items():
+                if t:
+                    mel.set_material_instance_texture_parameter_value(mi, p, t)
+            mel.set_material_instance_vector_parameter_value(mi, "Tint", tint)
+            mel.set_material_instance_scalar_parameter_value(mi, "TegelMaat", maat)
+            mel.set_material_instance_scalar_parameter_value(mi, "NormaalSterkte", sterkte)
+            log(f"{name}: M_EW_Muur, texturen {[t.get_name() if t else None for t in waarden.values()]}, maat {maat} m")
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi, only_if_is_dirty=False)
+
+
+try:
+    main()
+except Exception as ex:  # noqa: BLE001
+    log(f"FOUT: {type(ex).__name__} {ex}")
+log("klaar")
