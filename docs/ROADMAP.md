@@ -134,7 +134,11 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
-- [ ] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
+- [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
+      *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
+      Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver
+      (winkelteksten). Getest met `ew.Economy` op beide kaarten. Nog: eigen goederen (gerst, nan), omrekenen tussen munten,
+      verkopers in de serai.*
 - [~] **2.10 Kloof, rotsgraf en roverskamp** uitwerken, met **onze eigen roversbende** als belangrijk onderdeel: Ilyas,
       Parvin, Mansur, Murad en Levon krijgen een eigen uiterlijk, dagritme en plek in het kamp, met uitkijkposten en
       routes door de kloof. Rovers hebben verschillende achtergronden en redenen. De gevechten zelf komen in blok 5

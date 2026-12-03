@@ -92,7 +92,10 @@ void UEWShopComponent::BeginPlay()
 	Interactable = NewObject<UEWInteractableComponent>(Owner, TEXT("ShopInteract"));
 	Interactable->InteractionType = EWTags::Interaction_Talk;
 	Interactable->ObjectName = Speaker;
-	Interactable->ActionText = FText::Format(LOCTEXT("ShopBuy", "Kopen: {0} ({1} stuiver)"), FText::FromString(Good), FText::AsNumber(Price));
+	// munt van de streek (2026-12-03, roadmap 2.9): stuiver in Hattem, shahi in karavaanland
+	const UEWEconomySubsystem* EcoNames = GetWorld() ? GetWorld()->GetSubsystem<UEWEconomySubsystem>() : nullptr;
+	const FString PriceText = EcoNames ? EcoNames->CoinText(Price) : FString::Printf(TEXT("%d stuiver"), Price);
+	Interactable->ActionText = FText::Format(LOCTEXT("ShopBuy", "Kopen: {0} ({1})"), FText::FromString(Good), FText::FromString(PriceText));
 	Interactable->InteractionRange = 260.f;
 	Interactable->bApproachFromAnySide = true;
 	Interactable->bEnabled = true;                         // (de tick zet hem uit buiten "Verkopen")
@@ -170,7 +173,8 @@ void UEWShopComponent::BuyFor(AActor* InteractingActor)
 		{
 			Eco->TakeBread();
 		}
-		Line = FText::Format(LOCTEXT("ShopSold", "Alstublieft, {0}. Dat is {1} stuiver."), FText::FromString(Good.ToLower()), FText::AsNumber(Cost));
+		Line = FText::Format(LOCTEXT("ShopSold", "Alstublieft, {0}. Dat is {1}."), FText::FromString(Good.ToLower()),
+			FText::FromString(Eco ? Eco->CoinText(Cost) : FString::Printf(TEXT("%d stuiver"), Cost)));
 		UE_LOG(LogExoworld, Display, TEXT("[EW] speler koopt %s bij %s voor %d stuiver (over: %d; verkoper %d -> %d)"), *Good, *Speaker.ToString(), Cost,
 			Inv->CountItem(Coin), SellerBefore, F->GetCoins());
 		// de waar even in de hand (2026-11-28, verfijnen "kopen zichtbaar"): 4 s in de linkerhand, dan weer weg

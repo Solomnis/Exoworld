@@ -75,6 +75,31 @@ bool UEWEconomySubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	return World && World->IsGameWorld();
 }
 
+const UEWEconomySubsystem::FRegion& UEWEconomySubsystem::GetRegion() const
+{
+	if (!bRegionSet)
+	{
+		bRegionSet = true;
+		const FString Map = GetWorld() ? UWorld::RemovePIEPrefix(GetWorld()->GetMapName()) : FString();
+		if (Map.Contains(TEXT("Karavaan")))
+		{
+			// Zagros: graan (gerst, tarwe) van eind mei tot in juli ❓; munt: zilveren shahi ❓ (kenners nakijken)
+			Region = FRegion{TEXT("karavaan"), TEXT("Economie.karavaan."), 145, 205, TEXT("shahi"), TEXT("shahi"), 250, 6, 20};
+		}
+		else
+		{
+			Region = FRegion{TEXT("hattem"), TEXT("Economie."), 196, 288, TEXT("stuiver"), TEXT("stuivers"), 400, 8, 30};
+		}
+	}
+	return Region;
+}
+
+FString UEWEconomySubsystem::CoinText(int32 N) const
+{
+	const FRegion& R = GetRegion();
+	return FString::Printf(TEXT("%d %s"), N, N == 1 ? *R.Coin : *R.Coins);
+}
+
 void UEWEconomySubsystem::Seed()
 {
 	if (bSeeded)
@@ -85,14 +110,15 @@ void UEWEconomySubsystem::Seed()
 	// beginvoorraad (de stad heeft wat in de schuren en bij de bakker), of de bewaarde uit de savegame (feiten
 	// "Economie.<goed>", 2026-11-26)
 	const UEWSaveSubsystem* Save = GetWorld() && GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UEWSaveSubsystem>() : nullptr;
-	auto Start = [Save](FName Good, int32 Default)
+	const FRegion& R = GetRegion();
+	auto Start = [Save, &R](FName Good, int32 Default)
 	{
-		const int32 Saved = Save ? Save->GetFact(FName(*(TEXT("Economie.") + Good.ToString())), -1) : -1;
+		const int32 Saved = Save ? Save->GetFact(FName(*(R.FactPrefix + Good.ToString())), -1) : -1;
 		return Saved >= 0 ? Saved : Default;
 	};
-	Stock.Add(Graan, Start(Graan, 400));   // wintervoorraad in de schuren tot de volgende oogst (2026-11-26)
-	Stock.Add(Meel, Start(Meel, 8));
-	Stock.Add(Brood, Start(Brood, 30));
+	Stock.Add(Graan, Start(Graan, R.StartGrain));   // wintervoorraad in de schuren tot de volgende oogst (2026-11-26)
+	Stock.Add(Meel, Start(Meel, R.StartFlour));
+	Stock.Add(Brood, Start(Brood, R.StartBread));
 	UpdateStallDisplay();
 }
 
@@ -166,7 +192,7 @@ void UEWEconomySubsystem::Store()
 	}
 	for (const TPair<FName, int32>& P : Stock)
 	{
-		Save->SetFact(FName(*(TEXT("Economie.") + P.Key.ToString())), P.Value);
+		Save->SetFact(FName(*(GetRegion().FactPrefix + P.Key.ToString())), P.Value);
 	}
 	UpdateStallDisplay();
 }
@@ -207,7 +233,7 @@ bool UEWEconomySubsystem::IsHarvest() const
 {
 	const UEWTimeWeatherSubsystem* TW = GetWorld() ? GetWorld()->GetSubsystem<UEWTimeWeatherSubsystem>() : nullptr;
 	const int32 Day = TW ? TW->GetDayOfYear() : 135;
-	return Day >= HarvestFrom && Day <= HarvestTo;
+	return Day >= GetRegion().HarvestFrom && Day <= GetRegion().HarvestTo;
 }
 
 bool UEWEconomySubsystem::TakeBread()
@@ -226,9 +252,9 @@ bool UEWEconomySubsystem::TakeBread()
 void UEWEconomySubsystem::Log()
 {
 	Seed();
-	UE_LOG(LogExoworld, Display, TEXT("[EW] economie: voorraad graan %d, meel %d, brood %d | gemaakt graan %d, meel %d, brood %d | brood %d stuiver(s), %s"),
-		Stock.FindRef(Graan), Stock.FindRef(Meel), Stock.FindRef(Brood), Made.FindRef(Graan), Made.FindRef(Meel), Made.FindRef(Brood),
-		GetBreadPrice(), IsHarvest() ? TEXT("oogsttijd") : TEXT("geen oogst"));
+	UE_LOG(LogExoworld, Display, TEXT("[EW] economie (%s): voorraad graan %d, meel %d, brood %d | gemaakt graan %d, meel %d, brood %d | brood %s, %s (oogst dag %d-%d)"),
+		*GetRegion().Key, Stock.FindRef(Graan), Stock.FindRef(Meel), Stock.FindRef(Brood), Made.FindRef(Graan), Made.FindRef(Meel), Made.FindRef(Brood),
+		*CoinText(GetBreadPrice()), IsHarvest() ? TEXT("oogsttijd") : TEXT("geen oogst"), GetRegion().HarvestFrom, GetRegion().HarvestTo);
 }
 
 static FAutoConsoleCommandWithWorldAndArgs GEWEconomyCommand(

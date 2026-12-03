@@ -31,11 +31,23 @@ public:
 	int32 GetStock(FName Good) const { return Stock.FindRef(Good); }
 	/** Prijs van een brood in stuivers naar de voorraad (2026-11-26): 1, of 2 als het schaars is (< ScarceBread). ❓ 1535 */
 	int32 GetBreadPrice() const { return Stock.FindRef(FName(TEXT("brood"))) < ScarceBread ? 2 : 1; }
-	/** Oogsttijd (dag van het jaar HarvestFrom..HarvestTo, half juli - half oktober): alleen dan maken boeren graan. */
+	/** Oogsttijd van de streek (dag van het jaar): alleen dan maken boeren graan. */
 	bool IsHarvest() const;
 	static constexpr int32 ScarceBread = 10;
-	static constexpr int32 HarvestFrom = 196;
-	static constexpr int32 HarvestTo = 288;
+
+	/** Streek (roadmap 2.9, 2026-12-03): eigen voorraad, oogsttijd en munt per streek. Hattem houdt de oude feitnamen
+	 *  "Economie.<goed>" (oude saves blijven werken); andere streken "Economie.<streek>.<goed>". */
+	struct FRegion
+	{
+		FString Key;            // "hattem", "karavaan"
+		FString FactPrefix;     // "Economie." of "Economie.karavaan."
+		int32 HarvestFrom = 196, HarvestTo = 288;
+		FString Coin, Coins;    // munt enkelvoud/meervoud
+		int32 StartGrain = 400, StartFlour = 8, StartBread = 30;
+	};
+	const FRegion& GetRegion() const;
+	/** Munt van deze streek met het juiste getal: "1 stuiver", "3 stuivers", "2 shahi". */
+	FString CoinText(int32 N) const;
 	void Log();
 	/** Voorraad opnieuw uit de feiten lezen (na ew.Load). */
 	void Reload() { bSeeded = false; Stock.Reset(); Seed(); }
@@ -50,6 +62,8 @@ private:
 	TMap<FName, int32> Stock;
 	TMap<FName, int32> Made;
 	bool bSeeded = false;
+	mutable FRegion Region;
+	mutable bool bRegionSet = false;
 	void Seed();
 	/** Voorraad als feiten "Economie.<goed>" in het save-subsysteem (gaat mee in de savegame). */
 	void Store();
