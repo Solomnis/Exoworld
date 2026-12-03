@@ -91,3 +91,12 @@ smidse van zijn nicht Sirvard? *(advies: ja, als achtergrond zonder nieuwe scèn
 (c) Mag Levon elke ochtend openlijk drinkwater halen bij Yadgar, terwijl de paarden bij een eigen sijpelplek drinken (niet bij
 de kloofbron), zodat Talora's watermeting niet naar de rovers wijst? *(advies: ja)*
 Antwoord:
+
+## Dieren
+**V14. Waar halen we de eerste dieren vandaan?** (roadmap 2.8: kameel, ezel/muildier, paard voor de rovers). Er zitten nog
+geen dieren in het project; ze hebben een skelet en loop-animaties nodig.
+(A) **Gratis modellen van Fab** (winkel van Epic): jij logt zelf in en kiest/aanvaardt de licentie; ik zoek vooraf een
+lijstje met geschikte gratis pakketten en lees de licenties. *(advies: A, eerst proberen)*
+(B) **Betaalde pakketten** (vaak beter, met animaties): alleen na jouw akkoord over prijs.
+(C) **Zelf maken in Blender** (gratis, eigen stijl, maar eenvoudiger en de animaties zijn lastig).
+Antwoord:

@@ -15,11 +15,11 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Kalksteen": ("MI_Zandsteen", (1.35, 1.2, 0.95)),
         "MI_K_Hout": ("MI_EikenbalkProp", (1.0, 1.0, 1.0)),
-        "MI_K_Baksteen": ("MI_Baksteen_Klein", (0.78, 0.68, 0.62)),  # donkerder (herstelplekken, 2026-12-03)      # badhuisgewelven (2026-12-02)
+        "MI_K_Baksteen": ("MI_Baksteen_Klein", (0.78, 0.68, 0.62)),  # badhuisgewelven; donkerder voor de herstelplekken (2026-12-03)
         "MI_K_Tentdoek": ("MI_Zeildoek", (0.07, 0.06, 0.055)),           # zwart geitenhaar (roverskamp)
         "MI_K_Kleed": ("MI_Kleed", (1.0, 1.0, 1.0)),
         "MI_K_Rots": ("MI_Zandsteen", (1.0, 1.0, 1.0)),
-        "MI_K_Stro": ("MI_Stro", (1.55, 1.2, 0.62))}                       # hooi in de dorpsstallen (2026-12-03)                 # rotsgraf: zelfde rots als de kloofwand
+        "MI_K_Stro": ("MI_Stro", (1.55, 1.2, 0.62))}                       # hooi in de dorpsstallen (2026-12-03)
 # eigen kleurtextuur (parameter "Kleur", zoals setup_church_furniture_materials.py)
 TEXTURES = {"MI_K_Rots": "/Game/Exoworld/Shared/Textures/Landscape_Karavaan/marble_cliff_01_diff_2k"}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
