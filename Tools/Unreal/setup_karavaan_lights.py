@@ -128,6 +128,18 @@ def main():
         m.set_editor_property("tags", [unreal.Name(TAG)])
         made.append(m)
     made.append(fire("Serai_Vuurkorf_Vlam", world(kx, ky, SERAI_Z + 1.1), 45.0, 1600.0, True))
+    # serai v10 (2026-12-03): fakkels langs de buitenmuur aan de poortkant, zodat de hele gevel 's avonds leeft
+    fakkel = unreal.load_asset("/Game/Exoworld/Era1500/Props/SM_Prop_Fakkel")
+    for k, dx in enumerate((-17.0, -11.0, 11.0, 17.0)):
+        fx_, fy_ = SERAI_C[0] + dx, gy - 1.4
+        if fakkel:
+            m = eas.spawn_actor_from_class(unreal.StaticMeshActor, world(fx_, fy_, SERAI_Z))
+            m.static_mesh_component.set_static_mesh(fakkel)
+            m.set_actor_label(f"Licht_Serai_Fakkel{k}_Paal")
+            m.set_folder_path("Lighting/Karavaan")
+            m.set_editor_property("tags", [unreal.Name(TAG)])
+            made.append(m)
+        made.append(fire(f"Serai_Fakkel{k}", world(fx_, fy_, SERAI_Z + 2.6), 22.0, 1200.0, False))
     d = 20.0 - 1.2 - 2.5
     for side, k in (("N", 3), ("N", 1), ("N", 5), ("W", 0), ("W", 1), ("O", 2)):
         if side == "N":

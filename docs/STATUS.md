@@ -6,6 +6,14 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
+## Nieuw 2026-12-03 (middag) — tien versies
+- **Paard in 10 versies** klaar (`docs/lookdev/paard_versies/`, v01_v10.jpg): fijner haar, normal map, glans, halster,
+  touw, zwiepende staart; 113 fps.
+- **Serai De Drie Lantaarns in 10 versies** klaar (`docs/lookdev/serai_versies/`, v01_v10.jpg): verwering, kleine
+  spullen, schaduwbomen, avondlicht (lantaarns, vuurkorf, kamerlampjes, fakkels), doeken in de kamerbogen, handelaar
+  bij de poort, versierde poortnis, ronde hoektorens en muurnissen.
+- Volgend onderwerp: V17 nog open; zonder antwoord neem ik (B) een bewoner: **Mahrokh** in tien versies.
+
 ## Nieuw 2026-12-03 (ochtend)
 - **Paarden (2.8):** jouw paardmodel omgebouwd (spelskelet, echte maat, haarkaarten voor manen/staart, 5 vachten: vos,
   bruin, zwart, appelschimmel, valk; bouw per paard) en **animaties** staan, grazen en stappen. Vijf paarden aan de paal

@@ -121,5 +121,7 @@ Antwoord:
 **V17. Welk onderwerp na het paard in tien versies?** (2026-12-03) Ik maak nu het paard af in tien rondes (jouw idee).
 Wat daarna? Voorstellen: (A) **de karavanserai De Drie Lantaarns** (de plek waar je het meest bent) *(advies)*,
 (B) een **bewoner** (bijv. Mahrokh, met eigen kleding), (C) het **dorp**, (D) iets anders: schrijf het hieronder.
+*Update 2026-12-03 middag:* de serai (A) is af in tien versies (zie `docs/lookdev/serai_versies/v01_v10.jpg`). Zonder
+antwoord begin ik nu met (B) **Mahrokh**. Liever iets anders? Schrijf het hier, dan schakel ik om.
 Antwoord:
 
