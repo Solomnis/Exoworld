@@ -42,7 +42,7 @@ def save_textures():
 
 
 # haarkaarten (2026-12-03): (deeltjessysteem, kinderen per haar, breedte m in bron, kruis) -> stroken met T_Paard_Haar
-CARDS = {"mane": (14, 0.08, False), "tail": (30, 0.11, True), "head": (4, 0.06, False)}   # v02: dunner en meer (2026-12-03)
+CARDS = {"mane": (14, 0.08, False), "tail": (60, 0.06, True), "head": (4, 0.06, False)}   # v09: staart smaller en meer
 
 
 def hair_texture():
@@ -53,12 +53,12 @@ def hair_texture():
     w, h = 256, 1024
     img = bpy.data.images.new("T_Paard_Haar", w, h, alpha=True)
     px = [0.0] * (w * h * 4)
-    for _ in range(900):
+    for _ in range(1400):                                                   # v09: meer, rustiger
         x0 = rnd.uniform(1, w - 2)
         drift = rnd.uniform(-14, 14)
         length = rnd.uniform(0.55, 1.0)
-        shade = rnd.uniform(0.55, 1.0)
-        dek = rnd.uniform(0.45, 1.0)
+        shade = rnd.uniform(0.8, 1.0)                                       # v09: minder harde lichte strepen
+        dek = rnd.uniform(0.6, 1.0)
         dik = 1 if rnd.random() < 0.6 else 2
         for y in range(int(h * length)):
             t = y / h
@@ -142,7 +142,11 @@ def hair_cards(body):
             if cross:
                 import math
                 import random
-                a0 = random.Random(hash(tuple(round(c, 3) for c in pts[0])) & 0xffff).uniform(0, math.pi)
+                rr = random.Random(hash(tuple(round(c, 3) for c in pts[0])) & 0xffff)
+                a0 = rr.uniform(0, math.pi)
+                # v09: strengen niet meer van één lijn: kleine vaste verschuiving per streng (tot ~6 cm in bronmaat)
+                off = Vector((rr.uniform(-0.16, 0.16), rr.uniform(-0.1, 0.1), 0.0))
+                pts = [q + off * (0.4 + 0.6 * k / max(1, len(pts) - 1)) for k, q in enumerate(pts)]
                 sides = [Vector((math.cos(a0 + k * math.pi / 3), math.sin(a0 + k * math.pi / 3), 0)) for k in range(3)]
             else:
                 sides = [Vector((1, 0, 0))]
