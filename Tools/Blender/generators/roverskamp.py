@@ -221,6 +221,17 @@ def weefgetouw():
     a.done()
 
 
+def slaapmat():
+    """SM_K_Slaapmat (2026-12-03, serai "nog geen bedden"): vilten mat met een kleed erop, opgerolde deken en een
+    kussen aan het hoofdeinde (+X). ~1,9 x 0,8 m, lengte langs X, oorsprong midden op de grond."""
+    a = pr.Asset("SM_K_Slaapmat")
+    a.add("MI_Linnen", box(-0.95, 0.95, -0.42, 0.42, 0.0, 0.03))                          # vilt
+    a.add(KLEED, box(-0.9, 0.75, -0.36, 0.36, 0.03, 0.045))                              # kleed
+    a.add(KLEED, log_(-0.72, 0.0, 0.12, 0.72, 0.1, 90, 0))                               # opgerolde deken (voeteneind)
+    a.add("MI_Linnen", box(0.6, 0.9, -0.25, 0.25, 0.03, 0.13))                           # kussen
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -233,6 +244,7 @@ def main():
     zakken()
     uitkijk()
     weefgetouw()
+    slaapmat()
     bpy.context.view_layer.update()
     for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken", "SM_Uitkijk_Stenen"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]

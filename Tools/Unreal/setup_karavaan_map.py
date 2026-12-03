@@ -215,6 +215,7 @@ def serai_kit():
     made.append(kit("Serai_Waterbak", "SM_Serai_Waterbak", cx, cy, 0.0))
     made += serai_trap()
     made += serai_weefgetouw()
+    made += serai_bedden()
     return made
 
 
@@ -234,6 +235,26 @@ def serai_weefgetouw():
     return [kit("Serai_Weefgetouw", "SM_K_Weefgetouw", cx + 10.2, cy - 6.6, 180.0)]
 
 
+# bewoners en hun kamer (setup_npcs.py serai_npcs: slapen voor de eigen kamer), 2026-12-03
+SERAI_BEDDEN = [("N", 3), ("W", 0), ("W", 1), ("O", 2), ("N", 5), ("N", 1)]   # Mahrokh, Hovsep, Kamran, Golnar, Salim, Ahmed
+
+
+def serai_bedden():
+    """Slaapmat tegen de achterwand van de kamer van elke bewoner (platform 0,6 m hoog)."""
+    if not eal.does_asset_exist(f"{ARCH}/SM_K_Slaapmat"):
+        return []
+    cx, cy = SERAI_C
+    back = 20.0 - 1.2 - 1.0                                  # 1 m voor de achterwand
+    made = []
+    for side, k in SERAI_BEDDEN:
+        if side == "N":
+            x, y, yaw = cx - 13.2 + 4.4 * k, cy + back, 0.0
+        else:
+            x, y, yaw = cx + (back if side == "O" else -back), cy - 11.0 + 4.4 * k, 90.0
+        made.append(kit(f"Serai_Bed_{side}{k}", "SM_K_Slaapmat", x, y, yaw, z=SERAI_Z + 0.6))
+    return made
+
+
 def main(argv):
     meta = json.loads((TERRAIN / "heightmap.json").read_text(encoding="utf-8"))
     n = meta["width_px"]
@@ -251,6 +272,8 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--bedden" in argv:
+        return vervang("Serai_Bed_", serai_bedden, "bedden")
     if "--weefgetouw" in argv:
         return vervang("Serai_Weefgetouw", serai_weefgetouw, "weefgetouw")
     if "--seraitrap" in argv:

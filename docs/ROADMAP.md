@@ -140,6 +140,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *2026-12-03: Golnar weeft aan een eigen grondweefgetouw in de hof (SM_K_Weefgetouw, `setup_karavaan_map.py --weefgetouw`),
       voorovergebogen, 7.00 en 13.00 (`docs/lookdev/golnar_weefgetouw_v1.jpg`). MI_K_Kleed nu warm rood (was grijs). Nagekeken: slaapmat in het dorp en kleden in de tenten rood, past.
       Verfijnen: bomen van het getouw te donker, draden dun; later zittend weven (animatie).*
+      *Slaapmatten (SM_K_Slaapmat: vilt, kleed, opgerolde deken, kussen) tegen de achterwand van de kamer van elk van de
+      zes serai-bewoners (`--bedden`, `docs/lookdev/serai_slaapmat_v1.jpg`). Slapende NPC's worden nog verborgen; later
+      liggend op de mat.*
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
 - [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
