@@ -319,6 +319,7 @@ def serai_kit():
     made += serai_weefgetouw()
     made += serai_bedden()
     made += serai_voerbakken()
+    made += serai_inrichting()
     return made
 
 
@@ -328,6 +329,43 @@ def serai_trap():
         return []
     cx, cy = SERAI_C
     return [kit("Serai_Trap", "SM_Serai_Trap", cx - 15.3, cy - 18.2, 0.0)]
+
+
+PROPS = "/Game/Exoworld/Era1500/Props"
+# serai v03 (2026-12-03): inrichting van de hof en de kamers (lokaal t.o.v. SERAI_C, m; plat = op het kamerplatform 0,6 m)
+SERAI_SPULLEN = [
+    # bagage van reizigers onder/in de westkamers (W2-W4)
+    (f"{ARCH}/SM_Zakken", -15.2, -2.0, 90.0, True), (f"{PROPS}/SM_Prop_Kist", -16.5, -1.2, 85.0, True),
+    (f"{PROPS}/SM_Prop_Zak", -14.4, -3.0, 20.0, True), (f"{PROPS}/SM_Prop_ZakOpen", -14.6, 2.6, -30.0, True),
+    (f"{PROPS}/SM_Markt_Kleed", -16.0, 2.2, 90.0, True), (f"{PROPS}/SM_Prop_Kruik", -17.6, 3.1, 0.0, True),
+    # kleden en een kist in de noordkamers N2 en N4
+    (f"{PROPS}/SM_Markt_Kleed", -4.4, 16.2, 0.0, True), (f"{PROPS}/SM_Prop_Kist", -3.1, 17.4, 180.0, True),
+    (f"{PROPS}/SM_Markt_Kleed", 4.4, 16.2, 0.0, True), (f"{PROPS}/SM_Prop_Kruik", 5.6, 17.6, 0.0, True),
+    # Mahrokhs hoek: manden en aardewerk tegen de noordoostkamers
+    (f"{PROPS}/SM_Markt_Manden_Stapel", 10.4, 11.2, 200.0, False), (f"{PROPS}/SM_Markt_Aardewerk_Stapel", 11.4, 9.6, 160.0, False),
+    (f"{PROPS}/SM_Prop_Kruik", 9.4, 10.9, 0.0, False),
+    # bij de poort (binnen): brandhout, hakblok, waterkuip
+    (f"{PROPS}/SM_Erf_Houtstapel", 6.8, -16.6, 0.0, False), (f"{PROPS}/SM_Prop_Hakblok", 5.0, -15.4, 30.0, False),
+    (f"{PROPS}/SM_Prop_KuipWater", -5.2, -15.8, 0.0, False),
+    # Golnar: touw en zakken met haar teken naast het weefgetouw
+    (f"{PROPS}/SM_Markt_Touw", 8.6, -8.4, 40.0, False), (f"{PROPS}/SM_Prop_Zak", 8.2, -4.8, -15.0, False),
+    # voer bij de voerbakken van Hovsep
+    (f"{ARCH}/SM_Zakken", -11.4, 11.0, 0.0, False),
+]
+
+
+def serai_inrichting():
+    cx, cy = SERAI_C
+    made = []
+    for i, (path, dx, dy, yaw, plat) in enumerate(SERAI_SPULLEN):
+        if not eal.does_asset_exist(path):
+            continue
+        a = spawn(unreal.StaticMeshActor, world(cx + dx, cy + dy, SERAI_Z + (0.6 if plat else 0.0)), yaw,
+                  f"Serai_Spul{i}", "Serai")
+        a.static_mesh_component.set_static_mesh(eal.load_asset(path))
+        a.set_editor_property("tags", [unreal.Name(TAG)])
+        made.append(a)
+    return made
 
 
 def serai_weefgetouw():
@@ -391,6 +429,8 @@ def main(argv):
     if "--paarden" in argv:
         vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
         return vervang("Rovers_Ros", kamp_paarden, "paarden")
+    if "--inrichting" in argv:
+        return vervang("Serai_Spul", serai_inrichting, "inrichting")
     if "--voerbakken" in argv:
         return vervang("Serai_Voerbak", serai_voerbakken, "voerbakken")
     if "--bedden" in argv:
