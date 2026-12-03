@@ -31,3 +31,16 @@ loop-, sta- en eetanimaties. Er zitten nog geen dieren in het project.
 2. Forum, Fab license terms / Standard License: https://forums.unrealengine.com/t/fab-license-terms-standard-license/2094243 ;
    https://forums.unrealengine.com/t/all-free-assets-including-ue-ones-are-now-standard-license-on-fab-meaning-no-commercial-use/2080626
 3. Forum, commercial licenses: https://forums.unrealengine.com/t/commercial-licenses/2693485
+
+## Update 2026-12-03 (na V14/V15)
+- **Paard:** model van de gebruiker (geen licentie bekend -> werkmodel, zie DECISIONS V15). Omgebouwd: spelskelet,
+  vachten, haarkaarten, animaties (`Tools/Blender/animals/`, `Tools/Unreal/import_paard.py`).
+- **Kameel en ezel, gratis met vrije licentie (CC0/CC-BY) zonder account:** niet gevonden. Wat er is, is betaald
+  (bijv. [Bactrische kameel, TurboSquid, $8](https://www.turbosquid.com/3d-models/bactrian-camel-rigged-and-animated-3d-animal-male-female-and-juvenile-2652336),
+  [low-poly kameel, CGTrader, $4,99](https://www.cgtrader.com/3d-models/animal/other/camel-3d-model-rigged-and-textured-low-poly))
+  of gratis maar zonder echte vrije licentie / zonder skelet ([ezel CGTrader](https://www.cgtrader.com/free-3d-models/animals/mammal/3d-donkey-model),
+  [ezel RenderHub](https://www.renderhub.com/polygonal-miniatures/donkey)).
+- **Plan:** de **ezel** maken van ons paard (lange oren, groter hoofd, kortere benen, schoft ~1,15 m, dunne staart,
+  korte rechtopstaande manen, grijsbruine vacht met lichte snuit); zelfde skelet en animaties. De **kameel** is te
+  anders van bouw: eigen model nodig (later; evt. een betaald pakket na akkoord over de prijs).
+
