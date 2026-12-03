@@ -19,7 +19,8 @@ MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Tentdoek": ("MI_Zeildoek", (0.07, 0.06, 0.055)),           # zwart geitenhaar (roverskamp)
         "MI_K_Kleed": ("MI_Kleed", (1.5, 0.62, 0.45)),                     # warm rood (2026-12-03: was grijs)
         "MI_K_Rots": ("MI_Zandsteen", (1.0, 1.0, 1.0)),
-        "MI_K_Stro": ("MI_Stro", (1.55, 1.2, 0.62))}                       # hooi in de dorpsstallen (2026-12-03)
+        "MI_K_Stro": ("MI_Stro", (1.55, 1.2, 0.62)),                       # hooi in de dorpsstallen (2026-12-03)
+        "MI_K_Leer": ("MI_Leer", (0.85, 0.72, 0.6))}                        # halsters van paarden en ezels (v05)                       # hooi in de dorpsstallen (2026-12-03)
 # eigen kleurtextuur (parameter "Kleur", zoals setup_church_furniture_materials.py)
 TEXTURES = {"MI_K_Rots": "/Game/Exoworld/Shared/Textures/Landscape_Karavaan/marble_cliff_01_diff_2k"}
 # textuurmaat in m (TegelX/Y van M_EW_Surface): rots groter, anders herhaalt het patroon zichtbaar op het rotsgraf (2026-12-03)

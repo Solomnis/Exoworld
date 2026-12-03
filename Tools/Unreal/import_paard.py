@@ -278,7 +278,8 @@ def main():
         mi = unreal.load_asset(f"{PDEST}/MI_Paard_Ezel")
         hair = unreal.load_asset(f"{PDEST}/MI_Paard_Haar_Ezel")
         oog = unreal.load_asset(f"{PDEST}/M_EW_PaardOog")
-        pick = {"horse_material": mi, "eyes": oog, "horse_hair": hair}
+        pick = {"horse_material": mi, "eyes": oog, "horse_hair": hair,
+                "MI_K_Leer": unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer")}
         mats = []
         for old in mesh.get_editor_property("materials"):
             slot = old.get_editor_property("material_slot_name")
@@ -302,7 +303,8 @@ def main():
     if not isinstance(mesh, unreal.SkeletalMesh):
         log(f"FOUT: geen skeletmesh ({mesh})")
         return
-    pick = {"horse_material": valk, "eyes": oog, "horse_hair": haar}            # Unreal maakt van spaties _
+    leer = unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer")       # halster (v05)
+    pick = {"horse_material": valk, "eyes": oog, "horse_hair": haar, "MI_K_Leer": leer}   # Unreal maakt van spaties _
     # nieuwe SkeletalMaterial-structs + modify(): de structs uit get_editor_property aanpassen werd niet bewaard
     # (2026-12-03: paard bleef grijs met WorldGridMaterial)
     mats = []

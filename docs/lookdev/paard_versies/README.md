@@ -14,3 +14,4 @@ Elke versie: dezelfde drie beelden in het roverskamp om 10.00 uur (spel, 1280x80
 | v02 | manen/staart: meer en dunnere kaarten (1106 manen), fijnere haartextuur (900 strengen, uitlopende punten) | verschil klein op deze afstand; lijf ziet er glad/plastic uit (spierdetail uit Blender-multires zit niet in het spel) |
 | v03 | normal map met spier- en huiddetail gebakken uit de multires van het bronmodel (`paard_normaal.py`, Cycles hoog->laag) | meer vorm in het hoofd; vacht mist nog de glans van kort haar (te mat/plastic in de zon) |
 | v04 | vachtglans: Fresnel-randlicht in de vachtkleur (`Glans` 0,35) en iets gladder (`Ruwheidsfactor` 0,82) | paarden ronder, zwart paard beter leesbaar; ze staan "vastgebonden" zonder halster of touw |
+| v05 | leren halster (neusband, band achter de oren, wangriemen), gemeten op de hoofdvorm en aan DEF-head (`paard_spel.py halster`), MI_K_Leer | halster zichtbaar maar te licht/grijs; nog geen touw naar de paal |

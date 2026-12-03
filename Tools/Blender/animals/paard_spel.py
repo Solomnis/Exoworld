@@ -172,6 +172,90 @@ def hair_cards(body):
     return cards
 
 
+def halster(arm, body):
+    """Leren halster (tien versies, v05, 2026-12-03): band achter de oren, neusband en wangriemen, gemeten op de vorm van
+    het hoofd (ring van punten in een vlak loodrecht op de hoofdas), 1 cm van de huid, gewicht 1 op DEF-head.
+    Materiaalvak MI_K_Leer."""
+    import bmesh
+    import math
+    mw = arm.matrix_world
+    b = arm.data.bones
+    poll = mw @ b["DEF-head"].head_local
+    tip = (mw @ b["DEF-nose.L"].tail_local + mw @ b["DEF-nose.R"].tail_local) / 2
+    ax = (tip - poll)
+    L = ax.length
+    ax.normalize()
+    haar = {i for i, m in enumerate(body.data.materials) if m and m.name == "horse hair"}
+    vh = {v for p in body.data.polygons if p.material_index not in haar for v in p.vertices}
+    pts = [body.data.vertices[i].co.copy() for i in vh]
+    side = Vector((1, 0, 0))
+    up = ax.cross(side).normalized()
+    side = up.cross(ax).normalized()
+    bm = bmesh.new()
+
+    def ring(t, breed):
+        c0 = poll + ax * (t * L)
+        def loodrecht(p):
+            d = p - c0
+            return (d - ax * d.dot(ax)).length
+        # alleen punten van het hoofd zelf (het vlak snijdt anders ook door hals en lijf)
+        sl = [p for p in pts if abs((p - c0).dot(ax)) < 0.012 and loodrecht(p) < 0.22]
+        if len(sl) < 12:
+            return None
+        cen = sum(sl, Vector()) / len(sl)
+        n = 28
+        rad = [0.0] * n
+        for p in sl:
+            d = p - cen
+            d -= ax * d.dot(ax)
+            a = math.atan2(d.dot(up), d.dot(side))
+            k = int((a + math.pi) / (2 * math.pi) * n) % n
+            rad[k] = max(rad[k], d.length)
+        for k in range(n):                                          # lege vakjes: buren
+            if rad[k] == 0.0:
+                rad[k] = max(rad[(k - 1) % n], rad[(k + 1) % n])
+        rows = []
+        for k in range(n):
+            a = -math.pi + (k + 0.5) * 2 * math.pi / n
+            dirv = side * math.cos(a) + up * math.sin(a)
+            r = rad[k] + 0.01
+            pc = cen + dirv * r
+            rows.append((bm.verts.new(pc - ax * breed / 2), bm.verts.new(pc + ax * breed / 2), pc))
+        for k in range(n):
+            a1, b1, _ = rows[k]
+            a2, b2, _ = rows[(k + 1) % n]
+            bm.faces.new((a1, a2, b2, b1))
+        return rows
+
+    kop = ring(0.03, 0.03)                                            # achter de oren
+    neus = ring(0.62, 0.028)
+    if kop and neus:
+        for zijde in (1, -1):                                       # wangriemen tussen de ringen, aan de buitenkant
+            p1 = max(kop, key=lambda r: zijde * (r[2] - poll).dot(side))[2]
+            p2 = max(neus, key=lambda r: zijde * (r[2] - poll).dot(side))[2]
+            d = (p2 - p1).normalized()
+            w = d.cross(side).normalized() * 0.012
+            v = [bm.verts.new(p1 - w), bm.verts.new(p1 + w), bm.verts.new(p2 + w), bm.verts.new(p2 - w)]
+            bm.faces.new(v)
+    bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.004)
+    me = bpy.data.meshes.new("Halster")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("Halster", me)
+    bpy.context.scene.collection.objects.link(ob)
+    mat = bpy.data.materials.get("MI_K_Leer") or bpy.data.materials.new("MI_K_Leer")
+    mat.diffuse_color = (0.18, 0.1, 0.05, 1)
+    me.materials.append(mat)
+    g = ob.vertex_groups.new(name="DEF-head")
+    g.add(range(len(me.vertices)), 1.0, "REPLACE")
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    body.select_set(True)
+    bpy.context.view_layer.objects.active = body
+    bpy.ops.object.join()
+    log(f"halster: {len(me.vertices)} punten (kop {bool(kop)}, neus {bool(neus)})")
+
+
 def main():
     save_textures()
     hair_texture()
@@ -298,6 +382,7 @@ def main():
     body.matrix_parent_inverse.identity()
     body.matrix_basis.identity()
     bpy.context.view_layer.update()
+    halster(arm, body)
     dims = body.dimensions
     log(f"maat na schalen: {dims.x:.2f} x {dims.y:.2f} x {dims.z:.2f} m, {len(body.data.vertices)} punten")
 
