@@ -172,13 +172,13 @@ def alleen_goten():
     log(f"goten: {len(old)} oude weg, {len(made)} nieuw, opgeslagen {ok}")
 
 
-def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai", z=None):
+def kit(label, mesh, x, y, yaw_deg, scale_y=1.0, folder="Serai", z=None, scale_x=1.0):
     """Bouwsetstuk (karavanserai.py) op het terras: yaw in Unreal-graden, Y-schaal voor ingekorte muurdelen."""
     m = eal.load_asset(f"{ARCH}/{mesh}")
     a = spawn(unreal.StaticMeshActor, world(x, y, SERAI_Z if z is None else z), yaw_deg, label, folder)
     a.static_mesh_component.set_static_mesh(m)
-    if scale_y != 1.0:
-        a.set_actor_scale3d(unreal.Vector(1.0, scale_y, 1.0))
+    if scale_y != 1.0 or scale_x != 1.0:
+        a.set_actor_scale3d(unreal.Vector(scale_x, scale_y, 1.0))
     a.set_editor_property("tags", [unreal.Name(TAG), unreal.Name("EWSerai")])
     return a
 
@@ -343,7 +343,8 @@ def main(argv):
                  block("Water_Reservoir", 372, 392, 10, 10, 1.5, 45, "Blokmodel/Water")]
     if eal.does_asset_exist(f"{ARCH}/SM_Rijkhuis"):          # rijke huizen (rijkhuis.py, 2026-12-02)
         for i, ((x, y), z, yaw) in enumerate(zip(RIJK, RIJK_Z, RIJK_YAW)):
-            made.append(kit(f"Rijk_Huis{i}", "SM_Rijkhuis", x, y, yaw, folder="Rijk", z=z))
+            # 2026-12-03: huis 1 gespiegeld (poort rechts), zodat de drie niet gelijk zijn
+            made.append(kit(f"Rijk_Huis{i}", "SM_Rijkhuis", x, y, yaw, folder="Rijk", z=z, scale_x=-1.0 if i == 1 else 1.0))
     else:
         for i, (x, y) in enumerate(((425, 445), (452, 462), (470, 440))):
             made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))

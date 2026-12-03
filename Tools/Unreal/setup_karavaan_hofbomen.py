@@ -11,12 +11,15 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Tools/Terrain"))
-from karavaan_gebied1 import RIJK, RIJK_YAW, RIJK_Z, SIZE, local_to_area  # noqa: E402
+from karavaan_gebied1 import RIJK, RIJK_YAW, RIJK_Z, SIZE, height, local_to_area  # noqa: E402
 
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 TREES = "/Game/Exoworld/Era1500/Vegetation/Trees"
 WIND = "/Game/Exoworld/Shared/Vegetation/DA_EW_Wind_Bomen"
 BEDS = [(-3.2, -0.7), (3.2, -0.7)]                   # boomvakken in rijkhuis.py (Blender, m)
+# boomgaard voor de muur, aan de dalkant naast de poort (2026-12-03, PLAN: rijke huizen met tuinen); x wordt gespiegeld
+# bij het gespiegelde huis (1), zodat de bomen niet voor de poort staan
+GAARD = [(1.5, -10.5), (4.5, -11.5), (7.0, -10.0)]
 SCALE = 0.6                                          # ❓ speelwaarde: hof van 10 x 8 m
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
@@ -47,7 +50,8 @@ def main():
         cell.set_folder_path("Rijk")
         cell.set_editor_property("wind_provider", wind)
         batches = []
-        for k, (bx, by) in enumerate(BEDS):
+        spots = BEDS + [((-gx if i == 1 else gx), gy) for gx, gy in GAARD]
+        for k, (bx, by) in enumerate(spots):
             ax, ay = local_to_area(cx, cy, yaw, bx, by)
             mesh = unreal.load_asset(f"{TREES}/SK_Appel_{'AB'[(i + k) % 2]}")
             b = unreal.EWScatterBatch()
@@ -57,14 +61,15 @@ def main():
             b.set_editor_property("trunk_radius", 22.0 * SCALE)
             b.set_editor_property("trunk_height", 250.0 * SCALE)
             b.set_editor_property("transforms", [unreal.Transform(
-                unreal.Vector((ax - SIZE / 2) * 100.0 - o.x, -(ay - SIZE / 2) * 100.0 - o.y, 25.0),
-                unreal.Rotator(0, 0, (i * 70 + k * 130) % 360), unreal.Vector(SCALE, SCALE, SCALE))])
+                unreal.Vector((ax - SIZE / 2) * 100.0 - o.x, -(ay - SIZE / 2) * 100.0 - o.y,
+                              25.0 if k < 2 else (height(ax, ay) - z) * 100.0 - 10.0),   # boomgaard: op het echte land
+                unreal.Rotator(0, 0, (i * 70 + k * 130) % 360), unreal.Vector(*([SCALE * (1.0 if k < 2 else 1.25)] * 3)))])
             batches.append(b)
         cell.set_editor_property("batches", batches)
         made.append(cell)
     ok = unreal.EditorLoadingAndSavingUtils.save_packages([a.get_package() for a in made] + pk, False)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    log(f"{len(old)} oude weg, {len(made)} hoven met elk 2 bomen, opgeslagen {ok}")
+    log(f"{len(old)} oude weg, {len(made)} huizen met 2 hofbomen en 3 in de boomgaard, opgeslagen {ok}")
 
 
 try:
