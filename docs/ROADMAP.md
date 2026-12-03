@@ -110,7 +110,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       volgende terras (`docs/lookdev/dorp_v2.jpg`).
       2026-12-03: houten deuren in alle dorpshuizen (planken met dwarslatten, staan naar binnen open langs de muur,
       `docs/lookdev/dorpshuis_deur_v1.jpg`; als speler getest: 7,7 m rechtuit door de deur tot binnen). Later: openen/sluiten
-      met E zoals in Hattem (EWDoor).
+      met E zoals in Hattem (EWDoor). Hooi in de stal nu een hobbelige hoop (`dorpshuis_hooi_v1.jpg`); stal overdag nog
+      erg donker en het hooi wat grijs.
       **Rijke huizen v1 (2026-12-02):** conceptbeeld (alleen opbouw; zuilen/pannendaken niet van de streek), `rijkhuis.py`:
       erf 16 x 16 m, poort met bochtportaal, hof met waterbak en boomvakken, achterhuis met galerij op houten palen
       (talar), zijvleugels; 3 stuks op eigen terras bovenaan (`docs/lookdev/rijkhuis_v1.jpg`).*

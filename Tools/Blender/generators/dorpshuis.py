@@ -121,13 +121,45 @@ def jar(a, x, y, z=0.0, r=0.17):
     a.add(LEEM, box(x - r * 0.35, x + r * 0.35, y - r * 0.35, y + r * 0.35, z + r * 2.4, z + r * 2.75))
 
 
+def mound(cx, cy, rx, ry, h, z0=0.0, seed=1):
+    """Hooihoop (2026-12-03, verfijnen "hooi blokkerig"): afgeplatte halve bol met een hobbelige rand en top."""
+    import math
+    import random
+
+    import bmesh
+    rnd = random.Random(seed)
+    bm = bmesh.new()
+    rings, seg = 5, 14
+    jit = [1.0 + rnd.uniform(-0.12, 0.12) for _ in range(seg)]
+    verts = []
+    for i in range(rings):
+        t = i / rings                                                                   # 0 = rand, 1 = top
+        r = math.cos(t * math.pi / 2) ** 0.7
+        z = z0 + h * math.sin(t * math.pi / 2) * (1.0 + rnd.uniform(-0.05, 0.05))
+        ring = []
+        for k in range(seg):
+            ang = 2 * math.pi * k / seg
+            j = jit[k] * (1.0 + rnd.uniform(-0.06, 0.06))
+            ring.append(bm.verts.new((cx + rx * r * j * math.cos(ang), cy + ry * r * j * math.sin(ang), z)))
+        verts.append(ring)
+    top = bm.verts.new((cx + rnd.uniform(-0.05, 0.05) * rx, cy + rnd.uniform(-0.05, 0.05) * ry, z0 + h))
+    for i in range(rings - 1):
+        for k in range(seg):
+            bm.faces.new((verts[i][k], verts[i][(k + 1) % seg], verts[i + 1][(k + 1) % seg], verts[i + 1][k]))
+    for k in range(seg):
+        bm.faces.new((verts[-1][k], verts[-1][(k + 1) % seg], top))
+    bm.faces.new(list(reversed(verts[0])))
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    return bm
+
+
 def stal(a, x0, x1, y0, y1):
     """Benedenverdieping: voerbak langs de achtermuur, hooi in de hoek, zakken (2026-12-03, verfijnen: binnen leeg)."""
     a.add(HOUT, box(x0 + 0.6, x0 + 2.4, y1 - 0.95, y1 - 0.55, 0.0, 0.55))           # voerbak
     a.add(LEEM, box(x0 + 0.7, x0 + 2.3, y1 - 0.9, y1 - 0.6, 0.45, 0.5))
-    a.add(STRO, box(x1 - 1.4, x1 - 0.6, y1 - 1.4, y1 - 0.6, 0.0, 0.7))             # hooi
-    a.add(STRO, box(x1 - 1.6, x1 - 0.6, y1 - 1.6, y1 - 1.3, 0.0, 0.35))
-    a.add(STRO, box(x0 + 0.7, x0 + 2.3, y1 - 0.9, y1 - 0.6, 0.5, 0.58))             # hooi in de voerbak
+    a.add(STRO, mound(x1 - 1.0, y1 - 1.0, 0.55, 0.5, 0.75, seed=3))                # hooihoop in de hoek
+    a.add(STRO, mound(x1 - 1.35, y1 - 1.55, 0.35, 0.25, 0.3, seed=7))              # wat losgetrokken hooi ervoor
+    a.add(STRO, mound(x0 + 1.5, y1 - 0.75, 0.75, 0.13, 0.12, z0=0.48, seed=11))     # hooi in de voerbak
     for k, (x, y) in enumerate(((x1 - 0.9, y0 + 0.9), (x1 - 1.4, y0 + 0.85))):
         jar(a, x, y, 0.0, 0.2 - 0.03 * k)
     a.ucx(box(x0 + 0.6, x0 + 2.4, y1 - 0.95, y1 - 0.55, 0.0, 0.55))
