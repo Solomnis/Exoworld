@@ -123,5 +123,7 @@ Wat daarna? Voorstellen: (A) **de karavanserai De Drie Lantaarns** (de plek waar
 (B) een **bewoner** (bijv. Mahrokh, met eigen kleding), (C) het **dorp**, (D) iets anders: schrijf het hieronder.
 *Update 2026-12-03 middag:* de serai (A) is af in tien versies (zie `docs/lookdev/serai_versies/v01_v10.jpg`). Zonder
 antwoord begin ik nu met (B) **Mahrokh**. Liever iets anders? Schrijf het hier, dan schakel ik om.
+*Update 2026-12-03 avond:* Mahrokh is af (`docs/lookdev/mahrokh_versies/v01_v10.jpg`). Wat wil je hierna? Mijn advies:
+(E) **de andere zeven bewoners** elk eigen kleding met dezelfde werkwijze (sneller nu het gereedschap er is), of (C) het dorp.
 Antwoord:
 

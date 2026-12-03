@@ -12,7 +12,9 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 - **Serai De Drie Lantaarns in 10 versies** klaar (`docs/lookdev/serai_versies/`, v01_v10.jpg): verwering, kleine
   spullen, schaduwbomen, avondlicht (lantaarns, vuurkorf, kamerlampjes, fakkels), doeken in de kamerbogen, handelaar
   bij de poort, versierde poortnis, ronde hoektorens en muurnissen.
-- Volgend onderwerp: V17 nog open; zonder antwoord neem ik (B) een bewoner: **Mahrokh** in tien versies.
+- **Mahrokh in 10 versies** klaar (`docs/lookdev/mahrokh_versies/`, v01_v10.jpg): eigen uiterlijk met meekraprode mantel
+  uit Blender op het MetaHuman-skelet, witte hoofddoek op maat, sjerp met knoop en sleutelbos, geborduurde banden
+  (zoom, mouwen, voorkant), weefselmateriaal, looptest (rok volgt de benen), leren schoenen. Nog: eigen gezicht (48 jaar).
 
 ## Nieuw 2026-12-03 (ochtend)
 - **Paarden (2.8):** jouw paardmodel omgebouwd (spelskelet, echte maat, haarkaarten voor manen/staart, 5 vachten: vos,

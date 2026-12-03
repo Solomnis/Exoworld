@@ -27,7 +27,9 @@ BORDUUR = "/Game/Exoworld/Shared/Materials/M_EW_Borduur"     # v06: geborduurde 
 MATS = {"MI_Mahrokh_Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),  # meekraprood
         "MI_Mahrokh_Linnen": (WEEFSEL, (0.60, 0.56, 0.48), 0.92),    # ongebleekt linnen
         "MI_Mahrokh_Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80), # grond = mantelkleur, draad = Draad (goudgeel)
-        "MI_Mahrokh_IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45)}    # v08: sleutelbos (donker, iets glanzend)
+        "MI_Mahrokh_IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45),    # v08: sleutelbos (donker, iets glanzend)
+        "MI_Mahrokh_Leer": (WEEFSEL, (0.045, 0.026, 0.016), 0.62)}   # v10: schoenen (donker leer)
+OVERRIDE = {"Feet": "MI_Mahrokh_Leer"}                  # v10: Ada's platte schoenen houden, grijs sneakermateriaal weg
 LEEG = ()
 GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -210,7 +212,7 @@ def zet_materiaal(mesh, mis):
     eal.save_loaded_asset(mesh)
 
 
-def blueprint(meshes):
+def blueprint(meshes, mis=None):
     bp = unreal.load_asset(BP)
     for h in sds.k2_gather_subobject_data_for_blueprint(bp):
         d = sdl.get_data(h)
@@ -223,6 +225,11 @@ def blueprint(meshes):
             continue
         if not isinstance(obj, unreal.SkeletalMeshComponent):
             continue
+        if mis and naam in OVERRIDE:
+            m = obj.get_editor_property("skeletal_mesh_asset")
+            k = len(m.get_editor_property("materials")) if m else 1
+            obj.set_editor_property("override_materials", [mis[OVERRIDE[naam]]] * k)
+            log(f"BP_Mahrokh: {naam} materiaal {OVERRIDE[naam]} ({k} slots)")
         if naam in meshes:
             obj.set_editor_property("skeletal_mesh_asset", meshes[naam])
             log(f"BP_Mahrokh: {naam} = {meshes[naam].get_name()}")
@@ -273,7 +280,7 @@ def main():
         n = mesh.get_editor_property("skeleton")
         log(f"{name}: {n.get_name() if n else None}, slots {[str(m.get_editor_property('material_slot_name')) for m in mesh.get_editor_property('materials')]}")
         meshes[slot] = mesh
-    uiterlijk(blueprint(meshes))
+    uiterlijk(blueprint(meshes, mis))
 
 
 try:

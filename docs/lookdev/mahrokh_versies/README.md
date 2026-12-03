@@ -34,3 +34,9 @@ importschaal 1, oude mesh eerst verwijderen. Controle: `bot_vergelijk` (zelfde p
 
 **Les (v09):** een "vleugel" bij de schouder in de opname was bewegingsonscherpte van de zwaaiende arm; voor
 kledingtests opnemen met `r.MotionBlurQuality 0`. Eerst in Blender een loophouding testen (`pose_test`) scheelt een import.
+| v10 | **leren schoenen** (Ada's platte schoenen met donker leermateriaal i.p.v. grijs sneakerdoek, override in BP_Mahrokh), slotfoto's (sleutelbos aan de heup zichtbaar) | **Mahrokh af in tien versies** (`v01_v10.jpg`). Rest voor later: gezicht is nog Ada's (jong; Mahrokh is 48: eigen MetaHuman-gezicht nodig), mouwranden wat dik, stof zonder echte natuurkunde (rok en slippen volgen de botten, geen Chaos Cloth) |
+
+**Nuttig voor de volgende bewoners:** `Tools/Blender/kleding/mahrokh_kleding.py` (vorm uit MetaHuman-kleding, rok,
+sjerp, hoofddoek op maat van het gezicht, borduurranden, `kopieer_gewichten`, export met de schaalregel) en
+`Tools/Unreal/mahrokh_kleding.py` (import, materialen M_EW_Weefsel/M_EW_Borduur, blueprint en uiterlijk). Een tweede
+bewoner kan dezelfde stappen met andere maten en kleuren gebruiken.
