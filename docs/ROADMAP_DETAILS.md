@@ -536,7 +536,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [x] **S** *(2026-12-02, waterplaats 2.5; opgelost: elk stuk van punt naar punt op het land, lengte via schaal, 4% overlap;
       `setup_karavaan_map.py --goten` vervangt alleen de goot)* **Goot heeft gaten waar de helling verandert** (rechte stukken van 2 m
       met elk een eigen kanteling). Stukken laten overlappen of korter maken op knikken. `docs/lookdev/yadgar_v1.jpg`.
-- [ ] **M** *(2026-12-02, badhuis 2.4b)* **Warme ruimte overdag grijsblauw:** hemellicht door de daklichten wint van de
+- [x] **M** *(2026-12-02, badhuis 2.4b; opgelost 2026-12-03: lamp 160 cd + vloergloed 80 cd, warm met zonnevlek door het daklicht, `badhuis_warm_voor_na.jpg`; stoom en olielampjes blijven wens)* **Warme ruimte overdag grijsblauw:** hemellicht door de daklichten wint van de
       lampjes (40 cd). Kijken naar belichting binnen (auto-exposure, Lumen-instellingen of zwakkere daklichten), stoom
       als lichtbundels, olielampjes als voorwerp. Foto: `docs/lookdev/badhuis_v1.jpg`.
 - [ ] **S** *(2026-12-02, waterplaats 2.5)* **Rand van de kuil rond het reservoir** is een donkere naad (land 1 m
