@@ -249,6 +249,9 @@ def blueprint(meshes, mis=None):
             log(f"BP_{N}: {naam} materiaal {OVERRIDE[naam]} ({k} slots)")
         if naam in meshes:
             obj.set_editor_property("skeletal_mesh_asset", meshes[naam])
+            # bewoners v02: de kopie van BP_Ada had vaste materialen (blouse/broek) op Torso en Legs; die gingen voor
+            # de eigen stof (Golnar werd magenta en grijs). Leeg maken: de mesh brengt zijn eigen materialen mee.
+            obj.set_editor_property("override_materials", [])
             log(f"BP_{N}: {naam} = {meshes[naam].get_name()}")
         elif naam in LEEG:
             obj.set_editor_property("skeletal_mesh_asset", None)
