@@ -136,7 +136,9 @@ def kamp_paarden():
         return []
     _, px, py, pyaw = paal[0]
     base = world(px, py, KAMP_Z)
-    made = []
+    # de paal zelf hoort bij de paarden (2026-12-03: --paarden met voorvoegsel "Rovers_Paard" haalde ook
+    # "Rovers_Paardenpaal" weg); labels nu "Rovers_Ros..."
+    made = [kit("Rovers_RosPaal", "SM_Paardenpaal", px, py, pyaw, folder="Rovers", z=KAMP_Z)]
     r = math.radians(pyaw)
     # vijf rovers, vijf paarden (2026-12-03): drie aan de ene kant van de lijn, twee aan de andere; elk een eigen vacht
     spots = ((-1.9, 2.5, 6.0, "Bruin"), (0.1, 2.7, -3.0, "Zwart"), (2.0, 2.5, -9.0, "Vos"),
@@ -147,7 +149,7 @@ def kamp_paarden():
     pdir = PAARD.rsplit("/", 1)[0]
     for i, (lx, ly, dyaw, vacht) in enumerate(spots):
         off = unreal.Vector((lx * math.cos(r) - ly * math.sin(r)) * 100.0, (lx * math.sin(r) + ly * math.cos(r)) * 100.0, 0.0)
-        a = spawn(unreal.SkeletalMeshActor, base + off, pyaw + 180.0 + dyaw, f"Rovers_Paard{i}", "Rovers")
+        a = spawn(unreal.SkeletalMeshActor, base + off, pyaw + 180.0 + dyaw, f"Rovers_Ros{i}", "Rovers")
         a.skeletal_mesh_component.set_skinned_asset_and_update(mesh)
         a.set_actor_scale3d(unreal.Vector(*bouw[i]))
         # animatie (2026-12-03): om en om staan en grazen, elk op een ander moment in de lus
@@ -164,6 +166,28 @@ def kamp_paarden():
             ad.set_editor_property("saved_position", 1.3 * i)
             ad.set_editor_property("saved_play_rate", 0.9 + 0.05 * i)
             smc.set_editor_property("animation_data", ad)
+        # touw van de paal naar de kin (v06, 2026-12-03): kabel die meebeweegt met het hoofd (CableComponent)
+        try:
+            tx = max(-1.9, min(1.9, lx))
+            top = base + unreal.Vector(tx * math.cos(r) * 100.0, tx * math.sin(r) * 100.0, 115.0)
+            ca = spawn(unreal.CableActor, top, 0.0, f"Rovers_RosTouw{i}", "Rovers")
+            cc = ca.get_component_by_class(unreal.CableComponent)
+            ref = unreal.ComponentReference()
+            ref.set_editor_property("other_actor", a)
+            cc.set_editor_property("attach_end", True)
+            cc.set_editor_property("attach_end_to", ref)
+            cc.set_editor_property("attach_end_to_socket_name", "DEF-jaw_001")
+            cc.set_editor_property("end_location", unreal.Vector(0, 0, 0))
+            # lengte: afstand paal -> kin (hoofd ~1,3 m voor het midden, ~1,75 m hoog), iets doorhangend
+            yw = math.radians(pyaw + 180.0 + dyaw)
+            kin = base + off + unreal.Vector(-math.sin(yw) * 130.0, math.cos(yw) * 130.0, 175.0)
+            cc.set_editor_property("cable_length", (kin - top).length() * 1.04)
+            cc.set_editor_property("num_segments", 10)
+            cc.set_editor_property("cable_width", 1.6)
+            cc.set_material(0, eal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer"))
+            made.append(ca)
+        except Exception as e:  # noqa: BLE001
+            log(f"touw {i}: {e}")
         if vacht and eal.does_asset_exist(f"{pdir}/MI_Paard_{vacht}"):
             a.skeletal_mesh_component.set_material(0, eal.load_asset(f"{pdir}/MI_Paard_{vacht}"))
             a.skeletal_mesh_component.set_material(1, eal.load_asset(f"{pdir}/MI_Paard_Haar_{vacht}"))
@@ -365,7 +389,8 @@ def main(argv):
     if "--ezels" in argv:
         return vervang("Ezel", ezels, "ezels")
     if "--paarden" in argv:
-        return vervang("Rovers_Paard", kamp_paarden, "paarden")
+        vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
+        return vervang("Rovers_Ros", kamp_paarden, "paarden")
     if "--voerbakken" in argv:
         return vervang("Serai_Voerbak", serai_voerbakken, "voerbakken")
     if "--bedden" in argv:
@@ -439,6 +464,8 @@ def main(argv):
     made = []
     if eal.does_asset_exist(f"{ARCH}/SM_Tent_Zwart"):        # roverskamp (roverskamp.py, 2026-12-02)
         for i, (mesh, x, y, yaw) in enumerate(KAMP):
+            if mesh == "SM_Paardenpaal":                         # paal komt met de paarden (kamp_paarden)
+                continue
             made.append(kit(f"Rovers_{mesh[3:]}{i}", mesh, x, y, yaw, folder="Rovers", z=KAMP_Z))
     else:
         for i, (x, y, yaw) in enumerate(((62, 70, 20), (75, 66, -10), (90, 78, 40), (70, 90, 0), (95, 95, 70))):
