@@ -181,8 +181,10 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       slank, zwart zwaarder (`paarden_avond_bouw_v1.jpg`). Volgende: echte bouwvarianten met vormsleutels, manen voller, draf.*
       *Ezel v1 (geen vrije ezel gevonden): `Tools/Blender/animals/ezel_spel.py` vervormt het paard met het skelet (oren
       1,9x, hoofd groter, onderbenen korter, romp ronder), pose als ruststand, schoft 1,15 m, `SK_Ezel.fbx`
-      (`docs/lookdev/ezel_vorm_v1.jpg`). Nog: ezelvacht (grijsbruin, lichte snuit), dunne staart met kwast, korte
-      rechtopstaande manen, in Unreal en in het dorp.*
+      (`docs/lookdev/ezel_vorm_v1.jpg`). In Unreal: SK_Ezel (eigen skelet, zelfde animaties via
+      `paard_anim.py -- --dier Ezel`), vacht Ezel (grijsbruin); 2 ezels (`--ezels`): grazend bij de waterhut van Yadgar
+      (`docs/lookdev/ezel_waterhut_v1.jpg`), staand bij de serai-poort (foto nog maken). Nog: lichte snuit en buik,
+      dunne staart met kwast, oren nog langer.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

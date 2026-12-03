@@ -5,17 +5,21 @@ Tools/Blender/animals/paard_spel.py) en de textures in Art/Textures/Era1500/Anim
   M_EW_Paard (huid: textuur x vachtkleur 'Kleur', ruwheid) + MI_Paard_Valk (de bronvacht)
   M_EW_PaardOog (donker, glanzend), MI_Paard_Haar (donker, voor de haarkaarten later)
 
-  py "<repo>/Tools/Unreal/import_paard.py" [--anim]      (--anim: alleen de animaties AS_Paard_*)
+  py "<repo>/Tools/Unreal/import_paard.py" [--anim] [--ezel]      (--anim: alleen de animaties AS_Paard_*)
 Logregels: [EW] paard-import: ...
 """
 from pathlib import Path
 
 import unreal
 
+import sys
+
 REPO = Path(__file__).resolve().parents[2]
-FBX = REPO / "Art/Export/Era1500/Animals/SK_Paard.fbx"
+DIER = "Ezel" if "--ezel" in sys.argv else "Paard"          # --ezel: SK_Ezel (ezel_spel.py), eigen skelet, ezelvacht
+FBX = REPO / f"Art/Export/Era1500/Animals/SK_{DIER}.fbx"
 TEX = REPO / "Art/Textures/Era1500/Animals/Paard"
-DEST = "/Game/Exoworld/Era1500/Animals/Paard"
+PDEST = "/Game/Exoworld/Era1500/Animals/Paard"                 # materialen en textures (gedeeld)
+DEST = f"/Game/Exoworld/Era1500/Animals/{DIER}"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -145,7 +149,7 @@ def import_mesh():
     t = unreal.AssetImportTask()
     t.set_editor_property("filename", str(FBX))
     t.set_editor_property("destination_path", DEST)
-    t.set_editor_property("destination_name", "SK_Paard")
+    t.set_editor_property("destination_name", f"SK_{DIER}")
     t.set_editor_property("replace_existing", True)
     t.set_editor_property("automated", True)
     t.set_editor_property("save", True)
@@ -155,7 +159,7 @@ def import_mesh():
         tools.import_asset_tasks([t])
     finally:
         legacy_fbx(False)
-    return unreal.load_asset(f"{DEST}/SK_Paard")
+    return unreal.load_asset(f"{DEST}/SK_{DIER}")
 
 
 def coats(skin, haar):
@@ -179,7 +183,7 @@ ANIMS = ("Staan", "Grazen", "Stappen")                     # Tools/Blender/anima
 
 
 def import_anims():
-    skel = unreal.load_asset(f"{DEST}/SK_Paard_Skeleton")
+    skel = unreal.load_asset(f"{DEST}/SK_{DIER}_Skeleton")
     for naam in ANIMS:
         ui = unreal.FbxImportUI()
         ui.set_editor_property("import_mesh", False)
@@ -190,9 +194,9 @@ def import_anims():
         ui.set_editor_property("skeleton", skel)
         ui.get_editor_property("anim_sequence_import_data").set_editor_property("import_uniform_scale", 100.0)
         t = unreal.AssetImportTask()
-        t.set_editor_property("filename", str(FBX.parent / f"AS_Paard_{naam}.fbx"))
+        t.set_editor_property("filename", str(FBX.parent / f"AS_{DIER}_{naam}.fbx"))
         t.set_editor_property("destination_path", DEST)
-        t.set_editor_property("destination_name", f"AS_Paard_{naam}")
+        t.set_editor_property("destination_name", f"AS_{DIER}_{naam}")
         t.set_editor_property("replace_existing", True)
         t.set_editor_property("automated", True)
         t.set_editor_property("save", True)
@@ -202,7 +206,7 @@ def import_anims():
             tools.import_asset_tasks([t])
         finally:
             legacy_fbx(False)
-        a = unreal.load_asset(f"{DEST}/AS_Paard_{naam}")
+        a = unreal.load_asset(f"{DEST}/AS_{DIER}_{naam}")
         log(f"animatie {naam}: {type(a).__name__ if a else 'MISLUKT'}"
             + (f", {a.get_editor_property('sequence_length'):.1f} s" if isinstance(a, unreal.AnimSequence) else ""))
 
@@ -211,6 +215,24 @@ def main():
     import sys
     if "--anim" in sys.argv:
         import_anims()
+        return
+    if DIER == "Ezel":                                             # materialen van het paard, ezelvacht
+        mesh = import_mesh()
+        mi = unreal.load_asset(f"{PDEST}/MI_Paard_Ezel")
+        hair = unreal.load_asset(f"{PDEST}/MI_Paard_Haar_Ezel")
+        oog = unreal.load_asset(f"{PDEST}/M_EW_PaardOog")
+        pick = {"horse_material": mi, "eyes": oog, "horse_hair": hair}
+        mats = []
+        for old in mesh.get_editor_property("materials"):
+            slot = old.get_editor_property("material_slot_name")
+            sm = unreal.SkeletalMaterial()
+            sm.set_editor_property("material_interface", pick.get(str(slot).replace(" ", "_")))
+            sm.set_editor_property("material_slot_name", slot)
+            mats.append(sm)
+        mesh.modify()
+        mesh.set_editor_property("materials", mats)
+        eal.save_loaded_asset(mesh, False)
+        log(f"SK_Ezel: {len(mats)} vakken, maat {mesh.get_bounds().box_extent}")
         return
     huid = import_texture("T_Paard_Huid")
     ruw = import_texture("T_Paard_Ruwheid", srgb=False)

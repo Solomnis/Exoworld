@@ -17,6 +17,7 @@ VACHTEN = {
     "Bruin":    ((112, 60, 34), (34, 25, 20), (0.018, 0.013, 0.011), False),    # bruin: zwarte benen, manen en staart
     "Zwart":    ((34, 28, 26), (22, 19, 18), (0.010, 0.009, 0.009), False),
     "Schimmel": ((196, 192, 184), (120, 116, 110), (0.45, 0.43, 0.40), True),  # schimmel: lichtgrijs met appels
+    "Ezel":     ((118, 106, 96), (84, 76, 70), (0.045, 0.04, 0.036), False),   # ezel (ezel_spel.py): grijsbruin
 }
 L_ROMP, L_PUNT = 105.0, 40.0
 

@@ -7,6 +7,7 @@ hand opgebouwd uit langzame golven (geen motion capture):
 
 Botten draaien om wereldassen (X = knikken, Z = opzij), omgerekend naar het bot; zo hangt het niet af van de botrol.
 Gebruik:  blender -b Art/Blender/Era1500/Animals/Paard_spel.blend -P Tools/Blender/animals/paard_anim.py
+          blender -b Art/Blender/Era1500/Animals/Ezel_spel.blend -P Tools/Blender/animals/paard_anim.py -- --dier Ezel
 Uit: Art/Export/Era1500/Animals/AS_Paard_<naam>.fbx
 """
 import math
@@ -15,7 +16,9 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix
 
+import sys
 ROOT = Path(__file__).resolve().parents[3]
+DIER = sys.argv[sys.argv.index("--dier") + 1] if "--dier" in sys.argv else "Paard"     # Paard | Ezel (zelfde botten)
 OUT = ROOT / "Art/Export/Era1500/Animals"
 FPS = 30
 GRAAS = {"DEF-spine.006": 35, "DEF-neck.001": 45, "DEF-neck.002": 8, "DEF-neck.003": 8, "DEF-neck.004": 8, "DEF-head": -60}
@@ -90,7 +93,7 @@ def stappen(t):
 
 def maak(arm, naam, duur, fn):
     pb = arm.pose.bones
-    act = bpy.data.actions.new(f"AS_Paard_{naam}")
+    act = bpy.data.actions.new(f"AS_{DIER}_{naam}")
     arm.animation_data_create()
     arm.animation_data.action = act
     n = int(duur * FPS)
@@ -110,12 +113,12 @@ def maak(arm, naam, duur, fn):
     bpy.ops.object.select_all(action="DESELECT")
     arm.select_set(True)
     bpy.context.view_layer.objects.active = arm
-    bpy.ops.export_scene.fbx(filepath=str(OUT / f"AS_Paard_{naam}.fbx"), use_selection=True, object_types={"ARMATURE"},
+    bpy.ops.export_scene.fbx(filepath=str(OUT / f"AS_{DIER}_{naam}.fbx"), use_selection=True, object_types={"ARMATURE"},
                              add_leaf_bones=False, bake_anim=True, bake_anim_use_all_actions=False,
                              apply_scale_options="FBX_SCALE_ALL",   # botten in cm met schaal 1 (anders root x100 in de mesh, x1 in de animatie)
                              bake_anim_use_nla_strips=False, bake_anim_force_startend_keying=True,
                              armature_nodetype="NULL", primary_bone_axis="Y", secondary_bone_axis="X")
-    print(f"[EW] paard-anim: {naam}: {n} beelden")
+    print(f"[EW] paard-anim: {DIER} {naam}: {n} beelden")
 
 
 arm = bpy.data.objects["Armature"]

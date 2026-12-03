@@ -172,6 +172,36 @@ def kamp_paarden():
     return made
 
 
+EZEL = "/Game/Exoworld/Era1500/Animals/Ezel/SK_Ezel"
+
+
+def ezels():
+    """Ezels (2026-12-03, ezel_spel.py): een bij de waterhut van Yadgar (water dragen), een van een reiziger bij de
+    poort van De Drie Lantaarns. Staan of grazen; hoofd = lokaal +Y."""
+    if not eal.does_asset_exist(EZEL):
+        return []
+    mesh = eal.load_asset(EZEL)
+    edir = EZEL.rsplit("/", 1)[0]
+    plekken = ((HUT_C[0] + 3.2, HUT_C[1] - 2.5, 200.0, "Grazen"), (SERAI_C[0] + 6.5, SERAI_C[1] - 24.5, 95.0, "Staan"))
+    made = []
+    for i, (x, y, yaw, anim) in enumerate(plekken):
+        a = spawn(unreal.SkeletalMeshActor, world(x, y, height(x, y)), yaw, f"Ezel{i}", "Dieren")
+        smc = a.skeletal_mesh_component
+        smc.set_skinned_asset_and_update(mesh)
+        an = eal.load_asset(f"{edir}/AS_Ezel_{anim}") if eal.does_asset_exist(f"{edir}/AS_Ezel_{anim}") else None
+        if an:
+            smc.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_SINGLE_NODE)
+            ad = smc.get_editor_property("animation_data")
+            ad.set_editor_property("anim_to_play", an)
+            ad.set_editor_property("saved_looping", True)
+            ad.set_editor_property("saved_playing", True)
+            ad.set_editor_property("saved_position", 2.1 * i)
+            smc.set_editor_property("animation_data", ad)
+        a.set_editor_property("tags", [unreal.Name(TAG)])
+        made.append(a)
+    return made
+
+
 def vervang(prefix, maker, naam):
     """Alleen actors met dit labelbegin opnieuw maken (rest van de kaart en de NPC's blijven staan)."""
     if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
@@ -329,6 +359,8 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--ezels" in argv:
+        return vervang("Ezel", ezels, "ezels")
     if "--paarden" in argv:
         return vervang("Rovers_Paard", kamp_paarden, "paarden")
     if "--voerbakken" in argv:
@@ -411,6 +443,7 @@ def main(argv):
     if eal.does_asset_exist(f"{ARCH}/SM_Uitkijk_Stenen"):    # uitkijkposten: lage stenen kring (roverskamp.py)
         made += uitkijk_kit()
         made += kamp_paarden()
+        made += ezels()
     else:
         made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
                  block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
