@@ -41,6 +41,19 @@ def wedge(x0, x1, y_low, y_high, h):
     return bm
 
 
+def door_leaf(a, hx, hy, z0, dw, dh):
+    """Houten deur (2026-12-03, verfijnen "geen deuren"): verticale planken met twee dwarslatten en een schoor, scharnier
+    aan de linkerkant van de opening; staat naar binnen open (langs de zijmuur, +Y), zodat je er gewoon langs loopt."""
+    n = 5
+    pw = (dw - 0.04) / n
+    for k in range(n):
+        y = hy + 0.02 + k * pw
+        a.add(HOUT, box(hx + 0.01, hx + 0.045, y, y + pw - 0.008, z0 + 0.03, z0 + dh - 0.03 - 0.02 * (k % 2)))
+    for zb in (0.25, dh - 0.35):                                                      # dwarslatten aan de muurkant
+        a.add(HOUT, box(hx + 0.045, hx + 0.075, hy + 0.06, hy + dw - 0.06, z0 + zb, z0 + zb + 0.11))
+    a.ucx(box(hx, hx + 0.08, hy, hy + dw - 0.02, z0, z0 + dh - 0.03))
+
+
 def room(a, x0, x1, y0, y1, z0, z1, door=None, windows=()):
     """Holle kamer met dikke leemmuren. door = (xc, w, h) in de voorkant (-Y); windows = [(muur, c, zc)] 0,35 x 0,35."""
     w = cut(box(x0, x1, y0, y1, z0, z1), box(x0 + T, x1 - T, y0 + T, y1 - T, z0 - 0.1, z1 + 0.1))
@@ -59,6 +72,7 @@ def room(a, x0, x1, y0, y1, z0, z1, door=None, windows=()):
     if door:                                                                          # houten latei boven de deur
         xc, dw, dh = door
         a.add(HOUT, box(xc - dw / 2 - 0.15, xc + dw / 2 + 0.15, y0 - 0.02, y0 + 0.12, z0 + dh, z0 + dh + 0.12))
+        door_leaf(a, xc - dw / 2, y0 + T, z0, dw, dh)
     # botsing: muren (voorkant in stukken naast en boven de deur)
     a.ucx(box(x0, x1, y1 - T, y1, z0, z1))
     a.ucx(box(x0, x0 + T, y0 + T, y1 - T, z0, z1))
