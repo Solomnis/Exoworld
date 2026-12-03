@@ -29,6 +29,30 @@ ONDERWERPEN = {
                 "leather shoes, plain courtyard, realistic photograph"),
         neg="bare hair, gold crown, heavy jewelry, makeup, young girl, veil over face, armor", steps=40, cfg=7.0,
         persoon=True, maat=(832, 1216)),
+    # bewoners in tien versies (2026-12-03, onderwerp 4): kleding uit HUIZEN_RANGEN_KLEDING.md [B1][B2] (tulband, lange
+    # jas met sjerp, wijde broek, platte schoenen); kort, belangrijkste eerst (77 tokens)
+    "yadgar": dict(prompt=("full body photo of a 62 year old Persian water master, 16th century, white turban, long dark "
+                           "blue coat with sash, grey beard, wide trousers, leather shoes, holding a measuring stick, "
+                           "realistic photograph"), neg="crown, armor, modern", steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
+    "hovsep": dict(prompt=("full body photo of a 55 year old Armenian stable master, 16th century, dark felt cap, brown "
+                           "wool coat with leather belt, rolled sleeves, wide trousers, boots, grey moustache, realistic "
+                           "photograph"), neg="crown, armor, modern, turban", steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
+    "kamran": dict(prompt=("full body photo of a 16 year old Persian stable boy, 16th century, small cap, short undyed "
+                           "linen tunic with rope belt, wide trousers, bare feet, holding a broom, realistic photograph"),
+                   neg="crown, armor, modern, beard", steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
+    "golnar": dict(prompt=("full body photo of a 34 year old Persian weaver woman, 16th century, indigo headscarf with "
+                           "forehead band, long ochre dress with short over-sleeves, striped apron, wide trousers, "
+                           "realistic photograph"), neg="bare hair, crown, jewelry, makeup, veil over face, modern",
+                   steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
+    "salim": dict(prompt=("full body photo of a 36 year old Syrian caravan man, 16th century, white turban with tail, "
+                          "striped long robe, travel cloak, sash with knife, leather sandals, dusty, realistic photograph"),
+                  neg="crown, armor, modern", steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
+    "ahmed": dict(prompt=("full body photo of a 44 year old Turkish silk merchant, 16th century, tall white turban, long "
+                          "green silk kaftan with buttons, fur trim, sash, soft yellow leather boots, realistic photograph"),
+                  neg="crown, armor, modern", steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
+    "jalal": dict(prompt=("full body photo of a 51 year old Persian farmer, 16th century, simple wrapped turban, faded "
+                          "blue knee length tunic, rope belt, wide trousers rolled up, sandals, holding a spade, "
+                          "realistic photograph"), neg="crown, armor, modern", steps=40, cfg=7.0, persoon=True, maat=(832, 1216)),
     "karavanserai": dict(
         prompt=("aerial three-quarter view of a square fortified caravanserai, 16th century Persia, limestone and fired "
                 "brick walls, one large pointed-arch gateway, inner courtyard with arched rooms, small corner towers, flat "

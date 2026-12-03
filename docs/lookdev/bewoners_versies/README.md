@@ -1,0 +1,24 @@
+# De zeven bewoners in tien versies (gestart 2026-12-03, onderwerp 4)
+
+Na Mahrokh: Yadgar, Hovsep, Kamran, Golnar, Salim, Ahmed, Jalal krijgen eigen kleding met dezelfde werkwijze
+(`Tools/Blender/kleding/`, `Tools/Unreal/mahrokh_kleding.py` als voorbeeld). V17 had nog geen antwoord; dit is mijn
+advies (E), zie VRAGEN.
+
+**Conceptbeelden** (SDXL, eigen opdrachten, seeds 1535/1536; `docs/design/karavaanland/concept/bewoners_sdxl.jpg`,
+kolommen: Yadgar, Hovsep, Kamran, Golnar, Salim, Ahmed, Jalal; boven 1535, onder 1536). Gekozen richting:
+| Bewoner | Keuze | Kleding |
+|---|---|---|
+| Yadgar (62, mirab) | boven | witte tulband, lange donkerblauwe jas met sjerp, witte broek, grijze baard, meetstok |
+| Hovsep (55, stal, Armeens) | geen (pet/hoed te modern) | eigen ontwerp: ronde vilten muts, bruine wollen jas met leren riem, laarzen |
+| Kamran (16, staljongen) | onder | ongeverfde linnen tuniek, touwgordel, wijde broek, blootsvoets |
+| Golnar (34, weefster) | onder | indigo jurk, oker lijfje, hoofddoek met band |
+| Salim (36, karavaanman) | boven | witte tulband, lichte gestreepte mantel, reisdoek, riem met mes |
+| Ahmed (44, zijdehandelaar) | onder | witte tulband, groene kaftan met bont aan de mouwen, gele laarzen |
+| Jalal (51, pachter) | boven | eenvoudige tulband, vale blauwe tuniek tot de knie, touwgordel, schop |
+
+**Plan ❓:** werkwijze van Mahrokh algemeen maken (`kleding.py` met maten/kleuren per bewoner, mannenskelet van Taro) →
+per ronde één of twee bewoners aankleden → slotronde met groepsfoto in de hof.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v01 | conceptbeelden; startfoto: de bewoners zijn nog Taro/Ada in moderne kleding (hoodie, spijkerbroek, sneakers) | alles: geen eigen kleding |
