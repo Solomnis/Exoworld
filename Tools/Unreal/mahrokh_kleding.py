@@ -26,7 +26,8 @@ WEEFSEL = "/Game/Exoworld/Shared/Materials/M_EW_Weefsel"     # v06: stof met kle
 BORDUUR = "/Game/Exoworld/Shared/Materials/M_EW_Borduur"     # v06: geborduurde band (ruitjes tussen twee randen)
 MATS = {"MI_Mahrokh_Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),  # meekraprood
         "MI_Mahrokh_Linnen": (WEEFSEL, (0.60, 0.56, 0.48), 0.92),    # ongebleekt linnen
-        "MI_Mahrokh_Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80)} # grond = mantelkleur, draad = Draad (goudgeel)
+        "MI_Mahrokh_Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80), # grond = mantelkleur, draad = Draad (goudgeel)
+        "MI_Mahrokh_IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45)}    # v08: sleutelbos (donker, iets glanzend)
 LEEG = ()
 GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary

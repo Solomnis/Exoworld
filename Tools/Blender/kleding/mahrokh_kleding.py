@@ -504,6 +504,89 @@ def voorband(arm, shell):
     return o
 
 
+def knoop_en_slippen(arm, body, rok):
+    """v08: knoop vooraan links in de sjerp met twee slippen die tot 0,62 m afhangen (gewichten van de rok)."""
+    cx, cy, rx, ry = doorsnede(body, 0.95)
+    a = math.radians(-90 + 22)                          # iets links van het midden (links = +X)
+    kx, ky = cx + (rx + 0.036) * math.cos(a), cy + (ry + 0.036) * math.sin(a)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new(UV)
+    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=0.028)
+    bmesh.ops.scale(bm, vec=(1.0, 0.6, 0.8), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=(kx, ky - 0.006, 0.955), verts=bm.verts)
+    for f in bm.faces:
+        f.smooth = True
+    # slippen: band van 5,5 / 4,5 cm breed, licht golvend, van de knoop naar beneden en iets naar buiten
+    for off, breed, lang in ((-0.018, 0.055, 0.33), (0.022, 0.045, 0.27)):
+        rijen = []
+        n = 14
+        for j in range(n + 1):
+            t = j / n
+            z = 0.945 - lang * t
+            x = kx + off + 0.02 * t + 0.006 * math.sin(t * 7 + off * 50)
+            rr = doorsnede(rok, max(z, 0.6), band=0.02)
+            y = min(ky - 0.004, rr[1] - rr[3] - 0.008)  # altijd voor de rok
+            rijen.append([bm.verts.new((x - breed / 2, y, z)), bm.verts.new((x + breed / 2, y - 0.002, z))])
+        for j in range(n):
+            f = bm.faces.new([rijen[j][0], rijen[j][1], rijen[j + 1][1], rijen[j + 1][0]])
+            f.smooth = True
+            for loop, (u, v) in zip(f.loops, ((0, j), (1, j), (1, j + 1), (0, j + 1))):
+                loop[uv].uv = (u, v / n)
+    bm.normal_update()
+    me = bpy.data.meshes.new("Sjerpknoop")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Sjerpknoop", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    kopieer_gewichten(rok, o)
+    return o
+
+
+def sleutelbos(arm, body, rok):
+    """v08: ijzeren sleutelbos aan de rechterheup (ring + 4 sleutels in een waaier); Mahrokh heeft de sleutels
+    van de serai (KARAVAANLAND_BEWONERS.md). Gewichten van de rok."""
+    cx, cy, rx, ry = doorsnede(body, 0.93)
+    a = math.radians(180 + 20)                          # rechts (-X), iets naar voren
+    hx, hy = cx + (rx + 0.04) * math.cos(a), cy + (ry + 0.04) * math.sin(a)
+    bm = bmesh.new()
+    bm.loops.layers.uv.new(UV)
+    ring = bmesh.ops.create_circle(bm, cap_ends=False, segments=16, radius=0.022)
+    # ring: dun buisje via een kleine torus is duur; vier korte cilindertjes langs de cirkel volstaan op afstand
+    bmesh.ops.delete(bm, geom=ring["verts"], context="VERTS")
+    for k in range(10):
+        t = 2 * math.pi * k / 10
+        c = bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.0028, radius2=0.0028, depth=0.016)
+        bmesh.ops.rotate(bm, verts=c["verts"], cent=(0, 0, 0),
+                         matrix=__import__("mathutils").Matrix.Rotation(t + math.pi / 2, 3, "Y") @
+                         __import__("mathutils").Matrix.Rotation(math.pi / 2, 3, "X"))
+        bmesh.ops.translate(bm, verts=c["verts"], vec=(hx + 0.022 * math.cos(t), hy, 0.905 + 0.022 * math.sin(t)))
+    for k, hoek in enumerate((-22, -8, 6, 20)):
+        h = math.radians(hoek)
+        lang = 0.085 + 0.012 * (k % 2)
+        top = Vector((hx + 0.022 * math.sin(h), hy, 0.905 - 0.022 * math.cos(h)))
+        dirv = Vector((math.sin(h), 0, -math.cos(h)))
+        c = bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.0035, radius2=0.0035, depth=lang)
+        bmesh.ops.rotate(bm, verts=c["verts"], cent=(0, 0, 0), matrix=dirv.to_track_quat("Z", "Y").to_matrix())
+        bmesh.ops.translate(bm, verts=c["verts"], vec=top + dirv * (0.012 + lang / 2))
+        bit = bmesh.ops.create_cube(bm, size=1.0)       # baard van de sleutel
+        bmesh.ops.scale(bm, vec=(0.012, 0.004, 0.018), verts=bit["verts"])
+        bmesh.ops.rotate(bm, verts=bit["verts"], cent=(0, 0, 0), matrix=dirv.to_track_quat("Z", "Y").to_matrix())
+        bmesh.ops.translate(bm, verts=bit["verts"], vec=top + dirv * (0.012 + lang - 0.012) + Vector((0.008, 0, 0)))
+        oog = bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=6, radius=0.009)   # oog/greep
+        bmesh.ops.scale(bm, vec=(1.0, 0.35, 1.0), verts=oog["verts"])
+        bmesh.ops.translate(bm, verts=oog["verts"], vec=top + dirv * 0.009)
+    bm.normal_update()
+    me = bpy.data.meshes.new("Sleutelbos")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Sleutelbos", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    kopieer_gewichten(rok, o)
+    return o
+
+
 def materiaal(objs, naam, rgb):
     m = bpy.data.materials.get(naam) or bpy.data.materials.new(naam)
     m.diffuse_color = (*rgb, 1.0)
@@ -582,7 +665,19 @@ def main():
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
-    for o in (boven, onder, band, *randen):
+    knoop = knoop_en_slippen(arm, body, onder)
+    sleutels = sleutelbos(arm, body, onder)
+    knoop.data.materials.append(bpy.data.materials["MI_Mahrokh_Linnen"])
+    ijzer = bpy.data.materials.get("MI_Mahrokh_IJzer") or bpy.data.materials.new("MI_Mahrokh_IJzer")
+    ijzer.diffuse_color = (0.06, 0.055, 0.05, 1.0)
+    sleutels.data.materials.append(ijzer)
+    sol = knoop.modifiers.new("Dikte", "SOLIDIFY")
+    sol.thickness = 0.003
+    bpy.context.view_layer.objects.active = knoop
+    knoop.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="Dikte")
+    knoop.select_set(False)
+    for o in (boven, onder, band, knoop, sleutels, *randen):
         o.select_set(True)
     bpy.context.view_layer.objects.active = boven
     bpy.ops.object.join()
