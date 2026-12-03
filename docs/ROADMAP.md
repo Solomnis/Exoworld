@@ -29,7 +29,8 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 
 > **Werkwijze vanaf 2026-12-03 (gebruiker): tien versies per onderwerp.** Eén onderwerp tegelijk in tien rondes afmaken
 > (elke ronde vaste foto's, grootste zwakte verbeteren, vergelijken met de vorige) in plaats van veel dingen half.
-> Nu: **het paard** (`docs/lookdev/paard_versies/`). Daarna kiest de gebruiker (V17).
+> **Paard: tien versies klaar (2026-12-03)**, zie `docs/lookdev/paard_versies/README.md` en `v01_v10.jpg`. Volgende
+> onderwerp: V17 (gebruiker); zonder antwoord het advies **A, de karavanserai**.
 1. **Een blok tegelijk**, van boven naar beneden. Een blok is klaar als alles onder "Klaar als" klopt.
 2. **Hattem houdt de nieuwe wereld niet meer tegen.** Kleine verbeteringen gaan naar "Verfijnen" in Details. De
    verfijnronde blijft **na elke 3-4 afgeronde punten** (afspraak 2026-11-23), maar met **hooguit 5 verbeteringen per

@@ -19,3 +19,12 @@ Elke versie: dezelfde drie beelden in het roverskamp om 10.00 uur (spel, 1280x80
 | v07 | staart met 4 botten (DEF-tail.001-004, `staartbotten`), zwiept twee keer per lus opzij met golf naar de punt (Staan + Grazen); gewicht verplaatsen in de heup. Gemeten: pixelverandering staart 14,1 vs lijf 4,3 (`v07_staart.jpg`) | staart ziet eruit als platte stroken (kaarten van dichtbij te zien) |
 | v08 | staart: 3 kaarten per streng op 60 graden, per streng willekeurig gedraaid (was 2 vaste richtingen) | weinig verschil (`v08_staart.jpg`): strengen vertrekken van één lijn en de lichte strepen in de haartextuur verraden de kaarten |
 | v09 | staart: 300 strengen (was 150), kaarten 45% smaller, per streng een kleine verschuiving (niet meer van één lijn); haartextuur rustiger (1400 strengen, minder lichte strepen) | staart fijner en voller, punt dunner (`v09_staart.jpg`, v07-v08-v09); nog lichte strepen. Laatste ronde: alles nalopen (foutjes normal map bij het oog, prestaties, ezel) |
+| v10 | eindronde: vlekken bij de oogkassen uit de normal map (geel of te weinig blauw -> neutraal); alles opnieuw ingelezen; meting roverskamp 113 fps, 1% low 71, VRAM 4,6 GB (`docs/perf/2026-12-03_1330_...`) | zie hieronder |
+
+## Na tien versies (`v01_v10.jpg`: boven v01, onder v10)
+**Af:** spelskelet met staartbotten, echte maat, 5 vachten met glans en spierdetail (normal map), vollere manen en een
+staart die zwiept, leren halster en touw naar de paal (kabel), animaties staan/grazen/stappen met staart en gewicht.
+Ezels delen alles. Kost weinig: 113 fps in het kamp.
+**Nog niet af (voor later):** staart en manen blijven kaarten (van heel dichtbij streperig; echt haar = Groom, duur);
+stappen: achterbenen buigen te weinig; geen draf/galop; bouwvarianten alleen via schaal; paard is een werkmodel tot de
+licentie bekend is (V15).

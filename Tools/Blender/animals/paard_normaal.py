@@ -51,6 +51,14 @@ def main():
     bpy.context.view_layer.objects.active = laag
     bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", use_selected_to_active=True, cage_extrusion=0.06,
                         max_ray_distance=0.2, margin=8)
+    # v10: vlekken bij de oogkassen (hoog en laag verschillen daar sterk) -> neutrale normaal. Een echte normaal heeft
+    # nooit tegelijk R en G heel hoog (geel); die pixels worden (0,5; 0,5; 1).
+    import numpy as np
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(-1, 4)
+    vlek = ((px[:, 0] > 0.72) & (px[:, 1] > 0.72)) | (px[:, 2] < 0.62)       # geel, of te weinig blauw (olijf)
+    px[vlek, 0:3] = (0.5, 0.5, 1.0)
+    img.pixels = px.ravel().tolist()
+    print(f"[EW] paard-normaal: {int(vlek.sum())} vlekpixels geneutraliseerd")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.filepath_raw = str(OUT)
     img.file_format = "PNG"
