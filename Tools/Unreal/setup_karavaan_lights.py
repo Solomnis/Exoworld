@@ -114,7 +114,27 @@ def main():
             pole.set_editor_property("tags", [unreal.Name(TAG)])
             made.append(pole)
         fx = lx + (0.5 if yaw == 0.0 else -0.5)
-        made.append(fire(f"Lantaarn{k}", world(fx, ly, SERAI_Z + 2.55), 8.0, 900.0, True))
+        made.append(fire(f"Lantaarn{k}", world(fx, ly, SERAI_Z + 2.55), 28.0, 1400.0, True))   # serai v05: was 8 cd / 9 m
+    # serai v05 (2026-12-03): 's avonds leeft de serai: lamp in de poortdoorgang, vuurkorf bij de waterbak,
+    # olielampjes in de kamers van de bewoners (licht valt uit de bogen)
+    made.append(fire("Serai_Poortlamp", world(SERAI_C[0], SERAI_C[1] - 19.0, SERAI_Z + 3.2), 18.0, 1100.0, False))
+    korf = unreal.load_asset("/Game/Exoworld/Era1500/Props/SM_Prop_Vuurkorf")
+    kx, ky = SERAI_C[0] + 2.6, SERAI_C[1] + 2.4
+    if korf:
+        m = eas.spawn_actor_from_class(unreal.StaticMeshActor, world(kx, ky, SERAI_Z))
+        m.static_mesh_component.set_static_mesh(korf)
+        m.set_actor_label("Licht_Serai_Vuurkorf")
+        m.set_folder_path("Lighting/Karavaan")
+        m.set_editor_property("tags", [unreal.Name(TAG)])
+        made.append(m)
+    made.append(fire("Serai_Vuurkorf_Vlam", world(kx, ky, SERAI_Z + 1.1), 45.0, 1600.0, True))
+    d = 20.0 - 1.2 - 2.5
+    for side, k in (("N", 3), ("N", 1), ("N", 5), ("W", 0), ("W", 1), ("O", 2)):
+        if side == "N":
+            x, y = SERAI_C[0] - 13.2 + 4.4 * k, SERAI_C[1] + d + 1.0
+        else:
+            x, y = SERAI_C[0] + (d + 1.0 if side == "O" else -d - 1.0), SERAI_C[1] - 11.0 + 4.4 * k
+        made.append(fire(f"Serai_Kamer_{side}{k}", world(x, y, SERAI_Z + 1.1), 6.0, 700.0, False))
     # dorp: zacht lampje achter de deur van ongeveer een op de drie huizen (olielamp binnen)
     for i, (x, y, t, z, yaw, row) in enumerate(DORP_HUIZEN):
         if i % 3:
