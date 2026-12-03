@@ -1,5 +1,5 @@
 {
- "_opmerking": "Dialoog-v0 (2026-11-16). Opbouw en regels: zie Source/ExoworldGameplay/Public/EWConversationData.h. Fase 6 (dialoogsysteem) vervangt of breidt dit uit. Na wijzigen: ew.ReloadGesprekken.",
+ "_opmerking": "Dialoog-v0 (2026-11-16). Opbouw en regels: zie Source/ExoworldGameplay/Public/EWConversationData.h. Fase 6 (dialoogsysteem) vervangt of breidt dit uit. Na wijzigen: ew.ReloadGesprekken. Karavaanland (2026-12-03): Mahrokh, Yadgar, Hovsep, Kamran, Golnar, Salim, Ahmed, Jalal uit KARAVAANLAND_BEWONERS.md (zinnen ❓; geen verhaalgeheimen).",
  "profiles": {
   "Poortwachter_Dijkpoort": {
    "name": "Poortwachter",
@@ -460,6 +460,188 @@
     },
     {
      "text": "Bij hoog water staat de kade blank."
+    }
+   ]
+  },
+  "Mahrokh": {
+   "name": "Mahrokh",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Welkom in De Drie Lantaarns. Eerst betalen of werken, dan een kamer."
+    }
+   ],
+   "talk": [
+    {
+     "text": "De poort gaat pas om tien uur dicht. Wie dan nog buiten staat, mag kloppen."
+    },
+    {
+     "text": "Nan voor één shahi. Gratis is de duurste prijs, onthoud dat."
+    },
+    {
+     "text": "Drie lantaarns hing ik op toen de eerste karavaan bleef tot de ochtend. Ze hangen er nog."
+    },
+    {
+     "text": "Raak mijn sleutels niet aan. Dat zeg ik maar één keer."
+    }
+   ]
+  },
+  "Yadgar": {
+   "name": "Yadgar",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Vrede met u. Stoor de kom niet, ik ben aan het tellen."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Elke familie krijgt haar beurt. Zo staat het in de regel, en zo blijft het."
+    },
+    {
+     "text": "Ik laat de kom zakken en tel. Als hij zinkt, is de beurt om. Eerlijker kan het niet."
+    },
+    {
+     "text": "Water buiten de beurt, voor geld? Nee. Ook niet voor veel geld."
+    },
+    {
+     "text": "Mijn grootvader zei: wie het water verdeelt, verdeelt de vrede. ...Dat was een grap. Geloof ik."
+    }
+   ]
+  },
+  "Hovsep": {
+   "name": "Hovsep",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Deze hier vindt dat je te dicht bij de voerbak staat."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Geen dier gaat overladen de poort uit. Ook niet als de koopman dubbel betaalt."
+    },
+    {
+     "text": "Twaalf zakken gerst, vier balen hooi. Ik tel het elke ochtend. Iemand moet het doen."
+    },
+    {
+     "text": "Die kameel zegt dat je te veel praat. Ik zeg niets."
+    }
+   ]
+  },
+  "Kamran": {
+   "name": "Kamran",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "O! Ik was niet aan het rennen. Hovsep, ik was niet aan het rennen."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Met mijn eerste echte loon koop ik een mes. En laarzen. En een hoed. De lijst wordt langer."
+    },
+    {
+     "text": "Hovsep zegt dat ik aan de verkeerde kant van de kameel sta. Er is altijd een verkeerde kant."
+    },
+    {
+     "text": "Mijn familie woont een dag lopen verderop. Ik ga pas terug als ik iets kan laten zien."
+    }
+   ]
+  },
+  "Golnar": {
+   "name": "Golnar",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Pas op de draden. Daar ligt een week werk."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Deze zak heet Zuinig. Hij gaat niet open voor dieven."
+    },
+    {
+     "text": "Ik weef zakken, dekens en tentbanden. Als de weg dicht blijft, weef ik voor niemand."
+    },
+    {
+     "text": "Mahrokh en ik ruziën elke maand over de huur. Elke week lenen we elkaar een lamp."
+    }
+   ]
+  },
+  "Salim": {
+   "name": "Salim",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Ah, een reiziger! Kom, dan vertel ik u over de weg uit Aleppo."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Er was eens een muildier dat... nee, eerst moet u weten dat het die dag regende, en dat de waard een broer had die..."
+    },
+    {
+     "text": "Ik schrijf de namen van mijn mensen op een lijst. Elke avond lees ik ze hardop. Niemand blijft achter."
+    },
+    {
+     "text": "De kloof? Ik loop aan de bergkant. Altijd. Vraag niet waarom."
+    }
+   ]
+  },
+  "Ahmed": {
+   "name": "Ahmed",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Goede stof, dit. Voel maar. In Bursa was hij goedkoper."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Ik houd een lijst bij van wat in Bursa goedkoper is. Hij wordt elke dag langer."
+    },
+    {
+     "text": "Zijde uit het oosten, laken uit het westen. Ik koop en verkoop. Nieuws verkoop ik niet."
+    },
+    {
+     "text": "Kijk niet zo. Ik ben koopman, geen spion. Een spion zou mooiere kleren dragen."
+    }
+   ]
+  },
+  "Jalal": {
+   "name": "Jalal",
+   "action": "Praten",
+   "greet_radius_m": 4,
+   "greet_cooldown_s": 180,
+   "greet": [
+    {
+     "text": "Goede dag! Drie akkers, één waterbeurt, en toch genoeg. Meestal."
+    }
+   ],
+   "talk": [
+    {
+     "text": "Ik zeg het u in vertrouwen: Yadgar vertelde mij iets in vertrouwen. Nou ja, dat mag ik niet zeggen."
+    },
+    {
+     "text": "Acht zakken van deze akker, zes van die... ik reken het op mijn vingers, dan klopt het altijd."
+    },
+    {
+     "text": "Droogte, daar ben ik bang voor. Niet voor rovers. Rovers gaan weer weg, droogte niet."
     }
    ]
   }

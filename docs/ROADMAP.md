@@ -138,6 +138,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       kamer. Getest om 8 en 12 uur, niemand vast (`docs/lookdev/serai_bewoners_v1.jpg`). Nog: Jalal (akkers), gesprekken,
       bedden, stal en weefbank, eigen kleding. **Jalal** (pachter): werkt op de akkers, eet daar, slaapt voor het eerste
       dorpshuis; woensdag klaagt hij bij Yadgar (getest: hij vertrekt op tijd; de klim duurt ~80 s, dus vertrek 15.15).*
+      *2026-12-03: **gesprekken**: de acht bewoners praten (E) met een groet en 3-4 zinnen uit hun achtergrond
+      (`Config/EWGesprekken.json`, zinnen ❓, geen verhaalgeheimen); getest met ew.Talk/ew.TestInteract (ondertitels).*
       *2026-12-03: Golnar weeft aan een eigen grondweefgetouw in de hof (SM_K_Weefgetouw, `setup_karavaan_map.py --weefgetouw`),
       voorovergebogen, 7.00 en 13.00 (`docs/lookdev/golnar_weefgetouw_v1.jpg`). MI_K_Kleed nu warm rood (was grijs). Nagekeken: slaapmat in het dorp en kleden in de tenten rood, past.
       Verfijnen: bomen van het getouw te donker, draden dun; later zittend weven (animatie).*
