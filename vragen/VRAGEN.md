@@ -94,7 +94,9 @@ Antwoord:
 
 ## Dieren
 **V14. Waar halen we de eerste dieren vandaan?** (roadmap 2.8: kameel, ezel/muildier, paard voor de rovers). Er zitten nog
-geen dieren in het project; ze hebben een skelet en loop-animaties nodig. Gevonden pakketten en licentie: `docs/research/karavaanland/DIEREN_BRONNEN.md`.
+geen dieren in het project; ze hebben een skelet en loop-animaties nodig. Gevonden pakketten en licentie: `docs/research/karavaanland/DIEREN_BRONNEN.md
+antwoord: je mag gratis modellen downloaden van het internet deze ringen en aanpassen voor het spel
+
 (A) **Gratis modellen van Fab** (winkel van Epic): jij logt zelf in en kiest/aanvaardt de licentie; ik zoek vooraf een
 lijstje met geschikte gratis pakketten en lees de licenties. *(advies: A, eerst proberen)*
 (B) **Betaalde pakketten** (vaak beter, met animaties): alleen na jouw akkoord over prijs.
@@ -106,4 +108,4 @@ van met verschillende huiden"; dat doe ik nu. Kameel en ezel/muildier: nog A, B 
 Je hebt `horse+blendfile.zip` gedownload; ik ga het paard voor het spel ombouwen. Om het later te mogen uitbrengen moet
 ik weten **van welke site** het komt en **welke licentie** erbij hoort (bijv. CC0, CC-BY met naamsvermelding, of
 "alleen persoonlijk gebruik"). Schrijf de site en de licentie hieronder; dan zet ik de naamsvermelding in de credits.
-Antwoord:
+Antwoord: ik heb het gratis gedownload er zat geen licentie bij 
