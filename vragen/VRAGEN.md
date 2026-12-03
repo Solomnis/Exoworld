@@ -118,3 +118,8 @@ heb ik uit het paard gemaakt, maar een kameel is te anders van bouw. Keuzes:
 (C) **Nog geen kameel**; eerst andere dingen.
 Antwoord:
 
+**V17. Welk onderwerp na het paard in tien versies?** (2026-12-03) Ik maak nu het paard af in tien rondes (jouw idee).
+Wat daarna? Voorstellen: (A) **de karavanserai De Drie Lantaarns** (de plek waar je het meest bent) *(advies)*,
+(B) een **bewoner** (bijv. Mahrokh, met eigen kleding), (C) het **dorp**, (D) iets anders: schrijf het hieronder.
+Antwoord:
+

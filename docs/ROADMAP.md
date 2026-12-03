@@ -26,6 +26,10 @@ grotendeels, met dagritmes, markt, winkels, weer, opslaan en 38 NPC's. M2 en M3 
 prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog open (zie Details, fase 2 en 3).
 
 ## Regels voor de volgorde
+
+> **Werkwijze vanaf 2026-12-03 (gebruiker): tien versies per onderwerp.** Eén onderwerp tegelijk in tien rondes afmaken
+> (elke ronde vaste foto's, grootste zwakte verbeteren, vergelijken met de vorige) in plaats van veel dingen half.
+> Nu: **het paard** (`docs/lookdev/paard_versies/`). Daarna kiest de gebruiker (V17).
 1. **Een blok tegelijk**, van boven naar beneden. Een blok is klaar als alles onder "Klaar als" klopt.
 2. **Hattem houdt de nieuwe wereld niet meer tegen.** Kleine verbeteringen gaan naar "Verfijnen" in Details. De
    verfijnronde blijft **na elke 3-4 afgeronde punten** (afspraak 2026-11-23), maar met **hooguit 5 verbeteringen per
