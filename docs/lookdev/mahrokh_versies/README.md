@@ -16,3 +16,9 @@ verwering → beweging van de stof → haar/gezicht (48 jaar) → slotronde.
 | Versie | Wat veranderd | Grootste zwakte daarna |
 |---|---|---|
 | v01 | startpunt: conceptbeeld + Mahrokh in het spel (algemeen vrouwenmodel Ada, moderne roze blouse en grijze broek, kort haar) | alles: moderne kleding, geen hoofddoek, geen eigen uiterlijk |
+| v02 | eigen uiterlijk "Mahrokh" (BP_Mahrokh = kopie van BP_Ada); **mantel** uit Blender (`Tools/Blender/kleding/mahrokh_kleding.py`): bovenstuk uit de vorm van Ada's blouse (lichaam zelf is bijgesneden), rok tot de enkel, zelfde MetaHuman-skelet; broek weg. Import: `Tools/Unreal/mahrokh_kleding.py` | mantel beweegt mee; kleur te zalmroze (moet meekraprood), knopen en naden van de blouse nog zichtbaar, trapje bij de taille, geen hoofddoek |
+
+**Les (v02):** Blender maakt van de FBX-knoop "root" het armature-object. Zonder echte root-bot, of met schaal op de
+Armature-knoop, kregen de botten in Unreal schaal 100; de kleding volgt het lichaam (leader pose) en kromp tot een
+draadje. Oplossing: root-bot toevoegen, getallen in cm, armature-object op 0,01 bij de export (exporter doet x100),
+importschaal 1, oude mesh eerst verwijderen. Controle: `bot_vergelijk` (zelfde plek, draaiing en schaal 1 als het lichaam).

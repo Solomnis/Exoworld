@@ -1,0 +1,176 @@
+"""Kleding van Mahrokh in Unreal (tien versies, 2026-12-03). Na Tools/Blender/kleding/mahrokh_kleding.py.
+
+  py "<repo>/Tools/Unreal/mahrokh_kleding.py"
+
+1. Materiaal M_EW_Stof (kleur + ruwheid, voor skeletal meshes) en MI_Mahrokh_Mantel.
+2. SK_Mahrokh_Mantel importeren op het MetaHuman-skelet (oude FBX-importeur, schaal 100: Blender schrijft meters).
+3. BP_Mahrokh (kopie van BP_Ada, mahrokh_basis.py): Torso = mantel, Legs leeg (broek valt onder de mantel).
+4. Uiterlijk "Mahrokh" op BP_ThirdPersonCharacter (en BP_EW_NPC als die een eigen lijst heeft), met dezelfde
+   retarget-AnimBP als Ada (zelfde skelet). Bestaande nummers blijven gelijk.
+Logregels: [EW] mahrokh-kleding: ...
+"""
+from pathlib import Path
+
+import unreal
+
+REPO = Path(__file__).resolve().parents[2]
+FBX = REPO / "Art/Export/Kleding"
+DEST = "/Game/MetaHumans/Mahrokh/Kleding"
+BP = "/Game/MetaHumans/Mahrokh/BP_Mahrokh"
+SKEL = "/Game/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel"
+STOF = "/Game/Exoworld/Shared/Materials/M_EW_Stof"
+CHAR_BPS = ["/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter", "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"]
+KLEDING = {"SK_Mahrokh_Mantel": ("Torso", "MI_Mahrokh_Mantel", (0.36, 0.035, 0.03), 0.85)}
+LEEG = ("Legs",)
+eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+sdl = unreal.SubobjectDataBlueprintFunctionLibrary
+
+
+def log(m):
+    unreal.log_warning(f"[EW] mahrokh-kleding: {m}")
+
+
+def stof():
+    if eal.does_asset_exist(STOF):
+        return unreal.load_asset(STOF)
+    path, name = STOF.rsplit("/", 1)
+    m = tools.create_asset(name, path, unreal.Material, unreal.MaterialFactoryNew())
+    k = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -400, 0)
+    k.set_editor_property("parameter_name", "Kleur")
+    k.set_editor_property("default_value", unreal.LinearColor(0.5, 0.5, 0.5, 1))
+    r = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -400, 200)
+    r.set_editor_property("parameter_name", "Ruwheid")
+    r.set_editor_property("default_value", 0.85)
+    mel.connect_material_property(k, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    m.set_editor_property("used_with_skeletal_mesh", True)
+    m.set_editor_property("two_sided", True)                 # mouwen en rok: binnenkant soms te zien
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    return m
+
+
+def instance(name, parent, rgb, rough):
+    path = f"{DEST}/{name}"
+    if eal.does_asset_exist(path):
+        mi = unreal.load_asset(path)
+    else:
+        mi = tools.create_asset(name, DEST, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, parent)
+    mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*rgb, 1))
+    mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", rough)
+    eal.save_loaded_asset(mi)
+    return mi
+
+
+def import_mesh(name):
+    ui = unreal.FbxImportUI()
+    ui.set_editor_property("import_mesh", True)
+    ui.set_editor_property("import_as_skeletal", True)
+    ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH)
+    ui.set_editor_property("import_materials", False)
+    ui.set_editor_property("import_textures", False)
+    ui.set_editor_property("import_animations", False)
+    ui.set_editor_property("create_physics_asset", False)
+    ui.set_editor_property("skeleton", unreal.load_asset(SKEL))
+    sk = ui.get_editor_property("skeletal_mesh_import_data")
+    sk.set_editor_property("import_uniform_scale", 1.0)           # Blender schrijft getallen in cm, zonder schaal
+    sk.set_editor_property("convert_scene_unit", False)
+    sk.set_editor_property("import_morph_targets", False)
+    t = unreal.AssetImportTask()
+    t.set_editor_property("filename", str(FBX / f"{name}.fbx"))
+    t.set_editor_property("destination_path", DEST)
+    t.set_editor_property("destination_name", name)
+    t.set_editor_property("replace_existing", True)
+    t.set_editor_property("automated", True)
+    t.set_editor_property("save", True)
+    t.set_editor_property("options", ui)
+    if eal.does_asset_exist(f"{DEST}/{name}"):                    # vervangen hield oude botschaal en slots vast
+        eal.delete_asset(f"{DEST}/{name}")
+    unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
+    try:
+        tools.import_asset_tasks([t])
+    finally:
+        unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 1")
+    return unreal.load_asset(f"{DEST}/{name}")
+
+
+def zet_materiaal(mesh, mi):
+    mats = []
+    for sm in mesh.get_editor_property("materials"):
+        n = unreal.SkeletalMaterial()
+        n.set_editor_property("material_interface", mi)
+        n.set_editor_property("material_slot_name", sm.get_editor_property("material_slot_name"))
+        mats.append(n)
+    mesh.modify()
+    mesh.set_editor_property("materials", mats)
+    eal.save_loaded_asset(mesh)
+
+
+def blueprint(meshes):
+    bp = unreal.load_asset(BP)
+    for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+        d = sdl.get_data(h)
+        naam = str(sdl.get_variable_name(d))
+        obj = sdl.get_object(d)
+        if not isinstance(obj, unreal.SkeletalMeshComponent):
+            continue
+        if naam in meshes:
+            obj.set_editor_property("skeletal_mesh_asset", meshes[naam])
+            log(f"BP_Mahrokh: {naam} = {meshes[naam].get_name()}")
+        elif naam in LEEG:
+            obj.set_editor_property("skeletal_mesh_asset", None)
+            log(f"BP_Mahrokh: {naam} leeg")
+    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+    eal.save_loaded_asset(bp, only_if_is_dirty=False)
+    return bp
+
+
+def uiterlijk(bp):
+    for path in CHAR_BPS:
+        cbp = unreal.load_asset(path)
+        if not cbp:
+            continue
+        comp = unreal.get_default_object(cbp.generated_class()).get_editor_property("appearance")
+        lijst = list(comp.get_editor_property("appearances"))
+        namen = [str(a.get_editor_property("name")) for a in lijst]
+        if "Ada" not in namen:
+            log(f"{path}: geen Ada in de lijst, overgeslagen")
+            continue
+        ada = lijst[namen.index("Ada")]
+        a = unreal.EWAppearance()
+        a.set_editor_property("name", "Mahrokh")
+        a.set_editor_property("actor_class", bp.generated_class())
+        a.set_editor_property("body_anim_class", ada.get_editor_property("body_anim_class"))
+        a.set_editor_property("body_component_name", ada.get_editor_property("body_component_name"))
+        if "Mahrokh" in namen:
+            lijst[namen.index("Mahrokh")] = a
+        else:
+            lijst.append(a)
+        comp.set_editor_property("appearances", lijst)
+        unreal.BlueprintEditorLibrary.compile_blueprint(cbp)
+        eal.save_loaded_asset(cbp, only_if_is_dirty=False)
+        log(f"{path.rsplit('/', 1)[1]}: uiterlijk Mahrokh op plek {[str(x.get_editor_property('name')) for x in lijst].index('Mahrokh')}")
+
+
+def main():
+    parent = stof()
+    meshes = {}
+    for name, (slot, mi_name, rgb, rough) in KLEDING.items():
+        mesh = import_mesh(name)
+        if not mesh:
+            raise RuntimeError(f"{name}: import mislukt")
+        zet_materiaal(mesh, instance(mi_name, parent, rgb, rough))
+        n = mesh.get_editor_property("skeleton")
+        log(f"{name}: {n.get_name() if n else None}, {len(mesh.get_editor_property('materials'))} slot(s)")
+        meshes[slot] = mesh
+    uiterlijk(blueprint(meshes))
+
+
+try:
+    main()
+except Exception as e:  # noqa: BLE001
+    log(f"FOUT: {type(e).__name__} {e}")
+log("klaar")

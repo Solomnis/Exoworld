@@ -227,7 +227,7 @@ def serai_npcs(at, c, z):
     poort_in = (0.0, -16.5)
     eten = {"held": HELD["Eten"]}
     return [
-        ("Mahrokh", "Ada", [(0.0, *noord(3), "Slapen"),
+        ("Mahrokh", "Mahrokh", [(0.0, *noord(3), "Slapen"),   # eigen uiterlijk (tien versies, 2026-12-03)
                             # 's ochtends brood verkopen aan reizigers bij de poort (winkel: Config/EWWinkels.json, 2026-12-03)
                             (6.0, *p(-1.5, -15.5), "Verkopen", [], {"look": kijk(*poort_in), "anim": ACTIVITY_ANIMS["Markt"]}),
                             (12.0, *p(0.0, -4.0), "Eten", [], eten),
