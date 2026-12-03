@@ -134,5 +134,7 @@ kaart in blok 9, groter dan Hattem, met rijke en arme wijken en een groot badhui
 snel)*; de kom gaat open naar een tweede gebied (karavaanweg). (B) de stad komt **hier**, in dit gebied, en het land
 wordt groter. (C) iets anders: schrijf het hieronder.
 Antwoord: "ook dorpen kunnen rijk gevuld zijn, maak er dan een mega stad van" (in de chat, 2026-12-03) → verwerkt
-in DECISIONS en ROADMAP: hier komt een **megastad**; dorpen ook rijk gevuld.
+in DECISIONS en ROADMAP. Correctie (chat, 2026-12-03): "ik bedoel niet dat dit een mega stad moet zijn dat word die
+andere plek, dit word een grote stad maar niet mega" → hier een **grote stad** (groter dan Hattem, niet mega); de
+**megastad** wordt de andere plek (Shekaf, blok 9); dorpen rijk gevuld.
 
