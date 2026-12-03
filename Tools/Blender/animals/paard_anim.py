@@ -2,6 +2,7 @@
 hand opgebouwd uit langzame golven (geen motion capture):
 
   AS_Paard_Staan   8 s: ademen, hals en hoofd bewegen licht, hoofd soms opzij, oren draaien
+  AS_Paard_Stappen 2,2 s (2 passen): viertakt, ter plekke, hoofd knikt mee
   AS_Paard_Grazen  6 s: hals omlaag (gevonden met een zoektocht: neus ~9 cm boven de grond), knabbelen, kauwen
 
 Botten draaien om wereldassen (X = knikken, Z = opzij), omgerekend naar het bot; zo hangt het niet af van de botrol.
@@ -54,6 +55,39 @@ def grazen(t):
     return p
 
 
+# stap (2026-12-03): viertakt linksachter -> linksvoor -> rechtsachter -> rechtsvoor, elk been 60% op de grond.
+# Wereld-X +: been zwaait naar achter (kop = -Y). Ter plekke (geen verplaatsing); het spel schuift de actor.
+STAP_DUUR = 1.1
+BENEN = {  # been: (fase, [(bot, soort)])
+    "LA": (0.00, "L", "achter"), "LV": (0.25, "L", "voor"), "RA": (0.50, "R", "achter"), "RV": (0.75, "R", "voor")}
+
+
+def been_hoeken(p, achter):
+    """p = fase 0..1 in de cyclus; 0..0.6 op de grond (van voor naar achter), 0.6..1 zwaaien (naar voren, gebogen)."""
+    if p < 0.6:
+        zwaai = -16.0 + 32.0 * (p / 0.6)                       # van voren (-) naar achteren (+)
+        buig = 0.0
+    else:
+        q = (p - 0.6) / 0.4
+        zwaai = 16.0 - 32.0 * (0.5 - 0.5 * math.cos(math.pi * q))
+        buig = math.sin(math.pi * q)
+    if achter:
+        return {"thigh": zwaai * 0.8, "lower_leg": -35.0 * buig, "hind_foot": 55.0 * buig, "r_toe": -25.0 * buig}
+    return {"upper_arm": zwaai * 0.7, "forearm": 15.0 * buig, "forefoot": 70.0 * buig, "f_toe": 30.0 * buig}
+
+
+def stappen(t):
+    c = (t / STAP_DUUR) % 1.0
+    p = {}
+    for _, (fase, kant, soort) in BENEN.items():
+        for deel, a in been_hoeken((c + fase) % 1.0, soort == "achter").items():
+            p[f"DEF-{deel}.{kant}"] = (a, 0.0)
+    p["DEF-neck.001"] = (3.0 * golf(t, STAP_DUUR / 2.0), 0.0)                       # hoofdknik: 2 per cyclus
+    p["DEF-head"] = (-2.0 * golf(t, STAP_DUUR / 2.0, 0.15), 0.0)
+    p["DEF-spine.003"] = (0.0, 1.5 * golf(t, STAP_DUUR))                              # romp wiegt mee
+    return p
+
+
 def maak(arm, naam, duur, fn):
     pb = arm.pose.bones
     act = bpy.data.actions.new(f"AS_Paard_{naam}")
@@ -87,3 +121,4 @@ def maak(arm, naam, duur, fn):
 arm = bpy.data.objects["Armature"]
 maak(arm, "Staan", 8.0, staan)
 maak(arm, "Grazen", 6.0, grazen)
+maak(arm, "Stappen", STAP_DUUR * 2, stappen)

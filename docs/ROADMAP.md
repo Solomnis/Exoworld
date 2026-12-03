@@ -175,7 +175,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Lessen: (1) een kring in het skelet gaf twee wortels -> Unreal hield maar 2 botten; (2) mesh en animatie met
       dezelfde schaal exporteren (FBX_SCALE_ALL) en met schaal 100 inlezen, anders is het paard onzichtbaar klein;
       (3) de oude FBX-importeur (`Interchange.FeatureFlags.Import.FBX 0`) geeft duidelijke foutmeldingen.
-      Volgende: stappen/draven (loopcyclus), bouw (slank/zwaar), manen voller.*
+      AS_Paard_Stappen (viertakt, 1,1 s per pas, ter plekke; `paard_stappen_v1.jpg`):
+      voorbenen goed, achterbenen buigen nog te weinig. Nog niet gebruikt (vastgebonden paarden lopen niet); later met een
+      lopend paard (rover te paard, karavaan). Volgende: bouw (slank/zwaar), manen voller, draf.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

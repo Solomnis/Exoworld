@@ -175,7 +175,7 @@ def coats(skin, haar):
     log(f"vachten: {made}")
 
 
-ANIMS = ("Staan", "Grazen")                     # Tools/Blender/animals/paard_anim.py
+ANIMS = ("Staan", "Grazen", "Stappen")                     # Tools/Blender/animals/paard_anim.py
 
 
 def import_anims():
