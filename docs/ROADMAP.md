@@ -219,6 +219,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Reizen (console `open`, editor -game, niet gecookt): Hattem -> karavaan 17,6 s, terug naar Hattem 25,7 s (eerste
       start Hattem 57 s). Voorraad per streek blijft goed bij heen en terug reizen (Hattem 396 -> 392 graan door de molen,
       karavaan eigen 250). Laden in een gecookte build later meten (blok 11); laadscherm nodig ❓.
+      Meting 4 (roverskamp met 5 geanimeerde paarden + haarkaarten, 12 uur): 101 fps, 1% low 61, VRAM 4,5 GB
+      (`docs/perf/2026-12-03_1139_...`): dieren kosten weinig.
       Nog: speeltest door de gebruiker.*
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
