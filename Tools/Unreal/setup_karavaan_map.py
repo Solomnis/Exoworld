@@ -211,7 +211,16 @@ def serai_kit():
         made.append(kit(f"Serai_Kamer_O{k}", "SM_Serai_Kamer", cx + d, cy + t, 0.0))
         made.append(kit(f"Serai_Kamer_W{k}", "SM_Serai_Kamer", cx - d, cy + t, 180.0))
     made.append(kit("Serai_Waterbak", "SM_Serai_Waterbak", cx, cy, 0.0))
+    made += serai_trap()
     return made
+
+
+def serai_trap():
+    """Trap langs de binnenkant van de zuidmuur, west van de poort, naar het muurpad (2026-12-03)."""
+    if not eal.does_asset_exist(f"{ARCH}/SM_Serai_Trap"):
+        return []
+    cx, cy = SERAI_C
+    return [kit("Serai_Trap", "SM_Serai_Trap", cx - 15.3, cy - 18.2, 0.0)]
 
 
 def main(argv):
@@ -231,6 +240,8 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--seraitrap" in argv:
+        return vervang("Serai_Trap", serai_trap, "seraitrap")
     if "--uitkijk" in argv:
         return vervang("Rovers_Uitkijk", uitkijk_kit, "uitkijk")
     if eal.does_asset_exist(MAP_PATH):

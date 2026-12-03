@@ -85,6 +85,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       drie bij de poort van De Drie Lantaarns, lampjes achter 1 op 3 dorpsdeuren, licht in de galerij van de rijke huizen
       (`setup_karavaan_lights.py`, `docs/lookdev/karavaan_nacht_lantaarns.jpg`).*
 - [~] **2.4 Eerste mooie plek: de karavanserai** met eigen bouwset (leem, baksteen, bogen, hout) en binnenplaats.
+      *2026-12-03: stenen trap langs de zuidmuur naar het muurpad (SM_Serai_Trap, 32 graden, `--seraitrap`); als speler
+      getest (loopt rechtop omhoog), `docs/lookdev/serai_trap_v1.jpg`. Nog: baksteen, herstelplekken, schaal nakijken.*
       *Stap 1 (2026-12-02): conceptbeeld (SDXL) gekozen; bouwset v1 `Tools/Blender/generators/karavanserai.py` (muur 10 m,
       poort met spitsboog en open deuren, hoektoren, kamer op platform met spitsboog, waterbak); `setup_karavaan_map.py`
       zet 41 stukken neer op een vlak terras (44 m): 4 torens, poort in de zuidmuur, 19 kamers

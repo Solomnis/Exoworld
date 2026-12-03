@@ -157,6 +157,25 @@ def waterbak():
     a.done()
 
 
+def trap():
+    """Stenen trap langs de binnenkant van een muur naar het muurpad (2026-12-03, verfijnen): klimt van x 0 (grond) naar
+    x 9 (5,7 m, bovenkant muurpad), 1,2 m breed (Y -0,6..0,6), 32 graden; bordes x 9..10. Massief eronder."""
+    import bmesh
+    a = pr.Asset("SM_Serai_Trap")
+    n, h, run = 21, 5.7, 9.0 / 21
+    for i in range(n):
+        a.add(STEEN, box(i * run, (i + 1) * run, -0.6, 0.6, 0.0, (i + 1) * h / n))
+    a.add(STEEN, box(9.0, 10.0, -0.6, 0.6, 0.0, h))
+    bm = bmesh.new()
+    v = [bm.verts.new(c) for c in ((0, -0.6, 0), (0, 0.6, 0), (9, 0.6, 0), (9, -0.6, 0), (9, -0.6, h), (9, 0.6, h))]
+    for f in ((0, 3, 2, 1), (0, 1, 5, 4), (3, 4, 5, 2), (0, 4, 3), (1, 2, 5)):
+        bm.faces.new([v[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    a.ucx(bm)                                                                     # één helling: lopen, niet klimmen
+    a.ucx(box(9.0, 10.0, -0.6, 0.6, 0.0, h))
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -168,6 +187,7 @@ def main():
     toren()
     kamer()
     waterbak()
+    trap()
     bpy.context.view_layer.update()
     for c in bpy.data.collections:
         objs = [o for o in c.objects if o.type == "MESH" and not o.name.startswith("UCX_")]
