@@ -99,4 +99,11 @@ geen dieren in het project; ze hebben een skelet en loop-animaties nodig. Gevond
 lijstje met geschikte gratis pakketten en lees de licenties. *(advies: A, eerst proberen)*
 (B) **Betaalde pakketten** (vaak beter, met animaties): alleen na jouw akkoord over prijs.
 (C) **Zelf maken in Blender** (gratis, eigen stijl, maar eenvoudiger en de animaties zijn lastig).
+Antwoord: *(deels, 2026-12-03 in de chat: je gaf zelf een paardenmodel voor Blender, "maak er meerdere soorten paarden
+van met verschillende huiden"; dat doe ik nu. Kameel en ezel/muildier: nog A, B of C?)*
+
+**V15. Waar komt het paardenmodel vandaan?** (2026-12-03)
+Je hebt `horse+blendfile.zip` gedownload; ik ga het paard voor het spel ombouwen. Om het later te mogen uitbrengen moet
+ik weten **van welke site** het komt en **welke licentie** erbij hoort (bijv. CC0, CC-BY met naamsvermelding, of
+"alleen persoonlijk gebruik"). Schrijf de site en de licentie hieronder; dan zet ik de naamsvermelding in de credits.
 Antwoord:

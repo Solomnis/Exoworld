@@ -146,8 +146,17 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *Twee voerbakken (SM_K_Voerbak: leem op stenen voet, hooi, paal met ring) aan de westkant van de hof waar Hovsep en
       Kamran voeren (`--voerbakken`, `docs/lookdev/serai_voerbakken_v1.jpg`); dieren zelf na V14.*
 - [ ] **2.7 Talora** in haar eigen streek: krullen, hoofddoek en kleding; ook **passende kleding en schoenen voor Hamani**
-- [ ] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
+- [~] **2.8 Eerste dieren:** 2-3 soorten die bij een karavaan passen ❓. Alle andere dieren uit de Bijbel blijven op de
       lijst en worden over blok 7, 9 en 10 verdeeld
+      *2026-12-03: **paard** van de gebruiker (Blender, `Downloads/horse+blendfile`; buiten git, bron/licentie V15):
+      Rigify-skelet (359 botten), 8,6k quads + multires 2, albedo/ruwheid 2K, haar als Blender-deeltjes, geen animaties
+      (`docs/lookdev/paard_bron_blender.jpg`). Plan (wens gebruiker: meerdere soorten en huiden, zo echt mogelijk):
+      1) naar echte maat (schoft ~1,5 m) en een spelskelet (alleen DEF-botten) -> SK_Paard in Unreal;
+      2) multires-detail bakken naar een normal map; ogen donker; 3) manen/staart als haarkaarten (deeltjeshaar gaat niet
+      mee naar Unreal; later evt. Groom); 4) vachten: vos, bruin, zwart, schimmel, valk (albedo omkleuren + aftekeningen);
+      5) bouwvarianten (Arabisch/steppe-paard slanker, werkpaard zwaarder) met vormsleutels; 6) animaties: stap, draf,
+      staan/grazen (zelf in Blender op het Rigify-skelet). "MetaHuman-niveau" is voor dieren niet haalbaar zonder scans;
+      doel: zo echt als dit model toelaat.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver
