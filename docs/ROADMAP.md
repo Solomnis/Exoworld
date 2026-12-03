@@ -164,8 +164,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       in het roverskamp (`setup_karavaan_map.py --paarden`, `docs/lookdev/paard_kamp_v0.jpg`): maat en stand goed. Grijs
       opgelost (nieuwe SkeletalMaterial-lijst + modify): huid, donker oog (`docs/lookdev/paard_kamp_v1.jpg`).
       Stap 3 (bezig): manen, kuif en staart als haarkaarten uit het
-      deeltjeshaar (`paard_spel.py hair_cards`: 316 + 300 + 120 strengen, T_Paard_Haar); de stroken staan goed op het
-      paard (test met huidmateriaal), maar met het gemaskeerde haarmateriaal M_EW_PaardHaar zijn ze nog onzichtbaar.*
+      deeltjeshaar (`paard_spel.py hair_cards`: 316 + 300 + 120 strengen, T_Paard_Haar); zichtbaar na een UV-fix (de
+      haar-UV's kwamen bij join in een tweede laag): donkere staart, manen en kuif (`docs/lookdev/paard_kamp_v2.jpg`).
+      Verfijnen: manen kort en stijf, vallen naar de verre kant; staart meer volume. Volgende: vachten, dan animaties.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

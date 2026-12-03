@@ -85,7 +85,9 @@ def hair_cards(body):
     groups = {g.index: g.name for g in body.vertex_groups}
     hair_slot = [i for i, m in enumerate(body.data.materials) if m and m.name == "horse hair"]
     bm = bmesh.new()
-    uv = bm.loops.layers.uv.verify()
+    # zelfde naam als de UV-laag van het lijf, anders zet join de haar-UV's in een tweede laag en staan ze in de eerste
+    # op (0, 0) = doorzichtig (2026-12-03: manen/staart onzichtbaar in Unreal)
+    uv = bm.loops.layers.uv.new(body.data.uv_layers.active.name)
     weights = []                                                           # per bm-vert: {groep: gewicht}
     for name, (kids, width, cross) in CARDS.items():
         mod = body.modifiers.get(name)
