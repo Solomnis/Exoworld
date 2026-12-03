@@ -39,3 +39,4 @@ materialen van de nieuwe mesh. Het script maakt `override_materials` nu leeg (Go
 **Lessen (ronde 2):** de hoodie van Taro heeft boorden met romp-gewichten: in het botslichaam gaven die vliezen van de
 taille naar de polsen en de tuniek bleef haken (rek 400 %); rompunten nu alleen binnen |x| < 0,27 m (alleen mannen).
 Langere panden bij Taro raakten de handen; de jas = tuniek tot de heup + gesimuleerde rok onder de sjerp (zoals Mahrokh).
+| v04 (spel) | Mahrokh, Golnar en Yadgar met de genaaide kleding in Unreal (`v04.jpg`: Golnar met nieuwe hoofddoek, lijfje en jurk; Yadgar van achter) | werkt; nog: hoekige vouwen op Yadgars rug, puntje op de kruinnaad van de hoofddoek, de vijf andere mannen (Hovsep, Kamran, Salim, Ahmed, Jalal) nog modern |
