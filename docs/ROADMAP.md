@@ -202,7 +202,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       SM_Kampvuur, SM_Paardenpaal, SM_Zakken); 3 tenten open naar het vuur in een kuil tussen de duinen, vuurlicht
       (`docs/lookdev/roverskamp_v1.jpg`). 2026-12-03: tenten met scheerlijnen, 2 uitkijkposten (lage stenen kring met
       paal en doek, `--uitkijk`). Achtergronden rovers: `KARAVAANLAND_ROVERS.md` (V13 open). Kamp nu 5 tenten (GV05).
-      Rotsgraf v1 (`kloof.py`, 6 m in de wand, `docs/lookdev/rotsgraf_kamp_v1.jpg`). Nog: rovers als NPC's na V13.* *2026-12-03: tentdaken golvend (doorhangen ook langs de nok tussen de palen, `roverskamp_tenten_v2.jpg`);
+      Rotsgraf v1 (`kloof.py`, 6 m in de wand, `docs/lookdev/rotsgraf_kamp_v1.jpg`). Rotsgraf v2 (2026-12-03): 1,2 m naar de kloof
+      en minder diep/hoog (achterkant stak uit de dunne wand); gevel met deur goed, bovenkant steekt achter nog wat uit
+      (`docs/lookdev/rotsgraf_v2.jpg`) -> later de wand dikker in de hoogtekaart. Rotstextuur herhaalt zich zichtbaar. Nog: rovers als NPC's na V13.* *2026-12-03: tentdaken golvend (doorhangen ook langs de nok tussen de palen, `roverskamp_tenten_v2.jpg`);
       2026-12-03: kampvuur met vijf vlamtongen (MI_Vlam, `docs/lookdev/kampvuur_vlammen_v1.jpg`);
       v2: M_EW_Vlam met zachte randen en bewegende punt (WPO, ook fakkels; `kampvuur_vlammen_v2.jpg`).
       Verfijnen: nog spits; overdag bijna onzichtbaar. Lantaarnvlam (zelfde materiaal) nagekeken: kaarsvlam blijft netjes in het glas en beweegt licht.*

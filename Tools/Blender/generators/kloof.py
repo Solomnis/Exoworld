@@ -4,7 +4,7 @@ omlijste deuropening in de rots). Geen bekend graf nagemaakt, geen beelden of op
 
 Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/kloof.py [-- --out <pad.blend>]
 
-  SM_Rotsgraf  rotsblok (5 m breed, 3 m diep in de wand, van 6 m onder tot 5 m boven de richel). Oorsprong midden op
+  SM_Rotsgraf  rotsblok (5 m breed, 2,8 m diep in de wand, van 5 m onder tot 3,5 m boven de richel). Oorsprong midden op
                de richel aan de gevel; gevel kijkt naar Blender -Y, de rots loopt naar +Y de wand in. Uitgehakt paneel
                met omlijsting, deur (1 x 1,7 m), grafkamer (2 x 2 m, 1,9 m hoog) met stenen bank, richel van 1 m.
 Materiaal: MI_K_Rots (marble_cliff_01, zoals de kloofwand; setup_karavaan_materials.py).
@@ -30,7 +30,8 @@ def box(x0, x1, y0, y1, z0, z1):
 
 def graf():
     a = pr.Asset("SM_Rotsgraf")
-    rock = box(-2.5, 2.5, 0.0, 3.0, -6.0, 5.0)
+    # 2,8 m diep en tot 3,5 m boven de richel (was 3 m / 5 m): de kloofwand is daar dun, de achterkant stak uit (2026-12-03)
+    rock = box(-2.5, 2.5, 0.0, 2.8, -5.0, 3.5)
     rock = cut(rock, box(-1.3, 1.3, -0.1, 0.15, 0.0, 3.0))                              # uitgehakt paneel
     rock = cut(rock, box(-0.5, 0.5, -0.2, 0.6, 0.0, 1.7))                               # deur
     rock = cut(rock, box(-1.0, 1.0, 0.55, 2.6, 0.0, 1.9))                               # grafkamer
@@ -41,9 +42,10 @@ def graf():
     import bmesh
     from mathutils import Matrix
     rnd = random.Random(1535)
-    spots = [(-2.6, z) for z in (-4.5, -2.5, -0.5, 1.5, 3.5)] + [(2.6, z) for z in (-4.0, -2.0, 0.0, 2.0, 4.0)] +             [(x, 5.0) for x in (-1.8, 0.0, 1.8)] + [(x, -6.0) for x in (-1.5, 1.5)]
+    spots = ([(-2.6, z) for z in (-4.0, -2.0, 0.0, 2.0)] + [(2.6, z) for z in (-3.5, -1.5, 0.5, 2.5)]
+             + [(x, 3.6) for x in (-1.8, 0.0, 1.8)] + [(x, -5.0) for x in (-1.5, 1.5)])
     for x, z in spots:
-        w, d, h = rnd.uniform(1.2, 2.2), rnd.uniform(1.5, 3.0), rnd.uniform(1.2, 2.4)
+        w, d, h = rnd.uniform(1.2, 2.2), rnd.uniform(1.0, 2.0), rnd.uniform(1.2, 2.4)
         bm = box(-w / 2, w / 2, 0.0, d, -h / 2, h / 2)
         bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, d / 2, 0),
                          matrix=Matrix.Rotation(math.radians(rnd.uniform(-25, 25)), 3, "X") @
@@ -57,11 +59,11 @@ def graf():
     a.add(STEEN, box(-1.8, 1.8, -1.0, 0.0, -0.3, 0.0))                                  # richel
     a.add(STEEN, box(-0.9, 0.9, 1.95, 2.55, 0.0, 0.55))                                 # bank in de kamer
     # botsing: rots rond de kamer (open deur), richel, bank
-    a.ucx(box(-2.5, -0.5, 0.15, 3.0, -6.0, 5.0))
-    a.ucx(box(0.5, 2.5, 0.15, 3.0, -6.0, 5.0))
-    a.ucx(box(-0.5, 0.5, 0.15, 3.0, 1.7, 5.0))
-    a.ucx(box(-0.5, 0.5, 2.6, 3.0, 0.0, 1.7))
-    a.ucx(box(-2.5, 2.5, 0.0, 3.0, -6.0, 0.0))
+    a.ucx(box(-2.5, -0.5, 0.15, 2.8, -5.0, 3.5))
+    a.ucx(box(0.5, 2.5, 0.15, 2.8, -5.0, 3.5))
+    a.ucx(box(-0.5, 0.5, 0.15, 2.8, 1.7, 3.5))
+    a.ucx(box(-0.5, 0.5, 2.6, 2.8, 0.0, 1.7))
+    a.ucx(box(-2.5, 2.5, 0.0, 2.8, -5.0, 0.0))
     a.ucx(box(-1.8, 1.8, -1.0, 0.0, -0.3, 0.0))
     a.ucx(box(-0.9, 0.9, 1.95, 2.55, 0.0, 0.55))
     a.done()

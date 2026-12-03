@@ -359,6 +359,9 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--rotsgraf" in argv:
+        return vervang("Kloof_Rotsgraf", lambda: [kit("Kloof_Rotsgraf", "SM_Rotsgraf", ROTSGRAF[0], ROTSGRAF[1], ROTSGRAF[3],
+                                                       folder="Kloof", z=ROTSGRAF[2])], "rotsgraf")
     if "--ezels" in argv:
         return vervang("Ezel", ezels, "ezels")
     if "--paarden" in argv:

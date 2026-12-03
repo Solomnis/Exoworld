@@ -184,7 +184,10 @@ def _rotsgraf():
     cx, cy = 150 + 100 * u, 140 + 90 * u
     d = math.hypot(x - cx, y - cy)
     nx, ny = (x - cx) / d, (y - cy) / d
-    gx, gy = cx + nx * 6.5, cy + ny * 6.5                     # wand: bodem + (d - 5) * 4 = bodem + 6 m
+    # 5,3 m (was 6,5): achterkant stak aan de andere kant uit de dunne kloofwand (2026-12-03). Een andere plek langs
+    # de kloof zoeken (u 0,725) mislukte: daar zat de gevel in de rots en stond de achterkant vrij. Bovenkant steekt nog
+    # wat uit aan de achterkant: later de wand achter het graf in de hoogtekaart dikker maken.
+    gx, gy = cx + nx * 5.3, cy + ny * 5.3
     return round(gx, 2), round(gy, 2), round(18 + 22 * u + 6.0, 2), _naar(gx, gy, cx, cy)
 
 
