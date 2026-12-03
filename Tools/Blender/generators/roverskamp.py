@@ -252,6 +252,34 @@ def voerbak():
     a.done()
 
 
+def gordijn(naam, mat):
+    """SM_K_Gordijn_* (serai v06, 2026-12-03): doek in de kamerboog van de serai, in kamer-coördinaten
+    (karavanserai.py SM_Serai_Kamer: boog 3 m breed in de voorwand x -2,5..-1,9, platform 0,6 m): stok over de hele
+    breedte op 2,75 m, doek van y -1,5 tot 0,2 opzij getrokken, met plooien, onderaan iets uitwaaiend."""
+    a = pr.Asset(naam)
+    x = -1.82
+    a.add(HOUT, log_(x, 0.0, 2.78, 3.2, 0.02, 90, 0))                                    # stok
+    bm = bmesh.new()
+    nu, nv = 22, 10
+    grid = []
+    for j in range(nv + 1):
+        v = j / nv
+        z = 2.74 - v * 2.06                                                              # van 2,74 tot 0,68 m
+        row = []
+        for i in range(nu + 1):
+            u = i / nu
+            y = -1.5 + u * 1.7 + (0.08 * v * (u - 0.5))
+            plooi = 0.07 * math.sin(u * math.pi * 9) * (0.7 + 0.3 * v)
+            row.append(bm.verts.new((x + plooi + 0.03 * v, y, z)))
+        grid.append(row)
+    for j in range(nv):
+        for i in range(nu):
+            bm.faces.new([grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]])
+    bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.01)
+    a.add(mat, bm)
+    a.done()
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -266,6 +294,8 @@ def main():
     weefgetouw()
     slaapmat()
     voerbak()
+    gordijn("SM_K_Gordijn_Rood", KLEED)
+    gordijn("SM_K_Gordijn_Licht", "MI_Linnen")
     bpy.context.view_layer.update()
     for c in ("SM_Tent_Zwart", "SM_Kampvuur", "SM_Paardenpaal", "SM_Zakken", "SM_Uitkijk_Stenen"):
         objs = [o for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.startswith("UCX_")]

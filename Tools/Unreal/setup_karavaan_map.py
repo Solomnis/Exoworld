@@ -321,6 +321,7 @@ def serai_kit():
     made += serai_voerbakken()
     made += serai_inrichting()
     made += serai_bomen()
+    made += serai_gordijnen()
     return made
 
 
@@ -401,6 +402,31 @@ def serai_inrichting():
     return made
 
 
+# serai v06: doeken in de kamerbogen (kamer, kleur, gespiegeld = naar de andere kant getrokken)
+SERAI_GORDIJNEN = [("N", 0, "Rood", False), ("N", 2, "Licht", True), ("N", 3, "Rood", True), ("N", 4, "Licht", False),
+                   ("N", 6, "Rood", False), ("O", 0, "Licht", True), ("O", 3, "Rood", False), ("O", 5, "Licht", True),
+                   ("W", 2, "Rood", True), ("W", 4, "Licht", False), ("W", 5, "Rood", True)]
+
+
+def serai_gordijnen():
+    """Zelfde plaats en draaiing als de kamers in serai_kit (gordijn is in kamer-coördinaten gemaakt)."""
+    cx, cy = SERAI_C
+    d = 20.0 - 1.2 - 2.5
+    made = []
+    for side, k, kleur, spiegel in SERAI_GORDIJNEN:
+        mesh = f"SM_K_Gordijn_{kleur}"
+        if not eal.does_asset_exist(f"{ARCH}/{mesh}"):
+            continue
+        if side == "N":
+            x, y, yaw = cx - 13.2 + 4.4 * k, cy + d, 270.0
+        elif side == "O":
+            x, y, yaw = cx + d, cy - 11.0 + 4.4 * k, 0.0
+        else:
+            x, y, yaw = cx - d, cy - 11.0 + 4.4 * k, 180.0
+        made.append(kit(f"Serai_Gordijn_{side}{k}", mesh, x, y, yaw, scale_y=-1.0 if spiegel else 1.0))
+    return made
+
+
 def serai_weefgetouw():
     """Grondweefgetouw van Golnar in de hof voor haar kamer (oost 1), geweven kant naar haar toe (2026-12-03)."""
     if not eal.does_asset_exist(f"{ARCH}/SM_K_Weefgetouw"):
@@ -462,6 +488,8 @@ def main(argv):
     if "--paarden" in argv:
         vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
         return vervang("Rovers_Ros", kamp_paarden, "paarden")
+    if "--gordijnen" in argv:
+        return vervang("Serai_Gordijn", serai_gordijnen, "gordijnen")
     if "--inrichting" in argv:
         vervang("Serai_Bomen", serai_bomen, "bomen")
         return vervang("Serai_Spul", serai_inrichting, "inrichting")
