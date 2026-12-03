@@ -148,7 +148,10 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       (`docs/lookdev/roverskamp_v1.jpg`). 2026-12-03: tenten met scheerlijnen, 2 uitkijkposten (lage stenen kring met
       paal en doek, `--uitkijk`). Achtergronden rovers: `KARAVAANLAND_ROVERS.md` (V13 open). Kamp nu 5 tenten (GV05).
       Rotsgraf v1 (`kloof.py`, 6 m in de wand, `docs/lookdev/rotsgraf_kamp_v1.jpg`). Nog: rovers als NPC's na V13.*
-- [ ] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
+- [~] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
+      *2026-12-03 meting 1 (serai om 12 uur, 8 bewoners, 1600x900 venster, RTX 2070 Super): 84 fps gemiddeld, 1% low 45,
+      VRAM piek 4,2 GB; begrensd door de CPU (render thread 10,7 ms). Rapport `docs/perf/2026-12-03_0458_L_Karavaan_Gebied1_DoelPC.md`.
+      Nog: meting vanaf het dorp en de kloof, laden tussen de streken, speeltest door de gebruiker.*
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
 leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
