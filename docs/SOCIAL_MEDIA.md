@@ -80,6 +80,11 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   Png's buiten OneDrive en meteen weg (~2,3 GB voor 45 s); losse clips de volgende dag weg, eindvideo bewaren. ffmpeg gdigrab gaf
   zwart beeld (DX12) en het hele scherm opnemen kan privévensters tonen: niet gebruiken. Chatterbox: per zin tot 12 pogingen, kies
   0,33-0,50 s per woord; de melding "forcing EOS" komt bijna altijd en zegt weinig. **Gebruiker luistert vóór plaatsen.**
+- **Video 2026-12-03 "Paarden en ezels in het karavaanland"** (24 s, Chatterbox, 6 bewegende clips: paarden in het kamp,
+  grazende schimmel, ezel bij de waterhut, Golnar aan het weefgetouw, ezel bij de poort, kampvuur 's nachts).
+  `Saved/Social/2026-12-03/exoworld_2026-12-03.mp4` + `bijschrift.txt`. Opgenomen in 1080x1350 (staand). ffmpeg staat in
+  `social-venv/Lib/site-packages/imageio_ffmpeg/binaries/` (niet op PATH). Zin 3 is wat snel (0,30 s/woord), zin 6 had
+  "forcing EOS": **eerst luisteren**. Ruwe stembestanden van 2026-12-02 weg (eindvideo bewaard).
 
 ## Bronnen
 1. TikTok-voorwaarden EER/VK/Zwitserland (juli 2026): https://www.tiktok.com/legal/page/eea/terms-of-service/en
