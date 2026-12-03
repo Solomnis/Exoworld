@@ -1,10 +1,22 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-12-02
+**Laatst bijgewerkt:** 2026-12-03
 **Nu:** blok 1 (kerk) klaar op twee wachtpunten na (kerkkleding later met alle NPC's, V7; hints die het verhaal nodig
 hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse punten:
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-12-03 (nacht)
+- **Dorp v2** op een getrapte helling (onderzoek `docs/research/karavaanland/DORPSVORM.md`, vraag gebruiker): 32 huizen in
+  groepjes, dak = terras erboven, trapsteegjes en keermuren; als speler een steeg op getest. **Rijke huizen** (erf met
+  bochtportaal, hof met waterbak en fruitbomen, galerij op houten palen). **Roverskamp** (5 zwarte tenten rond het vuur,
+  scheerlijnen, uitkijkposten als lage stenen kring). **Rotsgraf** in de kloofwand (zelfde rots als de wand).
+- **Muziek in het spel:** `UEWMusicSubsystem` + `Config/EWMuziek.json` (dag = jouw 2 favorieten, nacht/actie proef 3,
+  stilte ertussen, `ew.Muziek`). Componist-agent: proef 2 en 3 (V11 verwerkt, **V12 open**).
+- **Nachten:** per kaart koeler en donkerder (`EWNightCool`, `EWNightEV`); De Drie Lantaarns bij de poort, lampjes in
+  dorp en rijke huizen.
+- **Rovers:** achtergronden geschreven (`KARAVAANLAND_ROVERS.md`, **V13 open**); als NPC's pas na jouw antwoord.
+- **Meting:** 95 fps (1600x900 venster), VRAM-piek 4,5 GB; meetscript kan nu in een venster (`-Windowed`).
 
 ## Nieuw 2026-12-02
 - **Antwoorden V1-V9 verwerkt** (`docs/DECISIONS.md`): herzien script is nu `SCRIPT.md`; stem Chatterbox; vaste ankerpunten;
