@@ -81,8 +81,11 @@ WEIGHTS = (
     "float n = sin(P.x * 0.00071) * sin(P.y * 0.00053) + 0.5 * sin(P.x * 0.0023 + P.y * 0.0017);"
     " float sand = saturate((2000.0 + n * 450.0 - P.z) / 600.0);"
     " float rock = saturate((0.84 - N.z) / 0.10);"
-    # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen
-    " rock = max(rock, saturate((P.z - 15000.0) / 25000.0) * saturate(0.55 + 0.6 * n));"
+    # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen.
+    # 2026-12-03 (nieuwe bergen): rots al vanaf ~115 m (gebied max 111 m) en sneller, ook minder steile hellingen daar
+    " float high = saturate((P.z - 11500.0) / 9000.0);"
+    " rock = max(rock, high * saturate(0.65 + 0.6 * n));"
+    " rock = max(rock, high * saturate((0.93 - N.z) / 0.08));"
     " float3 w = float3((1 - sand) * (1 - rock), sand * (1 - rock), rock);"
     " return w / max(w.x + w.y + w.z, 0.0001);"
 )
@@ -136,15 +139,25 @@ def main():
         for k, sw in enumerate(("P.xy", "P.xz", "P.yz")):
             uv = custom(mat, f"return {sw} / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2,
                         -1200, y + k * 120)
-            per["c"].append(sampler(mat, diff, uv, -1000 + k * 60, y + k * 50, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR))
-            per["n"].append(sampler(mat, nor, uv, -1000 + k * 60, y + 200 + k * 50, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL))
-            per["r"].append(sampler(mat, arm, uv, -1000 + k * 60, y + 400 + k * 50, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS))
+            # 2026-12-03: tweede, 4,3x grotere en gedraaide schaal (honingraatpatroon op de berghellingen = herhaling
+            # van deze rotstextuur); met ruis gemengd zoals de andere bodems
+            uv2 = custom(mat, f"float2 q = {sw} / {size_cm * 4.3:.1f}; return float2(q.x * 0.6 - q.y * 0.8, q.x * 0.8 + q.y * 0.6) + 0.21;",
+                         [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y + k * 120 + 60)
+            mm = custom(mat, "return saturate(0.55 + 0.35 * sin(P.x * 0.0009 + sin(P.y * 0.0007) * 1.7) * sin(P.z * 0.0011 + P.y * 0.0003));",
+                        [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1200, y + k * 120 + 90)
+            for key, tex, st, out, ot, dy in (("c", diff, unreal.MaterialSamplerType.SAMPLERTYPE_COLOR, "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, 0),
+                                              ("n", nor, unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, 200),
+                                              ("r", arm, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS, "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, 400)):
+                s1 = sampler(mat, tex, uv, -1000 + k * 60, y + dy + k * 50, st)
+                s2 = sampler(mat, tex, uv2, -950 + k * 60, y + dy + k * 50, st)
+                per[key].append(custom(mat, "return lerp(A, B, M);", [("A", s1, out), ("B", s2, out), ("M", mm, "")], ot,
+                                       -850 + k * 60, y + dy + k * 50))
         code = "return A * T.z + B * T.y + C * T.x;"         # xy-vlak hoort bij N.z, xz bij N.y, yz bij N.x
         for key, out, ot, dest in (("c", "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, cols),
                                    ("n", "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, nors),
                                    ("r", "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, roughs)):
             a, b, c = per[key]
-            dest.append(custom(mat, code, [("A", a, out), ("B", b, out), ("C", c, out), ("T", tri, "")], ot, -700, y))
+            dest.append(custom(mat, code, [("A", a, ""), ("B", b, ""), ("C", c, ""), ("T", tri, "")], ot, -700, y))
         log(f"{layer}: {info['id']} ({info['size_m']} m)")
 
     def mix(items, out, out_type, x, y):
@@ -171,6 +184,12 @@ def main():
                         unreal.CustomMaterialOutputType.CMOT_FLOAT3, 100, 200)
         rough = custom(mat, "return lerp(R, min(R, 0.8), M);", [("R", rough, ""), ("M", padm, "")],
                        unreal.CustomMaterialOutputType.CMOT_FLOAT1, 100, 400)
+    # macro-variatie (2026-12-03): grote, langzame kleurverschillen over honderden meters, zodat de herhaling van de
+    # texturen op afstand minder opvalt (honingraatpatroon op de hellingen)
+    base = custom(mat, "float m = sin(P.x * 0.00011 + sin(P.y * 0.00007) * 2.3) * sin(P.y * 0.00013 + 0.8)"
+                       " + 0.5 * sin(P.x * 0.00031 - P.y * 0.00023);"
+                       " return B * (0.92 + 0.13 * m) * float3(1.0 + 0.03 * m, 1.0, 1.0 - 0.04 * m);",
+                  [("B", base, ""), ("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT3, 300, 0)
     mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
