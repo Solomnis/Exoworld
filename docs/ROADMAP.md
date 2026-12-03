@@ -118,7 +118,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Buiten, kleedruimte en warme ruimte goed (eerdere vreemde foto: camera stond in een bank). Binnen te blauw en donker
       (alleen hemellicht door de daklichten). 2026-12-02: `setup_karavaan_lights.py` (3 warme lampjes, tag EWKaravaanLicht):
       kleedruimte nu warm, gloed van de stookplaats zichtbaar door de deur; warme ruimte nog grijsblauw (overdag wint het
-      hemellicht). Later: stoom, olielampjes als voorwerp, belichting binnen nakijken.*
+      hemellicht). Later: stoom, belichting binnen nakijken. 2026-12-03: vijf olielampjes
+      (SM_K_Olielamp, aardewerk + vlam + klein vuurlicht) op de banken (`badhuis_olielampjes_v1.jpg`); vlammetje nog
+      vaag en lijkt naast de tuit te staan; ruimte 's nachts roze-paars.*
 - [~] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
       *v1 (2026-12-02): conceptbeeld (`concept/waterplaats_sdxl_1535.jpg`); `Tools/Blender/generators/waterplaats.py`:
       SM_Reservoir (rond, binnen 8 m, 2,5 m diep in een kuil in het land, trap tot in het water, lage baksteenkap met

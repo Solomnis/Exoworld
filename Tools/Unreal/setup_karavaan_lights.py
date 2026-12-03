@@ -86,6 +86,19 @@ def main():
     fl.set_folder_path("Lighting/Karavaan")
     fl.set_editor_property("tags", [unreal.Name(TAG)])
     made.append(fl)
+    # olielampjes op de banken van het badhuis (2026-12-03, verfijnen): aardewerk lampje + klein flakkerend licht
+    lamp = unreal.load_asset("/Game/Exoworld/Era1500/Architecture/SM_K_Olielamp")
+    for k, (lx, ly) in enumerate(((-4.6, 1.9), (-3.4, -1.9), (2.6, 1.9), (3.9, 1.9), (3.4, -1.9))):
+        if lamp:
+            m = eas.spawn_actor_from_class(unreal.StaticMeshActor, world(BAD_C[0] + lx, BAD_C[1] + ly, BAD_Z + 0.45),
+                                           unreal.Rotator(roll=0.0, pitch=0.0, yaw=(k * 67) % 360))
+            m.static_mesh_component.set_static_mesh(lamp)
+            m.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+            m.set_actor_label(f"Licht_Olielamp{k}")
+            m.set_folder_path("Lighting/Karavaan")
+            m.set_editor_property("tags", [unreal.Name(TAG)])
+            made.append(m)
+        made.append(fire(f"Olielamp{k}_Vlam", world(BAD_C[0] + lx, BAD_C[1] + ly, BAD_Z + 0.65), 9.0, 400.0, False))
     # De Drie Lantaarns (2026-12-03): twee lantaarnpalen buiten naast de poort, een binnen; branden als het donker wordt
     lantern = unreal.load_asset("/Game/Exoworld/Era1500/Props/SM_Prop_Lantaarn")   # arm naar +X, vlam x 0,5 / z 2,62
     gy = SERAI_C[1] - 20.0

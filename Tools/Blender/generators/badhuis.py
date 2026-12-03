@@ -8,6 +8,7 @@ Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/badhuis.py [-
   SM_Badhuis   ~15 x 7 m, hol en beloopbaar. Oorsprong midden op de vloer; ingang aan de westkant (-X).
      kleedruimte (A, x -6,1..-1,9) -> tussenruimte met bocht (in aan de noordkant, uit aan de zuidkant) -> warme ruimte
      (B, x 1,1..5,3) -> stookruimte (x 6,1..7,9, eigen deur aan de oostkant) met schoorsteen.
+  SM_K_Olielamp aardewerk lampje met vlam (geplaatst door setup_karavaan_lights.py op de banken).
 Materialen: MI_K_Leem buiten, MI_K_Baksteen gewelven en binnenmuren, MI_K_Kalksteen vloer en banken
 (setup_karavaan_materials.py).
 """
@@ -26,7 +27,8 @@ from karavanserai import cut, arch_cutter  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Badhuis_1535.blend"
 LEEM, BAK, STEEN, HOUT = "MI_K_Leem", "MI_K_Baksteen", "MI_K_Kalksteen", "MI_K_Hout"
-COLORS = {LEEM: (0.62, 0.52, 0.40), BAK: (0.55, 0.32, 0.22), STEEN: (0.66, 0.6, 0.5), HOUT: (0.30, 0.23, 0.16)}
+COLORS = {LEEM: (0.62, 0.52, 0.40), BAK: (0.55, 0.32, 0.22), STEEN: (0.66, 0.6, 0.5), HOUT: (0.30, 0.23, 0.16),
+          "MI_Aardewerk": (0.55, 0.30, 0.18), "MI_Vlam": (1.0, 0.55, 0.15)}
 T = 0.8                                             # muurdikte
 WALL_H = 3.0                                        # tot waar de koepel begint
 
@@ -107,6 +109,24 @@ def bench(a, x0, x1, y0, y1):
     a.ucx(box(x0, x1, y0, y1, 0.0, 0.45))
 
 
+def olielamp():
+    """SM_K_Olielamp (2026-12-03, verfijnen "badhuis: olielampjes"): klein aardewerk lampje (~14 cm) met tuit en een
+    kleine vlam (MI_Vlam). M_EW_Vlam leest de hoogte uit de UV (2,56-2,92 m): vlam daar maken, dan schalen en zakken."""
+    a = pr.Asset("SM_K_Olielamp")
+    a.add("MI_Aardewerk", pr.lathe([(0.03, 0.0), (0.055, 0.015), (0.06, 0.03), (0.045, 0.045), (0.015, 0.05)], seg=12,
+                                   cap_top=True))
+    tuit = pr.lathe([(0.012, 0.0), (0.014, 0.05), (0.01, 0.07)], seg=6, cap_top=True, axis="x")
+    bmesh.ops.translate(tuit, verts=list(tuit.verts), vec=(0.03, 0.0, 0.035))
+    a.add("MI_Aardewerk", tuit)
+    f = pr.lathe([(0.05, 2.56), (0.07, 2.62), (0.06, 2.70), (0.035, 2.80), (0.004, 2.92)], seg=8, cap_bottom=False,
+                 cap_top=True)
+    bmesh.ops.scale(f, vec=(0.24, 0.24, 0.34), space=__import__("mathutils").Matrix.Translation((0.0, 0.0, -2.56)),
+                    verts=list(f.verts))
+    bmesh.ops.translate(f, verts=list(f.verts), vec=(0.1, 0.0, 0.045 - 2.56))
+    a.add("MI_Vlam", f, "keep")
+    a.done(nanite=False)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else OUT
@@ -146,6 +166,7 @@ def main():
     bench(a, 1.9, 4.5, 1.6, 2.2)
     bench(a, 2.4, 4.5, -2.2, -1.6)
     a.done()
+    olielamp()
     bpy.context.view_layer.update()
     objs = [o for o in bpy.data.collections["SM_Badhuis"].objects if o.type == "MESH" and not o.name.startswith("UCX_")]
     pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
