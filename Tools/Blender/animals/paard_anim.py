@@ -37,12 +37,25 @@ def zet(pb, naam, x=0.0, z=0.0):
     b.rotation_quaternion = (M.inverted() @ R @ M).to_quaternion()
 
 
+def staart(p, t, duur):
+    """Staart zwaait (v07): twee keer per lus een zwiep opzij, de punt volgt later (golf door de keten)."""
+    for k in range(4):
+        z = 0.0
+        for start, kant in ((0.18, 1.0), (0.62, -1.0)):
+            u = (t / duur - start - 0.04 * k) % 1.0
+            if u < 0.12:
+                z += kant * (14.0 + 6.0 * k) * math.sin(math.pi * u / 0.12)
+        p[f"DEF-tail.{k + 1:03d}"] = (3.0 * golf(t, duur / 2.0, 0.1 * k), z)
+
+
 def staan(t):
     p = {}
     p["DEF-spine.004"] = (0.6 * golf(t, 4.0), 0.0)                                   # ademen
     p["DEF-neck.001"] = (2.0 * golf(t, 8.0), 3.0 * golf(t, 8.0, 0.25))
     p["DEF-neck.003"] = (1.5 * golf(t, 4.0, 0.1), 2.0 * golf(t, 8.0, 0.3))
     p["DEF-head"] = (3.0 * golf(t, 8.0, 0.5) + 1.5 * golf(t, 2.0), 4.0 * golf(t, 8.0, 0.35))
+    staart(p, t, 8.0)
+    p["DEF-spine.001"] = (0.0, 1.2 * golf(t, 8.0, 0.6))                              # gewicht verplaatsen
     for kant, fase in (("L", 0.0), ("R", 0.4)):                                       # oren: af en toe draaien
         k = max(0.0, golf(t, 4.0, fase)) ** 6
         p[f"DEF-ear.{kant}"] = (0.0, (25.0 if kant == "L" else -25.0) * k)
@@ -55,6 +68,7 @@ def grazen(t):
     p["DEF-head"] = (GRAAS["DEF-head"] + 4.0 * golf(t, 1.5), 3.0 * golf(t, 3.0))
     p["DEF-jaw"] = (6.0 * max(0.0, golf(t, 0.6)), 0.0)                                # kauwen
     p["DEF-spine.004"] = (0.5 * golf(t, 3.0), 0.0)
+    staart(p, t, 6.0)
     return p
 
 

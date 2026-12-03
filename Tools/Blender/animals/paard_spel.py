@@ -256,6 +256,48 @@ def halster(arm, body):
     log(f"halster: {len(me.vertices)} punten (kop {bool(kop)}, neus {bool(neus)})")
 
 
+def staartbotten(arm, body, n=4):
+    """Staart met botten (tien versies, v07, 2026-12-03): keten DEF-tail.001..00n langs de staartkaarten (van de
+    staartinzet naar de punt), ouder DEF-spine.001; elke staartkaart-vertex hangt aan het bot op zijn hoogte, zodat de
+    staart kan zwaaien."""
+    me = body.data
+    haar = {i for i, m in enumerate(me.materials) if m and m.name == "horse hair"}
+    mw = arm.matrix_world
+    staart_y = (mw @ arm.data.bones["DEF-thigh.L"].head_local).y + 0.05
+    vs = sorted({v for p in me.polygons if p.material_index in haar for v in p.vertices
+                 if me.vertices[v].co.y > staart_y}, key=lambda i: -me.vertices[i].co.z)
+    if len(vs) < 20:
+        log("staartbotten: geen staartkaarten gevonden")
+        return
+    co = [me.vertices[i].co for i in vs]
+    top = sum(co[: max(5, len(co) // 20)], Vector()) / max(5, len(co) // 20)
+    bot = sum(co[-max(5, len(co) // 20):], Vector()) / max(5, len(co) // 20)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm.data.edit_bones
+    prev = eb["DEF-spine.001"]
+    names = []
+    for k in range(n):
+        b = eb.new(f"DEF-tail.{k + 1:03d}")
+        b.head = top.lerp(bot, k / n)
+        b.tail = top.lerp(bot, (k + 1) / n)
+        b.parent = prev
+        b.use_connect = k > 0
+        prev = b
+        names.append(b.name)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    groups = [body.vertex_groups.get(nm) or body.vertex_groups.new(name=nm) for nm in names]
+    axis = bot - top
+    L2 = axis.length_squared
+    for i in vs:
+        v = me.vertices[i]
+        for g in list(v.groups):
+            body.vertex_groups[g.group].remove([i])
+        t = max(0.0, min(0.999, (v.co - top).dot(axis) / L2))
+        groups[int(t * n)].add([i], 1.0, "REPLACE")
+    log(f"staartbotten: {n} botten, {len(vs)} punten van de staart")
+
+
 def main():
     save_textures()
     hair_texture()
@@ -383,6 +425,7 @@ def main():
     body.matrix_basis.identity()
     bpy.context.view_layer.update()
     halster(arm, body)
+    staartbotten(arm, body)
     dims = body.dimensions
     log(f"maat na schalen: {dims.x:.2f} x {dims.y:.2f} x {dims.z:.2f} m, {len(body.data.vertices)} punten")
 
