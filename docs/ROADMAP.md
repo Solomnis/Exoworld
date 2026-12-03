@@ -179,6 +179,10 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       voorbenen goed, achterbenen buigen nog te weinig. Nog niet gebruikt (vastgebonden paarden lopen niet); later met een
       lopend paard (rover te paard, karavaan). Bouw v1: per paard een schaal (breedte/lengte/hoogte), schimmel
       slank, zwart zwaarder (`paarden_avond_bouw_v1.jpg`). Volgende: echte bouwvarianten met vormsleutels, manen voller, draf.*
+      *Ezel v1 (geen vrije ezel gevonden): `Tools/Blender/animals/ezel_spel.py` vervormt het paard met het skelet (oren
+      1,9x, hoofd groter, onderbenen korter, romp ronder), pose als ruststand, schoft 1,15 m, `SK_Ezel.fbx`
+      (`docs/lookdev/ezel_vorm_v1.jpg`). Nog: ezelvacht (grijsbruin, lichte snuit), dunne staart met kwast, korte
+      rechtopstaande manen, in Unreal en in het dorp.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver

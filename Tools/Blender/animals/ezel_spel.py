@@ -1,0 +1,81 @@
+"""Ezel uit het spelpaard (roadmap 2.8, 2026-12-03; geen vrije ezel te vinden, zie DIEREN_BRONNEN.md). Leest
+Art/Blender/Era1500/Animals/Paard_spel.blend (paard_spel.py) en vervormt het met het skelet:
+
+  oren 1,9x zo lang en breder, hoofd groter, hals iets korter, onderbenen korter, romp iets ronder; daarna de pose als
+  nieuwe ruststand vastgezet en geschaald tot een schofthoogte van SCHOFT m. Zelfde botten -> zelfde animaties.
+
+Gebruik:  blender -b Art/Blender/Era1500/Animals/Paard_spel.blend -P Tools/Blender/animals/ezel_spel.py
+Uit: Art/Blender/Era1500/Animals/Ezel_spel.blend + Art/Export/Era1500/Animals/SK_Ezel.fbx
+"""
+from pathlib import Path
+
+import bpy
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT_BLEND = ROOT / "Art/Blender/Era1500/Animals/Ezel_spel.blend"
+OUT_FBX = ROOT / "Art/Export/Era1500/Animals/SK_Ezel.fbx"
+SCHOFT = 1.15
+# bot: (breedte, lengte, diepte) als schaal in de botruimte (Y = langs het bot) ❓ naar foto's van ezels bijstellen
+VORM = {
+    "DEF-ear.L": (1.35, 1.9, 1.35), "DEF-ear.R": (1.35, 1.9, 1.35),
+    "DEF-head": (1.12, 1.1, 1.12),
+    "DEF-neck.001": (1.05, 0.9, 1.05), "DEF-neck.002": (1.0, 0.9, 1.0),
+    "DEF-spine.003": (1.08, 1.0, 1.08), "DEF-spine.004": (1.08, 1.0, 1.08),
+}
+for kant in ("L", "R"):
+    for b in ("forearm", "forefoot", "lower_leg", "hind_foot"):
+        VORM[f"DEF-{b}.{kant}"] = (1.0, 0.84, 1.0)
+
+
+def log(m):
+    print(f"[EW] ezel: {m}")
+
+
+def main():
+    arm = bpy.data.objects["Armature"]
+    body = bpy.data.objects["SK_Paard"]
+    if body.data.shape_keys:                              # 'Key 1' stond op 0 en verschoof max 2 cm: weg
+        body.shape_key_clear()
+    pb = arm.pose.bones
+    for n, sc in VORM.items():
+        pb[n].scale = sc
+    bpy.context.view_layer.update()
+    # vorm vastzetten: lijf met de pose toepassen, daarna de pose als ruststand
+    bpy.context.view_layer.objects.active = body
+    mod = [m for m in body.modifiers if m.type == "ARMATURE"][0]
+    name = mod.name
+    bpy.ops.object.modifier_apply(modifier=name)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="POSE")
+    bpy.ops.pose.armature_apply(selected=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    m2 = body.modifiers.new("Armature", "ARMATURE")
+    m2.object = arm
+    # schalen tot de schofthoogte
+    mw = arm.matrix_world
+    withers = max((mw @ arm.data.bones[n].head_local).z for n in ("DEF-spine.005", "DEF-spine.006"))
+    s = SCHOFT / withers
+    bpy.ops.object.select_all(action="DESELECT")
+    arm.select_set(True)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=False)
+    arm.scale = (s, s, s)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    for v in body.data.vertices:
+        v.co *= s
+    body.matrix_parent_inverse.identity()
+    body.matrix_basis.identity()
+    body.name = "SK_Ezel"
+    bpy.context.view_layer.update()
+    d = body.dimensions
+    log(f"schaal {s:.3f}, maat {d.x:.2f} x {d.y:.2f} x {d.z:.2f} m")
+    OUT_BLEND.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND), compress=True)
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.fbx(filepath=str(OUT_FBX), use_selection=True, object_types={"ARMATURE", "MESH"},
+                             add_leaf_bones=False, bake_anim=False, mesh_smooth_type="FACE", apply_unit_scale=True,
+                             apply_scale_options="FBX_SCALE_ALL", armature_nodetype="NULL",
+                             primary_bone_axis="Y", secondary_bone_axis="X")
+    log(f"klaar: {OUT_FBX}")
+
+
+main()
