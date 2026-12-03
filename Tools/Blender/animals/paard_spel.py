@@ -138,7 +138,14 @@ def hair_cards(body):
         for pts in strands:
             _, root_idx, _ = kd.find(pts[0])
             wmap = {groups[g.group]: g.weight for g in body.data.vertices[root_idx].groups if g.group in groups}
-            sides = [Vector((1, 0, 0))] + ([Vector((0, 1, 0))] if cross else [])
+            # v08: staart rond in plaats van platte linten: 3 kaarten op 60 graden, per streng willekeurig gedraaid
+            if cross:
+                import math
+                import random
+                a0 = random.Random(hash(tuple(round(c, 3) for c in pts[0])) & 0xffff).uniform(0, math.pi)
+                sides = [Vector((math.cos(a0 + k * math.pi / 3), math.sin(a0 + k * math.pi / 3), 0)) for k in range(3)]
+            else:
+                sides = [Vector((1, 0, 0))]
             for axis in sides:
                 rows = []
                 n = len(pts)
