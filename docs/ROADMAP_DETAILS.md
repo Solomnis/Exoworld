@@ -526,7 +526,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       in het gebied herhaalt van grote hoogte)* **Berghellingen zanderig, textuur herhaalt op afstand** (honingraatpatroon). Meer rots
       op de hellingen (lagere hoogtegrens of meer helling-rots), en op afstand een grotere schaal of macro-variatie.
 - [ ] **S** *(2026-12-03, nacht karavaanland)* **Vuurlicht iets roze** ~~(2026-12-03: karavaanland geler vuur 255/168/72, roze grotendeels weg)~~ door het blauwe nachtfilter op de lemen muren
-      (zelfde kleur als Hattem, maar warmere leem). Kleur per kaart of iets geler (255/155/50) proberen; ook geen sterren
+      (zelfde kleur als Hattem, maar warmere leem). Kleur per kaart of iets geler (255/155/50) proberen; ~~ook geen sterren~~ (2026-12-03: sterrenhemel `setup_sterren.py`, alleen als de zon onder is; karavaanland, Hattem nog niet; `karavaan_sterren.jpg`)
       zichtbaar. `docs/lookdev/karavaan_nacht_lantaarns.jpg`.
 - [ ] **S** *(2026-12-03, rotsgraf 2.10)* **Rotsgraf te strak:** ~~kleur, rechte rand~~ (2026-12-03: MI_K_Rots met de rots van de wand, onregelmatige brokken; `rotsgraf_v2.jpg`; textuur op het graf nog wat fijner dan op de wand) een rechthoekig blok steekt uit de schuine wand.
       Onregelmatige rotsrand (ruis op de buitenkant, gevel vlak houden), minder uitsteken (wand voor de gevel uithakken in
