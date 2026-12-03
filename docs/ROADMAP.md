@@ -151,7 +151,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 - [~] **2.11 Meten en speeltest:** fps, VRAM en laden tussen de streken; gebruiker loopt rond
       *2026-12-03 meting 1 (serai om 12 uur, 8 bewoners, 1600x900 venster, RTX 2070 Super): 84 fps gemiddeld, 1% low 45,
       VRAM piek 4,2 GB; begrensd door de CPU (render thread 10,7 ms). Rapport `docs/perf/2026-12-03_0458_L_Karavaan_Gebied1_DoelPC.md`.
-      Nog: meting vanaf het dorp en de kloof, laden tussen de streken, speeltest door de gebruiker.*
+      Meting 2 (vanaf het dorp over het dal, 12 uur): 90 fps, 1% low 57, VRAM piek 4,4 GB (`docs/perf/2026-12-03_0504_...`).
+      Render thread blijft de rem (~10 ms): later kijken naar het aantal draw calls (veel losse kit-stukken).
+      Nog: meting vanaf de kloof, laden tussen de streken, speeltest door de gebruiker.*
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
 leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
