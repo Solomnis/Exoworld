@@ -97,6 +97,8 @@ def bovenstuk(arm, shirt):
     for v in me.vertices:
         if v.co.z < SHELL_MIN_Z or v.co.z > NECK_MAX_Z:     # zoom onder de taille, kraag van de blouse weg
             weg.add(v.index)
+        elif v.co.z > 1.29 and abs(v.co.x) < 0.22:        # v05: onder de hoofddoek; stak bij bewegen erdoorheen
+            weg.add(v.index)
     bm = bmesh.new()
     bm.from_mesh(me)
     bm.verts.ensure_lookup_table()
@@ -274,7 +276,7 @@ def hoofddoek(arm, face, shirt):
     kruin = [1.60, 1.612, 1.622, 1.630, 1.636, 1.640]     # koepel
     raw = [[0.0] * seg for _ in zs]
     for p in face:
-        if p.z < 1.28:
+        if p.z < 1.22:                                  # v05: ook het onderste stuk (tot 1,24 m) telt mee
             continue
         a = math.atan2(p.y - cy, p.x - cx) % (2 * math.pi)
         r = math.hypot(p.x - cx, p.y - cy)
@@ -299,7 +301,8 @@ def hoofddoek(arm, face, shirt):
                 n[jj][ii] = max(sum(vals) / 9.0, raw[jj][ii])
         r = n
     marge = 0.018
-    rij = [[x + marge for x in row] for row in r]
+    # v05: hals en schouders extra ruimte: het gezichtsmodel loopt door tot over de sleutelbeenderen en stak erdoor
+    rij = [[x + marge + (0.022 * min(1.0, (1.42 - z) / 0.06) if z < 1.42 else 0.0) for x in row] for row, z in zip(r, zs)]
     laatste = rij[-1]
     for k, z in enumerate(kruin):                         # koepel: kwartcirkel naar de top
         t = (z - 1.59) / (1.642 - 1.59)
@@ -324,6 +327,10 @@ def hoofddoek(arm, face, shirt):
                 v.co += d.normalized() * 0.012 * t * lang
     bm = bmesh.new()
     bm.from_mesh(o.data)
+    # v05: hele doek nog wat gladstrijken (een uitschieter in het raster gaf een vouw/gat opzij bij de schouder)
+    for _ in range(4):
+        bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=0.5,
+                              use_axis_x=True, use_axis_y=True, use_axis_z=False)
     weg = []
     for f in bm.faces:                                    # ovale gezichtsopening
         c = f.calc_center_median()
@@ -331,9 +338,15 @@ def hoofddoek(arm, face, shirt):
         if ((a + 90) / 48) ** 2 + ((c.z - 1.505) / 0.088) ** 2 < 1.0:
             weg.append(f)
     bmesh.ops.delete(bm, geom=weg, context="FACES")
-    rand = [v for v in bm.verts if v.is_boundary and 1.40 < v.co.z < 1.60]
-    for _ in range(10):                                   # trapjes van de opening wegstrijken
-        bmesh.ops.smooth_vert(bm, verts=rand, factor=0.6, use_axis_x=True, use_axis_y=False, use_axis_z=True)
+    # v05: randpunten van de opening precies op het ovaal (was rafelig): richting en hoogte op de ellips, straal houden
+    for v in bm.verts:
+        if not (v.is_boundary and 1.40 < v.co.z < 1.61):
+            continue
+        a = math.degrees(math.atan2(v.co.y - cy, v.co.x - cx))
+        r = math.hypot(v.co.x - cx, v.co.y - cy)
+        th = math.atan2((v.co.z - 1.505) / 0.088, (a + 90) / 48)
+        a2, z2 = -90 + 48 * math.cos(th), 1.505 + 0.088 * math.sin(th)
+        v.co.x, v.co.y, v.co.z = cx + r * math.cos(math.radians(a2)), cy + r * math.sin(math.radians(a2)), z2
     top = [v for v in bm.verts if v.co.z > 1.639]
     if top:
         bmesh.ops.contextual_create(bm, geom=top)
