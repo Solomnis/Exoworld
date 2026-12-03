@@ -21,6 +21,14 @@ NEG_ALGEMEEN = ("modern, glass windows, wind tower, badgir, colorful tiles every
                 "cars, asphalt, text, watermark, signature, logo, people, fantasy castle, cartoon, anime, blurry, lowres")
 ONDERWERPEN = {
     # v2 (2026-12-02): v1 was te lang (CLIP leest maar 77 tokens) en gaf lemen klompen; kort, belangrijkste eerst
+    # Mahrokh in tien versies (2026-12-03; V17 B): kleding uit HUIZEN_RANGEN_KLEDING.md [B1][B2]: witte hoofddoek met
+    # voorhoofdsband, korte bovenmouwen over lange mouwen, wijde broek, platte donkere schoenen; beheerster: sleutelbos
+    "mahrokh": dict(
+        prompt=("full body photo of a 48 year old Persian woman innkeeper, 16th century, white headscarf with forehead "
+                "band, long madder red robe with short sleeves over long sleeves, sash with keys, wide trousers, flat dark "
+                "leather shoes, plain courtyard, realistic photograph"),
+        neg="bare hair, gold crown, heavy jewelry, makeup, young girl, veil over face, armor", steps=40, cfg=7.0,
+        persoon=True, maat=(832, 1216)),
     "karavanserai": dict(
         prompt=("aerial three-quarter view of a square fortified caravanserai, 16th century Persia, limestone and fired "
                 "brick walls, one large pointed-arch gateway, inner courtyard with arched rooms, small corner towers, flat "
@@ -76,6 +84,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "karavanserai"
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     spec = ONDERWERPEN[name]
+    neg_alg = NEG_ALGEMEEN.replace("people, ", "") if spec.get("persoon") else NEG_ALGEMEEN   # mensen mogen dan wel
     out = REPO / "Saved" / "Concept" / name
     out.mkdir(parents=True, exist_ok=True)
     pipe = StableDiffusionXLPipeline.from_pretrained(MODEL, torch_dtype=torch.float16, variant="fp16", use_safetensors=True)
@@ -84,8 +93,8 @@ def main():
     for k in range(n):
         seed = 1535 + k
         t = time.time()
-        img = pipe(prompt=spec["prompt"], negative_prompt=", ".join(x for x in (NEG_ALGEMEEN, spec["neg"]) if x),
-                   num_inference_steps=spec["steps"], guidance_scale=spec["cfg"], width=1216, height=832,
+        img = pipe(prompt=spec["prompt"], negative_prompt=", ".join(x for x in (neg_alg, spec["neg"]) if x),
+                   num_inference_steps=spec["steps"], guidance_scale=spec["cfg"], width=spec.get("maat", (1216, 832))[0], height=spec.get("maat", (1216, 832))[1],
                    generator=torch.Generator("cpu").manual_seed(seed)).images[0]
         path = out / f"{name}_{seed}.png"
         img.save(path)
