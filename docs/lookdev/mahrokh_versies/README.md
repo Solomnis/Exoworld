@@ -54,3 +54,4 @@ soepel in het buigen. Borduurbanden worden vóór het vallen vastgelegd en vouwe
 **Lessen (stof):** de broek van de MetaHuman als botser duwde de rok omhoog tot de taille (losse stukken/normalen):
 een gesloten gladde buis om de benen werkt. Zelfbotsing en een te zachte stof (12) gaven kreukels en een rok die
 opkroop; 60/60/30 met buigen 0,4 hangt goed.
+| v12 | **hoofddoek met stofsimulatie**: hoofd vast (boven 1,43 m), kap eerst 35 % wijder en dan laten vallen over een glad hulplichaam om romp en schouders, met zelfbotsing; mantel onder de kap verder uitgespaard (`v12_stof_blender.jpg`, `v12_stof.jpg`) | kap valt zacht met plooien over de schouders; **open:** één plekje opzij op de schouder waar de stof binnenstebuiten klapt (straaltest: binnenkant zichtbaar op z ~1,30), bovenstuk van de mantel nog glad/dik |

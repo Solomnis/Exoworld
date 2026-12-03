@@ -168,6 +168,8 @@ def bovenstuk(arm, shirt, offset=None, weg_extra=None, naam="Mantel_Boven"):
     for v in me.vertices:
         if v.co.z < SHELL_MIN_Z or v.co.z > NECK_MAX_Z:     # zoom onder de taille, kraag van de blouse weg
             weg.add(v.index)
+        elif P.get("hoofd") != "tulband" and STOF and v.co.z > 1.22 and abs(v.co.x) < 0.30:   # stof: kap valt lager
+            weg.add(v.index)
         elif P.get("hoofd") != "tulband" and v.co.z > 1.29 and abs(v.co.x) < 0.22:   # v05: onder de hoofddoek
             weg.add(v.index)
         elif weg_extra and weg_extra(v, o):
@@ -216,11 +218,11 @@ def bovenstuk(arm, shirt, offset=None, weg_extra=None, naam="Mantel_Boven"):
     return o
 
 
-def doorsnede(body, z, band=0.03):
+def doorsnede(body, z, band=0.03, xmax=0.24):
     """Breedte en diepte van romp/benen op hoogte z (armen niet meegeteld); body = broek (of een lijst meshes)."""
     xs, ys = [], []
     for v in body.data.vertices:
-        if abs(v.co.z - z) < band and abs(v.co.x) < 0.24:
+        if abs(v.co.z - z) < band and abs(v.co.x) < xmax:
             xs.append(v.co.x)
             ys.append(v.co.y)
     if not xs:
@@ -405,6 +407,8 @@ def hoofddoek(arm, face, shirt):
     marge = 0.018
     # v05: hals en schouders extra ruimte: het gezichtsmodel loopt door tot over de sleutelbeenderen en stak erdoor
     rij = [[x + marge + (0.022 * min(1.0, (1.42 - z) / 0.06) if z < 1.42 else 0.0) for x in row] for row, z in zip(r, zs)]
+    if STOF:                                          # kap wijder: de stofsimulatie laat hem over de schouders vallen
+        rij = [[x * (1.0 + 0.35 * max(0.0, (1.40 - z) / 0.11)) for x in row] for row, z in zip(rij, zs)]
     laatste = rij[-1]
     for k, z in enumerate(kruin):                         # koepel: kwartcirkel naar de top
         t = (z - 1.59) / (1.642 - 1.59)
@@ -758,12 +762,61 @@ def benen_hulp(arm, body):
     return o
 
 
-def laat_vallen(o, botsers, frames=120):
+def romp_hulp(arm, shirt, extra=()):
+    """Botslichaam voor de hoofddoek (stof): gladde gesloten buis om romp en schouders (1,05-1,40 m), doorsnede van de
+    blouse (armen niet) + 1 cm, bovenaan dicht (schoudervlak)."""
+    zs = [1.05 + 0.025 * k for k in range(15)]        # 1,05 .. 1,40
+    def straal(z, a):
+        cx, cy, rx, ry = doorsnede(shirt, z, band=0.02, xmax=0.24 if z < 1.22 else 0.30)   # schouders mee
+        # het gezichtsmodel loopt tot over de sleutelbeenderen en stak door de gevallen kap: ook die vorm meenemen
+        for p in extra:
+            if abs(p.z - z) < 0.02:
+                rx = max(rx, abs(p.x - cx))
+                ry = max(ry, abs(p.y - cy))
+        return cx + (rx + 0.012) * math.cos(a), cy + (ry + 0.012) * math.sin(a)
+    o = ring_mesh("RompHulp", arm, zs, 32, straal)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    for zz in (zs[0], zs[-1]):
+        bmesh.ops.contextual_create(bm, geom=[v for v in bm.verts if abs(v.co.z - zz) < 1e-4])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(o.data)
+    bm.free()
+    o.hide_render = True
+    return o
+
+
+def weg_van(o, punten, afstand):
+    """Na de stof: punten van o die dichter dan `afstand` bij een van `punten` liggen, recht naar buiten duwen (weg van
+    het dichtstbijzijnde punt), zodat niets erdoor steekt (gezichtsmodel bij de schouders)."""
+    from mathutils.kdtree import KDTree
+    if not punten:
+        return
+    kd = KDTree(len(punten))
+    for i, q in enumerate(punten):
+        kd.insert(q, i)
+    kd.balance()
+    n = 0
+    for v in o.data.vertices:
+        if v.co.z > 1.43:
+            continue
+        q, _, d = kd.find(v.co)
+        if d < afstand:
+            r = v.co - q
+            if r.length < 1e-6:
+                continue
+            v.co = q + r.normalized() * afstand
+            n += 1
+    print(f"WEG_VAN: {o.name}: {n} punten naar buiten")
+
+
+def laat_vallen(o, botsers, frames=120, vast_boven=None, zelf=False):
     """Stofsimulatie (Blender cloth, gratis): o hangt aan de bovenste 6 cm (vast), de rest valt onder de zwaartekracht
     langs de botsers (benen, heupen). Daarna de vorm van het laatste beeld vastzetten. Gewichten blijven per punt."""
     vast = o.vertex_groups.new(name="Vast")
     top = max(v.co.z for v in o.data.vertices)
-    vast.add([v.index for v in o.data.vertices if v.co.z > top - 0.06], 1.0, "REPLACE")
+    grens = top - 0.06 if vast_boven is None else vast_boven
+    vast.add([v.index for v in o.data.vertices if v.co.z > grens], 1.0, "REPLACE")
     for b in botsers:
         if not b.modifiers.get("Botsing"):
             c = b.modifiers.new("Botsing", "COLLISION")
@@ -780,7 +833,7 @@ def laat_vallen(o, botsers, frames=120):
     cs.air_damping = 1.5
     cs.vertex_group_mass = "Vast"
     m.collision_settings.distance_min = 0.006
-    m.collision_settings.use_self_collision = False   # proef 1: zelfbotsing gaf kreukels
+    m.collision_settings.use_self_collision = zelf    # rok: uit (gaf kreukels bij zachte stof); kap: aan (anders gaten)
     m.collision_settings.self_distance_min = 0.004
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = 1, frames
@@ -871,8 +924,19 @@ def main():
     if STOF:                                          # rok laten vallen langs benen en heupen (broek = vorm benen)
         laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body)])
     band = sjerp(arm, body, boven if BASIS != "ada" else None)   # zelfde vormbron als de rok (+ bovenstuk bij Taro)
-    doek = (tulband(arm, gezicht_punten()) if P.get("hoofd") == "tulband"
-            else hoofddoek(arm, gezicht_punten(), shirt))
+    gezicht = gezicht_punten()
+    doek = (tulband(arm, gezicht) if P.get("hoofd") == "tulband" else hoofddoek(arm, gezicht, shirt))
+    if STOF and P.get("hoofd") != "tulband":           # hoofd vast, kap valt over de schouders
+        laat_vallen(doek, [romp_hulp(arm, shirt)], frames=90, vast_boven=1.43, zelf=True)
+        weg_van(doek, [q for q in gezicht if q.z < 1.42], 0.014)   # gezichtsmodel loopt over de schouders door
+        # een kleine vouw opzij (z ~1,30) klapte binnenstebuiten (straaltest: binnenkant zichtbaar): kap licht strijken
+        bm = bmesh.new()
+        bm.from_mesh(doek.data)
+        kap = [v for v in bm.verts if v.co.z < 1.42 and not v.is_boundary]
+        for _ in range(5):
+            bmesh.ops.smooth_vert(bm, verts=kap, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        bm.to_mesh(doek.data)
+        bm.free()
     lijf = bovenstuk(arm, shirt, offset=0.016, weg_extra=lijfje_weg, naam="Lijfje") if P["lijfje"] else None
     for o in bpy.data.objects:
         o.select_set(False)
