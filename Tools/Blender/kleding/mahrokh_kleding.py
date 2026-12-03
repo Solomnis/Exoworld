@@ -101,6 +101,31 @@ def bovenstuk(arm, shirt):
     bm.from_mesh(me)
     bm.verts.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[bm.verts[i] for i in weg], context="VERTS")
+    # v03: knopen en zakken zijn losse eilandjes: weg; naden gladstrijken (randen houden hun vorm)
+    bm.verts.ensure_lookup_table()
+    gezien, eilanden = set(), []
+    for v in bm.verts:
+        if v.index in gezien:
+            continue
+        stapel, eiland = [v], []
+        gezien.add(v.index)
+        while stapel:
+            w = stapel.pop()
+            eiland.append(w)
+            for e in w.link_edges:
+                u = e.other_vert(w)
+                if u.index not in gezien:
+                    gezien.add(u.index)
+                    stapel.append(u)
+        eilanden.append(eiland)
+    def klein(e):                                     # knoop: kleiner dan 5 cm (panden van de blouse zijn ook eilanden)
+        lo = [min(v.co[i] for v in e) for i in range(3)]
+        hi = [max(v.co[i] for v in e) for i in range(3)]
+        return math.dist(lo, hi) < 0.05
+    bmesh.ops.delete(bm, geom=[v for e in eilanden if klein(e) for v in e], context="VERTS")
+    binnen = [v for v in bm.verts if not v.is_boundary]
+    for _ in range(30):
+        bmesh.ops.smooth_vert(bm, verts=binnen, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bm.normal_update()
     for v in bm.verts:
         v.co += v.normal * OFFSET
@@ -186,6 +211,150 @@ def rok(arm, body):
     return o
 
 
+def ring_mesh(naam, arm, rings, seg, straal, smooth=True):
+    """Buis van ringen: rings = lijst z-waarden, straal(z, a) -> (x, y). Normalen naar buiten."""
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new(UV)
+    grid = [[bm.verts.new((*straal(z, 2 * math.pi * i / seg), z)) for i in range(seg)] for z in rings]
+    for j in range(len(rings) - 1):
+        for i in range(seg):
+            k = (i + 1) % seg
+            f = bm.faces.new([grid[j][i], grid[j][k], grid[j + 1][k], grid[j + 1][i]])
+            f.smooth = smooth
+            for loop, (u, v) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                loop[uv].uv = (u / seg * 2.0, 1.0 - v / len(rings))
+    me = bpy.data.meshes.new(naam)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(naam, me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    return o
+
+
+def sjerp(arm, body):
+    """Witte sjerp om de taille (v03, conceptbeeld): dekt ook de overgang van bovenstuk naar rok."""
+    zs = [0.905 + 0.0125 * k for k in range(11)]
+
+    def straal(z, a):
+        cx, cy, rx, ry = doorsnede(body, min(z, 0.95))
+        return cx + (rx + 0.033) * math.cos(a), cy + (ry + 0.033) * math.sin(a)   # net over de rok (+0,025)
+    o = ring_mesh("Sjerp", arm, zs, 48, straal)
+    g1, g2 = o.vertex_groups.new(name="pelvis"), o.vertex_groups.new(name="spine_01")
+    for v in o.data.vertices:
+        t = min(1.0, max(0.0, (v.co.z - 0.90) / 0.12))
+        g1.add([v.index], 1.0 - t, "REPLACE")
+        g2.add([v.index], t, "REPLACE")
+    sol = o.modifiers.new("Dikte", "SOLIDIFY")
+    sol.thickness = 0.006
+    return o
+
+
+def gezicht_punten():
+    """Punten van Ada's gezicht (hoofd, hals) in wereldmaat; de objecten gaan daarna weg."""
+    voor = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=str(BODY.parent / "ada_face.fbx"))
+    nieuw = [o for o in bpy.data.objects if o not in voor]
+    bpy.context.view_layer.update()
+    pts = []
+    for o in nieuw:
+        if o.type == "MESH":
+            pts = [o.matrix_world @ v.co for v in o.data.vertices]
+    for o in nieuw:
+        bpy.data.objects.remove(o)
+    return pts
+
+
+def hoofddoek(arm, face, shirt):
+    """Witte hoofddoek (v03): sluit om het hoofd (per hoogte en richting de verste punt van het gezicht, gladgestreken,
+    + marge), ronde koepel boven de kruin, ovale gezichtsopening, valt over hals en schouders tot 1,29 m. Voor = -Y."""
+    seg, dz = 64, 0.0075
+    cx, cy = 0.0, -0.012
+    zs = [1.29 + dz * k for k in range(41)]               # 1,29 .. 1,59
+    kruin = [1.60, 1.612, 1.622, 1.630, 1.636, 1.640]     # koepel
+    raw = [[0.0] * seg for _ in zs]
+    for p in face:
+        if p.z < 1.28:
+            continue
+        a = math.atan2(p.y - cy, p.x - cx) % (2 * math.pi)
+        r = math.hypot(p.x - cx, p.y - cy)
+        jj = min(len(zs) - 1, max(0, int(round((min(p.z, 1.59) - 1.29) / dz))))
+        ii = int(round(a / (2 * math.pi) * seg)) % seg
+        raw[jj][ii] = max(raw[jj][ii], r)
+    sh = [v.co for v in shirt.data.vertices if v.co.z > 1.22 and abs(v.co.x) < 0.24]
+    for jj, z in enumerate(zs):                           # hals/schouders: over de blouse heen
+        if z < 1.40:
+            for ii in range(seg):
+                a = 2 * math.pi * ii / seg
+                ring = [math.hypot(q.x - cx, q.y - cy) for q in sh if abs(q.z - z) < 0.02 and
+                        abs((math.atan2(q.y - cy, q.x - cx) - a + math.pi) % (2 * math.pi) - math.pi) < 0.2]
+                if ring:
+                    raw[jj][ii] = max(raw[jj][ii], max(ring) + 0.02)
+    r = [[x for x in row] for row in raw]
+    for _ in range(14):                                   # gladstrijken (box 3x3), nooit binnen het hoofd
+        n = [[0.0] * seg for _ in zs]
+        for jj in range(len(zs)):
+            for ii in range(seg):
+                vals = [r[min(len(zs) - 1, max(0, jj + a))][(ii + b) % seg] for a in (-1, 0, 1) for b in (-1, 0, 1)]
+                n[jj][ii] = max(sum(vals) / 9.0, raw[jj][ii])
+        r = n
+    marge = 0.018
+    rij = [[x + marge for x in row] for row in r]
+    laatste = rij[-1]
+    for k, z in enumerate(kruin):                         # koepel: kwartcirkel naar de top
+        t = (z - 1.59) / (1.642 - 1.59)
+        rij.append([x * math.sqrt(max(0.02, 1.0 - t * t)) for x in laatste])
+    alle_z = zs + kruin
+
+    def straal(z, a):
+        jj = alle_z.index(z)
+        ii = int(round(a / (2 * math.pi) * seg)) % seg
+        return cx + rij[jj][ii] * math.cos(a), cy + rij[jj][ii] * math.sin(a)
+
+    o = ring_mesh("Hoofddoek", arm, alle_z, seg, straal)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    weg = []
+    for f in bm.faces:                                    # ovale gezichtsopening
+        c = f.calc_center_median()
+        a = math.degrees(math.atan2(c.y - cy, c.x - cx))
+        if ((a + 90) / 48) ** 2 + ((c.z - 1.505) / 0.088) ** 2 < 1.0:
+            weg.append(f)
+    bmesh.ops.delete(bm, geom=weg, context="FACES")
+    rand = [v for v in bm.verts if v.is_boundary and 1.40 < v.co.z < 1.60]
+    for _ in range(10):                                   # trapjes van de opening wegstrijken
+        bmesh.ops.smooth_vert(bm, verts=rand, factor=0.6, use_axis_x=True, use_axis_y=False, use_axis_z=True)
+    top = [v for v in bm.verts if v.co.z > 1.639]
+    if top:
+        bmesh.ops.contextual_create(bm, geom=top)
+    bm.normal_update()
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if f.normal.dot(Vector((c.x - cx, c.y - cy, (c.z - 1.50) * 0.5))) < 0:
+            f.normal_flip()
+        f.smooth = True
+    bm.to_mesh(o.data)
+    bm.free()
+    gs = {n: o.vertex_groups.new(name=n) for n in ("head", "neck_01", "spine_05", "clavicle_l", "clavicle_r")}
+    for v in o.data.vertices:
+        z, x = v.co.z, v.co.x
+        if z >= 1.47:
+            gs["head"].add([v.index], 1.0, "REPLACE")
+        elif z >= 1.39:
+            t = (z - 1.39) / 0.08
+            gs["head"].add([v.index], t, "REPLACE")
+            gs["neck_01"].add([v.index], 1.0 - t, "REPLACE")
+        else:
+            t = max(0.0, (z - 1.29) / 0.10)
+            side = min(1.0, abs(x) / 0.15) * 0.4
+            gs["neck_01"].add([v.index], t * (1.0 - side), "REPLACE")
+            gs["spine_05"].add([v.index], (1.0 - t) * (1.0 - side), "REPLACE")
+            gs["clavicle_l" if x > 0 else "clavicle_r"].add([v.index], side, "REPLACE")
+    sol = o.modifiers.new("Dikte", "SOLIDIFY")
+    sol.thickness = 0.004
+    return o
+
+
 def materiaal(objs, naam, rgb):
     m = bpy.data.materials.get(naam) or bpy.data.materials.new(naam)
     m.diffuse_color = (*rgb, 1.0)
@@ -194,35 +363,35 @@ def materiaal(objs, naam, rgb):
         o.data.materials.append(m)
 
 
-def export(arm, objs, naam):
-    for o in bpy.data.objects:
-        o.select_set(False)
-    arm.select_set(True)
-    for o in objs:
-        o.select_set(True)
+def export(arm, sets):
+    """sets = {fbx-naam: [objecten]}. Alles eenmaal naar centimeters (2026-12-03): met meters + schaal kreeg de root
+    in Unreal schaal 100 en kromp de kleding (leader pose kopieert de botten van het lichaam). Getallen in cm, het
+    armature-object op 0,01 (de exporter zet x100 op de Armature-knoop: samen schaal 1); Unreal importeert met 1."""
+    alle = [o for objs in sets.values() for o in objs]
+    for o in alle:
         m = o.modifiers.get("Armature") or o.modifiers.new("Armature", "ARMATURE")
         m.object = arm
-    bpy.context.view_layer.objects.active = arm
-    # in centimeters zetten (2026-12-03): met meters + schaal kreeg de root in Unreal schaal 100 en kromp de kleding
-    # (leader pose kopieert de botten van het lichaam). Getallen in cm, geen schaal in het bestand, Unreal schaal 1.
     arm.scale = (100.0, 100.0, 100.0)
     bpy.context.view_layer.update()
-    for o in [arm] + list(objs):
+    for o in [arm] + alle:
         for x in bpy.data.objects:
             x.select_set(False)
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    arm.scale = (0.01, 0.01, 0.01)                    # de exporter zet x100 op de Armature-knoop: samen schaal 1
+    arm.scale = (0.01, 0.01, 0.01)
     bpy.context.view_layer.update()
-    for o in [arm] + list(objs):
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = arm
-    bpy.ops.export_scene.fbx(filepath=str(OUT / f"{naam}.fbx"), use_selection=True, object_types={"ARMATURE", "MESH"},
-                             apply_scale_options="FBX_SCALE_NONE",
-                             add_leaf_bones=False, bake_anim=False,
-                             use_mesh_modifiers=True, mesh_smooth_type="FACE", use_armature_deform_only=False)
-    print(f"GEEXPORTEERD: {naam}.fbx")
+    for naam, objs in sets.items():
+        for x in bpy.data.objects:
+            x.select_set(False)
+        for o in [arm] + list(objs):
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = arm
+        bpy.ops.export_scene.fbx(filepath=str(OUT / f"{naam}.fbx"), use_selection=True,
+                                 object_types={"ARMATURE", "MESH"}, apply_scale_options="FBX_SCALE_NONE",
+                                 add_leaf_bones=False, bake_anim=False, use_mesh_modifiers=True,
+                                 mesh_smooth_type="FACE", use_armature_deform_only=False)
+        print(f"GEEXPORTEERD: {naam}.fbx")
 
 
 def main():
@@ -230,28 +399,34 @@ def main():
     body = meshes["f_med_nrw_slacks"]
     boven = bovenstuk(arm, meshes["f_med_nrw_shirt"])
     onder = rok(arm, body)
-    # samenvoegen tot één mesh (één onderdeel in de blueprint: Torso)
+    band = sjerp(arm, body)                           # zelfde vormbron als de rok, anders steekt de rok erdoor
+    doek = hoofddoek(arm, gezicht_punten(), meshes["f_med_nrw_shirt"])
     for o in bpy.data.objects:
         o.select_set(False)
-    for o in (boven, onder):
+    for o in (boven, onder, band, doek):
         bpy.context.view_layer.objects.active = o
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
-    boven.select_set(True)
-    onder.select_set(True)
+    materiaal([boven, onder], "MI_Mahrokh_Mantel", (0.20, 0.02, 0.018))
+    materiaal([band, doek], "MI_Mahrokh_Linnen", (0.78, 0.75, 0.66))
+    # mantel + sjerp = één mesh (blueprint-onderdeel Torso, twee materialen); hoofddoek apart (onderdeel Legs)
+    for o in (boven, onder, band):
+        o.select_set(True)
     bpy.context.view_layer.objects.active = boven
     bpy.ops.object.join()
     mantel = boven
     mantel.name = "SK_Mahrokh_Mantel"
-    materiaal([mantel], "MI_Mahrokh_Mantel", (0.45, 0.06, 0.05))
+    doek.name = "SK_Mahrokh_Hoofddoek"
     for m in meshes.values():
         m.hide_set(True)
-    export(arm, [mantel], "SK_Mahrokh_Mantel")
+    export(arm, {"SK_Mahrokh_Mantel": [mantel], "SK_Mahrokh_Hoofddoek": [doek]})
     BLEND.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
     zs = [v.co.z for v in mantel.data.vertices]
-    print(f"MANTEL: {len(mantel.data.vertices)} punten, z {min(zs):.2f}..{max(zs):.2f}, groepen {len(mantel.vertex_groups)}")
+    print(f"MANTEL: {len(mantel.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm, groepen {len(mantel.vertex_groups)}")
+    zs = [v.co.z for v in doek.data.vertices]
+    print(f"HOOFDDOEK: {len(doek.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm")
 
 
 main()

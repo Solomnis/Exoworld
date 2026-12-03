@@ -4,7 +4,7 @@
 
 1. Materiaal M_EW_Stof (kleur + ruwheid, voor skeletal meshes) en MI_Mahrokh_Mantel.
 2. SK_Mahrokh_Mantel importeren op het MetaHuman-skelet (oude FBX-importeur, schaal 100: Blender schrijft meters).
-3. BP_Mahrokh (kopie van BP_Ada, mahrokh_basis.py): Torso = mantel, Legs leeg (broek valt onder de mantel).
+3. BP_Mahrokh (kopie van BP_Ada, mahrokh_basis.py): Torso = mantel + sjerp, Legs = hoofddoek, haar (groom) uit.
 4. Uiterlijk "Mahrokh" op BP_ThirdPersonCharacter (en BP_EW_NPC als die een eigen lijst heeft), met dezelfde
    retarget-AnimBP als Ada (zelfde skelet). Bestaande nummers blijven gelijk.
 Logregels: [EW] mahrokh-kleding: ...
@@ -20,8 +20,12 @@ BP = "/Game/MetaHumans/Mahrokh/BP_Mahrokh"
 SKEL = "/Game/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel"
 STOF = "/Game/Exoworld/Shared/Materials/M_EW_Stof"
 CHAR_BPS = ["/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter", "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"]
-KLEDING = {"SK_Mahrokh_Mantel": ("Torso", "MI_Mahrokh_Mantel", (0.36, 0.035, 0.03), 0.85)}
-LEEG = ("Legs",)
+KLEDING = {"SK_Mahrokh_Mantel": "Torso",                 # mantel + sjerp (v03)
+           "SK_Mahrokh_Hoofddoek": "Legs"}              # v03: Legs was vrij (broek valt onder de mantel)
+MATS = {"MI_Mahrokh_Mantel": ((0.20, 0.02, 0.018), 0.85),   # meekraprood
+        "MI_Mahrokh_Linnen": ((0.78, 0.75, 0.66), 0.90)}    # ongebleekt wit linnen
+LEEG = ()
+GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
@@ -97,9 +101,12 @@ def import_mesh(name):
     return unreal.load_asset(f"{DEST}/{name}")
 
 
-def zet_materiaal(mesh, mi):
+def zet_materiaal(mesh, mis):
+    """Per slot het materiaal met dezelfde naam (Blender-materiaalnaam = slotnaam)."""
     mats = []
     for sm in mesh.get_editor_property("materials"):
+        slot = str(sm.get_editor_property("material_slot_name"))
+        mi = next((m for k, m in mis.items() if k in slot), next(iter(mis.values())))
         n = unreal.SkeletalMaterial()
         n.set_editor_property("material_interface", mi)
         n.set_editor_property("material_slot_name", sm.get_editor_property("material_slot_name"))
@@ -115,6 +122,11 @@ def blueprint(meshes):
         d = sdl.get_data(h)
         naam = str(sdl.get_variable_name(d))
         obj = sdl.get_object(d)
+        if naam in GEEN_GROOM and isinstance(obj, unreal.GroomComponent):
+            obj.set_editor_property("groom_asset", None)
+            obj.set_editor_property("binding_asset", None)
+            log(f"BP_Mahrokh: groom {naam} uit")
+            continue
         if not isinstance(obj, unreal.SkeletalMeshComponent):
             continue
         if naam in meshes:
@@ -157,14 +169,15 @@ def uiterlijk(bp):
 
 def main():
     parent = stof()
+    mis = {k: instance(k, parent, rgb, rough) for k, (rgb, rough) in MATS.items()}
     meshes = {}
-    for name, (slot, mi_name, rgb, rough) in KLEDING.items():
+    for name, slot in KLEDING.items():
         mesh = import_mesh(name)
         if not mesh:
             raise RuntimeError(f"{name}: import mislukt")
-        zet_materiaal(mesh, instance(mi_name, parent, rgb, rough))
+        zet_materiaal(mesh, mis)
         n = mesh.get_editor_property("skeleton")
-        log(f"{name}: {n.get_name() if n else None}, {len(mesh.get_editor_property('materials'))} slot(s)")
+        log(f"{name}: {n.get_name() if n else None}, slots {[str(m.get_editor_property('material_slot_name')) for m in mesh.get_editor_property('materials')]}")
         meshes[slot] = mesh
     uiterlijk(blueprint(meshes))
 

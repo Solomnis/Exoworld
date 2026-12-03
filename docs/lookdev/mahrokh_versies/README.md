@@ -22,3 +22,4 @@ verwering → beweging van de stof → haar/gezicht (48 jaar) → slotronde.
 Armature-knoop, kregen de botten in Unreal schaal 100; de kleding volgt het lichaam (leader pose) en kromp tot een
 draadje. Oplossing: root-bot toevoegen, getallen in cm, armature-object op 0,01 bij de export (exporter doet x100),
 importschaal 1, oude mesh eerst verwijderen. Controle: `bot_vergelijk` (zelfde plek, draaiing en schaal 1 als het lichaam).
+| v03 | **witte hoofddoek** (vorm uit Ada's gezicht per hoogte en richting, gladgestreken, ovale opening, valt over de schouders; onderdeel Legs, haar uit), **witte sjerp** om de taille (dekt het trapje), knopen van de blouse weg (eilandjes < 5 cm), naden gladgestreken, mantel dieper rood | lijkt nu op de 16e eeuw; maar de mantel is in de zon nog zalmrood, de sjerp te breed en stijf, de schouderkraag van de doek is een harde rand met een gaatje, en het gezicht is nog Ada's jonge gezicht (Mahrokh is 48) |

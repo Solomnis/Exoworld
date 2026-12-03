@@ -18,7 +18,8 @@ SRC, DST = "/Game/MetaHumans/Ada/BP_Ada", "/Game/MetaHumans/Mahrokh/BP_Mahrokh"
 C = "/Game/MetaHumans/Common/Female/Medium/NormalWeight"
 EXPORT = {"f_med_nrw_body": "/Game/MetaHumans/Ada/Body/f_med_nrw_body",
           "f_med_nrw_shirt": f"{C}/Tops/Shirt/f_med_nrw_top_shirt_nrm_Cinematic",
-          "f_med_nrw_slacks": f"{C}/Bottoms/Slacks/f_med_nrw_btm_slacks_nrm_Cinematic"}
+          "f_med_nrw_slacks": f"{C}/Bottoms/Slacks/f_med_nrw_btm_slacks_nrm_Cinematic",
+          "ada_face": "/Game/MetaHumans/Ada/Face/Ada_FaceMesh"}      # vorm van het hoofd voor de hoofddoek (v03)
 
 
 def log(m):
