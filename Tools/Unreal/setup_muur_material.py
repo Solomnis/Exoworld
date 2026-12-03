@@ -58,7 +58,9 @@ VLEK = (
     " float a = lerp(lerp(lerp(h000, h100, f.x), lerp(h010, h110, f.x), f.y),"
     "                lerp(lerp(h001, h101, f.x), lerp(h011, h111, f.x), f.y), f.z);"
     " float vuil = saturate(V);"
-    " return C * T * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil);")
+    # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
+    " float ao = lerp(1.0, saturate(A), 0.85);"
+    " return C * T * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * ao;")
 
 
 def log(m):
@@ -121,11 +123,15 @@ def maak_materiaal():
         mel.connect_material_expressions(cm, "", c, "S")
         mel.connect_material_expressions(tex[t], "", c, "T")
     mel.connect_material_expressions(ns, "", norm, "K")
-    vlek = custom(m, VLEK, ("C", "T", "P", "V"), f3, -600, -300)
+    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A"), f3, -600, -300)
     mel.connect_material_expressions(kleur, "", vlek, "C")
     mel.connect_material_expressions(tint, "", vlek, "T")
     mel.connect_material_expressions(wp, "", vlek, "P")
     mel.connect_material_expressions(vc, "R", vlek, "V")
+    ao_k = e(m, unreal.MaterialExpressionComponentMask, -800, 150)
+    ao_k.set_editor_property("r", True)
+    mel.connect_material_expressions(arm, "", ao_k, "")
+    mel.connect_material_expressions(ao_k, "", vlek, "A")
     ao = e(m, unreal.MaterialExpressionComponentMask, -600, 250)
     ao.set_editor_property("r", True)
     ruw = e(m, unreal.MaterialExpressionComponentMask, -600, 350)

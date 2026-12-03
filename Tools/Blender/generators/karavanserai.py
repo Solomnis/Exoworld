@@ -83,7 +83,11 @@ def spouts(a, ys, x_out, z):
 def muur(variant=""):
     a = pr.Asset(f"SM_Serai_Muur10{variant}")
     L, T = 10.0, 1.2
-    a.add(STEEN, box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 1.6))     # voet iets breder
+    # muren v05 (speeltest: overgang voet-muur te scherp): voet met een schuine bovenrand (waterlijst), 12 cm hoog
+    voet = box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 1.6)
+    bmesh.ops.bevel(voet, geom=[e for e in voet.edges if all(abs(v.co.z - 1.6) < 1e-4 and abs(abs(v.co.x) - (T / 2 + 0.05)) < 1e-4
+                                                          for v in e.verts)], offset=0.06, segments=1, affect="EDGES")
+    a.add(STEEN, voet)
     # v09: ondiepe blinde boognis in het midden van de buitenkant (ritme langs de lange muren)
     a.add(LEEM, cut(box(-T / 2, T / 2, -L / 2, L / 2, 1.6, 5.6), arch_cutter(2.2, 2.0, 4.2, -T / 2 - 0.1, -T / 2 + 0.2)))
     a.add(LEEM, box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2))           # borstwering aan de buitenkant

@@ -102,8 +102,14 @@ def main():
     mel.delete_all_material_expressions(mat)
 
     wp = expr(mat, unreal.MaterialExpressionWorldPosition, -1600, 0)
-    nrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -1600, 150)
+    vnrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -1700, 150)
     cam = expr(mat, unreal.MaterialExpressionCameraPositionWS, -1600, 300)
+    # muren v05 (speeltest: "vlakke bruine muur" bij het badhuis = steile terrasrand van het landschap): de
+    # vertexnormaal wordt over een smalle wand uitgesmeerd en bleef "vlak", dus geen rots en uitgerekt zand. Per pixel
+    # de echte stand van het vlak (uit de afgeleiden van de wereldpositie) en de steilste van de twee nemen.
+    nrm = custom(mat, "float3 f = normalize(cross(ddy(P), ddx(P))); if (f.z < 0) f = -f;"
+                      " return (f.z < V.z) ? f : normalize(V);",
+                 [("P", wp, ""), ("V", vnrm, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1600, 150)
     w = custom(mat, WEIGHTS, [("P", wp, ""), ("N", nrm, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT3, -1200, 0)
     cols, nors, roughs = [], [], []
     for i, layer in enumerate(ORDER):
