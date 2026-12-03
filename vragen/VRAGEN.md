@@ -93,7 +93,7 @@ de kloofbron), zodat Talora's watermeting niet naar de rovers wijst? *(advies: j
 Antwoord:
 
 ## Dieren
-**V14. Waar halen we de eerste dieren vandaan?** (roadmap 2.8: kameel, ezel/muildier, paard voor de rovers). Er zitten nog
+✅ **V14. Waar halen we de eerste dieren vandaan?** (roadmap 2.8: kameel, ezel/muildier, paard voor de rovers). Er zitten nog
 geen dieren in het project; ze hebben een skelet en loop-animaties nodig. Gevonden pakketten en licentie: `docs/research/karavaanland/DIEREN_BRONNEN.md
 antwoord: je mag gratis modellen downloaden van het internet deze ringen en aanpassen voor het spel
 
@@ -104,7 +104,7 @@ lijstje met geschikte gratis pakketten en lees de licenties. *(advies: A, eerst 
 Antwoord: *(deels, 2026-12-03 in de chat: je gaf zelf een paardenmodel voor Blender, "maak er meerdere soorten paarden
 van met verschillende huiden"; dat doe ik nu. Kameel en ezel/muildier: nog A, B of C?)*
 
-**V15. Waar komt het paardenmodel vandaan?** (2026-12-03)
+✅ **V15. Waar komt het paardenmodel vandaan?** (2026-12-03)
 Je hebt `horse+blendfile.zip` gedownload; ik ga het paard voor het spel ombouwen. Om het later te mogen uitbrengen moet
 ik weten **van welke site** het komt en **welke licentie** erbij hoort (bijv. CC0, CC-BY met naamsvermelding, of
 "alleen persoonlijk gebruik"). Schrijf de site en de licentie hieronder; dan zet ik de naamsvermelding in de credits.
