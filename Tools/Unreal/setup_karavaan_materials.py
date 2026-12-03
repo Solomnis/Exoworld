@@ -22,6 +22,8 @@ MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Stro": ("MI_Stro", (1.55, 1.2, 0.62))}                       # hooi in de dorpsstallen (2026-12-03)
 # eigen kleurtextuur (parameter "Kleur", zoals setup_church_furniture_materials.py)
 TEXTURES = {"MI_K_Rots": "/Game/Exoworld/Shared/Textures/Landscape_Karavaan/marble_cliff_01_diff_2k"}
+# textuurmaat in m (TegelX/Y van M_EW_Surface): rots groter, anders herhaalt het patroon zichtbaar op het rotsgraf (2026-12-03)
+TEGEL = {"MI_K_Rots": 3.5}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 
 
@@ -39,6 +41,9 @@ for name, (src, tint) in MATS.items():
     mel.set_material_instance_scalar_parameter_value(mi, "NatGlans", 0.0)
     mel.set_material_instance_static_switch_parameter_value(mi, "GebruikVerwering", False)
     mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*tint, 1.0))
+    if name in TEGEL:
+        mel.set_material_instance_scalar_parameter_value(mi, "TegelX", TEGEL[name])
+        mel.set_material_instance_scalar_parameter_value(mi, "TegelY", TEGEL[name])
     if name in TEXTURES:
         mel.set_material_instance_texture_parameter_value(mi, "Kleur", eal.load_asset(TEXTURES[name]))
     mel.update_material_instance(mi)
