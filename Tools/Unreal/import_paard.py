@@ -133,14 +133,19 @@ def main():
     if not isinstance(mesh, unreal.SkeletalMesh):
         log(f"FOUT: geen skeletmesh ({mesh})")
         return
-    mats = mesh.get_editor_property("materials")
     pick = {"horse_material": valk, "eyes": oog, "horse_hair": haar}            # Unreal maakt van spaties _
-    for sm in mats:
-        slot = str(sm.get_editor_property("material_slot_name"))
-        if slot in pick:
-            sm.set_editor_property("material_interface", pick[slot])
+    # nieuwe SkeletalMaterial-structs + modify(): de structs uit get_editor_property aanpassen werd niet bewaard
+    # (2026-12-03: paard bleef grijs met WorldGridMaterial)
+    mats = []
+    for old in mesh.get_editor_property("materials"):
+        slot = old.get_editor_property("material_slot_name")
+        sm = unreal.SkeletalMaterial()
+        sm.set_editor_property("material_interface", pick.get(str(slot)) or old.get_editor_property("material_interface"))
+        sm.set_editor_property("material_slot_name", slot)
+        mats.append(sm)
+    mesh.modify()
     mesh.set_editor_property("materials", mats)
-    eal.save_loaded_asset(mesh)
+    eal.save_loaded_asset(mesh, False)
     skel = mesh.get_editor_property("skeleton")
     b = mesh.get_bounds()
     log(f"SK_Paard: {len(mats)} vakken {[str(m.get_editor_property('material_slot_name')) for m in mats]}, "
