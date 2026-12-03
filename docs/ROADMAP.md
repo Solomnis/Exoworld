@@ -157,6 +157,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       5) bouwvarianten (Arabisch/steppe-paard slanker, werkpaard zwaarder) met vormsleutels; 6) animaties: stap, draf,
       staan/grazen (zelf in Blender op het Rigify-skelet). "MetaHuman-niveau" is voor dieren niet haalbaar zonder scans;
       doel: zo echt als dit model toelaat.*
+      *Stap 1 klaar: `Tools/Blender/animals/paard_spel.py` -> spelskelet (63 DEF-botten + root), ogen in het lijf, haar
+      weg, schoft 1,50 m (2,97 x 0,82 x 2,30 m), `SK_Paard.fbx`; nek/been gebogen in Blender: lijf buigt netjes mee
+      (`docs/lookdev/paard_skelet_test.jpg`). Volgende: importeren als skeletmesh in Unreal.*
 - [~] **2.9 Eigen economie:** voorraad, geld en oogsttijd per streek; oude saves blijven werken
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver
