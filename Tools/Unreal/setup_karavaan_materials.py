@@ -15,7 +15,7 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MATS = {"MI_K_Leem": ("MI_Leem", (1.0, 0.92, 0.82)),
         "MI_K_Kalksteen": ("MI_Zandsteen", (1.35, 1.2, 0.95)),
         "MI_K_Hout": ("MI_EikenbalkProp", (1.0, 1.0, 1.0)),
-        "MI_K_Baksteen": ("MI_Baksteen_Klein", (0.78, 0.68, 0.62)),  # badhuisgewelven; donkerder voor de herstelplekken (2026-12-03)
+        "MI_K_Baksteen": ("MI_Baksteen_Klein", (0.84, 0.70, 0.52)),  # badhuisgewelven; oker i.p.v. roze (2026-12-03: 's nachts mauve)
         "MI_K_Tentdoek": ("MI_Zeildoek", (0.07, 0.06, 0.055)),           # zwart geitenhaar (roverskamp)
         "MI_K_Kleed": ("MI_Kleed", (1.5, 0.62, 0.45)),                     # warm rood (2026-12-03: was grijs)
         "MI_K_Rots": ("MI_Zandsteen", (1.0, 1.0, 1.0)),

@@ -120,7 +120,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       kleedruimte nu warm, gloed van de stookplaats zichtbaar door de deur; warme ruimte nog grijsblauw (overdag wint het
       hemellicht). Later: stoom, belichting binnen nakijken. 2026-12-03: vijf olielampjes
       (SM_K_Olielamp, aardewerk + vlam + klein vuurlicht) op de banken (`badhuis_olielampjes_v1.jpg`); vlammetje nog
-      vaag (nagemeten: staat wel op de tuit, x 0,08-0,12 m; van boven niet te zien); ruimte 's nachts roze-paars.*
+      vaag (nagemeten: staat wel op de tuit, x 0,08-0,12 m; van boven niet te zien). Roze-paars 's nachts: lampen geler en
+      MI_K_Baksteen oker (0,84/0,70/0,52) -> 's nachts bruinbeige (`badhuis_kleur_v2.jpg`); overdag nog blauwig (hemellicht).*
 - [~] **2.5 Waterhut en water:** goten, waterkom en de waterbeheerder; het begin van Shekafs waterorde (fantasy)
       *v1 (2026-12-02): conceptbeeld (`concept/waterplaats_sdxl_1535.jpg`); `Tools/Blender/generators/waterplaats.py`:
       SM_Reservoir (rond, binnen 8 m, 2,5 m diep in een kuil in het land, trap tot in het water, lage baksteenkap met

@@ -18,9 +18,10 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 TAG = "EWKaravaanLicht"
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 # (naam, lokaal x, lokaal y, hoogte m, sterkte cd, bereik cm, kleur): badhuis lokaal (badhuis.py), yaw 0 = gebied-oost
-LIGHTS = [("Bad_Kleed", -4.0, 0.0, 2.2, 6.0, 700.0, (255, 196, 140)),
-          ("Bad_Warm", 3.2, 0.0, 2.4, 160.0, 700.0, (255, 170, 110)),
-          ("Bad_Warm_Vloer", 3.2, 0.0, 0.4, 80.0, 450.0, (255, 140, 70)),   # gloed van de verwarmde vloer (2026-12-03)
+# geler (2026-12-03): met het koele nachtfilter (EWNightCool) werd 255/170/110 roze-paars in de warme ruimte
+LIGHTS = [("Bad_Kleed", -4.0, 0.0, 2.2, 6.0, 700.0, (255, 205, 140)),
+          ("Bad_Warm", 3.2, 0.0, 2.4, 160.0, 700.0, (255, 192, 105)),
+          ("Bad_Warm_Vloer", 3.2, 0.0, 0.4, 80.0, 450.0, (255, 165, 70)),   # gloed van de verwarmde vloer (2026-12-03)
           ("Bad_Stook", 6.0, 0.0, 0.7, 60.0, 450.0, (255, 120, 50))]
 
 
