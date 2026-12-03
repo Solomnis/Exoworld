@@ -542,7 +542,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **S** *(2026-12-02, waterplaats 2.5)* **Rand van de kuil rond het reservoir** is een donkere naad (land 1 m
       raster). Een stenen kraag om de voet of een ring van aangestampte aarde; ook de hut kaal (dakbalken nauwelijks
       zichtbaar, geen dorpel of kruik). `docs/lookdev/waterplaats_v1.jpg`.
-- [ ] **S** *(2026-12-02, karavaanland)* **Grijze routestenen** van het blokmodel liggen nog overal; weg zodra de
+- [x] **S** *(2026-12-02, karavaanland; opgelost 2026-12-03: padmasker `build_karavaan_paden.py` -> aangestampte aarde in het grondmateriaal, 103 stenen weg met `--geenroutes`; `karavaan_paden_v1.jpg`)* **Grijze routestenen** van het blokmodel liggen nog overal; weg zodra de
       paden echt zijn (aangestampt pad in het grondmateriaal of een eigen laag).
 - [x] **M** *(2026-12-02, karavaankaart)* **Verre bergen als losse ring lukte niet.** **Opgelost met het plan hieronder:**
       landschap 4065 x 4065 m (zscale 400, bergen tot 937 m via `height_outside`), alle 17 landschapsdelen altijd geladen

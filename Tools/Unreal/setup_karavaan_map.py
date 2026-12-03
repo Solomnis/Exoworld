@@ -229,6 +229,8 @@ def main(argv):
         return alleen_goten()
     if "--dorp" in argv:
         return alleen_dorp()
+    if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
+        return vervang("Route_", lambda: [], "routestenen")
     if "--uitkijk" in argv:
         return vervang("Rovers_Uitkijk", uitkijk_kit, "uitkijk")
     if eal.does_asset_exist(MAP_PATH):
@@ -334,8 +336,9 @@ def main(argv):
             made.append(block(f"Rijk_Huis{i}", x, y, 16, 16, 5.5, 45, "Blokmodel/Rijk"))
             made.append(block(f"Rijk_Tuinmuur{i}", x + 12, y + 2, 8, 0.6, 2.2, 45, "Blokmodel/Rijk"))
 
-    # routes zichtbaar maken: platte stenen elke 12 m langs elke route (alleen blokmodel)
-    for name, pts, _ in ROUTES:
+    # routes zichtbaar maken: platte stenen elke 12 m langs elke route (alleen blokmodel). 2026-12-03: niet meer, de paden
+    # staan nu in het grondmateriaal (padmasker); --blokroutes zet ze terug om te testen
+    for name, pts, _ in (ROUTES if "--blokroutes" in argv else []):
         k = 0
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             L = math.hypot(x1 - x0, y1 - y0)

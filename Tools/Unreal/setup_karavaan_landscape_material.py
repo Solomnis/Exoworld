@@ -155,6 +155,22 @@ def main():
     base = mix(cols, "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, -400, 0)
     normal = mix(nors, "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, -400, 200)
     rough = mix(roughs, "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, -400, 400)
+    # paden (2026-12-03): aangestampte aarde langs de routes uit het plan (Tools/Terrain/build_karavaan_paden.py); donkerder,
+    # vlakker en wat gladder dan de droge grond. Alleen binnen het speelgebied (500 x 500 m), anders zou de textuur herhalen.
+    pad_png = REPO / "Art/Terrain/Karavaan_Gebied1/T_Karavaan_Paden.png"
+    if pad_png.exists():
+        pad_tex = import_texture(pad_png, "masks")
+        uvp = custom(mat, "return float2(P.x / 100.0 + 250.0, 250.0 - P.y / 100.0) / 500.0;", [("P", wp, "")],
+                     unreal.CustomMaterialOutputType.CMOT_FLOAT2, -400, 700)
+        ps = sampler(mat, pad_tex, uvp, -250, 700, unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+        padm = custom(mat, "return S * step(0.0, U.x) * step(U.x, 1.0) * step(0.0, U.y) * step(U.y, 1.0);",
+                      [("S", ps, "R"), ("U", uvp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -100, 700)
+        base = custom(mat, "return lerp(B, D * float3(0.62, 0.55, 0.48), M);", [("B", base, ""), ("D", cols[0], ""), ("M", padm, "")],
+                      unreal.CustomMaterialOutputType.CMOT_FLOAT3, 100, 0)
+        normal = custom(mat, "return normalize(lerp(N, float3(0, 0, 1), M * 0.6));", [("N", normal, ""), ("M", padm, "")],
+                        unreal.CustomMaterialOutputType.CMOT_FLOAT3, 100, 200)
+        rough = custom(mat, "return lerp(R, min(R, 0.8), M);", [("R", rough, ""), ("M", padm, "")],
+                       unreal.CustomMaterialOutputType.CMOT_FLOAT1, 100, 400)
     mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
