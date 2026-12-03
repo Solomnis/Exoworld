@@ -72,6 +72,9 @@ def sag_panel(p00, p10, p11, p01, sag, nu=12, nv=4, thick=0.04):
             q = [a[k] + (b[k] - a[k]) * v for k in range(3)]
             # tussen de palen (elke 1/2 van de lengte) en tussen nok en rand iets omlaag
             q[2] -= sag * abs(math.sin(math.pi * u * 2)) * math.sin(math.pi * v) + 0.5 * sag * math.sin(math.pi * v)
+            # ook langs de nok hangt het doek door tussen de palen (2026-12-03, verfijnen "doorhangen nauwelijks zichtbaar";
+            # zwarte tenten hebben een golvende daklijn)
+            q[2] -= 0.8 * sag * abs(math.sin(math.pi * u * 2)) * (1.0 - 0.7 * v)
             row.append(bm.verts.new(q))
         grid.append(row)
     for j in range(nv):
@@ -98,8 +101,8 @@ def tent():
     a = pr.Asset("SM_Tent_Zwart")
     X, Y, RIDGE, EAVE = 3.0, 2.0, 2.2, 1.1
     # dak: twee schuine vlakken van de nok (y 0) naar de rand (y +-2), iets doorhangend is later
-    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, Y, EAVE), (-X, Y, EAVE), 0.12))
-    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, -Y, EAVE + 0.15), (-X, -Y, EAVE + 0.15), 0.12))
+    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, Y, EAVE), (-X, Y, EAVE), 0.22))
+    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, -Y, EAVE + 0.15), (-X, -Y, EAVE + 0.15), 0.22))
     for cx in (-X, X):                                                                   # scheerlijnen met haringen
         for cy, cz in ((Y, EAVE), (-Y, EAVE + 0.15)):
             gx, gy = cx * 1.25, cy * 1.6
@@ -113,7 +116,7 @@ def tent():
         x = sx * X
         a.add(DOEK, quad([(x, -Y, 0.0), (x, Y, 0.0), (x, Y, EAVE), (x, -Y, EAVE + 0.15)]))
         a.add(DOEK, quad([(x, -Y, EAVE + 0.15), (x, Y, EAVE), (x, 0.0, RIDGE), (x, -0.01, RIDGE)]))
-    for px in (-2.6, 0.0, 2.6):                                                          # palen onder de nok
+    for px in (-2.95, 0.0, 2.95):                                                        # palen onder de pieken van de nok
         a.add(HOUT, cyl(px, 0.0, 0.05, 0.0, RIDGE))
     for px in (-2.8, 2.8):                                                               # voorpalen (open voorkant)
         a.add(HOUT, cyl(px, -Y, 0.04, 0.0, EAVE + 0.15))
@@ -124,7 +127,7 @@ def tent():
     a.ucx(box(-X - 0.05, -X + 0.05, -Y, Y, 0.0, EAVE))
     a.ucx(box(X - 0.05, X + 0.05, -Y, Y, 0.0, EAVE))
     a.ucx(box(-X, X, -Y, Y, EAVE + 0.15, RIDGE))
-    for px in (-2.6, 0.0, 2.6):
+    for px in (-2.95, 0.0, 2.95):
         a.ucx(box(px - 0.06, px + 0.06, -0.06, 0.06, 0.0, RIDGE))
     a.done()
 
