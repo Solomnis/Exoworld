@@ -7,5 +7,5 @@
   "Marktvrouw":    {"waar": "Appels", "item": "DA_Item_Appels", "prijs": 1},
   "Pottenbakker":  {"waar": "Kom",    "item": "DA_Item_Kom",    "prijs": 2},
   "Eierboerin":    {"waar": "Eieren", "item": "DA_Item_Eieren", "prijs": 1},
-  "Mahrokh":       {"waar": "Brood",  "item": "DA_Item_Brood",  "prijs": 1, "economie": "brood", "_streek": "karavaanland (2026-12-03): beheerster van De Drie Lantaarns verkoopt brood aan reizigers; prijs in shahi"}
+  "Mahrokh":       {"waar": "Nan",  "item": "DA_Item_Brood",  "prijs": 1, "economie": "brood", "_streek": "karavaanland (2026-12-03): beheerster van De Drie Lantaarns verkoopt nan (plat brood, Perzisch nan = brood ❓) aan reizigers; prijs in shahi; voorwerp nog DA_Item_Brood"}
 }
