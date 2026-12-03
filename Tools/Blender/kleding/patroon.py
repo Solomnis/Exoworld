@@ -69,6 +69,7 @@ class Paneel:
         self.punten = {}      # (i, j) -> globale puntindex
         self.uv = {}          # globale puntindex -> (u, v) in meter (patroonmaat)
         self.rand = set()     # globale puntindices op de rand van het stuk
+        self.gat_rand = set() # randpunten van een gat (gezichtsopening), zie gat_snap
         self.du = self.dv = 0.0
 
 
@@ -95,16 +96,19 @@ class Kledingstuk:
             uit += [x0 + (x1 - x0) * i / n for i in range(1, n + 1)]
         return uit
 
-    def paneel(self, naam, omtrek, plaats, gat=None, rand_vast=True, knopen_u=(), knopen_v=()):
+    def paneel(self, naam, omtrek, plaats, gat=None, rand_vast=True, knopen_u=(), knopen_v=(), knopen_omtrek=True,
+               gat_snap=None):
         """omtrek: lijst (u, v) in meter (veelhoek, met de klok mee of tegen); plaats(u, v) -> Vector (3D-start);
         gat(u, v) -> True voor vakjes die weg moeten (halsgat). knopen_u/v: extra netlijnen (naadeinden, halsgat);
-        de hoeken van de omtrek zijn altijd knopen. Net = regelmatig (~stap), rechthoeken passen precies."""
+        de hoeken van de omtrek zijn knopen (knopen_omtrek=False bij een omtrek met bogen: anders veel smalle vakjes).
+        gat_snap(u, v) -> (u, v) op de rand van het gat (bv. ovaal): randpunten van het gat komen daar precies op te
+        liggen (nette gezichtsopening) en staan in p.gat_rand. Net = regelmatig (~stap), rechthoeken passen precies."""
         p = Paneel(naam, len(self.panelen))
         self.panelen.append(p)
         us = [q[0] for q in omtrek]
         vs = [q[1] for q in omtrek]
-        U = self._lijnen(min(us), max(us), list(us) + list(knopen_u))
-        V = self._lijnen(min(vs), max(vs), list(vs) + list(knopen_v))
+        U = self._lijnen(min(us), max(us), (list(us) if knopen_omtrek else []) + list(knopen_u))
+        V = self._lijnen(min(vs), max(vs), (list(vs) if knopen_omtrek else []) + list(knopen_v))
         nu, nv = len(U) - 1, len(V) - 1
         du, dv = (U[-1] - U[0]) / nu, (V[-1] - V[0]) / nv
         p.du, p.dv = du, dv
@@ -122,11 +126,14 @@ class Kledingstuk:
         for (i, j), n in sorted(tel.items(), key=lambda kv: (kv[0][1], kv[0][0])):
             u, v = U[i], V[j]
             op_rand = n < 4
+            idx = len(self.co)
             if op_rand and rand_vast:               # schuine randen netjes op de omtrek leggen (rechthoek: geen effect)
                 q, d = _dichtst_op_rand((u, v), omtrek)
                 if d < 0.75 * max(du, dv):
                     u, v = q
-            idx = len(self.co)
+                elif gat_snap:                      # niet op de omtrek: rand van het gat
+                    u, v = gat_snap(u, v)
+                    p.gat_rand.add(idx)
             self.co.append(Vector(plaats(u, v)))
             self.plat.append((u, v))
             p.punten[(i, j)] = idx
@@ -136,6 +143,30 @@ class Kledingstuk:
         for (i, j) in sorted(cellen, key=lambda c: (c[1], c[0])):
             q = [p.punten[k] for k in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
             self.vlakken.append((q, p.nr))
+        return p
+
+    def paneel_pool(self, naam, r0, r1, hoek, plaats, n_hoek, n_r):
+        """Cirkelsegment (straal r0..r1, `hoek` rad, midden langs +v) als poolnet: n_r ringen x n_hoek vakjes; bogen en
+        zijranden liggen exact op de omtrek (nette zoom). u = r sin(psi), v = r cos(psi)."""
+        p = Paneel(naam, len(self.panelen))
+        self.panelen.append(p)
+        for j in range(n_r + 1):
+            r = r0 + (r1 - r0) * j / n_r
+            for i in range(n_hoek + 1):
+                psi = -hoek / 2 + hoek * i / n_hoek
+                u, v = r * math.sin(psi), r * math.cos(psi)
+                idx = len(self.co)
+                self.co.append(Vector(plaats(u, v)))
+                self.plat.append((u, v))
+                p.punten[(i, j)] = idx
+                p.uv[idx] = (u, v)
+                if i in (0, n_hoek) or j in (0, n_r):
+                    p.rand.add(idx)
+        for j in range(n_r):
+            for i in range(n_hoek):
+                self.vlakken.append(([p.punten[(i, j)], p.punten[(i + 1, j)], p.punten[(i + 1, j + 1)],
+                                      p.punten[(i, j + 1)]], p.nr))
+        p.du = p.dv = min((r1 - r0) / n_r, hoek * r0 / n_hoek)
         return p
 
     def rand(self, p, a, b, tol=None):
@@ -157,7 +188,10 @@ class Kledingstuk:
         """Naad tussen rand seg_a van stuk pa en rand seg_b van stuk pb (beide (begin, eind) in patroonmaat, zelfde
         richting langs de naad). Ongelijke aantallen: elk punt aan het punt van de andere kant met de dichtstbijzijnde
         relatieve positie (beide kanten), zodat geen punt los blijft."""
-        ra, rb = self.rand(pa, *seg_a), self.rand(pb, *seg_b)
+        return self.naai_lijst(self.rand(pa, *seg_a), self.rand(pb, *seg_b), naam)
+
+    def naai_lijst(self, ra, rb, naam=None):
+        """Naad tussen twee lijsten (t, puntindex), t = 0..1 langs de naad (ook voor gebogen randen)."""
         assert ra and rb, f"lege naad {naam}: {len(ra)} / {len(rb)} punten"
         paren = set()
         if len(ra) == len(rb):
@@ -412,7 +446,7 @@ def binnen_botser(pos, botser, marge=0.001):
 
 
 def simuleer(o, botser, paren, naai_beelden=25, val_beelden=95, stof="linnen", zelf=True, krimp_groep=None,
-             krimp=0.0, zoom=None, extra_botsers=(), meet_elke=10, kwaliteit=12, naden=None):
+             krimp=0.0, zoom=None, extra_botsers=(), meet_elke=10, kwaliteit=12, naden=None, vast=None):
     """Naaien zonder zwaartekracht (beeld 1..naai_beelden), dan zwaartekracht aan en laten vallen; geen pinnen.
     Rustvorm = vormsleutel "Patroon". Meet onderweg het grootste naadgat, de zoomhoogte en de rek; past de stof toe
     op het laatste beeld. zoom = lijst puntindices (onderrand). Geeft een logboek (dict) terug."""
@@ -436,6 +470,8 @@ def simuleer(o, botser, paren, naai_beelden=25, val_beelden=95, stof="linnen", z
     s.use_sewing_springs = True
     s.sewing_force_max = 0.0                         # 0 = geen limiet
     s.rest_shape_key = o.data.shape_keys.key_blocks["Patroon"]
+    if vast:                                         # vastgespeld (bv. rand van de gezichtsopening): blijft op de start
+        s.vertex_group_mass = vast
     if krimp_groep:                                  # taille/sjerp: stof in een band laten krimpen (koord)
         s.vertex_group_shrink = krimp_groep
         s.shrink_min = 0.0
@@ -728,13 +764,15 @@ def _hoofdgroep(o, v):
     return best
 
 
-def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022):
+def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None):
     """Eén gesloten, glad botslichaam voor romp + armen van het MetaHuman-lichaam (Ada/Mahrokh): romp per hoogte en
     richting uit de blouse (alleen romppunten), onder de 0,95 m de broek + `rok` (de rok zit daar), armen als capsules
     langs de botten (straal uit de mouwen van de blouse), hals als capsule; alles `krimp` naar binnen."""
     torso, armpts = [], []
     for v in shirt.data.vertices:
         (armpts if _hoofdgroep(shirt, v).startswith(ARMGROEPEN) else torso).append(v.co.copy())
+    if zmap:                                         # Taro: boorden van de hoodie hebben romp-gewichten en maakten
+        torso = [p for p in torso if abs(p.x) < 0.27]   # vliezen van de taille naar de polsen (stof bleef haken)
     broek = [v.co.copy() for v in slacks.data.vertices if abs(v.co.x) < 0.24]
     seg = 32
     ringen = []
@@ -770,6 +808,9 @@ def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022):
     assen = {}
     for side, sx in (("l", 1), ("r", -1)):
         S, E, W = (mw @ arm.data.bones[f"{b}_{side}"].head_local for b in ("upperarm", "lowerarm", "hand"))
+        if zmap:                                              # mannen (Taro): botten naar vrouwenmaat, zoals de vormen
+            for q in (S, E, W):
+                q.z = zmap(q.z)
         assen[sx] = As([S, E, W])
         for A, B in ((S, E), (E, W)):
             d = (B - A).normalized()
@@ -791,14 +832,15 @@ def maat_mahrokh_b():
                 hals_achter=0.025, gusset=0.09, taille=(0.12, 0.19), taille_krimp=0.22)
 
 
-def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam="Tuniek"):
+def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam="Tuniek", zmap=None, romp=None,
+                      oksel_x=0.20, mouw_straal=0.105):
     """Genaaide T-tuniek (voor, achter, 2 mouwen, 2 gussets) om het MetaHuman-lichaam, gevallen en samengevoegd.
-    Geeft (tuniek, botslichaam, log)."""
-    botser, assen = mahrokh_botslichaam(arm, shirt, slacks)
+    zmap/romp/oksel_x/mouw_straal: voor mannen (Taro, in vrouwenmaat gerekend). Geeft (tuniek, botslichaam, log)."""
+    botser, assen = mahrokh_botslichaam(arm, shirt, slacks, zmap=zmap)
     armen = dict(assen)
-    armen["mouw_s0"], armen["mouw_straal"] = 0.10, 0.105
-    armen["oksel"] = {sx: (sx * 0.20, -0.02, 1.03) for sx in (1, -1)}
-    romp = dict(cx=0.0, cy=-0.02, a=0.215, b=0.25, zoom_z=0.80)
+    armen["mouw_s0"], armen["mouw_straal"] = 0.10, mouw_straal
+    armen["oksel"] = {sx: (sx * oksel_x, -0.02, 1.03) for sx in (1, -1)}
+    romp = romp or dict(cx=0.0, cy=-0.02, a=0.215, b=0.25, zoom_z=0.80)
     maat = maat or maat_mahrokh_b()
     k, o, zoom = t_tuniek(naam, maat, romp, armen)
     # sjerp: de stof in een band op taillehoogte laten krimpen (koord); daarboven bloest de stof vanzelf
@@ -904,6 +946,274 @@ def proef_b(uit):
     kl = {o: (0.55, 0.12, 0.10), body: (0.80, 0.66, 0.58), slacks: (0.4, 0.4, 0.42)}
     for r in ("voor", "zij", "schuin"):
         render([o, body, slacks], Path(uit) / f"patroon_B_{r}_lichaam.png", kl, r, (0, 0, 1.0), 1.3)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# hoofddoek (vrouwen): kap + schoudercape als patroon (2026-12-03, ronde 2)
+# ---------------------------------------------------------------------------------------------------------------
+STOF_DOEK = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.7, air=1.0)    # linnen, net 1,6 cm (0,18/0,45 verfrommelde, 0,06/1,2 stond als karton)
+
+
+def hoofdveld(face, cx=0.0, cy=-0.012, z0=1.24, z1=1.56, dz=0.0075, seg=64, glad=10):
+    """Vorm van hoofd en hals (vrouwenmaat) als straal per hoogte en richting, uit de punten van het gezichtsmodel
+    (gladgestreken, nooit binnen het hoofd). Boven z1 een koepel tot `kruin`. Geeft R(z, a, kruin=1.60) in meter;
+    a = hoek atan2(y - cy, x - cx) (voor = -pi/2, links/+x = 0)."""
+    nz = int(round((z1 - z0) / dz)) + 1
+    raw = [[0.0] * seg for _ in range(nz)]
+    for p in face:
+        j = int(round((p.z - z0) / dz))
+        if 0 <= j < nz:
+            i = int(round((math.atan2(p.y - cy, p.x - cx) % (2 * math.pi)) / (2 * math.pi) * seg)) % seg
+            raw[j][i] = max(raw[j][i], math.hypot(p.x - cx, p.y - cy))
+    for row in raw:                                  # lege vakjes vullen met de buren
+        for _ in range(seg):
+            if all(row):
+                break
+            row[:] = [x if x > 0 else max(row[i - 1], row[(i + 1) % seg]) for i, x in enumerate(row)]
+    r = [row[:] for row in raw]
+    for _ in range(glad):
+        r = [[max(sum(r[min(nz - 1, max(0, j + a))][(i + b) % seg] for a in (-1, 0, 1) for b in (-1, 0, 1)) / 9.0,
+                  raw[j][i]) for i in range(seg)] for j in range(nz)]
+
+    def R(z, a, kruin=1.60):
+        if z > z1:
+            t = min(1.0, (z - z1) / (kruin - z1))
+            return R(z1, a) * math.sqrt(max(0.0, 1.0 - t * t))
+        fj = (max(z, z0) - z0) / dz
+        j0 = min(nz - 2, int(fj))
+        wj = min(1.0, fj - j0)
+        fi = (a % (2 * math.pi)) / (2 * math.pi) * seg
+        i0 = int(fi) % seg
+        wi = fi - int(fi)
+        i1 = (i0 + 1) % seg
+        lo = r[j0][i0] * (1 - wi) + r[j0][i1] * wi
+        hi = r[j0 + 1][i0] * (1 - wi) + r[j0 + 1][i1] * wi
+        return lo * (1 - wj) + hi * wj
+    R.cx, R.cy = cx, cy
+    return R
+
+
+def hoofd_botslichaam(R, z0=1.26, extra=0.010, kruin=1.61, seg=48):
+    """Gesloten glad botslichaam voor hoofd en hals (+ `extra` voor het haar onder de doek), koepel tot `kruin`."""
+    ringen = []
+    z = z0
+    while z < kruin - 0.004:
+        ringen.append((z, [(R.cx + (R(z, a, kruin) + extra) * math.cos(a), R.cy + (R(z, a, kruin) + extra) * math.sin(a))
+                           for a in (2 * math.pi * i / seg for i in range(seg))]))
+        z += 0.0075 if z < 1.57 else 0.004
+    o = botslichaam("HoofdBotser", ringen, (), voxel=0.005, glad=4, krimp=0.0)
+    o.hide_render = True
+    return o
+
+
+def samen_botslichaam(naam, objs, voxel=0.006, glad=3, max_vlakken=40000):
+    """Eén gesloten botslichaam uit meerdere gesloten vormen (kopieën, samengevoegd, voxel-remesh = vereniging)."""
+    kopie = []
+    for o in objs:
+        c = o.copy()
+        c.data = o.data.copy()
+        c.parent = None
+        c.matrix_world = o.matrix_world.copy()
+        bpy.context.collection.objects.link(c)
+        for m in list(c.modifiers):
+            if m.type not in ("SOLIDIFY",):
+                c.modifiers.remove(m)
+        bpy.context.view_layer.objects.active = c
+        for x in bpy.context.view_layer.objects:
+            x.select_set(x == c)
+        for m in list(c.modifiers):
+            bpy.ops.object.modifier_apply(modifier=m.name)
+        kopie.append(c)
+    for x in bpy.context.view_layer.objects:
+        x.select_set(x in kopie)
+    bpy.context.view_layer.objects.active = kopie[0]
+    bpy.ops.object.join()
+    o = kopie[0]
+    o.name = naam
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    r = o.modifiers.new("Voxel", "REMESH")
+    r.mode, r.voxel_size, r.adaptivity = "VOXEL", voxel, 0.0
+    sm = o.modifiers.new("Glad", "SMOOTH")
+    sm.factor, sm.iterations = 0.5, glad
+    for m in list(o.modifiers):
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    if len(o.data.polygons) > max_vlakken:
+        dm = o.modifiers.new("Dun", "DECIMATE")
+        dm.ratio = max_vlakken / len(o.data.polygons)
+        bpy.ops.object.modifier_apply(modifier="Dun")
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(o.data)
+    bm.free()
+    for p in o.data.polygons:
+        p.use_smooth = True
+    o.modifiers.new("Botsing", "COLLISION")
+    c = o.collision
+    c.thickness_outer, c.thickness_inner, c.cloth_friction, c.damping = 0.004, 0.02, 6.0, 0.1
+    o.hide_render = True
+    print(f"BOTSLICHAAM {naam}: {len(o.data.vertices)} punten, open randen {_open_randen(o)}")
+    return o
+
+
+def _spiegel_paren(p, kies, tol=1e-4):
+    """Naadparen tussen randpunten (u, v) en hun spiegelbeeld (-u, v) van hetzelfde stuk (symmetrisch net)."""
+    rand = [(i, p.uv[i]) for i in p.rand if i not in p.gat_rand]
+    paren = []
+    for i, (u, v) in rand:
+        if u > tol and kies(u, v):
+            j, d = min(((j, math.hypot(uu + u, vv - v)) for j, (uu, vv) in rand), key=lambda x: x[1])
+            if d < tol * 10:
+                paren.append((i, j))
+    return paren
+
+
+def maat_hoofddoek():
+    """Hoofddoek (maqna'a-achtig): kap om het hoofd met ovale gezichtsopening, naad over de kruin en achter langs,
+    en een ronde schoudercape (hele cirkel, rond halsgat) aan de onderrand van de kap; kin bedekt; ovaal
+    van de haarlijn (1,565 m) tot onder de lip (1,405 m)."""
+    return dict(omtrek=0.64, kap_hoog=0.265, z_onder=1.385, ovaal_z=1.485, ovaal_hoek=48.0, ovaal_hoog=0.08,
+                hoek_rond=0.09, cape=0.22, cape_hoek=240.0, marge=0.02, stap=0.016)
+
+
+def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=None):
+    """Hoofddoek als genaaid kledingstuk: kap (rechthoek; bovenrand en achterrand met zichzelf gespiegeld genaaid =
+    naad over de kruin en midden achter; ovaal gat = gezichtsopening, rand vastgespeld op een ovaal om het gezicht)
+    + cape (hele cirkel, halsgat aan de onderrand van de kap). Botst met hoofd/hals en met de
+    gevallen tuniek. Start: kap als koker om het hoofd (boven open, de kruinnaad trekt hem dicht), cape plat
+    boven de schouders. Geeft (doek, botslichaam, log); vrouwenmaat (z)."""
+    from mathutils.kdtree import KDTree
+    m = dict(maat_hoofddoek(), **(maat or {}))
+    C, Hb, zb, rr = m["omtrek"], m["kap_hoog"], m["z_onder"], m["hoek_rond"]
+    hw = m["ovaal_hoek"] / 360.0 * C
+    hh = m["ovaal_hoog"]
+    vc = m["ovaal_z"] - zb
+    R = hoofdveld(face)
+    cx, cy = R.cx, R.cy
+    hoofd = hoofd_botslichaam(R)
+    # één gesloten botslichaam: hoofd/hals + lijf (botslichaam van de tuniek) + de tuniek zelf 3 cm naar binnen dik
+    # (proef 1: met de open tuniek als botser schoof de cape onder de halsrand van de tuniek, rek 650 %)
+    dik = tuniek.copy()
+    dik.data = tuniek.data.copy()
+    dik.modifiers.clear()
+    bpy.context.collection.objects.link(dik)
+    sd = dik.modifiers.new("Dik", "SOLIDIFY")
+    sd.thickness, sd.offset, sd.use_rim = 0.03, -1.0, True
+    botser = samen_botslichaam("DoekBotser", [hoofd, dik] + ([lijf] if lijf else []))
+    for x in (hoofd, dik):
+        bpy.data.objects.remove(x)
+    # hoogte van de tuniek per (x, y): de cape start altijd 3 cm erboven
+    mw = tuniek.matrix_world
+    tp = [mw @ v.co for v in tuniek.data.vertices]
+    kd = KDTree(len(tp))
+    for i, q in enumerate(tp):
+        kd.insert((q.x, q.y, 0.0), i)
+    kd.balance()
+
+    def tuniek_z(x, y):
+        return max((tp[i].z for _, i, _ in kd.find_range((x, y, 0.0), 0.045)), default=-1.0)
+
+    def r_kap(z, a):                                  # hals: minstens de omtrek van de kap; boven het ovaal: koepel
+        if z > m["ovaal_z"] + hh:                     # (proef 5: als rechte koker 7 cm boven het hoofd -> vouw voorhoofd)
+            return max(R(z, a, kruin=1.645) + m["marge"], 0.05)
+        return max(R(min(z, 1.56), a) + m["marge"], C / (2 * math.pi) if z < 1.42 else 0.0)
+
+    def plaats_kap(u, v):
+        a = -math.pi / 2 + 2 * math.pi * u / C
+        z = zb + v
+        r = r_kap(z, a)
+        return Vector((cx + r * math.cos(a), cy + r * math.sin(a), z))
+
+    k = Kledingstuk(naam, m["stap"])
+    hoek = []
+    for sx in (1, -1):                                # afgeronde hoeken boven-achter (geen punt achter op het hoofd)
+        c = (sx * (C / 2 - rr), Hb - rr)
+        hoek.append([(c[0] + sx * rr * math.cos(t), c[1] + rr * math.sin(t))
+                     for t in (math.pi / 2 * q / 8 for q in range(9))])
+    omtrek = [(-C / 2, 0.0), (C / 2, 0.0)] + hoek[0] + hoek[1][::-1]
+    ovaal = lambda u, v: (u / hw) ** 2 + ((v - vc) / hh) ** 2
+
+    def op_ovaal(u, v):
+        s = math.sqrt(max(1e-9, ovaal(u, v)))
+        return u / s, vc + (v - vc) / s
+    kap = k.paneel("kap", omtrek, plaats_kap, gat=lambda u, v: ovaal(u, v) < 1.0, knopen_omtrek=False,
+                   knopen_u=(-hw, 0.0, hw), knopen_v=(vc - hh, vc + hh), gat_snap=op_ovaal)
+    # cape: cirkelsegment (cape_hoek graden), opening achter = naad. Proef 3 (hele cirkel, plat gestart): stond als
+    # een stijve kraag; proef 2 (270 graden, samengedrukte kegel): verfrommeld. Nu: isometrische kegel (precies het
+    # platte patroon opgerold), buiten de kap en zo hoog dat hij vrij boven de schouders start; de naad trekt hem omlaag.
+    Th = math.radians(m["cape_hoek"])
+    ri, ro = C / Th, C / Th + m["cape"]
+    kc = Th / (2 * math.pi)
+    hel = math.sqrt(max(0.0, 1.0 - kc * kc))
+    boog = lambda r_, n=48: [(r_ * math.sin(t), r_ * math.cos(t)) for t in (-Th / 2 + Th * q / n for q in range(n + 1))]
+    ruim = 0.035                                      # start buiten de kap
+    proef = []
+    for q in range(48):
+        a_ = -math.pi / 2 + 2 * math.pi * q / 48
+        for d in (0.0, 0.04, 0.08, 0.12, 0.16, 0.22):
+            r = r_kap(zb, a_) + ruim + kc * d
+            proef.append(tuniek_z(cx + r * math.cos(a_), cy + r * math.sin(a_)) + 0.035 + hel * d)
+    z_cape = max(zb + 0.02, max(proef))
+
+    def plaats_cape(u, v):
+        rho, psi = math.hypot(u, v), math.atan2(u, v)
+        a = -math.pi / 2 + psi / kc
+        r = r_kap(zb, a) + ruim + kc * (rho - ri)
+        return Vector((cx + r * math.cos(a), cy + r * math.sin(a), z_cape - hel * (rho - ri)))
+    # poolnet (exacte bogen en rechte zijranden; een recht net op een boog gaf een zoom met tandjes)
+    n_r = max(2, round(m["cape"] / m["stap"]))
+    n_h = 2 * round(Th * (ri + ro) / 2 / m["stap"] / 2)
+    cape = k.paneel_pool("cape", ri, ro, Th, plaats_cape, n_h, n_r)
+    # naden
+    k.paren += (kn := _spiegel_paren(kap, lambda u, v: v > 1e-4 or u > C / 2 - 1e-4))
+    k.naden["kruin_rug"] = kn
+    tol = 0.3 * m["stap"]
+
+    def op_zijrand(u, v):
+        return abs(abs(math.atan2(u, v)) - Th / 2) * math.hypot(u, v) < tol
+    k.paren += (cn := _spiegel_paren(cape, op_zijrand))
+    k.naden["cape_rug"] = cn
+    onder = sorted(((kap.uv[i][0] + C / 2) / C, i) for i in kap.rand if kap.uv[i][1] < 1e-4)
+    binnen = sorted(((math.atan2(*cape.uv[i]) + Th / 2) / Th, i) for i in cape.rand
+                    if math.hypot(*cape.uv[i]) < ri + tol)
+    k.naai_lijst(onder, binnen, "kap_cape")
+    o = k.bouw()
+    g = o.vertex_groups.new(name="Vast")
+    g.add(sorted(kap.gat_rand), 1.0, "REPLACE")
+    # tweede rij om de opening half vast (nette, vlakke rand; proef 3: de rand boven het voorhoofd klapte om)
+    bm_rand = set()
+    for f, _ in k.vlakken:
+        if any(i in kap.gat_rand for i in f):
+            bm_rand.update(i for i in f if i not in kap.gat_rand)
+    g.add(sorted(bm_rand), 1.0, "REPLACE")
+    zoom = [i for i in cape.rand if math.hypot(*cape.uv[i]) > ro - tol]
+    print(f"HOOFDDOEK patroon: kap {len(kap.punten)} punten (gezichtsrand {len(kap.gat_rand)} vast), cape "
+          f"{len(cape.punten)} (start z {z_cape:.3f}), naden kruin/rug {len(kn)}, cape-rug {len(cn)}, kap-cape {len(k.naden['kap_cape'])}")
+    log = simuleer(o, botser, k.paren, zoom=zoom, stof=STOF_DOEK, naden=k.naden, vast="Vast", naai_beelden=15,
+                   val_beelden=105)
+    log["gat_samen"] = naden_dicht(o, k.paren)
+    o.vertex_groups.remove(o.vertex_groups["Vast"])
+    pos = [v.co.copy() for v in o.data.vertices]
+    log["binnen_tuniek"] = binnen_schil(pos, tuniek)
+    log["binnen_hoofd"] = binnen_botser(pos, botser)
+    print(f"HOOFDDOEK klaar: naadgat {log['naadgat'] * 100:.2f} cm (na samenvoegen {log['gat_samen'] * 100:.2f} cm "
+          f"voor), binnen hoofd {log['binnen_hoofd']}, onder de tuniek {log['binnen_tuniek']}, zoom "
+          f"{log['zoom_start']:.3f} -> {log['zoom_eind']:.3f} m (laatste 20 beelden {log['zoom_laatste20'] * 100:+.1f} cm),"
+          f" {len(o.data.vertices)} punten")
+    return o, botser, log
+
+
+def binnen_schil(pos, schil, diep=0.025):
+    """Aantal punten aan de binnenkant van een open schil (tuniek, zonder modifiers), hoogstens `diep` eronder."""
+    me = schil.data
+    mw = schil.matrix_world
+    bvh = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    n = 0
+    for p in pos:
+        loc, nor, _, d = bvh.find_nearest(p)
+        if loc is not None and d < diep and (p - loc).dot(nor) < -0.001:
+            n += 1
+    return n
 
 
 if __name__ == "__main__":

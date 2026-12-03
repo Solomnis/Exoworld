@@ -244,3 +244,12 @@ botslichaam, rek max 22 % (oksel), zoom 0,80 -> 0,854 m en stil in de laatste 20
   wordt dan om alleen de panden gemeten (met de mouwen erbij werd hij een brede schijf).
 - Normalen na het samenvoegen gelijk richten (`recalc_face_normals`): het achterpand lag gespiegeld (donkere trapjes).
 
+
+## 11. Hoofddoek als patroon en mannen (2026-12-03, ronde 2)
+`patroon.hoofddoek_patroon(gezicht, tuniek, lijf=...)`: kap (rechthoek; bovenrand en achterrand met zichzelf gespiegeld
+genaaid, `_spiegel_paren`), ovaal gat met `gat_snap` (randpunten precies op het ovaal) en vastgespeld (`simuleer(...,
+vast="Vast")`), cape als cirkelsegment op een **poolnet** (`Kledingstuk.paneel_pool`), genaaid met `naai_lijst` (naad
+langs een boog). Botslichaam: `samen_botslichaam` (voxel-vereniging van hoofd, lijf en de tuniek met solidify 3 cm naar
+binnen; nooit een open schil). Mannen: `mahrokh_bovenstuk(..., zmap=naar_vrouw, romp=..., oksel_x=0.24,
+mouw_straal=0.12)`, vorm = schoongemaakte hoodie. Lessen: zie `docs/lookdev/mahrokh_versies/README.md` (ronde 2) en
+`docs/lookdev/bewoners_versies/README.md` (ronde 2).

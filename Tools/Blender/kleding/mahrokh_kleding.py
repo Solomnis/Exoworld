@@ -468,6 +468,15 @@ def hoofddoek(arm, face, shirt):
         f.smooth = True
     bm.to_mesh(o.data)
     bm.free()
+    doek_gewichten(o)
+    sol = o.modifiers.new("Dikte", "SOLIDIFY")
+    sol.thickness = 0.004
+    return o
+
+
+def doek_gewichten(o):
+    """Gewichten van de hoofddoek per hoogte (vrouwenmaat): head boven 1,47 m, dan neck_01, onderaan spine_05 en
+    opzij de sleutelbeenderen."""
     gs = {n: o.vertex_groups.new(name=n) for n in ("head", "neck_01", "spine_05", "clavicle_l", "clavicle_r")}
     for v in o.data.vertices:
         z, x = v.co.z, v.co.x
@@ -483,9 +492,6 @@ def hoofddoek(arm, face, shirt):
             gs["neck_01"].add([v.index], t * (1.0 - side), "REPLACE")
             gs["spine_05"].add([v.index], (1.0 - t) * (1.0 - side), "REPLACE")
             gs["clavicle_l" if x > 0 else "clavicle_r"].add([v.index], side, "REPLACE")
-    sol = o.modifiers.new("Dikte", "SOLIDIFY")
-    sol.thickness = 0.004
-    return o
 
 
 def kopieer_gewichten(src, dst):
@@ -1041,6 +1047,30 @@ def lijfje_weg(v, o):
     return abs(v.co.x) < 0.035 and v.co.y < 0.0
 
 
+def lijfje_uit_tuniek(boven, patroon, z0=0.93, open_voor=0.035, af=0.007):
+    """Lijfje (zonder mouwen, open voor) als laag op de genaaide tuniek (ronde 2): kopie van voor- en achterpand van
+    z0 tot de schouders, midden voor een strook weg, `af` naar buiten langs de normaal (volgt de plooien), gewichten
+    van de tuniek (meegekopieerd). De oude schil van de blouse lag binnen de gevallen tuniek."""
+    o = patroon.alleen_panden(boven)
+    o.name = "Lijfje"
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < z0 or (abs(v.co.x) < open_voor and v.co.y < 0.0)],
+                     context="VERTS")
+    bm.normal_update()
+    for v in bm.verts:
+        v.co += v.normal * af
+    for _ in range(2):                                # randen iets strijken (trapjes van het net)
+        bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if v.is_boundary], factor=0.4,
+                              use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(o.data)
+    bm.free()
+    for a in [a for a in o.data.attributes if a.name == "borduur"]:
+        o.data.attributes.remove(a)
+    o.modifiers.new("Dikte", "SOLIDIFY").thickness = 0.003
+    return o
+
+
 def mat(naam, rgb):
     m = bpy.data.materials.get(naam) or bpy.data.materials.new(naam)
     m.diffuse_color = (*rgb, 1.0)
@@ -1054,6 +1084,28 @@ def solid_toepassen(o, dikte):
     o.select_set(True)
     bpy.ops.object.modifier_apply(modifier="Dikte")
     o.select_set(False)
+
+
+def render_foto(arm, meshes, kleding, voorvoegsel):
+    """Workbench-foto's (patroon.render) van lichaam + gezicht + kleding in eigen maat: <voorvoegsel>_<wie>_<richting>.png
+    (heel) en ..._hoofd_<richting>.png."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import patroon
+    voor = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=str(BODY.parent / f"{BRONNEN[3]}.fbx"))
+    nieuw = [o for o in bpy.data.objects if o not in voor]
+    gezicht = [o for o in nieuw if o.type == "MESH"]
+    huid = mat("Huid_foto", (0.62, 0.45, 0.36))
+    lijf = [meshes["f_med_nrw_body"]] + gezicht
+    for o in lijf:
+        o.data.materials.clear()
+        o.data.materials.append(huid)
+    hz = terug(1.43)
+    for r in ("voor", "zij", "achter"):
+        patroon.render(lijf + kleding, f"{voorvoegsel}_{WIE}_{r}.png", None, r, (0, 0, terug(0.86)), terug(1.80))
+        patroon.render(lijf + kleding, f"{voorvoegsel}_{WIE}_hoofd_{r}.png", None, r, (0, 0, hz), 0.62)
+    for o in nieuw:
+        bpy.data.objects.remove(o)
 
 
 def main():
@@ -1072,14 +1124,31 @@ def main():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import patroon
         oud = boven
-        boven, botser, _ = patroon.mahrokh_bovenstuk(arm, shirt, body, naam="Mantel_Boven")
-        patroon.gewichten(boven, shirt)
+        if BASIS == "ada":
+            vorm, extra = shirt, {}
+        else:                                         # mannen (Taro): vorm = schoongemaakte hoodie (zonder capuchon,
+            vorm = oud                                # koordjes en onderband), botten naar vrouwenmaat, ruimer
+            mw = arm.matrix_world
+            ketting = []
+            for b in ("upperarm_l", "lowerarm_l", "hand_l"):
+                q = mw @ arm.data.bones[b].head_local
+                q.z = naar_vrouw(q.z)
+                ketting.append(q)
+            armlengte = (ketting[1] - ketting[0]).length + (ketting[2] - ketting[1]).length
+            maat = dict(patroon.maat_mahrokh_b(), breedte=0.70, mouw_omtrek=0.50, hals_breed=0.19,
+                        mouw_lengte=round(armlengte - 0.10 - 0.04, 3))      # lange mouwen tot net boven de pols
+            print(f"PATROON man: armlengte {armlengte:.3f} m, maat {maat}")
+            extra = dict(maat=maat, zmap=naar_vrouw, romp=dict(cx=0.0, cy=-0.01, a=0.25, b=0.27, zoom_z=0.80),
+                         oksel_x=0.24, mouw_straal=0.12)
+        boven, botser, _ = patroon.mahrokh_bovenstuk(arm, vorm, body, naam="Mantel_Boven", **extra)
+        patroon.gewichten(boven, vorm)
         patroon.mahrokh_borduur(boven, patroon.maat_mahrokh_b())
         boven.parent = arm
         sol = boven.modifiers.new("Dikte", "SOLIDIFY")
         sol.thickness = 0.003
         bpy.data.objects.remove(oud)
-        bpy.data.objects.remove(botser)
+        botser.hide_render = True                     # blijft tot de hoofddoek (botslichaam lijf onder de cape),
+        botser.modifiers.remove(botser.modifiers["Botsing"])   # maar botst niet mee met de rok
     if TUNIEK:                                        # genaaide T-tuniek i.p.v. de schil van de blouse
         oud = boven
         boven = tuniek(arm, oud)
@@ -1107,8 +1176,21 @@ def main():
     else:
         band = sjerp(arm, body, boven if BASIS != "ada" else None)   # zelfde vormbron als de rok (+ bovenstuk bij Taro)
     gezicht = gezicht_punten()
-    doek = (tulband(arm, gezicht) if P.get("hoofd") == "tulband" else hoofddoek(arm, gezicht, shirt))
-    if STOF and P.get("hoofd") != "tulband":           # hoofd vast, kap valt over de schouders
+    DOEK_PATROON = PATROON and P.get("hoofd") != "tulband"
+    if DOEK_PATROON:                                  # ronde 2: hoofddoek als genaaide kap + cape (patroon.py)
+        doek, dbot, _ = patroon.hoofddoek_patroon(gezicht, boven, naam="Hoofddoek", lijf=botser)
+        bpy.data.objects.remove(botser)
+        doek.parent = arm
+        doek_gewichten(doek)
+        doek.modifiers.new("Dikte", "SOLIDIFY").thickness = 0.003
+        bpy.data.objects.remove(dbot)
+        if boven.modifiers.get("Botsing"):
+            boven.modifiers.remove(boven.modifiers["Botsing"])
+    else:
+        if PATROON:
+            bpy.data.objects.remove(botser)
+        doek = (tulband(arm, gezicht) if P.get("hoofd") == "tulband" else hoofddoek(arm, gezicht, shirt))
+    if STOF and P.get("hoofd") != "tulband" and not DOEK_PATROON:   # hoofd vast, kap valt over de schouders
         laat_vallen(doek, [romp_hulp(arm, shirt)] + ([boven] if PATROON else []), frames=90, vast_boven=1.43, zelf=True)
         if PATROON and boven.modifiers.get("Botsing"):
             boven.modifiers.remove(boven.modifiers["Botsing"])
@@ -1121,7 +1203,10 @@ def main():
             bmesh.ops.smooth_vert(bm, verts=kap, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
         bm.to_mesh(doek.data)
         bm.free()
-    lijf = bovenstuk(arm, shirt, offset=0.016, weg_extra=lijfje_weg, naam="Lijfje") if P["lijfje"] else None
+    if P["lijfje"] and PATROON:                       # ronde 2: lijfje als laag óp de gevallen tuniek
+        lijf = lijfje_uit_tuniek(boven, patroon)
+    else:
+        lijf = bovenstuk(arm, shirt, offset=0.016, weg_extra=lijfje_weg, naam="Lijfje") if P["lijfje"] else None
     for o in bpy.data.objects:
         o.select_set(False)
     for o in (boven, onder, band, doek) + ((lijf,) if lijf else ()):
@@ -1190,6 +1275,8 @@ def main():
         for o in list(meshes.values()) + [mantel, doek]:
             for v in o.data.vertices:
                 v.co.z = terug(v.co.z)
+    if "--render" in _A:                              # foto's voor/zij/achter (Workbench), heel en hoofd
+        render_foto(arm, meshes, [mantel, doek], _A[_A.index("--render") + 1])
     export(arm, {f"SK_{N}_Mantel": [mantel], f"SK_{N}_Hoofddoek": [doek]})
     BLEND.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))

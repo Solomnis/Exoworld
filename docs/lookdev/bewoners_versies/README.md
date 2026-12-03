@@ -30,3 +30,12 @@ materialen van de nieuwe mesh. Het script maakt `override_materials` nu leeg (Go
 
 **Speeltest 2026-12-03 (gebruiker):** kleding als dikke klei. Volgende versies gaan over op **stofsimulatie in Blender**
 (patroonstukken om het lichaam laten vallen), zie `docs/FEEDBACK_2026-12-03.md` (F). Eerst de snelle fouten (A).
+
+**Ronde 2 (2026-12-03, ew-kleding): patroonkleding voor Golnar en Yadgar (`-- --patroon`, nog niet in het spel).**
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v04 (Blender) | **Golnar**: genaaide tuniek (indigo) + rok + nieuwe genaaide hoofddoek (kap + cape, zie Mahrokh v14); **oker lijfje** nu als laag óp de gevallen tuniek (kopie van voor- en achterpand vanaf 0,93 m, midden voor open, 7 mm naar buiten; de oude schil van de blouse lag binnen de tuniek). **Yadgar**: genaaide tuniek op Taro's lichaam (in vrouwenmaat gebouwd, botten ook omgerekend, teruggerekend bij de export), lange mouwen, rok eronder (lange jas), witte sjerp, tulband zoals hij was (`kleding2_golnar_*.png`, `kleding2_yadgar_*.png` in de scratchpad) | Yadgar: naad mouw-voorpand 0,69 cm (na samenvoegen dicht); lijfje volgt de plooien van de tuniek (geen eigen stof); importeren en looptest in het spel |
+
+**Lessen (ronde 2):** de hoodie van Taro heeft boorden met romp-gewichten: in het botslichaam gaven die vliezen van de
+taille naar de polsen en de tuniek bleef haken (rek 400 %); rompunten nu alleen binnen |x| < 0,27 m (alleen mannen).
+Langere panden bij Taro raakten de handen; de jas = tuniek tot de heup + gesimuleerde rok onder de sjerp (zoals Mahrokh).
