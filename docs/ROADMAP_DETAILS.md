@@ -515,7 +515,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
-- [ ] **S** *(2026-12-03, karavanserai)* **Herstelplekken te strak:** strakke roze rechthoeken op de leem; rafelige rand,
+- [x] **S** *(2026-12-03, karavanserai; opgelost: rijen baksteen met rafelige, verspringende randen, donkerder; `serai_herstel_v2.jpg`)* **Herstelplekken te strak:** strakke roze rechthoeken op de leem; rafelige rand,
       iets donkerder baksteen, een paar losse stenen en scheuren eromheen. `docs/lookdev/serai_herstel_v1.jpg`.
 - [x] **M** *(2026-12-03, karavaanland)* **Bergen leken regelmatige bulten:** oorzaak: sinus-kammen in height_outside
       (visgraatpatroon). Nu geribbelde Perlin-ruis op 6 schalen in `build_karavaan_heightmap.add_ridges` en de rand buiten

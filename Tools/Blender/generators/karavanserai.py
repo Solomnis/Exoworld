@@ -92,7 +92,16 @@ def muur():
     # om en om (schaal Y -1), zodat ze niet op elke muur op dezelfde plek zitten
     for yc, z0, w, h, side in ((-3.1, 2.3, 1.6, 1.1, -1), (2.7, 3.7, 1.2, 0.8, -1), (0.9, 1.9, 1.4, 1.0, 1), (-1.8, 4.0, 1.0, 0.7, 1)):
         x = side * (T / 2 + 0.01)
-        a.add("MI_K_Baksteen", box(min(x, x + side * 0.03), max(x, x + side * 0.03), yc - w / 2, yc + w / 2, z0, z0 + h))
+        # rijen van ~0,15 m met verspringende, rafelige uiteinden i.p.v. een strakke rechthoek (2026-12-03)
+        rows = max(3, int(h / 0.15))
+        for r in range(rows):
+            zr = z0 + r * h / rows
+            k = (r * 7 + int(yc * 10)) % 5
+            shrink = abs(r - rows / 2) / (rows / 2) * 0.35 * w        # smaller naar boven en onder (rond, niet vierkant)
+            l0 = yc - w / 2 + shrink * 0.5 + 0.06 * (k - 2)
+            l1 = yc + w / 2 - shrink * 0.5 + 0.05 * ((k * 3) % 5 - 2)
+            d = 0.03 + 0.01 * (r % 2)
+            a.add("MI_K_Baksteen", box(min(x, x + side * d), max(x, x + side * d), l0, l1, zr, zr + h / rows - 0.012))
     a.ucx(box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 6.2))
     a.done()
 
