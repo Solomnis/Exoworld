@@ -36,7 +36,20 @@ namespace
 		{ TEXT("Boer|Boerin|Keuterboer"), NAME_None, Graan, 0, 1 },
 		{ TEXT("Molenaar"), Graan, Meel, 4, 4 },                       // malen
 		{ TEXT("Bakker"), Meel, Brood, 2, 12 },                        // bakken: een baksel broden
+		// karavaanland (2026-12-03): geen molen; graan wordt thuis met een handmolen gemalen en meteen tot nan gebakken
+		{ TEXT("Thuisbakker"), Graan, Brood, 2, 10 },
 	};
+
+	/** Karavaanland: bewoners hebben persoonsnamen, geen beroepsnamen. Beroep per naam (2026-12-03, roadmap 2.9). */
+	FString RegionRole(const FString& RegionKey, const FString& Who)
+	{
+		if (RegionKey == TEXT("karavaan"))
+		{
+			if (Who.Contains(TEXT("Jalal"))) { return TEXT("Boer"); }             // pachter op de akkers
+			if (Who.Contains(TEXT("Mahrokh"))) { return TEXT("Thuisbakker"); }    // bakt 's ochtends en 's middags voor de serai
+		}
+		return Who;
+	}
 
 	bool HasRole(const FString& Who, const TCHAR* Roles)
 	{
@@ -197,9 +210,10 @@ void UEWEconomySubsystem::Store()
 	UpdateStallDisplay();
 }
 
-int32 UEWEconomySubsystem::Produce(const FString& Who, FString& OutMissing)
+int32 UEWEconomySubsystem::Produce(const FString& InWho, FString& OutMissing)
 {
 	Seed();
+	const FString Who = RegionRole(GetRegion().Key, InWho);
 	for (const FStep& S : Steps)
 	{
 		if (!HasRole(Who, S.Who))

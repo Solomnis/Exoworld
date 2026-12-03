@@ -145,6 +145,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver
       (winkelteksten). Getest met `ew.Economy` op beide kaarten. Nog: eigen goederen (gerst, nan), omrekenen tussen munten,
       verkopers in de serai.* *Mahrokh verkoopt nu brood bij de poort (6.00 en 13.00, getest: "Dat is 1 shahi", voorraad 20 -> 19).* *Ze verkoopt nu *nan* (Perzisch voor brood ❓; getest: "Alstublieft, nan. Dat is 1 shahi."); voorwerp nog het Hattemse brood.*
+      *Productie in karavaanland: Jalal oogst graan (in de oogsttijd), Mahrokh maalt thuis en bakt 10 nan van 2 graan
+      bij het begin van het verkopen (getest dag 160: graan 250 -> 249, nan 20 -> 30). Geen molen in de streek.*
       *Gevonden fout: de sterrenbol had nog botsing en duwde alle NPC's weg; nu profiel NoCollision.*
 - [~] **2.10 Kloof, rotsgraf en roverskamp** uitwerken, met **onze eigen roversbende** als belangrijk onderdeel: Ilyas,
       Parvin, Mansur, Murad en Levon krijgen een eigen uiterlijk, dagritme en plek in het kamp, met uitkijkposten en
