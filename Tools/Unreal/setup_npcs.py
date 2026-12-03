@@ -187,7 +187,7 @@ def karavaan_npcs():
     jalal_thuis = at(*local_to_area(DORP[0][0], DORP[0][1], DORP_YAW[0], -0.9, -2.25 - 0.8), DORP_Z[0])
     langs_kijk = at(RES_C[0] + 4.9 + ux / d * 14.0, RES_C[1] + uy / d * 14.0)
     return [
-        ("Yadgar", "Taro", [(0.0, *hut_in, "Slapen"),
+        ("Yadgar", "Yadgar", [(0.0, *hut_in, "Slapen"),   # eigen kleding (bewoners v03, 2026-12-03)
                             (5.5, *res_deur, "Werken", [], {"look": res_kijk}),        # de stand van het water meten
                             (8.0, *langs, "Werken", [], {"look": langs_kijk, "anim": BUKKEN_ANIM}),  # goot nalopen
                             (11.5, *hut_deur, "Eten", [], {"held": HELD["Eten"]}),

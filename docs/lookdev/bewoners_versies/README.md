@@ -26,3 +26,7 @@ per ronde één of twee bewoners aankleden → slotronde met groepsfoto in de ho
 
 **Les (v02):** een kopie van BP_Ada brengt vaste materialen (blouse, broek) mee op Torso en Legs; die gaan vóór de
 materialen van de nieuwe mesh. Het script maakt `override_materials` nu leeg (Golnar was magenta, grijs en paars).
+| v03 | **mannen** op Taro's lichaam: zelfde skelet, vormen per hoogte omgerekend naar Ada-maat (`naar_vrouw`/`terug` langs de botten), kleding gebouwd en teruggerekend; capuchon, koordjes en onderband van zijn hoodie weg; **tulband** op maat van het hoofd. **Yadgar**: donkerblauwe jas, witte sjerp met knoop, witte tulband (BP_Yadgar, bron Taro) | werkt in het spel; maar zie de speeltest van 2026-12-03: de kleding lijkt "met klei gevormd, niet als textiel" |
+
+**Speeltest 2026-12-03 (gebruiker):** kleding als dikke klei. Volgende versies gaan over op **stofsimulatie in Blender**
+(patroonstukken om het lichaam laten vallen), zie `docs/FEEDBACK_2026-12-03.md` (F). Eerst de snelle fouten (A).

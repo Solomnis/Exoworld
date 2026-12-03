@@ -28,6 +28,11 @@ PERSONEN = {
                 "Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80),  # grond = mantelkleur, draad = Draad (goudgeel)
                 "IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45),     # v08: sleutelbos
                 "Leer": LEER},                                      # v10: schoenen
+    # mannen (bewoners v03): bron BP_Taro (zelfde skelet, eigen retarget), zie BRON
+    "yadgar": {"Mantel": (WEEFSEL, (0.02, 0.03, 0.09), 0.88),      # donkerblauwe jas
+               "Linnen": (WEEFSEL, (0.70, 0.67, 0.60), 0.92),      # witte sjerp
+               "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),        # witte tulband
+               "Leer": LEER},
     "golnar": {"Mantel": (WEEFSEL, (0.025, 0.035, 0.11), 0.88),    # indigo
                "Linnen": (WEEFSEL, (0.42, 0.26, 0.06), 0.90),      # oker sjerp
                "Doek": (WEEFSEL, (0.58, 0.52, 0.40), 0.92),        # lichte hoofddoek
@@ -39,7 +44,8 @@ WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"
 N = WIE.capitalize()
 DEST = f"/Game/MetaHumans/{N}/Kleding"
 BP = f"/Game/MetaHumans/{N}/BP_{N}"
-BRON_BP = "/Game/MetaHumans/Ada/BP_Ada"
+BRON = "Taro" if WIE in ("yadgar", "hovsep", "kamran", "salim", "ahmed", "jalal") else "Ada"
+BRON_BP = f"/Game/MetaHumans/{BRON}/BP_{BRON}"
 KLEDING = {f"SK_{N}_Mantel": "Torso",                   # mantel + sjerp (v03)
            f"SK_{N}_Hoofddoek": "Legs"}                 # v03: Legs was vrij (broek valt onder de mantel)
 MATS = {f"MI_{N}_{k}": v for k, v in PERSONEN[WIE].items()}
@@ -269,10 +275,10 @@ def uiterlijk(bp):
         comp = unreal.get_default_object(cbp.generated_class()).get_editor_property("appearance")
         lijst = list(comp.get_editor_property("appearances"))
         namen = [str(a.get_editor_property("name")) for a in lijst]
-        if "Ada" not in namen:
-            log(f"{path}: geen Ada in de lijst, overgeslagen")
+        if BRON not in namen:
+            log(f"{path}: geen {BRON} in de lijst, overgeslagen")
             continue
-        ada = lijst[namen.index("Ada")]
+        ada = lijst[namen.index(BRON)]                 # zelfde retarget-AnimBP als de bron (Ada of Taro)
         a = unreal.EWAppearance()
         a.set_editor_property("name", N)
         a.set_editor_property("actor_class", bp.generated_class())
