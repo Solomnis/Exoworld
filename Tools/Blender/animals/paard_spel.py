@@ -26,7 +26,23 @@ def log(m):
     print(f"[EW] paard: {m}")
 
 
+TEX_DIR = ROOT / "Art/Textures/Era1500/Animals/Paard"
+
+
+def save_textures():
+    """Ingepakte beelden (huid, ruwheid, oog) als PNG naast de export, voor Tools/Unreal/import_paard.py."""
+    TEX_DIR.mkdir(parents=True, exist_ok=True)
+    names = {"horse albedo": "T_Paard_Huid", "roughness": "T_Paard_Ruwheid", "eye.jpg": "T_Paard_Oog"}
+    for img in bpy.data.images:
+        if img.name in names:
+            img.filepath_raw = str(TEX_DIR / f"{names[img.name]}.png")
+            img.file_format = "PNG"
+            img.save()
+    log(f"textures in {TEX_DIR}")
+
+
 def main():
+    save_textures()
     src_rig = bpy.data.objects["rig.001"]
     body = bpy.data.objects["horse M"]
     eyes = [bpy.data.objects["eye L"], bpy.data.objects["eye.R"]]

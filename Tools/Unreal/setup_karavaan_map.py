@@ -124,6 +124,29 @@ def uitkijk_kit():
             for i, (x, y, yaw) in enumerate(((108.0, 100.0, -40.0), (52.0, 102.0, 30.0)))]
 
 
+PAARD = "/Game/Exoworld/Era1500/Animals/Paard/SK_Paard"
+
+
+def kamp_paarden():
+    """Paarden van de rovers aan de paardenpaal in het kamp (2026-12-03, roadmap 2.8; model van de gebruiker, V15).
+    Hoofd van het model = lokaal +Y in Unreal; ze staan aan één kant van de lijn met het hoofd naar de paal."""
+    mesh = eal.load_asset(PAARD) if eal.does_asset_exist(PAARD) else None
+    paal = [k for k in KAMP if k[0] == "SM_Paardenpaal"]
+    if not mesh or not paal:
+        return []
+    _, px, py, pyaw = paal[0]
+    base = world(px, py, KAMP_Z)
+    made = []
+    r = math.radians(pyaw)
+    for i, (lx, ly, dyaw) in enumerate(((-1.2, 1.9, 4.0), (1.3, 2.0, -6.0))):
+        off = unreal.Vector((lx * math.cos(r) - ly * math.sin(r)) * 100.0, (lx * math.sin(r) + ly * math.cos(r)) * 100.0, 0.0)
+        a = spawn(unreal.SkeletalMeshActor, base + off, pyaw + 180.0 + dyaw, f"Rovers_Paard{i}", "Rovers")
+        a.skeletal_mesh_component.set_skinned_asset_and_update(mesh)
+        a.set_editor_property("tags", [unreal.Name(TAG)])
+        made.append(a)
+    return made
+
+
 def vervang(prefix, maker, naam):
     """Alleen actors met dit labelbegin opnieuw maken (rest van de kaart en de NPC's blijven staan)."""
     if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
@@ -281,6 +304,8 @@ def main(argv):
         return alleen_dorp()
     if "--geenroutes" in argv:                                # routestenen weg zonder volledige opbouw
         return vervang("Route_", lambda: [], "routestenen")
+    if "--paarden" in argv:
+        return vervang("Rovers_Paard", kamp_paarden, "paarden")
     if "--voerbakken" in argv:
         return vervang("Serai_Voerbak", serai_voerbakken, "voerbakken")
     if "--bedden" in argv:
@@ -360,6 +385,7 @@ def main(argv):
             made.append(block(f"Rovers_Tent{i}", x, y, 4, 6, 2.2, yaw, "Blokmodel/Rovers"))
     if eal.does_asset_exist(f"{ARCH}/SM_Uitkijk_Stenen"):    # uitkijkposten: lage stenen kring (roverskamp.py)
         made += uitkijk_kit()
+        made += kamp_paarden()
     else:
         made += [block("Rovers_Uitkijk0", 108, 100, 2, 2, 5, 0, "Blokmodel/Rovers"),
                  block("Rovers_Uitkijk1", 52, 102, 2, 2, 5, 0, "Blokmodel/Rovers")]
