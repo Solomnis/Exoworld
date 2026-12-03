@@ -157,7 +157,7 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       Reizen (console `open`, editor -game, niet gecookt): Hattem -> karavaan 17,6 s, terug naar Hattem 25,7 s (eerste
       start Hattem 57 s). Voorraad per streek blijft goed bij heen en terug reizen (Hattem 396 -> 392 graan door de molen,
       karavaan eigen 250). Laden in een gecookte build later meten (blok 11); laadscherm nodig ❓.
-      Nog: laden tussen de streken, speeltest door de gebruiker.*
+      Nog: speeltest door de gebruiker.*
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
 leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
