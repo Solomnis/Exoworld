@@ -320,6 +320,7 @@ def serai_kit():
     made += serai_bedden()
     made += serai_voerbakken()
     made += serai_inrichting()
+    made += serai_bomen()
     return made
 
 
@@ -351,18 +352,50 @@ SERAI_SPULLEN = [
     (f"{PROPS}/SM_Markt_Touw", 8.6, -8.4, 40.0, False), (f"{PROPS}/SM_Prop_Zak", 8.2, -4.8, -15.0, False),
     # voer bij de voerbakken van Hovsep
     (f"{ARCH}/SM_Zakken", -11.4, 11.0, 0.0, False),
+    # v04: grotere dingen die je van ver ziet: balen langs de noordgalerij, een handkar
+    (f"{ARCH}/SM_Zakken", -7.5, 12.2, 10.0, False, 1.5), (f"{ARCH}/SM_Zakken", -5.6, 12.4, -20.0, False, 1.4),
+    (f"{ARCH}/SM_Zakken", 1.2, 12.3, 5.0, False, 1.5), (f"{ARCH}/SM_Zakken", 6.8, 12.1, 30.0, False, 1.3),
+    (f"{PROPS}/SM_Markt_Handkar", -9.0, -9.5, 65.0, False, 1.0),
 ]
+BOOM = "/Game/Exoworld/Era1500/Vegetation/Trees"
+SERAI_BOMEN = [(-4.2, 3.2, 0.95), (4.6, -2.6, 0.85)]          # lokaal t.o.v. SERAI_C, schaal (schaduw over de waterbak)
+
+
+def serai_bomen():
+    """Twee schaduwbomen in de hof (v04, 2026-12-03), zoals de hofbomen (EWScatterCell met wind en stam-botsing)."""
+    cx, cy = SERAI_C
+    o = world(cx, cy, SERAI_Z)
+    cell = spawn(unreal.EWScatterCell, o, 0.0, "Serai_Bomen", "Serai")
+    cell.set_actor_location(o, False, False)
+    cell.set_editor_property("wind_provider", eal.load_asset("/Game/Exoworld/Shared/Vegetation/DA_EW_Wind_Bomen"))
+    batches = []
+    for k, (dx, dy, sc) in enumerate(SERAI_BOMEN):
+        b = unreal.EWScatterBatch()
+        b.set_editor_property("mesh", eal.load_asset(f"{BOOM}/SK_Appel_{'AB'[k % 2]}"))
+        b.set_editor_property("wind", True)
+        b.set_editor_property("collision", True)
+        b.set_editor_property("trunk_radius", 22.0 * sc)
+        b.set_editor_property("trunk_height", 250.0 * sc)
+        b.set_editor_property("transforms", [unreal.Transform(unreal.Vector(dx * 100.0, -dy * 100.0, 0.0),
+                                                              unreal.Rotator(0, 0, 70 * k + 20), unreal.Vector(sc, sc, sc))])
+        batches.append(b)
+    cell.set_editor_property("batches", batches)
+    cell.set_editor_property("tags", [unreal.Name(TAG)])
+    return [cell]
 
 
 def serai_inrichting():
     cx, cy = SERAI_C
     made = []
-    for i, (path, dx, dy, yaw, plat) in enumerate(SERAI_SPULLEN):
+    for i, item in enumerate(SERAI_SPULLEN):
+        path, dx, dy, yaw, plat = item[:5]
         if not eal.does_asset_exist(path):
             continue
         a = spawn(unreal.StaticMeshActor, world(cx + dx, cy + dy, SERAI_Z + (0.6 if plat else 0.0)), yaw,
                   f"Serai_Spul{i}", "Serai")
         a.static_mesh_component.set_static_mesh(eal.load_asset(path))
+        if len(item) > 5:
+            a.set_actor_scale3d(unreal.Vector(item[5], item[5], item[5]))
         a.set_editor_property("tags", [unreal.Name(TAG)])
         made.append(a)
     return made
@@ -430,6 +463,7 @@ def main(argv):
         vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
         return vervang("Rovers_Ros", kamp_paarden, "paarden")
     if "--inrichting" in argv:
+        vervang("Serai_Bomen", serai_bomen, "bomen")
         return vervang("Serai_Spul", serai_inrichting, "inrichting")
     if "--voerbakken" in argv:
         return vervang("Serai_Voerbak", serai_voerbakken, "voerbakken")

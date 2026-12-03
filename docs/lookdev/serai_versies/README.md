@@ -14,3 +14,4 @@ Elke versie: vier beelden (spel, 1280x800) samengevoegd tot `vNN.jpg` (2x2).
 | v01 | uitgangspunt (bouwset, bewoners, slaapmatten, voerbakken, weefgetouw, lantaarns) | muren egaal en kaal (geen slijtage/vuil/kleurverschil); hof leeg; 's avonds heel donker |
 | v02 | verwering aan voor MI_K_Leem/Kalksteen/Baksteen/Hout (vertexkleuren uit weather_props: stof/vuil onderaan, ontkleuring; geen mos/vochtrand) | muren iets grauwer en minder nieuw (subtiel); hof nog leeg |
 | v03 | 19 spullen (`--inrichting`): bagage, kisten, kleden, kruiken in de kamers, manden/aardewerk, brandhout, waterkuip, touw, voerzakken | van ver nauwelijks zichtbaar (te klein, in de kamers te donker); hof oogt nog leeg -> grotere dingen nodig |
+| v04 | twee schaduwbomen bij de waterbak (EWScatterCell, wind, stam-botsing), 4 grote baalstapels langs de noordgalerij, handkar | duidelijk levendiger: schaduw over de hof, boom zichtbaar door de poort; 's avonds nog bijna zwart |
