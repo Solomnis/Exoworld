@@ -106,6 +106,33 @@ def muur():
     a.done()
 
 
+def poort_versiering(a, xf):
+    """Serai v08 (2026-12-03): versierde poortnis aan de buitenkant (eigen ontwerp ❓, geen kopie van een bestaande
+    poort): baksteenkader (dubbel) om de nis, geblokte band boven de boog, ruitjes in de zwikken, twee blinde nissen
+    naast de poort en een stenen drempel. Gevel bij x = xf (naar -X), versiering steekt tot 0,18 m uit."""
+    import math
+    from mathutils import Matrix
+    K = "MI_K_Baksteen"
+    t = 0.16
+    for (y0, y1, z0, z1, w) in ((-3.1, 3.1, 0.0, 8.3, 0.38), (-2.7, 2.7, 0.0, 7.75, 0.16)):   # buiten- en binnenkader
+        a.add(K, box(xf - t, xf, y0, y0 + w, z0, z1))
+        a.add(K, box(xf - t, xf, y1 - w, y1, z0, z1))
+        a.add(K, box(xf - t, xf, y0, y1, z1 - w, z1))
+    for k in range(22):                                                     # geblokte band boven de boog
+        y = -2.55 + k * 0.243
+        for r in range(2):
+            if (k + r) % 2 == 0:
+                a.add(K, box(xf - 0.1, xf, y, y + 0.2, 6.85 + r * 0.22, 7.03 + r * 0.22))
+    for s_ in (-1, 1):                                                      # ruitjes in de zwikken naast de boogtop
+        for i in range(3):
+            for j in range(2):
+                bm = box(xf - 0.08, xf, -0.13, 0.13, -0.13, 0.13)
+                bmesh.ops.rotate(bm, verts=bm.verts, cent=(xf, 0, 0), matrix=Matrix.Rotation(math.radians(45), 3, "X"))
+                bmesh.ops.translate(bm, verts=bm.verts, vec=(0, s_ * (2.05 + 0.24 * j - 0.12 * i), 4.55 + 0.42 * i + 0.12 * j))
+                a.add(K, bm)
+    a.add("MI_K_Kalksteen", box(xf - 0.3, xf + 0.3, -2.0, 2.0, 0.0, 0.14))      # drempel
+
+
 def poort():
     a = pr.Asset("SM_Serai_Poort")
     W, D, H = 8.0, 2.6, 9.0
@@ -119,6 +146,7 @@ def poort():
     a.add(STEEN, rim)
     a.add(LEEM, box(-D / 2, -D / 2 + 0.45, -W / 2, W / 2, H, H + 0.6))           # borstwering
     spouts(a, (-3.0, 3.0), -D / 2, H + 0.05)
+    poort_versiering(a, -D / 2 - 0.12)
     for s in (-1, 1):                                                          # open deuren tegen de dag
         y = s * (1.8 - 0.06)
         a.add(HOUT, box(0.15, 1.15, y - 0.04, y + 0.04, 0.05, 3.6))
