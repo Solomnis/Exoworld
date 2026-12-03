@@ -84,7 +84,8 @@ def muur():
     a = pr.Asset("SM_Serai_Muur10")
     L, T = 10.0, 1.2
     a.add(STEEN, box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 1.6))     # voet iets breder
-    a.add(LEEM, box(-T / 2, T / 2, -L / 2, L / 2, 1.6, 5.6))
+    # v09: ondiepe blinde boognis in het midden van de buitenkant (ritme langs de lange muren)
+    a.add(LEEM, cut(box(-T / 2, T / 2, -L / 2, L / 2, 1.6, 5.6), arch_cutter(2.2, 2.0, 4.2, -T / 2 - 0.1, -T / 2 + 0.2)))
     a.add(LEEM, box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2))           # borstwering aan de buitenkant
     a.add(LEEM, box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6, 5.7))            # dakvlak
     spouts(a, (-2.5, 2.5), -T / 2, 5.65)
@@ -157,15 +158,24 @@ def poort():
 
 
 def toren():
+    """Serai v09 (2026-12-03): ronde hoektoren (was een vierkant blok): stenen voet, leemromp die naar boven smaller
+    wordt, baksteenband onder de top, borstwering met acht kantelen. Zelfde plek en hoogte als voorheen."""
+    import math
     a = pr.Asset("SM_Serai_Toren")
-    S, H = 4.4, 8.0
-    a.add(STEEN, box(-S / 2 - 0.05, S / 2 + 0.05, -S / 2 - 0.05, S / 2 + 0.05, 0.0, 2.0))
-    a.add(LEEM, box(-S / 2, S / 2, -S / 2, S / 2, 2.0, H))
-    for x0, x1, y0, y1 in ((-S / 2, S / 2, -S / 2, -S / 2 + 0.4), (-S / 2, S / 2, S / 2 - 0.4, S / 2),
-                           (-S / 2, -S / 2 + 0.4, -S / 2 + 0.4, S / 2 - 0.4), (S / 2 - 0.4, S / 2, -S / 2 + 0.4, S / 2 - 0.4)):
-        a.add(LEEM, box(x0, x1, y0, y1, H, H + 0.7))
-    spouts(a, (0.0,), -S / 2, H + 0.05)
-    a.ucx(box(-S / 2 - 0.05, S / 2 + 0.05, -S / 2 - 0.05, S / 2 + 0.05, 0.0, H + 0.7))
+    H = 8.0
+    a.add(STEEN, pr.lathe([(2.45, 0.0), (2.4, 2.0), (2.3, 2.0)], seg=28, cap_top=False))
+    a.add(LEEM, pr.lathe([(2.3, 2.0), (2.15, 5.0), (2.02, H)], seg=28, cap_top=True, cap_bottom=False))
+    a.add("MI_K_Baksteen", pr.lathe([(2.07, 6.6), (2.1, 6.65), (2.1, 6.95), (2.06, 7.0)], seg=28, cap_bottom=False))
+    a.add(LEEM, pr.lathe([(2.02, H), (2.02, H + 0.35), (1.65, H + 0.35), (1.65, H)], seg=28, cap_bottom=False))
+    for k in range(8):                                                       # kantelen
+        ang = 2 * math.pi * k / 8
+        cx, cy = 1.84 * math.cos(ang), 1.84 * math.sin(ang)
+        bm = box(-0.22, 0.22, -0.32, 0.32, H + 0.35, H + 0.85)
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(ang, 3, "Z"))
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(cx, cy, 0))
+        a.add(LEEM, bm)
+    spouts(a, (0.0,), -2.02, H + 0.05)
+    a.ucx(box(-2.3, 2.3, -2.3, 2.3, 0.0, H + 0.85))
     a.done()
 
 
