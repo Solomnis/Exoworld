@@ -6,7 +6,7 @@ Gebruik:  blender -b --factory-startup -P Tools/Blender/generators/roverskamp.py
 
   SM_Tent_Zwart    6 x 4 m, nok 2,2 m op drie palen, dak schuin naar 1,1 m; achter- en zijwanden van doek tot de grond,
                    voorkant (-Y) open met een kleed op de grond. Oorsprong midden op de grond.
-  SM_Kampvuur      kring van stenen met halfverbrand hout (vuurlicht zet setup_karavaan_lights.py).
+  SM_Kampvuur      kring van stenen met halfverbrand hout en vlammen (MI_Vlam; vuurlicht zet setup_karavaan_lights.py).
   SM_Paardenpaal   twee palen met een lijn ertussen (paarden vastbinden), 4 m.
   SM_Zakken        stapel zakken en een zadel.
 Materialen: MI_K_Tentdoek (donker geitenhaar), MI_K_Hout, MI_K_Kalksteen, MI_K_Kleed (setup_karavaan_materials.py).
@@ -25,7 +25,8 @@ import props_1535 as pr  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Roverskamp_1535.blend"
 DOEK, HOUT, STEEN, KLEED = "MI_K_Tentdoek", "MI_K_Hout", "MI_K_Kalksteen", "MI_K_Kleed"
-COLORS = {DOEK: (0.08, 0.07, 0.06), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), KLEED: (0.45, 0.15, 0.10)}
+COLORS = {DOEK: (0.08, 0.07, 0.06), HOUT: (0.30, 0.23, 0.16), STEEN: (0.66, 0.6, 0.5), KLEED: (0.45, 0.15, 0.10),
+          "MI_Vlam": (1.0, 0.55, 0.15)}
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -137,8 +138,17 @@ def vuur():
     for k in range(5):
         a.add(HOUT, log_(0.0, 0.0, 0.12, 0.8, 0.05, k * 72, 12))
     a.add(STEEN, cyl(0.0, 0.0, 0.42, 0.0, 0.03, 12))                                     # as en zwarte grond
+    # vlammen (2026-12-03, verfijnen "vuur heeft geen vlammen"): vijf tongen met MI_Vlam. M_EW_Vlam leest de hoogte uit
+    # de UV (v = z van het draaiprofiel, 2,56-2,92 m); daarom eerst op die hoogte maken, dan schalen en omlaag schuiven.
+    for dx, dy, sx, sz in ((0.0, 0.0, 2.6, 2.4), (0.14, 0.05, 1.7, 1.7), (-0.12, 0.09, 1.8, 1.9),
+                           (0.03, -0.14, 1.6, 1.5), (-0.07, -0.08, 1.4, 1.3)):
+        f = pr.lathe([(0.05, 2.56), (0.07, 2.62), (0.06, 2.70), (0.035, 2.80), (0.004, 2.92)], seg=8,
+                     cap_bottom=False, cap_top=True)
+        bmesh.ops.scale(f, vec=(sx, sx, sz), space=Matrix.Translation((0.0, 0.0, -2.56)), verts=list(f.verts))
+        bmesh.ops.translate(f, verts=list(f.verts), vec=(dx, dy, 0.10 - 2.56))
+        a.add("MI_Vlam", f, "keep")
     a.ucx(box(-0.7, 0.7, -0.7, 0.7, 0.0, 0.2))
-    a.done()
+    a.done(nanite=False)                                                                   # additieve vlam: geen Nanite
 
 
 def paal():
