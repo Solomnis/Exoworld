@@ -1,7 +1,7 @@
 """Kleding voor Mahrokh (tien versies, 2026-12-03). Bouwt op het MetaHuman-lichaam (f_med_nrw_body, uit
 Tools/Unreal/mahrokh_basis.py) kleding die met hetzelfde skelet (metahuman_base_skel) meebeweegt.
 
-  blender -b --factory-startup -P Tools/Blender/kleding/mahrokh_kleding.py
+  blender -b --factory-startup -P Tools/Blender/kleding/mahrokh_kleding.py [-- --wie golnar]
 
 v02: mantel = (1) bovenstuk: een schil van het lichaam zelf (romp en armen tot de pols), 1,2 cm naar buiten, zodat de
 huidgewichten al kloppen; (2) rok: ringen van de taille tot net boven de enkel, wijder naar onderen. Rokgewichten: vooral
@@ -10,6 +10,7 @@ Uitvoer: Art/Export/Kleding/SK_Mahrokh_Mantel.fbx (getallen in cm, geen schaal; 
 Art/Blender/Kleding/Mahrokh.blend. Lichaam: voorkant -Y, links +X, A-houding.
 """
 import math
+import sys
 from pathlib import Path
 
 import bmesh
@@ -19,7 +20,19 @@ from mathutils import Vector
 REPO = Path(__file__).resolve().parents[3]
 BODY = REPO / "Art/Export/Kleding/f_med_nrw_body.fbx"
 OUT = REPO / "Art/Export/Kleding"
-BLEND = REPO / "Art/Blender/Kleding/Mahrokh.blend"
+# bewoners v02 (2026-12-03): zelfde gereedschap voor meer vrouwen op het Ada-lichaam; kies met -- --wie <naam>
+PERSONEN = {
+    "mahrokh": dict(N="Mahrokh", mantel=(0.10, 0.012, 0.010), linnen=(0.78, 0.75, 0.66), doek=None,
+                    borduur=True, randen=True, knoop=True, sleutels=True, lijfje=None),
+    # Golnar (34, weefster): indigo jurk, oker lijfje, lichte hoofddoek, oker sjerp; geen borduursel of sleutels
+    "golnar": dict(N="Golnar", mantel=(0.025, 0.035, 0.11), linnen=(0.42, 0.26, 0.06), doek=(0.66, 0.60, 0.48),
+                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=(0.40, 0.25, 0.05)),
+}
+_A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"
+P = PERSONEN[WIE]
+N = P["N"]
+BLEND = REPO / f"Art/Blender/Kleding/{N}.blend"
 UV = "DiffuseUV"
 
 SHELL_MIN_Z = 0.80          # onderkant bovenstuk (onder de taille, de rok valt eroverheen)
@@ -109,10 +122,11 @@ def main_group(v, body):
     return best or ""
 
 
-def bovenstuk(arm, shirt):
+def bovenstuk(arm, shirt, offset=None, weg_extra=None, naam="Mantel_Boven"):
+    offset = OFFSET if offset is None else offset
     o = shirt.copy()
     o.data = shirt.data.copy()
-    o.name = "Mantel_Boven"
+    o.name = naam
     bpy.context.collection.objects.link(o)
     me = o.data
     weg = set()
@@ -120,6 +134,8 @@ def bovenstuk(arm, shirt):
         if v.co.z < SHELL_MIN_Z or v.co.z > NECK_MAX_Z:     # zoom onder de taille, kraag van de blouse weg
             weg.add(v.index)
         elif v.co.z > 1.29 and abs(v.co.x) < 0.22:        # v05: onder de hoofddoek; stak bij bewegen erdoorheen
+            weg.add(v.index)
+        elif weg_extra and weg_extra(v, o):
             weg.add(v.index)
     bm = bmesh.new()
     bm.from_mesh(me)
@@ -152,7 +168,7 @@ def bovenstuk(arm, shirt):
         bmesh.ops.smooth_vert(bm, verts=binnen, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bm.normal_update()
     for v in bm.verts:
-        v.co += v.normal * OFFSET
+        v.co += v.normal * offset
     bm.to_mesh(me)
     bm.free()
     sol = o.modifiers.new("Dikte", "SOLIDIFY")
@@ -649,73 +665,98 @@ def export(arm, sets):
         print(f"GEEXPORTEERD: {naam}.fbx")
 
 
+def lijfje_weg(v, o):
+    """Lijfje (zonder mouwen, open voor) uit de blouse: alleen romp tussen 0,93 en 1,29 m."""
+    g = main_group(v, o)
+    if v.co.z < 0.93 or g.startswith(("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")):
+        return True
+    return abs(v.co.x) < 0.035 and v.co.y < 0.0
+
+
+def mat(naam, rgb):
+    m = bpy.data.materials.get(naam) or bpy.data.materials.new(naam)
+    m.diffuse_color = (*rgb, 1.0)
+    return m
+
+
+def solid_toepassen(o, dikte):
+    sol = o.modifiers.new("Dikte", "SOLIDIFY")
+    sol.thickness = dikte
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="Dikte")
+    o.select_set(False)
+
+
 def main():
     arm, meshes = load_body()
     body = meshes["f_med_nrw_slacks"]
-    boven = bovenstuk(arm, meshes["f_med_nrw_shirt"])
+    shirt = meshes["f_med_nrw_shirt"]
+    boven = bovenstuk(arm, shirt)
     onder = rok(arm, body)
     band = sjerp(arm, body)                           # zelfde vormbron als de rok, anders steekt de rok erdoor
-    doek = hoofddoek(arm, gezicht_punten(), meshes["f_med_nrw_shirt"])
+    doek = hoofddoek(arm, gezicht_punten(), shirt)
+    lijf = bovenstuk(arm, shirt, offset=0.016, weg_extra=lijfje_weg, naam="Lijfje") if P["lijfje"] else None
     for o in bpy.data.objects:
         o.select_set(False)
-    for o in (boven, onder, band, doek):
+    for o in (boven, onder, band, doek) + ((lijf,) if lijf else ()):
         bpy.context.view_layer.objects.active = o
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
-    randen = mouwranden(arm, boven) + [voorband(arm, boven)]
-    materiaal([boven, onder], "MI_Mahrokh_Mantel", (0.10, 0.012, 0.010))
-    bor = bpy.data.materials.get("MI_Mahrokh_Borduur") or bpy.data.materials.new("MI_Mahrokh_Borduur")
-    bor.diffuse_color = (0.5, 0.35, 0.08, 1.0)
-    onder.data.materials.append(bor)                  # slot 1 van de rok: de band
-    uvl = onder.data.uv_layers[UV]
-    for poly in onder.data.polygons:                  # pas nu: zonder materialen zette Blender de nummers op 0
-        if BAND[0] - 0.01 <= poly.center.z <= BAND[1] + 0.01 and abs(poly.normal.z) < 0.7:
-            poly.material_index = 1
-        elif poly.center.z > BAND[1] and abs(math.degrees(math.atan2(poly.center.y, poly.center.x)) + 90) < 7.6:
-            poly.material_index = 1                   # v07: voorband loopt door over de rok tot de zoomband
-            for li in poly.loop_indices:
-                co = onder.data.vertices[onder.data.loops[li].vertex_index].co
-                a = math.degrees(math.atan2(co.y, co.x)) + 90
-                uvl.data[li].uv = ((0.98 - co.z) / 2.3 * 2.0 + 0.33, min(1.0, max(0.0, (a + 7.5) / 15.0)))
-    materiaal([band, doek], "MI_Mahrokh_Linnen", (0.78, 0.75, 0.66))
-    # mantel + sjerp = één mesh (blueprint-onderdeel Torso, twee materialen); hoofddoek apart (onderdeel Legs)
+    randen = (mouwranden(arm, boven) + [voorband(arm, boven)]) if P["randen"] else []
+    materiaal([boven, onder], f"MI_{N}_Mantel", P["mantel"])
+    bor = mat(f"MI_{N}_Borduur", (0.5, 0.35, 0.08))
+    if P["borduur"]:
+        onder.data.materials.append(bor)              # slot 1 van de rok: de band
+        uvl = onder.data.uv_layers[UV]
+        for poly in onder.data.polygons:              # pas nu: zonder materialen zette Blender de nummers op 0
+            if BAND[0] - 0.01 <= poly.center.z <= BAND[1] + 0.01 and abs(poly.normal.z) < 0.7:
+                poly.material_index = 1
+            elif poly.center.z > BAND[1] and abs(math.degrees(math.atan2(poly.center.y, poly.center.x)) + 90) < 7.6:
+                poly.material_index = 1               # v07: voorband loopt door over de rok tot de zoomband
+                for li in poly.loop_indices:
+                    co = onder.data.vertices[onder.data.loops[li].vertex_index].co
+                    a = math.degrees(math.atan2(co.y, co.x)) + 90
+                    uvl.data[li].uv = ((0.98 - co.z) / 2.3 * 2.0 + 0.33, min(1.0, max(0.0, (a + 7.5) / 15.0)))
+    materiaal([band], f"MI_{N}_Linnen", P["linnen"])
+    if P["doek"]:
+        materiaal([doek], f"MI_{N}_Doek", P["doek"])
+    else:
+        materiaal([doek], f"MI_{N}_Linnen", P["linnen"])
+    if lijf:
+        materiaal([lijf], f"MI_{N}_Lijfje", P["lijfje"])
     for o in randen:
         o.data.materials.append(bor)
-        sol = o.modifiers.new("Dikte", "SOLIDIFY")
-        sol.thickness = 0.002
-        bpy.context.view_layer.objects.active = o
-        o.select_set(True)
-        bpy.ops.object.modifier_apply(modifier="Dikte")
-        o.select_set(False)
-    knoop = knoop_en_slippen(arm, body, onder)
-    sleutels = sleutelbos(arm, body, onder)
-    knoop.data.materials.append(bpy.data.materials["MI_Mahrokh_Linnen"])
-    ijzer = bpy.data.materials.get("MI_Mahrokh_IJzer") or bpy.data.materials.new("MI_Mahrokh_IJzer")
-    ijzer.diffuse_color = (0.06, 0.055, 0.05, 1.0)
-    sleutels.data.materials.append(ijzer)
-    sol = knoop.modifiers.new("Dikte", "SOLIDIFY")
-    sol.thickness = 0.003
-    bpy.context.view_layer.objects.active = knoop
-    knoop.select_set(True)
-    bpy.ops.object.modifier_apply(modifier="Dikte")
-    knoop.select_set(False)
-    for o in (boven, onder, band, knoop, sleutels, *randen):
+        solid_toepassen(o, 0.002)
+    extra = []
+    if P["knoop"]:
+        knoop = knoop_en_slippen(arm, body, onder)
+        knoop.data.materials.append(bpy.data.materials[f"MI_{N}_Linnen"])
+        solid_toepassen(knoop, 0.003)
+        extra.append(knoop)
+    if P["sleutels"]:
+        sleutels = sleutelbos(arm, body, onder)
+        sleutels.data.materials.append(mat(f"MI_{N}_IJzer", (0.06, 0.055, 0.05)))
+        extra.append(sleutels)
+    # mantel + sjerp (+ lijfje, randen, knoop, sleutels) = één mesh (onderdeel Torso); hoofddoek apart (onderdeel Legs)
+    for o in (boven, onder, band, *extra, *randen) + ((lijf,) if lijf else ()):
         o.select_set(True)
     bpy.context.view_layer.objects.active = boven
     bpy.ops.object.join()
     mantel = boven
-    mantel.name = "SK_Mahrokh_Mantel"
-    doek.name = "SK_Mahrokh_Hoofddoek"
+    mantel.name = f"SK_{N}_Mantel"
+    doek.name = f"SK_{N}_Hoofddoek"
     for m in meshes.values():
         m.hide_set(True)
-    export(arm, {"SK_Mahrokh_Mantel": [mantel], "SK_Mahrokh_Hoofddoek": [doek]})
+    export(arm, {f"SK_{N}_Mantel": [mantel], f"SK_{N}_Hoofddoek": [doek]})
     BLEND.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
     zs = [v.co.z for v in mantel.data.vertices]
-    print(f"MANTEL: {len(mantel.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm, groepen {len(mantel.vertex_groups)}")
+    print(f"MANTEL {N}: {len(mantel.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm, "
+          f"materialen {[m.name for m in mantel.data.materials]}")
     zs = [v.co.z for v in doek.data.vertices]
-    print(f"HOOFDDOEK: {len(doek.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm")
+    print(f"HOOFDDOEK {N}: {len(doek.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm")
 
 
 main()

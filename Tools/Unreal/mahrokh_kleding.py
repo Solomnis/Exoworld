@@ -1,6 +1,6 @@
 """Kleding van Mahrokh in Unreal (tien versies, 2026-12-03). Na Tools/Blender/kleding/mahrokh_kleding.py.
 
-  py "<repo>/Tools/Unreal/mahrokh_kleding.py"
+  py "<repo>/Tools/Unreal/mahrokh_kleding.py" [--wie golnar]      (bewoners v02: per persoon, zie PERSONEN)
 
 1. Materiaal M_EW_Stof (kleur + ruwheid, voor skeletal meshes) en MI_Mahrokh_Mantel.
 2. SK_Mahrokh_Mantel importeren op het MetaHuman-skelet (oude FBX-importeur, schaal 100: Blender schrijft meters).
@@ -15,21 +15,35 @@ import unreal
 
 REPO = Path(__file__).resolve().parents[2]
 FBX = REPO / "Art/Export/Kleding"
-DEST = "/Game/MetaHumans/Mahrokh/Kleding"
-BP = "/Game/MetaHumans/Mahrokh/BP_Mahrokh"
+WEEFSEL = "/Game/Exoworld/Shared/Materials/M_EW_Weefsel"     # v06: stof met kleurvariatie en fijn weefsel
+BORDUUR = "/Game/Exoworld/Shared/Materials/M_EW_Borduur"     # v06: geborduurde band (ruitjes tussen twee randen)
 SKEL = "/Game/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel"
 STOF = "/Game/Exoworld/Shared/Materials/M_EW_Stof"
 CHAR_BPS = ["/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter", "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"]
-KLEDING = {"SK_Mahrokh_Mantel": "Torso",                 # mantel + sjerp (v03)
-           "SK_Mahrokh_Hoofddoek": "Legs"}              # v03: Legs was vrij (broek valt onder de mantel)
-WEEFSEL = "/Game/Exoworld/Shared/Materials/M_EW_Weefsel"     # v06: stof met kleurvariatie en fijn weefsel
-BORDUUR = "/Game/Exoworld/Shared/Materials/M_EW_Borduur"     # v06: geborduurde band (ruitjes tussen twee randen)
-MATS = {"MI_Mahrokh_Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),  # meekraprood
-        "MI_Mahrokh_Linnen": (WEEFSEL, (0.60, 0.56, 0.48), 0.92),    # ongebleekt linnen
-        "MI_Mahrokh_Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80), # grond = mantelkleur, draad = Draad (goudgeel)
-        "MI_Mahrokh_IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45),    # v08: sleutelbos (donker, iets glanzend)
-        "MI_Mahrokh_Leer": (WEEFSEL, (0.045, 0.026, 0.016), 0.62)}   # v10: schoenen (donker leer)
-OVERRIDE = {"Feet": "MI_Mahrokh_Leer"}                  # v10: Ada's platte schoenen houden, grijs sneakermateriaal weg
+LEER = (WEEFSEL, (0.045, 0.026, 0.016), 0.62)
+# bewoners v02 (2026-12-03): per persoon (zelfde namen als PERSONEN in Tools/Blender/kleding/mahrokh_kleding.py)
+PERSONEN = {
+    "mahrokh": {"Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),   # meekraprood
+                "Linnen": (WEEFSEL, (0.60, 0.56, 0.48), 0.92),     # ongebleekt linnen
+                "Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80),  # grond = mantelkleur, draad = Draad (goudgeel)
+                "IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45),     # v08: sleutelbos
+                "Leer": LEER},                                      # v10: schoenen
+    "golnar": {"Mantel": (WEEFSEL, (0.025, 0.035, 0.11), 0.88),    # indigo
+               "Linnen": (WEEFSEL, (0.42, 0.26, 0.06), 0.90),      # oker sjerp
+               "Doek": (WEEFSEL, (0.58, 0.52, 0.40), 0.92),        # lichte hoofddoek
+               "Lijfje": (WEEFSEL, (0.40, 0.25, 0.05), 0.85),      # oker lijfje
+               "Leer": LEER},
+}
+_A = list(__import__("sys").argv)
+WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"
+N = WIE.capitalize()
+DEST = f"/Game/MetaHumans/{N}/Kleding"
+BP = f"/Game/MetaHumans/{N}/BP_{N}"
+BRON_BP = "/Game/MetaHumans/Ada/BP_Ada"
+KLEDING = {f"SK_{N}_Mantel": "Torso",                   # mantel + sjerp (v03)
+           f"SK_{N}_Hoofddoek": "Legs"}                 # v03: Legs was vrij (broek valt onder de mantel)
+MATS = {f"MI_{N}_{k}": v for k, v in PERSONEN[WIE].items()}
+OVERRIDE = {"Feet": f"MI_{N}_Leer"}                     # v10: Ada's platte schoenen houden, grijs sneakermateriaal weg
 LEEG = ()
 GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -213,6 +227,9 @@ def zet_materiaal(mesh, mis):
 
 
 def blueprint(meshes, mis=None):
+    if not eal.does_asset_exist(BP):                   # eigen uiterlijk: kopie van Ada (zoals mahrokh_basis.py)
+        eal.duplicate_asset(BRON_BP, BP)
+        log(f"kopie gemaakt: {BP}")
     bp = unreal.load_asset(BP)
     for h in sds.k2_gather_subobject_data_for_blueprint(bp):
         d = sdl.get_data(h)
@@ -221,7 +238,7 @@ def blueprint(meshes, mis=None):
         if naam in GEEN_GROOM and isinstance(obj, unreal.GroomComponent):
             obj.set_editor_property("groom_asset", None)
             obj.set_editor_property("binding_asset", None)
-            log(f"BP_Mahrokh: groom {naam} uit")
+            log(f"BP_{N}: groom {naam} uit")
             continue
         if not isinstance(obj, unreal.SkeletalMeshComponent):
             continue
@@ -229,13 +246,13 @@ def blueprint(meshes, mis=None):
             m = obj.get_editor_property("skeletal_mesh_asset")
             k = len(m.get_editor_property("materials")) if m else 1
             obj.set_editor_property("override_materials", [mis[OVERRIDE[naam]]] * k)
-            log(f"BP_Mahrokh: {naam} materiaal {OVERRIDE[naam]} ({k} slots)")
+            log(f"BP_{N}: {naam} materiaal {OVERRIDE[naam]} ({k} slots)")
         if naam in meshes:
             obj.set_editor_property("skeletal_mesh_asset", meshes[naam])
-            log(f"BP_Mahrokh: {naam} = {meshes[naam].get_name()}")
+            log(f"BP_{N}: {naam} = {meshes[naam].get_name()}")
         elif naam in LEEG:
             obj.set_editor_property("skeletal_mesh_asset", None)
-            log(f"BP_Mahrokh: {naam} leeg")
+            log(f"BP_{N}: {naam} leeg")
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
     return bp
@@ -254,18 +271,18 @@ def uiterlijk(bp):
             continue
         ada = lijst[namen.index("Ada")]
         a = unreal.EWAppearance()
-        a.set_editor_property("name", "Mahrokh")
+        a.set_editor_property("name", N)
         a.set_editor_property("actor_class", bp.generated_class())
         a.set_editor_property("body_anim_class", ada.get_editor_property("body_anim_class"))
         a.set_editor_property("body_component_name", ada.get_editor_property("body_component_name"))
-        if "Mahrokh" in namen:
-            lijst[namen.index("Mahrokh")] = a
+        if N in namen:
+            lijst[namen.index(N)] = a
         else:
             lijst.append(a)
         comp.set_editor_property("appearances", lijst)
         unreal.BlueprintEditorLibrary.compile_blueprint(cbp)
         eal.save_loaded_asset(cbp, only_if_is_dirty=False)
-        log(f"{path.rsplit('/', 1)[1]}: uiterlijk Mahrokh op plek {[str(x.get_editor_property('name')) for x in lijst].index('Mahrokh')}")
+        log(f"{path.rsplit('/', 1)[1]}: uiterlijk {N} op plek {[str(x.get_editor_property('name')) for x in lijst].index(N)}")
 
 
 def main():

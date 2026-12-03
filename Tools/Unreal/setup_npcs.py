@@ -244,7 +244,7 @@ def serai_npcs(at, c, z):
                             (12.5, *p(4.0, 0.0), "Eten", [], eten),
                             (13.5, *p(5.0, 6.0), "Vegen", [], {"anim": VEGEN_ANIM, "held": HELD["Vegen"]}),
                             (20.0, *west(1), "Slapen")]),
-        ("Golnar", "Ada", [(0.0, *oost(2), "Slapen"),
+        ("Golnar", "Golnar", [(0.0, *oost(2), "Slapen"),   # eigen kleding (bewoners v02, 2026-12-03)
                            # weven aan het grondweefgetouw in de hof (SM_K_Weefgetouw op cx+10,2; 2026-12-03)
                            (7.0, *p(11.6, -6.6), "Werken", [], {"look": kijk(10.6, -6.6, 0.3), "anim": BUKKEN_ANIM}),
                            (12.0, *p(0.0, 4.0), "Eten", [], eten),

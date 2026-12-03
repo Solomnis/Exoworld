@@ -22,3 +22,4 @@ per ronde één of twee bewoners aankleden → slotronde met groepsfoto in de ho
 | Versie | Wat veranderd | Grootste zwakte daarna |
 |---|---|---|
 | v01 | conceptbeelden; startfoto: de bewoners zijn nog Taro/Ada in moderne kleding (hoodie, spijkerbroek, sneakers) | alles: geen eigen kleding |
+| v02 (bezig) | gereedschap per persoon (`-- --wie <naam>` in Blender, `--wie` in Unreal; PERSONEN met kleuren en onderdelen; Mahrokh komt er precies hetzelfde uit); **Golnar** aangekleed: indigo jurk, oker lijfje zonder mouwen, oker sjerp met knoop, lichte hoofddoek (BP_Golnar, uiterlijk "Golnar") | **fout:** in het spel is Golnar paars/magenta verkleurd, ook haar gezicht (Mahrokh ernaast is goed: `v02_golnar_test.jpg`); oorzaak nog zoeken |
