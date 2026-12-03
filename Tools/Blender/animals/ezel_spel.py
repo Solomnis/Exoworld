@@ -17,7 +17,7 @@ OUT_FBX = ROOT / "Art/Export/Era1500/Animals/SK_Ezel.fbx"
 SCHOFT = 1.15
 # bot: (breedte, lengte, diepte) als schaal in de botruimte (Y = langs het bot) ❓ naar foto's van ezels bijstellen
 VORM = {
-    "DEF-ear.L": (1.35, 1.9, 1.35), "DEF-ear.R": (1.35, 1.9, 1.35),
+    "DEF-ear.L": (1.4, 2.3, 1.4), "DEF-ear.R": (1.4, 2.3, 1.4),
     "DEF-head": (1.12, 1.1, 1.12),
     "DEF-neck.001": (1.05, 0.9, 1.05), "DEF-neck.002": (1.0, 0.9, 1.0),
     "DEF-spine.003": (1.08, 1.0, 1.08), "DEF-spine.004": (1.08, 1.0, 1.08),
@@ -29,6 +29,39 @@ for kant in ("L", "R"):
 
 def log(m):
     print(f"[EW] ezel: {m}")
+
+
+def licht_masker(arm, body):
+    """Vertexkleur R = lichte delen van een ezel (snuit, oogringen, buik); M_EW_Paard mengt daar de kleur 'Licht' in
+    (parameter 'Lichtheid', alleen MI_Paard_Ezel). Haarkaarten 0."""
+    from mathutils import Vector
+    mw = arm.matrix_world
+    bones = arm.data.bones
+    neus = [mw @ bones[n].tail_local for n in ("DEF-nose.L", "DEF-nose.R", "DEF-jaw.001")]
+    ogen = [mw @ bones[n].head_local for n in ("DEF-eye.L", "DEF-eye.R")]
+    voor_y = (mw @ bones["DEF-upper_arm.L"].head_local).y
+    achter_y = (mw @ bones["DEF-thigh.L"].head_local).y
+    romp_z = (mw @ bones["DEF-spine.003"].head_local).z
+    me = body.data
+    haar = {i for i, m in enumerate(me.materials) if m and m.name == "horse hair"}
+    me.calc_normals_split() if hasattr(me, "calc_normals_split") else None
+    val = [0.0] * len(me.vertices)
+    for v in me.vertices:
+        p = v.co
+        a = 0.0
+        d = min((p - n).length for n in neus)
+        a = max(a, min(1.0, max(0.0, 1.0 - (d - 0.06) / 0.10)))             # snuit
+        e = min((p - o).length for o in ogen)
+        a = max(a, min(1.0, max(0.0, 1.0 - abs(e - 0.045) / 0.02)) * 0.8)  # ring om het oog
+        if min(voor_y, achter_y) - 0.1 < p.y < max(voor_y, achter_y) + 0.1 and p.z < romp_z - 0.12 and v.normal.z < -0.3:
+            a = max(a, min(1.0, (-v.normal.z - 0.3) / 0.4))                   # buik
+        val[v.index] = a
+    attr = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            a = 0.0 if poly.material_index in haar else val[me.loops[li].vertex_index]
+            attr.data[li].color = (a, a, a, 1.0)
+    log(f"lichte delen: {sum(1 for x in val if x > 0.5)} punten")
 
 
 def main():
@@ -65,6 +98,7 @@ def main():
     body.matrix_parent_inverse.identity()
     body.matrix_basis.identity()
     body.name = "SK_Ezel"
+    licht_masker(arm, body)
     bpy.context.view_layer.update()
     d = body.dimensions
     log(f"schaal {s:.3f}, maat {d.x:.2f} x {d.y:.2f} x {d.z:.2f} m")
@@ -73,7 +107,7 @@ def main():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.export_scene.fbx(filepath=str(OUT_FBX), use_selection=True, object_types={"ARMATURE", "MESH"},
                              add_leaf_bones=False, bake_anim=False, mesh_smooth_type="FACE", apply_unit_scale=True,
-                             apply_scale_options="FBX_SCALE_ALL", armature_nodetype="NULL",
+                             apply_scale_options="FBX_SCALE_ALL", armature_nodetype="NULL", colors_type="LINEAR",
                              primary_bone_axis="Y", secondary_bone_axis="X")
     log(f"klaar: {OUT_FBX}")
 
