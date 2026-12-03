@@ -547,12 +547,38 @@ def flame():
         "float h = saturate(((1.0 - UV.y) - 2.56) / 0.36);\n"
         "float f = 0.8 + 0.2 * sin(T * 13.0 + P.x * 0.05) * sin(T * 7.3 + P.y * 0.05);\n"
         "float3 c = lerp(float3(1.0, 0.6, 0.18), float3(0.9, 0.22, 0.02), h);\n"
-        "return c * (1.0 - h * 0.85) * f * Strength;")
+        # zachte randen (2026-12-03, verfijnen kampvuur "kegels"): waar je langs het oppervlak kijkt, vervaagt de vlam
+        "float e = saturate(abs(dot(normalize(N), normalize(V))));\n"
+        "return c * (1.0 - h * 0.85) * f * Strength * (0.15 + 0.85 * e * e);")
     code.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     ins = []
-    for n in ("UV", "T", "P", "Strength"):
+    for n in ("UV", "T", "P", "Strength", "N", "V"):
         ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); ins.append(ci)
     code.set_editor_property("inputs", ins)
+    nrm = expr(mat, unreal.MaterialExpressionVertexNormalWS, -900, 420)
+    cv = expr(mat, unreal.MaterialExpressionCameraVectorWS, -900, 520)
+    mel.connect_material_expressions(nrm, "", code, "N")
+    mel.connect_material_expressions(cv, "", code, "V")
+    # beweging (2026-12-03): de punt van de vlam zwaait en danst (World Position Offset, in cm; de voet staat stil)
+    wpo = expr(mat, unreal.MaterialExpressionCustom, -600, 300)
+    wpo.set_editor_property("code",
+        "float h = saturate(((1.0 - UV.y) - 2.56) / 0.36); float w = h * h;\n"
+        "float3 o = float3(sin(T * 6.1 + P.y * 0.031) + 0.5 * sin(T * 11.7 + P.x * 0.05),\n"
+        "                  cos(T * 5.3 + P.x * 0.029) + 0.5 * sin(T * 13.1 + P.y * 0.04),\n"
+        "                  0.8 * sin(T * 9.0 + P.x * 0.05 + P.y * 0.05));\n"
+        "return o * w * Amp;")
+    wpo.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    wins = []
+    for n in ("UV", "T", "P", "Amp"):
+        ci = unreal.CustomInput(); ci.set_editor_property("input_name", n); wins.append(ci)
+    wpo.set_editor_property("inputs", wins)
+    amp = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 620)
+    amp.set_editor_property("parameter_name", "Beweging"); amp.set_editor_property("default_value", 3.0)
+    mel.connect_material_expressions(uv, "", wpo, "UV")
+    mel.connect_material_expressions(t, "", wpo, "T")
+    mel.connect_material_expressions(wp, "", wpo, "P")
+    mel.connect_material_expressions(amp, "", wpo, "Amp")
+    mel.connect_material_property(wpo, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
     strength = expr(mat, unreal.MaterialExpressionScalarParameter, -900, 320)
     strength.set_editor_property("parameter_name", "Sterkte"); strength.set_editor_property("default_value", 2.5)
     mel.connect_material_expressions(uv, "", code, "UV")
@@ -740,4 +766,8 @@ def main():
     unreal.log_warning("[EW] bouwmaterialen klaar: M_EW_Surface + 12 instanties, M_EW_GlasInLood, M_EW_Vlam")
 
 
-main()
+if "--alleen-vlam" in sys.argv:          # alleen M_EW_Vlam/MI_Vlam opnieuw (2026-12-03)
+    flame()
+    unreal.log_warning("[EW] bouwmaterialen: alleen vlam klaar")
+else:
+    main()
