@@ -23,3 +23,7 @@ drie richtingen in echte wereldmaat op elke muur gelegd, dus naadloos over alle 
 texturen daarom uit de oude ouders lezen en de tint vast in het script.
 | v04 | landschap: ver weg (vanaf ~180 m) helemaal de gemiddelde kleur (was 80 %) en het reliëf vlak (`setup_karavaan_landscape_material.py`); `v04_bergen.jpg` vanaf de speeltestplek x50566: | het stippenraster in het dal is weg; open: badhuismuur van dichtbij controleren (zag er vlak uit), overgang voet-muur |
 | v05 | voet met schuine bovenrand (waterlijst, 6 cm); holtes (AO uit de textuur) ook in de kleur, zodat muren in de schaduw diepte houden; landschap kiest rots op de echte stand van het vlak (per pixel) i.p.v. de uitgesmeerde vertexnormaal | serai-muren in schaduw en zon met diepte; **open:** de badhuismuur bij x19549 blijft vlak bruin (straaltest: het is SM_Badhuis met MI_K_Leem; oorzaak nog niet gevonden: vertexkleur/normalen van het badhuis nakijken) |
+
+**Badhuis nagekeken (2026-12-03):** vertexkleur (verwering R ~0,3) en materialen zijn gewoon zoals bij de serai. Die
+muur ligt de hele dag in diepe schaduw; dan verdwijnt het reliëf bijna helemaal. Beter via het licht (meer
+hemellicht/terugkaatsing in de schaduw, of een lichtere schaduwkant), niet via het materiaal. Op de lijst.
