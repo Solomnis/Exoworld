@@ -40,3 +40,17 @@ kledingtests opnemen met `r.MotionBlurQuality 0`. Eerst in Blender een loophoudi
 sjerp, hoofddoek op maat van het gezicht, borduurranden, `kopieer_gewichten`, export met de schaalregel) en
 `Tools/Unreal/mahrokh_kleding.py` (import, materialen M_EW_Weefsel/M_EW_Borduur, blueprint en uiterlijk). Een tweede
 bewoner kan dezelfde stappen met andere maten en kleuren gebruiken.
+
+## Na de speeltest (2026-12-03): stofsimulatie
+De gebruiker vond de kleding "met klei gevormd, niet als textiel". Nieuwe aanpak (`-- --stof`): de rok wordt als wijde
+klokrok gemaakt (zoom 1,8x), de taille zit vast en **Blenders stofsimulatie** (gratis, cloth) laat hem 120 beelden vallen
+langs een glad hulplichaam om de benen; daarna wordt de vorm vastgezet. Net fijner (120 x 70), wol: stijf in het vlak,
+soepel in het buigen. Borduurbanden worden vóór het vallen vastgelegd en vouwen mee.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v11 | **rok met stofsimulatie** (`v11_stof_blender.jpg`: links oud, rechts nieuw; `v11_stof.jpg` in het spel) | rok valt nu in echte plooien; hoofddoek en bovenstuk nog glad en dik |
+
+**Lessen (stof):** de broek van de MetaHuman als botser duwde de rok omhoog tot de taille (losse stukken/normalen):
+een gesloten gladde buis om de benen werkt. Zelfbotsing en een te zachte stof (12) gaven kreukels en een rok die
+opkroop; 60/60/30 met buigen 0,4 hangt goed.

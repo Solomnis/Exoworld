@@ -33,6 +33,9 @@ PERSONEN = {
 }
 _A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"
+# speeltest 2026-12-03 ("kleding als klei, niet als textiel"): rok met stofsimulatie laten vallen (-- --stof)
+STOF = "--stof" in _A
+STOF_WIJD = 1.8             # klokrok: zoom zoveel wijder dan de gewone rok, de zwaartekracht maakt er plooien van
 P = PERSONEN[WIE]
 N = P["N"]
 BASIS = P.get("basis", "ada")
@@ -59,7 +62,7 @@ def naar_vrouw(z):
 
 def terug(z):
     return _lin(z, [(b, a) for a, b in _ANKERS])
-BLEND = REPO / f"Art/Blender/Kleding/{N}.blend"
+BLEND = REPO / f"Art/Blender/Kleding/{N}{'_stof' if STOF else ''}.blend"
 UV = "DiffuseUV"
 
 SHELL_MIN_Z = 0.80          # onderkant bovenstuk (onder de taille, de rok valt eroverheen)
@@ -226,35 +229,41 @@ def doorsnede(body, z, band=0.03):
 
 
 def rok(arm, body):
-    seg, rings = 48, 34
+    seg, rings = (120, 70) if STOF else (48, 34)     # stof: fijner net voor echte plooien
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new(UV)
     grid = []
     hip = doorsnede(body, 0.86)
     for j in range(rings + 1):
         t = j / rings
-        z = SKIRT_TOP + (SKIRT_BOT - SKIRT_TOP) * t
+        z = SKIRT_TOP + (SKIRT_BOT + (0.05 if STOF else 0.0) - SKIRT_TOP) * t
         cx, cy, rx, ry = doorsnede(body, max(z, 0.55))
         if z < 0.86:                                  # onder de heup: rok valt recht en wordt wijder
             f = (0.86 - z) / (0.86 - SKIRT_BOT)
-            rx = max(rx, hip[2]) + 0.03 + 0.13 * f
-            ry = max(ry, hip[3]) + 0.03 + 0.11 * f
+            w = 1.0 + (STOF_WIJD - 1.0) * f if STOF else 1.0
+            rx = (max(rx, hip[2]) + 0.03 + 0.13 * f) * w
+            ry = (max(ry, hip[3]) + 0.03 + 0.11 * f) * w
             cx, cy = hip[0], hip[1] - 0.01
         else:
             rx, ry = rx + 0.025, ry + 0.025
         row = []
         for i in range(seg):
             a = 2 * math.pi * i / seg
-            plooi = 0.012 * math.sin(a * 9) * t        # zachte plooien naar onderen
+            plooi = 0.0 if STOF else 0.012 * math.sin(a * 9) * t   # zachte plooien (bij stof: echte, uit de simulatie)
             row.append(bm.verts.new((cx + (rx + plooi) * math.cos(a), cy + (ry + plooi) * math.sin(a), z)))
         grid.append(row)
-    zrow = [SKIRT_TOP + (SKIRT_BOT - SKIRT_TOP) * j / rings for j in range(rings + 1)]
+    bot = SKIRT_BOT + (0.05 if STOF else 0.0)         # stof rekt iets uit: zoom 5 cm hoger beginnen
+    zrow = [SKIRT_TOP + (bot - SKIRT_TOP) * j / rings for j in range(rings + 1)]
+    band_vlakken, voor_vlakken = [], []
     for j in range(rings):
         for i in range(seg):
             k = (i + 1) % seg
             f = bm.faces.new([grid[j][i], grid[j][k], grid[j + 1][k], grid[j + 1][i]])
             zc = (zrow[j] + zrow[j + 1]) / 2
+            if abs(math.degrees(2 * math.pi * (i + 0.5) / seg) - 270.0) < 7.6 and zc > BAND[1]:
+                voor_vlakken.append(len(bm.faces) - 1)
             if BAND[0] <= zc <= BAND[1]:              # v06: geborduurde band: eigen materiaal, UV v = 0..1 over de band
+                band_vlakken.append(len(bm.faces) - 1)
                 f.material_index = 1
                 for loop, (u, zz) in zip(f.loops, ((i, zrow[j]), (i + 1, zrow[j]), (i + 1, zrow[j + 1]), (i, zrow[j + 1]))):
                     loop[uv].uv = (u / seg, (zz - BAND[0]) / (BAND[1] - BAND[0]))
@@ -268,12 +277,16 @@ def rok(arm, body):
         c = f.calc_center_median()
         if f.normal.dot(Vector((c.x, c.y, 0))) < 0:
             f.normal_flip()
+    bm.faces.index_update()
     me = bpy.data.meshes.new("Mantel_Rok")
     bm.to_mesh(me)
     bm.free()
     o = bpy.data.objects.new("Mantel_Rok", me)
     bpy.context.collection.objects.link(o)
     o.parent = arm
+    o["band_vlakken"] = band_vlakken                 # vóór de stofsimulatie vastgelegd (daarna verschuiven de hoogtes)
+    o["voor_vlakken"] = voor_vlakken
+    o["n_vlakken"] = len(me.polygons)                # dikte (solidify) zet daarna een tweede laag en randen erachter
     groups = {n: o.vertex_groups.new(name=n) for n in ("pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r", "spine_01")}
     for v in me.vertices:
         z, x = v.co.z, v.co.x
@@ -726,6 +739,67 @@ def tulband(arm, face):
     return o
 
 
+def benen_hulp(arm, body):
+    """Botslichaam voor de stof (proef 2): de broek als botser duwde de rok omhoog tot de taille (normalen/losse
+    stukken). Een gladde gesloten buis om beide benen (per hoogte de doorsnede + 5 mm) doet het wel."""
+    zs = [0.04 + 0.03 * k for k in range(31)]         # 0,04 .. 0,94
+    straal = lambda z, a: (lambda c: (c[0] + (c[2] + 0.005) * math.cos(a), c[1] + (c[3] + 0.005) * math.sin(a)))(
+        doorsnede(body, max(z, 0.1)))
+    o = ring_mesh("BenenHulp", arm, zs, 32, straal)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    for zz in (zs[0], zs[-1]):
+        rand = [v for v in bm.verts if abs(v.co.z - zz) < 1e-4]
+        bmesh.ops.contextual_create(bm, geom=rand)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(o.data)
+    bm.free()
+    o.hide_render = True
+    return o
+
+
+def laat_vallen(o, botsers, frames=120):
+    """Stofsimulatie (Blender cloth, gratis): o hangt aan de bovenste 6 cm (vast), de rest valt onder de zwaartekracht
+    langs de botsers (benen, heupen). Daarna de vorm van het laatste beeld vastzetten. Gewichten blijven per punt."""
+    vast = o.vertex_groups.new(name="Vast")
+    top = max(v.co.z for v in o.data.vertices)
+    vast.add([v.index for v in o.data.vertices if v.co.z > top - 0.06], 1.0, "REPLACE")
+    for b in botsers:
+        if not b.modifiers.get("Botsing"):
+            c = b.modifiers.new("Botsing", "COLLISION")
+            b.collision.thickness_outer = 0.012
+            b.collision.cloth_friction = 5.0
+    m = o.modifiers.new("Stof", "CLOTH")
+    o.modifiers.move(len(o.modifiers) - 1, 0)         # stof eerst, dan pas de dikte
+    cs = m.settings
+    cs.quality = 12
+    cs.mass = 0.3                                    # wol, iets zwaarder
+    # proef 1 (12/12/6): de rok rekte en kroop op tot de knie; stijver in het vlak, soepel in het buigen
+    cs.tension_stiffness, cs.compression_stiffness, cs.shear_stiffness = 60.0, 60.0, 30.0
+    cs.bending_stiffness = 0.4
+    cs.air_damping = 1.5
+    cs.vertex_group_mass = "Vast"
+    m.collision_settings.distance_min = 0.006
+    m.collision_settings.use_self_collision = False   # proef 1: zelfbotsing gaf kreukels
+    m.collision_settings.self_distance_min = 0.004
+    sc = bpy.context.scene
+    sc.frame_start, sc.frame_end = 1, frames
+    m.point_cache.frame_start, m.point_cache.frame_end = 1, frames
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+        if f in (2, 10, 30, 60, 90, frames):
+            dg = bpy.context.evaluated_depsgraph_get()
+            ev = o.evaluated_get(dg).data
+            zs = [v.co.z for v in ev.vertices]
+            print(f"STOF beeld {f}: z {min(zs):.2f}..{max(zs):.2f}, {len(zs)} punten")
+    bpy.context.view_layer.objects.active = o
+    for x in bpy.data.objects:
+        x.select_set(x == o)
+    bpy.ops.object.modifier_apply(modifier="Stof")
+    sc.frame_set(1)
+    print(f"STOF: {o.name} {frames} beelden gevallen")
+
+
 def materiaal(objs, naam, rgb):
     m = bpy.data.materials.get(naam) or bpy.data.materials.new(naam)
     m.diffuse_color = (*rgb, 1.0)
@@ -794,6 +868,8 @@ def main():
     shirt = meshes["f_med_nrw_shirt"]
     boven = bovenstuk(arm, shirt)
     onder = rok(arm, body)
+    if STOF:                                          # rok laten vallen langs benen en heupen (broek = vorm benen)
+        laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body)])
     band = sjerp(arm, body, boven if BASIS != "ada" else None)   # zelfde vormbron als de rok (+ bovenstuk bij Taro)
     doek = (tulband(arm, gezicht_punten()) if P.get("hoofd") == "tulband"
             else hoofddoek(arm, gezicht_punten(), shirt))
@@ -811,10 +887,16 @@ def main():
     if P["borduur"]:
         onder.data.materials.append(bor)              # slot 1 van de rok: de band
         uvl = onder.data.uv_layers[UV]
+        band_set, voor_set = set(onder.get("band_vlakken", [])), set(onder.get("voor_vlakken", []))
         for poly in onder.data.polygons:              # pas nu: zonder materialen zette Blender de nummers op 0
-            if BAND[0] - 0.01 <= poly.center.z <= BAND[1] + 0.01 and abs(poly.normal.z) < 0.7:
+            # vlakken zijn na de dikte dubbel (binnen + buiten): index modulo het aantal vlakken van één laag
+            nv = onder.get("n_vlakken", 0)
+            k = (poly.index if poly.index < nv else poly.index - nv if poly.index < 2 * nv else -1) if STOF else poly.index
+            if (STOF and k in band_set) or (not STOF and BAND[0] - 0.01 <= poly.center.z <= BAND[1] + 0.01
+                                            and abs(poly.normal.z) < 0.7):
                 poly.material_index = 1
-            elif poly.center.z > BAND[1] and abs(math.degrees(math.atan2(poly.center.y, poly.center.x)) + 90) < 7.6:
+            elif (STOF and k in voor_set) or (not STOF and poly.center.z > BAND[1]
+                                               and abs(math.degrees(math.atan2(poly.center.y, poly.center.x)) + 90) < 7.6):
                 poly.material_index = 1               # v07: voorband loopt door over de rok tot de zoomband
                 for li in poly.loop_indices:
                     co = onder.data.vertices[onder.data.loops[li].vertex_index].co
