@@ -235,7 +235,9 @@ leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
 
 **Speeltest 2026-12-03 (27 punten):** zie `docs/FEEDBACK_2026-12-03.md`. Volgorde: fouten (A) → kleding met
 stofsimulatie (F) → muren en texturen in tien versies (B) → paarden/ezel met echt haar (D) → natuur, water, vuurkorf
-(C, E) → grote opzet (G, vraag V18).
+(C, E) → grote opzet (G): **V18 beantwoord: hier komt een megastad** (groter dan Hattem, rijke en arme wijken,
+groot badhuis; dorpen ook rijk gevuld; het land wordt open). Eerst een plan + conceptbeeld van de stad en een
+prestatieplan (World Partition, HLOD, kits), dan in tien versies.
 
 ## Blok 3 — Hamani's krachten (proef op een testkaart)
 *Details: fase 6. Ontwerp: `docs/design/KRACHTEN_EN_REGIO.md`.*
