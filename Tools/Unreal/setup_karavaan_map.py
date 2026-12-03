@@ -1,4 +1,5 @@
-"""Blokmodel karavaanland, gebied 1 (2026-12-02, roadmap 2.2): eigen World Partition-kaart met landschap, licht,
+"""LET OP (2026-12-03): na --rebuild alles terugzetten met Tools/Unreal/setup_karavaan_alles.py (alle stappen in volgorde).
+Blokmodel karavaanland, gebied 1 (2026-12-02, roadmap 2.2): eigen World Partition-kaart met landschap, licht,
 startpunt en grijze blokken voor de plekken uit docs/design/karavaanland/PLAN_GEBIED1.md.
 
   python Tools/Terrain/build_karavaan_heightmap.py            (eerst, buiten Unreal)

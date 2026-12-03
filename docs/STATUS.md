@@ -17,6 +17,9 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
   dorp en rijke huizen.
 - **Rovers:** achtergronden geschreven (`KARAVAANLAND_ROVERS.md`, **V13 open**); als NPC's pas na jouw antwoord.
 - **Meting:** 95 fps (1600x900 venster), VRAM-piek 4,5 GB; meetscript kan nu in een venster (`-Windowed`).
+- **Later in de nacht:** echte bergen (Perlin-graten), geen textuurherhaling meer, paden in de grond, sterrenhemel, gelere
+  lantaarns, warme badhuisruimte, trap + herstelplekken in de serai, rotsgraf in de rots van de wand. Hele kaart opnieuw
+  opbouwen: **`setup_karavaan_alles.py`** (8 stappen, ~3,5 min, getest).
 
 ## Nieuw 2026-12-02
 - **Antwoorden V1-V9 verwerkt** (`docs/DECISIONS.md`): herzien script is nu `SCRIPT.md`; stem Chatterbox; vaste ankerpunten;
