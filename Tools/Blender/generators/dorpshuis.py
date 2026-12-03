@@ -105,15 +105,15 @@ def huis_a():
     roof(a, -3.0, 1.0, -0.2, 2.5, z + 2.3, parapet=0.25)
     # buitentrap aan de +X-kant: van voor (y -2,5) omhoog naar het terras (opening in de rand bij y -2,5..-1,4)
     n = 10
-    rise, run = z / n, 0.3
+    rise, run = z / n, 0.42                # 32 graden (was 0,3 = 41 graden: speler klom in klimhouding)
     for i in range(n):
-        ya = 0.4 - i * run - run          # laag achteraan (y 0,4), hoog voor; bovenste treden naast de opening in de rand
+        ya = 1.6 - i * run - run          # laag achteraan (y 0,4), hoog voor; bovenste treden naast de opening in de rand
         top = (i + 1) * rise
         a.add(LEEM, box(3.0, 3.9, ya, ya + run, 0.0, top))
     # botsing: één schuine helling (41 graden, onder de loopgrens van 44,8) i.p.v. losse treden; met treden als
     # botsing klom de speler ze op als randjes (klimhouding, test 2026-12-02)
-    a.ucx(wedge(3.0, 3.9, 0.4, 0.4 - n * run, z))
-    a.ucx(box(3.0, 3.9, 0.4 - n * run, 0.4 - n * run + run, 0.0, z))       # bovenste trede vlak (stap naar het terras)
+    a.ucx(wedge(3.0, 3.9, 1.6, 1.6 - n * run, z))
+    a.ucx(box(3.0, 3.9, 1.6 - n * run, 1.6 - n * run + run, 0.0, z))       # bovenste trede vlak (stap naar het terras)
     a.done()
 
 

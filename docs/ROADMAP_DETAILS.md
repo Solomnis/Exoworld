@@ -526,7 +526,7 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
 - [ ] **S** *(2026-12-02, rijke huizen 2.4)* **Hof nog kaal:** ~~boomvakken leeg~~ (2026-12-02: appelbomen met wind, `setup_karavaan_hofbomen.py`, `rijkhuis_v2_bomen.jpg`; later granaatappel), tegelpaneel boven de
       deur is nog steen (eigen tegelmateriaal, klein en diepblauw/turquoise, H 2.2), kamers leeg, geen tuin buiten het erf.
       Ook: de drie huizen zijn gelijk (variant met tuinmuur of tweede hof). `docs/lookdev/rijkhuis_v1.jpg`.
-- [ ] **M** *(2026-12-02, dorp 2.4, test als speler)* **Buitentrap dorpshuis A: speler klimt i.p.v. loopt.** Deur: binnen
+- [x] **M** *(2026-12-02, dorp 2.4, test als speler; opgelost 2026-12-03: trap 32 graden i.p.v. 41 (treden 0,42 m), speler loopt rechtop het dak op, `dorpshuis_trap_v2.jpg`)* **Buitentrap dorpshuis A: speler klimt i.p.v. loopt.** Deur: binnen
       lopen gaat goed (7 m rechtdoor tot in de kamer). Trap: hij komt boven (Z +2 m na 1,4 s), maar in klimhouding (handen
       op de treden), ook met één schuine botsvorm (41 graden) i.p.v. treden. Proberen: minder steil (35 graden, langere
       trap) of klimmen (GASP-traversal) uitzetten op trappen; ook nog testen: van de bovenste trede het terras op.
