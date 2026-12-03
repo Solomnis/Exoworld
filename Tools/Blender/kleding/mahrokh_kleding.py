@@ -204,6 +204,10 @@ def bovenstuk(arm, shirt, offset=None, weg_extra=None, naam="Mantel_Boven"):
             return False
         return min(v.co.z for v in e) > 1.20 or max(v.co.z for v in e) < 0.96
     bmesh.ops.delete(bm, geom=[v for e in eilanden if klein(e) or boven_hals(e) for v in e], context="VERTS")
+    if STOF and "--stof-boven" in _A:                 # losse panden aan elkaar naaien, anders vallen de mouwen eraf
+        n0 = len(bm.verts)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.004)
+        print(f"NAAD: {n0 - len(bm.verts)} punten samengevoegd")
     binnen = [v for v in bm.verts if not v.is_boundary]
     for _ in range(30):
         bmesh.ops.smooth_vert(bm, verts=binnen, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
@@ -810,6 +814,36 @@ def weg_van(o, punten, afstand):
     print(f"WEG_VAN: {o.name}: {n} punten naar buiten")
 
 
+def arm_hulp(arm, shell):
+    """Botslichaam per arm (stof, bovenstuk): gladde buis schouder -> elleboog -> pols, straal = mediaan afstand van de
+    mouwpunten tot de as - 5 mm (net binnen de stof)."""
+    uit = []
+    mw = arm.matrix_world
+    for side in ("l", "r"):
+        ketting = [mw @ arm.data.bones[f"{b}_{side}"].head_local for b in ("upperarm", "lowerarm", "hand")]
+        for q in ketting:
+            q.z = naar_vrouw(q.z)
+        bm = bmesh.new()
+        for A, B in zip(ketting, ketting[1:]):
+            d = (B - A).normalized()
+            L = (B - A).length
+            rr = sorted((v.co - A - d * (v.co - A).dot(d)).length for v in shell.data.vertices
+                        if 0.0 < (v.co - A).dot(d) < L and (v.co - A - d * (v.co - A).dot(d)).length < 0.12)
+            r = (rr[len(rr) // 2] if rr else 0.045) - 0.005
+            c = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r, radius2=r * 0.92, depth=L + 0.04)
+            bmesh.ops.transform(bm, verts=c["verts"], matrix=d.to_track_quat("Z", "Y").to_matrix().to_4x4(),
+                                space=__import__("mathutils").Matrix.Identity(4))
+            bmesh.ops.translate(bm, verts=c["verts"], vec=(A + B) / 2)
+        me = bpy.data.meshes.new(f"ArmHulp_{side}")
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(f"ArmHulp_{side}", me)
+        bpy.context.collection.objects.link(o)
+        o.hide_render = True
+        uit.append(o)
+    return uit
+
+
 def laat_vallen(o, botsers, frames=120, vast_boven=None, zelf=False):
     """Stofsimulatie (Blender cloth, gratis): o hangt aan de bovenste 6 cm (vast), de rest valt onder de zwaartekracht
     langs de botsers (benen, heupen). Daarna de vorm van het laatste beeld vastzetten. Gewichten blijven per punt."""
@@ -919,8 +953,13 @@ def main():
     arm, meshes = load_body()
     body = meshes["f_med_nrw_slacks"]
     shirt = meshes["f_med_nrw_shirt"]
-    boven = bovenstuk(arm, shirt)
+    # bovenstuk met stof (proef 2026-12-03, -- --stof-boven): mislukt, mouwen verfrommelen (net van de blouse te
+    # onregelmatig); standaard uit. Betere aanpak later: genaaide patroonstukken (cloth met naden).
+    STOF_BOVEN = STOF and "--stof-boven" in _A
+    boven = bovenstuk(arm, shirt, offset=0.020 if STOF_BOVEN else None)
     onder = rok(arm, body)
+    if STOF_BOVEN:                                    # bovenstuk: hals en schouders vast, mouwen en romp vallen
+        laat_vallen(boven, [romp_hulp(arm, shirt)] + arm_hulp(arm, shirt), frames=80, vast_boven=1.20)
     if STOF:                                          # rok laten vallen langs benen en heupen (broek = vorm benen)
         laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body)])
     band = sjerp(arm, body, boven if BASIS != "ada" else None)   # zelfde vormbron als de rok (+ bovenstuk bij Taro)
