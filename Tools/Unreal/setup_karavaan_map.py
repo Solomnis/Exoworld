@@ -141,11 +141,15 @@ def kamp_paarden():
     # vijf rovers, vijf paarden (2026-12-03): drie aan de ene kant van de lijn, twee aan de andere; elk een eigen vacht
     spots = ((-1.9, 2.5, 6.0, "Bruin"), (0.1, 2.7, -3.0, "Zwart"), (2.0, 2.5, -9.0, "Vos"),
              (-1.1, -2.5, 185.0, "Schimmel"), (1.2, -2.6, 174.0, None))
+    # bouw (2026-12-03, eerste versie): schaal breedte (X), lengte (Y), hoogte (Z) per paard; Arabisch/steppe slank en
+    # iets hoger, werkpaard breder en lager ❓ later echte vormsleutels in Blender
+    bouw = ((0.92, 1.0, 1.03), (1.12, 1.03, 0.97), (0.95, 0.98, 1.0), (0.9, 1.02, 1.04), (1.0, 1.0, 1.0))
     pdir = PAARD.rsplit("/", 1)[0]
     for i, (lx, ly, dyaw, vacht) in enumerate(spots):
         off = unreal.Vector((lx * math.cos(r) - ly * math.sin(r)) * 100.0, (lx * math.sin(r) + ly * math.cos(r)) * 100.0, 0.0)
         a = spawn(unreal.SkeletalMeshActor, base + off, pyaw + 180.0 + dyaw, f"Rovers_Paard{i}", "Rovers")
         a.skeletal_mesh_component.set_skinned_asset_and_update(mesh)
+        a.set_actor_scale3d(unreal.Vector(*bouw[i]))
         # animatie (2026-12-03): om en om staan en grazen, elk op een ander moment in de lus
         anim = eal.load_asset(f"{pdir}/AS_Paard_{'Grazen' if i % 2 else 'Staan'}") if eal.does_asset_exist(
             f"{pdir}/AS_Paard_Staan") else None
