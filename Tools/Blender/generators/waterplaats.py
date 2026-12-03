@@ -101,7 +101,7 @@ def hut():
     a = pr.Asset("SM_Waterhut")
     x0, x1, y0, y1, h, t = -1.6, 1.6, -1.8, 1.8, 2.4, 0.4
     walls = cut(box(x0, x1, y0, y1, 0, h), box(x0 + t, x1 - t, y0 + t, y1 - t, -0.1, h + 0.1))
-    walls = cut(walls, box(x0 - 0.1, x0 + t + 0.1, -0.45, 0.45, 0.0, 1.85))                 # deur west
+    walls = cut(walls, box(x0 - 0.1, x0 + t + 0.1, -0.45, 0.45, 0.0, 2.05))                 # deur west (2,05: speeltest 2026-12-03)
     walls = cut(walls, box(-0.25, 0.25, y1 - t - 0.1, y1 + 0.1, 1.4, 1.75))                 # raamspleet noord
     a.add(LEEM, walls)
     a.add(LEEM, box(x0 - 0.1, x1 + 0.1, y0 - 0.1, y1 + 0.1, h + 0.12, h + 0.32))            # dak (leem op balken)
@@ -113,9 +113,9 @@ def hut():
                          matrix=Matrix.Rotation(math.pi / 2, 3, "Y"))
         bmesh.ops.translate(bm, verts=bm.verts, vec=(0, y, h + 0.06))
         a.add(HOUT, bm)
-    a.add(HOUT, box(x0 - 0.02, x0 + 0.06, -0.5, 0.5, 1.85, 1.95))                         # latei
+    a.add(HOUT, box(x0 - 0.02, x0 + 0.06, -0.5, 0.5, 2.05, 2.15))                         # latei
     # 2026-12-03 (verfijnen, hut kaal): houten deur half open, stenen drempel, twee waterkruiken bij de deur
-    a.add(HOUT, box(x0 + 0.05, x0 + 0.1, 0.42, 1.28, 0.05, 1.82))                         # deur, open naar binnen
+    a.add(HOUT, box(x0 + 0.05, x0 + 0.1, 0.42, 1.28, 0.05, 2.02))                         # deur, open naar binnen
     a.add(STEEN, box(x0 - 0.25, x0 + t, -0.5, 0.5, 0.0, 0.06))                            # drempel
     for ky in (-0.95, -1.35):
         kr = bmesh.new()

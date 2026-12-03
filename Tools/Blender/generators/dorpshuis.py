@@ -178,10 +178,10 @@ def woonkamer(a, x0, x1, y0, y1, z):
 
 def huis_a():
     a = pr.Asset("SM_Dorpshuis_A")
-    room(a, -3.0, 3.0, -2.5, 2.5, 0.0, 2.4, door=(-1.2, 1.2, 1.85), windows=[("-y", 1.6, 1.6)])
+    room(a, -3.0, 3.0, -2.5, 2.5, 0.0, 2.4, door=(-1.2, 1.2, 2.05), windows=[("-y", 1.6, 1.6)])
     roof(a, -3.0, 3.0, -2.5, 2.5, 2.4, gap=(-2.5, -1.4))
     z = 2.65                                                                          # bovenkant dak = terras
-    room(a, -3.0, 1.0, -0.2, 2.5, z, z + 2.3, door=(-0.4, 0.9, 1.8), windows=[("-y", 0.5, z + 1.5), ("-x", 1.2, z + 1.5)])
+    room(a, -3.0, 1.0, -0.2, 2.5, z, z + 2.3, door=(-0.4, 0.9, 2.05), windows=[("-y", 0.5, z + 1.5), ("-x", 1.2, z + 1.5)])
     stal(a, -2.5, 2.5, -2.0, 2.0)
     woonkamer(a, -2.5, 0.5, 0.3, 2.0, z)
     roof(a, -3.0, 1.0, -0.2, 2.5, z + 2.3, parapet=0.25)
@@ -201,7 +201,7 @@ def huis_a():
 
 def huis_b():
     a = pr.Asset("SM_Dorpshuis_B")
-    room(a, -2.5, 2.5, -2.25, 2.25, 0.0, 2.4, door=(-0.9, 1.0, 1.8), windows=[("-y", 1.2, 1.5), ("+x", 0.0, 1.5)])
+    room(a, -2.5, 2.5, -2.25, 2.25, 0.0, 2.4, door=(-0.9, 1.0, 2.05), windows=[("-y", 1.2, 1.5), ("+x", 0.0, 1.5)])
     woonkamer(a, -2.0, 2.0, -1.75, 1.75, 0.04)                                      # arm: wonen en voorraad in één kamer
     roof(a, -2.5, 2.5, -2.25, 2.25, 2.4)
     a.done()

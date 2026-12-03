@@ -99,12 +99,12 @@ def rope(p0, p1, r=0.01):
 
 def tent():
     a = pr.Asset("SM_Tent_Zwart")
-    X, Y, RIDGE, EAVE = 3.0, 2.0, 2.2, 1.1
+    X, Y, RIDGE, EAVE = 3.0, 2.0, 2.65, 1.6     # speeltest 2026-12-03: erin kunnen staan (was 2,2 / 1,1)
     # dak: twee schuine vlakken van de nok (y 0) naar de rand (y +-2), iets doorhangend is later
     a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, Y, EAVE), (-X, Y, EAVE), 0.22))
-    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, -Y, EAVE + 0.15), (-X, -Y, EAVE + 0.15), 0.22))
+    a.add(DOEK, sag_panel((-X, 0, RIDGE), (X, 0, RIDGE), (X, -Y, EAVE + 0.45), (-X, -Y, EAVE + 0.45), 0.22))
     for cx in (-X, X):                                                                   # scheerlijnen met haringen
-        for cy, cz in ((Y, EAVE), (-Y, EAVE + 0.15)):
+        for cy, cz in ((Y, EAVE), (-Y, EAVE + 0.45)):
             gx, gy = cx * 1.25, cy * 1.6
             a.add(HOUT, rope((cx, cy, cz), (gx, gy, 0.05)))
             a.add(HOUT, cyl(gx, gy, 0.025, -0.1, 0.12, 6))
@@ -114,19 +114,19 @@ def tent():
     a.add(DOEK, quad([(-X, Y, 0.0), (X, Y, 0.0), (X, Y, EAVE), (-X, Y, EAVE)]))             # achterwand
     for sx in (-1, 1):                                                                   # zijwanden (driehoek + rechthoek)
         x = sx * X
-        a.add(DOEK, quad([(x, -Y, 0.0), (x, Y, 0.0), (x, Y, EAVE), (x, -Y, EAVE + 0.15)]))
-        a.add(DOEK, quad([(x, -Y, EAVE + 0.15), (x, Y, EAVE), (x, 0.0, RIDGE), (x, -0.01, RIDGE)]))
+        a.add(DOEK, quad([(x, -Y, 0.0), (x, Y, 0.0), (x, Y, EAVE), (x, -Y, EAVE + 0.45)]))
+        a.add(DOEK, quad([(x, -Y, EAVE + 0.45), (x, Y, EAVE), (x, 0.0, RIDGE), (x, -0.01, RIDGE)]))
     for px in (-2.95, 0.0, 2.95):                                                        # palen onder de pieken van de nok
         a.add(HOUT, cyl(px, 0.0, 0.05, 0.0, RIDGE))
     for px in (-2.8, 2.8):                                                               # voorpalen (open voorkant)
-        a.add(HOUT, cyl(px, -Y, 0.04, 0.0, EAVE + 0.15))
+        a.add(HOUT, cyl(px, -Y, 0.04, 0.0, EAVE + 0.45))
     a.add(KLEED, box(-2.4, 2.4, -1.6, 1.6, 0.0, 0.02))                                   # kleed op de grond
     a.add(KLEED, box(-2.2, -1.0, 1.0, 1.7, 0.02, 0.45))                                  # opgerolde dekens achterin
     # botsing: achter- en zijwanden, dak (grof), palen
     a.ucx(box(-X, X, Y - 0.05, Y + 0.05, 0.0, EAVE))
     a.ucx(box(-X - 0.05, -X + 0.05, -Y, Y, 0.0, EAVE))
     a.ucx(box(X - 0.05, X + 0.05, -Y, Y, 0.0, EAVE))
-    a.ucx(box(-X, X, -Y, Y, EAVE + 0.15, RIDGE))
+    a.ucx(box(-X, X, -1.0, 1.0, 2.35, RIDGE + 0.05))   # dak pas boven hoofdhoogte (speler 1,92 m)
     for px in (-2.95, 0.0, 2.95):
         a.ucx(box(px - 0.06, px + 0.06, -0.06, 0.06, 0.0, RIDGE))
     a.done()

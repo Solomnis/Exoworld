@@ -424,7 +424,9 @@ def serai_gordijnen():
             x, y, yaw = cx + d, cy - 11.0 + 4.4 * k, 0.0
         else:
             x, y, yaw = cx - d, cy - 11.0 + 4.4 * k, 180.0
-        made.append(kit(f"Serai_Gordijn_{side}{k}", mesh, x, y, yaw, scale_y=-1.0 if spiegel else 1.0))
+        g = kit(f"Serai_Gordijn_{side}{k}", mesh, x, y, yaw, scale_y=-1.0 if spiegel else 1.0)
+        g.static_mesh_component.set_collision_profile_name("NoCollision")   # speeltest 2026-12-03: kamers in kunnen
+        made.append(g)
     return made
 
 
@@ -438,14 +440,37 @@ SERAI_BUITEN = [
 ]
 
 
+def kraam_verschuiving():
+    """Speeltest 2026-12-03 ("kraampje staat niet goed op de grond"): de helling voor de poort is te steil voor de
+    luifel. Zoek binnen 5 m de plek waar de vier palen het minst in hoogte verschillen (stap 0,5 m)."""
+    cx, cy = SERAI_C
+    bx, by = cx - 7.0, cy - 25.0
+    best = (9e9, 0.0, 0.0)
+    for i in range(-10, 11):
+        for j in range(-10, 11):
+            ox, oy = i * 0.5, j * 0.5
+            if math.hypot(-7.0 + ox - (-5.5), -25.0 + oy - (-22.0)) < 3.0:   # niet over de lantaarnpaal (poort -5,5)
+                continue
+            hs = [height(bx + ox + ax, by + oy + ay) for ax in (-1.7, 1.7) for ay in (-1.4, 1.4)]
+            best = min(best, (max(hs) - min(hs) + 0.02 * math.hypot(ox, oy), ox, oy))
+    return best[1], best[2]
+
+
 def serai_buiten():
     cx, cy = SERAI_C
     made = []
+    ox, oy = kraam_verschuiving()
+    log(f"buiten: kraampje {ox:+.1f} / {oy:+.1f} m verschoven naar vlakkere grond")
     for i, (path, dx, dy, yaw) in enumerate(SERAI_BUITEN):
         if not eal.does_asset_exist(path):
             continue
         x, y = cx + dx, cy + dy
-        a = spawn(unreal.StaticMeshActor, world(x, y, height(x, y)), yaw, f"Serai_Buiten{i}", "Serai")
+        if i <= 5:                                       # luifel, kleed en koopwaar samen verplaatsen
+            x, y = x + ox, y + oy
+        z = height(x, y)
+        if path.endswith(("SM_K_Luifel", "SM_Markt_Kleed")):   # op de laagste paal (rest steekt iets in de grond)
+            z = min(height(x + ax, y + ay) for ax in (-1.7, 1.7) for ay in (-1.4, 1.4))
+        a = spawn(unreal.StaticMeshActor, world(x, y, z), yaw, f"Serai_Buiten{i}", "Serai")
         a.static_mesh_component.set_static_mesh(eal.load_asset(path))
         a.set_editor_property("tags", [unreal.Name(TAG)])
         made.append(a)

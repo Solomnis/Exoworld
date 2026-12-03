@@ -205,7 +205,12 @@ def waterbak():
     S, H, R = 3.0, 0.8, 0.25
     a.add(STEEN, cut(box(-S / 2, S / 2, -S / 2, S / 2, 0.0, H), box(-S / 2 + R, S / 2 - R, -S / 2 + R, S / 2 - R, 0.25, H + 0.1)))
     a.add(WATER, box(-S / 2 + R, S / 2 - R, -S / 2 + R, S / 2 - R, 0.25, 0.62), "box")
-    a.ucx(box(-S / 2, S / 2, -S / 2, S / 2, 0.0, H))
+    # speeltest 2026-12-03: "ik kan staan op water": botsing alleen rand en bodem, niet over het water
+    a.ucx(box(-S / 2, S / 2, -S / 2, -S / 2 + R, 0.0, H))
+    a.ucx(box(-S / 2, S / 2, S / 2 - R, S / 2, 0.0, H))
+    a.ucx(box(-S / 2, -S / 2 + R, -S / 2 + R, S / 2 - R, 0.0, H))
+    a.ucx(box(S / 2 - R, S / 2, -S / 2 + R, S / 2 - R, 0.0, H))
+    a.ucx(box(-S / 2 + R, S / 2 - R, -S / 2 + R, S / 2 - R, 0.0, 0.25))
     a.done()
 
 
