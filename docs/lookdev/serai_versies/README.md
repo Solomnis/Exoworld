@@ -1,0 +1,14 @@
+# Karavanserai De Drie Lantaarns in tien versies (werkwijze gebruiker; V17 zonder antwoord -> advies A)
+
+Elke versie: vier beelden (spel, 1280x800) samengevoegd tot `vNN.jpg` (2x2).
+
+| Beeld | Camera (`ew.Cam x y z pitch yaw fov`), tijd |
+|---|---|
+| linksboven: aankomst bij de poort | `3100 5300 4620 -3 -98 70`, 9.00 |
+| rechtsboven: hof van boven | `2500 1700 5500 -32 -90 80`, 9.00 |
+| linksonder: hof op ooghoogte | `2200 1700 4570 2 -90 75`, 9.00 |
+| rechtsonder: poort 's avonds | `3100 5300 4620 -3 -98 70`, 21.30 |
+
+| Versie | Wat veranderde | Grootste zwakte daarna |
+|---|---|---|
+| v01 | uitgangspunt (bouwset, bewoners, slaapmatten, voerbakken, weefgetouw, lantaarns) | muren egaal en kaal (geen slijtage/vuil/kleurverschil); hof leeg; 's avonds heel donker |
