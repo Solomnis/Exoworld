@@ -515,6 +515,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [x] **M** *(2026-12-03, karavaanland)* **Bergen leken regelmatige bulten:** oorzaak: sinus-kammen in height_outside
+      (visgraatpatroon). Nu geribbelde Perlin-ruis op 6 schalen in `build_karavaan_heightmap.add_ridges` en de rand buiten
+      het gebied vervaagd (geen strepen meer). `docs/lookdev/karavaan_bergen_v2.jpg` (links schaduwkaart).
+- [ ] **M** *(2026-12-03, karavaanland)* **Berghellingen zanderig, textuur herhaalt op afstand** (honingraatpatroon). Meer rots
+      op de hellingen (lagere hoogtegrens of meer helling-rots), en op afstand een grotere schaal of macro-variatie.
 - [ ] **S** *(2026-12-03, nacht karavaanland)* **Vuurlicht iets roze** ~~(2026-12-03: karavaanland geler vuur 255/168/72, roze grotendeels weg)~~ door het blauwe nachtfilter op de lemen muren
       (zelfde kleur als Hattem, maar warmere leem). Kleur per kaart of iets geler (255/155/50) proberen; ook geen sterren
       zichtbaar. `docs/lookdev/karavaan_nacht_lantaarns.jpg`.

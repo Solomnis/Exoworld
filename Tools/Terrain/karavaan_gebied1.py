@@ -240,4 +240,6 @@ def height_outside(x, y):
         crag += amp * abs(math.sin(px * k + 1.7 * math.sin(py * k * 0.8)) * math.cos(py * k * 1.1 + 0.6))
     crag = crag / 1.75 - 0.4
     w = min(1.0, out / 300)
-    return min(990.0, height(cx, cy) + rise + gully + 70 * crag * w * (0.4 + 0.6 * min(1.0, rise / 500)))
+    # 2026-12-03: de sinus-kammen (crag) gaven een visgraatpatroon (bergen leken regelmatige bulten); weg. De ruwheid komt
+    # nu uit build_karavaan_heightmap.add_ridges (ruis op meerdere schalen). crag blijft berekend voor oude vergelijkingen.
+    return min(990.0, height(cx, cy) + rise + gully * 0.3)
