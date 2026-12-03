@@ -223,3 +223,24 @@ Epic [Panel Cloth Editor](https://dev.epicgames.com/documentation/en-us/unreal-e
 [Python ChaosClothAsset](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ChaosClothAsset),
 [forum: vertexkleuren in Dataflow (5.8)](https://forums.unrealengine.com/t/can-unreal-engine-dataflow-assets-use-vertex-colors-for-cloth-constraints-instead-of-manual-painting/2380975).
 Eigen test: Blender 5.2.3, naaitest op cilinder (zie §0). ❓ = schatting, nog niet zelf gemeten.
+
+## 10. Gebouwd en getest: `Tools/Blender/kleding/patroon.py` (2026-12-03)
+Module met `Kledingstuk.paneel` (regelmatig net uit een 2D-veelhoek, netlijnen door alle naadeinden), `naai` (randen
+paarsgewijs, ongelijke aantallen naar relatieve positie), `bouw` (UV = patroonmaat in m, vormsleutel "Patroon" =
+platte rustvorm), `ellips_boog`/`As`/`mouw_plaats` (plaatsing), `botslichaam` (capsules + ringbuis -> voxel-remesh ->
+glad -> 3 mm naar binnen), `simuleer` (zwaartekracht 0 -> 1, meet naadgat/zoom/rek/punten binnen), `naden_dicht`
+(unie-vind, samenvoegen, naadzone strijken, vertexgroep "Naad"), `t_tuniek`, `gewichten`, `mahrokh_borduur`, `render`.
+Proeven: `-- --test a` (pop van buizen) en `-- --test b` (Mahrokh); bouw: `mahrokh_kleding.py -- --wie mahrokh --stof --patroon`.
+**Uitkomst Mahrokh (wol, net 2,2 cm, 2320 punten, 120 beelden, ~30 s):** grootste naadgat 0,40 cm, 0 punten binnen het
+botslichaam, rek max 22 % (oksel), zoom 0,80 -> 0,854 m en stil in de laatste 20 beelden.
+**Lessen (nieuw):**
+- **Rustvorm als vormsleutel** (`settings.rest_shape_key`): de stukken mogen gebogen om het lichaam starten (ellips
+  op booglengte, mouw als halfopen koker); de veren houden de maat van het platte patroon.
+- **Netlijnen door de naadeinden** (oksel, halsgat): anders paren de punten scheef en rekt de stof bij de oksel 2-4x.
+- **Mouw-as zonder knik** (Bezier door de elleboog, meegedragen assenstelsel): een knik gaf 2x rek in de mouw.
+- **Oksel-gusset (9 cm) is nodig:** zonder bleef het knooppunt van vier naden in de oksel klem zitten (gat 1,3-2 cm).
+- **Lengte = van de schoudernaad:** een deel van het pand gaat over de schouder; de zoom komt ~5-8 cm hoger dan plat.
+- **Taille-koord:** `vertex_group_shrink` (22 %) op een band van het pand: bloest erboven, schootje eronder; de sjerp
+  wordt dan om alleen de panden gemeten (met de mouwen erbij werd hij een brede schijf).
+- Normalen na het samenvoegen gelijk richten (`recalc_face_normals`): het achterpand lag gespiegeld (donkere trapjes).
+

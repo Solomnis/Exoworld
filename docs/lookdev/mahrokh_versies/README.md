@@ -70,3 +70,13 @@ panden starten te dicht bij/in de hulplichamen van de armen (stof wordt bij de s
 **Volgende poging (later):** panden plat en vrij op 10-15 cm van het lichaam starten, naden langs de hele omtrek
 (randen paarsgewijs langs de lengte), eerst 30 beelden alleen naaien zonder zwaartekracht, dan pas laten vallen;
 hulplichamen dunner. Tot dan blijft het bovenstuk de gladde schil (v12).
+
+**Proef 3: genaaid bovenstuk uit patroonstukken (2026-12-03, gelukt in Blender; vlag `-- --patroon`, nog niet in het
+spel):** `Tools/Blender/kleding/patroon.py`: voor- en achterpand 60 x 62 cm, mouwen 44 x 32 cm, oksel-gussets 9 cm,
+halsgat 17 x 10 cm, wol, net 2,2 cm, gebogen gestart 10-12 cm van het lichaam (rustvorm = plat patroon), één glad
+botslichaam (blouse + armen, 3 mm naar binnen), 25 beelden naaien zonder zwaartekracht + 95 vallen, geen pinnen,
+taille-koord (krimp 22 %) onder de sjerp. Uitkomst: naden dicht (grootste gat 0,40 cm), 0 punten in het lichaam, zoom
+op 0,85 m en stil. Mouwranden en voorband zijn nu vlakken van het patroon zelf (geen losse buizen). Bouw:
+`blender -b --factory-startup -P Tools/Blender/kleding/mahrokh_kleding.py -- --wie mahrokh --stof --patroon`.
+Lessen: zie `docs/research/kleding/KLEDING_BLENDER.md` §10 (gusset nodig, netlijnen door naadeinden, rustvorm-sleutel).
+

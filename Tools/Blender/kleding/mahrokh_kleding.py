@@ -1065,6 +1065,21 @@ def main():
     STOF_BOVEN = STOF and "--stof-boven" in _A
     TUNIEK = STOF and "--tuniek" in _A
     boven = bovenstuk(arm, shirt, offset=0.020 if STOF_BOVEN else None)
+    # patroon (2026-12-03, -- --patroon): bovenstuk = genaaide T-tuniek uit platte patroonstukken (patroon.py), gevallen
+    # langs één glad botslichaam; borduurbanden als vlakken van het patroon i.p.v. losse buizen
+    PATROON = "--patroon" in _A
+    if PATROON:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import patroon
+        oud = boven
+        boven, botser, _ = patroon.mahrokh_bovenstuk(arm, shirt, body, naam="Mantel_Boven")
+        patroon.gewichten(boven, shirt)
+        patroon.mahrokh_borduur(boven, patroon.maat_mahrokh_b())
+        boven.parent = arm
+        sol = boven.modifiers.new("Dikte", "SOLIDIFY")
+        sol.thickness = 0.003
+        bpy.data.objects.remove(oud)
+        bpy.data.objects.remove(botser)
     if TUNIEK:                                        # genaaide T-tuniek i.p.v. de schil van de blouse
         oud = boven
         boven = tuniek(arm, oud)
@@ -1085,11 +1100,18 @@ def main():
         laat_vallen(boven, [romp_hulp(arm, shirt)] + arm_hulp(arm, shirt), frames=80, vast_boven=1.20)
     if STOF:                                          # rok laten vallen langs benen en heupen (broek = vorm benen)
         laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body)])
-    band = sjerp(arm, body, boven if BASIS != "ada" else None)   # zelfde vormbron als de rok (+ bovenstuk bij Taro)
+    if PATROON:                                       # sjerp om de ingesnoerde romp van de tuniek (zonder de mouwen,
+        romp = patroon.alleen_panden(boven)           # die hangen naast de taille: gaf een brede schijf)
+        band = sjerp(arm, body, romp)
+        bpy.data.objects.remove(romp)
+    else:
+        band = sjerp(arm, body, boven if BASIS != "ada" else None)   # zelfde vormbron als de rok (+ bovenstuk bij Taro)
     gezicht = gezicht_punten()
     doek = (tulband(arm, gezicht) if P.get("hoofd") == "tulband" else hoofddoek(arm, gezicht, shirt))
     if STOF and P.get("hoofd") != "tulband":           # hoofd vast, kap valt over de schouders
-        laat_vallen(doek, [romp_hulp(arm, shirt)], frames=90, vast_boven=1.43, zelf=True)
+        laat_vallen(doek, [romp_hulp(arm, shirt)] + ([boven] if PATROON else []), frames=90, vast_boven=1.43, zelf=True)
+        if PATROON and boven.modifiers.get("Botsing"):
+            boven.modifiers.remove(boven.modifiers["Botsing"])
         weg_van(doek, [q for q in gezicht if q.z < 1.42], 0.014)   # gezichtsmodel loopt over de schouders door
         # een kleine vouw opzij (z ~1,30) klapte binnenstebuiten (straaltest: binnenkant zichtbaar): kap licht strijken
         bm = bmesh.new()
@@ -1107,11 +1129,17 @@ def main():
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
-    randen = (mouwranden(arm, boven) + [voorband(arm, boven)]) if P["randen"] else []
+    randen = (mouwranden(arm, boven) + [voorband(arm, boven)]) if P["randen"] and not PATROON else []
     materiaal([boven, onder], f"MI_{N}_Mantel", P["mantel"])
     bor = mat(f"MI_{N}_Borduur", (0.5, 0.35, 0.08))
     if P["borduur"]:
         onder.data.materials.append(bor)              # slot 1 van de rok: de band
+        if PATROON and "borduur" in boven.data.attributes:   # patroon: mouwranden en voorband zijn vlakken
+            boven.data.materials.append(bor)
+            ba = boven.data.attributes["borduur"].data
+            for poly in boven.data.polygons:
+                if ba[poly.index].value:
+                    poly.material_index = 1
         uvl = onder.data.uv_layers[UV]
         band_set, voor_set = set(onder.get("band_vlakken", [])), set(onder.get("voor_vlakken", []))
         for poly in onder.data.polygons:              # pas nu: zonder materialen zette Blender de nummers op 0
@@ -1172,4 +1200,5 @@ def main():
     print(f"HOOFDDOEK {N}: {len(doek.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm")
 
 
-main()
+if __name__ == "__main__":                            # patroon.py importeert dit script (load_body e.d.)
+    main()
