@@ -41,8 +41,132 @@ def save_textures():
     log(f"textures in {TEX_DIR}")
 
 
+# haarkaarten (2026-12-03): (deeltjessysteem, kinderen per haar, breedte m in bron, kruis) -> stroken met T_Paard_Haar
+CARDS = {"mane": (4, 0.10, False), "tail": (24, 0.14, True), "head": (3, 0.08, False)}
+
+
+def hair_texture():
+    """Haarkaart-textuur: losse donkere strengen met alfa (256 x 1024), v = lengte (wortel onder)."""
+    import random
+    rnd = random.Random(7)
+    w, h = 256, 1024
+    img = bpy.data.images.new("T_Paard_Haar", w, h, alpha=True)
+    px = [0.0] * (w * h * 4)
+    for _ in range(420):                                                    # vol genoeg: alfa blijft ook in de kleine mips
+        x0 = rnd.uniform(4, w - 4)
+        drift = rnd.uniform(-10, 10)
+        length = rnd.uniform(0.7, 1.0)
+        shade = rnd.uniform(0.6, 1.0)
+        for y in range(int(h * length)):
+            t = y / h
+            x = int(x0 + drift * t * t)
+            a = 1.0 - max(0.0, (t - length + 0.25) / 0.25)                  # punt loopt dun uit
+            for dx, f in ((-2, 0.5), (-1, 0.9), (0, 1.0), (1, 0.9), (2, 0.5)):
+                xi = min(w - 1, max(0, x + dx))
+                i = (y * w + xi) * 4
+                px[i:i + 3] = [shade] * 3
+                px[i + 3] = max(px[i + 3], a * f)
+    img.pixels = px
+    TEX_DIR.mkdir(parents=True, exist_ok=True)
+    img.filepath_raw = str(TEX_DIR / "T_Paard_Haar.png")
+    img.file_format = "PNG"
+    img.save()
+
+
+def hair_cards(body):
+    """Deeltjeshaar -> stroken (kaarten) met UV (u over de breedte, v langs het haar) en gewichten van het dichtstbijzijnde
+    lijfpunt bij de wortel. Gebeurt in bronmaat, vóór het schalen; materiaalvak 'horse hair'."""
+    import bmesh
+    from mathutils import kdtree
+    kd = kdtree.KDTree(len(body.data.vertices))
+    for v in body.data.vertices:
+        kd.insert(v.co, v.index)
+    kd.balance()
+    groups = {g.index: g.name for g in body.vertex_groups}
+    hair_slot = [i for i, m in enumerate(body.data.materials) if m and m.name == "horse hair"]
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    weights = []                                                           # per bm-vert: {groep: gewicht}
+    for name, (kids, width, cross) in CARDS.items():
+        mod = body.modifiers.get(name)
+        if not mod:
+            continue
+        st = mod.particle_system.settings
+        st.child_percent = kids
+        st.display_step = 3
+        bpy.context.view_layer.objects.active = body
+        bpy.ops.object.select_all(action="DESELECT")
+        body.select_set(True)
+        before = set(bpy.data.objects)
+        bpy.ops.object.modifier_convert(modifier=name)
+        conv = [o for o in bpy.data.objects if o not in before][0]
+        me = conv.data
+        adj = {i: [] for i in range(len(me.vertices))}
+        for e in me.edges:
+            a, b = e.vertices
+            adj[a].append(b)
+            adj[b].append(a)
+        seen, strands = set(), []
+        for i in adj:
+            if i in seen or len(adj[i]) != 1:
+                continue
+            chain, prev, cur = [i], None, i
+            seen.add(i)
+            while True:
+                nxt = [n for n in adj[cur] if n != prev and n not in seen]
+                if not nxt:
+                    break
+                prev, cur = cur, nxt[0]
+                chain.append(cur)
+                seen.add(cur)
+            pts = [conv.matrix_world @ me.vertices[k].co for k in chain]
+            pts = [body.matrix_world.inverted() @ p for p in pts]
+            # wortel = punt het dichtst bij het lijf
+            if kd.find(pts[-1])[2] < kd.find(pts[0])[2]:
+                pts.reverse()
+            strands.append(pts)
+        bpy.data.objects.remove(conv, do_unlink=True)
+        for pts in strands:
+            _, root_idx, _ = kd.find(pts[0])
+            wmap = {groups[g.group]: g.weight for g in body.data.vertices[root_idx].groups if g.group in groups}
+            sides = [Vector((1, 0, 0))] + ([Vector((0, 1, 0))] if cross else [])
+            for axis in sides:
+                rows = []
+                n = len(pts)
+                for k, p in enumerate(pts):
+                    d = (pts[min(k + 1, n - 1)] - pts[max(k - 1, 0)]).normalized()
+                    side = d.cross(axis)
+                    if side.length < 1e-4:
+                        side = d.cross(Vector((0, 0, 1)))
+                    side = side.normalized() * width * 0.5 * (1.0 - 0.5 * k / max(1, n - 1))
+                    rows.append((bm.verts.new(p - side), bm.verts.new(p + side)))
+                    weights += [wmap, wmap]
+                for k in range(n - 1):
+                    f = bm.faces.new((rows[k][0], rows[k][1], rows[k + 1][1], rows[k + 1][0]))
+                    if hair_slot:
+                        f.material_index = hair_slot[0]
+                    for loop, (u, v) in zip(f.loops, ((0, k / (n - 1)), (1, k / (n - 1)), (1, (k + 1) / (n - 1)), (0, (k + 1) / (n - 1)))):
+                        loop[uv].uv = (u, v)
+        log(f"haarkaarten {name}: {len(strands)} strengen")
+    me = bpy.data.meshes.new("Paard_Haarkaarten")
+    bm.to_mesh(me)
+    bm.free()
+    cards = bpy.data.objects.new("Paard_Haarkaarten", me)
+    bpy.context.scene.collection.objects.link(cards)
+    cards.matrix_world = body.matrix_world.copy()
+    for m in body.data.materials:
+        me.materials.append(m)
+    for i, wmap in enumerate(weights):
+        for g, w in wmap.items():
+            vg = cards.vertex_groups.get(g) or cards.vertex_groups.new(name=g)
+            vg.add([i], w, "REPLACE")
+    return cards
+
+
 def main():
     save_textures()
+    hair_texture()
+    cards = hair_cards(bpy.data.objects["horse M"])
     src_rig = bpy.data.objects["rig.001"]
     body = bpy.data.objects["horse M"]
     eyes = [bpy.data.objects["eye L"], bpy.data.objects["eye.R"]]
@@ -103,15 +227,17 @@ def main():
     for m in list(body.modifiers):
         if m.type in ("PARTICLE_SYSTEM", "MULTIRES"):
             body.modifiers.remove(m)
-    for o in eyes:
+    for o in eyes + [cards]:
         mat = o.matrix_world.copy()
         o.parent = None
         o.matrix_world = mat
+        if o is cards:
+            continue
         grp = o.vertex_groups.new(name="DEF-eye.L" if "L" in o.name.split()[-1] or o.name.endswith(".L") else "DEF-eye.R")
         grp.add(range(len(o.data.vertices)), 1.0, "REPLACE")
     bpy.ops.object.select_all(action="DESELECT")
     body.parent = None
-    for o in eyes + [body]:
+    for o in eyes + [body, cards]:
         o.select_set(True)
     bpy.context.view_layer.objects.active = body
     bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")

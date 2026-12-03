@@ -87,6 +87,32 @@ def flat_material(name, rgb, rough, spec=0.5):
     return m
 
 
+def hair_material(tex):
+    """Haarkaarten (2026-12-03): gemaskeerd, tweezijdig; kleur = textuur x 'Kleur' (donkerbruin), masker = alfa."""
+    m = new_material("M_EW_PaardHaar")
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    m.set_editor_property("two_sided", True)
+    m.set_editor_property("opacity_mask_clip_value", 0.2)
+    t = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
+    t.set_editor_property("parameter_name", "Haar")
+    t.set_editor_property("texture", tex)
+    kleur = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -700, 250)
+    kleur.set_editor_property("parameter_name", "Kleur")
+    kleur.set_editor_property("default_value", unreal.LinearColor(0.035, 0.024, 0.017, 1))
+    mul = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -350, 50)
+    mel.connect_material_expressions(t, "RGB", mul, "A")
+    mel.connect_material_expressions(kleur, "", mul, "B")
+    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(t, "A", unreal.MaterialProperty.MP_OPACITY_MASK)
+    r = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -350, 300)
+    r.set_editor_property("r", 0.5)
+    mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    m.set_editor_property("used_with_skeletal_mesh", True)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    return m
+
+
 def instance(name, parent, kleur=None):
     path = f"{DEST}/{name}"
     if eal.does_asset_exist(path):
@@ -128,7 +154,7 @@ def main():
     skin = skin_material(huid, ruw)
     valk = instance("MI_Paard_Valk", skin)                          # de bronvacht (valk/bruin)
     oog = flat_material("M_EW_PaardOog", (0.035, 0.022, 0.015), 0.08, 0.8)
-    haar = flat_material("M_EW_PaardHaar", (0.03, 0.022, 0.016), 0.55)
+    haar = hair_material(import_texture("T_Paard_Haar"))
     mesh = import_mesh()
     if not isinstance(mesh, unreal.SkeletalMesh):
         log(f"FOUT: geen skeletmesh ({mesh})")
