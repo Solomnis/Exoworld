@@ -21,3 +21,4 @@ drie richtingen in echte wereldmaat op elke muur gelegd, dus naadloos over alle 
 
 **Lessen (v03):** M_EW_Muur opnieuw maken wist de eigen waarden van de instanties (tint werd 0: muren zwart/grijs);
 texturen daarom uit de oude ouders lezen en de tint vast in het script.
+| v04 | landschap: ver weg (vanaf ~180 m) helemaal de gemiddelde kleur (was 80 %) en het reliëf vlak (`setup_karavaan_landscape_material.py`); `v04_bergen.jpg` vanaf de speeltestplek x50566: | het stippenraster in het dal is weg; open: badhuismuur van dichtbij controleren (zag er vlak uit), overgang voet-muur |
