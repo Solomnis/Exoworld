@@ -31,12 +31,16 @@ def world(x, y, z_m):
     return unreal.Vector((x - SIZE / 2) * 100.0, -(y - SIZE / 2) * 100.0, z_m * 100.0)
 
 
+# geler dan Hattem (255/142/40): met het koelere nachtfilter van het karavaanland (EWNightCool=2) werd dat roze op de leem
+VUUR = unreal.Color(r=255, g=168, b=72, a=255)
+
+
 def fire(name, loc, cd, radius, shadows):
     """Flakkerend vuurlicht (EWFireLight; brandt alleen als het donker wordt), zoals setup_hattem_lights.py."""
     fl = eas.spawn_actor_from_class(unreal.EWFireLight, loc)
     light = fl.get_editor_property("light")
     for prop, val in (("base_intensity", cd), ("flicker_amount", 0.2), ("jitter_cm", 2.0), ("attenuation_radius", radius),
-                      ("cast_shadows", shadows), ("light_color", unreal.Color(r=255, g=142, b=40, a=255))):
+                      ("cast_shadows", shadows), ("light_color", VUUR)):
         light.set_editor_property(prop, val)
     fl.set_actor_label(f"Licht_{name}")
     fl.set_folder_path("Lighting/Karavaan")
