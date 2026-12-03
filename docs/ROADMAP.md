@@ -138,7 +138,8 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       *2026-12-03: UEWEconomySubsystem per streek (kaartnaam): eigen voorraad (karavaan: feiten `Economie.karavaan.<goed>`,
       Hattem houdt `Economie.<goed>` = oude saves), oogst Zagros dag 145-205 ❓ / Hattem 196-288, munt shahi ❓ / stuiver
       (winkelteksten). Getest met `ew.Economy` op beide kaarten. Nog: eigen goederen (gerst, nan), omrekenen tussen munten,
-      verkopers in de serai.*
+      verkopers in de serai.* *Mahrokh verkoopt nu brood bij de poort (6.00 en 13.00, getest: "Dat is 1 shahi", voorraad 20 -> 19).*
+      *Gevonden fout: de sterrenbol had nog botsing en duwde alle NPC's weg; nu profiel NoCollision.*
 - [~] **2.10 Kloof, rotsgraf en roverskamp** uitwerken, met **onze eigen roversbende** als belangrijk onderdeel: Ilyas,
       Parvin, Mansur, Murad en Levon krijgen een eigen uiterlijk, dagritme en plek in het kamp, met uitkijkposten en
       routes door de kloof. Rovers hebben verschillende achtergronden en redenen. De gevechten zelf komen in blok 5

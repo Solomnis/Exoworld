@@ -87,7 +87,11 @@ def main():
     smc.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Sphere"))
     smc.set_material(0, m)
     a.set_actor_scale3d(unreal.Vector(30000.0, 30000.0, 30000.0))           # bol van 15 km straal (basisvorm 50 cm)
-    smc.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    # GEEN botsing (2026-12-03): set_collision_enabled bleef in de editor niet bewaard; de bol had nog zijn eenvoudige
+    # bolvorm als botsing en duwde alle NPC's (binnen de bol) met grote snelheid naar buiten. Profiel NoCollision houdt wel.
+    smc.set_collision_profile_name("NoCollision")
+    smc.set_editor_property("generate_overlap_events", False)
+    smc.set_editor_property("can_character_step_up_on", unreal.CanBeCharacterBase.ECB_NO)
     smc.set_editor_property("cast_shadow", False)
     smc.set_editor_property("affect_distance_field_lighting", False)
     try:
