@@ -153,7 +153,11 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
       VRAM piek 4,2 GB; begrensd door de CPU (render thread 10,7 ms). Rapport `docs/perf/2026-12-03_0458_L_Karavaan_Gebied1_DoelPC.md`.
       Meting 2 (vanaf het dorp over het dal, 12 uur): 90 fps, 1% low 57, VRAM piek 4,4 GB (`docs/perf/2026-12-03_0504_...`).
       Render thread blijft de rem (~10 ms): later kijken naar het aantal draw calls (veel losse kit-stukken).
-      Nog: meting vanaf de kloof, laden tussen de streken, speeltest door de gebruiker.*
+      Meting 3 (kloof bij het rotsgraf): 104 fps, 1% low 59, VRAM 4,3 GB (`docs/perf/2026-12-03_0510_...`).
+      Reizen (console `open`, editor -game, niet gecookt): Hattem -> karavaan 17,6 s, terug naar Hattem 25,7 s (eerste
+      start Hattem 57 s). Voorraad per streek blijft goed bij heen en terug reizen (Hattem 396 -> 392 graan door de molen,
+      karavaan eigen 250). Laden in een gecookte build later meten (blok 11); laadscherm nodig ❓.
+      Nog: laden tussen de streken, speeltest door de gebruiker.*
 
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
 leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
