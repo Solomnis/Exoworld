@@ -6,6 +6,16 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
+## Nieuw 2026-12-04 (nacht) — speeltest verwerkt
+- **Speeltest 2026-12-03 (27 punten):** `docs/FEEDBACK_2026-12-03.md`. Gedaan: niet meer op water staan, hogere deuren
+  en tenten, kamers in, kraampje vlak; muren naadloos (M_EW_Muur, wereldgebonden), pleisterplekken i.p.v. herhaalde
+  baksteen, waterlijst, diepte in de schaduw; geen raster in het verre landschap; ezelpoten even lang.
+- **Kleding als textiel:** nieuwe agent `ew-kleding` en `Tools/Blender/kleding/patroon.py` (patroonstukken, naaien,
+  laten vallen). Alle acht bewoners genaaide kleding, hoofddoek als patroon, schoenen/laarzen voor de mannen.
+  Mahrokh/Golnar/Yadgar staan in het spel; de vijf andere mannen en de schoenen wachten op import.
+- **V18:** hier een grote stad (niet mega; megastad = Shekaf, blok 9).
+- **Open:** Unreal hing bij het starten (wacht op zenserver); gevraagd aan de gebruiker om af te sluiten.
+
 ## Nieuw 2026-12-03 (middag) — tien versies
 - **Paard in 10 versies** klaar (`docs/lookdev/paard_versies/`, v01_v10.jpg): fijner haar, normal map, glans, halster,
   touw, zwiepende staart; 113 fps.
