@@ -172,3 +172,15 @@ Boven: Golnar, Mahrokh (dichtbij), Ahmed (rug). Rijen: Hovsep loopt en bukt, Kam
   Bij de eerste start na een import langer (shaders). Bekijken bij de regisseursronde.
 **Eigen stand:** R1 1 · R2 1 · R3 1 · R4 1 · R5 2/1 · R6 1 · R7 1 · R8 1 · R9 2 · R10 2 · R11 2 · R12 1.
 Volgende: moodboard aanvullen (gewone reizigers, Armeens, gedragen wol/linnen), dan de regisseur.
+
+## v08b: echte stof per stofsoort (2026-12-04, regisseur verbetering 1, R7) — `v08b_stof_spel.jpg`
+`Tools/Unreal/stof_materiaal.py` bouwt M_EW_Weefsel opnieuw met drie textuurparameters (Detail, Normaal, RuwKaart)
+uit CC0-scans van ambientCG (`Art/Textures/Shared/Stof/`, niet in git; geen account nodig) en zet per
+MI_<Naam>_<Slot> de stofsoort: wol (Fabric031), linnen (Fabric036), katoen (Fabric001, tulbanden/hoofddoeken),
+vilt (Fabric034, kalotjes/muts), zijde (Fabric035, Ahmeds kaftan, ruwheid 0,66), bont (Fabric084), leer (Leather014).
+Slijtage uit ronde 5 blijft. Kleuren gedempt: Ahmeds groen, Golnars indigo/oker, gele sjerp.
+- Op 2-3 m: wol van Hovsep korrelig en mat, Ahmeds kaftan met lichte glans; hoofddoeken met plooien en stofvlekken.
+- Lessen: Unreal-Python heeft geen PIL (gemiddelde helderheid vooraf berekend, lineair); ruwheidskaart = sampler Masks.
+- **Let op:** `mahrokh_kleding.py --slijtage-opnieuw` bouwt M_EW_Weefsel zonder texturen; daarna altijd
+  `stof_materiaal.py` opnieuw draaien. Na elke import van kleding: `stof_materiaal.py --alleen-mi` (nieuwe slots).
+  De gedempte kleuren staan nog in `stof_materiaal.py` (KLEUR); overzetten naar PERSONEN na ronde 7.
