@@ -384,3 +384,7 @@ v12 hierboven klopt niet met een nieuwe run).
   tegengestelde normaal en strijk die plekken open vóór je onderverdeelt.
 - Bij een laag óp een andere laag (sjerp op mantel) niet alleen de punten controleren: de vlakken van de onderste laag
   moeten onder de laagste plek van de bovenste laag over hun hele hoogte blijven.
+
+## v13 in het spel (2026-12-04) — `v13_close.jpg`, `v13_groep.jpg`, `v13_zij.jpg`
+Ronde 11 + stof (leer fijnere korrel, hemden gekreukt katoen, zijde matter). Gat in Golnars zoom en blokje bij Mahrokh weg;
+geen donkere vlekken meer op de sjerpen. Vrouwendoek korter, van achteren nog een hoge koker.
