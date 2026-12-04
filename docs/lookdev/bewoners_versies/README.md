@@ -277,3 +277,9 @@ doorsteken; Kamrans korte rok laat bij bukken de broek zien (zo bedoeld).
 - Platleggen ná de simulatie (straal vanaf de as, overmaat schalen, Taubin) is stabiel; een smaller patroon niet.
 - Bij een hoofddoek stijfheid per gebied (vertexgroep): kap stijf voor een dichte kruin, cape zacht voor de val. Twee
   wijzigingen tegelijk (vorm én stijfheid) gaf een slechtere uitkomst dan elk apart: varianten naast elkaar draaien.
+
+## v10 in het spel (2026-12-04) — `v10_bewijs.jpg`, `v10_groep_voeten.jpg`
+Ronde 8 + kleuren (Kamran meekraprood, Jalal indigo, Ahmed rode zijden mouwband, Hovseps arakhchi met geborduurde rand).
+Close-ups: Yadgar nu wel in beeld; Salim en Jalal mislukt (camera in een muur/hun mantel). Looptest Hovsep (lopen, bukken),
+Kamran (drinken), Jalal (lopen, bukken). Groepsfoto op 10 m van links: Jalal, Ahmed, Salim, Kamran, Hovsep, Yadgar, Golnar,
+Mahrokh; voeten in drie beelden. Salim en Jalal staan wel scherp op de groepsfoto en in de looptest (Jalal).
