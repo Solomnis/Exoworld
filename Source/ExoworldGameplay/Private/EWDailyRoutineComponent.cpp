@@ -2446,6 +2446,10 @@ static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
 				At.Z = Hit.ImpactPoint.Z + HalfHeight + 2.f;
 			}
 			Pawn->SetActorLocationAndRotation(At, Rot, false, nullptr, ETeleportType::TeleportPhysics);
+			if (AController* Ctrl = Pawn->GetController())
+			{
+				Ctrl->SetControlRotation(Rot);   // anders draait de controller hem terug naar de vorige kijkrichting
+			}
 			if (Args.Num() > 6)
 			{
 				if (UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *Args[6]))

@@ -12,6 +12,27 @@ for n in $A; do y=$((1860 - i*160)); rm -rf "${PAD:?}/c_$n" "${PAD:?}/f_$n"; mkd
   C="$C,ew.After $t ew.Cam 2240 $y 4560 -4 0 45 show,ew.After $((t+4)) ew.Record 0.2 $PAD/c_$n 30,ew.After $((t+5)) ew.Cam 2400 $y 4450 -18 0 50 show,ew.After $((t+8)) ew.Record 0.2 $PAD/f_$n 30"; t=$((t+10)); i=$((i+1)); done
 C="$C,ew.After $((t+2)) quit"
 MSYS_NO_PATHCONV=1 timeout 400 "$EXE" "$UP" $MAP -game -windowed -ResX=1080 -ResY=1350 -nosplash -unattended "-abslog=$PAD/p2.log" "-ExecCmds=$C" >/dev/null 2>&1
+# run 3: per bewoner op de proefplek: zij (yaw 90), achter (yaw 0), bukken (yaw 200 + animatie);
+# proefplek (2000,1300), de anderen op hun plek in de rij (X=2500). Camera steeds op (1730,1300), kijkt naar +X.
+BUK=/Game/Exoworld/Shared/Animations/Motifect/AS_MF_pick_up_object_floor.AS_MF_pick_up_object_floor
+C="ew.Time 12.4 0,r.MotionBlurQuality 0,ew.After 40 ew.Opstellen 2500 1300 160 180 0 $L,ew.After 42 ew.Cam 1730 1300 4560 -4 0 45 show"; t=46; i=0
+for n in $A; do y=$((1860 - i*160)); for f in zij achter buk; do rm -rf "${PAD:?}/${f}_$n"; mkdir -p "$PAD/${f}_$n"; done
+  C="$C,ew.After $t ew.Opstellen 2000 1300 160 90 0 $n,ew.After $((t+3)) ew.Record 0.2 $PAD/zij_$n 30"
+  C="$C,ew.After $((t+4)) ew.Opstellen 2000 1300 160 0 0 $n,ew.After $((t+7)) ew.Record 0.2 $PAD/achter_$n 30"
+  C="$C,ew.After $((t+8)) ew.Opstellen 2000 1300 160 200 0 $n $BUK,ew.After $((t+8)) ew.Cam 1560 1300 4500 -9 0 50 show,ew.After $((t+10)) ew.Record 0.2 $PAD/buk_$n 30,ew.After $((t+11)) ew.Cam 1730 1300 4560 -4 0 45 show"
+  C="$C,ew.After $((t+12)) ew.Opstellen 2500 $y 160 180 0 $n"; t=$((t+13)); i=$((i+1)); done
+C="$C,ew.After $((t+2)) quit"
+MSYS_NO_PATHCONV=1 timeout 600 "$EXE" "$UP" $MAP -game -windowed -ResX=1080 -ResY=1350 -nosplash -unattended "-abslog=$PAD/p3.log" "-ExecCmds=$C" >/dev/null 2>&1
+cd "$PAD"; python -c "
+from PIL import Image, ImageDraw; import glob
+def last(d):
+  fs=sorted(glob.glob(d+'/*.png')); return Image.open(fs[-1]).convert('RGB') if fs else Image.new('RGB',(10,10))
+A='Mahrokh Golnar Yadgar Hovsep Kamran Salim Ahmed Jalal'.split()
+o=Image.new('RGB',(8*270,3*338)); d=ImageDraw.Draw(o)
+for r,f in enumerate(['zij','achter','buk']):
+  for i,n in enumerate(A):
+    o.paste(last(f+'_'+n).resize((270,338)),(i*270,r*338)); d.text((i*270+5,r*338+4),n+' '+f,fill='white')
+o.save('bewijs3_zij.jpg',quality=85)"
 cd "$PAD"; python -c "
 from PIL import Image, ImageDraw; import glob
 def last(d):
