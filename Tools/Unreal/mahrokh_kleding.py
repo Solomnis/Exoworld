@@ -1,6 +1,7 @@
 """Kleding van Mahrokh in Unreal (tien versies, 2026-12-03). Na Tools/Blender/kleding/mahrokh_kleding.py.
 
   py "<repo>/Tools/Unreal/mahrokh_kleding.py" [--wie golnar]      (bewoners v02: per persoon, zie PERSONEN)
+  Ronde 4: wie een slot "Zool" heeft, krijgt ook SK_<N>_Schoenen op het onderdeel Feet.
 
 1. Materiaal M_EW_Stof (kleur + ruwheid, voor skeletal meshes) en MI_Mahrokh_Mantel.
 2. SK_Mahrokh_Mantel importeren op het MetaHuman-skelet (oude FBX-importeur, schaal 100: Blender schrijft meters).
@@ -21,6 +22,7 @@ SKEL = "/Game/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_s
 STOF = "/Game/Exoworld/Shared/Materials/M_EW_Stof"
 CHAR_BPS = ["/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter", "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"]
 LEER = (WEEFSEL, (0.045, 0.026, 0.016), 0.62)
+ZOOL = (WEEFSEL, (0.02, 0.015, 0.012), 0.70)              # ronde 4: zool van de eigen schoenen (slot Zool)
 # bewoners v02 (2026-12-03): per persoon (zelfde namen als PERSONEN in Tools/Blender/kleding/mahrokh_kleding.py)
 PERSONEN = {
     "mahrokh": {"Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),   # meekraprood
@@ -32,7 +34,7 @@ PERSONEN = {
     "yadgar": {"Mantel": (WEEFSEL, (0.02, 0.03, 0.09), 0.88),      # donkerblauwe jas
                "Linnen": (WEEFSEL, (0.70, 0.67, 0.60), 0.92),      # witte sjerp
                "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),        # witte tulband
-               "Leer": LEER},
+               "Leer": (WEEFSEL, (0.03, 0.02, 0.015), 0.60), "Zool": ZOOL},     # ronde 4: donkere schoenen
     "golnar": {"Mantel": (WEEFSEL, (0.025, 0.035, 0.11), 0.88),    # indigo
                "Linnen": (WEEFSEL, (0.42, 0.26, 0.06), 0.90),      # oker sjerp
                "Doek": (WEEFSEL, (0.58, 0.52, 0.40), 0.92),        # lichte hoofddoek
@@ -43,27 +45,27 @@ PERSONEN = {
                "Riem": (WEEFSEL, (0.045, 0.024, 0.012), 0.55),     # leren riem
                "Doek": (WEEFSEL, (0.035, 0.028, 0.024), 0.95),     # donkere vilten muts
                "Broek": (WEEFSEL, (0.055, 0.045, 0.035), 0.90),    # donkere broek
-               "Leer": LEER},
+               "Leer": (WEEFSEL, (0.06, 0.035, 0.018), 0.60), "Zool": ZOOL},    # ronde 4: bruine laarzen
     "kamran": {"Mantel": (WEEFSEL, (0.50, 0.45, 0.35), 0.92),      # ongeverfde linnen tuniek tot de knie
                "Touw": (WEEFSEL, (0.32, 0.25, 0.14), 0.95),        # touwgordel
                "Doek": (WEEFSEL, (0.42, 0.36, 0.25), 0.95),        # kalotje
                "Broek": (WEEFSEL, (0.60, 0.56, 0.47), 0.92),       # wijde lichte broek
-               "Leer": LEER},
+               "Leer": (WEEFSEL, (0.20, 0.13, 0.07), 0.70), "Zool": ZOOL},      # ronde 4: ongeverfde leren schoenen
     "salim": {"Mantel": (WEEFSEL, (0.62, 0.57, 0.46), 0.90),       # lichte mantel
               "Streep": (WEEFSEL, (0.30, 0.22, 0.13), 0.90),       # strepen (vlakken met eigen slot)
               "Linnen": (WEEFSEL, (0.22, 0.13, 0.06), 0.92),       # bruine reisdoek als sjerp
               "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),         # witte tulband
-              "Leer": LEER},
+              "Leer": (WEEFSEL, (0.10, 0.045, 0.02), 0.62), "Zool": ZOOL},     # ronde 4: roodbruine schoenen
     "ahmed": {"Mantel": (WEEFSEL, (0.05, 0.15, 0.025), 0.70),      # groene (zijden) kaftan, iets glanzender
               "Bont": (WEEFSEL, (0.62, 0.56, 0.46), 0.98),         # bontrand aan de mouwen
               "Linnen": (WEEFSEL, (0.50, 0.32, 0.04), 0.85),       # gele sjerp
               "Doek": (WEEFSEL, (0.82, 0.80, 0.74), 0.92),         # hoge witte tulband
-              "Leer": LEER},
+              "Leer": (WEEFSEL, (0.42, 0.26, 0.05), 0.55), "Zool": ZOOL},      # ronde 4: gele zachte laarzen
     "jalal": {"Mantel": (WEEFSEL, (0.13, 0.19, 0.30), 0.92),       # vale blauwe tuniek tot de knie
               "Touw": (WEEFSEL, (0.30, 0.24, 0.14), 0.95),         # touwgordel
               "Doek": (WEEFSEL, (0.58, 0.57, 0.53), 0.92),         # eenvoudige tulband
               "Broek": (WEEFSEL, (0.58, 0.56, 0.50), 0.92),        # wijde lichte broek
-              "Leer": LEER},
+              "Leer": (WEEFSEL, (0.07, 0.045, 0.025), 0.65), "Zool": ZOOL},    # ronde 4: bruine schoenen
 }
 _A = list(__import__("sys").argv)
 WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"
@@ -74,6 +76,8 @@ BRON = "Taro" if WIE in ("yadgar", "hovsep", "kamran", "salim", "ahmed", "jalal"
 BRON_BP = f"/Game/MetaHumans/{BRON}/BP_{BRON}"
 KLEDING = {f"SK_{N}_Mantel": "Torso",                   # mantel + sjerp (v03)
            f"SK_{N}_Hoofddoek": "Legs"}                 # v03: Legs was vrij (broek valt onder de mantel)
+if "Zool" in PERSONEN[WIE]:                             # ronde 4: eigen schoenen/laarzen i.p.v. Taro's sneakers
+    KLEDING[f"SK_{N}_Schoenen"] = "Feet"                # (slots Leer + Zool; override van Feet gaat dan leeg)
 MATS = {f"MI_{N}_{k}": v for k, v in PERSONEN[WIE].items()}
 OVERRIDE = {"Feet": f"MI_{N}_Leer"}                     # v10: Ada's platte schoenen houden, grijs sneakermateriaal weg
 LEEG = ()

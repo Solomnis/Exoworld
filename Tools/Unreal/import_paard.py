@@ -93,7 +93,7 @@ def skin_material(huid, ruw, normaal=None):
     fr.set_editor_property("base_reflect_fraction", 0.0)
     gl = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -450, -150)
     gl.set_editor_property("parameter_name", "Glans")
-    gl.set_editor_property("default_value", 0.35)
+    gl.set_editor_property("default_value", 0.12)    # speeltest 2026-12-03: "paarden zien eruit als plastic" (was 0,35)
     f1 = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -250, -200)
     mel.connect_material_expressions(fr, "", f1, "A")
     mel.connect_material_expressions(gl, "", f1, "B")
@@ -112,7 +112,7 @@ def skin_material(huid, ruw, normaal=None):
     mel.connect_material_expressions(r, "R", rm, "A")
     rk = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -700, 560)
     rk.set_editor_property("parameter_name", "Ruwheidsfactor")
-    rk.set_editor_property("default_value", 0.82)
+    rk.set_editor_property("default_value", 0.95)    # matter (was 0,82)
     mel.connect_material_expressions(rk, "", rm, "B")
     mel.connect_material_property(rm, "", unreal.MaterialProperty.MP_ROUGHNESS)
     if normaal:                                                    # v03: spier- en huiddetail uit de multires

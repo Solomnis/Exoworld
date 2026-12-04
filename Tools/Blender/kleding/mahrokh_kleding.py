@@ -27,7 +27,8 @@ PERSONEN = {
     # Golnar (34, weefster): indigo jurk, oker lijfje, lichte hoofddoek, oker sjerp; geen borduursel of sleutels
     # bewoners v03: mannen op Taro's lichaam (zelfde skelet, langer); kleding in vrouwenmaat gebouwd en teruggerekend
     "yadgar": dict(N="Yadgar", basis="taro", mantel=(0.02, 0.03, 0.09), linnen=(0.70, 0.67, 0.60), doek=(0.80, 0.78, 0.72),
-                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband"),
+                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
+                   schoen=dict(soort="schoen", top=0.15, leer=(0.03, 0.02, 0.015))),
     "golnar": dict(N="Golnar", mantel=(0.025, 0.035, 0.11), linnen=(0.42, 0.26, 0.06), doek=(0.66, 0.60, 0.48),
                    borduur=False, randen=False, knoop=True, sleutels=False, lijfje=(0.40, 0.25, 0.05)),
     # ronde 3 (2026-12-04): de vijf andere mannen (Taro, --stof --patroon), keuzes uit docs/lookdev/bewoners_versies.
@@ -35,25 +36,32 @@ PERSONEN = {
     # ("sjerp" = slot Linnen, "riem" = slot Riem, "touw" = slot Touw), hoofd ("tulband"/"muts", slot Doek) met
     # tulband/muts = dict(...) maten, broek (kleur; wijde broek uit Taro's spijkerbroek, slot Broek: Taro's lichaam
     # heeft geen benen), streep (slot Streep), bont (slot Bont, mouwranden), stof (tuniek, zoals patroon.STOFFEN).
+    # Ronde 4: schoen = dict(soort "laars"/"schoen", top (m, eigen maat), schuin, punt, leer) -> SK_<N>_Schoenen
+    # (slots Leer en Zool) voor het onderdeel Feet in plaats van Taro's sneakers; muts soort "vilt" (vilten_muts).
     "hovsep": dict(N="Hovsep", basis="taro", mantel=(0.09, 0.048, 0.022), linnen=(0.70, 0.67, 0.60), doek=(0.035, 0.028, 0.024),
                    borduur=False, randen=False, knoop=False, sleutels=False, lijfje=None, hoofd="muts",
-                   muts=dict(z0=1.50, top=1.615, dik=0.012), gordel="riem", riem=(0.045, 0.024, 0.012),
-                   zoom=0.27, wijd=1.5, broek=(0.055, 0.045, 0.035), broek_wijd=0.006),
+                   muts=dict(soort="vilt", z0=1.522, kantel=0.022, top=1.600, bol=0.015, rol=0.007, scheef=(0.007, 0.006)),
+                   gordel="riem", riem=(0.045, 0.024, 0.012),
+                   zoom=0.27, wijd=1.5, broek=(0.055, 0.045, 0.035), broek_wijd=0.006,
+                   schoen=dict(soort="laars", top=0.33, schuin=0.12, leer=(0.06, 0.035, 0.018))),
     "kamran": dict(N="Kamran", basis="taro", mantel=(0.50, 0.45, 0.35), linnen=(0.70, 0.67, 0.60), doek=(0.42, 0.36, 0.25),
                    borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="muts",
                    muts=dict(z0=1.53, top=1.605, dik=0.008), gordel="touw", touw=(0.32, 0.25, 0.14),
                    zoom=0.45, wijd=1.35, broek=(0.60, 0.56, 0.47), broek_wijd=0.024,
-                   stof=dict(mass=0.25, tension=40.0, shear=20.0, bending=2.0, air=1.0)),
+                   stof=dict(mass=0.25, tension=40.0, shear=20.0, bending=2.0, air=1.0),
+                   schoen=dict(soort="schoen", top=0.15, leer=(0.20, 0.13, 0.07))),
     "salim": dict(N="Salim", basis="taro", mantel=(0.62, 0.57, 0.46), linnen=(0.22, 0.13, 0.06), doek=(0.80, 0.78, 0.72),
                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
-                  streep=(0.30, 0.22, 0.13)),
+                  streep=(0.30, 0.22, 0.13), schoen=dict(soort="schoen", top=0.15, leer=(0.10, 0.045, 0.02))),
     "ahmed": dict(N="Ahmed", basis="taro", mantel=(0.05, 0.15, 0.025), linnen=(0.50, 0.32, 0.04), doek=(0.82, 0.80, 0.74),
                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
-                  tulband=dict(n=27, koepel=1.63, buik=(0.030, 0.020), wikkel=0.0025), bont=(0.62, 0.56, 0.46)),
+                  tulband=dict(n=27, koepel=1.63, buik=(0.030, 0.020), wikkel=0.0025), bont=(0.62, 0.56, 0.46),
+                  schoen=dict(soort="laars", top=0.30, schuin=0.12, punt=0.022, leer=(0.42, 0.26, 0.05))),
     "jalal": dict(N="Jalal", basis="taro", mantel=(0.13, 0.19, 0.30), linnen=(0.70, 0.67, 0.60), doek=(0.58, 0.57, 0.53),
                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
                   tulband=dict(n=19, koepel=1.57, buik=(0.016, 0.010)), gordel="touw", touw=(0.30, 0.24, 0.14),
-                  zoom=0.45, wijd=1.35, broek=(0.58, 0.56, 0.50), broek_wijd=0.022),
+                  zoom=0.45, wijd=1.35, broek=(0.58, 0.56, 0.50), broek_wijd=0.022,
+                  schoen=dict(soort="schoen", top=0.15, leer=(0.07, 0.045, 0.025))),
 }
 _A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"
@@ -65,6 +73,7 @@ N = P["N"]
 BASIS = P.get("basis", "ada")
 MAN_HOOFD = P.get("hoofd") in ("tulband", "muts")     # geen hoofddoek: hals en schouders van het bovenstuk blijven
 GORDEL = P.get("gordel", "sjerp")
+SCHOEN = P.get("schoen")                               # ronde 4: eigen schoenen/laarzen (onderdeel Feet)
 GORDEL_MAT = {"sjerp": "Linnen", "riem": "Riem", "touw": "Touw"}[GORDEL]
 BRONNEN = {"ada": ("f_med_nrw_body", "f_med_nrw_shirt", "f_med_nrw_slacks", "ada_face"),
            "taro": ("taro_body", "taro_top", "taro_bottom", "taro_face")}[BASIS]
@@ -799,9 +808,92 @@ def tulband(arm, face, n=21, koepel=1.585, buik=(0.022, 0.016), wikkel=0.004):
     return o
 
 
-def muts(arm, face, z0=1.52, top=1.66, dik=0.010):
+def vilten_muts(arm, face, z0=1.497, kantel=0.007, top=1.607, bol=0.011, rol=0.013, scheef=(0.004, 0.007),
+                seg=64):
+    """Zachte vilten muts (ronde 4, Hovsep; de muts van ronde 3 leek een helm: rechte wanden, platte top, overal even
+    ver van het hoofd). Nu als profiel dat om het hoofd draait (patroon.hoofdveld): onderaan een opgerolde rand
+    (`rol` dik) die óp het hoofd ligt (4 mm), daarboven een kruin die `bol` buiten het hoofd valt en laag en rond
+    afloopt naar `top`. Achter `kantel` lager dan voor; zacht en ongelijk: de top hangt `scheef` (x, y) opzij en naar
+    achter, lage golven in de straal. Vrouwenmaat, gewicht head."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import patroon
+    R = patroon.hoofdveld(face)
+    hoofdtop = max(p.z for p in face)
+    print(f"VILTEN MUTS: hoofd tot {hoofdtop:.3f} m, rand {z0:.3f} (achter -{kantel * 100:.1f} cm), top {top:.3f} m")
+    zk = 1.555                                         # vanaf hier rondt de kruin af (koepel van de muts zelf)
+    k = rol / 0.016
+    # profiel van de rol (dz boven de rand, extra straal buiten het hoofd): begint binnen, omlaag, buiten weer op
+    rol_p = [(0.022, 0.002), (0.012, 0.002), (0.004, 0.004), (0.000, 0.004 + 0.006 * k), (0.003, 0.004 + 0.012 * k),
+             (0.011, 0.004 + 0.016 * k), (0.020, 0.004 + 0.014 * k), (0.026, 0.004 + 0.009 * k)]
+
+    def rand_z(a):                                    # voor (a = -pi/2) hoogst, achter laagst
+        return z0 - kantel * (0.5 + 0.5 * math.sin(a))
+
+    def golf(a, t):                                    # zachte ongelijkheid van vilt (lage golven, groter naar boven)
+        return (0.0022 * math.sin(3 * a + 0.7) + 0.0016 * math.cos(2 * a - 0.4)) * (0.3 + 0.7 * t)
+
+    def rol_punt(a, dz, ex):
+        r = R(rand_z(a) + dz, a) + ex + golf(a, 0.0)
+        return Vector((R.cx + r * math.cos(a), R.cy + r * math.sin(a), rand_z(a) + dz))
+
+    def kruin_punt(a, u):                              # u 0 = net boven de rol, 1 = top
+        zr = rand_z(a) + 0.030
+        z = zr + (top - zr) * u
+        rk = R(z, a, kruin=top)                        # vorm van het hoofd, koepel naar de top van de muts
+        e = bol * (0.35 + 0.65 * math.sin(math.pi * min(1.0, 0.2 + u * 1.1))) + golf(a, u)   # bolt óver de rand
+        r = rk + e * rk / R(min(z, zk), a, kruin=top)  # vilt valt overal even ruim, aan de top naar nul
+        return Vector((R.cx + scheef[0] * u * u + r * math.cos(a), R.cy + scheef[1] * u * u + r * math.sin(a), z))
+
+    hoeken = [2 * math.pi * i / seg for i in range(seg)]
+    ringen = [[rol_punt(a, dz, ex) for a in hoeken] for dz, ex in rol_p]
+    nk = 14
+    for j in range(1, nk + 1):
+        u = 1.0 - (1.0 - j / nk) ** 1.3                # dichter bij de top
+        ringen.append([kruin_punt(a, min(u, 0.985)) for a in hoeken])
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new(UV)
+    grid = [[bm.verts.new(p) for p in ring] for ring in ringen]
+    lengte = [0.0]
+    for j in range(1, len(ringen)):
+        lengte.append(lengte[-1] + (ringen[j][0] - ringen[j - 1][0]).length)
+    midden = bm.verts.new(sum(ringen[-1], Vector()) / seg + Vector((0, 0, 0.0015)))
+    for j in range(len(ringen)):
+        for i in range(seg):
+            q = (i + 1) % seg
+            if j < len(ringen) - 1:
+                vs, uvs = [grid[j][i], grid[j][q], grid[j + 1][q], grid[j + 1][i]], \
+                    [(i, lengte[j]), (i + 1, lengte[j]), (i + 1, lengte[j + 1]), (i, lengte[j + 1])]
+            else:                                      # top: waaier naar één punt (geen n-hoek)
+                vs, uvs = [grid[j][i], grid[j][q], midden], [(i, lengte[j]), (i + 1, lengte[j]), (i + 0.5, lengte[j] + 0.01)]
+            f = bm.faces.new(vs)
+            f.smooth = True
+            for loop, (uu, vv) in zip(f.loops, uvs):
+                loop[uv].uv = (uu / seg * 2.0, vv / 0.275)
+    bm.normal_update()
+    c0 = Vector((R.cx, R.cy, 0.0))
+    ref = [f for f in bm.faces if len(f.verts) == 4 and abs(f.calc_center_median().z - 1.545) < 0.01]
+    if sum(f.normal.dot((f.calc_center_median() - c0) * Vector((1, 1, 0))) for f in ref) < 0:
+        for f in bm.faces:
+            f.normal_flip()
+    me = bpy.data.meshes.new("Muts")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Muts", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = arm
+    o.vertex_groups.new(name="head").add([v.index for v in o.data.vertices], 1.0, "REPLACE")
+    o.modifiers.new("Dikte", "SOLIDIFY").thickness = 0.004
+    zs = [v.co.z for v in o.data.vertices]
+    print(f"VILTEN MUTS: {len(zs)} punten, z {min(zs):.3f}..{max(zs):.3f} m")
+    return o
+
+
+def muts(arm, face, z0=1.52, top=1.66, dik=0.010, soort=None, **vilt):
     """Ronde vilten muts (ronde 3, Hovsep en Kamran): vorm van het hoofd (patroon.hoofdveld, koepel tot `top`) + `dik`,
-    van z0 (voorhoofd) tot de top; onderaan een omgeslagen rand van 3 mm. Vrouwenmaat, gewicht head."""
+    van z0 (voorhoofd) tot de top; onderaan een omgeslagen rand van 3 mm. Vrouwenmaat, gewicht head.
+    Ronde 4: soort="vilt" = zachte vilten muts met opgerolde rand (vilten_muts, alleen de maten in `vilt`)."""
+    if soort == "vilt":                               # z0 en top gelden ook voor de vilten muts (dik niet)
+        return vilten_muts(arm, face, z0=z0, top=top, **vilt)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import patroon
     R = patroon.hoofdveld(face)
@@ -834,7 +926,7 @@ def muts(arm, face, z0=1.52, top=1.66, dik=0.010):
     return o
 
 
-def broek(arm, slacks, wijd=0.02):
+def broek(arm, slacks, wijd=0.02, in_schoen=None):
     """Wijde broek (ronde 3): Taro's lichaam heeft geen benen (bijgesneden onder de spijkerbroek) en de spijkerbroek
     gaat in het spel weg (Legs = hoofddeksel). Kopie van de spijkerbroek (gewichten kloppen al): taille eraf (onder
     de tuniek), zakjes en lusjes weg, gladgestreken, naar buiten: 1 cm + `wijd` bollend onder de knie, bij de enkel
@@ -874,7 +966,11 @@ def broek(arm, slacks, wijd=0.02):
     for v in bm.verts:
         z = v.co.z
         bol = min(1.0, max(0.0, (0.46 - z) / 0.14)) * min(1.0, max(0.0, (z - 0.09) / 0.10))
-        v.co += Vector((v.normal.x, v.normal.y, 0.0)) * (0.010 + wijd * bol)
+        af = 0.010 + wijd * bol
+        if in_schoen:                                 # ronde 4: in de laars/schoen gestopt (3 mm), 4 cm overgang
+            t = min(1.0, max(0.0, (z - in_schoen) / 0.04))
+            af = 0.003 + (af - 0.003) * t
+        v.co += Vector((v.normal.x, v.normal.y, 0.0)) * af
     bm.to_mesh(o.data)
     bm.free()
     for p in o.data.polygons:
@@ -883,6 +979,277 @@ def broek(arm, slacks, wijd=0.02):
     o.modifiers.clear()
     o.modifiers.new("Dikte", "SOLIDIFY").thickness = 0.003
     print(f"BROEK: {len(o.data.vertices)} punten, {len(klein)} punten van eilandjes weg")
+    return o
+
+
+def gewichten_strijken(o, keer=4, f=0.5):
+    """Gewichten van alle groepen naar het gemiddelde van de buren (keer x factor f); vertex_group_smooth werkt
+    alleen in weight paint."""
+    me = o.data
+    buren = [[] for _ in me.vertices]
+    for e in me.edges:
+        a, b = e.vertices
+        buren[a].append(b)
+        buren[b].append(a)
+    w = [{gg.group: gg.weight for gg in v.groups} for v in me.vertices]
+    for _ in range(keer):
+        nw = []
+        for i, d in enumerate(w):
+            if not buren[i]:
+                nw.append(d)
+                continue
+            som = {}
+            for j in buren[i]:
+                for gi, x in w[j].items():
+                    som[gi] = som.get(gi, 0.0) + x / len(buren[i])
+            nw.append({gi: (1 - f) * d.get(gi, 0.0) + f * som.get(gi, 0.0) for gi in set(d) | set(som)})
+        w = nw
+    for gg in o.vertex_groups:
+        gg.remove(list(range(len(me.vertices))))
+    for i, d in enumerate(w):
+        for gi, x in d.items():
+            if x > 1e-4:
+                o.vertex_groups[gi].add([i], x, "REPLACE")
+
+
+ZOOL_Z = -0.018              # onderkant schoen (eigen maat): Taro's sneakers staan op -0,02
+# leest van de linkervoet (eigen maat, Taro; uit de sneaker gemeten en per kant ~6 mm smaller):
+# (y, midden x, halve breedte, bovenkant z, onderkant z), van de hiel naar de tenen (voor = -y)
+LEEST = [(0.078, 0.136, 0.012, 0.060, 0.000), (0.070, 0.136, 0.028, 0.075, -0.02), (0.055, 0.136, 0.035, 0.085, -0.03),
+         (0.030, 0.137, 0.037, 0.090, -0.03), (0.000, 0.140, 0.038, 0.090, -0.03), (-0.040, 0.146, 0.043, 0.088, -0.03),
+         (-0.080, 0.152, 0.048, 0.068, -0.03), (-0.120, 0.156, 0.051, 0.050, -0.03), (-0.160, 0.158, 0.046, 0.038, -0.03),
+         (-0.185, 0.158, 0.036, 0.031, -0.025), (-0.200, 0.158, 0.024, 0.025, -0.015), (-0.208, 0.158, 0.010, 0.018, -0.005)]
+
+
+def _gesloten(bm, ringen):
+    """Gesloten buis van ringen (lijsten Vector, zelfde aantal) in bm; uiteinden dicht met een waaier."""
+    n = len(ringen[0])
+    grid = [[bm.verts.new(p) for p in r] for r in ringen]
+    for j in range(len(ringen) - 1):
+        for i in range(n):
+            bm.faces.new([grid[j][i], grid[j][(i + 1) % n], grid[j + 1][(i + 1) % n], grid[j + 1][i]])
+    for r, keer in ((grid[0], True), (grid[-1], False)):
+        m = bm.verts.new(sum((v.co for v in r), Vector()) / n)
+        for i in range(n):
+            vs = [r[i], r[(i + 1) % n], m]
+            bm.faces.new(vs[::-1] if keer else vs)
+
+
+def _veld(punten, zs, seg=48, glad=6):
+    """Straal per hoogte en richting om het eigen midden (zoals patroon.hoofdveld), nooit binnen de punten:
+    geeft [(cx, cy, [r per hoek])] voor elke z in zs."""
+    uit = []
+    for z in zs:
+        sl = [p for p in punten if abs(p.z - z) < 0.008]
+        cx = (min(p.x for p in sl) + max(p.x for p in sl)) / 2
+        cy = (min(p.y for p in sl) + max(p.y for p in sl)) / 2
+        r = [0.0] * seg
+        for p in sl:
+            i = int(round((math.atan2(p.y - cy, p.x - cx) % (2 * math.pi)) / (2 * math.pi) * seg)) % seg
+            r[i] = max(r[i], math.hypot(p.x - cx, p.y - cy))
+        for _ in range(seg):
+            if all(r):
+                break
+            r = [x if x > 0 else max(r[i - 1], r[(i + 1) % seg]) for i, x in enumerate(r)]
+        uit.append([cx, cy, r])
+    raw = [u[2][:] for u in uit]
+    for _ in range(glad):                             # glad, maar nooit binnen (max met de ruwe straal)
+        nw = []
+        for j in range(len(zs)):
+            nw.append([max(sum(uit[min(len(zs) - 1, max(0, j + a))][2][(i + b) % seg] for a in (-1, 0, 1)
+                               for b in (-1, 0, 1)) / 9.0, raw[j][i]) for i in range(seg)])
+        for u, r in zip(uit, nw):
+            u[2] = r
+    for _ in range(3):                                # midden ook glad langs het been
+        for k in (0, 1):
+            c = [u[k] for u in uit]
+            for j in range(1, len(uit) - 1):
+                uit[j][k] = (c[j - 1] + c[j] + c[j + 1]) / 3
+    return uit
+
+
+def schoenen(arm, lijf, ref, been_mesh, soort="schoen", top=0.15, schuin=0.0, punt=0.0, marge=0.005,
+             leer=(0.045, 0.026, 0.016), zool=(0.02, 0.015, 0.012)):
+    """Schoenen of laarzen (ronde 4) in eigen maat, voor het onderdeel Feet (in plaats van Taro's sneakers).
+    Vorm: leest (LEEST, ringen van hiel naar teen) + schacht (ringen langs het been: per hoogte en richting de
+    enkelstomp van het lichaam en `ref` (broek of spijkerbroek, lijst (punt, normaal)) + `marge`), samen voxel-remesh
+    (vereniging) -> strijken -> controle dat stomp en broek binnen blijven -> zool plat op ZOOL_Z ->
+    bovenkant recht afgesneden op `top` (`schuin`: voor zoveel hoger per m naar voren). Gespiegeld naar rechts.
+    `punt`: tenen zoveel langer en iets omhoog (Perzisch). Laars: zachte, ongelijke plooien boven de enkel.
+    Gewichten: voet -> foot/ball, been -> dichtstbijzijnde punt van `been_mesh` (spijkerbroek)."""
+    from mathutils.kdtree import KDTree
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import patroon
+    bm = bmesh.new()
+    leest = list(LEEST)
+    if punt:                                          # tenen langer, puntiger en iets omhoog
+        leest = [r if r[0] > -0.15 else (r[0] - punt * (-0.15 - r[0]) / 0.058, r[1], r[2] * (1 - 0.15 * (-0.15 - r[0]) / 0.058),
+                                         r[3] + punt * 0.5 * (-0.15 - r[0]) / 0.058, r[4] + punt * 0.4 * (-0.15 - r[0]) / 0.058)
+                 for r in leest]
+    nh = 32
+    ringen = []
+    for y, cx, w, zt, zb in leest:
+        zc, h = (zt + zb) / 2, (zt - zb) / 2
+        ring = []
+        for i in range(nh):
+            t = 2 * math.pi * i / nh
+            st = math.sin(t)
+            ring.append(Vector((cx + w * math.copysign(abs(math.cos(t)) ** 0.8, math.cos(t)), y,
+                                zc + h * math.copysign(abs(st) ** 0.6, st))))
+        ringen.append(ring)
+    _gesloten(bm, ringen)
+    # schacht: van 3 cm tot boven de snede
+    pts = [p for p, _ in lijf if p.x > 0.03 and p.z < 0.13] + [p for p, _ in ref if p.x > 0.03 and p.z < top + 0.06]
+    zs = [0.045 + 0.01 * k for k in range(int((top + 0.04 - 0.045) / 0.01) + 1)]
+    veld = _veld(pts, zs)
+    seg = 48
+    ringen = []
+    for z, (cx, cy, r) in zip(zs, veld):
+        ring = []
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            rr = r[i] + marge
+            if soort == "laars":
+                rr += 0.005 * max(0.0, (z - 0.20) / max(0.05, top - 0.20))    # schacht wijkt iets naar boven
+                if 0.11 < z < top - 0.04:                                    # zachte plooien, ongelijk
+                    f = 0.5 + 0.5 * math.sin(2 * math.pi * (z - 0.11) / 0.042 + 2.2 * math.sin(a + 0.5)
+                                             + 0.8 * math.sin(2 * a + 1.3))
+                    rr += 0.0035 * f * f * math.sin(math.pi * (z - 0.11) / (top - 0.15))
+            ring.append(Vector((cx + rr * math.cos(a), cy + rr * math.sin(a), z)))
+        ringen.append(ring)
+    _gesloten(bm, ringen)
+    me = bpy.data.meshes.new("Schoenen")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("Schoenen", me)
+    bpy.context.collection.objects.link(o)
+    rm = o.modifiers.new("Remesh", "REMESH")
+    rm.mode, rm.voxel_size = "VOXEL", 0.0045
+    for x in bpy.data.objects:
+        x.select_set(False)
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="Remesh")
+    bm = bmesh.new()                                   # naad enkel/leest zacht maken (onderaan, zacht aflopend)
+    bm.from_mesh(o.data)
+    for k in range(8):
+        onder = [v for v in bm.verts if v.co.z < 0.16 - 0.006 * k]
+        bmesh.ops.smooth_vert(bm, verts=onder, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(o.data)
+    bm.free()
+    patroon.strijk(o, iteraties=6)
+    o.data.update()
+    dec = o.modifiers.new("Minder", "DECIMATE")       # voxel-net is te fijn: ~3500 punten per schoen
+    dec.ratio = min(1.0, (3500.0 if soort == "laars" else 2500.0) / len(o.data.vertices))
+    bpy.ops.object.modifier_apply(modifier="Minder")
+    # controle: steekt de enkelstomp of de broek door de schoen? (de bovenrand van de stomp, 13,5 cm, telt niet: die
+    # zit binnen de schacht; naar buiten duwen langs de normalen van de broek gaf richels en kuiltjes, de schacht
+    # heeft al `marge` en is na het strijken nooit doorgestoken)
+    refs = [(p, n) for p, n in lijf if p.x > 0 and p.z < 0.125] + [(p, n) for p, n in ref if p.x > 0 and p.z < top + 0.03]
+    uit, diep = 0, 0.0
+    for p, _ in refs:
+        if p.z < top - 0.005:
+            ok, q, nn, _ = o.closest_point_on_mesh(p)
+            if ok and (p - q).dot(nn) > 0:
+                uit += 1
+                diep = max(diep, (p - q).length)
+    print(f"SCHOENEN: {uit} van {len(refs)} punten van stomp/broek buiten de schoen (max {diep * 1000:.1f} mm)")
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    for v in bm.verts:
+        v.co.z = max(v.co.z, ZOOL_Z)                  # zool plat
+    # rechts = spiegelbeeld
+    rechts = bmesh.ops.duplicate(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:])["geom"]
+    rv = [g for g in rechts if isinstance(g, bmesh.types.BMVert)]
+    for v in rv:
+        v.co.x = -v.co.x
+    bmesh.ops.reverse_faces(bm, faces=[g for g in rechts if isinstance(g, bmesh.types.BMFace)])
+    yc = 0.0
+    nrm = Vector((0.0, schuin, 1.0)).normalized()
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, yc, top),
+                           plane_no=nrm, clear_outer=True)
+    # snijrand netjes: piepkleine stukjes van de snede samenvoegen, de strook eronder strijken (anders kartelig)
+    rand = [v for v in bm.verts if v.is_boundary]
+    bmesh.ops.remove_doubles(bm, verts=rand, dist=0.003)
+    p0 = Vector((0, yc, top))
+    for _ in range(4):
+        strook = [v for v in bm.verts if v.is_valid and (v.co - p0).dot(nrm) > -0.02]
+        bmesh.ops.smooth_vert(bm, verts=strook, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        for v in bm.verts:                             # rand blijft precies op het snijvlak
+            if v.is_boundary:
+                v.co -= nrm * (v.co - p0).dot(nrm)
+    # zoolrand als rechte lijn (anders kartelt de grens tussen Leer en Zool over de driehoeken)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5,
+                           plane_co=(0, 0, ZOOL_Z + 0.008), plane_no=(0, 0, 1))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        f.smooth = True
+    bm.to_mesh(o.data)
+    bm.free()
+    # UV: hoek om het been (u) en hoogte/lengte (v), in meters (weefselschaal zoals de kleding)
+    uvl = o.data.uv_layers.new(name=UV)
+    for lp in o.data.loops:
+        co = o.data.vertices[lp.vertex_index].co
+        a = math.atan2(co.y, abs(co.x) - 0.14)
+        uvl.data[lp.index].uv = (a * 0.06 / 0.55 * 2.0, (co.z - co.y * 0.5) / 0.275)
+    # materialen: Leer (0) en Zool (1)
+    o.data.materials.append(mat(f"MI_{N}_Leer", leer))
+    o.data.materials.append(mat(f"MI_{N}_Zool", zool))
+    for poly in o.data.polygons:
+        poly.material_index = 1 if poly.center.z < ZOOL_Z + 0.008 else 0
+    # gewichten: voet (foot, naar de tenen ball), boven de enkel (8,5-16 cm) overvloeiend naar de spijkerbroek
+    kd = KDTree(len(been_mesh.data.vertices))
+    for v in been_mesh.data.vertices:
+        kd.insert(v.co, v.index)
+    kd.balance()
+    namen = {gg.index: gg.name for gg in been_mesh.vertex_groups}
+    gs = {}
+
+    def g(nm):
+        if nm not in gs:
+            gs[nm] = o.vertex_groups.get(nm) or o.vertex_groups.new(name=nm)
+        return gs[nm]
+    for v in o.data.vertices:
+        k = "l" if v.co.x > 0 else "r"
+        t = min(1.0, max(0.0, (v.co.z - 0.085) / 0.075))
+        t = t * t * (3 - 2 * t)
+        bal = min(1.0, max(0.0, (-0.085 - v.co.y) / 0.05))
+        bal = bal * bal * (3 - 2 * bal)
+        if t < 1.0:
+            g(f"foot_{k}").add([v.index], (1.0 - t) * (1.0 - bal), "REPLACE")
+            if bal > 0:
+                g(f"ball_{k}").add([v.index], (1.0 - t) * bal, "REPLACE")
+        if t > 0.0:
+            _, i, _ = kd.find(v.co)
+            for gg in been_mesh.data.vertices[i].groups:
+                if gg.weight > 0:
+                    g(namen[gg.group]).add([v.index], gg.weight * t, "ADD")
+    gewichten_strijken(o, 4)
+    for x in bpy.data.objects:
+        x.select_set(False)
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+    o.select_set(False)
+    sol = o.modifiers.new("Dikte", "SOLIDIFY")         # leer met dikte (rand van de schacht)
+    sol.thickness, sol.use_even_offset, sol.use_quality_normals = 0.0025, True, True
+    sol.rim_vertex_group = "Rand"
+    o.vertex_groups.new(name="Rand")
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="Dikte")
+    o.select_set(False)
+    gi = o.vertex_groups["Rand"].index
+    rand = {v.index for v in o.data.vertices if any(g.group == gi and g.weight > 0.5 for g in v.groups)}
+    for poly in o.data.polygons:                       # smalle rand vlak (glad gaf vlekken bij de snede)
+        if all(i in rand for i in poly.vertices):
+            poly.use_smooth = False
+    o.vertex_groups.remove(o.vertex_groups["Rand"])
+    o.parent = arm
+    o.modifiers.new("Armature", "ARMATURE").object = arm
+    zs = [v.co.z for v in o.data.vertices]
+    print(f"SCHOENEN ({soort}): {len(zs)} punten, z {min(zs):.3f}..{max(zs):.3f} m, groepen {sorted(gs)}")
     return o
 
 
@@ -1294,6 +1661,33 @@ def render_foto(arm, meshes, kleding, voorvoegsel):
         bpy.data.objects.remove(o)
 
 
+LOOP = (("thigh_l", -22), ("calf_l", 30), ("foot_l", -12), ("thigh_r", 12), ("calf_r", 22), ("foot_r", 18),
+        ("ball_r", -30))           # graden om de wereld-x-as (bovenbeen naar voren = negatief)
+
+
+def loop_foto(arm, kleding, voorvoegsel):
+    """Loophouding (ronde 4): linkerbeen naar voren (knie 30 graden, enkel omhoog), rechterbeen achter op de bal; foto's
+    zij/schuin/voor van de benen en heel (kleding zonder het lichaam: dat heeft twee armature-modifiers uit de FBX en
+    vervormt dubbel). Daarna terug naar de rusthouding."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import patroon
+    from mathutils import Matrix
+    for o in kleding:
+        if not any(m.type == "ARMATURE" and m.object == arm for m in o.modifiers):
+            o.modifiers.new("Armature", "ARMATURE").object = arm
+    for naam, hoek in LOOP:
+        b = arm.pose.bones[naam]
+        h = b.head.copy()
+        b.matrix = Matrix.Translation(h) @ Matrix.Rotation(math.radians(hoek), 4, "X") @ Matrix.Translation(-h) @ b.matrix
+        bpy.context.view_layer.update()
+    for r in ("zij", "schuin", "voor"):
+        patroon.render(kleding, f"{voorvoegsel}_{WIE}_loop_{r}.png", None, r, (0, -0.05, 0.32), 0.95, res=(700, 700))
+    patroon.render(kleding, f"{voorvoegsel}_{WIE}_loop_heel.png", None, "schuin", (0, 0, 0.92), 2.0)
+    for b in arm.pose.bones:
+        b.matrix_basis = Matrix()
+    bpy.context.view_layer.update()
+
+
 def main():
     arm, meshes = load_body()
     body = meshes["f_med_nrw_slacks"]
@@ -1365,7 +1759,8 @@ def main():
     if STOF_BOVEN:                                    # bovenstuk: hals en schouders vast, mouwen en romp vallen
         laat_vallen(boven, [romp_hulp(arm, shirt)] + arm_hulp(arm, shirt), frames=80, vast_boven=1.20)
     if STOF:                                          # rok laten vallen langs benen en heupen (broek = vorm benen)
-        laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body, 0.014 if P.get("broek") else 0.005)])
+        ruim = P.get("broek") or (SCHOEN and SCHOEN["soort"] == "laars")   # ronde 4: laars onder de rok
+        laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body, 0.014 if ruim else 0.005)])
     if PATROON:                                       # sjerp om de ingesnoerde romp van de tuniek (zonder de mouwen,
         romp = patroon.alleen_panden(boven)           # die hangen naast de taille: gaf een brede schijf)
         band = sjerp(arm, body, romp, GORDEL)
@@ -1412,7 +1807,11 @@ def main():
         lijf = bovenstuk(arm, shirt, offset=0.016, weg_extra=lijfje_weg, naam="Lijfje") if P["lijfje"] else None
     for o in bpy.data.objects:
         o.select_set(False)
-    broek_o = broek(arm, body, P.get("broek_wijd", 0.02)) if P.get("broek") else None
+    broek_o = broek(arm, body, P.get("broek_wijd", 0.02), in_schoen=naar_vrouw(SCHOEN["top"]) if SCHOEN else None) \
+        if P.get("broek") else None
+    # ronde 4: broek (zonder dikte, eigen maat) als vorm voor de schacht van de schoenen
+    broek_ref = [(Vector((v.co.x, v.co.y, terug(v.co.z))), v.normal.copy()) for v in broek_o.data.vertices
+                 if v.co.z < 0.5] if broek_o and SCHOEN else None
     for o in (boven, onder, band, doek) + ((lijf,) if lijf else ()) + ((broek_o,) if broek_o else ()):
         bpy.context.view_layer.objects.active = o
         o.select_set(True)
@@ -1489,10 +1888,24 @@ def main():
         for o in list(meshes.values()) + [mantel, doek]:
             for v in o.data.vertices:
                 v.co.z = terug(v.co.z)
+    schoen = None
+    if SCHOEN:                                        # ronde 4: schoenen in eigen maat, voor het onderdeel Feet
+        lijf = meshes["f_med_nrw_body"]
+        slacks = meshes["f_med_nrw_slacks"]
+        stomp = [(v.co.copy(), v.normal.copy()) for v in lijf.data.vertices if v.co.z < 0.2]
+        ref = broek_ref or [(v.co.copy(), v.normal.copy()) for v in slacks.data.vertices if v.co.z < 0.5]
+        schoen = schoenen(arm, stomp, ref, slacks, **SCHOEN)
+        schoen.name = f"SK_{N}_Schoenen"
+    kleding = [mantel, doek] + ([schoen] if schoen else [])
     if "--render" in _A:                              # foto's voor/zij/achter (Workbench), heel en hoofd
-        render_foto(arm, meshes, [mantel, doek], _A[_A.index("--render") + 1])
+        render_foto(arm, meshes, kleding, _A[_A.index("--render") + 1])
+    if "--loop" in _A:                                # ronde 4: loophouding (knie en enkel gebogen)
+        loop_foto(arm, kleding, _A[_A.index("--loop") + 1])
     if "--proef" not in _A:                           # proef: alleen foto's, export en .blend blijven zoals ze waren
-        export(arm, {f"SK_{N}_Mantel": [mantel], f"SK_{N}_Hoofddoek": [doek]})
+        sets = {f"SK_{N}_Mantel": [mantel], f"SK_{N}_Hoofddoek": [doek]}
+        if schoen:
+            sets[f"SK_{N}_Schoenen"] = [schoen]
+        export(arm, sets)
         BLEND.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
     zs = [v.co.z for v in mantel.data.vertices]
@@ -1500,6 +1913,10 @@ def main():
           f"materialen {[m.name for m in mantel.data.materials]}")
     zs = [v.co.z for v in doek.data.vertices]
     print(f"HOOFDDOEK {N}: {len(doek.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm")
+    if schoen:
+        zs = [v.co.z for v in schoen.data.vertices]
+        print(f"SCHOENEN {N}: {len(schoen.data.vertices)} punten, z {min(zs):.1f}..{max(zs):.1f} cm, "
+              f"materialen {[m.name for m in schoen.data.materials]}")
 
 
 if __name__ == "__main__":                            # patroon.py importeert dit script (load_body e.d.)

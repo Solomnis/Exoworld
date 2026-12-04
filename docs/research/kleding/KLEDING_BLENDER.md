@@ -271,3 +271,19 @@ mouw_straal=0.12)`, vorm = schoongemaakte hoodie. Lessen: zie `docs/lookdev/mahr
 - **Strepen zonder textuur:** het patroonnet is regelmatig en de UV is patroonmaat, dus een kolom vlakken = een baan;
   eigen slot Streep. Rok: elke 5e van de 120 kolommen (wordt vanzelf breder naar de zoom).
 - **Bontrand:** de mouwband van het patroon (vlakattribuut borduur) 1,1 cm opbollen + slot Bont.
+
+
+## 13. Vilten muts en schoenen (2026-12-04, ronde 4)
+- **`vilten_muts`** (muts `soort="vilt"`): profiel (dz boven de rand, extra straal buiten het hoofd) dat om
+  `patroon.hoofdveld` draait: rol onderaan (begint binnen, omlaag, buiten weer op), kruin = hoofdvorm met koepel naar
+  de eigen top + `bol` dat het grootst is net boven de rol, top scheef, lage golven. Breedst bóven de rand = muts;
+  breedst onderaan = helm.
+- **`schoenen`** (eigen maat, na `terug`): `LEEST` (ringen hiel -> teen, superellips met platte onderkant) +
+  schacht (`_veld`: per hoogte en richting de verste punt van stomp en broek, glad maar nooit binnen, + marge) als twee
+  gesloten buizen -> voxel-remesh 4,5 mm (vereniging) -> enkelzone glad -> Taubin -> decimate (~3500/2500 punten per
+  schoen) -> zool plat -> spiegelen -> `bisect_plane` bovenrand (+ rand strijken op het vlak) en zoolrand (rechte
+  grens Leer/Zool) -> solidify 2,5 mm (rand vlak gezet via `rim_vertex_group`). Gewichten: foot/ball + spijkerbroek
+  (KD-boom), eigen `gewichten_strijken` (`vertex_group_smooth` werkt alleen in weight paint), max 4, genormaliseerd.
+- Broek in de schoen: `broek(..., in_schoen=z)` legt de broek onder z op 3 mm van de spijkerbroek (4 cm overgang).
+- Loophouding: `-- --loop <voorvoegsel>` draait botten om de wereld-x-as (`Matrix.Translation(h) @ Rotation @
+  Translation(-h) @ b.matrix`, ouders eerst) en zet daarna `matrix_basis` terug.

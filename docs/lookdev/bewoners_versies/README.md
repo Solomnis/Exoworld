@@ -53,3 +53,25 @@ Kamran: wijde broek gekozen (concept: wijde broek, blootsvoets) in plaats van ee
 van een staljongen. `smooth_laplacian_vert` met volumebehoud ontplofte op de naden; een eigen Taubin-filter niet.
 Een kleine wijziging in het patroon (kruin 3,5 cm) gaf een geknepen vouw voor in de cape: de sim is chaotisch, dus
 elke wijziging opnieuw bekijken (5 cm was goed bij Golnar en Mahrokh).
+
+**Ronde 4 (2026-12-04, ew-kleding): zachte vilten muts voor Hovsep, eigen schoenen en laarzen voor de zes mannen.**
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v06 (Blender) | **Hovseps muts** geen helm meer (`vilten_muts`, muts `soort="vilt"`): profiel dat om het hoofd draait met een opgerolde rand (7 mm) die óp het hoofd ligt, 2,5 cm boven de wenkbrauwen (voorhoofd vrij), achter 2,2 cm lager; de kruin bolt 1,5 cm óver de rand en loopt laag en rond af (1,2 cm boven de kruin van het hoofd), top iets scheef naar achter, zachte golven. **Schoenen** (`schoenen`, `SK_<Naam>_Schoenen.fbx`, voor het onderdeel **Feet** in plaats van Taro's sneakers in leerkleur): leest van hiel tot teen (uit de sneaker gemeten, smaller) + schacht langs het been (per hoogte en richting de enkelstomp en de broek + 5 mm), samen voxel-remesh, gestreken, zool plat op -1,8 cm (zoals de sneaker), bovenrand recht gesneden, 2,5 mm dik, slots **Leer** en **Zool**. Gewichten: voet `foot`/`ball` (naar de tenen), boven de enkel (8,5-16 cm) overvloeiend naar de spijkerbroek (`calf_twist_01`, `calf_twistCor_02`, `ankle_fwd/bck`). **Hovsep**: bruine laarzen tot halverwege de kuit (33 cm, voor hoger), broek erin gestopt; **Ahmed**: gele zachte laarzen (30 cm), iets puntige neus; **Yadgar, Kamran, Salim, Jalal**: enkelhoge leren schoenen (15 cm) in eigen kleur (`kleding4_*.png` in de scratchpad; `v06_blender.jpg`) | nog niet in het spel; plooien in de laars zijn regelmatige ringen (geen echte val); rok splijt in de loophouding (broek zichtbaar voor het bovenbeen, al zo sinds ronde 3); Kamran draagt nu schoenen (concept: blootsvoets, maar Taro's lichaam heeft geen voeten) |
+
+**Lessen (ronde 4):**
+- **Helm of muts zit in het silhouet:** rechte wanden, platte top en overal dezelfde afstand tot het hoofd lezen als een
+  helm, ook met een rolrand. Een muts ligt onderaan strak óp het hoofd en is het breedst bóven de rand (de kruin bolt
+  over de rol), hoog op het voorhoofd en achter lager. Het hoofdveld neemt de oren mee (max-straal): onder ~1,51 m
+  (vrouwenmaat) wordt elke rand opzij breed; daarom de rand erboven.
+- **Taro's lichaam heeft alleen een enkelstomp** (3-13,5 cm, rond de enkel), geen voet: de schoen moet die stomp
+  omsluiten (tot 15 cm hoog), en bij een jas tot de enkel blijft de rest van het been leeg.
+- **Metaballs voor een schoen:** te slecht te sturen (losse bolletjes, maat hangt af van de overlap). Gesloten
+  ringen (leest + schacht) die door een voxel-remesh verenigd worden wel: maten kloppen precies.
+- **Naar buiten duwen langs de normalen van de broek** gaf een richel (zoom en bovenrand van de stomp) en kuiltjes; niet
+  nodig: de schacht uit het veld + marge laat na het strijken 0 punten doorsteken (gemeten met `closest_point_on_mesh`).
+- **Het lichaam heeft in Blender twee armature-modifiers** (`root` uit de FBX en `Armature` uit `load_body`) en vervormt
+  in een houding dubbel; voor de export maakt dat niets uit (het lichaam gaat niet mee), maar de loopfoto toont daarom
+  alleen de kleding.
+- Feet-onderdeel in plaats van extra slots in de mantel: de schoenen volgen dan dezelfde leader pose als de sneakers,
+  en een bewoner zonder `Zool` houdt gewoon de sneakers met de leerkleur.
