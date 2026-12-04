@@ -84,3 +84,11 @@ gebreide muts zonder wikkelslagen; Mahrokhs doek als dikke capuchon) · R6 schoe
 (Salims strepen goed) · R9 slijtage **0** (alles schoon) · R10 beweging ? (looptest nog niet) · R11 verschil 2 ·
 R12 tijd/plek 1. → Volgende: hoofddeksels met wikkelslagen (R5), slijtage/stof (R9), looptest (R10).
 Paarden: rug van het grijze paard glanst nog; staarten lezen als stijve strengen (feedback D: echt haar).
+
+### v06 looptest met volgcamera (2026-12-04) — `v06_volgcamera.jpg` (Salim, Hovsep, Ahmed, Mahrokh)
+- Ahmeds tulband: gestapelde horizontale ringen ("bijenkorf"), geen wikkelslagen (R5 = 0 bevestigd).
+- Ahmeds kaftan: groot groen paneel steekt opzij uit bij de rechterheup, ook in stilstand (R10).
+- Mahrokh: rode mantel steekt door de witte hoofddoek bij de schouders (gekartelde gaten); witte band om het middel oogt als dikke buis (R3/R10).
+- Salim: goed in stilstand; zijn pot gaat door de borst (rekwisiet).
+- Camera bij Hovsep te dichtbij (alleen rug); de NPC's liepen weinig in deze 6 s: echte looptest nog doen.
+→ Doorgegeven aan de kledingagent (ronde 5).
