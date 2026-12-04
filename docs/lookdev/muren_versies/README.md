@@ -85,3 +85,8 @@ eieren; de rechthoekige vlakken op toren en kamerwanden komen uit M_EW_Muur (reg
 van de projectierichtingen), niet uit de mesh.
 | v14 | **vormen (techart)**: onregelmatige pleisterplekken met zachte rand, ronde hoeken, dikke lemen afdekrand (Kharanaq), voet van veldkeien in leem met baksteenpijlertjes, ronde Perzische kantelen, cm-reliëf op grote vlakken; nieuwe bewijsfoto's: bovenmuur op 1 m, bewoner tegen de buitenmuur (hoogte), schuin bij de poort (`v14.jpg`, `v14_extra.jpg`) | keien lezen als witte eieren (voor v15 donkerder gezet) |
 | v15 | keien donkerder (tint 1,45/1,28/1,06) (`v15.jpg`, `v15_extra.jpg`) | regisseur |
+
+**Schaduwkant via het licht (2026-12-05):** PostProcess_Global `indirect_lighting_intensity` 2,0 gaf op de badhuismuur om
+10.30 geen verschil (89/60/42 → 90/61/42). Vermoedelijk stuurt EWTimeWeatherSubsystem de nabewerking elke frame, of de
+schaduw komt vooral van de hemel. Kharanaq (#10) heeft schaduw ≈ zon; dat vraagt een gerichte lichtstudie (hemellicht,
+terugkaatsing van de bleke grond, belichting) — apart onderwerp. Waarde blijft 2,0 tot die studie (geen effect gezien).
