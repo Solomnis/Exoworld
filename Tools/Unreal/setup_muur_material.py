@@ -21,15 +21,15 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
 MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
-       "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
+       "MI_K_Kalksteen": ("MI_Zandsteen", 0.6, 1.4),   # v14: nu alleen keien (fijnere maat)
       "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 2.6, 0.9),
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
 VERZ = {"MI_K_Leem": 0.5, "MI_K_Pleister": 0.5, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
-        "MI_K_Kalksteen": 0.45}   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
+        "MI_K_Kalksteen": 0.35}   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
 TINT = {"MI_K_Leem": (2.35, 2.05, 1.48),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
-         "MI_K_Kalksteen": (1.95, 1.66, 1.30), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
+         "MI_K_Kalksteen": (2.15, 1.95, 1.62), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
         "MI_K_Pleister": (2.33, 2.02, 1.56), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -85,7 +85,7 @@ VLEK = (
     " float g2 = frac(sin(dot(gi + float3(0,1,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
     " float g3 = frac(sin(dot(gi + float3(1,1,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
     " float gr = lerp(lerp(g0, g1, gf.x), lerp(g2, g3, gf.x), gf.y);"
-    " float streep = saturate((st - 0.5) * 3.0) * saturate((gr - 0.25) * 2.5) * W;"
+    " float streep = saturate((st - 0.45) * 1.6) * saturate((gr - 0.25) * 2.5) * W;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het

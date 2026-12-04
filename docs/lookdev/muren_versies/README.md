@@ -58,3 +58,28 @@ ligt in het materiaal (leemtextuur heeft weinig kleurcontrast; in de schaduw val
 | v11 | voet warmer grijs-beige (past bij de muur, #10); zelfde bewijsset als v10 (`v11.jpg`, `v11_extra.jpg`) | regisseur |
 | v12 | tint per muurdeel klein (±1,5 %), regenstrepen onregelmatig (tweede grove ruis) (`v12.jpg`, `v12_extra.jpg`) | op de binnenplaats en de toren blijven rechthoekige lichte vlakken: dat zijn de pleisterplekken (te licht); voor v13 dichter bij de leem gezet |
 | v13 | pleisterplekken dichter bij de leem (`v13.jpg`, `v13_extra.jpg`) | toren en kamerwanden houden nog zachte rechthoekige/verticale vlakken |
+
+## v14 (geometrie) — 2026-12-04, na oordeel regisseur v13
+Generator `Tools/Blender/generators/karavanserai.py` (ew-techart). Voor/na in Blender (vlakke kleuren, geen Unreal;
+links voor, rechts na): `v14_blender.jpg` (dakrand vanaf de grond, voet, toren; muur en toren in strijklicht; hofmuur).
+Blend en FBX's zijn al gemaakt (`Art/Export/Era1500/Architecture/SM_Serai_*.fbx`); geen nieuwe materiaalslots.
+
+| Punt | Wat veranderd |
+|---|---|
+| M1/M3/M6 pleisterplekken | Geen platte plaat met afgeschuinde rand meer: elke plek is een onregelmatige klodder (7 ringen x 40), dikte 1,2-2,5 cm in het midden die zacht naar 0 loopt en aan de rand 4 mm in de muur wegzakt. Buitenste ring in MI_K_Leem (zelfde wereldtextuur, alleen reliëf), kern in MI_K_Pleister; niet over voet, nis, naad of afdeklaag. Op toren en kamerwanden staan **geen** pleisterplekken in de mesh: die rechthoeken komen uit het materiaal (zie onder). |
+| M6/M9 reliëf | Grote vlakken (muur binnen/buiten, borstwering, poort-hofkant, torenromp, kamer achter- en zijwanden) op een raster van 14-15 cm: golving (v07) + handgesmeerd op ~0,3 m (5-7 mm) + brede troffelhalen (holte met licht opgestuwde rand, 4-10 mm, 0,7-1,7 m lang). **Zachte normalen** (randen boven 35 graden gesplitst), dus het reliëf leest ook in de schaduw; v07 was vlak gearceerd. Toren: naadloze 3D-ruis rondom. Naar 0 aan de uiteinden (naadloos naar het volgende deel). |
+| M6/M7 hoeken | Poort: hofkant-hoeken 9 cm rond (3 segmenten), voorhoeken boven de muur (z > 6,3) 8 cm, borstwering 7 cm, plus onregelmatige erosie (0-1,4 cm, onderaan tot 4 cm extra); kamerplatform voorrand 6 cm rond. De muurdelen zelf hebben geen buitenhoeken (eindigen in toren/poort). |
+| M4 dakrand | Afdeklaag nu een dikke lemen broodvorm (38 cm hoog, 10 cm overstek, hoogte/breedte per 25 cm licht ongelijk) zoals Kharanaq #10, op de tandlijst (blijft). Muur en poort. |
+| M4/M7 voet | Geen rotsbank: leem (MI_K_Leem) met rijen veldkeien (MI_K_Kalksteen, 13-24 cm, 2-4,5 cm uitstekend, verspringend, soms een gat), onregelmatige bovenlijn 0,95-1,2 m (aan de uiteinden 1,05 m), afgeronde waterlijst, 1-2 baksteenpijlertjes per kant (MI_K_Rollaag), onderaan uitgespoeld. Muur, poort en toren gelijk; romp begint daarachter (0,4 m). |
+| M11 kantelen | 8 vierkante blokken met kapje weg; 18 smalle lemen kongere (34 cm breed, 56 cm hoog, ronde top, licht scheef/ongelijk, zachte randen). Bron: moodboard #11 (Rayen, Bam). |
+
+Driehoeken: muur ~48 000 (was 8 300), poort 26 300 (8 380), toren 36 700 (4 852), kamer 12 300 (2 064); Nanite. Botsing
+ongewijzigd (UCX gelijk; de afdeklaag steekt 20 cm boven de UCX van 6,2 m uit, niet beloopbaar).
+
+**Unreal (hoofdsessie):** `import_assets.py --filter SM_Serai` (FBX's staan klaar), daarna `setup_karavaan_map.py` hoeft niet
+(zelfde namen/oorsprong). Slots per asset: Muur10/_B/_C: MI_K_Kalksteen (nu alleen de keien), MI_K_Leem (ook de voet en
+pleisterranden), MI_K_Pleister (kern plekken, afdeklaag, voegen), MI_K_Rollaag (bogen, tandlijst, pijlertjes); Poort +
+MI_K_Baksteen, MI_K_Hout; Toren + MI_K_Baksteen (band); Kamer + MI_K_Hout. **Materiaal:** MI_K_Kalksteen draagt nu
+losse keien (13-24 cm): textuurmaat kleiner (~0,6 m) en iets bleker/grijzer dan de leem, anders lezen ze als witte
+eieren; de rechthoekige vlakken op toren en kamerwanden komen uit M_EW_Muur (regenstrepen-ruis/tint per muurdeel/overgang
+van de projectierichtingen), niet uit de mesh.
