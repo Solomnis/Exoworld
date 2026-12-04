@@ -411,3 +411,22 @@ Hovsep, Kamran, Salim, Ahmed, Jalal. Materialen in Unreal niet aangeraakt.
 ## v14 in het spel (2026-12-04) — `v14_close.jpg`, `v14_groep.jpg`, `v14_zij.jpg`
 Ronde 12 + stof (wol/linnen zachter reliëf, zijde matter) + testpose (rustpose, losse voorwerpen verborgen; in de
 groepsfoto nog niet gelukt). Vrouwendoek nu klein en rond op het hoofd; tulbanden met gekruiste slagen; ruggen smaller.
+
+## v15 (ronde 13, 2026-12-04, ew-kleding) — `v15_blender.jpg`
+Werk op `docs/moodboards/bewoners/OORDEEL_v14.md` (niet af, vier keer gelijk). Rijen: voor, achter, hoofd schuin,
+hoofd achter, rug, onderkant (Workbench, materiaal + slijtage als vertexkleur), grote stap (zij), bukken (schuin);
+van links Mahrokh, Golnar, Yadgar, Hovsep, Kamran, Salim, Ahmed, Jalal. Materialen in Unreal niet aangeraakt.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v15 (Blender) | **Vrouwendoek (R5/R12, #14):** nieuw `doek_vallend` (P `vallend`): de doek wordt na de oude stappen opnieuw opgebouwd als één lap linnen. Per richting een meridiaan vanaf de kruin: boven het achterhoofd 1,1-1,4 cm los over de schedel (haar eronder), eronder valt hij bijna recht naar de nek (hoogstens 0,32 m/m naar binnen, onderaan iets uitwaaiend). Rand: voor op 1,578 m (voorhaar zichtbaar), opzij boven het oor (1,54 m, **vóór het oor vrij voor lokken**), tussen 110 en 132 graden steil achter het oor langs omlaag, achter in een zachte punt tot de nek (1,37 m; Golnar 1,36). Onregelmatige plooien die groeien waar de stof van de schedel loskomt (2 cm), fijne rimpels erboven, golvende zoom (plooiruggen hangen lager), voorrand iets omgeslagen. **Geen band meer** (Mahrokh verliest slot Borduur op de hoofddoek, Golnar het sjerplint). **Tulbanden (R5):** `kruis_top` (Kamran, Jalal, Salim, Ahmed): ook de bovenste slagen kantelen volop (bij 4-5 slagen kruiste maar één slag), dakpanrand 5 mm, tuck 7-8 mm; Kamran 5,5 -> 6,6 cm hoog, Jalal 6,8 -> 7,6, Salim minder bol (2,2 -> 0,8 cm) en hoger (9,2 cm, geen schotel), Ahmed schuine slagen (3,2 cm) i.p.v. gladde koker. **Ruggen (R1/R13/R2):** `romp_plat` nieuw `rug_lijf=False` (rug volgt het lichaam niet meer: dat gaf schouderbladen en ruggengraat), `rug_glad` (strijken tot boven de schouderbladen) en `rug_drapeer`: gedrapeerde rugplooien (onregelmatig, ontstaan bij de sjerp, lopen naar boven uit, plus schuine trekplooien schouderblad -> zij) i.p.v. de waaier die als spieren las; Kamran/Jalal/Yadgar rug 0,35 -> 0,45, vrij 5 -> 9 mm, plooien 1,8 cm; Salim/Ahmed ook (1,4 cm); Hovsep ongewijzigd (referentie). Mahrokh rug 0,55 -> 0,40. Golnar: `schouder_rond` en nauwere bovenarm (0,85 -> 0,76), lijfje 4 mm op de tuniek (was 7). **Witte puntjes (R13):** nieuw `hemd_onder`: hemdpunten naast de mantel gaan 4,8 mm onder het mantelvlak (22-50 punten per man, op de schoudernaden). **Manchetten (R3):** 2,2 cm onder de mouw uit (was 4), buiten de mouw naar de pols zelf (lichaam + 3 mm, kleine plooitjes), rand omgeslagen. **Zolen (R6):** zool 5 mm (was 8, `ZOOL_H`); de lichte rand was **stof op de zool** (slijtage max op de zoolrand), niet het materiaal: zool nu donker (stof x 0,25), gradient begint erboven, vlekkerig. **Slijtage (R9):** `stof_vlek` (Kamran, Jalal, Salim): stofband met wisselende hoogte (65-135 %) en sterkte (plekken), knieën als vlek, spatten op de schenen (voorkant, naar boven minder); Salim stofband 12 -> 17 cm; donkere mantels (Golnar, Yadgar) sterker verbleekte schouders. | nog niet in het spel; doek zonder haar leest van voren nog als kort kapsel (met de lokken toetsen); Salims stof op crème valt in Workbench nauwelijks op (in Unreal toetsen, anders Stofkleur per persoon); stap/buk-foto's tonen alleen het onderlijf |
+
+**Stap- en buktest** (`stap_test.py`, alle acht): geen been of laars door rok/jas, sjerp en knoop volgen.
+**Mahrokh `--stof` (export):** MANTEL **38040** punten (gelijk aan v13/v14).
+
+**Lessen (ronde 13):**
+- Een lichte zoolrand kan slijtage zijn, geen materiaal: kijk eerst naar de vertexkleur (stof was maximaal op de zool).
+- Een kunstmatige waaier van plooien vanuit één punt leest als spieren; stofplooien ontstaan waar de stof
+  samengetrokken wordt (sjerp) en lopen onregelmatig uit.
+- Een doek die tegen de schedel wordt gelegd blijft een kapje; een lap die van de kruin valt met plooien die groeien
+  waar hij loskomt, leest als stof.
