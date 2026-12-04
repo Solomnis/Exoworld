@@ -407,3 +407,7 @@ Hovsep, Kamran, Salim, Ahmed, Jalal. Materialen in Unreal niet aangeraakt.
   afgesteld. Een vorm op het hoofd leggen kan beter met een omhullende (hoogstens zoveel naar binnen per cm) dan met
   vaste stralen: dan valt de stof zacht naar de nek in plaats van recht (koker) of de holte in.
 - "Vlekken op de sjerp" kunnen een andere laag zijn die erdoor steekt (hier de broekband): kijk naar de kleur.
+
+## v14 in het spel (2026-12-04) — `v14_close.jpg`, `v14_groep.jpg`, `v14_zij.jpg`
+Ronde 12 + stof (wol/linnen zachter reliëf, zijde matter) + testpose (rustpose, losse voorwerpen verborgen; in de
+groepsfoto nog niet gelukt). Vrouwendoek nu klein en rond op het hoofd; tulbanden met gekruiste slagen; ruggen smaller.
