@@ -38,6 +38,32 @@ PERSONEN = {
                "Doek": (WEEFSEL, (0.58, 0.52, 0.40), 0.92),        # lichte hoofddoek
                "Lijfje": (WEEFSEL, (0.40, 0.25, 0.05), 0.85),      # oker lijfje
                "Leer": LEER},
+    # ronde 3 (2026-12-04): de vijf andere mannen (bron Taro); nieuwe slots Riem, Touw, Broek, Streep, Bont
+    "hovsep": {"Mantel": (WEEFSEL, (0.09, 0.048, 0.022), 0.90),    # bruine wollen jas (tot halverwege de kuit)
+               "Riem": (WEEFSEL, (0.045, 0.024, 0.012), 0.55),     # leren riem
+               "Doek": (WEEFSEL, (0.035, 0.028, 0.024), 0.95),     # donkere vilten muts
+               "Broek": (WEEFSEL, (0.055, 0.045, 0.035), 0.90),    # donkere broek
+               "Leer": LEER},
+    "kamran": {"Mantel": (WEEFSEL, (0.50, 0.45, 0.35), 0.92),      # ongeverfde linnen tuniek tot de knie
+               "Touw": (WEEFSEL, (0.32, 0.25, 0.14), 0.95),        # touwgordel
+               "Doek": (WEEFSEL, (0.42, 0.36, 0.25), 0.95),        # kalotje
+               "Broek": (WEEFSEL, (0.60, 0.56, 0.47), 0.92),       # wijde lichte broek
+               "Leer": LEER},
+    "salim": {"Mantel": (WEEFSEL, (0.62, 0.57, 0.46), 0.90),       # lichte mantel
+              "Streep": (WEEFSEL, (0.30, 0.22, 0.13), 0.90),       # strepen (vlakken met eigen slot)
+              "Linnen": (WEEFSEL, (0.22, 0.13, 0.06), 0.92),       # bruine reisdoek als sjerp
+              "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),         # witte tulband
+              "Leer": LEER},
+    "ahmed": {"Mantel": (WEEFSEL, (0.05, 0.15, 0.025), 0.70),      # groene (zijden) kaftan, iets glanzender
+              "Bont": (WEEFSEL, (0.62, 0.56, 0.46), 0.98),         # bontrand aan de mouwen
+              "Linnen": (WEEFSEL, (0.50, 0.32, 0.04), 0.85),       # gele sjerp
+              "Doek": (WEEFSEL, (0.82, 0.80, 0.74), 0.92),         # hoge witte tulband
+              "Leer": LEER},
+    "jalal": {"Mantel": (WEEFSEL, (0.13, 0.19, 0.30), 0.92),       # vale blauwe tuniek tot de knie
+              "Touw": (WEEFSEL, (0.30, 0.24, 0.14), 0.95),         # touwgordel
+              "Doek": (WEEFSEL, (0.58, 0.57, 0.53), 0.92),         # eenvoudige tulband
+              "Broek": (WEEFSEL, (0.58, 0.56, 0.50), 0.92),        # wijde lichte broek
+              "Leer": LEER},
 }
 _A = list(__import__("sys").argv)
 WIE = _A[_A.index("--wie") + 1] if "--wie" in _A else "mahrokh"

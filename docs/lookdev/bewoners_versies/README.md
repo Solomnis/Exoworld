@@ -40,3 +40,16 @@ materialen van de nieuwe mesh. Het script maakt `override_materials` nu leeg (Go
 taille naar de polsen en de tuniek bleef haken (rek 400 %); rompunten nu alleen binnen |x| < 0,27 m (alleen mannen).
 Langere panden bij Taro raakten de handen; de jas = tuniek tot de heup + gesimuleerde rok onder de sjerp (zoals Mahrokh).
 | v04 (spel) | Mahrokh, Golnar en Yadgar met de genaaide kleding in Unreal (`v04.jpg`: Golnar met nieuwe hoofddoek, lijfje en jurk; Yadgar van achter) | werkt; nog: hoekige vouwen op Yadgars rug, puntje op de kruinnaad van de hoofddoek, de vijf andere mannen (Hovsep, Kamran, Salim, Ahmed, Jalal) nog modern |
+
+**Ronde 3 (2026-12-04, ew-kleding): trapjes en kruin opgelost, de vijf andere mannen aangekleed (`--stof --patroon`).**
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v05 (Blender) | **Yadgars rug glad**: tuniek na het samenvoegen gestreken (`patroon.strijk`, Taubin 8x) en mannenjas stijver tegen buigen (wol 1,5 -> 4; rek 38 -> 27 %), voor alle patroonstukken. **Hoofddoek**: bovenrand voor 5 cm ingezakt (coupenaad), geen puntje meer op de kruin. **Hovsep**: bruine wollen jas tot halverwege de kuit, leren riem, donkere ronde vilten muts, donkere broek. **Kamran**: ongeverfde linnen tuniek tot de knie, touwgordel met knoop, kalotje, wijde lichte broek. **Salim**: lichte mantel met bruine strepen, bruine reisdoek als sjerp, witte tulband. **Ahmed**: groene kaftan met bontrand aan de mouwen, gele sjerp, hoge witte tulband. **Jalal**: vale blauwe tuniek tot de knie, touwgordel, eenvoudige tulband, wijde lichte broek (`v05_blender.jpg`: voor, en Yadgars rug voor/na; `kleding3_<naam>_*.png` in de scratchpad) | nog niet in het spel; Hovseps muts oogt wat als een helm; strepen en bont zijn vlakken van het net (2,2 cm), geen textuur; geen laarzen (Taro's schoenen in leerkleur) |
+
+**Lessen (ronde 3):** Taro's lichaam heeft **geen benen** (bijgesneden onder de spijkerbroek, en die gaat in het spel
+weg omdat Legs het hoofddeksel draagt): een jas korter dan de enkel heeft een broek nodig. Die komt uit de spijkerbroek
+(gewichten kloppen); de gesplitste naden eerst samenvoegen, anders kieren en verdwenen hele pijpstukken als "eilandje".
+Kamran: wijde broek gekozen (concept: wijde broek, blootsvoets) in plaats van een langere tuniek; zo blijft de knielengte
+van een staljongen. `smooth_laplacian_vert` met volumebehoud ontplofte op de naden; een eigen Taubin-filter niet.
+Een kleine wijziging in het patroon (kruin 3,5 cm) gaf een geknepen vouw voor in de cape: de sim is chaotisch, dus
+elke wijziging opnieuw bekijken (5 cm was goed bij Golnar en Mahrokh).

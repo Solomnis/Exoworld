@@ -253,3 +253,21 @@ langs een boog). Botslichaam: `samen_botslichaam` (voxel-vereniging van hoofd, l
 binnen; nooit een open schil). Mannen: `mahrokh_bovenstuk(..., zmap=naar_vrouw, romp=..., oksel_x=0.24,
 mouw_straal=0.12)`, vorm = schoongemaakte hoodie. Lessen: zie `docs/lookdev/mahrokh_versies/README.md` (ronde 2) en
 `docs/lookdev/bewoners_versies/README.md` (ronde 2).
+
+
+## 12. Strijken, kruin en de vijf mannen (2026-12-04, ronde 3)
+- **Trapjes op de rug (spel):** sim-ruis van één vakje (net 2,2 cm) + wol met buigstijfheid 1,5 gaf plooitjes die het
+  net niet kan dragen; in het spel hoekige trapjes. Oplossing: `patroon.strijk` (Taubin: stap 0,5, terug -0,53, 8x, randen
+  vast) na `naden_dicht`, voor alle patroonstukken; mannenjas (wol) `bending` 4 (bredere plooien, rek 38 -> 27 %).
+  `bmesh.ops.smooth_laplacian_vert` met volumebehoud **ontplofte** op de samengevoegde naden (punten met veel buren).
+- **Puntje op de kruinnaad (hoofddoek):** het voorste eind van een rechte bovenrand die met zichzelf gespiegeld wordt
+  genaaid is een vouw van 180 graden (een vin). Bovenrand voor 5 cm laten inzakken (`kruin_dip`, als een coupenaad):
+  het eind wordt een kegeltje en de kruin is rond. 3,5 cm gaf bij Golnar een geknepen vouw voor in de cape (de sim is
+  gevoelig voor kleine verschillen); 5 cm niet.
+- **Taro heeft geen benen:** het lichaam is bijgesneden onder de spijkerbroek en in het spel gaat de broek weg (Legs =
+  hoofddeksel). Kortere jassen (knie, halve kuit) krijgen dus een wijde broek: kopie van de spijkerbroek (gewichten
+  kloppen), gesplitste naden eerst samenvoegen (`remove_doubles` 1 mm; anders kieren én werden hele pijpstukken als
+  "eilandje" weggegooid), gladgestreken, naar buiten bollend onder de knie, smal bij de enkel.
+- **Strepen zonder textuur:** het patroonnet is regelmatig en de UV is patroonmaat, dus een kolom vlakken = een baan;
+  eigen slot Streep. Rok: elke 5e van de 120 kolommen (wordt vanzelf breder naar de zoom).
+- **Bontrand:** de mouwband van het patroon (vlakattribuut borduur) 1,1 cm opbollen + slot Bont.

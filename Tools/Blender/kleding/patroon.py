@@ -599,6 +599,30 @@ def naden_dicht(o, paren, glad=3, glad_ringen=2):
     return gat
 
 
+def strijk(o, iteraties=6, lam=0.5, mu=-0.53):
+    """Hele stuk licht strijken na het samenvoegen (ronde 3): Taubin-filter (stap lam, dan terug mu) haalt de sim-ruis
+    van één vakje weg (in het spel hoekige trapjes op Yadgars rug) zonder te krimpen; de grote plooien blijven.
+    Randen (zoom, hals, mouwopening) blijven liggen. (bmesh smooth_laplacian_vert met volumebehoud ontplofte op de
+    samengevoegde naden: punten met veel buren.)"""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.verts.ensure_lookup_table()
+    buren = [[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
+    vrij = [i for i, v in enumerate(bm.verts) if not v.is_boundary and buren[i]]
+    pos = [v.co.copy() for v in bm.verts]
+    for _ in range(iteraties):
+        for f in (lam, mu):
+            nieuw = {i: pos[i] + (sum((pos[j] for j in buren[i]), Vector()) / len(buren[i]) - pos[i]) * f for i in vrij}
+            for i, q in nieuw.items():
+                pos[i] = q
+    for v, q in zip(bm.verts, pos):
+        v.co = q
+    bm.normal_update()
+    bm.to_mesh(o.data)
+    bm.free()
+    print(f"STRIJK: {o.name} {iteraties}x Taubin ({lam}/{mu})")
+
+
 def render(objs, pad, kleuren=None, richting="voor", midden=(0, 0, 1.1), schaal=1.1, res=(700, 900)):
     """Workbench-render (snel, zonder GPU-belichting): ortho-camera voor (-y) of zij (+x)."""
     sc = bpy.context.scene
@@ -833,7 +857,7 @@ def maat_mahrokh_b():
 
 
 def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam="Tuniek", zmap=None, romp=None,
-                      oksel_x=0.20, mouw_straal=0.105):
+                      oksel_x=0.20, mouw_straal=0.105, strijken=None):
     """Genaaide T-tuniek (voor, achter, 2 mouwen, 2 gussets) om het MetaHuman-lichaam, gevallen en samengevoegd.
     zmap/romp/oksel_x/mouw_straal: voor mannen (Taro, in vrouwenmaat gerekend). Geeft (tuniek, botslichaam, log)."""
     botser, assen = mahrokh_botslichaam(arm, shirt, slacks, zmap=zmap)
@@ -855,6 +879,8 @@ def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam=
     log = simuleer(o, botser, k.paren, zoom=zoom, stof=stof, naden=k.naden,
                    krimp_groep="Taille" if t1 > t0 else None, krimp=maat.get("taille_krimp", 0.0))
     log["gat_samen"] = naden_dicht(o, k.paren)
+    if strijken:
+        strijk(o, *strijken)
     if uit:
         _verslag("B", o, botser, log, log["gat_samen"], uit)
     return o, botser, log
@@ -1073,7 +1099,7 @@ def maat_hoofddoek():
     en een ronde schoudercape (hele cirkel, rond halsgat) aan de onderrand van de kap; kin bedekt; ovaal
     van de haarlijn (1,565 m) tot onder de lip (1,405 m)."""
     return dict(omtrek=0.64, kap_hoog=0.265, z_onder=1.385, ovaal_z=1.485, ovaal_hoek=48.0, ovaal_hoog=0.08,
-                hoek_rond=0.09, cape=0.22, cape_hoek=240.0, marge=0.02, stap=0.016)
+                hoek_rond=0.09, cape=0.22, cape_hoek=240.0, marge=0.02, stap=0.016, kruin_dip=0.05, kruin_breed=0.12)
 
 
 def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=None):
@@ -1130,7 +1156,11 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
         c = (sx * (C / 2 - rr), Hb - rr)
         hoek.append([(c[0] + sx * rr * math.cos(t), c[1] + rr * math.sin(t))
                      for t in (math.pi / 2 * q / 8 for q in range(9))])
-    omtrek = [(-C / 2, 0.0), (C / 2, 0.0)] + hoek[0] + hoek[1][::-1]
+    # ronde 3: bovenrand voor (u = 0) iets ingezakt (abnaad als een coupenaad): met een rechte bovenrand werd het
+    # voorste eind van de kruinnaad een vouw van 180 graden en stond er in het spel een puntje boven het voorhoofd
+    dip, dw = m["kruin_dip"], m["kruin_breed"]
+    kuil = [(u, Hb - dip * (1.0 - abs(u) / dw) ** 2) for u in (dw * (1 - 2 * q / 12) for q in range(13))] if dip else []
+    omtrek = [(-C / 2, 0.0), (C / 2, 0.0)] + hoek[0] + kuil + hoek[1][::-1]
     ovaal = lambda u, v: (u / hw) ** 2 + ((v - vc) / hh) ** 2
 
     def op_ovaal(u, v):
