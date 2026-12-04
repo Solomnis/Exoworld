@@ -26,11 +26,11 @@ MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
-VERZ = {"MI_K_Leem": 0.5, "MI_K_Pleister": 0.5, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
+VERZ = {"MI_K_Leem": 0.32, "MI_K_Pleister": 0.34, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
         "MI_K_Kalksteen": 0.35}   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
-TINT = {"MI_K_Leem": (2.35, 2.05, 1.48),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
-         "MI_K_Kalksteen": (1.45, 1.28, 1.06), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
-        "MI_K_Pleister": (2.33, 2.02, 1.56), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
+TINT = {"MI_K_Leem": (2.30, 2.12, 1.78),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
+         "MI_K_Kalksteen": (1.15, 1.03, 0.88), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
+        "MI_K_Pleister": (2.40, 2.20, 1.82), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()

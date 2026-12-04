@@ -28,7 +28,7 @@ v05 (`docs/lookdev/muren_versies/`); vanaf v06 met deze maatstaf en de regisseur
 - Foto van een muur in de schaduw in woestijnlicht (hoeveel reliëf blijft er?).
 
 ## Zo ziet het er echt uit
-- **Opbouw:** voet van breuksteen/keien in leem (vochtkering), grijs-beige en bijna even bleek als de muur (#10), soms met baksteenpijlertjes; daarboven leem/baksteen met een laag kahgel (leem + stro).
+- **Opbouw:** voet van breuksteen/keien in leem (vochtkering), grijs-beige en bijna even bleek als de muur (#10), soms met baksteenpijlertjes; de keien liggen vlak in de leem in vakken, niet uitstekend en niet wit; daarboven leem/baksteen met een laag kahgel (leem + stro).
 - **Bogen en nissen:** gebakken baksteen met zichtbare voegen en een rollaag boven de boog; soms gips/pleister.
 - **Oppervlak:** handgesmeerd, licht golvend, fijne krimpscheurtjes, stro zichtbaar van dichtbij; geen machinale vlakken.
 - **Verwering:** uitgespoelde voet en hoeken, regensporen van boven naar beneden, nieuwere (lichtere) en oudere plekken
@@ -51,7 +51,7 @@ buitenhoek 1-2 m; deur in een muur en muur-op-muur; dakrand vanaf de binnenplaat
 | M6 | **Oppervlak:** handgesmeerd, licht golvend, krimpscheurtjes; geen kaarsrechte machinale vlakken. |
 | M7 | **Verwering:** uitgespoelde voet/hoeken, regensporen, oudere en nieuwere pleisterplekken; niet overal gelijk. |
 | M8 | **Kleur:** licht beige streekkleur (gemeten tegen #10), variatie per muur, baksteen bleek geel/roze en net te onderscheiden, niet felrood. |
-| M9 | **Schaduwkant:** muren in de schaduw houden vorm en reliëf (niet vlak donker). |
+| M9 | **Schaduwkant:** muren in de schaduw houden vorm en reliëf; helderheid ≥ 70 % van dezelfde muur in de zon, zelfde tint (#10: schaduw ≈ zon). |
 | M10 | **Aansluitingen:** muur op grond, muur op muur, deur/raam in muur: geen zwevende of doorstekende delen. |
 | M11 | **Plek en tijd:** pishtaq en bogen van baksteen; geen uitstekende houten balkkoppen (Noord-Afrikaans/Sahel, niet Perzisch); buitenmuur ~8 m hoog (#1-4). |
-| M12 | **Maat:** muurdikte zichtbaar bij poort en nissen (karavanserai ~1 m), hoogte ~8 m, steunberen/torens op de hoeken. |
+| M12 | **Maat (figuur raakt de muur):** muurdikte zichtbaar bij poort en nissen (karavanserai ~1 m), hoogte ~8 m, steunberen/torens op de hoeken. |
