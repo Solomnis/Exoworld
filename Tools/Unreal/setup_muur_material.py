@@ -21,7 +21,7 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
 MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
-       "MI_K_Kalksteen": ("MI_Zandsteen", 0.6, 1.4),   # v14: nu alleen keien (fijnere maat)
+       "MI_K_Kalksteen": ("MI_Zandsteen", 0.5, 1.2),   # v14: nu alleen keien (fijnere maat)
       "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 2.6, 0.9),
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de

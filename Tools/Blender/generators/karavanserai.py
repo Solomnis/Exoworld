@@ -16,6 +16,9 @@ tandlijst + afgeronde afdeklaag als dakrand (MI_K_Pleister), geen houten balkkop
 Muren v14 (2026-12-04, geometrie): voet van veldkeien (MI_K_Kalksteen) in leem met onregelmatige bovenlijn en
 baksteenpijlertjes, dikke afgeronde afdeklaag (38 cm), pleisterplekken als klodders met uitlopende rand, reliëf op
 cm-schaal (troffelhalen, zachte normalen), ronde uitgesleten hoeken (poort, borstwering, platform), 18 ronde kongere op de toren.
+Muren v16 (2026-12-05, geometrie): platte veldstenen vlak in de leem (willekeurig, vakken tussen pijlertjes), zachte
+doorlopende voetbovenlijn, rustiger reliëf zonder rijen, krimpscheurtjes en troffelkrassen als groeven, toren zonder
+profielknikken, 22 getrapte kongere (Rayen).
 Oorsprong: midden op de vloer. setup_karavanserai.py zet ze samen tot de 40 x 40 m serai.
 """
 import math
@@ -309,18 +312,19 @@ def zacht(bm, hoek=35.0):
 
 
 def troffel_halen(seed, u0, u1, z0, z1, dens=0.7):
-    """Lijst brede troffelhalen (handgesmeerd) op een vlak: (u, z, hoek, lengte, breedte, diepte)."""
+    """Lijst brede troffelhalen (handgesmeerd) op een vlak: (u, z, hoek, lengte, breedte, diepte, kromming).
+    v16 (regisseur v15: "troffelbulten in regelmatige rijen", "gewatteerd"): minder (dens x 0,4), breder en ondieper
+    (2-5 mm), in willekeurige richting (0-180 graden) i.p.v. bijna allemaal liggend."""
     rnd = random.Random(seed * 977 + 13)
     out = []
-    for _ in range(int((u1 - u0) * (z1 - z0) * dens)):
-        ang = rnd.uniform(-0.7, 0.7) + (math.pi / 2 if rnd.random() < 0.15 else 0.0)
-        out.append((rnd.uniform(u0, u1), rnd.uniform(z0, z1), ang, rnd.uniform(0.7, 1.7), rnd.uniform(0.25, 0.55),
-                    rnd.uniform(0.004, 0.010), rnd.uniform(-0.25, 0.25)))
+    for _ in range(int((u1 - u0) * (z1 - z0) * dens * 0.4)):
+        out.append((rnd.uniform(u0, u1), rnd.uniform(z0, z1), rnd.uniform(0.0, math.pi), rnd.uniform(0.6, 1.4),
+                    rnd.uniform(0.35, 0.7), rnd.uniform(0.002, 0.005), rnd.uniform(-0.3, 0.3)))
     return out
 
 
 def troffel(u, z, halen):
-    """Som van de troffelhalen: holte in het midden van de haal, licht opgestuwde rand (6-10 mm)."""
+    """Som van de troffelhalen v16: zachte holte (gauss) met een lage, brede opgestuwde rand; geen knik in het profiel."""
     d = 0.0
     for cu, cz, ang, ln, wd, dp, krom in halen:
         du, dz = u - cu, z - cz
@@ -332,16 +336,155 @@ def troffel(u, z, halen):
             continue
         w = -du * s_ + dz * c - krom * s * s / ln             # licht gebogen haal
         q = w / (wd / 2)
-        if abs(q) > 1.8:
+        if abs(q) > 2.2:
             continue
-        t = ss((ln / 2 - abs(s)) / 0.3)
-        d += dp * t * (-0.7 * max(0.0, 1 - q * q) + 0.5 * math.exp(-((abs(q) - 1.0) / 0.3) ** 2))
+        t = ss((ln / 2 - abs(s)) / (0.35 * ln))
+        d += dp * t * (-0.8 * math.exp(-q * q / 0.45) + 0.3 * math.exp(-((abs(q) - 1.1) / 0.45) ** 2))
     return d
 
 
 def opp(u, z, seed, halen=(), amp=0.055):
-    """Muuroppervlak v14: golving (v07) + handgesmeerd op ~0,3 m (5-7 mm) + troffelhalen."""
-    return golf(u, z, seed, amp) + 0.007 * nz(u / 0.32, z / 0.28, seed + 5) + troffel(u, z, halen)
+    """Muuroppervlak. v16: zelfde lage golving, maar in een gedraaid en vervormd domein (geen rijen langs de raster-
+    of ruisassen); de golfjes van ~0,3 m (7 mm, gaven het gewatteerde beeld) zijn vervangen door brede, zachte
+    golven van ~1 m (4 mm) + de troffelhalen. Fijne krassen en krimpscheurtjes: groeven() (echte groeven in de mesh)."""
+    r = 0.45 + 1.37 * seed
+    c, s_ = math.cos(r), math.sin(r)
+    ur, zr = u * c - z * s_, u * s_ + z * c
+    ur, zr = ur + 0.3 * nz(u / 1.7, z / 1.7, seed + 40), zr + 0.3 * nz(u / 1.7, z / 1.7, seed + 41)
+    return (amp * (nz(ur / 2.6, zr / 2.2, seed) + 0.22 * nz(ur / 0.95, zr / 1.15, seed + 3))
+            + 0.004 * nz(ur / 0.7, zr / 0.9, seed + 5) + troffel(u, z, halen))
+
+
+def scheur_netten(rnd, n, u0, u1, z0, z1, vrij=lambda u, z: False):
+    """v16 (M6/M7): n kleine krimpscheur-netwerken: een hoofdscheur (willekeurige wandeling, 3-6 cm per stap, 0,3-0,9 m)
+    met 1-3 zijtakken (0,08-0,35 m). Geeft polylijnen [(u, z), ...] met breedte en diepte (haarscheur 3-4 mm, 2-4 mm diep)."""
+    lijnen = []
+    for _ in range(n):
+        for _p in range(20):
+            u, z = rnd.uniform(u0, u1), rnd.uniform(z0, z1)
+            if not vrij(u, z):
+                break
+        else:
+            continue
+        ang = rnd.uniform(0, math.pi * 2)
+        pts = [(u, z)]
+        for _s in range(int(rnd.uniform(0.3, 0.9) / 0.045)):
+            ang += rnd.uniform(-0.55, 0.55)
+            st = rnd.uniform(0.03, 0.06)
+            u, z = u + st * math.cos(ang), z + st * math.sin(ang)
+            if not (u0 - 0.2 < u < u1 + 0.2 and z0 - 0.3 < z < z1 + 0.3) or vrij(u, z):
+                break
+            pts.append((u, z))
+        if len(pts) < 3:
+            continue
+        w, dp = rnd.uniform(0.003, 0.004), rnd.uniform(0.002, 0.004)
+        lijnen.append((pts, w, dp))
+        for _b in range(rnd.randint(1, 3)):
+            i = rnd.randrange(1, len(pts) - 1)
+            ba = math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]) + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.3)
+            bp = [pts[i]]
+            bu, bz = pts[i]
+            for _s in range(int(rnd.uniform(0.08, 0.35) / 0.04)):
+                ba += rnd.uniform(-0.5, 0.5)
+                bu, bz = bu + 0.04 * math.cos(ba), bz + 0.04 * math.sin(ba)
+                if vrij(bu, bz):
+                    break
+                bp.append((bu, bz))
+            if len(bp) >= 2:
+                lijnen.append((bp, w * 0.8, dp * 0.7))
+    return lijnen
+
+
+def troffel_krassen(rnd, n, u0, u1, z0, z1, vrij=lambda u, z: False):
+    """v16 (M6): n groepjes fijne troffelkrassen: 3-5 licht gebogen, bijna evenwijdige lijnen (0,2-0,5 m, 1-2,5 cm uit
+    elkaar), 2 mm breed en 1-1,5 mm diep, in willekeurige richting."""
+    lijnen = []
+    for _ in range(n):
+        u, z = rnd.uniform(u0, u1), rnd.uniform(z0, z1)
+        if vrij(u, z):
+            continue
+        ang, ln, krom = rnd.uniform(0, math.pi), rnd.uniform(0.2, 0.5), rnd.uniform(-0.6, 0.6)
+        nu, nzz = -math.sin(ang), math.cos(ang)
+        off = 0.0
+        for _l in range(rnd.randint(3, 5)):
+            off += rnd.uniform(0.01, 0.025)
+            pts = []
+            ll = ln * rnd.uniform(0.6, 1.0)
+            s0 = rnd.uniform(-0.05, 0.05)
+            for k in range(6):
+                t = s0 + ll * (k / 5 - 0.5)
+                b = off + krom * t * t
+                pts.append((u + t * math.cos(ang) + b * nu, z + t * math.sin(ang) + b * nzz))
+            if not any(vrij(pu, pz) for pu, pz in pts):
+                lijnen.append((pts, 0.002, rnd.uniform(0.001, 0.0015)))
+    return lijnen
+
+
+def groeven(bm, xface, lijnen):
+    """v16: snijdt fijne groeven (krimpscheurtjes, troffelkrassen) als echte geometrie in een vlak x = xface (Y = u,
+    Z = z): per segment drie sneden (midden en +-breedte/2), alleen in de vlakken rond het segment. Geeft {vert: diepte}
+    voor de punten op de middenlijn (diepte loopt aan de uiteinden van elke lijn naar 0); de aanroeper duwt die na de
+    golving naar binnen. Moet op het nog vlakke, al gerasterde vlak (voor wobble/zacht)."""
+    CEL = 0.2
+    cellen = {}
+
+    def zet(f):
+        ys = [v.co.y for v in f.verts]
+        zs = [v.co.z for v in f.verts]
+        for i in range(int(math.floor(min(ys) / CEL)), int(math.floor(max(ys) / CEL)) + 1):
+            for j in range(int(math.floor(min(zs) / CEL)), int(math.floor(max(zs) / CEL)) + 1):
+                cellen.setdefault((i, j), set()).add(f)
+
+    for f in bm.faces:
+        if all(abs(v.co.x - xface) < 0.003 for v in f.verts):
+            zet(f)
+    def vlakken(lo_u, hi_u, lo_z, hi_z):
+        fs = set()
+        for i in range(int(math.floor(lo_u / CEL)), int(math.floor(hi_u / CEL)) + 1):
+            for j in range(int(math.floor(lo_z / CEL)), int(math.floor(hi_z / CEL)) + 1):
+                fs |= {f for f in cellen.get((i, j), ()) if f.is_valid}
+        return [f for f in fs if min(v.co.y for v in f.verts) <= hi_u and max(v.co.y for v in f.verts) >= lo_u
+                and min(v.co.z for v in f.verts) <= hi_z and max(v.co.z for v in f.verts) >= lo_z]
+
+    def snij(fs, co, no):
+        if not fs:
+            return
+        es = {e for f in fs for e in f.edges}
+        vs = {v for f in fs for v in f.verts}
+        res = bmesh.ops.bisect_plane(bm, geom=list(vs) + list(es) + fs, dist=1e-5, plane_co=co, plane_no=no)
+        for g in res["geom"]:
+            if isinstance(g, bmesh.types.BMFace):
+                zet(g)
+
+    segs = []                                           # (a0, b0, du, dz, sl, s0, tot, w, dp)
+    for pts, w, dp in lijnen:
+        boog = [0.0]
+        for (a0, b0), (a1, b1) in zip(pts, pts[1:]):
+            boog.append(boog[-1] + math.hypot(a1 - a0, b1 - b0))
+        tot = boog[-1]
+        for k, ((a0, b0), (a1, b1)) in enumerate(zip(pts, pts[1:])):
+            sl = math.hypot(a1 - a0, b1 - b0)
+            if sl < 1e-4:
+                continue
+            du, dz = (a1 - a0) / sl, (b1 - b0) / sl
+            nu, nzz = -dz, du
+            box_ = (min(a0, a1) - w, max(a0, a1) + w, min(b0, b1) - w, max(b0, b1) + w)
+            for off in (0.0, -w / 2, w / 2):                    # langs: midden en de twee randen
+                snij(vlakken(*box_), (xface, a0 + off * nu, b0 + off * nzz), (0.0, nu, nzz))
+            for pa, pb in ((a0, b0), (a1, b1)):                 # dwars op de eindpunten: punt op de middenlijn
+                snij(vlakken(pa - w, pa + w, pb - w, pb + w), (xface, pa, pb), (0.0, du, dz))
+            segs.append((a0, b0, du, dz, sl, boog[k], tot, w, dp, box_))
+    diepte = {}
+    for a0, b0, du, dz, sl, s0, tot, w, dp, box_ in segs:      # diepte pas na alle sneden (ook latere kruisingen)
+        for v in {v for f in vlakken(*box_) for v in f.verts}:
+            t = (v.co.y - a0) * du + (v.co.z - b0) * dz
+            q = -(v.co.y - a0) * dz + (v.co.z - b0) * du
+            if abs(q) < 2.5e-4 and -1e-4 <= t <= sl + 1e-4:
+                s = s0 + max(0.0, min(sl, t))
+                d = dp * ss(s / 0.06) * ss((tot - s) / 0.06)
+                diepte[v] = max(diepte.get(v, 0.0), d)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges[:])     # splinters van sneden vlak langs een punt
+    return {v: d for v, d in diepte.items() if v.is_valid}
 
 
 def pleisterplek(a, x0, side, yc, zc, r0, sx, sz, dik, rnd, disp):
@@ -387,38 +530,75 @@ def pleisterplek(a, x0, side, yc, zc, r0, sx, sz, dik, rnd, disp):
     a.add(LEEM, zacht(rand))
 
 
-def kiezel(bm, M, rnd):
-    """Eén veldkei (afgerond, ~64 driehoeken). Lokaal: X = naar buiten (buitenkant op +prot), Y langs, Z omhoog."""
-    ga, gb, gc = rnd.uniform(0.065, 0.12), rnd.uniform(0.045, 0.065), rnd.uniform(0.045, 0.08)
-    prot = rnd.uniform(0.018, 0.045)
-    S = Matrix.Diagonal((gb, ga, gc, 1.0))
-    L = Matrix.Translation((prot - gb, 0, 0)) @ Matrix.Rotation(rnd.uniform(-0.6, 0.6), 4, "X") @ S
-    res = bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=5, radius=1.0, matrix=M @ L)
-    for f in {f for v in res["verts"] for f in v.link_faces}:
-        f.smooth = True
+def veldsteen(bm, M, rnd, ln, ht):
+    """v16 (regisseur v15: "keien als witte eieren"; #10 Kharanaq): platte veldsteen ln x ht (10-20 cm), bijna gelijk
+    met de leem: het midden steekt -2..+10 mm uit, de rand ligt 4-6 mm ONDER het leemvlak (leem loopt over de rand).
+    Onregelmatige omtrek (11 punten, soms een rechte breukkant), licht bol, 3 cm diep in de muur. ~45 driehoeken.
+    Lokaal: X = naar buiten (gevel op x = 0), Y langs, Z omhoog."""
+    n = 11
     sd = rnd.uniform(0, 99)
-    for v in res["verts"]:
-        n = nz(v.co.x * 9 + v.co.y * 5, v.co.z * 9, sd)
-        v.co += (v.co - (M @ L @ Vector((0, 0, 0)))).normalized() * 0.008 * n
+    rot = rnd.uniform(-0.45, 0.45)
+    prot = rnd.uniform(0.003, 0.010)
+    zak = rnd.uniform(0.002, 0.005)
+    breuk = rnd.uniform(0, 2 * math.pi) if rnd.random() < 0.5 else None
+    cr, sr = math.cos(rot), math.sin(rot)
+
+    def p(t, rho, x):
+        r = 1.0 + 0.14 * nz(math.cos(t) * 1.4, math.sin(t) * 1.4, sd) + 0.06 * math.sin(3 * t + sd)
+        if breuk is not None:
+            r = min(r, 0.82 / max(0.2, math.cos(t - breuk)))      # rechte breukkant
+        y, z = 0.5 * ln * rho * r * math.cos(t), 0.5 * ht * rho * r * math.sin(t)
+        return bm.verts.new(M @ Vector((x, y * cr - z * sr, y * sr + z * cr)))
+
+    ts = [2 * math.pi * (k + rnd.uniform(-0.2, 0.2)) / n for k in range(n)]
+    c = bm.verts.new(M @ Vector((prot, 0, 0)))
+    mid = [p(t, 0.75, prot * 0.85) for t in ts]
+    rand = [p(t, 1.0, -zak) for t in ts]
+    acht = [p(t, 0.8, -0.03) for t in ts]
+    fs = []
+    for k in range(n):
+        j = (k + 1) % n
+        fs.append(bm.faces.new((c, mid[k], mid[j])))
+        fs.append(bm.faces.new((mid[k], rand[k], rand[j], mid[j])))
+        fs.append(bm.faces.new((rand[k], acht[k], acht[j], rand[j])))
+    fs.append(bm.faces.new(list(reversed(acht))))
+    bmesh.ops.recalc_face_normals(bm, faces=fs)
+    for f in fs:
+        f.smooth = True
 
 
-def keien(bm_k, u0, u1, ztop, frame, rnd, vrij=lambda u: False, z0=0.06):
-    """Rij-voor-rij keien in de leem van de voet (#10): rijen ~19 cm, keien ~26 cm uit elkaar, verspringend, soms een
-    gat (alleen leem). ztop(u) = bovenkant voet; frame(u, z) -> Matrix van de gevel op die plek."""
-    z, rij = z0, 0
-    while True:
-        zr = z + rnd.uniform(-0.02, 0.02)
-        u = u0 + (0.11 if rij % 2 else 0.0) + rnd.uniform(0.0, 0.06)
-        any_ = False
-        while u < u1 - 0.1:
-            if zr < ztop(u) - 0.17:
-                any_ = True
-                if not vrij(u) and rnd.random() > 0.1:
-                    kiezel(bm_k, frame(u, zr + rnd.uniform(-0.025, 0.025)), rnd)
-            u += rnd.uniform(0.19, 0.26)
-        if not any_ and z > 0.5:
-            break
-        z, rij = z + rnd.uniform(0.14, 0.18), rij + 1
+def keien(bm_k, u0, u1, ztop, frame, rnd, vrij=lambda u: False, z0=0.05):
+    """v16: platte veldstenen (10-20 cm) vlak in de leem van de voet (#10), willekeurig geplaatst (geen rijen): darts
+    met een ellips-afstand (2-6 cm leem ertussen) en een grove dichtheidsruis (plekken met meer en minder steen).
+    ztop(u) = bovenkant voet; frame(u, z) -> Matrix van de gevel op die plek; vrij(u) = pijlertje."""
+    sd = rnd.uniform(0, 99)
+    geplaatst, cel = {}, 0.25
+    n = int((u1 - u0) * 900)
+    for k in range(n):                                  # eerst de grote stenen, dan kleinere in de gaten
+        u, z = rnd.uniform(u0 + 0.05, u1 - 0.05), rnd.uniform(z0, 1.25)
+        ln = rnd.uniform(0.15, 0.20) if k < n * 0.45 else rnd.uniform(0.11, 0.16)
+        ht = ln * rnd.uniform(0.45, 0.8)
+        if z + ht / 2 > ztop(u) - 0.09 or z - ht / 2 < z0 - 0.03:
+            continue
+        if vrij(u) or vrij(u - ln / 2) or vrij(u + ln / 2):
+            continue
+        if rnd.random() > 0.6 + 0.4 * (0.5 + 0.5 * nz(u / 0.9, z / 0.5, sd)):
+            continue
+        gap = rnd.uniform(0.015, 0.05)
+        ci, cj = int(u // cel), int(z // cel)
+        botst = False
+        for i in (ci - 1, ci, ci + 1):
+            for j in (cj - 1, cj, cj + 1):
+                for pu, pz, pl, ph in geplaatst.get((i, j), ()):
+                    du_ = (u - pu) / ((ln + pl) / 2 + gap)
+                    dz_ = (z - pz) / ((ht + ph) / 2 + gap)
+                    if du_ * du_ + dz_ * dz_ < 1.0:
+                        botst = True
+                        break
+        if botst:
+            continue
+        geplaatst.setdefault((ci, cj), []).append((u, z, ln, ht))
+        veldsteen(bm_k, frame(u, z), rnd, ln, ht)
 
 
 def pijler(a, xface, out, yc, ztop, rnd, dfn=lambda z: 0.0):
@@ -432,19 +612,26 @@ def pijler(a, xface, out, yc, ztop, rnd, dfn=lambda z: 0.0):
 
 
 def voet_top(y, seed, y0, y1, base=VOET_H):
-    """Onregelmatige bovenlijn van de voet (±12 cm), aan de uiteinden VOET_H."""
-    f = ss(min(y - y0, y1 - y) / 0.8)
-    return base + f * (0.11 * nz(y / 1.9, 0.5, seed) + 0.035 * nz(y / 0.45, 1.5, seed))
+    """Bovenlijn van de voet. v16 (regisseur v15: "stapt hard per vak"): één doorlopende, zachte lijn, alleen licht
+    onregelmatig (±4 cm over ~3 m, ±1 cm over ~0,8 m); aan de uiteinden VOET_H (naadloos naar het volgende deel)."""
+    f = ss(min(y - y0, y1 - y) / 1.5)
+    return base + f * (0.04 * nz(y / 3.2, 0.5, seed) + 0.012 * nz(y / 0.8, 1.5, seed))
 
 
-def voet_blok(x0, x1, y0, y1, seed, zt_fn=None, ys_step=0.25):
-    """Voetblok v14: van -0,12 tot een onregelmatige bovenkant, afgeronde waterlijst (2 segmenten) aan beide kanten."""
+def voet_blok(x0, x1, y0, y1, seed, zt_fn=None, ys_step=0.12):
+    """Voetblok v14: van -0,12 tot een onregelmatige bovenkant, afgeronde waterlijst (2 segmenten) aan beide kanten.
+    v16 (M7): fijner raster (12 cm) en de waterlijst onregelmatig uitgesleten (0-1,5 cm, cm-schaal, niet aan de
+    uiteinden)."""
     zt_fn = zt_fn or (lambda y: voet_top(y, seed, y0, y1))
     vb = box(x0, x1, y0, y1, -0.12, 1.0)
     bmesh.ops.bevel(vb, geom=[e for e in vb.edges if all(abs(v.co.z - 1.0) < 1e-4 and (abs(v.co.x - x0) < 1e-4 or abs(v.co.x - x1) < 1e-4)
                                                     for v in e.verts)], offset=0.07, segments=2, affect="EDGES")
     raster(vb, ys=stap(y0, y1, ys_step), zs=(0.04, 0.14, 0.26, 0.4, 0.55, 0.75, 0.9))
     for v in vb.verts:
+        if v.co.z > 0.9 and min(v.co.x - x0, x1 - v.co.x) < 0.08:
+            out = -1 if v.co.x - x0 < x1 - v.co.x else 1
+            e = 0.015 * max(0.0, nz(v.co.y / 0.35, out * 5.0, seed + 9)) * ss(min(v.co.y - y0, y1 - v.co.y) / 0.4)
+            v.co.x -= out * e * ss((v.co.z - 0.9) / 0.1)
         v.co.z = -0.12 + (v.co.z + 0.12) * (zt_fn(v.co.y) + 0.12) / 1.12
     return vb
 
@@ -480,17 +667,20 @@ def kroon_kap(xo, xi, out, y0, y1, zb, rnd, wob, hoog=0.38, seed=0):
     return zacht(bm, 50.0)
 
 
-def kongere(a, ang, r_in, r_out, z0, rnd, w=0.34, h=0.56):
-    """Ronde lemen kantelen (kongere, M11, bron #11 Rayen/Bam): smal (34 cm), afgerond boven, licht ongelijk en scheef,
-    zachte randen. Radiaal van r_in tot r_out op hoek ang."""
-    hw0, hw1 = w / 2, w / 2 - 0.02
-    hs = h * rnd.uniform(0.93, 1.07)
-    zs_ = hs - hw1 * 1.1
-    poly = [(-hw0, 0.0), (hw0, 0.0), (hw1, zs_)]
+def kongere(a, ang, r_in, r_out, z0, rnd, w=0.40, h=0.60, trap=0.035):
+    """Lemen kantelen (kongere, M11). v16 (regisseur v15: "ver uit elkaar"; foto Rayen #11 lokaal): breder (40 cm) en
+    dicht op elkaar, getrapt profiel: voet op volle breedte tot ~0,22 m, dan een trede van 3,5 cm naar binnen en een
+    ronde kop; licht ongelijk en scheef, zachte randen. Radiaal van r_in tot r_out op hoek ang."""
+    hw0 = w / 2
+    hw1 = hw0 - trap
+    hs = h * rnd.uniform(0.94, 1.06)
+    h1 = hs * rnd.uniform(0.34, 0.40)
+    zs_ = hs - hw1 * 1.05
+    poly = [(-hw0, 0.0), (hw0, 0.0), (hw0, h1), (hw1, h1 + 0.012), (hw1, zs_)]
     for i in range(1, 10):
         th = math.pi * i / 10
-        poly.append((hw1 * math.cos(th), zs_ + hw1 * 1.1 * math.sin(th) ** 0.8))
-    poly.append((-hw1, zs_))
+        poly.append((hw1 * math.cos(th), zs_ + hw1 * 1.05 * math.sin(th) ** 0.8))
+    poly += [(-hw1, zs_), (-hw1, h1 + 0.012), (-hw0, h1)]
     bm = prisma(poly, r_in, r_out)
     try:
         bmesh.ops.bevel(bm, geom=[e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) < 1e-4 and e.verts[0].co.z + e.verts[1].co.z > 0.02],
@@ -544,12 +734,13 @@ def muur(variant=""):
     def d_in(y, z):                                            # binnenkant (+X): naar buiten
         return opp(y, z, seed + 20, h_in) * fade(y, z)
 
-    def wobble(bm, inner_x=None):
+    def wobble(bm, inner_x=None, groef=None):
+        groef = groef or {}
         for v in bm.verts:
             if abs(v.co.x + T / 2) < 0.003:
-                v.co.x -= d_out(v.co.y, v.co.z)
+                v.co.x -= d_out(v.co.y, v.co.z) - groef.get(v, 0.0)
             elif abs(v.co.x - T / 2) < 0.003:
-                v.co.x += d_in(v.co.y, v.co.z)
+                v.co.x += d_in(v.co.y, v.co.z) - groef.get(v, 0.0)
             elif inner_x is not None and abs(v.co.x - inner_x) < 0.003 and v.co.z > 5.71:
                 v.co.x += 0.4 * golf(v.co.y, v.co.z, seed + 30) * ss((L / 2 - abs(v.co.y)) / 0.8)
         return bm
@@ -564,18 +755,34 @@ def muur(variant=""):
     a.add(LEEM, zacht(voet))
     stenen = bmesh.new()
     for out in (-1, 1):
-        pyl = [rnd.uniform(-3.9, -1.2)] + ([rnd.uniform(1.2, 3.9)] if rnd.random() < 0.7 else [])
+        # v16 (#10): baksteenpijlertjes elke 2,2-3,2 m (vakken), niet op de naad naar het volgende deel
+        pyl, py = [], -L / 2 + rnd.uniform(1.0, 1.9)
+        while py < L / 2 - 0.9:
+            pyl.append(py)
+            py += rnd.uniform(2.2, 3.2)
         for py in pyl:
             pijler(a, out * xv, out, py, zt(py), rnd, lambda z, py=py, out=out: uitspoel_d(py, z, out, 50 + seed))
         rot = Matrix.Rotation(math.pi, 4, "Z") if out < 0 else Matrix.Identity(4)
 
         def frame(u, z, out=out, rot=rot):
             return Matrix.Translation((out * (xv - uitspoel_d(u, z, out, 50 + seed)), u, z)) @ rot
-        keien(stenen, -L / 2 + 0.02, L / 2, zt, frame, rnd, vrij=lambda u, pyl=pyl: any(abs(u - p) < 0.24 for p in pyl))
+        keien(stenen, -L / 2 + 0.02, L / 2, zt, frame, rnd, vrij=lambda u, pyl=pyl: any(abs(u - p) < 0.165 for p in pyl))
     a.add(STEEN, stenen)
     # blinde boognis (v09) met rollaag; v07: aanzet lager (3,3 m); v14: romp begint achter de voet (0,4 m)
     body = cut(box(-T / 2, T / 2, -L / 2, L / 2, 0.4, 5.6), arch_cutter(2.2, 2.0, 3.3, -T / 2 - 0.1, -T / 2 + 0.2))
-    a.add(LEEM, zacht(wobble(raster(body, ys=ys, zs=[z for z in stap(0.4, 5.6, 0.14) if z > 0.8]))))
+    raster(body, ys=ys, zs=[z for z in stap(0.4, 5.6, 0.14) if z > 0.8])
+    # v16 (M6/M7): krimpscheurtjes (bij de voet, bij de uiteinden en op het vlak) en troffelkrassen als echte groeven
+    rg = random.Random(seed * 31 + 7)
+    nis = lambda u, z: abs(u) < NW + 0.12 and NS - 0.12 < z < NZ0 + 0.15
+    groef = {}
+    for xf in (-T / 2, T / 2):
+        vr = nis if xf < 0 else (lambda u, z: False)
+        lijnen = (scheur_netten(rg, rg.randint(1, 2), -4.6, 4.6, 1.2, 1.7, vr)
+                  + scheur_netten(rg, 1, -4.7, -3.9, 1.3, 4.5, vr) + scheur_netten(rg, 1, 3.9, 4.7, 1.3, 4.5, vr)
+                  + scheur_netten(rg, rg.randint(1, 2), -4.0, 4.0, 1.8, 5.2, vr)
+                  + troffel_krassen(rg, 7, -4.5, 4.5, 1.4, 5.2, vr))
+        groef.update(groeven(body, xf, lijnen))
+    a.add(LEEM, zacht(wobble(body, groef=groef)))
     boog_baksteen(a, 2.2, 2.0, 3.3, -T / 2, -1, rnd, depth=0.2, sill_row=True)
     a.add(LEEM, zacht(wobble(raster(box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2), ys=ys, zs=(5.75, 5.9, 6.05)), -T / 2 + 0.45)))
     a.add(LEEM, wobble(raster(box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6, 5.7), ys=stap(-L / 2, L / 2, 0.5))))   # dakvlak
@@ -655,10 +862,14 @@ def poort():
     body = raster(cut(body, arch_cutter(3.6, -0.1, 3.8, -D, D)), ys=stap(-W / 2, W / 2, 0.14),
                   zs=[z for z in stap(0.4, H, 0.14) if z > 0.8])
     halen = troffel_halen(9, -W / 2 + 0.4, W / 2 - 0.4, 1.2, H - 0.3)
+    rg = random.Random(905)                                   # v16: krimpscheurtjes + troffelkrassen op de hofkant
+    deur = lambda u, z: (abs(u) < 2.15 and z < 6.6) or abs(u) > W / 2 - 0.2
+    groef = groeven(body, D / 2, scheur_netten(rg, 2, -3.8, 3.8, 1.2, 1.8, deur) + scheur_netten(rg, 2, -3.8, 3.8, 2.0, 8.5, deur)
+                    + troffel_krassen(rg, 5, -3.6, 3.6, 1.4, 8.4, deur))
     for v in body.verts:                                      # hofkant golvend + troffelhalen, weg rond de doorgang
         if abs(v.co.x - D / 2) < 0.003:
             d = math.hypot(max(abs(v.co.y) - 2.3, 0.0), max(v.co.z - 7.3, 0.0))
-            v.co.x += opp(v.co.y, v.co.z, 9, halen) * ss(d / 0.6) * ss((W / 2 - abs(v.co.y)) / 0.5)                 * (0.3 + 0.7 * ss((v.co.z - 1.0) / 0.6))
+            v.co.x += opp(v.co.y, v.co.z, 9, halen) * ss(d / 0.6) * ss((W / 2 - abs(v.co.y)) / 0.5)                 * (0.3 + 0.7 * ss((v.co.z - 1.0) / 0.6)) - groef.get(v, 0.0)
     for s_ in (-1, 1):
         ronde_hoek(body, D / 2, s_ * W / 2, -1, -s_, seed=9 + s_)
         ronde_hoek(body, -D / 2, s_ * W / 2, 1, -s_, seed=19 + s_, zmin=6.3)
@@ -728,7 +939,7 @@ def toren():
 
     def ztop(ang):                                             # v14: onregelmatige bovenlijn voet (rondom naadloos)
         c, s_ = math.cos(ang), math.sin(ang)
-        return VOET_H + 0.11 * nz(c * 1.6, s_ * 1.6, 72) + 0.035 * nz(c * 6, s_ * 6, 73)
+        return VOET_H + 0.04 * nz(c * 0.8, s_ * 0.8, 72) + 0.012 * nz(c * 3.0, s_ * 3.0, 73)   # v16: zacht, doorlopend
 
     def uit_t(ang, z):                                         # uitspoeling, per hoek anders diep
         if z >= 0.45:
@@ -747,7 +958,7 @@ def toren():
         d = uit_t(ang, v.co.z)
         v.co.x, v.co.y = v.co.x * (r - d) / r, v.co.y * (r - d) / r
     a.add(LEEM, zacht(voet))
-    pyl = [rnd.uniform(0, 2 * math.pi) + k * 2 * math.pi / 3 for k in range(3)]
+    pyl = [rnd.uniform(0, 2 * math.pi) + (k + rnd.uniform(-0.15, 0.15)) * 2 * math.pi / 5 for k in range(5)]   # v16: 5 vakken
     for pa in pyl:
         z, k = 0.0, 0
         while z + 0.05 < ztop(pa) - 0.08:
@@ -762,18 +973,22 @@ def toren():
         return abs((x - y + math.pi) % (2 * math.pi) - math.pi)
     keien(stenen, 0.0, 2 * math.pi * RV - 0.15, lambda u: ztop(u / RV),
           lambda u, z: Matrix.Rotation(u / RV, 4, "Z") @ Matrix.Translation((RV - uit_t(u / RV, z), 0, z)), rnd,
-          vrij=lambda u: any(angd(u / RV, pa) * RV < 0.24 for pa in pyl))
+          vrij=lambda u: any(angd(u / RV, pa) * RV < 0.165 for pa in pyl))
     a.add(STEEN, stenen)
     # romp v14: begint achter de voet (0,4 m), fijner (96 x 0,15 m), golving + handgesmeerd + troffelhalen (M6/M9)
+    # v16 (regisseur v15: "toren donker rechthoekig vlak en banden"): het profiel had knikken op 2 en 5 m (lichtsprong
+    # over de hele omtrek); nu één doorlopende zachte taps (2,30 -> 2,02 m); onderkant dicht (gesloten romp voor de
+    # distance field van Lumen); troffelhalen rondom naadloos (geen strook zonder halen op de naad)
+    rr = lambda z: 2.3 - 0.28 * max(0.0, (z - 0.9) / 7.1) ** 1.6
     prof = [(2.3, 0.4)]
     z = 0.9
     while z < H - 1e-6:
-        r = 2.3 if z <= 2.0 else (2.3 - 0.15 * (z - 2.0) / 3.0 if z <= 5.0 else 2.15 - 0.13 * (z - 5.0) / 3.0)
-        prof.append((r, z))
+        prof.append((rr(z), z))
         z += 0.15
-    prof.append((2.15 - 0.13, H))
-    romp = pr.lathe(prof, seg=96, cap_top=True, cap_bottom=False)
-    halen = troffel_halen(71, -math.pi * 2.2 + 0.9, math.pi * 2.2 - 0.9, 1.3, 6.2)
+    prof.append((rr(H), H))
+    romp = pr.lathe(prof, seg=96, cap_top=True, cap_bottom=True)
+    OM = 2 * math.pi * 2.2
+    halen = troffel_halen(71, -OM / 2, OM / 2, 1.3, 6.2)
     for v in romp.verts:
         r = math.hypot(v.co.x, v.co.y)
         if r < 1.0:
@@ -781,11 +996,12 @@ def toren():
         ang, z = math.atan2(v.co.y, v.co.x), v.co.z
         f = (0.3 + 0.7 * ss((z - 1.0) / 0.6)) * ss(abs(z - 6.8) / 0.5 - 0.4) * ss((H - z) / 0.6)
         p = Vector((math.cos(ang) * 2.2, math.sin(ang) * 2.2, z))
-        d = 0.055 * (mnoise.noise(p / 2.4 + Vector((0, 0, 71.3))) + 0.35 * mnoise.noise(p / 0.8 + Vector((0, 0, 74.1))))
-        d += 0.007 * mnoise.noise(p / 0.3 + Vector((0, 0, 76.7))) + troffel(ang * 2.2, z, halen)
+        d = 0.055 * (mnoise.noise(p / 2.4 + Vector((0, 0, 71.3))) + 0.22 * mnoise.noise(p / 1.0 + Vector((0, 0, 74.1))))
+        d += 0.004 * mnoise.noise(p / 0.8 + Vector((0, 0, 76.7))) + sum(troffel(ang * 2.2 + k * OM, z, halen) for k in (-1, 0, 1))
         v.co.x, v.co.y = v.co.x * (r + d * f) / r, v.co.y * (r + d * f) / r
     a.add(LEEM, zacht(romp))
-    a.add("MI_K_Baksteen", pr.lathe([(2.07, 6.6), (2.1, 6.65), (2.1, 6.95), (2.06, 7.0)], seg=SEG, cap_bottom=False))
+    a.add("MI_K_Baksteen", pr.lathe([(rr(6.6) - 0.005, 6.6), (rr(6.65) + 0.025, 6.65), (rr(6.95) + 0.025, 6.95),
+                                     (rr(7.0) - 0.01, 7.0)], seg=SEG, cap_bottom=False))   # v16: volgt de taps
     # dakrand: uitkragende baksteenlaag, tandlijst op 45 graden, afdeklaag op de borstwering en kapjes op de kantelen
     a.add(BRICK, pr.lathe([(1.98, H - 0.30), (2.06, H - 0.30), (2.06, H - 0.24), (1.98, H - 0.24)], seg=SEG,
                           cap_bottom=False))
@@ -804,8 +1020,8 @@ def toren():
     a.add(VOEG, pr.lathe([(2.07, H + 0.33), (2.07, H + 0.38), (2.05, H + 0.41), (1.63, H + 0.41), (1.61, H + 0.38),
                           (1.61, H + 0.33)], seg=SEG, cap_bottom=False))
     # v14 (M11, #11 Rayen/Bam): 18 smalle ronde lemen kongere i.p.v. 8 vierkante blokken met kapje
-    for k in range(18):
-        kongere(a, 2 * math.pi * (k + 0.5) / 18 + rnd.uniform(-0.02, 0.02), 1.68, 2.0, H + 0.38, rnd)
+    for k in range(22):                                          # v16: 22 getrapte kongere, dicht op elkaar (Rayen)
+        kongere(a, 2 * math.pi * (k + 0.5) / 22 + rnd.uniform(-0.012, 0.012), 1.68, 2.0, H + 0.38, rnd)
     a.ucx(box(-2.3, 2.3, -2.3, 2.3, 0.0, H + 0.85))
     a.done()
 
@@ -835,7 +1051,7 @@ def kamer():
     achter = raster(box(xb, x1, -W / 2, W / 2, P, H), ys=stap(-W / 2, W / 2, 0.14), zs=zs)
     for v in achter.verts:
         if abs(v.co.x - xb) < 0.003:
-            f = ss((W / 2 - 0.25 - abs(v.co.y)) / 0.35) * ss((v.co.z - P) / 0.3) * ss((H - v.co.z) / 0.3)
+            f = ss((W / 2 - 0.25 - abs(v.co.y)) / 0.2) * ss((v.co.z - P) / 0.3) * ss((H - v.co.z) / 0.3)
             v.co.x -= 0.5 * opp(v.co.y, v.co.z, 14, halen) * f
     a.add(LEEM, zacht(achter))                                                     # achterwand
     for s in (-1, 1):                                                       # zijwanden (half, buren delen)

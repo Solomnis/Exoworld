@@ -90,3 +90,31 @@ van de projectierichtingen), niet uit de mesh.
 10.30 geen verschil (89/60/42 → 90/61/42). Vermoedelijk stuurt EWTimeWeatherSubsystem de nabewerking elke frame, of de
 schaduw komt vooral van de hemel. Kharanaq (#10) heeft schaduw ≈ zon; dat vraagt een gerichte lichtstudie (hemellicht,
 terugkaatsing van de bleke grond, belichting) — apart onderwerp. Waarde blijft 2,0 tot die studie (geen effect gezien).
+
+## v16 (geometrie) — 2026-12-05, na oordeel regisseur v15
+Generator `Tools/Blender/generators/karavanserai.py` (ew-techart). Voor/na in Blender (vlakke kleuren, geen Unreal; links
+voor, rechts na): `v16_blender.jpg` — voet op ~1 m, voet langs de muur, muur in strijklicht, krimpscheur op ~0,7 m, toren,
+kantelen. Blend en FBX's opnieuw gemaakt (`Art/Export/Era1500/Architecture/SM_Serai_*.fbx`); geen nieuwe materiaalslots.
+
+| Punt | Wat veranderd |
+|---|---|
+| M10/M3/M8 keien | Geen bollen meer: **platte veldstenen** 10-20 cm (11-puntsomtrek, soms een rechte breukkant, licht bol, 3 cm diep in de muur). Het midden steekt 3-10 mm uit, de rand ligt 2-5 mm **onder** het leemvlak (leem loopt over de rand). Willekeurig geplaatst (darts met ellips-afstand 1,5-5 cm, eerst grote, dan kleinere in de gaten, grove dichtheidsruis): geen rijen of stippenband. Baksteenpijlertjes nu elke 2,2-3,2 m (vakken zoals #10; muur 3-4 per kant, toren 5). |
+| M1/M10 voetbovenlijn | Eén doorlopende zachte lijn: ±4 cm over ~3 m en ±1 cm over ~0,8 m (was ±11 cm over 1,9 m + ±3,5 cm over 0,45 m), uitloop naar 1,05 m aan de uiteinden over 1,5 m. Toren idem. |
+| M3/M6 troffelreliëf | Bron van de rijen: ruis van ~0,3 m (7 mm) en golfjes op de assen van het raster. Nu: zelfde lage golving maar in een gedraaid en vervormd domein, golfjes van ~1 m (4 mm) i.p.v. 0,3 m, troffelhalen 60 % minder, breder, 2-5 mm diep, zachte gaussvorm, in willekeurige richting (0-180 graden). Plus groepjes fijne troffelkrassen (3-5 lijnen, 2 mm breed, 1-1,5 mm diep). |
+| M6/M7 krimpscheurtjes | Echte groeven in de mesh (`groeven()`: per segment drie sneden, V-groef 3-4 mm breed, 2-4 mm diep, uiteinden lopen naar 0): per muurkant 4-6 netwerkjes (hoofdscheur 0,3-0,9 m + 1-3 zijtakken) bij de voet, bij de uiteinden en op het vlak; poort-hofkant 4. Niet in de nis. |
+| M7 uitgesleten | Waterlijst van de voet onregelmatig uitgesleten (0-1,5 cm, fijner raster 12 cm); uitgespoelde voet en ronde poorthoeken blijven (v14). |
+| M1 toren | Geometrie nagekeken (normalen als kleur, binnenwaartse vlakken, losse stukken): **geen** losse vlakken of omgeklapte normalen. Wel gevonden: het rompprofiel had knikken op 2 en 5 m (lichtsprong rondom = horizontale banden) en een strook van 1,8 m zonder troffelhalen op de naad (verticale band). Nu één zachte taps (2,30 -> 2,02 m), halen rondom naadloos, romp onderaan dicht (beter distance field voor Lumen). Baksteenband volgt de nieuwe taps. |
+| M1 kamerwanden | Geometrie nagekeken: achterwand is één doorlopend vlak met zachte normalen, geen panelen. De vlakke strook langs de zijwanden is smaller (uitloop 0,2 m i.p.v. 0,35 m). De lichte/donkere verticale banen komen dus niet uit de mesh (zie Unreal). |
+| M11 kantelen | 22 i.p.v. 18, breder (40 cm), tussenruimte 8-17 cm (was ~30 cm); **getrapt profiel**: volle breedte tot ~0,22 m, trede van 3,5 cm, ronde kop. Bron: lokale foto Rayen (moodboard #11). |
+
+Driehoeken: muur ~74 000 (was 48 000), poort 36 600 (26 300), toren 40 200 (36 700), kamer gelijk; Nanite. Botsing
+ongewijzigd. Bekend: rond de uiteinden van scheurtjes kleine schaduwwiggen (lange smalle driehoeken van de sneden), alleen
+zichtbaar in vlak strijklicht zonder textuur; 1-7 vlakjes met bijna nul oppervlak per muur (validator: waarschuwing).
+
+**Unreal (hoofdsessie):** `import_assets.py --filter SM_Serai` (FBX's staan klaar; zelfde namen, oorsprong en slots,
+`setup_karavaan_map.py` hoeft niet). Daarna controleren: (1) toren en kamerwanden in *Lighting Only* en *Base Color*: zit
+het donkere vlak / de banen in de belichting (Lumen/distance field: Distance Field Resolution Scale van SM_Serai_Toren
+en _Kamer naar 2) of in de basiskleur (M_EW_Muur: vlek-/tintruis per muurdeel of overgang van de projectierichtingen)?
+De mesh is het niet meer. (2) MI_K_Kalksteen draagt nu platte stenen van 10-20 cm: textuurmaat ~0,4-0,6 m, grijs-beige
+en net donkerder dan de leem (#10), niet krijtwit. (3) Muur op 1 m in strijklicht: scheurtjes zichtbaar, geen
+gewatteerde rijen.
