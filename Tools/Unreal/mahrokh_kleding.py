@@ -306,6 +306,13 @@ def import_mesh(name):
     t.set_editor_property("options", ui)
     if eal.does_asset_exist(f"{DEST}/{name}"):                    # vervangen hield oude botschaal en slots vast
         eal.delete_asset(f"{DEST}/{name}")
+    if eal.does_asset_exist(f"{DEST}/{name}"):
+        # ronde 7: wissen lukt niet als de BP de mesh nog gebruikt; dan hield de import de oude slots vast
+        # (Kamran/Jalal: nieuw slot Hemd kwam in het oude slot Touw). Oude mesh opzij zetten.
+        import time
+        oud = f"{DEST}/Oud/{name}_{int(time.time())}"
+        eal.rename_asset(f"{DEST}/{name}", oud)
+        log(f"{name}: oude mesh opzij gezet ({oud})")
     unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
     try:
         tools.import_asset_tasks([t])

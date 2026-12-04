@@ -231,3 +231,10 @@ dikte) en de nieuwe knoop met slippen vervangen de gladde ring en de bol; verder
 - Een hemd hoeft geen kledingstuk te zijn: boord, bef en manchetten als schilletjes 3 mm op het botslichaam
   (stralen vanuit de as) zijn genoeg, zolang de mantel er ≥ 5 mm overheen valt.
 - Hoofddoek: zachter dan buigen 0,5 / afschuif 15 opent de kruinnaad (gat boven op het hoofd).
+
+## v09 in het spel (2026-12-04) — `v09_bewijs.jpg`, `v09_yadgar.jpg`
+Vaste bewijsfoto's: alle acht van dichtbij om 12:24 (Yadgar mislukt: camera in de helling bij de waterplaats; apart
+`v09_yadgar.jpg`, alleen van ver/achter), looptest 13:00 Hovsep (lopen + bukken), Kamran (drinken), Jalal (lopen + bukken).
+Ronde 7 + stof per soort + Hemd-slots. Fout gevonden en opgelost: als de oude mesh niet gewist kon worden (BP gebruikt
+hem), hield de import de oude slotnamen (Kamrans hemd kreeg de mantelstof); nu wordt de oude mesh opzij gezet (`Oud/`).
+Groepsfoto op 10 m (R11) nog niet: de bewoners staan verspreid; daarvoor is een opstelcommando nodig.
