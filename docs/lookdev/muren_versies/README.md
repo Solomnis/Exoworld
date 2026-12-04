@@ -52,3 +52,4 @@ kamerboog loopt nog steeds tegen het dak (rollaag stopt eronder, vorm vast vanwe
 midden), close-up muurvoet op ~1 m, poort met kraampje van dichtbij, lange muur met poort op ~25 m. **Schaduwkant (M9):**
 test met `ew.LocalExposureShadowDag` 1,0 / 0,8 en `ew.SkyLeak` 0,3 gaf geen verschil: de badhuismuur blijft vlak bruin. Oorzaak
 ligt in het materiaal (leemtextuur heeft weinig kleurcontrast; in de schaduw valt het normaalreliëf weg), niet in het licht.
+| v08 | **materiaal**: leem bleker beige (moodboard #10 Kharanaq), pleisterplekken nog lichter, holte-donkering uit de normal map (reliëf zichtbaar los van het licht, ook in de schaduw) (`v08.jpg`, `v08_extra.jpg`) | schaduwmuur badhuis om 10.30 nog vrij vlak; regenstrepen zwak |

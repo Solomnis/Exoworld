@@ -25,8 +25,9 @@ MI = {"MI_K_Leem": ("MI_Leem", 2.4, 1.6), "MI_K_Kalksteen": ("MI_Zandsteen", 1.6
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
-TINT = {"MI_K_Leem": (1.0, 0.92, 0.82), "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.98, 0.62, 0.44),
-        "MI_K_Pleister": (1.14, 1.05, 0.90), "MI_K_Rollaag": (0.95, 0.55, 0.38)}
+TINT = {"MI_K_Leem": (1.22, 1.10, 0.93),   # v08: bleker beige (moodboard #10 Kharanaq: echte leem is licht)
+         "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.98, 0.62, 0.44),
+        "MI_K_Pleister": (1.38, 1.26, 1.08), "MI_K_Rollaag": (0.95, 0.55, 0.38)}
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -74,7 +75,11 @@ VLEK = (
     " float streep = saturate((st - 0.55) * 3.0) * W;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
-    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.28 * streep) * ao;")
+    # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het
+    # verschil tussen de normal map en de vlakke normaal -> reliëf zichtbaar los van het licht, ook in de schaduw
+    " float holte = saturate(dot(normalize(D), normalize(N)));"
+    " float cav = lerp(1.0 - 0.45 * H, 1.0, pow(holte, 6.0));"
+    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.28 * streep) * ao * cav;")
 
 
 def log(m):
@@ -141,7 +146,13 @@ def maak_materiaal():
     sw = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1100)
     sw.set_editor_property("parameter_name", "Strepen")
     sw.set_editor_property("default_value", 1.0)
-    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W"), f3, -600, -300)
+    hp = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1250)
+    hp.set_editor_property("parameter_name", "Holte")
+    hp.set_editor_property("default_value", 1.0)
+    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H"), f3, -600, -300)
+    mel.connect_material_expressions(norm, "", vlek, "D")
+    mel.connect_material_expressions(vn, "", vlek, "N")
+    mel.connect_material_expressions(hp, "", vlek, "H")
     mel.connect_material_expressions(ow, "", vlek, "O")
     mel.connect_material_expressions(sw, "", vlek, "W")
     mel.connect_material_expressions(kleur, "", vlek, "C")
