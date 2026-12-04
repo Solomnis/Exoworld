@@ -467,6 +467,9 @@ def simuleer(o, botser, paren, naai_beelden=25, val_beelden=95, stof="linnen", z
     s.shear_stiffness = w["shear"]
     s.bending_stiffness = w["bending"]
     s.air_damping = w["air"]
+    if w.get("buig_groep") and o.vertex_groups.get(w["buig_groep"]):   # ronde 8: stijfheid per gebied
+        s.vertex_group_bending = w["buig_groep"]
+        s.bending_stiffness_max = w["bending_max"]
     s.tension_damping = s.compression_damping = s.shear_damping = 5.0
     s.bending_damping = 0.5
     s.use_sewing_springs = True
@@ -852,7 +855,7 @@ def _hoofdgroep(o, v):
     return best
 
 
-def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None, romp_in=0.0, arm_in=0.0):
+def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None, romp_in=0.0, arm_in=0.0, plat=None):
     """Eén gesloten, glad botslichaam voor romp + armen van het MetaHuman-lichaam (Ada/Mahrokh): romp per hoogte en
     richting uit de blouse (alleen romppunten), onder de 0,95 m de broek + `rok` (de rok zit daar), armen als capsules
     langs de botten (straal uit de mouwen van de blouse), hals als capsule; alles `krimp` naar binnen."""
@@ -885,6 +888,30 @@ def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None, r
         if romp_in and z > 0.97:                              # ronde 7 (R13): hoodie van Taro is ruim; romp
             r = [x - romp_in * min(1.0, (z - 0.97) / 0.06) for x in r]   # dichter op het lijf (niet de heup/rok)
         ringen.append((z, cy, r))
+    if plat:                                                  # ronde 8 (R1, regisseur v09: "romp bloest boven de
+        # sjerp"): Taro's hoodie bolt bij de buik (zak/onderband) 4 cm vóór de borst uit; het botslichaam boven de
+        # sjerp mag voor en opzij niet verder uitsteken dan de borst (z_ref) + `voor`/`zij` (lineair tot 0 bij z_ref)
+        z0, zr = plat.get("z0", 0.97), plat.get("z_ref", 1.16)
+        ref = min(ringen, key=lambda q: abs(q[0] - zr))
+        hoek = [2 * math.pi * i / seg for i in range(seg)]
+        ry = [ref[1] + ref[2][i] * math.sin(a) for i, a in enumerate(hoek)]
+        rx = [abs(ref[2][i] * math.cos(a)) for i, a in enumerate(hoek)]
+        n = 0
+        for j, (z, cy, r) in enumerate(ringen):
+            if not (z0 <= z < ref[0]):
+                continue
+            t = (ref[0] - z) / (ref[0] - z0)
+            for i, a in enumerate(hoek):
+                s_, c_ = math.sin(a), math.cos(a)
+                lim = r[i]
+                if s_ < -0.2:                                 # voorkant (-y)
+                    lim = min(lim, (ry[i] - plat.get("voor", 0.010) * t - cy) / s_)
+                if abs(c_) > 0.5:                             # zijkant
+                    lim = min(lim, (rx[i] + plat.get("zij", 0.010) * t) / abs(c_))
+                if lim < r[i] - 1e-4:
+                    n += 1
+                    r[i] = max(lim, 0.6 * r[i])
+        print(f"BOTSLICHAAM plat: {n} straalvakjes boven de sjerp ingetrokken (ref z {ref[0]:.2f})")
     # over de hoogte gladstrijken (3 ringen)
     glad = []
     for j, (z, cy, r) in enumerate(ringen):
@@ -925,10 +952,10 @@ def maat_mahrokh_b():
 
 
 def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam="Tuniek", zmap=None, romp=None,
-                      oksel_x=0.20, mouw_straal=0.105, strijken=None, romp_in=0.0, arm_in=0.0):
+                      oksel_x=0.20, mouw_straal=0.105, strijken=None, romp_in=0.0, arm_in=0.0, plat=None):
     """Genaaide T-tuniek (voor, achter, 2 mouwen, 2 gussets) om het MetaHuman-lichaam, gevallen en samengevoegd.
     zmap/romp/oksel_x/mouw_straal: voor mannen (Taro, in vrouwenmaat gerekend). Geeft (tuniek, botslichaam, log)."""
-    botser, assen = mahrokh_botslichaam(arm, shirt, slacks, zmap=zmap, romp_in=romp_in, arm_in=arm_in)
+    botser, assen = mahrokh_botslichaam(arm, shirt, slacks, zmap=zmap, romp_in=romp_in, arm_in=arm_in, plat=plat)
     armen = dict(assen)
     armen["mouw_s0"], armen["mouw_straal"] = 0.10, mouw_straal
     armen["oksel"] = {sx: (sx * oksel_x, -0.02, 1.03) for sx in (1, -1)}
@@ -1158,7 +1185,10 @@ def proef_b(uit):
 # hoofddoek (vrouwen): kap + schoudercape als patroon (2026-12-03, ronde 2)
 # ---------------------------------------------------------------------------------------------------------------
 # ronde 7: zachter (was buigen 0,7: stijve voorpanden); proef met 0,38 / afschuif 12 opende de kruin (gat boven)
-STOF_DOEK = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.5, air=1.0)
+# ronde 8 (R3, regisseur v09: "doekpanden stijf en dik"): kap stijf (0,5, kruin blijft dicht), cape soepeler en
+# zwaarder (vertexgroep Buig: 1 = kap, 0 = cape) zodat de panden langs schouders en borst vallen
+STOF_DOEK = dict(mass=0.16, tension=40.0, shear=15.0, bending=0.22, air=1.0, buig_groep="Buig", bending_max=0.5)
+STOF_DOEK_R7 = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.5, air=1.0)
 STOF_DOEK_OUD = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.7, air=1.0)    # linnen, net 1,6 cm (0,18/0,45 verfrommelde, 0,06/1,2 stond als karton)
 
 
@@ -1442,6 +1472,13 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
         if any(i in boven for i in f):
             bm_rand.update(i for i in f if i not in kap.gat_rand)
     g.add(sorted(bm_rand), 1.0, "REPLACE")
+    gb = o.vertex_groups.new(name="Buig")            # ronde 8: kap stijf, cape soepel (overgang 4 cm)
+    for i, (u, v) in kap.uv.items():
+        gb.add([i], 1.0, "REPLACE")
+    for i, (u, v) in cape.uv.items():
+        w_ = max(0.0, 1.0 - (math.hypot(u, v) - ri) / 0.04)
+        if i not in kap.uv:
+            gb.add([i], w_, "REPLACE")
     zoom = [i for i in cape.rand if math.hypot(*cape.uv[i]) > ro - tol]
     print(f"HOOFDDOEK patroon: kap {len(kap.punten)} punten (gezichtsrand {len(kap.gat_rand)} vast), cape "
           f"{len(cape.punten)} (start z {z_cape:.3f}), naden kruin/rug {len(kn)}, cape-rug {len(cn)}, kap-cape {len(k.naden['kap_cape'])}")
@@ -1449,6 +1486,8 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
                    val_beelden=105)
     log["gat_samen"] = naden_dicht(o, k.paren)
     o.vertex_groups.remove(o.vertex_groups["Vast"])
+    if o.vertex_groups.get("Buig"):
+        o.vertex_groups.remove(o.vertex_groups["Buig"])
     pos = [v.co.copy() for v in o.data.vertices]
     log["binnen_tuniek"] = binnen_schil(pos, tuniek)
     log["binnen_hoofd"] = binnen_botser(pos, botser)

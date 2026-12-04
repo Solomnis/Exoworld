@@ -47,7 +47,7 @@ def soort(naam, slot):
     if slot in ("Leer", "Riem", "Zool"):
         return "leer"
     if slot == "Bont":
-        return "bont"
+        return "zijde"                                    # ronde 8: mouwband van zijde (bont geschrapt)
     if slot == "Kap" or (naam == "Hovsep" and slot == "Doek"):
         return "vilt"
     if slot == "Doek":

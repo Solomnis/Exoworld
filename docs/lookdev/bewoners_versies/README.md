@@ -245,3 +245,35 @@ zet de bewoners op een rij, dagritme stil, rekwisieten weg. Vaste bewijsset: `To
 (groepsfoto op 10 m, voeten in drie beelden; loop-/draaitest via negatieve loopafstand werkt nog niet: ze bleven staan).
 Van links: Jalal, Ahmed, Salim, Kamran, Hovsep, Yadgar, Golnar, Mahrokh. Alle acht op 10 m uit elkaar te houden;
 Hovsep (bruin, open jas) en Kamran (licht, kalotje) nu verschillend. Schoenen en laarzen staan op de grond.
+
+## v10 (ronde 8, 2026-12-04, ew-kleding) — `v10_blender.jpg`
+Werk op het oordeel van de regisseur (`docs/moodboards/bewoners/OORDEEL_v09.md`): verbetering 2 (bloes boven de sjerp,
+Mahrokhs mouw) plus het geometriedeel van 3 (Kamran, arakhchi, Ahmeds mouwband) en de vrouwendoeken. Materialen niet
+aangeraakt (hoofdsessie). Rijen in `v10_blender.jpg`: voor, zij, achter (Mahrokh, Golnar, Yadgar, Hovsep, Kamran,
+Salim, Ahmed, Jalal), hoofden schuin, romp schuin, stap en bukken (Jalal, Kamran, Hovsep, Ahmed, Yadgar). Workbench in
+Blender, nog niet in het spel.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v10 (Blender) | **Romp plat boven de sjerp (R1/R2/R13):** oorzaak gevonden: het botslichaam van de mannen kwam uit Taro's hoodie, die bij de buik (zak/onderband) 4 cm vóór de borst uitbolt (voorkant y -0,165 bij de taille, -0,126 bij de borst). Nu mag het botslichaam boven de sjerp voor en opzij niet verder dan de borst + 1 cm (`mahrokh_botslichaam(plat=...)`). Daarna `romp_plat` ná de simulatie (zoals `mouw_taps`): voor- en achterpand tussen sjerp en borst houden 15 % van hun overmaat boven het botslichaam + 1 cm (naar 60 % bij de borst, 100 % bij de schouder), Taubin-gestreken (weg met bulten en hoekige vlakjes) en zachte **trekplooien** (4,5 mm, smalle ruggen) als waaier van de schouders naar de knoop van de sjerp (achter naar het midden van de rug). Gem. 5-7 mm ingetrokken, ~1300 punten per man. **Mahrokh:** mouw taps ná de simulatie: bovenarm 85 %, pols 28/44 cm (`taps_van`/`taps_boven`); een smaller patroon (37 cm) liet de mouw in de simulatie instorten (rek 466 %). **Kamran (R11/R12, #8/#10):** korte nauwe jas tot de knie (wijd 1,35 → 1,12), smalle donkere broek eronder (0,024 → 0,010), doekgordel, **kleine tulband (5 slagen, 8 cm) om een donker kalotje** dat 3,6 cm boven uitsteekt (slot Kap), zachte laarsjes (22 cm); Blender-kleur donker meekraprood (Met #8: korte rode jas). **Hovseps arakhchi (R5):** 18 gestikte banen (bol tussen diepe groeven, 2,6 mm), die over de platte top als waaier doorlopen naar een stiksteek-ring; onderaan een geborduurde band van 1,3 cm, iets dikker met een groef erboven: **nieuw slot `Rand`** (UV: u langs de band in m, v 0..1 dwars, zoals M_EW_Borduur). **Hoofddoeken (R3):** kap stijf (buigen 0,5, kruin blijft dicht), cape soepel en zwaarder (0,22, massa 0,16) via een vertexgroep (`STOF_DOEK` buig_groep/bending_max) en na de simulatie de panden licht gestreken (`cape_strijken`): de panden vallen langs schouders en borst, geen kartonnen kraag of frommel. **Ahmed:** slot `Bont` is nu een platte mouwband van contrasterende zijde (2,2 mm i.p.v. een bontrol van 11 mm). | nog niet in het spel; trekplooien in Workbench zwak zichtbaar (in het spel met stofnormaal te toetsen); de sjerp staat nu duidelijker buiten de romp (oogt als dikke wikkel); doeken van voren nog wat breed op de schouders; Kamran en Jalal delen snit en tulbandvorm (verschil zit in lengte/wijdte, broek, laarsjes en kleur) |
+
+**Proeven die niet werkten:** cape 205 i.p.v. 240 graden samen met de zachte cape: de panden kropen omhoog en stonden als
+vleugels (Golnar, zoom 1,24 → 1,32 m). Cape 205 met de oude stijfheid viel wel, maar stijf; 240 met zacht viel het best.
+**Stap- en buktest** (`stap_test.py`, Jalal, Kamran, Hovsep, Ahmed, Yadgar): broek blijft onder tuniek/jas, geen nieuwe
+doorsteken; Kamrans korte rok laat bij bukken de broek zien (zo bedoeld).
+**Mahrokh `--stof --proef`:** MANTEL **46748** punten (gelijk aan v09: dit pad gebruikt het patroon niet).
+
+**Eigen score v10 (Blender, alleen de punten die ik aanraakte):**
+- **R1 silhouet: 2 in Blender** (zijaanzicht: geen buik meer, romp volgt het lijf tot de sjerp; in het spel te toetsen).
+- **R2 plooien: 1** (bulten weg, trekplooien aanwezig maar zacht; rok en sjerp ongewijzigd goed).
+- **R3 dikte: 1-2** (doekpanden vallen nu als doek; jassen nog één laag wol).
+- **R5 hoofddeksel: 2 in Blender** (Kamran tulband om kalotje, arakhchi met stiksels en band, doeken zonder frommel).
+- **R11 verschil: 1-2** (Kamran rood, kort, smal, laarsjes vs. Hovsep bruin, lang, open, arakhchi; Kamran/Jalal nog verwant).
+- **R12 plek/tijd: 2 in Blender** (Kamran volgens #8/#10, arakhchi #11, geen bontrand zonder bron).
+- **R13 pasvorm: 2 in Blender** (romp op het lijf, Mahrokhs mouw nauw en taps).
+
+**Lessen (ronde 8):**
+- Als een kledingstuk bloest, eerst het **botslichaam** meten: de vorm van de bronkleding (hoodie met buikzak) zat erin.
+- Platleggen ná de simulatie (straal vanaf de as, overmaat schalen, Taubin) is stabiel; een smaller patroon niet.
+- Bij een hoofddoek stijfheid per gebied (vertexgroep): kap stijf voor een dichte kruin, cape zacht voor de val. Twee
+  wijzigingen tegelijk (vorm én stijfheid) gaf een slechtere uitkomst dan elk apart: varianten naast elkaar draaien.

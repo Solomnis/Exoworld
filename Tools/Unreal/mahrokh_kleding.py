@@ -49,14 +49,16 @@ PERSONEN = {
     "hovsep": {"Mantel": (WEEFSEL, (0.09, 0.048, 0.022), 0.90),    # bruine wollen jas (tot halverwege de kuit)
                "Hemd": (WEEFSEL, (0.24, 0.15, 0.05), 0.92),        # ronde 7: arkhalugh, donker oker wol
                "Riem": (WEEFSEL, (0.045, 0.024, 0.012), 0.55),     # leren riem
-               "Doek": (WEEFSEL, (0.035, 0.028, 0.024), 0.95),     # donkere vilten muts
+               "Doek": (WEEFSEL, (0.035, 0.028, 0.024), 0.95),     # arakhchi (ronde 8: gestikte banen)
+               "Rand": (BORDUUR, (0.10, 0.012, 0.010), 0.80),      # ronde 8: geborduurde rand van de arakhchi
                "Broek": (WEEFSEL, (0.055, 0.045, 0.035), 0.90),    # donkere broek
                "Leer": (WEEFSEL, (0.06, 0.035, 0.018), 0.60), "Zool": ZOOL},    # ronde 4: bruine laarzen
-    "kamran": {"Mantel": (WEEFSEL, (0.50, 0.45, 0.35), 0.92),      # ongeverfde linnen tuniek tot de knie
+    "kamran": {"Mantel": (WEEFSEL, (0.20, 0.055, 0.035), 0.92),    # ronde 8: korte nauwe jas, donker meekraprood (#8)
                "Hemd": (WEEFSEL, (0.66, 0.63, 0.55), 0.95),        # ronde 7: hemd
                "Linnen": (WEEFSEL, (0.16, 0.09, 0.04), 0.92),      # ronde 7: doekgordel (donker, verschil met jas, R11)
-               "Doek": (WEEFSEL, (0.42, 0.36, 0.25), 0.95),        # kalotje
-               "Broek": (WEEFSEL, (0.60, 0.56, 0.47), 0.92),       # wijde lichte broek
+               "Doek": (WEEFSEL, (0.55, 0.50, 0.40), 0.95),        # ronde 8: lichte tulbanddoek
+               "Kap": (WEEFSEL, (0.06, 0.04, 0.03), 0.95),         # ronde 8: donker kalotje
+               "Broek": (WEEFSEL, (0.10, 0.085, 0.07), 0.92),      # ronde 8: smalle donkere broek
                "Leer": (WEEFSEL, (0.20, 0.13, 0.07), 0.70), "Zool": ZOOL},      # ronde 4: ongeverfde leren schoenen
     "salim": {"Mantel": (WEEFSEL, (0.62, 0.57, 0.46), 0.90),       # lichte mantel
               "Streep": (WEEFSEL, (0.30, 0.22, 0.13), 0.90),       # strepen (vlakken met eigen slot)
@@ -67,12 +69,12 @@ PERSONEN = {
               "Leer": (WEEFSEL, (0.10, 0.045, 0.02), 0.62), "Zool": ZOOL},     # ronde 4: roodbruine schoenen
     "ahmed": {"Mantel": (WEEFSEL, (0.045, 0.085, 0.030), 0.70),    # groene zijden kaftan (gedempt, regisseur v08)
               "Hemd": (WEEFSEL, (0.70, 0.67, 0.60), 0.92),         # ronde 7: hemd
-              "Bont": (WEEFSEL, (0.62, 0.56, 0.46), 0.98),         # bontrand aan de mouwen
+              "Bont": (WEEFSEL, (0.20, 0.035, 0.025), 0.66),       # ronde 8: mouwband van rode zijde (geen bont: geen bron)
               "Linnen": (WEEFSEL, (0.38, 0.27, 0.06), 0.85),       # gele sjerp (gedempt)
               "Doek": (WEEFSEL, (0.82, 0.80, 0.74), 0.92),         # hoge witte tulband
               "Kap": (WEEFSEL, (0.22, 0.02, 0.02), 0.80),          # ronde 5: rood kalotje met ribben
               "Leer": (WEEFSEL, (0.42, 0.26, 0.05), 0.55), "Zool": ZOOL},      # ronde 4: gele zachte laarzen
-    "jalal": {"Mantel": (WEEFSEL, (0.13, 0.19, 0.30), 0.92),       # vale blauwe tuniek tot de knie
+    "jalal": {"Mantel": (WEEFSEL, (0.05, 0.08, 0.14), 0.92),       # indigo (regisseur v09: geen lavendel)
               "Hemd": (WEEFSEL, (0.66, 0.63, 0.55), 0.95),         # ronde 7: hemd
               "Linnen": (WEEFSEL, (0.30, 0.24, 0.14), 0.95),       # ronde 7: doekgordel
               "Doek": (WEEFSEL, (0.58, 0.57, 0.53), 0.92),         # eenvoudige tulband
