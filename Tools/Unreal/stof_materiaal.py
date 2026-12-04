@@ -32,7 +32,7 @@ SOORT = {
     "vilt":   ("Fabric034", 3.0, 0.50, 0.7, 1.00),   # vilt: kalotjes, muts
     "zijde":  ("Fabric035", 9.0, 0.30, 0.5, 0.55),   # fijn weefsel, lager ruw = lichte glans: Ahmeds kaftan
     "bont":   ("Fabric084", 2.0, 0.60, 1.5, 1.10),   # kort haar: bontrand
-    "leer":   ("Leather014", 2.5, 0.70, 1.0, 0.95),  # oud leer met krassen: schoenen, riemen
+    "leer":   ("Leather014", 6.0, 0.80, 2.2, 0.95),  # oud leer met krassen; v12: fijnere, diepere korrel (regisseur: "geen korrel")
 }
 
 # kleuren gedempt (regisseur: "Ahmeds groen bijna neon", "Golnar verzadigde blokken")
@@ -50,8 +50,8 @@ def soort(naam, slot):
         return "zijde"                                    # ronde 8: mouwband van zijde (bont geschrapt)
     if slot == "Kap" or (naam == "Hovsep" and slot == "Doek"):
         return "vilt"
-    if slot == "Doek":
-        return "katoen"
+    if slot == "Doek" or (slot == "Hemd" and naam != "Hovsep"):
+        return "katoen"                                   # v12: hemd ook gekreukt katoen (regisseur: "linnen zonder kreukels")
     if naam == "Hovsep" and slot == "Hemd":
         return "wol"
     if slot in ("Mantel", "Lijfje"):
@@ -236,7 +236,7 @@ def zet_instanties():
             ruw = mel.get_material_instance_scalar_parameter_value(mi, "Ruwheid")
             mel.set_material_instance_scalar_parameter_value(mi, "Patroon", 1.0 if s == "zijde" and slot == "Mantel" else 0.0)
             if s == "zijde":
-                ruw = 0.62
+                ruw = 0.72                                # v12: glansvlek op Ahmeds schouder matter
             mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", min(1.0, ruw * rf))
             if (naam, slot) in KLEUR:
                 mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*KLEUR[(naam, slot)], 1))
