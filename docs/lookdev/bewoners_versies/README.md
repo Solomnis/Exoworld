@@ -388,3 +388,22 @@ v12 hierboven klopt niet met een nieuwe run).
 ## v13 in het spel (2026-12-04) — `v13_close.jpg`, `v13_groep.jpg`, `v13_zij.jpg`
 Ronde 11 + stof (leer fijnere korrel, hemden gekreukt katoen, zijde matter). Gat in Golnars zoom en blokje bij Mahrokh weg;
 geen donkere vlekken meer op de sjerpen. Vrouwendoek korter, van achteren nog een hoge koker.
+
+## v14 (ronde 12, 2026-12-04, ew-kleding) — `v14_blender.jpg`
+Werk op `docs/moodboards/bewoners/OORDEEL_v13.md`, beoordeeld van achter en dichtbij. Rijen als v13: voor, achter,
+hoofd schuin, hoofd achter, rug, onderkant, grote stap (zij), bukken (schuin); van links Mahrokh, Golnar, Yadgar,
+Hovsep, Kamran, Salim, Ahmed, Jalal. Materialen in Unreal niet aangeraakt.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v14 (Blender) | **Vrouwendoek (R5/R12, #14/#15):** oorzaak koker: het gezichtsmodel eindigt op 1,593 m, de gevallen kap stond tot 1,655 m met rechte wanden. Nieuw `doek_schedel` (na `doek_open`): elk punt op schedel + 8 mm, boven het achterhoofd (1,50 m) langs een straal uit het midden van het hoofd (ronde koepel, geen platte top), eronder een omhullende die hoogstens 0,4 m/m naar binnen gaat (valt zacht naar de nek, niet de holte in), 18 % van de oude plooi blijft (max 6 mm), voorrand plat op het haar. Doek eindigt nu in de nek (`rug_z` 1,405/1,445, was schouderbladen); band lager (voor 1,570 op de haarlijn, achter 1,492; was 1,606 = boven de schedeltop). Vóór het oor vrij (ruimte voor haarlokken). **Tulbanden (R5):** Kamran, Jalal, Salim, Yadgar: `schuin` (2,4-3 cm): elke slag kantelt om en om links/rechts (wissel achter, waar de kanteling 0 is) — opeenvolgende slagen kruisen voor én achter als een X; profiel als dakpannen (onderrand 3,5-4 mm naar buiten, bovenhelft 5-6 mm eronder) i.p.v. ronde rollen met groef. Ahmed ongewijzigd. **Dikte (R3):** rok/jas 4 -> 2,5 mm; randvlakken van de dikte (mantel, rok, lijfje) vlak belicht: scherpe dunne rand i.p.v. ronde rolrand; hemdboord 4 cm hoog (was 6,5), bovenkant 3 mm om de hals zelf, onderaan naar het botslichaam. **Ruggen (R1/R13/R2):** Kamran, Jalal, Yadgar: rug x0,35 (was 0,6), `rug_vrij` 5 mm, rugplooien x2,2 (waaier schouderbladen -> sjerp), nieuw `taille` (zijnaad tot lichaam + 4 mm tussen sjerp en borst), `schouder_rond` k 0,10 / straal 14 cm (was 0,2 / 12); Jalal krijgt dezelfde `plat` als Kamran (had de standaard). Mahrokh rug x0,55. **Stof (R9):** zoomband loopt altijd helemaal rond (per 5 graden ook het laagste punt van de mantelstof; Salim 177 -> 665 zoompunten, Kamran 387 -> 820), Salim `stofband` 12 cm (reiziger); laarzen één zachte gradient van de zool omhoog (geen plateau, geen fijne ruis); **sjerpvlekken Kamran/Jalal waren de broekband** (broek tot 1,01 m, in een andere kleur door de sjerp): broek eindigt nu 3 cm onder de sjerp. | nog niet in het spel; vrouwendoek grof net (~400 punten) en vrij glad (leest als kapje, haar nog niet getoetst); wit puntje van het hemd op de schoudernaden achter (al in v13); tulband Kamran zit laag op de wenkbrauwen (zoals v13); taille alleen via de botser (`taille` greep niet: "0 begrensd door het lichaam") |
+
+**Stap- en buktest** (`stap_test.py`, alle acht): geen been of laars door rok/jas, sjerp en knoop volgen; broek
+(korter) blijft onder de tuniek.
+**Mahrokh `--stof --proef`:** MANTEL **38040** punten (gelijk aan v13).
+
+**Lessen (ronde 12):**
+- Meet eerst de schedel: de doek stond 6 cm boven het hoofd omdat de band (en de kap) op een te hoge kruin waren
+  afgesteld. Een vorm op het hoofd leggen kan beter met een omhullende (hoogstens zoveel naar binnen per cm) dan met
+  vaste stralen: dan valt de stof zacht naar de nek in plaats van recht (koker) of de holte in.
+- "Vlekken op de sjerp" kunnen een andere laag zijn die erdoor steekt (hier de broekband): kijk naar de kleur.

@@ -27,7 +27,8 @@ PERSONEN = {
     # (R3) sjerp plat en smaller zoals de mannen (7,5 -> 6 cm, kleinere knoop); (R1/R13) romp_plat ook voor Mahrokh
     "mahrokh": dict(N="Mahrokh", vuil=0.35, doekband=dict(borduur=True, breed=0.009),
                     sjerp=dict(breed=0.060, lagen=2), knoop_maat=dict(slip=(0.24, 0.19), breed=(0.042, 0.036)),
-                    plat=dict(k_min=0.10, k_borst=0.45, vrij=0.008, plooi=0.006, oksel=True, lijf=True, lijf_vrij=0.012), mantel=(0.10, 0.012, 0.010), linnen=(0.78, 0.75, 0.66), doek=None,
+                    plat=dict(k_min=0.10, k_borst=0.45, vrij=0.008, plooi=0.006, oksel=True, lijf=True, lijf_vrij=0.012,
+                              rug=0.55, rug_vrij=0.006, rug_plooi=1.2), mantel=(0.10, 0.012, 0.010), linnen=(0.78, 0.75, 0.66), doek=None,
                     borduur=True, randen=True, knoop=True, sleutels=True, lijfje=None,
                     # ronde 8 (R13, regisseur v09: "ballonmouw"): mouw 44 -> 37 cm, taps naar 27 cm, vanaf 20 %
                     # (proef: mouw 37 cm in het patroon liet de mouw in de simulatie instorten, rek 466 %; nu ná de
@@ -38,13 +39,14 @@ PERSONEN = {
     "yadgar": dict(N="Yadgar", basis="taro", mantel=(0.02, 0.03, 0.09), linnen=(0.70, 0.67, 0.60), doek=(0.80, 0.78, 0.72),
                    borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
                    # ronde 9 (R11: "vijf mannen dezelfde witte rol"): Yadgar middelmaat, zoals hij was
-                   tulband=dict(slagen=6, hoogte=0.095, bol=0.012, kantel=0.020, kap_hoog=0.035), kap=(0.03, 0.04, 0.09),
+                   tulband=dict(slagen=6, hoogte=0.095, bol=0.012, kantel=0.020, kap_hoog=0.035, schuin=0.030, boll=0.001, lip=0.004, tuck=0.006), kap=(0.03, 0.04, 0.09),
                    vuil=0.6, schoen=dict(soort="schoen", top=0.15, leer=(0.03, 0.02, 0.015)),
                    pas=dict(overslag=dict(soort="kruis", diep=0.17)),
                    # ronde 10 (R1/R13/R3, regisseur v11: "romp opgeblazen, schouders blokkig; sjerp dikke witte rol"):
                    # romp_plat als Kamran (ronde 9), sjerp en knoop als Jalal
                    plat=dict(k_min=0.04, k_borst=0.25, vrij=0.006, plooi=0.008, oksel=True, lijf=True, lijf_vrij=0.010,
-                             schouder=dict(k=0.2, straal=0.12)),
+                             schouder=dict(k=0.10, straal=0.14, glad=8), rug=0.35, rug_plooi=2.2, rug_vrij=0.005,
+                             taille=0.004),   # ronde 12 (R1/R13: rug breed, geen taille)
                    sjerp=dict(breed=0.062, lagen=2), knoop_maat=dict(slip=(0.24, 0.19), breed=(0.042, 0.036))),
     # ronde 11 (R1/R13, regisseur v12: "Golnar bolle romp en bovenarmen"): romp_plat en nauwe mouw zoals Mahrokh
     "golnar": dict(N="Golnar", vuil=0.45, doekband=dict(breed=0.011),
@@ -79,10 +81,12 @@ PERSONEN = {
                    # ronde 9 (regisseur v10: "kalotje niet te zien"): klein en laag (4 slagen, 5,5 cm), kalotje
                    # 6 cm boven de rand, nauwelijks ingerold
                    tulband=dict(slagen=4, hoogte=0.055, bol=0.004, kantel=0.020, kap_hoog=0.060, breed=0.038,
-                                laag=0.0055, plooi=0.0020, boll=0.0032, onder=1.505, kap_rib=8, inrol=0.005),
+                                laag=0.0055, plooi=0.0020, boll=0.001, onder=1.505, kap_rib=8, inrol=0.005, schuin=0.024, lip=0.0035, tuck=0.005),
                    # ronde 9 (R1/R13, regisseur v10: "brede doos, oksel ruim"): romp strakker op het lijf, diepere
                    # trekplooien van de schouders naar de knoop
-                   plat=dict(k_min=0.04, k_borst=0.25, vrij=0.006, plooi=0.008, oksel=True, lijf=True, lijf_vrij=0.010),
+                   plat=dict(k_min=0.04, k_borst=0.25, vrij=0.006, plooi=0.008, oksel=True, lijf=True, lijf_vrij=0.010,
+                             schouder=dict(k=0.10, straal=0.14, glad=8), rug=0.35, rug_plooi=2.2, rug_vrij=0.005,
+                             taille=0.004),   # ronde 12 (R1/R13)
                    kap=(0.06, 0.045, 0.035), gordel="sjerp",
                    sjerp=dict(breed=0.065, lagen=2), knoop_maat=dict(slip=(0.24, 0.19), breed=(0.045, 0.038)),
                    pas=dict(overslag=dict(soort="kruis", diep=0.15)),
@@ -92,8 +96,9 @@ PERSONEN = {
     "salim": dict(N="Salim", basis="taro", mantel=(0.62, 0.57, 0.46), linnen=(0.22, 0.13, 0.06), doek=(0.80, 0.78, 0.72),
                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
                   # ronde 9 (R11): laag en breed (5 losse slagen, 7,8 cm), lange losse staart over de schouder
+                  stofband=0.12,                     # ronde 12 (R9: reiziger, hoge stofband)
                   tulband=dict(slagen=5, hoogte=0.078, bol=0.022, kantel=0.018, onder=1.495, laag=0.0075, breed=0.060,
-                               plooi=0.0022, staart=dict(lang=0.21, breed=0.075, hoek=0.35)), kap=(0.20, 0.11, 0.05), vuil=1.0,
+                               plooi=0.0022, staart=dict(lang=0.21, breed=0.075, hoek=0.35), schuin=0.030, boll=0.001, lip=0.004, tuck=0.006), kap=(0.20, 0.11, 0.05), vuil=1.0,
                   streep=(0.30, 0.22, 0.13), schoen=dict(soort="schoen", top=0.15, leer=(0.10, 0.045, 0.02)),
                   pas=dict(overslag=dict(soort="kruis", diep=0.16))),
     "ahmed": dict(N="Ahmed", basis="taro", mantel=(0.05, 0.15, 0.025), linnen=(0.50, 0.32, 0.04), doek=(0.82, 0.80, 0.74),
@@ -110,8 +115,11 @@ PERSONEN = {
                   # kalotje steekt boven uit (zoals de drijvers op #8/#10)
                   # ronde 9 (R11): klein en strak (5 slagen, 6,8 cm, dicht op het hoofd)
                   tulband=dict(slagen=5, hoogte=0.068, bol=0.002, kantel=0.014, kap_hoog=0.038, breed=0.040,
-                               laag=0.0045, plooi=0.0015, boll=0.0025),
+                               laag=0.0045, plooi=0.0015, boll=0.001, schuin=0.024, lip=0.0035, tuck=0.005),
                   kap=(0.40, 0.34, 0.24), vuil=0.9, gordel="sjerp",
+                  plat=dict(k_min=0.04, k_borst=0.25, vrij=0.006, plooi=0.008, oksel=True, lijf=True, lijf_vrij=0.010,
+                            schouder=dict(k=0.10, straal=0.14, glad=8), rug=0.35, rug_plooi=2.2, rug_vrij=0.005,
+                            taille=0.004),   # ronde 12 (R1/R13)
                   sjerp=dict(breed=0.062, lagen=2), knoop_maat=dict(slip=(0.22, 0.17), breed=(0.042, 0.036)),
                   pas=dict(overslag=dict(soort="kruis", diep=0.15)),
                   zoom=0.45, wijd=1.35, broek=(0.58, 0.56, 0.50), broek_wijd=0.022,
@@ -406,7 +414,7 @@ def rok(arm, body):
                 groups[f"thigh_{side}"].add([v.index], leg * sw * (1.0 - calf), "REPLACE")
                 groups[f"calf_{side}"].add([v.index], leg * sw * calf, "REPLACE")
     sol = o.modifiers.new("Dikte", "SOLIDIFY")
-    sol.thickness = 0.004
+    sol.thickness = 0.0025                            # ronde 12 (R3: "dikke rolranden aan de zoomhoeken"): 4 -> 2,5 mm
     return o
 
 
@@ -974,7 +982,9 @@ def hoofddoek(arm, face, shirt):
     return o
 
 
-DOEKBAND_Z = (1.606, 1.505)   # ronde 10: band voor net boven de haarlijn (doekrand eronder), achter lager (was 1,594/1,525)
+DOEKBAND_Z = (1.570, 1.492)   # ronde 10: band voor net boven de haarlijn (doekrand eronder), achter lager (was 1,594/1,525)
+# ronde 12 (R5/R12): de schedel eindigt op ~1,59 m; met de doek op de schedel (doek_schedel) lag de band op 1,606 boven
+# de kruin: nu voor op het voorhoofd bij de haarlijn, opzij boven het oor, achter onder het achterhoofd
 
 
 def doekband(arm, doek, z_voor=DOEKBAND_Z[0], z_achter=DOEKBAND_Z[1], breed=0.026, seg=96, borduur=False):
@@ -1131,7 +1141,7 @@ def cape_snijden(doek, zij=0.11, rug=0.15, voor=0.07, glad=4):
 
 
 def doek_open(doek, face, band=None, onder=0.004, oor=(96.0, 122.0), schouder=98.0, glad=6, k_zij=0.10,
-              rug_z=(1.32, 1.40), k_top=0.95):
+              rug_z=(1.405, 1.445), k_top=0.95):   # ronde 12: tot de nek (was 1,32/1,40: schouderbladen)
     """Ronde 10 (R5/R12, #13; regisseur v11: "vrouwendoek leest als nonnenkap"): van de gesimuleerde kap blijft alleen
     een vierkante doek óp de kruin over. Snijlijn per richting (phi = hoek vanaf voor, om de as van het hoofd): tot
     `oor[0]` graden ligt de voorrand `onder` (1 cm) onder de band (die de doek vasthoudt: voorhoofd en haarlijn vrij,
@@ -1254,6 +1264,93 @@ def doek_open(doek, face, band=None, onder=0.004, oor=(96.0, 122.0), schouder=98
     bm.free()
     print(f"DOEK open (#13): {len(fw)} vlakken weg (kap voor de oren, kin, voorpanden), {len(klein)} snippers, "
           f"rand {len(rand)} punten, {len(doek.data.vertices)} punten over")
+
+
+def doek_schedel(doek, face, zc=1.50, gap=0.008, gap_nek=0.006, helling=0.40, relief=0.18, glad=4):
+    """Ronde 12 (R5/R12, regisseur v13: "vrouwendoek van achter een hoge, rechte koker met platte top"; #14/#15: klein,
+    rond op de kruin, valt zacht tot de nek). Het gezichtsmodel eindigt op ~1,59 m (schedeltop); de gevallen kap stond
+    tot 1,655 m met rechte wanden (zijkant = breedte van het hoofd tot de hals). Nu ligt elk punt van de doek op de
+    schedel + `gap` (haar eronder): boven `zc` (achterhoofd, breedste punt) langs een straal vanuit het midden van het
+    hoofd (ronde koepel, geen platte top), eronder per richting een omhullende die vanaf het achterhoofd hoogstens
+    `helling` (m per m) naar binnen gaat (de doek valt zacht naar de nek, niet de holte in) + `gap_nek` extra.
+    Van de oude vorm blijft `relief` x de overmaat (max 6 mm) als zachte plooi; daarna licht gestreken en
+    dichtgeklapte vouwen open (_ontvouw)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import patroon
+    R = patroon.hoofdveld(face)
+    kruin = max(p.z for p in face) + 0.002
+    cx, cy = R.cx, R.cy
+    C = Vector((cx, cy, zc))
+
+    def rh(z, a):
+        return R(z, a, kruin=kruin)
+
+    def bol(d):                                       # afstand van C tot de schedel langs richting d (bisectie)
+        lo, hi = 0.0, 0.16
+        for _ in range(22):
+            m = (lo + hi) / 2
+            q = C + d * m
+            if q.z >= kruin or math.hypot(q.x - cx, q.y - cy) >= rh(q.z, math.atan2(q.y - cy, q.x - cx)):
+                hi = m
+            else:
+                lo = m
+        return hi
+
+    env_c = {}
+
+    def env(z, a):                                    # omhullende onder zc (zacht naar de nek)
+        key = (round(z / 0.0025), round(a / 0.02))
+        if key in env_c:
+            return env_c[key]
+        e, zz = rh(zc, a) + gap, zc
+        while zz - 0.0025 >= z:
+            zz -= 0.0025
+            g = gap + gap_nek * _glad((zc - zz) / 0.08)
+            e = max(rh(zz, a) + g, e - helling * 0.0025)
+        env_c[key] = e
+        return e
+
+    def doel(p):
+        if p.z >= zc:
+            d = p - C
+            if d.length < 1e-5:
+                return p.copy(), Vector((0, 0, 1))
+            d.normalize()
+            return C + d * (bol(d) + gap), d
+        a = math.atan2(p.y - cy, p.x - cx)
+        d = Vector((math.cos(a), math.sin(a), 0.0))
+        return Vector((cx, cy, p.z)) + d * env(p.z, a), d
+
+    bm = bmesh.new()
+    bm.from_mesh(doek.data)
+    som, n = 0.0, 0
+    for v in bm.verts:
+        q, d = doel(v.co)
+        over = (v.co - q).dot(d)
+        nieuw = q + d * min(0.006, max(0.0, over * relief))
+        if v.is_boundary and v.co.z > zc:             # voorrand onder de band: plat op het haar (geen opstaande rand)
+            nieuw = q - d * gap * 0.4
+        som += (v.co - nieuw).length
+        n += 1
+        v.co = nieuw
+    for _ in range(glad):                             # licht strijken, nooit dichter dan schedel + 0,7 x gap
+        nieuw = {}
+        for v in bm.verts:
+            b = [e.other_vert(v).co for e in v.link_edges if (e.is_boundary or not v.is_boundary)]
+            if len(b) >= 2:
+                nieuw[v] = v.co.lerp(sum(b, Vector()) / len(b), 0.5)
+        for v, q in nieuw.items():
+            t, d = doel(q)
+            diep = (q - (t - d * gap * 0.3)).dot(d)
+            if diep < 0:
+                q = q - d * diep
+            v.co = q
+    nv = _ontvouw(bm)
+    bm.to_mesh(doek.data)
+    bm.free()
+    zs = [v.co.z for v in doek.data.vertices]
+    print(f"DOEK schedel (#14): {n} punten gem. {som / max(n, 1) * 1000:.1f} mm verplaatst, schedeltop {kruin:.3f}, "
+          f"doek z {min(zs):.3f}..{max(zs):.3f}, knikvlakken {nv}")
 
 
 def cape_aanleggen(doek, mantel, vrij=0.012, k=0.35, z_hals=1.40):
@@ -1558,12 +1655,16 @@ def _rijen_mesh(naam, rijen, gesloten=False, arm=None, buiten=None):
     return o
 
 
-def hemd(arm, botser, tuniek, vorm, assen, mouw_eind, z_v, uit=0.003):
+def hemd(arm, botser, tuniek, vorm, assen, mouw_eind, z_v, uit=0.003, lijf=None, boord=(0.040, 0.012)):
     """Ronde 7 (R4, moodboard #1/#8): zichtbare hemdlaag onder de mantel: staande boord om de hals, een bef die de
     V van de overslag vult (tot z_v - 4 cm, onder de mantel) en manchetten die 3-4 cm onder de mouw uitkomen.
-    Vormen via stralen vanuit de as op het botslichaam (romp/hals/arm), `uit` erbuiten. Vrouwenmaat."""
+    Vormen via stralen vanuit de as op het botslichaam (romp/hals/arm), `uit` erbuiten. Vrouwenmaat.
+    Ronde 12 (R3, regisseur v13: "hemdkraag dik blok"): de boord is `boord[0]` hoog (was 6,5 cm) en reikt `boord[1]`
+    boven de achterhals van de mantel; met `lijf` ligt het bovenste deel 3 mm om de hals zelf (niet om het ruime
+    botslichaam), onderaan loopt hij uit naar het botslichaam (blijft onder de mantel): een dunne staande band."""
     from mathutils.bvhtree import BVHTree
     bvh = BVHTree.FromObject(botser, bpy.context.evaluated_depsgraph_get())
+    bvh_l = BVHTree.FromObject(lijf, bpy.context.evaluated_depsgraph_get()) if lijf is not None else None
     achter = [v.co for v in tuniek.data.vertices if abs(v.co.x) < 0.025 and v.co.y > 0]
     z_hals = max(q.z for q in achter)                 # achterhals van de mantel
     delen = []
@@ -1575,7 +1676,7 @@ def hemd(arm, botser, tuniek, vorm, assen, mouw_eind, z_v, uit=0.003):
     seg = 48
     rijen = []
     for j in range(6):
-        z = z_hals - 0.045 + 0.065 * j / 5
+        z = z_hals + boord[1] - boord[0] + boord[0] * j / 5
         cy = 0.025 * min(1.0, max(0.0, (z - 1.28) / 0.22))
         o_ = Vector((0.0, cy, z))
         rij = []
@@ -1583,7 +1684,15 @@ def hemd(arm, botser, tuniek, vorm, assen, mouw_eind, z_v, uit=0.003):
             a = 2 * math.pi * i / seg
             d = Vector((math.cos(a), math.sin(a), 0.0))
             q = raak(o_, d)
-            rij.append((q if q else o_ + d * 0.06) + d * (uit - 0.0012 + 0.005 * j / 5))   # onderrand onder de bef
+            q = (q if q else o_ + d * 0.06) + d * (uit - 0.0012 + 0.002 * j / 5)   # onderrand onder de bef
+            if bvh_l is not None:                     # ronde 12: bovenkant om de hals (dun), onderaan naar de botser
+                ql, _, _, _ = bvh_l.ray_cast(o_, d, 0.4)
+                if ql is not None:
+                    ql = ql + d * 0.003
+                    w = _glad((z - (z_hals - 0.012)) / 0.016)
+                    if (ql - o_).dot(d) < (q - o_).dot(d):
+                        q = q.lerp(ql, w)
+            rij.append(q)
         rijen.append(rij)
     delen.append(_rijen_mesh("Boord", rijen, gesloten=True, buiten=Vector((0, 0.01, z_hals))))
     # bef: voorkant van de romp, van onder de V tot onder de boord
@@ -1683,7 +1792,8 @@ def mouw_taps(o, assen, botser, maat, vrij=0.007):
 
 
 def romp_plat(o, botser, vrij=0.010, k_min=0.15, zones=(0.86, 0.90, 1.05, 1.20, 1.30), k_borst=0.6,
-              plooi=0.0045, glad=6, oksel=False, lijf=None, lijf_vrij=0.014, rug=1.0, rug_plooi=0.7, rug_vrij=None):
+              plooi=0.0045, glad=6, oksel=False, lijf=None, lijf_vrij=0.014, rug=1.0, rug_plooi=0.7, rug_vrij=None,
+              taille=None):
     """Ronde 8 (R1/R2/R13, regisseur v09: "romp bloest boven de sjerp, bulten op de borst"): ná de simulatie de
     romp (voor- en achterpand, geen mouwen) boven de sjerp plat op het lichaam leggen, zoals mouw_taps de mouwen.
     Per punt: straal vanaf de romp-as tot het botslichaam (r_b); wat verder uitsteekt dan r_b + `vrij` houdt alleen
@@ -1693,7 +1803,9 @@ def romp_plat(o, botser, vrij=0.010, k_min=0.15, zones=(0.86, 0.90, 1.05, 1.20, 
     (voor) en naar het midden van de rug (achter): smalle ruggen, brede dalen, uitlopend bij sjerp en schouder.
     Ronde 11 (regisseur v12: "ruggen Yadgar/Jalal breed en blokvormig, ruggen glad"): achter (achter de as) geldt
     k x `rug` en `rug_vrij` (i.p.v. `vrij`), tot de schouderbladen (zones[4]); rugplooien
-    `rug_plooi` x `plooi` (was vast 0,7)."""
+    `rug_plooi` x `plooi` (was vast 0,7).
+    Ronde 12 (regisseur v13: "geen taille boven de sjerp"): met `taille` (m) geldt opzij (zijnaad, |richting x| > 0,5)
+    tussen zones[1] en zones[2] + 4 cm lichaam + `taille` i.p.v. `lijf_vrij` (zacht uitlopend naar boven)."""
     from mathutils.bvhtree import BVHTree
     bvh = BVHTree.FromObject(botser, bpy.context.evaluated_depsgraph_get())
     # ronde 9 (Kamran/Hovsep "brede doos"): het botslichaam komt uit Taro's ruime hoodie (opzij breed); met `lijf`
@@ -1753,9 +1865,12 @@ def romp_plat(o, botser, vrij=0.010, k_min=0.15, zones=(0.86, 0.90, 1.05, 1.20, 
             continue
         rb = (loc - c).dot(d) + (rug_vrij if achter and rug_vrij is not None else vrij)
         if bvh_l is not None:
+            lv = lijf_vrij
+            if taille is not None:                    # ronde 12: taille opzij
+                lv += (taille - lijf_vrij) * _glad((abs(d.x) - 0.5) / 0.3) * (1.0 - _glad((p.z - z2 - 0.04) / 0.10))
             loc2, _, _, _ = bvh_l.ray_cast(c, d, 0.5)
-            if loc2 is not None and (loc2 - c).dot(d) + lijf_vrij < rb:
-                rb = (loc2 - c).dot(d) + lijf_vrij
+            if loc2 is not None and (loc2 - c).dot(d) + lv < rb:
+                rb = (loc2 - c).dot(d) + lv
                 n_l += 1
         if r > rb:
             nieuw = rb + (r - rb) * k
@@ -1938,7 +2053,8 @@ def sleutelbos(arm, body, rok):
 
 def tulband_wikkel(arm, face, slagen=6, hoogte=0.11, breed=0.062, onder=1.50, opzij=0.012, achter=0.016,
                    kantel=0.016, bol=0.008, laag=0.0055, boll=0.0028, plooi=0.0012, ruimte=0.011, kap_hoog=0.026,
-                   kap_rib=0, kap_punt=0.0, inrol=0.013, staart=None, seg=200, dwars=15, groef=0.0040, kruis=1.5):
+                   kap_rib=0, kap_punt=0.0, inrol=0.013, staart=None, seg=200, dwars=15, groef=0.0040, kruis=1.5,
+                   schuin=0.0, lip=0.0025, tuck=0.004):
     """Tulband met echte wikkelslagen (ronde 5, R5; vervangt `tulband` van v03, die in het spel een gebreide muts
     leek: ringen met rollen in de straal, zonder slagen of stofranden). Eén lange doek (lint) die `slagen` keer om een kalotje (muts) gewonden is, als spiraal: elke slag
     `laag` verder naar buiten (ligt óp de vorige) en hoger, zodat de onderrand van elke slag als dunne stofrand over
@@ -1950,6 +2066,11 @@ def tulband_wikkel(arm, face, slagen=6, hoogte=0.11, breed=0.062, onder=1.50, op
     Ronde 11 (R5, regisseur v12: "tulbanden lezen op 2,6 m als gladde witte rollen"): elke slag krijgt een rond
     profiel met naar binnen gerolde randen (`groef` m: tussen twee slagen een schaduwgroef van enkele mm; dwars 15
     punten i.p.v. 9) en kantelt `kruis` x sterker (schuine banden die elkaar voor duidelijk kruisen).
+    Ronde 12 (R5, regisseur v13: "Kamran, Jalal, Salim, Yadgar nog gladde rollen, ook van achter"): met `schuin` (m)
+    kantelt elke slag om en om naar links/rechts (z + schuin x cos(a), teken wisselt per slag; de wissel valt achter,
+    waar cos(a) = 0): opeenvolgende slagen kruisen elkaar voor én achter als een X, opzij liggen ze uit elkaar. Profiel
+    als dakpannen i.p.v. ronde rollen: geen groef, de onderrand staat `lip` naar buiten (dunne stofrand met schaduw),
+    de bovenhelft gaat `tuck` naar binnen onder de volgende slag.
     Vorm van het hoofd uit patroon.hoofdveld (vrouwenmaat). Onderrand: voor `onder`, opzij `opzij` hoger (boven de
     oren), achter `achter` lager. Gewicht head; vlakattribuut "kap" (1 = kalotje)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1980,7 +2101,8 @@ def tulband_wikkel(arm, face, slagen=6, hoogte=0.11, breed=0.062, onder=1.50, op
         env = max(0.0, min(1.0, n_slag / 0.8, (slagen - 0.5 - n_slag) / 2.0))
         rol = min(1.0, max(0.0, (n_slag - (slagen - 2.0)) / 0.8))   # bovenste slag rolt over de rand naar binnen
         richting = -math.pi / 2 + 0.95 * math.cos(phi / 2 + 0.3)
-        zc = z_onder(a) + breed / 2 + stijg * min(n_slag, slagen - 1) + kantel * env * math.cos(a - richting)             + rol * 0.45 * breed
+        tilt = (schuin * env * math.cos(a) * (1 if int(math.floor(n_slag)) % 2 == 0 else -1)) if schuin else             kantel * env * math.cos(a - richting)
+        zc = z_onder(a) + breed / 2 + stijg * min(n_slag, slagen - 1) + tilt             + rol * 0.45 * breed
         w = breed / 2 * (1 + 0.10 * math.sin(1.3 * phi + 0.5) + 0.05 * math.sin(3.1 * phi))
         # begin en einde smal (ingestopt)
         beg = min(1.0, (phi - phi0) / 0.6)
@@ -1992,11 +2114,17 @@ def tulband_wikkel(arm, face, slagen=6, hoogte=0.11, breed=0.062, onder=1.50, op
         z -= rol * 0.75 * w * su * su
         ztop = z_onder(a) + hoogte + 0.004            # bovenrand zacht begrensd: geen punten boven de kruin
         z = ztop - 0.006 * math.log1p(math.exp((ztop - z) / 0.006)) if z > ztop - 0.03 else z
+        if schuin:                                    # ronde 12: zachte bodem (niet over de oren)
+            zb_ = z_onder(a) - 0.003
+            z = zb_ + 0.005 * math.log1p(math.exp((z - zb_) / 0.005)) if z < zb_ + 0.03 else z
         hz = (z - z_onder(a)) / max(0.03, hoogte)
         dr = laag * n_slag + bol * math.sin(math.pi * min(1.0, max(0.0, hz)))
         dr += boll * (1 - s * s) + plooi * (1 - s * s) ** 0.5 * math.sin(math.pi * (1.7 * s + 0.6 * math.sin(0.8 * phi + 1.1)))
         dr -= rol * inrol * su ** 1.5
-        dr -= groef * max(0.0, (abs(s) - 0.5) / 0.5) ** 2 * (1.0 - 0.6 * rol)   # ronde 11: randen naar binnen (groef)
+        if schuin:                                    # ronde 12: dakpan: onderrand naar buiten, bovenhelft eronder
+            dr += lip * (1.0 - _glad((s + 1.0) / 0.3)) - tuck * _glad((s - 0.1) / 0.9) * (1.0 - 0.7 * rol)
+        else:
+            dr -= groef * max(0.0, (abs(s) - 0.5) / 0.5) ** 2 * (1.0 - 0.6 * rol)   # ronde 11: randen naar binnen (groef)
         dr -= laag * 1.3 * (1.0 - eind) ** 1.5 + laag * 0.8 * (1.0 - beg) ** 1.5   # einde duikt onder de vorige slag
         r = r_basis(z, a) + dr
         return Vector((cx + r * math.cos(a), cy + r * math.sin(a), z))
@@ -3162,6 +3290,21 @@ def slijtage(o, soort, arm, vuil=None):
     # ronde 9: alleen de onderste zoom (rok/jas, < 0,45 H), geen mouwranden of sjerpeinden: één doorlopende band
     zoom = [v.co.copy() for v in bm.verts if soort == "kleding" and v.co.z < 0.45 * H and v.normal.z < -0.30
             and is_rand(v)]                           # ronde 11: normaal duidelijk omlaag (was -0,05)
+    if soort == "kleding":                            # ronde 12 (R9, regisseur v13: "Salim schoon aan de zoom"): per
+        jas = {i for i, m in enumerate(me.materials) if m and m.name.endswith(("_Mantel", "_Streep", "_Borduur"))}
+        laagst = {}                                   # 5 graden ook het laagste punt van de mantelstof: de band loopt
+        for f in bm.faces:                            # altijd helemaal rond (geen gaten waar de rand niet herkend werd)
+            if f.material_index not in jas:
+                continue
+            for v in f.verts:
+                if v.co.z < 0.45 * H:
+                    k = int((math.atan2(v.co.y, v.co.x) + math.pi) / (2 * math.pi) * 72) % 72
+                    if k not in laagst or v.co.z < laagst[k].z:
+                        laagst[k] = v.co.copy()
+        extra_z = []
+        for k, q in laagst.items():                   # plus een kort kettinkje langs de rand (kd0 telt buren)
+            extra_z += [q + Vector((0, 0, 0.002 * i)) for i in range(6)]
+        zoom += extra_z
     bm.free()
     if zoom:                                          # ronde 11: losse "randpunten" (plooiknikken) weg: een echte
         kd0 = KDTree(len(zoom))                       # zoom is een ketting (>= 5 buren binnen 3 cm)
@@ -3185,13 +3328,15 @@ def slijtage(o, soort, arm, vuil=None):
         if soort == "schoen":
             # ronde 9 (R9, regisseur v10: "laarzen schoon"): doorlopend stof op neus, hiel en het onderste deel van de
             # schacht (tot ~10 cm vol, uitlopend tot 16 cm), zool helemaal; daarboven nog een zweem
-            zool = math.exp(-(p.z - ZOOL_Z) / 0.03)
-            neus = _glad((-0.09 - p.y) / 0.05)
-            hiel = _glad((p.y - 0.035) / 0.04) * (1.0 - _glad((p.z - 0.07) / 0.05))
-            schacht = 0.85 * (1.0 - _glad((p.z - 0.10 - 0.015 * noise.noise(p * 5.0)) / 0.06))
-            stof = max(zool, neus, hiel, schacht, 0.35)
+            # ronde 12 (R9, regisseur v13: "vlek leest als verf"): één zachte gradient van de zool omhoog (geen
+            # plateau's of randen), neus iets meer; lage ruis voor ongelijkheid, geen fijne vlekken
+            h = max(0.0, p.z - ZOOL_Z)
+            g = 0.25 + 0.75 * math.exp(-h / 0.085)
+            neus = 0.20 * _glad((-0.06 - p.y) / 0.10) * math.exp(-h / 0.12)
+            stof = min(1.0, g + neus) * (0.90 + 0.10 * noise.noise(p * 3.0))
             verbl = 0.25 * max(0.0, n.z)
             stof = stof * vz / max(vuil, 1e-3)            # ronde 10: stof op 1 m leesbaar (minstens vz)
+            ruis = 0.95                                   # ronde 12: geen fijne ruis op schoenen
         elif soort == "hoofd":
             stof = 0.10 + (0.45 * math.exp(-(p.z - zmin) / 0.02) if vuil > 0.5 else 0.0)   # zweet/stof onderrand
             verbl = 0.8 * max(0.0, n.z) ** 1.5
@@ -3212,7 +3357,7 @@ def slijtage(o, soort, arm, vuil=None):
                 # zonder ruis, vol tot 8 cm, zacht uitlopend tot ~12 cm (rand golft alleen laagfrequent), sterkte
                 # minstens 0,85 (Ahmed < 0,2 blijft licht); op 10 m één effen band, geen vlekken
                 if vuil >= 0.2:
-                    zb = (1.0 - _glad((d - 0.08 - 0.012 * noise.noise(p * 2.5)) / 0.045))                         * (0.90 + 0.10 * math.exp(-d / 0.03)) * max(vz, 0.85)
+                    zb = (1.0 - _glad((d - P.get("stofband", 0.08) - 0.012 * noise.noise(p * 2.5)) / 0.045))                         * (0.90 + 0.10 * math.exp(-d / 0.03)) * max(vz, 0.85)
             grond = math.exp(-max(0.0, p.z) / 0.30)
             kn = 0.0
             if n.y < -0.1:                                                          # voorkant (voor = -y)
@@ -3432,7 +3577,8 @@ def main():
             kaart = patroon.uv_kaart(boven)
             pv = OL["P"] if OL["soort"] == "kruis" else OL["PL"]
             z_v = kaart(*pv)[0].z
-            hemd_o = hemd(arm, botser, boven, vorm, assen, 0.10 + extra["maat"]["mouw_lengte"], z_v)
+            hemd_o = hemd(arm, botser, boven, vorm, assen, 0.10 + extra["maat"]["mouw_lengte"], z_v,
+                          lijf=meshes["f_med_nrw_body"])
         patroon.mahrokh_borduur(boven, patroon.maat_mahrokh_b())
         if P.get("bont"):                             # ronde 3 (Ahmed): bontrand = mouwband van het patroon, opgebold
             bont_rand(boven, P.get("bont_dik", 0.011))
@@ -3504,6 +3650,8 @@ def main():
         kruin_glad(doek, gezicht)                     # ronde 7: geen frommel boven het voorhoofd (kruinnaad)
         if "--geen_open" not in _A:                   # ronde 10: geen kap meer, doek op de kruin (#13)
             doek_open(doek, gezicht, P.get("doekband"), **P.get("open", {}))
+        if "--geen_schedel" not in _A:                # ronde 12: doek op de schedel, rond, zacht naar de nek (#14)
+            doek_schedel(doek, gezicht, **P.get("schedel", {}))
         doek_gewichten(doek)
         cape_op_mantel(doek, boven)                   # ronde 5: cape volgt de mantel (gaten bij de schouders)
         doek.modifiers.new("Dikte", "SOLIDIFY").thickness = 0.0012   # ronde 5: dun linnen (was 3 mm: "dikke capuchon")
@@ -3547,10 +3695,24 @@ def main():
     for o in (boven, onder, band, doek) + ((lijf,) if lijf else ()) + ((broek_o,) if broek_o else ()):
         bpy.context.view_layer.objects.active = o
         o.select_set(True)
+        n0 = len(o.data.polygons)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
+        if o in (boven, onder, lijf):                 # ronde 12 (R3): randvlakken van de dikte vlak belicht: een
+            for poly in o.data.polygons[2 * n0:]:     # scherpe dunne stofrand i.p.v. een ronde rolrand
+                poly.use_smooth = False
     if broek_o:                                       # ronde 6 (looptest): broek onder de rok volgt de rok
         broek_onder_rok(broek_o, onder)
+        if band_z:                                    # ronde 12 (R9, regisseur v13: "donkere vlekken op de sjerp
+            zc_ = band_z[0] - 0.03                    # Kamran/Jalal" = broekband door de sjerp): broek eindigt 3 cm
+            bm = bmesh.new()                          # onder de sjerp (de rok/tuniek dekt de heup)
+            bm.from_mesh(broek_o.data)
+            weg = [f for f in bm.faces if min(v.co.z for v in f.verts) > zc_]
+            bmesh.ops.delete(bm, geom=weg, context="FACES")
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+            bm.to_mesh(broek_o.data)
+            bm.free()
+            print(f"BROEK tot {zc_:.3f} m: {len(weg)} vlakken weg (onder de sjerp)")
     randen = (mouwranden(arm, boven) + [voorband(arm, boven)]) if P["randen"] and not PATROON else []
     materiaal([boven, onder], f"MI_{N}_Mantel", P["mantel"])
     bor = mat(f"MI_{N}_Borduur", (0.5, 0.35, 0.08))
