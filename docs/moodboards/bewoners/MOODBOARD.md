@@ -42,9 +42,9 @@ Status: **versie 2, 2026-12-04** — aangevuld met werkvolk, Armeense kleding en
 | Golnar | mantel met lijfje, hemd, doek op de kruin met band (#1, #13) |
 | Yadgar | lange reismantel met overslag, sjerp, tulband om kalotje (#1, #2, #3) |
 | Hovsep | Armeense jas (chukha) met riem, nauwe broek, platte muts/kalotje (arakhchi), laarzen (#11, #12) |
-| Kamran | werkkleding drijver/knecht: korte mantel of hemd met gordel, wijde broek, eenvoudige muts (#8-10) |
+| Kamran | werkkleding drijver/knecht: korte nauwe jas met overslag tot de knie, doekgordel, broek eronder zichtbaar, kleine tulband om een kalotje (#8, #10) |
 | Salim | gestreepte reismantel, reisdoek, tulband (#1, #3) |
-| Ahmed | zijden kaftan met overslag, bontrand, sjerp, hoge tulband om rood kalotje, gele laarsjes (#1, #4, #5) |
+| Ahmed | zijden kaftan met overslag en patroon, mouwrand van contrasterende zijde (bontrand geschrapt: geen bron, regisseur v09), sjerp, hoge tulband om rood kalotje, gele laarsjes (#1, #4, #5) |
 | Jalal | eenvoudige tuniek met touwgordel, wijde broek, kleine tulband (#8-10) |
 
 ## Vaste bewijsfoto's (voor elke beoordeling)
