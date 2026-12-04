@@ -23,7 +23,11 @@ OUT = REPO / "Art/Export/Kleding"
 # bewoners v02 (2026-12-03): zelfde gereedschap voor meer vrouwen op het Ada-lichaam; kies met -- --wie <naam>
 PERSONEN = {
     # ronde 9: lint om de doek (#13, vierkante doek op de kruin met band), slot Borduur
-    "mahrokh": dict(N="Mahrokh", vuil=0.35, doekband=dict(borduur=True), mantel=(0.10, 0.012, 0.010), linnen=(0.78, 0.75, 0.66), doek=None,
+    # ronde 10 (R5/R12, regisseur v11: "vrouwendoek leest als nonnenkap"): doek_open (geen kap), lint smaller (1,6 cm);
+    # (R3) sjerp plat en smaller zoals de mannen (7,5 -> 6 cm, kleinere knoop); (R1/R13) romp_plat ook voor Mahrokh
+    "mahrokh": dict(N="Mahrokh", vuil=0.35, doekband=dict(borduur=True, breed=0.016),
+                    sjerp=dict(breed=0.060, lagen=2), knoop_maat=dict(slip=(0.24, 0.19), breed=(0.042, 0.036)),
+                    plat=dict(k_min=0.10, k_borst=0.45, vrij=0.008, plooi=0.006, oksel=True, lijf=True, lijf_vrij=0.012), mantel=(0.10, 0.012, 0.010), linnen=(0.78, 0.75, 0.66), doek=None,
                     borduur=True, randen=True, knoop=True, sleutels=True, lijfje=None,
                     # ronde 8 (R13, regisseur v09: "ballonmouw"): mouw 44 -> 37 cm, taps naar 27 cm, vanaf 20 %
                     # (proef: mouw 37 cm in het patroon liet de mouw in de simulatie instorten, rek 466 %; nu ná de
@@ -36,7 +40,12 @@ PERSONEN = {
                    # ronde 9 (R11: "vijf mannen dezelfde witte rol"): Yadgar middelmaat, zoals hij was
                    tulband=dict(slagen=6, hoogte=0.095, bol=0.012, kantel=0.020, kap_hoog=0.035), kap=(0.03, 0.04, 0.09),
                    vuil=0.6, schoen=dict(soort="schoen", top=0.15, leer=(0.03, 0.02, 0.015)),
-                   pas=dict(overslag=dict(soort="kruis", diep=0.17))),
+                   pas=dict(overslag=dict(soort="kruis", diep=0.17)),
+                   # ronde 10 (R1/R13/R3, regisseur v11: "romp opgeblazen, schouders blokkig; sjerp dikke witte rol"):
+                   # romp_plat als Kamran (ronde 9), sjerp en knoop als Jalal
+                   plat=dict(k_min=0.04, k_borst=0.25, vrij=0.006, plooi=0.008, oksel=True, lijf=True, lijf_vrij=0.010,
+                             schouder=dict(k=0.2, straal=0.12)),
+                   sjerp=dict(breed=0.062, lagen=2), knoop_maat=dict(slip=(0.24, 0.19), breed=(0.042, 0.036))),
     "golnar": dict(N="Golnar", vuil=0.45, doekband=dict(), mantel=(0.025, 0.035, 0.11), linnen=(0.42, 0.26, 0.06), doek=(0.66, 0.60, 0.48),
                    borduur=False, randen=False, knoop=True, sleutels=False, lijfje=(0.40, 0.25, 0.05)),
     # ronde 3 (2026-12-04): de vijf andere mannen (Taro, --stof --patroon), keuzes uit docs/lookdev/bewoners_versies.
@@ -395,6 +404,58 @@ def rok(arm, body):
     sol = o.modifiers.new("Dikte", "SOLIDIFY")
     sol.thickness = 0.004
     return o
+
+
+def zoom_fijn(o, hoogte=0.20, glad=3, seg=120):
+    """Ronde 10 (R2/R9, regisseur v11: "trapjes/blokken op Hovseps zoom, lichtzigzag op Golnars zoom; op 1 m geen
+    stof"): de gevallen rok heeft aan de zoom vakjes van ~2,5 cm breed (120 kolommen om een wijde zoom): plooien van
+    één vakje gaven trapjes en een grove stofband. Na de simulatie: onderste `hoogte` Taubin-gestreken (zoomrand langs
+    zichzelf), dan één keer onderverdeeld (vakjes ~1,2 cm, glad) en nog eens licht gestreken. Vlakgegevens van de rok
+    (borduurband, voorband, kolom voor strepen) gaan mee via het oorspronkelijke vlaknummer."""
+    me = o.data
+    band, voor = set(o.get("band_vlakken", [])), set(o.get("voor_vlakken", []))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lay = bm.faces.layers.int.new("rok_i")
+    for f in bm.faces:
+        f[lay] = f.index
+    zmin = min(v.co.z for v in bm.verts)
+    zt = zmin + hoogte
+
+    def strijk(keer, lam_=(0.5, -0.53)):
+        w = {v: 1.0 - _glad((v.co.z - zmin - 0.6 * hoogte) / (0.4 * hoogte)) for v in bm.verts if v.co.z < zt}
+        for _ in range(keer):
+            for lam in lam_:
+                nieuw = {}
+                for v, f in w.items():
+                    nb = [e.other_vert(v).co for e in v.link_edges if (e.is_boundary or not v.is_boundary)]
+                    if len(nb) >= 2:
+                        nieuw[v] = v.co + (sum(nb, Vector()) / len(nb) - v.co) * lam * f
+                for v, q in nieuw.items():
+                    v.co = q
+    strijk(glad)
+    bm.normal_update()
+    ribben = [e for e in bm.edges if e.verts[0].co.z < zt and e.verts[1].co.z < zt]
+    bmesh.ops.subdivide_edges(bm, edges=ribben, cuts=1, use_grid_fill=True, smooth=0.6)
+    strijk(1)
+    bm.faces.ensure_lookup_table()
+    nb_, nv_, kol = [], [], []
+    for f in bm.faces:
+        i = f[lay]
+        if i in band:
+            nb_.append(f.index)
+        if i in voor:
+            nv_.append(f.index)
+        kol.append(i % seg)
+        f.smooth = True
+    bm.faces.layers.int.remove(lay)
+    n0 = len(me.polygons)
+    bm.to_mesh(me)
+    bm.free()
+    o["band_vlakken"], o["voor_vlakken"], o["kolom"] = nb_, nv_, kol
+    o["n_vlakken"] = len(me.polygons)
+    print(f"ZOOM fijn: onderste {hoogte * 100:.0f} cm gestreken en onderverdeeld, vlakken {n0} -> {len(me.polygons)}, "
+          f"{len(me.vertices)} punten")
 
 
 def ring_mesh(naam, arm, rings, seg, straal, smooth=True):
@@ -789,7 +850,10 @@ def hoofddoek(arm, face, shirt):
     return o
 
 
-def doekband(arm, doek, z_voor=1.594, z_achter=1.525, breed=0.026, seg=96, borduur=False):
+DOEKBAND_Z = (1.606, 1.505)   # ronde 10: band voor net boven de haarlijn (doekrand eronder), achter lager (was 1,594/1,525)
+
+
+def doekband(arm, doek, z_voor=DOEKBAND_Z[0], z_achter=DOEKBAND_Z[1], breed=0.026, seg=96, borduur=False):
     """Band (lint) om de hoofddoek (ronde 5, Golnar: "hoofddoek met band"): houdt de doek op de kruin vast en breekt
     de capuchonvorm. Ring schuin om het hoofd (voor hoog, boven de gezichtsopening; achter lager), per richting op de
     gevallen doek (per hoogte het eerste raakpunt van buiten + 2,8 mm), licht bol. Vrouwenmaat, gewicht head."""
@@ -940,6 +1004,120 @@ def cape_snijden(doek, zij=0.11, rug=0.15, voor=0.07, glad=4):
     bm.free()
     print(f"CAPE gesneden: {len(fw)} vlakken weg (opzij {zij * 100:.0f} cm, achter {(zij + rug) * 100:.0f} cm, "
           f"voor {(zij + voor) * 100:.0f} cm)")
+
+
+def doek_open(doek, face, band=None, onder=0.004, oor=(96.0, 122.0), schouder=98.0, glad=6, k_zij=0.35):
+    """Ronde 10 (R5/R12, #13; regisseur v11: "vrouwendoek leest als nonnenkap"): van de gesimuleerde kap blijft alleen
+    een vierkante doek óp de kruin over. Snijlijn per richting (phi = hoek vanaf voor, om de as van het hoofd): tot
+    `oor[0]` graden ligt de voorrand `onder` (1 cm) onder de band (die de doek vasthoudt: voorhoofd en haarlijn vrij,
+    ook de slapen); van `oor[0]` tot `oor[1]` zakt de rand achter het oor langs naar de hals; onder de hals (cape)
+    blijft alleen wat verder dan `schouder` graden van voor ligt (de doek valt over de achterkant van de schouders en
+    de rug, geen kraag/voorpanden). Wangen, kin en hals vrij. Daarna de nieuwe rand langs zichzelf gestreken (dunne
+    rand zonder trapjes) en losse snippers weg."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import patroon
+    R = patroon.hoofdveld(face)
+    b = dict(dict(z_voor=DOEKBAND_Z[0], z_achter=DOEKBAND_Z[1], breed=0.026), **(band or {}))
+    b.pop("borduur", None)
+
+    def z_band(a):                                    # zelfde helling als doekband (a: voor = -pi/2)
+        return b["z_voor"] + (b["z_achter"] - b["z_voor"]) * (1 + math.sin(a)) / 2
+
+    def houden(p):
+        a = math.atan2(p.y - R.cy, p.x - R.cx)
+        phi = math.degrees(abs((a + math.pi / 2 + math.pi) % (2 * math.pi) - math.pi))   # 0 voor, 180 achter
+        if p.z < 1.42 and phi > schouder + 30.0 * _glad((p.z - 1.36) / 0.06):
+            return True                               # cape: achterkant schouders en rug
+        a0 = math.radians(min(phi, oor[0])) - math.pi / 2
+        zc = z_band(a0) - b["breed"] / 2 - onder
+        zc -= 0.35 * _glad((phi - oor[0]) / (oor[1] - oor[0]))
+        return p.z > zc
+    bm = bmesh.new()
+    bm.from_mesh(doek.data)
+    weg = {v for v in bm.verts if not houden(v.co)}
+    fw = [f for f in bm.faces if sum(v in weg for v in f.verts) >= 2]
+    bmesh.ops.delete(bm, geom=fw, context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    # losse snippers (eilanden < 40 vlakken) weg
+    bm.faces.ensure_lookup_table()
+    gezien, klein = set(), []
+    for f0 in bm.faces:
+        if f0 in gezien:
+            continue
+        stapel, eiland = [f0], []
+        gezien.add(f0)
+        while stapel:
+            f = stapel.pop()
+            eiland.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g not in gezien:
+                        gezien.add(g)
+                        stapel.append(g)
+        if len(eiland) < 40:
+            klein += eiland
+    if klein:
+        bmesh.ops.delete(bm, geom=klein, context="FACES")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    rand = [v for v in bm.verts if v.is_boundary]
+    for _ in range(glad):                             # rand langs zichzelf strijken (snijlijn zonder trapjes)
+        nieuw = {}
+        for v in rand:
+            nb = [e.other_vert(v).co for e in v.link_edges if e.is_boundary]
+            if len(nb) == 2:
+                nieuw[v] = v.co * 0.5 + (nb[0] + nb[1]) * 0.25
+        for v, q in nieuw.items():
+            v.co = q
+    # zijpanden achter de oren niet als tent van het hoofd af: wat verder dan hoofd + 8 mm uitsteekt (straal vanaf de
+    # as; onder het oor valt de doek recht omlaag vanaf de breedte van het hoofd) houdt `k_zij` van die overmaat
+    n_zij = 0
+    for v in bm.verts:
+        w = _glad((v.co.z - 1.37) / 0.05) * (1.0 - _glad((v.co.z - 1.57) / 0.04))
+        if w <= 0.0:
+            continue
+        a = math.atan2(v.co.y - R.cy, v.co.x - R.cx)
+        r = math.hypot(v.co.x - R.cx, v.co.y - R.cy)
+        rt = R(min(max(v.co.z, 1.48), 1.56), a) + 0.008
+        if r > rt:
+            nieuw = rt + (r - rt) * (1.0 - w * (1.0 - k_zij))
+            f = nieuw / r
+            v.co.x, v.co.y = R.cx + (v.co.x - R.cx) * f, R.cy + (v.co.y - R.cy) * f
+            n_zij += 1
+    # boven de band: geen hoge doos/kam op het hoofd; de doek ligt op de kruin (overmaat x 0,4, top omlaag)
+    for v in bm.verts:
+        if v.co.z < 1.56:
+            continue
+        w = _glad((v.co.z - 1.56) / 0.03)
+        a = math.atan2(v.co.y - R.cy, v.co.x - R.cx)
+        r = math.hypot(v.co.x - R.cx, v.co.y - R.cy)
+        rt = R(min(v.co.z, 1.64), a, kruin=1.645) + 0.008
+        if r > rt:
+            f = (rt + (r - rt) * (1.0 - 0.6 * w)) / r
+            v.co.x, v.co.y = R.cx + (v.co.x - R.cx) * f, R.cy + (v.co.y - R.cy) * f
+        if v.co.z > 1.652:
+            v.co.z = 1.652 + (v.co.z - 1.652) * 0.4
+    for _ in range(3):                                # licht nastrijken (geen knik bij de overgang)
+        nieuw = {}
+        for v in bm.verts:
+            if v.co.z > 1.36 and not v.is_boundary:
+                b_ = [e.other_vert(v).co for e in v.link_edges]
+                nieuw[v] = v.co.lerp(sum(b_, Vector()) / len(b_), 0.4)
+        for v, q in nieuw.items():
+            v.co = q
+    print(f"DOEK zij: {n_zij} punten naar het hoofd ({k_zij:.2f} van de overmaat)")
+    # rand niet tegen de huid: minstens 4 mm buiten het hoofd (boven de hals)
+    for v in rand:
+        if v.co.z > 1.45:
+            a = math.atan2(v.co.y - R.cy, v.co.x - R.cx)
+            r = math.hypot(v.co.x - R.cx, v.co.y - R.cy)
+            rmin = R(min(v.co.z, 1.56), a) + 0.004
+            if r < rmin:
+                k = rmin / max(r, 1e-6)
+                v.co.x, v.co.y = R.cx + (v.co.x - R.cx) * k, R.cy + (v.co.y - R.cy) * k
+    bm.to_mesh(doek.data)
+    bm.free()
+    print(f"DOEK open (#13): {len(fw)} vlakken weg (kap voor de oren, kin, voorpanden), {len(klein)} snippers, "
+          f"rand {len(rand)} punten, {len(doek.data.vertices)} punten over")
 
 
 def cape_aanleggen(doek, mantel, vrij=0.012, k=0.35, z_hals=1.40):
@@ -1483,6 +1661,52 @@ def romp_plat(o, botser, vrij=0.010, k_min=0.15, zones=(0.86, 0.90, 1.05, 1.20, 
     o.data.update()
     print(f"ROMP plat: {n} punten naar het lijf (gem. {som / max(n, 1) * 1000:.1f} mm; {n_l} begrensd door het lichaam), {len(gebied)} gestreken, "
           f"{np_} met trekplooien ({plooi * 1000:.1f} mm)")
+
+
+def schouder_rond(o, botser, schouders, k=0.35, vrij=0.008, straal=0.10, glad=5):
+    """Ronde 10 (R13, regisseur v11: "Yadgar schouders blokkig"): de T-snit geeft een hoek waar de schouderlijn in
+    de mouw overgaat. Rond elk schoudergewricht (mouw én romp): wat verder dan botslichaam + `vrij` uitsteekt
+    (straal vanuit het gewricht) houdt `k` van die overmaat, aflopend tot `straal` + 6 cm en naar onder (oksel blijft);
+    daarna Taubin-gestreken."""
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromObject(botser, bpy.context.evaluated_depsgraph_get())
+    vs = o.data.vertices
+    gewicht = {}
+    n, som = 0, 0.0
+    for v in vs:
+        p = v.co
+        for S in schouders:
+            dvec = p - S
+            r = dvec.length
+            w = (1.0 - _glad((r - straal) / 0.06)) * _glad((p.z - (S.z - 0.05)) / 0.05)
+            if w <= 0.0 or r < 1e-4:
+                continue
+            d = dvec / r
+            loc, _, _, _ = bvh.ray_cast(S, d, 0.4)
+            if loc is None:
+                continue
+            rb = (loc - S).dot(d) + vrij
+            if r > rb:
+                nieuw = rb + (r - rb) * (1.0 - w * (1.0 - k))
+                v.co = S + d * nieuw
+                som += r - nieuw
+                n += 1
+            gewicht[v.index] = max(gewicht.get(v.index, 0.0), w)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.verts.ensure_lookup_table()
+    gebied = [(bm.verts[i], w) for i, w in gewicht.items() if not bm.verts[i].is_boundary]
+    for _ in range(glad):
+        for lam in (0.5, -0.53):
+            nieuw = {}
+            for v, w in gebied:
+                b = [e.other_vert(v).co for e in v.link_edges]
+                nieuw[v] = v.co + (sum(b, Vector()) / len(b) - v.co) * lam * w
+            for v, q in nieuw.items():
+                v.co = q
+    bm.to_mesh(o.data)
+    bm.free()
+    print(f"SCHOUDER rond: {n} punten (gem. {som / max(n, 1) * 1000:.1f} mm), {len(gebied)} gestreken")
 
 
 def strik(arm, pos, nor, bron, lang=(0.075, 0.06)):
@@ -2630,11 +2854,12 @@ def strepen(boven, onder, m, periode=0.066, breed=0.022, elke=5):
             poly.material_index = k
             nb += 1
     nv, seg = onder.get("n_vlakken", 0), 120
+    kol = list(onder.get("kolom", []))                # ronde 10: na zoom_fijn kolom per vlak
     nr = 0
     ko = len(onder.data.materials) - 1
     for poly in onder.data.polygons:
         i = poly.index if poly.index < nv else poly.index - nv if poly.index < 2 * nv else -1
-        if i >= 0 and (i % seg) % elke == 0:
+        if i >= 0 and ((kol[i] if kol else i % seg) % elke) == 0:
             poly.material_index = ko
             nr += 1
     print(f"STREPEN: bovenstuk {nb} vlakken, rok {nr} vlakken")
@@ -2748,6 +2973,7 @@ def slijtage(o, soort, arm, vuil=None):
     from mathutils import noise
     from mathutils.kdtree import KDTree
     vuil = P.get("vuil", 0.5) if vuil is None else vuil
+    vz = vuil if vuil < 0.2 else max(vuil, 0.65)      # ronde 10: zoom en schoenen (Ahmed < 0,2 blijft schoon)
     me = o.data
     for a in list(me.color_attributes):
         me.color_attributes.remove(a)
@@ -2792,6 +3018,7 @@ def slijtage(o, soort, arm, vuil=None):
             schacht = 0.85 * (1.0 - _glad((p.z - 0.10 - 0.015 * noise.noise(p * 5.0)) / 0.06))
             stof = max(zool, neus, hiel, schacht, 0.35)
             verbl = 0.25 * max(0.0, n.z)
+            stof = stof * vz / max(vuil, 1e-3)            # ronde 10: stof op 1 m leesbaar (minstens vz)
         elif soort == "hoofd":
             stof = 0.10 + (0.45 * math.exp(-(p.z - zmin) / 0.02) if vuil > 0.5 else 0.0)   # zweet/stof onderrand
             verbl = 0.8 * max(0.0, n.z) ** 1.5
@@ -2805,6 +3032,9 @@ def slijtage(o, soort, arm, vuil=None):
                 # golft zacht (lage frequentie), geen spatten
                 band = 1.0 - _glad((d - 0.09 - 0.02 * noise.noise(p * 3.0)) / 0.06)
                 zoomt = band + 0.20 * math.exp(-d / 0.20)
+                # ronde 10 (R9, regisseur v11: "op 1 m schoon"): band op 1 m leesbaar: sterkte minstens vz (ook
+                # bij lichte vuil), onderste 3 cm donkerder (duidelijke gradient naar de rand)
+                zoomt = min(1.0, zoomt) * (0.80 + 0.20 * math.exp(-d / 0.03)) * vz / max(vuil, 1e-3)
             grond = math.exp(-max(0.0, p.z) / 0.30)
             kn = 0.0
             if n.y < -0.1:                                                          # voorkant (voor = -y)
@@ -2814,7 +3044,7 @@ def slijtage(o, soort, arm, vuil=None):
             stof = max(zoomt, grond * 0.9, kn * 0.85) + 0.08 * (1.0 - zr)
             # ronde 9: schouders en bovenrug duidelijk verbleekt (zon), naar de borst uitlopend
             verbl = max(0.0, n.z) ** 0.8 * _glad((zr - 0.66) / 0.10) + 0.30 * _glad((zr - 0.68) / 0.12)
-        stof = min(1.0, max(0.0, stof * (0.88 + 0.22 * ruis))) * vuil   # ronde 9: ruis 0,75-1,2 -> 0,88-1,1
+        stof = min(vz, max(0.0, stof * (0.88 + 0.22 * ruis) * vuil))   # ronde 9: ruis 0,88-1,1; ronde 10: max vz
         verbl = min(1.0, max(0.0, verbl * (0.7 + 0.4 * ruis))) * min(1.0, vuil * 0.9)
         kleur.append((1.0 - stof, 1.0 - verbl, 1.0, 1.0))
     ca = me.color_attributes.new("Slijtage", "FLOAT_COLOR", "POINT")
@@ -2990,11 +3220,14 @@ def main():
                 assen[sx] = patroon.As(q)
             if extra["maat"].get("mouw_pols"):        # (ook Mahrokh, ronde 8)
                 mouw_taps(boven, assen, botser, extra["maat"])
-            if BASIS != "ada" and P.get("plat", True):   # ronde 8 (R1/R13): romp boven de sjerp op het lijf
+            if P.get("plat", BASIS != "ada"):         # ronde 8 (R1/R13): romp boven de sjerp op het lijf (ronde 10: ook Mahrokh)
                 pl = dict(P.get("plat") or {})
                 if pl.pop("lijf", False):             # ronde 9: ook het lichaam zelf als grens (Kamran, Hovsep)
                     pl["lijf"] = meshes["f_med_nrw_body"]
+                sr = pl.pop("schouder", None)
                 romp_plat(boven, botser, **pl)
+                if sr:                                # ronde 10 (R13): schouders rond (geen T-hoek)
+                    schouder_rond(boven, botser, [assen[1].p[0], assen[-1].p[0]], **(sr if isinstance(sr, dict) else {}))
         if BASIS != "ada" and extra["maat"].get("overslag"):
             strook, eind, OL = patroon.overslag_band(boven, extra["maat"])
             kopieer_gewichten(boven, strook)
@@ -3045,6 +3278,8 @@ def main():
     if STOF:                                          # rok laten vallen langs benen en heupen (broek = vorm benen)
         ruim = P.get("broek") or (SCHOEN and SCHOEN["soort"] == "laars")   # ronde 4: laars onder de rok
         laat_vallen(onder, [] if "--zonder" in _A else [benen_hulp(arm, body, 0.014 if ruim else 0.005)])
+        if "--geen_zoomfijn" not in _A:               # ronde 10: zoom zonder trapjes, fijner net voor de stofband
+            zoom_fijn(onder)
     if PATROON:                                       # sjerp om de ingesnoerde romp van de tuniek (zonder de mouwen,
         romp = patroon.alleen_panden(boven)           # die hangen naast de taille: gaf een brede schijf)
         band = sjerp(arm, body, romp, GORDEL, onder=onder)
@@ -3070,6 +3305,8 @@ def main():
             cape_aanleggen(doek, boven, **P.get("aanleg", {}))
         cape_strijken(doek, int(P.get("cape_glad", 4)))   # ronde 8: geen frommel in de panden
         kruin_glad(doek, gezicht)                     # ronde 7: geen frommel boven het voorhoofd (kruinnaad)
+        if "--geen_open" not in _A:                   # ronde 10: geen kap meer, doek op de kruin (#13)
+            doek_open(doek, gezicht, P.get("doekband"), **P.get("open", {}))
         doek_gewichten(doek)
         cape_op_mantel(doek, boven)                   # ronde 5: cape volgt de mantel (gaten bij de schouders)
         doek.modifiers.new("Dikte", "SOLIDIFY").thickness = 0.0012   # ronde 5: dun linnen (was 3 mm: "dikke capuchon")

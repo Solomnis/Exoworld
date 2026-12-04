@@ -322,3 +322,34 @@ boven per bewoner een close-up op 2,6 m, onder de voeten/zoom op 1 m (van links 
 Salim, Ahmed, Jalal). `v11_groep.jpg`: groepsfoto op 10 m (van links Jalal ... Mahrokh) en eronder een loop-/draaitest:
 ze draaien om en lopen naar de camera. Stof: damast op Ahmeds kaftan (zichtbaar op 1 m), gebroken wit, verbleking
 zonder roze.
+
+## v12 (ronde 10, 2026-12-04, ew-kleding) — `v12_blender.jpg`
+Werk op `docs/moodboards/bewoners/OORDEEL_v11.md`: verbetering 2 (doek zonder kap, sjerpen plat, romp Yadgar/Mahrokh)
+en het geometriedeel van 3 (zoom zonder trapjes, stofband op 1 m). Materialen in Unreal niet aangeraakt. Rijen zoals
+v11: voor, zij, achter, hoofd schuin, romp schuin (Workbench), slijtage heel en onderkant, stap/bukken (vijf).
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v12 (Blender) | **Vrouwendoek zonder kap (R5/R12, #13):** nieuw `doek_open` ná de simulatie: van de kap blijft een doek óp de kruin over. Snijlijn per richting om het hoofd: voor tot 96 graden ligt de rand 4 mm onder de band (voorhoofd, haarlijn en slapen vrij), van 96 tot 122 graden zakt hij áchter het oor langs naar de hals; onder de hals blijft alleen de cape achter 98 graden (achterkant schouders en rug: geen kraag, geen voorpanden, wangen/kin/hals vrij). Nieuwe rand langs zichzelf gestreken (dun, geen trapjes); zijpanden en de doek boven de band naar het hoofd (35 % / 40 % van de overmaat, top 60 % omlaag: geen doos of kam op het hoofd). Band/lint lager voor (1,606 m, was 1,632 in de eerste proef; achter 1,505); Mahrokhs lint 1,6 cm, Golnars band 2,6 cm. Geen doorsteek: cape_op_mantel duwt 5-11 punten 9 mm uit. **Sjerpen Yadgar/Mahrokh (R3):** zij hadden de standaardsjerp (7,5 cm, grote knoop); nu 6,2/6,0 cm en de knoop van Jalal. **Romp (R1/R13):** Yadgar `romp_plat` als Kamran (gem. 10 mm ingetrokken, was 5,4) + nieuw `schouder_rond` (rond het schoudergewricht overmaat x 0,2, 4,9 mm gem.: geen T-hoek); Mahrokh krijgt nu ook `romp_plat` (gem. 16 mm naar het lijf, taille zichtbaar). **Zoom (R2):** nieuw `zoom_fijn` ná de valsimulatie: onderste 20 cm Taubin-gestreken (zoomrand langs zichzelf) en één keer onderverdeeld (vakjes ~1,2 cm, rok 8400 -> 12900 vlakken); borduurband, voorband en Salims strepen gaan mee via het oude vlaknummer (`kolom`). **Stofband (R9):** zoom en schoenen minstens vuil 0,65 (Ahmed < 0,2 blijft schoon), onderste 3 cm donkerder (gradient naar de rand); Golnar stof gem. 0,16 -> 0,25, Mahrokh 0,13 -> 0,25, Hovsep 0,29 -> 0,38. | nog niet in het spel; van voren vallen de doekpanden achter de oren nog als smalle stroken langs de hals (leest minder als kap, maar nog wat als sluier); kleine punt bovenop de doek (einde kruinnaad); cape achter wat frommelig in het midden; onder de sjerp achter steken bij de mannen nog stukjes mantel door (al zo in v11, Workbench); Golnars sjerp nog 7,5 cm (niet gevraagd); "lichtzigzag" bij Golnar kan ook de stofnormaal in Unreal zijn |
+
+**Proeven die niet werkten:** band voor op 1,632 m met de doekrand eronder: de band lag bovenop het hoofd en de doek
+stond als een hoge doos boven het voorhoofd. Zonder naar-het-hoofd-trekken stonden de zijpanden als tent 3-4 cm van
+het hoofd (van voren weer een kaplijst).
+**Stap- en buktest** (Jalal, Kamran, Hovsep, Ahmed, Yadgar): geen fouten, broek blijft onder tuniek/jas, sjerp en knoop
+volgen; de fijnere zoom volgt de benen zonder nieuwe doorsteken.
+**Mahrokh `--stof --proef`:** MANTEL **55982** punten (was 46748: de zoom is onderverdeeld).
+
+**Eigen score v12 (Blender, alleen de punten die ik aanraakte):**
+- **R1 silhouet: 2 in Blender** (Mahrokh met taille, Yadgar smaller).
+- **R2 plooien: 1-2** (zoom zonder vakjes-trapjes; in het spel te toetsen bij Hovsep/Golnar).
+- **R3 dikte: 2 in Blender** (sjerpen Yadgar/Mahrokh plat en smal; doekrand dun, geen kraag).
+- **R5 hoofddeksel: 1-2** (doek op de kruin met band, gezicht/oren vrij; panden langs de hals nog sluierachtig).
+- **R9 slijtage: 1-2** (doorlopende, donkerder band; op 1 m in het spel te toetsen, hangt ook af van Leer/Weefsel).
+- **R12 plek/tijd: 1-2** (dichter bij #13; nog geen echte vierkante punten/slippen zichtbaar).
+- **R13 pasvorm: 2 in Blender** (Yadgar schouder rond, romp op het lijf; Mahrokh niet meer vol).
+
+**Lessen (ronde 10):**
+- Een kap omvormen tot een doek kan ná de simulatie: snijden per richting om het hoofd (hoek vanaf voor) en dan de
+  rest naar het hoofd trekken; de band bepaalt waar de voorrand mag liggen.
+- Grove zoomvakjes geven zowel trapjes als een vlekkerige stofband: na de val strijken en onderverdelen, en
+  vlakgegevens (band/strepen) meenemen via het oude vlaknummer.
