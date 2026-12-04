@@ -27,3 +27,4 @@ texturen daarom uit de oude ouders lezen en de tint vast in het script.
 **Badhuis nagekeken (2026-12-03):** vertexkleur (verwering R ~0,3) en materialen zijn gewoon zoals bij de serai. Die
 muur ligt de hele dag in diepe schaduw; dan verdwijnt het reliëf bijna helemaal. Beter via het licht (meer
 hemellicht/terugkaatsing in de schaduw, of een lichtere schaduwkant), niet via het materiaal. Op de lijst.
+| v06 | ijkpunt nieuwe werkwijze (moodboard + rubric `docs/moodboards/muren/`), zelfde zes camera's, geen wijziging sinds v05 | volgt uit het oordeel van de regisseur |
