@@ -623,12 +623,13 @@ def strijk(o, iteraties=6, lam=0.5, mu=-0.53):
     print(f"STRIJK: {o.name} {iteraties}x Taubin ({lam}/{mu})")
 
 
-def render(objs, pad, kleuren=None, richting="voor", midden=(0, 0, 1.1), schaal=1.1, res=(700, 900)):
-    """Workbench-render (snel, zonder GPU-belichting): ortho-camera voor (-y) of zij (+x)."""
+def render(objs, pad, kleuren=None, richting="voor", midden=(0, 0, 1.1), schaal=1.1, res=(700, 900), kleur=None):
+    """Workbench-render (snel, zonder GPU-belichting): ortho-camera voor (-y) of zij (+x). kleur: "VERTEX" = actieve
+    vertexkleur (ronde 5: materiaal + slijtage)."""
     sc = bpy.context.scene
     sc.render.engine = "BLENDER_WORKBENCH"
     sc.display.shading.light = "STUDIO"
-    sc.display.shading.color_type = "OBJECT" if kleuren else "MATERIAL"   # zonder kleuren: materiaalkleur
+    sc.display.shading.color_type = kleur or ("OBJECT" if kleuren else "MATERIAL")   # zonder kleuren: materiaalkleur
     sc.display.shading.show_cavity = True
     sc.display.shading.cavity_type = "BOTH"
     sc.display.shading.show_shadows = False
@@ -1098,8 +1099,11 @@ def maat_hoofddoek():
     """Hoofddoek (maqna'a-achtig): kap om het hoofd met ovale gezichtsopening, naad over de kruin en achter langs,
     en een ronde schoudercape (hele cirkel, rond halsgat) aan de onderrand van de kap; kin bedekt; ovaal
     van de haarlijn (1,565 m) tot onder de lip (1,405 m)."""
-    return dict(omtrek=0.64, kap_hoog=0.265, z_onder=1.385, ovaal_z=1.485, ovaal_hoek=48.0, ovaal_hoog=0.08,
-                hoek_rond=0.09, cape=0.22, cape_hoek=240.0, marge=0.02, stap=0.016, kruin_dip=0.05, kruin_breed=0.12)
+    # ronde 5 (R5, "dikke capuchon" in het spel): kap dichter op het hoofd (marge 2 -> 1,3 cm), gezichtsopening ruimer
+    # (48 -> 54 graden, 8 -> 8,6 cm hoog: omlijst het gezicht in plaats van een bivakmuts), cape langer (22 -> 26 cm)
+    # zodat hij over schouders en borst valt in plaats van als een kraag uit te steken (30 cm: vouwde op de arm)
+    return dict(omtrek=0.64, kap_hoog=0.265, z_onder=1.385, ovaal_z=1.49, ovaal_hoek=54.0, ovaal_hoog=0.086,
+                hoek_rond=0.09, cape=0.26, cape_hoek=240.0, marge=0.013, stap=0.016, kruin_dip=0.05, kruin_breed=0.12)
 
 
 def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=None):

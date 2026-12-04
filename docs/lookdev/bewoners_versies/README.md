@@ -92,3 +92,26 @@ Paarden: rug van het grijze paard glanst nog; staarten lezen als stijve strengen
 - Salim: goed in stilstand; zijn pot gaat door de borst (rekwisiet).
 - Camera bij Hovsep te dichtbij (alleen rug); de NPC's liepen weinig in deze 6 s: echte looptest nog doen.
 → Doorgegeven aan de kledingagent (ronde 5).
+
+**Ronde 5 (2026-12-04, ew-kleding): de twee nullen uit de eigen score (R5 hoofddeksel, R9 slijtage).**
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v07 (Blender) | **Tulbanden met wikkelslagen** (`tulband_wikkel`, vervangt `tulband`): één lange doek als spiraal om een kalotje (slot **Kap**), elke slag 5-5,5 mm verder naar buiten en hoger, zodat de onderrand van elke slag als dunne stofrand over de vorige valt; per slag wisselt de kanteling (diagonalen die voor kruisen), lengteplooien en golvende breedte per band, begin achter onder de volgende slag, einde voor-rechts ingestopt, bovenste slag rolt naar binnen over het kalotje. **Salim** 6 slagen + los afhangend einde achter, bruin kalotje; **Ahmed** 8 slagen, hoog en bol, rood kalotje met 12 ribben en knopje; **Jalal** 4 smalle slagen, kalotje nauwelijks zichtbaar; **Yadgar** 6 slagen, donkerblauw kalotje. Hovseps vilten muts en Kamrans kalotje ongewijzigd. **Hoofddoek vrouwen**: dikte 3 -> 1,2 mm, kap dichter op het hoofd (marge 2 -> 1,3 cm), gezichtsopening ruimer, cape 22 -> 26 cm (valt over schouders in plaats van als kraag), **Golnar** met oker band om de doek (concept "hoofddoek met band"). **Slijtage** (`slijtage`): vertexkleur `Slijtage` in de FBX (R = 1 - stof, G = 1 - verbleking; wit = schoon): stof aan zomen/mouwranden/sjerpeinden (afstand tot de onderrand), opspattend van de grond, op de knieën (voorkant), vlekken (ruis), schoenen aan zool en neus, verbleking op wat naar boven kijkt (schouders, bovenkant hoofddeksel). Per persoon `vuil`: Salim 1,0, Kamran/Jalal 0,9, Hovsep 0,8, Yadgar 0,6, Golnar 0,45, Mahrokh 0,35, Ahmed 0,25. Foto's tonen de kleur zoals M_EW_Weefsel hem rekent (`foto_kleuren`). **Volgcamera-punten**: Mahrokhs cape krijgt onder 1,36 m de gewichten van de mantel (tot 1,43 m overvloeiend naar hals/hoofd) en ligt overal ≥ 9 mm buiten de mantel (`cape_op_mantel`, ook Golnar); sjerp 6 -> 2,5 mm dik. (`v07_blender.jpg`: rij 1 hoofden, rij 2 heel, rij 3 zoom en schoenen; `kleding5_*.png` in de scratchpad) | nog niet in het spel (Unreal: M_EW_Weefsel moet eerst vertexkleur lezen, zie onder); verbleking is op lichte stof nauwelijks te zien; geen rafels; hoofddoek van de vrouwen blijft van voren een kap (te weinig vrije val, voor rechts een verfrommelde vouw in de cape); Ahmeds uitstekende rokpand uit de volgcamera niet nagebootst in Blender |
+
+**Eigen score v07 (Blender, nog niet in het spel):**
+- **R5 hoofddeksel: 1** (mannen bijna 2: de vier tulbanden tonen in elke richting losse slagen met dunne randen, diagonaal
+  kruisend, ingestopt einde en kalotje, en lezen niet meer als muts; vrouwen 1: dunner en de cape valt in plooien, maar
+  de kap om het gezicht blijft een capuchonvorm). Pas 2 na een foto uit het spel.
+- **R9 slijtage: 1** (stofrand van ~20 cm aan de zoom, knieën, schoenen; reizigers duidelijk vuiler dan Ahmed; maar
+  verbleking aan de schouders valt op lichte stof weg, er zijn geen rafels, en het werkt pas in het spel na de
+  materiaalwijziging).
+
+**Lessen (ronde 5):**
+- Een tulband leest als tulband door de **randen**, niet door rollen in de straal: een spiraal waarvan elke slag een
+  paar mm buiten de vorige ligt geeft vanzelf dunne overlappende randen met schaduw. De bovenste slag moet hoger
+  beginnen en dan naar binnen rollen, anders staat de slag eronder als een muur met hoorntjes rond het kalotje.
+- Na de dikte (solidify) heeft een mesh geen open randen meer; een zoom vind je terug aan de korte rib langs de
+  normaal (de dikte).
+- Vertexkleur coderen met **wit = schoon**: meshes zonder vertexkleur geven in Unreal wit terug en blijven dus schoon.
+- Een band op gevallen stof: per hoogte de straal zoeken (straal van buiten naar binnen), niet het verste punt per
+  richting (dan zweeft hij achter, waar de doek naar binnen loopt).

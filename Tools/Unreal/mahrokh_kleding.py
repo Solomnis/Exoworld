@@ -2,6 +2,9 @@
 
   py "<repo>/Tools/Unreal/mahrokh_kleding.py" [--wie golnar]      (bewoners v02: per persoon, zie PERSONEN)
   Ronde 4: wie een slot "Zool" heeft, krijgt ook SK_<N>_Schoenen op het onderdeel Feet.
+  Ronde 5: M_EW_Weefsel leest de vertexkleur "Slijtage" uit de FBX (stof/vuil = 1 - R, verbleking = 1 - G; wit =
+  schoon, dus meshes zonder vertexkleur blijven zoals ze waren); weefsel_slijtage() bouwt het materiaal één keer om
+  (als de parameter "Slijtage" nog ontbreekt). Tulbanden hebben een slot Kap (kalotje onder de wikkelslagen).
 
 1. Materiaal M_EW_Stof (kleur + ruwheid, voor skeletal meshes) en MI_Mahrokh_Mantel.
 2. SK_Mahrokh_Mantel importeren op het MetaHuman-skelet (oude FBX-importeur, schaal 100: Blender schrijft meters).
@@ -34,6 +37,7 @@ PERSONEN = {
     "yadgar": {"Mantel": (WEEFSEL, (0.02, 0.03, 0.09), 0.88),      # donkerblauwe jas
                "Linnen": (WEEFSEL, (0.70, 0.67, 0.60), 0.92),      # witte sjerp
                "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),        # witte tulband
+               "Kap": (WEEFSEL, (0.03, 0.04, 0.09), 0.95),         # ronde 5: donkerblauw kalotje
                "Leer": (WEEFSEL, (0.03, 0.02, 0.015), 0.60), "Zool": ZOOL},     # ronde 4: donkere schoenen
     "golnar": {"Mantel": (WEEFSEL, (0.025, 0.035, 0.11), 0.88),    # indigo
                "Linnen": (WEEFSEL, (0.42, 0.26, 0.06), 0.90),      # oker sjerp
@@ -55,15 +59,18 @@ PERSONEN = {
               "Streep": (WEEFSEL, (0.30, 0.22, 0.13), 0.90),       # strepen (vlakken met eigen slot)
               "Linnen": (WEEFSEL, (0.22, 0.13, 0.06), 0.92),       # bruine reisdoek als sjerp
               "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),         # witte tulband
+              "Kap": (WEEFSEL, (0.20, 0.11, 0.05), 0.95),          # ronde 5: bruin vilten kalotje
               "Leer": (WEEFSEL, (0.10, 0.045, 0.02), 0.62), "Zool": ZOOL},     # ronde 4: roodbruine schoenen
     "ahmed": {"Mantel": (WEEFSEL, (0.05, 0.15, 0.025), 0.70),      # groene (zijden) kaftan, iets glanzender
               "Bont": (WEEFSEL, (0.62, 0.56, 0.46), 0.98),         # bontrand aan de mouwen
               "Linnen": (WEEFSEL, (0.50, 0.32, 0.04), 0.85),       # gele sjerp
               "Doek": (WEEFSEL, (0.82, 0.80, 0.74), 0.92),         # hoge witte tulband
+              "Kap": (WEEFSEL, (0.22, 0.02, 0.02), 0.80),          # ronde 5: rood kalotje met ribben
               "Leer": (WEEFSEL, (0.42, 0.26, 0.05), 0.55), "Zool": ZOOL},      # ronde 4: gele zachte laarzen
     "jalal": {"Mantel": (WEEFSEL, (0.13, 0.19, 0.30), 0.92),       # vale blauwe tuniek tot de knie
               "Touw": (WEEFSEL, (0.30, 0.24, 0.14), 0.95),         # touwgordel
               "Doek": (WEEFSEL, (0.58, 0.57, 0.53), 0.92),         # eenvoudige tulband
+              "Kap": (WEEFSEL, (0.40, 0.34, 0.24), 0.95),          # ronde 5: kalotje (nauwelijks zichtbaar)
               "Broek": (WEEFSEL, (0.58, 0.56, 0.50), 0.92),        # wijde lichte broek
               "Leer": (WEEFSEL, (0.07, 0.045, 0.025), 0.65), "Zool": ZOOL},    # ronde 4: bruine schoenen
 }
@@ -202,6 +209,58 @@ def weefsel_materialen():
         log("M_EW_Borduur gemaakt")
 
 
+# Ronde 5 (R9 slijtage): vertexkleur "Slijtage" uit Blender (Tools/Blender/kleding/mahrokh_kleding.py, slijtage()).
+# Zelfde formule als slijtage_kleur() daar: eerst verbleken (lichter, minder verzadigd), dan stof (Stofkleur) erover.
+CODE_SLIJTAGE = (
+    "float stof = saturate((1.0 - vc.r) * sterkte); float verbl = saturate((1.0 - vc.g) * sterkte);"
+    " float lum = dot(kleur, float3(0.3, 0.59, 0.11));"
+    " float3 vb = lerp(kleur, lum * 1.15 + 0.05, 0.6 * verbl);"
+    " return lerp(vb, stofkleur, 0.9 * stof);")
+CODE_SLIJTAGE_RUW = "return saturate(ruw + 0.08 * saturate((1.0 - vc.r) * sterkte));"
+
+
+def weefsel_slijtage(forceer=False):
+    """M_EW_Weefsel omzetten naar de versie met slijtage (vertexkleur). Eenmalig: alleen als de parameter "Slijtage"
+    nog ontbreekt (of forceer). Alle expressies weg en opnieuw opgebouwd met dezelfde parameternamen (Kleur, Schaal,
+    Ruwheid), zodat de bestaande instanties (MI_<Naam>_*) hun waarden houden; nieuw: Stofkleur, Slijtage (sterkte, 1)."""
+    m = unreal.load_asset(WEEFSEL)
+    if m is None:
+        return
+    namen = [str(n) for n in mel.get_scalar_parameter_names(m)]
+    if "Slijtage" in namen and not forceer:
+        return
+    mel.delete_all_material_expressions(m)
+    uv = mel.create_material_expression(m, unreal.MaterialExpressionTextureCoordinate, -1200, 0)
+    k = param(m, unreal.MaterialExpressionVectorParameter, "Kleur", unreal.LinearColor(0.5, 0.5, 0.5, 1), -1200, 150)
+    sc = param(m, unreal.MaterialExpressionScalarParameter, "Schaal", 900.0, -1200, 300)
+    r = param(m, unreal.MaterialExpressionScalarParameter, "Ruwheid", 0.88, -1200, 450)
+    sk = param(m, unreal.MaterialExpressionVectorParameter, "Stofkleur", unreal.LinearColor(0.45, 0.30, 0.16, 1), -1200, 600)
+    st = param(m, unreal.MaterialExpressionScalarParameter, "Slijtage", 1.0, -1200, 750)
+    vc = mel.create_material_expression(m, unreal.MaterialExpressionVertexColor, -1200, 900)
+    ck = custom(m, CODE_WEEF_KLEUR, ("uv", "kleur"), unreal.CustomMaterialOutputType.CMOT_FLOAT3, -800, 0)
+    mel.connect_material_expressions(uv, "", ck, "uv")
+    mel.connect_material_expressions(k, "", ck, "kleur")
+    cs = custom(m, CODE_SLIJTAGE, ("kleur", "vc", "stofkleur", "sterkte"), unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                -450, 0)
+    mel.connect_material_expressions(ck, "", cs, "kleur")
+    mel.connect_material_expressions(vc, "", cs, "vc")
+    mel.connect_material_expressions(sk, "", cs, "stofkleur")
+    mel.connect_material_expressions(st, "", cs, "sterkte")
+    cn = custom(m, CODE_WEEF_NORMAAL, ("uv", "schaal"), unreal.CustomMaterialOutputType.CMOT_FLOAT3, -450, 250)
+    mel.connect_material_expressions(uv, "", cn, "uv")
+    mel.connect_material_expressions(sc, "", cn, "schaal")
+    cr = custom(m, CODE_SLIJTAGE_RUW, ("ruw", "vc", "sterkte"), unreal.CustomMaterialOutputType.CMOT_FLOAT1, -450, 450)
+    mel.connect_material_expressions(r, "", cr, "ruw")
+    mel.connect_material_expressions(vc, "", cr, "vc")
+    mel.connect_material_expressions(st, "", cr, "sterkte")
+    mel.connect_material_property(cs, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(cn, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.connect_material_property(cr, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    log("M_EW_Weefsel: slijtage (vertexkleur) toegevoegd")
+
+
 def instance(name, parent, rgb, rough):
     path = f"{DEST}/{name}"
     if eal.does_asset_exist(path):
@@ -229,6 +288,8 @@ def import_mesh(name):
     sk.set_editor_property("import_uniform_scale", 1.0)           # Blender schrijft getallen in cm, zonder schaal
     sk.set_editor_property("convert_scene_unit", False)
     sk.set_editor_property("import_morph_targets", False)
+    # ronde 5: vertexkleur "Slijtage" uit de FBX overnemen (standaard al zo; expliciet, zodat het zeker meegaat)
+    sk.set_editor_property("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE)
     t = unreal.AssetImportTask()
     t.set_editor_property("filename", str(FBX / f"{name}.fbx"))
     t.set_editor_property("destination_path", DEST)
@@ -326,6 +387,7 @@ def uiterlijk(bp):
 
 def main():
     weefsel_materialen()
+    weefsel_slijtage("--slijtage-opnieuw" in _A)
     mis = {k: instance(k, unreal.load_asset(par), rgb, rough) for k, (par, rgb, rough) in MATS.items()}
     meshes = {}
     for name, slot in KLEDING.items():
