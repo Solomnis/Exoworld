@@ -430,3 +430,9 @@ van links Mahrokh, Golnar, Yadgar, Hovsep, Kamran, Salim, Ahmed, Jalal. Material
   samengetrokken wordt (sjerp) en lopen onregelmatig uit.
 - Een doek die tegen de schedel wordt gelegd blijft een kapje; een lap die van de kruin valt met plooien die groeien
   waar hij loskomt, leest als stof.
+
+## v15 in het spel (2026-12-04) — `v15_close.jpg`, `v15_groep.jpg`, `v15_zij.jpg`
+Ronde 13. Tulbanden met gekruiste slagen (ook Ahmed en Salim), donkere zool, ruggen met plooien. Proef met Ada's korte
+krullende haar onder de vrouwendoek mislukt: het haar steekt overal door de doek en verbergt hem; haar weer uit
+(`HAAR_AAN = False`). Zonder haar leest de vrouwendoek van voren als klein kapje op de kruin. Looptest per bewoner
+(zijwaarts lopen) gaf lege beelden; weggehaald, de groepsloop blijft.
