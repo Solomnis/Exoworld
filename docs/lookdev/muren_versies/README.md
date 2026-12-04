@@ -47,3 +47,8 @@ Driehoeken: muur ~8 300 (was 1 472), poort 8 380 (784), toren 4 852 (720), kamer
 ongewijzigd (zelfde UCX: poortdoorgang en deuren blijven vrij). Open: tandlijst/rollaag in Unreal op 2 m bekijken; de
 kamerboog loopt nog steeds tegen het dak (rollaag stopt eronder, vorm vast vanwege de gordijnen).
 | v07 | **vormen + materiaal**: baksteenbogen met rollaag en voegen (nis, poort, kamers), dakrand met tandlijst en afdeklaag, houten balkkoppen weg, ingesleten voet, golvende vlakken (techart-agent, `karavanserai.py`); MI_K_Rollaag; eigen tint per muur, regenstrepen, roder baksteen, lichtere pleisterplekken (`v07.jpg`) | schaduwkant (M9) en extra bewijscamera's (close-up, boog 2 m, 20-30 m, badhuis in schaduw) |
+
+**Extra bewijs v07 (`v07_extra.jpg`, script `muur_foto2.sh`):** badhuis-schaduwmuur 10.30 (boven links) en 16.40 (onder
+midden), close-up muurvoet op ~1 m, poort met kraampje van dichtbij, lange muur met poort op ~25 m. **Schaduwkant (M9):**
+test met `ew.LocalExposureShadowDag` 1,0 / 0,8 en `ew.SkyLeak` 0,3 gaf geen verschil: de badhuismuur blijft vlak bruin. Oorzaak
+ligt in het materiaal (leemtextuur heeft weinig kleurcontrast; in de schaduw valt het normaalreliëf weg), niet in het licht.
