@@ -24,8 +24,9 @@ MI = {"MI_K_Leem": ("MI_Leem", 2.4, 1.6), "MI_K_Kalksteen": ("MI_Zandsteen", 1.6
       "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 1.8, 1.4)}
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
-TINT = {"MI_K_Leem": (1.0, 0.92, 0.82), "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.84, 0.70, 0.52),
-        "MI_K_Pleister": (1.04, 0.96, 0.86)}
+TINT = {"MI_K_Leem": (1.0, 0.92, 0.82), "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.98, 0.62, 0.44),
+        "MI_K_Pleister": (1.14, 1.05, 0.90)}
+# muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -58,9 +59,21 @@ VLEK = (
     " float a = lerp(lerp(lerp(h000, h100, f.x), lerp(h010, h110, f.x), f.y),"
     "                lerp(lerp(h001, h101, f.x), lerp(h011, h111, f.x), f.y), f.z);"
     " float vuil = saturate(V);"
+    # muren v07 (regisseur v06: "elke muur even schoon, alle muren hetzelfde bruin"): eigen tint per muurdeel (hash van
+    # de plek van het object) en regenstrepen (ruis lang in de hoogte, smal in de breedte) die naar onder vervagen
+    " float3 o = floor(O / 50.0); float hs = frac(sin(dot(o, float3(127.1, 311.7, 74.7))) * 43758.5453);"
+    " float3 eigen = lerp(float3(0.93, 0.95, 0.98), float3(1.06, 1.03, 0.98), hs);"
+    " float3 q = float3(P.x / 22.0, P.y / 22.0, P.z / 700.0); float3 qi = floor(q); float3 qf = frac(q);"
+    " qf = qf * qf * (3.0 - 2.0 * qf);"
+    " float r0 = frac(sin(dot(qi, float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float r1 = frac(sin(dot(qi + float3(1,0,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float r2 = frac(sin(dot(qi + float3(0,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float r3 = frac(sin(dot(qi + float3(1,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
+    " float st = lerp(lerp(r0, r1, qf.x), lerp(r2, r3, qf.x), qf.y);"
+    " float streep = saturate((st - 0.55) * 3.0) * W;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
-    " return C * T * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * ao;")
+    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.28 * streep) * ao;")
 
 
 def log(m):
@@ -123,7 +136,13 @@ def maak_materiaal():
         mel.connect_material_expressions(cm, "", c, "S")
         mel.connect_material_expressions(tex[t], "", c, "T")
     mel.connect_material_expressions(ns, "", norm, "K")
-    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A"), f3, -600, -300)
+    ow = e(m, unreal.MaterialExpressionObjectPositionWS, -1600, 600)
+    sw = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1100)
+    sw.set_editor_property("parameter_name", "Strepen")
+    sw.set_editor_property("default_value", 1.0)
+    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W"), f3, -600, -300)
+    mel.connect_material_expressions(ow, "", vlek, "O")
+    mel.connect_material_expressions(sw, "", vlek, "W")
     mel.connect_material_expressions(kleur, "", vlek, "C")
     mel.connect_material_expressions(tint, "", vlek, "T")
     mel.connect_material_expressions(wp, "", vlek, "P")

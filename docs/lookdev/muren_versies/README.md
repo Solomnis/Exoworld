@@ -28,3 +28,4 @@ texturen daarom uit de oude ouders lezen en de tint vast in het script.
 muur ligt de hele dag in diepe schaduw; dan verdwijnt het reliëf bijna helemaal. Beter via het licht (meer
 hemellicht/terugkaatsing in de schaduw, of een lichtere schaduwkant), niet via het materiaal. Op de lijst.
 | v06 | ijkpunt nieuwe werkwijze (moodboard + rubric `docs/moodboards/muren/`), zelfde zes camera's, geen wijziging sinds v05 | volgt uit het oordeel van de regisseur |
+| v07mat | **materiaal** (`setup_muur_material.py`): eigen tint per muurdeel (hash van objectplek), regenstrepen (ruis lang in de hoogte), baksteen roder, pleisterplekken lichter (nieuwer) | strepen nog zwak (sterker gezet voor v07), vormen (bogen, dakrand, voet) volgen in v07 |
