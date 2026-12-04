@@ -21,11 +21,12 @@ DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
 MI = {"MI_K_Leem": ("MI_Leem", 2.4, 1.6), "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
-      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 1.8, 1.4)}
+      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 1.8, 1.4),
+      "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
 TINT = {"MI_K_Leem": (1.0, 0.92, 0.82), "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.98, 0.62, 0.44),
-        "MI_K_Pleister": (1.14, 1.05, 0.90)}
+        "MI_K_Pleister": (1.14, 1.05, 0.90), "MI_K_Rollaag": (0.95, 0.55, 0.38)}
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -174,6 +175,9 @@ def main():
     terug = "--terug" in sys.argv
     m = None if terug else maak_materiaal()
     for name, (oud, maat, sterkte) in MI.items():
+        if not eal.does_asset_exist(f"{DIR}/{name}") and eal.does_asset_exist(f"{DIR}/MI_K_Pleister"):
+            eal.duplicate_asset(f"{DIR}/MI_K_Pleister", f"{DIR}/{name}")
+            log(f"{name}: nieuw (kopie van MI_K_Pleister)")
         mi = unreal.load_asset(f"{DIR}/{name}")
         if not mi:
             log(f"FOUT: {name} bestaat niet")

@@ -29,3 +29,20 @@ muur ligt de hele dag in diepe schaduw; dan verdwijnt het reliëf bijna helemaal
 hemellicht/terugkaatsing in de schaduw, of een lichtere schaduwkant), niet via het materiaal. Op de lijst.
 | v06 | ijkpunt nieuwe werkwijze (moodboard + rubric `docs/moodboards/muren/`), zelfde zes camera's, geen wijziging sinds v05 | volgt uit het oordeel van de regisseur |
 | v07mat | **materiaal** (`setup_muur_material.py`): eigen tint per muurdeel (hash van objectplek), regenstrepen (ruis lang in de hoogte), baksteen roder, pleisterplekken lichter (nieuwer) | strepen nog zwak (sterker gezet voor v07), vormen (bogen, dakrand, voet) volgen in v07 |
+
+## v07 (geometrie) — 2026-12-04, na oordeel regisseur v06
+Generator `Tools/Blender/generators/karavanserai.py` (ew-techart). Voor/na in Blender (vlakke kleuren, geen Unreal):
+`v07_blender.jpg` (nis, poort, dakrand + toren, voet, kamerboog). Materialen, verweringskleur en schaduwkant volgen
+in de hoofdsessie.
+
+| Punt | Wat veranderd |
+|---|---|
+| M5/M11 bogen | Rollaag van losse gebakken stenen (25 x 12 x 5 cm, op z'n kant, radiaal, voeg 1,2 cm terug) met wigvormige sluitsteen en negge (staand verband, strek/kop om en om) om de blinde nis, de poortboog (dubbele rollaag) en de kamerbogen; koppen als dorpel van de nis. Nieuw slot **MI_K_Rollaag** (stenen), voegstrook in MI_K_Pleister. Nis lager gezet (aanzet 3,3 m): de top werd eerst door de dakrand afgesneden. |
+| M11 balkkoppen | Houten spuiers weg op muren, poort en toren (Noord-Afrikaans/Sahel). |
+| M4 dakrand | Uitkragende baksteenlaag + tandlijst (dandane, stenen op 45 graden) + laag, met daarop een afgeronde afdeklaag die 5 cm overstekt (MI_K_Pleister); afdekrand aan de hofkant van het muurpad, de poort en de kamerdaken; toren: tandlijst, afdeklaag op de borstwering en kapjes op de kantelen. |
+| M6 oppervlak | Grote muurvlakken (buiten, binnen, poort-hofkant, torenromp) golven 2-3 cm over ~2,5 m (geen kaarsrechte vlakken); pleisterplekken volgen mee; vlak rond de baksteen en naar 0 aan de uiteinden (naadloos naar het volgende muurdeel). |
+| M7/M10 voet | Voet 12 cm de grond in en onderaan 1-7 cm ingesleten (wisselend langs de muur, tot ~0,45 m hoog), ook bij poort en toren; poort-hofhoeken 5 cm afgerond; poortkaders lopen door tot de gevel (zweefden 12 cm ervoor). |
+
+Driehoeken: muur ~8 300 (was 1 472), poort 8 380 (784), toren 4 852 (720), kamer 2 064 (152); Nanite. Botsing
+ongewijzigd (zelfde UCX: poortdoorgang en deuren blijven vrij). Open: tandlijst/rollaag in Unreal op 2 m bekijken; de
+kamerboog loopt nog steeds tegen het dak (rollaag stopt eronder, vorm vast vanwege de gordijnen).
