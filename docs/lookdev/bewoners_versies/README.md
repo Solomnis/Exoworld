@@ -75,3 +75,12 @@ elke wijziging opnieuw bekijken (5 cm was goed bij Golnar en Mahrokh).
   alleen de kleding.
 - Feet-onderdeel in plaats van extra slots in de mantel: de schoenen volgen dan dezelfde leader pose als de sneakers,
   en een bewoner zonder `Zool` houdt gewoon de sneakers met de leerkleur.
+
+## v06 in het spel (2026-12-04) — `v06_spel.jpg`
+Alle acht bewoners met genaaide kleding en (mannen) eigen schoenen in de karavanserai; paarden matter.
+**Eigen score tegen de rubric** (`docs/moodboards/bewoners/MOODBOARD.md`), vóór de regisseur:
+R1 silhouet 1 · R2 plooien 1 · R3 dikte 1 · R4 lagen/sluiting 1 · R5 hoofddeksel **0** (Salims tulband leest als
+gebreide muts zonder wikkelslagen; Mahrokhs doek als dikke capuchon) · R6 schoeisel 1 · R7 materiaal 1 · R8 kleur 1
+(Salims strepen goed) · R9 slijtage **0** (alles schoon) · R10 beweging ? (looptest nog niet) · R11 verschil 2 ·
+R12 tijd/plek 1. → Volgende: hoofddeksels met wikkelslagen (R5), slijtage/stof (R9), looptest (R10).
+Paarden: rug van het grijze paard glanst nog; staarten lezen als stijve strengen (feedback D: echt haar).
