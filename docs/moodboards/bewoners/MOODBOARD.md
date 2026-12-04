@@ -12,7 +12,7 @@ Status: **versie 2, 2026-12-04** — aangevuld met werkvolk, Armeense kleding en
 | 4 | [Met: Silk textiles from Safavid Iran](https://www.metmuseum.org/essays/silk-textiles-from-safavid-iran-1501-1722) | Taj-i haidari (tulband om een staaf), later brede ronde tulband | Tulbandvormen en welke tijd |
 | 5 | [Bata Shoe Museum, Perzische rijlaars 16e eeuw](https://artsandculture.google.com/asset/-QG8S4quLWEJ5w) | Rijlaars van shagreen (korrelig, vaak groen geverfd paardenleer), opgekrulde neus, hak met draad omwikkeld, 52,5 cm hoog | Laarzen: hoogte, neus, korrelleer |
 | 6 | [Bata Shoe Museum blog: shagreen rijschoenen](https://blog.batashoemuseum.ca/2020/05/21/) | Paar Perzische rijschoenen van shagreen, 16e eeuw | Schoenvorm, slijtage |
-| 7 | `docs/lookdev/mahrokh_versies/` en `docs/lookdev/bewoners_versies/` (concepten) | Eigen concepten per bewoner (kleuren, karakter) | Wie draagt wat; kleuren |
+| 7 | `docs/lookdev/mahrokh_versies/` en `docs/lookdev/bewoners_versies/` (concepten) | Eigen concepten per bewoner (kleuren, karakter) | **Geen maatstaf** (regisseur v08: eigen werk); alleen voor wie wat draagt |
 | 8 | [Met: Composite Camel with Attendant (Khurasan, 3e kwart 16e eeuw)](https://www.metmuseum.org/art/collection/search/447804) | Kameeldrijver/knecht (album-schildering, gewone man) | Werkvolk naast hofkleding |
 | 9 | [Princeton: twee kameelruiters (Iran, 1550-1599)](https://catalog.princeton.edu/catalog/9969541013506421) | Inkttekening van reizigers op kamelen | Reizigers, eenvoudige kleding |
 | 10 | [Khalili Collections: kameel met drijver (Qazvin ca. 1575)](https://www.khalilicollections.org/?p=3093) | Drijver bij de kameel | Werkvolk, houding |
@@ -35,6 +35,22 @@ Status: **versie 2, 2026-12-04** — aangevuld met werkvolk, Armeense kleding en
 - **Slijtage:** reizigers: stof aan zoom en laarzen, verbleekte kleur aan schouders, rafels, vlekken.
 - **Licht:** mat; alleen zijde en gepoetst leer glanzen een beetje.
 
+## Per bewoner (wat hij/zij moet dragen)
+| Bewoner | Kleding (moodboard #) |
+|---|---|
+| Mahrokh | lange mantel met borduurband, hemd, broek tot de kuit, doek op de kruin (#1, #13) |
+| Golnar | mantel met lijfje, hemd, doek op de kruin met band (#1, #13) |
+| Yadgar | lange reismantel met overslag, sjerp, tulband om kalotje (#1, #2, #3) |
+| Hovsep | Armeense jas (chukha) met riem, nauwe broek, platte muts/kalotje (arakhchi), laarzen (#11, #12) |
+| Kamran | werkkleding drijver/knecht: korte mantel of hemd met gordel, wijde broek, eenvoudige muts (#8-10) |
+| Salim | gestreepte reismantel, reisdoek, tulband (#1, #3) |
+| Ahmed | zijden kaftan met overslag, bontrand, sjerp, hoge tulband om rood kalotje, gele laarsjes (#1, #4, #5) |
+| Jalal | eenvoudige tuniek met touwgordel, wijde broek, kleine tulband (#8-10) |
+
+## Vaste bewijsfoto's (voor elke beoordeling)
+Uit het spel, middaglicht: (a) groepsfoto op 10 m met alle acht; (b) per persoon voor/zij/achter op 3 m; (c) voeten
+van dichtbij; (d) lopen, draaien en bukken per persoon.
+
 ## Rubric (score 0/1/2 per punt, op foto's uit het spel)
 | # | Punt (meetbaar op foto) |
 |---|---|
@@ -44,9 +60,10 @@ Status: **versie 2, 2026-12-04** — aangevuld met werkvolk, Armeense kleding en
 | R4 | **Lagen en sluiting:** minstens twee zichtbare lagen; overslag of open voorkant; riem/sjerp met hangende uiteinden. |
 | R5 | **Hoofddeksel:** tulband/doek/muts met zichtbare wikkelslagen of vouwen, sluit aan op het hoofd, niet helmachtig. |
 | R6 | **Schoeisel:** leer met vorm van de voet, juiste hoogte, staat op de grond; geen sneakervorm. |
-| R7 | **Materiaal:** wol, linnen, leer en (bij Ahmed) zijde/bont zijn van elkaar te onderscheiden; mat, geen plastic glans. |
+| R7 | **Materiaal:** van dichtbij (2-3 m) te zien: wol mat en ruw (vezel/weefsel), linnen dun met kreukels, zijde lichte glans en patroon, bont met haar aan de rand, leer met korrel en slijtplekken; nergens plastic glans. |
 | R8 | **Kleur en patroon:** plantaardige kleuren (gedempt), passend per persoon; strepen/borduursel scherp en niet uitgerekt. |
 | R9 | **Slijtage:** reizigers en werkvolk hebben stof/vlekken/verbleking aan zoom, knieën, schoenen. |
-| R10 | **Beweging:** bij lopen en draaien geen stof door het lichaam, geen scheuren of spleten, rok splijt niet onnatuurlijk. |
-| R11 | **Verschil:** de acht bewoners zijn op 10 m afstand uit elkaar te houden (silhouet, kleur, hoofddeksel). |
-| R12 | **Plek en tijd:** niets dat na 1535 of uit een andere streek lijkt; past bij woestijnklimaat en reizen. |
+| R10 | **Beweging:** alle acht getest bij lopen, draaien en bukken (vaste opnames): geen stof door lichaam of andere laag, rok splijt niet onnatuurlijk, rekwisieten niet in het gezicht, geen stuurpop in beeld. |
+| R11 | **Verschil:** op een vaste groepsfoto op 10 m met alle acht van de huidige versie is ieder te herkennen (silhouet, kleur, hoofddeksel); geen twee bijna gelijk. |
+| R12 | **Plek en tijd:** elke snit en elk hoofddeksel is terug te voeren op een referentie in dit moodboard (nummer noemen); niets leest als Europese middeleeuwen of modern. |
+| R13 | **Pasvorm:** mouwen en romp sluiten aan op het lichaam (geen opgeblazen of gewatteerde vorm), schoudernaad op de schouder. |
