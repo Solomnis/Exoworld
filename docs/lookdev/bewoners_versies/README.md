@@ -161,3 +161,14 @@ Rij 3: Ahmeds middel (voor/zij/achter) en zomen met stof.
 - Een kap leest als capuchon door twee dingen: de **gesloten rand onder de kin** en een kap die de wangen volgt. Een
   grotere opening helpt nauwelijks; voor open tot de borst plus een kap die naar de hals uitloopt (trapezium) wel.
 - Een naad die leeg wordt (cape voor open: geen rugnaad) moet de meetcode niet breken: lege naden overslaan.
+
+## v08 in het spel (2026-12-04) — `v08_spel.jpg`
+Boven: Golnar, Mahrokh (dichtbij), Ahmed (rug). Rijen: Hovsep loopt en bukt, Kamran drinkt, Jalal loopt en bukt.
+- **R5:** hoofddoeken voor open, vallen als doek over de borst (geen capuchon meer); tulbanden gewikkeld → mannen 2, vrouwen 1-2.
+- **R9:** stofband aan de zoom nu zichtbaar bij middaglicht (Kamran, Jalal, Hovsep); Ahmed schoon → 2.
+- **R10:** bij lopen en bukken steekt de broek niet meer door tuniek of jas (Hovsep, Jalal) → 2.
+- Ahmed van achter: geen rafelzoom meer.
+- Bijzaak: vlak na een camerasprong toont een NPC soms nog 1-3 s het oranje stuurlichaam (ver-LOD/uiterlijk laadt).
+  Bij de eerste start na een import langer (shaders). Bekijken bij de regisseursronde.
+**Eigen stand:** R1 1 · R2 1 · R3 1 · R4 1 · R5 2/1 · R6 1 · R7 1 · R8 1 · R9 2 · R10 2 · R11 2 · R12 1.
+Volgende: moodboard aanvullen (gewone reizigers, Armeens, gedragen wol/linnen), dan de regisseur.
