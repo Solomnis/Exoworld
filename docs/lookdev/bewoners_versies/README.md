@@ -315,3 +315,10 @@ knoop volgen, geen nieuwe doorsteken gezien.
 - Een sjerp moet je op de **stof eronder** leggen (gemeten per hoek), niet op het lichaam + een vaste marge.
 - Breedte van een doek over de schouders zit in de **lengte van de cape opzij**: na de simulatie bijsnijden in de
   patroonmaat (UV) werkt; een korter patroon simuleren verfrommelt.
+
+## v11 in het spel (2026-12-04) — `v11_close.jpg`, `v11_groep.jpg`
+Nieuwe vaste bewijsset (`Tools/Scripts/bewijs/bewoners_bewijs.sh`, met `ew.Opstellen`): alle acht op een rij;
+boven per bewoner een close-up op 2,6 m, onder de voeten/zoom op 1 m (van links Mahrokh, Golnar, Yadgar, Hovsep, Kamran,
+Salim, Ahmed, Jalal). `v11_groep.jpg`: groepsfoto op 10 m (van links Jalal ... Mahrokh) en eronder een loop-/draaitest:
+ze draaien om en lopen naar de camera. Stof: damast op Ahmeds kaftan (zichtbaar op 1 m), gebroken wit, verbleking
+zonder roze.
