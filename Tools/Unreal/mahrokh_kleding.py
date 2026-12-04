@@ -97,6 +97,11 @@ MATS = {f"MI_{N}_{k}": v for k, v in PERSONEN[WIE].items()}
 OVERRIDE = {"Feet": f"MI_{N}_Leer"}                     # v10: Ada's platte schoenen houden, grijs sneakermateriaal weg
 LEEG = ()
 GEEN_GROOM = ("Hair",)                                   # haar zit onder de hoofddoek
+# bewoners v14 (regisseur, bron #14/#15): vrouwen tonen lokken voor het oor onder de doek -> kort haar van Ada aan
+HAAR = {"mahrokh": ("/Game/MetaHumans/Ada/FemaleHair/Hair/Hair_S_Coil",
+                    "/Game/MetaHumans/Ada/FemaleHair/GroomBinding/Hair_S_Coil_f_head_Archetype_Binding"),
+        "golnar": ("/Game/MetaHumans/Ada/FemaleHair/Hair/Hair_S_Coil",
+                   "/Game/MetaHumans/Ada/FemaleHair/GroomBinding/Hair_S_Coil_f_head_Archetype_Binding")}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
@@ -347,6 +352,12 @@ def blueprint(meshes, mis=None):
         d = sdl.get_data(h)
         naam = str(sdl.get_variable_name(d))
         obj = sdl.get_object(d)
+        if naam == "Hair" and WIE in HAAR and isinstance(obj, unreal.GroomComponent):
+            g, b = HAAR[WIE]
+            obj.set_editor_property("groom_asset", unreal.load_asset(g))
+            obj.set_editor_property("binding_asset", unreal.load_asset(b))
+            log(f"BP_{N}: haar aan ({g.rsplit('/', 1)[1]})")
+            continue
         if naam in GEEN_GROOM and isinstance(obj, unreal.GroomComponent):
             obj.set_editor_property("groom_asset", None)
             obj.set_editor_property("binding_asset", None)
