@@ -360,3 +360,27 @@ draai/looptest (groep), en per bewoner zij, achter en bukken (zij; volgorde Mahr
 achter de bewoner (een tweede draai met `ew.Opstellen` hield het spel niet vast). Gezien: vrouwendoek op de kruin met band,
 gezicht open; bukken zonder doorsteek bij alle acht. **Fout:** zwart gat in Golnars zoom, klein donker plekje bij Mahrokh
 (sinds `zoom_fijn`); in de close-ups staan Yadgar en Ahmed soms met de rug naar de camera.
+
+## v13 (ronde 11, 2026-12-04, ew-kleding) — `v13_blender.jpg`
+Werk op `docs/moodboards/bewoners/OORDEEL_v12.md`. Rijen: voor, achter, hoofd schuin, hoofd achter, rug, onderkant
+(Workbench, materiaal + slijtage als vertexkleur), grote stap (zij) en bukken (schuin) voor alle acht (van links
+Mahrokh, Golnar, Yadgar, Hovsep, Kamran, Salim, Ahmed, Jalal). Materialen in Unreal niet aangeraakt.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v13 (Blender) | **Fouten (R3/R2):** het zwarte gat (Golnar) en het donkere blokje (Mahrokh) waren **dichtgeklapte plooien** in de gevallen rok (buurvlakken met tegengestelde normaal; met 4 mm dikte een binnenstebuiten vouw), door `zoom_fijn` (Taubin + onderverdelen met `smooth` 0,6) nog verergerd: 712 knikvlakken bij beide vrouwen. Nieuw `_ontvouw`: zulke plekken + 2 ringen buren strijken tot ze open zijn (712 -> 34 bij de vrouwen, 471-721 -> 2-10 bij de mannen; ook op de romp na `romp_plat`). `zoom_fijn` onderverdeelt nu zonder `smooth` en maakt van de 120 vijfhoeken op de grens driehoeken (geen niet-vlakke n-gons in de FBX); de strijkovergang loopt zachter uit (geen knik in de plooien op 20 cm). **Sjerpvlekken (R9/R3):** geen stof maar **mantel die door de onderste slag stak** (ook in rust, al sinds v11). `sjerp_onder` (vóór het samenvoegen) en `sjerp_na` (erna, alle lagen) leggen mantel/hemd/broek tot 4-5 mm onder de binnenste slag, gemeten als kleinste straal van de band over -1,5..+2,4 cm hoogte (de mantelvlakken zijn tot 2,6 cm hoog en spanden over een inham tussen twee slagen). Stof op romp/sjerp max 0,15. **Vrouwendoek (R12/R5, nieuw #14/#15):** Met-folio's 1970.301.6 en .12 (Tabriz ca. 1525): kleine witte doek op de kruin die tot nek/schouders valt, geen lap, geen koord. `doek_open` snijdt achter op 1,32 m (bovenkant schouderbladen, zachte punt in het midden) en opzij op 1,40 m (op de schouder); doek dichter op de schedel (`k_top` 0,95, `k_zij` 0,10); lint 9 mm (Mahrokh, was 16) en 11 mm (Golnar, was 26). **Golnar (R1/R13):** `romp_plat` en nauwe mouw zoals Mahrokh; lijfje met armsgat (was T-pand tot over de bovenarm) en gladde snijrand. **Mannenruggen (R1/R13/R2):** `romp_plat` met `rug` 0,6 (achter 40 % minder overmaat tot de schouderbladen), rugplooien x1,4 (waaier van het midden van de sjerp naar de schouderbladen), `schouder_rond` voor alle mannen (behalve Hovsep: daar stak het hemd dan door de hals). **Tulbanden (R5):** elke slag een rond profiel met naar binnen gerolde randen (`groef` 4 mm, 15 punten dwars i.p.v. 9) en 1,5 x sterker kantelend: schaduwgroeven tussen de slagen en duidelijk kruisende schuine banden. **Stofband (R9):** één effen band zonder ruis, vol tot 8 cm, zacht uit tot ~12 cm, sterkte minstens 0,85 (Ahmed blijft licht); zoompunten alleen waar de normaal duidelijk omlaag wijst en in een ketting (>= 6 binnen 3 cm): losse plooiknikken gaven vlekken tot de knie; knievlak alleen bij korte jassen. | nog niet in het spel; vrouwendoek is achter nog een hoge, rechte koker van kruin tot nek (leest minder als keffiyeh, nog niet zo rond als op #14); nog ~34 knikvlakken per vrouwenrok (kleiner, niet in de zoom); Hovsep heeft nog een trapje bij de halsrand achter en kleine deuken onder de riem; "zigzag"/lichtstrepen pas in het spel te toetsen |
+
+**Proeven die niet werkten:** de sjerpcontrole alleen per punt op dezelfde hoogte (eerst ook 0,8-2,4 cm hoger): de
+mantelpunten lagen eronder, maar de grote vlakken ertussen staken nog door een inham van de band. De rug smaller maken
+tot 6 cm boven de schouderbladen: het hemd stak dan bij de hals door de mantel.
+**Stap- en buktest** (`stap_test.py`, alle acht): geen been of laars door rok/jas, broek onder tuniek, sjerp en knoop
+volgen. **Sjerpcontrole** (stralen van achter, midden rug): geen mantel meer vóór de band (Kamran was 2 van 10 hoogtes);
+`sjerp_na` legt per persoon 300-1600 punten alsnog onder de band.
+**Mahrokh `--stof` (ook `--proef`):** MANTEL **38040** punten (zelfde code van v12 vandaag: 38028; het getal 55982 in
+v12 hierboven klopt niet met een nieuwe run).
+
+**Lessen (ronde 11):**
+- Een zwart gat in de stof is vaak een dichtgeklapte plooi (180 graden), geen ontbrekend vlak: tel buurvlakken met
+  tegengestelde normaal en strijk die plekken open vóór je onderverdeelt.
+- Bij een laag óp een andere laag (sjerp op mantel) niet alleen de punten controleren: de vlakken van de onderste laag
+  moeten onder de laagste plek van de bovenste laag over hun hele hoogte blijven.
