@@ -6,6 +6,15 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
+## Nieuw 2026-12-04 (avond) — nieuwe werkwijze, bewoners v15
+- **Werkwijze** (gebruiker): moodboard + rubric vooraf, strenge regisseur (`ew-regisseur`) achteraf, munten/winkel
+  (`werkwijze/`). Bewoners in 15 versies: genaaide kleding, stof per soort (CC0-scans), tulbanden om kalotjes,
+  vrouwendoek volgens Tahmasp-Shahnama; regisseur: 3× een 2 van 13, geen 0; gestopt (V19 optie B), open lijst in de README.
+- **Gereedschap:** `ew.Opstellen` (bewoners op een rij, lopen/draaien, animatie), vaste bewijsset
+  `Tools/Scripts/bewijs/bewoners_bewijs.sh`; voorwerpen in de hand zweefden (fix `UEWHeldPropComponent`).
+- **Video 2026-12-04:** `Saved/Social/2026-12-04/` (bewoners in echte kleding).
+- **Volgende:** muren (speeltest B) met de nieuwe werkwijze.
+
 ## Nieuw 2026-12-04 (nacht) — speeltest verwerkt
 - **Speeltest 2026-12-03 (27 punten):** `docs/FEEDBACK_2026-12-03.md`. Gedaan: niet meer op water staan, hogere deuren
   en tenten, kamers in, kraampje vlak; muren naadloos (M_EW_Muur, wereldgebonden), pleisterplekken i.p.v. herhaalde
