@@ -84,3 +84,4 @@ losse keien (13-24 cm): textuurmaat kleiner (~0,6 m) en iets bleker/grijzer dan 
 eieren; de rechthoekige vlakken op toren en kamerwanden komen uit M_EW_Muur (regenstrepen-ruis/tint per muurdeel/overgang
 van de projectierichtingen), niet uit de mesh.
 | v14 | **vormen (techart)**: onregelmatige pleisterplekken met zachte rand, ronde hoeken, dikke lemen afdekrand (Kharanaq), voet van veldkeien in leem met baksteenpijlertjes, ronde Perzische kantelen, cm-reliëf op grote vlakken; nieuwe bewijsfoto's: bovenmuur op 1 m, bewoner tegen de buitenmuur (hoogte), schuin bij de poort (`v14.jpg`, `v14_extra.jpg`) | keien lezen als witte eieren (voor v15 donkerder gezet) |
+| v15 | keien donkerder (tint 1,45/1,28/1,06) (`v15.jpg`, `v15_extra.jpg`) | regisseur |
