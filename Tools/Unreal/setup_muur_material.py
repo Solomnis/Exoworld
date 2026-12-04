@@ -20,15 +20,16 @@ import unreal
 DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
-MI = {"MI_K_Leem": ("MI_Leem", 4.0, 0.7),   # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
+MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
        "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
-      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 3.0, 0.6),
+      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 2.6, 0.9),
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
-VERZ = {"MI_K_Leem": 0.45, "MI_K_Pleister": 0.4, "MI_K_Rollaag": 0.6, "MI_K_Baksteen": 0.6}   # v09
-TINT = {"MI_K_Leem": (2.20, 1.95, 1.55),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
-         "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (1.30, 1.02, 0.78),
+VERZ = {"MI_K_Leem": 0.5, "MI_K_Pleister": 0.45, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
+        "MI_K_Kalksteen": 0.45}   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
+TINT = {"MI_K_Leem": (2.25, 1.95, 1.50),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
+         "MI_K_Kalksteen": (1.95, 1.66, 1.30), "MI_K_Baksteen": (1.30, 1.02, 0.78),   # v10: voet bijna de tint van de muur
         "MI_K_Pleister": (2.45, 2.15, 1.72), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -83,7 +84,7 @@ VLEK = (
     # verschil tussen de normal map en de vlakke normaal -> reliëf zichtbaar los van het licht, ook in de schaduw
     " float holte = saturate(dot(normalize(D), normalize(N)));"
     " float cav = lerp(1.0 - 0.30 * H, 1.0, pow(holte, 6.0));"
-    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.28 * streep) * ao * cav;")
+    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.40 * streep) * ao * cav;")
 
 
 def log(m):

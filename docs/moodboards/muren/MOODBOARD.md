@@ -27,7 +27,7 @@ v05 (`docs/lookdev/muren_versies/`); vanaf v06 met deze maatstaf en de regisseur
 - Foto van een muur in de schaduw in woestijnlicht (hoeveel reliëf blijft er?).
 
 ## Zo ziet het er echt uit
-- **Opbouw:** voet van steen of baksteen (vochtkering), daarboven leem/baksteen met een laag kahgel (leem + stro).
+- **Opbouw:** voet van breuksteen/keien in leem (vochtkering), grijs-beige en bijna even bleek als de muur (#10), soms met baksteenpijlertjes; daarboven leem/baksteen met een laag kahgel (leem + stro).
 - **Bogen en nissen:** gebakken baksteen met zichtbare voegen en een rollaag boven de boog; soms gips/pleister.
 - **Oppervlak:** handgesmeerd, licht golvend, fijne krimpscheurtjes, stro zichtbaar van dichtbij; geen machinale vlakken.
 - **Verwering:** uitgespoelde voet en hoeken, regensporen van boven naar beneden, nieuwere (lichtere) en oudere plekken
