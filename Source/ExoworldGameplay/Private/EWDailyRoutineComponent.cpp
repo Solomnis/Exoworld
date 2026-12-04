@@ -2369,7 +2369,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 // dagritme stil. Met een loopafstand lopen ze daarna die afstand vooruit (navigatie), zodat lopen en draaien te filmen zijn.
 static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
 	TEXT("ew.Opstellen"),
-	TEXT("ew.Opstellen <x> <y> [tussenruimte cm=160] [yaw=0] [loop cm=0] [naam+naam+...] - NPC's op een rij voor bewijsfoto's (dagritme stil)."),
+	TEXT("ew.Opstellen <x> <y> [tussenruimte cm=160] [yaw=0] [loop cm=0] [naam+naam+...|alle] [animatiepad] - NPC's op een rij voor bewijsfoto's (dagritme stil; met animatie: die lus spelen, bijv. bukken)."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 	{
 		if (Args.Num() < 2 || !World)
@@ -2381,7 +2381,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
 		const float Yaw = Args.Num() > 3 ? FCString::Atof(*Args[3]) : 0.f;
 		const float Walk = Args.Num() > 4 ? FCString::Atof(*Args[4]) : 0.f;
 		TArray<FString> Only;
-		if (Args.Num() > 5)
+		if (Args.Num() > 5 && Args[5] != TEXT("alle"))
 		{
 			Args[5].ParseIntoArray(Only, TEXT("+"));   // "+" (een komma splitst -ExecCmds)
 		}
@@ -2446,6 +2446,20 @@ static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
 				At.Z = Hit.ImpactPoint.Z + HalfHeight + 2.f;
 			}
 			Pawn->SetActorLocationAndRotation(At, Rot, false, nullptr, ETeleportType::TeleportPhysics);
+			if (Args.Num() > 6)
+			{
+				if (UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *Args[6]))
+				{
+					if (ACharacter* Ch = Cast<ACharacter>(Pawn))
+					{
+						Ch->GetMesh()->PlayAnimation(Anim, true);
+					}
+				}
+				else
+				{
+					UE_LOG(LogExoworld, Warning, TEXT("[EW] opstellen: animatie %s niet gevonden"), *Args[6]);
+				}
+			}
 			if (AI && !FMath::IsNearlyZero(Walk))   // negatief: eerst omdraaien, dan teruglopen (draaitest)
 			{
 				AI->MoveToLocation(At + Fwd * Walk, 30.f, false, true, false, true);

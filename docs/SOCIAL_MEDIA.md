@@ -86,6 +86,11 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   `social-venv/Lib/site-packages/imageio_ffmpeg/binaries/` (niet op PATH). Zin 3 is wat snel (0,30 s/woord), zin 6 had
   "forcing EOS": **eerst luisteren**. Ruwe stembestanden van 2026-12-02 weg (eindvideo bewaard).
 
+- **Video 2026-12-04 "De bewoners krijgen echte kleding"** (14 s, Chatterbox, 3 bewegende clips: Kamran en Hovsep op
+  een rij, camera naar Ahmeds tulband, bewoners draaien om en lopen naar de camera; opgenomen met `ew.Opstellen`).
+  `Saved/Social/2026-12-04/exoworld_2026-12-04.mp4` + `bijschrift.txt`. Zin 3 had "forcing EOS": **eerst luisteren**.
+  Png's meteen weg; losse clips 2026-12-05 weg.
+
 ## Bronnen
 1. TikTok-voorwaarden EER/VK/Zwitserland (juli 2026): https://www.tiktok.com/legal/page/eea/terms-of-service/en
 2. Content Sharing Guidelines (30 november 2026): https://developers.tiktok.com/doc/content-sharing-guidelines
