@@ -123,5 +123,7 @@ Boven: Salim, Ahmed, Mahrokh, Golnar dichtbij; onder: Salim, (Ahmed mislukt: cam
 - **Mahrokh:** geen rood meer door de hoofddoek (opgelost). De witte sjerp oogt nog vrij breed.
 - **Ahmed:** het uitstekende rokpand is niet meer te zien; wel een gekartelde groene rand onder de sjerp (hemdzoom).
 - **R9:** slijtage is in het spel nauwelijks te zien bij middaglicht; zomen iets donkerder. Nog 1.
-- **Testcamera-fout:** een bruine bal zweeft steeds op dezelfde plek in beeld. `ew.CamNPC` zet de speler tussen camera en
-  NPC (`Cam - Dir*50`); vermoedelijk iets van de speler. Alleen in testbeelden, niet in het spel zelf.
+- **Zwevend broodje (echte spelfout, opgelost):** het brood bij "Eten" hing aan het onzichtbare stuurskelet
+  (CharacterMesh0) i.p.v. het MetaHuman-lichaam, omdat het uiterlijk pas na de eerste bezigheid vastzit. Nu zoekt
+  `UEWHeldPropComponent` elke tick opnieuw tot het lichaam er is → `v07_brood_in_hand.jpg` (Ahmed, Golnar).
+  Ook `ew.CamNPC` zet de speler nu achter de camera i.p.v. ervoor.

@@ -118,6 +118,21 @@ void UEWHeldPropComponent::Release()
 void UEWHeldPropComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	// Het zichtbare MetaHuman-lichaam wordt soms pas na het eerste Hold() vastgemaakt (begin van het spel: de eerste
+	// bezigheid start vóór het uiterlijk er is). Dan hing het voorwerp aan het onzichtbare stuurskelet en zweefde het
+	// naast de hand (speltest 2026-12-04: broodje naast elke bewoner). Zolang dat zo is: opnieuw zoeken.
+	if (bHolding && Body.IsValid())
+	{
+		if (const ACharacter* Character = Cast<ACharacter>(GetOwner()); Character && Body.Get() == Character->GetMesh())
+		{
+			if (USkeletalMeshComponent* Better = FindBody(HoldSocket); Better && Better != Body.Get())
+			{
+				RemoveTickPrerequisiteComponent(Body.Get());
+				Body = Better;
+				AddTickPrerequisiteComponent(Better);
+			}
+		}
+	}
 	const USkeletalMeshComponent* Mesh = Body.Get();
 	if (!bHolding || !Mesh)
 	{

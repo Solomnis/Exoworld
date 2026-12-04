@@ -2413,7 +2413,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
 			{
 				if (APawn* Player = PC->GetPawn())
 				{
-					Player->SetActorLocation(Cam - Dir * 50.f + FVector(0.f, 0.f, 60.f), false, nullptr, ETeleportType::TeleportPhysics);
+					Player->SetActorLocation(Cam + Dir * 80.f + FVector(0.f, 0.f, 60.f), false, nullptr, ETeleportType::TeleportPhysics);
 				}
 			}
 			GEngine->Exec(World, *FString::Printf(TEXT("ew.Cam %.0f %.0f %.0f %.1f %.1f %.0f"), Cam.X, Cam.Y, Cam.Z, Rot.Pitch, Rot.Yaw, Fov));
