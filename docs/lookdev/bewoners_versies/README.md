@@ -238,3 +238,10 @@ Vaste bewijsfoto's: alle acht van dichtbij om 12:24 (Yadgar mislukt: camera in d
 Ronde 7 + stof per soort + Hemd-slots. Fout gevonden en opgelost: als de oude mesh niet gewist kon worden (BP gebruikt
 hem), hield de import de oude slotnamen (Kamrans hemd kreeg de mantelstof); nu wordt de oude mesh opzij gezet (`Oud/`).
 Groepsfoto op 10 m (R11) nog niet: de bewoners staan verspreid; daarvoor is een opstelcommando nodig.
+
+### v09 groepsfoto en voeten (2026-12-04) — `v09_groep_voeten.jpg`
+Nieuw testcommando `ew.Opstellen <x> <y> [tussenruimte] [yaw] [loop cm] [naam+naam+...]` (C++, EWDailyRoutineComponent):
+zet de bewoners op een rij, dagritme stil, rekwisieten weg. Vaste bewijsset: `Tools/Scripts/bewijs/bewoners_bewijs.sh`
+(groepsfoto op 10 m, voeten in drie beelden; loop-/draaitest via negatieve loopafstand werkt nog niet: ze bleven staan).
+Van links: Jalal, Ahmed, Salim, Kamran, Hovsep, Yadgar, Golnar, Mahrokh. Alle acht op 10 m uit elkaar te houden;
+Hovsep (bruin, open jas) en Kamran (licht, kalotje) nu verschillend. Schoenen en laarzen staan op de grond.

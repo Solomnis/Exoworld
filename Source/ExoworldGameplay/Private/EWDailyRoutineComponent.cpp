@@ -2347,6 +2347,100 @@ static FAutoConsoleCommandWithWorldAndArgs GEWNPCGaitCommand(
 		}), Step, true);
 	}));
 
+// ew.Opstellen (2026-12-04, regisseur bewoners v09: "groepsfoto op 10 m, voeten, lopen en draaien van alle acht"):
+// zet alle NPC's met een dagritme (of alleen wie in de lijst staat) naast elkaar op de grond, gezicht naar yaw, en zet hun
+// dagritme stil. Met een loopafstand lopen ze daarna die afstand vooruit (navigatie), zodat lopen en draaien te filmen zijn.
+static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
+	TEXT("ew.Opstellen"),
+	TEXT("ew.Opstellen <x> <y> [tussenruimte cm=160] [yaw=0] [loop cm=0] [naam+naam+...] - NPC's op een rij voor bewijsfoto's (dagritme stil)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (Args.Num() < 2 || !World)
+		{
+			return;
+		}
+		const float X = FCString::Atof(*Args[0]), Y = FCString::Atof(*Args[1]);
+		const float Gap = Args.Num() > 2 ? FCString::Atof(*Args[2]) : 160.f;
+		const float Yaw = Args.Num() > 3 ? FCString::Atof(*Args[3]) : 0.f;
+		const float Walk = Args.Num() > 4 ? FCString::Atof(*Args[4]) : 0.f;
+		TArray<FString> Only;
+		if (Args.Num() > 5)
+		{
+			Args[5].ParseIntoArray(Only, TEXT("+"));   // "+" (een komma splitst -ExecCmds)
+		}
+		TArray<APawn*> Pawns;
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			if (!It->FindComponentByClass<UEWDailyRoutineComponent>())
+			{
+				continue;
+			}
+#if WITH_EDITOR
+			const FString Name = It->GetActorLabel();
+#else
+			const FString Name = It->GetName();
+#endif
+			if (Only.Num() && !Only.ContainsByPredicate([&Name](const FString& O) { return Name.EndsWith(TEXT("_") + O) || Name == O; }))
+			{
+				continue;
+			}
+			Pawns.Add(*It);
+		}
+		// volgorde van de lijst, anders op naam
+		Pawns.Sort([&Only](const APawn& A, const APawn& B)
+		{
+#if WITH_EDITOR
+			const FString NA = A.GetActorLabel(), NB = B.GetActorLabel();
+#else
+			const FString NA = A.GetName(), NB = B.GetName();
+#endif
+			if (Only.Num())
+			{
+				const int32 IA = Only.IndexOfByPredicate([&NA](const FString& O) { return NA.EndsWith(TEXT("_") + O); });
+				const int32 IB = Only.IndexOfByPredicate([&NB](const FString& O) { return NB.EndsWith(TEXT("_") + O); });
+				return IA < IB;
+			}
+			return NA < NB;
+		});
+		const FRotator Rot(0.f, Yaw, 0.f);
+		const FVector Side = Rot.RotateVector(FVector::RightVector), Fwd = Rot.Vector();
+		FCollisionQueryParams Query(SCENE_QUERY_STAT(EWOpstellen), false);
+		for (TActorIterator<APawn> P(World); P; ++P)
+		{
+			Query.AddIgnoredActor(*P);
+		}
+		for (int32 i = 0; i < Pawns.Num(); ++i)
+		{
+			APawn* Pawn = Pawns[i];
+			if (UEWDailyRoutineComponent* R = Pawn->FindComponentByClass<UEWDailyRoutineComponent>())
+			{
+				R->SetComponentTickEnabled(false);
+			}
+			if (UEWHeldPropComponent* Prop = Pawn->FindComponentByClass<UEWHeldPropComponent>())
+			{
+				Prop->Release();
+			}
+			AAIController* AI = Cast<AAIController>(Pawn->GetController());
+			if (AI)
+			{
+				AI->StopMovement();
+			}
+			FVector At = FVector(X, Y, 0.f) + Side * ((i - (Pawns.Num() - 1) * 0.5f) * Gap);
+			FHitResult Hit;
+			const float HalfHeight = Cast<ACharacter>(Pawn) ? Cast<ACharacter>(Pawn)->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 90.f;
+			if (World->LineTraceSingleByChannel(Hit, At + FVector(0.f, 0.f, 20000.f), At - FVector(0.f, 0.f, 20000.f), ECC_Visibility, Query))
+			{
+				At.Z = Hit.ImpactPoint.Z + HalfHeight + 2.f;
+			}
+			Pawn->SetActorLocationAndRotation(At, Rot, false, nullptr, ETeleportType::TeleportPhysics);
+			if (AI && !FMath::IsNearlyZero(Walk))   // negatief: eerst omdraaien, dan teruglopen (draaitest)
+			{
+				AI->MoveToLocation(At + Fwd * Walk, 30.f, false, true, false, true);
+			}
+			UE_LOG(LogExoworld, Display, TEXT("[EW] opstellen %s -> %s"), *Pawn->GetName(), *At.ToCompactString());
+		}
+	}));
+
 // ew.CamNPC (2026-11-25, roadmap "Animaties herzien" stap 2): camera op een NPC richten voor opnames, zonder camerastanden
 // op te zoeken. Zet de (verborgen) speler vlakbij, zodat World Partition en de NPC-LOD daar volledig detail geven.
 static FAutoConsoleCommandWithWorldAndArgs GEWCamNPCCommand(
