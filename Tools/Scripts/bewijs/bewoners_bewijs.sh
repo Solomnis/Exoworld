@@ -18,7 +18,7 @@ BUK=/Game/Exoworld/Shared/Animations/Motifect/AS_MF_pick_up_object_floor.AS_MF_p
 C="ew.Time 12.4 0,r.MotionBlurQuality 0,ew.After 40 ew.Opstellen 2500 1300 160 180 0 $L,ew.After 42 ew.Cam 1730 1300 4560 -4 0 45 show"; t=46; i=0
 for n in $A; do y=$((1860 - i*160)); for f in zij achter buk; do rm -rf "${PAD:?}/${f}_$n"; mkdir -p "$PAD/${f}_$n"; done
   C="$C,ew.After $t ew.Opstellen 2000 1300 160 90 0 $n,ew.After $((t+3)) ew.Record 0.2 $PAD/zij_$n 30"
-  C="$C,ew.After $((t+4)) ew.Opstellen 2000 1300 160 0 0 $n,ew.After $((t+7)) ew.Record 0.2 $PAD/achter_$n 30"
+  C="$C,ew.After $((t+4)) ew.Cam 2000 1030 4560 -4 90 45 show,ew.After $((t+6)) ew.Record 0.2 $PAD/achter_$n 30,ew.After $((t+7)) ew.Cam 1730 1300 4560 -4 0 45 show"
   C="$C,ew.After $((t+8)) ew.Opstellen 2000 1300 160 200 0 $n $BUK,ew.After $((t+8)) ew.Cam 1560 1300 4500 -9 0 50 show,ew.After $((t+10)) ew.Record 0.2 $PAD/buk_$n 30,ew.After $((t+11)) ew.Cam 1730 1300 4560 -4 0 45 show"
   C="$C,ew.After $((t+12)) ew.Opstellen 2500 $y 160 180 0 $n"; t=$((t+13)); i=$((i+1)); done
 C="$C,ew.After $((t+2)) quit"

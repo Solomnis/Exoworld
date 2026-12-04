@@ -2450,6 +2450,12 @@ static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
 			{
 				Ctrl->SetControlRotation(Rot);   // anders draait de controller hem terug naar de vorige kijkrichting
 			}
+			if (AI)
+			{
+				AI->ClearFocus(EAIFocusPriority::Gameplay);   // kijkdoel van het dagritme weg, anders draait hij terug
+				AI->ClearFocus(EAIFocusPriority::Move);
+				AI->ClearFocus(EAIFocusPriority::Default);
+			}
 			if (Args.Num() > 6)
 			{
 				if (UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *Args[6]))

@@ -353,3 +353,10 @@ volgen; de fijnere zoom volgt de benen zonder nieuwe doorsteken.
   rest naar het hoofd trekken; de band bepaalt waar de voorrand mag liggen.
 - Grove zoomvakjes geven zowel trapjes als een vlekkerige stofband: na de val strijken en onderverdelen, en
   vlakgegevens (band/strepen) meenemen via het oude vlaknummer.
+
+## v12 in het spel (2026-12-04) — `v12_close.jpg`, `v12_groep.jpg`, `v12_zij.jpg`
+Volledige vaste bewijsset (`Tools/Scripts/bewijs/bewoners_bewijs.sh`): close-up + zoom/voeten (close), groepsfoto 10 m +
+draai/looptest (groep), en per bewoner zij, achter en bukken (zij; volgorde Mahrokh..Jalal). Achteraanzicht via de camera
+achter de bewoner (een tweede draai met `ew.Opstellen` hield het spel niet vast). Gezien: vrouwendoek op de kruin met band,
+gezicht open; bukken zonder doorsteek bij alle acht. **Fout:** zwart gat in Golnars zoom, klein donker plekje bij Mahrokh
+(sinds `zoom_fijn`); in de close-ups staan Yadgar en Ahmed soms met de rug naar de camera.
