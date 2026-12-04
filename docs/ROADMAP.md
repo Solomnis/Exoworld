@@ -233,6 +233,9 @@ sfeer en avontuur; streek, personages, rovers, uiterlijk en plekken zijn van ons
 **Klaar als:** Hamani een dag kan rondlopen in een geloofwaardige nieuwe streek, met bewoners die hun eigen leven
 leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
 
+**Werkwijze vanaf 2026-12-04:** moodboard + rubric vooraf, regisseur (`ew-regisseur`) achteraf, munten en winkel:
+`werkwijze/WERKWIJZE.md`. Eerste toepassing: de bewoners (kleding) afmaken met moodboard en rubric.
+
 **Speeltest 2026-12-03 (27 punten):** zie `docs/FEEDBACK_2026-12-03.md`. Volgorde: fouten (A) → kleding met
 stofsimulatie (F) → muren en texturen in tien versies (B) → paarden/ezel met echt haar (D) → natuur, water, vuurkorf
 (C, E) → grote opzet (G): **V18 beantwoord: hier komt een grote stad** (groter dan Hattem, niet mega; de megastad
