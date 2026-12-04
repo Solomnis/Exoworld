@@ -127,3 +127,10 @@ Boven: Salim, Ahmed, Mahrokh, Golnar dichtbij; onder: Salim, (Ahmed mislukt: cam
   (CharacterMesh0) i.p.v. het MetaHuman-lichaam, omdat het uiterlijk pas na de eerste bezigheid vastzit. Nu zoekt
   `UEWHeldPropComponent` elke tick opnieuw tot het lichaam er is → `v07_brood_in_hand.jpg` (Ahmed, Golnar).
   Ook `ew.CamNPC` zet de speler nu achter de camera i.p.v. ervoor.
+
+### v07 looptest (2026-12-04, 13:00 wisseling) — `v07_looptest.jpg` (Hovsep, Kamran, Jalal; 8 s per persoon)
+- Hovsep loopt: jas volgt het lichaam, geen scheuren; aan de zij komt bij de pas iets lichts onder de jas uit (broek/been?).
+- Kamran drinkt: de kroes zit nu in de hand (fix van vandaag); tuniek rustig.
+- Jalal loopt en bukt: bij de pas lichte vlekken op de voorkant van de tuniek: de broek steekt door de tuniek.
+- **R10 = 1** (lopen werkt, maar broek door tuniek bij grote pas). Volgende ronde: tuniek bij het bovenbeen ruimer of
+  broekgewichten onder de tuniek gelijk aan die van de tuniek (zoals `cape_op_mantel`).
