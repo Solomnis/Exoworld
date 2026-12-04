@@ -83,3 +83,4 @@ MI_K_Baksteen, MI_K_Hout; Toren + MI_K_Baksteen (band); Kamer + MI_K_Hout. **Mat
 losse keien (13-24 cm): textuurmaat kleiner (~0,6 m) en iets bleker/grijzer dan de leem, anders lezen ze als witte
 eieren; de rechthoekige vlakken op toren en kamerwanden komen uit M_EW_Muur (regenstrepen-ruis/tint per muurdeel/overgang
 van de projectierichtingen), niet uit de mesh.
+| v14 | **vormen (techart)**: onregelmatige pleisterplekken met zachte rand, ronde hoeken, dikke lemen afdekrand (Kharanaq), voet van veldkeien in leem met baksteenpijlertjes, ronde Perzische kantelen, cm-reliëf op grote vlakken; nieuwe bewijsfoto's: bovenmuur op 1 m, bewoner tegen de buitenmuur (hoogte), schuin bij de poort (`v14.jpg`, `v14_extra.jpg`) | keien lezen als witte eieren (voor v15 donkerder gezet) |

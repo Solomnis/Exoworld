@@ -29,7 +29,7 @@ MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf
 VERZ = {"MI_K_Leem": 0.5, "MI_K_Pleister": 0.5, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
         "MI_K_Kalksteen": 0.35}   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
 TINT = {"MI_K_Leem": (2.35, 2.05, 1.48),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
-         "MI_K_Kalksteen": (2.15, 1.95, 1.62), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
+         "MI_K_Kalksteen": (1.45, 1.28, 1.06), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
         "MI_K_Pleister": (2.33, 2.02, 1.56), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
