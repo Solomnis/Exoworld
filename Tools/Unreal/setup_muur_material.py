@@ -69,7 +69,7 @@ VLEK = (
     # muren v07 (regisseur v06: "elke muur even schoon, alle muren hetzelfde bruin"): eigen tint per muurdeel (hash van
     # de plek van het object) en regenstrepen (ruis lang in de hoogte, smal in de breedte) die naar onder vervagen
     " float3 o = floor(O / 50.0); float hs = frac(sin(dot(o, float3(127.1, 311.7, 74.7))) * 43758.5453);"
-    " float3 eigen = lerp(float3(0.93, 0.95, 0.98), float3(1.06, 1.03, 0.98), hs);"
+    " float3 eigen = lerp(float3(0.985, 0.99, 0.995), float3(1.015, 1.01, 1.0), hs);"   # v12: klein (regisseur v11: verticale banen per muurdeel)
     " float3 q = float3(P.x / 22.0, P.y / 22.0, P.z / 700.0); float3 qi = floor(q); float3 qf = frac(q);"
     " qf = qf * qf * (3.0 - 2.0 * qf);"
     " float r0 = frac(sin(dot(qi, float3(12.9898, 78.233, 37.719))) * 43758.5453);"
@@ -77,7 +77,15 @@ VLEK = (
     " float r2 = frac(sin(dot(qi + float3(0,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
     " float r3 = frac(sin(dot(qi + float3(1,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
     " float st = lerp(lerp(r0, r1, qf.x), lerp(r2, r3, qf.x), qf.y);"
-    " float streep = saturate((st - 0.55) * 3.0) * W;"
+    # v12: onregelmatig (regisseur v11: "streeppatroon om de 1-2 m"): tweede, grove ruis bepaalt waar strepen mogen
+    " float3 g = float3(P.x / 140.0 + 3.7, P.y / 140.0 + 1.3, P.z / 1600.0); float3 gi = floor(g); float3 gf = frac(g);"
+    " gf = gf * gf * (3.0 - 2.0 * gf);"
+    " float g0 = frac(sin(dot(gi, float3(39.346, 11.135, 83.155))) * 43758.5453);"
+    " float g1 = frac(sin(dot(gi + float3(1,0,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
+    " float g2 = frac(sin(dot(gi + float3(0,1,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
+    " float g3 = frac(sin(dot(gi + float3(1,1,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
+    " float gr = lerp(lerp(g0, g1, gf.x), lerp(g2, g3, gf.x), gf.y);"
+    " float streep = saturate((st - 0.55) * 3.0) * saturate((gr - 0.45) * 3.0) * W;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het
