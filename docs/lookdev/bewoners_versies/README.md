@@ -283,3 +283,35 @@ Ronde 8 + kleuren (Kamran meekraprood, Jalal indigo, Ahmed rode zijden mouwband,
 Close-ups: Yadgar nu wel in beeld; Salim en Jalal mislukt (camera in een muur/hun mantel). Looptest Hovsep (lopen, bukken),
 Kamran (drinken), Jalal (lopen, bukken). Groepsfoto op 10 m van links: Jalal, Ahmed, Salim, Kamran, Hovsep, Yadgar, Golnar,
 Mahrokh; voeten in drie beelden. Salim en Jalal staan wel scherp op de groepsfoto en in de looptest (Jalal).
+
+## v11 (ronde 9, 2026-12-04, ew-kleding) — `v11_blender.jpg`
+Werk op `docs/moodboards/bewoners/OORDEEL_v10.md`: verbetering 3 (vorm) en het geometrie-/vertexkleurdeel van 2
+(stofband). Materialen en kleuren in Unreal niet aangeraakt (hoofdsessie). Rijen in `v11_blender.jpg`: voor, zij,
+achter, hoofden schuin, romp schuin (Workbench, materiaalkleur), dan **slijtage** (materiaal + vertexkleur zoals
+M_EW_Weefsel) heel en onderkant, en stap/bukken (Jalal, Kamran, Hovsep, Ahmed, Yadgar).
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v11 (Blender) | **Sjerpen plat (R3):** de sjerp lag op een ellips van het lichaam + 2,7 cm (daardoor een "worst" die los van de jas stond). Nu meet `_ondergrond` per hoek en per cm hoogte wat er onder ligt (romp van de tuniek + rok, plooitoppen dragen) en ligt de band daar 3 mm op; lagen 2,2 mm (was 4,5), plooien 1,5 mm (was 3,2), rand 2 mm (was 2,5): max ~1 cm boven de stof. De knoop ligt plat óp de sjerp (diepte 1 cm i.p.v. 1,9, zelfde hoogte). Ook de **riem** (Hovsep) en het touw liggen nu op de stof (+4 mm i.p.v. +3,1 cm). **Vrouwendoek (R5/R12, #13):** `cape_snijden`: ná de simulatie de cape bijgesneden tot een gevallen vierkante doek: achter lang (26 cm), opzij kort (11 cm: niet breed over de schouders), voorpanden 18 cm; nieuwe zoom langs zichzelf gestreken. `cape_aanleggen`: wat > 1,2 cm van de mantel afstaat houdt 35 % van die afstand (valt zacht langs het lijf). **Mahrokh krijgt een lint** om de doek op de kruin (`doekband`, slot Borduur, UV als M_EW_Borduur); Golnar had er al een. Geen doorsteek over de mantel (cape_op_mantel duwt 12-13 punten 9 mm uit). **Romp Kamran en Hovsep (R1/R13/R2):** `romp_plat` strakker (k 0,04/0,05 boven de sjerp, 0,25/0,30 bij de borst, vrij 6-7 mm), okselwig mee met de romp (`oksel`), trekplooien 8 mm (was 4,5); gem. 10-11 mm ingetrokken (was 5,8). **Tulbanden (R11):** Salim laag en breed (5 slagen, 7,8 cm, bol 2,2 cm) met losse staart van 21 cm; Jalal klein en strak (5 slagen, 6,8 cm); Yadgar middelmaat (9,5 cm); Kamran klein (4 slagen, 5,5 cm) met het donkere kalotje 6 cm boven de rand; Ahmed blijft hoog. **Slijtage (R9):** geen losse spatten meer (vlekruis weg, ruis 0,88-1,1 i.p.v. 0,75-1,2); één doorlopende stofband langs de onderste zoom (vol tot 9 cm, uitlopend tot ~15 cm, mouwranden niet meer meegeteld), knievlak ~13 cm, schoenen: neus, hiel en schacht tot ~10 cm vol (uitlopend tot 16 cm); schouders en bovenrug sterker verbleekt. Ahmed vuil 0,25 → 0,10. | nog niet in het spel; Kamran van voren nog iets hoekig bij de schouder (T-snit; het lichaam als extra grens greep nergens: het botslichaam ligt al binnen lijf + 1 cm); de doek omlijst het gezicht nog als een kap (kap zelf ongewijzigd, alleen cape/lint); stofband in Workbench wat vlekkerig door de plooien van de rok; trekplooien in Workbench zichtbaar maar zacht |
+
+**Proeven die niet werkten:** doek met kortere cape (15-17 cm) en/of bredere opening (open_hals 9 cm, ovaal 66-68 graden):
+de cape verfrommelde in de hals, bij open_hals 9 cm + ovaal 66 scheurde de naad (naadgat 104 m). Alleen
+`cape_aanleggen` (zonder snijden) veranderde weinig: de breedte zit in de lengte van de cape opzij, niet in de afstand.
+**Stap- en buktest** (`stap_test.py`, Jalal, Kamran, Hovsep, Ahmed, Yadgar): broek blijft onder tuniek/jas, sjerp en
+knoop volgen, geen nieuwe doorsteken gezien.
+**Mahrokh `--stof --proef`:** MANTEL **46748** punten (gelijk: de platte sjerp heeft evenveel punten).
+
+**Eigen score v11 (Blender, alleen de punten die ik aanraakte):**
+- **R1 silhouet: 2 in Blender** (Kamran/Hovsep smaller, sjerp geen ring meer om de taille).
+- **R2 plooien: 1** (trekplooien 8 mm, in Workbench zichtbaar maar nog zacht; in het middaglicht te toetsen).
+- **R3 dikte: 2 in Blender** (sjerp/riem plat op de stof met dunne rand; doek dun en kort opzij).
+- **R5 hoofddeksel: 1-2** (doeken met lint en zonder schoudertent; gezichtsrand leest nog wat als kap).
+- **R9 slijtage: 1-2** (doorlopende band, knie en laarzen; in het spel hangt het af van het Leer-materiaal).
+- **R11 verschil: 2 in Blender** (vijf tulbanden nu duidelijk anders van vorm).
+- **R12 plek/tijd: 1-2** (doek richting #13 chahar-qad met lint; kapvorm nog niet helemaal).
+- **R13 pasvorm: 1-2** (Kamran/Hovsep strakker; Kamrans schouder nog wat hoekig).
+
+**Lessen (ronde 9):**
+- Een sjerp moet je op de **stof eronder** leggen (gemeten per hoek), niet op het lichaam + een vaste marge.
+- Breedte van een doek over de schouders zit in de **lengte van de cape opzij**: na de simulatie bijsnijden in de
+  patroonmaat (UV) werkt; een korter patroon simuleren verfrommelt.
