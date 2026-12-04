@@ -32,7 +32,7 @@ v05 (`docs/lookdev/muren_versies/`); vanaf v06 met deze maatstaf en de regisseur
 - **Oppervlak:** handgesmeerd, licht golvend, fijne krimpscheurtjes, stro zichtbaar van dichtbij; geen machinale vlakken.
 - **Verwering:** uitgespoelde voet en hoeken, regensporen van boven naar beneden, nieuwere (lichtere) en oudere plekken
   pleister, losse stukken waar baksteen of leem doorkomt.
-- **Kleur:** okergeel tot lichtbruin van de streek; baksteen roder; geen twee muren precies gelijk.
+- **Kleur:** licht beige tot okergeel (Kharanaq in de zon ~RGB 177/141/104); baksteen bleek geel-roze, net te onderscheiden van de leem (#8, #9), niet felrood; geen twee muren precies gelijk.
 - **Licht:** in de zon veel kleine schaduwtjes (reliëf); in de schaduw blijft vorm zichtbaar door teruggekaatst licht.
 
 ## Vaste bewijsfoto's (aanvulling regisseur v06)
@@ -49,7 +49,7 @@ buitenhoek 1-2 m; deur in een muur en muur-op-muur; dakrand vanaf de binnenplaat
 | M5 | **Bogen:** baksteenbogen met voegen en rollaag, niet als vlak geschilderd. |
 | M6 | **Oppervlak:** handgesmeerd, licht golvend, krimpscheurtjes; geen kaarsrechte machinale vlakken. |
 | M7 | **Verwering:** uitgespoelde voet/hoeken, regensporen, oudere en nieuwere pleisterplekken; niet overal gelijk. |
-| M8 | **Kleur:** streekkleur, variatie per muur, baksteen te onderscheiden. |
+| M8 | **Kleur:** licht beige streekkleur (gemeten tegen #10), variatie per muur, baksteen bleek geel/roze en net te onderscheiden, niet felrood. |
 | M9 | **Schaduwkant:** muren in de schaduw houden vorm en reliëf (niet vlak donker). |
 | M10 | **Aansluitingen:** muur op grond, muur op muur, deur/raam in muur: geen zwevende of doorstekende delen. |
 | M11 | **Plek en tijd:** pishtaq en bogen van baksteen; geen uitstekende houten balkkoppen (Noord-Afrikaans/Sahel, niet Perzisch); buitenmuur ~8 m hoog (#1-4). |
