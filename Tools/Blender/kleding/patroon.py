@@ -321,13 +321,15 @@ class As:
         return t, boven, voor
 
 
-def mouw_plaats(as_, s0, omtrek, straal):
+def mouw_plaats(as_, s0, omtrek, straal, breed=None):
     """Plaats(u, v) voor een mouw (rechthoek omtrek x lengte) als halfopen koker om de arm: u = 0 voor-onder,
-    u = omtrek/2 boven (schouderlijn), u = omtrek achter-onder; v = 0 bij de schouder, v langs de arm."""
+    u = omtrek/2 boven (schouderlijn), u = omtrek achter-onder; v = 0 bij de schouder, v langs de arm.
+    Ronde 7: breed(v) = breedte van de (taps toelopende) mouw op v; de koker wordt evenredig nauwer."""
     def f(u, v):
         t, boven, voor = as_.stelsel(s0 + v)
-        phi = (omtrek / 2 - u) / straal              # u < omtrek/2: naar voren
-        return as_.punt(s0 + v) + (boven * math.cos(phi) + voor * math.sin(phi)) * straal
+        k = breed(v) / omtrek if breed else 1.0
+        phi = (omtrek / 2 - u) / straal              # u < omtrek/2: naar voren (hoek blijft gelijk)
+        return as_.punt(s0 + v) + (boven * math.cos(phi) + voor * math.sin(phi)) * straal * k
     return f
 
 
@@ -661,6 +663,54 @@ def render(objs, pad, kleuren=None, richting="voor", midden=(0, 0, 1.1), schaal=
 # ---------------------------------------------------------------------------------------------------------------
 # T-tuniek (voor, achter, twee mouwen) - de Perzische rechthoeksnit (16e eeuw: rechthoeken, geen gebogen mouwkop)
 # ---------------------------------------------------------------------------------------------------------------
+def _seg_dichtst(p, a, b):
+    ax, ay = a
+    dx, dy = b[0] - ax, b[1] - ay
+    t = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / max(1e-12, dx * dx + dy * dy)))
+    q = (ax + dx * t, ay + dy * t)
+    return q, math.dist(p, q)
+
+
+def overslag_lijnen(maat):
+    """Ronde 7 (R4, moodboard #1/#2/#8): hals en sluiting van het voorpand (patroonmaat u, v; u > 0 = links van de
+    drager). soort "kruis": het linkerpand slaat over naar rechts; zijn rand loopt van de linkerhals (A) schuin naar
+    de rechterzijnaad onder de arm (B) en is daar vastgestrikt; boven ligt een V open (hemd zichtbaar), punt P op de
+    rand op diepte `diep` onder de schouderlijn. soort "open": open voorkant, V van de hals tot `diep`, twee randen.
+    Geeft dict met hoeken en randen (lijst lijnstukken waarlangs een beleg ligt)."""
+    ov = maat["overslag"]
+    W, Lb = maat["breedte"], maat["lengte"]
+    hb, hv = maat["hals_breed"] / 2, maat["hals_voor"]
+    A, Cr = (hb, Lb - hv), (-hb, Lb - hv)
+    vP = Lb - ov["diep"]
+    if ov.get("soort", "kruis") == "kruis":
+        B = (-W / 2, ov.get("zij_v", Lb - maat["mouw_omtrek"] / 2 - 0.08))
+        t = (A[1] - vP) / (A[1] - B[1])
+        P = (A[0] + (B[0] - A[0]) * t, vP)
+        return dict(soort="kruis", A=A, B=B, C=Cr, P=P, randen=[(A, B)], gat=[(A, P), (Cr, P)])
+    w = ov.get("onder", 0.012)
+    PL, PR = (w, vP), (-w, vP)
+    return dict(soort="open", A=A, C=Cr, PL=PL, PR=PR, randen=[(A, PL), (Cr, PR)], gat=[(A, PL), (Cr, PR), (PL, PR)])
+
+
+def overslag_hals(maat):
+    """gat(u, v), gat_snap(u, v), knopen_u, knopen_v voor het voorpand met overslag/open voorkant."""
+    L = overslag_lijnen(maat)
+    Lb, hb = maat["lengte"], maat["hals_breed"] / 2
+    if L["soort"] == "kruis":
+        poly = [L["A"], L["C"], L["P"]]
+    else:
+        poly = [L["A"], L["C"], L["PR"], L["PL"]]
+    segs = L["gat"] + [((hb, Lb), L["A"]), ((-hb, Lb), L["C"])]
+
+    def gat(u, v):
+        return (abs(u) < hb and v > L["A"][1]) or _binnen_veelhoek((u, v), poly)
+
+    def snap(u, v):
+        return min((_seg_dichtst((u, v), a, b) for a, b in segs), key=lambda x: x[1])[0]
+    pts = poly + [(hb, Lb), (-hb, Lb)]
+    return gat, snap, tuple(sorted({round(p[0], 4) for p in pts})), tuple(sorted({round(p[1], 4) for p in pts}))
+
+
 def t_tuniek(naam, maat, romp, armen, stap=0.022):
     """maat: dict breedte (pand), lengte (pand, zoom -> schouderlijn), mouw_omtrek, mouw_lengte, hals_breed,
     hals_voor, hals_achter. romp: dict cx, cy, a, b (ellips van de startplaats om de romp), zoom_z (z van de zoom bij
@@ -678,17 +728,30 @@ def t_tuniek(naam, maat, romp, armen, stap=0.022):
     z0 = romp["zoom_z"]
     g = maat.get("gusset", 0.0)
     oksel = Lb - C / 2
-    voor = k.paneel("voor", rechthoek(W, Lb), lambda u, v: Vector((*vb(u), z0 + v)),
-                    gat=lambda u, v: abs(u) < hb and v > Lb - hv, knopen_u=(-hb, hb),
-                    knopen_v=(oksel, oksel - g, Lb - hv))
+    ov = maat.get("overslag")
+    if ov:                                            # ronde 7 (R4): overslag of open voorkant, hals = V
+        vgat, vsnap, ku, kv = overslag_hals(maat)
+        voor = k.paneel("voor", rechthoek(W, Lb), lambda u, v: Vector((*vb(u), z0 + v)), gat=vgat, gat_snap=vsnap,
+                        knopen_u=ku, knopen_v=(oksel, oksel - g) + kv)
+    else:
+        voor = k.paneel("voor", rechthoek(W, Lb), lambda u, v: Vector((*vb(u), z0 + v)),
+                        gat=lambda u, v: abs(u) < hb and v > Lb - hv, knopen_u=(-hb, hb),
+                        knopen_v=(oksel, oksel - g, Lb - hv))
     achter = k.paneel("achter", rechthoek(W, Lb), lambda u, v: Vector((*ab(u), z0 + v)),
                       gat=lambda u, v: abs(u) < hb and v > Lb - ha, knopen_u=(-hb, hb),
                       knopen_v=(oksel, oksel - g, Lb - ha))
     mouwen, gussets = {}, {}
+    # ronde 7 (R13): mouw taps naar de pols (mouw_pols = omtrek aan de pols; trapezium vanaf de gusset)
+    # (proef: trapezium-patroon liet de mouwen in de simulatie instorten - rek 270-340 %; standaard daarom krimp in
+    # de simulatie, zie mahrokh_bovenstuk; het trapezium alleen met maat["mouw_taps"] == "patroon")
+    tp = (C - maat.get("mouw_pols", C)) / 2 if maat.get("mouw_taps") == "patroon" else 0.0
+    mouw_breed = (lambda v: C - 2 * tp * max(0.0, (v - g) / (Ls - g))) if tp > 1e-4 else None
+    mouw_omtrek = [(0, 0), (C, 0), (C, g), (C - tp, Ls), (tp, Ls), (0, g)] if tp > 1e-4 else \
+        [(0, 0), (C, 0), (C, Ls), (0, Ls)]
     for sx in (1, -1):
-        mouwen[sx] = k.paneel(f"mouw_{'l' if sx > 0 else 'r'}", [(0, 0), (C, 0), (C, Ls), (0, Ls)],
-                              mouw_plaats(armen[sx], armen["mouw_s0"], C, armen["mouw_straal"]), knopen_u=(C / 2,),
-                              knopen_v=(g,))
+        mouwen[sx] = k.paneel(f"mouw_{'l' if sx > 0 else 'r'}", mouw_omtrek,
+                              mouw_plaats(armen[sx], armen["mouw_s0"], C, armen["mouw_straal"], mouw_breed),
+                              knopen_u=(C / 2,), knopen_v=(g,))
         if g:
             up, f = Vector((0, 0, 1)), Vector((0, -1, 0))
             onder = Vector(armen["oksel"][sx]) - up * g / math.sqrt(2)
@@ -701,7 +764,7 @@ def t_tuniek(naam, maat, romp, armen, stap=0.022):
         m = mouwen[sx]
         k.naai(m, ((0, 0), (C / 2, 0)), voor, ((e, oksel), (e, Lb)), f"mouwvoor_{sx}")
         k.naai(m, ((C / 2, 0), (C, 0)), achter, ((e, Lb), (e, oksel)), f"mouwachter_{sx}")
-        k.naai(m, ((0, g), (0, Ls)), m, ((C, g), (C, Ls)), f"mouwnaad_{sx}")
+        k.naai(m, ((0, g), (tp, Ls)), m, ((C, g), (C - tp, Ls)), f"mouwnaad_{sx}")
         if g:
             q = gussets[sx]
             k.naai(voor, ((e, oksel - g), (e, oksel)), q, ((0, 0), (g, 0)), f"gusset_voor_{sx}")
@@ -789,7 +852,7 @@ def _hoofdgroep(o, v):
     return best
 
 
-def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None):
+def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None, romp_in=0.0, arm_in=0.0):
     """Eén gesloten, glad botslichaam voor romp + armen van het MetaHuman-lichaam (Ada/Mahrokh): romp per hoogte en
     richting uit de blouse (alleen romppunten), onder de 0,95 m de broek + `rok` (de rok zit daar), armen als capsules
     langs de botten (straal uit de mouwen van de blouse), hals als capsule; alles `krimp` naar binnen."""
@@ -819,6 +882,8 @@ def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None):
         for _ in range(2):                                    # rond de ring gladstrijken
             r = [max(x, 0.25 * r[i - 1] + 0.5 * x + 0.25 * r[(i + 1) % seg]) * 0.5 +
                  (0.25 * r[i - 1] + 0.5 * x + 0.25 * r[(i + 1) % seg]) * 0.5 for i, x in enumerate(r)]
+        if romp_in and z > 0.97:                              # ronde 7 (R13): hoodie van Taro is ruim; romp
+            r = [x - romp_in * min(1.0, (z - 0.97) / 0.06) for x in r]   # dichter op het lijf (niet de heup/rok)
         ringen.append((z, cy, r))
     # over de hoogte gladstrijken (3 ringen)
     glad = []
@@ -843,6 +908,8 @@ def mahrokh_botslichaam(arm, shirt, slacks, krimp=0.003, rok=0.022, zmap=None):
             rr = sorted((p - A - d * (p - A).dot(d)).length for p in armpts
                         if 0.0 < (p - A).dot(d) < L and (p - A - d * (p - A).dot(d)).length < 0.10)
             r = rr[int(len(rr) * 0.7)] if rr else 0.045
+            if arm_in:                                        # ronde 7: arm dichter op het lijf (hoodiemouw ruim)
+                r = max(r - arm_in, 0.036 if A == S else 0.030)
             caps.append((A, B, r, r * 0.9))
             print(f"ARM {side}: stuk {L:.3f} m, straal {r:.3f} m ({len(rr)} punten)")
         caps.append((W, W + (W - E).normalized() * 0.07, 0.03, 0.022))       # hand
@@ -858,10 +925,10 @@ def maat_mahrokh_b():
 
 
 def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam="Tuniek", zmap=None, romp=None,
-                      oksel_x=0.20, mouw_straal=0.105, strijken=None):
+                      oksel_x=0.20, mouw_straal=0.105, strijken=None, romp_in=0.0, arm_in=0.0):
     """Genaaide T-tuniek (voor, achter, 2 mouwen, 2 gussets) om het MetaHuman-lichaam, gevallen en samengevoegd.
     zmap/romp/oksel_x/mouw_straal: voor mannen (Taro, in vrouwenmaat gerekend). Geeft (tuniek, botslichaam, log)."""
-    botser, assen = mahrokh_botslichaam(arm, shirt, slacks, zmap=zmap)
+    botser, assen = mahrokh_botslichaam(arm, shirt, slacks, zmap=zmap, romp_in=romp_in, arm_in=arm_in)
     armen = dict(assen)
     armen["mouw_s0"], armen["mouw_straal"] = 0.10, mouw_straal
     armen["oksel"] = {sx: (sx * oksel_x, -0.02, 1.03) for sx in (1, -1)}
@@ -877,6 +944,18 @@ def mahrokh_bovenstuk(arm, shirt, slacks, maat=None, stof="wol", uit=None, naam=
                 w = 1.0 if t0 <= v <= t1 else max(0.0, 1.0 - min(abs(v - t0), abs(v - t1)) / 0.03)
                 if w > 0:
                     g.add([i], w, "REPLACE")
+    pols = maat.get("mouw_pols")
+    if pols and t1 > t0 and maat.get("mouw_taps") == "krimp":     # (proef: krimp liet de mouwen ook instorten)   # ronde 7 (R13): mouw taps naar de pols door
+        g = o.vertex_groups["Taille"]                 # krimp van de onderste 65 % van de mouw (zelfde krimpgroep)
+        kr = maat.get("taille_krimp", 0.22)
+        Ls = maat["mouw_lengte"]
+        want = min(kr, 1.0 - pols / maat["mouw_omtrek"])
+        for p in k.panelen:
+            if p.naam.startswith("mouw"):
+                for i, (u, v) in p.uv.items():
+                    t = min(1.0, max(0.0, (v - 0.35 * Ls) / (0.55 * Ls)))
+                    if t > 0:
+                        g.add([i], want * t / kr, "REPLACE")
     log = simuleer(o, botser, k.paren, zoom=zoom, stof=stof, naden=k.naden,
                    krimp_groep="Taille" if t1 > t0 else None, krimp=maat.get("taille_krimp", 0.0))
     log["gat_samen"] = naden_dicht(o, k.paren)
@@ -916,6 +995,106 @@ def gewichten(o, shirt):
             if n not in groepen:
                 groepen[n] = o.vertex_groups.get(n) or o.vertex_groups.new(name=n)
             groepen[n].add([v.index], g.weight, "REPLACE")
+
+
+def uv_kaart(o, paneel="voor"):
+    """Ronde 7: functie (u, v) in patroonmaat -> (3D-punt, normaal) op het gevallen stuk `paneel` (UV = patroonmaat,
+    dus vóór mahrokh_borduur aanroepen); None buiten het stuk."""
+    from mathutils.geometry import barycentric_transform, intersect_point_tri_2d
+    from mathutils.kdtree import KDTree
+    panelen = list(o.get("panelen", []))
+    pan = o.data.attributes["paneel"].data
+    uvl = o.data.uv_layers[0].data
+    tris = []
+    for poly in o.data.polygons:
+        if panelen[pan[poly.index].value] != paneel:
+            continue
+        li = list(poly.loop_indices)
+        for a, b, c in ((li[0], li[1], li[2]), (li[0], li[2], li[3])) if len(li) == 4 else ((li[0], li[1], li[2]),):
+            uvs = [Vector((*uvl[x].uv, 0.0)) for x in (a, b, c)]
+            cos = [o.data.vertices[o.data.loops[x].vertex_index].co.copy() for x in (a, b, c)]
+            tris.append((uvs, cos, poly.normal.copy()))
+    kd = KDTree(len(tris))
+    for i, (uvs, _, _) in enumerate(tris):
+        kd.insert(sum(uvs, Vector()) / 3, i)
+    kd.balance()
+
+    def f(u, v):
+        p = Vector((u, v, 0.0))
+        for _, i, _ in kd.find_n(p, 16):
+            uvs, cos, n = tris[i]
+            if intersect_point_tri_2d(p.xy, uvs[0].xy, uvs[1].xy, uvs[2].xy):
+                return barycentric_transform(p, *uvs, *cos), n
+        return None
+    return f
+
+
+def overslag_band(o, maat, breed=None, lift=0.0024, stap=0.010, naam="Overslag"):
+    """Ronde 7 (R4): beleg langs de rand van de overslag (of beide randen van een open voorkant): een strook stof die
+    `lift` boven het voorpand ligt (rand met dikte en schaduw: de overslag leest als twee lagen). Ligt aan de kant
+    van het pand (weg van de halsopening). Geeft (strook, eindpunt B en normaal) - B = plek van de strik (kruis)."""
+    L = overslag_lijnen(maat)
+    breed = breed or maat["overslag"].get("beleg", 0.03 if L["soort"] == "kruis" else 0.022)
+    kaart = uv_kaart(o)
+    pg = [L["A"], L["C"], L["P"]] if L["soort"] == "kruis" else [L["A"], L["C"], L["PR"], L["PL"]]
+    mid = (sum(p[0] for p in pg) / len(pg), sum(p[1] for p in pg) / len(pg))
+    bm = bmesh.new()
+    uvlay = bm.loops.layers.uv.new("DiffuseUV")
+    eind = None
+    nt = 4
+    for a, b in L["randen"]:
+        d = Vector(b) - Vector(a)
+        lengte = d.length
+        d.normalize()
+        n = Vector((-d.y, d.x))
+        if n.dot(Vector(mid) - Vector(a)) > 0:       # weg van de halsopening (kant van het pand)
+            n = -n
+        rijen = []
+        for k in range(int(lengte / stap) + 1):
+            s_ = min(lengte, k * stap)
+            rij = []
+            for j in range(nt + 1):
+                t = 0.005 + breed * j / nt                # net naast de rand (op de rand zelf valt hij soms buiten)
+                q = Vector(a) + d * s_ + n * t
+                r = kaart(q.x, q.y)
+                if r is None:
+                    rij = None
+                    break
+                pos, nor = r
+                if nor.y > 0.3 and pos.y < 0:          # voorpand: normaal naar buiten (-y)
+                    nor = -nor
+                rij.append(pos + nor * lift * (1.0 - 0.6 * j / nt))
+            if rij is None:
+                continue
+            rijen.append((k, rij))
+        if L["soort"] == "kruis" and rijen:
+            kk, rij = rijen[max(0, len(rijen) - 4)]
+            q = Vector(a) + d * min(lengte, kk * stap) + n * (breed * 0.25)
+            pos, nor = kaart(q.x, q.y)
+            if nor.y > 0.3 and pos.y < 0:
+                nor = -nor
+            eind = (pos + nor * lift, nor.normalized())
+        vs = [[bm.verts.new(p) for p in rij] for _, rij in rijen]
+        for k in range(len(vs) - 1):
+            if rijen[k + 1][0] != rijen[k][0] + 1:   # gat in de strook: niet overbruggen
+                continue
+            for j in range(nt):
+                f = bm.faces.new([vs[k][j], vs[k + 1][j], vs[k + 1][j + 1], vs[k][j + 1]])
+                f.smooth = True
+                for loop, (x, y) in zip(f.loops, ((k, j), (k + 1, j), (k + 1, j + 1), (k, j + 1))):
+                    loop[uvlay].uv = (x * stap, y * breed / nt)
+    bm.normal_update()
+    if bm.faces:                                      # normalen naar voren (-y)
+        if sum(f.normal.y for f in bm.faces) > 0:
+            for f in bm.faces:
+                f.normal_flip()
+    me = bpy.data.meshes.new(naam)
+    bm.to_mesh(me)
+    bm.free()
+    s = bpy.data.objects.new(naam, me)
+    bpy.context.collection.objects.link(s)
+    print(f"OVERSLAG {L['soort']}: {len(me.vertices)} punten, eind {tuple(round(c, 3) for c in eind[0]) if eind else None}")
+    return s, eind, L
 
 
 def alleen_panden(o, namen=("voor", "achter")):
@@ -978,7 +1157,9 @@ def proef_b(uit):
 # ---------------------------------------------------------------------------------------------------------------
 # hoofddoek (vrouwen): kap + schoudercape als patroon (2026-12-03, ronde 2)
 # ---------------------------------------------------------------------------------------------------------------
-STOF_DOEK = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.7, air=1.0)    # linnen, net 1,6 cm (0,18/0,45 verfrommelde, 0,06/1,2 stond als karton)
+# ronde 7: zachter (was buigen 0,7: stijve voorpanden); proef met 0,38 / afschuif 12 opende de kruin (gat boven)
+STOF_DOEK = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.5, air=1.0)
+STOF_DOEK_OUD = dict(mass=0.12, tension=40.0, shear=15.0, bending=0.7, air=1.0)    # linnen, net 1,6 cm (0,18/0,45 verfrommelde, 0,06/1,2 stond als karton)
 
 
 def hoofdveld(face, cx=0.0, cy=-0.012, z0=1.24, z1=1.56, dz=0.0075, seg=64, glad=10):

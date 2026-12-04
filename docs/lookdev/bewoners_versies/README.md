@@ -184,3 +184,50 @@ Slijtage uit ronde 5 blijft. Kleuren gedempt: Ahmeds groen, Golnars indigo/oker,
 - **Let op:** `mahrokh_kleding.py --slijtage-opnieuw` bouwt M_EW_Weefsel zonder texturen; daarna altijd
   `stof_materiaal.py` opnieuw draaien. Na elke import van kleding: `stof_materiaal.py --alleen-mi` (nieuwe slots).
   De gedempte kleuren staan nog in `stof_materiaal.py` (KLEUR); overzetten naar PERSONEN na ronde 7.
+
+## v09 (ronde 7, 2026-12-04, ew-kleding) — `v09_blender.jpg`
+Werk op het oordeel van de regisseur (`docs/moodboards/bewoners/OORDEEL_v08.md`): verbetering 2 (pasvorm en snit van
+de mannen) plus de geometriedelen van 1 (sjerpen van gevouwen stof) en 3 (Jalals tulband, Hovseps muts). Materialen
+en R7 doet de hoofdsessie (niet aangeraakt). Rijen in `v09_blender.jpg`: voor, zij, achter (alle acht, volgorde
+Mahrokh, Golnar, Yadgar, Hovsep, Kamran, Salim, Ahmed, Jalal); hoofden schuin; grote stap en bukken (Jalal, Kamran,
+Hovsep, Ahmed, Yadgar). Workbench-foto's in Blender (materiaalkleur), nog niet in het spel.
+
+**Bron werkvolk (#8, #10 bekeken):** de drijver op het Khalili-blad (Qazvin ca. 1575) draagt een nauwe, donkere jas met
+nauwe mouwen; aan de pols komt een oranje onderlaag uit; om het middel een witte doek als gordel, voor geknoopt met
+hangende einden; daaronder een rok tot de knie, smalle donkere broek, zachte laarsjes en een kleine witte tulband om een
+donker kalotje dat boven uitsteekt. De knecht op het Met-blad (3e kwart 16e eeuw): korte rode jas, nauw, voor dicht,
+witte doek om het middel, tulband met donker kalotje. Dus: nauw boven, doekgordel met knoop, hemd/onderlaag aan pols en
+hals, kalotje zichtbaar, niets van een Europese tuniek met touw.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v09 (Blender) | **Pasvorm mannen (R13/R1):** pand 70 → 58 cm (omtrek 1,40 → 1,16 m), mouw 50 → 40 cm; botslichaam 1,5 cm (romp) en 1,2 cm (armen) binnen Taro's ruime hoodie (`romp_in`/`arm_in`); mouw taps naar de pols (75 %) **ná** de simulatie (`mouw_taps`): een trapezium-patroon en krimp in de simulatie lieten de mouwen beide instorten (rek 270-460 %, mouwen in de romp). **Overslag/open voorkant (R4):** het voorpand heeft een V-hals (`patroon.overslag_hals`); soort "kruis" (Yadgar, Kamran, Salim, Ahmed, Jalal): het linkerpand slaat schuin over naar de rechterzijnaad, met een beleg van 3 cm dat 2,4 mm op het pand ligt (`overslag_band`, eigen rand met schaduw) en een **strikje** onder de rechterarm; soort "open" (Hovsep, chukha #11): V tot onder de borst met twee belegranden. **Hemd (R4):** staande boord, bef in de V en manchetten die 3-4 cm onder de mouw uitkomen (`hemd`, nieuw slot **Hemd**; bij Hovsep donker oker = arkhalugh). **Werkvolk (R12, #8-10):** Kamran en Jalal geen touw meer maar een doekgordel met knoop en hangende slippen; korte nauwe jas met overslag, wijde broek blijft. **Sjerpen (R2/R3):** `sjerp_gevouwen`: 2 (Ahmed 3) wikkelslagen die schuin over elkaar liggen, 3 lengteplooien die bij de knoop samenkomen, band daar 35 % smaller, randen naar binnen gerold; `knoop_gevouwen`: een bolle band om de sjerp en twee slippen die boven samengetrokken zijn, naar onder breder worden en tot ~70 graden draaien. Geldt ook voor de vrouwen (en Mahrokh zonder patroon). **R5:** Jalal 6 lossere slagen (laag 5 → 6,8 mm, kanteling 1,8 → 3 cm, meer plooi), kalotje steekt 3,8 cm boven uit (zoals #8/#10); Hovsep een **arakhchi** (`arakhchi`: lage, bijna rechte wand van 4 cm, platte, licht afgeronde top, 24 doorgestikte groeven) i.p.v. de vilten muts; hoofddoek vrouwen zachter (buigen 0,7 → 0,5; proef met 0,38 opende de kruin) en `kruin_glad` strijkt de frommel boven het voorhoofd weg. | nog niet in het spel; boven de sjerp bloest de stof nog iets (krimpband taille); de bovenrand van boord/bef is licht gekarteld (stralen op het voxel-botslichaam); bef en beleg zijn vlak (geen eigen plooi); Jalals kalotje is groot en licht; Kamrans lichte gordel op lichte jas (kleur: hoofdsessie); Hovseps arakhchi oogt op het kale hoofd nog wat hard |
+
+**Stap- en buktest** (`stap_test.py`, voor en na, Jalal, Kamran, Hovsep, Ahmed, Yadgar): broek blijft onder tuniek/jas,
+geen nieuwe doorsteken; beleg, strik en hemd volgen. Bij Hovsep in de stap een klein licht vlekje bij de riem (rand
+van de bef in de open V), verder geen regressie.
+**Mahrokh `--stof --proef`:** MANTEL 40650 → **46748** punten: de gevouwen sjerp (2 lagen x 120 x 13 punten, dubbel door de
+dikte) en de nieuwe knoop met slippen vervangen de gladde ring en de bol; verder ongewijzigd.
+
+**Eigen score v09 (Blender, alleen de punten die ik aanraakte):**
+- **R1 silhouet: 2 in Blender** (romp 24 cm smaller, Ahmed van achter geen ton meer, duidelijk nauw boven / wijd onder);
+  het bloezen boven de sjerp houdt het in het spel misschien op 1.
+- **R2 plooien: 1** (sjerpen nu met lengteplooien en lagen, slippen draaien; rug en bef nog vrij glad).
+- **R3 dikte: 1-2** (sjerp en slippen dun als doek, beleg 2,2 mm; de jassen zelf ongewijzigd).
+- **R4 lagen/sluiting: 2 in Blender** (alle zes mannen overslag of open voorkant + hemd aan hals en pols, sjerp/riem
+  met hangende einden; vrouwen al eerder 2 lagen).
+- **R5 hoofddeksel: 1-2** (Jalal leest als gewikkelde doek om een kalotje; Hovsep een plat kalotje i.p.v. een muts;
+  vrouwen zachter en zonder frommel; nog te toetsen in het spel).
+- **R12 plek/tijd: 1-2** (snit werkvolk volgens #8/#10, arakhchi volgens #11; de drijvers op #8 hebben smallere,
+  donkere broeken dan onze wijde - bewust zo gelaten volgens de lijst per bewoner).
+- **R13 pasvorm: 2 in Blender** (mouwen en romp op het lichaam, schoudernaad op de schouder, taps naar de pols).
+
+**Lessen (ronde 7):**
+- Een tunica nauwer maken kan gewoon met de patroonmaat + een kleiner botslichaam; de mouwen taps maken **niet** in
+  het patroon (trapezium) of met krimp in de simulatie: beide lieten de mouwen instorten. Achteraf de onderste 60 %
+  van de mouw naar de armas trekken (nooit dichter dan 7 mm bij het botslichaam) werkt wel en is stabiel.
+- Een overslag lees je aan een **rand**: een strook van 3 cm die 2-3 mm op het pand ligt, plus een strikje waar hij
+  vastzit. Punten precies op de rand van een gat vallen soms buiten de UV-kaart: strook 5 mm van de rand beginnen.
+- Een hemd hoeft geen kledingstuk te zijn: boord, bef en manchetten als schilletjes 3 mm op het botslichaam
+  (stralen vanuit de as) zijn genoeg, zolang de mantel er ≥ 5 mm overheen valt.
+- Hoofddoek: zachter dan buigen 0,5 / afschuif 15 opent de kruinnaad (gat boven op het hoofd).

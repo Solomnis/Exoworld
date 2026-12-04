@@ -52,6 +52,8 @@ def soort(naam, slot):
         return "vilt"
     if slot == "Doek":
         return "katoen"
+    if naam == "Hovsep" and slot == "Hemd":
+        return "wol"
     if slot in ("Mantel", "Lijfje"):
         if naam == "Ahmed":
             return "zijde"
