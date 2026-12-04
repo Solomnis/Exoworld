@@ -26,8 +26,9 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 
 # soort: (ambientCG-id, tegels per UV (1 UV ~ 1,1 m), detailsterkte, normaalsterkte, ruwheidsfactor)
 SOORT = {
-    "wol":    ("Fabric031", 4.0, 0.55, 1.0, 1.00),   # gevlekte grove wol: jassen, mantels
-    "linnen": ("Fabric036", 7.0, 0.45, 0.8, 1.00),   # linnenbinding: tunieken, hemden, broeken, sjerpen
+    "wol":    ("Fabric031", 4.0, 0.35, 0.45, 1.00),  # v13: zwakker (regisseur: "veren"-lichtstrepen op de zoom)
+      # gevlekte grove wol: jassen, mantels
+    "linnen": ("Fabric036", 7.0, 0.40, 0.5, 1.00),   # linnenbinding: tunieken, hemden, broeken, sjerpen
     "katoen": ("Fabric001", 3.0, 0.40, 1.2, 1.00),   # gekreukt dun katoen: tulbanden, hoofddoeken
     "vilt":   ("Fabric034", 3.0, 0.50, 0.7, 1.00),   # vilt: kalotjes, muts
     "zijde":  ("Fabric035", 9.0, 0.30, 0.5, 0.55),   # fijn weefsel, lager ruw = lichte glans: Ahmeds kaftan
@@ -236,7 +237,7 @@ def zet_instanties():
             ruw = mel.get_material_instance_scalar_parameter_value(mi, "Ruwheid")
             mel.set_material_instance_scalar_parameter_value(mi, "Patroon", 1.0 if s == "zijde" and slot == "Mantel" else 0.0)
             if s == "zijde":
-                ruw = 0.72                                # v12: glansvlek op Ahmeds schouder matter
+                ruw = 0.80                                # v13: nog matter (glansvlek borst/schouder)
             mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", min(1.0, ruw * rf))
             if (naam, slot) in KLEUR:
                 mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*KLEUR[(naam, slot)], 1))

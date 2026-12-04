@@ -12,6 +12,7 @@
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequenceBase.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/Character.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/OverlapResult.h"
@@ -857,6 +858,13 @@ void UEWDailyRoutineComponent::PrepareForLineup()
 	if (UEWHeldPropComponent* Prop = GetOwner()->FindComponentByClass<UEWHeldPropComponent>())
 	{
 		Prop->Release();
+	}
+	// regisseur v12/v13: "bekertjes in de handen" -> alle losse voorwerpen van de NPC zelf verbergen (kleding zit op het
+	// MetaHuman-lichaam als skeletal mesh en blijft zichtbaar)
+	TInlineComponentArray<UStaticMeshComponent*> Statics(GetOwner());
+	for (UStaticMeshComponent* SM : Statics)
+	{
+		SM->SetVisibility(false, true);
 	}
 	if (ACharacter* C = Cast<ACharacter>(GetOwner()); C && C->GetCharacterMovement())
 	{

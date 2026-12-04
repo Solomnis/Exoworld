@@ -138,3 +138,15 @@ in DECISIONS en ROADMAP. Correctie (chat, 2026-12-03): "ik bedoel niet dat dit e
 andere plek, dit word een grote stad maar niet mega" → hier een **grote stad** (groter dan Hattem, niet mega); de
 **megastad** wordt de andere plek (Shekaf, blok 9); dorpen rijk gevuld.
 
+
+**V19. De bewoners: doorgaan tot de regisseur "af" zegt, of eerst iets anders?** (2026-12-04) Met de nieuwe werkwijze
+(moodboard, rubric, strenge regisseur) staan de acht bewoners na 13 versies op **3 van de 13 punten een 2** (lagen,
+kleur, herkenbaar op 10 m) en de rest een 1. De laatste drie beoordelingen stegen niet meer: wat overblijft is fijn
+detail (wikkelslagen in tulbanden, leerkorrel, dunne randen, de vrouwendoek van achteren, ruggen). Zie
+`docs/moodboards/bewoners/OORDEEL_v13.md` en de foto's `docs/lookdev/bewoners_versies/v13_*.jpg`.
+(A) **Doorgaan tot "af"** (80 % een 2), ook als dat nog veel rondes kost.
+(B) **Nog 2-3 rondes**, dan wat er is laten staan en een volgend onderwerp (bijv. het dorp of de stad) *(advies: de
+bewoners zijn nu goed herkenbaar en historisch; de rest is detail dat bij elke ronde minder oplevert)*.
+(C) De regels voor "af" aanpassen (bijv. 60 % een 2).
+Zonder antwoord doe ik (B).
+Antwoord:
