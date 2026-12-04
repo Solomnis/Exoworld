@@ -20,14 +20,16 @@ import unreal
 DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
-MI = {"MI_K_Leem": ("MI_Leem", 2.4, 1.6), "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
-      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 1.8, 1.4),
+MI = {"MI_K_Leem": ("MI_Leem", 4.0, 0.7),   # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
+       "MI_K_Kalksteen": ("MI_Zandsteen", 1.6, 1.8),
+      "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 3.0, 0.6),
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
-TINT = {"MI_K_Leem": (1.22, 1.10, 0.93),   # v08: bleker beige (moodboard #10 Kharanaq: echte leem is licht)
-         "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (0.98, 0.62, 0.44),
-        "MI_K_Pleister": (1.38, 1.26, 1.08), "MI_K_Rollaag": (0.95, 0.55, 0.38)}
+VERZ = {"MI_K_Leem": 0.45, "MI_K_Pleister": 0.4, "MI_K_Rollaag": 0.6, "MI_K_Baksteen": 0.6}   # v09
+TINT = {"MI_K_Leem": (2.20, 1.95, 1.55),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
+         "MI_K_Kalksteen": (1.35, 1.2, 0.95), "MI_K_Baksteen": (1.30, 1.02, 0.78),
+        "MI_K_Pleister": (2.45, 2.15, 1.72), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -61,6 +63,8 @@ VLEK = (
     " float a = lerp(lerp(lerp(h000, h100, f.x), lerp(h010, h110, f.x), f.y),"
     "                lerp(lerp(h001, h101, f.x), lerp(h011, h111, f.x), f.y), f.z);"
     " float vuil = saturate(V);"
+    # muren v09: verzadiging (de leemtextuur is oranje; een hogere tint werd boven 1 afgekapt en bleef oranje)
+    " float lc = dot(C, float3(0.3, 0.59, 0.11)); C = lerp(float3(lc, lc, lc), C, Z);"
     # muren v07 (regisseur v06: "elke muur even schoon, alle muren hetzelfde bruin"): eigen tint per muurdeel (hash van
     # de plek van het object) en regenstrepen (ruis lang in de hoogte, smal in de breedte) die naar onder vervagen
     " float3 o = floor(O / 50.0); float hs = frac(sin(dot(o, float3(127.1, 311.7, 74.7))) * 43758.5453);"
@@ -78,7 +82,7 @@ VLEK = (
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het
     # verschil tussen de normal map en de vlakke normaal -> reliëf zichtbaar los van het licht, ook in de schaduw
     " float holte = saturate(dot(normalize(D), normalize(N)));"
-    " float cav = lerp(1.0 - 0.45 * H, 1.0, pow(holte, 6.0));"
+    " float cav = lerp(1.0 - 0.30 * H, 1.0, pow(holte, 6.0));"
     " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.28 * streep) * ao * cav;")
 
 
@@ -149,7 +153,11 @@ def maak_materiaal():
     hp = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1250)
     hp.set_editor_property("parameter_name", "Holte")
     hp.set_editor_property("default_value", 1.0)
-    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H"), f3, -600, -300)
+    zp = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1400)
+    zp.set_editor_property("parameter_name", "Verzadiging")
+    zp.set_editor_property("default_value", 1.0)
+    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H", "Z"), f3, -600, -300)
+    mel.connect_material_expressions(zp, "", vlek, "Z")
     mel.connect_material_expressions(norm, "", vlek, "D")
     mel.connect_material_expressions(vn, "", vlek, "N")
     mel.connect_material_expressions(hp, "", vlek, "H")
@@ -209,6 +217,7 @@ def main():
             mel.set_material_instance_vector_parameter_value(mi, "Tint", tint)
             mel.set_material_instance_scalar_parameter_value(mi, "TegelMaat", maat)
             mel.set_material_instance_scalar_parameter_value(mi, "NormaalSterkte", sterkte)
+            mel.set_material_instance_scalar_parameter_value(mi, "Verzadiging", VERZ.get(name, 1.0))
             log(f"{name}: M_EW_Muur, texturen {[t.get_name() if t else None for t in waarden.values()]}, maat {maat} m")
         mel.update_material_instance(mi)
         eal.save_loaded_asset(mi, only_if_is_dirty=False)
