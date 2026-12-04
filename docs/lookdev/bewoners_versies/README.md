@@ -134,3 +134,30 @@ Boven: Salim, Ahmed, Mahrokh, Golnar dichtbij; onder: Salim, (Ahmed mislukt: cam
 - Jalal loopt en bukt: bij de pas lichte vlekken op de voorkant van de tuniek: de broek steekt door de tuniek.
 - **R10 = 1** (lopen werkt, maar broek door tuniek bij grote pas). Volgende ronde: tuniek bij het bovenbeen ruimer of
   broekgewichten onder de tuniek gelijk aan die van de tuniek (zoals `cape_op_mantel`).
+
+## v08 (ronde 6, 2026-12-04, ew-kleding) — `v08_blender.jpg`
+Uit de looptest en de foto's in het spel (v07): broek door de korte tuniek/jas (R10), Ahmeds gekartelde zoom onder
+de sjerp, hoofddoek van de vrouwen van voren een kap (R5), slijtage in middaglicht onzichtbaar (R9).
+Rij 1: grote stap (zij) en bukken (schuin), v07 links / v08 rechts, voor Jalal, Kamran, Hovsep (`stap_test.py`:
+bovenbeen 35/20 graden, bukken romp 40 + dijen 55 + knieën 75). Rij 2: hoofden Golnar en Mahrokh, v07 en v08.
+Rij 3: Ahmeds middel (voor/zij/achter) en zomen met stof.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v08 (Blender) | **Broek onder de rok** (`broek_onder_rok`): broekpunten onder de tuniek/jas krijgen de gewichten van het dichtstbijzijnde rokpunt en liggen ≥ 1 cm binnen de rok; de overgang loopt van 2 cm onder tot 4 cm boven de zoom (proef 1 met 10 cm ónder de zoom gaf een knik net onder de knie bij bukken: Jalals zoom ligt op kniehoogte). **Korte tuniek** (`rok`, zoom boven 30 cm): onderaan volgt de rok de bovenbenen tot 92 %. **Ahmed**: kaftan houdt op onder de sjerp (`tuniek_tot=0.935`), geen groene rafelzoom meer. **Hoofddoek vrouwen**: opening hoger en breder met onregelmatige rand, alleen de bovenste helft vastgespeld; na proef 1 (las nog als kap) **voor open van kin tot borst** (`open_hals` 6 cm, cape voor open in plaats van achter) en **kap als trapezium** (`omtrek_onder` 64 → 76 cm aan de hals): de doek valt vanaf de slapen langs de wangen en hangt met twee panden over de borst, kin en hals vrij (zoals de witte doeken in de miniaturen, B1). **Slijtage**: volle stofband 8 cm boven de zoom (rand golft, tot 15 cm uitlopend), knieën sterker, schoenneus helemaal bestoven, stofkleur donkerder (0,36/0,24/0,12, ook in `Tools/Unreal`), minder ruis-verzwakking; Ahmed blijft schoon (vuil 0,25). Mahrokh `--stof --proef` (oude ring-hoofddoek, zonder patroon): MANTEL 40650 punten, ongewijzigd. | nog niet in het spel; Hovsep: bij diep bukken een klein verfrommeld stukje broek tussen jaszoom en laarsrand (knie); hoofddoek: kruinnaad sluit voor boven het voorhoofd niet (3,6 cm, al sinds v07: puntje boven het voorhoofd, bij Golnar onder de band), voorpanden vrij stijf en vlak; Mahrokhs hals toont nu de halsrand van de mantel |
+
+**Eigen score v08 (Blender, nog niet in het spel):**
+- **R3 dikte: 1** (ongewijzigd: dunne randen aan doek en tuniek, maar de jas van Hovsep plooit nog als dikke ribbels).
+- **R5 hoofddeksel: 1** (mannen 2 in Blender; vrouwen nu een doek die valt in plaats van een kap, maar de panden zijn
+  stijf en de bovenrand rafelt boven het voorhoofd; 2 pas na een foto uit het spel).
+- **R9 slijtage: 1** (duidelijk zichtbare stofband, knieën en schoenen in Blender; nog niet getoetst in middaglicht).
+- **R10 beweging: 1** (Blender: broek komt bij Jalal en Kamran in stap en buk nergens meer door de tuniek, bij Hovsep
+  niet meer door de jas; restje bij Hovseps knie; in het spel nog te toetsen met de looptest).
+
+**Lessen (ronde 6):**
+- Twee lagen die over elkaar liggen moeten **dezelfde gewichten** hebben waar ze elkaar bedekken (zoals de cape op de
+  mantel); de overgang naar eigen gewichten hoort net bóven de zoom, niet eronder: wat onder de zoom zichtbaar is moet
+  zijn eigen been volgen, anders knikt het bij de knie.
+- Een kap leest als capuchon door twee dingen: de **gesloten rand onder de kin** en een kap die de wangen volgt. Een
+  grotere opening helpt nauwelijks; voor open tot de borst plus een kap die naar de hals uitloopt (trapezium) wel.
+- Een naad die leeg wordt (cape voor open: geen rugnaad) moet de meetcode niet breken: lege naden overslaan.

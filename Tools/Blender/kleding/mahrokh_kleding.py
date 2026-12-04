@@ -61,7 +61,7 @@ PERSONEN = {
     "ahmed": dict(N="Ahmed", basis="taro", mantel=(0.05, 0.15, 0.025), linnen=(0.50, 0.32, 0.04), doek=(0.82, 0.80, 0.74),
                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
                   tulband=dict(slagen=8, hoogte=0.15, bol=0.022, kantel=0.022, laag=0.005, breed=0.07, kap_hoog=0.05,
-                               kap_rib=12, kap_punt=0.008), kap=(0.22, 0.02, 0.02), vuil=0.25, bont=(0.62, 0.56, 0.46),
+                               kap_rib=12, kap_punt=0.008), kap=(0.22, 0.02, 0.02), vuil=0.25, tuniek_tot=0.935, bont=(0.62, 0.56, 0.46),
                   schoen=dict(soort="laars", top=0.30, schuin=0.12, punt=0.022, leer=(0.42, 0.26, 0.05))),
     "jalal": dict(N="Jalal", basis="taro", mantel=(0.13, 0.19, 0.30), linnen=(0.70, 0.67, 0.60), doek=(0.58, 0.57, 0.53),
                   borduur=False, randen=False, knoop=True, sleutels=False, lijfje=None, hoofd="tulband",
@@ -349,6 +349,8 @@ def rok(arm, body):
         # v09 (looptest): onderaan volgt de rok de benen sterker (was max 55 %): het achterste been kwam bij een
         # grote stap met kuit en schoen achter de rok uit. Bovenaan blijft het bekken leidend (geen broekspijpen).
         leg = min(0.78, max(0.0, (0.88 - z) / 0.55))
+        if zb > 0.30:                                 # ronde 6 (looptest): korte tuniek (knie) volgt de bovenbenen
+            leg = min(0.92, max(0.0, (0.90 - z) / 0.25))   # bijna helemaal (bukken: dij kwam eruit)
         s = min(1.0, max(0.0, 0.5 + x / 0.12))          # 1 = links (+X)
         calf = min(0.65, max(0.0, (0.50 - z) / 0.35))
         groups["pelvis"].add([v.index], 1.0 - leg, "REPLACE")
@@ -1204,6 +1206,67 @@ def broek(arm, slacks, wijd=0.02, in_schoen=None):
     return o
 
 
+def broek_onder_rok(broek, rok, marge=0.010, overgang=0.06, onder=0.02):
+    """Ronde 6 (looptest in het spel: bij een grote stap en bij bukken staken de lichte broekspijpen door de voorkant
+    van Jalals tuniek, en bij Hovsep door de jas). De broek volgde de bovenbenen (spijkerbroekgewichten), de rok vooral
+    het bekken. Nu: broekpunten boven de zoom van de rok (per richting de laagste rokpunt) krijgen de gewichten van het
+    dichtstbijzijnde rokpunt, over `overgang` onder de zoom overvloeiend naar de eigen gewichten; en ze liggen overal
+    minstens `marge` binnen de rok (per hoogte en richting om het midden van de heupen). Vrouwenmaat.
+    Proef 1 (overgang 10 cm ónder de zoom): bij Jalal ligt de zoom op kniehoogte, dus kregen scheenpunten de
+    dijgewichten van de rok: bij bukken (knie 75 graden) een knik in de broek net onder de zoom. Nu loopt de overgang
+    van `onder` onder de zoom tot `overgang - onder` erboven: wat onder de zoom zichtbaar is volgt het eigen been."""
+    from mathutils.kdtree import KDTree
+    rv = rok.data.vertices
+    kd = KDTree(len(rv))
+    for v in rv:
+        kd.insert(v.co, v.index)
+    kd.balance()
+    cx = sum(v.co.x for v in rv) / len(rv)
+    cy = sum(v.co.y for v in rv) / len(rv)
+    nb, dz = 72, 0.02
+    zoom = [9.0] * nb                                 # laagste rokpunt per richting
+    straal = {}                                       # (richting, hoogtevak) -> kleinste straal van de rok
+    for v in rv:
+        a = math.atan2(v.co.y - cy, v.co.x - cx) % (2 * math.pi)
+        i = int(a / (2 * math.pi) * nb) % nb
+        zoom[i] = min(zoom[i], v.co.z)
+        k = (i, int(v.co.z / dz))
+        r = math.hypot(v.co.x - cx, v.co.y - cy)
+        straal[k] = min(straal.get(k, 9.0), r)
+    rnamen = {g.index: g.name for g in rok.vertex_groups}
+    bnamen = {g.index: g.name for g in broek.vertex_groups}
+    nieuw, binnen = [], 0
+    for v in broek.data.vertices:
+        a = math.atan2(v.co.y - cy, v.co.x - cx) % (2 * math.pi)
+        i = int(a / (2 * math.pi) * nb) % nb
+        zh = min(zoom[(i + d) % nb] for d in (-1, 0, 1))
+        if v.co.z < zh - onder:
+            continue
+        rr = min((straal.get(((i + d) % nb, int(v.co.z / dz) + e), 9.0) for d in (-1, 0, 1) for e in (-1, 0, 1)))
+        r = math.hypot(v.co.x - cx, v.co.y - cy)
+        if v.co.z > zh + 0.01 and rr < 9.0 and r > rr - marge:   # buiten (of te dicht bij) de rok: naar binnen
+            f = max(0.0, rr - marge) / r
+            v.co.x, v.co.y = cx + (v.co.x - cx) * f, cy + (v.co.y - cy) * f
+            binnen += 1
+        t = _glad((v.co.z - (zh - onder)) / overgang)            # 1 = ruim boven de zoom: rokgewichten
+        _, j, _ = kd.find(v.co)
+        w = {}
+        for g in rv[j].groups:
+            w[rnamen[g.group]] = w.get(rnamen[g.group], 0.0) + g.weight * t
+        for g in v.groups:
+            w[bnamen[g.group]] = w.get(bnamen[g.group], 0.0) + g.weight * (1 - t)
+        nieuw.append((v.index, w))
+    for idx, w in nieuw:
+        for g in broek.vertex_groups:
+            g.remove([idx])
+        som = sum(w.values()) or 1.0
+        for n, x in sorted(w.items(), key=lambda q: -q[1])[:4]:
+            if x > 1e-4:
+                (broek.vertex_groups.get(n) or broek.vertex_groups.new(name=n)).add([idx], x / som, "REPLACE")
+    print(f"BROEK onder rok: {len(nieuw)} punten met rokgewichten, {binnen} naar binnen ({marge * 1000:.0f} mm), "
+          f"zoom {min(zoom):.2f}..{max(z for z in zoom if z < 9):.2f} m")
+
+
 def gewichten_strijken(o, keer=4, f=0.5):
     """Gewichten van alle groepen naar het gemiddelde van de buren (keer x factor f); vertex_group_smooth werkt
     alleen in weight paint."""
@@ -1864,7 +1927,8 @@ def solid_toepassen(o, dikte):
 # ronde 5 (R9 slijtage): stof/vuil en verbleking als vertexkleur "Slijtage" in de FBX (Unreal: M_EW_Weefsel leest
 # VertexColor, zie Tools/Unreal/mahrokh_kleding.py weefsel_slijtage). Codering: wit = schoon (meshes zonder
 # vertexkleur geven in Unreal wit = geen slijtage): R = 1 - stof/vuil, G = 1 - verbleking, B = A = 1.
-STOFKLEUR = (0.45, 0.30, 0.16)   # woestijnstof (lineair), gelijk aan de parameter Stofkleur in Unreal
+STOFKLEUR = (0.36, 0.24, 0.12)   # woestijnstof (lineair), gelijk aan de parameter Stofkleur in Unreal (ronde 6: was
+                                 # 0,45/0,30/0,16, viel op lichte stof weg in het middaglicht)
 
 
 def _glad(t):
@@ -1917,8 +1981,8 @@ def slijtage(o, soort, arm, vuil=None):
         vlek = max(0.0, noise.noise(p * 13.0 + Vector((7.7, 2.2, 5.5))) - 0.45) * 2.5
         if soort == "schoen":
             zool = math.exp(-(p.z - ZOOL_Z) / 0.03)
-            neus = _glad((-0.11 - p.y) / 0.08) * 0.7
-            stof = max(zool, neus, 0.35)
+            neus = _glad((-0.10 - p.y) / 0.06)       # ronde 6: neus helemaal bestoven
+            stof = max(zool, neus, 0.45)
             verbl = 0.25 * max(0.0, n.z)
         elif soort == "hoofd":
             stof = 0.10 + (0.45 * math.exp(-(p.z - zmin) / 0.02) if vuil > 0.5 else 0.0)   # zweet/stof onderrand
@@ -1927,16 +1991,19 @@ def slijtage(o, soort, arm, vuil=None):
             zoomt = 0.0
             if kd:
                 _, _, d = kd.find(p)
-                zoomt = (0.55 * math.exp(-d / 0.035) + 0.6 * math.exp(-d / 0.16)) * min(1.0, max(0.35, 1.25 - zr * 1.6))
+                # ronde 6 (in het middaglicht nauwelijks te zien): volle stofband van 8 cm boven de zoom, tot 15 cm
+                # uitlopend (rand golft met de ruis), daarboven nog een zweem
+                band = 1.0 - _glad((d - 0.08 - 0.03 * noise.noise(p * 4.0)) / 0.07)
+                zoomt = (band + 0.25 * math.exp(-d / 0.25)) * min(1.0, max(0.35, 1.25 - zr * 1.6))
             grond = math.exp(-max(0.0, p.z) / 0.30)
             kn = 0.0
             if n.y < -0.1:                                                          # voorkant (voor = -y)
                 for K in knie:
                     d = (p - (K + Vector((0, -0.05, -0.01)))).length
-                    kn = max(kn, math.exp(-(d / 0.09) ** 2) * min(1.0, -n.y * 2.0))
-            stof = max(zoomt, grond * 0.9, kn * 0.75) + 0.10 * (1.0 - zr) + (0.25 * vlek if zr < 0.65 else 0.0)
+                    kn = max(kn, math.exp(-(d / 0.10) ** 2) * min(1.0, -n.y * 2.0))
+            stof = max(zoomt, grond * 0.9, kn * 0.95) + 0.10 * (1.0 - zr) + (0.25 * vlek if zr < 0.65 else 0.0)
             verbl = max(0.0, n.z) ** 1.2 * _glad((zr - 0.60) / 0.18) + 0.30 * _glad((zr - 0.68) / 0.12)
-        stof = min(1.0, max(0.0, stof * (0.55 + 0.6 * ruis))) * vuil
+        stof = min(1.0, max(0.0, stof * (0.75 + 0.45 * ruis))) * vuil
         verbl = min(1.0, max(0.0, verbl * (0.7 + 0.4 * ruis))) * min(1.0, vuil * 0.9)
         kleur.append((1.0 - stof, 1.0 - verbl, 1.0, 1.0))
     ca = me.color_attributes.new("Slijtage", "FLOAT_COLOR", "POINT")
@@ -2090,6 +2157,15 @@ def main():
         patroon.mahrokh_borduur(boven, patroon.maat_mahrokh_b())
         if P.get("bont"):                             # ronde 3 (Ahmed): bontrand = mouwband van het patroon, opgebold
             bont_rand(boven)
+        if P.get("tuniek_tot"):                       # ronde 6 (Ahmed): rafelige groene zoom onder de sjerp: de
+            bm = bmesh.new()                          # kaftan eindigt onder de sjerp (rok begint daar al)
+            bm.from_mesh(boven.data)
+            weg = [f for f in bm.faces if max(v.co.z for v in f.verts) < P["tuniek_tot"]]
+            bmesh.ops.delete(bm, geom=weg, context="FACES")
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+            bm.to_mesh(boven.data)
+            bm.free()
+            print(f"TUNIEK tot {P['tuniek_tot']} m: {len(weg)} vlakken weg")
         boven.parent = arm
         sol = boven.modifiers.new("Dikte", "SOLIDIFY")
         sol.thickness = 0.003
@@ -2174,6 +2250,8 @@ def main():
         o.select_set(True)
         bpy.ops.object.modifier_apply(modifier="Dikte")
         o.select_set(False)
+    if broek_o:                                       # ronde 6 (looptest): broek onder de rok volgt de rok
+        broek_onder_rok(broek_o, onder)
     randen = (mouwranden(arm, boven) + [voorband(arm, boven)]) if P["randen"] and not PATROON else []
     materiaal([boven, onder], f"MI_{N}_Mantel", P["mantel"])
     bor = mat(f"MI_{N}_Borduur", (0.5, 0.35, 0.08))

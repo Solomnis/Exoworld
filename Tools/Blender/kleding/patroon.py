@@ -513,7 +513,7 @@ def simuleer(o, botser, paren, naai_beelden=25, val_beelden=95, stof="linnen", z
             log["beelden"].append((f, gat, maxrek, zm))
     pos = _posities(o)
     log["naadgat"] = naadgat(pos, paren)
-    for n, pp in (naden or {}).items():
+    for n, pp in ((n, pp) for n, pp in (naden or {}).items() if pp):
         a, b = max(pp, key=lambda q: (pos[q[0]] - pos[q[1]]).length)
         print(f"NAAD {n}: gat {(pos[a] - pos[b]).length * 100:.2f} cm bij {tuple(round(c, 3) for c in pos[a])}")
     log["binnen"] = binnen_botser(pos, botser)
@@ -1097,13 +1097,22 @@ def _spiegel_paren(p, kies, tol=1e-4):
 
 def maat_hoofddoek():
     """Hoofddoek (maqna'a-achtig): kap om het hoofd met ovale gezichtsopening, naad over de kruin en achter langs,
-    en een ronde schoudercape (hele cirkel, rond halsgat) aan de onderrand van de kap; kin bedekt; ovaal
+    en een ronde schoudercape (hele cirkel, rond halsgat) aan de onderrand van de kap; tot v07 kin bedekt (v08: voor
+    open, zie open_hals); ovaal
     van de haarlijn (1,565 m) tot onder de lip (1,405 m)."""
     # ronde 5 (R5, "dikke capuchon" in het spel): kap dichter op het hoofd (marge 2 -> 1,3 cm), gezichtsopening ruimer
     # (48 -> 54 graden, 8 -> 8,6 cm hoog: omlijst het gezicht in plaats van een bivakmuts), cape langer (22 -> 26 cm)
     # zodat hij over schouders en borst valt in plaats van als een kraag uit te steken (30 cm: vouwde op de arm)
-    return dict(omtrek=0.64, kap_hoog=0.265, z_onder=1.385, ovaal_z=1.49, ovaal_hoek=54.0, ovaal_hoog=0.086,
-                hoek_rond=0.09, cape=0.26, cape_hoek=240.0, marge=0.013, stap=0.016, kruin_dip=0.05, kruin_breed=0.12)
+    # ronde 6 ("van voren nog een capuchon"): opening hoger (voorhoofd/haarlijn vrij, tot 1,595 m) en breder, rand
+    # onregelmatig (golf), alleen de bovenste helft vastgespeld: langs de wangen valt de doek los
+    return dict(omtrek=0.64, kap_hoog=0.265, z_onder=1.385, ovaal_z=1.50, ovaal_hoek=58.0, ovaal_hoog=0.095,
+                hoek_rond=0.09, cape=0.26, cape_hoek=240.0, marge=0.013, golf=(0.06, 0.035), vast_tot=-0.15,
+                open_hals=0.06, omtrek_onder=0.76, stap=0.016, kruin_dip=0.05, kruin_breed=0.12)
+    # ronde 6, proef 2 (opening alleen groter/losser las in Blender nog steeds als kap): de doek is voor open, van de
+    # kin tot de borst (open_hals = halve breedte van de split aan de hals, patroonmaat; 0 = kin bedekt zoals
+    # tot v07). Kin en hals vrij, de doek valt langs de wangen en hangt met twee voorpanden over de borst; de cape is
+    # voor open (naad achter vervalt) in plaats van achter. omtrek_onder: de kap wijdt onder het midden van de opening
+    # uit (trapezium, 64 -> 76 cm aan de hals): de doek valt vanaf de slapen langs de wangen in plaats van ze te volgen.
 
 
 def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=None):
@@ -1115,9 +1124,13 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
     from mathutils.kdtree import KDTree
     m = dict(maat_hoofddoek(), **(maat or {}))
     C, Hb, zb, rr = m["omtrek"], m["kap_hoog"], m["z_onder"], m["hoek_rond"]
+    Cb = m.get("omtrek_onder", C)                     # omtrek van de onderrand (aan de hals)
     hw = m["ovaal_hoek"] / 360.0 * C
     hh = m["ovaal_hoog"]
     vc = m["ovaal_z"] - zb
+
+    def C_op(v):                                      # omtrek van de kap op hoogte v (patroon): trapezium tot vc
+        return Cb + (C - Cb) * min(1.0, max(0.0, v / vc))
     R = hoofdveld(face)
     cx, cy = R.cx, R.cy
     hoofd = hoofd_botslichaam(R)
@@ -1146,10 +1159,10 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
     def r_kap(z, a):                                  # hals: minstens de omtrek van de kap; boven het ovaal: koepel
         if z > m["ovaal_z"] + hh:                     # (proef 5: als rechte koker 7 cm boven het hoofd -> vouw voorhoofd)
             return max(R(z, a, kruin=1.645) + m["marge"], 0.05)
-        return max(R(min(z, 1.56), a) + m["marge"], C / (2 * math.pi) if z < 1.42 else 0.0)
+        return max(R(min(z, 1.56), a) + m["marge"], C_op(z - zb) / (2 * math.pi) if z < 1.42 else 0.0)
 
     def plaats_kap(u, v):
-        a = -math.pi / 2 + 2 * math.pi * u / C
+        a = -math.pi / 2 + 2 * math.pi * u / C_op(v)
         z = zb + v
         r = r_kap(z, a)
         return Vector((cx + r * math.cos(a), cy + r * math.sin(a), z))
@@ -1164,19 +1177,40 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
     # voorste eind van de kruinnaad een vouw van 180 graden en stond er in het spel een puntje boven het voorhoofd
     dip, dw = m["kruin_dip"], m["kruin_breed"]
     kuil = [(u, Hb - dip * (1.0 - abs(u) / dw) ** 2) for u in (dw * (1 - 2 * q / 12) for q in range(13))] if dip else []
-    omtrek = [(-C / 2, 0.0), (C / 2, 0.0)] + hoek[0] + kuil + hoek[1][::-1]
-    ovaal = lambda u, v: (u / hw) ** 2 + ((v - vc) / hh) ** 2
+    omtrek = [(-Cb / 2, 0.0), (Cb / 2, 0.0)] + ([(C / 2, vc)] if Cb != C else []) + hoek[0] + kuil + hoek[1][::-1]
+    omtrek += [(-C / 2, vc)] if Cb != C else []
+    g1, g2 = m.get("golf", (0.0, 0.0))
+
+    def ovaal(u, v):                                  # ronde 6: onregelmatige rand (straal golft met de hoek)
+        th = math.atan2((v - vc) / hh, u / hw)
+        g = 1.0 + g1 * math.sin(3 * th + 0.7) + g2 * math.sin(7 * th + 2.1)
+        return ((u / hw) ** 2 + ((v - vc) / hh) ** 2) / (g * g)
 
     def op_ovaal(u, v):
         s = math.sqrt(max(1e-9, ovaal(u, v)))
         return u / s, vc + (v - vc) / s
-    kap = k.paneel("kap", omtrek, plaats_kap, gat=lambda u, v: ovaal(u, v) < 1.0, knopen_omtrek=False,
-                   knopen_u=(-hw, 0.0, hw), knopen_v=(vc - hh, vc + hh), gat_snap=op_ovaal)
+    w0 = m.get("open_hals", 0.0)
+
+    def breed_onder(v):                               # halve breedte van de opening onder het midden (open voor)
+        return max(w0, hw * math.sqrt(max(0.0, 1.0 - ((vc - v) / vc) ** 2)))
+
+    def gat(u, v):
+        if w0 and v < vc:
+            return abs(u) < breed_onder(v)
+        return ovaal(u, v) < 1.0
+
+    def snap(u, v):
+        if w0 and v < vc:
+            return math.copysign(breed_onder(v), u), v
+        return op_ovaal(u, v)
+    kap = k.paneel("kap", omtrek, plaats_kap, gat=gat, knopen_omtrek=False,
+                   knopen_u=(-hw, 0.0, hw) + ((-w0, w0) if w0 else ()), knopen_v=(vc - hh, vc + hh), gat_snap=snap)
     # cape: cirkelsegment (cape_hoek graden), opening achter = naad. Proef 3 (hele cirkel, plat gestart): stond als
     # een stijve kraag; proef 2 (270 graden, samengedrukte kegel): verfrommeld. Nu: isometrische kegel (precies het
     # platte patroon opgerold), buiten de kap en zo hoog dat hij vrij boven de schouders start; de naad trekt hem omlaag.
     Th = math.radians(m["cape_hoek"])
-    ri, ro = C / Th, C / Th + m["cape"]
+    ri = (Cb - 2 * w0) / Th                            # open voor: binnenboog = onderrand van de kap zonder split
+    ro = ri + m["cape"]
     kc = Th / (2 * math.pi)
     hel = math.sqrt(max(0.0, 1.0 - kc * kc))
     boog = lambda r_, n=48: [(r_ * math.sin(t), r_ * math.cos(t)) for t in (-Th / 2 + Th * q / n for q in range(n + 1))]
@@ -1191,7 +1225,7 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
 
     def plaats_cape(u, v):
         rho, psi = math.hypot(u, v), math.atan2(u, v)
-        a = -math.pi / 2 + psi / kc
+        a = (math.pi / 2 + psi / kc * (1 - 2 * w0 / Cb)) if w0 else (-math.pi / 2 + psi / kc)   # open: midden achter
         r = r_kap(zb, a) + ruim + kc * (rho - ri)
         return Vector((cx + r * math.cos(a), cy + r * math.sin(a), z_cape - hel * (rho - ri)))
     # poolnet (exacte bogen en rechte zijranden; een recht net op een boog gaf een zoom met tandjes)
@@ -1199,25 +1233,32 @@ def hoofddoek_patroon(face, tuniek, naam="Hoofddoek", maat=None, uit=None, lijf=
     n_h = 2 * round(Th * (ri + ro) / 2 / m["stap"] / 2)
     cape = k.paneel_pool("cape", ri, ro, Th, plaats_cape, n_h, n_r)
     # naden
-    k.paren += (kn := _spiegel_paren(kap, lambda u, v: v > 1e-4 or u > C / 2 - 1e-4))
+    k.paren += (kn := _spiegel_paren(kap, lambda u, v: v > 1e-4 or u > Cb / 2 - 1e-4))
     k.naden["kruin_rug"] = kn
     tol = 0.3 * m["stap"]
 
     def op_zijrand(u, v):
         return abs(abs(math.atan2(u, v)) - Th / 2) * math.hypot(u, v) < tol
-    k.paren += (cn := _spiegel_paren(cape, op_zijrand))
+    cn = [] if w0 else _spiegel_paren(cape, op_zijrand)   # open voor: zijranden van de cape = vrije voorpanden
+    k.paren += cn
     k.naden["cape_rug"] = cn
-    onder = sorted(((kap.uv[i][0] + C / 2) / C, i) for i in kap.rand if kap.uv[i][1] < 1e-4)
+    if w0:                                            # van de split rechts (u = w0) om achter heen naar links
+        onder = sorted((((kap.uv[i][0] - w0) % Cb) / (Cb - 2 * w0), i) for i in kap.rand
+                       if kap.uv[i][1] < 1e-4 and abs(kap.uv[i][0]) > w0 - 1e-4)
+    else:
+        onder = sorted(((kap.uv[i][0] + Cb / 2) / Cb, i) for i in kap.rand if kap.uv[i][1] < 1e-4)
     binnen = sorted(((math.atan2(*cape.uv[i]) + Th / 2) / Th, i) for i in cape.rand
                     if math.hypot(*cape.uv[i]) < ri + tol)
     k.naai_lijst(onder, binnen, "kap_cape")
     o = k.bouw()
     g = o.vertex_groups.new(name="Vast")
-    g.add(sorted(kap.gat_rand), 1.0, "REPLACE")
+    # ronde 6: alleen de bovenste helft van de opening vast (voorhoofd/slapen); langs wangen en kin valt de rand los
+    boven = {i for i in kap.gat_rand if kap.uv[i][1] > vc + m.get("vast_tot", -2.0) * hh}
+    g.add(sorted(boven), 1.0, "REPLACE")
     # tweede rij om de opening half vast (nette, vlakke rand; proef 3: de rand boven het voorhoofd klapte om)
     bm_rand = set()
     for f, _ in k.vlakken:
-        if any(i in kap.gat_rand for i in f):
+        if any(i in boven for i in f):
             bm_rand.update(i for i in f if i not in kap.gat_rand)
     g.add(sorted(bm_rand), 1.0, "REPLACE")
     zoom = [i for i in cape.rand if math.hypot(*cape.uv[i]) > ro - tol]
