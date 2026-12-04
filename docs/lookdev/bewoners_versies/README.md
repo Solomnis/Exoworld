@@ -115,3 +115,13 @@ Paarden: rug van het grijze paard glanst nog; staarten lezen als stijve strengen
 - Vertexkleur coderen met **wit = schoon**: meshes zonder vertexkleur geven in Unreal wit terug en blijven dus schoon.
 - Een band op gevallen stof: per hoogte de straal zoeken (straal van buiten naar binnen), niet het verste punt per
   richting (dan zweeft hij achter, waar de doek naar binnen loopt).
+
+## v07 in het spel (2026-12-04) — `v07_spel.jpg`
+Boven: Salim, Ahmed, Mahrokh, Golnar dichtbij; onder: Salim, (Ahmed mislukt: camera in de helling), Jalal, Golnar wijder.
+- **R5:** tulbanden van Salim en Jalal lezen nu als gewikkelde doek (geen muts meer) → 1-2. Hoofddoeken van de vrouwen
+  vallen in plooien over de schouders, maar het gezicht zit nog in een kap → 1. Ahmeds tulband nog niet goed in beeld.
+- **Mahrokh:** geen rood meer door de hoofddoek (opgelost). De witte sjerp oogt nog vrij breed.
+- **Ahmed:** het uitstekende rokpand is niet meer te zien; wel een gekartelde groene rand onder de sjerp (hemdzoom).
+- **R9:** slijtage is in het spel nauwelijks te zien bij middaglicht; zomen iets donkerder. Nog 1.
+- **Testcamera-fout:** een bruine bal zweeft steeds op dezelfde plek in beeld. `ew.CamNPC` zet de speler tussen camera en
+  NPC (`Cam - Dir*50`); vermoedelijk iets van de speler. Alleen in testbeelden, niet in het spel zelf.
