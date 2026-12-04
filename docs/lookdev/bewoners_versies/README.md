@@ -436,3 +436,10 @@ Ronde 13. Tulbanden met gekruiste slagen (ook Ahmed en Salim), donkere zool, rug
 krullende haar onder de vrouwendoek mislukt: het haar steekt overal door de doek en verbergt hem; haar weer uit
 (`HAAR_AAN = False`). Zonder haar leest de vrouwendoek van voren als klein kapje op de kruin. Looptest per bewoner
 (zijwaarts lopen) gaf lege beelden; weggehaald, de groepsloop blijft.
+
+## Open na v15 (bewoners gestopt op 2026-12-04, zie `docs/moodboards/bewoners/OORDEEL_v15.md`)
+Haalbaar later: looptest per persoon op 3-5 m en lage voetfoto (testopstelling); groep met lege handen (grijze dingen
+naast de handen in de rustpose); lokken voor het oor als geometrie onder de vrouwendoek (Ada's krullende haar steekt door
+de doek); Kamrans tulband hoger; dunne manchetten en zachte kraag; Ahmed zonder glansvlek; kreukels in linnen; slijtage per
+persoon (Ahmed schoon, Salim stoffig, verbleekte schouders); rugplooien Yadgar/Ahmed/Jalal.
+Begrensd door de basislichamen (Taro/Ada): vierkante schouders en bolle bovenarm (R1, R13).
