@@ -192,6 +192,8 @@ public:
 	/** Buiten het geladen gebied (geen grond onder de NPC)? */
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	bool IsOffWorld() const { return bOffWorld; }
+	/** ew.Opstellen (bewijsfoto's, 2026-12-04): dagritme stil, beweging wakker, gewone loop-/staanimatie, rekwisiet weg. */
+	void PrepareForLineup();
 
 	UFUNCTION(BlueprintPure, Category = "Routine")
 	int32 GetActiveStop() const { return ActiveStop; }

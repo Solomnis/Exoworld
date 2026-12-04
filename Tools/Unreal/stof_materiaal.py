@@ -36,7 +36,7 @@ SOORT = {
 }
 
 # kleuren gedempt (regisseur: "Ahmeds groen bijna neon", "Golnar verzadigde blokken")
-KLEUR = {("Ahmed", "Mantel"): (0.045, 0.085, 0.030),     # wouw + indigo: gedempt groen
+KLEUR = {("Ahmed", "Mantel"): (0.035, 0.058, 0.026),     # wouw + indigo: dof groen (regisseur v10: "nog fel")
          ("Golnar", "Mantel"): (0.022, 0.035, 0.075),    # indigo, minder paars
          ("Golnar", "Lijfje"): (0.30, 0.20, 0.06),       # oker, minder fel
          ("Golnar", "Linnen"): (0.32, 0.22, 0.07),
@@ -104,6 +104,11 @@ def gemiddelde_helderheid(id_):
     return GEM.get(id_, 0.5)
 
 
+CODE_PATROON = (       # regisseur v10: "Ahmed: zijdepatroon" -> damast toon-op-toon (ruit met binnenruit, ~8 cm)
+    "float2 p = frac(uv * float2(14.0, 10.0)); float2 q = abs(p - 0.5);"
+    " float d = q.x + q.y * 0.8;"
+    " float m = saturate((0.34 - d) * 40.0) - saturate((0.27 - d) * 40.0) + saturate((0.12 - d) * 40.0);"
+    " return kleur * (1.0 + 0.28 * sterkte * saturate(m));")
 CODE_KLEUR = (
     "float l = dot(detail, float3(0.299, 0.587, 0.114)) / max(gem, 0.02);"
     " return kleur * lerp(1.0, clamp(l, 0.3, 1.8), sterkte);")
@@ -113,7 +118,7 @@ CODE_NORMAAL = (
 CODE_SLIJTAGE = (       # zelfde als ronde 5 (mahrokh_kleding.py), verbleking iets zwakker (0,45 i.p.v. 0,6)
     "float stof = saturate((1.0 - vc.r) * sterkte); float verbl = saturate((1.0 - vc.g) * sterkte);"
     " float lum = dot(kleur, float3(0.3, 0.59, 0.11));"
-    " float3 vb = lerp(kleur, lum * 1.15 + 0.05, 0.45 * verbl);"
+    " float3 vb = lerp(kleur, kleur * 1.3 + lum * 0.1 + 0.02, 0.45 * verbl);"   # v10: zelfde tint lichter (rood werd roze)
     " return lerp(vb, stofkleur, 0.9 * stof);")
 CODE_RUW = (
     "float stof = saturate((1.0 - vc.r) * sterkte); return saturate(ruw * (0.85 + 0.3 * kaart) + 0.08 * stof);")
@@ -174,8 +179,13 @@ def bouw_weefsel():
     ck = custom(m, CODE_KLEUR, ("kleur", "detail", "gem", "sterkte"), F3, -800, -300)
     for a, b in ((k, "kleur"), (detail, "detail"), (gem, "gem"), (dst, "sterkte")):
         mel.connect_material_expressions(a, "RGB" if a is detail else "", ck, b)
+    pat = param(m, S, "Patroon", 0.0, -800, -450)
+    cp = custom(m, CODE_PATROON, ("kleur", "uv", "sterkte"), F3, -620, -300)
+    mel.connect_material_expressions(ck, "", cp, "kleur")
+    mel.connect_material_expressions(uv0, "", cp, "uv")
+    mel.connect_material_expressions(pat, "", cp, "sterkte")
     cs = custom(m, CODE_SLIJTAGE, ("kleur", "vc", "stofkleur", "sterkte"), F3, -450, -300)
-    mel.connect_material_expressions(ck, "", cs, "kleur")
+    mel.connect_material_expressions(cp, "", cs, "kleur")
     mel.connect_material_expressions(vc, "", cs, "vc")
     mel.connect_material_expressions(sk, "", cs, "stofkleur")
     mel.connect_material_expressions(st, "", cs, "sterkte")
@@ -224,8 +234,9 @@ def zet_instanties():
             mel.set_material_instance_scalar_parameter_value(mi, "DetailSterkte", dst)
             mel.set_material_instance_scalar_parameter_value(mi, "NormaalSterkte", nst)
             ruw = mel.get_material_instance_scalar_parameter_value(mi, "Ruwheid")
+            mel.set_material_instance_scalar_parameter_value(mi, "Patroon", 1.0 if s == "zijde" and slot == "Mantel" else 0.0)
             if s == "zijde":
-                ruw = 0.66
+                ruw = 0.62
             mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", min(1.0, ruw * rf))
             if (naam, slot) in KLEUR:
                 mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*KLEUR[(naam, slot)], 1))

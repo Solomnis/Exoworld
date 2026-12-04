@@ -848,6 +848,23 @@ void UEWDailyRoutineComponent::SetAnimFrozen(bool bFrozen)
 	}
 }
 
+void UEWDailyRoutineComponent::PrepareForLineup()
+{
+	SetComponentTickEnabled(false);
+	bDoingActivity = false;
+	SleepMovement(false);
+	SetAnimSingle(false, true);
+	if (UEWHeldPropComponent* Prop = GetOwner()->FindComponentByClass<UEWHeldPropComponent>())
+	{
+		Prop->Release();
+	}
+	if (ACharacter* C = Cast<ACharacter>(GetOwner()); C && C->GetCharacterMovement())
+	{
+		C->GetCharacterMovement()->SetComponentTickEnabled(true);
+		C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
+}
+
 void UEWDailyRoutineComponent::RefreshMoveSleep()
 {
 	// staand bezig en op de grond: bewegingscomponent stil (zittend regelt EWSitComponent de beweging; zweefstand apart)
@@ -2414,11 +2431,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWOpstellenCommand(
 			APawn* Pawn = Pawns[i];
 			if (UEWDailyRoutineComponent* R = Pawn->FindComponentByClass<UEWDailyRoutineComponent>())
 			{
-				R->SetComponentTickEnabled(false);
-			}
-			if (UEWHeldPropComponent* Prop = Pawn->FindComponentByClass<UEWHeldPropComponent>())
-			{
-				Prop->Release();
+				R->PrepareForLineup();
 			}
 			AAIController* AI = Cast<AAIController>(Pawn->GetController());
 			if (AI)

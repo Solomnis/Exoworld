@@ -29,7 +29,7 @@ ZOOL = (WEEFSEL, (0.02, 0.015, 0.012), 0.70)              # ronde 4: zool van de
 # bewoners v02 (2026-12-03): per persoon (zelfde namen als PERSONEN in Tools/Blender/kleding/mahrokh_kleding.py)
 PERSONEN = {
     "mahrokh": {"Mantel": (WEEFSEL, (0.10, 0.012, 0.010), 0.88),   # meekraprood
-                "Linnen": (WEEFSEL, (0.60, 0.56, 0.48), 0.92),     # ongebleekt linnen
+                "Linnen": (WEEFSEL, (0.47, 0.42, 0.33), 0.92),     # ongebleekt linnen (hoofddoek; regisseur v10: niet helwit)
                 "Borduur": (BORDUUR, (0.10, 0.012, 0.010), 0.80),  # grond = mantelkleur, draad = Draad (goudgeel)
                 "IJzer": (WEEFSEL, (0.05, 0.045, 0.04), 0.45),     # v08: sleutelbos
                 "Leer": LEER},                                      # v10: schoenen
@@ -37,12 +37,12 @@ PERSONEN = {
     "yadgar": {"Mantel": (WEEFSEL, (0.02, 0.03, 0.09), 0.88),      # donkerblauwe jas
                "Linnen": (WEEFSEL, (0.70, 0.67, 0.60), 0.92),      # witte sjerp
                "Hemd": (WEEFSEL, (0.66, 0.63, 0.55), 0.95),        # ronde 7: hemd (boord, bef, manchet)
-               "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),        # witte tulband
+               "Doek": (WEEFSEL, (0.55, 0.51, 0.43), 0.92),        # tulband, gebroken wit (regisseur v10)
                "Kap": (WEEFSEL, (0.03, 0.04, 0.09), 0.95),         # ronde 5: donkerblauw kalotje
                "Leer": (WEEFSEL, (0.03, 0.02, 0.015), 0.60), "Zool": ZOOL},     # ronde 4: donkere schoenen
     "golnar": {"Mantel": (WEEFSEL, (0.022, 0.035, 0.075), 0.88),   # indigo (regisseur v08: minder paars)
                "Linnen": (WEEFSEL, (0.32, 0.22, 0.07), 0.90),      # oker sjerp (gedempt)
-               "Doek": (WEEFSEL, (0.58, 0.52, 0.40), 0.92),        # lichte hoofddoek
+               "Doek": (WEEFSEL, (0.46, 0.41, 0.31), 0.92),        # hoofddoek, ongebleekt (regisseur v10: niet helwit)
                "Lijfje": (WEEFSEL, (0.30, 0.20, 0.06), 0.85),      # oker lijfje (gedempt)
                "Leer": LEER},
     # ronde 3 (2026-12-04): de vijf andere mannen (bron Taro); nieuwe slots Riem, Touw, Broek, Streep, Bont
@@ -64,20 +64,20 @@ PERSONEN = {
               "Streep": (WEEFSEL, (0.30, 0.22, 0.13), 0.90),       # strepen (vlakken met eigen slot)
               "Hemd": (WEEFSEL, (0.66, 0.63, 0.55), 0.95),         # ronde 7: hemd
               "Linnen": (WEEFSEL, (0.22, 0.13, 0.06), 0.92),       # bruine reisdoek als sjerp
-              "Doek": (WEEFSEL, (0.80, 0.78, 0.72), 0.92),         # witte tulband
+              "Doek": (WEEFSEL, (0.55, 0.51, 0.43), 0.92),         # tulband, gebroken wit (regisseur v10)
               "Kap": (WEEFSEL, (0.20, 0.11, 0.05), 0.95),          # ronde 5: bruin vilten kalotje
               "Leer": (WEEFSEL, (0.10, 0.045, 0.02), 0.62), "Zool": ZOOL},     # ronde 4: roodbruine schoenen
-    "ahmed": {"Mantel": (WEEFSEL, (0.045, 0.085, 0.030), 0.70),    # groene zijden kaftan (gedempt, regisseur v08)
+    "ahmed": {"Mantel": (WEEFSEL, (0.035, 0.058, 0.026), 0.70),    # groene zijden kaftan (dof, regisseur v10)
               "Hemd": (WEEFSEL, (0.70, 0.67, 0.60), 0.92),         # ronde 7: hemd
               "Bont": (WEEFSEL, (0.20, 0.035, 0.025), 0.66),       # ronde 8: mouwband van rode zijde (geen bont: geen bron)
               "Linnen": (WEEFSEL, (0.38, 0.27, 0.06), 0.85),       # gele sjerp (gedempt)
-              "Doek": (WEEFSEL, (0.82, 0.80, 0.74), 0.92),         # hoge witte tulband
+              "Doek": (WEEFSEL, (0.60, 0.57, 0.50), 0.92),         # hoge tulband, gebroken wit (regisseur v10)
               "Kap": (WEEFSEL, (0.22, 0.02, 0.02), 0.80),          # ronde 5: rood kalotje met ribben
               "Leer": (WEEFSEL, (0.42, 0.26, 0.05), 0.55), "Zool": ZOOL},      # ronde 4: gele zachte laarzen
     "jalal": {"Mantel": (WEEFSEL, (0.05, 0.08, 0.14), 0.92),       # indigo (regisseur v09: geen lavendel)
               "Hemd": (WEEFSEL, (0.66, 0.63, 0.55), 0.95),         # ronde 7: hemd
               "Linnen": (WEEFSEL, (0.30, 0.24, 0.14), 0.95),       # ronde 7: doekgordel
-              "Doek": (WEEFSEL, (0.58, 0.57, 0.53), 0.92),         # eenvoudige tulband
+              "Doek": (WEEFSEL, (0.50, 0.47, 0.40), 0.92),         # eenvoudige tulband, gebroken wit
               "Kap": (WEEFSEL, (0.40, 0.34, 0.24), 0.95),          # ronde 5: kalotje (nauwelijks zichtbaar)
               "Broek": (WEEFSEL, (0.58, 0.56, 0.50), 0.92),        # wijde lichte broek
               "Leer": (WEEFSEL, (0.07, 0.045, 0.025), 0.65), "Zool": ZOOL},    # ronde 4: bruine schoenen
