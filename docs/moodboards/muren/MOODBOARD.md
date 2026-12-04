@@ -13,8 +13,14 @@ v05 (`docs/lookdev/muren_versies/`); vanaf v06 met deze maatstaf en de regisseur
 | 5 | [Uni Stuttgart: adobe en kahgel (leem-stro) in Perzische gebouwen](https://elib.uni-stuttgart.de/items/89361203-89f6-451a-8dad-76c945147248/full) | Samenstelling van kahgel (klei + stro), zouten en vocht | Oppervlak van leempleister: stro, scheurtjes |
 | 6 | [DOAJ: duurzaamheid van kahgel tegen regen](https://doaj.org/article/ff1e86fed4d7459ab447cf96f7daa048) | Kahgel spoelt uit en moet steeds vernieuwd worden | Verwering: uitspoeling, nieuwe en oude plekken |
 | 7 | `docs/lookdev/muren_versies/` (eigen v01-v05) | Eigen werk | **Geen maatstaf**, alleen vergelijking |
+| 8 | [Commons: Caravanserai Zein-o-din (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Caravanserai_Zein-o-din,_Yazd,_Iran_(1258976426).jpg) + 2 binnenfoto's (CC BY 2.0) | Binnenplaats: bleke gele baksteen, spitsbogen met nissen, gordijnen | Kleur en ritme van de bogen; baksteen bleek, niet rood |
+| 9 | [Commons: Ganjali Khan Caravanserai 03/05 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Ganjali_Khan_Caravanserai_03.jpg) | Pishtaq met muqarnas en tegelwerk, beige baksteen met voegen (Kerman, 1600s) | Baksteen van dichtbij, voegen, poortnis (later dan 1535: tegels niet overnemen) |
+| 10 | [Commons: Kharanaq, muur en dorp (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Wall_of_ancient_buildings_from_Kharanaq_Castle,_Iran.jpg) | Lemen muren met kahgel: afgeronde, uitgesleten randen, golvend handwerk, licht beige; muur in de schaduw blijft warm en licht met zichtbare vorm | Oppervlak, verwering, **schaduwkant** (M6, M7, M9) |
 
 ## Gaten
+- (2026-12-04) Beelden #8-10 lokaal in `Saved/Moodboards/muren/` (niet in git). **Les uit de foto's:** echte
+  lemen muren zijn **bleker beige** dan onze bruin-oranje muren, en de schaduwkant is warm en licht (teruggekaatst zandlicht).
+  Nog nodig: Safavidische hoektoren (kantelen), dorpsmuur Kashan/Yazd van dichtbij met stro.
 - (regisseur v06) Echte beelden nodig: Zein-o-Din (voet, hoeken, pishtaq), Ganjali Khan (Kerman), Deh Namak, Maranjab,
   lemen dorpsmuur Yazd/Kashan. 4 van de 6 links zijn tekst.
 - Echte foto's van muren dichtbij (1-3 m): kahgel met stro, uitgespoelde voet, scheuren, baksteenbogen met voegen.
