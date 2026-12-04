@@ -1,7 +1,7 @@
 # Moodboard en rubric: bewoners van de karavanserai (kleding, ca. 1535)
 
 Werkwijze: `werkwijze/WERKWIJZE.md`. Beelden alleen als link (lokale kopieën in `Saved/Moodboards/bewoners/`).
-Status: **eerste versie 2026-12-04** — nog aanvullen met 4-6 beelden van gewone mensen (geen hof), zie "Gaten".
+Status: **versie 2, 2026-12-04** — aangevuld met werkvolk, Armeense kleding en vrouwen buitenshuis.
 
 ## Referenties
 | # | Bron | Wat het laat zien | Waarom het telt |
@@ -13,12 +13,17 @@ Status: **eerste versie 2026-12-04** — nog aanvullen met 4-6 beelden van gewon
 | 5 | [Bata Shoe Museum, Perzische rijlaars 16e eeuw](https://artsandculture.google.com/asset/-QG8S4quLWEJ5w) | Rijlaars van shagreen (korrelig, vaak groen geverfd paardenleer), opgekrulde neus, hak met draad omwikkeld, 52,5 cm hoog | Laarzen: hoogte, neus, korrelleer |
 | 6 | [Bata Shoe Museum blog: shagreen rijschoenen](https://blog.batashoemuseum.ca/2020/05/21/) | Paar Perzische rijschoenen van shagreen, 16e eeuw | Schoenvorm, slijtage |
 | 7 | `docs/lookdev/mahrokh_versies/` en `docs/lookdev/bewoners_versies/` (concepten) | Eigen concepten per bewoner (kleuren, karakter) | Wie draagt wat; kleuren |
+| 8 | [Met: Composite Camel with Attendant (Khurasan, 3e kwart 16e eeuw)](https://www.metmuseum.org/art/collection/search/447804) | Kameeldrijver/knecht (album-schildering, gewone man) | Werkvolk naast hofkleding |
+| 9 | [Princeton: twee kameelruiters (Iran, 1550-1599)](https://catalog.princeton.edu/catalog/9969541013506421) | Inkttekening van reizigers op kamelen | Reizigers, eenvoudige kleding |
+| 10 | [Khalili Collections: kameel met drijver (Qazvin ca. 1575)](https://www.khalilicollections.org/?p=3093) | Drijver bij de kameel | Werkvolk, houding |
+| 11 | [Wikipedia: Armenian dress](https://en.wikipedia.org/wiki/Armenian_dress) en [Arakhchin](https://en.wikipedia.org/wiki/Arakhchin) | Armeense mannen: nauwe broek, eigen muts; arakhchi = platte kalotje; jas chukha / arkhalugh | Hovsep (Armeens ambachtsman) |
+| 12 | [YSU: mannenkostuum en wapens in de Armeense cultuur](https://journals.ysu.am/hist-cult/article/view/9093) | Twee Armeense kostuumtypen (west/oost); de riem is het kenmerk | Riem van Hovsep belangrijk |
+| 13 | [Met: Fashion in Safavid Iran](https://www.metmuseum.org/essays/fashion-in-safavid-iran) (vrouwen buitenshuis) | Buiten het huis: alles losjes bedekt met een chador die lichaam en onderste deel van het gezicht bedekt; vierkante doek (chahar-qad) op de kruin met lint is binnenshuis/later | Vrouwen in de karavanserai: werk-/woonplek, dus doek op de kruin; buiten de muren: chador |
 
-## Gaten (nog zoeken vóór de beoordeling)
-- Gewone reizigers, ambachtslieden en karavaanvolk (geen hofkleding): miniaturen met kooplieden, herders, kameeldrijvers.
-- Armeense kleding 16e eeuw (Hovsep): muts, jas, riem.
-- Vrouwen buitenshuis: hoe de hoofddoek/chador echt valt en waar hij vastzit.
-- Echte foto's van wol, vilt en linnen die gedragen zijn (vouwen, slijtage, stof aan de zoom).
+## Gaten
+- (deels gevuld 2026-12-04: #8-13) Geen beschrijving van de kleding van drijvers/kooplieden in een museumtekst gevonden;
+  de albumbladen zelf zijn de bron (beelden bekijken).
+- Echte foto's van gedragen wol, vilt en linnen (vouwen, slijtage, stof aan de zoom): nog zoeken.
 
 ## Zo ziet het er echt uit
 - **Silhouet:** nauw om borst en schouders, vanaf de taille wijd; lagen zichtbaar (hemd → mantel → sjerp/riem).
