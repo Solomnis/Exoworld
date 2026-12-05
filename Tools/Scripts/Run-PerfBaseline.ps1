@@ -17,8 +17,8 @@
 param(
     [string]$Map = "/Game/Exoworld/Maps/Debug/L_Proving_Flat",
     [string]$Profile = "DoelPC",
-    [int]$Frames = 3000,
-    [int]$WarmupFrames = 900,
+    [int]$Frames = 6000,         # 2026-12-05: lang genoeg dat een camerasprong (ew.After 20) in de opwarmtijd valt
+    [int]$WarmupFrames = 3500,
     [int]$ResX = 2560,
     [int]$ResY = 1440,
     [string]$Engine = "C:\Program Files (x86)\UE_5.8",

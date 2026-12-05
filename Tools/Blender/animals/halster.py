@@ -6,8 +6,8 @@ liepen) door riemen die over de huid lopen:
   - neusband: rond de snuit, ~70 % van oog naar neusgat (bij de ezel net boven de mondhoeken);
   - wangriemen: van het kopstuk (op wanghoogte) naar de neusband, ruim onder en achter het oog langs;
   - keelriem kort onder de kaak.
-Elke riem = punten op de huid (BVH, dichtstbijzijnde punt), 0,8 cm erboven, 2,4 cm breed, 0,4 cm dik; gewicht 1 op
-DEF-head. Het materiaalvak MI_K_Leer blijft hetzelfde.
+Elke riem = punten op de huid (BVH, dichtstbijzijnde punt), 0,5 cm erboven, 2,0 cm breed, 0,6 cm dik (v16); gewichten van
+de huid eronder. Materiaalvak MI_K_Leer (in Unreal M_EW_PaardHalster, import_paard.py).
 
 Los op een bestaand .blend (vervangt de halster, slaat op en exporteert de FBX):
   blender -b Art/Blender/Era1500/Animals/Ezel_spel.blend  -P Tools/Blender/animals/halster.py -- --fbx Art/Export/Era1500/Animals/SK_Ezel.fbx
@@ -22,7 +22,9 @@ import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-BREED, DIK, OP = 0.024, 0.004, 0.008
+# v16 (oordeel v15: "platte lichte linten die iets boven de huid zweven"): smaller, dikker, dichter op de huid, en de
+# gewichten van de dichtstbijzijnde huidpunt i.p.v. alles op DEF-head (het kopstuk zweefde als de hals boog)
+BREED, DIK, OP = 0.02, 0.006, 0.005
 
 
 def log(m):
@@ -148,8 +150,21 @@ def maak_halster(arm, body):
     ob = bpy.data.objects.new("Halster", hme)
     bpy.context.scene.collection.objects.link(ob)
     hme.materials.append(mat)
-    g = ob.vertex_groups.new(name="DEF-head")
-    g.add(range(len(hme.vertices)), 1.0, "REPLACE")
+    from mathutils.kdtree import KDTree
+    huidpunten = sorted({v for p in me.polygons if p.material_index in skin for v in p.vertices})
+    kd = KDTree(len(huidpunten))
+    for i in huidpunten:
+        kd.insert(me.vertices[i].co, i)
+    kd.balance()
+    namen = {g.index: g.name for g in body.vertex_groups}
+    for v in hme.vertices:
+        _, j, _ = kd.find(v.co)
+        gs = [(namen[x.group], x.weight) for x in me.vertices[j].groups if x.group in namen and x.weight > 0.001]
+        if not gs:
+            gs = [("DEF-head", 1.0)]
+        for naam, w in gs:
+            g = ob.vertex_groups.get(naam) or ob.vertex_groups.new(name=naam)
+            g.add([v.index], w, "REPLACE")
     ob.matrix_world = body.matrix_world.copy()
     if body.parent:
         ob.matrix_world = body.matrix_world.copy()

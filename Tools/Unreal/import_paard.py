@@ -351,6 +351,51 @@ def flat_material(name, rgb, rough, spec=0.5):
     return m
 
 
+HALSTER = f"{PDEST}/M_EW_PaardHalster"
+
+
+def halster_material():
+    """v16 (oordeel v15: halster "licht, plat lint"): donker, versleten leer, ruw, weinig glans; korrel (T_Paard_Haarkorrel,
+    wereldprojectie) voor vlekkerige slijtage. Vervangt MI_K_Leer (licht zadelleer van de kerk) op de halster."""
+    m = new_material("M_EW_PaardHalster")
+    korrel = unreal.load_asset(f"{PDEST}/T_Paard_Haarkorrel")
+    c = mel.create_material_expression(m, unreal.MaterialExpressionConstant3Vector, -700, 0)
+    c.set_editor_property("constant", unreal.LinearColor(0.028, 0.017, 0.010, 1))
+    kleur = c
+    if korrel:
+        wp = mel.create_material_expression(m, unreal.MaterialExpressionWorldPosition, -1100, 200)
+        mk = mel.create_material_expression(m, unreal.MaterialExpressionComponentMask, -950, 200)
+        mk.set_editor_property("r", True); mk.set_editor_property("g", False); mk.set_editor_property("b", True)
+        mel.connect_material_expressions(wp, "", mk, "")
+        dv = mel.create_material_expression(m, unreal.MaterialExpressionDivide, -800, 200)
+        dv.set_editor_property("const_b", 9.0)
+        mel.connect_material_expressions(mk, "", dv, "A")
+        t = mel.create_material_expression(m, unreal.MaterialExpressionTextureSample, -650, 200)
+        t.set_editor_property("texture", korrel)
+        t.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        mel.connect_material_expressions(dv, "", t, "UVs")
+        lp = mel.create_material_expression(m, unreal.MaterialExpressionLinearInterpolate, -450, 100)
+        lp.set_editor_property("const_a", 0.7)
+        lp.set_editor_property("const_b", 1.35)
+        mel.connect_material_expressions(t, "B", lp, "Alpha")
+        mul = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -300, 0)
+        mel.connect_material_expressions(c, "", mul, "A")
+        mel.connect_material_expressions(lp, "", mul, "B")
+        kleur = mul
+    mel.connect_material_property(kleur, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    r = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -400, 300)
+    r.set_editor_property("r", 0.72)
+    mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    sp = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -400, 400)
+    sp.set_editor_property("r", 0.3)
+    mel.connect_material_property(sp, "", unreal.MaterialProperty.MP_SPECULAR)
+    m.set_editor_property("used_with_skeletal_mesh", True)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    log("M_EW_PaardHalster klaar")
+    return m
+
+
 def hair_material(tex):
     """Haarkaarten (2026-12-03): gemaskeerd, tweezijdig; kleur = textuur x 'Kleur' (donkerbruin), masker = alfa."""
     m = new_material("M_EW_PaardHaar")
@@ -451,7 +496,7 @@ VACHT_PARAMS = {
              # ring verder van het oog (de donkere rand zit ertussen), smalle aalstreep (oordeel: "breed en vaag")
              "OogPos": (11.6, 122.9, 148.0), "OogRandR": 4.2, "OogR": 6.5, "NeusPos": (6.2, 145.0, 109.2), "NeusR": 1.9,
              "MondA": (0.0, 147.3, 104.6), "MondB": (9.4, 140.5, 106.6), "SnuitHuid": 0.45,
-             "HuidKleur": (0.07, 0.062, 0.056), "LichtZone": (0.17, 0.16, 0.145), "SnoetR": 4.0,
+             "HuidKleur": (0.07, 0.062, 0.056), "LichtZone": (0.135, 0.125, 0.112), "SnoetR": 3.5,   # v16: minder wit
              "OorA": (7.8, 110.1, 162.0), "OorB": (29.5, 108.3, 197.5), "OorR": 4.5, "OorBinnen": (0.2, 0.19, 0.175),
              "OorPunt": 0.9},
 }
@@ -528,7 +573,7 @@ def main():
         hair = unreal.load_asset(f"{PDEST}/MI_Paard_Haar_Ezel")
         oog = unreal.load_asset(f"{PDEST}/M_EW_PaardOog")
         pick = {"horse_material": mi, "eyes": oog, "horse_hair": hair,
-                "MI_K_Leer": unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer")}
+                "MI_K_Leer": unreal.load_asset(HALSTER) or unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer")}
         mats = []
         for old in mesh.get_editor_property("materials"):
             slot = old.get_editor_property("material_slot_name")
@@ -542,11 +587,12 @@ def main():
         log(f"SK_Ezel: {len(mats)} vakken, maat {mesh.get_bounds().box_extent}")
         return
     if "--mesh" in sys.argv:                                        # v15: alleen SK_Paard opnieuw (halster.py)
+        halster_material()
         mesh = import_mesh()
         pick = {"horse_material": unreal.load_asset(f"{DEST}/MI_Paard_Valk"),
                 "eyes": unreal.load_asset(f"{PDEST}/M_EW_PaardOog"),
                 "horse_hair": unreal.load_asset(f"{PDEST}/MI_Paard_Haar_Bruin"),
-                "MI_K_Leer": unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer")}
+                "MI_K_Leer": unreal.load_asset(HALSTER)}
         mats = []
         for old in mesh.get_editor_property("materials"):
             slot = old.get_editor_property("material_slot_name")

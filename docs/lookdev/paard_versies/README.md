@@ -186,3 +186,54 @@ neusgaten, mondlijn, oorbinnenkant zichtbaar; geen echt oorhaar of wimpers als s
 klein; de bol in v14 komt waarschijnlijk van de korte haren op de wortel); (2) staart zwiept zonder botsing door de
 achterbenen (geen physics asset op de groom); (3) 1% low < 60: simulatie per LOD uitzetten op afstand; (4) haarbreedte
 wordt nu wel gezet (0,03-0,05 cm): staarten lezen voller/grijzer, controleren tegen v14; (5) oorhaar als groom.
+
+### v16 prestaties, staart achter de benen, halster (2026-12-05) — `v16.jpg`, `v16_beweging.mp4`, `v16_manen.mp4`
+(oordeel v15: 1% low 58, staart zwiept door de achterbenen, halster "lichte platte linten"). `v16.jpg` boven: ezelkop
+opzij/schuin, manen van boven (simulatie); midden: paardenkoppen (halster), staarten; onder: staartwortel v15 (haar
+0,035 cm, links) tegen v16 (0,02 cm, rechts), zelfde camera en beeld. Clips met vaste camera: staarten
+`ew.Cam -16700 16650 1420 -8 0 50` (10 s, `v16_beweging_contact.jpg`), manen `-16243 16500 1560 -42 -144 55` (12 s,
+`v16_manen_contact.jpg`: plukken verschuiven bij snuffelen en hoofdschudden).
+- **Prestaties**: nieuw `UEWGroomLODSubsystem` (`Source/ExoworldGameplay`, C++): kiest 4x per seconde per GroomComponent
+  een vaste LOD op afstand tot de camera, met 50 cm marge: < 4 m LOD0 (simulatie), tot 11 m LOD1 (geen simulatie, 60 %
+  van de haren), verder LOD2 (30 % van de haren, halve punten). Cvars `ew.GroomLOD.Sim`, `ew.GroomLOD.Far`,
+  `ew.GroomLOD.Enable`. De grooms kregen daarvoor 3 LOD's (`setup_paard_groom.py`, `LODS`, modus Manual). De ingebouwde
+  keuze op schermgrootte werkte niet: de groepsgrens is ongeveer het hele dier, het kamp bleef op LOD0 (GPU 9,8 ms) en
+  wisselde heen en weer.
+- **Metingen** (1600x900 venster). Let op: met het standaardcommando (`-Frames 2000`, opwarmen 900) valt de cameraverschuiving
+  van `ew.After 20 ew.Cam` binnen het meetvenster (streamingpiek van 0,6 s): 1% low wisselde daardoor tussen 24 en 81
+  bij dezelfde instellingen. Daarom gemeten met `-Frames 6000 -WarmupFrames 3500` (alleen na de camerasprong):
+
+  | meting | fps gem. | 1% low | GPU ms | renderthread ms | rapport |
+  |---|---:|---:|---:|---:|---|
+  | kamp, v16 (LOD-subsysteem aan) | **106** | **91** | 8,2 | 9,4 | `docs/perf/2026-12-05_0949_..._DoelPC.md` |
+  | ezel bij de poort, v16 | **96** | **83** | 7,9 | 10,4 | `docs/perf/2026-12-05_0951_..._DoelPC.md` |
+  | kamp, LOD-subsysteem uit (`ew.GroomLOD.Enable 0`) | 92 | 80 | 9,7 | 10,8 | `docs/perf/2026-12-05_0953_..._DoelPC.md` |
+  | kamp, standaardcommando (cam in meetvenster) | 86 | 47 | 8,2 | 9,4 | `docs/perf/2026-12-05_0946_..._DoelPC.md` |
+  | ezel, standaardcommando | 91 | 42 | 8,0 | 10,3 | `docs/perf/2026-12-05_0947_..._DoelPC.md` |
+- **Staart achter de benen**: geen physics asset (een eigen asset met alleen dij/sprong is niet via Python te maken),
+  maar de zwiep zelf aangepast (`paard_anim.py`, `ZWIEP_AMP`, `ZWIEP_TIL`): de wortel tilt 25 graden naar achteren en
+  zwiept opzij, de onderste staartbotten buigen iets terug (S-vorm). Gezocht met een meting in Blender (kleinste afstand
+  staartbotten 2-4 tot dij/onderbeen/sprong over de hele lus): ezel 15,3 cm, paard 20,7 cm (v15: 1,6 / 3,6 cm, er
+  doorheen; rust 16,7 / 22 cm). Eerst -35 graden: de staart stak als een vlag uit.
+- **Halster**: `halster.py` 2,0 cm breed, 0,6 cm dik, 0,5 cm boven de huid, gewichten van de huid eronder (het kopstuk zweefde
+  als de hals boog); eigen materiaal `M_EW_PaardHalster` (`import_paard.py`, donker versleten leer, ruwheid 0,72,
+  vlekkerig via de haarkorrel) i.p.v. het lichte `MI_K_Leer`.
+- **Ezelsnoet**: `LichtZone` 0,135, `SnoetR` 3,5 (minder wit); leest nu grijs-licht met donkere neusgaten en mondlijn.
+- **Haarbreedte**: v14 gebruikte de standaard 0,01 cm (de instelling werd nooit opgeslagen), v15 0,035/0,05. Nu manen
+  0,018, staart 0,02, kwast 0,022, ezelstaart 0,03. In de vergelijking (onder in `v16.jpg`) is het verschil 0,035 tegen
+  0,02 klein: het grijze uiterlijk in de zon komt van het haarmateriaal/licht, niet van de breedte.
+- **Gevonden fouten**: (1) `save_loaded_asset(g)` sloeg de grooms stil niet op (niet 'dirty'): de v15-instellingen
+  (simulatie, breedte) waren alleen voor `GR_Paard_Staart` echt bewaard. Nu `g.modify()` + opslaan zonder dirty-check.
+  (2) LOD's of simulatie wijzigen en meteen opslaan laat de editor crashen (miniatuur maken -> assert `DataFlags_HasData`).
+  Werkwijze: instellingen zetten met `--later-opslaan`, ~60 s wachten, dan opslaan, één groom per keer
+  (scratchpad-hulpje `groom_een.sh`); soms crasht de editor na het opslaan, het bestand is dan wel weggeschreven.
+  (3) Simulatie aan op de ezelgrooms crasht bij elk opslaan: ezels hebben geen simulatie (de staart beweegt via de botten).
+- Opnieuw maken: Blender `paard_anim.py` (paard + `-- --dier Ezel`) en `halster.py -- --fbx ...` (paard en ezel); editor:
+  `import_paard.py --anim` (+ `--anim --ezel`), `--mesh`, `--ezel`, `--vacht`; per groom de instellingen (zie hierboven);
+  C++ bouwen.
+
+Eigen score: P5 1-2 (staarten zwiepen achter de benen, manen volgen hoofd en hals van dichtbij; ezel zonder simulatie),
+P8 2 (donkere, smalle riemen strak op de huid), P9 2 (kamp 106 fps / 1% low 91, ezel 96 / 83). Open: (1) staarten lezen
+grijs in de zon (haarmateriaal, niet de breedte); (2) ezelgrooms zonder simulatie (crash bij opslaan); (3) de middelste
+staart in de clip tilt nog vrij ver uit (geen simulatie op > 4 m: stijf); (4) `Run-PerfBaseline.ps1`: standaard
+opwarmen langer dan de camerasprong maken.

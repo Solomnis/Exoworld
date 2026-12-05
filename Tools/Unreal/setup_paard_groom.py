@@ -83,15 +83,49 @@ SIM = {"Staart": (0.06, 0.004, 0.02, 0.6, 0.15),     # lang en zwaar: zwiept na,
        "Manen": (0.08, 0.03, 0.03, 0.9, 0.1)}        # kort en stug: vorm houden, wel nawippen bij hoofdschudden
 
 
+# v16: haarbreedte (cm). v14 had (zonder het te weten) de standaard 0,01; v15 voor het eerst 0,03-0,05 -> staarten lazen
+# vol en grijs ("pruik"). Ref #1/#2: losse, fijne haren, doorschijnend aan de punten -> dunner.
+BREEDTE = {"Manen": 0.018, "Staart": 0.02, "Kwast": 0.022, ("Ezel", "Staart"): 0.03}
+# v16 (prestaties: 1% low 58 met simulatie, 81 zonder): LOD's met schermgrootte. LOD1/2 zonder simulatie en met minder
+# haren. Schermgrootte = 2 x 0,89 x straal / afstand (fov 90); de groepsgrens is ongeveer het hele dier (straal ~1,3 m):
+# eerste poging 0,3/0,12 hield het kamp (6 m, ~0,39) op LOD0 (GPU 9,8 ms; met r.HairStrands.MinLOD 1: 8,2 ms).
+# Nu: simulatie tot ~3,9 m (fov 90), daarna LOD1, vanaf ~9 m LOD2. (schermgrootte, curves, punten)
+LODS = ((1.0, 1.0, 1.0), (0.6, 0.6, 1.0), (0.25, 0.3, 0.5))
+
+
+def groom_lods(g):
+    try:
+        setp(g, "lod_mode", unreal.GroomLODMode.MANUAL)
+        lg = g.get_editor_property("hair_groups_lod")
+        for i in range(len(lg)):
+            x = lg[i]
+            lods = []
+            for k, (ss, cd, vd) in enumerate(LODS):
+                L = unreal.HairLODSettings()
+                setp(L, "screen_size", ss)
+                setp(L, "curve_decimation", cd)
+                setp(L, "vertex_decimation", vd)
+                setp(L, "simulation", unreal.GroomOverrideType.AUTO if k == 0 else unreal.GroomOverrideType.DISABLE)
+                lods.append(L)
+            setp(x, "lods", lods)
+            lg[i] = x
+        setp(g, "hair_groups_lod", lg)
+        n = len(g.get_editor_property("hair_groups_lod")[0].get_editor_property("lods"))
+        log(f"  LOD's: {n}, modus {g.get_editor_property('lod_mode')}")
+    except Exception as e:  # noqa: BLE001
+        log(f"lod: {e}")
+
+
 def groom_settings(g, deel, dier="Paard"):
     """Breedte, natuurkunde en gidsen per groep (structs per index terugschrijven, zie SIM)."""
+    g.modify()   # v16: zonder modify() was de groom niet 'dirty' en sloeg save_loaded_asset hem stil NIET op (v15!)
     try:
         rend = g.get_editor_property("hair_groups_rendering")
         for i in range(len(rend)):
             r = rend[i]
             geo = r.get_editor_property("geometry_settings")
             # cm; dikker dan echt (minder haren); v14: korte ezelstaarthaar iets dikker (moet een dicht touw vormen)
-            setp(geo, "hair_width", 0.03 if deel == "Manen" else 0.05 if (dier, deel) == ("Ezel", "Staart") else 0.035)
+            setp(geo, "hair_width", BREEDTE.get((dier, deel), BREEDTE[deel]))
             setp(geo, "hair_root_scale", 1.0)
             setp(geo, "hair_tip_scale", 0.25)
             setp(r, "geometry_settings", geo)
@@ -107,7 +141,10 @@ def groom_settings(g, deel, dier="Paard"):
         for i in range(len(phys)):
             p = phys[i]
             sol = p.get_editor_property("solver_settings")
-            setp(sol, "enable_simulation", True)        # nabewegen (P5)
+            # nabewegen (P5). v16: niet bij de ezel: simulatie aan op GR_Ezel_* laat de editor crashen bij het opslaan
+            # (miniatuur maken -> assert DataFlags_HasData: interpolatiedata ontbreekt; bij het paard gaat het goed).
+            # De ezelstaart beweegt via de botten (de wortels zitten langs de staartketen).
+            setp(sol, "enable_simulation", dier != "Ezel")
             setp(sol, "gravity_preloading", voorbel)    # rustvorm houdt tegen de zwaartekracht in
             setp(p, "solver_settings", sol)
             ext = p.get_editor_property("external_forces")
@@ -133,7 +170,11 @@ def groom_settings(g, deel, dier="Paard"):
             f"gidsen {it.get_editor_property('guide_type')} {it.get_editor_property('hair_to_guide_density')}")
     except Exception as e:  # noqa: BLE001
         log(f"physics: {e}")
-    eal.save_loaded_asset(g)
+    groom_lods(g)
+    # v16: LOD's (decimatie) laten de groom opnieuw bouwen; direct opslaan crashte de editor (zelfde assert
+    # DataFlags_HasData). Met --later-opslaan niet opslaan: na het (asynchrone) bouwen opslaan met save_dirty_packages.
+    if "--later-opslaan" not in sys.argv:
+        eal.save_loaded_asset(g, False)
 
 
 def binding(dier, g, mesh, deel):

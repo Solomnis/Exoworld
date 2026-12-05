@@ -64,6 +64,15 @@ def overgang(t, t0, t1, op, af, periode):
 # wortel iets omhoog), op onregelmatige momenten en wisselende kanten; hoofd: schudden (rollen + opzij, 3,5 Hz,
 # uitdempend); oren: snelle flikken; grazen: hoofd tussendoor omhoog, rondkijken en weer omlaag. Het groom-haar
 # (simulatie aan, setup_paard_groom.py) volgt de wortel en zwiept na.
+# v16 (oordeel v15: "staart zwiept door de achterbenen"): wortel tilt sterk naar achteren (-35 graden om X) en zwiept opzij,
+# de onderste botten buigen iets terug (S-vorm), zodat de staart achter de benen blijft. Gemeten met een zoektocht over
+# deze drie getallen (afstand staartbotten 2-4 tot dij/onderbeen/sprong, hele lus): ezel >= 15 cm, paard >= 20 cm
+# (rust 16,7 / 22 cm; v15 was 1,6 / 3,6 cm = er doorheen). Eerst -35 graden: de staart stak in de clip als een vlag
+# horizontaal uit -> -25 met iets minder zwaai (ezel 15,3 / paard 20,7 cm).
+ZWIEP_AMP = (21.0, -3.4, -2.9, -2.5)       # graden opzij per staartbot bij sterkte 1
+ZWIEP_TIL = -25.0                          # wortel tilt mee (graden om X; negatief = naar achteren/omhoog)
+
+
 def staart(p, t, duur, zwiepen):
     """zwiepen = [(tijd s, kant +1/-1, sterkte)]; elke zwiep 0,9 s, de golf loopt in 0,12 s per bot naar de punt."""
     for k in range(4):
@@ -71,9 +80,9 @@ def staart(p, t, duur, zwiepen):
         x = 2.0 * golf(t, duur / 2.0, 0.1 * k)
         for t0, kant, sterk in zwiepen:
             s = bult(t, t0 + 0.12 * k, 0.9, duur)
-            z += kant * sterk * (30.0, 16.0, 14.0, 12.0)[k] * s
+            z += kant * sterk * ZWIEP_AMP[k] * s
             if k == 0:
-                x -= 10.0 * sterk * s                            # wortel tilt mee bij het zwiepen
+                x -= ZWIEP_TIL * sterk * s                            # wortel tilt mee bij het zwiepen
         # v15: om wereld-Y, niet Z: de staartbotten hangen bijna loodrecht, draaien om Z was alleen tordéren
         # (daarom bewoog de staart in v07-v14 bijna niet opzij)
         p[f"DEF-tail.{k + 1:03d}"] = (x, 0.0, z)
