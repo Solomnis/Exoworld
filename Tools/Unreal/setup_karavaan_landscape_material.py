@@ -24,6 +24,10 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 ORDER = ["DrogeGrond", "Duinzand", "Rots"]
 # gemiddelde lineaire kleur van de kleurtexturen (gemeten 2026-12-03), voor de verte
 AVG = {"dry_ground_rocks": (0.325, 0.19, 0.086), "gravelly_sand": (0.299, 0.165, 0.075)}
+# lichtstudie v01 (2026-12-05, docs/lookdev/licht_versies/README.md): de bodemtexturen zijn te oranje en te donker voor het
+# Iraanse plateau (lineair R/B ~4, luminantie ~0,21; refs Rayen/Meybod/Kharanaq: R/B ~1,5-2, albedo ~0,28). Dat gaf een
+# oranje en te zwakke terugkaatsing in de schaduw. Droge grond en zand (niet de rots): verzadiging x0,58, helderheid x1,3.
+GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 TS = unreal.TextureCompressionSettings
 
@@ -143,7 +147,9 @@ def main():
                                     # speeltest 2026-12-03 ("gerasterd gebied" van grote hoogte): helemaal naar de
                                     # gemiddelde kleur (was 80 %), al vanaf ~180 m
                                     " float f = saturate((length(P - C) - 4000.0) / 14000.0);"
-                                    f" return lerp(c, float3({avg[0]}, {avg[1]}, {avg[2]}), f);",
+                                    f" c = lerp(c, float3({avg[0]}, {avg[1]}, {avg[2]}), f);"
+                                    " float y = dot(c, float3(0.2126, 0.7152, 0.0722));"
+                                    f" return lerp(float3(y, y, y), c, {GROND_VERZADIGING}) * {GROND_HELDERHEID};",
                                [("A", pair["c"][0], "RGB"), ("B", pair["c"][1], "RGB"), ("M", m, ""), ("P", wp, ""), ("C", cam, "")],
                                unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y))
             nors.append(custom(mat, "float f = saturate((length(P - C) - 4000.0) / 14000.0);"   # ver weg vlak (raster)
