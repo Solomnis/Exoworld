@@ -144,3 +144,31 @@ blauw hemellicht; de hofvloer ligt dan in schaduw. Kijken of de Lumen-terugkaats
 (`r.Lumen.ScreenProbeGather` / kamer-distance-fields) i.p.v. alles op te halen. (3) L7: camera met vrije horizon (vanaf
 een helling, de serai ligt in een dal) om de horizon te meten. (4) L4a: leemmateriaal 5-10 % minder verzadigd
 (muren-onderwerp, overleggen).
+
+## v03 (2026-12-05) — `v03.jpg` (15 vaste opnames, v03d), metingen `v03_metingen_run1/2.txt`
+**Gebouwd:** kaarttags op de zon `EWGoldenHourElev/Exp/K` (zon warmer vanaf 50°), `EWSkyLeak`, `EWTwilightDemagenta`;
+19 schaduwloze warme RectLights (tag `EWDagKaats`, 85 000 cd bij volle zon, schaalt met zonnesterkte en -stand, 's nachts
+uit) als terugkaatsing van de zonnige hof in de kamers; verre albedo vanaf 0,8 km ×0,55; Mie 0,05; hemelkleur 1/0,94/0,86.
+Moodboard v3: L7 en L8 meetbaar. Bewijsset 15 opnames (`Tools/Scripts/bewijs/licht/licht_foto.sh`, meten `meet3.sh`).
+Twee runs per versie: spreiding ≤ ±0,02.
+
+| Meting (sRGB-luma, run 1) | v02 | v03d | Doel |
+|---|---:|---:|---|
+| L1 hof 10.30 schaduw/zon | 0,69 | 0,74 | ≥ 0,70 |
+| L1 hof 16.40 schaduwgevel | 0,56 | 0,61 | ≥ 0,60 |
+| L2 badhuis | 0,66 | 0,70 | ≥ 0,60 |
+| L3 boogwand 10.30 / 13.00 NO / 16.40 | 0,51 / - / 0,32 | 0,75 / 0,67 / 0,60 | ≥ 0,55 |
+| L4 schaduw R/B 10.30 / 13.00 ZW / 16.40 | 0,96 / 0,88 / - | 1,06 / **0,88** / 1,25 | ≥ 1,0 |
+| L5 boog R/B 13.00 / 16.40 | 0,66 / 0,53 | 1,59 / 1,15 | ≥ 1,0 |
+| L9 gevel 16.40 lin R/B vs poortmuur 10.30 | koeler | 4,26 vs 3,37 (+26 %) | +15 % |
+| L9 schemering grond verz. / tint | 0,31 / 7 | 0,27 / 17 | ≤ 0,30 / ≥ 10 |
+| L7 lucht boven rug / hoge lucht | - | 1,30 | ≥ 1,3 |
+| L8 contrast verre berg / voorgrond | 1,3 | 0,52 | ≤ 0,7 |
+| L8 rug / lucht erboven (luma) | 1,26 | **1,11** | ≤ 0,5-0,9 |
+| L4a leem poort verzadiging | 0,41 | **0,44** | ≤ 0,38 |
+
+**Prestaties:** kamp 92 fps / 1% low 82, GPU 9,66 ms (`docs/perf/2026-12-05_1553_*`); hof 16.40 met kamerlampen 93 / 80,
+GPU 8,9 ms (`_1555_`). Gelijk aan v02.
+**Eigen blik (hoofdsessie):** opname 12 (verte) toont een egale grijze waas als een muur boven de vlakte; opname 11 bergen
+vaal. Gordijnen in de kamers lichten om 16.40-18.36 fel op door de kaatslampen (lijkt op lamplicht binnen). Leem poort
+iets te oranje (hemelkleur). Niet af: L4 13.00 ZW, rug lichter dan lucht, leemverzadiging.
