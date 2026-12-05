@@ -121,6 +121,7 @@ private:
 	void ApplyWind(float GameSeconds);
 	void ApplyClouds();
 	void ApplyExposure();
+	void ApplyBounce(float DeltaTime);
 	void LoadWeatherAssets();
 	void ApplySurfaces(float DeltaTime);
 	void ApplyRain();
@@ -152,6 +153,16 @@ private:
 	float Dust = 0.f;
 	float NightCool = 1.f;                         // EWNightCool: blauwheid van de nacht (1 = Hadem)
 	float NightEV = 0.f;                           // EWNightEV: nacht donkerder (+) of lichter (-) dan Hadem, in EV
+	float GoldenHourElev = -1.f;                   // EWGoldenHourElev/Exp/K: gouden uur per kaart (-1 = cvars ew.GoldenHour*)
+	float GoldenHourExp = -1.f;
+	float GoldenHourK = -1.f;
+	float SkyLeak = -1.f;                          // EWSkyLeak: Lumen Skylight Leaking per kaart (-1 = cvar ew.SkyLeak)
+	/** Lichtstudie v03: lampen met tag EWDagKaats (warme terugkaatsing van de zonnige hof in diepe kamers; stand =
+	 *  sterkte bij volle zon recht boven), meegeschaald met zonnesterkte x sin(zonnestand), 's nachts uit. */
+	TArray<TPair<TWeakObjectPtr<class ULocalLightComponent>, float>> BounceLights;
+	float BounceScanTimer = 0.f;
+	float LastBounceScale = -1.f;
+	float TwilightDemagenta = -1.f;                // EWTwilightDemagenta (-1 = cvar ew.TwilightDemagenta)
 	float TwilightSaturation = -1.f;               // EWTwilightSaturation: verzadiging in de schemering (-1 = cvar ew.TwilightSaturation)
 	float LocalExposureShadowDay = -1.f;           // EWLocalExposureShadow: local exposure schaduw overdag (-1 = cvar ew.LocalExposureShadowDag)
 	float SunElevationDeg = 0.f;

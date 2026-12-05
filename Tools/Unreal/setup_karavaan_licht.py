@@ -29,7 +29,9 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 # van de SkyAtmosphere (standaard 0,003996; meer = blekere horizon); ap: Aerial Perspective View Distance Scale (luchtperspectief
 # van de atmosfeer: >1 = verte sneller blauwgrijs).
 V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le_schaduw=-1.0, schemer_verz=-1.0,
-           nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0)
+           nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
+           goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0,
+           hemel_kleur=(1.0, 1.0, 1.0))
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
 V01 = dict(V00, zon_indirect=2.5, boost=2.0)
@@ -38,7 +40,13 @@ V01 = dict(V00, zon_indirect=2.5, boost=2.0)
 # schemering minder verzadigd (geen roze grond); luchtperspectief (ap 5, Mie x2) en een dunne stoflaag boven het plateau.
 HUIDIG = dict(V01, zon_indirect=2.0, boost=1.0, hemel=1.5, le_schaduw=0.2, schemer_verz=0.25, nevel2_dichtheid=0.0015,
               nevel2_falloff=0.015, nevel2_hoogte=4400.0, mie=0.008, ap=3.0)
-TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation"}
+# v03: namiddag warmer vanaf 50 graden (EWGoldenHour*), schemering minder mauve (EWTwilightDemagenta), warme terugkaatsing
+# in de kamers (kaats_cd: RectLights met tag EWDagKaats, sterkte bij volle zon; EWTimeWeatherSubsystem schaalt ze)
+HUIDIG = dict(HUIDIG, le_schaduw=0.1, schemer_verz=0.1, goud_hoogte=50.0, goud_exp=1.0, goud_k=4500.0, demagenta=0.25,
+              kaats_cd=85000.0, mie=0.05, hemel_kleur=(1.0, 0.94, 0.86))
+TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
+        "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta"}
+KAATS_TAG = "EWDagKaats"
 
 
 FOG_PROPS = ("fog_density", "fog_height_falloff", "second_fog_data", "fog_inscattering_luminance", "directional_inscattering_luminance",
@@ -59,11 +67,12 @@ def main(argv):
     p.add_argument("--rapport", action="store_true")
     p.add_argument("--terug", action="store_true")
     for k in HUIDIG:
-        p.add_argument("--" + k.replace("_", "-"), type=float)
+        if k != "hemel_kleur":
+            p.add_argument("--" + k.replace("_", "-"), type=float)
     a = p.parse_args(argv)
     waarden = dict(V00 if a.terug else HUIDIG)
     for k in waarden:
-        v = getattr(a, k)
+        v = getattr(a, k, None)
         if v is not None:
             waarden[k] = v
 
@@ -73,6 +82,9 @@ def main(argv):
             raise RuntimeError("er staat een onopgeslagen kaart open: niets gedaan")
         unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH)
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    if not a.rapport:                                       # kamers kunnen ruimtelijk geladen zijn (World Partition)
+        wpl = unreal.WorldPartitionBlueprintLibrary
+        wpl.load_actors([d.guid for d in wpl.get_actor_descs()])
     actors = eas.get_all_level_actors()
 
     suns = [x for x in actors if isinstance(x, unreal.DirectionalLight)]
@@ -123,7 +135,11 @@ def main(argv):
             c.set_editor_property("indirect_lighting_intensity", waarden["zon_indirect"])
             changed.append(s)
     for s in skies:
-        s.get_component_by_class(unreal.SkyLightComponent).set_editor_property("intensity", waarden["hemel"])
+        sl = s.get_component_by_class(unreal.SkyLightComponent)
+        sl.set_editor_property("intensity", waarden["hemel"])
+        # v03: hemellicht licht warm (stoflucht + zonnige grond rondom); schaduw R/B was 0,84-0,92 x de zonkant
+        hk = waarden["hemel_kleur"]
+        sl.set_editor_property("light_color", unreal.Color(r=round(255 * hk[0]), g=round(255 * hk[1]), b=round(255 * hk[2]), a=255))
         changed.append(s)
     for v in unbound:
         st = v.get_editor_property("settings")
@@ -156,7 +172,47 @@ def main(argv):
         sa.set_editor_property("mie_scattering_scale", waarden["mie"])
         sa.set_editor_property("aerial_pespective_view_distance_scale", waarden["ap"])
         changed.append(x)
-    ok = unreal.EditorLoadingAndSavingUtils.save_packages([x.get_package() for x in changed], False)
+    old_pk = []
+    oud = [y for y in actors if y.actor_has_tag(KAATS_TAG)]
+    if oud:
+        old_pk = [y.get_package() for y in oud]
+        eas.destroy_actors(oud)
+    n_kaats = 0
+    if waarden["kaats_cd"] > 0:
+        kamers = [y for y in actors if isinstance(y, unreal.StaticMeshActor) and y.static_mesh_component.static_mesh
+                  and y.static_mesh_component.static_mesh.get_name() == "SM_Serai_Kamer"]
+        if kamers:
+            cx = sum(k.get_actor_location().x for k in kamers) / len(kamers)
+            cy = sum(k.get_actor_location().y for k in kamers) / len(kamers)
+        for k in kamers:
+            org, ext = k.get_actor_bounds(False)
+            dx, dy = cx - org.x, cy - org.y
+            ln = max((dx * dx + dy * dy) ** 0.5, 1.0)
+            ux, uy = dx / ln, dy / ln                       # naar de hof (open kant)
+            half = abs(ux) * ext.x + abs(uy) * ext.y
+            pos = unreal.Vector(org.x + ux * (half - 140.0), org.y + uy * (half - 140.0), org.z - ext.z + 90.0)
+            import math
+            yaw = math.degrees(math.atan2(-uy, -ux))        # de kamer in
+            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=15.0, yaw=yaw))
+            la.set_actor_label(f"Licht_Kaats_{k.get_actor_label()}")
+            la.set_folder_path("Lighting/Karavaan")
+            la.set_editor_property("tags", [unreal.Name(KAATS_TAG)])
+            lc = la.get_component_by_class(unreal.RectLightComponent)
+            lc.set_mobility(unreal.ComponentMobility.MOVABLE)
+            lc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
+            lc.set_editor_property("intensity", waarden["kaats_cd"])
+            lc.set_editor_property("source_width", 300.0)
+            lc.set_editor_property("source_height", 120.0)
+            lc.set_editor_property("barn_door_angle", 55.0)
+            lc.set_editor_property("attenuation_radius", 800.0)
+            lc.set_editor_property("cast_shadows", False)
+            lc.set_editor_property("light_color", unreal.Color(r=255, g=214, b=172, a=255))   # kleur van de zonnige hofgrond
+            if la.get_editor_property("is_spatially_loaded"):
+                la.set_editor_property("is_spatially_loaded", False)
+            changed.append(la)
+            n_kaats += 1
+    log(f"kaatslampen: {len(oud)} oud weg, {n_kaats} nieuw")
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages([x.get_package() for x in changed] + old_pk, False)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"gezet {waarden} op {len(changed)} actors, opgeslagen {ok}")
 

@@ -3,6 +3,8 @@
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyLightComponent.h"
+#include "Components/LocalLightComponent.h"
+#include "Engine/Light.h"
 #include "Components/VolumetricCloudComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
@@ -81,6 +83,10 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // graden zonnestand de kleurtemperatuur van de zon naar deze waarde bij 0 graden (6500 = uit, gewoon daglicht).
 static TAutoConsoleVariable<float> CVarEWGoldenHourK(TEXT("ew.GoldenHourK"), 5000.f,
 	TEXT("Kleurtemperatuur (K) van de zon bij de horizon; vanaf 15 graden zonnestand overvloeien naar 6500 K. 6500 = uit."), ECVF_Default);
+static TAutoConsoleVariable<float> CVarEWGoldenHourElev(TEXT("ew.GoldenHourElev"), 15.f,
+	TEXT("Zonnestand (graden) waaronder het zonlicht warmer wordt (gouden uur). Per kaart: tag EWGoldenHourElev (lichtstudie v03, karavaanland ~40)."));
+static TAutoConsoleVariable<float> CVarEWGoldenHourExp(TEXT("ew.GoldenHourExp"), 2.f,
+	TEXT("Kromme van het gouden uur: 2 = pas laag snel warmer (Hadem), 1 = gelijkmatig vanaf ew.GoldenHourElev. Per kaart: tag EWGoldenHourExp."));
 static TAutoConsoleVariable<float> CVarEWTwilightSaturation(TEXT("ew.TwilightSaturation"), 0.65f,
 	TEXT("Verzadiging van schaduwen/middentonen in de schemering (piek bij zon -3 graden); 1 = geen correctie"), ECVF_Default);
 static TAutoConsoleVariable<float> CVarEWTwilightDemagenta(TEXT("ew.TwilightDemagenta"), 0.12f,
@@ -239,6 +245,28 @@ void UEWTimeWeatherSubsystem::FindActors()
 				}
 				// lichtstudie v02: schemering minder verzadigd (karavaanland: bleke leem werd roze; ref Zein-o-din bij
 				// zonsondergang verzadiging ~0,27)
+				// lichtstudie v03 (karavaanland): namiddagzon warmer vanaf ~40 graden (droge stoflucht), niet pas onder 15
+				else if (Key == TEXT("EWGoldenHourElev"))
+				{
+					GoldenHourElev = FMath::Clamp(FCString::Atof(*Value), 1.f, 90.f);
+				}
+				else if (Key == TEXT("EWGoldenHourExp"))
+				{
+					GoldenHourExp = FMath::Clamp(FCString::Atof(*Value), 0.25f, 4.f);
+				}
+				else if (Key == TEXT("EWGoldenHourK"))
+				{
+					GoldenHourK = FMath::Clamp(FCString::Atof(*Value), 1500.f, 12000.f);
+				}
+				// lichtstudie v03: warm hemellicht dat in diepe kamers lekt (Lumen Skylight Leaking), per kaart
+				else if (Key == TEXT("EWSkyLeak"))
+				{
+					SkyLeak = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
+				}
+				else if (Key == TEXT("EWTwilightDemagenta"))
+				{
+					TwilightDemagenta = FMath::Clamp(FCString::Atof(*Value), 0.f, 0.5f);
+				}
 				else if (Key == TEXT("EWTwilightSaturation"))
 				{
 					TwilightSaturation = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
@@ -368,6 +396,7 @@ void UEWTimeWeatherSubsystem::Tick(float DeltaTime)
 	{
 		ApplyClouds();
 		ApplyExposure();
+		ApplyBounce(DeltaTime);
 		ApplyWind(DeltaTime);
 		ApplyRain();
 	}
@@ -481,8 +510,11 @@ void UEWTimeWeatherSubsystem::ApplySun()
 		// gouden uur: warmer zonlicht onder 15 graden (bovenop de roodkleuring door de atmosfeer)
 		if (C)
 		{
-			const float Low = FMath::Clamp(1.f - SunElevationDeg / 15.f, 0.f, 1.f);
-			const float Kelvin = FMath::Lerp(6500.f, CVarEWGoldenHourK.GetValueOnGameThread(), Low * Low);
+			const float Elev = GoldenHourElev > 0.f ? GoldenHourElev : CVarEWGoldenHourElev.GetValueOnGameThread();
+			const float Exp = GoldenHourExp > 0.f ? GoldenHourExp : CVarEWGoldenHourExp.GetValueOnGameThread();
+			const float Low = FMath::Clamp(1.f - SunElevationDeg / FMath::Max(Elev, 1.f), 0.f, 1.f);
+			const float Kelvin = FMath::Lerp(6500.f, GoldenHourK > 0.f ? GoldenHourK : CVarEWGoldenHourK.GetValueOnGameThread(),
+				FMath::Pow(Low, FMath::Max(Exp, 0.25f)));
 			if (!C->bUseTemperature)
 			{
 				C->SetUseTemperature(true);
@@ -570,6 +602,59 @@ void UEWTimeWeatherSubsystem::ApplyClouds()
 	Comp->SetLayerBottomAltitude(FMath::RoundToFloat(FMath::Lerp(BaseCloudBottomKm, FMath::Min(BaseCloudBottomKm, 1.5f), Current.Rain) * 20.f) / 20.f);
 }
 
+void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
+{
+	UWorld* World = GetWorld();
+	BounceScanTimer -= DeltaTime;
+	if (BounceScanTimer <= 0.f && World)
+	{
+		// opnieuw zoeken (World Partition kan lampen later laden); de stand van de lamp is de sterkte bij volle zon
+		BounceScanTimer = 5.f;
+		TSet<ULocalLightComponent*> Known;
+		for (const auto& B : BounceLights)
+		{
+			Known.Add(B.Key.Get());
+		}
+		for (TActorIterator<ALight> It(World); It; ++It)
+		{
+			if (!It->ActorHasTag(TEXT("EWDagKaats")))
+			{
+				continue;
+			}
+			ULocalLightComponent* L = Cast<ULocalLightComponent>(It->GetLightComponent());
+			if (L && !Known.Contains(L))
+			{
+				BounceLights.Add({L, L->Intensity});
+				LastBounceScale = -1.f;
+			}
+		}
+		BounceLights.RemoveAll([](const TPair<TWeakObjectPtr<ULocalLightComponent>, float>& B) { return !B.Key.IsValid(); });
+	}
+	if (BounceLights.Num() == 0)
+	{
+		return;
+	}
+	const UDirectionalLightComponent* SC = Sun.IsValid() ? Cast<UDirectionalLightComponent>(Sun->GetLightComponent()) : nullptr;
+	const float SunFrac = SC && SunBaseIntensity > 0.f ? SC->Intensity / SunBaseIntensity : 0.f;
+	// zonnige vloer ~ sin(stand), maar ook bij lage zon ligt er nog zon op de hof en kaatst de verlichte overkant: vlakker
+	// dan sin (0,4 + 0,6 sin; v03a met puur sin: middag te licht (boogwand ~ zonmuur), 16.40 net genoeg)
+	const float SinEl = FMath::Sin(FMath::DegreesToRadians(SunElevationDeg));
+	const float Scale = SinEl <= 0.f ? 0.f : FMath::RoundToFloat(SunFrac * (0.4f + 0.6f * SinEl) * 100.f) / 100.f;
+	if (FMath::Abs(Scale - LastBounceScale) < 0.01f)
+	{
+		return;
+	}
+	LastBounceScale = Scale;
+	for (const auto& B : BounceLights)
+	{
+		if (ULocalLightComponent* L = B.Key.Get())
+		{
+			L->SetIntensity(B.Value * Scale);
+			L->SetVisibility(Scale > 0.f);
+		}
+	}
+}
+
 void UEWTimeWeatherSubsystem::ApplyExposure()
 {
 	APostProcessVolume* PP = PostProcess.Get();
@@ -597,7 +682,7 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_BloomIntensity = true;          S.BloomIntensity = CVarEWBloomIntensity.GetValueOnGameThread();
 	// binnen bij een dichte deur en een klein raam kwam er in Lumen bijna geen licht (helderheid 5, ook met EV -5;
 	// feedback 2026-11-27 (11)): een beetje hemellicht 'lekt' binnen (Lumen Skylight Leaking), warm getint
-	S.bOverride_LumenSkylightLeaking = true;     S.LumenSkylightLeaking = CVarEWSkyLeak.GetValueOnGameThread();
+	S.bOverride_LumenSkylightLeaking = true;     S.LumenSkylightLeaking = SkyLeak >= 0.f ? SkyLeak : CVarEWSkyLeak.GetValueOnGameThread();
 	S.bOverride_LumenSkylightLeakingTint = true; S.LumenSkylightLeakingTint = FLinearColor(1.f, 0.85f, 0.7f);
 	S.bOverride_BloomThreshold = true;          S.BloomThreshold = CVarEWBloomThreshold.GetValueOnGameThread();
 	S.bOverride_LensFlareIntensity = true;      S.LensFlareIntensity = CVarEWLensFlare.GetValueOnGameThread();
@@ -617,7 +702,7 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	const float Twi = FMath::Clamp(1.f - FMath::Abs(SunElevationDeg + 4.f) / 7.f, 0.f, 1.f);
 	const float Sat = FMath::Min(FMath::Lerp(1.f, TwilightSaturation >= 0.f ? TwilightSaturation : CVarEWTwilightSaturation.GetValueOnGameThread(), Twi),
 		FMath::Lerp(1.f, CVarEWNightSaturation.GetValueOnGameThread(), Night));
-	const float Dm = CVarEWTwilightDemagenta.GetValueOnGameThread() * Twi;
+	const float Dm = (TwilightDemagenta >= 0.f ? TwilightDemagenta : CVarEWTwilightDemagenta.GetValueOnGameThread()) * Twi;
 	// nachtzicht alleen in schaduwen en middentonen: heldere delen (vuur, kaarsen, maan op water) houden hun kleur,
 	// zoals het oog dichtbij een vlam weer kleur ziet (anders worden vlammen en vuurlicht bleek-roze)
 	const FVector4 NightGain(FMath::Lerp(1.f, 1.f - 0.12f * NightCool, Night) - Dm, FMath::Lerp(1.f, 1.f - 0.05f * NightCool, Night) + 0.5f * Dm,
