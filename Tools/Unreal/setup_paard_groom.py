@@ -117,8 +117,19 @@ def groom_lods(g):
         log(f"lod: {e}")
 
 
+def weg_uit_browser():
+    """v18: oorzaak van de crashes (assert DataFlags_HasData) gevonden: de Content Browser stond open op Animals/Paard en
+    maakte meteen een nieuwe miniatuur van een gewijzigde groom, terwijl die nog opnieuw gebouwd werd. Eerst de browser
+    naar een andere map sturen."""
+    try:
+        eal.sync_browser_to_objects(["/Game/ThirdPerson/MI_ThirdPersonColWay"])
+    except Exception as e:  # noqa: BLE001
+        log(f"browser: {e}")
+
+
 def groom_settings(g, deel, dier="Paard"):
     """Breedte, natuurkunde en gidsen per groep (structs per index terugschrijven, zie SIM)."""
+    weg_uit_browser()
     g.modify()   # v16: zonder modify() was de groom niet 'dirty' en sloeg save_loaded_asset hem stil NIET op (v15!)
     try:
         rend = g.get_editor_property("hair_groups_rendering")
@@ -142,10 +153,10 @@ def groom_settings(g, deel, dier="Paard"):
         for i in range(len(phys)):
             p = phys[i]
             sol = p.get_editor_property("solver_settings")
-            # nabewegen (P5). v16: niet bij de ezel: simulatie aan op GR_Ezel_* laat de editor crashen bij het opslaan
-            # (miniatuur maken -> assert DataFlags_HasData: interpolatiedata ontbreekt; bij het paard gaat het goed).
-            # De ezelstaart beweegt via de botten (de wortels zitten langs de staartketen).
-            setp(sol, "enable_simulation", dier != "Ezel")
+            # nabewegen (P5). v16 stond de ezel uit (crash bij opslaan); v18: de crash kwam van de Content Browser
+            # (weg_uit_browser): de ezelkwast nu ook met simulatie; ezelmanen (kort, rechtop) en het korte haar van het
+            # staarttouw niet (dat kostte bij de poort ~0,2 ms en 1% low 79 -> alleen de kwast).
+            setp(sol, "enable_simulation", not (dier == "Ezel" and deel in ("Manen", "Staart")))
             setp(sol, "gravity_preloading", voorbel)    # rustvorm houdt tegen de zwaartekracht in
             setp(p, "solver_settings", sol)
             ext = p.get_editor_property("external_forces")
@@ -198,17 +209,21 @@ def binding(dier, g, mesh, deel):
 # v17 (oordeel v16 P4: "staart bruin paard grijs/blond i.p.v. zwart"): de Kleur was al bijna zwart (0,018); het grijs
 # kwam van de spiegeling (R-lob: hemel en zon op elke haar, zonder zelfschaduw) en van het ontbreken van voxels. Per
 # vacht: (Spiegeling, Ruwheid). Donkere vachten weinig spiegeling, iets gladder (smallere glanslijn i.p.v. grijze waas).
-STRAND = {"Bruin": (0.1, 0.38), "Zwart": (0.07, 0.35), "Ezel": (0.12, 0.45), "Vos": (0.22, 0.42), "Schimmel": (0.3, 0.45),
-          "EzelVacht": (0.1, 0.7)}
+# v18: optioneel een eigen Kleur (Vos: oordeel v17 "staart oranjeblond" -> donkerder roodbruin, was 0,10/0,04/0,017)
+STRAND = {"Bruin": (0.1, 0.38), "Zwart": (0.07, 0.35), "Ezel": (0.12, 0.45), "Vos": (0.18, 0.42, (0.05, 0.02, 0.009)),
+          "Schimmel": (0.3, 0.45), "EzelVacht": (0.1, 0.7)}
 
 
 def strand_params():
     """Alleen de parameters van MI_Paard_Strand_* (geen materiaal opnieuw: veilig, geen groom wordt opgeslagen)."""
     d = f"{BASE}/Paard"
-    for naam, (spec, ruw) in STRAND.items():
+    for naam, waarden in STRAND.items():
+        spec, ruw = waarden[:2]
         mi = unreal.load_asset(f"{d}/MI_Paard_Strand_{naam}")
         if not mi:
             continue
+        if len(waarden) > 2:
+            mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*waarden[2], 1))
         mel.set_material_instance_scalar_parameter_value(mi, "Spiegeling", spec)
         mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", ruw)
         eal.save_loaded_asset(mi, False)

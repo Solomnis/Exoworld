@@ -277,3 +277,39 @@ hangt nu met een bocht en zwaait na), P7 1-2 (zwart leest zwart, stof op de onde
 de zon). Open: (1) wortel: korte ruwe haren opnieuw genereren in `paard_haar.py` (dan groom-herimport + instellingen met
 de opslaan-workaround), (2) zuivere zijfoto's van bruin en zwart (staan tussen andere paarden; alleen het valk-paard en
 de ezel vrij), (3) vos-staart nog oranjeblond, (4) kamp 1% low 81: weinig marge.
+
+### v18 staartwortel, zijfoto's, prestatiemarge, ezelkwast met simulatie (2026-12-05) — `v18.jpg`, `v18_beweging.mp4`, `v18_ezelstaart.mp4`
+`v18.jpg` (1600 breed, harde zon): boven zijaanzicht bruin (`ew.Cam -16633 16345 1420 -8 36 65`), vos schuin van boven
+(`-16511 16494 1700 -22 27 60`), ezel opzij (`3110 3500 4600 -8 -90 50`); midden bruin schuin van boven
+(`-15941 16784 1700 -22 -153 60`), ezelstaart met kwast (`3328 3063 4440 -8 -135 55`), staarten uit de clip; onder:
+staartwortel van achteren v17 (links), **v18 bruin** (midden), v18 zwart (rechts) (`-16525 16707 1440 -12 -54 50` en
+`-16330 16844 1420 -10 -63 50`). Clips 1600 breed, vaste camera: staarten 10 s (1,7 MB), ezelstaart 12 s (1,2 MB).
+- **Staartwortel (P4)**, `paard_haar.py`: 2.100 korte ruwe haren (`ruw_kort`: 4-16 cm, per stuk een willekeurige knik,
+  2,5 mm boven de huid, rondom de wortel, dakpansgewijs langer naar beneden, 30 % staat af) i.p.v. 1.300 gladde; de lange
+  haren beginnen pas onder die laag (t >= 0,07) en waaieren daar uit; minder haren per pluk (20-44) zodat het totaal
+  gelijk blijft (5.750, was 5.473); punt rafeliger: 30 % van de haren 20-55 % lang, eindhoogtes verder uit elkaar. De
+  wortel leest nu als ruwe borstel met losse haren in plaats van een gladde band (onder in `v18.jpg`).
+- **Oorzaak van de groom-crashes gevonden**: de Content Browser stond open op `Animals/Paard` en maakte direct een nieuwe
+  miniatuur van een gewijzigde groom terwijl die nog opnieuw gebouwd werd (assert `DataFlags_HasData`, callstack via
+  HairStrandsEditor). `setup_paard_groom.py` stuurt de browser nu eerst naar een andere map (`weg_uit_browser`). Daarna
+  liepen simulatie aanzetten en opslaan zonder crash, ook voor de ezel. Volgorde bij een nieuwe groom: importeren en
+  opslaan (instellingen dan standaard), nieuwe editorsessie, instellingen zetten, ~60 s wachten, opslaan.
+- **Ezelkwast** heeft nu simulatie (`GR_Ezel_Kwast`); het korte haar van het staarttouw en de ezelmanen niet (kosten).
+- **Zijfoto's (P10)**: bruin en vos zijn vrij van opzij/schuin van boven te zien; het **zwarte paard staat tussen bruin en vos**
+  (1,9 m aan beide kanten): geen zuiver zijaanzicht zonder dieren te verplaatsen, alleen van boven (v17).
+- **Prestaties**: manen alleen < 3 m gesimuleerd (`ew.GroomLOD.Sim` 300, was 400), voxelpool 6 i.p.v. 8 pagina's per as.
+
+  | meting | fps gem. | 1% low | GPU ms | rapport |
+  |---|---:|---:|---:|---|
+  | kamp v18 | **92** | **83** | 9,7 (v17 10,1) | `docs/perf/2026-12-05_1122_L_Karavaan_Gebied1_DoelPC.md` |
+  | ezel bij de poort v18 (ook staarttouw gesimuleerd) | 94 | 79 | 8,3 | `docs/perf/2026-12-05_1124_..._DoelPC.md` |
+  | ezel bij de poort v18 (alleen kwast gesimuleerd) | **97** | **80** | 8,1 | `docs/perf/2026-12-05_1130_..._DoelPC.md` |
+- **Kleur**: vosstaart donkerder roodbruin (`STRAND["Vos"]` Kleur 0,05/0,02/0,009, was 0,10/0,04/0,017), bruin minder rood
+  (`Kleur` 0,7/0,78/0,9).
+- Opnieuw maken: `blender -b --factory-startup -P Tools/Blender/animals/paard_haar.py -- paard`; editor: groom importeren
+  (zie hierboven), `setup_paard_groom.py --strand`, `import_paard.py --vacht`; C++ bouwen.
+
+Eigen score: P4 2- (ruwe wortel, uitwaaierend, rafelige punt; korte haren lichten in de zon wat grijs op), P10 1-2
+(bruin, vos en ezel van opzij; zwart niet vrij), P9 2 (kamp 92/83, ezel 97/80). Open: (1) zwart paard van opzij alleen
+door de opstelling te wijzigen (`setup_karavaan_map.py` `spots`), (2) korte wortelharen iets donkerder/minder glans,
+(3) ezel 1% low precies 80 (ruis 79-85 tussen metingen).

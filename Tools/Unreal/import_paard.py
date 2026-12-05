@@ -479,7 +479,7 @@ VACHT_PARAMS = {
     "Valk": {"Punten": 0.7, "PuntHoogte": 50.0, "BuikLicht": 1.3, "RugDonker": 0.15, "Kleur": (0.82, 0.9, 1.0)},
     # v17 (oordeel v16 P7: "bruin nog oranje, zwart grijsbruin, geen stof te zien"): bruin minder rood (Kleur), zwart
     # donkerder en minder fuzz (de fuzz-laag maakte het grijs), meer stof op onderbenen en buik
-    "Bruin": {"Punten": 0.9, "PuntHoogte": 55.0, "BuikLicht": 1.4, "RugDonker": 0.25, "Kleur": (0.78, 0.84, 0.92),
+    "Bruin": {"Punten": 0.9, "PuntHoogte": 55.0, "BuikLicht": 1.4, "RugDonker": 0.25, "Kleur": (0.7, 0.78, 0.9),   # v18: minder rood
               "Stof": 0.6, "StofHoogte": 75.0, "BuikStof": 0.8},
     "Vos": {"Punten": 0.0, "BuikLicht": 1.35, "RugDonker": 0.18, "Stof": 0.55, "BuikStof": 0.8},
     "Zwart": {"Punten": 0.0, "BuikLicht": 1.15, "RugDonker": 0.1, "Kleur": (0.55, 0.55, 0.58), "Fuzz": 0.2,

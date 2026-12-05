@@ -8,7 +8,7 @@
 #include "UObject/UObjectIterator.h"
 #include "HAL/IConsoleManager.h"
 
-static float GEWGroomSimDist = 400.f;
+static float GEWGroomSimDist = 300.f;   // v18: manen alleen < 3 m (was 4 m), marge 1% low
 static FAutoConsoleVariableRef CVarEWGroomSimDist(TEXT("ew.GroomLOD.Sim"), GEWGroomSimDist,
 	TEXT("Afstand (cm) tot waar groom-haar gesimuleerd wordt (LOD0); daarna LOD1."));
 static float GEWGroomSimTailDist = 800.f;
