@@ -118,3 +118,4 @@ en _Kamer naar 2) of in de basiskleur (M_EW_Muur: vlek-/tintruis per muurdeel of
 De mesh is het niet meer. (2) MI_K_Kalksteen draagt nu platte stenen van 10-20 cm: textuurmaat ~0,4-0,6 m, grijs-beige
 en net donkerder dan de leem (#10), niet krijtwit. (3) Muur op 1 m in strijklicht: scheurtjes zichtbaar, geen
 gewatteerde rijen.
+| v16 | **vormen (techart)**: platte keien vlak in de leem in vakken tussen pijlertjes, doorlopende voetlijn, rustig onregelmatig reliëf, krimpscheurtjes, getrapte kantelen dicht op elkaar (Rayen #11); **materiaal**: leem minder oranje (verzadiging 0,32), keien donkerder en fijner; bewoner dichter bij de buitenmuur (`v16.jpg`, `v16_extra.jpg`) | regisseur |
