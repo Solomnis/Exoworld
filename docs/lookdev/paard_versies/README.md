@@ -42,3 +42,26 @@ Nog doen: prestaties meten (stat GPU, roverskamp), zwiepen van de staart en nabe
 op 12-03); `r.HairStrands.Strands 0` → GPU 6,9 ms / 109 fps, dus het haar kost ~8,5 ms. Niet geholpen: simulatie uit,
 MSAA 1 monster, schaduwresolutie 512, en curve-decimatie naar 30 % (15,2 ms). Kosten zijn dus geen haaraantal maar een
 vaste haarstap (vermoedelijk voxels/schaduw/Lumen per groom of 14 losse simulaties). Onderzoek loopt (`docs/perf/2026-12-05_*`).
+
+**Prestaties v12 (2026-12-05, roverskamp, 1600x900 venster, DoelPC, camera `ew.Cam -16380 16992 1576 -28 -90`)** — `v12_haar.jpg` (links v11, rechts v12)
+Oorzaak gevonden met `ProfileGPU` (`ew.After 27 ProfileGPU` in -ExecCmds, boom in het spellog): van de ~8,3 ms "Hair" was
+**~7 ms HairStrandsVoxelization**: voxelpool wissen 1,2 ms (14³ pagina's van 32³ voxels, altijd de hele pool),
+opaque diepte in de voxels injecteren 1,8-2,8 ms, dichtheid-mips 1,1 ms, voxeliseren zelf 1,7 ms; plus ~0,35 ms voxel-
+belichting in RenderDeferredLighting en ~8 ms extra op de renderthread. Dat zijn vaste kosten per frame, vrijwel los van
+het aantal haren: daarom hielpen decimatie, simulatie uit, MSAA en deep-shadow-resolutie niet.
+
+| Meting | GPU gem. (ms) | Haar in ProfileGPU (ms) | Renderthread med. (ms) | fps gem. |
+|---|---:|---:|---:|---:|
+| v11 zoals het was | 15,1-15,5 | 8,3 (waarvan voxels 5,9-7,0) | 16,2-16,8 | 58-59 |
+| zonder haar (`r.HairStrands.Strands 0`) | 6,9-7,1 | 0 | 8,3 | 90-109 |
+| voxels lichter (VoxelWorldSize 1, PageCountPerDim 8, InjectOpaqueDepth 0) | 9,2-9,5 | 2,2 (voxels 0,84) | 9,2 | 83-87 |
+| idem + PageResolution 16, VoxelWorldSize 1,5 | 9,2 | 1,7 + 0,35 belichting | - | 72* |
+| **`r.HairStrands.Voxelization 0` (gekozen)** | **8,0-8,4** | **1,1** (interpolatie 0,5 + zichtbaarheid 0,65) | 9,6 | 75-86* |
+| idem + `r.HairStrands.Simulation 0` | 8,3 | 1,1 | - | 86 |
+
+\* fps in deze reeks begrensd door de game thread (7-7,5 ms mediaan, ook zonder haar: los van het haar, ruis/streaming).
+Haar kost nu ~1,1-1,3 ms GPU (budget 1,5). Vastgelegd in `Config/DefaultEngine.ini` `[SystemSettings]`
+`r.HairStrands.Voxelization=0`. Simulatie blijft aan (kost niets meetbaars).
+Beeld: haar leest van dichtbij nog als haar; schaduw via Deep Shadow blijft. Zonder voxels mist het haar zelfschaduw
+voor hemel-/omgevingslicht: de rand van een staart in tegenlicht kan een lichte strook geven (verfijnpunt; eventueel
+de lichte voxelvariant voor een "Hoog"-profiel, ~+1 ms).
