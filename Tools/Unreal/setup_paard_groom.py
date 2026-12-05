@@ -14,6 +14,7 @@ DEF-tail.001-004 hangt, zodat de groom het zwiepen volgt.
   py "<repo>/Tools/Unreal/setup_paard_groom.py"                    (1: import + instellingen)
   py "<repo>/Tools/Unreal/setup_paard_groom.py" --instellingen      (1, v15: zonder herimport, alleen simulatie/gidsen)
   py "<repo>/Tools/Unreal/setup_paard_groom.py" --binding --plaats  (2: bindings, en in de open kaart; kaart opslaan)
+  py "<repo>/Tools/Unreal/setup_paard_groom.py" --strand            (v17: alleen glans/ruwheid van MI_Paard_Strand_*)
 Logregels: [EW] groom: ...
 """
 import sys
@@ -194,6 +195,26 @@ def binding(dier, g, mesh, deel):
     return b
 
 
+# v17 (oordeel v16 P4: "staart bruin paard grijs/blond i.p.v. zwart"): de Kleur was al bijna zwart (0,018); het grijs
+# kwam van de spiegeling (R-lob: hemel en zon op elke haar, zonder zelfschaduw) en van het ontbreken van voxels. Per
+# vacht: (Spiegeling, Ruwheid). Donkere vachten weinig spiegeling, iets gladder (smallere glanslijn i.p.v. grijze waas).
+STRAND = {"Bruin": (0.1, 0.38), "Zwart": (0.07, 0.35), "Ezel": (0.12, 0.45), "Vos": (0.22, 0.42), "Schimmel": (0.3, 0.45),
+          "EzelVacht": (0.1, 0.7)}
+
+
+def strand_params():
+    """Alleen de parameters van MI_Paard_Strand_* (geen materiaal opnieuw: veilig, geen groom wordt opgeslagen)."""
+    d = f"{BASE}/Paard"
+    for naam, (spec, ruw) in STRAND.items():
+        mi = unreal.load_asset(f"{d}/MI_Paard_Strand_{naam}")
+        if not mi:
+            continue
+        mel.set_material_instance_scalar_parameter_value(mi, "Spiegeling", spec)
+        mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", ruw)
+        eal.save_loaded_asset(mi, False)
+    log(f"strengen: {list(STRAND)}")
+
+
 def materials():
     """Haarmateriaal voor strengen: shading model Hair; kleur per vacht (Tools/Textures/paard_vachten.py, hair_rgb)."""
     d = f"{BASE}/Paard"
@@ -229,6 +250,7 @@ def materials():
         mel.set_material_instance_parent(mi, m)
         mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*hair_rgb, 1))
         eal.save_loaded_asset(mi)
+    strand_params()
     # v14: korte haren van de ezelstaart in vachtkleur (de kwast en manen houden MI_Paard_Strand_Ezel, donker)
     pad = f"{d}/MI_Paard_Strand_EzelVacht"
     mi = unreal.load_asset(pad) if eal.does_asset_exist(pad) else tools.create_asset(
@@ -318,6 +340,9 @@ def plaats():
 
 
 def main():
+    if "--strand" in sys.argv:
+        strand_params()
+        return
     # v15: instellingen en bindings in twee aparte aanroepen. Een binding maken direct na het wijzigen van de gidsen
     # (interpolatie) liet de editor crashen (assert DataFlags_HasData in GroomResources.cpp: de groom wordt nog
     # asynchroon opnieuw gebouwd). Dus: eerst import/instellingen, daarna (volgende aanroep) --binding [--plaats].

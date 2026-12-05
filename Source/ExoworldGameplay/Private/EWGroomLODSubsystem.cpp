@@ -11,6 +11,9 @@
 static float GEWGroomSimDist = 400.f;
 static FAutoConsoleVariableRef CVarEWGroomSimDist(TEXT("ew.GroomLOD.Sim"), GEWGroomSimDist,
 	TEXT("Afstand (cm) tot waar groom-haar gesimuleerd wordt (LOD0); daarna LOD1."));
+static float GEWGroomSimTailDist = 800.f;
+static FAutoConsoleVariableRef CVarEWGroomSimTailDist(TEXT("ew.GroomLOD.SimTail"), GEWGroomSimTailDist,
+	TEXT("Afstand (cm) tot waar staarten (groom met 'Staart' in de naam) gesimuleerd worden; manen volgen ew.GroomLOD.Sim."));
 static float GEWGroomFarDist = 1100.f;
 static FAutoConsoleVariableRef CVarEWGroomFarDist(TEXT("ew.GroomLOD.Far"), GEWGroomFarDist,
 	TEXT("Afstand (cm) vanaf waar groom-haar LOD2 gebruikt (minder haren)."));
@@ -70,7 +73,9 @@ void UEWGroomLODSubsystem::Tick(float DeltaTime)
 		const float D = FVector::Dist(Cam, G->Bounds.Origin);
 		const int32* Prev = Current.Find(G);
 		const int32 Old = Prev ? *Prev : -1;
-		const float SimLimit = GEWGroomSimDist + (Old == 0 ? Margin : -Margin);
+		// v17: staarten verder simuleren (oordeel v16: "middelste staart stijf als vlag" op 4-11 m)
+		const bool bTail = G->GroomAsset->GetName().Contains(TEXT("Staart"));
+		const float SimLimit = (bTail ? GEWGroomSimTailDist : GEWGroomSimDist) + (Old == 0 ? Margin : -Margin);
 		const float FarLimit = GEWGroomFarDist + (Old == 2 ? -Margin : Margin);
 		int32 Want = D < SimLimit ? 0 : (D < FarLimit ? 1 : 2);
 		Want = FMath::Min(Want, G->GroomAsset->GetLODCount() - 1);

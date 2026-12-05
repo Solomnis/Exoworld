@@ -237,3 +237,43 @@ P8 2 (donkere, smalle riemen strak op de huid), P9 2 (kamp 106 fps / 1% low 91, 
 grijs in de zon (haarmateriaal, niet de breedte); (2) ezelgrooms zonder simulatie (crash bij opslaan); (3) de middelste
 staart in de clip tilt nog vrij ver uit (geen simulatie op > 4 m: stijf); (4) `Run-PerfBaseline.ps1`: standaard
 opwarmen langer dan de camerasprong maken.
+
+### v17 haarkleur, zelfschaduw, staart op afstand, vacht (2026-12-05) — `v17.jpg`, `v17_beweging.mp4`, `v17_manen.mp4`
+(oordeel v16: 13/22; P4 "staart bruin paard grijs/blond i.p.v. zwart", P5 "middelste staart stijf als vlag", P7 "bruin
+oranje, zwart grijsbruin, geen stof"). `v17.jpg` (1600 breed opnamen, harde zon 10.30 u): boven staartwortel bruin en
+zwart van achteren (~1,3 m), manen van opzij/boven; midden zwart paard van boven, kamp, zijaanzicht paard (valk, stof
+op de onderbenen); onder ezel opzij, en dezelfde twee staarten **zonder** voxels (`r.HairStrands.Voxelization 0`, zoals
+v12-v16) ter vergelijking. Camera's: staart bruin `ew.Cam -16525 16707 1440 -12 -54 50`, zwart `-16330 16844 1420 -10 -63
+50`, manen `-16243 16500 1560 -42 -144 55`, zwart van boven `-16300 16800 1650 -35 -63 50`, zijaanzicht `-15455 16418
+1400 -4 -156 55`, ezel `3110 3500 4600 -8 -90 50`. Clips 1600 breed, vaste camera: staarten (10 s, 1,6 MB), manen (12 s,
+2,1 MB), met contactvellen.
+- **Waarom de staarten grijs waren**: de kleur (`hair_rgb`, Bruin 0,018) was al bijna zwart. Het grijs kwam van (1) de
+  spiegeling: zonder zelfschaduw kreeg elke haar de volle hemel en zon in de R-lob, en (2) het ontbreken van voxels
+  (sinds v12 uit om prestaties): geen zelfschaduw en geen hemelocclusie in de pluk. Getest met cvars in één spelsessie
+  (`shotvar.sh`): `r.HairStrands.SkyLighting 0` en `ScatterSceneLighting 0` hielpen weinig; voxels aan maakte het zwarte
+  paard echt zwart.
+- **Oplossing**: (a) `Config/DefaultEngine.ini`: voxels weer aan in de **lichte variant** uit de meting van v12
+  (`VoxelWorldSize 1`, `VoxelPageCountPerDim 8`, `InjectOpaqueDepth 0`); (b) `setup_paard_groom.py` `STRAND`: per vacht
+  spiegeling/ruwheid (Bruin 0,1/0,38, Zwart 0,07/0,35, Vos 0,22/0,42, was 0,35/0,5); alleen de instanties, met
+  `--strand` (veilig: er wordt geen groom opgeslagen).
+- **Vlagstaart op 4-11 m**: (a) `UEWGroomLODSubsystem`: staarten (groom met "Staart" in de naam) gesimuleerd tot 8 m
+  (`ew.GroomLOD.SimTail`), manen tot 4 m; (b) `paard_anim.py` `ZWIEP_HANG`: de onderste staartbotten buigen tijdens de zwiep
+  terug omlaag, zodat de staart onder de opgetilde wortel hangt; afstand tot de benen ezel 13 cm, paard 18 cm.
+- **Vacht** (`import_paard.py` `VACHT_PARAMS`): bruin minder rood (`Kleur` 0,78/0,84/0,92), zwart donkerder (`Kleur` 0,55,
+  minder fuzz, die maakte het grijs), meer stof op onderbenen en buik (`Stof` 0,55-0,6, `BuikStof` 0,8, `StofHoogte` 75).
+
+Meting (`Run-PerfBaseline.ps1` met de nieuwe standaard 6000/3500 frames, 1600x900):
+
+| meting | fps gem. | 1% low | GPU ms | renderthread ms | rapport |
+|---|---:|---:|---:|---:|---|
+| kamp v17 | **89** | **81** | 10,1 (v16: 8,2) | 11,1 | `docs/perf/2026-12-05_1034_L_Karavaan_Gebied1_DoelPC.md` |
+| ezel bij de poort v17 | **99** | **85** | 8,1 | 10,1 | `docs/perf/2026-12-05_1037_L_Karavaan_Gebied1_DoelPC.md` |
+
+Voxels + staartsimulatie tot 8 m kosten in het kamp ~1,9 ms GPU; 1% low blijft net boven 80.
+
+Eigen score: P4 1-2 (bruine en zwarte staart lezen zwart/donkerbruin met diepte en zelfschaduw; wortel nog een gladde
+donkere band, punt dunner maar weinig rafelig), P3 1-2 (manen donker met plukken en schaduw), P5 1-2 (middelste staart
+hangt nu met een bocht en zwaait na), P7 1-2 (zwart leest zwart, stof op de onderbenen zichtbaar; bruin nog roodbruin in
+de zon). Open: (1) wortel: korte ruwe haren opnieuw genereren in `paard_haar.py` (dan groom-herimport + instellingen met
+de opslaan-workaround), (2) zuivere zijfoto's van bruin en zwart (staan tussen andere paarden; alleen het valk-paard en
+de ezel vrij), (3) vos-staart nog oranjeblond, (4) kamp 1% low 81: weinig marge.

@@ -477,9 +477,13 @@ def import_mesh():
 # RugDonker = donkerdere rug; ezel (v11: schoft 1,15 m) kleiner, stoffiger, doffer en minder glans langs het haar.
 VACHT_PARAMS = {
     "Valk": {"Punten": 0.7, "PuntHoogte": 50.0, "BuikLicht": 1.3, "RugDonker": 0.15, "Kleur": (0.82, 0.9, 1.0)},
-    "Bruin": {"Punten": 0.9, "PuntHoogte": 55.0, "BuikLicht": 1.4, "RugDonker": 0.25},
-    "Vos": {"Punten": 0.0, "BuikLicht": 1.35, "RugDonker": 0.18},
-    "Zwart": {"Punten": 0.0, "BuikLicht": 1.3, "RugDonker": 0.1},
+    # v17 (oordeel v16 P7: "bruin nog oranje, zwart grijsbruin, geen stof te zien"): bruin minder rood (Kleur), zwart
+    # donkerder en minder fuzz (de fuzz-laag maakte het grijs), meer stof op onderbenen en buik
+    "Bruin": {"Punten": 0.9, "PuntHoogte": 55.0, "BuikLicht": 1.4, "RugDonker": 0.25, "Kleur": (0.78, 0.84, 0.92),
+              "Stof": 0.6, "StofHoogte": 75.0, "BuikStof": 0.8},
+    "Vos": {"Punten": 0.0, "BuikLicht": 1.35, "RugDonker": 0.18, "Stof": 0.55, "BuikStof": 0.8},
+    "Zwart": {"Punten": 0.0, "BuikLicht": 1.15, "RugDonker": 0.1, "Kleur": (0.55, 0.55, 0.58), "Fuzz": 0.2,
+              "FuzzHelderheid": 0.6, "Stof": 0.6, "StofHoogte": 75.0, "BuikStof": 0.8},
     "Schimmel": {"Punten": 0.35, "PuntHoogte": 40.0, "PuntKleur": (0.18, 0.17, 0.16), "BuikLicht": 1.0,
                  "RugDonker": 0.04, "Stof": 0.45},
     # v14 (v13_ezel: "te licht en roze-wit"): grijsbruin (paard_vachten.py), lichte delen minder roze en minder fel,

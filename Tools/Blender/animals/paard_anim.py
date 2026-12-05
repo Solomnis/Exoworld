@@ -71,6 +71,10 @@ def overgang(t, t0, t1, op, af, periode):
 # horizontaal uit -> -25 met iets minder zwaai (ezel 15,3 / paard 20,7 cm).
 ZWIEP_AMP = (21.0, -3.4, -2.9, -2.5)       # graden opzij per staartbot bij sterkte 1
 ZWIEP_TIL = -25.0                          # wortel tilt mee (graden om X; negatief = naar achteren/omhoog)
+# v17 (oordeel v16: "middelste staart stijf als vlag"): de onderste botten buigen tijdens de zwiep terug omlaag (iets later
+# dan de wortel), zodat de staart onder de opgetilde wortel hangt i.p.v. als een stok uit te steken. Afstand tot de benen
+# blijft ezel 13 cm, paard 18 cm (tail_clear-meting; zonder: 15 / 21 cm).
+ZWIEP_HANG = (0.0, -7.0, -6.0, -5.0)       # onderste botten buigen terug omlaag (graden om X, per bot)
 
 
 def staart(p, t, duur, zwiepen):
@@ -83,6 +87,7 @@ def staart(p, t, duur, zwiepen):
             z += kant * sterk * ZWIEP_AMP[k] * s
             if k == 0:
                 x -= ZWIEP_TIL * sterk * s                            # wortel tilt mee bij het zwiepen
+            x += ZWIEP_HANG[k] * sterk * s
         # v15: om wereld-Y, niet Z: de staartbotten hangen bijna loodrecht, draaien om Z was alleen tordéren
         # (daarom bewoog de staart in v07-v14 bijna niet opzij)
         p[f"DEF-tail.{k + 1:03d}"] = (x, 0.0, z)
