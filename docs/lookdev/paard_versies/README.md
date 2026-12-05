@@ -37,3 +37,8 @@ Opgeloste fouten onderweg: plugin **AlembicHairImporter** stond uit (".abc onbek
 5.8 `GroomLibrary`; paarden niet gevonden door World Partition (eerst actors laden); materiaal kwam niet in de kaart
 zonder `modify()`; PreSkinnedPosition alleen via een VertexInterpolator (M_EW_Paard compileerde niet: grijs raster).
 Nog doen: prestaties meten (stat GPU, roverskamp), zwiepen van de staart en nabewegen bekijken, regisseur.
+
+**Prestaties v11 (2026-12-05, roverskamp, 1600x900, DoelPC):** met groom-haar GPU 15,4 ms / 59 fps (was 7,35 ms / 113 fps
+op 12-03); `r.HairStrands.Strands 0` → GPU 6,9 ms / 109 fps, dus het haar kost ~8,5 ms. Niet geholpen: simulatie uit,
+MSAA 1 monster, schaduwresolutie 512, en curve-decimatie naar 30 % (15,2 ms). Kosten zijn dus geen haaraantal maar een
+vaste haarstap (vermoedelijk voxels/schaduw/Lumen per groom of 14 losse simulaties). Onderzoek loopt (`docs/perf/2026-12-05_*`).
