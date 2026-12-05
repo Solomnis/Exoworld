@@ -3,10 +3,11 @@ op het spelmodel en exporteert ze als Alembic-groom voor Unreal (Tools/Unreal/se
 
   paard: manen (vallen naar één kant, plukken, dunne punten) + kuif, staart (korte haren aan de wortel, lange losse
          haren die uitwaaieren, rafelige punt)
-  ezel:  korte rechtopstaande manen, staart als dun touw van korte haren met een kwast aan het eind
+  ezel:  korte rechtopstaande manen, staart als touw van korte vachtkleurige haren (GR_Ezel_Staart) met een donkere
+         kwast aan het onderste derde (GR_Ezel_Kwast, v14)
 
 Leest Art/Blender/Era1500/Animals/{Paard,Ezel}_spel.blend (paard_spel.py / ezel_spel.py), schrijft
-  Art/Export/Era1500/Animals/GR_{Paard,Ezel}_Manen.abc en GR_{Paard,Ezel}_Staart.abc
+  Art/Export/Era1500/Animals/GR_{Paard,Ezel}_Manen.abc en GR_{Paard,Ezel}_Staart.abc (+ GR_Ezel_Kwast.abc, v14)
   Art/Blender/Era1500/Animals/{Paard,Ezel}_haar.blend (ter controle, niet in git)
 
 Assen: de Alembic-punten staan al in Unreal-ruimte (cm, Unreal-Y = -Blender-Y, zoals de FBX-import van SK_Paard).
@@ -200,9 +201,9 @@ def forelock(arm, bvh):
     return out
 
 
-def tail(arm, bvh, paard, z_ground):
+def tail(arm, bvh, paard, z_ground, kwast=False):
     """Staart langs DEF-tail.001-004. Paard: korte ruwe haren op de wortel + lange losse haren die uitwaaieren, rafelige
-    punt. Ezel: dun touw van korte haren langs de staart + kwast aan het eind."""
+    punt. Ezel (v14): touw van korte vachtkleurige haren (kwast=False) of de donkere kwast eraan (kwast=True)."""
     pts = chain(arm, ["DEF-tail.001", "DEF-tail.002", "DEF-tail.003", "DEF-tail.004"])
     span = pts[0].z - pts[-1].z
     curves = []
@@ -220,40 +221,74 @@ def tail(arm, bvh, paard, z_ground):
             q = hit
         return q, rad, d
 
+    def frac_rafelig():
+        """v14: lengte per haar als fractie van de gids. Veel haren korter -> de staart wordt naar de punt dunner en
+        rafelig i.p.v. een stompe, egale kwast (oordeel v12 P4)."""
+        u = rnd.random()
+        return rnd.uniform(0.8, 1.0) if u < 0.55 else rnd.uniform(0.5, 0.8) if u < 0.85 else rnd.uniform(0.25, 0.5)
+
     if paard:
-        # lange haren: plukken met wortels langs de bovenste 55 % van de staart
-        for c in range(110):
+        # v14 (oordeel v12 P4 "glad als een pruik"): plukken met wisselende dichtheid, losse haren ertussen, uitwaaierend
+        # naar onderen, punten op heel verschillende hoogte; korte ruwe haren plat langs de wortel (ref #1) i.p.v. een prop
+        guides = []
+        for c in range(100):
             t = rnd.random() ** 1.6 * 0.55
             groot, rad, d = radial_root(t, 0.035 * (1 - 0.5 * t))
-            z_end = pts[-1].z - span * rnd.triangular(-0.05, 0.35, 0.05)   # rafelig: punten op verschillende hoogte
+            z_end = pts[-1].z - span * rnd.triangular(-0.12, 0.38, 0.02)   # rafelig: punten op verschillende hoogte
             z_end = max(z_end, z_ground + 0.12)
             L = (groot.z - z_end) * 1.08
             out = Vector((rad.x, max(rad.y, 0.3), 0)).normalized()            # alleen naar achter en opzij, niet naar de benen
-            fan = rnd.uniform(0.08, 0.2)
-            guide = grow(bvh, groot, out * (0.9 - t) + d, L, 18, grav=2.2, side=Vector((rad.x * fan, abs(rad.y) * fan * 0.5, 0)), off=0.01)
-            for _ in range(42):
+            fan = rnd.uniform(0.12, 0.34)                                     # uitwaaieren: meer zijwaartse trek
+            guide = grow(bvh, groot, out * (0.9 - t) + d, L, 18, grav=2.2,
+                         side=Vector((rad.x * fan, abs(rad.y) * fan * 0.6, 0)), off=0.01)
+            guides.append((guide, groot, t))
+            klont = rnd.uniform(0.4, 0.8)                                     # strakke en losse plukken
+            for _ in range(int(rnd.uniform(24, 52))):
                 root, _, _ = radial_root(min(0.6, max(0, t + rnd.gauss(0, 0.04))), 0.035 * (1 - 0.5 * t) * rnd.uniform(0.4, 1.0))
-                curves.append(hairs_from_guide(bvh, guide, root, groot, 0.55, rnd.uniform(0.6, 1.0), 0.02, 18))
-        # korte ruwe haren op de wortel
-        for _ in range(900):
-            t = rnd.uniform(0, 0.2)
-            root, rad, d = radial_root(t, 0.04)
-            curves.append(grow(bvh, root, rad + d * 0.8, rnd.uniform(0.05, 0.14), 6, grav=1.0, off=0.004))
+                curves.append(hairs_from_guide(bvh, guide, root, groot, klont, frac_rafelig(), 0.025, 18))
+        # losse haren tussen de plukken: nauwelijks geklonterd, meer kroes, eigen wortel
+        for _ in range(450):
+            guide, groot, t = guides[rnd.randrange(len(guides))]
+            root, _, _ = radial_root(min(0.6, max(0, t + rnd.gauss(0, 0.08))), 0.035 * rnd.uniform(0.3, 1.1))
+            curves.append(hairs_from_guide(bvh, guide, root, groot, rnd.uniform(0.0, 0.2), frac_rafelig() * rnd.uniform(0.85, 1.05),
+                                           0.035, 18))
+        # korte ruwe haren op de wortel: plat naar achteren/omlaag langs de staart, een deel staat wat af (ref #1)
+        for _ in range(1300):
+            t = rnd.uniform(0, 0.24) ** 1.0
+            root, rad, d = radial_root(t, 0.03)
+            af = rnd.uniform(0.1, 0.55) if rnd.random() < 0.75 else rnd.uniform(0.6, 1.1)
+            jit = Vector((rnd.gauss(0, 0.25), rnd.gauss(0, 0.25), rnd.gauss(0, 0.25)))
+            L = rnd.uniform(0.04, 0.10) + 0.25 * t * rnd.random()
+            curves.append(grow(bvh, root, d + rad * af + jit, L, 6, grav=0.7, off=0.003))
+    elif kwast:
+        # v14: kwast van lange, donkere haren aan het onderste derde van de staart (ref #6), tot ongeveer de hak
+        for c in range(70):
+            t = rnd.uniform(0.36, 0.54)
+            groot, rad, d = radial_root(t, 0.012)
+            z_end = rnd.triangular(0.36, 0.52, 0.44)                          # rafelige punt, rond de hak
+            L = max(0.08, (groot.z - z_end) * 1.05)
+            fan = rnd.uniform(0.1, 0.35)                                      # kwast waaiert uit (borstel, breder dan het touw)
+            guide = grow(bvh, groot, d + rad * 0.6, L, 14, grav=1.6, side=Vector((rad.x * fan, rad.y * fan * 0.5, 0)), off=0.004)
+            klont = rnd.uniform(0.35, 0.75)
+            for _ in range(int(rnd.uniform(35, 60))):
+                root, _, _ = radial_root(min(0.56, max(0.33, t + rnd.gauss(0, 0.03))), 0.018 * rnd.uniform(0.5, 1.0))
+                curves.append(hairs_from_guide(bvh, guide, root, groot, klont, frac_rafelig(), 0.02, 14))
     else:
-        # touw: korte haren langs de staart, plat naar beneden
-        for _ in range(2600):
-            t = rnd.uniform(0, 0.8)
-            root, rad, d = radial_root(t, 0.012)
-            curves.append(grow(bvh, root, d * 0.9 + rad * 0.25, rnd.uniform(0.015, 0.035) * (1 + t), 5, grav=0.3, off=0.002))
-        # kwast
-        for c in range(30):
-            t = rnd.uniform(0.62, 0.85)
-            groot, rad, d = radial_root(t, 0.015)
-            L = rnd.uniform(0.15, 0.26)
-            guide = grow(bvh, groot, d + rad * 0.5, L, 12, grav=1.5, side=rad * 0.12, off=0.004)
-            for _ in range(40):
-                root, _, _ = radial_root(min(0.9, max(0.55, t + rnd.gauss(0, 0.04))), 0.015)
-                curves.append(hairs_from_guide(bvh, guide, root, groot, 0.6, rnd.uniform(0.6, 1.0), 0.012, 12))
+        # v14: staart van een ezel = korte, vachtkleurige haren rond een touw, dik bij de wortel (als bij een koe),
+        # tot ongeveer de hak; de kwast is een eigen groom (GR_Ezel_Kwast, donker)
+        for _ in range(5200):
+            t = rnd.uniform(0.03, 0.55)
+            r = 0.016 - 0.005 * t / 0.55                                       # dun bij de wortel: geen ring/prop
+            root, rad, d = radial_root(t, r)
+            L = rnd.uniform(0.025, 0.05)
+            jit = Vector((rnd.gauss(0, 0.12), rnd.gauss(0, 0.12), rnd.gauss(0, 0.12)))
+            curves.append(grow(bvh, root, d + rad * 0.35 + jit, L, 5, grav=0.25, off=0.002))
+        # het stompje van de staartwortel in het model (een bolle kap) ook met korte haren bedekken, plat naar beneden
+        for _ in range(1400):
+            t = rnd.uniform(0.0, 0.09)
+            root, rad, d = radial_root(t, rnd.uniform(0.02, 0.045))
+            jit = Vector((rnd.gauss(0, 0.15), rnd.gauss(0, 0.15), rnd.gauss(0, 0.15)))
+            curves.append(grow(bvh, root, d + rad * 0.25 + jit, rnd.uniform(0.025, 0.055), 5, grav=0.6, off=0.002))
     return curves
 
 
@@ -268,8 +303,9 @@ def make_curves(name, curves, r_root, r_tip):
         n = len(k)
         vals += [r_root + (r_tip - r_root) * (i / (n - 1)) ** 1.3 for i in range(n)]
     rad.data.foreach_set("value", vals)
-    ct = c.attributes.get("curve_type") or c.attributes.new("curve_type", "INT8", "CURVE")
-    ct.data.foreach_set("value", [1] * len(curves))                    # POLY: rechte stukken, zoals Unreal leest
+    # v14: curve_type niet meer op POLY zetten. foreach_set op het INT8-attribuut 'curve_type' (lijst of numpy) gaf
+    # heapcorruptie in Blender 5.2 (EXCEPTION_ACCESS_VIOLATION verderop) zodra er meer curves waren. De Alembic-export
+    # schrijft de punten ongewijzigd (Catmull-Rom loopt door de punten); Unreal leest alleen de punten.
     o = bpy.data.objects.new(name, c)
     bpy.context.scene.collection.objects.link(o)
     return o
@@ -406,19 +442,24 @@ def main():
     bvh = body_bvh(body)
     z_ground = min(v.co.z for v in body.data.vertices)
     paard = DIER == "Paard"
-    m = mane(arm, bvh, paard)
-    t = tail(arm, bvh, paard, z_ground)
     # straal in m: paardenhaar ~0,1-0,15 mm echt; dikker omdat er veel minder haren zijn dan in het echt
-    om = make_curves(f"GR_{DIER}_Manen", m, 0.00030 if paard else 0.00035, 0.00005)
-    ot = make_curves(f"GR_{DIER}_Staart", t, 0.00035 if paard else 0.0003, 0.00005)
-    for o in (om, ot):
-        o.parent = arm
+    # v14: elk deel direct na het maken exporteren (alles eerst maken en dan exporteren crashte Blender 5.2 met
+    # EXCEPTION_ACCESS_VIOLATION zodra de ezel een derde groom kreeg)
+    delen = [("Manen", lambda: mane(arm, bvh, paard), 0.00030 if paard else 0.00035),
+             ("Staart", lambda: tail(arm, bvh, paard, z_ground), 0.00035 if paard else 0.0003)]
+    if not paard:                                                   # v14: kwast als eigen groom (donker materiaal)
+        delen.append(("Kwast", lambda: tail(arm, bvh, False, z_ground, kwast=True), 0.00035))
     EXPORT.mkdir(parents=True, exist_ok=True)
-    export_abc(om, EXPORT / f"GR_{DIER}_Manen.abc")
-    export_abc(ot, EXPORT / f"GR_{DIER}_Staart.abc")
+    objs = []
+    for deel, maak, r0 in delen:
+        o = make_curves(f"GR_{DIER}_{deel}", maak(), r0, 0.00005)
+        export_abc(o, EXPORT / f"{o.name}.abc")
+        log(f"{o.name}: {len(o.data.curves)} haren")
+        o.parent = arm
+        objs.append(o)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND), compress=True)
     if RENDER:
-        render(body, (om, ot))
+        render(body, objs)
     log("klaar")
 
 

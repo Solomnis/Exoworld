@@ -100,3 +100,42 @@ andere kant `3110 2400 4600 -8 90 50`, achter `3560 2946 4600 -8 180 50`, hoofd 
 Eigen blik: vorm, oren en korte rechtopstaande manen lezen als ezel. Fout: vacht te licht en roze-wit (moet grijsbruin
 met donkere aalstreep en schouderkruis, lichte snoet en buik); staart is een dun stokje zonder pluim; zwarte stip op de
 staartwortel; benen zonder donkere ringen/stof.
+
+### v14 ezelvacht, ezelstaart, ruwere paardenstaarten (2026-12-05) — `v14.jpg`
+Boven: ezel opzij (beide kanten) en hoofd; onder: ezel van achteren (staartwortel), paardenstaartwortel van achteren
+(~1 m), paardenstaarten tot de punt (`ew.Cam -16700 16650 1330 -12 0 60`). Ezelcamera's als bij v13.
+- **Ezelvacht** (P6, P7): was roze-wit. Oorzaak: in de BaseColor-buffer was de ezel middengrijs en koel, in de
+  woestijnzon leest dat bijna wit (+ fuzz). Nu `paard_vachten.py` Ezel romp (92,85,74) i.p.v. (118,106,96) en in
+  `import_paard.py` `VACHT_PARAMS["Ezel"]` `Kleur` (0,64, 0,58, 0,5), minder fuzz: grijsbruin. Nieuw in
+  `M_EW_Paard` (`HLSL_KLEUR`, standaard uit voor paarden): **aalstreep** over de rug (`Aal`, `AalBreedte`, `AalZ`,
+  `AalAchterY`/`AalVoorY`) en **schouderkruis** (`Kruis`, `KruisY`, `KruisTopZ`, `KruisBreedte`, `KruisOnderZ`), **lichte
+  snoet en oogring** in de rustpositie (`EzelLicht`, `LichtZone`, `SnoetA/B`, `SnoetR`, `OogPos`, `OogR`; posities in cm
+  van SK_Ezel). De oude route via vertexkleur (`Lichtheid`) staat voor de ezel op 0. Lichtere buik via `BuikLicht` 1,45,
+  donkere onderbenen (`Punten` 0,55 tot 38 cm) met stof.
+- **Zwarte stip op de staartwortel**: zat in de textuur, niet in groom of mesh (bleef met `r.HairStrands.Strands 0`). Het
+  UV-eiland van het staartstompje (UV ~0,84/0,56) heeft in de bronvacht een zwarte vlek (bij het paard onder de staart
+  verborgen). `paard_vachten.py` vult dat eiland voor de ezel met de rompkleur (`STOMP_UV`, `_stomp`).
+- **Ezelstaart** (P6): was een dun stokje. Nu twee grooms: `GR_Ezel_Staart` = touw van 6.600 korte haren (2,5-5 cm) rond
+  de staartbotten tot ongeveer de hak, dik bij de wortel, plus korte haren over het stompje; vachtkleur
+  (`MI_Paard_Strand_EzelVacht`, `EZEL_STAART_KLEUR` in `setup_paard_groom.py`). `GR_Ezel_Kwast` = 3.400 lange donkere
+  haren aan het onderste derde, uitwaaierend, rafelige punt rond de hak. `setup_paard_groom.py` kent per dier de delen
+  (`DELEN_DIER`) en plaatst voor elke ezel drie GroomActors (16 in totaal).
+- **Paardenstaarten** (P4, "pruik"): plukken met wisselende dichtheid (24-52 haren, klontering 0,4-0,8), 450 losse haren
+  tussen de plukken, meer zijwaarts uitwaaieren, haarlengtes per haar sterk wisselend (`frac_rafelig`: 55 % 0,8-1, 30 %
+  0,5-0,8, 15 % 0,25-0,5) -> punt dunner en rafelig; 1.300 korte ruwe haren plat langs de wortel (ref #1) i.p.v. een prop.
+  5.473 haren / 82.914 punten (was 5.520 / ~88.600). Strandmateriaal ruwer (0,5) en minder spiegeling (0,35).
+- **Blender-crash opgelost**: `foreach_set` op het INT8-attribuut `curve_type` gaf in Blender 5.2 heapcorruptie
+  (EXCEPTION_ACCESS_VIOLATION, verderop in het script, vaker bij meer curves). `paard_haar.py` zet het type niet meer
+  (de abc houdt dezelfde punten, gecontroleerd door terug te importeren) en exporteert elk deel direct na het maken.
+- Opnieuw maken: `blender -b --factory-startup -P Tools/Blender/animals/paard_haar.py -- ezel` (en `-- paard`),
+  `python Tools/Textures/paard_vachten.py Ezel`, in de editor met L_Karavaan_Gebied1 geladen:
+  `import_paard.py --vacht` en `setup_paard_groom.py --plaats`, kaart opslaan.
+
+Meting (`Run-PerfBaseline.ps1`, kamp, 1600x900 venster, `docs/perf/2026-12-05_0609_L_Karavaan_Gebied1_DoelPC.md`):
+**105 fps gem., 1% low 88 fps**, GPU 8,0 ms, renderthread 9,5 ms (begrenzer), VRAM piek 4,3 GB. Voxelisatie blijft uit.
+
+Eigen score: P6 1-2 (grijsbruin met aalstreep, touwstaart met donkere kwast; kruis nog zwak, stompje bol), P4 1-2
+(wortel met korte haren, rafelige punten in verschillende lengtes; losse haren geven in tegenlicht witte glinsters).
+Open: (1) het staartstompje van het model steekt bij de ezel als een bolle kap uit (mesh, `ezel_spel.py`); (2) losse
+paardenharen glinsteren wit zonder zelfschaduw (voxels uit); (3) haarkleur in het Hair-model is sterk niet-lineair
+(0,06 = lichtgrijs in de zon), vos-staart leest grijsbruin i.p.v. rood; (4) ezelbenen zonder zebrastrepen/donkere ringen.

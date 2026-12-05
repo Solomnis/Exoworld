@@ -136,6 +136,22 @@ return float4(punten, buik, rug, stof);
 
 HLSL_KLEUR = r"""
 float3 c = C * (1.0 - RugDonker * Z.z);
+// v14 ezel: aalstreep over de rug (staartwortel -> schoft) en schouderkruis over de schoft, schuin naar voren omlaag
+float3 n = normalize(N);
+float rugzijde = saturate(n.z * 2.5 + 0.2) * saturate((P.z - AalZ) / 10.0);
+float aal = (1.0 - smoothstep(AalBreedte * 0.5, AalBreedte, abs(P.x))) * rugzijde
+          * saturate((P.y - AalAchterY) / 6.0) * saturate((AalVoorY - P.y) / 10.0);
+float ky = KruisY + (KruisTopZ - P.z) * 0.4;
+float kruis = (1.0 - smoothstep(KruisBreedte * 0.2, KruisBreedte, abs(P.y - ky))) * saturate((P.z - KruisOnderZ) / 18.0) * Kruis;
+float streep = saturate(max(aal, kruis) * lerp(0.6, 1.2, H)) * Aal;
+c = lerp(c, AalKleur, streep);
+// v14 ezel: lichte snoet en oogring in de rustpositie (de vertexkleur 'Lichtheid' kwam in Unreal overal op 1 uit ->
+// hele ezel licht/roze); posities in cm van SK_Ezel (botten DEF-nose/-jaw.001/-eye)
+float3 q = float3(abs(P.x), P.y, P.z);
+float ds = min(length(q - SnoetA), length(q - SnoetB));
+float snoet = 1.0 - smoothstep(SnoetR, SnoetR + 9.0, ds);
+float oog = 1.0 - smoothstep(1.2, 2.8, abs(length(q - OogPos) - OogR));
+c = lerp(c, LichtZone, saturate(max(snoet, oog * 0.8) * EzelLicht));
 float l = dot(c, float3(0.3, 0.59, 0.11));
 c = lerp(c, lerp(c, l.xxx, 0.35) * BuikLicht, Z.y);
 c = lerp(c, PuntKleur, saturate(Z.x * Punten));
@@ -196,7 +212,16 @@ def vacht_v13(m, kleur, ruw_tex, normaal, korrel):
     mel.connect_material_expressions(k, "", kh, "")
     stof = P("Stof", 0.38, -1350, 1900)
     kl = _custom(m, -1000, 100, HLSL_KLEUR, {
-        "C": (kleur, ""), "Z": (z, ""), "H": (kh, ""),
+        "C": (kleur, ""), "Z": (z, ""), "H": (kh, ""), "P": lp, "N": ln,
+        "Aal": P("Aal", 0.0, -1300, 500), "AalKleur": P("AalKleur", (0.032, 0.027, 0.022), -1300, 550),
+        "AalBreedte": P("AalBreedte", 4.0, -1300, 600), "AalZ": P("AalZ", 95.0, -1300, 650),
+        "AalAchterY": P("AalAchterY", -80.0, -1300, 700), "AalVoorY": P("AalVoorY", 70.0, -1300, 750),
+        "KruisY": P("KruisY", 48.0, -1300, 800), "KruisTopZ": P("KruisTopZ", 120.0, -1300, 850),
+        "KruisBreedte": P("KruisBreedte", 5.0, -1300, 900), "KruisOnderZ": P("KruisOnderZ", 90.0, -1300, 950),
+        "Kruis": P("Kruis", 0.7, -1300, 1000), "EzelLicht": P("EzelLicht", 0.0, -1500, 500),
+        "LichtZone": P("LichtZone", (0.3, 0.285, 0.255), -1500, 550), "SnoetA": P("SnoetA", (8.0, 143.0, 109.0), -1500, 600),
+        "SnoetB": P("SnoetB", (0.0, 138.0, 100.0), -1500, 650), "SnoetR": P("SnoetR", 5.0, -1500, 700),
+        "OogPos": P("OogPos", (11.6, 122.9, 148.0), -1500, 750), "OogR": P("OogR", 4.5, -1500, 800),
         "PuntKleur": P("PuntKleur", (0.025, 0.02, 0.017), -1300, 200), "Punten": P("Punten", 0.0, -1300, 250),
         "BuikLicht": P("BuikLicht", 1.3, -1300, 300), "RugDonker": P("RugDonker", 0.15, -1300, 350),
         "Korrel": P("Korrel", 0.18, -1300, 400), "StofKleur": P("StofKleur", (0.305, 0.216, 0.138), -1300, 450),
@@ -377,9 +402,16 @@ VACHT_PARAMS = {
     "Zwart": {"Punten": 0.0, "BuikLicht": 1.3, "RugDonker": 0.1},
     "Schimmel": {"Punten": 0.35, "PuntHoogte": 40.0, "PuntKleur": (0.18, 0.17, 0.16), "BuikLicht": 1.0,
                  "RugDonker": 0.04, "Stof": 0.45},
-    "Ezel": {"Lichtheid": 1.0, "Punten": 0.0, "BuikLicht": 1.0, "RugDonker": 0.05, "StofHoogte": 50.0,
-             "StofOvergang": 28.0, "Stof": 0.65, "BeenZ": 73.0, "KopY": 92.0, "Fuzz": 0.75, "Anisotropie": 0.25,
-             "RuwBasis": 0.62, "RuwBereik": 0.3, "F0": 0.022},
+    # v14 (v13_ezel: "te licht en roze-wit"): grijsbruin (paard_vachten.py), lichte delen minder roze en minder fel,
+    # aalstreep + schouderkruis (Aal, zie HLSL_KLEUR; posities in cm in de rustpositie van SK_Ezel), donkere onderbenen
+    # Kleur: in de BaseColor-buffer was de ezel middengrijs (~115) en koel -> donkerder en warmer (grijsbruin)
+    "Ezel": {"Kleur": (0.64, 0.58, 0.5), "Lichtheid": 0.0, "EzelLicht": 0.85, "LichtZone": (0.30, 0.285, 0.255), "BuikLicht": 1.45,
+             "Punten": 0.55, "PuntHoogte": 38.0,
+             "PuntKleur": (0.045, 0.04, 0.034), "RugDonker": 0.08, "StofHoogte": 45.0,
+             "StofOvergang": 25.0, "Stof": 0.55, "StofKleur": (0.26, 0.2, 0.14), "BeenZ": 73.0, "KopY": 92.0,
+             "Fuzz": 0.4, "FuzzHelderheid": 0.9, "Anisotropie": 0.25, "RuwBasis": 0.64, "RuwBereik": 0.3,
+             "F0": 0.022, "Aal": 0.85, "AalBreedte": 3.5, "AalZ": 95.0, "AalAchterY": -76.0, "AalVoorY": 72.0,
+             "KruisY": 46.0, "KruisTopZ": 118.0, "KruisBreedte": 6.0, "KruisOnderZ": 100.0, "Kruis": 0.8},
 }
 
 

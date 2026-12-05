@@ -1,4 +1,4 @@
-"""Echt haar (groom) op paarden en ezels (speeltest D, v11, 2026-12-05). SCHETS: nog niet in de editor gedraaid.
+"""Echt haar (groom) op paarden en ezels (speeltest D, v11, 2026-12-05; v14: ezel ook GR_Ezel_Kwast).
 
 Leest de Alembic-grooms van Tools/Blender/animals/paard_haar.py (Art/Export/Era1500/Animals/GR_{Paard,Ezel}_{Manen,Staart}.abc)
 en maakt:
@@ -24,6 +24,10 @@ REPO = Path(__file__).resolve().parents[2]
 ABC = REPO / "Art/Export/Era1500/Animals"
 BASE = "/Game/Exoworld/Era1500/Animals"
 DELEN = ("Manen", "Staart")
+DELEN_DIER = {"Paard": DELEN, "Ezel": DELEN + ("Kwast",)}    # v14: ezelstaart = touw (vachtkleur) + donkere kwast
+# v14: korte staarthaar in vachtkleur (grijsbruin). Het Hair-model kleurt sterk niet-lineair: 0,11 en 0,06 gaven
+# lichtgrijs/wit in de zon, daarom zo donker
+EZEL_STAART_KLEUR = (0.04, 0.03, 0.019)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -69,13 +73,14 @@ def import_groom(dier, deel):
     return g if isinstance(g, unreal.GroomAsset) else None
 
 
-def groom_settings(g, deel):
+def groom_settings(g, deel, dier="Paard"):
     """Breedte, natuurkunde en LOD per groep. Namen van de structs nakijken als er een log 'groom: ...' verschijnt."""
     try:
         rend = g.get_editor_property("hair_groups_rendering")
         for r in rend:
             geo = r.get_editor_property("geometry_settings")
-            setp(geo, "hair_width", 0.03 if deel == "Manen" else 0.035)   # cm; dikker dan echt (minder haren)
+            # cm; dikker dan echt (minder haren); v14: korte ezelstaarthaar iets dikker (moet een dicht touw vormen)
+            setp(geo, "hair_width", 0.03 if deel == "Manen" else 0.05 if (dier, deel) == ("Ezel", "Staart") else 0.035)
             setp(geo, "hair_root_scale", 1.0)
             setp(geo, "hair_tip_scale", 0.25)
             setp(r, "geometry_settings", geo)
@@ -120,8 +125,9 @@ def materials():
     k.set_editor_property("parameter_name", "Kleur")
     k.set_editor_property("default_value", unreal.LinearColor(0.02, 0.014, 0.011, 1))
     mel.connect_material_property(k, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    for name, val, prop, y in (("Ruwheid", 0.4, unreal.MaterialProperty.MP_ROUGHNESS, 200),
-                               ("Spiegeling", 0.5, unreal.MaterialProperty.MP_SPECULAR, 300),
+    # v14: ruwer en minder spiegeling (was 0,4 / 0,5): losse haren zonder zelfschaduw (voxels uit) gaven witte glinsters
+    for name, val, prop, y in (("Ruwheid", 0.5, unreal.MaterialProperty.MP_ROUGHNESS, 200),
+                               ("Spiegeling", 0.35, unreal.MaterialProperty.MP_SPECULAR, 300),
                                ("Verstrooiing", 0.0, unreal.MaterialProperty.MP_METALLIC, 400)):   # Hair: Metallic = Scatter
         e = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -500, y)
         e.set_editor_property("parameter_name", name)
@@ -140,6 +146,15 @@ def materials():
         mel.set_material_instance_parent(mi, m)
         mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*hair_rgb, 1))
         eal.save_loaded_asset(mi)
+    # v14: korte haren van de ezelstaart in vachtkleur (de kwast en manen houden MI_Paard_Strand_Ezel, donker)
+    pad = f"{d}/MI_Paard_Strand_EzelVacht"
+    mi = unreal.load_asset(pad) if eal.does_asset_exist(pad) else tools.create_asset(
+        "MI_Paard_Strand_EzelVacht", d, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, m)
+    mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*EZEL_STAART_KLEUR, 1))
+    mel.set_material_instance_scalar_parameter_value(mi, "Ruwheid", 0.75)
+    mel.set_material_instance_scalar_parameter_value(mi, "Spiegeling", 0.2)
+    eal.save_loaded_asset(mi)
     # onzichtbaar materiaal voor het oude haarkaartvak
     inv = f"{d}/M_EW_Onzichtbaar"
     if not eal.does_asset_exist(inv):
@@ -181,7 +196,8 @@ def plaats():
             "Ezel" if dier == "Ezel" else "Bruin")
         strand = unreal.load_asset(f"{BASE}/Paard/MI_Paard_Strand_{vacht}") or unreal.load_asset(
             f"{BASE}/Paard/MI_Paard_Strand_Bruin")
-        for deel in DELEN:
+        vachtstrand = unreal.load_asset(f"{BASE}/Paard/MI_Paard_Strand_EzelVacht")
+        for deel in DELEN_DIER[dier]:
             g = unreal.load_asset(f"{BASE}/{dier}/GR_{dier}_{deel}")
             b = unreal.load_asset(f"{BASE}/{dier}/GB_{dier}_{deel}")
             if not g:
@@ -194,8 +210,9 @@ def plaats():
             setp(gc, "groom_asset", g)
             if b:
                 setp(gc, "binding_asset", b)
-            if strand:
-                gc.set_material(0, strand)
+            mat = vachtstrand if (dier, deel) == ("Ezel", "Staart") and vachtstrand else strand
+            if mat:
+                gc.set_material(0, mat)
             try:
                 ga.set_folder_path(a.get_folder_path())
             except Exception:  # noqa: BLE001
@@ -215,10 +232,10 @@ def main():
         if not mesh:
             log(f"geen SK_{dier}")
             continue
-        for deel in DELEN:
+        for deel in DELEN_DIER[dier]:
             g = import_groom(dier, deel)
             if g:
-                groom_settings(g, deel)
+                groom_settings(g, deel, dier)
                 binding(dier, g, mesh, deel)
     if "--plaats" in sys.argv:
         plaats()

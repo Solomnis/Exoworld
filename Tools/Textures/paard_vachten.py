@@ -19,13 +19,27 @@ VACHTEN = {
     "Bruin":    ((98, 60, 42), (28, 22, 19), (0.018, 0.013, 0.011), False),     # bruin: zwarte benen, manen en staart
     "Zwart":    ((34, 28, 26), (22, 19, 18), (0.010, 0.009, 0.009), False),
     "Schimmel": ((196, 192, 184), (120, 116, 110), (0.45, 0.43, 0.40), True),  # schimmel: lichtgrijs met appels
-    "Ezel":     ((118, 106, 96), (84, 76, 70), (0.045, 0.04, 0.036), False),   # ezel (ezel_spel.py): grijsbruin
+    # v14 (v13_ezel "te licht, roze-wit"): donkerder en minder rood, grijsbruin (grey dun, refs #5, #6); was 118,106,96
+    "Ezel":     ((92, 85, 74), (60, 54, 47), (0.016, 0.014, 0.012), False),     # ezel (ezel_spel.py): grijsbruin
 }
 L_ROMP, L_PUNT = 105.0, 40.0
 
 
 def lum(r, g, b):
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+# v14: het eiland met het stompje van de staartwortel (UV ~0,84/0,565; SK_Paard/SK_Ezel) heeft in de bronvacht een
+# donkere vlek (bij het paard onder de staart verborgen). Bij de ezel zag je die als zwarte stip op de staartwortel.
+STOMP_UV, STOMP_R = (0.8405, 0.5615), 0.0185
+
+
+def _stomp(x, y, w, h, romp):
+    dx, dy = x / w - STOMP_UV[0], (1.0 - y / h) - STOMP_UV[1]
+    if dx * dx + dy * dy >= STOMP_R * STOMP_R:
+        return None
+    ruis = 0.9 + 0.12 * ((x * 7919 + y * 104729) % 97) / 97.0
+    return tuple(int(c * 0.92 * ruis) for c in romp)
 
 
 def maak(naam, romp, punt, vlekken):
@@ -53,6 +67,11 @@ def maak(naam, romp, punt, vlekken):
     for y in range(h):
         for x in range(w):
             r, g, b = px[x, y]
+            if naam == "Ezel":                                      # v14: donkere vlek op het staartstompje weg
+                c2 = _stomp(x, y, w, h, romp)
+                if c2:
+                    op[x, y] = c2
+                    continue
             L = lum(r, g, b)
             if L < 1:
                 op[x, y] = (0, 0, 0)
