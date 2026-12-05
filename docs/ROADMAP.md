@@ -35,6 +35,9 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 > ezelkwast) met simulatie en LOD op afstand, vacht zonder plastic glans, hoofden en halster, staartzwiep. Regisseur:
 > 6/18 -> 9 -> 13 -> 13/22 (niet af, plateau); **geparkeerd na v19** met "Open na v19" in `docs/lookdev/paard_versies/README.md`.
 > Volgende onderwerp: **lichtstudie** (schaduwzijde >= 70 % van de zon, muren; open punt van muren v16).
+> **Gebruiker 2026-12-05: diepte boven breedte** ("in ieder punt veel tijd steken"). Tijd is geen reden om te stoppen; bij
+> een plateau een andere aanpak kiezen (betere bronmesh, nieuwe techniek, betere bewijsset). Na het licht eerst terug naar de
+> open lijsten (muren v16, paarden v19, bewoners v15) voordat er een nieuw roadmap-onderwerp begint.
 1. **Een blok tegelijk**, van boven naar beneden. Een blok is klaar als alles onder "Klaar als" klopt.
 2. **Hattem houdt de nieuwe wereld niet meer tegen.** Kleine verbeteringen gaan naar "Verfijnen" in Details. De
    verfijnronde blijft **na elke 3-4 afgeronde punten** (afspraak 2026-11-23), maar met **hooguit 5 verbeteringen per
