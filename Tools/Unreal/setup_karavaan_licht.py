@@ -22,11 +22,32 @@ import unreal
 
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 
-# versies: (zon indirect, hemel intensity, Lumen diffuse color boost, scene lighting quality, final gather quality)
-V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0)
+# versies. zon_indirect: Indirect Lighting Intensity van de zon; hemel: SkyLight-intensity; boost: Lumen Diffuse Color Boost;
+# scene_q/gather_q: Lumen-kwaliteit; le_schaduw: kaarttag EWLocalExposureShadow (local exposure schaduw overdag, -1 = geen
+# tag, dan ew.LocalExposureShadowDag 0,5 zoals Hadem); schemer_verz: kaarttag EWTwilightSaturation (-1 = geen tag, 0,65);
+# nevel2_*: tweede mistlaag (dichtheid, falloff, hoogte in cm) = stof/luchtperspectief boven het plateau; mie: Mie-verstrooiing
+# van de SkyAtmosphere (standaard 0,003996; meer = blekere horizon); ap: Aerial Perspective View Distance Scale (luchtperspectief
+# van de atmosfeer: >1 = verte sneller blauwgrijs).
+V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le_schaduw=-1.0, schemer_verz=-1.0,
+           nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
-HUIDIG = dict(zon_indirect=2.5, hemel=1.0, boost=2.0, scene_q=1.0, gather_q=1.0)
+V01 = dict(V00, zon_indirect=2.5, boost=2.0)
+# v02 (2026-12-05, docs/lookdev/licht_versies/README.md): minder zon-indirect/boost (die maakten de zonnige leem oranjer
+# dan v00), meer hemellicht (schaduw neutraler, zoals de refs) en local exposure 0,2 als kaarttag (alleen dit land);
+# schemering minder verzadigd (geen roze grond); luchtperspectief (ap 5, Mie x2) en een dunne stoflaag boven het plateau.
+HUIDIG = dict(V01, zon_indirect=2.0, boost=1.0, hemel=1.5, le_schaduw=0.2, schemer_verz=0.25, nevel2_dichtheid=0.0015,
+              nevel2_falloff=0.015, nevel2_hoogte=4400.0, mie=0.008, ap=3.0)
+TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation"}
+
+
+FOG_PROPS = ("fog_density", "fog_height_falloff", "second_fog_data", "fog_inscattering_luminance", "directional_inscattering_luminance",
+             "directional_inscattering_exponent", "start_distance", "fog_max_opacity", "fog_cutoff_distance", "volumetric_fog",
+             "volumetric_fog_distance", "volumetric_fog_albedo", "volumetric_fog_extinction_scale")
+ATMO_PROPS = ("mie_scattering_scale", "mie_scattering", "mie_absorption_scale", "mie_absorption", "mie_anisotropy",
+              "mie_exponential_distribution", "rayleigh_scattering_scale", "rayleigh_exponential_distribution",
+              "aerial_pespective_view_distance_scale", "height_fog_contribution", "aerial_perspective_start_depth",
+              "ground_albedo", "multi_scattering_factor")
 
 
 def log(m):
@@ -76,6 +97,19 @@ def main(argv):
             f" gather-q {st.get_editor_property('lumen_final_gather_quality'):.2f}, belichting {st.get_editor_property('auto_exposure_method')}")
     mats = {la.get_editor_property("landscape_material").get_path_name() for la in lands if la.get_editor_property("landscape_material")}
     log(f"landschap: {len(lands)} delen, materiaal {', '.join(sorted(mats))}")
+    for s in suns:
+        log(f"zon-tags: {[str(t) for t in s.get_editor_property('tags')]}")
+    for cls, comp, props in ((unreal.ExponentialHeightFog, unreal.ExponentialHeightFogComponent, FOG_PROPS),
+                             (unreal.SkyAtmosphere, unreal.SkyAtmosphereComponent, ATMO_PROPS)):
+        for x in [y for y in actors if isinstance(y, cls)]:
+            c = x.get_component_by_class(comp)
+            vals = []
+            for prop in props:
+                try:
+                    vals.append(f"{prop}={c.get_editor_property(prop)}")
+                except Exception:  # noqa: BLE001
+                    vals.append(f"{prop}=?")
+            log(f"{x.get_actor_label()} (z {x.get_actor_location().z:.0f}): " + ", ".join(vals))
     if a.rapport:
         return
 
@@ -99,6 +133,29 @@ def main(argv):
             st.set_editor_property(prop, val)
         v.set_editor_property("settings", st)
         changed.append(v)
+    for s in suns:
+        c = s.get_component_by_class(unreal.DirectionalLightComponent)
+        if not (c.get_editor_property("atmosphere_sun_light") and c.get_editor_property("atmosphere_sun_light_index") == 0):
+            continue
+        tags = [str(t) for t in s.get_editor_property("tags") if str(t).split("=")[0] not in TAGS.values()]
+        for k, tag in TAGS.items():
+            if waarden[k] >= 0:
+                tags.append(f"{tag}={waarden[k]:g}")
+        s.set_editor_property("tags", [unreal.Name(t) for t in tags])
+        log(f"zon-tags nu: {tags}")
+    for f in [y for y in actors if isinstance(y, unreal.ExponentialHeightFog)]:
+        fc = f.get_component_by_class(unreal.ExponentialHeightFogComponent)
+        d2 = fc.get_editor_property("second_fog_data")
+        d2.set_editor_property("fog_density", waarden["nevel2_dichtheid"])
+        d2.set_editor_property("fog_height_falloff", waarden["nevel2_falloff"])
+        d2.set_editor_property("fog_height_offset", waarden["nevel2_hoogte"] - f.get_actor_location().z)
+        fc.set_editor_property("second_fog_data", d2)
+        changed.append(f)
+    for x in [y for y in actors if isinstance(y, unreal.SkyAtmosphere)]:
+        sa = x.get_component_by_class(unreal.SkyAtmosphereComponent)
+        sa.set_editor_property("mie_scattering_scale", waarden["mie"])
+        sa.set_editor_property("aerial_pespective_view_distance_scale", waarden["ap"])
+        changed.append(x)
     ok = unreal.EditorLoadingAndSavingUtils.save_packages([x.get_package() for x in changed], False)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"gezet {waarden} op {len(changed)} actors, opgeslagen {ok}")

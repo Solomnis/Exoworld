@@ -28,6 +28,9 @@ AVG = {"dry_ground_rocks": (0.325, 0.19, 0.086), "gravelly_sand": (0.299, 0.165,
 # Iraanse plateau (lineair R/B ~4, luminantie ~0,21; refs Rayen/Meybod/Kharanaq: R/B ~1,5-2, albedo ~0,28). Dat gaf een
 # oranje en te zwakke terugkaatsing in de schaduw. Droge grond en zand (niet de rots): verzadiging x0,58, helderheid x1,3.
 GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
+# lichtstudie v02: de rots (marble_cliff, lineaire luminantie 0,32, bijna wit marmer) maakte de bergen grijswit; de heuvels
+# rond Kharanaq (moodboard licht #13) zijn donker grijsbruin (sRGB ~82/79/83 op 1-2 km). Rots donkerder en grijzer.
+ROTS_VERZADIGING, ROTS_HELDERHEID = 0.6, 0.45
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 TS = unreal.TextureCompressionSettings
 
@@ -184,7 +187,11 @@ def main():
                                    ("n", "RGB", unreal.CustomMaterialOutputType.CMOT_FLOAT3, nors),
                                    ("r", "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, roughs)):
             a, b, c = per[key]
-            dest.append(custom(mat, code, [("A", a, ""), ("B", b, ""), ("C", c, ""), ("T", tri, "")], ot, -700, y))
+            kcode = code
+            if key == "c":
+                kcode = ("float3 c = A * T.z + B * T.y + C * T.x; float y = dot(c, float3(0.2126, 0.7152, 0.0722));"
+                         f" return lerp(float3(y, y, y), c, {ROTS_VERZADIGING}) * {ROTS_HELDERHEID};")
+            dest.append(custom(mat, kcode, [("A", a, ""), ("B", b, ""), ("C", c, ""), ("T", tri, "")], ot, -700, y))
         log(f"{layer}: {info['id']} ({info['size_m']} m)")
 
     def mix(items, out, out_type, x, y):

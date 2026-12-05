@@ -152,6 +152,8 @@ private:
 	float Dust = 0.f;
 	float NightCool = 1.f;                         // EWNightCool: blauwheid van de nacht (1 = Hadem)
 	float NightEV = 0.f;                           // EWNightEV: nacht donkerder (+) of lichter (-) dan Hadem, in EV
+	float TwilightSaturation = -1.f;               // EWTwilightSaturation: verzadiging in de schemering (-1 = cvar ew.TwilightSaturation)
+	float LocalExposureShadowDay = -1.f;           // EWLocalExposureShadow: local exposure schaduw overdag (-1 = cvar ew.LocalExposureShadowDag)
 	float SunElevationDeg = 0.f;
 	float SunAzimuthDeg = 0.f;
 	double GameClock = 0.0;

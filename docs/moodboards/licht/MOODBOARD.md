@@ -1,8 +1,9 @@
 # Moodboard en rubric: licht in karavaanland (L_Karavaan_Gebied1)
 
-Werkwijze: `werkwijze/WERKWIJZE.md`. Status: **versie 1, 2026-12-05**. Aanleiding: muren M9 (schaduwkant badhuis ~59 % van
+Werkwijze: `werkwijze/WERKWIJZE.md`. Status: **versie 2, 2026-12-05** (v2: #13-#14 en metingen voor bergen/nevel en tint). Aanleiding: muren M9 (schaduwkant badhuis ~59 % van
 de zon, eis ≥ 70 %) en "muur 15-25 % te donker" (`docs/moodboards/muren/OORDEEL_v16.md`). Plek: droog hoogland in de
-Zagros/het Iraanse plateau, breedte 34 graden N, half mei, zon tot ~76 graden hoog om 12.30, zonsondergang ~19.15.
+Zagros/het Iraanse plateau, breedte 34 graden N, half mei (dag 135). In het spel is de klok zonnetijd: zon ~65 graden om
+10.30, ~75 om 12.00, ~28 om 16.36, 3 om 18.36, onder om ~18.55; 19.24 = burgerlijke schemering (zon ~-5 graden).
 
 Beelden: Wikimedia Commons, vrije licentie (CC BY / CC BY-SA), zonder account te downloaden. Alleen lokaal in
 `Saved/Moodboards/licht/` (nummer = bestandsvoorvoegsel), niet in git.
@@ -22,6 +23,8 @@ Beelden: Wikimedia Commons, vrije licentie (CC BY / CC BY-SA), zonder account te
 | 10 | [Neyestanak inner courtyard](https://commons.wikimedia.org/wiki/File:Neyestanak_Caravanserai_Inner_Courtyard_2007-01-01.jpg) (Kaveh Hosseini, CC BY-SA 3.0), lage zon | Gevel met bogen in laag, goudgeel licht; zon schijnt tot in de nissen | Laat licht: warm, lange schaduwen, gevel goudgeel tegen blauwe lucht |
 | 11 | [Zein-o-din at sunset](https://commons.wikimedia.org/wiki/File:On_top_of_the_Zein-o-din_at_Sunset_(6223151775).jpg) (reibai, CC BY 2.0) | Dak na zonsondergang: zacht roze-oranje licht, geen schaduwen meer, nevelige horizon | Schemering: weinig contrast, roze/oranje boven, horizon wazig violet |
 | 12 | [Rayen Castle 01](https://commons.wikimedia.org/wiki/File:Rayen_Castle_01.jpg) (Bernard Gagnon, CC BY-SA 4.0), oktober | Leemburcht op het plateau, bergen 20-30 km ver | Lucht en nevel: bergen bijna in de luchtkleur, bleke horizon, voorgrond vol contrast |
+| 13 | [Kharanaq 09](https://commons.wikimedia.org/wiki/File:Kharanaq_09.jpg) (Antoine Taveneaux, CC BY-SA 4.0), aug. 2015 | Minaret en dorp, daarachter heuvels (~1-2 km), bergen (~3-5 km) en verre ruggen | Luchtperspectief in stappen: dichtbij warm, 1-2 km neutraal grijs, 3-5 km blauwgrijs, ver bijna luchtkleur |
+| 14 | [Kharanaq 06](https://commons.wikimedia.org/wiki/File:Kharanaq_06.jpg) (Antoine Taveneaux, CC BY-SA 4.0), aug. 2015 | Leemdaken in de zon, bergrug op ~5 km, bleke horizon | Bergen blauwgrijs tegen een bijna witte horizon; leem warm-beige (tint 33, verzadiging 0,28) |
 
 ## Gemeten op de referenties (PIL, `meet_patch.py` in de scratchpad)
 Gemiddelde sRGB-luma van een schaduwvlak gedeeld door een zonvlak van **hetzelfde materiaal** in dezelfde foto (de
@@ -44,6 +47,13 @@ Lucht en verte: hoge lucht diepblauw (R/B 0,08-0,3), bij de horizon 1,4-2× zo l
 Bergen op 20-30 km (#12) hebben bijna de luchtkleur (R/B 0,58 tegen 0,54 voor de lucht) en ~70 % van de helderheid van
 de lucht erboven: sterke luchtperspectief. Zonnige voorgrond R/B 1,6, warm.
 
+Tint en verzadiging (HSV van het gemiddelde sRGB, `hue.py`): zonnige leemmuur Kharanaq #1/#2/#14 tint 30-33, verzadiging
+**0,28-0,38**; droge grond/vloer in de zon tint 28-34, verzadiging 0,18-0,44 (bestrating 0,09). Bergen: 1-2 km neutraal
+grijs (verz. 0,04), 3-5 km **blauwgrijs** (tint ~220, verz. 0,2-0,3), 25 km bijna luchtkleur; horizon bleek (verz.
+0,14-0,24, helderheid 0,82-1,0), hoge lucht verz. 0,38-0,64. Ook in de woestijn is de verte dus koel, niet warm: het stof
+maakt de horizon bleker, de bergen worden grijsblauw. Schemering (#11, zon net onder): dak tint 9 (roze-oranje) maar
+verzadiging maar **0,27**.
+
 ## Zo ziet het licht er echt uit
 - **Harde zon, korte scherpe schaduwen** rond de middag (zon 60-76 graden in mei); zonrand op de muur messcherp.
 - **De schaduwkant hangt af van wat hij ziet.** Ziet hij alleen lucht (slagschaduw in de open straat): ~1/3 van de zon
@@ -57,7 +67,8 @@ de lucht erboven: sterke luchtperspectief. Zonnige voorgrond R/B 1,6, warm.
 - **Contrast:** groot tussen zonnige vloer en gaten (deuren, diepe nissen ~40 % van de gevel), maar de muren zelf
   houden overal hun leemtextuur; niets ziet er "grijs geverfd" uit.
 - **Lucht:** diepblauw hoog, naar de horizon bleker en lichter; geen wolken of een paar hoge sluierwolken.
-- **Nevel/stof:** bergen op tientallen kilometers vervagen tot bijna luchtkleur; dichtbij (< 1 km) helder.
+- **Nevel/stof:** dichtbij (< 1 km) helder en warm; 1-2 km grijzer en minder contrast; 3-5 km blauwgrijs (#13, #14);
+  tientallen kilometers bijna luchtkleur (#12).
 - **Laat in de middag** (16.30-18.30): zon geler en warmer, schaduwen lang; zonnige gevels goudgeel (#10).
 - **Schemering** (na ~19.15): geen harde schaduw meer, zacht roze-oranje licht van de lucht, horizon wazig violet (#11);
   kleuren minder verzadigd, de leem blijft warm (geen paarsrood).
@@ -71,10 +82,11 @@ sRGB-luma-verhouding).
 | L1 | schaduw | Schaduwmuur op de binnenplaats t.o.v. een zonnige muur van dezelfde leem (cam 01 en 08) | **≥ 0,70** (2), 0,55-0,70 (1) |
 | L2 | schaduw | Badhuis-schaduwmuur t.o.v. de zonnige grond ernaast (cam 04, 10.30) | ≥ 0,60 (muur in de open schaduw t.o.v. zonnige vloer; ter vergelijking #5 iwan-achterwand/hofvloer 0,42) |
 | L3 | bogen | Achterwand van een boog/kamer t.o.v. de zonnige gevel (cam 01, 08) | **≥ 0,55** (2), 0,40-0,55 (1) |
+| L4a | kleur | Zonnige leem (cam 05 poortmuur): tint 25-35, verzadiging ≤ 0,40 (niet oranjer dan de refs) | #1/#2/#14: 0,28-0,38 |
 | L4 | kleur | Schaduwmuur naast zonnige grond is even warm of warmer dan de zonkant: R/B(schaduw) ≥ 1,0 × R/B(zon) | 1,0-1,5 (#3, #5); < 0,8 = 0 |
 | L5 | kleur | Boogbinnenkant niet blauw: R/B ≥ 1,0 × zonnige gevel | #5: 1,5 |
 | L6 | contrast | Zonnige hofvloer niet uitgebeten (< 2 % pixels ≥ 250) en deur/diepe nis niet zwart (≥ 0,15 van de gevel) | #5 deur 0,40 |
 | L7 | lucht | Lucht bij de horizon ≥ 1,3× zo licht als hoog en bleker (R/B hoger) | #1, #2, #5, #12 |
-| L8 | verte | Bergen > 5 km: duidelijk vervaagd naar de luchtkleur (R/B bergen ≤ 2× R/B lucht bij horizon) | #12: 0,58 vs 0,54 |
-| L9 | tijd | 16.40-18.30: zonnige gevel warmer dan om 10.30 (R/B +15 %), schaduw blijft ≥ 0,6; 19.20: geen paarsrood (R/B grond < 2× die van 10.30), leem herkenbaar | #10, #11 |
+| L8 | verte | Berg op 1-3 km (cam 03, top): niet warm-roze maar neutraal/koel: verzadiging ≤ 0,10 of tint ≥ 180; minder contrast dan de voorgrond | #13: 1-2 km verz. 0,04, 3-5 km tint 220 |
+| L9 | tijd | 16.40-18.30: zonnige gevel warmer dan om 10.30 (R/B +15 %), schaduw blijft ≥ 0,6; 19.24: grond verzadiging ≤ 0,30 (#11: 0,27), leem herkenbaar | #10, #11 |
 | L10 | prestatie | GPU-tijd binnen het budget: `Run-PerfBaseline.ps1` op de kampcamera niet meer dan 0,5 ms slechter dan vóór de lichtstudie | — |

@@ -231,6 +231,18 @@ void UEWTimeWeatherSubsystem::FindActors()
 				{
 					NightEV = FMath::Clamp(FCString::Atof(*Value), -3.f, 3.f);
 				}
+				// lichtstudie v02 (2026-12-05, karavaanland): schaduwen overdag sterker ophalen dan in Hadem (local exposure,
+				// contrast van de schaduwdelen); de refs (Yazd/Kharanaq/Meybod) tonen schaduwmuren op ~70 % van de zon
+				else if (Key == TEXT("EWLocalExposureShadow"))
+				{
+					LocalExposureShadowDay = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
+				}
+				// lichtstudie v02: schemering minder verzadigd (karavaanland: bleke leem werd roze; ref Zein-o-din bij
+				// zonsondergang verzadiging ~0,27)
+				else if (Key == TEXT("EWTwilightSaturation"))
+				{
+					TwilightSaturation = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
+				}
 				UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] tijd/weer: kaarttag %s = %s"), *Key, *Value);
 			}
 			bSunShadowsByDesign = C->CastShadows != 0;
@@ -591,7 +603,8 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	S.bOverride_LensFlareIntensity = true;      S.LensFlareIntensity = CVarEWLensFlare.GetValueOnGameThread();
 	S.bOverride_LocalExposureHighlightContrastScale = true; S.LocalExposureHighlightContrastScale = CVarEWLocalExposureHighlight.GetValueOnGameThread();
 	S.bOverride_LocalExposureShadowContrastScale = true;    S.LocalExposureShadowContrastScale =
-		FMath::Lerp(CVarEWLocalExposureShadow.GetValueOnGameThread(), CVarEWLocalExposureShadowDay.GetValueOnGameThread(), DayW);
+		FMath::Lerp(CVarEWLocalExposureShadow.GetValueOnGameThread(),
+			LocalExposureShadowDay >= 0.f ? LocalExposureShadowDay : CVarEWLocalExposureShadowDay.GetValueOnGameThread(), DayW);
 
 	// Nachtzicht: tussen -4 en -12 graden zonnestand verdwijnt de kleur grotendeels en krijgt het beeld een lichte
 	// blauwe zweem (zoals het oog in maanlicht ziet), in plaats van 'dag met minder licht'.
@@ -602,7 +615,7 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// schemering: driehoek van +3 tot -11 graden met de piek bij -4 (eerste proef +3..-9 liet zon -6,5 nog roze); de
 	// sterkste van schemering en nachtzicht geldt
 	const float Twi = FMath::Clamp(1.f - FMath::Abs(SunElevationDeg + 4.f) / 7.f, 0.f, 1.f);
-	const float Sat = FMath::Min(FMath::Lerp(1.f, CVarEWTwilightSaturation.GetValueOnGameThread(), Twi),
+	const float Sat = FMath::Min(FMath::Lerp(1.f, TwilightSaturation >= 0.f ? TwilightSaturation : CVarEWTwilightSaturation.GetValueOnGameThread(), Twi),
 		FMath::Lerp(1.f, CVarEWNightSaturation.GetValueOnGameThread(), Night));
 	const float Dm = CVarEWTwilightDemagenta.GetValueOnGameThread() * Twi;
 	// nachtzicht alleen in schaduwen en middentonen: heldere delen (vuur, kaarsen, maan op water) houden hun kleur,

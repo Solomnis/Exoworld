@@ -7,7 +7,7 @@ Moodboard en rubric (L1-L10): `docs/moodboards/licht/MOODBOARD.md`. Aanleiding: 
 | # | Tijd | `ew.Cam` | Wat |
 |---|---|---|---|
 | 01 | 10.30 | `2500 500 4600 2 135 80` | hof naar de ZW-hoek: zuidmuur (binnen) in schaduw, westvleugel met bogen in de zon |
-| 02 | 10.30 | `6800 -3800 4900 -4 135 60` | **kapot**: camera onder het land (buitenhoek NO; hoogte opzoeken voor v02) |
+| 02 | 10.30 | `6000 -3000 6100 -18 135 75` | buitenhoek NO van boven (v02; was `6800 -3800 4900`, onder het land) |
 | 03 | 10.30 | `1800 1300 4560 14 0 75` | bogen van de oostvleugel in schaduw, toren, bergen |
 | 04 | 10.30 | `19549 -16427 9724 -11 41` | badhuis-schaduwmuur naast zonnige grond (M9 van de muren) |
 | 05 | 10.30 | `1154 3196 4447 12 -44` | poortgevel in de zon met kraampje (muren cam 1) |
@@ -74,3 +74,73 @@ luchtkleur): mist/`SkyAtmosphere` aerial perspective of `EWDust` hoger. Daarna L
 0,5 → 0,35 (+0,07 gemeten; nu een C++-cvar voor alle kaarten, dus kaarttag of `[SystemSettings]` en Hattem nakijken)
 of zon indirect 3. Cam 02 opnieuw plaatsen (buitenhoek, hoogte van het land). Zonnige leem iets oranjer dan v00:
 naast Kharanaq (#10 muren) leggen.
+
+## v02 — 2026-12-05 (opdracht: L1/L3 via kaarttag, luchtperspectief L8, leemtint, schemering, cam 02)
+
+**Code (C++, `EWTimeWeatherSubsystem`):** twee nieuwe kaarttags op de zon, net als `EWLatitude`/`EWDust`; zonder tag blijft
+alles zoals in Hadem: `EWLocalExposureShadow=<0..1>` (local exposure schaduw overdag, anders cvar
+`ew.LocalExposureShadowDag` 0,5) en `EWTwilightSaturation=<0..1>` (verzadiging in de schemering, anders cvar 0,65).
+`setup_karavaan_licht.py` zet de tags (en de mist/atmosfeer); `setup_karavaan_map.py` verwijst ernaar. Gebouwd, -game
+leest ze (`kaarttag EWLocalExposureShadow = 0.2`).
+
+**Proeven** (zelfde camera's; sRGB-verhouding schaduw/zon, HSV van het gemiddelde; `hue.py`):
+
+| Proef | zon-ind. | boost | hemel | LE | L1 01 / 08 | L2 | L3 01 | leem poort verz. | berg 03 (tint/verz.) | 19.24 grond verz. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v00 | 1 | 1 | 1 | (0,5) | 0,47 / 0,38 | 0,48 | 0,32 | 0,40 | 13 / 0,08 | 0,56 |
+| v01 | 2,5 | 2 | 1 | (0,5) | 0,64 / 0,58 | 0,68 | 0,50 | **0,51** | 15 / 0,10 | 0,49 |
+| v02a (+LE-tag, nevel 0,0025) | 2,5 | 1,25 | 1 | 0,35 | 0,65 / 0,57 | 0,66 | 0,49 | 0,47 | 3 / 0,07 (roze) | 0,36 |
+| v02b | 2 | 1 | 1,5 | 0,3 | 0,65 / 0,54 | 0,63 | 0,48 | 0,42 | 339 / 0,05 | 0,29 |
+| v02c (ap 3) | 2,25 | 1,25 | 1,25 | 0,25 | 0,69 / 0,60 | 0,68 | 0,53 | 0,46 | 316 / 0,05 | 0,30 |
+| v02d (ap 5) | 2 | 1 | 1,5 | 0,2 | 0,69 / 0,58 | 0,67 | 0,52 | 0,41 | 276 / 0,06 | 0,31 |
+| **v02** (+ rots donkerder, ap 3) | 2 | 1 | 1,5 | 0,2 | **0,69 / 0,56** | 0,66 | 0,51 | **0,41** | 246 / 0,08 | 0,31 |
+
+Lessen:
+- **Lumen boost en zon-indirect maken de zonnige leem oranjer** (het licht kaatst tussen oranje leem en grond en wordt
+  bij elke kaatsing verzadigder): poortmuur verzadiging 0,40 (v00) → 0,51 (v01). Hemellicht en local exposure halen de
+  schaduw op **zonder** kleur; v02 gebruikt daarom minder boost/indirect en meer hemel + LE. Poortmuur nu 0,41 (= v00),
+  tint 27,5 (Kharanaq 30-33, verz. 0,28-0,38: nog iets oranjer dan de foto's; dat zit in het leemmateriaal, MI_K_Leem
+  `Verzadiging` 0,32 / tint uit muren v09, niet in het licht).
+- **Schaduwkleur** nu zoals de refs: R/B schaduw t.o.v. zon 0,96-1,25 (v01 1,3-1,9 te oranje; refs 0,7-1,5).
+- **De hoogtemist deed bijna niets** (`ShowFlag.Fog 0` gaf op de berg hetzelfde beeld): hij valt sterk af met de hoogte
+  vanaf z = 0 (falloff 0,2), het plateau ligt op 44 m en de bergen erboven. Een tweede mistlaag (stof, 0,0015, falloff
+  0,015, vanaf 44 m) en vooral het **luchtperspectief van de SkyAtmosphere** (Aerial Perspective View Distance Scale 3,
+  Mie-verstrooiing x2) geven nu diepte.
+- **De verte is in de refs koel, niet warm-stoffig** (gevraagd was "warm dusty"): Kharanaq #13/#14 (aug., woestijn):
+  heuvels op 1-2 km neutraal grijs (verz. 0,04), bergen op 3-5 km blauwgrijs (tint ~220, verz. 0,2-0,3), 25 km bijna
+  luchtkleur. Ik heb de refs gevolgd: de berg op cam 03 ging van warm roze-grijs (tint 13-24) naar neutraal-koel
+  (tint 246, verz. 0,08); dichtbij blijft het warm. Een warmere stofwaas kan later via `EWDust` in de middag.
+- **De rots was bijna wit marmer** (`marble_cliff_01`, lineaire luminantie 0,32): met waas werden de toppen
+  sneeuwachtig. Rots nu verzadiging x0,6, helderheid x0,45 (`setup_karavaan_landscape_material.py`, `ROTS_*`);
+  de verre toppen (cam 01) lezen nu grijsblauw, de dichte helling (droge grond, cam 03) is geen rots en blijft licht.
+- **Schemering** (zon ~-5 graden om 19.24): roze kwam van de verzadiging (0,56 tegen #11 0,27), niet van de tint (#11
+  ook tint 9). Tag `EWTwilightSaturation=0.25`: grond 0,31, muur 0,31, leem herkenbaar.
+- Cam 02 stond onder het land (terrein daar ~57 m); nu van boven op de buitenhoek NO.
+
+| Versie | Wat veranderd | Grootste zwakte daarna |
+|---|---|---|
+| v02 | C++-kaarttags `EWLocalExposureShadow` 0,2 en `EWTwilightSaturation` 0,25; zon indirect 2, boost 1, hemel 1,5; tweede mistlaag (stof boven het plateau); SkyAtmosphere ap 3 en Mie 0,008; rots donkerder/grijzer; cam 02. Voor/na: `v02.jpg` (rijen v00, v01, v02) | L1 om 16.40 (0,56) en diepe kamers om 16.40 blauwig (L5); 16.40 niet warmer dan 10.30 (L9); horizon niet in beeld (L7) |
+
+### Rubric v02 (doelen uit `docs/moodboards/licht/MOODBOARD.md`, versie 2)
+| Punt | v00 | v01 | v02 | Doel | Score v02 |
+|---|---|---|---|---|---|
+| L1 schaduwmuur hof / zonmuur (10.30, 16.40, 13.00) | 0,47 / 0,38 / 0,86 | 0,64 / 0,58 / 0,81 | 0,69 / 0,56 / 0,84 | ≥ 0,70 | 1 (10.30 net onder, 16.40 0,56) |
+| L2 badhuis-schaduwmuur / zonnige grond | 0,48 | 0,68 | 0,66 | ≥ 0,60 | 2 |
+| L3 boogwand / zongevel (10.30, 13.00, 16.40 diepe kamer) | 0,32 / 0,56 / 0,16 | 0,50 / 0,54 / 0,23 | 0,51 / 0,68 / 0,32 | ≥ 0,55 | 1 |
+| L4 schaduw even warm als de zon (R/B) | 0,77-0,93 | 1,28-1,93 | 0,96-1,25 | 1,0-1,5 | 2 |
+| L4a zonnige leem poort: tint, verzadiging | 27,8 / 0,40 | 27,2 / 0,51 | 27,5 / 0,41 | 25-35 / ≤ 0,40 | 1 (0,41; materiaal) |
+| L5 boogbinnenkant niet blauw (R/B, 10.30 / 16.40) | 1,21 / 0,39 | 1,68 / 1,34 | 1,20 / 0,53 | ≥ 1,0 | 1 (diepe kamer 16.40 blauwig) |
+| L6 vloer niet uitgebeten, gaten niet zwart | 0 % / 0,16 | 0 % / 0,23 | 0 % / 0,32 | < 2 % / ≥ 0,15 | 2 |
+| L7 horizon lichter en bleker | — | — | hoge lucht verz. 0,44 (v01 0,56; refs 0,38-0,64); horizon niet in beeld | ≥ 1,3× | 1 |
+| L8 berg 1-3 km neutraal/koel, niet warm-roze | tint 13, verz. 0,08 | 15 / 0,10 | 246 / 0,08; verre toppen grijsblauw | verz. ≤ 0,10 of tint ≥ 180 | 2 |
+| L9 16.40 warmer dan 10.30; 19.24 grond verz. ≤ 0,30 | R/B 3,2 vs 2,8; 0,56 | 3,6 vs 4,3; 0,49 | 2,85 vs 2,98; 0,31 | +15 %; ≤ 0,30 | 1 |
+| L10 GPU (kampcamera, 1600x900) | 9,73 ms, 91 fps | 9,75 ms, 90 fps | 9,61 ms, 92 fps (`docs/perf/2026-12-05_1434_...`) | ≤ +0,5 ms | 2 |
+
+Zelf: 5× een 2 (L2, L4, L6, L8, L10), 6× een 1, 0× een 0 (v01: 5× 2, 4× 1, 1× 0; L4a nieuw).
+
+**Plan v03:** (1) L9: de zon wordt pas onder 15 graden warmer (`ew.GoldenHourK`); om 16.36 (28 graden) is hij even wit
+als 's ochtends: warmere zon vanaf ~35 graden voor dit land (kaarttag). (2) L1 16.40 / L5: diepe kamers krijgen alleen
+blauw hemellicht; de hofvloer ligt dan in schaduw. Kijken of de Lumen-terugkaatsing tot in de kamers komt
+(`r.Lumen.ScreenProbeGather` / kamer-distance-fields) i.p.v. alles op te halen. (3) L7: camera met vrije horizon (vanaf
+een helling, de serai ligt in een dal) om de horizon te meten. (4) L4a: leemmateriaal 5-10 % minder verzadigd
+(muren-onderwerp, overleggen).

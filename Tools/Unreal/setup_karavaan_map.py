@@ -28,6 +28,7 @@ GRID = "/Game/Exoworld/Shared/Debug/Materials/M_Debug_Grid"
 CUBE = "/Engine/BasicShapes/Cube.Cube"
 TAG = "EWKaravaanBlok"
 KAARTTAGS = ("EWLatitude=34", "EWDawnMist=0", "EWDust=0.03", "EWNightCool=2", "EWNightEV=0.8")   # koude heldere nachten (2026-12-03)
+# lichttags (EWLocalExposureShadow, EWTwilightSaturation) zet setup_karavaan_licht.py; draai dat na een --rebuild
 DUST_COLOR = (0.62, 0.50, 0.36)                     # warme stofkleur van de mist (standaard blauwig)
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
