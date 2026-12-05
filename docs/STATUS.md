@@ -1,10 +1,20 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-12-03
+**Laatst bijgewerkt:** 2026-12-05
 **Nu:** blok 1 (kerk) klaar op twee wachtpunten na (kerkkleding later met alle NPC's, V7; hints die het verhaal nodig
 hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse punten:
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-12-05 — muren v16 gestopt, paarden v11-v19
+- **Paarden (speeltest D):** echt groom-haar (Alembic uit `paard_haar.py`, plugin AlembicHairImporter), simulatie, staartzwiep
+  en hoofdschudden (`paard_anim.py`), halster strak (`halster.py`), vacht als Substrate-slab zonder glansvlek, zwarte benen bij
+  bruin, ezel grijsbruin met touwstaart + kwast. Nieuw C++: `UEWGroomLODSubsystem` (sim < 3-8 m, minder haren op afstand).
+  Haarvoxels licht (`DefaultEngine.ini`). Kamp ~92 fps, 1% low ~80. Regisseur 6 -> 9 -> 13 -> 13/22: geparkeerd na v19
+  (open lijst in `docs/lookdev/paard_versies/README.md`). Groom-crash: Content Browser niet op de groommap laten staan.
+- **Meetscript:** `Run-PerfBaseline.ps1` warmt nu langer op (6000/3500 frames), anders valt de camerasprong in de meting.
+- **Video 2026-12-05:** `Saved/Social/2026-12-05/` (echt haar voor paarden en ezels).
+- **Volgende:** lichtstudie (schaduwzijde, muren).
 
 ## Nieuw 2026-12-04 (avond) — nieuwe werkwijze, bewoners v15
 - **Werkwijze** (gebruiker): moodboard + rubric vooraf, strenge regisseur (`ew-regisseur`) achteraf, munten/winkel

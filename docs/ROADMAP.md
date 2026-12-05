@@ -31,6 +31,10 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 > (elke ronde vaste foto's, grootste zwakte verbeteren, vergelijken met de vorige) in plaats van veel dingen half.
 > **Paard: tien versies klaar (2026-12-03)**, zie `docs/lookdev/paard_versies/README.md` en `v01_v10.jpg`. Volgende
 > onderwerp: V17 (gebruiker); zonder antwoord het advies **A, de karavanserai**.
+> **Paarden ronde 2 (speeltest D, 2026-12-05): v11-v19 met moodboard en regisseur** — echt groom-haar (manen, staart,
+> ezelkwast) met simulatie en LOD op afstand, vacht zonder plastic glans, hoofden en halster, staartzwiep. Regisseur:
+> 6/18 -> 9 -> 13 -> 13/22 (niet af, plateau); **geparkeerd na v19** met "Open na v19" in `docs/lookdev/paard_versies/README.md`.
+> Volgende onderwerp: **lichtstudie** (schaduwzijde >= 70 % van de zon, muren; open punt van muren v16).
 1. **Een blok tegelijk**, van boven naar beneden. Een blok is klaar als alles onder "Klaar als" klopt.
 2. **Hattem houdt de nieuwe wereld niet meer tegen.** Kleine verbeteringen gaan naar "Verfijnen" in Details. De
    verfijnronde blijft **na elke 3-4 afgeronde punten** (afspraak 2026-11-23), maar met **hooguit 5 verbeteringen per
