@@ -29,3 +29,11 @@ Ezels delen alles. Kost weinig: 113 fps in het kamp.
 **Nog niet af (voor later):** staart en manen blijven kaarten (van heel dichtbij streperig; echt haar = Groom, duur);
 stappen: achterbenen buigen te weinig; geen draf/galop; bouwvarianten alleen via schaal; paard is een werkmodel tot de
 licentie bekend is (V15).
+
+### v11 in het spel (2026-12-05) — `v11_spel.jpg`
+Echte haren (groom-strengen) voor manen en staart aan alle paarden en ezels (14 GroomActors, `setup_paard_groom.py
+--plaats`); oude haarkaarten onzichtbaar. Vacht matter (Cloth-model; fuzz-hoeveelheid kan niet via Python in UE 5.8).
+Opgeloste fouten onderweg: plugin **AlembicHairImporter** stond uit (".abc onbekend"); `GroomBlueprintLibrary` heet in
+5.8 `GroomLibrary`; paarden niet gevonden door World Partition (eerst actors laden); materiaal kwam niet in de kaart
+zonder `modify()`; PreSkinnedPosition alleen via een VertexInterpolator (M_EW_Paard compileerde niet: grijs raster).
+Nog doen: prestaties meten (stat GPU, roverskamp), zwiepen van de staart en nabewegen bekijken, regisseur.

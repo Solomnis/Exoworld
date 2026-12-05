@@ -169,6 +169,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "AlembicHairImporter",
+			"Enabled": true
+		},
+		{
 			"Name": "LiveLink",
 			"Enabled": true
 		},

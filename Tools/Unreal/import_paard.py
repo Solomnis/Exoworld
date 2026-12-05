@@ -84,7 +84,11 @@ def vacht_v11(m, kleur, ruw):
     m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_CLOTH)
     pos = _expr(m, unreal.MaterialExpressionPreSkinnedPosition, -1100, 1300)
     z = _expr(m, unreal.MaterialExpressionComponentMask, -900, 1300, r=False, g=False, b=True, a=False)
-    mel.connect_material_expressions(pos, "", z, "")
+    # PreSkinnedPosition bestaat alleen in de vertex shader (2026-12-05: M_EW_Paard compileerde niet, grijs raster):
+    # via een VertexInterpolator naar de pixel shader
+    vi = _expr(m, unreal.MaterialExpressionVertexInterpolator, -1000, 1300)
+    mel.connect_material_expressions(pos, "", vi, "")
+    mel.connect_material_expressions(vi, "", z, "")
     sub = _expr(m, unreal.MaterialExpressionSubtract, -700, 1300)
     mel.connect_material_expressions(_param(m, "StofHoogte", 75.0, -900, 1400), "", sub, "A")
     mel.connect_material_expressions(z, "", sub, "B")
@@ -107,7 +111,12 @@ def vacht_v11(m, kleur, ruw):
     mel.connect_material_expressions(basis, "", fuzz, "A")
     mel.connect_material_expressions(_param(m, "FuzzHelderheid", 1.8, 150, 350), "", fuzz, "B")
     mel.connect_material_property(fuzz, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)     # Cloth: Fuzz Color
-    mel.connect_material_property(_param(m, "Fuzz", 0.6, 300, 400), "", unreal.MaterialProperty.MP_CUSTOM_DATA0)
+    # UE 5.8 Python kent MP_CUSTOM_DATA0 niet (2026-12-05): dan zonder Cloth-hoeveelheid; fuzz-kleur gaat via Subsurface Color
+    _mp = getattr(unreal.MaterialProperty, "MP_CUSTOM_DATA0", None)
+    if _mp is not None:
+        mel.connect_material_property(_param(m, "Fuzz", 0.6, 300, 400), "", _mp)
+    else:
+        unreal.log_warning("[EW] paard-import: MP_CUSTOM_DATA0 bestaat niet; Fuzz-hoeveelheid niet gekoppeld")
     return basis, ruwheid
 
 

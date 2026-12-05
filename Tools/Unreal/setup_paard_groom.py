@@ -98,7 +98,8 @@ def binding(dier, g, mesh, deel):
     path = f"{BASE}/{dier}/GB_{dier}_{deel}"
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
-    b = unreal.GroomBlueprintLibrary.create_new_groom_binding_asset_with_path(path, g, mesh, 100)
+    lib = getattr(unreal, "GroomBlueprintLibrary", None) or unreal.GroomLibrary   # UE 5.8: GroomLibrary
+    b = lib.create_new_groom_binding_asset_with_path(path, g, mesh, 100)
     if b:
         eal.save_loaded_asset(b)
     log(f"binding {path}: {'ok' if b else 'MISLUKT'}")
@@ -156,6 +157,15 @@ def materials():
 def plaats():
     """GroomActors aan de paarden/ezels in de open kaart. Vacht volgt uit het materiaal in vak 0 (MI_Paard_<vacht>)."""
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    # World Partition (2026-12-05: "0 grooms geplaatst"): eerst de paarden/ezels laden (zoals audit_props.py)
+    wpl = getattr(unreal, "WorldPartitionBlueprintLibrary", None)
+    if wpl:
+        try:
+            ds = [d for d in wpl.get_actor_descs() if str(d.get_editor_property("label")).startswith(("Rovers_Ros", "Ezel", "Groom_"))]
+            wpl.load_actors([d.guid for d in ds])
+            log(f"{len(ds)} actors geladen (World Partition)")
+        except Exception as e:  # noqa: BLE001
+            log(f"WP laden: {e}")
     inv = unreal.load_asset(f"{BASE}/Paard/M_EW_Onzichtbaar")
     oud = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith("Groom_")]
     eas.destroy_actors(oud)
@@ -192,6 +202,8 @@ def plaats():
                 pass
             n += 1
         if inv:
+            a.modify()                                     # 2026-12-05: zonder modify werd het niet opgeslagen (WP-actor)
+            smc.modify()
             smc.set_material(1, inv)                       # oude haarkaarten onzichtbaar (vak 1 'horse hair')
     log(f"{n} grooms geplaatst")
 
