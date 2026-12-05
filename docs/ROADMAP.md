@@ -235,8 +235,10 @@ leiden, bij minstens 30 fps. Quests zijn nog niet nodig.
 
 **Werkwijze vanaf 2026-12-04:** moodboard + rubric vooraf, regisseur (`ew-regisseur`) achteraf, munten en winkel:
 `werkwijze/WERKWIJZE.md`. Eerste toepassing: de bewoners (kleding) — **gestopt op v15** (2026-12-04, V19 optie B: 8
-beoordelingen, 3× een 2, vijf keer gelijk; open lijst in `docs/lookdev/bewoners_versies/README.md`). **Volgende:** de
-muren (speeltest B) met moodboard + rubric + regisseur.
+beoordelingen, 3× een 2, vijf keer gelijk; open lijst in `docs/lookdev/bewoners_versies/README.md`). Daarna de muren
+(speeltest B): **gestopt op v16** (2026-12-05: 2× een 2, begon op 0; open lijst in `docs/lookdev/muren_versies/README.md`).
+**Volgende:** paarden en ezels (speeltest D: echt haar, niet plastic) met moodboard + rubric + regisseur; daarna een
+lichtstudie (schaduwkant/helderheid, raakt muren en bewoners).
 
 **Speeltest 2026-12-03 (27 punten):** zie `docs/FEEDBACK_2026-12-03.md`. Volgorde: fouten (A) → kleding met
 stofsimulatie (F) → muren en texturen in tien versies (B) → paarden/ezel met echt haar (D) → natuur, water, vuurkorf

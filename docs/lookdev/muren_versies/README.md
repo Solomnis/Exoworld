@@ -119,3 +119,11 @@ De mesh is het niet meer. (2) MI_K_Kalksteen draagt nu platte stenen van 10-20 c
 en net donkerder dan de leem (#10), niet krijtwit. (3) Muur op 1 m in strijklicht: scheurtjes zichtbaar, geen
 gewatteerde rijen.
 | v16 | **vormen (techart)**: platte keien vlak in de leem in vakken tussen pijlertjes, doorlopende voetlijn, rustig onregelmatig reliëf, krimpscheurtjes, getrapte kantelen dicht op elkaar (Rayen #11); **materiaal**: leem minder oranje (verzadiging 0,32), keien donkerder en fijner; bewoner dichter bij de buitenmuur (`v16.jpg`, `v16_extra.jpg`) | regisseur |
+
+## Open na v16 (muren gestopt op 2026-12-05, zie `docs/moodboards/muren/OORDEEL_v16.md`)
+Score regisseur: 2× een 2 (opbouw, bogen), 10× een 1, geen 0 (begon op v06 met 0× een 2 en 3× een 0).
+Nog open: vlakken/banen in toren, hofmuur, cam 3 en 5 (eerst Base Color / Lighting Only bekijken); liggende bultrijen op
+25 m; muur 15-25 % te donker (licht of belichting, de tint klopt); keien en voet grijswit → grijs-beige; krimpscheurtjes
+zichtbaar maken; regensporen; kantelen met ronde kop en smalle tussenruimte (Rayen #11); bewijs: figuur tegen de muur over
+de hele hoogte, doorkijk muurdikte, deur op 2 m. **Schaduwkant (M9) en helderheid: aparte lichtstudie** (badhuis ~59 % van
+de zon; Kharanaq ≈ 100 %; meer indirect licht in de nabewerking gaf geen verschil).
