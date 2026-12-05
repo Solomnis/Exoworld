@@ -65,3 +65,31 @@ Haar kost nu ~1,1-1,3 ms GPU (budget 1,5). Vastgelegd in `Config/DefaultEngine.i
 Beeld: haar leest van dichtbij nog als haar; schaduw via Deep Shadow blijft. Zonder voxels mist het haar zelfschaduw
 voor hemel-/omgevingslicht: de rand van een staart in tegenlicht kan een lichte strook geven (verfijnpunt; eventueel
 de lichte voxelvariant voor een "Hoog"-profiel, ~+1 ms).
+
+### v13 vacht (2026-12-05) — `v13_vacht.jpg` (oordeel v12: P1, P2, P7)
+Camera's: kamp `ew.Cam -16380 16992 1576 -28 -90`; zwart kruis `-16277 16817 1500 -25 -84 50`; zwart flank
+`-16369 16567 1430 -5 27 50`; bruin flank `-16528 16422 1420 -6 36 60` (benen: z 1330, pitch -8); vos `-15865 16789 1420 -6 -159 60`.
+- **Eigen Substrate Slab** in `M_EW_Paard` (`import_paard.py`, `vacht_v13`; was Cloth-legacy): F0 0,03, F90 0,5,
+  ruwheid 0,56-0,9, **anisotrope glans** (0,35) met de raaklijn langs de haarrichting, fuzz 0,45 voor de zachte glans.
+  **De ronde witte glansvlek op het kruis van het zwarte paard is weg** (oorzaak: ruwheid ~0,47 isotroop).
+- **Haarkorrel langs de haarrichting**: nieuwe tegeltextuur `T_Paard_Haarkorrel` (`Tools/Textures/paard_korrel.py`,
+  14.000 haartjes langs V + grove ruis), drievoudig geprojecteerd op de rustpositie (PreSkinnedPosition/-Normal via
+  VertexInterpolators, Custom-HLSL) met vaste richting per vlak: lijf naar achteren/omlaag, benen omlaag, hoofd naar de
+  neus, rug naar achteren. Geeft normaalverstoring dwars op het haar, kleur- en ruwheidsvariatie per haartje en de
+  raaklijn voor de anisotropie. Op het kruis zijn de haarlijnen nu te zien.
+- Gebakken normal map 2 mips vager + sterkte 0,6: de fijne klonten van de multires ("gehamerd metaal") zijn minder.
+- **Kleur**: vos (102,60,44) en bruin (98,60,42) minder verzadigd (`paard_vachten.py`, was 132,66,38 en 112,60,34);
+  zones in het materiaal (rustpositie): zwarte punten op de benen (`Punten`, bruin 0,9 tot 55 cm), lichtere onderbuik
+  (`BuikLicht`), donkerdere rug (`RugDonker`); per vacht in `VACHT_PARAMS`. Valk (5e paard) iets minder rood via `Kleur`.
+- **Stof**: onderbenen tot `StofHoogte` 70 cm en onderbuik (`BuikStof`), ongelijk via ruis, kleur zand (`StofKleur`),
+  maakt ook ruwer. Zichtbaar op de onderbenen; donkere punten blijven erdoor zichtbaar.
+- Alleen het materiaal opnieuw: `py Tools/Unreal/import_paard.py --vacht` (mesh, grooms en plaatsing blijven; materiaal en
+  instanties worden hergebruikt i.p.v. verwijderd, zodat de kaart ernaar blijft wijzen).
+
+Eigen score: P1 1 (haarlijnen op het kruis zichtbaar, op de flank vooral spikkels), P2 1-2 (geen vlek meer; zachte
+glans, maar zwart paard leest grijzig), P7 1-2 (bruin gedempt met zwarte benen en stof; vos in de zon nog oranjerood).
+Open: (1) bovenlijn van het zwarte paard in scherend zonlicht klonterig wit (vorm/normal map, niet de glans: F90 en
+normaalsterkte veranderden het niet); (2) zwart paard grijzig in de zon; (3) korrel op de flank leest als spikkels i.p.v.
+strepen (fijner/langer haar of anisotropie sterker nodig); (4) ezel niet in beeld gecontroleerd (deelt het materiaal,
+eigen parameters `BeenZ` 73, `KopY` 92); (5) tussentijdse compileerfouten in het log tijdens het bouwen van de nodes
+(eindresultaat compileert); (6) prestaties niet opnieuw gemeten (5 texture-samples + 4 Custom-nodes extra per pixel).

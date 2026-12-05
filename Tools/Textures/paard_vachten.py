@@ -13,8 +13,10 @@ from pathlib import Path
 DIR = Path(__file__).resolve().parents[2] / "Art/Textures/Era1500/Animals/Paard"
 # naam: (romp sRGB, aftekening sRGB, haar lineair (manen/staart), vlekken) ❓ kleuren naar foto's nakijken
 VACHTEN = {
-    "Vos":      ((132, 66, 38), (112, 54, 30), (0.10, 0.04, 0.017), False),     # vos: roodbruin, ook de benen
-    "Bruin":    ((112, 60, 34), (34, 25, 20), (0.018, 0.013, 0.011), False),    # bruin: zwarte benen, manen en staart
+    # v13 (oordeel v12 "vos te fel oranje"): vos en bruin minder verzadigd (was 132,66,38 en 112,60,34); donkere
+    # punten, lichtere buik en donkerdere rug komen uit het materiaal (vacht_v13, zones in rustpositie)
+    "Vos":      ((102, 60, 44), (88, 50, 36), (0.10, 0.04, 0.017), False),     # vos: roodbruin, ook de benen
+    "Bruin":    ((98, 60, 42), (28, 22, 19), (0.018, 0.013, 0.011), False),     # bruin: zwarte benen, manen en staart
     "Zwart":    ((34, 28, 26), (22, 19, 18), (0.010, 0.009, 0.009), False),
     "Schimmel": ((196, 192, 184), (120, 116, 110), (0.45, 0.43, 0.40), True),  # schimmel: lichtgrijs met appels
     "Ezel":     ((118, 106, 96), (84, 76, 70), (0.045, 0.04, 0.036), False),   # ezel (ezel_spel.py): grijsbruin
