@@ -283,26 +283,30 @@ def tail(arm, bvh, paard, z_ground, kwast=False):
     elif kwast:
         # v14: kwast van lange, donkere haren aan het onderste derde van de staart (ref #6), tot ongeveer de hak
         for c in range(70):
-            t = rnd.uniform(0.36, 0.54)
-            groot, rad, d = radial_root(t, 0.012)
-            z_end = rnd.triangular(0.36, 0.52, 0.44)                          # rafelige punt, rond de hak
+            # v19 (oordeel v18: "staart vol als paardenstaart"): kwast alleen aan het onderste derde (t 0,45-0,6),
+            # smaller uitwaaieren, punt tot net boven de hak
+            t = rnd.uniform(0.45, 0.6)
+            groot, rad, d = radial_root(t, 0.01)
+            z_end = rnd.triangular(0.3, 0.46, 0.38)                           # rafelige punt, rond de hak
             L = max(0.08, (groot.z - z_end) * 1.05)
-            fan = rnd.uniform(0.1, 0.35)                                      # kwast waaiert uit (borstel, breder dan het touw)
+            fan = rnd.uniform(0.04, 0.18)                                     # kwast waaiert iets uit
             guide = grow(bvh, groot, d + rad * 0.6, L, 14, grav=1.6, side=Vector((rad.x * fan, rad.y * fan * 0.5, 0)), off=0.004)
             klont = rnd.uniform(0.35, 0.75)
-            for _ in range(int(rnd.uniform(35, 60))):
-                root, _, _ = radial_root(min(0.56, max(0.33, t + rnd.gauss(0, 0.03))), 0.018 * rnd.uniform(0.5, 1.0))
+            for _ in range(int(rnd.uniform(25, 45))):
+                root, _, _ = radial_root(min(0.62, max(0.44, t + rnd.gauss(0, 0.03))), 0.012 * rnd.uniform(0.5, 1.0))
                 curves.append(hairs_from_guide(bvh, guide, root, groot, klont, frac_rafelig(), 0.02, 14))
     else:
         # v14: staart van een ezel = korte, vachtkleurige haren rond een touw, dik bij de wortel (als bij een koe),
         # tot ongeveer de hak; de kwast is een eigen groom (GR_Ezel_Kwast, donker)
-        for _ in range(5200):
-            t = rnd.uniform(0.03, 0.55)
-            r = 0.016 - 0.005 * t / 0.55                                       # dun bij de wortel: geen ring/prop
+        # v19: dun touw (oordeel v18: "vol als paardenstaart"): kortere haren (1,2-2,8 cm) die plat langs de staart liggen,
+        # minder haren; het touw is zo ~4-5 cm dik i.p.v. ~13 cm
+        for _ in range(4200):
+            t = rnd.uniform(0.03, 0.6)
+            r = 0.012 - 0.004 * t / 0.6                                        # dun bij de wortel: geen ring/prop
             root, rad, d = radial_root(t, r)
-            L = rnd.uniform(0.025, 0.05)
-            jit = Vector((rnd.gauss(0, 0.12), rnd.gauss(0, 0.12), rnd.gauss(0, 0.12)))
-            curves.append(grow(bvh, root, d + rad * 0.35 + jit, L, 5, grav=0.25, off=0.002))
+            L = rnd.uniform(0.012, 0.028)
+            jit = Vector((rnd.gauss(0, 0.08), rnd.gauss(0, 0.08), rnd.gauss(0, 0.08)))
+            curves.append(grow(bvh, root, d + rad * 0.15 + jit, L, 5, grav=0.25, off=0.002))
         # het stompje van de staartwortel in het model (een bolle kap) ook met korte haren bedekken, plat naar beneden
         for _ in range(1400):
             t = rnd.uniform(0.0, 0.09)

@@ -86,7 +86,7 @@ SIM = {"Staart": (0.06, 0.004, 0.02, 0.6, 0.15),     # lang en zwaar: zwiept na,
 
 # v16: haarbreedte (cm). v14 had (zonder het te weten) de standaard 0,01; v15 voor het eerst 0,03-0,05 -> staarten lazen
 # vol en grijs ("pruik"). Ref #1/#2: losse, fijne haren, doorschijnend aan de punten -> dunner.
-BREEDTE = {"Manen": 0.018, "Staart": 0.02, "Kwast": 0.022, ("Ezel", "Staart"): 0.03}
+BREEDTE = {"Manen": 0.018, "Staart": 0.02, "Kwast": 0.022, ("Ezel", "Staart"): 0.02}   # v19: ezeltouw dunner
 # v16 (prestaties: 1% low 58 met simulatie, 81 zonder): LOD's met schermgrootte. LOD1/2 zonder simulatie en met minder
 # haren. Schermgrootte = 2 x 0,89 x straal / afstand (fov 90); de groepsgrens is ongeveer het hele dier (straal ~1,3 m):
 # eerste poging 0,3/0,12 hield het kamp (6 m, ~0,39) op LOD0 (GPU 9,8 ms; met r.HairStrands.MinLOD 1: 8,2 ms).
@@ -210,7 +210,8 @@ def binding(dier, g, mesh, deel):
 # kwam van de spiegeling (R-lob: hemel en zon op elke haar, zonder zelfschaduw) en van het ontbreken van voxels. Per
 # vacht: (Spiegeling, Ruwheid). Donkere vachten weinig spiegeling, iets gladder (smallere glanslijn i.p.v. grijze waas).
 # v18: optioneel een eigen Kleur (Vos: oordeel v17 "staart oranjeblond" -> donkerder roodbruin, was 0,10/0,04/0,017)
-STRAND = {"Bruin": (0.1, 0.38), "Zwart": (0.07, 0.35), "Ezel": (0.12, 0.45), "Vos": (0.18, 0.42, (0.05, 0.02, 0.009)),
+# v19 (oordeel v18: "korte wortelharen zilvergrijs"): nog minder spiegeling bij bruin/zwart; vos minder oranje
+STRAND = {"Bruin": (0.05, 0.42), "Zwart": (0.045, 0.4), "Ezel": (0.12, 0.45), "Vos": (0.1, 0.45, (0.035, 0.016, 0.009)),
           "Schimmel": (0.3, 0.45), "EzelVacht": (0.1, 0.7)}
 
 

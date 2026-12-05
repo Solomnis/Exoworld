@@ -259,11 +259,11 @@ def vacht_v13(m, kleur, ruw_tex, normaal, korrel):
         "OorPunt": P("OorPunt", 0.6, -1700, 1150),
         "PuntKleur": P("PuntKleur", (0.025, 0.02, 0.017), -1300, 200), "Punten": P("Punten", 0.0, -1300, 250),
         "BuikLicht": P("BuikLicht", 1.3, -1300, 300), "RugDonker": P("RugDonker", 0.15, -1300, 350),
-        "Korrel": P("Korrel", 0.18, -1300, 400), "StofKleur": P("StofKleur", (0.305, 0.216, 0.138), -1300, 450),
+        "Korrel": P("Korrel", 0.08, -1300, 400), "StofKleur": P("StofKleur", (0.305, 0.216, 0.138), -1300, 450),   # v19: korrel 0,18 -> 0,08 (oordeel v18: spikkels/korrelige vlekken)
         "Stof": stof}, out=unreal.CustomMaterialOutputType.CMOT_FLOAT3, desc="vachtkleur")
     rw = _custom(m, -1000, 600, HLSL_RUWHEID, {
         "R": (ruw_tex, "R"), "Z": (z, ""), "H": (kh, ""), "Stof": stof,
-        "RuwBasis": P("RuwBasis", 0.56, -1300, 650), "RuwBereik": P("RuwBereik", 0.34, -1300, 700)},
+        "RuwBasis": P("RuwBasis", 0.56, -1300, 650), "RuwBereik": P("RuwBereik", 0.15, -1300, 700)},   # v19: was 0,34 -> vlekkerige glans (ruwheidstextuur)
         out=unreal.CustomMaterialOutputType.CMOT_FLOAT1, desc="ruwheid")
     # normaal: korrelverstoring (lokaal) en haarrichting naar raakruimte
     tp = _expr(m, unreal.MaterialExpressionTransform, -1200, 1300,
@@ -479,9 +479,12 @@ VACHT_PARAMS = {
     "Valk": {"Punten": 0.7, "PuntHoogte": 50.0, "BuikLicht": 1.3, "RugDonker": 0.15, "Kleur": (0.82, 0.9, 1.0)},
     # v17 (oordeel v16 P7: "bruin nog oranje, zwart grijsbruin, geen stof te zien"): bruin minder rood (Kleur), zwart
     # donkerder en minder fuzz (de fuzz-laag maakte het grijs), meer stof op onderbenen en buik
-    "Bruin": {"Punten": 0.9, "PuntHoogte": 55.0, "BuikLicht": 1.4, "RugDonker": 0.25, "Kleur": (0.7, 0.78, 0.9),   # v18: minder rood
-              "Stof": 0.6, "StofHoogte": 75.0, "BuikStof": 0.8},
-    "Vos": {"Punten": 0.0, "BuikLicht": 1.35, "RugDonker": 0.18, "Stof": 0.55, "BuikStof": 0.8},
+    # v19 (oordeel v18: "bruin paard heeft bruine i.p.v. zwarte benen"): het stof (v17: 0,6 tot 75 cm) bedekte de zwarte
+    # punten -> stof lager en minder, punten sterker en hoger
+    "Bruin": {"Punten": 1.0, "PuntHoogte": 60.0, "BuikLicht": 1.4, "RugDonker": 0.25, "Kleur": (0.7, 0.78, 0.9),   # v18: minder rood
+              "Stof": 0.35, "StofHoogte": 38.0, "BuikStof": 0.5},
+    # v19: vos minder oranje ("fel oranjerood")
+    "Vos": {"Punten": 0.0, "BuikLicht": 1.35, "RugDonker": 0.18, "Stof": 0.45, "BuikStof": 0.6, "Kleur": (0.78, 0.82, 0.92)},
     "Zwart": {"Punten": 0.0, "BuikLicht": 1.15, "RugDonker": 0.1, "Kleur": (0.55, 0.55, 0.58), "Fuzz": 0.2,
               "FuzzHelderheid": 0.6, "Stof": 0.6, "StofHoogte": 75.0, "BuikStof": 0.8},
     "Schimmel": {"Punten": 0.35, "PuntHoogte": 40.0, "PuntKleur": (0.18, 0.17, 0.16), "BuikLicht": 1.0,

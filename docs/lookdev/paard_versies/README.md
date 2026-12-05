@@ -313,3 +313,44 @@ Eigen score: P4 2- (ruwe wortel, uitwaaierend, rafelige punt; korte haren lichte
 (bruin, vos en ezel van opzij; zwart niet vrij), P9 2 (kamp 92/83, ezel 97/80). Open: (1) zwart paard van opzij alleen
 door de opstelling te wijzigen (`setup_karavaan_map.py` `spots`), (2) korte wortelharen iets donkerder/minder glans,
 (3) ezel 1% low precies 80 (ruis 79-85 tussen metingen).
+
+### v19 laatste ronde paarden: kleur, blokjes, ezeltouw, zijfoto's (2026-12-05) — `v19.jpg`
+(oordeel v18: 13/22, "plateau"; prioriteit 1: vacht en kleur). `v19.jpg` (1600 breed, harde zon): boven bruin van opzij op
+3,2 m ooghoogte (`ew.Cam -16649 16333 1440 -3 36 62`; verder weg staat de tent ertussen), zwart schuin van boven
+(`-16048 16730 1800 -50 -153 70`, het zwarte paard staat tussen bruin en vos), ezel van opzij op 5,5 m ooghoogte
+(`3102 3498 4533 -2 -85 50`); midden kamp, zwart + vos van boven (`-16404 16548 1800 -50 27 70`), ezelstaart
+(`3328 3063 4440 -8 -135 55`); onder ezelkop, vos-kop, staartpunt bruin op ~1 m (`-16508 16683 1340 -5 -54 50`).
+- **Bruin zonder zwarte benen**: de punten (`Punten`) stonden er wel, maar het stof van v17 (`Stof` 0,6 tot 75 cm) lag
+  er in het materiaal ná de punten overheen. Nu bruin: `Punten` 1,0 tot 60 cm, `Stof` 0,35 tot 38 cm, `BuikStof` 0,5. In de
+  zijfoto en het kamp zijn de onderbenen donker.
+- **Vlekken/blokjes in de vacht**: vlekkerige glans kwam van de ruwheidstextuur (`RuwBereik` 0,34 -> 0,15) en spikkels van
+  de korrelkleur (`Korrel` 0,18 -> 0,08); beide standaardwaarden in `M_EW_Paard`.
+- **Grijze blokjes in de zwarte staart**: voxelschaduw met 1 cm voxels (getest met cvars: 0,5 cm, paginapool 8, jitter,
+  dichtheid, voxels uit). Nu `VoxelWorldSize 0.5` (`Config/DefaultEngine.ini`); geen meetbare GPU-kosten (kamp 9,7 ms).
+- **Korte wortelharen zilver**: minder spiegeling voor bruin/zwart (`STRAND` 0,05/0,045, ruwheid 0,42/0,4).
+- **Vos minder oranje**: vacht `Kleur` 0,78/0,82/0,92, staart `Kleur` 0,035/0,016/0,009, spiegeling 0,1.
+- **Ezelstaart = touw + kwast** (`paard_haar.py`): touw van 4.200 korte haren (1,2-2,8 cm, plat langs de staart, dunner:
+  ~4-5 cm dik i.p.v. ~13), haarbreedte 0,02; kwast alleen aan het onderste derde (wortels t 0,45-0,6, 2.440 haren, smal),
+  met simulatie. Groom opnieuw geïmporteerd met de veilige volgorde (browser weg, importeren+opslaan, nieuwe sessie,
+  instellingen, wachten, opslaan): geen crash.
+
+Meting (nieuwe standaard 6000/3500 frames, 1600x900): kamp **92 fps / 1% low 79** (GPU 9,7 ms; v18 92/83, binnen de ruis
+79-85), ezel **99 / 86** (GPU 8,1 ms). Rapporten `docs/perf/2026-12-05_1200_L_Karavaan_Gebied1_DoelPC.md` en `..._1202_...`.
+
+#### Open na v19 (geparkeerd, uit OORDEEL_v18 en eigen controle)
+1. **Vacht (P1/P2)**: haarrichting volgt het lijf niet (strepen lopen overal recht omlaag); van 3-5 m gladde huid; brede
+   ronde glansvlek op de rug van het zwarte paard; vos glanst glad. Mogelijke route: haarrichting als vectorveld in de
+   rustpositie (gebakken in Blender) i.p.v. drie vaste projectierichtingen.
+2. **Manen (P3)**: plukken als zachte vegen, allemaal even lang -> ongelijke lengtes en punten in `paard_haar.py` `mane()`.
+3. **Staart (P4)**: korte wortelharen in de zon nog iets licht; zwarte staart zwiept als één blok (simulatie, meer
+   gidsen of andere buigstijfheid).
+4. **Beweging (P5)**: geen lopen of grazen in een clip; paarden staan stil aan de paal (geen loopanimatie in de wereld).
+5. **Ezel (P6)**: kop te klein en paardachtig, gespierd kruis, gladde vacht (moet wollig/dof) — `ezel_spel.py` (kop,
+   oren, kruis) en een eigen ezel-korrel/fuzz.
+6. **Kleur (P7)**: bruin in de zon nog roodbruin; vos nog vrij rood.
+7. **Lijf (P10)**: zwart paard nooit vrij van opzij (staat tussen bruin en vos): opstelling in `setup_karavaan_map.py`
+   `spots` aanpassen; bruin alleen op 3,2 m (tent).
+8. **Hoofd (P11)**: oog nat met wimpers, neusgat als vorm in de mesh, oorhaar als groom.
+9. **Tuig (P8)**: ringen/gespen.
+10. **Prestaties (P9)**: kamp 1% low 79-83 (marge klein); opties: staartsimulatie tot 6 m i.p.v. 8, voxels alleen bij
+    LOD0, gecookte build meten.
