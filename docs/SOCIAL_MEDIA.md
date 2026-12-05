@@ -90,6 +90,9 @@ uitlegpagina zelf was niet leesbaar ⚠️. Ook zonder plicht zijn we er open ov
   een rij, camera naar Ahmeds tulband, bewoners draaien om en lopen naar de camera; opgenomen met `ew.Opstellen`).
   `Saved/Social/2026-12-04/exoworld_2026-12-04.mp4` + `bijschrift.txt`. Zin 3 had "forcing EOS": **eerst luisteren**.
   Png's meteen weg; losse clips 2026-12-05 weg.
+- **Video 2026-12-05 "Echt haar voor paarden en ezels"** (9 s, Chatterbox, 2 bewegende clips: camera glijdt langs de paarden
+  in het kamp, camera draait om de ezel bij de poort). `Saved/Social/2026-12-05/exoworld_2026-12-05.mp4` + `bijschrift.txt`.
+  Zin 2 is snel (0,28 s/woord): **eerst luisteren**. Png's meteen weg; losse clips van 12-04 weg (eindvideo bewaard).
 
 ## Bronnen
 1. TikTok-voorwaarden EER/VK/Zwitserland (juli 2026): https://www.tiktok.com/legal/page/eea/terms-of-service/en
