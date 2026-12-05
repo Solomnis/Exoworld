@@ -139,3 +139,50 @@ Eigen score: P6 1-2 (grijsbruin met aalstreep, touwstaart met donkere kwast; kru
 Open: (1) het staartstompje van het model steekt bij de ezel als een bolle kap uit (mesh, `ezel_spel.py`); (2) losse
 paardenharen glinsteren wit zonder zelfschaduw (voxels uit); (3) haarkleur in het Hair-model is sterk niet-lineair
 (0,06 = lichtgrijs in de zon), vos-staart leest grijsbruin i.p.v. rood; (4) ezelbenen zonder zebrastrepen/donkere ringen.
+
+### v15 beweging, hoofden en halster (2026-12-05) — `v15.jpg`, `v15_beweging.mp4`, `v15_beweging_contact.jpg`
+(oordeel v14: P5 0, P11 0, P8 1). `v15.jpg` boven: ezelkop opzij en schuin (~1,8 m), staarten midden in een zwiep;
+onder: paardenkoppen (bruin, vos), staarten. Camera's: staarten `ew.Cam -16700 16650 1420 -8 0 50`; ezelkop opzij
+`3010 3128 4515 -3 -85 45`, schuin `2899 3076 4530 -3 -45 45`; paardenkop bruin `-16127 16354 1490 -3 171 45`,
+vos `-16451 16276 1485 -3 36 45`.
+- **Waarom de staarten stilhingen (P5)**, drie oorzaken:
+  1. *Simulatie stond nooit aan.* `setup_paard_groom.py` paste kopieën van de structs aan (`for p in phys:`), dus
+     `EnableSimulation` bleef False (en de haarbreedte werd ook nooit gezet). Nu per index terugschrijven; simulatie aan
+     voor manen, staart en kwast, met buigstijfheid/demping/zwaartekrachtvoorbelasting per deel (`SIM`).
+  2. *Staartzwiep draaide om de verkeerde as.* De staartbotten hangen bijna loodrecht; `paard_anim.py` draaide om
+     wereld-Z, wat alleen een draaiing om het bot zelf geeft. Nu om wereld-Y (opzij) en X (wortel tilt).
+  3. *Te weinig leven in de lussen.* `AS_*_Staan` en `AS_*_Grazen` nu 12 s, elk beeld gesleuteld: vijf vliegenzwiepen
+     (wortel eerst, punt 0,12 s per bot later, wisselende kant/sterkte), hoofdschudden (rollen + opzij, 3,5 Hz,
+     uitdempend), oren die af en toe snel naar achteren flikken; Staan snuffelt 4,5 s met de hals omlaag; Grazen tilt
+     tussendoor het hoofd op, kijkt rond, schudt en graast weer. Zelfde script voor ezels.
+  Bewijs: 10 s met vaste camera; bewegende pixels (verschil > 25) 51 % van het beeld (v14: 18 %), staarten zwiepen en
+  waaieren uit en zwaaien na. Manen volgen hoofd en hals (simulatie aan); in de clip vooral staarten.
+- **Crash**: gidstype Imported -> Generated zetten (+ dichtheid) liet de editor 2x crashen (assert `DataFlags_HasData`
+  in `GroomResources.cpp`). Gidsen blijven nu Imported (Unreal maakt ze zelf als de abc er geen heeft); instellingen en
+  bindings in twee aparte aanroepen (`--instellingen`, daarna `--binding --plaats`).
+- **Halster (P8)**: nieuw `Tools/Blender/animals/halster.py`: riemen over de huid (BVH) i.p.v. ringen loodrecht op de
+  hoofdas met rechte wangriemen die door de wang staken: kopstuk achter de oren naar de keel, neusband rond de snuit
+  (ezel 72 %, paard 62 % van oog naar neus), wangriemen van het kopstuk (9 cm onder het oog) naar de neusband, 2,4 cm
+  breed. Kleinste afstand wangriem-oog: ezel 18,8 cm, paard 21,9 cm. `ezel_spel.py` en `paard_spel.py` roepen het aan.
+- **Hoofden (P11)**, in `M_EW_Paard` (`HLSL_KLEUR`, rustpositie, cm; paard = standaard, ezel in `VACHT_PARAMS`):
+  donkere rand om het oog (`OogRandR`, `RandKleur`), neusgaten (`NeusPos`, `NeusR`) en mondlijn (`MondA/B`) donker,
+  kale donkere huid van snuit en lippen (`SnuitHuid`, `HuidKleur`), oor binnen licht met korrel en donkere punt (`OorA/B`,
+  `OorR`, `OorBinnen`, `OorPunt`). Posities gemeten in Blender (botten + holle punten van de snuit). Ezel: lichte
+  oogring zacht en breder (was een harde ring, "schietschijf"), lichte snoet minder fel (`LichtZone` 0,17).
+- **Aalstreep ezel**: smaller en scherper (`AalBreedte` 2,2, harde rand), volle sterkte.
+- Opnieuw maken: `blender -b Art/Blender/Era1500/Animals/Paard_spel.blend -P Tools/Blender/animals/paard_anim.py` (en
+  `Ezel_spel.blend ... -- --dier Ezel`); `blender -b <Paard|Ezel>_spel.blend -P Tools/Blender/animals/halster.py --
+  --fbx Art/Export/Era1500/Animals/SK_<Paard|Ezel>.fbx`; in de editor `import_paard.py --anim` (+ `--anim --ezel`),
+  `import_paard.py --mesh`, `import_paard.py --ezel`, `import_paard.py --vacht`, `setup_paard_groom.py --instellingen`,
+  (nieuwe editorsessie of na het bouwen) met de kaart geladen `setup_paard_groom.py --binding --plaats`, opslaan.
+
+Meting (`docs/perf/2026-12-05_0849_L_Karavaan_Gebied1_DoelPC.md`, kamp, 1600x900): **88 fps gem., 1% low 58**, GPU
+8,7 ms (v14 8,0), renderthread 10,6 ms (begrenzer, v14 9,5), 1,1 % frames boven 16,7 ms, VRAM piek 4,3 GB. De
+simulatie kost ~0,7 ms GPU en ~1 ms renderthread; 1% low net onder 60.
+
+Eigen score: P5 1-2 (staarten zwiepen zichtbaar en zwaaien na; manen niet apart in een clip bewezen), P11 1 (oog, rand,
+neusgaten, mondlijn, oorbinnenkant zichtbaar; geen echt oorhaar of wimpers als strengen, snoet ezel nog vrij licht), P8 2
+(halster ligt op de huid, van het oog af). Open: (1) staartwortel-kap ezel/paard niet aangepakt (stompje in de mesh is
+klein; de bol in v14 komt waarschijnlijk van de korte haren op de wortel); (2) staart zwiept zonder botsing door de
+achterbenen (geen physics asset op de groom); (3) 1% low < 60: simulatie per LOD uitzetten op afstand; (4) haarbreedte
+wordt nu wel gezet (0,03-0,05 cm): staarten lezen voller/grijzer, controleren tegen v14; (5) oorhaar als groom.

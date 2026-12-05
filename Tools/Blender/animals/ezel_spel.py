@@ -166,6 +166,11 @@ def main():
     body.name = "SK_Ezel"
     ezel_haar(arm, body)
     licht_masker(arm, body)
+    # v15: halster opnieuw op de ezelkop (de paardenhalster liep na het vervormen over het oog), zie halster.py
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import halster
+    halster.maak_halster(arm, body)
     bpy.context.view_layer.update()
     d = body.dimensions
     log(f"schaal {s:.3f}, maat {d.x:.2f} x {d.y:.2f} x {d.z:.2f} m")

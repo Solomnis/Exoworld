@@ -436,6 +436,11 @@ def main():
     body.matrix_basis.identity()
     bpy.context.view_layer.update()
     halster(arm, body)
+    # v15: halster over de huid (kopstuk, neusband, wangriemen onder het oog langs) i.p.v. de v05-ringen; halster.py
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import halster as _halster
+    _halster.maak_halster(arm, body)
     staartbotten(arm, body)
     dims = body.dimensions
     log(f"maat na schalen: {dims.x:.2f} x {dims.y:.2f} x {dims.z:.2f} m, {len(body.data.vertices)} punten")

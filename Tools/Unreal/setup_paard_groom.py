@@ -11,8 +11,9 @@ en hangt met --plaats in de geladen kaart aan elke Rovers_Ros*/Ezel*-actor twee 
 het kaartenvak onzichtbaar. De haarkaarten blijven in de mesh: de staartharen binden aan de kaartenkern, die aan
 DEF-tail.001-004 hangt, zodat de groom het zwiepen volgt.
 
-  py "<repo>/Tools/Unreal/setup_paard_groom.py"            (assets)
-  py "<repo>/Tools/Unreal/setup_paard_groom.py" --plaats   (ook in de open kaart; daarna kaart opslaan)
+  py "<repo>/Tools/Unreal/setup_paard_groom.py"                    (1: import + instellingen)
+  py "<repo>/Tools/Unreal/setup_paard_groom.py" --instellingen      (1, v15: zonder herimport, alleen simulatie/gidsen)
+  py "<repo>/Tools/Unreal/setup_paard_groom.py" --binding --plaats  (2: bindings, en in de open kaart; kaart opslaan)
 Logregels: [EW] groom: ...
 """
 import sys
@@ -73,27 +74,63 @@ def import_groom(dier, deel):
     return g if isinstance(g, unreal.GroomAsset) else None
 
 
+# v15 (oordeel v14 P5 = 0, "staarten hangen stil"): de simulatie stond nooit aan. Oorzaak: `for p in phys:` geeft
+# kopieen van de structs; set_editor_property op die kopie kwam niet in de array (EnableSimulation bleef False, ook de
+# haarbreedte werd zo nooit gezet). Nu per index terugschrijven.
+# Per deel: (gidsdichtheid, buigstijfheid, demping, zwaartekrachtvoorbelasting, luchtweerstand)
+SIM = {"Staart": (0.06, 0.004, 0.02, 0.6, 0.15),     # lang en zwaar: zwiept na, hangt door
+       "Kwast": (0.08, 0.004, 0.02, 0.6, 0.15),
+       "Manen": (0.08, 0.03, 0.03, 0.9, 0.1)}        # kort en stug: vorm houden, wel nawippen bij hoofdschudden
+
+
 def groom_settings(g, deel, dier="Paard"):
-    """Breedte, natuurkunde en LOD per groep. Namen van de structs nakijken als er een log 'groom: ...' verschijnt."""
+    """Breedte, natuurkunde en gidsen per groep (structs per index terugschrijven, zie SIM)."""
     try:
         rend = g.get_editor_property("hair_groups_rendering")
-        for r in rend:
+        for i in range(len(rend)):
+            r = rend[i]
             geo = r.get_editor_property("geometry_settings")
             # cm; dikker dan echt (minder haren); v14: korte ezelstaarthaar iets dikker (moet een dicht touw vormen)
             setp(geo, "hair_width", 0.03 if deel == "Manen" else 0.05 if (dier, deel) == ("Ezel", "Staart") else 0.035)
             setp(geo, "hair_root_scale", 1.0)
             setp(geo, "hair_tip_scale", 0.25)
             setp(r, "geometry_settings", geo)
+            rend[i] = r
         setp(g, "hair_groups_rendering", rend)
     except Exception as e:  # noqa: BLE001
         log(f"rendering: {e}")
+    _, buig, demp, voorbel, lucht = SIM.get(deel, SIM["Staart"])
+    # gidsen NIET aanpassen (type of dichtheid): Imported -> Generated liet de editor crashen (assert DataFlags_HasData
+    # in GroomResources.cpp, 2x, v15). Zonder gidsen in de abc maakt Unreal ze zelf; simulatie aanzetten alleen gaat goed.
     try:
         phys = g.get_editor_property("hair_groups_physics")
-        for p in phys:
+        for i in range(len(phys)):
+            p = phys[i]
             sol = p.get_editor_property("solver_settings")
-            setp(sol, "enable_simulation", True)        # nabewegen (P5); uitzetten als het te duur blijkt
+            setp(sol, "enable_simulation", True)        # nabewegen (P5)
+            setp(sol, "gravity_preloading", voorbel)    # rustvorm houdt tegen de zwaartekracht in
             setp(p, "solver_settings", sol)
+            ext = p.get_editor_property("external_forces")
+            setp(ext, "air_drag", lucht)
+            setp(p, "external_forces", ext)
+            mc = p.get_editor_property("material_constraints")
+            bc = mc.get_editor_property("bend_constraint")
+            setp(bc, "bend_stiffness", buig)
+            setp(bc, "bend_damping", demp)
+            setp(mc, "bend_constraint", bc)
+            st = mc.get_editor_property("stretch_constraint")
+            setp(st, "stretch_damping", demp)
+            setp(mc, "stretch_constraint", st)
+            cc = mc.get_editor_property("collision_constraint")
+            setp(cc, "solve_collision", False)          # geen physics asset; haar-haar botsing kost alleen
+            setp(mc, "collision_constraint", cc)
+            setp(p, "material_constraints", mc)
+            phys[i] = p
         setp(g, "hair_groups_physics", phys)
+        ph = g.get_editor_property("hair_groups_physics")[0]
+        it = g.get_editor_property("hair_groups_interpolation")[0].get_editor_property("interpolation_settings")
+        log(f"{dier} {deel}: simulatie {ph.get_editor_property('solver_settings').get_editor_property('enable_simulation')}, "
+            f"gidsen {it.get_editor_property('guide_type')} {it.get_editor_property('hair_to_guide_density')}")
     except Exception as e:  # noqa: BLE001
         log(f"physics: {e}")
     eal.save_loaded_asset(g)
@@ -102,7 +139,12 @@ def groom_settings(g, deel, dier="Paard"):
 def binding(dier, g, mesh, deel):
     path = f"{BASE}/{dier}/GB_{dier}_{deel}"
     if eal.does_asset_exist(path):
-        eal.delete_asset(path)
+        # v15: verwijderen lukt niet als de kaart de binding gebruikt; dan maakte Unreal stil 'GB_..1' (wees) en bleef de
+        # kaart de oude houden. Een bestaande binding wordt bij het laden zelf opnieuw gebouwd als groom of mesh
+        # veranderde (afgeleide data), dus houden.
+        if not eal.delete_asset(path):
+            log(f"binding {path}: bestaat en is in gebruik, blijft (wordt zelf opnieuw gebouwd)")
+            return unreal.load_asset(path)
     lib = getattr(unreal, "GroomBlueprintLibrary", None) or unreal.GroomLibrary   # UE 5.8: GroomLibrary
     b = lib.create_new_groom_binding_asset_with_path(path, g, mesh, 100)
     if b:
@@ -221,24 +263,45 @@ def plaats():
         if inv:
             a.modify()                                     # 2026-12-05: zonder modify werd het niet opgeslagen (WP-actor)
             smc.modify()
-            smc.set_material(1, inv)                       # oude haarkaarten onzichtbaar (vak 1 'horse hair')
+            # oude haarkaarten onzichtbaar: elk vak 'horse hair' (v15: SK_Ezel kreeg bij herimport dubbele vakken)
+            for i, naam in enumerate(smc.get_material_slot_names()):
+                if "hair" in str(naam):
+                    smc.set_material(i, inv)
+            # dubbele vakken: zelfde vacht/oog als de eerste
+            namen = [str(x) for x in smc.get_material_slot_names()]
+            for i, naam in enumerate(namen):
+                eerste = namen.index(naam)
+                if eerste != i and "hair" not in naam:
+                    smc.set_material(i, smc.get_material(eerste))
     log(f"{n} grooms geplaatst")
 
 
 def main():
-    materials()
+    # v15: instellingen en bindings in twee aparte aanroepen. Een binding maken direct na het wijzigen van de gidsen
+    # (interpolatie) liet de editor crashen (assert DataFlags_HasData in GroomResources.cpp: de groom wordt nog
+    # asynchroon opnieuw gebouwd). Dus: eerst import/instellingen, daarna (volgende aanroep) --binding [--plaats].
+    if "--binding" in sys.argv:
+        for dier in ("Paard", "Ezel"):
+            mesh = unreal.load_asset(f"{BASE}/{dier}/SK_{dier}")
+            for deel in DELEN_DIER[dier]:
+                g = unreal.load_asset(f"{BASE}/{dier}/GR_{dier}_{deel}")
+                if g and mesh:
+                    binding(dier, g, mesh, deel)
+        if "--plaats" in sys.argv:
+            plaats()
+        return
+    alleen = "--instellingen" in sys.argv          # v15: niet opnieuw importeren, alleen instellingen
+    if not alleen:
+        materials()
     for dier in ("Paard", "Ezel"):
-        mesh = unreal.load_asset(f"{BASE}/{dier}/SK_{dier}")
-        if not mesh:
+        if not unreal.load_asset(f"{BASE}/{dier}/SK_{dier}"):
             log(f"geen SK_{dier}")
             continue
         for deel in DELEN_DIER[dier]:
-            g = import_groom(dier, deel)
+            g = unreal.load_asset(f"{BASE}/{dier}/GR_{dier}_{deel}") if alleen else import_groom(dier, deel)
             if g:
                 groom_settings(g, deel, dier)
-                binding(dier, g, mesh, deel)
-    if "--plaats" in sys.argv:
-        plaats()
+    log("instellingen klaar; nu (na het bouwen van de grooms) --binding [--plaats]")
 
 
 try:

@@ -7,6 +7,7 @@ Tools/Blender/animals/paard_spel.py) en de textures in Art/Textures/Era1500/Anim
 
   py "<repo>/Tools/Unreal/import_paard.py" [--anim] [--ezel] [--vacht]
      --anim: alleen de animaties AS_Paard_*; --vacht (v13): alleen M_EW_Paard + MI_Paard_<vacht> opnieuw (mesh blijft)
+     --mesh (v15): alleen SK_Paard opnieuw (materialen blijven); --ezel: SK_Ezel (altijd alleen mesh + vakken)
   Vacht v13 heeft T_Paard_Haarkorrel nodig (python Tools/Textures/paard_korrel.py).
 Logregels: [EW] paard-import: ...
 """
@@ -139,7 +140,7 @@ float3 c = C * (1.0 - RugDonker * Z.z);
 // v14 ezel: aalstreep over de rug (staartwortel -> schoft) en schouderkruis over de schoft, schuin naar voren omlaag
 float3 n = normalize(N);
 float rugzijde = saturate(n.z * 2.5 + 0.2) * saturate((P.z - AalZ) / 10.0);
-float aal = (1.0 - smoothstep(AalBreedte * 0.5, AalBreedte, abs(P.x))) * rugzijde
+float aal = (1.0 - smoothstep(AalBreedte * 0.7, AalBreedte, abs(P.x))) * rugzijde   // v15: scherpere rand
           * saturate((P.y - AalAchterY) / 6.0) * saturate((AalVoorY - P.y) / 10.0);
 float ky = KruisY + (KruisTopZ - P.z) * 0.4;
 float kruis = (1.0 - smoothstep(KruisBreedte * 0.2, KruisBreedte, abs(P.y - ky))) * saturate((P.z - KruisOnderZ) / 18.0) * Kruis;
@@ -150,13 +151,37 @@ c = lerp(c, AalKleur, streep);
 float3 q = float3(abs(P.x), P.y, P.z);
 float ds = min(length(q - SnoetA), length(q - SnoetB));
 float snoet = 1.0 - smoothstep(SnoetR, SnoetR + 9.0, ds);
-float oog = 1.0 - smoothstep(1.2, 2.8, abs(length(q - OogPos) - OogR));
-c = lerp(c, LichtZone, saturate(max(snoet, oog * 0.8) * EzelLicht));
+// v15: zachte, brede lichte zone om het oog i.p.v. een harde ring (las als schietschijf)
+float oog = (1.0 - smoothstep(OogR - 2.5, OogR + 3.5, length(q - OogPos))) * smoothstep(OogRandR, OogRandR + 2.0, length(q - OogPos));
+c = lerp(c, LichtZone, saturate(max(snoet, oog * 0.45) * EzelLicht));
 float l = dot(c, float3(0.3, 0.59, 0.11));
 c = lerp(c, lerp(c, l.xxx, 0.35) * BuikLicht, Z.y);
 c = lerp(c, PuntKleur, saturate(Z.x * Punten));
 c *= lerp(1.0 - Korrel, 1.0 + Korrel, H);
-return lerp(c, StofKleur, saturate(Z.w * Stof));
+c = lerp(c, StofKleur, saturate(Z.w * Stof));
+// v15 hoofd (oordeel v14 P11 = 0: "geen oog, snoet witte vlek, geen neusgaten/lippen/oorhaar"); rustpositie, cm.
+// oog: donkere rand (ooglid/wimpers) direct om de oogbol, zodat het oog als donkere amandel leest
+float de = length(q - OogPos);
+float rand = 1.0 - smoothstep(OogRandR, OogRandR + 1.6, de);
+// neusgat: donkere holte (ellips, iets plat), daaromheen donkere, kale huid van snuit en lippen
+float dn = length((q - NeusPos) * float3(1.0, 0.8, 1.35));
+float neus = 1.0 - smoothstep(NeusR * 0.45, NeusR * 1.5, dn);
+float3 ab = MondB - MondA;
+float tm = saturate(dot(q - MondA, ab) / dot(ab, ab));
+float dm = length(q - (MondA + tm * ab));
+float mond = 1.0 - smoothstep(0.4, 1.5, dm);
+float huid = (1.0 - smoothstep(2.5, 7.5, min(dn, dm))) * SnuitHuid;
+c = lerp(c, HuidKleur * lerp(0.8, 1.2, H), huid);
+c = lerp(c, RandKleur, saturate(max(rand * 0.95, max(neus, mond * 0.85))) * Kop);
+// oor: binnenkant (normaal naar voren) lichte haren met korrel, punt en rand donker
+float3 e = OorB - OorA;
+float te = saturate(dot(q - OorA, e) / dot(e, e));
+float dor = length(q - (OorA + te * e));
+float oor = (1.0 - smoothstep(OorR, OorR + 2.0, dor)) * step(0.02, te);
+float binnen = saturate(n.y * 2.5 - 0.2);
+c = lerp(c, OorBinnen * lerp(0.55, 1.45, H), oor * binnen * (1.0 - smoothstep(0.7, 0.95, te)) * Kop);
+c = lerp(c, RandKleur, oor * smoothstep(0.78, 0.97, te) * OorPunt * Kop);
+return c;
 """
 
 HLSL_RUWHEID = r"""
@@ -221,7 +246,17 @@ def vacht_v13(m, kleur, ruw_tex, normaal, korrel):
         "Kruis": P("Kruis", 0.7, -1300, 1000), "EzelLicht": P("EzelLicht", 0.0, -1500, 500),
         "LichtZone": P("LichtZone", (0.3, 0.285, 0.255), -1500, 550), "SnoetA": P("SnoetA", (8.0, 143.0, 109.0), -1500, 600),
         "SnoetB": P("SnoetB", (0.0, 138.0, 100.0), -1500, 650), "SnoetR": P("SnoetR", 5.0, -1500, 700),
-        "OogPos": P("OogPos", (11.6, 122.9, 148.0), -1500, 750), "OogR": P("OogR", 4.5, -1500, 800),
+        "OogPos": P("OogPos", (11.1, 164.5, 195.9), -1500, 750), "OogR": P("OogR", 4.5, -1500, 800),
+        # v15 hoofd; standaard = paard (SK_Paard), ezel in VACHT_PARAMS["Ezel"] (gemeten in Blender: botten en holle
+        # punten van de snuit, snuit_probe)
+        "Kop": P("Kop", 1.0, -1700, 500), "OogRandR": P("OogRandR", 3.6, -1700, 550),
+        "RandKleur": P("RandKleur", (0.012, 0.009, 0.008), -1700, 600),
+        "NeusPos": P("NeusPos", (5.8, 187.8, 155.8), -1700, 650), "NeusR": P("NeusR", 2.0, -1700, 700),
+        "MondA": P("MondA", (0.0, 191.0, 150.4), -1700, 750), "MondB": P("MondB", (8.9, 182.0, 152.0), -1700, 800),
+        "SnuitHuid": P("SnuitHuid", 0.55, -1700, 850), "HuidKleur": P("HuidKleur", (0.05, 0.042, 0.038), -1700, 900),
+        "OorA": P("OorA", (7.4, 149.8, 209.9), -1700, 950), "OorB": P("OorB", (16.2, 151.2, 227.1), -1700, 1000),
+        "OorR": P("OorR", 3.0, -1700, 1050), "OorBinnen": P("OorBinnen", (0.16, 0.15, 0.14), -1700, 1100),
+        "OorPunt": P("OorPunt", 0.6, -1700, 1150),
         "PuntKleur": P("PuntKleur", (0.025, 0.02, 0.017), -1300, 200), "Punten": P("Punten", 0.0, -1300, 250),
         "BuikLicht": P("BuikLicht", 1.3, -1300, 300), "RugDonker": P("RugDonker", 0.15, -1300, 350),
         "Korrel": P("Korrel", 0.18, -1300, 400), "StofKleur": P("StofKleur", (0.305, 0.216, 0.138), -1300, 450),
@@ -410,8 +445,15 @@ VACHT_PARAMS = {
              "PuntKleur": (0.045, 0.04, 0.034), "RugDonker": 0.08, "StofHoogte": 45.0,
              "StofOvergang": 25.0, "Stof": 0.55, "StofKleur": (0.26, 0.2, 0.14), "BeenZ": 73.0, "KopY": 92.0,
              "Fuzz": 0.4, "FuzzHelderheid": 0.9, "Anisotropie": 0.25, "RuwBasis": 0.64, "RuwBereik": 0.3,
-             "F0": 0.022, "Aal": 0.85, "AalBreedte": 3.5, "AalZ": 95.0, "AalAchterY": -76.0, "AalVoorY": 72.0,
-             "KruisY": 46.0, "KruisTopZ": 118.0, "KruisBreedte": 6.0, "KruisOnderZ": 100.0, "Kruis": 0.8},
+             "F0": 0.022, "Aal": 1.0, "AalBreedte": 2.2, "AalZ": 95.0, "AalAchterY": -76.0, "AalVoorY": 72.0,
+             "KruisY": 46.0, "KruisTopZ": 118.0, "KruisBreedte": 6.0, "KruisOnderZ": 100.0, "Kruis": 0.8,
+             # v15 hoofd (SK_Ezel): oog, neusgat, mondlijn, oor; lichte snoet minder fel (las als witte vlek), lichte
+             # ring verder van het oog (de donkere rand zit ertussen), smalle aalstreep (oordeel: "breed en vaag")
+             "OogPos": (11.6, 122.9, 148.0), "OogRandR": 4.2, "OogR": 6.5, "NeusPos": (6.2, 145.0, 109.2), "NeusR": 1.9,
+             "MondA": (0.0, 147.3, 104.6), "MondB": (9.4, 140.5, 106.6), "SnuitHuid": 0.45,
+             "HuidKleur": (0.07, 0.062, 0.056), "LichtZone": (0.17, 0.16, 0.145), "SnoetR": 4.0,
+             "OorA": (7.8, 110.1, 162.0), "OorB": (29.5, 108.3, 197.5), "OorR": 4.5, "OorBinnen": (0.2, 0.19, 0.175),
+             "OorPunt": 0.9},
 }
 
 
@@ -498,6 +540,25 @@ def main():
         mesh.set_editor_property("materials", mats)
         eal.save_loaded_asset(mesh, False)
         log(f"SK_Ezel: {len(mats)} vakken, maat {mesh.get_bounds().box_extent}")
+        return
+    if "--mesh" in sys.argv:                                        # v15: alleen SK_Paard opnieuw (halster.py)
+        mesh = import_mesh()
+        pick = {"horse_material": unreal.load_asset(f"{DEST}/MI_Paard_Valk"),
+                "eyes": unreal.load_asset(f"{PDEST}/M_EW_PaardOog"),
+                "horse_hair": unreal.load_asset(f"{PDEST}/MI_Paard_Haar_Bruin"),
+                "MI_K_Leer": unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leer")}
+        mats = []
+        for old in mesh.get_editor_property("materials"):
+            slot = old.get_editor_property("material_slot_name")
+            sm = unreal.SkeletalMaterial()
+            sm.set_editor_property("material_interface", pick.get(str(slot).replace(" ", "_"))
+                                   or old.get_editor_property("material_interface"))
+            sm.set_editor_property("material_slot_name", slot)
+            mats.append(sm)
+        mesh.modify()
+        mesh.set_editor_property("materials", mats)
+        eal.save_loaded_asset(mesh, False)
+        log(f"SK_Paard (alleen mesh): {len(mats)} vakken")
         return
     huid = import_texture("T_Paard_Huid")
     ruw = import_texture("T_Paard_Ruwheid", srgb=False)
