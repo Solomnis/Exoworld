@@ -93,3 +93,10 @@ normaalsterkte veranderden het niet); (2) zwart paard grijzig in de zon; (3) kor
 strepen (fijner/langer haar of anisotropie sterker nodig); (4) ezel niet in beeld gecontroleerd (deelt het materiaal,
 eigen parameters `BeenZ` 73, `KopY` 92); (5) tussentijdse compileerfouten in het log tijdens het bouwen van de nodes
 (eindresultaat compileert); (6) prestaties niet opnieuw gemeten (5 texture-samples + 4 Custom-nodes extra per pixel).
+
+### v13 ezel in beeld (2026-12-05) — `v13_ezel.jpg`
+Ezel1 bij de poort (bounds rond x 3110, y 2946, z 4350-4590). Camera's: opzij `ew.Cam 3110 3500 4600 -8 -90 50`,
+andere kant `3110 2400 4600 -8 90 50`, achter `3560 2946 4600 -8 180 50`, hoofd `3330 3150 4580 -10 -135 40`.
+Eigen blik: vorm, oren en korte rechtopstaande manen lezen als ezel. Fout: vacht te licht en roze-wit (moet grijsbruin
+met donkere aalstreep en schouderkruis, lichte snoet en buik); staart is een dun stokje zonder pluim; zwarte stip op de
+staartwortel; benen zonder donkere ringen/stof.
