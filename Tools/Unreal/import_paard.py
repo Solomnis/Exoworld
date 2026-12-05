@@ -61,6 +61,81 @@ def normal_texture():
     return tex
 
 
+def _expr(m, cls, x, y, **props):
+    e = mel.create_material_expression(m, cls, x, y)
+    for k, v in props.items():
+        e.set_editor_property(k, v)
+    return e
+
+
+def _param(m, name, val, x, y):
+    if isinstance(val, tuple):
+        return _expr(m, unreal.MaterialExpressionVectorParameter, x, y, parameter_name=name,
+                     default_value=unreal.LinearColor(*val, 1))
+    return _expr(m, unreal.MaterialExpressionScalarParameter, x, y, parameter_name=name, default_value=val)
+
+
+def vacht_v11(m, kleur, ruw):
+    """Vacht niet als plastic (speeltest D, v11, 2026-12-05):
+    - zachte glans van kort haar via het Cloth-model (Substrate maakt er een Slab met Fuzz van): 'Fuzz' (hoeveel) en
+      'FuzzHelderheid' (fuzzkleur = vachtkleur x helderheid); vervangt de Fresnel-truc (Glans standaard 0);
+    - stof op benen en buik: onder 'StofHoogte' cm (lokale ruststand, PreSkinnedPosition) mengt de kleur naar 'StofKleur'
+      en wordt hij ruwer, overgang 'StofOvergang' cm, sterkte 'Stof' (ezel/werkpaard hoger)."""
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_CLOTH)
+    pos = _expr(m, unreal.MaterialExpressionPreSkinnedPosition, -1100, 1300)
+    z = _expr(m, unreal.MaterialExpressionComponentMask, -900, 1300, r=False, g=False, b=True, a=False)
+    mel.connect_material_expressions(pos, "", z, "")
+    sub = _expr(m, unreal.MaterialExpressionSubtract, -700, 1300)
+    mel.connect_material_expressions(_param(m, "StofHoogte", 75.0, -900, 1400), "", sub, "A")
+    mel.connect_material_expressions(z, "", sub, "B")
+    div = _expr(m, unreal.MaterialExpressionDivide, -550, 1300)
+    mel.connect_material_expressions(sub, "", div, "A")
+    mel.connect_material_expressions(_param(m, "StofOvergang", 40.0, -700, 1450), "", div, "B")
+    sat = _expr(m, unreal.MaterialExpressionSaturate, -400, 1300)
+    mel.connect_material_expressions(div, "", sat, "")
+    mask = _expr(m, unreal.MaterialExpressionMultiply, -250, 1300)
+    mel.connect_material_expressions(sat, "", mask, "A")
+    mel.connect_material_expressions(_param(m, "Stof", 0.35, -400, 1450), "", mask, "B")
+    basis = _expr(m, unreal.MaterialExpressionLinearInterpolate, 150, 100)
+    mel.connect_material_expressions(kleur, "", basis, "A")
+    mel.connect_material_expressions(_param(m, "StofKleur", (0.30, 0.25, 0.19), -100, 1400), "", basis, "B")
+    mel.connect_material_expressions(mask, "", basis, "Alpha")
+    ruwheid = _expr(m, unreal.MaterialExpressionLinearInterpolate, 150, 500, const_b=1.0)
+    mel.connect_material_expressions(ruw, "", ruwheid, "A")
+    mel.connect_material_expressions(mask, "", ruwheid, "Alpha")
+    fuzz = _expr(m, unreal.MaterialExpressionMultiply, 300, 250)
+    mel.connect_material_expressions(basis, "", fuzz, "A")
+    mel.connect_material_expressions(_param(m, "FuzzHelderheid", 1.8, 150, 350), "", fuzz, "B")
+    mel.connect_material_property(fuzz, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)     # Cloth: Fuzz Color
+    mel.connect_material_property(_param(m, "Fuzz", 0.6, 300, 400), "", unreal.MaterialProperty.MP_CUSTOM_DATA0)
+    return basis, ruwheid
+
+
+def haar_detail(m, nm, detail):
+    """Fijne haarstructuur (v11): tegelende detail-normal (T_Paard_HaarDetail uit paard_haar.py --detail) over de
+    gebakken normal map: xy opgeteld x 'HaarDetail', z van de basis ('whiteout'), UV x 'HaarTegels'."""
+    tc = _expr(m, unreal.MaterialExpressionTextureCoordinate, -1100, 1150, u_tiling=48.0, v_tiling=48.0)
+    dm = _expr(m, unreal.MaterialExpressionTextureSampleParameter2D, -900, 1150, parameter_name="HaarDetailTex",
+               texture=detail, sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    mel.connect_material_expressions(tc, "", dm, "UVs")
+    drg = _expr(m, unreal.MaterialExpressionComponentMask, -650, 1150, r=True, g=True, b=False, a=False)
+    mel.connect_material_expressions(dm, "RGB", drg, "")
+    sc = _expr(m, unreal.MaterialExpressionMultiply, -500, 1150)
+    mel.connect_material_expressions(drg, "", sc, "A")
+    mel.connect_material_expressions(_param(m, "HaarDetail", 0.35, -650, 1250), "", sc, "B")
+    nrg = _expr(m, unreal.MaterialExpressionComponentMask, -500, 1050, r=True, g=True, b=False, a=False)
+    mel.connect_material_expressions(nm, "RGB", nrg, "")
+    nb = _expr(m, unreal.MaterialExpressionComponentMask, -500, 1000, r=False, g=False, b=True, a=False)
+    mel.connect_material_expressions(nm, "RGB", nb, "")
+    s = _expr(m, unreal.MaterialExpressionAdd, -350, 1100)
+    mel.connect_material_expressions(nrg, "", s, "A")
+    mel.connect_material_expressions(sc, "", s, "B")
+    ap = _expr(m, unreal.MaterialExpressionAppendVector, -200, 1100)
+    mel.connect_material_expressions(s, "", ap, "A")
+    mel.connect_material_expressions(nb, "", ap, "B")
+    return ap
+
+
 def skin_material(huid, ruw, normaal=None):
     m = new_material("M_EW_Paard")
     t = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
@@ -93,7 +168,7 @@ def skin_material(huid, ruw, normaal=None):
     fr.set_editor_property("base_reflect_fraction", 0.0)
     gl = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -450, -150)
     gl.set_editor_property("parameter_name", "Glans")
-    gl.set_editor_property("default_value", 0.12)    # speeltest 2026-12-03: "paarden zien eruit als plastic" (was 0,35)
+    gl.set_editor_property("default_value", 0.0)     # v11: glans via Cloth/Fuzz (vacht_v11); was 0,12, daarvoor 0,35
     f1 = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -250, -200)
     mel.connect_material_expressions(fr, "", f1, "A")
     mel.connect_material_expressions(gl, "", f1, "B")
@@ -103,7 +178,6 @@ def skin_material(huid, ruw, normaal=None):
     add = mel.create_material_expression(m, unreal.MaterialExpressionAdd, 50, 0)
     mel.connect_material_expressions(lp, "", add, "A")
     mel.connect_material_expressions(f2, "", add, "B")
-    mel.connect_material_property(add, "", unreal.MaterialProperty.MP_BASE_COLOR)
     r = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 450)
     r.set_editor_property("parameter_name", "Ruwheid")
     r.set_editor_property("texture", ruw)
@@ -114,13 +188,22 @@ def skin_material(huid, ruw, normaal=None):
     rk.set_editor_property("parameter_name", "Ruwheidsfactor")
     rk.set_editor_property("default_value", 0.95)    # matter (was 0,82)
     mel.connect_material_expressions(rk, "", rm, "B")
-    mel.connect_material_property(rm, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    basis, ruwheid = vacht_v11(m, add, rm)
+    mel.connect_material_property(basis, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(ruwheid, "", unreal.MaterialProperty.MP_ROUGHNESS)
     if normaal:                                                    # v03: spier- en huiddetail uit de multires
         nm = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 1050)
         nm.set_editor_property("parameter_name", "Normaal")
         nm.set_editor_property("texture", normaal)
         nm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-        mel.connect_material_property(nm, "RGB", unreal.MaterialProperty.MP_NORMAL)
+        detail = import_texture("T_Paard_HaarDetail", srgb=False) if (TEX / "T_Paard_HaarDetail.png").exists() else None
+        if detail:
+            detail.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+            detail.set_editor_property("flip_green_channel", True)
+            eal.save_loaded_asset(detail)
+            mel.connect_material_property(haar_detail(m, nm, detail), "", unreal.MaterialProperty.MP_NORMAL)
+        else:
+            mel.connect_material_property(nm, "RGB", unreal.MaterialProperty.MP_NORMAL)
     m.set_editor_property("used_with_skeletal_mesh", True)
     mel.recompile_material(m)
     eal.save_loaded_asset(m)
@@ -230,6 +313,9 @@ def coats(skin, haar):
         eal.save_loaded_asset(mi)
         if naam == "Ezel":
             mel.set_material_instance_scalar_parameter_value(mi, "Lichtheid", 1.0)
+            # v11: ezel kleiner (schoft 1,15 m), stoffiger en doffer
+            for p, v in (("StofHoogte", 55.0), ("StofOvergang", 30.0), ("Stof", 0.5), ("Fuzz", 0.35)):
+                mel.set_material_instance_scalar_parameter_value(mi, p, v)
             eal.save_loaded_asset(mi)
         hi = instance(f"MI_Paard_Haar_{naam}", haar, hair_rgb)
         made.append(naam)

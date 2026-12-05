@@ -1,0 +1,219 @@
+"""Echt haar (groom) op paarden en ezels (speeltest D, v11, 2026-12-05). SCHETS: nog niet in de editor gedraaid.
+
+Leest de Alembic-grooms van Tools/Blender/animals/paard_haar.py (Art/Export/Era1500/Animals/GR_{Paard,Ezel}_{Manen,Staart}.abc)
+en maakt:
+  /Game/Exoworld/Era1500/Animals/{Paard,Ezel}/GR_*        groom-assets (Rotation 0, Scale 1: de abc staat al in cm/Unreal-assen)
+  .../GB_*                                                 groom-bindings op SK_Paard / SK_Ezel (skinning, 100 RBF-punten)
+  /Game/Exoworld/Era1500/Animals/Paard/M_EW_PaardStrand    haarmateriaal (shading model Hair, Used with Hair Strands)
+  MI_Paard_Strand_<vacht>                                  per vacht de kleur van manen/staart (paard_vachten.py)
+  M_EW_Onzichtbaar                                         voor het oude haarkaartvak (vak 1 'horse hair')
+en hangt met --plaats in de geladen kaart aan elke Rovers_Ros*/Ezel*-actor twee GroomActors (manen + staart) en zet
+het kaartenvak onzichtbaar. De haarkaarten blijven in de mesh: de staartharen binden aan de kaartenkern, die aan
+DEF-tail.001-004 hangt, zodat de groom het zwiepen volgt.
+
+  py "<repo>/Tools/Unreal/setup_paard_groom.py"            (assets)
+  py "<repo>/Tools/Unreal/setup_paard_groom.py" --plaats   (ook in de open kaart; daarna kaart opslaan)
+Logregels: [EW] groom: ...
+"""
+import sys
+from pathlib import Path
+
+import unreal
+
+REPO = Path(__file__).resolve().parents[2]
+ABC = REPO / "Art/Export/Era1500/Animals"
+BASE = "/Game/Exoworld/Era1500/Animals"
+DELEN = ("Manen", "Staart")
+eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+
+
+def log(m):
+    unreal.log_warning(f"[EW] groom: {m}")
+
+
+def setp(obj, name, value):
+    """set_editor_property met log in plaats van een harde fout (eigenschapsnamen per UE-versie nakijken)."""
+    try:
+        obj.set_editor_property(name, value)
+        return True
+    except Exception as e:  # noqa: BLE001
+        log(f"  {type(obj).__name__}.{name}: {e}")
+        return False
+
+
+def import_groom(dier, deel):
+    src = ABC / f"GR_{dier}_{deel}.abc"
+    if not src.exists():
+        log(f"ontbreekt: {src}")
+        return None
+    opt = unreal.GroomImportOptions()
+    conv = unreal.GroomConversionSettings()
+    setp(conv, "rotation", unreal.Vector(0, 0, 0))       # paard_haar.py schrijft al in Unreal-assen
+    setp(conv, "scale", unreal.Vector(1, 1, 1))          # en in cm
+    setp(opt, "conversion_settings", conv)
+    t = unreal.AssetImportTask()
+    t.set_editor_property("filename", str(src))
+    t.set_editor_property("destination_path", f"{BASE}/{dier}")
+    t.set_editor_property("destination_name", f"GR_{dier}_{deel}")
+    t.set_editor_property("replace_existing", True)
+    t.set_editor_property("automated", True)
+    t.set_editor_property("save", True)
+    t.set_editor_property("options", opt)
+    fac = getattr(unreal, "HairStrandsFactory", None)    # anders kiest .abc soms de gewone Alembic-importeur
+    if fac:
+        t.set_editor_property("factory", fac())
+    tools.import_asset_tasks([t])
+    g = unreal.load_asset(f"{BASE}/{dier}/GR_{dier}_{deel}")
+    log(f"{dier} {deel}: {type(g).__name__ if g else 'MISLUKT'}")
+    return g if isinstance(g, unreal.GroomAsset) else None
+
+
+def groom_settings(g, deel):
+    """Breedte, natuurkunde en LOD per groep. Namen van de structs nakijken als er een log 'groom: ...' verschijnt."""
+    try:
+        rend = g.get_editor_property("hair_groups_rendering")
+        for r in rend:
+            geo = r.get_editor_property("geometry_settings")
+            setp(geo, "hair_width", 0.03 if deel == "Manen" else 0.035)   # cm; dikker dan echt (minder haren)
+            setp(geo, "hair_root_scale", 1.0)
+            setp(geo, "hair_tip_scale", 0.25)
+            setp(r, "geometry_settings", geo)
+        setp(g, "hair_groups_rendering", rend)
+    except Exception as e:  # noqa: BLE001
+        log(f"rendering: {e}")
+    try:
+        phys = g.get_editor_property("hair_groups_physics")
+        for p in phys:
+            sol = p.get_editor_property("solver_settings")
+            setp(sol, "enable_simulation", True)        # nabewegen (P5); uitzetten als het te duur blijkt
+            setp(p, "solver_settings", sol)
+        setp(g, "hair_groups_physics", phys)
+    except Exception as e:  # noqa: BLE001
+        log(f"physics: {e}")
+    eal.save_loaded_asset(g)
+
+
+def binding(dier, g, mesh, deel):
+    path = f"{BASE}/{dier}/GB_{dier}_{deel}"
+    if eal.does_asset_exist(path):
+        eal.delete_asset(path)
+    b = unreal.GroomBlueprintLibrary.create_new_groom_binding_asset_with_path(path, g, mesh, 100)
+    if b:
+        eal.save_loaded_asset(b)
+    log(f"binding {path}: {'ok' if b else 'MISLUKT'}")
+    return b
+
+
+def materials():
+    """Haarmateriaal voor strengen: shading model Hair; kleur per vacht (Tools/Textures/paard_vachten.py, hair_rgb)."""
+    d = f"{BASE}/Paard"
+    path = f"{d}/M_EW_PaardStrand"
+    if eal.does_asset_exist(path):
+        eal.delete_asset(path)
+    m = tools.create_asset("M_EW_PaardStrand", d, unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_HAIR)
+    m.set_editor_property("used_with_hair_strands", True)
+    m.set_editor_property("used_with_skeletal_mesh", True)
+    k = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -500, 0)
+    k.set_editor_property("parameter_name", "Kleur")
+    k.set_editor_property("default_value", unreal.LinearColor(0.02, 0.014, 0.011, 1))
+    mel.connect_material_property(k, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    for name, val, prop, y in (("Ruwheid", 0.4, unreal.MaterialProperty.MP_ROUGHNESS, 200),
+                               ("Spiegeling", 0.5, unreal.MaterialProperty.MP_SPECULAR, 300),
+                               ("Verstrooiing", 0.0, unreal.MaterialProperty.MP_METALLIC, 400)):   # Hair: Metallic = Scatter
+        e = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -500, y)
+        e.set_editor_property("parameter_name", name)
+        e.set_editor_property("default_value", val)
+        mel.connect_material_property(e, "", prop)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("paard_vachten", REPO / "Tools/Textures/paard_vachten.py")
+    pv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pv)
+    for naam, (_, _, hair_rgb, _) in pv.VACHTEN.items():
+        mi = tools.create_asset(f"MI_Paard_Strand_{naam}", d, unreal.MaterialInstanceConstant,
+                                unreal.MaterialInstanceConstantFactoryNew()) \
+            if not eal.does_asset_exist(f"{d}/MI_Paard_Strand_{naam}") else unreal.load_asset(f"{d}/MI_Paard_Strand_{naam}")
+        mel.set_material_instance_parent(mi, m)
+        mel.set_material_instance_vector_parameter_value(mi, "Kleur", unreal.LinearColor(*hair_rgb, 1))
+        eal.save_loaded_asset(mi)
+    # onzichtbaar materiaal voor het oude haarkaartvak
+    inv = f"{d}/M_EW_Onzichtbaar"
+    if not eal.does_asset_exist(inv):
+        o = tools.create_asset("M_EW_Onzichtbaar", d, unreal.Material, unreal.MaterialFactoryNew())
+        o.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+        o.set_editor_property("used_with_skeletal_mesh", True)
+        c = mel.create_material_expression(o, unreal.MaterialExpressionConstant, -300, 0)
+        c.set_editor_property("r", 0.0)
+        mel.connect_material_property(c, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+        mel.recompile_material(o)
+        eal.save_loaded_asset(o)
+    log("materialen klaar")
+
+
+def plaats():
+    """GroomActors aan de paarden/ezels in de open kaart. Vacht volgt uit het materiaal in vak 0 (MI_Paard_<vacht>)."""
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    inv = unreal.load_asset(f"{BASE}/Paard/M_EW_Onzichtbaar")
+    oud = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith("Groom_")]
+    eas.destroy_actors(oud)
+    n = 0
+    for a in eas.get_all_level_actors():
+        lab = a.get_actor_label()
+        if not isinstance(a, unreal.SkeletalMeshActor) or not lab.startswith(("Rovers_Ros", "Ezel")):
+            continue
+        dier = "Ezel" if lab.startswith("Ezel") else "Paard"
+        smc = a.skeletal_mesh_component
+        m0 = smc.get_material(0)
+        vacht = m0.get_name().replace("MI_Paard_", "") if m0 and m0.get_name().startswith("MI_Paard_") else (
+            "Ezel" if dier == "Ezel" else "Bruin")
+        strand = unreal.load_asset(f"{BASE}/Paard/MI_Paard_Strand_{vacht}") or unreal.load_asset(
+            f"{BASE}/Paard/MI_Paard_Strand_Bruin")
+        for deel in DELEN:
+            g = unreal.load_asset(f"{BASE}/{dier}/GR_{dier}_{deel}")
+            b = unreal.load_asset(f"{BASE}/{dier}/GB_{dier}_{deel}")
+            if not g:
+                continue
+            ga = eas.spawn_actor_from_class(unreal.GroomActor, a.get_actor_location(), a.get_actor_rotation())
+            ga.set_actor_label(f"Groom_{lab}_{deel}")
+            ga.attach_to_actor(a, "", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET,
+                               unreal.AttachmentRule.KEEP_RELATIVE, False)
+            gc = ga.get_component_by_class(unreal.GroomComponent)
+            setp(gc, "groom_asset", g)
+            if b:
+                setp(gc, "binding_asset", b)
+            if strand:
+                gc.set_material(0, strand)
+            try:
+                ga.set_folder_path(a.get_folder_path())
+            except Exception:  # noqa: BLE001
+                pass
+            n += 1
+        if inv:
+            smc.set_material(1, inv)                       # oude haarkaarten onzichtbaar (vak 1 'horse hair')
+    log(f"{n} grooms geplaatst")
+
+
+def main():
+    materials()
+    for dier in ("Paard", "Ezel"):
+        mesh = unreal.load_asset(f"{BASE}/{dier}/SK_{dier}")
+        if not mesh:
+            log(f"geen SK_{dier}")
+            continue
+        for deel in DELEN:
+            g = import_groom(dier, deel)
+            if g:
+                groom_settings(g, deel)
+                binding(dier, g, mesh, deel)
+    if "--plaats" in sys.argv:
+        plaats()
+
+
+try:
+    main()
+except Exception as e:  # noqa: BLE001
+    log(f"FOUT: {type(e).__name__} {e}")
+log("klaar")

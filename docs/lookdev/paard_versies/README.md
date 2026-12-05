@@ -20,6 +20,7 @@ Elke versie: dezelfde drie beelden in het roverskamp om 10.00 uur (spel, 1280x80
 | v08 | staart: 3 kaarten per streng op 60 graden, per streng willekeurig gedraaid (was 2 vaste richtingen) | weinig verschil (`v08_staart.jpg`): strengen vertrekken van één lijn en de lichte strepen in de haartextuur verraden de kaarten |
 | v09 | staart: 300 strengen (was 150), kaarten 45% smaller, per streng een kleine verschuiving (niet meer van één lijn); haartextuur rustiger (1400 strengen, minder lichte strepen) | staart fijner en voller, punt dunner (`v09_staart.jpg`, v07-v08-v09); nog lichte strepen. Laatste ronde: alles nalopen (foutjes normal map bij het oog, prestaties, ezel) |
 | v10 | eindronde: vlekken bij de oogkassen uit de normal map (geel of te weinig blauw -> neutraal); alles opnieuw ingelezen; meting roverskamp 113 fps, 1% low 71, VRAM 4,6 GB (`docs/perf/2026-12-03_1330_...`) | zie hieronder |
+| v11 (Blender) | echt haar als groom: `paard_haar.py` maakt haarcurves (paard: manen naar één kant + kuif 4.100 haren, staart 5.500; ezel: korte rechte manen 3.100, touwstaart met kwast 3.800) -> `GR_*.abc`; vacht v11 in `import_paard.py` (Cloth/Fuzz-glans, fijne detail-normal, stof op de benen). Nog niet in het spel: `Tools/Unreal/setup_paard_groom.py`, onderzoek `docs/research/PAARD_HAAR.md` (`v11_blender.jpg`) | in Unreal: binding, nabewegen en kosten meten |
 
 ## Na tien versies (`v01_v10.jpg`: boven v01, onder v10)
 **Af:** spelskelet met staartbotten, echte maat, 5 vachten met glans en spierdetail (normal map), vollere manen en een
