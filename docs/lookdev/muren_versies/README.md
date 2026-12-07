@@ -127,3 +127,16 @@ Nog open: vlakken/banen in toren, hofmuur, cam 3 en 5 (eerst Base Color / Lighti
 zichtbaar maken; regensporen; kantelen met ronde kop en smalle tussenruimte (Rayen #11); bewijs: figuur tegen de muur over
 de hele hoogte, doorkijk muurdikte, deur op 2 m. **Schaduwkant (M9) en helderheid: aparte lichtstudie** (badhuis ~59 % van
 de zon; Kharanaq ≈ 100 %; meer indirect licht in de nabewerking gaf geen verschil).
+
+## v17 — 2026-12-07/08, open lijst v16 na de lichtstudie
+| versie | wat | door |
+|---|---|---|
+| v17a | regensporen opnieuw: smalle, slingerende strepen (41 cm-cellen langs een gebogen as, 150-550 cm lang vanaf de kroon) i.p.v. de blokbalken van 22 cm × 7 m; muurnaad zonder groef (reliëf loopt naar het gemiddelde, `NAAD_W` 1,6) (`v17a.jpg`, `v17a_extra.jpg`) | techart |
+| v17d | **lijn cam 5 gevonden**: geen naad of scheur maar de hoektoren, die met zijn romp langs het muurvlak scheerde (Nanite-instanties: muur paars, toren groen). Torens 0,9 m binnen de hoek i.p.v. 2,2 m (`TOREN_IN`, `--torens`): ze staan nu grotendeels buiten de muur, zoals echte hoektorens (`v17d.jpg`) | techart |
+| v17e | keien grijs-beige en donkerder: MI_K_Kalksteen tint 0,92/0,88/0,80 (was 1,15/1,03/0,88), verzadiging 0,22 (was 0,35) (`v17e.jpg`) | techart |
+| v17f-i | proef muur lichter (doel Kharanaq ~177/141/104, nu ~143/115/93): leem ×1,2 → auto-belichting maakt het weer donker (+2 %); nieuwe kaarttag `EWExposureBias` (C++, alleen overdag) +0,3/0,45/0,55 EV → muur 154/160/167, **maar** lichtstudie zakt: cam 06 schaduwmuur R/B 0,88-0,92, boog 08 tot 2,13, lucht verzadiging 0,18. Niet gezet; tag blijft beschikbaar (sleutel `belichting`) | techart |
+| v17j | eindstand: v17a-e, belichting en leem zoals lichtstudie v13c (`v17j.jpg`, `v17j_extra.jpg`). Lichtset gemeten (v13p/q): cam 06 schaduwmuur R/B 0,86 (v13c ~1,0): de nieuwe regensporen haalden donkere banen weg uit het meetvlak; zon_indirect 4,5 hielp niet (terug) | regisseur |
+
+Open na v17: muur ~19 % te donker blijft (alleen op te lossen samen met de lichtstudie, de schaduwkant gaat mee); cam 06
+meetvlak opnieuw kiezen of schaduw-R/B anders oplossen; regensporen nu te zwak (M7); kantelen ronde kop (Rayen #11);
+harde richel bovenkant voet; cam 3 lichte paneelvlak.

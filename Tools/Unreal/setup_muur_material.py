@@ -29,9 +29,10 @@ MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
 VERZ = {"MI_K_Leem": 0.12,   # lichtstudie v04c5 (v04c4 0,18, was 0,24; v04 0,27): poortleem verz. 0,44 > refs 0,28-0,38
         "MI_K_Pleister": 0.34, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
-        "MI_K_Kalksteen": 0.35, "MI_K_LeemBinnen": 0.18}   # licht v13c (v13b 0,21: verz. 08/15 0,54-0,56) (oordeel v12: x1,15 te veel); v12e 0,18 (v12c 0,15: cam 06 0,97; v12b 0,22: cam 08 1,85; v10-v11 0,26)   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
-TINT = {"MI_K_Leem": (2.22, 2.12, 1.94),   # lichtstudie v04c4 (v04c 2,26/2,12/1,86; was 2,30/2,12/1,78 uit muren v09): poortleem verz. 0,41 > 0,38
-         "MI_K_Kalksteen": (1.15, 1.03, 0.88), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
+        "MI_K_Kalksteen": 0.22, "MI_K_LeemBinnen": 0.18}   # licht v13c (v13b 0,21: verz. 08/15 0,54-0,56) (oordeel v12: x1,15 te veel); v12e 0,18 (v12c 0,15: cam 06 0,97; v12b 0,22: cam 08 1,85; v10-v11 0,26)   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
+TINT = {"MI_K_Leem": (2.22, 2.12, 1.94),   # muren v17-proef x1,2 lichter: auto-belichting maakte het weer donker en cam 06 schaduw R/B 0,89; terug. lichtstudie v04c4 (v04c 2,26/2,12/1,86; was 2,30/2,12/1,78 uit muren v09): poortleem verz. 0,41 > 0,38
+         "MI_K_Kalksteen": (0.92, 0.88, 0.80),   # muren v17 (open v16: keien grijswit -> grijs-beige, donkerder; was 1,15/1,03/0,88, verz. 0,35)
+         "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
         "MI_K_Pleister": (2.40, 2.20, 1.82), "MI_K_Rollaag": (1.35, 1.02, 0.76),
         "MI_K_LeemBinnen": (2.70, 2.63, 2.30)}   # v13c: x1,18 en geler (v13b 2,62/2,53/2,22: kamer 08 0,54, tint 14 24)   # licht v12: x1,15 lichter (kamer 08 0,52 < 0,55; v10-v11 2,30/2,18/1,88)   # lichtstudie v10 (oordeel v09: pleister te rood): leemkleur, iets lichter   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)

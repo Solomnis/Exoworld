@@ -276,6 +276,12 @@ void UEWTimeWeatherSubsystem::FindActors()
 				{
 					DaySaturation = FMath::Clamp(FCString::Atof(*Value), 0.5f, 1.5f);
 				}
+				else if (Key == TEXT("EWExposureBias"))
+				{
+					// muren v17: overdag lichter/donkerder belichten per kaart (de automatische belichting maakte een
+					// lichtere leem weer even donker; muur in de zon ~19 % te donker t.o.v. de referentie Kharanaq)
+					MapExposureBias = FMath::Clamp(FCString::Atof(*Value), -2.f, 2.f);
+				}
 				else if (Key == TEXT("EWSkyWarm"))
 				{
 					SkyWarm = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
@@ -794,7 +800,7 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	const float Night = FMath::Clamp((-SunElevationDeg - 4.f) / 8.f, 0.f, 1.f);
 	// < 0: somberder bij slecht weer, maar alleen overdag: 's nachts haalt de bewolking het maanlicht al weg, en de extra
 	// -1,2 (regen) / -1,6 (storm) bovenop de nachtgrens maakte straten zonder fakkel pikzwart (2026-11-25, "Regennacht pikzwart")
-	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = Current.ExposureOffset * (1.f - Night);
+	S.bOverride_AutoExposureBias = true;        S.AutoExposureBias = (Current.ExposureOffset + MapExposureBias * DayW) * (1.f - Night);
 	// schemering: driehoek van +3 tot -11 graden met de piek bij -4 (eerste proef +3..-9 liet zon -6,5 nog roze); de
 	// sterkste van schemering en nachtzicht geldt
 	const float Twi = FMath::Clamp(1.f - FMath::Abs(SunElevationDeg + 4.f) / 7.f, 0.f, 1.f);

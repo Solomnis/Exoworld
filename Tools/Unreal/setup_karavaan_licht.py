@@ -33,7 +33,7 @@ V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
            goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0, hemel_warm=-1.0, dag_verz=-1.0, leem_tint=None,
            nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None, kaats_hoogte=15.0, kaats_barn=50.0,
-           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0), mie_aniso=-1.0, stof=-1.0, kaats_vleugel=None)
+           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0), mie_aniso=-1.0, stof=-1.0, kaats_vleugel=None, belichting=-9.0)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
 V01 = dict(V00, zon_indirect=2.5, boost=2.0)
@@ -96,12 +96,14 @@ HUIDIG = dict(HUIDIG, kaats_cd=250000.0)   # v09: warme binnenpleister doet nu h
 # v09d proef mie_aniso 0,65: lucht cam 14 gelijk (0,09); het "witte" vlak rechts is een berg in de stofmist (mist uit: donkere wand)
 HUIDIG = dict(HUIDIG, kaats_kleur=(255, 200, 135))   # v10b (v10a 255/190/135: tint 22-23): kamers lazen terracotta (tint 19-22); minder rood kaatslicht
 HUIDIG = dict(HUIDIG, kaats_vleugel={"N": (1.0, (255, 225, 190)), "O": (1.0, (255, 225, 190)), "Z": (1.4, None), "W": (1.4, None)})   # v12d-proef 1,8: cam 06 niet warmer (0,96), terug   # v11 (oordeel v10 L5): N/O-bogen te warm (R/B 2,0-2,2), ZW net te koud (0,98). v11d N/O (1,0; 255/225/190): 17.30 0,75 en 18.36 0,69 te koel; v11e (255/212/160): 13.00 2,04 / 17.30 0,96. v11f x1,15 + C++ ew.KaatsWarmK 1500: 16.40 1,95. Nu x1,0
-HUIDIG = dict(HUIDIG, stof=0.015)   # v09e: stofmist (EWDust, kaarttag; setup_karavaan_map 0,03) halveren: om 16.40 waren de bergen aan de zonkant weggewassen
+HUIDIG = dict(HUIDIG, stof=0.015)
+# muren v17-proeven belichting (kaarttag EWExposureBias, sleutel belichting): +0,3/0,45/0,55 EV maakt de muur 154/160/167
+# (doel ~177), maar cam 06 schaduwmuur R/B zakt naar 0,88-0,92 (L4) en boog 08 naar 1,92-2,13 (L5); leem x1,2 idem. Niet gezet. (kaarttag EWExposureBias)   # muren v17: leem x1,2 lichter (zelfde tint/verz.; setup_muur_material TINT)   # v09e: stofmist (EWDust, kaarttag; setup_karavaan_map 0,03) halveren: om 16.40 waren de bergen aan de zonkant weggewassen
 HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
-        "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation", "stof": "EWDust"}
+        "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation", "stof": "EWDust", "belichting": "EWExposureBias"}
 KAATS_TAG = "EWDagKaats"
 
 
