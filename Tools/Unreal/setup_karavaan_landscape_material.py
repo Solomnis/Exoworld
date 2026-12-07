@@ -31,7 +31,7 @@ GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
 # lichtstudie v02: de rots (marble_cliff, lineaire luminantie 0,32, bijna wit marmer) maakte de bergen grijswit; de heuvels
 # rond Kharanaq (moodboard licht #13) zijn donker grijsbruin (sRGB ~82/79/83 op 1-2 km). Rots donkerder en grijzer.
 ROTS_GEM = (0.33, 0.32, 0.30)   # gemiddelde van marble_cliff (lineair, luminantie ~0,32)
-ROTS_VERZADIGING, ROTS_HELDERHEID = 0.6, 0.32   # licht v05: met diepblauwe lucht waren de bergen lichter dan de lucht (0,97)
+ROTS_VERZADIGING, ROTS_HELDERHEID = 0.6, 0.20   # licht v06 (was 0,32): donker gesteente onder dezelfde waas = donkerder en minder contrast; licht v05: met diepblauwe lucht waren de bergen lichter dan de lucht (0,97)
 VERTE_DONKER, VERTE_VERZ = 0.45, 0.3   # licht v04c2: verz. 0,5 -> 0,3 en koel grijs (bergen tint 290-340, paarsig)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 TS = unreal.TextureCompressionSettings
@@ -94,8 +94,9 @@ WEIGHTS = (
     " float rock = saturate((0.84 - N.z) / 0.10);"
     # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen.
     # 2026-12-03 (nieuwe bergen): rots al vanaf ~115 m (gebied max 111 m) en sneller, ook minder steile hellingen daar
-    " float high = saturate((P.z - 11500.0) / 9000.0);"
-    " rock = max(rock, high * saturate(0.65 + 0.6 * n));"
+    " float buiten = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"   # licht v06: alleen buiten het speelvierkant (+-250 m)
+    " float high = max(saturate((P.z - 11500.0) / 9000.0), buiten * saturate((P.z - 3000.0) / 4000.0));"   # licht v06: hele bergwand gesteente (lichte grondvlekken = duinribbels + contrast)
+    " rock = max(rock, high);"   # licht v06: zachte berghellingen ook gesteente
     " rock = max(rock, high * saturate((0.93 - N.z) / 0.08));"
     " float3 w = float3((1 - sand) * (1 - rock), sand * (1 - rock), rock);"
     " return w / max(w.x + w.y + w.z, 0.0001);"

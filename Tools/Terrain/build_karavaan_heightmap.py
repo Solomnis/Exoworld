@@ -21,6 +21,7 @@ OUT = REPO / "Art/Terrain/Karavaan_Gebied1"
 N = 4065                                             # 32 x 127 + 1; 4 km met de bergen erin (2026-12-02, was 1017)
 MARGIN = (N - 1 - SIZE) / 2.0                        # m rand rondom
 ZSCALE_CM = 400.0                                    # bereik +-1024 m (bergen tot ~1000 m), stap 3 cm
+VERWEERD = True                                      # lichtstudie v06: verweerde graten (add_ridges)
 
 
 def perlin(n, wl, rng):
@@ -89,7 +90,10 @@ def add_ridges(h):
     k = np.clip(out / 120.0, 0.0, 1.0)
     h = h * (1 - k) + blurred * k
     w = np.clip(out / 350.0, 0.0, 1.0) * np.clip(h / 450.0, 0.25, 1.0)
-    r = ridged(N, 1535)
+    # lichtstudie v06 (oordeel v05 L8): scherpe alpine graten gaven veel contrast in de verte; refs #13/#14 (Kharanaq,
+    # Zagros-voorland) tonen verweerde, afgeronde heuvels. Minder fijne octaven (6 -> 4, kleinste golflengte ~90 m) en
+    # de graten ~25 m afgerond. Oude vorm: VERWEERD = False.
+    r = box_blur(ridged(N, 1535, octaves=5), 6) if VERWEERD else ridged(N, 1535)   # 4 oct. + 12 px gaf ronde bulten
     return np.minimum(990.0, h + 340.0 * (r - 0.3) * w)
 
 

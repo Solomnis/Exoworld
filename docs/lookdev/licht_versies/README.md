@@ -272,3 +272,19 @@ vlakte** in cam 12 is vorm, geen licht: het speelvierkant (500 m) gaat meteen on
 L3 0,48-0,76, één buiten de band (1); L4 1,29 / 1,10-1,12 / 1,42 / 0,95 (1, 17.30 net); L4a verz. 0,38 tint 26,2 (2);
 L5 10.30 1,34, 13.00 0,96-1,43, 16.40 1,52, 17.30 0,67 (1); L7 1,34× R/B 0,35, zenit verz. ~0,42 (1); L8 tint 211-217,
 rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L10 GPU 9,68 ms, 91 fps (`docs/perf/2026-12-07_1456_*`) (2).
+
+## v06 — verte als vorm (oordeel v05 punt 1 en 3), 2026-12-07
+- **Bergvoet v2** (`karavaan_gebied1.height_outside`): waaierbreedte wisselt nu ook op kleine schaal (voetlijn 145-355 m
+  buiten de rand, sprongen om de 50-100 m); de sinusgolven evenwijdig aan de rand (bron van de strepen) zijn weg.
+- **Verweerde graten** (`build_karavaan_heightmap.VERWEERD`): 5 octaven + 6 px afronding. Proef 4 octaven + 12 px gaf
+  ronde bulten (v06d), teruggedraaid naar het midden.
+- **Hele bergwand gesteente** (landschapsmateriaal): buiten het speelvierkant vanaf ~30 m rots. De lichte vlekken op
+  zachte hellingen waren droge grond (laag A) = de "duinribbels" van de regisseur. Eerste proef (v06g) maakte ook de
+  vlakte binnen het gebied grijs (gebied tot 111 m hoog), nu alleen buiten ±270 m.
+- **Lucht:** Mie 0,5 (was 0,3): band net boven de rug R/B 0,42 (eis ≥ 0,4), zenit blijft 0,37.
+- Geprobeerd en niets gedaan: ROTS_HELDERHEID 0,32 → 0,20 (laten staan), lage stofnevel halveren (0,0012 → 0,0006):
+  de waasband aan de voet blijft; dat is de zandkleurige waaier in luchtperspectief, geen grondnevel.
+- **Grijze vlek cam 08:** alleen om 16.40; is de zonvlek in de kamer met de schaduwrand van de hofboom (niet om 10.30,
+  13.00, 17.30). Echt licht, geen fout; oogt grijs omdat de kamer verder oranje kaatslicht krijgt.
+- Eigen meting (`v06_metingen.txt`, `v06.jpg`): L7 R/B 0,42 (nu 2?); L8 cam 11 rug/lucht 0,73, cam 12 0,94 (eis ≤ 0,9),
+  contrast cam 12 0,30/0,24 = 1,25× (slechter, eis ≤ 0,7×) — mijn contrastvlak bevat nu de silhouetrand. Hof gelijk aan v05.

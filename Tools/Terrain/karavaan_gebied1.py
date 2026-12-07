@@ -253,10 +253,15 @@ def height_outside(x, y):
     # bergvoet (lichtstudie v05, oordeel v04 L8: "liniaalrechte bergvoet"): buiten het vierkant eerst een puinwaaier van
     # 60-170 m (breedte wisselt met de richting, dus een bochtige voetlijn) met ~6 % helling en lage ribbels, daarna begint
     # de berg geleidelijk (hol profiel) i.p.v. meteen onder ~50 graden. Binnen het speelgebied verandert niets.
-    fan = 60.0 + 110.0 * (0.5 + 0.5 * math.sin(2.3 * a + 1.1) * math.sin(5.1 * a + 0.3 + 0.004 * (x + y)))
+    # v2 (oordeel v05: voetlijn nog recht, "duinribbels" en een gestreepte wand): de breedte van de waaier wisselt nu ook
+    # op kleine schaal (golflengte ~150 m aan de voet), dus uitlopers en baaien die de lijn breken; geen sinusgolven meer
+    # evenwijdig aan de rand (de ribbels van de waaier en de oude geul-sinus gaven die strepen), de ruwheid komt uit
+    # build_karavaan_heightmap.add_ridges.
+    s1 = (0.5 + 0.3 * math.sin(2.3 * a + 1.1) * math.sin(5.1 * a + 0.3) + 0.28 * math.sin(13 * a + 0.7)
+          + 0.22 * math.sin(31 * a + 2.0) + 0.12 * math.sin(57 * a + 0.9))
+    fan = 40.0 + 230.0 * min(1.0, max(0.0, s1))
     o2 = max(0.0, out - fan)
-    apron = 0.06 * min(out, fan) + 2.5 * math.sin(out / 19.0 + 11 * a) * min(1.0, out / 60.0)
+    apron = 0.05 * min(out, fan)
     rise2 = (0.22 * o2 + 420 * (1 - math.exp(-o2 / 450))) * (0.65 + 0.35 * ridge) * (1 - 0.5 * ne)
     rise2 *= 1.0 - math.exp(-(o2 / 160.0) ** 2)
-    gully2 = 12 * math.sin(o2 / 37.0 + 9 * a) * min(1.0, o2 / 200)
-    return min(990.0, height(cx, cy) + apron + rise2 + gully2 * 0.3)
+    return min(990.0, height(cx, cy) + apron + rise2)

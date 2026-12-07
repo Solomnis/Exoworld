@@ -82,7 +82,9 @@ HUIDIG = dict(HUIDIG, kaats_hoogte=80.0, kaats_barn=35.0)
 HUIDIG = dict(HUIDIG, mie_verdeling=0.25)
 # v05b: bergen zijn ~95 % waas (30 % donkerder gesteente = 1 % donkerdere berg): luchtperspectief 4 -> 2
 HUIDIG = dict(HUIDIG, kaats_cd=110000.0, zon_indirect=4.0)   # v05b: diepblauwe lucht = minder warm vullicht (L1 16.40 0,69, boog 0,47)
-HUIDIG = dict(HUIDIG, ap=3.0)   # v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
+HUIDIG = dict(HUIDIG, mie=0.5)   # v06: stof laag en meer: bleke lichte band vlak boven de horizon (L7, rug/lucht L8)
+HUIDIG = dict(HUIDIG, nevel2_dichtheid=0.0006)   # v06f: lage stofnevel halveren: de egale band verbergt de bergvoet (rechte lijn, oordeel v05 L8)
+HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
         "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation"}
