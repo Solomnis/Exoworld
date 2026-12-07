@@ -159,9 +159,17 @@ private:
 	float SkyLeak = -1.f;                          // EWSkyLeak: Lumen Skylight Leaking per kaart (-1 = cvar ew.SkyLeak)
 	/** Lichtstudie v03: lampen met tag EWDagKaats (warme terugkaatsing van de zonnige hof in diepe kamers; stand =
 	 *  sterkte bij volle zon recht boven), meegeschaald met zonnesterkte x sin(zonnestand), 's nachts uit. */
-	TArray<TPair<TWeakObjectPtr<class ULocalLightComponent>, float>> BounceLights;
+	struct FEWBounceLight
+	{
+		TWeakObjectPtr<class ULocalLightComponent> Light;
+		float Base = 0.f;                          // sterkte bij volle zon recht boven en volledig zonnige vloer
+		float LastScale = -1.f;
+		float Lit = 1.f;                           // deel van de hofvloer vóór de boog dat in de zon ligt (0..1)
+		TArray<FVector> FloorPoints;               // meetpunten op de hofvloer vóór de boog
+	};
+	TArray<FEWBounceLight> BounceLights;
 	float BounceScanTimer = 0.f;
-	float LastBounceScale = -1.f;
+	float BounceTraceTimer = 0.f;
 	float TwilightDemagenta = -1.f;                // EWTwilightDemagenta (-1 = cvar ew.TwilightDemagenta)
 	float TwilightSaturation = -1.f;               // EWTwilightSaturation: verzadiging in de schemering (-1 = cvar ew.TwilightSaturation)
 	float LocalExposureShadowDay = -1.f;           // EWLocalExposureShadow: local exposure schaduw overdag (-1 = cvar ew.LocalExposureShadowDag)

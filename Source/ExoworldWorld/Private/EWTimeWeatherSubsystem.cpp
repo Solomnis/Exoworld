@@ -611,9 +611,9 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 		// opnieuw zoeken (World Partition kan lampen later laden); de stand van de lamp is de sterkte bij volle zon
 		BounceScanTimer = 5.f;
 		TSet<ULocalLightComponent*> Known;
-		for (const auto& B : BounceLights)
+		for (const FEWBounceLight& B : BounceLights)
 		{
-			Known.Add(B.Key.Get());
+			Known.Add(B.Light.Get());
 		}
 		for (TActorIterator<ALight> It(World); It; ++It)
 		{
@@ -624,34 +624,65 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 			ULocalLightComponent* L = Cast<ULocalLightComponent>(It->GetLightComponent());
 			if (L && !Known.Contains(L))
 			{
-				BounceLights.Add({L, L->Intensity});
-				LastBounceScale = -1.f;
+				// v04: meetpunten op de hofvloer 1-5 m vóór de boog (de lamp staat op de drempel en schijnt de kamer in);
+				// kaatslicht alleen als die vloer in de zon ligt (oordeel v03: kamers lichtten ook op als de hof in de schaduw lag)
+				FEWBounceLight B;
+				B.Light = L;
+				B.Base = L->Intensity;
+				const FVector Loc = L->GetComponentLocation();
+				const FVector Fwd = L->GetForwardVector().GetSafeNormal2D();
+				for (const float D : {120.f, 260.f, 400.f, 540.f})
+				{
+					B.FloorPoints.Add(Loc - Fwd * D + FVector(0.f, 0.f, -40.f));
+				}
+				BounceLights.Add(B);
+				BounceTraceTimer = 0.f;
 			}
 		}
-		BounceLights.RemoveAll([](const TPair<TWeakObjectPtr<ULocalLightComponent>, float>& B) { return !B.Key.IsValid(); });
+		BounceLights.RemoveAll([](const FEWBounceLight& B) { return !B.Light.IsValid(); });
 	}
-	if (BounceLights.Num() == 0)
+	if (BounceLights.Num() == 0 || !World)
 	{
 		return;
 	}
 	const UDirectionalLightComponent* SC = Sun.IsValid() ? Cast<UDirectionalLightComponent>(Sun->GetLightComponent()) : nullptr;
 	const float SunFrac = SC && SunBaseIntensity > 0.f ? SC->Intensity / SunBaseIntensity : 0.f;
-	// zonnige vloer ~ sin(stand), maar ook bij lage zon ligt er nog zon op de hof en kaatst de verlichte overkant: vlakker
-	// dan sin (0,4 + 0,6 sin; v03a met puur sin: middag te licht (boogwand ~ zonmuur), 16.40 net genoeg)
 	const float SinEl = FMath::Sin(FMath::DegreesToRadians(SunElevationDeg));
-	const float Scale = SinEl <= 0.f ? 0.f : FMath::RoundToFloat(SunFrac * (0.4f + 0.6f * SinEl) * 100.f) / 100.f;
-	if (FMath::Abs(Scale - LastBounceScale) < 0.01f)
+	// zonnige vloer: verlichtingssterkte ~ sin(stand), hier sqrt(sin) (v04a: met sin 13.00 te licht en 16.40 te donker; de
+	// lage zon schijnt ook op de verlichte overkant en dieper de kamer in); per lamp maal het zonnige deel van de vloer vóór de boog (stralen naar
+	// de zon, twee keer per seconde); een hof in de schaduw kaatst nog een beetje (hemel + zonnige overkant): 0,1
+	BounceTraceTimer -= DeltaTime;
+	const bool bTrace = BounceTraceTimer <= 0.f;
+	if (bTrace)
 	{
-		return;
+		BounceTraceTimer = 0.5f;
 	}
-	LastBounceScale = Scale;
-	for (const auto& B : BounceLights)
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(EWBounce), false);
+	for (FEWBounceLight& B : BounceLights)
 	{
-		if (ULocalLightComponent* L = B.Key.Get())
+		ULocalLightComponent* L = B.Light.Get();
+		if (!L)
 		{
-			L->SetIntensity(B.Value * Scale);
-			L->SetVisibility(Scale > 0.f);
+			continue;
 		}
+		if (bTrace && SinEl > 0.f && !LastSunDir.IsNearlyZero())
+		{
+			int32 Lit = 0;
+			for (const FVector& P : B.FloorPoints)
+			{
+				Lit += World->LineTraceTestByChannel(P, P + LastSunDir * 60000.f, ECC_Visibility, Params) ? 0 : 1;
+			}
+			B.Lit = B.FloorPoints.Num() > 0 ? float(Lit) / B.FloorPoints.Num() : 1.f;
+		}
+		const float Scale = SinEl <= 0.f ? 0.f
+			: FMath::RoundToFloat(SunFrac * FMath::Sqrt(SinEl) * FMath::Lerp(0.1f, 1.f, B.Lit) * 100.f) / 100.f;
+		if (FMath::Abs(Scale - B.LastScale) < 0.01f)
+		{
+			continue;
+		}
+		B.LastScale = Scale;
+		L->SetIntensity(B.Base * Scale);
+		L->SetVisibility(Scale > 0.f);
 	}
 }
 

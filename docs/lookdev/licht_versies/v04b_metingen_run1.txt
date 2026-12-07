@@ -1,0 +1,62 @@
+01 hof 10.30 schaduwmuur Z / zonmuur W lin-ratio 0.56  sRGB-luma-ratio 0.75  schaduw R/B t.o.v. zon 1.01  geclipt 0%
+01 hof 10.30 boog-achterwand / zonmuur W lin-ratio 0.48  sRGB-luma-ratio 0.71  schaduw R/B t.o.v. zon 1.59  geclipt 0%
+01 10.30 boogwand / hofvloer ervoor (moet < 1) lin-ratio 0.28  sRGB-luma-ratio 0.54  schaduw R/B t.o.v. zon 2.14  geclipt 0%
+04 bad 10.30 schaduwmuur / zongrond lin-ratio 0.50  sRGB-luma-ratio 0.73  schaduw R/B t.o.v. zon 1.26  geclipt 0%
+08 hof 16.40 schaduwgevel N / zongevel O lin-ratio 0.41  sRGB-luma-ratio 0.64  schaduw R/B t.o.v. zon 1.07  geclipt 0%
+08 hof 16.40 boog-achterwand / zongevel O lin-ratio 0.28  sRGB-luma-ratio 0.54  schaduw R/B t.o.v. zon 0.98  geclipt 0%
+08 16.40 boogwand N / hofvloer ervoor (moet < 1) lin-ratio 0.26  sRGB-luma-ratio 0.53  schaduw R/B t.o.v. zon 1.10  geclipt 0%
+06 hof 13.00 schaduwmuur Z / zonmuur W lin-ratio 0.76  sRGB-luma-ratio 0.86  schaduw R/B t.o.v. zon 0.91  geclipt 0%
+06 hof 13.00 boog-achterwand / zonmuur W lin-ratio 0.80  sRGB-luma-ratio 0.91  schaduw R/B t.o.v. zon 1.03  geclipt 0%
+06 13.00 boogwand / hofvloer ervoor (moet < 1) lin-ratio 0.34  sRGB-luma-ratio 0.60  schaduw R/B t.o.v. zon 1.54  geclipt 0%
+13 hof 13.00 schaduwgevel N / zongevel O lin-ratio 0.82  sRGB-luma-ratio 0.91  schaduw R/B t.o.v. zon 1.17  geclipt 0%
+13 hof 13.00 boog-achterwand / zongevel O lin-ratio 0.34  sRGB-luma-ratio 0.60  schaduw R/B t.o.v. zon 1.31  geclipt 0%
+13 13.00 boogwand N / hofvloer ervoor (moet < 1) lin-ratio 0.18  sRGB-luma-ratio 0.44  schaduw R/B t.o.v. zon 1.52  geclipt 0%
+15 hof 17.30 schaduwgevel N / zongevel O lin-ratio 0.71  sRGB-luma-ratio 0.85  schaduw R/B t.o.v. zon 0.83  geclipt 0%
+15 hof 17.30 boog-achterwand / zongevel O lin-ratio 0.43  sRGB-luma-ratio 0.68  schaduw R/B t.o.v. zon 0.51  geclipt 0%
+15 17.30 boogwand N / hofvloer ervoor (moet < 1) lin-ratio 0.36  sRGB-luma-ratio 0.62  schaduw R/B t.o.v. zon 0.84  geclipt 0%
+14 hof 16.40 schaduwmuur Z / zonnige hofvloer lin-ratio 0.42  sRGB-luma-ratio 0.67  schaduw R/B t.o.v. zon 1.20  geclipt 0%
+14 hof 16.40 boog-achterwand / zonnige hofvloer lin-ratio 0.36  sRGB-luma-ratio 0.64  schaduw R/B t.o.v. zon 0.57  geclipt 0%
+09 18.36 boogwand N / hofvloer ervoor (moet < 1) lin-ratio 0.25  sRGB-luma-ratio 0.51  schaduw R/B t.o.v. zon 1.15  geclipt 0%
+18 10.30 boogwand N / hofvloer ervoor (moet < 1) lin-ratio 0.18  sRGB-luma-ratio 0.44  schaduw R/B t.o.v. zon 2.22  geclipt 0%
+17 10.30 kamer achterwand / gevel ernaast lin-ratio 0.70  sRGB-luma-ratio 0.84  schaduw R/B t.o.v. zon 1.94  geclipt 0%
+19 16.40 kamer achterwand / gevel ernaast lin-ratio 1.05  sRGB-luma-ratio 1.02  schaduw R/B t.o.v. zon 1.42  geclipt 0%
+20 18.36 kamer achterwand / gevel ernaast lin-ratio 0.65  sRGB-luma-ratio 0.82  schaduw R/B t.o.v. zon 1.22  geclipt 0%
+05 leem zon poort              sRGB [126.  98.  74.] tint  27.8 verz 0.41 helder 0.49
+05 grond zon                   sRGB [169. 136. 107.] tint  28.0 verz 0.36 helder 0.66
+03 berg top                    sRGB [131. 126. 131.] tint 293.8 verz 0.04 helder 0.52
+03 berg midden                 sRGB [131. 125. 130.] tint 309.0 verz 0.04 helder 0.51
+03 berg voet                   sRGB [133. 125. 127.] tint 342.1 verz 0.06 helder 0.52
+03 lucht hoog                  sRGB [115. 127. 153.] tint 221.5 verz 0.25 helder 0.60
+03 lucht laag (rechts)         sRGB [114. 127. 156.] tint 220.7 verz 0.27 helder 0.61
+03 hofgrond zon                sRGB [184. 158. 134.] tint  28.7 verz 0.27 helder 0.72
+10 grond 19.24                 sRGB [113.  92.  85.] tint  16.1 verz 0.25 helder 0.44
+10 muur 19.24                  sRGB [113.  97.  86.] tint  24.6 verz 0.24 helder 0.44
+09 berg in zon 18.36           sRGB [175. 108.  73.] tint  20.8 verz 0.58 helder 0.69
+08 zongevel 16.40              sRGB [176. 137.  94.] tint  31.4 verz 0.47 helder 0.69
+08 hofgrond                    sRGB [172. 131.  92.] tint  29.2 verz 0.46 helder 0.67
+L9 08 hofvloer 16.40           sRGB [128. 102.  73.] tint  32.2 verz 0.43 helder 0.50
+15 zongevel 17.30              sRGB [152. 110.  74.] tint  27.1 verz 0.51 helder 0.60
+L9 18 hofvloer 10.30           sRGB [135. 118.  95.] tint  35.2 verz 0.30 helder 0.53
+16 verte berg                  sRGB [103. 100. 111.] tint 255.0 verz 0.10 helder 0.43
+05 leem zon poort                  sRGB [126.  98.  74.]  Y 0.149  R/B 3.01  geclipt 0%
+08 zongevel 16.40                  sRGB [176. 137.  94.]  Y 0.285  R/B 3.82  geclipt 0%
+L9 08 hofvloer 16.40               sRGB [128. 102.  73.]  Y 0.184  R/B 3.19  geclipt 0%
+15 zongevel 17.30                  sRGB [152. 110.  74.]  Y 0.185  R/B 4.39  geclipt 0%
+L9 18 hofvloer 10.30               sRGB [135. 118.  95.]  Y 0.228  R/B 2.03  geclipt 0%
+16 verte berg                      sRGB [103. 100. 111.]  Y 0.132  R/B 0.85  geclipt 0%
+11 lucht hoog                      sRGB [ 82. 103. 141.]  Y 0.135  R/B 0.32  gec
+11 lucht net boven rug             sRGB [ 97. 120. 156.]  Y 0.183  R/B 0.36  gec
+11 rug (bergtop)                   sRGB [110. 108. 119.]  Y 0.154  R/B 0.85  gec
+11 berg midden                     sRGB [114. 110. 120.]  Y 0.161  R/B 0.91  gec
+12 voorgrond (daken/grond)         sRGB [121. 108. 106.]  Y 0.164  R/B 1.35  gec
+12 verre berg                      sRGB [100. 103. 120.]  Y 0.139  R/B 0.66  gec
+12 ribbels midden                  sRGB [110. 103. 109.]  Y 0.142  R/B 1.00  gec
+12 lucht boven rug                 sRGB [ 88. 110. 147.]  Y 0.155  R/B 0.34  gec
+11 lucht hoog                  contrast 0.03
+11 lucht net boven rug         contrast 0.03
+11 rug (bergtop)               contrast 0.12
+11 berg midden                 contrast 0.12
+12 voorgrond (daken/grond)     contrast 0.31
+12 verre berg                  contrast 0.23
+12 ribbels midden              contrast 0.13
+12 lucht boven rug             contrast 0.04

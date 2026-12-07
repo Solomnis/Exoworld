@@ -31,7 +31,7 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le_schaduw=-1.0, schemer_verz=-1.0,
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
            goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0,
-           hemel_kleur=(1.0, 1.0, 1.0))
+           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
 V01 = dict(V00, zon_indirect=2.5, boost=2.0)
@@ -44,6 +44,17 @@ HUIDIG = dict(V01, zon_indirect=2.0, boost=1.0, hemel=1.5, le_schaduw=0.2, schem
 # in de kamers (kaats_cd: RectLights met tag EWDagKaats, sterkte bij volle zon; EWTimeWeatherSubsystem schaalt ze)
 HUIDIG = dict(HUIDIG, le_schaduw=0.1, schemer_verz=0.1, goud_hoogte=50.0, goud_exp=1.0, goud_k=4500.0, demagenta=0.25,
               kaats_cd=85000.0, mie=0.05, hemel_kleur=(1.0, 0.94, 0.86))
+# v04 (oordeel v03): kaatslampen alleen als de hofvloer vóór de boog in de zon ligt (C++ stralen naar de zon), laag op de
+# drempel, breed, warmer dan de vloer, alleen op lichtkanaal 1 (kamers wel, gordijnen niet: geen felle gordijnen); nevel
+# neemt toe met de afstand ook op hoogte (falloff 0,004); Mie laag geconcentreerd (verdeling 0,5 km) = bleke horizonband
+# met blauwe zenit; MI_K_Leem verzadiging 0,27 (-15 %, ook in setup_muur_material.py)
+HUIDIG = dict(HUIDIG, kaats_cd=110000.0, nevel2_falloff=0.004, nevel2_dichtheid=0.0012, mie=0.12, mie_verdeling=0.5,
+              ap=4.0, leem_verz=0.27)
+# v04b: de lucht was te donker t.o.v. de zonnige grond (lucht boven de rug 0,6x de hofvloer; refs 3x de leem): Sky Luminance
+# Factor 1,8 (alleen helderheid van de lucht en wat het hemellicht vangt), hemellicht 1,5 -> 1,0; hemelkleur minder geel
+# (leem verz.), schaduw warm via meer terugkaatsing van de zon (indirect 2,5); lampen sqrt(sin), 100 000 cd
+HUIDIG = dict(HUIDIG, lucht_factor=1.8, hemel=1.0, hemel_kleur=(1.0, 0.97, 0.93), zon_indirect=2.5, kaats_cd=100000.0,
+              leem_verz=0.24)
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta"}
 KAATS_TAG = "EWDagKaats"
@@ -67,7 +78,7 @@ def main(argv):
     p.add_argument("--rapport", action="store_true")
     p.add_argument("--terug", action="store_true")
     for k in HUIDIG:
-        if k != "hemel_kleur":
+        if k not in ("hemel_kleur",):
             p.add_argument("--" + k.replace("_", "-"), type=float)
     a = p.parse_args(argv)
     waarden = dict(V00 if a.terug else HUIDIG)
@@ -170,6 +181,8 @@ def main(argv):
     for x in [y for y in actors if isinstance(y, unreal.SkyAtmosphere)]:
         sa = x.get_component_by_class(unreal.SkyAtmosphereComponent)
         sa.set_editor_property("mie_scattering_scale", waarden["mie"])
+        sa.set_editor_property("mie_exponential_distribution", waarden["mie_verdeling"])
+        sa.set_editor_property("sky_luminance_factor", unreal.LinearColor(waarden["lucht_factor"], waarden["lucht_factor"], waarden["lucht_factor"], 1.0))
         sa.set_editor_property("aerial_pespective_view_distance_scale", waarden["ap"])
         changed.append(x)
     old_pk = []
@@ -190,10 +203,11 @@ def main(argv):
             ln = max((dx * dx + dy * dy) ** 0.5, 1.0)
             ux, uy = dx / ln, dy / ln                       # naar de hof (open kant)
             half = abs(ux) * ext.x + abs(uy) * ext.y
-            pos = unreal.Vector(org.x + ux * (half - 140.0), org.y + uy * (half - 140.0), org.z - ext.z + 90.0)
+            # v04: op de drempel, net boven het platform (0,6 m), schuin omhoog de kamer in: licht van de vloer
+            pos = unreal.Vector(org.x + ux * (half - 60.0), org.y + uy * (half - 60.0), org.z - ext.z + 70.0)
             import math
             yaw = math.degrees(math.atan2(-uy, -ux))        # de kamer in
-            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=15.0, yaw=yaw))
+            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=35.0, yaw=yaw))
             la.set_actor_label(f"Licht_Kaats_{k.get_actor_label()}")
             la.set_folder_path("Lighting/Karavaan")
             la.set_editor_property("tags", [unreal.Name(KAATS_TAG)])
@@ -201,16 +215,32 @@ def main(argv):
             lc.set_mobility(unreal.ComponentMobility.MOVABLE)
             lc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
             lc.set_editor_property("intensity", waarden["kaats_cd"])
-            lc.set_editor_property("source_width", 300.0)
-            lc.set_editor_property("source_height", 120.0)
-            lc.set_editor_property("barn_door_angle", 55.0)
+            lc.set_editor_property("source_width", 250.0)
+            lc.set_editor_property("source_height", 40.0)
+            lc.set_editor_property("barn_door_angle", 88.0)
+            lc.set_editor_property("lighting_channels", unreal.LightingChannels(channel0=False, channel1=True, channel2=False))
             lc.set_editor_property("attenuation_radius", 800.0)
             lc.set_editor_property("cast_shadows", False)
-            lc.set_editor_property("light_color", unreal.Color(r=255, g=214, b=172, a=255))   # kleur van de zonnige hofgrond
+            lc.set_editor_property("light_color", unreal.Color(r=255, g=196, b=140, a=255))   # warmer dan de zonnige hofgrond
             if la.get_editor_property("is_spatially_loaded"):
                 la.set_editor_property("is_spatially_loaded", False)
             changed.append(la)
             n_kaats += 1
+    # kamers ontvangen kanaal 0 (gewoon licht) en 1 (kaatslampen); gordijnen en de rest alleen 0
+    for k in [y for y in actors if isinstance(y, unreal.StaticMeshActor) and y.static_mesh_component.static_mesh
+              and y.static_mesh_component.static_mesh.get_name() == "SM_Serai_Kamer"]:
+        k.static_mesh_component.set_editor_property("lighting_channels",
+                                                    unreal.LightingChannels(channel0=True, channel1=waarden["kaats_cd"] > 0, channel2=False))
+        changed.append(k)
+    if waarden["leem_verz"] >= 0:
+        mi = unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leem")
+        if mi:
+            unreal.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mi, "Verzadiging", waarden["leem_verz"])
+            unreal.MaterialEditingLibrary.update_material_instance(mi)
+            unreal.EditorAssetLibrary.save_loaded_asset(mi, False)
+            log(f"MI_K_Leem verzadiging {waarden['leem_verz']}")
+        else:
+            log("LET OP: MI_K_Leem niet gevonden")
     log(f"kaatslampen: {len(oud)} oud weg, {n_kaats} nieuw")
     ok = unreal.EditorLoadingAndSavingUtils.save_packages([x.get_package() for x in changed] + old_pk, False)
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)

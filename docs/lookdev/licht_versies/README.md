@@ -172,3 +172,27 @@ GPU 8,9 ms (`_1555_`). Gelijk aan v02.
 **Eigen blik (hoofdsessie):** opname 12 (verte) toont een egale grijze waas als een muur boven de vlakte; opname 11 bergen
 vaal. Gordijnen in de kamers lichten om 16.40-18.36 fel op door de kaatslampen (lijkt op lamplicht binnen). Leem poort
 iets te oranje (hemelkleur). Niet af: L4 13.00 ZW, rug lichter dan lucht, leemverzadiging.
+
+## v04 (in uitvoering, 2026-12-05) — stand voor overdracht
+Na `OORDEEL_v03.md`. Moodboard naar **versie 4** (rubric vanaf nu vast: L1 ≥ 0,70 op elk tijdstip, L3 0,55-0,85 en kamer
+nooit lichter dan de hofvloer ervoor, L4 ook 13.00 ZW en 17.30, L4a ≤ 0,38, L8 tint 190-240 en geen rand, L9 zelfde vlak).
+**Gebouwd (niet gecommit):**
+- C++ `ApplyBounce`: per kaatslamp 4 meetpunten op de hofvloer 1,2-5,4 m vóór de boog; stralen naar de zon (2× per s);
+  sterkte = basis × zonnesterkte × sin(stand) × (0,1 + 0,9 × zonnig deel). Hof in de schaduw → bijna uit.
+- `setup_karavaan_licht.py`: lampen op de drempel (0,7 m boven de vloer), 35° omhoog de kamer in, 4 × 0,4 m, barn door 88,
+  kleur 255/196/140 (warmer dan de vloer), 110 000 cd; **lichtkanaal 1** — kamers (SM_Serai_Kamer) krijgen kanaal 0+1,
+  gordijnen alleen 0 (geen felle gordijnen); nevel2 falloff 0,004 (nevel ook hoog), dichtheid 0,0012; Mie 0,12 met verdeling
+  0,5 km (bleke horizonband, blauwe zenit); ap 4; MI_K_Leem verzadiging 0,27 (-15 %, ook `setup_muur_material.py` VERZ).
+- `setup_karavaan_landscape_material.py`: verre albedo geleidelijk vanaf 300 m tot 3 km naar ×0,45 en grijzer (×0,5 verz.).
+- Bewijsset 20 opnames (`licht_foto.sh` in de scratchpad, kopie volgt naar `Tools/Scripts/bewijs/licht/`): + verte met
+  lucht (12, pitch +4), spelersblik verte (16), hof NO 10.30 (18, voor L9 zelfde vlak), kamer N3 close-up 10.30/16.40/18.36
+  (17/19/20: `ew.Cam 2500 -430 4560 0 -90 70`).
+
+**v04a gemeten (1 run, `m_v04a1.txt` in de scratchpad):** kamers 0,51-0,89 van de zonnige gevel en overal donkerder
+dan de hofvloer ervoor (0,45-0,60); gordijnen niet meer fel; L9 zelfde hofvloer R/B 3,72 (16.40) vs 2,15 (10.30) = +73 %;
+L1 16.40 0,62; L4 13.00 ZW 0,89 / 17.30 0,82; leem 0,43; L7 1,19× / R/B 0,34; rug/lucht 1,32 (slechter); verte-contrast
+0,62×. **Oorzaak rug lichter dan lucht:** de lucht is in Unreal te donker t.o.v. de zonnige grond (lucht boven de rug 0,6×
+de hofvloer; refs #13/#14 3× de leem). Local exposure is het niet (`ew.LocalExposureHighlight` 0,5/0,8/1: lucht 0,145
+gelijk). **v04b:** Sky Luminance Factor 1,8, hemellicht 1,0, hemelkleur 1/0,97/0,93, zon indirect 2,5, MI_K_Leem 0,24,
+lampen sqrt(sin(stand)) × zonnig deel, 100 000 cd, 0,6 m binnen de drempel en 2,5 m breed (geen strepen op de neggen);
+cam 16 kijkt nu naar het ZW.

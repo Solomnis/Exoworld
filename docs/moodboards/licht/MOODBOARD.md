@@ -1,6 +1,6 @@
 # Moodboard en rubric: licht in karavaanland (L_Karavaan_Gebied1)
 
-Werkwijze: `werkwijze/WERKWIJZE.md`. Status: **versie 3, 2026-12-05** (v3: L7/L8 meetbaar gemaakt na oordeel v02) (v2: #13-#14 en metingen voor bergen/nevel en tint). Aanleiding: muren M9 (schaduwkant badhuis ~59 % van
+Werkwijze: `werkwijze/WERKWIJZE.md`. Status: **versie 4, 2026-12-05, rubric vanaf nu vast** (v4: aanvullingen uit OORDEEL_v03: L3-bovengrens en kamer niet lichter dan de hofvloer, L8 tint 190-240, L1 één doel ook om 16.40, L9 zelfde vlak; v3: L7/L8 meetbaar gemaakt na oordeel v02) (v2: #13-#14 en metingen voor bergen/nevel en tint). Aanleiding: muren M9 (schaduwkant badhuis ~59 % van
 de zon, eis ≥ 70 %) en "muur 15-25 % te donker" (`docs/moodboards/muren/OORDEEL_v16.md`). Plek: droog hoogland in de
 Zagros/het Iraanse plateau, breedte 34 graden N, half mei (dag 135). In het spel is de klok zonnetijd: zon ~65 graden om
 10.30, ~75 om 12.00, ~28 om 16.36, 3 om 18.36, onder om ~18.55; 19.24 = burgerlijke schemering (zon ~-5 graden).
@@ -79,14 +79,14 @@ sRGB-luma-verhouding).
 
 | # | Groep | Punt (meetbaar op de foto) | Doel uit de refs |
 |---|---|---|---|
-| L1 | schaduw | Schaduwmuur op de binnenplaats t.o.v. een zonnige muur van dezelfde leem (cam 01 en 08) | **≥ 0,70** (2), 0,55-0,70 (1) |
+| L1 | schaduw | Schaduwmuur/-gevel op de binnenplaats t.o.v. een zonnige muur van dezelfde leem, **op elk tijdstip** (cam 01 10.30, cam 06 13.00, cam 08 16.40 noordgevel, cam 15 17.30) | **≥ 0,70** (2), 0,55-0,70 (1) |
 | L2 | schaduw | Badhuis-schaduwmuur t.o.v. de zonnige grond ernaast (cam 04, 10.30) | ≥ 0,60 (muur in de open schaduw t.o.v. zonnige vloer; ter vergelijking #5 iwan-achterwand/hofvloer 0,42) |
-| L3 | bogen | Achterwand van een boog/kamer t.o.v. de zonnige gevel (cam 01, 08) | **≥ 0,55** (2), 0,40-0,55 (1) |
-| L4a | kleur | Zonnige leem (cam 05 poortmuur): tint 25-35, verzadiging ≤ 0,40 (niet oranjer dan de refs) | #1/#2/#14: 0,28-0,38 |
-| L4 | kleur | Schaduwmuur naast zonnige grond is even warm of warmer dan de zonkant: R/B(schaduw) ≥ 1,0 × R/B(zon) | 1,0-1,5 (#3, #5); < 0,8 = 0 |
+| L3 | bogen | Achterwand van een kamer t.o.v. de zonnige gevel (cam 01, 06, 13, 08, 15 en close-ups): **0,55-0,85**, en de kamerwand nooit lichter dan de zonnige hofvloer ervoor (zelfde foto) | #5 0,56; #8 0,59 (2: alle tijden binnen de band, 1: één buiten) |
+| L4a | kleur | Zonnige leem (cam 05 poortmuur, 10.30): tint 25-35, verzadiging **≤ 0,38** | #1/#2/#14: 0,28-0,38 |
+| L4 | kleur | Schaduwmuur naast zonnige grond is even warm of warmer dan de zonkant: R/B(schaduw) ≥ 1,0 × R/B(zon), op 10.30, 13.00 (cam 06 ZW), 16.40 en 17.30 | 1,0-1,5 (#3, #5); < 0,8 = 0 |
 | L5 | kleur | Boogbinnenkant niet blauw: R/B ≥ 1,0 × zonnige gevel | #5: 1,5 |
 | L6 | contrast | Zonnige hofvloer niet uitgebeten (< 2 % pixels ≥ 250) en deur/diepe nis niet zwart (≥ 0,15 van de gevel) | #5 deur 0,40 |
 | L7 | lucht | Lucht net boven de bergrug ≥ 1,3× zo licht als de hoge lucht en bleek (R/B lineair ≥ 0,4); camera met vrije bergrug (cam 11) | #14: 1,7× en R/B 0,77; #13 R/B 0,58 |
-| L8 | verte | Verre berg (cam 03 kleur; cam 12 contrast; cam 11 rug): neutraal/koel (verz. ≤ 0,10 of tint ≥ 180), textuurcontrast (std/gem. lineair) ≤ 0,7× de voorgrond, bergrug **donkerder** dan de lucht erboven (≤ 0,5×) | #13: contrast 0,40×, rug/lucht 0,14; #14: 0,64× en 0,32 |
-| L9 | tijd | 16.40-18.30: zonnige gevel warmer dan om 10.30 (R/B +15 %), schaduw blijft ≥ 0,6; 19.24: grond verzadiging ≤ 0,30 (#11: 0,27), leem herkenbaar | #10, #11 |
+| L8 | verte | Verre berg (cam 03 kleur; cam 12 contrast; cam 11 rug): blauwgrijs **tint 190-240** (of verz. ≤ 0,06), textuurcontrast (std/gem. lineair) ≤ 0,7× de voorgrond, bergrug **donkerder** dan de lucht erboven (≤ 0,9×; ref 0,14-0,32), geen harde rand/naad van de vlakte in cam 12 | #13: contrast 0,40×, rug/lucht 0,14; #14: 0,64× en 0,32 |
+| L9 | tijd | **Zelfde vlak op beide tijden** (cam 08, zonnige hofvloer vóór de oostvleugel, 10.30 en 16.40): lin. R/B om 16.40 ≥ +15 %; schaduw 16.40 volgt L1; 19.24: grond verzadiging ≤ 0,30 en tint ≥ 10 (#11: 0,27 / 9) | #10, #11 |
 | L10 | prestatie | GPU-tijd binnen het budget: `Run-PerfBaseline.ps1` op de kampcamera niet meer dan 0,5 ms slechter dan vóór de lichtstudie | — |
