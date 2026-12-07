@@ -81,6 +81,8 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // en middentonen en wat minder magenta (piek -4, van +3 tot -11). 1 = uit.
 // Gouden uur (verfijnronde 3, 2026-11-24): de atmosfeer kleurt het zonlicht laag bij de horizon maar een beetje; onder 15
 // graden zonnestand de kleurtemperatuur van de zon naar deze waarde bij 0 graden (6500 = uit, gewoon daglicht).
+static TAutoConsoleVariable<int32> CVarEWKaatsDebug(TEXT("ew.KaatsDebug"), 0,
+	TEXT("1 = bij de volgende meting per kaatslamp (tag EWDagKaats) loggen: zonnig deel van de vloer, schaal, sterkte (lichtstudie v05)."));
 static TAutoConsoleVariable<float> CVarEWGoldenHourK(TEXT("ew.GoldenHourK"), 5000.f,
 	TEXT("Kleurtemperatuur (K) van de zon bij de horizon; vanaf 15 graden zonnestand overvloeien naar 6500 K. 6500 = uit."), ECVF_Default);
 static TAutoConsoleVariable<float> CVarEWGoldenHourElev(TEXT("ew.GoldenHourElev"), 15.f,
@@ -680,7 +682,8 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 	const UDirectionalLightComponent* SC = Sun.IsValid() ? Cast<UDirectionalLightComponent>(Sun->GetLightComponent()) : nullptr;
 	const float SunFrac = SC && SunBaseIntensity > 0.f ? SC->Intensity / SunBaseIntensity : 0.f;
 	const float SinEl = FMath::Sin(FMath::DegreesToRadians(SunElevationDeg));
-	// zonnige vloer: verlichtingssterkte ~ sin(stand), hier sqrt(sin) (v04a: met sin 13.00 te licht en 16.40 te donker; de
+	// zonnige vloer: verlichtingssterkte ~ sin(stand), hier sin^0,25 (v05b: met sqrt bleef de kamer om 16.40 op 0,48 van de
+	// gevel; lage zon schijnt verder naar binnen en op de overkant; eerder sqrt) (v04a: met sin 13.00 te licht en 16.40 te donker; de
 	// lage zon schijnt ook op de verlichte overkant en dieper de kamer in); per lamp maal het zonnige deel van de vloer vóór de boog (stralen naar
 	// de zon, twee keer per seconde); een hof in de schaduw kaatst nog een beetje (hemel + zonnige overkant): 0,1
 	BounceTraceTimer -= DeltaTime;
@@ -706,8 +709,14 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 			}
 			B.Lit = B.FloorPoints.Num() > 0 ? float(Lit) / B.FloorPoints.Num() : 1.f;
 		}
+		if (bTrace && CVarEWKaatsDebug.GetValueOnGameThread() > 0)
+		{
+			UE_LOG(LogEWTimeWeather, Display, TEXT("[EW] kaats: %s lit %.2f basis %.0f sterkte %.0f temp %.0f zon %.1f gr, vloer z %.0f..%.0f"),
+				L->GetOwner() ? *L->GetOwner()->GetActorNameOrLabel() : TEXT("?"), B.Lit, B.Base, L->Intensity, L->Temperature,
+				SunElevationDeg, B.FloorPoints.Num() ? B.FloorPoints[0].Z : 0.f, B.FloorPoints.Num() ? B.FloorPoints.Last().Z : 0.f);
+		}
 		const float Scale = SinEl <= 0.f ? 0.f
-			: FMath::RoundToFloat(SunFrac * FMath::Sqrt(SinEl) * FMath::Lerp(0.1f, 1.f, B.Lit) * 100.f) / 100.f;
+			: FMath::RoundToFloat(SunFrac * FMath::Pow(SinEl, 0.25f) * FMath::Lerp(0.1f, 1.f, B.Lit) * 100.f) / 100.f;
 		if (FMath::Abs(Scale - B.LastScale) < 0.01f)
 		{
 			continue;

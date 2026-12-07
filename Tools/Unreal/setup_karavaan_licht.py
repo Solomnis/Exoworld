@@ -81,6 +81,7 @@ HUIDIG = dict(HUIDIG, kaats_hoogte=80.0, kaats_barn=35.0)
 # v05 (oordeel v04: lucht grijs, zenit verz. 0,18): stof lager (Mie-verdeling 0,5 -> 0,25 km), zenit weer diepblauw
 HUIDIG = dict(HUIDIG, mie_verdeling=0.25)
 # v05b: bergen zijn ~95 % waas (30 % donkerder gesteente = 1 % donkerdere berg): luchtperspectief 4 -> 2
+HUIDIG = dict(HUIDIG, kaats_cd=110000.0, zon_indirect=4.0)   # v05b: diepblauwe lucht = minder warm vullicht (L1 16.40 0,69, boog 0,47)
 HUIDIG = dict(HUIDIG, ap=3.0)   # v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",

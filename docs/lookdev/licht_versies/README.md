@@ -264,3 +264,11 @@ vlakte** in cam 12 is vorm, geen licht: het speelvierkant (500 m) gaat meteen on
 - **v05a gemeten** (`v05a_metingen.txt`, `v05a.jpg`): L1 0,75 / 0,83-0,92 / **0,69** / 0,91; L3 08 16.40 **0,47**; L4
   16.40 1,39, 17.30 0,93; L5 16.40 1,30, 17.30 0,59; leem verz. 0,37 tint 26,2 (L4a gehaald); L7 1,34× R/B 0,35; L8 tint
   210-217, contrast 0,88×. Cam 18 had een bewoner in het L9-meetvlak (meting ongeldig).
+- **v05b/c:** kaatslampen 110 000 cd, zon-indirect 4,0; C++ lampkromme sin^0,25 (was sqrt) en `ew.KaatsDebug 1`
+  (logt per lamp zonnig vloerdeel, sterkte, temperatuur). Debug om 16.40: westvleugel in de schaduw → 7 700 cd, noord en
+  oost 75 000 cd bij 5 600 K: de logica klopt. De ene kamer op cam 08 blijft toch 0,48 (wel warm, R/B 1,52).
+
+**v05 eindstand (`v05_metingen.txt`, `v05.jpg`), eigen score:** L1 0,75 / 0,82-0,92 / 0,70-0,71 / 0,91 (2); L2 0,81 (2);
+L3 0,48-0,76, één buiten de band (1); L4 1,29 / 1,10-1,12 / 1,42 / 0,95 (1, 17.30 net); L4a verz. 0,38 tint 26,2 (2);
+L5 10.30 1,34, 13.00 0,96-1,43, 16.40 1,52, 17.30 0,67 (1); L7 1,34× R/B 0,35, zenit verz. ~0,42 (1); L8 tint 211-217,
+rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L10 GPU 9,68 ms, 91 fps (`docs/perf/2026-12-07_1456_*`) (2).
