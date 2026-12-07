@@ -93,6 +93,7 @@ from mathutils import noise as mnoise  # noqa: E402
 
 BRICK = "MI_K_Rollaag"      # los gemetselde baksteen: M_EW_Muur-instantie zonder baksteenpatroon (setup_muur_material.py)
 VOEG = "MI_K_Pleister"      # voeg en afdeklaag (kalk/leem, lichter)
+BINNEN = "MI_K_Pleister"    # binnenwanden kamers (lichtstudie v09)
 J = 0.012                   # voegbreedte
 
 
@@ -1053,7 +1054,9 @@ def kamer():
         if abs(v.co.x - xb) < 0.003:
             f = ss((W / 2 - 0.25 - abs(v.co.y)) / 0.2) * ss((v.co.z - P) / 0.3) * ss((H - v.co.z) / 0.3)
             v.co.x -= 0.5 * opp(v.co.y, v.co.z, 14, halen) * f
-    a.add(LEEM, zacht(achter))                                                     # achterwand
+    # lichtstudie v09 (oordeel v08 L5: "kijk ook naar het materiaal van de achterwanden"): binnen warme leempleister
+    # (kahgel, MI_K_Pleister) i.p.v. dezelfde leem als de gevel; de kamers lazen grijsbeige naast de oranje gevel
+    a.add(BINNEN, zacht(achter))                                                   # achterwand
     for s in (-1, 1):                                                       # zijwanden (half, buren delen)
         zw = raster(box(xa, xb, s * W / 2 - (0.25 if s > 0 else 0), s * W / 2 + (0 if s > 0 else 0.25), P, H),
                     xs=stap(xa, xb, 0.14), zs=zs)
@@ -1063,7 +1066,7 @@ def kamer():
             if abs(v.co.y - yi) < 0.003:
                 f = ss((v.co.x - xa) / 0.35) * ss((xb - v.co.x) / 0.35) * ss((v.co.z - P) / 0.3) * ss((H - v.co.z) / 0.3)
                 v.co.y -= s * 0.5 * opp(v.co.x, v.co.z, 15 + s, hz) * f
-        a.add(LEEM, zacht(zw))
+        a.add(BINNEN, zacht(zw))
     a.add(LEEM, box(x0, x1, -W / 2, W / 2, H, H + 0.35))                   # plat dak
     n = 17                                                                 # v07: baksteenlaag onder de dakrand
     for i in range(n):

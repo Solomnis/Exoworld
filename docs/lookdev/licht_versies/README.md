@@ -330,3 +330,24 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
 - Eigen meting (`v08_metingen.txt`): 17.30 kamer 0,77 met R/B 1,37; kamer 19 R/B 1,02; 18.36 boog/vloer 0,85; leem 0,38.
   Nog niet gehaald: cam 06 R/B 0,86, cam 14 ~0,7, kamer 20 0,87, kamer 08 0,49.
 - L10: GPU 9,78 ms, 89 fps (`docs/perf/2026-12-07_1820_*`). Eindstand = proef v08d (`v08.jpg`).
+
+## v09 — warme binnenpleister, stof half, geen donkere tanden (oordeel v08), 2026-12-07
+- **Materiaal van de achterwanden** (op advies van de regisseur): de binnenwanden van `SM_Serai_Kamer` waren MI_K_Leem, net als
+  de gevel. Nu warme leempleister (kahgel, `MI_K_Pleister`, constante `BINNEN` in `karavanserai.py`). Daarmee boog cam 06
+  0,86 → 1,08 en kamers 19/20 → 1,36 / 1,10. Kaatslampen terug naar 250 000. Op 400 000 kaatste Lumen het lamplicht ook op
+  de zonnige gevels, waardoor de schaduwmuur in cam 06 relatief koeler werd (0,97); nu 1,04.
+- Proeven die niet hielpen:
+  - Lampen zonder Lumen-kaatsing (indirect 0) op 500 000: kamer 08 zakte naar 0,47. De lamp bereikt die wand alleen via Lumen.
+  - Aan/uit-proef: de lampen geven kamer 08 lineair +34 %. Voor 0,55 zou het dubbele nodig zijn, met hete plekken.
+- **Lucht cam 14 16.40:** het "lucht"-vlak rechts is een berg in de stofmist (`showflag.fog 0`: donkere bergwand).
+  - Mie-anisotropie 0,65: geen verschil, niet gebruikt.
+  - Stof (kaarttag EWDust via het lichtscript, sleutel `stof`) 0,03 → 0,015: de lucht rechts blijft 0,09, maar de bogen in
+    cam 14 worden warmer (0,95 → 1,15). Gehouden.
+- **Bergvoet:** gesteente op steile hellingen buiten het vierkant pas boven ~50-130 m. De "tanden" op de voorheuvels zijn
+  daardoor lichter en minder scherp. De rechte lijn aan de voet staat er nog.
+- Eigen meting (`v09_metingen.txt`, eindstand = proef v09e):
+  - L4: 1,23 / 1,04 / 1,44 / 1,04.
+  - L5: alle bogen en kamers ≥ 1,0 (06 1,14, 14 1,15, 19 1,40, 20 1,15).
+  - L3: kamer 08 0,48 (niet gehaald).
+  - L4a 0,38; L7 R/B 0,41; L8 rug 0,60, contrast 0,33×.
+- L10: GPU 9,60 ms, 92 fps (`docs/perf/2026-12-07_1911_*`).

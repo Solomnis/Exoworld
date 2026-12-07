@@ -33,7 +33,7 @@ V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
            goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0, hemel_warm=-1.0, dag_verz=-1.0, leem_tint=None,
            nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None, kaats_hoogte=15.0, kaats_barn=50.0,
-           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0))
+           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0), mie_aniso=-1.0, stof=-1.0)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
 V01 = dict(V00, zon_indirect=2.5, boost=2.0)
@@ -90,11 +90,16 @@ HUIDIG = dict(HUIDIG, kaats_cd=160000.0, hemel_warm=1.4)   # v06b-hof: kamers 16
 HUIDIG = dict(HUIDIG, kaats_cd=150000.0, kaats_barn=60.0, kaats_hoogte=120.0, kaats_pitch=40.0, kaats_maat=(350.0, 250.0))   # v07i: grotere bron + bredere bundel (om 18.36 een lichtkolom midden op de achterwand); v07h: steiler omhoog (plafond + bovenkant achterwand, zoals kaatslicht van de vloer); v07g barn 80 + 2,5 m: kamers donkerder (19 R/B 0,50); v07f: lampen nu recht voor de boog (v07e); 220 000 + barn 60 gaf een gloed onderaan de achterwand en oranje stroken om 18.36
 # v08b proef zon_indirect 6,0: cam 06 0,82 -> 0,88, cam 14 gelijk, leem verz. 0,40 (> 0,38): niet gebruikt. v08: bogen ZW grijskoel (cam 14 R/B 0,74); proef: hemel uit 0,73, Lumen uit 0,49 = de warmte komt van het kaatslicht van de zonnige vloer
 HUIDIG = dict(HUIDIG, kaats_cd=400000.0)   # v08c: met de zachte brede bron (v07i) telden de lampen nauwelijks mee
+# v09c proef: lampen zonder Lumen-kaatsing (indirect 0) op 500 000: kamer 08 0,47 (de lamp bereikt die wand alleen via
+# Lumen), cam 06 schaduwmuur 0,94: niet gebruikt.
+HUIDIG = dict(HUIDIG, kaats_cd=250000.0)   # v09: warme binnenpleister doet nu het werk; 400 000 maakte cam 06 schaduwmuur 13.00 koeler (0,97)
+# v09d proef mie_aniso 0,65: lucht cam 14 gelijk (0,09); het "witte" vlak rechts is een berg in de stofmist (mist uit: donkere wand)
+HUIDIG = dict(HUIDIG, stof=0.015)   # v09e: stofmist (EWDust, kaarttag; setup_karavaan_map 0,03) halveren: om 16.40 waren de bergen aan de zonkant weggewassen
 HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
-        "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation"}
+        "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation", "stof": "EWDust"}
 KAATS_TAG = "EWDagKaats"
 
 
@@ -230,6 +235,9 @@ def main(argv):
         sa = x.get_component_by_class(unreal.SkyAtmosphereComponent)
         sa.set_editor_property("mie_scattering_scale", waarden["mie"])
         sa.set_editor_property("mie_exponential_distribution", waarden["mie_verdeling"])
+        if waarden["mie_aniso"] >= 0:
+            # v09 (oordeel v08 punt 3): om 16.40 een melkwitte lucht aan de zonkant = de voorwaartse stralenkrans van het stof
+            sa.set_editor_property("mie_anisotropy", waarden["mie_aniso"])
         mk = waarden["mie_kleur"] or (1.0, 1.0, 1.0)
         sa.set_editor_property("mie_scattering", unreal.LinearColor(mk[0], mk[1], mk[2], 1.0))
         sa.set_editor_property("sky_luminance_factor", unreal.LinearColor(waarden["lucht_factor"], waarden["lucht_factor"], waarden["lucht_factor"], 1.0))

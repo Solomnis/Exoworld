@@ -92,6 +92,10 @@ WEIGHTS = (
     "float n = sin(P.x * 0.00071) * sin(P.y * 0.00053) + 0.5 * sin(P.x * 0.0023 + P.y * 0.0017);"
     " float sand = saturate((2000.0 + n * 450.0 - P.z) / 600.0);"
     " float rock = saturate((0.84 - N.z) / 0.10);"
+    # licht v09 (oordeel v08: donkere "tanden" op de lichte voorheuvels = steile kanten van de uitlopers als gesteente):
+    # buiten het vierkant pas gesteente op steile hellingen boven ~50-130 m
+    " float buiten0 = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"
+    " rock *= lerp(1.0, saturate((P.z - 5000.0) / 8000.0), buiten0);"
     # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen.
     # 2026-12-03 (nieuwe bergen): rots al vanaf ~115 m (gebied max 111 m) en sneller, ook minder steile hellingen daar
     " float buiten = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"   # licht v06: alleen buiten het speelvierkant (+-250 m)
