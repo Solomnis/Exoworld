@@ -95,7 +95,7 @@ WEIGHTS = (
     # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen.
     # 2026-12-03 (nieuwe bergen): rots al vanaf ~115 m (gebied max 111 m) en sneller, ook minder steile hellingen daar
     " float buiten = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"   # licht v06: alleen buiten het speelvierkant (+-250 m)
-    " float high = max(saturate((P.z - 11500.0) / 9000.0), buiten * saturate((P.z - 3000.0) / 4000.0));"   # licht v06: hele bergwand gesteente (lichte grondvlekken = duinribbels + contrast)
+    " float high = max(saturate((P.z - 11500.0) / 9000.0), buiten * saturate((P.z - 7000.0 - 3000.0 * n) / 6000.0));"   # licht v06: hele bergwand gesteente (lichte grondvlekken = duinribbels + contrast); v08: pas vanaf ~70-130 m (voet van de uitlopers licht puin, geen donkere tanden)
     " rock = max(rock, high);"   # licht v06: zachte berghellingen ook gesteente
     " rock = max(rock, high * saturate((0.93 - N.z) / 0.08));"
     " float3 w = float3((1 - sand) * (1 - rock), sand * (1 - rock), rock);"

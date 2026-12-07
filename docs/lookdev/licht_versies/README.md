@@ -315,3 +315,18 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
     steeds niet. Lucht Mie 0,4 (was 0,5); cam 14 rechts verzadiging 0,08 (v06 0,07): nog melkwit.
 - Bijpunt: badhuiscamera 04/07 kijkt tegen een muur en een zandhelling, al zo in v06. Niet door v07.
 - L10: GPU 9,68 ms, 91 fps (`docs/perf/2026-12-07_1732_*`). Eindstand v07 = proef v07i (`v07.jpg`, `v07_metingen.txt`).
+
+## v08 — voorheuvels, kaatslampen sterker maar sneller zwak bij lage zon (oordeel v07), 2026-12-07
+- **Bergvoet v4** (`karavaan_gebied1.VOORHEUVELS`): lage golvende voorheuvels (10-35 m, 2D-ruis ~300 m) op 40-160 m buiten
+  de rand, over de strook die schuin als rechte band gezien werd. Gesteente buiten het vierkant pas vanaf ~70-130 m (met
+  ruis): de voet van de uitlopers is licht puin, geen donkere tanden meer. Cam 12: zandkleurige heuvels → grijze wand → kam.
+- **Kamers, oorzaak gezocht** (oordeel: "wat zien die wanden"): proef cam 14 om 16.40 met hemellicht uit gaf boog-R/B 0,73
+  (normaal 0,74); met Lumen-GI uit 0,49. De hemel is dus niet de oorzaak. De warmte komt van het kaatslicht van de vloer.
+  - Kaatslampen staan om 13.00 en 16.40 alle 19 op volle sterkte (`ew.KaatsDebug`, lit 1,00). Meten tot 25 m de hof in
+    veranderde niets.
+  - zon_indirect 6: cam 06 0,82 → 0,88, maar de leem gaat over de grens (verzadiging 0,40). Niet gebruikt.
+  - Gekozen: kaatslampen 400 000 cd (zachte brede bron), met nieuwe cvar `ew.KaatsExp` 0,6 (was vast 0,25), zodat ze bij
+    lage zon sneller zwakker worden. Met 0,25 was de boog om 18.36 lichter dan de vloer (1,06).
+- Eigen meting (`v08_metingen.txt`): 17.30 kamer 0,77 met R/B 1,37; kamer 19 R/B 1,02; 18.36 boog/vloer 0,85; leem 0,38.
+  Nog niet gehaald: cam 06 R/B 0,86, cam 14 ~0,7, kamer 20 0,87, kamer 08 0,49.
+- L10: GPU 9,78 ms, 89 fps (`docs/perf/2026-12-07_1820_*`). Eindstand = proef v08d (`v08.jpg`).

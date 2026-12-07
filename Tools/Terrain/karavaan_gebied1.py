@@ -226,7 +226,8 @@ ROUTES = [  # (naam, punten, kleur)
 ]
 
 
-BERGVOET = True   # False = oude rand (tot 2026-12-07)
+BERGVOET = True
+VOORHEUVELS = True   # lichtstudie v08 (False = zonder voorheuvels)
 
 
 def height_outside(x, y):
@@ -267,4 +268,8 @@ def height_outside(x, y):
     apron = 0.12 * min(out, fan)
     rise2 = (0.22 * o2 + 420 * (1 - math.exp(-o2 / 450))) * (0.65 + 0.35 * ridge) * (1 - 0.5 * ne)
     rise2 *= 1.0 - math.exp(-(o2 / 110.0) ** 2)
-    return min(990.0, height(cx, cy) + apron + rise2)
+    # v4 (oordeel v07: rechte lijn tussen 650 en 900 m blijft, de vlakke grond wordt schuin gezien): lage golvende voorheuvels
+    # (10-35 m) op 40-160 m buiten de rand die die strook verbergen; tweedimensionale ruis (~300 m), geen ribbels langs de rand
+    n2 = 0.5 + 0.5 * math.sin(x * 0.021 + 1.3 * math.sin(y * 0.017)) * math.cos(y * 0.019 - 0.4 + 0.8 * math.sin(x * 0.011))
+    voor = (10.0 + 25.0 * n2) * math.exp(-((out - 100.0) / 65.0) ** 2) * min(1.0, out / 40.0) if VOORHEUVELS else 0.0
+    return min(990.0, height(cx, cy) + apron + rise2 + voor)

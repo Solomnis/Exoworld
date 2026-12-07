@@ -88,6 +88,8 @@ HUIDIG = dict(HUIDIG, nevel2_dichtheid=0.0006)   # v06f: lage stofnevel halveren
 HUIDIG = dict(HUIDIG, kaats_cd=160000.0, hemel_warm=1.4)   # v06b-hof: kamers 16.40 (0,49) en 17.30 (R/B 0,69) te donker/koel
 # v07b proef nevel_falloff 0,5: geen verschil (de band aan de bergvoet is niet de hoogtemist), niet gebruikt
 HUIDIG = dict(HUIDIG, kaats_cd=150000.0, kaats_barn=60.0, kaats_hoogte=120.0, kaats_pitch=40.0, kaats_maat=(350.0, 250.0))   # v07i: grotere bron + bredere bundel (om 18.36 een lichtkolom midden op de achterwand); v07h: steiler omhoog (plafond + bovenkant achterwand, zoals kaatslicht van de vloer); v07g barn 80 + 2,5 m: kamers donkerder (19 R/B 0,50); v07f: lampen nu recht voor de boog (v07e); 220 000 + barn 60 gaf een gloed onderaan de achterwand en oranje stroken om 18.36
+# v08b proef zon_indirect 6,0: cam 06 0,82 -> 0,88, cam 14 gelijk, leem verz. 0,40 (> 0,38): niet gebruikt. v08: bogen ZW grijskoel (cam 14 R/B 0,74); proef: hemel uit 0,73, Lumen uit 0,49 = de warmte komt van het kaatslicht van de zonnige vloer
+HUIDIG = dict(HUIDIG, kaats_cd=400000.0)   # v08c: met de zachte brede bron (v07i) telden de lampen nauwelijks mee
 HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",

@@ -81,6 +81,10 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // en middentonen en wat minder magenta (piek -4, van +3 tot -11). 1 = uit.
 // Gouden uur (verfijnronde 3, 2026-11-24): de atmosfeer kleurt het zonlicht laag bij de horizon maar een beetje; onder 15
 // graden zonnestand de kleurtemperatuur van de zon naar deze waarde bij 0 graden (6500 = uit, gewoon daglicht).
+// lichtstudie v08: hoe snel de kaatslampen zwakker worden bij lage zon (sin(hoogte)^exp). 0,25 (v05) gaf om 18.36 bogen
+// lichter dan de vloer ervoor zodra de lampen sterk genoeg waren voor de middag.
+static TAutoConsoleVariable<float> CVarEWKaatsExp(TEXT("ew.KaatsExp"), 0.6f,
+	TEXT("Exponent van sin(zonshoogte) voor de sterkte van de kaatslampen (EWDagKaats). Hoger = sneller zwakker bij lage zon."));
 static TAutoConsoleVariable<int32> CVarEWKaatsDebug(TEXT("ew.KaatsDebug"), 0,
 	TEXT("1 = bij de volgende meting per kaatslamp (tag EWDagKaats) loggen: zonnig deel van de vloer, schaal, sterkte (lichtstudie v05)."));
 static TAutoConsoleVariable<float> CVarEWGoldenHourK(TEXT("ew.GoldenHourK"), 5000.f,
@@ -663,7 +667,9 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 				FCollisionQueryParams DownParams(SCENE_QUERY_STAT(EWBounceFloor), false);
 				// v06 (oordeel v05 L3/L5): een kamer ziet de hele hof, niet alleen de strook voor de boog; aan een gevel in de
 				// schaduw lag 1-5 m altijd in de schaduw (lamp op 10 %, kamer 08 om 16.40 0,49) terwijl de hof verderop in de zon lag
-				for (const float D : {120.f, 260.f, 400.f, 540.f, 750.f, 1000.f, 1300.f})
+				// v08 (oordeel v07 L5: ZW-vleugel om 16.40 grijskoel): de kamers zien ook de zonnige overkant van de hof; met 13 m
+				// lag de hele strook voor de ZW-vleugel in de eigen schaduw. Nu door de hof heen (25 m).
+				for (const float D : {120.f, 260.f, 400.f, 540.f, 750.f, 1000.f, 1300.f, 1650.f, 2000.f, 2500.f})
 				{
 					const FVector P = Loc - Fwd * D;
 					FHitResult Hit;
@@ -718,7 +724,7 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 				SunElevationDeg, B.FloorPoints.Num() ? B.FloorPoints[0].Z : 0.f, B.FloorPoints.Num() ? B.FloorPoints.Last().Z : 0.f);
 		}
 		const float Scale = SinEl <= 0.f ? 0.f
-			: FMath::RoundToFloat(SunFrac * FMath::Pow(SinEl, 0.25f) * FMath::Lerp(0.1f, 1.f, B.Lit) * 100.f) / 100.f;
+			: FMath::RoundToFloat(SunFrac * FMath::Pow(SinEl, CVarEWKaatsExp.GetValueOnGameThread()) * FMath::Lerp(0.1f, 1.f, B.Lit) * 100.f) / 100.f;
 		if (FMath::Abs(Scale - B.LastScale) < 0.01f)
 		{
 			continue;
