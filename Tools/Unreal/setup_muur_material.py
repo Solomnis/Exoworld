@@ -73,22 +73,19 @@ VLEK = (
     # de plek van het object) en regenstrepen (ruis lang in de hoogte, smal in de breedte) die naar onder vervagen
     " float3 o = floor(O / 50.0); float hs = frac(sin(dot(o, float3(127.1, 311.7, 74.7))) * 43758.5453);"
     " float3 eigen = lerp(float3(0.985, 0.99, 0.995), float3(1.015, 1.01, 1.0), hs);"   # v12: klein (regisseur v11: verticale banen per muurdeel)
-    " float3 q = float3(P.x / 22.0, P.y / 22.0, P.z / 700.0); float3 qi = floor(q); float3 qf = frac(q);"
-    " qf = qf * qf * (3.0 - 2.0 * qf);"
-    " float r0 = frac(sin(dot(qi, float3(12.9898, 78.233, 37.719))) * 43758.5453);"
-    " float r1 = frac(sin(dot(qi + float3(1,0,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
-    " float r2 = frac(sin(dot(qi + float3(0,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
-    " float r3 = frac(sin(dot(qi + float3(1,1,0), float3(12.9898, 78.233, 37.719))) * 43758.5453);"
-    " float st = lerp(lerp(r0, r1, qf.x), lerp(r2, r3, qf.x), qf.y);"
-    # v12: onregelmatig (regisseur v11: "streeppatroon om de 1-2 m"): tweede, grove ruis bepaalt waar strepen mogen
-    " float3 g = float3(P.x / 140.0 + 3.7, P.y / 140.0 + 1.3, P.z / 1600.0); float3 gi = floor(g); float3 gf = frac(g);"
-    " gf = gf * gf * (3.0 - 2.0 * gf);"
-    " float g0 = frac(sin(dot(gi, float3(39.346, 11.135, 83.155))) * 43758.5453);"
-    " float g1 = frac(sin(dot(gi + float3(1,0,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
-    " float g2 = frac(sin(dot(gi + float3(0,1,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
-    " float g3 = frac(sin(dot(gi + float3(1,1,0), float3(39.346, 11.135, 83.155))) * 43758.5453);"
-    " float gr = lerp(lerp(g0, g1, gf.x), lerp(g2, g3, gf.x), gf.y);"
-    " float streep = saturate((st - 0.45) * 1.6) * saturate((gr - 0.25) * 2.5) * W;"
+    # muren v17 (open punt v16 "banen"; cam 5 verticale lijn): de strepen waren blokruis in cellen van 22 cm x 7 m en lazen
+    # als harde balken. Nu smalle, slingerende regensporen (5-20 cm), schaars, vanaf net onder de dakrand naar beneden
+    # uitlopend (1,5-5,5 m lang); per spoor eigen breedte, lengte en sterkte.
+    " float uu = (P.x + P.y) + 7.0 * sin(P.z / 63.0 + (P.x - P.y) * 0.011) + 2.5 * sin(P.z / 19.0 + P.x * 0.03);"
+    " float ci = floor(uu / 41.0); float cf = frac(uu / 41.0);"
+    " float rh = frac(sin(ci * 12.9898 + 1.7) * 43758.5453); float rw = frac(sin(ci * 78.233 + 0.3) * 43758.5453);"
+    " float rl = frac(sin(ci * 37.719 + 2.9) * 43758.5453);"
+    " float breed = 0.06 + 0.18 * rw;"
+    " float lijn = saturate(1.0 - abs(cf - 0.5) / breed); lijn = lijn * lijn * (3.0 - 2.0 * lijn);"
+    " float hz = P.z - O.z; float top = 590.0;"
+    " float lang = 150.0 + 400.0 * rl;"
+    " float af = saturate(1.0 - (top - hz) / lang) * saturate((top + 30.0 - hz) / 30.0);"
+    " float streep = lijn * af * step(0.62, rh) * (0.5 + 0.5 * rh) * W;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het

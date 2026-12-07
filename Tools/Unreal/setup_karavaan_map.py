@@ -305,6 +305,17 @@ def serai_muren():
     return made
 
 
+TOREN_IN = 0.9   # muren v17: hart van de hoektoren 0,9 m binnen de hoek (was 2,2: de romp scheerde langs het muurvlak
+                 # en liet een dunne verticale lijn achter, cam 5; echte hoektorens staan grotendeels buiten de muur)
+
+
+def serai_torens():
+    cx, cy = SERAI_C
+    h = 20.0
+    return [kit(f"Serai_Toren{i}", "SM_Serai_Toren", cx + sx * (h - TOREN_IN), cy + sy * (h - TOREN_IN), 0.0)
+            for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1)))]
+
+
 def serai_kit():
     """De Drie Lantaarns uit de bouwset (2026-12-02, roadmap 2.4). Poort in het midden van de zuidmuur (de route).
     Muren: buitenkant -X lokaal; yaw 0 = west, 180 = oost, 90 = noord, 270 = zuid (Unreal Y = zuid). Kamers: open kant
@@ -316,8 +327,7 @@ def serai_kit():
     made = []
     made += serai_muren()
     made.append(kit("Serai_Poort", "SM_Serai_Poort", cx, cy - h + 1.3, 270.0))
-    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
-        made.append(kit(f"Serai_Toren{i}", "SM_Serai_Toren", cx + sx * (h - 2.2), cy + sy * (h - 2.2), 0.0))
+    made += serai_torens()
     d = h - 1.2 - 2.5                                        # hart van een kamer (5 m diep) achter de muur
     for k in range(7):
         t = -13.2 + 4.4 * k
@@ -550,6 +560,8 @@ def main(argv):
     if "--paarden" in argv:
         vervang("Rovers_Paard", lambda: [], "oude paarden")            # labels van voor 2026-12-03 (v06)
         return vervang("Rovers_Ros", kamp_paarden, "paarden")
+    if "--torens" in argv:                                  # muren v17: alleen de hoektorens opnieuw
+        return vervang("Serai_Toren", serai_torens, "torens")
     if "--muren" in argv:                                   # muren v03: alleen de muurdelen opnieuw
         return vervang("Serai_Muur_", serai_muren, "muren")
     if "--buiten" in argv:

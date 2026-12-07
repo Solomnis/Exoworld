@@ -714,6 +714,9 @@ def ronde_hoek(bm, cx, cy, ix, iy, r=0.14, seed=0, zmin=-1.0, zmax=99.0):
         v.co.y += iy * e * k * 0.7071
 
 
+NAAD_W = 1.6   # muren v17: uitloop naar de naad (was 0,8)
+
+
 def muur(variant=""):
     a = pr.Asset(f"SM_Serai_Muur10{variant}")
     L, T = 10.0, 1.2
@@ -726,14 +729,21 @@ def muur(variant=""):
     h_in = troffel_halen(seed + 20, -L / 2 + 0.6, L / 2 - 0.6, 1.3, 5.6)
 
     def fade(y, z):
-        return ss((L / 2 - abs(y)) / 0.8) * (0.3 + 0.7 * ss((z - 1.0) / 0.6))
+        return ss((L / 2 - abs(y)) / NAAD_W)   # v17: alleen langs y (de hoogte-uitloop zit in d_out/d_in)
+
+    # muren v17 (cam 5, open punt v16): het reliefgemiddelde ligt naar buiten; met fade naar 0 op de naad lag daar een
+    # verticale groef tussen twee muurdelen. Nu loopt het relief op de naad uit naar het gemiddelde van dat vlak.
+    def gem(sd, halen):
+        vs = [opp(y, z, sd, halen) for y in stap(-L / 2 + 0.6, L / 2 - 0.6, 0.35) for z in stap(1.4, 5.4, 0.35)]
+        return sum(vs) / len(vs)
+    m_out, m_in = gem(seed, h_out), gem(seed + 20, h_in)
 
     def d_out(y, z):                                           # buitenkant (-X): naar buiten
         d = math.hypot(max(abs(y) - NW, 0.0), max(NS - z, z - NZ0, 0.0))
-        return opp(y, z, seed, h_out) * fade(y, z) * ss(d / NZ1)
+        return (m_out + (opp(y, z, seed, h_out) - m_out) * fade(y, z)) * ss(d / NZ1) * (0.3 + 0.7 * ss((z - 1.0) / 0.6))
 
     def d_in(y, z):                                            # binnenkant (+X): naar buiten
-        return opp(y, z, seed + 20, h_in) * fade(y, z)
+        return (m_in + (opp(y, z, seed + 20, h_in) - m_in) * fade(y, z)) * (0.3 + 0.7 * ss((z - 1.0) / 0.6))
 
     def wobble(bm, inner_x=None, groef=None):
         groef = groef or {}
