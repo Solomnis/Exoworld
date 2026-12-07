@@ -41,7 +41,10 @@ def height(x, y):
     if 0.0 < u < 1.0 and d < 40:
         floor_ = 18 + 22 * u
         if RUG_GOLF:   # lichtstudie v11: zachte min en helling 2,5 (bij 4 gaf het 1-m-raster een zaagtand op de rand, cam 16)
-            w_ = floor_ + max(0.0, d - 5) * KLOOF_HELLING   # ook bij het graf (v11b: daar zat de zaagtand van cam 16)
+            e_ = max(0.0, d - 5)
+            # v13 (oordeel v12: V-snee met messcherpe kanten in de rug, cam 12): de wand wordt boven 10 m flauwer (1,1),
+            # een uitlopende kloofmond. Het graf (vloer + 6 m) zit in het steile deel en blijft gelijk.
+            w_ = floor_ + (e_ * KLOOF_HELLING if e_ < 4.0 else 4.0 * KLOOF_HELLING + (e_ - 4.0) * 1.1)
             kk = 9.0   # v11c: knik rugtop/kloofwand ruim afronden (bij 3 bleef de zaagtand op cam 16)
             hh_ = max(0.0, min(1.0, 0.5 + 0.5 * (w_ - h) / kk))
             h = w_ + (h - w_) * hh_ - kk * hh_ * (1 - hh_)

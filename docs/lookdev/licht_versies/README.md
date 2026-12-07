@@ -431,3 +431,28 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
   - Tint/verzadiging achterwanden: 06 25/0,38 · 14 24/0,44 · 08 27/0,54 · 13 27/0,43 · 15 28/0,52.
   - L4: 1,16 / 1,02 / 1,27 / 0,99. Leem 26/0,38.
 - L10: GPU 9,71 ms, 90 fps (`docs/perf/2026-12-07_2150_*`).
+
+## v13 — uitlopende kloofmond, grijze rotsvoet, rustiger duin, lampen zwakker bij lage zon (oordeel v12), 2026-12-07
+- **V-snee cam 12:** kloofwand boven 10 m flauwer (1,1 in plaats van 2,5), een uitlopende kloofmond in de rug. Het graf
+  (vloer + 6 m) zit in het steile deel en blijft gelijk (`ROTSGRAF` ongewijzigd).
+- **Beige gordijn bergvoet:** gesteente buiten het vierkant al vanaf ~50 m, vol rond ~170 m (was 90/230). De voet gaat
+  nu over in grijze rots in nevel.
+- **Strepen duin cam 16:** het zijn de rimpels van de grondtextuur zelf; ze blijven staan in `viewmode unlit`
+  (`v13_streepproef.jpg`: lit / unlit / 13.00). Detailcontrast van de grondtexturen naar 55 % (`DETAIL_CONTRAST`).
+- **Bogen:**
+  - `ew.KaatsExp` 0,6 → 0,8: de kaatslampen worden bij lage zon sneller zwakker. Om 17.30 is de kamer daardoor minder
+    licht (0,90 → 0,83) en verhoudingsgewijs warmer (R/B 0,84 → 1,02). Om 16.40 verandert vrijwel niets.
+  - Binnenleem ×1,18 en iets geler (2,70/2,63/2,30), verzadiging 0,18.
+  - Proeven:
+
+    | Proef | Binnenleem | Resultaat |
+    |---|---|---|
+    | v13a | ×1,07 | kamer 08 0,53, 17.30 0,86 |
+    | v13b | ×1,15, verzadiging 0,21 | 06 1,01, kamer 08 0,54, tint 14 24 |
+
+- Eigen meting (`v13_metingen.txt`, eindstand = proef v13c):
+  - L3: 01 0,70 · 06 0,78 · 13 0,70 · 15 0,83 · 08 0,55.
+  - L5 bogen: 08 1,69 · 13 1,33 · 14 1,15 · 06 0,99 · 17.30 1,02 · 18.36 1,36 · kamers 0,98-1,20.
+  - Tint/verzadiging achterwanden: 06 25/0,39 · 14 25/0,42 · 08 27/0,54 · 13 28/0,43 · 15 27/0,56.
+  - L4: 1,17 / 1,02 / 1,27 / 1,00. Leem 26/0,38.
+- L10: GPU 9,66 ms, 91 fps (`docs/perf/2026-12-07_2227_*`).

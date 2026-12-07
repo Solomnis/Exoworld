@@ -83,7 +83,8 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // graden zonnestand de kleurtemperatuur van de zon naar deze waarde bij 0 graden (6500 = uit, gewoon daglicht).
 // lichtstudie v08: hoe snel de kaatslampen zwakker worden bij lage zon (sin(hoogte)^exp). 0,25 (v05) gaf om 18.36 bogen
 // lichter dan de vloer ervoor zodra de lampen sterk genoeg waren voor de middag.
-static TAutoConsoleVariable<float> CVarEWKaatsExp(TEXT("ew.KaatsExp"), 0.6f,
+static TAutoConsoleVariable<float> CVarEWKaatsExp(TEXT("ew.KaatsExp"), 0.8f,   // licht v13 (v08-v12 0,6): kamer 17.30 te licht (0,86-0,90 > 0,85)
+	
 	TEXT("Exponent van sin(zonshoogte) voor de sterkte van de kaatslampen (EWDagKaats). Hoger = sneller zwakker bij lage zon."));
 static TAutoConsoleVariable<float> CVarEWKaatsWarmK(TEXT("ew.KaatsWarmK"), 1500.f,   // v12d-proef 2500: 18.36 R/B 2,51, cam 06 < 1
 	TEXT("Kaatslampen zoveel kelvin warmer dan de zon x (1 - sin(zonshoogte)): middag bijna neutraal, lage zon warm (lichtstudie v11)."));

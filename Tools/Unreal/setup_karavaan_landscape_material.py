@@ -27,6 +27,7 @@ AVG = {"dry_ground_rocks": (0.325, 0.19, 0.086), "gravelly_sand": (0.299, 0.165,
 # lichtstudie v01 (2026-12-05, docs/lookdev/licht_versies/README.md): de bodemtexturen zijn te oranje en te donker voor het
 # Iraanse plateau (lineair R/B ~4, luminantie ~0,21; refs Rayen/Meybod/Kharanaq: R/B ~1,5-2, albedo ~0,28). Dat gaf een
 # oranje en te zwakke terugkaatsing in de schaduw. Droge grond en zand (niet de rots): verzadiging x0,58, helderheid x1,3.
+DETAIL_CONTRAST = 0.55   # licht v13
 HOF_VERZ = 0.65   # licht v12: verzadiging hofvloer serai t.o.v. de rest van de grond
 GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
 # lichtstudie v02: de rots (marble_cliff, lineaire luminantie 0,32, bijna wit marmer) maakte de bergen grijswit; de heuvels
@@ -100,9 +101,9 @@ WEIGHTS = (
     " float buiten0 = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"
     # licht v12 (oordeel v11: donkere vlammen en stippen op de bergvoet, cam 12): in de overgangszone dook rots gevlekt op
     # (steile geulwanden + het regelmatige sinusraster n gaf ronde stippen). Onregelmatige ruis n2, en een brede zachte
-    # overgang: buiten pas vanaf ~90 m gesteente, volledig rond ~230 m.
+    # overgang: buiten pas vanaf ~90 m gesteente, volledig rond ~230 m. v13 (oordeel v12: beige zandgordijn): vanaf ~50 m, vol ~170 m.
     " float n2 = 0.5 * sin(P.x * 0.00043 + 1.7 * sin(P.y * 0.00031)) + 0.3 * sin(P.y * 0.00097 - 0.8 * sin(P.x * 0.00061)) + 0.2 * sin((P.x + P.y) * 0.0019);"
-    " float voet = saturate((P.z - 9000.0 - 2500.0 * n2) / 14000.0); voet = voet * voet * (3.0 - 2.0 * voet);"
+    " float voet = saturate((P.z - 5000.0 - 2500.0 * n2) / 12000.0); voet = voet * voet * (3.0 - 2.0 * voet);"
     " rock *= lerp(1.0, voet, buiten0);"
     # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen.
     # 2026-12-03 (nieuwe bergen): rots al vanaf ~115 m (gebied max 111 m) en sneller, ook minder steile hellingen daar
@@ -163,6 +164,9 @@ def main():
             # textuur herhaalden anders als raster van grote hoogte. De grote kleurvariatie (macro) komt er later overheen.
             avg = AVG.get(info["id"], (0.3, 0.18, 0.08))
             cols.append(custom(mat, "float3 c = lerp(A, B, M) * (0.9 + 0.2 * M);"
+                                    # licht v13 (oordeel v12: regelmatige strepen op de duin dichtbij, cam 16 = de rimpels
+                                    # van de textuur zelf, ook in unlit): detailcontrast naar 55 %
+                                    f" c = lerp(float3({avg[0]}, {avg[1]}, {avg[2]}), c, {DETAIL_CONTRAST});"
                                     # speeltest 2026-12-03 ("gerasterd gebied" van grote hoogte): helemaal naar de
                                     # gemiddelde kleur (was 80 %), al vanaf ~180 m
                                     " float f = saturate((length(P - C) - 4000.0) / 14000.0);"
