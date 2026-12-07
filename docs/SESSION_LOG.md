@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-12-07 — Lichtstudie karavaanland v06-v13: af
+- Elf beoordelingen door de regisseur; v13 af (9×2/11, 29 munten). Per ronde de grootste zwakte, vaste fotoset van 20
+  opnames, metingen met `meet4.sh`, perf per versie (89-92 fps).
+- Geleerd: (1) eerst de oorzaak zoeken met aan/uit-proeven (AO/GI/schaduw/nevel/unlit, LOD, Nanite) i.p.v. aan knoppen
+  draaien: de "rechte lijn" was een rechte rug, de zaagtand en de vlekken zaten in het grondmateriaal, de strepen in de
+  textuur zelf; (2) materiaal boven licht: de kamers werden warm en licht door een eigen binnenleem, niet door lampen;
+  (3) één vaste lampkleur kan middag en avond niet tegelijk goed krijgen: laat kleur/sterkte met de zonshoogte meelopen;
+  (4) `ue_run.sh`-eindtekst moet uniek zijn (anders loopt het volgende script te vroeg).
+- Gebleven: open lijst licht in Verfijnen; volgende = muren v16.
+
 ## 2026-11-30 — Sessie 46: ontwerp krachten en tweede regio
 - Ideeën van de gebruiker uitgewerkt in `docs/design/KRACHTEN_EN_REGIO.md`; roadmap fase 6 (krachten) en 11 (regio)
   aangevuld. Alleen documenten; geen code of kaart gewijzigd. Historische punten zijn nog niet met bronnen gecontroleerd.

@@ -6,6 +6,16 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
 
+## Nieuw 2026-12-07 (avond) — lichtstudie AF (v13)
+- **Licht karavaanland af** bij de regisseur in v13: 9× een 2 van 11 (82 %, krap), **29 munten** (eerste munten,
+  `werkwijze/winkel/MUNTEN.md`). Versies v06-v13 in `docs/lookdev/licht_versies/README.md`, oordelen `docs/moodboards/licht/`.
+- Belangrijkste stappen: eigen binnenleem `MI_K_LeemBinnen` voor kamerwanden en -vloer; kaatslampen per vleugel, warmer en
+  sneller zwakker bij lage zon (C++ `ew.KaatsWarmK`, `ew.KaatsExp` 0,8); hofvloer serai grauwer; rotsrug golvend (geen
+  rechte horizonlijn), kloof zachter met uitlopende mond, rotsgraf mee en rug erachter dikker; landschapsmateriaal: bredere
+  rotsgrens (zaagtand weg), zachte rotsfade aan de bergvoet (vlekken weg), detailcontrast 55 %. 91 fps.
+- Open lijst licht staat in "Verfijnen" (`docs/ROADMAP_DETAILS.md`).
+- **Volgende:** open lijsten muren v16, paarden v19, bewoners v15.
+
 ## Nieuw 2026-12-07 — lichtstudie v04 en v05
 - **Licht karavaanland** (`docs/lookdev/licht_versies/README.md`): v04 regisseur 5× een 2 (v03 4×). Kaatslampen op de
   hofvloer volgen de zonkleur (C++, meetpunten op de echte vloer), kaarttags `EWSkyWarm` en `EWDaySaturation`, bergen

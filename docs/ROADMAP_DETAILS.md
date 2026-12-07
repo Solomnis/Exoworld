@@ -515,6 +515,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-12-07, licht v13 af)* **Open lijst licht (regisseur):** 1) bergvoet cam 12: beige was met verticale
+      strepen (y 450-680), eerst aan/uit-proef nevel; 2) L5: cam 06 (0,99) en kamer 18.36 (0,98) boven 1,0 zonder L3/kamer 08
+      te laten zakken; 3) linker kloofflank cam 12 rond, laatste diagonalen duin cam 16. Ook: gevel rotsgraf is een plat bord
+      met rafelige rand (moet ingehakt ogen, `v11_rotsgraf.jpg`).
 - [~] **S** *(2026-12-03, dorp 2.4)* **Dorpshuizen binnen leeg:** v1 ingericht (stal: voerbak, hooi met MI_K_Stro, kruiken;
       wonen: slaapmat, dekens, kist, kruiken; `dorpshuis_binnen_v1.jpg`). Nog: hooi is een strak blok, binnen koel en grijs
       licht (zoals eerst in het badhuis: warm lampje of haardvuur), geen deuren.

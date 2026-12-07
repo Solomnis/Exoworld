@@ -35,6 +35,8 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 > ezelkwast) met simulatie en LOD op afstand, vacht zonder plastic glans, hoofden en halster, staartzwiep. Regisseur:
 > 6/18 -> 9 -> 13 -> 13/22 (niet af, plateau); **geparkeerd na v19** met "Open na v19" in `docs/lookdev/paard_versies/README.md`.
 > Volgende onderwerp: **lichtstudie** (schaduwzijde >= 70 % van de zon, muren; open punt van muren v16).
+> **Lichtstudie af (2026-12-07, v13, regisseur 9×2/11, 29 munten)**: `docs/lookdev/licht_versies/README.md`,
+> `docs/moodboards/licht/OORDEEL_v13.md`; open punten naar "Verfijnen". Nu terug naar de open lijsten: **muren v16**, dan paarden v19, bewoners v15.
 > **Gebruiker 2026-12-05: diepte boven breedte** ("in ieder punt veel tijd steken"). Tijd is geen reden om te stoppen; bij
 > een plateau een andere aanpak kiezen (betere bronmesh, nieuwe techniek, betere bewijsset). Na het licht eerst terug naar de
 > open lijsten (muren v16, paarden v19, bewoners v15) voordat er een nieuw roadmap-onderwerp begint.
