@@ -295,3 +295,23 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
   op de gevel. Tegen de pijler van de zonnige gevel is kamer 08 0,56 (tegen de dakrand 0,50). Rubric niet zelf
   aangepast; voorgelegd aan de regisseur.
 - **Eindstand v06 = proef v06j** (`v06.jpg`, `v06_metingen.txt`). L10: GPU 9,61 ms, 92 fps (`docs/perf/2026-12-07_1614_*`).
+
+## v07 — rots terug, uitlopers, rechte kaatslampen (oordeel v06), 2026-12-07
+- **Meetvlakken volgens de regisseur** (`full_pairs4.json`, `l8_4.json`; `meet_patch.py`/`contrast.py` kennen nu meerdere
+  rechthoeken per vlak): cam 08 zon = zonnige oostpijlers, schaduw = noordpijlers; cam 12 bergwand zonder silhouet, voorgrond
+  = daken, rug = linksboven. Herberekend: v06 cam 12 rug/lucht 0,68, contrast 0,35×; kamer 08 0,46.
+- **Verte:** `VERWEERD = False` (scherpe graten van v05 terug) met de bergwand als gesteente (geen duinribbels). Bergvoet v3:
+  geen vlakke strook meer buiten de rand; uitlopers beginnen op ~5 m van de rand, baaien tot ~115 m, waaier loopt 12 % op.
+  In cam 12 lopen nu uitlopers de waasband in (v07c).
+- **Onderzoek band aan de voet:** steilere hoogtemist (falloff 0,5) deed niets. De tweede mistlaag (`nevel2_*`) staat in de
+  kaart op 0, en de mist-inscattering ook (de "nevelkleur"-proeven deden daarom niets). Overdag zet `EWTimeWeatherSubsystem`
+  de dichtheid (0,008 + EWDust 0,03 × warmte). Proef met de camera 200 m dichterbij: de lijn verdwijnt, en Lumen uit verandert
+  niets. De lijn is dus de vlakke grond tussen ~650 en 900 m die schuin gezien wordt; vandaar bergvoet v3.
+- **Kaatslampen:** stonden voor kamers aan het eind van een vleugel scheef (richting hofmidden), nu recht op de vleugelas.
+  150 000 cd, 120 cm hoog, 40° omhoog, bron 350×250 cm, barn door 60.
+  - Proeven: 220 000 + barn 60 gaf een gloed onderaan de achterwand. Barn 35 recht vóór de boog gaf een lichtkolom om 18.36.
+    Barn 80 op 2,5 m maakte de kamers juist donkerder.
+  - 17.30: kamer 0,69 met R/B 1,11 (was 0,62 en 0,96), boogwand 0,71. Kamer 19 om 16.40 0,77. Kamer 08 0,47: haalt het nog
+    steeds niet. Lucht Mie 0,4 (was 0,5); cam 14 rechts verzadiging 0,08 (v06 0,07): nog melkwit.
+- Bijpunt: badhuiscamera 04/07 kijkt tegen een muur en een zandhelling, al zo in v06. Niet door v07.
+- L10: GPU 9,68 ms, 91 fps (`docs/perf/2026-12-07_1732_*`). Eindstand v07 = proef v07i (`v07.jpg`, `v07_metingen.txt`).

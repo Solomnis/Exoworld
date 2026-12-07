@@ -21,7 +21,7 @@ OUT = REPO / "Art/Terrain/Karavaan_Gebied1"
 N = 4065                                             # 32 x 127 + 1; 4 km met de bergen erin (2026-12-02, was 1017)
 MARGIN = (N - 1 - SIZE) / 2.0                        # m rand rondom
 ZSCALE_CM = 400.0                                    # bereik +-1024 m (bergen tot ~1000 m), stap 3 cm
-VERWEERD = True                                      # lichtstudie v06: verweerde graten (add_ridges)
+VERWEERD = False                                     # lichtstudie v06: verweerde graten (add_ridges)
 
 
 def perlin(n, wl, rng):

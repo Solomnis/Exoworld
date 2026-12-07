@@ -259,9 +259,12 @@ def height_outside(x, y):
     # build_karavaan_heightmap.add_ridges.
     s1 = (0.5 + 0.3 * math.sin(2.3 * a + 1.1) * math.sin(5.1 * a + 0.3) + 0.28 * math.sin(13 * a + 0.7)
           + 0.22 * math.sin(31 * a + 2.0) + 0.12 * math.sin(57 * a + 0.9))
-    fan = 40.0 + 230.0 * min(1.0, max(0.0, s1))
+    # v3 (oordeel v06: vlakte stopt met een liniaalrechte lijn = de vlakke strook buiten de rand verdwijnt als één egale
+    # band in de stofwaas): geen vlakke strook meer; uitlopers (s1 laag) beginnen vlak aan de rand, baaien (s1 hoog) tot
+    # ~200 m, en de waaier zelf loopt al op (12 %)
+    fan = 5.0 + 110.0 * min(1.0, max(0.0, s1)) ** 1.5   # v07c: baaien tot ~115 m (200 m gaf in de hoek een vlakke band)
     o2 = max(0.0, out - fan)
-    apron = 0.05 * min(out, fan)
+    apron = 0.12 * min(out, fan)
     rise2 = (0.22 * o2 + 420 * (1 - math.exp(-o2 / 450))) * (0.65 + 0.35 * ridge) * (1 - 0.5 * ne)
-    rise2 *= 1.0 - math.exp(-(o2 / 160.0) ** 2)
+    rise2 *= 1.0 - math.exp(-(o2 / 110.0) ** 2)
     return min(990.0, height(cx, cy) + apron + rise2)

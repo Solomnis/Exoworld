@@ -18,6 +18,7 @@ Waarden die EWTimeWeatherSubsystem elke frame zet (belichting, local exposure, s
 import argparse
 import sys
 
+import math
 import unreal
 
 MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
@@ -32,7 +33,7 @@ V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
            goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0, hemel_warm=-1.0, dag_verz=-1.0, leem_tint=None,
            nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None, kaats_hoogte=15.0, kaats_barn=50.0,
-           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0)
+           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0))
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
 V01 = dict(V00, zon_indirect=2.5, boost=2.0)
@@ -85,6 +86,9 @@ HUIDIG = dict(HUIDIG, kaats_cd=110000.0, zon_indirect=4.0)   # v05b: diepblauwe 
 HUIDIG = dict(HUIDIG, mie=0.5)   # v06: stof laag en meer: bleke lichte band vlak boven de horizon (L7, rug/lucht L8)
 HUIDIG = dict(HUIDIG, nevel2_dichtheid=0.0006)   # v06f: lage stofnevel halveren: de egale band verbergt de bergvoet (rechte lijn, oordeel v05 L8)
 HUIDIG = dict(HUIDIG, kaats_cd=160000.0, hemel_warm=1.4)   # v06b-hof: kamers 16.40 (0,49) en 17.30 (R/B 0,69) te donker/koel
+# v07b proef nevel_falloff 0,5: geen verschil (de band aan de bergvoet is niet de hoogtemist), niet gebruikt
+HUIDIG = dict(HUIDIG, kaats_cd=150000.0, kaats_barn=60.0, kaats_hoogte=120.0, kaats_pitch=40.0, kaats_maat=(350.0, 250.0))   # v07i: grotere bron + bredere bundel (om 18.36 een lichtkolom midden op de achterwand); v07h: steiler omhoog (plafond + bovenkant achterwand, zoals kaatslicht van de vloer); v07g barn 80 + 2,5 m: kamers donkerder (19 R/B 0,50); v07f: lampen nu recht voor de boog (v07e); 220 000 + barn 60 gaf een gloed onderaan de achterwand en oranje stroken om 18.36
+HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
@@ -110,7 +114,7 @@ def main(argv):
     p.add_argument("--rapport", action="store_true")
     p.add_argument("--terug", action="store_true")
     for k in HUIDIG:
-        if k not in ("hemel_kleur", "leem_tint", "nevel_kleur", "kaats_kleur", "mie_kleur"):
+        if k not in ("hemel_kleur", "leem_tint", "nevel_kleur", "kaats_kleur", "mie_kleur", "kaats_maat"):
             p.add_argument("--" + k.replace("_", "-"), type=float)
     a = p.parse_args(argv)
     waarden = dict(V00 if a.terug else HUIDIG)
@@ -209,6 +213,9 @@ def main(argv):
         d2.set_editor_property("fog_height_falloff", waarden["nevel2_falloff"])
         d2.set_editor_property("fog_height_offset", waarden["nevel2_hoogte"] - f.get_actor_location().z)
         fc.set_editor_property("second_fog_data", d2)
+        # v07: hoofdmist (dichtheid zet EWTimeWeatherSubsystem: weer + EWDust x warmte) steiler laten afnemen met de hoogte:
+        # bij 0,2 lag er een egale stofband van ~100 m over de bergvoet (oordeel v06 L8) en was de lucht om 16.40 melkwit
+        fc.set_editor_property("fog_height_falloff", waarden["nevel_falloff"])
         if waarden["nevel_kleur"]:
             # v04c: de kleur van de nevel vermenigvuldigt het luchtlicht in de nevel; blauwgrijs i.p.v. paarsig op de bergen
             oud_k = fc.get_editor_property("fog_inscattering_luminance")
@@ -243,15 +250,17 @@ def main(argv):
             dx, dy = cx - org.x, cy - org.y
             ln = max((dx * dx + dy * dy) ** 0.5, 1.0)
             ux, uy = dx / ln, dy / ln                       # naar de hof (open kant)
+            # v07 (kamer 08 reageerde niet op de lamp): de richting naar het hofmidden is voor kamers aan het eind van een
+            # vleugel schuin; de lamp stond dan half voor een pijler en scheen scheef de kamer in. Recht op de vleugelas.
+            ux, uy = (math.copysign(1.0, ux), 0.0) if abs(ux) >= abs(uy) else (0.0, math.copysign(1.0, uy))
             half = abs(ux) * ext.x + abs(uy) * ext.y
             # v04c: op de hofvloer 1 m vóór de boog, 15 cm hoog, 20 graden omhoog de kamer in (licht van de zonnige vloer;
             # v04: op de drempel gaf het hete vlekken op de kamervloer). De C++ meet de vloer 1,2-5,4 m vóór de lamp.
             # v04d: 80 cm hoog met een smallere bundel (barn door 35): op 15 cm scheen de lamp van dichtbij op de voorkant van de
             # kamervloer (felle oranje strook langs de onderrand van de bogen om 16.40-17.30)
-            pos = unreal.Vector(org.x + ux * (half + 100.0), org.y + uy * (half + 100.0), org.z - ext.z + waarden["kaats_hoogte"])
-            import math
+            pos = unreal.Vector(org.x + ux * (half + waarden["kaats_afstand"]), org.y + uy * (half + waarden["kaats_afstand"]), org.z - ext.z + waarden["kaats_hoogte"])
             yaw = math.degrees(math.atan2(-uy, -ux))        # de kamer in
-            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=20.0, yaw=yaw))
+            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=waarden["kaats_pitch"], yaw=yaw))
             la.set_actor_label(f"Licht_Kaats_{k.get_actor_label()}")
             la.set_folder_path("Lighting/Karavaan")
             la.set_editor_property("tags", [unreal.Name(KAATS_TAG)])
@@ -259,8 +268,8 @@ def main(argv):
             lc.set_mobility(unreal.ComponentMobility.MOVABLE)
             lc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
             lc.set_editor_property("intensity", waarden["kaats_cd"])
-            lc.set_editor_property("source_width", 250.0)
-            lc.set_editor_property("source_height", 120.0)
+            lc.set_editor_property("source_width", waarden["kaats_maat"][0])
+            lc.set_editor_property("source_height", waarden["kaats_maat"][1])
             lc.set_editor_property("barn_door_angle", waarden["kaats_barn"])
             lc.set_editor_property("barn_door_length", 20.0)
             lc.set_editor_property("lighting_channels", unreal.LightingChannels(channel0=False, channel1=True, channel2=False))

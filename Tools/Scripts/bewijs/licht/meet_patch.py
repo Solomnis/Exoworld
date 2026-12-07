@@ -3,8 +3,13 @@ import sys, json
 import numpy as np
 from PIL import Image
 def lin(a): a=a/255.0; return np.where(a<=0.04045,a/12.92,((a+0.055)/1.055)**2.4)
+def pixels(im,r):
+    # r = rechthoek [x0,y0,x1,y1] (0-1) of een lijst rechthoeken (pixels samen; oordeel v06: pijlers links en rechts)
+    W,H=im.size
+    if isinstance(r[0],list): return np.concatenate([pixels(im,q) for q in r])
+    return np.asarray(im.crop((int(r[0]*W),int(r[1]*H),int(r[2]*W),int(r[3]*H))).convert('RGB'),dtype=np.float64).reshape(-1,3)
 def patch(im,r):
-    W,H=im.size; a=np.asarray(im.crop((int(r[0]*W),int(r[1]*H),int(r[2]*W),int(r[3]*H))).convert('RGB'),dtype=np.float64).reshape(-1,3)
+    a=pixels(im,r)
     L=lin(a); Y=L@[0.2126,0.7152,0.0722]
     return a.mean(0), Y.mean(), L.mean(0), (a>=250).any(1).mean()
 def meet(fn, pairs):
