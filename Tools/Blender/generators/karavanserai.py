@@ -539,8 +539,8 @@ def veldsteen(bm, M, rnd, ln, ht):
     n = 11
     sd = rnd.uniform(0, 99)
     rot = rnd.uniform(-0.45, 0.45)
-    prot = rnd.uniform(0.003, 0.010)
-    zak = rnd.uniform(0.002, 0.005)
+    prot = rnd.uniform(-0.001, 0.005)   # muren v18 (regisseur v17: keien liggen bovenop de leem; was 3-10 mm)
+    zak = rnd.uniform(0.004, 0.009)     # v18: leem loopt verder over de rand (was 2-5 mm)
     breuk = rnd.uniform(0, 2 * math.pi) if rnd.random() < 0.5 else None
     cr, sr = math.cos(rot), math.sin(rot)
 
@@ -958,8 +958,10 @@ def toren():
         return 0.012 + 0.03 * max(0.0, nz(math.cos(ang) * 2.2, math.sin(ang) * 2.2, 70)) * (1 - ss(z / 0.4))
 
     # voet v14 (M4/M7, #10): keien in leem, afgeronde waterlijst, onregelmatige bovenlijn, baksteenpijlertjes
-    voet = pr.lathe([(2.40, -0.12), (2.40, 0.04), (2.43, 0.16), (RV, 0.4), (RV, 0.8), (RV, 0.93), (2.42, 0.985),
-                     (2.38, 1.0), (2.28, 1.0)], seg=96, cap_top=False)
+    # muren v18 (regisseur v17 M1/M10: "harde richel bovenop de torenplint"): bovenkant als afgesleten, schuine
+    # waterlijst (14 cm terug over ~30 cm hoogte) i.p.v. een plat randje dat het hemellicht vangt (grijze band)
+    voet = pr.lathe([(2.40, -0.12), (2.40, 0.04), (2.43, 0.16), (RV, 0.4), (RV, 0.72), (2.435, 0.80), (2.42, 0.87),
+                     (2.395, 0.93), (2.36, 0.98), (2.325, 1.02), (2.29, 1.05)], seg=96, cap_top=False)
     for v in voet.verts:
         r = math.hypot(v.co.x, v.co.y)
         if r < 1.0:

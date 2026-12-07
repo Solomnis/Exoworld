@@ -1,10 +1,21 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-12-07
+**Laatst bijgewerkt:** 2026-12-08
 **Nu:** blok 1 (kerk) klaar op twee wachtpunten na (kerkkleding later met alle NPC's, V7; hints die het verhaal nodig
 hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse punten:
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-12-08 — muren v17 (oordeel) en v18 (bezig)
+- **Muren v17** bij de regisseur: niet af, 3× een 2 / 9× een 1 / geen 0 (v16: 2× een 2). `docs/moodboards/muren/OORDEEL_v17.md`.
+  Opgelost: lijn cam 5 was de hoektoren die langs het muurvlak scheerde (torens nu 0,9 m binnen de hoek, `--torens`);
+  keien grijs-beige; regensporen smal en slingerend. Proef muur lichter via nieuwe kaarttag `EWExposureBias` (C++):
+  werkt, maar de lichtstudie zakt (cam 06 schaduw R/B 0,88), dus niet gezet.
+- **Muren v18** (bezig, `docs/lookdev/muren_versies/README.md`): v18b leem fijner met meer reliëf (korrel op 1 m), sterkere
+  regensporen; v18c torenvoet met schuine waterlijst, keien dieper in de leem. Volgende: verwering voet/hoeken en pleisterplekken
+  (punt 4), kantelen Rayen-vorm + figuur tegen de muur (punt 5), dan regisseur v18.
+- Dagvideo `Saved/Social/2026-12-08/exoworld_2026-12-08.mp4` (11,6 s, toren op de hoek + keien; zinnen wat snel, zin 1
+  "forcing EOS": eerst luisteren).
 
 ## Nieuw 2026-12-07 (avond) — lichtstudie AF (v13)
 - **Licht karavaanland af** bij de regisseur in v13: 9× een 2 van 11 (82 %, krap), **29 munten** (eerste munten,

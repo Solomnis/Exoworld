@@ -153,3 +153,4 @@ tegen de buitenmuur; (6) kleur samen met de lichtstudie, badhuis 10.30/16.00 ter
 |---|---|---|
 | v18a | punt 1 (oppervlak): MI_K_Leem tegelmaat 3,2 → 1,8 m, normaal 1,0 → 1,6; regensporen vaker (drempel 0,62 → 0,45) en sterker (0,40 → 0,55). Korrel en scheurtjes op 1 m zichtbaar, maar op 10-25 m liggende rijen (cam 1, extra 4/9) (`v18a.jpg`, `v18a_extra.jpg`) | techart |
 | v18b | middenweg 2,5 m / 1,25: korrel op 1 m blijft (extra 2/8), rijen op afstand veel zwakker (`v18b.jpg`, `v18b_extra.jpg`) | techart |
+| v18c | punt 3: torenvoet zonder plat randje, nu een afgesleten schuine waterlijst (14 cm terug over 30 cm); punt 2: keien zakken dieper in de leem (uitsteek −1..+5 mm, leem 4-9 mm over de rand) (`v18c.jpg`). Nog open: torenplint iets grijzer dan de muurplint (cam 5), keien nog als stippen verdeeld | techart |

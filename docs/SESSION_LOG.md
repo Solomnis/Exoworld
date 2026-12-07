@@ -2709,3 +2709,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   Hardware: i7-9700K, RTX 2070 SUPER 8 GB, 16 GB RAM. D: is vol, dus het project staat op E:.
 - Repo aangemaakt (toen nog `E:\Projects\Tijdbreuk`), met context-systeem en een uitgebreide
   roadmap.
+
+## 2026-12-08 — muren v17 afgerond, v18a-c
+- v17: torens naar buiten (lijn cam 5), keien grijs-beige, kaarttag EWExposureBias (proef, niet gezet: lichtstudie zakt). Regisseur v17: 3×2, 9×1.
+- v18a (leem 1,8 m/1,6: rijen op afstand) → v18b (2,5 m/1,25) ; v18c torenvoet schuine waterlijst, keien dieper.
+- Dagvideo 2026-12-08 gemaakt; ruwe stembestanden 12-05 en tmp 12-07 weg.
