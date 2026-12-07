@@ -147,3 +147,9 @@ als stucwerk); (2) keien half in de leem, onregelmatiger, kleur dichter bij de l
 muurplint met een afgeronde bovenrand (nu grijs, harde richel); (4) verwering: donkerder regensporen onder de kroon,
 uitgespoelde voet en hoeken, rafelige pleisterplekken in plaats van oranje stippen; (5) kantelen in Rayen-vorm + figuur
 tegen de buitenmuur; (6) kleur samen met de lichtstudie, badhuis 10.30/16.00 terug in de vaste set (M9 met één maat).
+
+## v18 — 2026-12-08, na oordeel regisseur v17
+| versie | wat | door |
+|---|---|---|
+| v18a | punt 1 (oppervlak): MI_K_Leem tegelmaat 3,2 → 1,8 m, normaal 1,0 → 1,6; regensporen vaker (drempel 0,62 → 0,45) en sterker (0,40 → 0,55). Korrel en scheurtjes op 1 m zichtbaar, maar op 10-25 m liggende rijen (cam 1, extra 4/9) (`v18a.jpg`, `v18a_extra.jpg`) | techart |
+| v18b | middenweg 2,5 m / 1,25: korrel op 1 m blijft (extra 2/8), rijen op afstand veel zwakker (`v18b.jpg`, `v18b_extra.jpg`) | techart |

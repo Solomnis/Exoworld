@@ -20,7 +20,8 @@ import unreal
 DIR = "/Game/Exoworld/Era1500/Materials"
 MUUR = "/Game/Exoworld/Shared/Materials/M_EW_Muur"
 # naam -> (oude ouder, tegelmaat in m, normaalsterkte)
-MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
+MI = {"MI_K_Leem": ("MI_Leem", 2.5, 1.25),   # muren v18 (v18a 1,8/1,6: korrel ja, maar liggende rijen op 10-25 m) (regisseur v17 M6/M2: "glad als stucwerk", geen korrel op 1 m; was 3,2 / 1,0)
+         # v09: grotere maat, zachter reliëf (Kharanaq #10: glad handwerk, geen rotsnoppen)
        "MI_K_Kalksteen": ("MI_Zandsteen", 0.5, 1.2),   # v14: nu alleen keien (fijnere maat)
       "MI_K_Baksteen": ("MI_Baksteen_Klein", 1.2, 1.5), "MI_K_Pleister": ("MI_Leem", 2.6, 0.9),
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2),
@@ -86,14 +87,14 @@ VLEK = (
     " float hz = P.z - O.z; float top = 590.0;"
     " float lang = 150.0 + 400.0 * rl;"
     " float af = saturate(1.0 - (top - hz) / lang) * saturate((top + 30.0 - hz) / 30.0);"
-    " float streep = lijn * af * step(0.62, rh) * (0.5 + 0.5 * rh) * W;"
+    " float streep = lijn * af * step(0.45, rh) * (0.6 + 0.4 * rh) * W;"   # v18: meer en sterker (regisseur v17 M7)
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het
     # verschil tussen de normal map en de vlakke normaal -> reliëf zichtbaar los van het licht, ook in de schaduw
     " float holte = saturate(dot(normalize(D), normalize(N)));"
     " float cav = lerp(1.0 - 0.30 * H, 1.0, pow(holte, 6.0));"
-    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.40 * streep) * ao * cav;")
+    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.55 * streep) * ao * cav;")
 
 
 def log(m):
