@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Karavanserai_1535.blend"
 # eigen materialen zonder Hadem-natheid (setup_karavaan_materials.py, 2026-12-02)
 STEEN, LEEM, HOUT, BAK, WATER = "MI_K_Kalksteen", "MI_K_Leem", "MI_K_Hout", "MI_Baksteen_Klein", "MI_Pekel"
-COLORS = {"MI_K_Rollaag": (0.50, 0.27, 0.18), "MI_K_Pleister": (0.62, 0.52, 0.40), "MI_K_Baksteen": (0.55, 0.32, 0.22), "MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
+COLORS = {"MI_K_LeemBinnen": (0.58, 0.48, 0.36), "MI_K_Rollaag": (0.50, 0.27, 0.18), "MI_K_Pleister": (0.62, 0.52, 0.40), "MI_K_Baksteen": (0.55, 0.32, 0.22), "MI_K_Kalksteen": (0.66, 0.6, 0.5), "MI_K_Leem": (0.55, 0.45, 0.33), "MI_K_Hout": (0.30, 0.23, 0.16), STEEN: (0.62, 0.57, 0.48), LEEM: (0.55, 0.45, 0.33), HOUT: (0.30, 0.23, 0.16), BAK: (0.55, 0.32, 0.22),
           WATER: (0.03, 0.04, 0.04), "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15),
           "MI_EikenbalkProp": (0.30, 0.23, 0.16)}
 
@@ -93,7 +93,7 @@ from mathutils import noise as mnoise  # noqa: E402
 
 BRICK = "MI_K_Rollaag"      # los gemetselde baksteen: M_EW_Muur-instantie zonder baksteenpatroon (setup_muur_material.py)
 VOEG = "MI_K_Pleister"      # voeg en afdeklaag (kalk/leem, lichter)
-BINNEN = "MI_K_Pleister"    # binnenwanden kamers (lichtstudie v09)
+BINNEN = "MI_K_LeemBinnen"  # binnenwanden en -vloer kamers (lichtstudie v10; v09 MI_K_Pleister was te rood)
 J = 0.012                   # voegbreedte
 
 
@@ -1039,7 +1039,7 @@ def kamer():
     for v in plat.verts:
         if v.co.x < x0 + 0.07 and v.co.z > P - 0.07:
             v.co.x += 0.012 * (0.5 + 0.5 * nz(v.co.y / 0.4, 3.0, 15)) * ss((W / 2 - abs(v.co.y)) / 0.3)
-    a.add(STEEN, zacht(plat))
+    a.add(BINNEN, zacht(plat))   # lichtstudie v10: lichte leemvloer kaatst meer licht naar de achterwand (was STEEN)
     front = box(x0, x0 + 0.6, -W / 2, W / 2, P, H)
     a.add(LEEM, cut(front, arch_cutter(3.0, P - 0.05, P + 1.8, x0 - 0.1, x0 + 0.8)))
     # v07 (M5): rollaag + negge van baksteen om de kamerboog (de boog loopt tegen het dak: rollaag stopt eronder)

@@ -94,6 +94,7 @@ HUIDIG = dict(HUIDIG, kaats_cd=400000.0)   # v08c: met de zachte brede bron (v07
 # Lumen), cam 06 schaduwmuur 0,94: niet gebruikt.
 HUIDIG = dict(HUIDIG, kaats_cd=250000.0)   # v09: warme binnenpleister doet nu het werk; 400 000 maakte cam 06 schaduwmuur 13.00 koeler (0,97)
 # v09d proef mie_aniso 0,65: lucht cam 14 gelijk (0,09); het "witte" vlak rechts is een berg in de stofmist (mist uit: donkere wand)
+HUIDIG = dict(HUIDIG, kaats_kleur=(255, 200, 135))   # v10b (v10a 255/190/135: tint 22-23): kamers lazen terracotta (tint 19-22); minder rood kaatslicht
 HUIDIG = dict(HUIDIG, stof=0.015)   # v09e: stofmist (EWDust, kaarttag; setup_karavaan_map 0,03) halveren: om 16.40 waren de bergen aan de zonkant weggewassen
 HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn

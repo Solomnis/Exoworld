@@ -351,3 +351,18 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
   - L3: kamer 08 0,48 (niet gehaald).
   - L4a 0,38; L7 R/B 0,41; L8 rug 0,60, contrast 0,33×.
 - L10: GPU 9,60 ms, 92 fps (`docs/perf/2026-12-07_1911_*`).
+
+## v10 — binnenwanden in leemkleur (oordeel v09), 2026-12-07
+- **Nieuw materiaal `MI_K_LeemBinnen`** (`setup_muur_material.py`, kopie M_EW_Muur): tint 2,30/2,18/1,88, verzadiging 0,26,
+  maat 1,6 m en normaal 1,4 (fijnere pleistertextuur). Gebruikt voor de binnenwanden én de kamervloer (`BINNEN` in
+  `karavanserai.py`; de vloer was donkere kalksteen, nu lichte leem die meer licht naar de achterwand kaatst).
+- Kaatslampen minder rood: (255,200,135), was (255,165,95). Proef v10a met (255,190,135) en verzadiging 0,20: tint 22-23,
+  bogen cam 06/14 0,97 en 0,93.
+- Eigen meting (`v10_metingen.txt`, eindstand = proef v10b):
+  - Achterwanden tint/verzadiging: cam 06 23/0,43, cam 14 23/0,42, cam 08 25/0,62, cam 13 25/0,56 (v09: 19-22 / 0,47-0,69).
+  - L5: cam 06 1,02, cam 14 0,98, 17.30 1,15, kamers 19/20 1,21/1,10. N-kamers t.o.v. de gevel 2,0-2,2× (v09 2,9-3,4).
+  - L3: kamer 08 0,51 (v09 0,48).
+  - L4: 1,26 / 1,08 / 1,44 / 1,03. Leem 0,38.
+- Bergvoet niet aangepakt in deze ronde. Er zijn geen passende rotsblokken voor de rand; de mosrotsen uit Hattem passen
+  niet in de woestijn.
+- L10: GPU 9,65 ms, 92 fps (`docs/perf/2026-12-07_1935_*`).
