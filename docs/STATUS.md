@@ -1,10 +1,20 @@
 # STATUS — waar staan we nu?
 
-**Laatst bijgewerkt:** 2026-12-05
+**Laatst bijgewerkt:** 2026-12-07
 **Nu:** blok 1 (kerk) klaar op twee wachtpunten na (kerkkleding later met alle NPC's, V7; hints die het verhaal nodig
 hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse punten:
 `docs/ROADMAP_DETAILS.md`. De regel "Huidige fase" hieronder hoort bij de oude indeling.
 **Huidige fase:** FASE 2 — De wereld van 1500 (M1 bereikt 2026-10-31; kernpanden en rekwisieten v1 klaar) (zie `docs/ROADMAP.md`)
+
+## Nieuw 2026-12-07 — lichtstudie v04 en v05
+- **Licht karavaanland** (`docs/lookdev/licht_versies/README.md`): v04 regisseur 5× een 2 (v03 4×). Kaatslampen op de
+  hofvloer volgen de zonkleur (C++, meetpunten op de echte vloer), kaarttags `EWSkyWarm` en `EWDaySaturation`, bergen
+  blauwgrijs (Mie minder rood), diepblauwe lucht terug (stof lager), donkerder gesteente, luchtperspectief 3.
+- **Bergvoet:** buiten het speelvierkant puinwaaiers en een geleidelijke helling i.p.v. een liniaalrechte rand
+  (`karavaan_gebied1.BERGVOET`, nieuw `Tools/Unreal/update_karavaan_heights.py`). Speelgebied ongewijzigd.
+- **Gereedschap:** meet-/fotoscripts in `Tools/Scripts/bewijs/licht/` (`licht_zet.sh`, `licht_foto.sh`, `licht_berg.sh`,
+  `meet4.sh`), `ew.KaatsDebug 1`. Kamp 91 fps (gelijk).
+- **Volgende:** oordeel regisseur v05; daarna open lijsten muren v16, paarden v19, bewoners v15.
 
 ## Nieuw 2026-12-05 — muren v16 gestopt, paarden v11-v19
 - **Paarden (speeltest D):** echt groom-haar (Alembic uit `paard_haar.py`, plugin AlembicHairImporter), simulatie, staartzwiep
