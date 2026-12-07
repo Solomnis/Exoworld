@@ -85,7 +85,7 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // lichter dan de vloer ervoor zodra de lampen sterk genoeg waren voor de middag.
 static TAutoConsoleVariable<float> CVarEWKaatsExp(TEXT("ew.KaatsExp"), 0.6f,
 	TEXT("Exponent van sin(zonshoogte) voor de sterkte van de kaatslampen (EWDagKaats). Hoger = sneller zwakker bij lage zon."));
-static TAutoConsoleVariable<float> CVarEWKaatsWarmK(TEXT("ew.KaatsWarmK"), 1500.f,
+static TAutoConsoleVariable<float> CVarEWKaatsWarmK(TEXT("ew.KaatsWarmK"), 1500.f,   // v12d-proef 2500: 18.36 R/B 2,51, cam 06 < 1
 	TEXT("Kaatslampen zoveel kelvin warmer dan de zon x (1 - sin(zonshoogte)): middag bijna neutraal, lage zon warm (lichtstudie v11)."));
 static TAutoConsoleVariable<int32> CVarEWKaatsDebug(TEXT("ew.KaatsDebug"), 0,
 	TEXT("1 = bij de volgende meting per kaatslamp (tag EWDagKaats) loggen: zonnig deel van de vloer, schaal, sterkte (lichtstudie v05)."));

@@ -27,6 +27,7 @@ AVG = {"dry_ground_rocks": (0.325, 0.19, 0.086), "gravelly_sand": (0.299, 0.165,
 # lichtstudie v01 (2026-12-05, docs/lookdev/licht_versies/README.md): de bodemtexturen zijn te oranje en te donker voor het
 # Iraanse plateau (lineair R/B ~4, luminantie ~0,21; refs Rayen/Meybod/Kharanaq: R/B ~1,5-2, albedo ~0,28). Dat gaf een
 # oranje en te zwakke terugkaatsing in de schaduw. Droge grond en zand (niet de rots): verzadiging x0,58, helderheid x1,3.
+HOF_VERZ = 0.65   # licht v12: verzadiging hofvloer serai t.o.v. de rest van de grond
 GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
 # lichtstudie v02: de rots (marble_cliff, lineaire luminantie 0,32, bijna wit marmer) maakte de bergen grijswit; de heuvels
 # rond Kharanaq (moodboard licht #13) zijn donker grijsbruin (sRGB ~82/79/83 op 1-2 km). Rots donkerder en grijzer.
@@ -97,11 +98,16 @@ WEIGHTS = (
     # licht v09 (oordeel v08: donkere "tanden" op de lichte voorheuvels = steile kanten van de uitlopers als gesteente):
     # buiten het vierkant pas gesteente op steile hellingen boven ~50-130 m
     " float buiten0 = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"
-    " rock *= lerp(1.0, saturate((P.z - 5000.0) / 8000.0), buiten0);"
+    # licht v12 (oordeel v11: donkere vlammen en stippen op de bergvoet, cam 12): in de overgangszone dook rots gevlekt op
+    # (steile geulwanden + het regelmatige sinusraster n gaf ronde stippen). Onregelmatige ruis n2, en een brede zachte
+    # overgang: buiten pas vanaf ~90 m gesteente, volledig rond ~230 m.
+    " float n2 = 0.5 * sin(P.x * 0.00043 + 1.7 * sin(P.y * 0.00031)) + 0.3 * sin(P.y * 0.00097 - 0.8 * sin(P.x * 0.00061)) + 0.2 * sin((P.x + P.y) * 0.0019);"
+    " float voet = saturate((P.z - 9000.0 - 2500.0 * n2) / 14000.0); voet = voet * voet * (3.0 - 2.0 * voet);"
+    " rock *= lerp(1.0, voet, buiten0);"
     # bergen boven ~150 m worden rotsiger (2026-12-02), met ruis zodat er nog vlakken droge grond tussen liggen.
     # 2026-12-03 (nieuwe bergen): rots al vanaf ~115 m (gebied max 111 m) en sneller, ook minder steile hellingen daar
     " float buiten = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"   # licht v06: alleen buiten het speelvierkant (+-250 m)
-    " float high = max(saturate((P.z - 11500.0) / 9000.0), buiten * saturate((P.z - 7000.0 - 3000.0 * n) / 6000.0));"   # licht v06: hele bergwand gesteente (lichte grondvlekken = duinribbels + contrast); v08: pas vanaf ~70-130 m (voet van de uitlopers licht puin, geen donkere tanden)
+    " float high = max(saturate((P.z - 11500.0) / 9000.0) * (1.0 - buiten), buiten * voet);"   # licht v06: hele bergwand gesteente (lichte grondvlekken = duinribbels + contrast); v08: pas vanaf ~70-130 m (voet van de uitlopers licht puin, geen donkere tanden)
     " rock = max(rock, high);"   # licht v06: zachte berghellingen ook gesteente
     " rock = max(rock, high * saturate((0.93 - N.z) / 0.08));"
     " float3 w = float3((1 - sand) * (1 - rock), sand * (1 - rock), rock);"
@@ -142,9 +148,10 @@ def main():
             uv1 = custom(mat, f"return P.xy / {size_cm:.1f};", [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y)
             uv2 = custom(mat, f"float2 q = P.xy / {size_cm * 5.3:.1f}; return float2(q.x * 0.8 - q.y * 0.6, q.x * 0.6 + q.y * 0.8) + 0.37;",
                          [("P", wp, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1200, y + 100)
+            # licht v12 (oordeel v11: regelmatige schuine strepen op de duin, cam 16): de golf b is nu gebogen
             # 2026-12-03: op afstand (30-90 m) alleen de grote schaal; de kleine herhaalde van grote hoogte als vlekkenraster
             m = custom(mat, "float a = sin(P.x * 0.00041 + sin(P.y * 0.00029) * 2.0) * sin(P.y * 0.00037 + 1.7);"
-                            " float b = sin(P.x * 0.0013 - P.y * 0.0011) * 0.35; float mm = saturate(0.5 + 0.55 * (a + b));"
+                            " float b = sin(P.x * 0.0013 - P.y * 0.0011 + 2.2 * sin(P.y * 0.00047 + P.x * 0.00023) + 1.3 * sin(P.x * 0.00071 - 0.4)) * 0.35; float mm = saturate(0.5 + 0.55 * (a + b));"
                             " float f = saturate((length(P - C) - 3000.0) / 6000.0); return lerp(mm, 1.0, f);",
                        [("P", wp, ""), ("C", cam, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT1, -1200, y + 200)
             pair = {}
@@ -161,7 +168,11 @@ def main():
                                     " float f = saturate((length(P - C) - 4000.0) / 14000.0);"
                                     f" c = lerp(c, float3({avg[0]}, {avg[1]}, {avg[2]}), f);"
                                     " float y = dot(c, float3(0.2126, 0.7152, 0.0722));"
-                                    f" return lerp(float3(y, y, y), c, {GROND_VERZADIGING}) * {GROND_HELDERHEID};",
+                                    # licht v12 (oordeel v11 L5): de zonnige hofvloer van de serai kaatste via Lumen
+                                    # oranje licht in de N-bogen (cam 08 R/B 1,91); binnen de serai minder verzadigd
+                                    " float2 hd = abs(P.xy - float2(2500.0, 500.0)) - 1900.0;"
+                                    " float hof = 1.0 - saturate(max(hd.x, hd.y) / 400.0);"
+                                    f" return lerp(float3(y, y, y), c, {GROND_VERZADIGING} * lerp(1.0, {HOF_VERZ}, hof)) * {GROND_HELDERHEID};",
                                [("A", pair["c"][0], "RGB"), ("B", pair["c"][1], "RGB"), ("M", m, ""), ("P", wp, ""), ("C", cam, "")],
                                unreal.CustomMaterialOutputType.CMOT_FLOAT3, -700, y))
             nors.append(custom(mat, "float f = saturate((length(P - C) - 4000.0) / 14000.0);"   # ver weg vlak (raster)

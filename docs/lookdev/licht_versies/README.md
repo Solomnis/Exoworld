@@ -401,3 +401,33 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
 - L10: GPU 9,63 ms, 92 fps (`docs/perf/2026-12-07_2101_*`).
 - Verbeterpunt voor later (niet licht): de gevel van het rotsgraf is een plat bord met een rafelige rand. Hij moet
   ingehakt ogen.
+
+## v12 — bergvoet zonder vlekken, lichtere binnenleem, grauwere hofvloer (oordeel v11), 2026-12-07
+- **Oorzaak donkere vlekken (cam 12):** eerst uitgezocht met aan/uit-proeven (`v12_vlekproef.jpg`: normaal / AO uit /
+  Lumen-GI uit / schaduwen uit). Ze bleven overal staan, dus ze zitten in het grondmateriaal. In de overgangszone van de
+  bergvoet (50-130 m) dook rots gevlekt op, op de steile geulwanden. Het regelmatige sinusraster `n` gaf ronde stippen.
+- **Oplossing:** buiten het vierkant een brede, zachte hoogtefade naar gesteente (`voet`: vanaf ~90 m, vol rond ~230 m,
+  smoothstep), met onregelmatige ruis `n2`. Vlekken en stippen weg.
+- **Schuine strepen op de duin (cam 16):** de golf `b` in de kleurvariatie was een rechte sinus; nu gebogen.
+- **V-snee in de duin (cam 12):** dat is de kloof (de route door de rotsrug). Die blijft bewust staan; de wanden zijn
+  sinds v11 al zachter (2,5).
+- **Achterwanden N:**
+  - Hofvloer van de serai 35 % minder verzadigd (vakmasker in het landschapsmateriaal, `HOF_VERZ`). Alleen dat gaf weinig:
+    cam 08 1,91 → 1,90.
+  - Binnenleem ×1,15 lichter en minder verzadigd (`MI_K_LeemBinnen` tint 2,62/2,53/2,22, verzadiging 0,18).
+  - Proeven:
+
+    | Proef | Instelling | Resultaat |
+    |---|---|---|
+    | v12b | verzadiging 0,22 | 08 1,85 |
+    | v12c | verzadiging 0,15 | 08 1,66, cam 06 0,97, 17.30 0,81 |
+    | v12d | WarmK 2500 + Z/W ×1,8 | 18.36 2,51, cam 06 schaduwmuur 0,99; teruggezet |
+
+- **Kamer 08 (andere aanpak):** geen lamp, maar een lichtere binnenwand en -vloer. Daardoor kaatst Lumen meer licht in
+  de diepe kamer: 0,52 → 0,55.
+- Eigen meting (`v12_metingen.txt`, eindstand = proef v12e):
+  - L3: 01 0,69 · 06 0,77 · 13 0,72 · 15 0,90 · **08 0,55**.
+  - L5 bogen: 08 1,72 · 13 1,32 · 14 1,22 · 06 0,98 · 17.30 0,84 · 18.36 1,40 · kamers 1,05-1,20.
+  - Tint/verzadiging achterwanden: 06 25/0,38 · 14 24/0,44 · 08 27/0,54 · 13 27/0,43 · 15 28/0,52.
+  - L4: 1,16 / 1,02 / 1,27 / 0,99. Leem 26/0,38.
+- L10: GPU 9,71 ms, 90 fps (`docs/perf/2026-12-07_2150_*`).
