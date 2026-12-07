@@ -11,6 +11,11 @@ SIZE = 500.0                                         # m, het speelgebied
 # Versie 2 (2026-12-02, V8 van de gebruiker): het land loopt omhoog van zuidwest naar noordoost. Hoe hoger, hoe rijker.
 # Beneden (zuidwest): ruig, duinen, droge geulen en de rovers. De route klimt door een kloof naar de karavanserai op een
 # terras, daarboven akkers en dorp, bovenaan de bron, rijke huizen met tuinen en de weg naar Shekaf.
+RUG_GOLF = True   # lichtstudie v11 (zie height)
+KLOOF_HELLING = 2.5 if RUG_GOLF else 4.0             # m per m kloofwand (was 4)
+GRAF_AF = 5.0 + 6.0 / KLOOF_HELLING - 1.2            # gevel rotsgraf vanaf de kloofas: zelfde inham als bij 5,3 m / helling 4
+
+
 def height(x, y):
     t = (x + y) / 1000.0                                             # 0 linksonder .. 1 rechtsboven
     h = 90 * t ** 1.4                                                # algemene klim
@@ -20,13 +25,28 @@ def height(x, y):
         w = (0.42 - t) / 0.42
         h += w * (9.0 * math.sin(x / 23 + 1.3 * math.sin(y / 31)) ** 2 + 3.0 * math.sin(y / 13 + x / 41))
     # rotsrug langs de eerste terrasrand (v1 had geen echte wanden: de kloof was bijna niet te zien, 2026-12-02)
-    h += 28 * math.exp(-((t - 0.40) / 0.035) ** 2)
+    # lichtstudie v11 (oordeel v10 L8): de rug liep kaarsrecht langs x+y=400; van de verre camera (cam 12) een rechte
+    # horizonlijn voor de bergvoet. Nu golft de kam in ligging (±7 m) en hoogte, met zadels en kopjes.
+    # Bij het rotsgraf (208, 198) blijft alles zoals het was (de gevel is op de oude wand gepast): g 0 -> 1 binnen 60 m.
+    g = min(1.0, math.hypot(x - 208.0, y - 198.0) / 60.0) if RUG_GOLF else 0.0
+    sv = (x - y) / 1000.0
+    t0 = 0.40 + g * (0.010 * math.sin(sv * 23 + 0.6) + 0.006 * math.sin(sv * 61 + 2.2))
+    amp = 28 * (1.0 + g * (0.30 * math.sin(sv * 17 + 1.1) + 0.18 * math.sin(sv * 47 + 0.3)))
+    h += amp * math.exp(-((t - t0) / 0.035) ** 2)
+    if RUG_GOLF:   # rug achter het rotsgraf dikker (to-do 2026-12-03: achterkant stak door de dunne wand)
+        h += 9.0 * math.exp(-((x - 216.0) ** 2 + (y - 189.0) ** 2) / 11.0 ** 2)
     # kloof: de route snijdt door de eerste terrasrand, van (150, 140) naar (250, 230)
     u = max(0.0, min(1.0, ((x - 150) * 100 + (y - 140) * 90) / (100 ** 2 + 90 ** 2)))
     d = math.hypot(x - (150 + 100 * u), y - (140 + 90 * u))
     if 0.0 < u < 1.0 and d < 40:
         floor_ = 18 + 22 * u
-        h = min(h, floor_ + max(0.0, d - 5) * 4.0)                     # steilere wanden
+        if RUG_GOLF:   # lichtstudie v11: zachte min en helling 2,5 (bij 4 gaf het 1-m-raster een zaagtand op de rand, cam 16)
+            w_ = floor_ + max(0.0, d - 5) * KLOOF_HELLING   # ook bij het graf (v11b: daar zat de zaagtand van cam 16)
+            kk = 9.0   # v11c: knik rugtop/kloofwand ruim afronden (bij 3 bleef de zaagtand op cam 16)
+            hh_ = max(0.0, min(1.0, 0.5 + 0.5 * (w_ - h) / kk))
+            h = w_ + (h - w_) * hh_ - kk * hh_ * (1 - hh_)
+        else:
+            h = min(h, floor_ + max(0.0, d - 5) * 4.0)                     # steilere wanden
     if "village_terraces" in globals():             # dorp v2 (wordt verderop in dit bestand gemaakt)
         h = village_terraces(x, y, h)
     # vlak terras onder de karavanserai (2026-12-02, bouwset 2.4): 46 x 46 m op SERAI_Z, 6 m zachte rand
@@ -187,7 +207,7 @@ def _rotsgraf():
     # 5,3 m (was 6,5): achterkant stak aan de andere kant uit de dunne kloofwand (2026-12-03). Een andere plek langs
     # de kloof zoeken (u 0,725) mislukte: daar zat de gevel in de rots en stond de achterkant vrij. Bovenkant steekt nog
     # wat uit aan de achterkant: later de wand achter het graf in de hoogtekaart dikker maken.
-    gx, gy = cx + nx * 5.3, cy + ny * 5.3
+    gx, gy = cx + nx * GRAF_AF, cy + ny * GRAF_AF   # v11b: GRAF_AF (was 5,3) volgt de kloofhelling
     return round(gx, 2), round(gy, 2), round(18 + 22 * u + 6.0, 2), _naar(gx, gy, cx, cy)
 
 

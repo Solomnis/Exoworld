@@ -366,3 +366,38 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
 - Bergvoet niet aangepakt in deze ronde. Er zijn geen passende rotsblokken voor de rand; de mosrotsen uit Hattem passen
   niet in de woestijn.
 - L10: GPU 9,65 ms, 92 fps (`docs/perf/2026-12-07_1935_*`).
+
+## v11 — bergvoet zonder rechte lijn, geen zaagtand, bogen per vleugel (oordeel v10), 2026-12-07
+- **Rechte lijn cam 12 (y≈679):** de lijn is de kam van de rotsrug langs de eerste terrasrand (x+y=400, `karavaan_gebied1.height`).
+  Die liep kaarsrecht en loodrecht op de kijkrichting, en vormde zo de horizon vóór de bergvoet. Een straalberekening door de
+  hoogtekaart bevestigde dat. De kam golft nu in ligging (±7 m) en hoogte (±48 %), met zadels en kopjes (`RUG_GOLF`). Bij het
+  rotsgraf blijft hij zoals hij was.
+- **Kloof:** wanden 2,5 in plaats van 4 (`KLOOF_HELLING`), met een zachte overgang van rugtop naar wand (smooth-min,
+  k 9 m). Het rotsgraf schuift mee (`GRAF_AF` 6,2 m, was 5,3). Achter het graf is de rug 9 m dikker: de oude to-do
+  (achterkant stak door de wand) is opgelost (`v11_rotsgraf.jpg`).
+- **Zaagtand cam 16:** kwam niet van de hoogtekaart (nergens steiler dan 2,5), niet van LOD (`landscape.ForceLOD 0`) en
+  niet van Nanite (aan/uit-proef). Hij kwam van het landschapsmateriaal: de grens zand/rots lag op een smalle drempel
+  (N.z 0,74-0,84), die de driehoeken van het 1-m-raster volgde. Nu breder en met ruis (28° → 52°). Zaagtand weg.
+- **Bogen per vleugel** (`kaats_vleugel` in het lichtscript):
+  - N/O-vleugel neutraler kaatslicht (255,225,190).
+  - Z/W-vleugel ×1,4.
+  - Nieuwe C++-cvar `ew.KaatsWarmK` (1500): de lampen worden warmer naarmate de zon lager staat, (1 − sin hoogte) × 1500 K.
+  - Proeven:
+
+    | Proef | Instelling | 13.00 | 17.30 |
+    |---|---|:-:|:-:|
+    | v11d | N 255/225/190, geen WarmK | 1,47 | 0,75 |
+    | v11e | N 255/212/160 | 2,04 | 0,96 |
+    | v11f | N ×1,15 + WarmK | 1,49 | 0,91 |
+
+  - De N-factor maakt voor cam 08 nauwelijks verschil (×1,15 → 1,0: 1,95 → 1,91). De warmte daar komt van de oranje hofvloer
+    via Lumen.
+- Eigen meting (`v11_metingen.txt`, eindstand = proef v11g):
+  - L5 bogen: 06 1,03 · 14 1,09 · 13 1,49 · 08 1,91 · 17.30 0,91 · 18.36 1,28 · kamers 1,13-1,30 (v10: 0,98-2,34).
+    Tint/verzadiging achterwanden (v11f): 06 24/0,44 · 14 23/0,46 · 08 26/0,57 · 13 26/0,48.
+  - L3: kamer 08 0,52.
+  - L4: 1,24 / 1,05 / 1,32 / 1,02. Leem 26/0,38.
+  - L8: rug/lucht en contrast ongewijzigd (0,60; 0,33×).
+- L10: GPU 9,63 ms, 92 fps (`docs/perf/2026-12-07_2101_*`).
+- Verbeterpunt voor later (niet licht): de gevel van het rotsgraf is een plat bord met een rafelige rand. Hij moet
+  ingehakt ogen.

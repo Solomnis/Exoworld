@@ -85,6 +85,8 @@ static TAutoConsoleVariable<bool> CVarEWTimeKeys(TEXT("ew.TimeKeys"), true,
 // lichter dan de vloer ervoor zodra de lampen sterk genoeg waren voor de middag.
 static TAutoConsoleVariable<float> CVarEWKaatsExp(TEXT("ew.KaatsExp"), 0.6f,
 	TEXT("Exponent van sin(zonshoogte) voor de sterkte van de kaatslampen (EWDagKaats). Hoger = sneller zwakker bij lage zon."));
+static TAutoConsoleVariable<float> CVarEWKaatsWarmK(TEXT("ew.KaatsWarmK"), 1500.f,
+	TEXT("Kaatslampen zoveel kelvin warmer dan de zon x (1 - sin(zonshoogte)): middag bijna neutraal, lage zon warm (lichtstudie v11)."));
 static TAutoConsoleVariable<int32> CVarEWKaatsDebug(TEXT("ew.KaatsDebug"), 0,
 	TEXT("1 = bij de volgende meting per kaatslamp (tag EWDagKaats) loggen: zonnig deel van de vloer, schaal, sterkte (lichtstudie v05)."));
 static TAutoConsoleVariable<float> CVarEWGoldenHourK(TEXT("ew.GoldenHourK"), 5000.f,
@@ -739,9 +741,11 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 			{
 				L->SetUseTemperature(true);
 			}
-			if (FMath::Abs(L->Temperature - SC->Temperature) > 20.f)
+			// v11 (oordeel v10 L5): met een vaste lampkleur was de N-vleugel 's middags te warm of om 17.30 te koel
+			const float KaatsK = FMath::Max(1500.f, SC->Temperature - CVarEWKaatsWarmK.GetValueOnGameThread() * (1.f - FMath::Clamp(SinEl, 0.f, 1.f)));
+			if (FMath::Abs(L->Temperature - KaatsK) > 20.f)
 			{
-				L->SetTemperature(SC->Temperature);
+				L->SetTemperature(KaatsK);
 			}
 		}
 		L->SetVisibility(Scale > 0.f);

@@ -33,7 +33,7 @@ V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
            goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0, hemel_warm=-1.0, dag_verz=-1.0, leem_tint=None,
            nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None, kaats_hoogte=15.0, kaats_barn=50.0,
-           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0), mie_aniso=-1.0, stof=-1.0)
+           hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0, nevel_falloff=0.2, kaats_afstand=100.0, kaats_pitch=20.0, kaats_maat=(250.0, 120.0), mie_aniso=-1.0, stof=-1.0, kaats_vleugel=None)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
 V01 = dict(V00, zon_indirect=2.5, boost=2.0)
@@ -95,6 +95,7 @@ HUIDIG = dict(HUIDIG, kaats_cd=400000.0)   # v08c: met de zachte brede bron (v07
 HUIDIG = dict(HUIDIG, kaats_cd=250000.0)   # v09: warme binnenpleister doet nu het werk; 400 000 maakte cam 06 schaduwmuur 13.00 koeler (0,97)
 # v09d proef mie_aniso 0,65: lucht cam 14 gelijk (0,09); het "witte" vlak rechts is een berg in de stofmist (mist uit: donkere wand)
 HUIDIG = dict(HUIDIG, kaats_kleur=(255, 200, 135))   # v10b (v10a 255/190/135: tint 22-23): kamers lazen terracotta (tint 19-22); minder rood kaatslicht
+HUIDIG = dict(HUIDIG, kaats_vleugel={"N": (1.0, (255, 225, 190)), "O": (1.0, (255, 225, 190)), "Z": (1.4, None), "W": (1.4, None)})   # v11 (oordeel v10 L5): N/O-bogen te warm (R/B 2,0-2,2), ZW net te koud (0,98). v11d N/O (1,0; 255/225/190): 17.30 0,75 en 18.36 0,69 te koel; v11e (255/212/160): 13.00 2,04 / 17.30 0,96. v11f x1,15 + C++ ew.KaatsWarmK 1500: 16.40 1,95. Nu x1,0
 HUIDIG = dict(HUIDIG, stof=0.015)   # v09e: stofmist (EWDust, kaarttag; setup_karavaan_map 0,03) halveren: om 16.40 waren de bergen aan de zonkant weggewassen
 HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
@@ -122,7 +123,7 @@ def main(argv):
     p.add_argument("--rapport", action="store_true")
     p.add_argument("--terug", action="store_true")
     for k in HUIDIG:
-        if k not in ("hemel_kleur", "leem_tint", "nevel_kleur", "kaats_kleur", "mie_kleur", "kaats_maat"):
+        if k not in ("hemel_kleur", "leem_tint", "nevel_kleur", "kaats_kleur", "mie_kleur", "kaats_maat", "kaats_vleugel"):
             p.add_argument("--" + k.replace("_", "-"), type=float)
     a = p.parse_args(argv)
     waarden = dict(V00 if a.terug else HUIDIG)
@@ -278,7 +279,10 @@ def main(argv):
             lc = la.get_component_by_class(unreal.RectLightComponent)
             lc.set_mobility(unreal.ComponentMobility.MOVABLE)
             lc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
-            lc.set_editor_property("intensity", waarden["kaats_cd"])
+            # v11: per vleugel (kant waar de kamer naar de hof opent; wereld -Y = noord): (factor, kleur of None)
+            vl = ("N" if uy > 0 else "Z") if uy != 0 else ("W" if ux > 0 else "O")
+            vf, vk = (waarden["kaats_vleugel"] or {}).get(vl, (1.0, None))
+            lc.set_editor_property("intensity", waarden["kaats_cd"] * vf)
             lc.set_editor_property("source_width", waarden["kaats_maat"][0])
             lc.set_editor_property("source_height", waarden["kaats_maat"][1])
             lc.set_editor_property("barn_door_angle", waarden["kaats_barn"])
@@ -287,12 +291,13 @@ def main(argv):
             lc.set_editor_property("attenuation_radius", 800.0)
             lc.set_editor_property("cast_shadows", False)
             lc.set_editor_property("volumetric_scattering_intensity", 0.0)
-            kk = waarden["kaats_kleur"]
+            kk = vk or waarden["kaats_kleur"]
             lc.set_editor_property("light_color", unreal.Color(r=kk[0], g=kk[1], b=kk[2], a=255))   # warmer dan de zonnige hofgrond
             if la.get_editor_property("is_spatially_loaded"):
                 la.set_editor_property("is_spatially_loaded", False)
             changed.append(la)
             n_kaats += 1
+            log(f"kaatslamp {k.get_actor_label()}: vleugel {vl}, x{vf}, kleur {kk}")
     # kamers ontvangen kanaal 0 (gewoon licht) en 1 (kaatslampen); gordijnen en de rest alleen 0
     for k in [y for y in actors if isinstance(y, unreal.StaticMeshActor) and y.static_mesh_component.static_mesh
               and y.static_mesh_component.static_mesh.get_name() == "SM_Serai_Kamer"]:

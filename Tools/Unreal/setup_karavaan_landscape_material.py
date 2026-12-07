@@ -91,7 +91,9 @@ def sampler(mat, tex, uv, x, y, stype):
 WEIGHTS = (
     "float n = sin(P.x * 0.00071) * sin(P.y * 0.00053) + 0.5 * sin(P.x * 0.0023 + P.y * 0.0017);"
     " float sand = saturate((2000.0 + n * 450.0 - P.z) / 600.0);"
-    " float rock = saturate((0.84 - N.z) / 0.10);"
+    # licht v11 (oordeel v10, zaagtand cam 16): de smalle drempel (0,10) volgde de driehoeken van het 1-m-raster op de
+    # kloofrand (tanden van rots/zand). Breder en met ruis: van 28° naar 52° helling.
+    " float rock = saturate((0.88 + 0.04 * n - N.z) / 0.26);"
     # licht v09 (oordeel v08: donkere "tanden" op de lichte voorheuvels = steile kanten van de uitlopers als gesteente):
     # buiten het vierkant pas gesteente op steile hellingen boven ~50-130 m
     " float buiten0 = saturate((max(abs(P.x), abs(P.y)) - 27000.0) / 6000.0);"
