@@ -157,6 +157,12 @@ private:
 	float GoldenHourExp = -1.f;
 	float GoldenHourK = -1.f;
 	float SkyLeak = -1.f;                          // EWSkyLeak: Lumen Skylight Leaking per kaart (-1 = cvar ew.SkyLeak)
+	/** Lichtstudie v04c: hemellicht warmer naarmate de zon zakt (zelfde kromme als het gouden uur), 0 = uit. In droge
+	 *  stoflucht komt het licht in de schaduw dan vooral van de zonnige grond en de gele horizon (oordeel v03: L4/L5 17.30). */
+	float SkyWarm = 0.f;
+	float DaySaturation = 1.f;                     // EWDaySaturation: kleurverzadiging van het hele beeld (1 = Hadem)
+	FLinearColor SkyBaseColor = FLinearColor::White;
+	bool bSkyBaseSet = false;
 	/** Lichtstudie v03: lampen met tag EWDagKaats (warme terugkaatsing van de zonnige hof in diepe kamers; stand =
 	 *  sterkte bij volle zon recht boven), meegeschaald met zonnesterkte x sin(zonnestand), 's nachts uit. */
 	struct FEWBounceLight

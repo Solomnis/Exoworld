@@ -31,7 +31,7 @@ GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
 # lichtstudie v02: de rots (marble_cliff, lineaire luminantie 0,32, bijna wit marmer) maakte de bergen grijswit; de heuvels
 # rond Kharanaq (moodboard licht #13) zijn donker grijsbruin (sRGB ~82/79/83 op 1-2 km). Rots donkerder en grijzer.
 ROTS_VERZADIGING, ROTS_HELDERHEID = 0.6, 0.45
-VERTE_DONKER, VERTE_VERZ = 0.45, 0.5
+VERTE_DONKER, VERTE_VERZ = 0.45, 0.3   # licht v04c2: verz. 0,5 -> 0,3 en koel grijs (bergen tint 290-340, paarsig)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 TS = unreal.TextureCompressionSettings
 
@@ -229,7 +229,7 @@ def main():
     # zijn donker gesteente (refs #13/#14: rug 0,14-0,32 x de lucht). Vanaf ~0,8 km de albedo omlaag naar x VERTE_DONKER.
     # v04 (oordeel v03: rechte rand waar de vlakte ophoudt): veel geleidelijker, vanaf 300 m tot 3 km, en grijzer (gesteente)
     base = custom(mat, f"float f = saturate((length(P - C) - 30000.0) / 270000.0); float y = dot(B, float3(0.2126, 0.7152, 0.0722));"
-                       f" return lerp(B, lerp(float3(y, y, y), B, {VERTE_VERZ}) * {VERTE_DONKER}, f);",
+                       f" return lerp(B, lerp(float3(0.96 * y, y, 1.04 * y), B, {VERTE_VERZ}) * {VERTE_DONKER}, f);",
                   [("B", base, ""), ("P", wp, ""), ("C", cam, "")], unreal.CustomMaterialOutputType.CMOT_FLOAT3, 450, 0)
     mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)

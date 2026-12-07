@@ -26,10 +26,10 @@ MI = {"MI_K_Leem": ("MI_Leem", 3.2, 1.0),   # v09: grotere maat, zachter reliëf
       "MI_K_Rollaag": ("MI_Leem", 0.8, 1.2)}   # muren v07: gemodelleerde baksteen (bogen, dakrand): geen baksteenpatroon
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
-VERZ = {"MI_K_Leem": 0.24,   # lichtstudie v04: -25 % (poortleem verz. 0,44 > refs 0,28-0,38)
+VERZ = {"MI_K_Leem": 0.12,   # lichtstudie v04c5 (v04c4 0,18, was 0,24; v04 0,27): poortleem verz. 0,44 > refs 0,28-0,38
         "MI_K_Pleister": 0.34, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
         "MI_K_Kalksteen": 0.35}   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
-TINT = {"MI_K_Leem": (2.30, 2.12, 1.78),   # v09: gemeten tegen Kharanaq #10 (zon ~177/141/104), minder oranje
+TINT = {"MI_K_Leem": (2.22, 2.12, 1.94),   # lichtstudie v04c4 (v04c 2,26/2,12/1,86; was 2,30/2,12/1,78 uit muren v09): poortleem verz. 0,41 > 0,38
          "MI_K_Kalksteen": (1.15, 1.03, 0.88), "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
         "MI_K_Pleister": (2.40, 2.20, 1.82), "MI_K_Rollaag": (1.35, 1.02, 0.76)}   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)

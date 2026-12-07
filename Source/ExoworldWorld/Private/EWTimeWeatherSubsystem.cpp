@@ -263,6 +263,14 @@ void UEWTimeWeatherSubsystem::FindActors()
 				{
 					SkyLeak = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
 				}
+				else if (Key == TEXT("EWDaySaturation"))
+				{
+					DaySaturation = FMath::Clamp(FCString::Atof(*Value), 0.5f, 1.5f);
+				}
+				else if (Key == TEXT("EWSkyWarm"))
+				{
+					SkyWarm = FMath::Clamp(FCString::Atof(*Value), 0.f, 1.f);
+				}
 				else if (Key == TEXT("EWTwilightDemagenta"))
 				{
 					TwilightDemagenta = FMath::Clamp(FCString::Atof(*Value), 0.f, 0.5f);
@@ -295,6 +303,7 @@ void UEWTimeWeatherSubsystem::FindActors()
 	if (!Sky.IsValid())
 	{
 		Sky = TActorIterator<ASkyLight>(World) ? *TActorIterator<ASkyLight>(World) : nullptr;
+		bSkyBaseSet = false;
 	}
 	if (!Fog.IsValid())
 	{
@@ -523,6 +532,22 @@ void UEWTimeWeatherSubsystem::ApplySun()
 			{
 				C->SetTemperature(Kelvin);
 			}
+			// v04c: hemellicht mee warmer (kleur uit de kaart = stand bij hoge zon)
+			USkyLightComponent* SL = SkyWarm > 0.f && Sky.IsValid() ? Sky->GetLightComponent() : nullptr;
+			if (SL)
+			{
+				if (!bSkyBaseSet)
+				{
+					SkyBaseColor = SL->GetLightColor();
+					bSkyBaseSet = true;
+				}
+				const float W = SkyWarm * FMath::Pow(Low, FMath::Max(Exp, 0.25f));
+				const FLinearColor Want = FMath::Lerp(SkyBaseColor, FLinearColor(1.f, 0.65f, 0.38f), W);
+				if (!Want.Equals(SL->GetLightColor(), 0.01f))
+				{
+					SL->SetLightColor(Want);
+				}
+			}
 		}
 		if (C && bSunShadowsByDesign)
 		{
@@ -631,9 +656,16 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 				B.Base = L->Intensity;
 				const FVector Loc = L->GetComponentLocation();
 				const FVector Fwd = L->GetForwardVector().GetSafeNormal2D();
+				// v04c: de echte hofvloer opzoeken (omlaag tracen) en 20 cm erboven meten; met een vaste afstand onder de lamp
+				// lagen de punten in de grond zodra de lamp laag op de vloer stond (alle stralen geraakt = "schaduw", lamp op 10 %)
+				FCollisionQueryParams DownParams(SCENE_QUERY_STAT(EWBounceFloor), false);
 				for (const float D : {120.f, 260.f, 400.f, 540.f})
 				{
-					B.FloorPoints.Add(Loc - Fwd * D + FVector(0.f, 0.f, -40.f));
+					const FVector P = Loc - Fwd * D;
+					FHitResult Hit;
+					const bool bFloor = World->LineTraceSingleByChannel(Hit, P + FVector(0.f, 0.f, 150.f), P - FVector(0.f, 0.f, 600.f),
+						ECC_Visibility, DownParams);
+					B.FloorPoints.Add(bFloor ? Hit.ImpactPoint + FVector(0.f, 0.f, 20.f) : P + FVector(0.f, 0.f, 20.f));
 				}
 				BounceLights.Add(B);
 				BounceTraceTimer = 0.f;
@@ -682,6 +714,19 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 		}
 		B.LastScale = Scale;
 		L->SetIntensity(B.Base * Scale);
+		// v04c5: kaatslicht = zonlicht via de grond, dus dezelfde kleurtemperatuur als de zon (bij lage zon goudgeel;
+		// met een vaste lampkleur bleven de bogen om 16.40-17.30 blauwig naast de gouden gevels)
+		if (SC && SC->bUseTemperature)
+		{
+			if (!L->bUseTemperature)
+			{
+				L->SetUseTemperature(true);
+			}
+			if (FMath::Abs(L->Temperature - SC->Temperature) > 20.f)
+			{
+				L->SetTemperature(SC->Temperature);
+			}
+		}
 		L->SetVisibility(Scale > 0.f);
 	}
 }
@@ -738,7 +783,8 @@ void UEWTimeWeatherSubsystem::ApplyExposure()
 	// zoals het oog dichtbij een vlam weer kleur ziet (anders worden vlammen en vuurlicht bleek-roze)
 	const FVector4 NightGain(FMath::Lerp(1.f, 1.f - 0.12f * NightCool, Night) - Dm, FMath::Lerp(1.f, 1.f - 0.05f * NightCool, Night) + 0.5f * Dm,
 		FMath::Lerp(1.f, 1.f + 0.12f * NightCool, Night) - 0.5f * Dm, 1.f);
-	S.bOverride_ColorSaturation = true;          S.ColorSaturation = FVector4(1.f, 1.f, 1.f, 1.f);
+	// licht v04c7: droge stoflucht dempt de kleuren (karavaanland refs: zonnige leem verz. 0,28-0,38); per kaart, 1 = Hadem
+	S.bOverride_ColorSaturation = true;          S.ColorSaturation = FVector4(DaySaturation, DaySaturation, DaySaturation, 1.f);
 	S.bOverride_ColorSaturationShadows = true;   S.ColorSaturationShadows = FVector4(Sat, Sat, Sat, 1.f);
 	S.bOverride_ColorSaturationMidtones = true;  S.ColorSaturationMidtones = FVector4(Sat, Sat, Sat, 1.f);
 	S.bOverride_ColorSaturationHighlights = true; S.ColorSaturationHighlights = FVector4(1.f, 1.f, 1.f, 1.f);

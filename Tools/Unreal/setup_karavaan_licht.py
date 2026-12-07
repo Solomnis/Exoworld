@@ -30,7 +30,8 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 # van de atmosfeer: >1 = verte sneller blauwgrijs).
 V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le_schaduw=-1.0, schemer_verz=-1.0,
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
-           goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0,
+           goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0, hemel_warm=-1.0, dag_verz=-1.0, leem_tint=None,
+           nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None,
            hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
@@ -55,8 +56,30 @@ HUIDIG = dict(HUIDIG, kaats_cd=110000.0, nevel2_falloff=0.004, nevel2_dichtheid=
 # (leem verz.), schaduw warm via meer terugkaatsing van de zon (indirect 2,5); lampen sqrt(sin), 100 000 cd
 HUIDIG = dict(HUIDIG, lucht_factor=1.8, hemel=1.0, hemel_kleur=(1.0, 0.97, 0.93), zon_indirect=2.5, kaats_cd=100000.0,
               leem_verz=0.24)
+# v04c (eigen meting v04b): lampen op de hofvloer 1 m vóór de boog, laag en schuin omhoog naar binnen (licht van de vloer,
+# geen hete vlek bij de drempel), 75 000 cd (kamer 16.40 1,02 en cam 06 13.00 0,90 > 0,85); hemellicht warmer bij lage zon
+# (EWSkyWarm, schaduw R/B 17.30 0,83); leemtint minder oranje (verz. 0,41 > 0,38); nevel blauwgrijs (bergen tint ~300)
+HUIDIG = dict(HUIDIG, kaats_cd=75000.0, hemel_warm=0.6, leem_tint=(2.26, 2.12, 1.86), nevel_kleur=(0.80, 0.90, 1.0))
+# v04c2 (meting v04c1): geen vlekken meer, L3 bijna overal 0,55-0,85, maar kamers grijsblauw (R/B 0,4-0,8 x zon) en
+# EWSkyWarm 0,6 te zwak (schaduw R/B 17.30 0,80): lampen warmer en iets sterker, hemel helemaal mee (C++ doel 1/0,72/0,48)
+HUIDIG = dict(HUIDIG, kaats_cd=90000.0, hemel_warm=1.0, kaats_kleur=(255, 165, 95))
+# v04c3: bergen = vooral nevel; luchtperspectief maakt de warme grond roder, blauwe nevel erboven = paarsgrijs; nevel
+# met cyaanzweem (meer groen) als tegenwicht
+HUIDIG = dict(HUIDIG, nevel_kleur=(0.70, 0.92, 1.0))
+# v04c3 proef: nevelkleur deed niets op de bergen (hoogtenevel zit laag); de waas is luchtperspectief. Stofwaas (Mie)
+# iets minder rood, zodat de bergen van paarsgrijs naar blauwgrijs gaan
+HUIDIG = dict(HUIDIG, mie_kleur=(0.75, 1.0, 1.0), mie=0.3)
+# v04c4: warm hemellicht verwarmt ook de zonkant (verhouding blijft); schaduw warmer en lichter alleen via meer
+# terugkaatsing van de zonnige grond (L1 16.40 0,64, L4 17.30 0,78)
+HUIDIG = dict(HUIDIG, zon_indirect=3.5, leem_verz=0.12, leem_tint=(2.22, 2.12, 1.94))   # meer kaatslicht = oranjere zonkant
+# v04c7: nevelkleur terug (cyaan deed niets op de bergen, maar gaf een melkige waas in donkere kamers); kaatslampen niet
+# in de nevel; bouncekleur voller (boost 1,5): schaduw naast oranje grond warmer (L4 17.30 0,73, bogen 0,37-0,79)
+HUIDIG = dict(HUIDIG, nevel_kleur=(0.80, 0.90, 1.0), boost=1.5)
+# v04c8: hele beeld iets gedempter (EWDaySaturation; leem 0,43 komt van het licht, het materiaal is al bijna grijs)
+HUIDIG = dict(HUIDIG, dag_verz=0.88)
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
-        "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta"}
+        "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
+        "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation"}
 KAATS_TAG = "EWDagKaats"
 
 
@@ -78,7 +101,7 @@ def main(argv):
     p.add_argument("--rapport", action="store_true")
     p.add_argument("--terug", action="store_true")
     for k in HUIDIG:
-        if k not in ("hemel_kleur",):
+        if k not in ("hemel_kleur", "leem_tint", "nevel_kleur", "kaats_kleur", "mie_kleur"):
             p.add_argument("--" + k.replace("_", "-"), type=float)
     a = p.parse_args(argv)
     waarden = dict(V00 if a.terug else HUIDIG)
@@ -177,11 +200,20 @@ def main(argv):
         d2.set_editor_property("fog_height_falloff", waarden["nevel2_falloff"])
         d2.set_editor_property("fog_height_offset", waarden["nevel2_hoogte"] - f.get_actor_location().z)
         fc.set_editor_property("second_fog_data", d2)
+        if waarden["nevel_kleur"]:
+            # v04c: de kleur van de nevel vermenigvuldigt het luchtlicht in de nevel; blauwgrijs i.p.v. paarsig op de bergen
+            oud_k = fc.get_editor_property("fog_inscattering_luminance")
+            nk = waarden["nevel_kleur"]
+            m = max(oud_k.r, oud_k.g, oud_k.b, 1e-4)
+            fc.set_editor_property("fog_inscattering_luminance", unreal.LinearColor(m * nk[0], m * nk[1], m * nk[2], 1.0))
+            log(f"nevelkleur {oud_k} -> {fc.get_editor_property('fog_inscattering_luminance')}")
         changed.append(f)
     for x in [y for y in actors if isinstance(y, unreal.SkyAtmosphere)]:
         sa = x.get_component_by_class(unreal.SkyAtmosphereComponent)
         sa.set_editor_property("mie_scattering_scale", waarden["mie"])
         sa.set_editor_property("mie_exponential_distribution", waarden["mie_verdeling"])
+        mk = waarden["mie_kleur"] or (1.0, 1.0, 1.0)
+        sa.set_editor_property("mie_scattering", unreal.LinearColor(mk[0], mk[1], mk[2], 1.0))
         sa.set_editor_property("sky_luminance_factor", unreal.LinearColor(waarden["lucht_factor"], waarden["lucht_factor"], waarden["lucht_factor"], 1.0))
         sa.set_editor_property("aerial_pespective_view_distance_scale", waarden["ap"])
         changed.append(x)
@@ -203,11 +235,12 @@ def main(argv):
             ln = max((dx * dx + dy * dy) ** 0.5, 1.0)
             ux, uy = dx / ln, dy / ln                       # naar de hof (open kant)
             half = abs(ux) * ext.x + abs(uy) * ext.y
-            # v04: op de drempel, net boven het platform (0,6 m), schuin omhoog de kamer in: licht van de vloer
-            pos = unreal.Vector(org.x + ux * (half - 60.0), org.y + uy * (half - 60.0), org.z - ext.z + 70.0)
+            # v04c: op de hofvloer 1 m vóór de boog, 15 cm hoog, 20 graden omhoog de kamer in (licht van de zonnige vloer;
+            # v04: op de drempel gaf het hete vlekken op de kamervloer). De C++ meet de vloer 1,2-5,4 m vóór de lamp.
+            pos = unreal.Vector(org.x + ux * (half + 100.0), org.y + uy * (half + 100.0), org.z - ext.z + 15.0)
             import math
             yaw = math.degrees(math.atan2(-uy, -ux))        # de kamer in
-            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=35.0, yaw=yaw))
+            la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=20.0, yaw=yaw))
             la.set_actor_label(f"Licht_Kaats_{k.get_actor_label()}")
             la.set_folder_path("Lighting/Karavaan")
             la.set_editor_property("tags", [unreal.Name(KAATS_TAG)])
@@ -216,12 +249,15 @@ def main(argv):
             lc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
             lc.set_editor_property("intensity", waarden["kaats_cd"])
             lc.set_editor_property("source_width", 250.0)
-            lc.set_editor_property("source_height", 40.0)
-            lc.set_editor_property("barn_door_angle", 88.0)
+            lc.set_editor_property("source_height", 120.0)
+            lc.set_editor_property("barn_door_angle", 50.0)
+            lc.set_editor_property("barn_door_length", 20.0)
             lc.set_editor_property("lighting_channels", unreal.LightingChannels(channel0=False, channel1=True, channel2=False))
             lc.set_editor_property("attenuation_radius", 800.0)
             lc.set_editor_property("cast_shadows", False)
-            lc.set_editor_property("light_color", unreal.Color(r=255, g=196, b=140, a=255))   # warmer dan de zonnige hofgrond
+            lc.set_editor_property("volumetric_scattering_intensity", 0.0)
+            kk = waarden["kaats_kleur"]
+            lc.set_editor_property("light_color", unreal.Color(r=kk[0], g=kk[1], b=kk[2], a=255))   # warmer dan de zonnige hofgrond
             if la.get_editor_property("is_spatially_loaded"):
                 la.set_editor_property("is_spatially_loaded", False)
             changed.append(la)
@@ -236,6 +272,8 @@ def main(argv):
         mi = unreal.load_asset("/Game/Exoworld/Era1500/Materials/MI_K_Leem")
         if mi:
             unreal.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mi, "Verzadiging", waarden["leem_verz"])
+            if waarden["leem_tint"]:
+                unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(*waarden["leem_tint"], 1.0))
             unreal.MaterialEditingLibrary.update_material_instance(mi)
             unreal.EditorAssetLibrary.save_loaded_asset(mi, False)
             log(f"MI_K_Leem verzadiging {waarden['leem_verz']}")

@@ -196,3 +196,56 @@ de hofvloer; refs #13/#14 3× de leem). Local exposure is het niet (`ew.LocalExp
 gelijk). **v04b:** Sky Luminance Factor 1,8, hemellicht 1,0, hemelkleur 1/0,97/0,93, zon indirect 2,5, MI_K_Leem 0,24,
 lampen sqrt(sin(stand)) × zonnig deel, 100 000 cd, 0,6 m binnen de drempel en 2,5 m breed (geen strepen op de neggen);
 cam 16 kijkt nu naar het ZW.
+
+**v04b gemeten (2 runs, `v04b_metingen_run1/2.txt`, foto `v04b.jpg`), sRGB-luma zoals de rubric:** L1 10.30 0,75 / 13.00
+0,86-0,91 / 16.40 **0,65** / 17.30 0,85; L3 0,71/0,55/0,60/0,69 maar cam 06 13.00 **0,90** en kamer N3 16.40 **1,02** (lichter dan
+de gevel); kamer overal donkerder dan de hofvloer; L4 13.00 0,91/1,17, 17.30 **0,83**; L5 bogen 16.40-17.30 0,50-0,58; leem
+verz. **0,41**; L7 1,36× maar R/B 0,36; L8 rug/lucht **0,84** (was 1,32), tint **293-342** (paarsig), contrast 0,72×; L9 +62 %.
+Eigen blik: hete lichtvlekken op de kamervloer bij de drempel (lijkt op lampen); verte: rechte rand waar het lichte
+landschap ophoudt en het bergmodel begint.
+
+**v04c (2026-12-07), aanpak gewijzigd i.p.v. getallen schuiven:**
+- **Oorzaak paars + rand gevonden:** de verre bergen zijn een apart model (`SM_Karavaan_Bergen`) met een effen warmbruine
+  kleur (0,30/0,24/0,18); warm + blauwe nevel = paars, en bij de vierkante landschapsrand sprong licht zand naar donkerbruin.
+  `setup_karavaan_horizon.py --materiaal`: bij de rand de zandkleur met dezelfde verkleuring op afstand als het landschap,
+  naar buiten (0,55-1,3 km) en op hellingen neutraal donker gesteente (0,15/0,145/0,14, ref #13).
+- **Kaatslampen** op de hofvloer 1 m vóór de boog, 15 cm hoog, 20° omhoog naar binnen, 250 × 120 cm, barn door 50°/20 cm,
+  75 000 cd: licht komt van onderen zoals bij echte terugkaatsing, geen vlekken bij de drempel.
+- **C++ `EWSkyWarm`** (kaarttag, 0,6): hemellicht warmer met dezelfde kromme als het gouden uur, naar (1/0,80/0,60).
+- **Leemtint** 2,26/2,12/1,86 (was 2,30/2,12/1,78; ook in `setup_muur_material.py`).
+- Nevelkleur bleek al blauwgrijs (0,50/0,56/0,62): niet de oorzaak.
+- Meet- en fotoscripts staan nu in `Tools/Scripts/bewijs/licht/` (`licht_zet.sh`, `licht_foto.sh vNN`, `meet4.sh licht_vNN`;
+  opnames in `$PAD`, standaard de scratchpad).
+
+**v04c1-c8 (2026-12-07), metingen per stap in de scratchpad, eindstand `v04_metingen.txt`, foto `v04.jpg`:**
+- c1: lampen buiten → geen drempelvlekken, maar kamers grijs. **Fout gevonden (C++):** de meetpunten lagen 40 cm onder de
+  lamp, dus ín de hofvloer zodra de lamp laag stond: alle stralen "geraakt" = schaduw, lamp op 10 %. Nu wordt eerst de
+  echte vloer opgezocht (omlaag tracen), +20 cm.
+- c3: **bergen paarsgrijs = luchtperspectief, niet nevel of grondkleur** (hoogtenevelkleur en verre albedo veranderden
+  de berg niet meetbaar: de bergen in de foto's zijn het landschap zelf, 4 km, en bijna helemaal waas). Mie-verstrooiing
+  iets minder rood (`mie_kleur` 0,75/1/1) + meer stofwaas (Mie 0,12 → 0,30): bergen tint 294 → 199-222, horizonband
+  R/B 0,36 → 0,49 en 1,31× de hoge lucht, rug/lucht 0,83. Prijs: hoge lucht minder diepblauw (verz. 0,25 → 0,18).
+- c4: zon-indirect 2,5 → 3,5: schaduw lichter en warmer (L1 16.40 0,64 → 0,69).
+- c5/c6: kaatslampen volgen de kleurtemperatuur van de zon (C++); hemel bij lage zon warmer (doel 1/0,65/0,38).
+  Les: warm hemellicht verwarmt ook de zonkant, de verhouding schaduw/zon verandert er nauwelijks door.
+- c7: Lumen boost 1,5 (bouncekleur voller), lampen niet in de nevel, nevelkleur terug.
+- c8: **C++ `EWDaySaturation`** (kaarttag, 0,88): de leem zelf is al bijna grijs (verz. 0,12), het oranje komt van het licht.
+
+| Punt | v03 | v04 | Doel | Eigen score |
+|---|---|---|---|:-:|
+| L1 schaduwmuur 10.30/13.00/16.40/17.30 | 0,74 / – / 0,61 / – | 0,76 / 0,84-0,90 / 0,73 / 0,83 | ≥ 0,70 | 2 |
+| L2 badhuis | 0,70 | 0,79 | ≥ 0,60 | 2 |
+| L3 kamers | 0,60-1,03 | 0,54-0,83, kamer nooit lichter dan de hofvloer | 0,55-0,85 | 1 (één 0,54) |
+| L4 schaduw R/B ÷ zon 10.30/13.00/16.40/17.30 | – / 0,88 / – / 0,81 | 1,24 / 1,10-1,12 / 1,16 / 0,86 | ≥ 1,0 | 1 |
+| L4a leem | verz. 0,44 | verz. 0,38, tint 24,6 | ≤ 0,38, tint 25-35 | 1 (tint net) |
+| L5 bogen R/B | 0,77 | 10.30 1,23, 13.00 0,86-1,19, 16.40 0,96, 17.30 0,49 | ≥ 1,0 | 1 |
+| L7 lucht | 1,29× / 0,35 | 1,31× / 0,49 | ≥ 1,3× / ≥ 0,4 | 2 |
+| L8 verte | rug 1,11, paars | tint 199-222, rug/lucht 0,83, contrast 0,75×, rand vlakte blijft | | 1 |
+| L9 namiddag | +28 % | +83 %, 19.24 verz. 0,28 tint 16 | | 2 |
+| L10 GPU kamp | 9,61 ms | 9,64 ms, 91 fps (`docs/perf/2026-12-07_1358_*`) | ≤ +0,5 ms | 2 |
+
+**Eigen blik:** bergen nu blauwgrijs en stoffig (plateau-refs); kamers 's ochtends warm. Nieuw: felle oranje strook langs
+de onderrand van de bogen om 16.40-17.30 (lage lamp schijnt op de voorkant van de kamervloer). De **rechte rand van de
+vlakte** in cam 12 is vorm, geen licht: het speelvierkant (500 m) gaat meteen onder ~50° over in de bergen
+(`karavaan_gebied1.height_outside`), dus een liniaalrechte bergvoet. Voorstel: een geleidelijke bergvoet met uitlopers
+(puinwaaiers) buiten het speelgebied, via `ReplaceLandscapeHeightsFromRaw` (zoals `update_hattem_heights.py`).
