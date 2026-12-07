@@ -31,7 +31,7 @@ MAP_PATH = "/Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1"
 V00 = dict(zon_indirect=1.0, hemel=1.0, boost=1.0, scene_q=1.0, gather_q=1.0, le_schaduw=-1.0, schemer_verz=-1.0,
            nevel2_dichtheid=0.0, nevel2_falloff=0.2, nevel2_hoogte=0.0, mie=0.003996, ap=1.0,
            goud_hoogte=-1.0, goud_exp=-1.0, goud_k=-1.0, demagenta=-1.0, kaats_cd=0.0, hemel_warm=-1.0, dag_verz=-1.0, leem_tint=None,
-           nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None,
+           nevel_kleur=None, kaats_kleur=(255, 196, 140), mie_kleur=None, kaats_hoogte=15.0, kaats_barn=50.0,
            hemel_kleur=(1.0, 1.0, 1.0), mie_verdeling=1.2, leem_verz=-1.0, lucht_factor=1.0)
 # v01 (2026-12-05): zon indirect 2,5 + boost 2 (samen met de bleker grond in setup_karavaan_landscape_material.py):
 # schaduwmuur hof 0,47 -> 0,64 van de zonmuur, badhuis 0,48 -> 0,68 van de grond, boogwand 0,32 -> 0,50
@@ -77,6 +77,11 @@ HUIDIG = dict(HUIDIG, zon_indirect=3.5, leem_verz=0.12, leem_tint=(2.22, 2.12, 1
 HUIDIG = dict(HUIDIG, nevel_kleur=(0.80, 0.90, 1.0), boost=1.5)
 # v04c8: hele beeld iets gedempter (EWDaySaturation; leem 0,43 komt van het licht, het materiaal is al bijna grijs)
 HUIDIG = dict(HUIDIG, dag_verz=0.88)
+HUIDIG = dict(HUIDIG, kaats_hoogte=80.0, kaats_barn=35.0)
+# v05 (oordeel v04: lucht grijs, zenit verz. 0,18): stof lager (Mie-verdeling 0,5 -> 0,25 km), zenit weer diepblauw
+HUIDIG = dict(HUIDIG, mie_verdeling=0.25)
+# v05b: bergen zijn ~95 % waas (30 % donkerder gesteente = 1 % donkerdere berg): luchtperspectief 4 -> 2
+HUIDIG = dict(HUIDIG, ap=3.0)   # v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
         "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation"}
@@ -237,7 +242,9 @@ def main(argv):
             half = abs(ux) * ext.x + abs(uy) * ext.y
             # v04c: op de hofvloer 1 m vóór de boog, 15 cm hoog, 20 graden omhoog de kamer in (licht van de zonnige vloer;
             # v04: op de drempel gaf het hete vlekken op de kamervloer). De C++ meet de vloer 1,2-5,4 m vóór de lamp.
-            pos = unreal.Vector(org.x + ux * (half + 100.0), org.y + uy * (half + 100.0), org.z - ext.z + 15.0)
+            # v04d: 80 cm hoog met een smallere bundel (barn door 35): op 15 cm scheen de lamp van dichtbij op de voorkant van de
+            # kamervloer (felle oranje strook langs de onderrand van de bogen om 16.40-17.30)
+            pos = unreal.Vector(org.x + ux * (half + 100.0), org.y + uy * (half + 100.0), org.z - ext.z + waarden["kaats_hoogte"])
             import math
             yaw = math.degrees(math.atan2(-uy, -ux))        # de kamer in
             la = eas.spawn_actor_from_class(unreal.RectLight, pos, unreal.Rotator(roll=0.0, pitch=20.0, yaw=yaw))
@@ -250,7 +257,7 @@ def main(argv):
             lc.set_editor_property("intensity", waarden["kaats_cd"])
             lc.set_editor_property("source_width", 250.0)
             lc.set_editor_property("source_height", 120.0)
-            lc.set_editor_property("barn_door_angle", 50.0)
+            lc.set_editor_property("barn_door_angle", waarden["kaats_barn"])
             lc.set_editor_property("barn_door_length", 20.0)
             lc.set_editor_property("lighting_channels", unreal.LightingChannels(channel0=False, channel1=True, channel2=False))
             lc.set_editor_property("attenuation_radius", 800.0)

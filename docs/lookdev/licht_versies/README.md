@@ -249,3 +249,18 @@ de onderrand van de bogen om 16.40-17.30 (lage lamp schijnt op de voorkant van d
 vlakte** in cam 12 is vorm, geen licht: het speelvierkant (500 m) gaat meteen onder ~50° over in de bergen
 (`karavaan_gebied1.height_outside`), dus een liniaalrechte bergvoet. Voorstel: een geleidelijke bergvoet met uitlopers
 (puinwaaiers) buiten het speelgebied, via `ReplaceLandscapeHeightsFromRaw` (zoals `update_hattem_heights.py`).
+
+## v05 (2026-12-07, na `OORDEEL_v04.md`)
+- **v04d:** kaatslampen 80 cm hoog, barn door 35°: geen oranje strook meer op de vloerrand; bogen 16.40 R/B 0,96 → 1,07.
+- **Bergvoet (terrein):** `karavaan_gebied1.height_outside` met `BERGVOET = True`: buiten het speelvierkant eerst een
+  puinwaaier van 60-170 m (breedte wisselt per richting, ~6 % helling, lage ribbels), daarna een hol profiel (op 60 m
+  10 m hoog i.p.v. 62 m; op 200 m 55 m i.p.v. 159 m). Binnen het speelgebied gelijk. In het bestaande landschap gezet met
+  het nieuwe `Tools/Unreal/update_karavaan_heights.py` (kopie van de Hattem-versie; `--buiten` toont actors buiten het
+  vierkant: alleen één begroeiingscel) en `setup_karavaan_scatter.py` opnieuw. Oude hoogtekaart: kopie in de scratchpad.
+- **Lucht:** stof lager (Mie-verdeling 0,5 → 0,25 km): zenit weer diepblauw (verz. ~0,42).
+- **Les:** de bergen waren ~95 % waas (30 % donkerder gesteente gaf 1 % donkerdere berg). Luchtperspectief 4 → 3
+  (2 gaf scherpe graten, contrast 1,04×; 3 geeft 0,88×, rug/lucht 0,87). Rots donkerder (helderheid 0,45 → 0,32) en op
+  0,6-2 km naar de gemiddelde rotskleur (contrast verandert daar niet door: het komt van de vorm, niet de textuur).
+- **v05a gemeten** (`v05a_metingen.txt`, `v05a.jpg`): L1 0,75 / 0,83-0,92 / **0,69** / 0,91; L3 08 16.40 **0,47**; L4
+  16.40 1,39, 17.30 0,93; L5 16.40 1,30, 17.30 0,59; leem verz. 0,37 tint 26,2 (L4a gehaald); L7 1,34× R/B 0,35; L8 tint
+  210-217, contrast 0,88×. Cam 18 had een bewoner in het L9-meetvlak (meting ongeldig).

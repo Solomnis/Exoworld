@@ -30,7 +30,8 @@ AVG = {"dry_ground_rocks": (0.325, 0.19, 0.086), "gravelly_sand": (0.299, 0.165,
 GROND_VERZADIGING, GROND_HELDERHEID = 0.58, 1.3
 # lichtstudie v02: de rots (marble_cliff, lineaire luminantie 0,32, bijna wit marmer) maakte de bergen grijswit; de heuvels
 # rond Kharanaq (moodboard licht #13) zijn donker grijsbruin (sRGB ~82/79/83 op 1-2 km). Rots donkerder en grijzer.
-ROTS_VERZADIGING, ROTS_HELDERHEID = 0.6, 0.45
+ROTS_GEM = (0.33, 0.32, 0.30)   # gemiddelde van marble_cliff (lineair, luminantie ~0,32)
+ROTS_VERZADIGING, ROTS_HELDERHEID = 0.6, 0.32   # licht v05: met diepblauwe lucht waren de bergen lichter dan de lucht (0,97)
 VERTE_DONKER, VERTE_VERZ = 0.45, 0.3   # licht v04c2: verz. 0,5 -> 0,3 en koel grijs (bergen tint 290-340, paarsig)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 TS = unreal.TextureCompressionSettings
@@ -189,10 +190,16 @@ def main():
                                    ("r", "G", unreal.CustomMaterialOutputType.CMOT_FLOAT1, roughs)):
             a, b, c = per[key]
             kcode = code
+            ins = [("A", a, ""), ("B", b, ""), ("C", c, ""), ("T", tri, "")]
             if key == "c":
-                kcode = ("float3 c = A * T.z + B * T.y + C * T.x; float y = dot(c, float3(0.2126, 0.7152, 0.0722));"
+                # licht v05 (oordeel v04 L8: textuurcontrast verte 0,75-1,04x de voorgrond): vanaf 0,6 km tot 2 km naar de
+                # gemiddelde rotskleur (85 %); de vorm blijft leesbaar door de geometrie, de korrel van het marmer niet
+                kcode = ("float3 c = A * T.z + B * T.y + C * T.x;"
+                         f" float f = saturate((length(P - Q) - 60000.0) / 140000.0) * 0.85; c = lerp(c, float3{ROTS_GEM}, f);"
+                         " float y = dot(c, float3(0.2126, 0.7152, 0.0722));"
                          f" return lerp(float3(y, y, y), c, {ROTS_VERZADIGING}) * {ROTS_HELDERHEID};")
-            dest.append(custom(mat, kcode, [("A", a, ""), ("B", b, ""), ("C", c, ""), ("T", tri, "")], ot, -700, y))
+                ins += [("P", wp, ""), ("Q", cam, "")]
+            dest.append(custom(mat, kcode, ins, ot, -700, y))
         log(f"{layer}: {info['id']} ({info['size_m']} m)")
 
     def mix(items, out, out_type, x, y):

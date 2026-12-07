@@ -226,6 +226,9 @@ ROUTES = [  # (naam, punten, kleur)
 ]
 
 
+BERGVOET = True   # False = oude rand (tot 2026-12-07)
+
+
 def height_outside(x, y):
     """Buiten het gebied: hoogte aan de rand vasthouden en naar bergen laten oplopen (2026-12-02 v2: landschap van 4 km,
     bergen tot ~1000 m in de hoogtekaart zelf; een losse bergring lukte niet). In het noordoosten een lager zadel (Shekaf)."""
@@ -245,4 +248,15 @@ def height_outside(x, y):
     w = min(1.0, out / 300)
     # 2026-12-03: de sinus-kammen (crag) gaven een visgraatpatroon (bergen leken regelmatige bulten); weg. De ruwheid komt
     # nu uit build_karavaan_heightmap.add_ridges (ruis op meerdere schalen). crag blijft berekend voor oude vergelijkingen.
-    return min(990.0, height(cx, cy) + rise + gully * 0.3)
+    if not BERGVOET:
+        return min(990.0, height(cx, cy) + rise + gully * 0.3)
+    # bergvoet (lichtstudie v05, oordeel v04 L8: "liniaalrechte bergvoet"): buiten het vierkant eerst een puinwaaier van
+    # 60-170 m (breedte wisselt met de richting, dus een bochtige voetlijn) met ~6 % helling en lage ribbels, daarna begint
+    # de berg geleidelijk (hol profiel) i.p.v. meteen onder ~50 graden. Binnen het speelgebied verandert niets.
+    fan = 60.0 + 110.0 * (0.5 + 0.5 * math.sin(2.3 * a + 1.1) * math.sin(5.1 * a + 0.3 + 0.004 * (x + y)))
+    o2 = max(0.0, out - fan)
+    apron = 0.06 * min(out, fan) + 2.5 * math.sin(out / 19.0 + 11 * a) * min(1.0, out / 60.0)
+    rise2 = (0.22 * o2 + 420 * (1 - math.exp(-o2 / 450))) * (0.65 + 0.35 * ridge) * (1 - 0.5 * ne)
+    rise2 *= 1.0 - math.exp(-(o2 / 160.0) ** 2)
+    gully2 = 12 * math.sin(o2 / 37.0 + 9 * a) * min(1.0, o2 / 200)
+    return min(990.0, height(cx, cy) + apron + rise2 + gully2 * 0.3)
