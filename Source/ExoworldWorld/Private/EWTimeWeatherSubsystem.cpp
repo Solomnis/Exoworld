@@ -661,7 +661,9 @@ void UEWTimeWeatherSubsystem::ApplyBounce(float DeltaTime)
 				// v04c: de echte hofvloer opzoeken (omlaag tracen) en 20 cm erboven meten; met een vaste afstand onder de lamp
 				// lagen de punten in de grond zodra de lamp laag op de vloer stond (alle stralen geraakt = "schaduw", lamp op 10 %)
 				FCollisionQueryParams DownParams(SCENE_QUERY_STAT(EWBounceFloor), false);
-				for (const float D : {120.f, 260.f, 400.f, 540.f})
+				// v06 (oordeel v05 L3/L5): een kamer ziet de hele hof, niet alleen de strook voor de boog; aan een gevel in de
+				// schaduw lag 1-5 m altijd in de schaduw (lamp op 10 %, kamer 08 om 16.40 0,49) terwijl de hof verderop in de zon lag
+				for (const float D : {120.f, 260.f, 400.f, 540.f, 750.f, 1000.f, 1300.f})
 				{
 					const FVector P = Loc - Fwd * D;
 					FHitResult Hit;

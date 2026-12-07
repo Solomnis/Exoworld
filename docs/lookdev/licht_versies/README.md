@@ -288,3 +288,10 @@ rug/lucht 0,87, contrast ~0,88×, geen rechte bergvoet meer (1); L9 +74 % (2); L
   13.00, 17.30). Echt licht, geen fout; oogt grijs omdat de kamer verder oranje kaatslicht krijgt.
 - Eigen meting (`v06_metingen.txt`, `v06.jpg`): L7 R/B 0,42 (nu 2?); L8 cam 11 rug/lucht 0,73, cam 12 0,94 (eis ≤ 0,9),
   contrast cam 12 0,30/0,24 = 1,25× (slechter, eis ≤ 0,7×) — mijn contrastvlak bevat nu de silhouetrand. Hof gelijk aan v05.
+- **Late middag (oordeel v05 punt 2):** kaatslampen meten nu tot 13 m de hof in (C++; was 1-5 m, aan een gevel in de
+  schaduw stond de lamp dan op 10 % terwijl de hof verderop in de zon lag), kaats_cd 160 000, hemel_warm 1,4.
+  17.30: boog-achterwand 0,62 → 0,64 en R/B 0,69 → 0,96; boogwand R/B 0,88 → 0,98+. 10.30-13.00 gelijk.
+- **Meetfout gevonden, cam 08:** het vlak "zongevel O" ligt op de **dakrand** (plat vlak recht in de lage zon), niet
+  op de gevel. Tegen de pijler van de zonnige gevel is kamer 08 0,56 (tegen de dakrand 0,50). Rubric niet zelf
+  aangepast; voorgelegd aan de regisseur.
+- **Eindstand v06 = proef v06j** (`v06.jpg`, `v06_metingen.txt`). L10: GPU 9,61 ms, 92 fps (`docs/perf/2026-12-07_1614_*`).
