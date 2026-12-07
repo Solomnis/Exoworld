@@ -140,3 +140,10 @@ de zon; Kharanaq ≈ 100 %; meer indirect licht in de nabewerking gaf geen versc
 Open na v17: muur ~19 % te donker blijft (alleen op te lossen samen met de lichtstudie, de schaduwkant gaat mee); cam 06
 meetvlak opnieuw kiezen of schaduw-R/B anders oplossen; regensporen nu te zwak (M7); kantelen ronde kop (Rayen #11);
 harde richel bovenkant voet; cam 3 lichte paneelvlak.
+
+**Oordeel regisseur v17** (`docs/moodboards/muren/OORDEEL_v17.md`): niet af. 3× een 2 (M3, M4, M5), 9× een 1, geen 0
+(v16: 2× een 2). Volgorde v18: (1) oppervlak terug: zachte handgolf van 1-3 cm, krimpscheurtjes en stro op 1 m (nu glad
+als stucwerk); (2) keien half in de leem, onregelmatiger, kleur dichter bij de leem; (3) torenplint in de kleur van de
+muurplint met een afgeronde bovenrand (nu grijs, harde richel); (4) verwering: donkerder regensporen onder de kroon,
+uitgespoelde voet en hoeken, rafelige pleisterplekken in plaats van oranje stippen; (5) kantelen in Rayen-vorm + figuur
+tegen de buitenmuur; (6) kleur samen met de lichtstudie, badhuis 10.30/16.00 terug in de vaste set (M9 met één maat).
