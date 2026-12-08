@@ -47,12 +47,15 @@ DIJKPOORT_RD = (201381.4, 498874.0)
 DIJKPOORT_CUT = 100.0          # m: binnen deze afstand de NWB-Geldersedijk weglaten (begin K1 ligt op ~100 m)
 # veldeinde van Brug_Dijkpoort (bridges.json, ~201381,498915) + aanloop -> begin Gelderse Dijk (DIKES_1535 K1, 201360,498975)
 DIJKPOORT_LINK = [(201382.0, 498930.0), (201372.0, 498952.0), (201360.0, 498975.0), (201330.0, 499010.0)]
+# HQ01 (2026-12-08): pad van het veldeinde van de Dijkpoortbrug langs de westkant van de oude arm naar de veerstoep aan de
+# IJssel (studio/orders/002_HQ01.md, T-3). Getekend op het watermasker, ~25 m van de arm, kruist geen water. Fantasy.
+VEERPAD_HQ01 = [(201382, 498930), (201450, 498990), (201485, 499080), (201520, 499140), (201590, 499155), (201650, 499125), (201680, 499155), (201710, 499220), (201740, 499260), (201750, 499325)]
 
 # Wegen met een oude loop of een naam die in de bronnen voorkomt (Hoenwaard, Hoopjes, Veen, Gaedsbergh, veer...)
 OLD_ROADS = {"Geldersedijk": 4.0, "Dorpsweg": 4.0, "Hoenwaardseweg": 3.5, "Hessenweg": 4.0, "Molecaten": 3.0,
              "Koeweg": 3.0, "Eijerdijk": 3.0, "Kerkhofdijk": 3.0, "Hoopjesweg": 3.0, "Gaedsberghweg": 3.0,
              "Apeldoornseweg": 4.0, "Kleine Veerweg": 3.0, "Kleine Veerpad": 2.5, "Schellerdijk": 3.5,
-             "Veldweg": 3.0, "Kleine Veen": 2.5, "Grote Veen": 2.5, "Hollewand": 3.0, "Hilsdijk": 3.0}
+             "Veldweg": 3.0, "Kleine Veen": 2.5, "Grote Veen": 2.5, "Hollewand": 3.0, "Hilsdijk": 3.0, "Veerpad": 2.5}
 
 
 def smooth_noise(shape, sigma, seed):
@@ -286,6 +289,7 @@ def main():
                     continue
             rd.line([px(p[0], p[1]) for p in line], fill=255, width=int(round(OLD_ROADS[name])))
     rd.line([px(x, y) for x, y in DIJKPOORT_LINK], fill=255, width=4)
+    rd.line([px(x, y) for x, y in VEERPAD_HQ01], fill=255, width=int(round(OLD_ROADS["Veerpad"])))   # HQ01
     # oude wegen niet het water in (een beek doorwaden mag: het spoor stopt aan beide oevers)
     _wm = np.load(T / "water_mask.npy")
     _wm = np.asarray(Image.fromarray((ndimage.binary_dilation(_wm, iterations=2) * 255).astype(np.uint8)).resize((W, H)))

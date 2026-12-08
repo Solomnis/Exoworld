@@ -287,7 +287,7 @@ void UEWAppearanceComponent::BeginPlay()
 		// NPC's asynchroon (een MetaHuman trekt tientallen MB mee: hapering bij het binnenstreamen van een cel);
 		// de speler synchroon, zodat hij niet eerst als mannequin verschijnt
 		const APawn* Pawn = Cast<APawn>(GetOwner());
-		if (Pawn && !Pawn->IsPlayerControlled())
+		if (Pawn && !Pawn->IsPlayerControlled() && !bLoadImmediately)
 		{
 			SetAppearanceAsync(DefaultAppearance);
 		}

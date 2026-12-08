@@ -6,6 +6,9 @@ kiezen van een order; open punten van een order die AF ging door de stopregel ko
 (`werkwijze/WERKWIJZE.md` §4). Zoeken met grep; niet helemaal lezen bij het opstarten.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **H** *(2026-12-08, order 002)* **`setup_landscape_material.py` verwijdert `M_Landscape_Hattem` vóór het opnieuw
+      maken:** crasht het daarna (gebeurde 2x, GPU), dan is het landschap grijs tot herstel uit de back-up. Eerst onder
+      een tijdelijke naam bouwen, dan vervangen. Ook: landschapsgras opnieuw laten berekenen na een nieuw masker (veerpad).
 - [ ] **M** *(2026-12-08, weekbuild)* **Water in de verpakte build:** `LogEWWater` meldt bij Hadem 1535 "zonder meshdata,
       alleen de bounds als omtrek" (in de editor niet): in de build is de meshdata niet op de CPU leesbaar. Oplossing:
       `bAllowCPUAccess` op de watermeshes of de omtrek bij het bouwen opslaan. Kijk ook of de wateroppervlakken kloppen.

@@ -6,7 +6,7 @@
 
 ## Actieve order
 **002 — HQ01 speelbaar met simpele vormen + automatische missietest** (`studio/orders/002_HQ01.md`), afdeling
-TEST (speeltest met beeld). HQ01 v0.7: hele quest speelbaar + hulp bij stilstaan; missietest via gameplay groen (nog niet met beeld gezien): nieuw spel start bij Berend aan de veerstoep; questsysteem + missietest groen; voorbereiding klaar: spelerseisen met tempo per stap en bouwvolgorde op de bon. Klant 2026-12-08: eerst speelbaar.
+REGISSEUR. HQ01 v0.8: hele quest speelbaar met beeld getest, Berend aangekleed, veerpad met paaltjes; missietest groen: nieuw spel start bij Berend aan de veerstoep; questsysteem + missietest groen; voorbereiding klaar: spelerseisen met tempo per stap en bouwvolgorde op de bon. Klant 2026-12-08: eerst speelbaar.
 
 ## Gepauzeerd (alleen de klant hervat)
 **001 — Muren karavanserai v19** (`studio/orders/001_muren_v19.md`), gepauzeerd na v19h.

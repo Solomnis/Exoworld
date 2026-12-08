@@ -70,6 +70,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
 	int32 DefaultAppearance = -1;
 
+	/** NPC meteen (synchroon) aankleden, zoals de speler. Voor NPC's die bij de start in beeld staan (Berend, HQ01:
+	 *  speeltest 2026-12-08: asynchroon stond hij de eerste ~25 s als oranje oefenpop op de stoep). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance")
+	bool bLoadImmediately = false;
+
 	/** Zet het uiterlijk (synchroon laden); -1 = mannequin. Geeft false als het uiterlijk niet gezet kon worden. */
 	UFUNCTION(BlueprintCallable, Category = "Appearance")
 	bool SetAppearance(int32 Index);

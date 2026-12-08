@@ -26,7 +26,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_hattem_landmask import OLD_ROADS, T, NWB, smooth_noise, ramp, gevelstrook, DIJKPOORT_RD, DIJKPOORT_LINK, DIJKPOORT_CUT   # noqa: E402
+from build_hattem_landmask import OLD_ROADS, T, NWB, smooth_noise, ramp, gevelstrook, DIJKPOORT_RD, DIJKPOORT_LINK, DIJKPOORT_CUT, VEERPAD_HQ01   # noqa: E402
 
 SIZE = 4096
 RANGE_M = 4.0                     # bereik van het hartlijnkanaal (+-)
@@ -75,6 +75,7 @@ def main():
                         continue
                 lines.append((name, pts, False))
     lines.append(("Geldersedijk", list(DIJKPOORT_LINK), False))   # brug -> begin van de Gelderse Dijk
+    lines.append(("Veerpad", VEERPAD_HQ01, False))                  # HQ01 (order 002, speeltest T-3): brug -> veerstoep
     print("straten binnen de muur:", sorted(n for n in names_in if n))
 
     # --- bemonsteren langs de hartlijnen (elke 0,25 m): punt, richting, soort

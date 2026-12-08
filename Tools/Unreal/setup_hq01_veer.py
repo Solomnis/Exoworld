@@ -36,6 +36,14 @@ def ground(x, y, ignore_water=False):
     return (t[4].z, t[9].get_actor_label() if t[9] else "") if t and t[0] else (None, "")
 
 
+def look(npc, want):
+    """Uiterlijk zoals setup_npcs.py (speeltest T-2: zonder dit is de NPC een oranje oefenpop)."""
+    app = npc.get_editor_property("appearance")
+    names = [str(a.get_editor_property("name")) for a in app.get_editor_property("appearances")]
+    app.set_editor_property("default_appearance", names.index(want) if want in names else (0 if names else -1))
+    log(f"uiterlijk {npc.get_actor_label()}: {want if want in names else (names[:1] or ['geen'])} uit {names}")
+
+
 def box(name, mesh, x, y, z, sx, sy, sz, yaw=0.0):
     a = actors.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw))
     a.static_mesh_component.set_static_mesh(unreal.load_asset(mesh))
@@ -90,6 +98,8 @@ npc.set_actor_label(LABEL + "Berend")
 npc.set_folder_path("HQ01")
 npc.set_editor_property("is_spatially_loaded", False)
 npc.set_editor_property("tags", [unreal.Name("Berend")])      # EWFerryCrossing laat hem meevaren
+look(npc, "Taro")
+npc.get_editor_property("appearance").set_editor_property("load_immediately", True)   # staat bij de start in beeld
 talk = npc.get_component_by_class(unreal.EWTalkComponent)
 if talk:
     talk.set_editor_property("talk_profile", "Berend_Veer")
@@ -139,6 +149,7 @@ ts = actors.spawn_actor_from_class(bp.generated_class(), unreal.Vector(vx, vy, (
 ts.set_actor_label(LABEL + "Touwslager")
 ts.set_folder_path("HQ01")
 ts.set_editor_property("is_spatially_loaded", False)
+look(ts, "Taro")
 t2 = ts.get_component_by_class(unreal.EWTalkComponent)
 if t2:
     t2.set_editor_property("talk_profile", "Touwslager_Markt")
@@ -157,6 +168,24 @@ slaap.set_editor_property("fact", "Verhaal.HQ")
 slaap.set_editor_property("if_fact", "HQ01.TouwVastgehouden")
 slaap.get_component_by_class(unreal.BoxComponent).set_box_extent(unreal.Vector(150, 150, 200))
 slaap.set_editor_property("is_spatially_loaded", False)
+# --- pad stoep -> Dijkpoortbrug (speeltest T-3): het pad zelf staat in het bodemmasker (VEERPAD_HQ01 in
+# Tools/Terrain/build_hattem_landmask.py, zelfde punten); hier paaltjes om de ~35 m zodat je het van ver ziet
+VEERPAD_HQ01 = [(201382, 498930), (201450, 498990), (201485, 499080), (201520, 499140), (201590, 499155),
+                (201650, 499125), (201680, 499155), (201710, 499220), (201740, 499260), (201750, 499325)]
+n_paal, rest = 0, 0.0
+for (ax, ay), (bx, by) in zip(VEERPAD_HQ01[:-1], VEERPAD_HQ01[1:]):
+    seg = math.dist((ax, ay), (bx, by))
+    d = 35.0 - rest
+    while d < seg:
+        qx, qy = ax + (bx - ax) * d / seg, ay + (by - ay) * d / seg
+        nx, ny = -(by - ay) / seg, (bx - ax) / seg            # 2 m naast het pad (links, richting stoep)
+        ux, uy = rd(qx + nx * 2.0, qy + ny * 2.0)
+        uz, _ = ground(ux, uy)
+        box(f"Padpaal_{n_paal}", CYL, ux, uy, (uz or 300) + 55, 0.15, 0.15, 1.1)
+        n_paal += 1
+        d += 35.0
+    rest = seg - (d - 35.0)
+log(f"{n_paal} paaltjes langs het veerpad")
 log(f"feit-zone PoortDoor op ({tx:.0f}, {ty:.0f}); touwslager op ({vx:.0f}, {vy:.0f}) kijkt {yaw:.0f} gr")
 log(f"klaar: stoep op z={dek:.0f}, Berend op ({x0:.0f}, {y0 + 150:.0f}), talk={'ja' if talk else 'NEE'}")
 unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)   # ook de externe actor-pakketten (World Partition)
