@@ -10,7 +10,7 @@
   .\Run-ABTest.ps1 -Cam "5450 -9200 644 -6 88.2 75" -Variants "basis=r.Nanite.DicingRate 2|dicing4=r.Nanite.DicingRate 4"
 #>
 param(
-    [string]$Map = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535",
+    [string]$Map = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535?Start=Wal",   # vaste meetplek (sinds 2026-12-08 start een nieuw spel bij de veerstoep)
     [Parameter(Mandatory)][string]$Cam,
     [Parameter(Mandatory)][string]$Variants,     # "naam=cmd;cmd|naam=cmd" (| tussen varianten)
     [int]$Seconds = 10,

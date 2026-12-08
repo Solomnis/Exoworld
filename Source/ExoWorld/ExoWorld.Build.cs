@@ -24,7 +24,7 @@ public class ExoWorld : ModuleRules
 			"GameplayTasks"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] { });
+		PrivateDependencyModuleNames.AddRange(new string[] { "ExoworldGameplay" });
 
 		PublicIncludePaths.AddRange(new string[] {
 			"ExoWorld"

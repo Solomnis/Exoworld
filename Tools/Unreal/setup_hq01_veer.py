@@ -89,5 +89,16 @@ if talk:
 feel = npc.get_component_by_class(unreal.EWFeelingsComponent)
 if feel:
     feel.set_editor_property("speaker_name", unreal.Text("Berend"))
+# start van een nieuw spel (AExoWorldGameMode kiest PlayerStartTag "NieuwSpel"), naast de zitpaal, kijkt naar Berend
+zs, _ = ground(x0 - 200, y0 + 650)
+ps = actors.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(x0 - 200, y0 + 650, (zs or zb) + 100),
+                                   unreal.Rotator(0, 0, -68))   # richting Berend
+ps.set_actor_label(LABEL + "StartNieuwSpel")
+ps.set_folder_path("HQ01")
+ps.set_editor_property("player_start_tag", "NieuwSpel")
+try:
+    ps.set_editor_property("is_spatially_loaded", False)
+except Exception:  # noqa: BLE001
+    pass
 log(f"klaar: stoep op z={dek:.0f}, Berend op ({x0:.0f}, {y0 + 150:.0f}), talk={'ja' if talk else 'NEE'}")
-unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_all_dirty_levels()
+unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)   # ook de externe actor-pakketten (World Partition)
