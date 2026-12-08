@@ -172,3 +172,9 @@ rollaag in baksteenmodus (Strepen 2,8 = alleen lichte was); kroonwas los van de 
 **v19b/c** (regisseur v18 punt 2, voet): keien dichter en groter (darts x1,8, 20-32 cm grote stenen, dichtheidsdrempel
 0,38 -> 0,12, voegen 1-3,5 cm): ~de helft steen in groepjes. v19c: keisteen koeler en donkerder (0,74/0,69/0,61) zodat
 de voet op 25 m als stenen strook leest (cam 6). Terras rond de serai gemeten: vlak op 44 m, de voet zit niet in de grond.
+
+**v19d/e** (regisseur v18 punt 4, oppervlak): (1) tegelherhaling breken: elke triplanar-richting twee keer bemonsterd
+(0,71x maat, verschoven), overvloeiend met grove wereldruis (~5 m), tegen liggende rijen/stippelraster; (2)
+krimpscheurtjes: voronoi-randen (cel 11 cm, kromgetrokken), haarfijn met fwidth-uitdoving, onderbroken en in plekken;
+(3) stro: korte lichte haalmpjes (cel 5 cm, ~20 %). Param `Krimp` (leem 1, pleister 0,8, binnen 0,5). v19d had
+getekende lijnen in cellen van ~1 m (uu = x+y rekt uit op de toren); v19e neemt de as langs de muur via de normaal.

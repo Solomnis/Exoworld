@@ -38,22 +38,31 @@ TINT = {"MI_K_Leem": (2.22, 2.12, 1.94),   # muren v17-proef x1,2 lichter: auto-
         "MI_K_LeemBinnen": (2.70, 2.63, 2.30)}   # v13c: x1,18 en geler (v13b 2,62/2,53/2,22: kamer 08 0,54, tint 14 24)   # licht v12: x1,15 lichter (kamer 08 0,52 < 0,55; v10-v11 2,30/2,18/1,88)   # lichtstudie v10 (oordeel v09: pleister te rood): leemkleur, iets lichter   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 # muren v18d: binnenwanden van de kamers liggen onder het dak: geen regensporen, kroonwas of spatzone
+KRIMP = {"MI_K_Leem": 1.0, "MI_K_Pleister": 0.8, "MI_K_LeemBinnen": 0.5}   # muren v19: krimpscheurtjes + stro
 STREPEN = {"MI_K_LeemBinnen": 0.0,
            "MI_K_Baksteen": 2.8, "MI_K_Rollaag": 2.8}   # muren v19: >= 2 = baksteen, alleen lichte was (gewicht - 2)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
+# muren v19 (regisseur v18 M1/M3: liggende rijen op extra cam 9, stippelraster cam 3): elke richting twee keer
+# bemonsterd, tweede keer op 0,71x de maat met een verschuiving, overvloeiend met grove wereldruis (~5 m)
 TRI = (
     "float3 n = normalize(N); float3 w = pow(abs(n), 4.0); w /= (w.x + w.y + w.z);"
     " float2 ux = P.yz / S; float2 uy = P.xz / S; float2 uz = P.xy / S;"
-    " return Texture2DSample(T, TSampler, ux).rgb * w.x + Texture2DSample(T, TSampler, uy).rgb * w.y"
-    " + Texture2DSample(T, TSampler, uz).rgb * w.z;")
+    " float mb = sin(P.x / 530.0 + 1.7 * sin(P.z / 310.0)) * sin(P.y / 470.0 + P.z / 690.0); mb = smoothstep(-0.35, 0.35, mb);"
+    " float2 o2 = float2(0.37, 0.61);"
+    " float3 cx = lerp(Texture2DSample(T, TSampler, ux).rgb, Texture2DSample(T, TSampler, ux * 1.41 + o2).rgb, mb);"
+    " float3 cy = lerp(Texture2DSample(T, TSampler, uy).rgb, Texture2DSample(T, TSampler, uy * 1.41 + o2).rgb, mb);"
+    " float3 cz = lerp(Texture2DSample(T, TSampler, uz).rgb, Texture2DSample(T, TSampler, uz * 1.41 + o2).rgb, mb);"
+    " return cx * w.x + cy * w.y + cz * w.z;")
 TRI_N = (
     "float3 n = normalize(N); float3 w = pow(abs(n), 4.0); w /= (w.x + w.y + w.z);"
     " float2 ux = P.yz / S; float2 uy = P.xz / S; float2 uz = P.xy / S;"
-    " float3 tx = Texture2DSample(T, TSampler, ux).xyz * 2.0 - 1.0;"
-    " float3 ty = Texture2DSample(T, TSampler, uy).xyz * 2.0 - 1.0;"
-    " float3 tz = Texture2DSample(T, TSampler, uz).xyz * 2.0 - 1.0;"
+    " float mb = sin(P.x / 530.0 + 1.7 * sin(P.z / 310.0)) * sin(P.y / 470.0 + P.z / 690.0); mb = smoothstep(-0.35, 0.35, mb);"
+    " float2 o2 = float2(0.37, 0.61);"
+    " float3 tx = lerp(Texture2DSample(T, TSampler, ux).xyz, Texture2DSample(T, TSampler, ux * 1.41 + o2).xyz, mb) * 2.0 - 1.0;"
+    " float3 ty = lerp(Texture2DSample(T, TSampler, uy).xyz, Texture2DSample(T, TSampler, uy * 1.41 + o2).xyz, mb) * 2.0 - 1.0;"
+    " float3 tz = lerp(Texture2DSample(T, TSampler, uz).xyz, Texture2DSample(T, TSampler, uz * 1.41 + o2).xyz, mb) * 2.0 - 1.0;"
     " tx.xy *= K; ty.xy *= K; tz.xy *= K;"
     " float3 nx = float3(tx.xy + n.zy, abs(tx.z) * n.x);"
     " float3 ny = float3(ty.xy + n.xz, abs(ty.z) * n.y);"
@@ -126,8 +135,33 @@ VLEK = (
     " float holte = saturate(dot(normalize(D), normalize(N)));"
     " float cav = lerp(1.0 - 0.30 * H, 1.0, pow(holte, 6.0));"
     " float sd = 1.0 - 0.42 * streep * (1.0 - licht); float sl = 1.0 + 0.18 * streep * licht;"
+    # muren v19 (regisseur v18 M6/M2: "glad als stucwerk", geen krimpscheurtjes op 2-5 m, geen stro op 1 m):
+    # (1) krimpscheurtjes: randen van een voronoi-net (cel ~30 cm) op het muurvlak, alleen in plekken (~40 %), dunne
+    # donkere lijn die met fwidth uitdooft (geen stippelraster op afstand); (2) stro: korte lichte haalmpjes (3-7 cm,
+    # 2 mm) in cellen van 7 cm, schuine willekeurige richting, alleen van dichtbij (fwidth).
+    # v19e: v19d gaf getekende lijnen in cellen van ~1 m (uu = x+y rekt uit op de toren): nu de as langs de muur
+    # volgens de normaal, cellen 11 cm met kromming (domeinvervorming), haarfijn, onderbroken, alleen in plekken
+    " float3 nn = normalize(N); float hu = abs(nn.x) > abs(nn.y) ? P.y : P.x;"
+    " float2 q0 = float2(hu, P.z); q0 += 3.0 * float2(sin(q0.y / 7.0 + sin(q0.x / 11.0)), sin(q0.x / 9.0 + sin(q0.y / 13.0)));"
+    " float2 q = q0 / 11.0; float2 qi = floor(q); float2 qf = frac(q); float d1 = 9.0, d2 = 9.0;"
+    " for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { float2 gg = float2(i, j);"
+    "  float2 h = frac(sin(float2(dot(qi + gg, float2(127.1, 311.7)), dot(qi + gg, float2(269.5, 183.3)))) * 43758.5453);"
+    "  float dd2 = length(gg + h - qf); if (dd2 < d1) { d2 = d1; d1 = dd2; } else if (dd2 < d2) { d2 = dd2; } }"
+    " float ed = (d2 - d1) * 11.0; float fw = max(fwidth(ed), 0.001);"
+    " float kw = 0.12 + 0.10 * frac(sin(dot(qi, float2(7.1, 3.3))) * 43758.5);"
+    " float kr = saturate((kw - ed) / fw + 0.5) * saturate(kw / fw);"
+    " kr *= smoothstep(0.35, 0.6, 0.5 + 0.5 * sin(q0.x / 4.0 + 2.0 * sin(q0.y / 5.0)) * sin(q0.y / 3.0 + q0.x / 6.0) + 0.2);"
+    " float kp = smoothstep(0.55, 0.75, 0.5 + 0.5 * sin(uu / 97.0 + 1.3 * sin(P.z / 61.0)) * sin(P.z / 83.0 + uu / 140.0) + 0.3 * a);"
+    " float krimp = kr * kp * R * vert;"
+    " float2 s = q0 / 5.0; float2 si = floor(s); float2 sf = frac(s) - 0.5;"
+    " float sh = frac(sin(dot(si, float2(41.3, 289.1))) * 43758.5453); float sa = sh * 6.2832;"
+    " float2 sd2 = float2(cos(sa) * sf.x + sin(sa) * sf.y, -sin(sa) * sf.x + cos(sa) * sf.y);"
+    " float sl2 = 0.15 + 0.25 * frac(sh * 7.13); float sw2 = 0.022; float sfw = max(fwidth(sd2.y), 0.0005);"
+    " float stro = saturate((sw2 - abs(sd2.y)) / sfw + 0.5) * saturate(sw2 / sfw) * step(abs(sd2.x), sl2) * step(0.80, sh) * R * vert;"
+    " C = lerp(C, C * float3(1.18, 1.12, 0.92), stro * 0.6);"
     " float3 r = C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * sd * sl * (1.0 - 0.28 * kroon) * ao * cav;"
     " float rl2 = dot(r, float3(0.3, 0.59, 0.11)); r = lerp(r, float3(rl2, rl2, rl2) * float3(1.0, 0.97, 0.93), 0.35 * spat);"
+    " r *= 1.0 - 0.32 * krimp;"
     " return r * (1.0 - 0.28 * spat);")
 
 
@@ -201,7 +235,11 @@ def maak_materiaal():
     zp = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1400)
     zp.set_editor_property("parameter_name", "Verzadiging")
     zp.set_editor_property("default_value", 1.0)
-    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H", "Z", "B"), f3, -600, -300)
+    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H", "Z", "B", "R"), f3, -600, -300)
+    kp_ = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1550)
+    kp_.set_editor_property("parameter_name", "Krimp")
+    kp_.set_editor_property("default_value", 0.0)
+    mel.connect_material_expressions(kp_, "", vlek, "R")
     ob = e(m, unreal.MaterialExpressionActorPositionWS, -1600, 750)       # v18d: draaipunt = voet van het object
     mel.connect_material_expressions(ob, "", vlek, "B")
     mel.connect_material_expressions(zp, "", vlek, "Z")
@@ -266,6 +304,7 @@ def main():
             mel.set_material_instance_scalar_parameter_value(mi, "NormaalSterkte", sterkte)
             mel.set_material_instance_scalar_parameter_value(mi, "Verzadiging", VERZ.get(name, 1.0))
             mel.set_material_instance_scalar_parameter_value(mi, "Strepen", STREPEN.get(name, 1.0))
+            mel.set_material_instance_scalar_parameter_value(mi, "Krimp", KRIMP.get(name, 0.0))
             log(f"{name}: M_EW_Muur, texturen {[t.get_name() if t else None for t in waarden.values()]}, maat {maat} m")
         mel.update_material_instance(mi)
         eal.save_loaded_asset(mi, only_if_is_dirty=False)
