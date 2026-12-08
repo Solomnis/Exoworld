@@ -12,6 +12,13 @@
   (niet in git) met een .json per beeld (prompt, seed): elk beeld is opnieuw te maken.
 - Met de hand: `E:\ComfyUI_windows_portable\run_nvidia_gpu.bat` opent de webpagina (http://127.0.0.1:8188).
 
+## Getest (2026-12-08)
+- Eerste beeld `test_kelim_01.png` (seed 1535): bruikbaar kelimpatroon, verbleekt rood en indigo. **1,8 stappen/s =
+  ~17 s per beeld, maar alleen met Unreal dicht**; met de editor open zakte het naar 190 s per stap (8 GB vol).
+  Eerste keer laden van E: ~2 min.
+- `--tegel` geeft geen harde naden, wel een zachte wazige band waar de helften overvloeien. Verbeteren ❓: een
+  custom node met "circular padding" (het model tekent dan zelf naadloos) via ComfyUI-Manager.
+
 ## Waarvoor wel
 | Doel | Hoe | Let op |
 |---|---|---|

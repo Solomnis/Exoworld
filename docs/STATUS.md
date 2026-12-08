@@ -16,11 +16,11 @@ niet "even tussendoor". Een punt is af als het getest is, afgevinkt, gecommit en
 4. [x] Muren v18: oordeel regisseur (+ status, logboek) *(2026-12-08: niet af, 2× een 2; `OORDEEL_v18.md`; v19-lijst → punt 11)*
 5. [x] Kerk-hint 1: versleten klokkentouw + zin koster *(2026-12-08: touw met knopen/rafels in de kerk, zin bij de koster; `kerk_hints/touw_b.jpg`)*
 6. [ ] **▶ NU** Kerk-hint 4: zonnestreep naast pijler + zin koster
-7. [ ] Paarden v19: open lijst (`docs/lookdev/paard_versies/README.md`)
-8. [ ] Bewoners v15: open lijst (bewoners-README)
-9. [ ] Badhuis: vormen zoals de serai (uitgesleten hoeken, reliëf op de muren; regisseur v17 M7 "hoek extra cam 1 mesrecht"). Toegevoegd 2026-12-08 tijdens punt 1
-10. [ ] Muurhoogte: gemeten ~6,7 m (figuur, `v18e_maat.jpg`), moodboard M11 ~8 m. Hoger maken raakt muurpad, trap en poort; regisseur v18: ~8 m of moodboard aanpassen met een echte bron voor ~6,5 m. Toegevoegd 2026-12-08 tijdens punt 2
-11. [ ] Muren v19: verbeterlijst regisseur v18 (regensporen als brede banen in groepjes, keienvoet terug, kleine artefacten); toegevoegd 2026-12-08 na het oordeel; afgesproken volgorde gaat voor (kerk-hints, paarden, bewoners eerst)
+7. [ ] Muren v19: verbeterlijst regisseur v18 (regensporen als brede banen in groepjes, keienvoet terug, kleine artefacten); toegevoegd 2026-12-08 na het oordeel; gebruiker 2026-12-08: direct na kerk-hint 4, regisseur met moodboard tot alle punten gehaald zijn
+8. [ ] Paarden v19: open lijst (`docs/lookdev/paard_versies/README.md`)
+9. [ ] Bewoners v15: open lijst (bewoners-README)
+10. [ ] Badhuis: vormen zoals de serai (uitgesleten hoeken, reliëf op de muren; regisseur v17 M7 "hoek extra cam 1 mesrecht"). Toegevoegd 2026-12-08 tijdens punt 1
+11. [ ] Muurhoogte: gemeten ~6,7 m (figuur, `v18e_maat.jpg`), moodboard M11 ~8 m. Hoger maken raakt muurpad, trap en poort; regisseur v18: ~8 m of moodboard aanpassen met een echte bron voor ~6,5 m. Toegevoegd 2026-12-08 tijdens punt 2
 
 ## Nieuw 2026-12-08 — muren v17 (oordeel) en v18 (bezig)
 - **Muren v17** bij de regisseur: niet af, 3× een 2 / 9× een 1 / geen 0 (v16: 2× een 2). `docs/moodboards/muren/OORDEEL_v17.md`.
