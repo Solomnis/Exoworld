@@ -16,6 +16,8 @@
 ## Zuinig werken
 - Sterk model voor REGISSEUR en moeilijke BOUW; goedkoper model (sonnet/haiku) voor logboek, zoeken, simpele scripts.
 - Eerst CONTROLE, dan pas REGISSEUR (geen dure beoordeling van kapot werk).
+- **Een keuring kost nu 2-3 regisseurs** (sterk model; derde alleen bij verschil, en dan alleen over die punten;
+  2026-12-08). Reken dat mee bij het verbruik per gehaald punt.
 - Eén overzichtsbeeld per versie; losse foto's alleen als dat nodig is.
 
 ## Per order

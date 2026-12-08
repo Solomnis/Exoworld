@@ -39,4 +39,4 @@ Ontwerp: `docs/research/GEVOELENS_NPC.md`. Code: `UEWFeelingsComponent`, `UEWDai
 ## Open
 - Houding/animatie per stemming: bij "Animaties herzien".
 - Speeltest door de gebruiker: zinnen bij het langslopen (vaak genoeg? toon?), en of de keuzes in het spel opvallen.
-- Zie ROADMAP "Verfijnen — doorlopend" (gevoelens).
+- Zie "Verfijnen — doorlopend" (gevoelens), nu in `docs/VERFIJNEN.md`.

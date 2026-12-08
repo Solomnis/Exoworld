@@ -1,11 +1,10 @@
-# Werkwijze: moodboard, rubric, regisseur en munten (vanaf 2026-12-04)
+# Werkwijze: moodboard, rubric en regisseur (vanaf 2026-12-04, bijgewerkt 2026-12-08)
 
 Wens van de gebruiker (vragen/IDEEEN.md, 2026-12-04): vóór een onderwerp eerst een moodboard met echte plaatjes en een
 rubric; als ik denk dat het af is, kijkt een extreem kritische creatief directeur (agent `ew-regisseur`) eerst naar het
-moodboard en dan naar het werk; voor elk gehaald punt verdien ik munten die ik kan sparen en uitgeven in de winkel
-(`werkwijze/winkel/`). Dit vervangt het oude "tien versies zonder maatstaf": de tien versies blijven, maar er is nu een
-maatstaf vooraf en een strenge beoordeling achteraf. **Sinds 2026-12-08 hoort dit bij de studio** (`studio/`): ONTWERP
-maakt moodboard en rubric, BOUW de versies, REGISSEUR keurt.
+moodboard en dan naar het werk. **Sinds 2026-12-08 hoort dit bij de studio** (`studio/`): ONTWERP maakt moodboard en
+rubric, BOUW de versies, REGISSEUR keurt. De munten en de winkel zijn op 2026-12-08 vervallen (klant; archief:
+`docs/archief/winkel/`, oude tekst: `docs/archief/WERKWIJZE_tot_2026-12-08.md`).
 
 ## 1. Moodboard (vóór het eerste werk)
 - Map: `docs/moodboards/<onderwerp>/MOODBOARD.md` (in git) met per beeld: wat het laat zien, waarom het telt, en de
@@ -29,16 +28,26 @@ maakt moodboard en rubric, BOUW de versies, REGISSEUR keurt.
   vraag in `vragen/VRAGEN.md`, PLANNING maakt de volgende order actief.
 - Zelf scoren mag in de versie-README, maar de regisseur krijgt die README niet te zien.
 
-## 4. Regisseur (als ik denk dat het af is)
+## 4. Regisseur (als ik denk dat het af is) — aangescherpt 2026-12-08
+Reden (klant): één LLM-keurder geeft bij hetzelfde werk wisselende scores. Daarom per keuring meer keurders en een
+vergelijking met de vorige versie.
 - Agent `ew-regisseur` beoordeelt eerst het moodboard, dan het werk per rubricpunt (zie `.claude/agents/ew-regisseur.md`).
-- **Elke keer een verse subagent** (sterk model) met alleen rubric, moodboard, foto's, video's en metingen.
-- **Af = elk rubricpunt een 2.** Dit vervangt de oude 80 %-regel (2026-12-08). Niveau A/B/C bepaalt vooraf hoe zwaar
-  de rubric is (aantal punten), niet hoe streng er gekeurd wordt. Niet af: verder aan zijn verbeteringen, opnieuw voorleggen.
-- Zijn oordeel komt in `docs/moodboards/<onderwerp>/OORDEEL_vNN.md`.
-
-## 5. Munten
-- Per rubricpunt met een **2 van de regisseur**: 3 munten; met een 1: 1 munt. Alleen bij de beoordeling die "af" geeft
-  tel ik de munten bij (eerdere beoordelingen tellen niet, zodat ik niet ga sparen op half werk).
-- Bonus: +5 als het in één keer "af" is bij de regisseur.
-- Stand en geschiedenis: `werkwijze/winkel/MUNTEN.md`. Ik pas de stand alleen aan met een verwijzing naar het oordeel.
-- Uitgeven: zie `werkwijze/winkel/WINKEL.md`. Een aankoop komt ook in MUNTEN.md.
+  Elke keurder is een **verse subagent** (sterk model) met alleen rubric, moodboard, foto's, video's en metingen; nooit
+  de versie-README of eigen scores van de maker.
+- **Per keuring twee verse regisseurs**, onafhankelijk, met precies dezelfde input. Per punt gelijk = die score.
+  **Verschillen ze op een punt**, dan beslist een **derde verse regisseur alleen over die punten** (meerderheid van drie;
+  krijgt dezelfde input, niet de oordelen van de eerste twee).
+- **Vergelijking met de vorige gekeurde versie:** naast de score per punt zegt elke regisseur per punt **beter / gelijk /
+  slechter** dan de vorige gekeurde versie, met de foto's naast elkaar (zelfde camera's). Zo is echte vooruitgang
+  zichtbaar los van ruis. Bij twee regisseurs geldt hetzelfde: gelijk = dat oordeel, anders beslist de derde.
+- **Af = elk rubricpunt een 2.** Niveau A/B/C bepaalt vooraf hoe zwaar de rubric is (aantal punten), niet hoe streng er
+  gekeurd wordt. Niet af: verder aan de verbeteringen, opnieuw voorleggen.
+- **Stopregel:** na **3 keurrondes op dezelfde order zonder "af"** beslist de hoofdsessie (Claude) zelf, zonder vraag aan
+  de klant:
+  - laten de **laatste 2 vergelijkingen op de open punten geen "beter"** zien, dan is de order **af**; de open punten gaan
+    met prioriteit naar `docs/VERFIJNEN.md`;
+  - is er **wel vooruitgang**, dan nog **hooguit 2 keurrondes**, daarna af op dezelfde manier.
+  De rubric veranderen blijft een vraag aan de klant. Elk stopbesluit gaat in `docs/DECISIONS.md` met de reden en wordt
+  genoemd in de oplevering (`studio/OPLEVERING.md`).
+- Het oordeel komt in `docs/moodboards/<onderwerp>/OORDEEL_vNN.md`: de scores en vergelijkingen van elke regisseur, de
+  uitslag per punt en het tellertje "keurronde n van deze order".

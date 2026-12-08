@@ -15,8 +15,10 @@ Details staan in `docs/WORLD.md`.
 ## Hoe we werken (afspraken met de gebruiker)
 - De gebruiker communiceert in het **Nederlands**. Antwoord in het Nederlands.
 - De terminal sluit samen met Unreal, waardoor context verloren gaat. **Git is ons geheugen.**
-  - Bij opstarten: lees `studio/PLANNING.md`, de **actieve order** (`studio/orders/`) en `docs/STATUS.md`. Daarna
-    `git log --oneline -20`, `git fetch` (vragen/ van de klant) en zo nodig de laatste entries van `docs/SESSION_LOG.md`.
+  - **Bij opstarten (zuinig, 2026-12-08):** lees `studio/PLANNING.md`, de **actieve order** (`studio/orders/`),
+    `docs/STATUS.md` en `git log --oneline -10`; `git fetch` (vragen/ van de klant). Van `docs/SESSION_LOG.md` alleen de
+    **bovenste entry**, niet het hele bestand. `docs/ROADMAP_DETAILS.md` en `docs/VERFIJNEN.md` alleen doorzoeken met
+    grep, nooit helemaal lezen.
   - Na elk afgerond stuk werk: update `docs/STATUS.md`, voeg een entry toe aan `docs/SESSION_LOG.md`
     en **commit**. Commit klein en vaak, zodat er nooit werk zonder context verloren gaat.
   - Ontwerpkeuzes gaan in `docs/DECISIONS.md` (met datum en reden).
@@ -30,10 +32,10 @@ Details staan in `docs/WORLD.md`.
   (blokken 1-11), `docs/ROADMAP_DETAILS.md` de details en losse punten. Nieuw werk dat onderweg opvalt gaat naar de
   wachtrij of de roadmap, niet "even tussendoor". Bij tegenspraak wint de nieuwste wens van de klant (DECISIONS).
 - **Verfijnen (afspraak 2026-11-23):** na elke afgeronde order noem je 1-3 concrete verbeterpunten (wat je zag
-  of mat, met een prioriteit hoog/midden/laag) en zet je ze in `docs/ROADMAP_DETAILS.md` onder **"Verfijnen — doorlopend"**.
+  of mat, met een prioriteit hoog/midden/laag) en zet je ze in **`docs/VERFIJNEN.md`** (sinds 2026-12-08 een eigen bestand).
   PLANNING neemt ze mee bij het kiezen van een order. **Diepte boven breedte:** een order loopt door tot elk rubricpunt
-  een 2 is (geen versiemaximum); alleen na 2 andere aanpakken zonder vooruitgang gaat hij op GEBLOKKEERD
-  (`werkwijze/WERKWIJZE.md`). Echte fouten (kapot, crash, veel te weinig fps) worden meteen een order.
+  een 2 is (geen versiemaximum), of tot de stopregel na 3 keurrondes (`werkwijze/WERKWIJZE.md` §4); na 2 andere
+  aanpakken zonder vooruitgang gaat hij op GEBLOKKEERD. Alleen de klant pauzeert of hervat een order (GEPAUZEERD). Echte fouten (kapot, crash, veel te weinig fps) worden meteen een order.
 - Kwaliteit boven snelheid: neem de tijd voor realistische details in mensen en omgeving.
 - Het doel is een AAA-uitstraling, geoptimaliseerd voor de PC van de gebruiker (zie hieronder).
 

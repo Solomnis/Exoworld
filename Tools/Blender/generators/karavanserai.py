@@ -735,6 +735,9 @@ def ronde_hoek(bm, cx, cy, ix, iy, r=0.14, seed=0, zmin=-1.0, zmax=99.0):
 
 
 NAAD_W = 1.6   # muren v17: uitloop naar de naad (was 0,8)
+# muren v19h (M11/M12, vraag V20 zonder antwoord -> A): muur 1,3 m hoger (~8 m met kantelen); de extra hoogte zit in de
+# vlakke band tussen de nis en de dakrand, voet, nis en kroon blijven gelijk. Muurpad nu op 5,7 + DZ = 7,0 m.
+DZ = 1.3
 
 
 def muur(variant=""):
@@ -745,8 +748,8 @@ def muur(variant=""):
     NW, NS, NZ0, NZ1 = 1.1 + 0.28, 1.95, 5.5, 0.6             # nis + rollaag (halve breedte, onder, boven) + vervaging
 
     # v14: troffelhalen per kant (M6/M9), fijner raster (14 cm) zodat het reliëf op cm-schaal in de mesh zit
-    h_out = troffel_halen(seed, -L / 2 + 0.6, L / 2 - 0.6, 1.3, 5.9)
-    h_in = troffel_halen(seed + 20, -L / 2 + 0.6, L / 2 - 0.6, 1.3, 5.6)
+    h_out = troffel_halen(seed, -L / 2 + 0.6, L / 2 - 0.6, 1.3, 5.9 + DZ)
+    h_in = troffel_halen(seed + 20, -L / 2 + 0.6, L / 2 - 0.6, 1.3, 5.6 + DZ)
 
     def fade(y, z):
         return ss((L / 2 - abs(y)) / NAAD_W)   # v17: alleen langs y (de hoogte-uitloop zit in d_out/d_in)
@@ -754,7 +757,7 @@ def muur(variant=""):
     # muren v17 (cam 5, open punt v16): het reliefgemiddelde ligt naar buiten; met fade naar 0 op de naad lag daar een
     # verticale groef tussen twee muurdelen. Nu loopt het relief op de naad uit naar het gemiddelde van dat vlak.
     def gem(sd, halen):
-        vs = [opp(y, z, sd, halen) for y in stap(-L / 2 + 0.6, L / 2 - 0.6, 0.35) for z in stap(1.4, 5.4, 0.35)]
+        vs = [opp(y, z, sd, halen) for y in stap(-L / 2 + 0.6, L / 2 - 0.6, 0.35) for z in stap(1.4, 5.4 + DZ, 0.35)]
         return sum(vs) / len(vs)
     m_out, m_in = gem(seed, h_out), gem(seed + 20, h_in)
 
@@ -772,7 +775,7 @@ def muur(variant=""):
                 v.co.x -= d_out(v.co.y, v.co.z) - groef.get(v, 0.0)
             elif abs(v.co.x - T / 2) < 0.003:
                 v.co.x += d_in(v.co.y, v.co.z) - groef.get(v, 0.0)
-            elif inner_x is not None and abs(v.co.x - inner_x) < 0.003 and v.co.z > 5.71:
+            elif inner_x is not None and abs(v.co.x - inner_x) < 0.003 and v.co.z > 5.71 + DZ:
                 v.co.x += 0.4 * golf(v.co.y, v.co.z, seed + 30) * ss((L / 2 - abs(v.co.y)) / 0.8)
         return bm
 
@@ -800,8 +803,8 @@ def muur(variant=""):
         keien(stenen, -L / 2 + 0.02, L / 2, zt, frame, rnd, vrij=lambda u, pyl=pyl: any(abs(u - p) < 0.165 for p in pyl))
     a.add(STEEN, stenen)
     # blinde boognis (v09) met rollaag; v07: aanzet lager (3,3 m); v14: romp begint achter de voet (0,4 m)
-    body = cut(box(-T / 2, T / 2, -L / 2, L / 2, 0.4, 5.6), arch_cutter(2.2, 2.0, 3.3, -T / 2 - 0.1, -T / 2 + 0.2))
-    raster(body, ys=ys, zs=[z for z in stap(0.4, 5.6, 0.14) if z > 0.8])
+    body = cut(box(-T / 2, T / 2, -L / 2, L / 2, 0.4, 5.6 + DZ), arch_cutter(2.2, 2.0, 3.3, -T / 2 - 0.1, -T / 2 + 0.2))
+    raster(body, ys=ys, zs=[z for z in stap(0.4, 5.6 + DZ, 0.14) if z > 0.8])
     # v16 (M6/M7): krimpscheurtjes (bij de voet, bij de uiteinden en op het vlak) en troffelkrassen als echte groeven
     rg = random.Random(seed * 31 + 7)
     nis = lambda u, z: abs(u) < NW + 0.12 and NS - 0.12 < z < NZ0 + 0.15
@@ -809,37 +812,37 @@ def muur(variant=""):
     for xf in (-T / 2, T / 2):
         vr = nis if xf < 0 else (lambda u, z: False)
         lijnen = (scheur_netten(rg, rg.randint(1, 2), -4.6, 4.6, 1.2, 1.7, vr)
-                  + scheur_netten(rg, 1, -4.7, -3.9, 1.3, 4.5, vr) + scheur_netten(rg, 1, 3.9, 4.7, 1.3, 4.5, vr)
-                  + scheur_netten(rg, rg.randint(1, 2), -4.0, 4.0, 1.8, 5.2, vr)
-                  + troffel_krassen(rg, 7, -4.5, 4.5, 1.4, 5.2, vr))
+                  + scheur_netten(rg, 1, -4.7, -3.9, 1.3, 4.5 + DZ, vr) + scheur_netten(rg, 1, 3.9, 4.7, 1.3, 4.5 + DZ, vr)
+                  + scheur_netten(rg, rg.randint(1, 2), -4.0, 4.0, 1.8, 5.2 + DZ, vr)
+                  + troffel_krassen(rg, 7, -4.5, 4.5, 1.4, 5.2 + DZ, vr))
         groef.update(groeven(body, xf, lijnen))
     a.add(LEEM, zacht(wobble(body, groef=groef)))
     boog_baksteen(a, 2.2, 2.0, 3.3, -T / 2, -1, rnd, depth=0.2, sill_row=True)
-    a.add(LEEM, zacht(wobble(raster(box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6, 6.2), ys=ys, zs=(5.75, 5.9, 6.05)), -T / 2 + 0.45)))
-    a.add(LEEM, wobble(raster(box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6, 5.7), ys=stap(-L / 2, L / 2, 0.5))))   # dakvlak
-    kroon(a, -T / 2, -1, -L / 2, L / 2, 6.2 + 0.12, rnd, wob=lambda y, z: d_out(y, 6.0), binnen=-T / 2 + 0.45)
-    lip = box(T / 2 - 0.14, T / 2 + 0.03, -L / 2, L / 2, 5.7, 5.8)       # afdekrand aan de hofkant van het muurpad
-    bmesh.ops.bevel(lip, geom=[e for e in lip.edges if all(abs(v.co.z - 5.8) < 1e-4 for v in e.verts)
+    a.add(LEEM, zacht(wobble(raster(box(-T / 2, -T / 2 + 0.45, -L / 2, L / 2, 5.6 + DZ, 6.2 + DZ), ys=ys, zs=(5.75 + DZ, 5.9 + DZ, 6.05 + DZ)), -T / 2 + 0.45)))
+    a.add(LEEM, wobble(raster(box(-T / 2 + 0.45, T / 2, -L / 2, L / 2, 5.6 + DZ, 5.7 + DZ), ys=stap(-L / 2, L / 2, 0.5))))   # dakvlak
+    kroon(a, -T / 2, -1, -L / 2, L / 2, 6.2 + DZ + 0.12, rnd, wob=lambda y, z: d_out(y, 6.0 + DZ), binnen=-T / 2 + 0.45)
+    lip = box(T / 2 - 0.14, T / 2 + 0.03, -L / 2, L / 2, 5.7 + DZ, 5.8 + DZ)       # afdekrand aan de hofkant van het muurpad
+    bmesh.ops.bevel(lip, geom=[e for e in lip.edges if all(abs(v.co.z - 5.8 - DZ) < 1e-4 for v in e.verts)
                                and abs(e.verts[0].co.y - e.verts[1].co.y) > 1e-3], offset=0.035, segments=2, affect="EDGES")
     raster(lip, ys=ys)
     for v in lip.verts:
-        v.co.x += d_in(v.co.y, 5.6)
+        v.co.x += d_in(v.co.y, 5.6 + DZ)
     a.add(VOEG, zacht(lip))
     # pleisterplekken v14: onregelmatige klodders met een uitlopende rand (geen papieren plaat met harde rand meer)
     for side in (-1, 1):
         for _ in range(rnd.randint(2, 4)):
-            yc, zc = rnd.uniform(-4.0, 4.0), rnd.uniform(2.0, 5.0)
+            yc, zc = rnd.uniform(-4.0, 4.0), rnd.uniform(2.0, 5.0 + DZ)
             r0 = rnd.uniform(0.35, 0.9)
             sx, sz = rnd.uniform(0.9, 1.6), rnd.uniform(0.6, 1.0)        # breder dan hoog
             if side < 0 and abs(yc) < NW + 0.1 + r0 * sx * 1.4 and zc + r0 * sz * 1.4 > NS:
                 continue                                                  # niet over de nis en de rollaag
             if abs(yc) + r0 * sx * 1.4 > L / 2 - 0.3:
                 continue                                                  # niet over de naad naar het volgende deel
-            if zc - r0 * sz * 1.4 < 1.35 or zc + r0 * sz * 1.4 > (6.0 if side < 0 else 5.5):
+            if zc - r0 * sz * 1.4 < 1.35 or zc + r0 * sz * 1.4 > (6.0 if side < 0 else 5.5) + DZ:
                 continue                                                  # niet over voet, afdeklaag of muurpad
             pleisterplek(a, side * (T / 2), side, yc, zc, r0, sx, sz, rnd.uniform(0.012, 0.025), rnd,
                          d_out if side < 0 else d_in)
-    a.ucx(box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 6.2))
+    a.ucx(box(-T / 2 - 0.05, T / 2 + 0.05, -L / 2, L / 2, 0.0, 6.2 + DZ))
     a.done()
 
 
@@ -876,7 +879,7 @@ def poort_versiering(a, xf, ring_z=None):
 
 def poort():
     a = pr.Asset("SM_Serai_Poort")
-    W, D, H = 8.0, 2.6, 9.0
+    W, D, H = 8.0, 2.6, 9.0 + DZ                              # v19h: +DZ met de muur
     rnd = random.Random(5)
 
     def bevel_hoeken(bm, x, off=0.09, zmin=-1.0):              # v14: hoeken 9 cm rond (v07: 5 cm, alleen hofkant)
@@ -888,22 +891,22 @@ def poort():
 
     # v14: romp begint achter de voet (0,4 m); hoeken rond en uitgesleten (hofkant hele hoogte, voorkant boven de muur)
     body = box(-D / 2, D / 2, -W / 2, W / 2, 0.4, H)
-    bmesh.ops.bisect_plane(body, geom=body.verts[:] + body.edges[:] + body.faces[:], plane_co=(0, 0, 6.3), plane_no=(0, 0, 1))
-    body = bevel_hoeken(bevel_hoeken(body, D / 2), -D / 2, 0.08, 6.3)
+    bmesh.ops.bisect_plane(body, geom=body.verts[:] + body.edges[:] + body.faces[:], plane_co=(0, 0, 6.3 + DZ), plane_no=(0, 0, 1))
+    body = bevel_hoeken(bevel_hoeken(body, D / 2), -D / 2, 0.08, 6.3 + DZ)
     body = raster(cut(body, arch_cutter(3.6, -0.1, 3.8, -D, D)), ys=stap(-W / 2, W / 2, 0.14),
                   zs=[z for z in stap(0.4, H, 0.14) if z > 0.8])
     halen = troffel_halen(9, -W / 2 + 0.4, W / 2 - 0.4, 1.2, H - 0.3)
     rg = random.Random(905)                                   # v16: krimpscheurtjes + troffelkrassen op de hofkant
     deur = lambda u, z: (abs(u) < 2.15 and z < 6.6) or abs(u) > W / 2 - 0.2
-    groef = groeven(body, D / 2, scheur_netten(rg, 2, -3.8, 3.8, 1.2, 1.8, deur) + scheur_netten(rg, 2, -3.8, 3.8, 2.0, 8.5, deur)
-                    + troffel_krassen(rg, 5, -3.6, 3.6, 1.4, 8.4, deur))
+    groef = groeven(body, D / 2, scheur_netten(rg, 2, -3.8, 3.8, 1.2, 1.8, deur) + scheur_netten(rg, 2, -3.8, 3.8, 2.0, 8.5 + DZ, deur)
+                    + troffel_krassen(rg, 5, -3.6, 3.6, 1.4, 8.4 + DZ, deur))
     for v in body.verts:                                      # hofkant golvend + troffelhalen, weg rond de doorgang
         if abs(v.co.x - D / 2) < 0.003:
             d = math.hypot(max(abs(v.co.y) - 2.3, 0.0), max(v.co.z - 7.3, 0.0))
             v.co.x += opp(v.co.y, v.co.z, 9, halen) * ss(d / 0.6) * ss((W / 2 - abs(v.co.y)) / 0.5)                 * (0.3 + 0.7 * ss((v.co.z - 1.0) / 0.6)) - groef.get(v, 0.0)
     for s_ in (-1, 1):
         ronde_hoek(body, D / 2, s_ * W / 2, -1, -s_, seed=9 + s_)
-        ronde_hoek(body, -D / 2, s_ * W / 2, 1, -s_, seed=19 + s_, zmin=6.3)
+        ronde_hoek(body, -D / 2, s_ * W / 2, 1, -s_, seed=19 + s_, zmin=6.3 + DZ)
     a.add(LEEM, zacht(body))
     # voet v14: keien in leem, onregelmatige bovenlijn, waterlijst rond (zie muur)
     xv = D / 2 + 0.05
@@ -964,7 +967,7 @@ def toren():
     de top, borstwering met acht kantelen. v07: voet uitgespoeld, romp licht golvend, tandlijst + afdeklagen, geen
     houten spuier meer."""
     a = pr.Asset("SM_Serai_Toren")
-    H, SEG = 8.0, 48
+    H, SEG = 8.0 + DZ, 48                                        # v19h: +DZ met de muur
     rnd = random.Random(8)
     RV = 2.44                                                  # straal gevel voet
 
@@ -1012,7 +1015,7 @@ def toren():
     # v16 (regisseur v15: "toren donker rechthoekig vlak en banden"): het profiel had knikken op 2 en 5 m (lichtsprong
     # over de hele omtrek); nu één doorlopende zachte taps (2,30 -> 2,02 m); onderkant dicht (gesloten romp voor de
     # distance field van Lumen); troffelhalen rondom naadloos (geen strook zonder halen op de naad)
-    rr = lambda z: 2.3 - 0.28 * max(0.0, (z - 0.9) / 7.1) ** 1.6
+    rr = lambda z: 2.3 - 0.28 * max(0.0, (z - 0.9) / (H - 0.9)) ** 1.6
     prof = [(2.3, 0.4)]
     z = 0.9
     while z < H - 1e-6:
@@ -1021,20 +1024,20 @@ def toren():
     prof.append((rr(H), H))
     romp = pr.lathe(prof, seg=96, cap_top=True, cap_bottom=True)
     OM = 2 * math.pi * 2.2
-    halen = troffel_halen(71, -OM / 2, OM / 2, 1.3, 6.2)
+    halen = troffel_halen(71, -OM / 2, OM / 2, 1.3, 6.2 + DZ)
     for v in romp.verts:
         r = math.hypot(v.co.x, v.co.y)
         if r < 1.0:
             continue
         ang, z = math.atan2(v.co.y, v.co.x), v.co.z
-        f = (0.3 + 0.7 * ss((z - 1.0) / 0.6)) * ss(abs(z - 6.8) / 0.5 - 0.4) * ss((H - z) / 0.6)
+        f = (0.3 + 0.7 * ss((z - 1.0) / 0.6)) * ss(abs(z - 6.8 - DZ) / 0.5 - 0.4) * ss((H - z) / 0.6)
         p = Vector((math.cos(ang) * 2.2, math.sin(ang) * 2.2, z))
         d = 0.055 * (mnoise.noise(p / 2.4 + Vector((0, 0, 71.3))) + 0.22 * mnoise.noise(p / 1.0 + Vector((0, 0, 74.1))))
         d += 0.004 * mnoise.noise(p / 0.8 + Vector((0, 0, 76.7))) + sum(troffel(ang * 2.2 + k * OM, z, halen) for k in (-1, 0, 1))
         v.co.x, v.co.y = v.co.x * (r + d * f) / r, v.co.y * (r + d * f) / r
     a.add(LEEM, zacht(romp))
-    a.add("MI_K_Baksteen", pr.lathe([(rr(6.6) - 0.005, 6.6), (rr(6.65) + 0.025, 6.65), (rr(6.95) + 0.025, 6.95),
-                                     (rr(7.0) - 0.01, 7.0)], seg=SEG, cap_bottom=False))   # v16: volgt de taps
+    a.add("MI_K_Baksteen", pr.lathe([(rr(6.6 + DZ) - 0.005, 6.6 + DZ), (rr(6.65 + DZ) + 0.025, 6.65 + DZ),
+                                     (rr(6.95 + DZ) + 0.025, 6.95 + DZ), (rr(7.0 + DZ) - 0.01, 7.0 + DZ)], seg=SEG, cap_bottom=False))   # v16: volgt de taps
     # dakrand: uitkragende baksteenlaag, tandlijst op 45 graden, afdeklaag op de borstwering en kapjes op de kantelen
     a.add(BRICK, pr.lathe([(1.98, H - 0.30), (2.06, H - 0.30), (2.06, H - 0.24), (1.98, H - 0.24)], seg=SEG,
                           cap_bottom=False))
@@ -1084,7 +1087,7 @@ def toren():
     # setup_karavaan_map.serai_torens draait elke toren naar zijn hoek (yaw 0/90/180/270). Muurvlakken t.o.v. het hart:
     # buiten 0,9 m, binnen -0,3 m (TOREN_IN 0,9, muur 1,2 m dik). Muur langs Y loopt naar +Y (Blender), langs X naar -X.
     def r_t(z):                                                  # straal torengevel op hoogte z (voet, dan romp)
-        rz = 2.3 - 0.28 * max(0.0, (z - 0.9) / 7.1) ** 1.6       # = rr(z) van de romp (rr wordt verderop een getal)
+        rz = 2.3 - 0.28 * max(0.0, (z - 0.9) / (H - 0.9)) ** 1.6       # = rr(z) van de romp (rr wordt verderop een getal)
         return 2.42 + (rz - 2.42) * ss((z - 0.8) / 0.3)
 
     def cove(c, as_y, ext, zmax, seed):
@@ -1122,8 +1125,8 @@ def toren():
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         return bm
 
-    for c, as_y, ext, zmax, sd in ((0.9, False, 1, 6.1, 91), (-0.3, False, -1, 5.5, 92),
-                                   (-0.9, True, -1, 6.1, 93), (0.3, True, 1, 5.5, 94)):
+    for c, as_y, ext, zmax, sd in ((0.9, False, 1, 6.1 + DZ, 91), (-0.3, False, -1, 5.5 + DZ, 92),
+                                   (-0.9, True, -1, 6.1 + DZ, 93), (0.3, True, 1, 5.5 + DZ, 94)):
         a.add(LEEM, zacht(cove(c, as_y, ext, zmax, sd)))
     a.ucx(box(-2.3, 2.3, -2.3, 2.3, 0.0, H + PB + 0.9))
     a.done()
@@ -1205,20 +1208,22 @@ def waterbak():
 
 def trap():
     """Stenen trap langs de binnenkant van een muur naar het muurpad (2026-12-03, verfijnen): klimt van x 0 (grond) naar
-    x 9 (5,7 m, bovenkant muurpad), 1,2 m breed (Y -0,6..0,6), 32 graden; bordes x 9..10. Massief eronder."""
+    x RUN (5,7 + DZ m, bovenkant muurpad), 1,2 m breed (Y -0,6..0,6); bordes x RUN..RUN+1. Massief eronder.
+    v19h: muurpad 7,0 m -> 28 treden van 25 cm, 10 m lang (35 graden); eindigt 0,3 m voor de poort (setup_karavaan_map)."""
     import bmesh
     a = pr.Asset("SM_Serai_Trap")
-    n, h, run = 21, 5.7, 9.0 / 21
+    RUN = 10.0
+    n, h, run = 28, 5.7 + DZ, RUN / 28
     for i in range(n):
         a.add(STEEN, box(i * run, (i + 1) * run, -0.6, 0.6, 0.0, (i + 1) * h / n))
-    a.add(STEEN, box(9.0, 10.0, -0.6, 0.6, 0.0, h))
+    a.add(STEEN, box(RUN, RUN + 1.0, -0.6, 0.6, 0.0, h))
     bm = bmesh.new()
-    v = [bm.verts.new(c) for c in ((0, -0.6, 0), (0, 0.6, 0), (9, 0.6, 0), (9, -0.6, 0), (9, -0.6, h), (9, 0.6, h))]
+    v = [bm.verts.new(c) for c in ((0, -0.6, 0), (0, 0.6, 0), (RUN, 0.6, 0), (RUN, -0.6, 0), (RUN, -0.6, h), (RUN, 0.6, h))]
     for f in ((0, 3, 2, 1), (0, 1, 5, 4), (3, 4, 5, 2), (0, 4, 3), (1, 2, 5)):
         bm.faces.new([v[i] for i in f])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     a.ucx(bm)                                                                     # één helling: lopen, niet klimmen
-    a.ucx(box(9.0, 10.0, -0.6, 0.6, 0.0, h))
+    a.ucx(box(RUN, RUN + 1.0, -0.6, 0.6, 0.0, h))
     a.done()
 
 

@@ -189,3 +189,11 @@ schaduw 0 (`setup_karavaan_licht.py` HUIDIG; dat script zette eerder de oude lee
 staan) 12 cm rond (bevel 4 segm.), `ronde_hoek` van de serai (r 0,2) plus afgebrokkelde plekken 0-11 cm in vlekken van
 ~0,4-0,8 m hoog en onderaan +4 cm; ook de dakrand erboven. Gemeten inzet op de diagonaal 8,6-16,8 cm (was een rechte
 lijn). Badhuis 9.758 driehoeken (was ~8.600). `v19g_extra.jpg` (cam 1, 11).
+
+**v19h** (regisseur v18 punt 3, M11/M12; klant V20 = A, 8 m): `DZ = 1.3` in `karavanserai.py`. Muur 6,7 -> 8,0 m: de
+extra hoogte zit in de vlakke band tussen nis en dakrand (voet, nis, rollaag en kroon gelijk; troffelhalen, scheuren,
+pleisterplekken en botsvorm lopen mee). Muurpad 5,7 -> 7,0 m. Toren 9,96 -> 11,26 m (taps over de nieuwe hoogte,
+baksteenband en holle aansluiting toren-muur +DZ). Poort 10,1 -> 11,4 m (pishtaq-rand rond de boog ongewijzigd). Trap
+28 treden van 25 cm over 10 m (35 graden), eindigt 0,3 m voor de poort. Maatfoto: muur ~4,5 x de man (was 3,8)
+(`v19h_maat.jpg`, `v19h.jpg`). **Nog niet nagelopen** (order 001 gepauzeerd): lopen over muurpad en trap, aansluitingen
+poort/toren, pishtaq-rand tegen de hogere kroon.

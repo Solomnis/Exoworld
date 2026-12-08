@@ -1,6 +1,6 @@
 # Wachtrij — nog geen bonnen
 
-PLANNING maakt pas een bon als een punt aan de beurt is. Na order 002 kiest PLANNING steeds wat de speler **in de eerste
+PLANNING maakt pas een bon als een punt aan de beurt is. Na order 002 (en zolang 001 gepauzeerd is) kiest PLANNING steeds wat de speler **in de eerste
 10 minuten het meest merkt**; de volgorde hieronder is geen voorrang. Er gaat geen punt verloren: schrappen kan alleen
 de klant.
 
@@ -24,5 +24,6 @@ de klant.
 - Blok 7-11: reis en verhaal in het oosten, 2026 en de finale, Shekaf, nieuwe streken, uitbrengen.
 
 ## Doorlopend
-- **Verfijnen — doorlopend** in `docs/ROADMAP_DETAILS.md` (open verbeterpunten per onderwerp, met prioriteit).
+- **Verfijnen — doorlopend** in `docs/VERFIJNEN.md` (open verbeterpunten per onderwerp, met prioriteit; sinds 2026-12-08).
+- **Order 001 Muren v19** staat GEPAUZEERD (klant 2026-12-08); alleen de klant hervat hem.
 - Vragen en ideeën van de klant: `vragen/VRAGEN.md`, `vragen/IDEEEN.md`.

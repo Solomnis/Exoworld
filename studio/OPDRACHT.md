@@ -1,7 +1,7 @@
 # OPDRACHT — wat de klant wil
 
 **Alleen met akkoord van de klant te wijzigen.** Rollen: de klant (gebruiker) bepaalt wat hij wil en betaalt het
-Claude-abonnement; Claude Code is de maker. Vastgesteld 2026-12-08 (opdracht "studio-v1").
+Claude-abonnement; Claude Code is de maker. Vastgesteld 2026-12-08 (opdracht "studio-v1"); punt 3 aangepast 2026-12-08 met akkoord van de klant.
 
 ## Het spel
 - **Exoworld**: realistische fantasy-RPG in Unreal Engine 5.8, derde persoon. Hamani (23) in 1535 (Hadem/Zwaldor en het
@@ -11,7 +11,11 @@ Claude-abonnement; Claude Code is de maker. Vastgesteld 2026-12-08 (opdracht "st
 ## Wat de klant van de studio wil
 1. **Wat de speler merkt gaat voor.** Elke order beantwoordt: wat merkt de speler hiervan in de eerste 10 minuten?
 2. **Eerst speelbaar:** HQ01 van begin tot eind speelbaar met simpele vormen, met een automatische test (order 002).
-3. **Kwaliteit:** af = elk rubricpunt een 2 bij de regisseur. Geen punt overslaan of versoepelen.
+3. **Kwaliteit:** af = elk rubricpunt een 2 bij de keuring (twee verse regisseurs, bij verschil beslist een derde;
+   met per punt beter/gelijk/slechter tegen de vorige versie). Geen punt overslaan of versoepelen. **Stopregel**
+   (klant 2026-12-08): na 3 keurrondes zonder "af" beslist de maker zelf; geen "beter" in de laatste 2 vergelijkingen
+   op de open punten = af, open punten met prioriteit naar `docs/VERFIJNEN.md`; wel vooruitgang = nog hooguit 2
+   rondes, dan af op dezelfde manier. Elk stopbesluit in DECISIONS en in de oplevering (`werkwijze/WERKWIJZE.md` §4).
 4. **Eén order tegelijk**, via de afdelingen in `studio/` in vaste volgorde.
 5. **Wekelijks een speelbare build** en een overzicht van resultaat en verbruik (`OPLEVERING.md`, `KOSTEN.md`).
 6. **Zuinig met het abonnement:** verbruik per gehaald punt bijhouden; bij 80 % van de weeklimiet alleen de actieve

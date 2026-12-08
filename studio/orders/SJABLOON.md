@@ -2,7 +2,7 @@
 
 | Veld | Waarde |
 |---|---|
-| Status | ACTIEF / WACHT / GEBLOKKEERD / AF (er is altijd maar één ACTIEF) |
+| Status | ACTIEF / WACHT / GEPAUZEERD / GEBLOKKEERD / AF (er is altijd maar één ACTIEF; pauzeren/hervatten = alleen de klant) |
 | Wens | wat de klant wil, in één of twee zinnen |
 | Speler merkt (SPELREGIE) | wat merkt de speler hiervan in de eerste 10 minuten? |
 | Niveau | A (held) / B (dichtbij) / C (achtergrond) |
