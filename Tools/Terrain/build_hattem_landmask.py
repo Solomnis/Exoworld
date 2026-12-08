@@ -289,7 +289,9 @@ def main():
                     continue
             rd.line([px(p[0], p[1]) for p in line], fill=255, width=int(round(OLD_ROADS[name])))
     rd.line([px(x, y) for x, y in DIJKPOORT_LINK], fill=255, width=4)
-    rd.line([px(x, y) for x, y in VEERPAD_HQ01], fill=255, width=int(round(OLD_ROADS["Veerpad"])))   # HQ01
+    # HQ01: 4 m aangestampte grond (2,5 m was te smal voor de grass maps, ~1 m per landschapspunt: riet en onkruid bleven
+    # op het pad staan, docs/orders/002/v09_pad_gras_*.jpg); de karrensporen zelf komen uit landmask3/landlat
+    rd.line([px(x, y) for x, y in VEERPAD_HQ01], fill=255, width=4)
     # oude wegen niet het water in (een beek doorwaden mag: het spoor stopt aan beide oevers)
     _wm = np.load(T / "water_mask.npy")
     _wm = np.asarray(Image.fromarray((ndimage.binary_dilation(_wm, iterations=2) * 255).astype(np.uint8)).resize((W, H)))
