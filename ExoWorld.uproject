@@ -65,6 +65,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "AllToolsets",
+			"Enabled": true
+		},
+		{
 			"Name": "GameplayAbilities",
 			"Enabled": true
 		},
