@@ -101,6 +101,8 @@ HUIDIG = dict(HUIDIG, stof=0.015)
 # (doel ~177), maar cam 06 schaduwmuur R/B zakt naar 0,88-0,92 (L4) en boog 08 naar 1,92-2,13 (L5); leem x1,2 idem. Niet gezet. (kaarttag EWExposureBias)   # muren v17: leem x1,2 lichter (zelfde tint/verz.; setup_muur_material TINT)   # v09e: stofmist (EWDust, kaarttag; setup_karavaan_map 0,03) halveren: om 16.40 waren de bergen aan de zonkant weggewassen
 HUIDIG = dict(HUIDIG, mie=0.4)   # v07: lucht cam 14 16.40 melkwit bij Mie 0,5 (oordeel v06 punt 3)
 HUIDIG = dict(HUIDIG, ap=2.0)   # v06: met verweerde graten minder waas nodig (bergen waren ~helemaal waas, rug = lucht); v05d: 2 gaf textuurcontrast 1,04x (geen waas op de graten), 4 een egaal grijs gordijn
+HUIDIG = dict(HUIDIG, leem_tint=(2.62, 2.46, 2.10))
+HUIDIG = dict(HUIDIG, belichting=0.4, hemel=0.85, le_schaduw=0.0)   # muren v19f (regisseur v18 M8 "~17 % te donker"): leem zon poort 127 -> 149 (licht_m19f2); schaduw/zon-verhoudingen bijna gelijk (01 0,59, 06 0,67 R/B 0,87, 13 0,92)   # muren v19f: zelfde als setup_muur_material TINT (dit script zette de oude tint terug)
 TAGS = {"le_schaduw": "EWLocalExposureShadow", "schemer_verz": "EWTwilightSaturation", "goud_hoogte": "EWGoldenHourElev",
         "goud_exp": "EWGoldenHourExp", "goud_k": "EWGoldenHourK", "demagenta": "EWTwilightDemagenta",
         "hemel_warm": "EWSkyWarm", "dag_verz": "EWDaySaturation", "stof": "EWDust", "belichting": "EWExposureBias"}

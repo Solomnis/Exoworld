@@ -178,3 +178,8 @@ de voet op 25 m als stenen strook leest (cam 6). Terras rond de serai gemeten: v
 krimpscheurtjes: voronoi-randen (cel 11 cm, kromgetrokken), haarfijn met fwidth-uitdoving, onderbroken en in plekken;
 (3) stro: korte lichte haalmpjes (cel 5 cm, ~20 %). Param `Krimp` (leem 1, pleister 0,8, binnen 0,5). v19d had
 getekende lijnen in cellen van ~1 m (uu = x+y rekt uit op de toren); v19e neemt de as langs de muur via de normaal.
+
+**v19f** (regisseur v18 punt 5, kleur): leemtint x1,17 en okergeler (2,62/2,46/2,10; pleister 2,76/2,58/2,18). De
+basiskleur loopt tegen 1,0 aan, dus ook de belichting: kaarttag `EWExposureBias` +0,4, hemel 0,85, local exposure
+schaduw 0 (`setup_karavaan_licht.py` HUIDIG; dat script zette eerder de oude leemtint terug, nu gelijk). Leem zon poort
+127 -> 149, schaduw/zon-verhoudingen bijna gelijk (01 0,59; 06 0,67 R/B 0,87; 13 0,92). Open: hoogte (punt 3), hoeken.
