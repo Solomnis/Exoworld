@@ -1,0 +1,55 @@
+<#
+  Looptest HQ01 (order 002, BOUW v0.9 punt 1): de speler loopt (normale looppas, ew.WalkTest) het veerpad af, stuk voor
+  stuk: stoep -> veerpad -> Dijkpoort -> markt (of terug met -Terug). Per stuk: gelopen afstand tegen de lengte van het stuk
+  (< 90 % = VAST: botst ergens tegen) en de hoogte aan het eind (midden van de speler onder z 150 cm = zwemt: in het water of de gracht).
+  Elk stuk begint op zijn eigen beginpunt (teleport), dus een fout in één stuk verbergt de rest niet.
+  Waarom geen ew.TestRoute: die bewoog de speler headless niet (2026-12-08, 0 cm in 4 s; WalkTest wel 18 m) -> verfijnpunt.
+  Punten: VEERPAD_HQ01 uit Tools/Terrain/build_hattem_landmask.py (RD -> UE: x=(rd_x-201330)*100, y=(498760-rd_y)*100).
+  Gebruik: .\Test-Route-HQ01.ps1 [-Terug]
+#>
+param([switch]$Terug)
+$ErrorActionPreference = 'Stop'
+[System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture   # decimaalpunt: een komma splitst ExecCmds
+$Repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$Engine = 'C:\Program Files (x86)\UE_5.8'
+$Kaart = '/Game/Exoworld/Maps/Era1500/L_Hattem_1535'
+$Log = Join-Path $env:TEMP "ew_route_hq01_$(Get-Date -Format yyyyMMdd_HHmmss).log"
+$Snelheid = 450.0     # cm/s, gemeten looppas (WalkTest 2026-12-08: 427-457)
+
+$rd = @(@(201750, 499325), @(201740, 499260), @(201710, 499220), @(201680, 499155), @(201650, 499125), @(201590, 499155),
+        @(201520, 499140), @(201485, 499080), @(201450, 498990), @(201382, 498930))
+$pts = @($rd | ForEach-Object { , @((($_[0] - 201330) * 100.0), ((498760 - $_[1]) * 100.0)) })
+$pts += , @(5140.0, -13400.0)    # door de Dijkpoort
+$pts += , @(4190.0, 880.0)       # markt
+if ($Terug) { [array]::Reverse($pts) }
+
+$t = 12.0; $cmds = @("ew.Fact TolBetaald_Dijkpoort 2", "ew.After 10 ew.Fact HQ01.BerendGesproken 1"); $stukken = @()
+for ($i = 0; $i -lt $pts.Count - 1; $i++) {
+    $a = $pts[$i]; $b = $pts[$i + 1]
+    $dx = $b[0] - $a[0]; $dy = $b[1] - $a[1]; $len = [Math]::Sqrt($dx * $dx + $dy * $dy)
+    $yaw = [Math]::Atan2($dy, $dx) * 180 / [Math]::PI
+    $dur = [Math]::Round($len / $Snelheid, 1)
+    $cmds += ('ew.After {0} ew.WalkTest {1} {2} 900 {3:0.0} {4} s{5}' -f $t, $a[0], $a[1], $yaw, $dur, $i)
+    $stukken += [pscustomobject]@{ Nr = $i; Lengte = $len; Duur = $dur }
+    $t += $dur + 3
+}
+$cmds += "ew.After $([int]$t + 3) quit"
+$argList = @("`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+             "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
+Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList $argList | Out-Null
+
+$fout = 0; $totaal = 0.0; $tijd = 0.0
+foreach ($s in $stukken) {
+    $m = Select-String -Path $Log -Pattern "WalkTest s$($s.Nr): (-?\d+) cm rechtuit .* eind X=(-?[\d.]+) Y=(-?[\d.]+) Z=(-?[\d.]+)" | Select-Object -First 1
+    if (-not $m) { $fout++; Write-Host ("FOUT stuk {0}: geen meting" -f $s.Nr); continue }
+    $along = [double]$m.Matches[0].Groups[1].Value; $z = [double]$m.Matches[0].Groups[4].Value
+    $deel = $along / $s.Lengte; $nat = $z -lt 150    # z = midden van de capsule (~90 cm boven de voeten); zwemmen ~ waterspiegel 50
+    $ok = ($deel -ge 0.9) -and -not $nat
+    if (-not $ok) { $fout++ }
+    $totaal += $s.Lengte; $tijd += $s.Duur
+    Write-Host ("{0} stuk {1,2}: {2,5:0} m, gelopen {3,4:0} % in {4,4:0.0} s, eind z {5,4:0} cm{6}" -f $(if ($ok) { 'OK  ' } else { 'FOUT' }),
+        $s.Nr, ($s.Lengte / 100), ($deel * 100), $s.Duur, $z, $(if ($nat) { '  (IN HET WATER)' } else { '' }))
+}
+Write-Host ("Looptest HQ01 {0}: {1:0} m, ~{2:0.0} min lopen; {3}. Log: {4}" -f $(if ($Terug) { 'terug' } else { 'heen' }),
+    ($totaal / 100), ($tijd / 60), $(if ($fout) { "$fout FOUT" } else { 'GEHAALD' }), $Log)
+exit [int]($fout -gt 0)

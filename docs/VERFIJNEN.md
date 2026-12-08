@@ -6,6 +6,12 @@ kiezen van een order; open punten van een order die AF ging door de stopregel ko
 (`werkwijze/WERKWIJZE.md` §4). Zoeken met grep; niet helemaal lezen bij het opstarten.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **M** *(2026-12-08, order 002)* **`ew.TestRoute` beweegt de speler headless (-nullrhi) niet:** 0 cm in 4 s, VAST
+      bij punt 1, ook vanaf de spawnplek; `ew.WalkTest` (FTSTicker) loopt wel 4,5 m/s. Verschil: TestRoute stuurt via een
+      wereldtimer van 0,01 s. Uitzoeken (timer vs. ticker, input per frame) en dan `Test-Route-HQ01.ps1` op TestRoute
+      zetten (één doorlopende wandeling i.p.v. losse stukken).
+- [ ] **L** *(2026-12-08, order 002)* **Testscripts met ExecCmds en getallen:** een Nederlandse PowerShell schrijft een
+      decimale komma, die ExecCmds als scheiding leest. Bij nieuwe scripts InvariantCulture zetten (zoals Test-Route-HQ01).
 - [ ] **H** *(2026-12-08, order 002)* **`setup_landscape_material.py` verwijdert `M_Landscape_Hattem` vóór het opnieuw
       maken:** crasht het daarna (gebeurde 2x, GPU), dan is het landschap grijs tot herstel uit de back-up. Eerst onder
       een tijdelijke naam bouwen, dan vervangen. Ook: landschapsgras opnieuw laten berekenen na een nieuw masker (veerpad).
