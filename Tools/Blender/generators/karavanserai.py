@@ -493,7 +493,7 @@ def pleisterplek(a, x0, side, yc, zc, r0, sx, sz, dik, rnd, disp):
     naar 0 en zakt aan de rand 4 mm in de muur weg. Buitenste ring in MI_K_Leem (zelfde wereldtextuur als de muur:
     alleen reliëf), kern in MI_K_Pleister (kleurgrens ligt waar de plek al ~5 mm dik is). disp(y, z) = golving muur."""
     RHO = (0.0, 0.3, 0.55, 0.72, 0.84, 0.93, 1.0)
-    NA = 40
+    NA = 72   # v18d: fijner rond (was 40), voor de rafelige kleurgrens
     fase = [rnd.uniform(0, 6.3) for _ in range(4)]
     sd = rnd.randint(0, 999)
     pts = {}
@@ -512,13 +512,20 @@ def pleisterplek(a, x0, side, yc, zc, r0, sx, sz, dik, rnd, disp):
         f = bm.faces.new(vs if side > 0 else vs[::-1])
         f.normal_update()
 
+    # v18d (regisseur v17 M7: "oranje ronde vlekken als stickers"): kleurgrens kern/rand rafelig: per segment springt de
+    # grens tussen ring 2 en 5 (rho 0,55-0,93), met grove golf + fijne sprongen (afgebrokkelde pleisterrand)
+    grens, rg = [], random.Random(sd)   # eigen rng: de rest van de muur (plekken, keien) blijft gelijk
+    for k in range(NA):
+        t = 2 * math.pi * k / NA
+        g = 3.4 + 0.9 * nz(math.cos(t) * 2.2, math.sin(t) * 2.2, sd + 7) + 0.9 * (rg.random() - 0.5) * 2
+        grens.append(max(2, min(5, int(round(g)))))
     for i in range(len(RHO) - 1):
         for k in range(NA):
             j = (k + 1) % NA
             if i == 0:
                 face(kern, (pts[0, 0], pts[1, k], pts[1, j]))
             else:
-                face(rand if RHO[i] >= 0.72 else kern, (pts[i, k], pts[i + 1, k], pts[i + 1, j], pts[i, j]))
+                face(rand if i >= grens[k] else kern, (pts[i, k], pts[i + 1, k], pts[i + 1, j], pts[i, j]))
     for bm in (kern, rand):
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     # vlakken kijken naar +X bij side > 0: (y, z) tegen de klok in vanaf +X gezien

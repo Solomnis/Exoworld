@@ -4,6 +4,17 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-12-08 — Werklijst, muren v18d (verwering)
+- Afspraak met de gebruiker: werklijst bovenaan STATUS, één punt tegelijk (▶ NU); kerk-hints 1 en 4 na muren v18,
+  hints 3/6 → blok 4 (4.4), hint 5 + questkoppeling → blok 5 (5.5).
+- **Muren v18d:** regensporen waren sinds v07 bijna onzichtbaar omdat `ObjectPositionWS` het midden van de bounds is (niet
+  het draaipunt); nu vanaf `ActorPositionWS`. Kroonwas, spatzone, geen sporen binnen, rafelige pleisterplekken.
+- Geleerd: (1) een masker eerst als kleur tonen (debugbeeld spat/kroon/spoor) — drie gokrondes (ruis, max(), Lumen)
+  waren mis; (2) ObjectBounds gaf in de Custom-node onbruikbare waarden, ActorPosition + ObjectPosition wel;
+  (3) een instantie-override (Strepen 0 voor een test) blijft staan na het opnieuw maken van M_EW_Muur: altijd terugzetten;
+  (4) commentaar na een dict-regel slokt de rest van de regel op (KeyError MI_K_Rollaag).
+- Unreal headless: `UnrealEditor-Cmd ... -run=pythonscript -script=<windows-pad>` (POSIX-pad laadt niet).
+
 ## 2026-12-07 — Lichtstudie karavaanland v06-v13: af
 - Elf beoordelingen door de regisseur; v13 af (9×2/11, 29 munten). Per ronde de grootste zwakte, vaste fotoset van 20
   opnames, metingen met `meet4.sh`, perf per versie (89-92 fps).

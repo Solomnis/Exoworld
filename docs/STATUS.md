@@ -10,14 +10,15 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 Regel: alleen het punt met **▶ NU** wordt gedaan. Wat onderweg opvalt, komt als nieuw punt op deze lijst of in de roadmap,
 niet "even tussendoor". Een punt is af als het getest is, afgevinkt, gecommit en gepusht; dan schuift ▶ NU één punt op.
 
-1. [ ] **▶ NU** Muren v18 punt 4: verwering (uitgespoelde voet en hoeken, regensporen onder de kroon, rafelige pleisterplekken)
-2. [ ] Muren v18 punt 5: kantelen in Rayen-vorm + figuur tegen de buitenmuur
+1. [x] Muren v18 punt 4: verwering *(klaar 2026-12-08, v18d: regensporen stonden sinds v07 ~3 m te hoog, nu goed; kroonwas, spatzone, rafelige pleisterplekken)* — (uitgespoelde voet en hoeken, regensporen onder de kroon, rafelige pleisterplekken)
+2. [ ] **▶ NU** Muren v18 punt 5: kantelen in Rayen-vorm + figuur tegen de buitenmuur
 3. [ ] Muren v18 restpunten v18c: torenplint = kleur muurplint, keien minder als stippen verdeeld
 4. [ ] Muren v18: oordeel regisseur (+ status, logboek)
 5. [ ] Kerk-hint 1: versleten klokkentouw + zin koster
 6. [ ] Kerk-hint 4: zonnestreep naast pijler + zin koster
 7. [ ] Paarden v19: open lijst (`docs/lookdev/paard_versies/README.md`)
 8. [ ] Bewoners v15: open lijst (bewoners-README)
+9. [ ] Badhuis: vormen zoals de serai (uitgesleten hoeken, reliëf op de muren; regisseur v17 M7 "hoek extra cam 1 mesrecht"). Toegevoegd 2026-12-08 tijdens punt 1
 
 ## Nieuw 2026-12-08 — muren v17 (oordeel) en v18 (bezig)
 - **Muren v17** bij de regisseur: niet af, 3× een 2 / 9× een 1 / geen 0 (v16: 2× een 2). `docs/moodboards/muren/OORDEEL_v17.md`.

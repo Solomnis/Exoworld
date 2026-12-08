@@ -29,14 +29,16 @@ MI = {"MI_K_Leem": ("MI_Leem", 2.5, 1.25),   # muren v18 (v18a 1,8/1,6: korrel j
 # tint vast (zelfde als setup_karavaan_materials.py): het opnieuw maken van M_EW_Muur wist de eigen waarden van de
 # instanties (muren v03: tint werd 0 en de muren grijs/zwart)
 VERZ = {"MI_K_Leem": 0.12,   # lichtstudie v04c5 (v04c4 0,18, was 0,24; v04 0,27): poortleem verz. 0,44 > refs 0,28-0,38
-        "MI_K_Pleister": 0.34, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,
+        "MI_K_Pleister": 0.20, "MI_K_Rollaag": 0.55, "MI_K_Baksteen": 0.5,   # muren v18d: pleister 0,34 -> 0,20 (regisseur v17 M7: "oranje ronde vlekken als stickers")
         "MI_K_Kalksteen": 0.22, "MI_K_LeemBinnen": 0.18}   # licht v13c (v13b 0,21: verz. 08/15 0,54-0,56) (oordeel v12: x1,15 te veel); v12e 0,18 (v12c 0,15: cam 06 0,97; v12b 0,22: cam 08 1,85; v10-v11 0,26)   # v09/v10: voet grijs-beige (#10), warm genoeg om bij de muur te passen
 TINT = {"MI_K_Leem": (2.22, 2.12, 1.94),   # muren v17-proef x1,2 lichter: auto-belichting maakte het weer donker en cam 06 schaduw R/B 0,89; terug. lichtstudie v04c4 (v04c 2,26/2,12/1,86; was 2,30/2,12/1,78 uit muren v09): poortleem verz. 0,41 > 0,38
          "MI_K_Kalksteen": (0.92, 0.88, 0.80),   # muren v17 (open v16: keien grijswit -> grijs-beige, donkerder; was 1,15/1,03/0,88, verz. 0,35)
          "MI_K_Baksteen": (1.65, 1.32, 1.00),   # v14: poortkader/pijler bleek; v10: voet bijna de tint van de muur
-        "MI_K_Pleister": (2.40, 2.20, 1.82), "MI_K_Rollaag": (1.35, 1.02, 0.76),
+        "MI_K_Pleister": (2.36, 2.24, 2.00), "MI_K_Rollaag": (1.35, 1.02, 0.76),   # v18d: pleister dichter bij de leem (was 2,40/2,20/1,82)
         "MI_K_LeemBinnen": (2.70, 2.63, 2.30)}   # v13c: x1,18 en geler (v13b 2,62/2,53/2,22: kamer 08 0,54, tint 14 24)   # licht v12: x1,15 lichter (kamer 08 0,52 < 0,55; v10-v11 2,30/2,18/1,88)   # lichtstudie v10 (oordeel v09: pleister te rood): leemkleur, iets lichter   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
+# muren v18d: binnenwanden van de kamers liggen onder het dak: geen regensporen, kroonwas of spatzone
+STREPEN = {"MI_K_LeemBinnen": 0.0}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -84,17 +86,39 @@ VLEK = (
     " float rl = frac(sin(ci * 37.719 + 2.9) * 43758.5453);"
     " float breed = 0.06 + 0.18 * rw;"
     " float lijn = saturate(1.0 - abs(cf - 0.5) / breed); lijn = lijn * lijn * (3.0 - 2.0 * lijn);"
-    " float hz = P.z - O.z; float top = 590.0;"
+    " float hz = P.z - B.z; float top = max(2.0 * (O.z - B.z) - 68.0, 250.0);"
+    # v18d: ObjectPositionWS is het MIDDEN van de bounds, niet het draaipunt (Serai_Muur_W0: draaipunt 4400, midden
+    # 4723,7): hz liep vanaf halve hoogte, dus de regensporen (top 590) begonnen boven de muur en waren "bijna
+    # onzichtbaar" (regisseur v17). Nu hz vanaf het draaipunt (ActorPositionWS = voet, in B) en de dakrand per object:
+    # bovenkant mesh = 2 x (midden - voet) + 12 cm (voet ligt 12 cm in de grond), dakrand 80 cm lager (muur ~591,
+    # toren ~833, poort ~931). ObjectBounds gaf in de shader onbruikbare waarden.
     " float lang = 150.0 + 400.0 * rl;"
     " float af = saturate(1.0 - (top - hz) / lang) * saturate((top + 30.0 - hz) / 30.0);"
     " float streep = lijn * af * step(0.45, rh) * (0.6 + 0.4 * rh) * W;"   # v18: meer en sterker (regisseur v17 M7)
+    # muren v18d (regisseur v17 M7 "verwering zichtbaar"): (1) kroonwas: direct onder de afdekrand een donkere,
+    # vochtige strook (regen spat en loopt af) met een rafelige onderrand; (2) uitgespoelde voet: spatzone tot
+    # ~0,5 m met een golvende bovenrand, donkerder en iets grauwer. Beide alleen op verticale vlakken.
+    # v18d2: de rand was een regelmatige zaagtand (sinussen) en de band hard: nu 1D-waardenruis op twee schalen en een
+    # zachte overgang (~70 cm), sterkste direct onder de rand. v18d4: met de sporen vermenigvuldigen, niet max()
+    # (max gaf per spoorcel van 41 cm een driehoek onder de strook: regelmatige zaagtand)
+    " float q1 = uu / 160.0; float q2 = uu / 55.0;"   # v18d3: fijne ruis (13 cm, 30 cm uitslag) gaf tanden
+    " float n1 = lerp(frac(sin(floor(q1) * 91.7) * 43758.5), frac(sin((floor(q1) + 1.0) * 91.7) * 43758.5), smoothstep(0.0, 1.0, frac(q1)));"
+    " float n2 = lerp(frac(sin(floor(q2) * 57.3) * 43758.5), frac(sin((floor(q2) + 1.0) * 57.3) * 43758.5), smoothstep(0.0, 1.0, frac(q2)));"
+    " float kd = 30.0 + 70.0 * n1 + 12.0 * n2;"
+    " float kroon = smoothstep(top - 60.0 - kd, top + 10.0, hz) * saturate((top + 30.0 - hz) / 30.0) * W;"
+    " float vh = 28.0 + 26.0 * (0.5 + 0.5 * sin(uu / 31.0 + 2.0 * sin(uu / 13.0)));"
+    " float spat = saturate((vh - hz) / 18.0) * saturate((hz + 15.0) / 10.0) * W;"
+    " float vert = saturate(1.0 - abs(normalize(N).z) * 1.6);"
+    " streep = (1.0 - (1.0 - streep) * (1.0 - 0.45 * kroon)) * vert; spat *= vert;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het
     # verschil tussen de normal map en de vlakke normaal -> reliëf zichtbaar los van het licht, ook in de schaduw
     " float holte = saturate(dot(normalize(D), normalize(N)));"
     " float cav = lerp(1.0 - 0.30 * H, 1.0, pow(holte, 6.0));"
-    " return C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.55 * streep) * ao * cav;")
+    " float3 r = C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.62 * streep) * ao * cav;"   # v18d: 0,55 -> 0,62 (0,75 las van dichtbij als scheuren)
+    " float rl2 = dot(r, float3(0.3, 0.59, 0.11)); r = lerp(r, float3(rl2, rl2, rl2) * float3(1.0, 0.97, 0.93), 0.35 * spat);"
+    " return r * (1.0 - 0.28 * spat);")
 
 
 def log(m):
@@ -167,7 +191,9 @@ def maak_materiaal():
     zp = e(m, unreal.MaterialExpressionScalarParameter, -1400, 1400)
     zp.set_editor_property("parameter_name", "Verzadiging")
     zp.set_editor_property("default_value", 1.0)
-    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H", "Z"), f3, -600, -300)
+    vlek = custom(m, VLEK, ("C", "T", "P", "V", "A", "O", "W", "D", "N", "H", "Z", "B"), f3, -600, -300)
+    ob = e(m, unreal.MaterialExpressionActorPositionWS, -1600, 750)       # v18d: draaipunt = voet van het object
+    mel.connect_material_expressions(ob, "", vlek, "B")
     mel.connect_material_expressions(zp, "", vlek, "Z")
     mel.connect_material_expressions(norm, "", vlek, "D")
     mel.connect_material_expressions(vn, "", vlek, "N")
@@ -229,6 +255,7 @@ def main():
             mel.set_material_instance_scalar_parameter_value(mi, "TegelMaat", maat)
             mel.set_material_instance_scalar_parameter_value(mi, "NormaalSterkte", sterkte)
             mel.set_material_instance_scalar_parameter_value(mi, "Verzadiging", VERZ.get(name, 1.0))
+            mel.set_material_instance_scalar_parameter_value(mi, "Strepen", STREPEN.get(name, 1.0))
             log(f"{name}: M_EW_Muur, texturen {[t.get_name() if t else None for t in waarden.values()]}, maat {maat} m")
         mel.update_material_instance(mi)
         eal.save_loaded_asset(mi, only_if_is_dirty=False)
