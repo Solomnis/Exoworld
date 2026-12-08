@@ -80,6 +80,14 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEWFeelingsNeedFilledTest, "Exoworld.Feelings.N
 bool FEWFeelingsNeedFilledTest::RunTest(const FString& Parameters)
 {
 	UEWFeelingsComponent* F = MakeFeelings();
+	// Sinds 2026-11-26 (brood en stuivers) eet een NPC alleen met brood of geld; standaard 2 broden + 6 stuivers = 8
+	// maaltijden. Deze test gaat over dopamine tegen need, niet over geld: genoeg brood voor 30 maaltijden.
+	// (Verhongeren zonder brood en zonder geld is bedoeld gedrag; test faalde sinds 2026-11-26, gevonden 2026-12-08.)
+	{
+		FEWFeelingsState S = F->GetState();
+		S.Bread = 30;
+		F->SetState(S);
+	}
 	double Now = 1000.0;
 	for (int32 Day = 0; Day < 10; ++Day)
 	{
