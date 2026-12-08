@@ -39,3 +39,12 @@ Licentie CC0 (https://polyhaven.com/license), geen naamsvermelding verplicht. Au
 | Zand | sand_01 |
 | Bosgrond | forrest_ground_01 |
 | Pad | brown_mud_dry |
+
+## Basismodellen (Sketchfab / Fab)
+
+Gedownload als basis om om te bouwen tot eigen assets (`docs/werkwijze/MODELLEN_ALS_BASIS.md`). Bestanden staan niet
+in git (`Art/Reference/Basis/`). Naamsvermelding (CC BY) komt in de aftiteling.
+
+| Model | Maker | Licentie | Bron | Map | Gebruikt voor |
+|---|---|---|---|---|---|
+| Church Bell (PBR) | tylukex | CC Attribution | https://sketchfab.com/3d-models/church-bell-pbr-da3aadf646234afb81ca503b1cc840de | `Art/Reference/Basis/Sketchfab/Church_Bell_PBR_da3aadf6` | Test van de werkwijze (2026-12-08); basis voor een klok in de kerktoren (nog niet gepland) |
