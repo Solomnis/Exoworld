@@ -163,3 +163,8 @@ tegen de buitenmuur; (6) kleur samen met de lichtstudie, badhuis 10.30/16.00 ter
 als dunne donkere draden in een vast ritme (M3/M7), keienvoet van de muur bijna weg (M4). Volgorde v19: (1) regensporen als
 brede zachte banen in groepjes, (2) voet terug als breuksteen (~de helft steen), (3) hoogte ~8 m of bron voor ~6,5 m + foto
 muurdikte, (4) krimpscheurtjes/stro/rijen/stippelraster, (5) kleur en schaduwkant met de lichtstudie.
+
+**v19a** (regisseur v18 punt 1, regensporen): sporen opnieuw in `M_EW_Muur` (VLEK): groepjes via grove ruis langs de
+muur (~3,2 m, ~60 % leeg), cel 70 cm met brede zachte gauss-banen (10-40 cm), ~1/4 licht (kalkwas); baksteen en
+rollaag in baksteenmodus (Strepen 2,8 = alleen lichte was); kroonwas los van de sporen. Geen draden of "kam" meer
+(extra cam 9, cam 1). `v19a.jpg`, `v19a_extra.jpg`.

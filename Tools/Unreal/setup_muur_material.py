@@ -38,7 +38,8 @@ TINT = {"MI_K_Leem": (2.22, 2.12, 1.94),   # muren v17-proef x1,2 lichter: auto-
         "MI_K_LeemBinnen": (2.70, 2.63, 2.30)}   # v13c: x1,18 en geler (v13b 2,62/2,53/2,22: kamer 08 0,54, tint 14 24)   # licht v12: x1,15 lichter (kamer 08 0,52 < 0,55; v10-v11 2,30/2,18/1,88)   # lichtstudie v10 (oordeel v09: pleister te rood): leemkleur, iets lichter   # v09: baksteen bleek geel-roze (#8, #9)
 # muren v07: baksteen roder (regisseur: "baksteen bijna niet te zien"), pleisterplekken lichter = nieuwer (eigen tint)
 # muren v18d: binnenwanden van de kamers liggen onder het dak: geen regensporen, kroonwas of spatzone
-STREPEN = {"MI_K_LeemBinnen": 0.0}
+STREPEN = {"MI_K_LeemBinnen": 0.0,
+           "MI_K_Baksteen": 2.8, "MI_K_Rollaag": 2.8}   # muren v19: >= 2 = baksteen, alleen lichte was (gewicht - 2)
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -81,11 +82,19 @@ VLEK = (
     # als harde balken. Nu smalle, slingerende regensporen (5-20 cm), schaars, vanaf net onder de dakrand naar beneden
     # uitlopend (1,5-5,5 m lang); per spoor eigen breedte, lengte en sterkte.
     " float uu = (P.x + P.y) + 7.0 * sin(P.z / 63.0 + (P.x - P.y) * 0.011) + 2.5 * sin(P.z / 19.0 + P.x * 0.03);"
-    " float ci = floor(uu / 41.0); float cf = frac(uu / 41.0);"
+    # muren v19 (regisseur v18 M7/M3: dunne, even dikke draden in een vast ritme = "kam", ook zwart over baksteen):
+    # (1) groepjes: grove ruis langs de muur (~3,2 m) laat ~60 % leeg; (2) brede zachte banen (cel 70 cm, 10-40 cm
+    # breed, gauss-rand); (3) ~1/4 licht (kalkwas) i.p.v. donker; (4) Strepen >= 2 = baksteenmodus: alleen lichte, vale
+    # was (gewicht Strepen - 2). Kroonwas los van de sporen.
+    " float bm = step(1.5, W); float Ww = W - 2.0 * bm;"
+    " float gq = uu / 320.0; float g = lerp(frac(sin(floor(gq) * 45.13) * 43758.5), frac(sin((floor(gq) + 1.0) * 45.13) * 43758.5), smoothstep(0.0, 1.0, frac(gq)));"
+    " float groep = smoothstep(0.52, 0.72, g);"
+    " float ci = floor(uu / 70.0); float cf = frac(uu / 70.0);"
     " float rh = frac(sin(ci * 12.9898 + 1.7) * 43758.5453); float rw = frac(sin(ci * 78.233 + 0.3) * 43758.5453);"
     " float rl = frac(sin(ci * 37.719 + 2.9) * 43758.5453);"
-    " float breed = 0.06 + 0.18 * rw;"
-    " float lijn = saturate(1.0 - abs(cf - 0.5) / breed); lijn = lijn * lijn * (3.0 - 2.0 * lijn);"
+    " float breed = 0.07 + 0.22 * rw;"
+    " float dd = (cf - 0.5 - 0.15 * (rh - 0.5)) / breed; float lijn = exp(-2.0 * dd * dd);"
+    " float licht = max(step(0.74, rh), bm);"
     " float hz = P.z - B.z; float top = max(2.0 * (O.z - B.z) - 68.0, 250.0);"
     # v18d: ObjectPositionWS is het MIDDEN van de bounds, niet het draaipunt (Serai_Muur_W0: draaipunt 4400, midden
     # 4723,7): hz liep vanaf halve hoogte, dus de regensporen (top 590) begonnen boven de muur en waren "bijna
@@ -94,7 +103,7 @@ VLEK = (
     # toren ~833, poort ~931). ObjectBounds gaf in de shader onbruikbare waarden.
     " float lang = 150.0 + 400.0 * rl;"
     " float af = saturate(1.0 - (top - hz) / lang) * saturate((top + 30.0 - hz) / 30.0);"
-    " float streep = lijn * af * step(0.45, rh) * (0.6 + 0.4 * rh) * W;"   # v18: meer en sterker (regisseur v17 M7)
+    " float streep = lijn * af * groep * step(0.2, rh) * (0.55 + 0.45 * rl) * Ww;"
     # muren v18d (regisseur v17 M7 "verwering zichtbaar"): (1) kroonwas: direct onder de afdekrand een donkere,
     # vochtige strook (regen spat en loopt af) met een rafelige onderrand; (2) uitgespoelde voet: spatzone tot
     # ~0,5 m met een golvende bovenrand, donkerder en iets grauwer. Beide alleen op verticale vlakken.
@@ -105,18 +114,19 @@ VLEK = (
     " float n1 = lerp(frac(sin(floor(q1) * 91.7) * 43758.5), frac(sin((floor(q1) + 1.0) * 91.7) * 43758.5), smoothstep(0.0, 1.0, frac(q1)));"
     " float n2 = lerp(frac(sin(floor(q2) * 57.3) * 43758.5), frac(sin((floor(q2) + 1.0) * 57.3) * 43758.5), smoothstep(0.0, 1.0, frac(q2)));"
     " float kd = 30.0 + 70.0 * n1 + 12.0 * n2;"
-    " float kroon = smoothstep(top - 60.0 - kd, top + 10.0, hz) * saturate((top + 30.0 - hz) / 30.0) * W;"
+    " float kroon = smoothstep(top - 60.0 - kd, top + 10.0, hz) * saturate((top + 30.0 - hz) / 30.0) * Ww;"
     " float vh = 28.0 + 26.0 * (0.5 + 0.5 * sin(uu / 31.0 + 2.0 * sin(uu / 13.0)));"
-    " float spat = saturate((vh - hz) / 18.0) * saturate((hz + 15.0) / 10.0) * W;"
+    " float spat = saturate((vh - hz) / 18.0) * saturate((hz + 15.0) / 10.0) * Ww;"
     " float vert = saturate(1.0 - abs(normalize(N).z) * 1.6);"
-    " streep = (1.0 - (1.0 - streep) * (1.0 - 0.45 * kroon)) * vert; spat *= vert;"
+    " streep *= vert; kroon *= vert; spat *= vert;"
     # muren v05: holtes (AO uit de textuur) ook in de kleur, anders is een muur in de schaduw vlak (badhuis, speeltest)
     " float ao = lerp(1.0, saturate(A), 0.85);"
     # muren v08 (regisseur v07: schaduwmuur "vlakke bruine plaat", licht testen hielp niet): holte-donkering uit het
     # verschil tussen de normal map en de vlakke normaal -> reliëf zichtbaar los van het licht, ook in de schaduw
     " float holte = saturate(dot(normalize(D), normalize(N)));"
     " float cav = lerp(1.0 - 0.30 * H, 1.0, pow(holte, 6.0));"
-    " float3 r = C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * (1.0 - 0.62 * streep) * ao * cav;"   # v18d: 0,55 -> 0,62 (0,75 las van dichtbij als scheuren)
+    " float sd = 1.0 - 0.42 * streep * (1.0 - licht); float sl = 1.0 + 0.18 * streep * licht;"
+    " float3 r = C * T * eigen * (0.88 + 0.24 * a) * (1.0 - 0.32 * vuil) * sd * sl * (1.0 - 0.28 * kroon) * ao * cav;"
     " float rl2 = dot(r, float3(0.3, 0.59, 0.11)); r = lerp(r, float3(rl2, rl2, rl2) * float3(1.0, 0.97, 0.93), 0.35 * spat);"
     " return r * (1.0 - 0.28 * spat);")
 
