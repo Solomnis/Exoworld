@@ -48,3 +48,12 @@ in git (`Art/Reference/Basis/`). Naamsvermelding (CC BY) komt in de aftiteling.
 | Model | Maker | Licentie | Bron | Map | Gebruikt voor |
 |---|---|---|---|---|---|
 | Church Bell (PBR) | tylukex | CC Attribution | https://sketchfab.com/3d-models/church-bell-pbr-da3aadf646234afb81ca503b1cc840de | `Art/Reference/Basis/Sketchfab/Church_Bell_PBR_da3aadf6` | Test van de werkwijze (2026-12-08); basis voor een klok in de kerktoren (nog niet gepland) |
+
+## Geluiden (Freesound)
+
+Gedownload als basis voor eigen geluid (bewerken, mengen, inkorten). Bestanden staan niet in git
+(`Art/Reference/Geluid/`). Naamsvermelding (CC BY) komt in de aftiteling.
+
+| Geluid | Maker | Licentie | Bron | Map | Gebruikt voor |
+|---|---|---|---|---|---|
+| Church Bells | tripjazz | CC0 | https://freesound.org/people/tripjazz/sounds/509104/ | `Art/Reference/Geluid/Freesound/509104_Church_Bells` | Test van de werkwijze (2026-12-08); mogelijk klok van de Klearstkerk |
