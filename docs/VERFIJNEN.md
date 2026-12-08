@@ -6,6 +6,13 @@ kiezen van een order; open punten van een order die AF ging door de stopregel ko
 (`werkwijze/WERKWIJZE.md` §4). Zoeken met grep; niet helemaal lezen bij het opstarten.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **H** *(2026-12-08, order 002)* **Landschapsgras in het spel volgt het masker niet meer:** op het veerpad (4 m breed,
+      masker A ~200 = geen gras) staan riet en onkruid op **exact dezelfde plekken** vóór en na (1) grass maps opnieuw
+      bouwen + opslaan (`Tools/Unreal/rebuild_grass_hattem.py`, 21 proxies) en (2) masker opnieuw ingelezen; de
+      grondtextuur verandert wel. `grass.FlushCache` in `-game`: al het gras weg, komt niet terug (ook niet na 30 s of
+      `grass.Enable 0/1`). Uitzoeken: waar haalt het spel de grasinstanties vandaan (opgeslagen GrassData in andere
+      proxies/HLOD, DDC, runtime grass map generation-cvar)? Foto's `docs/orders/002/v09_pad*_*.jpg`. Vroeger
+      (2026-11-16, Dijkpoort) hielp FlushCache wel.
 - [ ] **M** *(2026-12-08, order 002)* **`ew.TestRoute` beweegt de speler headless (-nullrhi) niet:** 0 cm in 4 s, VAST
       bij punt 1, ook vanaf de spawnplek; `ew.WalkTest` (FTSTicker) loopt wel 4,5 m/s. Verschil: TestRoute stuurt via een
       wereldtimer van 0,01 s. Uitzoeken (timer vs. ticker, input per frame) en dan `Test-Route-HQ01.ps1` op TestRoute
