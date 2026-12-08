@@ -652,6 +652,46 @@
      "text": "Droogte, daar ben ik bang voor. Niet voor rovers. Rovers gaan weer weg, droogte niet."
     }
    ]
+  },
+  "Berend_Veer": {
+   "name": "Berend",
+   "action": "Praten",
+   "greet_radius_m": 8,
+   "greet_cooldown_s": 90,
+   "greet": [
+    {
+     "text": "Daar ben je. Je riem kraakt. Kom eens hier.",
+     "if_fact": "HQ01.Gestart",
+     "if_value": 0,
+     "set_fact": "HQ01.Gestart"
+    },
+    {
+     "text": "Vóór het donker, jongen.",
+     "if_fact": "HQ01.Touw",
+     "if_value": 0
+    }
+   ],
+   "talk": [
+    {
+     "text": "Dit touw houdt nog één overtocht. Misschien twee, als jij niet meegaat. Haal nieuw touw op de markt, vóór het donker. Daarna praten wij over het veer.",
+     "if_fact": "HQ01.BerendGesproken",
+     "if_value": 0,
+     "set_fact": "HQ01.BerendGesproken"
+    },
+    {
+     "text": "De markt is binnen de Dijkpoort. Gerlach wil zijn weggeld, of een goede reden.",
+     "if_fact": "HQ01.Touw",
+     "if_value": 0
+    },
+    {
+     "text": "Goed touw. Leg het in de schuit, dan steken wij over.",
+     "if_fact": "HQ01.Overgestoken",
+     "if_value": 0
+    },
+    {
+     "text": "De Ielse is rustig vandaag. Te rustig."
+    }
+   ]
   }
  },
  "readables": {
