@@ -5,9 +5,10 @@
   Elk stuk begint op zijn eigen beginpunt (teleport), dus een fout in één stuk verbergt de rest niet.
   Waarom geen ew.TestRoute: die bewoog de speler headless niet (2026-12-08, 0 cm in 4 s; WalkTest wel 18 m) -> verfijnpunt.
   Punten: VEERPAD_HQ01 uit Tools/Terrain/build_hattem_landmask.py (RD -> UE: x=(rd_x-201330)*100, y=(498760-rd_y)*100).
-  Gebruik: .\Test-Route-HQ01.ps1 [-Terug]
+  Gebruik: .\Test-Route-HQ01.ps1 [-Terug] [-Exe <verpakte ExoWorld.exe>]   (stad en botsing alleen betrouwbaar met -Exe:
+  ongekookt -game bouwt meshes bij het laden, dan staat de stad er nog niet en loop je door huizen, VERFIJNEN 2026-12-09)
 #>
-param([switch]$Terug)
+param([switch]$Terug, [string]$Exe = '')
 $ErrorActionPreference = 'Stop'
 [System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture   # decimaalpunt: een komma splitst ExecCmds
 $Repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
@@ -19,8 +20,12 @@ $Snelheid = 450.0     # cm/s, gemeten looppas (WalkTest 2026-12-08: 427-457)
 $rd = @(@(201750, 499325), @(201740, 499260), @(201710, 499220), @(201680, 499155), @(201650, 499125), @(201590, 499155),
         @(201520, 499140), @(201485, 499080), @(201450, 498990), @(201382, 498930))
 $pts = @($rd | ForEach-Object { , @((($_[0] - 201330) * 100.0), ((498760 - $_[1]) * 100.0)) })
-$pts += , @(5140.0, -13400.0)    # door de Dijkpoort
-$pts += , @(4190.0, 880.0)       # markt
+# binnen de muren langs de straat naar de klantkant van de touwslagerskraam (Tools/Scripts/route_hq01_straten.py; de oude
+# rechte lijn poort -> markt liep in de weekbuild tegen een huis, 2026-12-09)
+$pts += , @(5140.0, -13400.0)    # buiten de Dijkpoort
+$pts += , @(5100.0, -10200.0)    # net binnen de poort
+$pts += , @(5125.0, -4625.0)
+$pts += , @(5725.0, -1875.0)     # touwslager
 if ($Terug) { [array]::Reverse($pts) }
 
 $t = 12.0; $cmds = @("ew.Fact TolBetaald_Dijkpoort 2", "ew.After 10 ew.Fact HQ01.BerendGesproken 1"); $stukken = @()
@@ -34,9 +39,14 @@ for ($i = 0; $i -lt $pts.Count - 1; $i++) {
     $t += $dur + 3
 }
 $cmds += "ew.After $([int]$t + 3) quit"
-$argList = @("`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
-             "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
-Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList $argList | Out-Null
+if ($Exe) {
+    $argList = @($Kaart, '-windowed', '-ResX=1280', '-ResY=720', '-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
+    Start-Process -Wait -FilePath $Exe -ArgumentList $argList | Out-Null
+} else {
+    $argList = @("`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+                 "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
+    Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList $argList | Out-Null
+}
 
 $fout = 0; $totaal = 0.0; $tijd = 0.0
 foreach ($s in $stukken) {
