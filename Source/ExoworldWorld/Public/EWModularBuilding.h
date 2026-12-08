@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Engine/StreamableManager.h"
 #include "EWModularBuilding.generated.h"
 
 class UInstancedStaticMeshComponent;
@@ -53,6 +54,11 @@ public:
 
 private:
 	void ClearBuilt();
+	/** In het spel: meshes asynchroon laden en daarna bouwen (zie de .cpp, order 002 2026-12-09). */
+	void RequestBuild();
+	void ApplyDoorCollision();
+
+	TSharedPtr<FStreamableHandle> LoadHandle;
 
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UInstancedStaticMeshComponent>> Built;

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Engine/StreamableManager.h"
 #include "EWScatterCell.generated.h"
 
 class UTransformProviderData;
@@ -78,6 +79,11 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 private:
+	/** In het spel: meshes en windprovider asynchroon laden en daarna bouwen (zie de .cpp, order 002 2026-12-09). */
+	void RequestBuild();
+
+	TSharedPtr<FStreamableHandle> LoadHandle;
+
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UPrimitiveComponent>> Built;
 };

@@ -4,6 +4,7 @@
 #include "Animation/TransformProviderData.h"
 #include "Components/InstancedSkinnedMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Engine/AssetManager.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -37,8 +38,38 @@ void AEWScatterCell::BeginPlay()
 	Super::BeginPlay();
 	if (Built.Num() == 0)
 	{
-		Rebuild();
+		RequestBuild();
 	}
+}
+
+// Order 002 (2026-12-09): zelfde reden als AEWModularBuilding::RequestBuild: geen LoadSynchronous tijdens het streamen.
+void AEWScatterCell::RequestBuild()
+{
+	TArray<FSoftObjectPath> Missing;
+	for (const FEWScatterBatch& Batch : Batches)
+	{
+		if (!Batch.Mesh.IsNull() && !Batch.Mesh.Get())
+		{
+			Missing.AddUnique(Batch.Mesh.ToSoftObjectPath());
+		}
+	}
+	if (!WindProvider.IsNull() && !WindProvider.Get())
+	{
+		Missing.AddUnique(WindProvider.ToSoftObjectPath());
+	}
+	else if (WindProvider.IsNull() && !FindObject<UTransformProviderData>(nullptr, DefaultWindProviders[0]))
+	{
+		Missing.AddUnique(FSoftObjectPath(DefaultWindProviders[0]));
+	}
+	if (Missing.Num() == 0)
+	{
+		Rebuild();
+		return;
+	}
+	LoadHandle = UAssetManager::GetStreamableManager().RequestAsyncLoad(Missing, FStreamableDelegate::CreateWeakLambda(this, [this]()
+	{
+		Rebuild();
+	}));
 }
 
 int32 AEWScatterCell::GetInstanceCount() const

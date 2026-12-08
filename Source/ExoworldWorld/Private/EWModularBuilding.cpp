@@ -1,6 +1,7 @@
 #include "EWModularBuilding.h"
 
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Engine/AssetManager.h"
 #include "Engine/StaticMesh.h"
 #include "HAL/IConsoleManager.h"
 
@@ -28,16 +29,51 @@ void AEWModularBuilding::BeginPlay()
 	Super::BeginPlay();
 	if (Built.Num() == 0)
 	{
-		Rebuild();
+		RequestBuild();
 	}
-	if (CVarEWKitDoorCollision.GetValueOnGameThread() != 0)
+	else
 	{
-		for (UInstancedStaticMeshComponent* Comp : Built)
+		ApplyDoorCollision();
+	}
+}
+
+// Order 002 (2026-12-09): in het spel laadde elk huis zijn onderdelen met LoadSynchronous. Bij het binnenstreamen van de
+// stad (~3000 pakketten) gaf dat duizenden FlushAsyncLoading-wachten (log: "FlushAsyncLoading(5044)") en stond de stad
+// pas 30-60 s na aankomst in beeld. Nu: ontbrekende meshes asynchroon aanvragen en bouwen zodra ze er zijn.
+void AEWModularBuilding::RequestBuild()
+{
+	TArray<FSoftObjectPath> Missing;
+	for (const FEWKitBatch& Batch : Batches)
+	{
+		if (!Batch.Mesh.IsNull() && !Batch.Mesh.Get())
 		{
-			if (Comp && Comp->GetStaticMesh() && Comp->GetStaticMesh()->GetName().Contains(TEXT("Deur_")))
-			{
-				Comp->SetCollisionProfileName(TEXT("BlockAll"));
-			}
+			Missing.AddUnique(Batch.Mesh.ToSoftObjectPath());
+		}
+	}
+	if (Missing.Num() == 0)
+	{
+		Rebuild();
+		ApplyDoorCollision();
+		return;
+	}
+	LoadHandle = UAssetManager::GetStreamableManager().RequestAsyncLoad(Missing, FStreamableDelegate::CreateWeakLambda(this, [this]()
+	{
+		Rebuild();
+		ApplyDoorCollision();
+	}));
+}
+
+void AEWModularBuilding::ApplyDoorCollision()
+{
+	if (CVarEWKitDoorCollision.GetValueOnGameThread() == 0)
+	{
+		return;
+	}
+	for (UInstancedStaticMeshComponent* Comp : Built)
+	{
+		if (Comp && Comp->GetStaticMesh() && Comp->GetStaticMesh()->GetName().Contains(TEXT("Deur_")))
+		{
+			Comp->SetCollisionProfileName(TEXT("BlockAll"));
 		}
 	}
 }

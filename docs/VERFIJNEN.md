@@ -6,6 +6,11 @@ kiezen van een order; open punten van een order die AF ging door de stopregel ko
 (`werkwijze/WERKWIJZE.md` §4). Zoeken met grep; niet helemaal lezen bij het opstarten.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **H** *(2026-12-09, order 002)* **Tests in ongekookte `-game` zien de stad niet op tijd:** meshes worden bij het
+      laden gebouwd ("Waiting on static mesh ... being ready", >5000 FlushAsyncLoading); de stad verschijnt 30-60 s na
+      aankomst en headless lopen gaat dwars door huizen. In de weekbuild staat de stad er op tijd. Testscripts die
+      streaming, beeld bij aankomst of botsing in de stad meten (Test-Route-HQ01, Test-Missie-HQ01 deel 2) in de verpakte
+      build draaien of eerst de stad volledig laten laden (bv. `ew.ShotLoaded` + wachten).
 - [ ] **H** *(2026-12-08, order 002)* **Landschapsgras in het spel volgt het masker niet meer:** op het veerpad (4 m breed,
       masker A ~200 = geen gras) staan riet en onkruid op **exact dezelfde plekken** vóór en na (1) grass maps opnieuw
       bouwen + opslaan (`Tools/Unreal/rebuild_grass_hattem.py`, 21 proxies) en (2) masker opnieuw ingelezen; de
