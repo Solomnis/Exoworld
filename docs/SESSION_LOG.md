@@ -4,6 +4,16 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-12-08 (avond) — Studio v1 (branch `studio-v1`)
+- Op verzoek van de klant: Exoworld ingericht als studio van bestanden in `studio/` (afdelingen, orders 001 muren v19
+  en 002 HQ01, wachtrij met alle werklijstpunten + "stemmen: VoxCPM2 blind vergelijken met Chatterbox").
+- Gereedschap getest (`studio/GEREEDSCHAP.md`): Unreal MCP (69 toolsets), build, Run-Tests (4/4), Blender, sketchfab,
+  freesound, ImageMagick, gh, Chatterbox (nl-zin offline) WERKT; Blender MCP, HF-demo, Notion ONBEKEND; Pixal3D KAPOT
+  (ontbreekt). Nieuw: `Check-Gereedschap.ps1`, `verbruik.py`, `statusregel.py` (statusregel aangezet, lokaal).
+- Af = elk rubricpunt een 2 (80 %-regel weg), STATUS ingekort (oude in `docs/archief/`), CLAUDE.md en ROADMAP bijgewerkt.
+- Geleerd: `setup_karavaan_licht.py` zette de leemtint van `setup_muur_material.py` terug (nu gelijk); de basiskleur
+  van de leem zat al bijna op 1,0, lichter op beeld kan alleen via de belichting.
+
 ## 2026-12-08 — Werklijst, muren v18d (verwering)
 - Afspraak met de gebruiker: werklijst bovenaan STATUS, één punt tegelijk (▶ NU); kerk-hints 1 en 4 na muren v18,
   hints 3/6 → blok 4 (4.4), hint 5 + questkoppeling → blok 5 (5.5).
