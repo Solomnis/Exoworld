@@ -183,3 +183,9 @@ getekende lijnen in cellen van ~1 m (uu = x+y rekt uit op de toren); v19e neemt 
 basiskleur loopt tegen 1,0 aan, dus ook de belichting: kaarttag `EWExposureBias` +0,4, hemel 0,85, local exposure
 schaduw 0 (`setup_karavaan_licht.py` HUIDIG; dat script zette eerder de oude leemtint terug, nu gelijk). Leem zon poort
 127 -> 149, schaduw/zon-verhoudingen bijna gelijk (01 0,59; 06 0,67 R/B 0,87; 13 0,92). Open: hoogte (punt 3), hoeken.
+
+**v19g** (regisseur v18 M7, "hoek extra cam 1/11 mesrecht"): dat is de westhoek van het badhuis. `badhuis.py` kreeg
+`hoeken_rond`: vrije buitenhoeken (kleedruimte west, warme ruimte oost, stookruimte oost; niet waar delen tegen elkaar
+staan) 12 cm rond (bevel 4 segm.), `ronde_hoek` van de serai (r 0,2) plus afgebrokkelde plekken 0-11 cm in vlekken van
+~0,4-0,8 m hoog en onderaan +4 cm; ook de dakrand erboven. Gemeten inzet op de diagonaal 8,6-16,8 cm (was een rechte
+lijn). Badhuis 9.758 driehoeken (was ~8.600). `v19g_extra.jpg` (cam 1, 11).

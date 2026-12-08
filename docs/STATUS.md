@@ -7,7 +7,8 @@
 **001 — Muren karavanserai v19** (`studio/orders/001_muren_v19.md`), afdeling BOUW.
 - Gedaan in v19a-f: regensporen als brede banen in groepjes, voet weer breuksteen, krimpscheurtjes en stro,
   tegelherhaling gebroken, leem +17 % lichter en okergeler (belichting +0,4 EV).
-- Open: muurhoogte ~8 m (M11/M12) en foto muurdikte bij de poort, hoeken uitslijten; dan CONTROLE en een verse REGISSEUR.
+- v19g: badhuishoeken rond en uitgesleten (regisseur M7, extra cam 1/11).
+- Open: muurhoogte ~8 m (M11/M12, vraag V20) en foto muurdikte bij de poort; dan CONTROLE en een verse REGISSEUR.
 
 ## Daarna
 **002 — HQ01 speelbaar met simpele vormen + automatische missietest** (`studio/orders/002_HQ01.md`).

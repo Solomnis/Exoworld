@@ -22,7 +22,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import props_1535 as pr  # noqa: E402
 from church_kit_v1 import arch_profile  # noqa: E402
-from karavanserai import cut, arch_cutter  # noqa: E402
+from karavanserai import cut, arch_cutter, raster, stap, ronde_hoek, zacht, ss, nz  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "Art/Blender/Era1500/Architecture/Badhuis_1535.blend"
@@ -51,23 +51,47 @@ def cyl_z(cx, cy, r, z0, z1, seg=12):
     return bm
 
 
+def hoeken_rond(bm, hoeken, z0, z1, off=0.12, seed=0):
+    """Muren v19g (regisseur v18 M7, extra cam 1/11 "hoek mesrecht"): vrije buitenhoeken 9 cm rond (bevel, 3 segm.) en
+    uitgesleten zoals de serai (ronde_hoek: 0-2 cm wisselend, onderaan tot 4 cm). hoeken = [(cx, cy, ix, iy)], ix/iy
+    -1/+1 naar het binnenste. Alleen hoeken die niet tegen een ander deel staan."""
+    sel = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 1e-3
+           and any(all(abs(v.co.x - cx) < 1e-4 and abs(v.co.y - cy) < 1e-4 for v in e.verts) for cx, cy, _, _ in hoeken)]
+    if sel:
+        bmesh.ops.bevel(bm, geom=sel, offset=off, segments=4, affect="EDGES")
+    raster(bm, zs=stap(z0, z1, 0.12))
+    for k, (cx, cy, ix, iy) in enumerate(hoeken):
+        ronde_hoek(bm, cx, cy, ix, iy, r=0.2, seed=seed + k)
+        for v in bm.verts:                     # afgebrokkelde plekken: 0-11 cm extra in, in vlekken van ~0,4-0,8 m hoog
+            d = math.hypot(v.co.x - cx, v.co.y - cy)
+            if d > 0.36:
+                continue
+            w = max(0.0, nz(v.co.z / 0.5, cx * 3 + cy, seed + k + 40)) + 0.4 * max(0.0, nz(v.co.z / 0.18, cy, seed + k))
+            e = (0.11 * min(1.8 * w, 1.0) + 0.04 * (1 - ss((v.co.z - z0) / 0.7))) * ss(1 - d / 0.36)
+            v.co.x += ix * e * 0.7071
+            v.co.y += iy * e * 0.7071
+    return bm
+
+
 def door_x(xw, yc, w, spring):
     """Snijder voor een deur met spitsboog in een muur loodrecht op X (muur rond x = xw)."""
     return arch_cutter(w, -0.05, spring, xw - 1.0, xw + 1.0, yc)
 
 
-def room(a, x0, x1, y0, y1, doors, dome_r, skylights):
+def room(a, x0, x1, y0, y1, doors, dome_r, skylights, vrij=()):
     """Vierkante ruimte met dikke muren (buitenmaat), koepel op de muren en kleine ronde daklichten."""
     shell = box(x0, x1, y0, y1, 0.0, WALL_H)
     shell = cut(shell, box(x0 + T, x1 - T, y0 + T, y1 - T, -0.1, WALL_H + 0.1))
+    hk = [(x, y, 1 if x == x0 else -1, 1 if y == y0 else -1) for x, y in vrij]
+    shell = hoeken_rond(shell, hk, 0.0, WALL_H, seed=int(x0 * 10))
     for xw, yc, w in doors:
         shell = cut(shell, door_x(xw, yc, w, 1.6))
-    a.add(LEEM, shell)
+    a.add(LEEM, zacht(shell))
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     inner = (x1 - x0) / 2 - T
     slab = box(x0, x1, y0, y1, WALL_H, WALL_H + 0.3)                      # plat vlak waar de koepel op rust
     slab = cut(slab, cyl_z(cx, cy, inner, WALL_H - 0.1, WALL_H + 0.4, 24))
-    a.add(LEEM, slab)
+    a.add(LEEM, zacht(hoeken_rond(slab, hk, WALL_H, WALL_H + 0.3, seed=int(x0 * 10))))
     dome = cut(sphere(cx, cy, WALL_H + 0.3, dome_r), sphere(cx, cy, WALL_H + 0.3, dome_r - 0.35))
     dome = cut(dome, box(x0 - 1, x1 + 1, y0 - 1, y1 + 1, -5.0, WALL_H + 0.3))  # alleen de bovenste helft
     for k in range(skylights):                                             # ronde daklichten in een kring
@@ -135,9 +159,9 @@ def main():
         pr.hc.MATS[name] = pr.material(name, rgb)
     a = pr.Asset("SM_Badhuis")
     # A: kleedruimte (buitenmaat x -6,1..-1,9, y -3..3), deur west (ingang) en deur oost bovenaan (y +1,3)
-    room(a, -6.1, -1.9, -3.0, 3.0, [(-5.7, 0.0, 1.3), (-2.3, 1.3, 1.0)], 2.55, 4)
+    room(a, -6.1, -1.9, -3.0, 3.0, [(-5.7, 0.0, 1.3), (-2.3, 1.3, 1.0)], 2.55, 4, vrij=[(-6.1, -3.0), (-6.1, 3.0)])
     # B: warme ruimte (x 1,1..5,3), deur west onderaan (y -1,3), deur oost naar de stookruimte (y 0)
-    room(a, 1.1, 5.3, -3.0, 3.0, [(1.5, -1.3, 1.0), (4.9, 0.0, 0.9)], 2.55, 6)
+    room(a, 1.1, 5.3, -3.0, 3.0, [(1.5, -1.3, 1.0), (4.9, 0.0, 0.9)], 2.55, 6, vrij=[(5.3, -3.0), (5.3, 3.0)])
     # tussenruimte met bocht (x -1,9..1,1): in bij y +1,3, scheidingswand in het midden, uit bij y -1,3
     mid = box(-1.9, 1.1, -3.0, 3.0, 0.0, 2.6)
     mid = cut(mid, box(-1.9 + 0.01, 1.1 - 0.01, -2.2, 2.2, -0.1, 2.3))
@@ -152,8 +176,9 @@ def main():
     # stookruimte (x 6,1..7,9): lage aanbouw, deur oost (personeel), stookplaats tegen de muur van B, schoorsteen
     st = box(5.3, 7.9, -2.0, 2.0, 0.0, 2.4)
     st = cut(st, box(5.31, 7.1, -1.2, 1.2, -0.1, 2.1))
+    st = hoeken_rond(st, [(7.9, -2.0, -1, 1), (7.9, 2.0, -1, -1)], 0.0, 2.4, seed=79)
     st = cut(st, door_x(7.5, 0.6, 0.9, 1.4))
-    a.add(LEEM, st)
+    a.add(LEEM, zacht(st))
     a.add(STEEN, box(5.35, 6.2, -0.7, 0.7, 0.0, 1.0))                      # stookplaats
     a.add(LEEM, box(5.6, 6.3, 0.9, 1.6, 2.4, 4.6))                         # schoorsteen
     a.ucx(box(5.3, 7.9, -2.0, -1.2, 0.0, 2.4))

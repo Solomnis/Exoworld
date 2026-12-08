@@ -4,6 +4,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 
 ---
 
+## 2026-12-08 (avond, loop) — Order 001 v19g
+- V20 (muurhoogte) nog zonder antwoord, dus eerst het losse punt: hoeken uitslijten. "Hoek extra cam 1/11" bleek de
+  badhuishoek. `badhuis.py` `hoeken_rond` (bevel 12 cm + uitgesleten + afgebrokkeld), export, headless import, `muur_foto2.sh`.
+- Les: Workbench-render recht op de hoek toont slijtage niet; kijk langs de muur (silhouet) of meet de inzet per hoogte.
+
+---
+
 ## 2026-12-08 (avond) — Studio v1 (branch `studio-v1`)
 - Op verzoek van de klant: Exoworld ingericht als studio van bestanden in `studio/` (afdelingen, orders 001 muren v19
   en 002 HQ01, wachtrij met alle werklijstpunten + "stemmen: VoxCPM2 blind vergelijken met Chatterbox").
