@@ -6,7 +6,7 @@
 
 ## Actieve order
 **002 — HQ01 speelbaar met simpele vormen + automatische missietest** (`studio/orders/002_HQ01.md`), afdeling
-VOORBEREIDING (spelerseisen en testeisen). Klant 2026-12-08: eerst speelbaar.
+BOUW stap 1 (questsysteem). Voorbereiding klaar: spelerseisen met tempo per stap en bouwvolgorde op de bon. Klant 2026-12-08: eerst speelbaar.
 
 ## Gepauzeerd (alleen de klant hervat)
 **001 — Muren karavanserai v19** (`studio/orders/001_muren_v19.md`), gepauzeerd na v19h.
