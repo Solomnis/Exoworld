@@ -145,6 +145,7 @@ kleur, herkenbaar op 10 m) en de rest een 1. De laatste drie beoordelingen stege
 detail (wikkelslagen in tulbanden, leerkorrel, dunne randen, de vrouwendoek van achteren, ruggen). Zie
 `docs/moodboards/bewoners/OORDEEL_v13.md` en de foto's `docs/lookdev/bewoners_versies/v13_*.jpg`.
 (A) **Doorgaan tot "af"** (80 % een 2), ook als dat nog veel rondes kost.
+*(2026-12-08: de 80 %-regel is vervallen; af = elk rubricpunt een 2, zie `werkwijze/WERKWIJZE.md` en DECISIONS.)*
 (B) **Nog 2-3 rondes**, dan wat er is laten staan en een volgend onderwerp (bijv. het dorp of de stad) *(advies: de
 bewoners zijn nu goed herkenbaar en historisch; de rest is detail dat bij elke ronde minder oplevert)*.
 (C) De regels voor "af" aanpassen (bijv. 60 % een 2).

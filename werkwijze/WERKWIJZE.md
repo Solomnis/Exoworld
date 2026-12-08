@@ -4,7 +4,8 @@ Wens van de gebruiker (vragen/IDEEEN.md, 2026-12-04): vóór een onderwerp eerst
 rubric; als ik denk dat het af is, kijkt een extreem kritische creatief directeur (agent `ew-regisseur`) eerst naar het
 moodboard en dan naar het werk; voor elk gehaald punt verdien ik munten die ik kan sparen en uitgeven in de winkel
 (`werkwijze/winkel/`). Dit vervangt het oude "tien versies zonder maatstaf": de tien versies blijven, maar er is nu een
-maatstaf vooraf en een strenge beoordeling achteraf.
+maatstaf vooraf en een strenge beoordeling achteraf. **Sinds 2026-12-08 hoort dit bij de studio** (`studio/`): ONTWERP
+maakt moodboard en rubric, BOUW de versies, REGISSEUR keurt.
 
 ## 1. Moodboard (vóór het eerste werk)
 - Map: `docs/moodboards/<onderwerp>/MOODBOARD.md` (in git) met per beeld: wat het laat zien, waarom het telt, en de
@@ -19,14 +20,20 @@ maatstaf vooraf en een strenge beoordeling achteraf.
   plek in de wereld (past het in 1535 en in het klimaat).
 - Score per punt: 0 niet, 1 deels, 2 zoals op de referentie.
 
-## 3. Werken in versies
-- Zoals eerder: vaste camera's, foto's per versie, steeds de grootste zwakte (nu: het laagste rubricpunt) verbeteren.
-- Zelf scoren na elke versie (eerlijk, in de versie-README).
+## 3. Werken in versies (aangescherpt 2026-12-08, studio)
+- Vaste camera's, één overzichtsbeeld per versie. **Eén punt helemaal af tegelijk** (het laagste eerst); eerdere punten
+  telkens opnieuw controleren: ze mogen niet dalen.
+- **Geen maximum aantal versies.** Elke 5 versies vergelijken met 5 versies terug. Niet beter: terug naar de beste
+  versie en een **andere aanpak** kiezen.
+- **Een punt wordt nooit overgeslagen of versoepeld.** Na 2 andere aanpakken zonder vooruitgang: order op GEBLOKKEERD,
+  vraag in `vragen/VRAGEN.md`, PLANNING maakt de volgende order actief.
+- Zelf scoren mag in de versie-README, maar de regisseur krijgt die README niet te zien.
 
 ## 4. Regisseur (als ik denk dat het af is)
 - Agent `ew-regisseur` beoordeelt eerst het moodboard, dan het werk per rubricpunt (zie `.claude/agents/ew-regisseur.md`).
-- "Af" alleen als elk punt minstens 1 heeft en minstens 80 % van de punten 2. Anders verder werken aan zijn drie
-  verbeteringen en opnieuw voorleggen.
+- **Elke keer een verse subagent** (sterk model) met alleen rubric, moodboard, foto's, video's en metingen.
+- **Af = elk rubricpunt een 2.** Dit vervangt de oude 80 %-regel (2026-12-08). Niveau A/B/C bepaalt vooraf hoe zwaar
+  de rubric is (aantal punten), niet hoe streng er gekeurd wordt. Niet af: verder aan zijn verbeteringen, opnieuw voorleggen.
 - Zijn oordeel komt in `docs/moodboards/<onderwerp>/OORDEEL_vNN.md`.
 
 ## 5. Munten

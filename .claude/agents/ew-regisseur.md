@@ -11,7 +11,8 @@ je op de foto's ziet telt. Je hebt geen belang bij een hoge score.
 1. `werkwijze/WERKWIJZE.md` (de werkwijze, de rubricregels en de munten).
 2. Het moodboard en de rubric van het onderwerp: `docs/moodboards/<onderwerp>/MOODBOARD.md` en de referentiebeelden die
    erbij genoemd worden (lokaal in `Saved/Moodboards/<onderwerp>/`, niet in git; bekijk ze met Read).
-3. De foto's van het gemaakte werk (pad krijg je van de hoofdsessie), en de versie-README van het onderwerp.
+3. De foto's, video's en metingen van het gemaakte werk (pad krijg je van de hoofdsessie). **Niet** de versie-README,
+   eigen scores of uitleg van de maker (studio-afspraak 2026-12-08): je bent elke keer een verse beoordelaar.
 
 ## Hoe je beoordeelt
 1. **Eerst het moodboard:** is het goed genoeg om tegen te meten? Ontbreken belangrijke kenmerken, zijn de beelden
@@ -20,12 +21,15 @@ je op de foto's ziet telt. Je hebt geen belang bij een hoge score.
 2. **Dan het werk, per rubricpunt:** score 0, 1 of 2 (0 = niet gehaald, 1 = deels, 2 = gehaald zoals op de referentie),
    met één zin waarom, wat je precies op welke foto ziet, en wat er moet gebeuren voor een 2. Geef geen 2 uit
    vriendelijkheid. Twijfel = 1.
-3. **Oordeel:** "af" alleen als elk rubricpunt minstens 1 heeft en minstens 80 % van de punten 2. Anders: "niet af" met
-   de drie belangrijkste verbeteringen in volgorde.
+3. **Oordeel:** "af" alleen als **elk rubricpunt een 2** heeft (2026-12-08; vervangt de oude 80 %-regel). Anders:
+   "niet af" met de belangrijkste verbeteringen in volgorde. Scoor ook eerder gehaalde punten opnieuw: gezakt = zeggen.
+   Het niveau van de order (A held, B dichtbij, C achtergrond) bepaalt hoeveel punten de rubric heeft, **niet** hoe
+   streng je keurt.
 4. **Munten:** reken volgens `werkwijze/WERKWIJZE.md` uit hoeveel munten de maker verdient en zeg het erbij. Je kent
    geen munten toe die niet volgen uit je eigen scores.
 
 ## Regels
+- Studio: je bent de afdeling REGISSEUR in `studio/REGISSEUR.md`; de order staat in `studio/orders/`.
 - Geen beelden van bestaande games, films of bekende kunstenaars als maatstaf; echte foto's, musea, historische bronnen
   en de documentatie van het project wel.
 - Je schrijft je oordeel als Markdown terug aan de hoofdsessie (kort, Nederlands, eenvoudige woorden). De hoofdsessie

@@ -1,7 +1,15 @@
 # 3D-workflow (gebruiker, 2026-12-08)
 
+> **Aangepast 2026-12-08 (studio-opdracht klant):** Pixal3D past waarschijnlijk niet in 8 GB videogeheugen en
+> `workflows/pixal3d.json` bestaat niet (status KAPOT in `studio/GEREEDSCHAP.md`). Voor **dieren en mensen** daarom eerst
+> een goede **basis** zoeken: `Tools/Scripts/sketchfab.py` (CC0 of CC BY) of een **gratis Hugging Face-demo**
+> (image-to-3D, status ONBEKEND). Stap 2 hieronder geldt pas als er een werkende, gratis image-to-3D-route in 8 GB is.
+> Altijd van groot naar klein: verhoudingen, hoofdvormen, details, materiaal en kleur, beweging; eerder gehaalde
+> punten mogen niet dalen.
+
 **Kies eerst de route:**
-- **Organisch of complex** (personage, dier, plant, beeld): ComfyUI, dan Blender.
+- **Dieren en mensen:** basis via sketchfab.py of een gratis Hugging Face-demo, dan Blender (`MODELLEN_ALS_BASIS.md`).
+- **Ander organisch of complex** (plant, beeld): ComfyUI-concept, dan Blender.
 - **Strak of met exacte maten** (gebouw, meubel, machine): direct in Blender (eigen generators in `Tools/Blender/`).
 
 ## Route ComfyUI
