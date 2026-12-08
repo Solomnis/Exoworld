@@ -25,6 +25,7 @@
  * }
  * Een regel: { "text": "...", "if_fact": "Naam", "if_value": 1, "set_fact": "Naam", "set_value": 1 }
  * - if_fact/if_value: voorwaarde op een wereldfeit (UEWSaveSubsystem); if_value 0 = "niet gezet". Zonder if_value: 1.
+ * - if_fact2/if_value2: tweede voorwaarde, beide moeten kloppen (bijv. tol 0 en HQ01 bezig).
  * - set_fact/set_value: na het zeggen het feit zetten (standaard 1).
  * Keuze: de eerste regel (in volgorde) waarvan de voorwaarde klopt. Is dat een regel zonder voorwaarde, dan gaan
  * alle regels zonder voorwaarde om de beurt.
@@ -40,6 +41,9 @@ struct FEWTalkLine
 	/** NAME_None = geen voorwaarde. */
 	FName IfFact;
 	int32 IfValue = 1;
+	/** Tweede voorwaarde (2026-12-08, HQ01): beide moeten kloppen. NAME_None = geen. */
+	FName IfFact2;
+	int32 IfValue2 = 1;
 	FName SetFact;
 	int32 SetValue = 1;
 	/** Kost stuivers (2026-11-27, tol): de luisteraar betaalt uit zijn beurs; heeft hij te weinig, dan volgt "no_money" en
@@ -47,7 +51,7 @@ struct FEWTalkLine
 	int32 Cost = 0;
 	FText NoMoney;
 
-	bool HasCondition() const { return !IfFact.IsNone(); }
+	bool HasCondition() const { return !IfFact.IsNone() || !IfFact2.IsNone(); }
 };
 
 struct FEWTalkProfile

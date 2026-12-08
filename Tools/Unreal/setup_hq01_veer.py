@@ -5,7 +5,10 @@ Alles krijgt label "EWHQ01_" en map "HQ01" (setup_npcs.py ruimt alleen "EWNPC_" 
 Herhaalbaar: oude EWHQ01_-actors gaan eerst weg. Gebruik (editor open): py Tools/Unreal/setup_hq01_veer.py
 of headless: UnrealEditor.exe <uproject> -EWExec="py @Tools/Unreal/setup_hq01_veer.py;QUIT_EDITOR"
 """
+import sys
+import os
 import unreal
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 MAP = "/Game/Exoworld/Maps/Era1500/L_Hattem_1535"
 NPC_BP = "/Game/Exoworld/Shared/Characters/NPC/BP_EW_NPC"
@@ -100,5 +103,46 @@ try:
     ps.set_editor_property("is_spatially_loaded", False)
 except Exception:  # noqa: BLE001
     pass
+
+# --- S2: feit-zone 12 m binnen de Dijkpoort (richting de markt) zet HQ01.PoortDoor (alleen na het gesprek met Berend)
+RD0 = (201330.0, 498760.0)
+
+
+def rd(x, y):
+    return (x - RD0[0]) * 100.0, (RD0[1] - y) * 100.0
+
+
+tx, ty = rd(201381.9, 498862.0)
+tz, _ = ground(tx, ty)
+trig = actors.spawn_actor_from_class(unreal.EWFactTrigger, unreal.Vector(tx, ty, (tz or 300) + 150))
+trig.set_actor_label(LABEL + "PoortDoor")
+trig.set_folder_path("HQ01")
+trig.set_editor_property("fact", "HQ01.PoortDoor")
+trig.set_editor_property("if_fact", "HQ01.BerendGesproken")
+trig.get_component_by_class(unreal.BoxComponent).set_box_extent(unreal.Vector(450, 450, 300))
+trig.set_editor_property("is_spatially_loaded", False)
+
+# --- S3: touwslager achter de lege haken-kraam (stal 7) op de markt, met een rol touw op de tafel
+import market_layout as ml  # noqa: E402
+_, cx, cy, ang, _ = ml.STALLS[7]
+vx, vy = rd(*ml.rel(cx, cy, ang, 0.0, 0.9))
+kx, ky = rd(*ml.rel(cx, cy, ang, 0.0, -2.2))
+lx, ly = rd(*ml.rel(cx, cy, ang, 0.4, 0.0))
+vz, _ = ground(vx, vy)
+import math  # noqa: E402
+yaw = math.degrees(math.atan2(ky - vy, kx - vx))
+ts = actors.spawn_actor_from_class(bp.generated_class(), unreal.Vector(vx, vy, (vz or 300) + 100), unreal.Rotator(0, 0, yaw))
+ts.set_actor_label(LABEL + "Touwslager")
+ts.set_folder_path("HQ01")
+ts.set_editor_property("is_spatially_loaded", False)
+t2 = ts.get_component_by_class(unreal.EWTalkComponent)
+if t2:
+    t2.set_editor_property("talk_profile", "Touwslager_Markt")
+f2 = ts.get_component_by_class(unreal.EWFeelingsComponent)
+if f2:
+    f2.set_editor_property("speaker_name", unreal.Text("Touwslager"))
+lz, _ = ground(lx, ly)
+box("RolTouw", CYL, lx, ly, (lz or 300) + 95, 0.45, 0.45, 0.15)
+log(f"feit-zone PoortDoor op ({tx:.0f}, {ty:.0f}); touwslager op ({vx:.0f}, {vy:.0f}) kijkt {yaw:.0f} gr")
 log(f"klaar: stoep op z={dek:.0f}, Berend op ({x0:.0f}, {y0 + 150:.0f}), talk={'ja' if talk else 'NEE'}")
 unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)   # ook de externe actor-pakketten (World Partition)

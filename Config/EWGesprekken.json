@@ -21,6 +21,15 @@
    ],
    "talk": [
     {
+     "text": "Het touw is voor Berends veer? ... Hm. Het touw mag erin. Gij zijt Berends jongen; het weggeld betaalt gij op de terugweg.",
+     "if_fact": "TolBetaald_Dijkpoort",
+     "if_value": 0,
+     "if_fact2": "HQ01.BerendGesproken",
+     "if_value2": 1,
+     "set_fact": "TolBetaald_Dijkpoort",
+     "set_value": 2
+    },
+    {
      "text": "Halt. Eerst het weggeld bij de tolgaarder, eer gij de poort doorgaat.",
      "if_fact": "TolBetaald_Dijkpoort",
      "if_value": 0
@@ -690,6 +699,29 @@
     },
     {
      "text": "De Ielse is rustig vandaag. Te rustig."
+    }
+   ]
+  },
+  "Touwslager_Markt": {
+   "name": "Touwslager",
+   "action": "Touw vragen",
+   "greet_radius_m": 0,
+   "talk": [
+    {
+     "text": "Touw voor Berend? Die betaalt zondag, dat weet ik. Hier, twaalf vadem hennep. Niet laten slepen.",
+     "if_fact": "HQ01.Touw",
+     "if_value": 0,
+     "if_fact2": "HQ01.BerendGesproken",
+     "if_value2": 1,
+     "set_fact": "HQ01.Touw"
+    },
+    {
+     "text": "Goed touw, hè? Breng het droog bij Berend.",
+     "if_fact": "HQ01.Touw",
+     "if_value": 1
+    },
+    {
+     "text": "Hennep uit de Betuwe. Beter vindt gij het niet, tot Zwolle toe."
     }
    ]
   }

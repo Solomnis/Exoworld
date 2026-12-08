@@ -71,6 +71,8 @@ namespace
 			}
 			Line.IfFact = ReadNameField(**LineObject, TEXT("if_fact"));
 			(*LineObject)->TryGetNumberField(TEXT("if_value"), Line.IfValue);
+			Line.IfFact2 = ReadNameField(**LineObject, TEXT("if_fact2"));
+			(*LineObject)->TryGetNumberField(TEXT("if_value2"), Line.IfValue2);
 			Line.SetFact = ReadNameField(**LineObject, TEXT("set_fact"));
 			(*LineObject)->TryGetNumberField(TEXT("set_value"), Line.SetValue);
 			(*LineObject)->TryGetNumberField(TEXT("cost"), Line.Cost);
@@ -177,8 +179,9 @@ int32 FEWConversationData::PickLine(const TArray<FEWTalkLine>& Lines, const UObj
 		const FEWTalkLine& Line = Lines[Index];
 		if (Line.HasCondition())
 		{
-			const int32 Value = Save ? Save->GetFact(Line.IfFact, 0) : 0;
-			if (Value == Line.IfValue)
+			const bool bFirst = Line.IfFact.IsNone() || (Save ? Save->GetFact(Line.IfFact, 0) : 0) == Line.IfValue;
+			const bool bSecond = Line.IfFact2.IsNone() || (Save ? Save->GetFact(Line.IfFact2, 0) : 0) == Line.IfValue2;
+			if (bFirst && bSecond)
 			{
 				return Index;
 			}
