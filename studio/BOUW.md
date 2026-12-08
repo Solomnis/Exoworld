@@ -4,7 +4,7 @@
 Het werk van de bon maken, versie na versie, met gereedschap dat werkt.
 
 ## Binnen
-Bon met rubric/testeisen; `GEREEDSCHAP.md`; afkeuring van CONTROLE, SPEELTEST of REGISSEUR.
+Bon met rubric/testeisen; `GEREEDSCHAP.md`; afkeuring van TEST of REGISSEUR.
 
 ## Stappen
 1. **Kies eerst het gereedschap** uit `GEREEDSCHAP.md` (status WERKT) en zet het op de bon.
@@ -19,10 +19,10 @@ Bon met rubric/testeisen; `GEREEDSCHAP.md`; afkeuring van CONTROLE, SPEELTEST of
 8. Zware AI (ComfyUI, muziek) alleen met Unreal dicht; eerst alles opslaan.
 
 ## Uit
-Nieuwe versie + bewijs (foto's, metingen, log). Status: naar CONTROLE.
+Nieuwe versie + bewijs (foto's, metingen, log). Status: naar TEST.
 
 ## Mag NIET
 Zelf goedkeuren; de rubric aanpassen; iets "af" noemen; editor sluiten met onopgeslagen werk.
 
 ## Volgende
-CONTROLE.
+TEST.

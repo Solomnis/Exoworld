@@ -4,10 +4,10 @@
 |---|---|
 | Status | ACTIEF / WACHT / GEPAUZEERD / GEBLOKKEERD / AF (er is altijd maar één ACTIEF; pauzeren/hervatten = alleen de klant) |
 | Wens | wat de klant wil, in één of twee zinnen |
-| Speler merkt (SPELREGIE) | wat merkt de speler hiervan in de eerste 10 minuten? |
+| Speler merkt (VOORBEREIDING) | wat merkt de speler hiervan in de eerste 10 minuten? |
 | Niveau | A (held) / B (dichtbij) / C (achtergrond) |
-| Afdelingen | SPEELTEST ja/nee (gameplay?) · REGISSEUR ja/nee (beeld?) |
-| Huidige afdeling | PLANNING / SPELREGIE / ONTWERP / BOUW / CONTROLE / SPEELTEST / REGISSEUR / OPLEVERING |
+| Afdelingen | speeltest (TEST) ja/nee (gameplay?) · REGISSEUR ja/nee (beeld?) |
+| Huidige afdeling | VOORBEREIDING / BOUW / TEST / REGISSEUR / OPLEVERING (KOSTEN loopt mee) |
 | Versie | vNN |
 | Gereedschap | uit `studio/GEREEDSCHAP.md` (alleen status WERKT) |
 | Moodboard / rubric | pad, of testeisen hieronder |

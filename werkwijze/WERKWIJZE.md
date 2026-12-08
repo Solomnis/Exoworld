@@ -2,8 +2,8 @@
 
 Wens van de gebruiker (vragen/IDEEEN.md, 2026-12-04): vóór een onderwerp eerst een moodboard met echte plaatjes en een
 rubric; als ik denk dat het af is, kijkt een extreem kritische creatief directeur (agent `ew-regisseur`) eerst naar het
-moodboard en dan naar het werk. **Sinds 2026-12-08 hoort dit bij de studio** (`studio/`): ONTWERP maakt moodboard en
-rubric, BOUW de versies, REGISSEUR keurt. De munten en de winkel zijn op 2026-12-08 vervallen (klant; archief:
+moodboard en dan naar het werk. **Sinds 2026-12-08 hoort dit bij de studio** (`studio/`): VOORBEREIDING maakt moodboard
+en rubric, BOUW de versies, TEST controleert, REGISSEUR keurt. De munten en de winkel zijn op 2026-12-08 vervallen (klant; archief:
 `docs/archief/winkel/`, oude tekst: `docs/archief/WERKWIJZE_tot_2026-12-08.md`).
 
 ## 1. Moodboard (vóór het eerste werk)
@@ -25,7 +25,7 @@ rubric, BOUW de versies, REGISSEUR keurt. De munten en de winkel zijn op 2026-12
 - **Geen maximum aantal versies.** Elke 5 versies vergelijken met 5 versies terug. Niet beter: terug naar de beste
   versie en een **andere aanpak** kiezen.
 - **Een punt wordt nooit overgeslagen of versoepeld.** Na 2 andere aanpakken zonder vooruitgang: order op GEBLOKKEERD,
-  vraag in `vragen/VRAGEN.md`, PLANNING maakt de volgende order actief.
+  vraag in `vragen/VRAGEN.md`, VOORBEREIDING maakt de volgende order actief.
 - Zelf scoren mag in de versie-README, maar de regisseur krijgt die README niet te zien.
 
 ## 4. Regisseur (als ik denk dat het af is) — aangescherpt 2026-12-08

@@ -66,10 +66,14 @@
 		},
 		{
 			"Name": "AllToolsets",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "LiveCodingToolset",
+			"Enabled": true
+		},
+		{
+			"Name": "AutomationTestToolset",
 			"Enabled": true
 		},
 		{

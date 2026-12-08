@@ -4,9 +4,9 @@
 |---|---|
 | Status | **GEPAUZEERD** (klant 2026-12-08: eerst speelbaar, order 002 voor; niets geblokkeerd) |
 | Wens | De buitenmuren van De Drie Lantaarns zien eruit als echte leemmuren van een karavanserai (klant 2026-12-08: regisseur met moodboard tot alle punten gehaald zijn) |
-| Speler merkt (SPELREGIE) | De serai is het eerste grote gebouw dat je in het karavaanland ziet en waar je binnenloopt: muren vullen een groot deel van het beeld |
+| Speler merkt (VOORBEREIDING) | De serai is het eerste grote gebouw dat je in het karavaanland ziet en waar je binnenloopt: muren vullen een groot deel van het beeld |
 | Niveau | B (dichtbij: de speler loopt langs en door de muren) |
-| Afdelingen | SPEELTEST **nee** (geen gameplay) · REGISSEUR **ja** |
+| Afdelingen | speeltest (TEST) **nee** (geen gameplay) · REGISSEUR **ja** |
 | Huidige afdeling | BOUW (gepauzeerd na v19h) |
 | Versie | v19h |
 | Gereedschap | Blender-generator `Tools/Blender/generators/karavanserai.py`, materiaal `Tools/Unreal/setup_muur_material.py`, licht `setup_karavaan_licht.py`, foto's `Tools/Scripts/bewijs/muren/` en `bewijs/licht/` |
@@ -48,9 +48,9 @@ Versies v19a-g: 7 · Sessies: 1 (2026-12-08) · Tokens: zie `studio/KOSTEN.md` �
   trap 28 treden / 10 m / 7,0 m (eindigt 0,3 m voor de poort). Foto's `v19h.jpg` en `v19h_maat.jpg`.
 - **Bij hervatten eerst (8 m afmaken):** (1) nalopen op de foto's: muurpad, trap-aansluiting en poort/toren-aansluitingen
   (M10 mag niet zakken), lopen over het muurpad; (2) pishtaq-rand van de poort: staat nu onder de muurkroon?
-  (3) kamers en hof tegen de hogere muur; (4) foto muurdikte bij de poort in de maatset. Dan CONTROLE en de
+  (3) kamers en hof tegen de hogere muur; (4) foto muurdikte bij de poort in de maatset. Dan TEST en de
   keuring (twee verse regisseurs, `werkwijze/WERKWIJZE.md` §4).
 
 ## Volgende stap (oud)
 BOUW: hoogte 8 m (V20 nog zonder antwoord; volgende tick beginnen als er dan nog niets staat) + foto muurdikte bij de
-poort, dan CONTROLE, dan een verse REGISSEUR op v19.
+poort, dan TEST (was CONTROLE), dan een verse REGISSEUR op v19.

@@ -5,6 +5,18 @@ Bij opstarten alleen de **bovenste entry** lezen. Alles tot en met 2026-11-30: `
 
 ---
 
+## 2026-12-08 (avond) — Verhuizing uit OneDrive + aanvulling werkwijze
+- Deel B: robocopy naar `C:\Projects\ExoWorld` (bron = doel, zonder DDC), oud pad vervangen, back-up op E: met
+  hardlink-snapshots + terugzettest. OneDrive-kopie blijft staan (de klant verwijdert hem).
+- Pre-push-hook ving direct een oude fout: `Feelings.NeedAlwaysFilled` faalde sinds 2026-11-26 (test van vóór brood en
+  stuivers); test hersteld, 8/8 groen.
+- Aanvulling: onderbouwing (`docs/research/WERKWIJZE_ONDERBOUWING.md`), Check-Werkwijze, hook, Start-Sessie,
+  Build-Week; Unreal-toolsets 57 -> 22; regisseur-ijking 9/11 gelijk; 6 afdelingen.
+- Les: na de verhuizing hing de editor zonder venster op een dialoog ("Waiting for ZenServer", 0 % CPU); met
+  `-unattended` startte hij in ~1,5 min.
+
+---
+
 ## 2026-12-08 (avond) — Muren v19h (8 m), daarna werkwijze-opdracht van de klant (deel A)
 - v19h: muur 8,0 m, muurpad 7,0 m, toren 11,3 m, poort 11,4 m, trap 28 treden (`DZ` in `karavanserai.py`); export,
   headless import, maatfoto's. Niet nagelopen: order 001 daarna GEPAUZEERD (klant), 002 HQ01 ACTIEF.

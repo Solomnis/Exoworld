@@ -1,6 +1,6 @@
 # Wachtrij — nog geen bonnen
 
-PLANNING maakt pas een bon als een punt aan de beurt is. Na order 002 (en zolang 001 gepauzeerd is) kiest PLANNING steeds wat de speler **in de eerste
+VOORBEREIDING maakt pas een bon als een punt aan de beurt is. Na order 002 (en zolang 001 gepauzeerd is) kiest VOORBEREIDING steeds wat de speler **in de eerste
 10 minuten het meest merkt**; de volgorde hieronder is geen voorrang. Er gaat geen punt verloren: schrappen kan alleen
 de klant.
 

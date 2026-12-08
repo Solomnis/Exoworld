@@ -1,0 +1,19 @@
+#!/bin/sh
+# Exoworld pre-push (klant 2026-12-08; bron: Tools/Scripts/hooks/, installeren met Tools/Scripts/Install-Hooks.ps1).
+# Draait Check-Werkwijze.ps1 en Run-Tests.ps1; rood = push geweigerd. Daarna de gewone git-lfs pre-push.
+# Noodgeval (alleen de klant): git push --no-verify
+ROOT="$(git rev-parse --show-toplevel)"
+REFS="$(cat)"                                    # stdin bewaren voor git lfs pre-push
+PS="powershell.exe -NoProfile -ExecutionPolicy Bypass -File"
+
+echo "[pre-push] Check-Werkwijze..."
+if ! $PS "$ROOT/Tools/Scripts/Check-Werkwijze.ps1"; then
+  echo ""; echo "PUSH GEWEIGERD: Check-Werkwijze is rood (zie hierboven). Los het op en push opnieuw."; exit 1
+fi
+echo "[pre-push] Run-Tests (headless, ~1-2 min)..."
+if ! $PS "$ROOT/Tools/Scripts/Run-Tests.ps1"; then
+  echo ""; echo "PUSH GEWEIGERD: automatische tests mislukt (Run-Tests.ps1, zie hierboven). Los het op en push opnieuw."; exit 1
+fi
+
+command -v git-lfs >/dev/null 2>&1 || { printf >&2 "\n%s\n\n" "This repository is configured for Git LFS but 'git-lfs' was not found on your path."; exit 2; }
+printf '%s\n' "$REFS" | git lfs pre-push "$@"

@@ -12,13 +12,13 @@ Bon met alle punten 2 (of testeisen gehaald), of AF door de stopregel (`werkwijz
 2. Bon op AF, `KOSTEN.md` bijgewerkt, `docs/STATUS.md` en `docs/SESSION_LOG.md` bijgewerkt, commit + push.
 3. **Wekelijks een speelbare build** (Development, Win64) in `Saved/Builds/<datum>/` (niet in git), met een korte
    speelinstructie: waar beginnen, wat is nieuw, wat is bekend kapot.
-4. Vraag de klant zelf te spelen; zijn reactie komt in `vragen/` of `Saved/Feedback/` en gaat naar PLANNING.
+4. Vraag de klant zelf te spelen; zijn reactie komt in `vragen/` of `Saved/Feedback/` en gaat naar VOORBEREIDING.
 
 ## Uit
-Bon AF, verslag, (wekelijks) build. Daarna kiest PLANNING de volgende order.
+Bon AF, verslag, (wekelijks) build. Daarna kiest VOORBEREIDING de volgende order.
 
 ## Mag NIET
-Iets opleveren zonder dat CONTROLE (en waar nodig SPEELTEST en REGISSEUR) goedkeurde; verbruik schatten zonder bron.
+Iets opleveren zonder dat TEST (controle en waar nodig speeltest) en waar nodig REGISSEUR goedkeurde; verbruik schatten zonder bron.
 
 ## Volgende
-PLANNING.
+VOORBEREIDING.

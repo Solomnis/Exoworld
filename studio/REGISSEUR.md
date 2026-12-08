@@ -5,7 +5,8 @@ Een strenge, onafhankelijke beoordeling van het beeld tegen moodboard en rubric.
 (niet hier kopiëren). Werkwijze en regels: `werkwijze/WERKWIJZE.md`.
 
 ## Binnen
-Alleen: rubric, moodboard (met referentiebeelden), foto's, video's en metingen van deze versie. **Niet** de versie-README
+Alleen: rubric, moodboard (met referentiebeelden), foto's, video's en **alle** metingen van deze versie (ook perf;
+ijking 2026-12-08: zonder perf-meting scoorden twee regisseurs L10 verschillend), plus de foto's van de vorige gekeurde versie. **Niet** de versie-README
 of eigen scores van de maker.
 
 ## Stappen (kort; regels in `werkwijze/WERKWIJZE.md` §4, de agent heeft de details)

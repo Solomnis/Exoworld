@@ -6,7 +6,7 @@ Zware AI (ComfyUI, ACE-Step, Chatterbox) alleen met Unreal dicht; eerst alles op
 
 | Hulpmiddel | Waarvoor wel / niet | Start | Controle | Reserve | Test | Status |
 |---|---|---|---|---|---|---|
-| **Unreal MCP** (poort 8000, 69 toolsets) | kaart, actors, materialen, console, spel starten, Live Coding / niet: zware batch-import | editor openen (`Start-Exoworld.bat`), `python Tools/Scripts/ue_mcp.py list` | `ue_mcp.py list` + `cmd "stat fps"` | headless `UnrealEditor-Cmd -run=pythonscript` (let op: geen botsing) | 2026-12-08: list + console-commando | **WERKT** |
+| **Unreal MCP** (poort 8000; sinds 2026-12-08 22 toolsets: EditorToolset, LiveCoding, AutomationTest; AllToolsets uit) | kaart, actors, materialen, console, spel starten, Live Coding / niet: zware batch-import | editor openen (`Start-Exoworld.bat`), `python Tools/Scripts/ue_mcp.py list` | `ue_mcp.py list` + `cmd "stat fps"` | headless `UnrealEditor-Cmd -run=pythonscript` (let op: geen botsing) | 2026-12-08: list + console-commando | **WERKT** |
 | **C++ bouwen** | code in `Source/` / niet: met editor open (dan Live Coding) | `Build.bat ExoWorldEditor Win64 Development -Project=... -WaitMutex` | "Result: Succeeded" | Live Coding via MCP | 2026-12-08: build geslaagd | **WERKT** |
 | **Run-Tests.ps1** | automatiseringstests / niet: beeld | `Tools/Scripts/Run-Tests.ps1 [-Filter ...]` | "N tests, 0 mislukt" | AutomationTestToolset (MCP) | 2026-12-08: Inventory 4/4 | **WERKT** |
 | **Blender headless** | gebouwen, exacte vormen, generators, export / niet: organische vormen vanaf nul | `blender -b -P Tools/Blender/...` | `[EW]`-logregels, render | - | 2026-12-08: versie + karavanserai-generator | **WERKT** |
@@ -24,7 +24,7 @@ Zware AI (ComfyUI, ACE-Step, Chatterbox) alleen met Unreal dicht; eerst alles op
 | **Bewijs-scripts** | vaste foto's per onderwerp | `bash Tools/Scripts/bewijs/<onderwerp>/*.sh` | jpg in `docs/lookdev/` | `ue_mcp.py shot` | 2026-12-08: muren v19f, licht m19f2 | **WERKT** |
 | **verbruik.py / statusregel.py** | tokens per dag; weekpercentage | `python Tools/Scripts/verbruik.py [--week]` | tabel | `/usage` door de klant | 2026-12-08: tokens geteld; statusregel aangezet, nog geen percentage gezien | **WERKT** / week **ONBEKEND** |
 | **gh** (GitHub CLI) | push, PR / niet: mergen | `gh pr create` | `gh auth status` | git + webpagina | 2026-12-08: ingelogd | **WERKT** |
-| **Notion MCP** | spelidee teruglezen | `/mcp` -> notion -> Authenticate (klant) | - | `docs/` | wacht op inloggen | **ONBEKEND** |
+| **Notion MCP** | *niet gebruiken* (klant 2026-12-08: tool-beschrijvingen en paginaleesacties kosten context) | - | - | `docs/` | - | **NIET GEBRUIKEN** |
 
 ## Unreal MCP: voorstel om later uit te zetten (nog niet uitgezet)
 Niet gebruikt en niet nodig voor 001/002: FabToolset (risico: kopen; nooit gebruiken), Dataflow, DataRegistry,
