@@ -1,5 +1,9 @@
 # EXOWORLD — context voor Claude (lees dit eerst)
 
+> **Begin bij `studio/PLANNING.md` en de actieve order** (in `studio/orders/`). Exoworld werkt als een studio van
+> bestanden (sinds 2026-12-08): de gebruiker is klant en belegger, Claude Code is de maker. Wat de klant wil staat in
+> `studio/OPDRACHT.md` en gaat boven alles hieronder.
+
 Titel: **Exoworld**. Realistische fantasy-AAA-RPG in Unreal Engine 5.8, derde persoon.
 *(Fictieve namen in spel en blog: Hattem = Hadem, Zwolle = Zwaldor; zie `docs/WORLD.md`.)*
 **Hamani** (23), een reiziger uit de omgeving van Zwolle, leeft in 1535. Via een scheur in het
@@ -11,8 +15,8 @@ Details staan in `docs/WORLD.md`.
 ## Hoe we werken (afspraken met de gebruiker)
 - De gebruiker communiceert in het **Nederlands**. Antwoord in het Nederlands.
 - De terminal sluit samen met Unreal, waardoor context verloren gaat. **Git is ons geheugen.**
-  - Bij opstarten: lees `CLAUDE.md`, `docs/STATUS.md` (huidige stand + volgende stap) en de laatste
-    entries van `docs/SESSION_LOG.md`. Daarna `git log --oneline -20`.
+  - Bij opstarten: lees `studio/PLANNING.md`, de **actieve order** (`studio/orders/`) en `docs/STATUS.md`. Daarna
+    `git log --oneline -20`, `git fetch` (vragen/ van de klant) en zo nodig de laatste entries van `docs/SESSION_LOG.md`.
   - Na elk afgerond stuk werk: update `docs/STATUS.md`, voeg een entry toe aan `docs/SESSION_LOG.md`
     en **commit**. Commit klein en vaak, zodat er nooit werk zonder context verloren gaat.
   - Ontwerpkeuzes gaan in `docs/DECISIONS.md` (met datum en reden).
@@ -21,15 +25,15 @@ Details staan in `docs/WORLD.md`.
   die blijven lokaal in de projectmap (OneDrive is de back-up). Maak assets daarom zoveel mogelijk met een
   script in `Tools/` (dan zijn ze opnieuw te maken) en noteer in STATUS/SESSION_LOG welk script wat maakt.
   Handwerk in de editor bestaat alleen in OneDrive: noem het in SESSION_LOG.
-- **Volg de roadmap** in de volgorde van de blokken in `docs/ROADMAP.md`; de details en losse punten staan in
-  `docs/ROADMAP_DETAILS.md` (sinds 2026-12-01; bij verschil gaat de volgorde in ROADMAP.md voor). Is iets nodig wat er niet in staat (een fix,
-  een extra stap, een omweg), zet het dan eerst als punt in de roadmap (met datum en reden) en
-  werk het daarna af. Zo blijft de roadmap de enige bron van "wat moet er nog".
-- **Verfijnen (afspraak 2026-11-23):** na elk afgerond roadmappunt noem je 1-3 concrete verbeterpunten (wat je zag
-  of mat, met een prioriteit hoog/midden/laag) en zet je ze in `docs/ROADMAP_DETAILS.md` onder **"Verfijnen — doorlopend"**. Niet
-  meteen oppakken: na elke 3-4 afgeronde roadmappunten een **verfijnronde** (de punten met prioriteit hoog eerst),
-  of direct als iets echt storend is (kapot, valt meteen op in beeld, kost veel fps). Echte fouten blijven gewone
-  roadmappunten die je meteen doet. Zo verbetert alles stap voor stap zonder dat we blijven hangen aan één onderdeel.
+- **Wat nu gebeurt bepaalt de studio:** één actieve order tegelijk (`studio/PLANNING.md`), daarna kiest PLANNING uit
+  `studio/orders/WACHTRIJ.md` wat de speler in de eerste 10 minuten het meest merkt. `docs/ROADMAP.md` is de grote lijn
+  (blokken 1-11), `docs/ROADMAP_DETAILS.md` de details en losse punten. Nieuw werk dat onderweg opvalt gaat naar de
+  wachtrij of de roadmap, niet "even tussendoor". Bij tegenspraak wint de nieuwste wens van de klant (DECISIONS).
+- **Verfijnen (afspraak 2026-11-23):** na elke afgeronde order noem je 1-3 concrete verbeterpunten (wat je zag
+  of mat, met een prioriteit hoog/midden/laag) en zet je ze in `docs/ROADMAP_DETAILS.md` onder **"Verfijnen — doorlopend"**.
+  PLANNING neemt ze mee bij het kiezen van een order. **Diepte boven breedte:** een order loopt door tot elk rubricpunt
+  een 2 is (geen versiemaximum); alleen na 2 andere aanpakken zonder vooruitgang gaat hij op GEBLOKKEERD
+  (`werkwijze/WERKWIJZE.md`). Echte fouten (kapot, crash, veel te weinig fps) worden meteen een order.
 - Kwaliteit boven snelheid: neem de tijd voor realistische details in mensen en omgeving.
 - Het doel is een AAA-uitstraling, geoptimaliseerd voor de PC van de gebruiker (zie hieronder).
 
@@ -41,7 +45,7 @@ Details staan in `docs/WORLD.md`.
 | Blender | 5.2: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (headless: `blender -b -P script.py`) |
 | ImageMagick | 7.1.2 Q16-HDRI: `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe` (staat in PATH als `magick`; in een oude sessie het volledige pad gebruiken) |
 | IDE | Visual Studio Community 2022 |
-| GitHub | `gh` ingelogd als `Solomnis` (nog geen remote; pushen alleen na toestemming) |
+| GitHub | `gh` ingelogd als `Solomnis`; remote `origin` = `github.com/Solomnis/Exoworld` (main). Commit en push na elk afgerond stuk; grote reorganisaties via een branch + pull request, niet zelf mergen, geen force-push |
 | CPU | Intel i7-9700K (8 cores / 8 threads) |
 | GPU | NVIDIA RTX 2070 SUPER (8 GB VRAM) |
 | RAM | 16 GB |
@@ -66,7 +70,7 @@ ExoWorld/
 ```
 
 ## AI-team (agents) — afspraak 2026-11-04
-De hoofdsessie (Claude) is regisseur én producer: die volgt de roadmap, bedient de editor (sluiten/bouwen/openen,
+De hoofdsessie (Claude) is producer: die volgt de studio (`studio/`), bedient de editor (sluiten/bouwen/openen,
 MCP, opnames), controleert het werk van agents en werkt STATUS/SESSION_LOG/ROADMAP bij en commit. Specialisten
 staan als agents in `.claude/agents/`:
 
@@ -77,6 +81,9 @@ staan als agents in `.claude/agents/`:
 | `ew-qa` | Prestatiemetingen, logs/crashes, automatiseringstests | `docs/perf/`, `Tools/Scripts/`, `Saved/` |
 | `ew-designer` | Historisch onderzoek, levelontwerp, lore | `docs/WORLD.md`, `docs/research/`, `Art/Terrain/` |
 | `ew-writer` | Hoofdschrijver: script, dialoog, personages, quests (werkwijze: `docs/research/VERHAAL_SCHRIJVEN.md`) | `docs/design/verhaal/`, `docs/design/personages/` |
+| `ew-regisseur` | Creatief directeur: keurt beeld tegen moodboard en rubric (afdeling REGISSEUR); altijd een verse subagent | leest alleen; oordeel in `docs/moodboards/<onderwerp>/` |
+| `ew-kleding` | Historische kleding als echt textiel (Blender-stofsimulatie) | `Tools/Blender/kleding/`, `docs/research/kleding/` |
+| `ew-componist` | Muziek (ACE-Step, MIDI met echte instrumenten) | `Tools/Audio/`, `docs/design/muziek/` |
 
 Wanneer een agent inzetten (agents kosten extra tokens en beginnen zonder context):
 - Wel: losstaand werk dat parallel kan terwijl de hoofdsessie iets anders doet (onderzoek, een script schrijven,

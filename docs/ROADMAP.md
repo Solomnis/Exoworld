@@ -1,6 +1,10 @@
 # EXOWORLD — Roadmap (overzicht)
 
-> **Dit bestand bepaalt de volgorde: wat doen we nu, en wat komt daarna?** Herzien op 2026-12-01 (wens gebruiker: overzichtelijker, en
+> **Sinds 2026-12-08 bepaalt de studio wat er nu gebeurt** (`studio/PLANNING.md`, één actieve order; wachtrij in
+> `studio/orders/WACHTRIJ.md`). Dit bestand is de **grote lijn**: welke blokken er zijn en in welke richting we gaan.
+> **HQ01 komt eerder dan blok 6:** order 002 maakt HQ01 speelbaar met simpele vormen (klant 2026-12-08, DECISIONS).
+>
+> *Oorspronkelijk:* **Dit bestand bepaalt de volgorde: wat doen we nu, en wat komt daarna?** Herzien op 2026-12-01 (wens gebruiker: overzichtelijker, en
 > duidelijk wanneer de andere streken, steden en culturen komen). **Volgorde akkoord door de gebruiker (2026-12-01).**
 > **Details en alle losse punten:** `docs/ROADMAP_DETAILS.md` (de oude roadmap; niets is verwijderd).
 > **Stand van vandaag:** `docs/STATUS.md` · **Keuzes:** `docs/DECISIONS.md` · ❓ = nog te kiezen of te controleren.
@@ -9,12 +13,12 @@
 
 | Blok | Wat | Waar | Stand |
 |---|---|---|---|
-| **1** | **De kerk van Hattem** | Hattem 1535 | **NU** |
-| **2** | **Eerste stuk karavaanland** | Karavaanland 1535 | **Hierna** |
+| **1** | **De kerk van Hattem** | Hattem 1535 | Bijna klaar (rest van 1.5 hoort bij blok 4 en 5) |
+| **2** | **Eerste stuk karavaanland** | Karavaanland 1535 | **Bezig** (order 001: muren) |
 | **3** | Hamani's krachten (proef) | Testkaart | Daarna |
 | **4** | De breuk en een eerste stukje 2026 | Hattem 1535 ↔ 2026 | Later |
 | **5** | Spelbasis: gevechten, keuzes en quests | Beide streken | Later |
-| **6** | **Eerste speelbare deel (M7)**: HQ01-HQ05, 30-60 minuten | Hattem | Later |
+| **6** | **Eerste speelbare deel (M7)**: HQ01-HQ05, 30-60 minuten | Hattem | Later; **HQ01 eerder als order 002** |
 | **7** | De reis en het verhaal in het oosten: HQ06-HQ15 | Hattem → Venetië → Aleppo → karavaanland | Later |
 | **8** | 2026 en de finale: HQ16-HQ24 | Karavaanland en Hattem | Later |
 | **9** | **De hele stad Shekaf**: 9 wijken | Shekaf 1535 en 2026 | Later |
@@ -27,6 +31,9 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 
 ## Regels voor de volgorde
 
+> *(2026-12-08: de regels in dit blok zijn vervangen door de studio. "Tien versies", "niet blijven hangen" en de
+> 80 %-regel gelden niet meer: geen versiemaximum, af = elk rubricpunt een 2, na 2 andere aanpakken zonder vooruitgang
+> GEBLOKKEERD; zie `werkwijze/WERKWIJZE.md`. De tekst hieronder blijft als geschiedenis.)*
 > **Werkwijze vanaf 2026-12-03 (gebruiker): tien versies per onderwerp.** Eén onderwerp tegelijk in tien rondes afmaken
 > (elke ronde vaste foto's, grootste zwakte verbeteren, vergelijken met de vorige) in plaats van veel dingen half.
 > **Paard: tien versies klaar (2026-12-03)**, zie `docs/lookdev/paard_versies/README.md` en `v01_v10.jpg`. Volgende
@@ -54,7 +61,7 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 
 ---
 
-## Blok 1 — De kerk van Hattem (NU)
+## Blok 1 — De kerk van Hattem (bijna klaar; was "NU" tot 2026-12-02)
 *Details: fase 2, "Kerk van binnen".*
 
 - [x] Holle kerk met gewelven, gekalkte muren, plavuizen, zerken en werkende deuren (op een testkaart)
