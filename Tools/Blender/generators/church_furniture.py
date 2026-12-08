@@ -350,6 +350,32 @@ def klokkentouw():
     a.done()
 
 
+def zonnestreep():
+    """SM_Kerk_Zonnestreep (2026-12-08, KERK_HINTS.md hint 4): door de koster in de vloer gekraste streep met een dwarsstreepje
+    aan elk eind, waar vroeger om 12 uur de rand van het zonlicht viel. Lengte langs X (1,0 m), 2 mm boven de vloer.
+    Eigen ontwerp ❓. setup_church_koster.py legt hem ~40 cm naast de echte lichtrand van nu (zon_b.jpg)."""
+    rnd = random.Random(1535)
+    a = pr.Asset("SM_Kerk_Zonnestreep")
+    bm = bmesh.new()
+    n = 24                                          # licht slingerend, met de hand gekrast
+    for i in range(n):
+        x0, x1 = -0.5 + i / n, -0.5 + (i + 1) / n
+        y = 0.004 * math.sin(i * 0.9) + rnd.uniform(-0.0015, 0.0015)
+        w = 0.006 + rnd.uniform(-0.001, 0.001)
+        bmesh.ops.create_cube(bm, size=1.0)
+        new = bm.verts[-8:]
+        for v in new:
+            v.co = Vector((x0 + (v.co.x + 0.5) * (x1 - x0), y + v.co.y * 2 * w, (v.co.z + 0.5) * 0.002))
+    for sx in (-1, 1):                              # dwarsstreepjes aan de einden
+        bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts[-8:]:
+            v.co = Vector((sx * 0.5 + v.co.x * 0.01, v.co.y * 0.09, (v.co.z + 0.5) * 0.002))
+    # licht: een kras in rode plavuis (of krijt) is lichter dan de tegel; zwart viel weg (streep_c.jpg)
+    a.add("MI_Altaarlinnen", bm)
+    a.ucx(pr.bm_box(-0.52, 0.52, -0.05, 0.05, 0.0, 0.004))
+    a.done()
+
+
 def bounds(objs):
     pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
@@ -400,7 +426,7 @@ def check():
               "SM_Kerk_Kandelaar": (0.2, 0.2, 0.6), "SM_Kerk_Kandelaar_Groot": (0.6, 0.6, 1.9),
               "SM_Kerk_Kostertafel": (1.05, 0.6, 0.8), "SM_Kerk_Schrift": (0.25, 0.37, 0.04),
               "SM_Kerk_Klokkentouw": (0.2, 0.2, 3.05), "SM_Kerk_Klokkentouw_Lang": (0.05, 0.05, 2.05),
-              "SM_Kerk_Touwgat": (0.36, 0.36, 0.06)}
+              "SM_Kerk_Touwgat": (0.36, 0.36, 0.06), "SM_Kerk_Zonnestreep": (1.03, 0.1, 0.004)}
     bad = 0
     for name, lim in limits.items():
         objs = [o for o in bpy.data.collections[name].objects if o.type == "MESH"]
@@ -456,11 +482,12 @@ def main():
     koster_table()
     koster_book()
     klokkentouw()
+    zonnestreep()
     bpy.context.view_layer.update()
     bad = check()
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
-    print(f"[EW] kerkinrichting: 10 assets, {bad} fouten -> {out}")
+    print(f"[EW] kerkinrichting: 11 assets, {bad} fouten -> {out}")
     if bad:
         sys.exit(1)
 

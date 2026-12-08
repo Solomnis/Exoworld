@@ -33,6 +33,12 @@ SPOTS = [(-21.7, -5.4), (-21.4, -5.4), (-21.0, -5.4), (-21.7, -4.6), (-20.6, -5.
 # (muur staat tot u ~-21,4), dicht bij de hoek van de koster; onderkant touw 0,9 m boven de vloer. Kandidaten (u, v), de eerste die vrij is.
 ROPE_SPOTS = [(-20.8, -0.6), (-20.5, -0.6), (-20.8, 0.4), (-20.2, -1.2), (-19.8, -0.6)]
 ROPE_Z = 0.9
+# 2026-12-08 (hint 4): zonnestreep bij de derde pijler (u -6,6 v -3,4). Gemeten om 12:00 (zon_b.jpg, camera 6 m boven
+# de zuidbeuk): lichtvlek u ~-4,9..-2,5, v -5,3..-2,9. Eerst westelijk ernaast (u -5,6): lag onder een zerk (zerken
+# 4 mm hoger, botsing = vlakke vloer; streep_a.jpg). Nu oost-west op de plavuizen ~35 cm noordelijk van de noordrand
+# van het licht, ~1,2 m van de pijler. Langs u: model langs X, niet gedraaid.
+STREEP = (-4.9, -2.8)        # 2026-12-08: van -2,55 (gat ~60 cm, streep_d.jpg) naar ~35 cm
+STREEP_YAW = 0.0
 PEOPLE = [(7.0, -0.1), (2.2, 4.1)] + [(0.3 - 1.9 * i, v) for i in range(5) for v in (0.1, 2.3, -1.7, 4.1)]
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -44,7 +50,8 @@ def log(m):
 
 def main():
     meshes = {n: eal.load_asset(PROPS + n) for n in ("SM_Kerk_Kostertafel", "SM_Kerk_Schrift", "SM_Kerk_Klokkentouw",
-                                                      "SM_Kerk_Klokkentouw_Lang", "SM_Kerk_Touwgat")}
+                                                      "SM_Kerk_Klokkentouw_Lang", "SM_Kerk_Touwgat",
+                                                      "SM_Kerk_Zonnestreep")}
     if not all(meshes.values()) or not hasattr(unreal, "EWReadable"):
         raise RuntimeError(f"ontbreekt: {[n for n, m in meshes.items() if not m]} of klasse EWReadable; niets veranderd")
     ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -141,6 +148,13 @@ def main():
                 rope = (u, v, ceil / 100.0)
         if rope is None:
             raise RuntimeError("geen plek voor het klokkentouw: niets veranderd")
+        su, sv = STREEP
+        szs = [floor_at(su + d, sv) for d in (-0.5, 0.0, 0.5)]
+        if any(z is None or abs(z) > 3.0 for z in szs):
+            raise RuntimeError(f"vloer onder de zonnestreep klopt niet ({szs}): niets veranderd")
+        # botsing ligt ~6 mm onder de zichtbare plavuizen: 8 mm erboven (op 1 mm lag hij eronder, streep_b/c.jpg)
+        streep_z = max(szs) / 100.0 + 0.008
+        log(f"zonnestreep u {su} v {sv}: vloer {[round(z, 1) for z in szs]} cm")
     if CHECK:
         log("controle: niets veranderd")
         return
@@ -182,7 +196,12 @@ def main():
         g.static_mesh_component.set_static_mesh(meshes["SM_Kerk_Touwgat"])
         g.set_actor_label(PREFIX + "Touwgat")
         log(f"klokkentouw op u {ru} v {rv}: gewelf {rc:.2f} m, {n} gladde stukken (schaal {rest / n / 2.0:.2f})")
-        for a in [t, b, g] + touw:
+        z_ = eas.spawn_actor_from_class(unreal.StaticMeshActor, place(STREEP[0], STREEP[1], streep_z),
+                                        unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw0 + STREEP_YAW))
+        z_.static_mesh_component.set_static_mesh(meshes["SM_Kerk_Zonnestreep"])
+        z_.static_mesh_component.set_collision_profile_name("NoCollision")
+        z_.set_actor_label(PREFIX + "Zonnestreep")
+        for a in [t, b, g, z_] + touw:
             a.set_folder_path(FOLDER)
             a.set_editor_property("tags", [unreal.Name(TAG)])
             made.append(a)

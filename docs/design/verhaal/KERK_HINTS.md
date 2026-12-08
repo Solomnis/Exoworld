@@ -23,7 +23,8 @@ mist, mist niets wat nodig is. De hints gaan over **vasthouden en loslaten, klei
 
 ## De hints
 *Gebouwd: hint 1 (2026-12-08: touw `SM_Kerk_Klokkentouw` in het schip, zin bij de koster, nog zonder HQ02-voorwaarde)
-en hint 2 (schrift, 2026-12-02).*
+en hint 2 (schrift, 2026-12-02), hint 4 (2026-12-08: lichte kraslijn `SM_Kerk_Zonnestreep` op de plavuizen bij de
+derde pijler; om 12:00 valt het zonlicht ~30 cm ernaast, gemeten in het spel, `kerk_hints/streep_e.jpg`; zin bij de koster).*
 
 | # | Wat je ziet of hoort | Vanaf | Wat het later betekent |
 |---|---|---|---|

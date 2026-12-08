@@ -239,6 +239,10 @@
     {
      "_opmerking": "KERK_HINTS.md hint 1 (2026-12-08): bij het versleten klokkentouw (setup_church_koster.py). Hoort vanaf HQ02; nog zonder voorwaarde, koppelen in roadmap 5.5.",
      "text": "Het klokkentouw? Rustig meegeven. Laat je te vroeg los, dan slaat het touw door."
+    },
+    {
+     "_opmerking": "KERK_HINTS.md hint 4 (2026-12-08): streep in de vloer bij de derde pijler (setup_church_koster.py); om 12 uur valt het licht er net naast. Hoort vanaf HQ02; koppelen in roadmap 5.5.",
+     "text": "Die streep bij de derde pijler? Daar viel de zon op het middaguur. Het raam is hersteld. De streep klopte. Het raam niet meer."
     }
    ]
   },

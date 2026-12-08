@@ -23,6 +23,13 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   knoop, gesplitst stuk, uitgeplozen staart, donker waar de handen trekken) + gladde stukken tot het gewelf (16,4 m) +
   touwgat; geplaatst door `setup_church_koster.py` (u -20,8 v -0,6). Koster: "Het klokkentouw? Rustig meegeven...".
   Foto's `docs/lookdev/kerk_hints/touw_a/b.jpg` (a: hoekig en zwart, strengen als kettingschakels bij de knoop).
+- **Kerk-hint 4 (zonnestreep):** eerst gemeten waar de zon om 10-16 uur valt (`zon_a.jpg`, van boven `zon_b`): om 12:00
+  een vlek oostelijk van de derde pijler. Streep eerst onder een zerk (zerken 4 mm boven de botsing), dan onder de
+  plavuizen (zichtbaar ~6 mm boven de botsing) en zwart op rood onzichtbaar; nu licht, 8 mm boven de botsing, ~30 cm
+  naast het licht (`streep_e.jpg`). Twee editorruns hingen op "Waiting for ZenServer": runs bewaken en na 3 min opnieuw.
+- Ook vandaag (op verzoek): Unreal MCP + All Toolsets + Live Coding via MCP, `Start-Exoworld.bat`; Sketchfab en
+  Freesound (zoeken/downloaden met licentiecheck); ComfyUI + SDXL op E: (17 s per beeld, alleen met Unreal dicht);
+  Notion-MCP toegevoegd (gebruiker moet nog inloggen).
 - Geleerd: **headless (`-run=pythonscript`) heeft de kerk geen botsing** (sporen gaan door muren; ook `-ExecutePythonScript`
   te vroeg en sluit dan af). Wel goed: `UnrealEditor.exe <map> -ExecCmds="ew.After 60 py <wrapper.py>"` met
   `quit_editor()` in de wrapper (zie docstring setup_church_koster.py). Één run hing op "Waiting for ZenServer": opnieuw.

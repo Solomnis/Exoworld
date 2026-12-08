@@ -515,6 +515,11 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-12-08, kerk-hint 4)* **Zonnestreep:** 1) van dichtbij te strak en te wit, kronkel als traptreetjes
+      (losse blokjes): doorlopende strook, vale krijt- of kraskleur, iets onregelmatiger (`streep_e.jpg` recht boven);
+      2) werkt alleen rond 12:00 bij helder weer: bij bewolking of in een ander seizoen? (zonnebaan per datum nakijken);
+      3) zerken 4 mm hoger dan de botsing: ook andere vloerdingen kunnen eronder verdwijnen (vloercheck vergelijkt met
+      de botsing, niet met wat je ziet).
 - [ ] **S** *(2026-12-08, kerk-hint 1)* **Klokkentouw:** 1) touwgat in het gewelf en het gesplitste stuk nog niet op
       foto bekeken (`kerk_hints/touw_b.jpg` toont alleen tot ~2 m); 2) touw hangt doodstil: licht zwaaien als de speler
       het aanraakt, of de koster die luidt (animatie); 3) koster staat buiten de kerk: zin pas vindbaar als hij binnen
