@@ -57,6 +57,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Save|Facts")
 	int32 GetFact(FName Fact, int32 Default = 0) const;
 
+	/** Na elke SetFact die de waarde verandert (questsysteem luistert hierop). */
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FEWOnFactChanged, FName /*Fact*/, int32 /*Value*/);
+	FEWOnFactChanged OnFactChanged;
+
 	static const FString QuickSlot;
 
 	/** Wacht er na het laden nog een klok (tijd/weer) om teruggezet te worden? NPC's kiezen pas daarna hun stop (SV-5). */

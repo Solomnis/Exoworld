@@ -410,7 +410,13 @@ void UEWSaveSubsystem::ApplyPendingPlayer()
 
 void UEWSaveSubsystem::SetFact(FName Fact, int32 Value)
 {
+	const int32* Old = Facts.Find(Fact);
+	const bool bChanged = !Old || *Old != Value;
 	Facts.Add(Fact, Value);
+	if (bChanged)
+	{
+		OnFactChanged.Broadcast(Fact, Value);
+	}
 }
 
 int32 UEWSaveSubsystem::GetFact(FName Fact, int32 Default) const
