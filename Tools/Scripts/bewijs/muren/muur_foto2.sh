@@ -1,7 +1,7 @@
 #!/bin/bash
 # muur_foto2.sh vNN -> docs/lookdev/muren_versies/vNN_extra.jpg: extra bewijs (regisseur v06): badhuis-schaduwmuur 10.30
 # en 16.40, close-up muur (cam 3 dichterbij, smal), lange muur op ~25 m, poort van dichtbij.
-V=$1; PAD="${PAD:-C:/Users/jerem/AppData/Local/Temp/claude/s/695908611971/scratchpad}"; REPO="/c/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld"
+V=$1; PAD="${PAD:-C:/Users/jerem/AppData/Local/Temp/claude/s/695908611971/scratchpad}"; REPO="/c/Projects/ExoWorld"
 cd "$REPO"; touch "$PAD/voor_mx$V"
 C="ew.Time 10.5 0,ew.After 25 ew.Cam 19549 -16427 9724 -11 41 show,ew.After 45 HighResShot 1"
 C="$C,ew.After 47 ew.Cam 742 2700 4560 -8 -92 35 show,ew.After 55 HighResShot 1"
@@ -18,6 +18,6 @@ MSYS_NO_PATHCONV=1 timeout 500 "/c/Program Files (x86)/UE_5.8/Engine/Binaries/Wi
 cd "$PAD"; python -c "
 from PIL import Image
 import glob,os
-fs=sorted([f for f in glob.glob(r'C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png') if os.path.getmtime(f)>os.path.getmtime('voor_mx$V')],key=os.path.getmtime)
+fs=sorted([f for f in glob.glob(r'C:/Projects/ExoWorld/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png') if os.path.getmtime(f)>os.path.getmtime('voor_mx$V')],key=os.path.getmtime)
 ims=[Image.open(f).convert('RGB').resize((640,400)) for f in fs[:12]]
-o=Image.new('RGB',(1920,1600));[o.paste(im,((i%3)*640,(i//3)*400)) for i,im in enumerate(ims)];o.save(r'C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/docs/lookdev/muren_versies/${V}_extra.jpg',quality=85);print('$V extra',len(fs))"
+o=Image.new('RGB',(1920,1600));[o.paste(im,((i%3)*640,(i//3)*400)) for i,im in enumerate(ims)];o.save(r'C:/Projects/ExoWorld/docs/lookdev/muren_versies/${V}_extra.jpg',quality=85);print('$V extra',len(fs))"

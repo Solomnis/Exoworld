@@ -1,6 +1,6 @@
 # EXOWORLD — context voor Claude (lees dit eerst)
 
-> **Begin bij `studio/PLANNING.md` en de actieve order** (in `studio/orders/`). Exoworld werkt als een studio van
+> **Begin met `Tools/Scripts/Start-Sessie.ps1`**, dan `studio/VOORBEREIDING.md` en de actieve order. Exoworld werkt als een studio van
 > bestanden (sinds 2026-12-08): de gebruiker is klant en belegger, Claude Code is de maker. Wat de klant wil staat in
 > `studio/OPDRACHT.md` en gaat boven alles hieronder.
 
@@ -15,25 +15,27 @@ Details staan in `docs/WORLD.md`.
 ## Hoe we werken (afspraken met de gebruiker)
 - De gebruiker communiceert in het **Nederlands**. Antwoord in het Nederlands.
 - De terminal sluit samen met Unreal, waardoor context verloren gaat. **Git is ons geheugen.**
-  - **Bij opstarten (zuinig, 2026-12-08):** lees `studio/PLANNING.md`, de **actieve order** (`studio/orders/`),
-    `docs/STATUS.md` en `git log --oneline -10`; `git fetch` (vragen/ van de klant). Van `docs/SESSION_LOG.md` alleen de
-    **bovenste entry**, niet het hele bestand. `docs/ROADMAP_DETAILS.md` en `docs/VERFIJNEN.md` alleen doorzoeken met
-    grep, nooit helemaal lezen.
+  - **Bij opstarten (zuinig, 2026-12-08):** draai `powershell -ExecutionPolicy Bypass -File Tools/Scripts/Start-Sessie.ps1`
+    (actieve order + afdeling, git log -10, open vragen, laatste back-up, weekverbruik) en `git fetch` (vragen/ van de
+    klant). Lees daarna **alleen wat nodig is**: de actieve order, zo nodig `studio/VOORBEREIDING.md`, `docs/STATUS.md`,
+    van `docs/SESSION_LOG.md` alleen de bovenste entry. `docs/ROADMAP_DETAILS.md` en `docs/VERFIJNEN.md` alleen met grep.
+  - Studio: 6 afdelingen VOORBEREIDING > BOUW > TEST > REGISSEUR > OPLEVERING, KOSTEN loopt mee (`studio/`).
+  - Push gaat via de pre-push-hook (`Check-Werkwijze.ps1` + `Run-Tests.ps1`; installeren: `Tools/Scripts/Install-Hooks.ps1`).
   - Na elk afgerond stuk werk: update `docs/STATUS.md`, voeg een entry toe aan `docs/SESSION_LOG.md`
     en **commit**. Commit klein en vaak, zodat er nooit werk zonder context verloren gaat.
   - Ontwerpkeuzes gaan in `docs/DECISIONS.md` (met datum en reden).
 - **Wat in git staat (afspraak 2026-10-31):** GitHub is voor *context*: `Source/`, `Config/`, `docs/`, `Tools/`
   (alle scripts), `.uproject` en kleine voorbeeldplaatjes. **`Content/` en `.blend`-bestanden staan niet in git**;
-  die blijven lokaal in de projectmap (OneDrive is de back-up). Maak assets daarom zoveel mogelijk met een
+  die blijven lokaal in de projectmap (back-up op E:, zie hieronder). Maak assets daarom zoveel mogelijk met een
   script in `Tools/` (dan zijn ze opnieuw te maken) en noteer in STATUS/SESSION_LOG welk script wat maakt.
-  Handwerk in de editor bestaat alleen in OneDrive: noem het in SESSION_LOG.
-- **Wat nu gebeurt bepaalt de studio:** één actieve order tegelijk (`studio/PLANNING.md`), daarna kiest PLANNING uit
+  Handwerk in de editor bestaat alleen lokaal (en in de back-up): noem het in SESSION_LOG.
+- **Wat nu gebeurt bepaalt de studio:** één actieve order tegelijk (`studio/VOORBEREIDING.md`), daarna kiest VOORBEREIDING uit
   `studio/orders/WACHTRIJ.md` wat de speler in de eerste 10 minuten het meest merkt. `docs/ROADMAP.md` is de grote lijn
   (blokken 1-11), `docs/ROADMAP_DETAILS.md` de details en losse punten. Nieuw werk dat onderweg opvalt gaat naar de
   wachtrij of de roadmap, niet "even tussendoor". Bij tegenspraak wint de nieuwste wens van de klant (DECISIONS).
 - **Verfijnen (afspraak 2026-11-23):** na elke afgeronde order noem je 1-3 concrete verbeterpunten (wat je zag
   of mat, met een prioriteit hoog/midden/laag) en zet je ze in **`docs/VERFIJNEN.md`** (sinds 2026-12-08 een eigen bestand).
-  PLANNING neemt ze mee bij het kiezen van een order. **Diepte boven breedte:** een order loopt door tot elk rubricpunt
+  VOORBEREIDING neemt ze mee bij het kiezen van een order. **Diepte boven breedte:** een order loopt door tot elk rubricpunt
   een 2 is (geen versiemaximum), of tot de stopregel na 3 keurrondes (`werkwijze/WERKWIJZE.md` §4); na 2 andere
   aanpakken zonder vooruitgang gaat hij op GEBLOKKEERD. Alleen de klant pauzeert of hervat een order (GEPAUZEERD). Echte fouten (kapot, crash, veel te weinig fps) worden meteen een order.
 - Kwaliteit boven snelheid: neem de tijd voor realistische details in mensen en omgeving.
@@ -42,7 +44,7 @@ Details staan in `docs/WORLD.md`.
 ## Omgeving
 | Onderdeel | Waarde |
 |---|---|
-| Project | `C:\Users\jerem\OneDrive\Documenten\oefenen games\ExoWorld` (git, LFS actief). Het `.uproject` staat in de root |
+| Project | `C:\Projects\ExoWorld` (git, LFS actief). Het `.uproject` staat in de root |
 | Engine | UE 5.8.4: `C:\Program Files (x86)\UE_5.8` |
 | Blender | 5.2: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (headless: `blender -b -P script.py`) |
 | ImageMagick | 7.1.2 Q16-HDRI: `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe` (staat in PATH als `magick`; in een oude sessie het volledige pad gebruiken) |
@@ -51,7 +53,7 @@ Details staan in `docs/WORLD.md`.
 | CPU | Intel i7-9700K (8 cores / 8 threads) |
 | GPU | NVIDIA RTX 2070 SUPER (8 GB VRAM) |
 | RAM | 16 GB |
-| Schijven | C: 218 GB vrij, D: vol, E: 566 GB vrij |
+| Schijven | C: SSD (~35 GB vrij na de verhuizing, 2026-12-08), D: vol, E: trage HDD, alleen back-up (~388 GB vrij) |
 
 ## Prestatiebudget (doel-hardware hierboven)
 - Doel: **60 fps op 1440p** met upscaling (DLSS/TSR Quality), 1080p native als fallback.
@@ -116,8 +118,10 @@ zodat elke texture opnieuw te maken is (bron in `Art/Textures/`, eindresultaat g
   (standaard 2K, 4K alleen voor hero-assets).
 
 ## Conventies
-- De projectmap staat in OneDrive. De Unreal-cachemappen (Binaries, Intermediate, Saved, DDC) synchroniseren
-  mee, wat bestanden tijdelijk kan vergrendelen. Mislukt een build door een vergrendeling: pauzeer OneDrive.
+- **Back-up:** `E:\Backup\ExoWorld` (datum-snapshots, laatste 8; Content/, Art/, Saved/Moodboards/).
+  Script: `Tools/Scripts/Backup-Exoworld.ps1` (terugzettest: `-Test`). Draaien **na elke werkdag, met Unreal dicht**.
+- De projectmap staat sinds 2026-12-08 op `C:\Projects\ExoWorld` (niet meer in OneDrive: vergrendelingen en
+  teruggezette bestanden). De oude OneDrive-kopie verwijdert alleen de klant.
 - C++-module `ExoWorld` (template-klassen `AExoWorldCharacter` enz.). Nieuwe eigen klassen krijgen de
   prefix `EW` (bijv. `AEWCharacter`, `UEWCausalitySubsystem`).
 - Asset-naamgeving volgens de UE-stijlgids: `SM_`, `SK_`, `M_`, `MI_`, `T_*_D/_N/_ORM`, `BP_`, `ABP_`, `NS_`.

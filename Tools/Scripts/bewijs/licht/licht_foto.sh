@@ -1,6 +1,6 @@
 #!/bin/bash
 # licht_foto.sh vNN ["extra execcmds vooraf, komma-gescheiden"] -> scratchpad/licht_vNN/*.png (vaste bewijsset lichtstudie)
-V=$1; PRE="$2"; PAD="${PAD:-C:/Users/jerem/AppData/Local/Temp/claude/s/695908611971/scratchpad}"; REPO="/c/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld"
+V=$1; PRE="$2"; PAD="${PAD:-C:/Users/jerem/AppData/Local/Temp/claude/s/695908611971/scratchpad}"; REPO="/c/Projects/ExoWorld"
 cd "$REPO"; touch "$PAD/voor_li$V"
 C="ew.Time 10.5 0"; [ -n "$PRE" ] && C="$C,$PRE"
 C="$C,r.DynamicGlobalIlluminationMethod,r.Lumen.DiffuseIndirect.Allow,r.Lumen.ScreenProbeGather.ShortRangeAO,r.SkyLight.RealTimeReflectionCapture"
@@ -8,7 +8,7 @@ C="$C,ew.After 25 ew.Time 10.5 0,ew.After 25 ew.Cam 2500 500 4600 2 135 80 show,
 MSYS_NO_PATHCONV=1 timeout 900 "/c/Program Files (x86)/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" "$(cygpath -w "$REPO/ExoWorld.uproject")" /Game/Exoworld/Maps/Era1500/L_Karavaan_Gebied1 -game -windowed -ResX=1280 -ResY=800 -nosplash -unattended "-abslog=$PAD/li$V.log" "-ExecCmds=$C" >/dev/null 2>&1
 cd "$PAD"; mkdir -p licht_$V; python -c "
 import glob,os,shutil
-fs=sorted([f for f in glob.glob(r'C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png') if os.path.getmtime(f)>os.path.getmtime('voor_li$V')],key=os.path.getmtime)
+fs=sorted([f for f in glob.glob(r'C:/Projects/ExoWorld/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png') if os.path.getmtime(f)>os.path.getmtime('voor_li$V')],key=os.path.getmtime)
 names=['01_hofZW1030', '02_hoekNO1030', '03_hoftoren1030', '04_bad1030', '05_poort1030', '11_horizon1030', '12_verte1030', '16_spelerverte1030', '18_hofNO1030', '17_kamerN3_1030', '06_hofZW1300', '13_hofNO1300', '07_bad1640', '08_hofNO1640', '14_hofZW1640', '19_kamerN3_1640', '15_hofNO1730', '09_hofNO1836', '20_kamerN3_1836', '10_poort1924']
 for n,f in zip(names,fs): shutil.copy(f,'licht_$V/'+n+'.png')
 print('$V',len(fs))"

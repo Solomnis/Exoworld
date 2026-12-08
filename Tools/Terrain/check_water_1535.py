@@ -2,7 +2,7 @@
 naast de muurring en leest AHN-hoogtes (Art/Terrain/Hattem_raw/dtm1_m2.tif, lokaal). Gebruik: python Tools/Terrain/check_water_1535.py
 """
 import math, numpy as np, tifffile
-R="C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/"
+R="C:/Projects/ExoWorld/"
 X0,Y1=200000,499732
 a=tifffile.imread(R+"Art/Terrain/Hattem_raw/dtm1_m2.tif").astype('f8'); nod=~((a>-50)&(a<200))
 ring=[(201167, 498802), (201180, 498850), (201220, 498877), (201270, 498882), (201320, 498882),(201360, 498881), (201377.6, 498874.0), (201385.2, 498874.4), (201430, 498866),(201524, 498765), (201525, 498730), (201517, 498700), (201492, 498665), (201465, 498632),(201435, 498612), (201400, 498605), (201360, 498617), (201320, 498642), (201275, 498675),(201230, 498705), (201190, 498740), (201171, 498775)]

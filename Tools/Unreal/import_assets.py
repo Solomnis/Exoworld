@@ -1,9 +1,9 @@
 """Importeert geexporteerde Blender-assets (Art/Export/**/<Asset>.json + .fbx) in Unreal.
 
 Gebruik in de editor (Output Log, Python):
-    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py"              # alles wat gewijzigd is
-    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py" --all        # alles opnieuw
-    py "C:/Users/jerem/OneDrive/Documenten/oefenen games/ExoWorld/Tools/Unreal/import_assets.py" --filter Door
+    py "C:/Projects/ExoWorld/Tools/Unreal/import_assets.py"              # alles wat gewijzigd is
+    py "C:/Projects/ExoWorld/Tools/Unreal/import_assets.py" --all        # alles opnieuw
+    py "C:/Projects/ExoWorld/Tools/Unreal/import_assets.py" --filter Door
 Of headless:
     UnrealEditor-Cmd.exe <Exoworld.uproject> -run=pythonscript -script="<dit script> --all"
 
