@@ -160,3 +160,16 @@ aanpassen mag alleen met jouw akkoord, en dan met een echte bron voor ~6,5 m (ge
 (B) Rubric naar ~6,5 m, met de bron hierboven.
 Zonder antwoord doe ik (A).
 Antwoord: (A) 8 m bouwen. *(klant 2026-12-08; rubric M11/M12 blijft ongewijzigd)*
+
+**V21. HQ01: de weg van de veerstoep naar de Dijkpoort duurt te lang voor de doeltijd. Wat doen we?** (2026-12-08,
+order 002) De looptest (`Tools/Scripts/Test-Route-HQ01.ps1`) loopt het veerpad zonder vastlopen, maar stoep -> poort is
+661 m = **~2,4 min lopen**; de spelerseis voor stap 2 is 1-2 min (incl. tol). De hele quest blijft wel binnen 8-12 min
+(~8-9 min). De stoep ligt aan de IJssel; in rechte lijn is dat al ~540 m van de stad.
+(A) **De stoep in de oude arm leggen, ~250 m van de poort** (lopen ~1,2 min); de schuit vaart dan eerst door de arm naar
+de IJssel. Raakt kaart, pad en schuit (veel werk, kan).
+(B) **Doeltijd stap 2 naar 2-3 min**; het totaal (8-12 min) blijft de maatstaf *(advies: de afstand tot de rivier is
+echt, de quest blijft binnen de totale tijd, en de wandeling langs de oude arm is het eerste stuk wereld dat je ziet)*.
+(C) Iets anders: schrijf het hieronder.
+Zonder antwoord laat ik stap 2 als open punt staan (een spelerseis versoepelen mag alleen met jouw akkoord) en werk ik
+aan de andere punten van de order.
+Antwoord:
