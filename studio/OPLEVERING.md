@@ -22,3 +22,8 @@ Iets opleveren zonder dat TEST (controle en waar nodig speeltest) en waar nodig 
 
 ## Volgende
 VOORBEREIDING.
+
+## Weekbuilds (`Tools/Scripts/Build-Week.ps1`)
+| Datum | Map | Soort | Grootte | Duur | Commit | Starten |
+|---|---|---|---|---|---|---|
+| 2026-12-08 | `E:\Builds\Exoworld_2026-12-08` | Development Win64 | 5,6 GB | 33 min | `d43f20e9` | start: `Speel Exoworld.bat` in de buildmap; rooktest: laadt Hadem 1535, sluit netjes; bekend: water zonder meshdata (VERFIJNEN) |

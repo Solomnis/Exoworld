@@ -6,6 +6,9 @@ kiezen van een order; open punten van een order die AF ging door de stopregel ko
 (`werkwijze/WERKWIJZE.md` §4). Zoeken met grep; niet helemaal lezen bij het opstarten.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **M** *(2026-12-08, weekbuild)* **Water in de verpakte build:** `LogEWWater` meldt bij Hadem 1535 "zonder meshdata,
+      alleen de bounds als omtrek" (in de editor niet): in de build is de meshdata niet op de CPU leesbaar. Oplossing:
+      `bAllowCPUAccess` op de watermeshes of de omtrek bij het bouwen opslaan. Kijk ook of de wateroppervlakken kloppen.
 - [ ] **S** *(2026-12-08, kerk-hint 4)* **Zonnestreep:** 1) van dichtbij te strak en te wit, kronkel als traptreetjes
       (losse blokjes): doorlopende strook, vale krijt- of kraskleur, iets onregelmatiger (`streep_e.jpg` recht boven);
       2) werkt alleen rond 12:00 bij helder weer: bij bewolking of in een ander seizoen? (zonnebaan per datum nakijken);
