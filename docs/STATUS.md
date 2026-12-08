@@ -14,6 +14,8 @@ hebben, blok 4). **Bezig: blok 2, karavaanland** (2.1-2.4). Details en losse pun
 - **Muren v18** (bezig, `docs/lookdev/muren_versies/README.md`): v18b leem fijner met meer reliëf (korrel op 1 m), sterkere
   regensporen; v18c torenvoet met schuine waterlijst, keien dieper in de leem. Volgende: verwering voet/hoeken en pleisterplekken
   (punt 4), kantelen Rayen-vorm + figuur tegen de muur (punt 5), dan regisseur v18.
+  Daarna (afspraak 2026-12-08): **kerk-hints 1 (klokkentouw) en 4 (zonnestreep)**, dan paarden v19. Hints 3/6 -> blok 4 (4.4),
+  hint 5 + koppelen aan quests -> blok 5 (5.5).
 - Dagvideo `Saved/Social/2026-12-08/exoworld_2026-12-08.mp4` (11,6 s, toren op de hoek + keien; zinnen wat snel, zin 1
   "forcing EOS": eerst luisteren).
 

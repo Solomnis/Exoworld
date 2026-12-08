@@ -65,7 +65,10 @@ prestatiemeting van M2, 1535-kleding en een deel van het NPC-gedrag staan nog op
 - [x] **1.3 Inrichting en licht** *(klaar 2026-12-01; `docs/lookdev/kerk_inrichting_hattem.jpg`)*: hoofdaltaar, zijaltaren, doopvont, kaarsen en een paar losse banken; overdag en 's nachts
 - [x] **1.4 Priester en mis:** eerst een achtergrond voor priester en koster (niveau B; **voorstel klaar**: `docs/design/personages/JASPER_EN_DE_PASTOOR.md`); eigen kleding, korte mis met klok en knielen (de metselaar komt nu na het begin van de dienst aan: oplossen), mensen praten zacht voor en na de mis
 - [x] **1.4** klaar *(2026-12-02)*: klok, knielen, zacht praten, slottest 2 runs (63/56 fps, 5,1 GB); Jasper is een man en staat bij zijn eigen tafel. **Kleding (e) later, samen met de andere NPC's (V7)**
-- [ ] **1.5 Subtiele hints** over het verhaal (`docs/design/verhaal/KERK_HINTS.md`); wat de breuk nodig heeft, volgt in blok 4. *Stap 1 klaar: schrift van de koster om te lezen.*
+- [ ] **1.5 Subtiele hints** over het verhaal (`docs/design/verhaal/KERK_HINTS.md`); wat de breuk nodig heeft, volgt in blok 4. *Stap 1 klaar: schrift van de koster om te lezen (hint 2, "41").*
+      *Afspraak 2026-12-08 (gebruiker akkoord): **hint 1 (klokkentouw) en hint 4 (zonnestreep) direct na muren v18** (na het
+      oordeel van de regisseur, vóór paarden v19). Daarmee is de kerk-kant van 1.5 af. Hint 3 en 6 (breukeffect) staan bij
+      blok 4 (4.4), hint 5 en het tonen per quest bij blok 5 (5.5); tot dan staan de hints er altijd.*
 
 **Klaar als:** een zondagse mis werkt van aankomst tot vertrek zonder dat iemand vastloopt (twee runs) en de fps binnen
 en buiten minstens 30 is.
@@ -273,6 +276,7 @@ en goed voelen. Deze onderdelen blijven ook na laden goed werken.
 - [ ] **4.1** Wisselen tussen 1535 en 2026 op dezelfde plek; scheuren zien en horen (Heaven's Wounds)
 - [ ] **4.2** Klein stuk dijk en de Dijkpoort in 2026, met Ruben
 - [ ] **4.3** Oorzaak en gevolg: een keuze in 1535 verandert een plek in 2026, ook na opslaan en laden
+- [ ] **4.4** Kerk-hints met breukeffect (`docs/design/verhaal/KERK_HINTS.md`): hint 3 (druppel valt even omhoog in de emmer onder de toren, vanaf HQ05) en hint 6 (stof in een zonnestraal hangt even stil, na HQ15); hooguit één effect per bezoek, ~1 s, zonder melding *(uit 1.5, afspraak 2026-12-08)*
 
 **Klaar als:** je heen en weer kunt reizen en een keuze zichtbaar doorwerkt, zonder grote haperingen.
 
@@ -283,6 +287,7 @@ en goed voelen. Deze onderdelen blijven ook na laden goed werken.
 - [ ] **5.2** Gevechten en tegenstanders; ook sluipen, praten en vluchten. Bewakers met de krachten tegen elkaar inzetten
 - [ ] **5.3** Vaardigheden, reputatie en de kennis die Hamani opdoet
 - [ ] **5.4** Kleine test in het karavaanland: één opdracht met minstens twee manieren om hem op te lossen
+- [ ] **5.5** Kerk-hints aan het verhaal koppelen: hints 1, 2 en 4 pas vanaf HQ02, hint 3 vanaf HQ05; hint 5 ("wat niet klopt, schrijf ik op") bij ZQ12, met de notitie die Noor in 2026 kan vinden *(uit 1.5, afspraak 2026-12-08)*
 
 **Klaar als:** één korte opdracht van begin tot eind speelbaar is, met gevolgen die na het laden blijven.
 
