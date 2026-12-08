@@ -168,3 +168,7 @@ muurdikte, (4) krimpscheurtjes/stro/rijen/stippelraster, (5) kleur en schaduwkan
 muur (~3,2 m, ~60 % leeg), cel 70 cm met brede zachte gauss-banen (10-40 cm), ~1/4 licht (kalkwas); baksteen en
 rollaag in baksteenmodus (Strepen 2,8 = alleen lichte was); kroonwas los van de sporen. Geen draden of "kam" meer
 (extra cam 9, cam 1). `v19a.jpg`, `v19a_extra.jpg`.
+
+**v19b/c** (regisseur v18 punt 2, voet): keien dichter en groter (darts x1,8, 20-32 cm grote stenen, dichtheidsdrempel
+0,38 -> 0,12, voegen 1-3,5 cm): ~de helft steen in groepjes. v19c: keisteen koeler en donkerder (0,74/0,69/0,61) zodat
+de voet op 25 m als stenen strook leest (cam 6). Terras rond de serai gemeten: vlak op 44 m, de voet zit niet in de grond.

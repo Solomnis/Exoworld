@@ -583,22 +583,23 @@ def keien(bm_k, u0, u1, ztop, frame, rnd, vrij=lambda u: False, z0=0.05):
     ztop(u) = bovenkant voet; frame(u, z) -> Matrix van de gevel op die plek; vrij(u) = pijlertje."""
     sd = rnd.uniform(0, 99)
     geplaatst, cel = {}, 0.25
-    n = int((u1 - u0) * 900)
+    n = int((u1 - u0) * 1600)                           # v19: meer darts (regisseur v18 M4: voet bijna zonder steen)
     for k in range(n):                                  # eerst de grote stenen, dan kleinere in de gaten
         u, z = rnd.uniform(u0 + 0.05, u1 - 0.05), rnd.uniform(z0, 1.25)
         # muren v18f (regisseur v17 M10: "netjes verdeeld als stippen"): meer spreiding in maat, en een sterke
         # dichtheidsruis op twee schalen: lege leemvlakken naast dicht gepakte groepjes (was 60-100 % kans overal,
         # waarna de darts alles gelijkmatig vulden)
-        ln = rnd.uniform(0.16, 0.24) if k < n * 0.3 else rnd.uniform(0.08, 0.17)
+        # muren v19 (regisseur v18 M4/#10: "grauwe strook, geen breuksteen in leem"): ~de helft steen, grotere stenen
+        ln = rnd.uniform(0.20, 0.32) if k < n * 0.3 else rnd.uniform(0.09, 0.20)
         ht = ln * rnd.uniform(0.4, 0.8)
         if z + ht / 2 > ztop(u) - 0.30 or z - ht / 2 < z0 - 0.03:   # v18f: onder de schuine waterlijst (was 0,09)
             continue
         if vrij(u) or vrij(u - ln / 2) or vrij(u + ln / 2):
             continue
         dicht = 0.5 + 0.35 * nz(u / 0.75, z / 0.45, sd) + 0.2 * nz(u / 0.25, z / 0.2, sd + 3)
-        if rnd.random() > ss((dicht - 0.38) / 0.35):
+        if rnd.random() > ss((dicht - 0.12) / 0.35):   # v19: groepjes blijven, maar weinig lege vlakken (was 0,38)
             continue
-        gap = rnd.uniform(0.008, 0.06)
+        gap = rnd.uniform(0.008, 0.035)
         ci, cj = int(u // cel), int(z // cel)
         botst = False
         for i in (ci - 1, ci, ci + 1):
