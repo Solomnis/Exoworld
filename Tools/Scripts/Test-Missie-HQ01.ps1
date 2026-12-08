@@ -3,7 +3,7 @@
   Missietest HQ01 (order 002): start het spel headless in Hadem 1535 met een echte GameInstance, loopt de queststappen
   via wereldfeiten door, slaat halverwege op, zet nog een stap, laadt terug en controleert dat de quest weer op de
   opgeslagen stap staat. Daarna alle stappen af tot "klaar". Controle op de log-regels van ew.Quest.
-  Gameplay (Berend, touw, roeien) zet later dezelfde feiten; deze test blijft dan geldig.
+  Deel 2 (2026-12-08): de hele quest via gameplay (gesprekken, poort lopen, veer, deur), hulpzin, opslaan, laden.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File Tools\Scripts\Test-Missie-HQ01.ps1
 #>
@@ -49,7 +49,37 @@ for ($i = 0; $i -lt $verwacht.Count; $i++) {
     Write-Host ("{0} controle {1}: verwacht stap {2}, gezien {3} '{4}'" -f $(if ($ok -and $doelOk) { 'OK  ' } else { 'FOUT' }),
         [char](65 + $i), $verwacht[$i], $(if ($g) { $g.Stap } else { '-' }), $(if ($g) { $g.Doel } else { '' }))
 }
+# --- deel 2: de hele quest via gameplay (nieuw spel bij de veerstoep; gesprekken, door de poort lopen, veer, deur) ---
+$Log2 = $Log -replace '\.log$', '_gameplay.log'
+$spel = @(
+    @(14, 'ew.Talk Berend_Veer'), @(16, 'ew.Talk Poortwachter_Dijkpoort'),
+    @(17, 'ew.QuestHintSeconds 4'),
+    @(18, 'ew.WalkTest 5140 -13400 800 90 9 poort'),
+    @(34, 'ew.Talk Touwslager_Markt'), @(36, 'ew.QuestHintSeconds 0'),
+    @(37, 'ew.Ferry start'), @(59, 'ew.Ferry grip'),
+    @(80, 'ew.WalkTest 42100 -57450 400 90 3 deur'),
+    @(86, 'ew.Load Quick'), @(108, 'ew.Quest'), @(110, 'quit')
+)
+$exec2 = 'ew.Fact HQ01.Gestart 0,' + (($spel | ForEach-Object { "ew.After $($_[0]) $($_[1])" }) -join ',')
+Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList @(
+    "`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+    "`"-ExecCmds=$exec2`"", "-abslog=`"$Log2`"") | Out-Null
+$wissels = @(Select-String -Path $Log2 -Pattern 'quest HQ01: stap (\d+)/6' | ForEach-Object { [int]$_.Matches[0].Groups[1].Value })
+$ok2 = (($wissels | Select-Object -First 7) -join ',') -eq '1,2,3,4,5,6,7'
+Write-Host ("{0} gameplay: stapwissels {1} (verwacht 1..7)" -f $(if ($ok2) { 'OK  ' } else { 'FOUT' }), ($wissels -join ','))
+if (-not $ok2) { $fout++ }
+$checks = @(
+    @('quest HQ01 klaar: opgeslagen', 'opgeslagen bij klaar'),
+    @('quest HQ01: hulp bij stap', 'hulpzin na stilstaan (Berend haalt je op)'),
+    @('veer: touw vastgehouden', 'golf: touw vastgehouden'),
+    @("quest HQ01 '[^']*': stap 7/6", 'na laden nog steeds klaar'))
+foreach ($c in $checks) {
+    $hit = Select-String -Path $Log2 -Pattern $c[0] -Quiet
+    if (-not $hit) { $fout++ }
+    Write-Host ("{0} gameplay: {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
+}
+
 $geladen = Select-String -Path $Log -Pattern 'quests: \d+ geladen' -Quiet
 if (-not $geladen) { $fout++; Write-Host 'FOUT questsysteem niet geladen (Config/EWQuests.json)' }
-Write-Host ("Missietest HQ01: {0} ({1} fouten). Log: {2}" -f $(if ($fout) { 'ROOD' } else { 'GROEN' }), $fout, $Log)
+Write-Host ("Missietest HQ01: {0} ({1} fouten). Logs: {2} en {3}" -f $(if ($fout) { 'ROOD' } else { 'GROEN' }), $fout, $Log, $Log2)
 exit [int]($fout -gt 0)

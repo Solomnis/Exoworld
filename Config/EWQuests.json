@@ -1,18 +1,54 @@
 {
-  "_uitleg": "Questsysteem (order 002). Stap klaar zodra feit >= waarde; huidige stap = eerste niet-klare stap, bewaard als feit '<id>.Stap' (0 = niet gestart, N+1 = klaar). Gameplay zet alleen feiten.",
+  "_uitleg": "Questsysteem (order 002). Stap klaar zodra feit >= waarde; huidige stap = eerste niet-klare stap, bewaard als feit '<id>.Stap' (0 = niet gestart, N+1 = klaar). Gameplay zet alleen feiten. hulp_na_s: na zoveel s speeltijd zonder voortgang zegt hulp_spreker de 'hulp' van de huidige stap (QUESTS: Berend haalt je op).",
   "quests": [
     {
       "id": "HQ01",
       "titel": "De laatste overtocht",
       "start_feit": "HQ01.Gestart",
       "stappen": [
-        { "id": "S1", "doel": "Praat met Berend bij de veerstoep", "feit": "HQ01.BerendGesproken" },
-        { "id": "S2", "doel": "Kom door de Dijkpoort: betaal tol of vraag Gerlach om uitstel", "feit": "HQ01.PoortDoor" },
-        { "id": "S3", "doel": "Haal touw op de markt", "feit": "HQ01.Touw" },
-        { "id": "S4", "doel": "Breng het touw naar Berend en steek over", "feit": "HQ01.Overgestoken" },
-        { "id": "S5", "doel": "Houd het touw vast!", "feit": "HQ01.TouwVastgehouden" },
-        { "id": "S6", "doel": "Ga naar je slaapplek", "feit": "Verhaal.HQ", "waarde": 1 }
-      ]
+        {
+          "id": "S1",
+          "doel": "Praat met Berend bij de veerstoep",
+          "feit": "HQ01.BerendGesproken",
+          "hulp_spreker": "Berend",
+          "hulp": "Hé, jij daar! Kom eens hier, bij de stoep."
+        },
+        {
+          "id": "S2",
+          "doel": "Kom door de Dijkpoort: betaal tol of vraag Gerlach om uitstel",
+          "feit": "HQ01.PoortDoor",
+          "hulp_spreker": "Een jongen van het veer",
+          "hulp": "Berend vraagt waar je blijft. De Dijkpoort is daar, langs de oude arm naar de stad."
+        },
+        {
+          "id": "S3",
+          "doel": "Haal touw op de markt",
+          "feit": "HQ01.Touw",
+          "hulp_spreker": "Een jongen van het veer",
+          "hulp": "Berend zegt: de touwslager staat op de markt, bij de kraam met de haken."
+        },
+        {
+          "id": "S4",
+          "doel": "Breng het touw naar Berend en steek over",
+          "feit": "HQ01.Overgestoken",
+          "hulp_spreker": "Een jongen van het veer",
+          "hulp": "Berend wacht bij de schuit. Het wordt al donker."
+        },
+        {
+          "id": "S5",
+          "doel": "Houd het touw vast!",
+          "feit": "HQ01.TouwVastgehouden"
+        },
+        {
+          "id": "S6",
+          "doel": "Ga naar je slaapplek",
+          "feit": "Verhaal.HQ",
+          "waarde": 1,
+          "hulp_spreker": "Berend",
+          "hulp": "Kom binnen, jongen. De deur van het veerhuis staat open."
+        }
+      ],
+      "hulp_na_s": 240
     }
   ]
 }

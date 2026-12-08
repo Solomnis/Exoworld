@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Containers/Ticker.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "EWQuestSubsystem.generated.h"
 
@@ -15,6 +16,9 @@ struct FEWQuestStep
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString Goal;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FName Fact;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") int32 Value = 1;
+	/** Hulpzin als de speler te lang in deze stap blijft (QUESTS: "Berend haalt je op"). Leeg = geen. */
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString Hint;
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString HintSpeaker;
 };
 
 USTRUCT(BlueprintType)
@@ -28,6 +32,8 @@ struct FEWQuestDef
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FName StartFact;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") int32 StartValue = 1;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") TArray<FEWQuestStep> Steps;
+	/** Na zoveel seconden speeltijd zonder voortgang in een stap komt de hulpzin (0 = nooit). */
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") float HintAfterSeconds = 0.f;
 };
 
 /**
@@ -78,6 +84,13 @@ public:
 
 private:
 	void HandleFactChanged(FName Fact, int32 Value);
+	bool TickHints(float DeltaSeconds);
+
+	/** Speeltijd sinds de laatste stapwissel, per quest. */
+	TMap<FName, float> TimeInStep;
+	FTSTicker::FDelegateHandle HintTicker;
+	/** Speeltijd (World->GetTimeSeconds) bij de vorige tik: de ticker geeft alleen de frametijd door. */
+	double LastHintTick = -1.0;
 
 	TArray<FEWQuestDef> Quests;
 	FDelegateHandle FactHandle;

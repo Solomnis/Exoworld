@@ -5,6 +5,7 @@
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "EWSaveSubsystem.h"
+#include "EWSubtitleSubsystem.h"
 #include "ExoworldCore.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/FileHelper.h"
@@ -33,10 +34,12 @@ void UEWQuestSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 		FactHandle = Saves->OnFactChanged.AddUObject(this, &UEWQuestSubsystem::HandleFactChanged);
 	}
 	Reload();
+	HintTicker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &UEWQuestSubsystem::TickHints), 1.f);
 }
 
 void UEWQuestSubsystem::Deinitialize()
 {
+	FTSTicker::GetCoreTicker().RemoveTicker(HintTicker);
 	if (UEWSaveSubsystem* Saves = GetGameInstance() ? GetGameInstance()->GetSubsystem<UEWSaveSubsystem>() : nullptr)
 	{
 		Saves->OnFactChanged.Remove(FactHandle);
@@ -69,6 +72,7 @@ bool UEWQuestSubsystem::ParseQuests(const FString& Json, TArray<FEWQuestDef>& Ou
 		FString StartFact;
 		if (Q->TryGetStringField(TEXT("start_feit"), StartFact)) { Def.StartFact = FName(StartFact); }
 		Q->TryGetNumberField(TEXT("start_waarde"), Def.StartValue);
+		Q->TryGetNumberField(TEXT("hulp_na_s"), Def.HintAfterSeconds);
 		const TArray<TSharedPtr<FJsonValue>>* StepValues = nullptr;
 		if (Def.Id.IsNone() || !Q->TryGetArrayField(TEXT("stappen"), StepValues) || StepValues->Num() == 0)
 		{
@@ -90,6 +94,8 @@ bool UEWQuestSubsystem::ParseQuests(const FString& Json, TArray<FEWQuestDef>& Ou
 			}
 			Step.Fact = FName(Fact);
 			S->TryGetNumberField(TEXT("waarde"), Step.Value);
+			S->TryGetStringField(TEXT("hulp"), Step.Hint);
+			S->TryGetStringField(TEXT("hulp_spreker"), Step.HintSpeaker);
 			Def.Steps.Add(Step);
 		}
 		Out.Add(MoveTemp(Def));
@@ -159,6 +165,7 @@ void UEWQuestSubsystem::Refresh()
 			UE_LOG(LogExoworld, Display, TEXT("[EW] quest %s: stap %d/%d %s"), *Q.Id.ToString(), Step, Q.Steps.Num(),
 				Step > Q.Steps.Num() ? TEXT("(klaar)") : *GetCurrentGoal(Q.Id));
 			OnQuestStep.Broadcast(Q.Id, Step);
+			TimeInStep.Add(Q.Id, 0.f);
 			// quest klaar: meteen opslaan (QUESTS/HQ01 S6 "stand niet kwijt na laden"); alleen in een speelwereld
 			const UWorld* World = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
 			if (Step > Q.Steps.Num() && World && World->IsGameWorld())
@@ -168,6 +175,43 @@ void UEWQuestSubsystem::Refresh()
 			}
 		}
 	}
+}
+
+static TAutoConsoleVariable<float> CVarEWQuestHintSeconds(TEXT("ew.QuestHintSeconds"), 0.f,
+	TEXT("Overschrijft hulp_na_s van alle quests (0 = waarde uit Config/EWQuests.json). Voor tests."));
+
+bool UEWQuestSubsystem::TickHints(float DeltaSeconds)
+{
+	const UWorld* World = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
+	if (!World || !World->IsGameWorld() || World->IsPaused())
+	{
+		return true;
+	}
+	const double Now = World->GetTimeSeconds();
+	const float Elapsed = (LastHintTick < 0.0 || Now < LastHintTick) ? 0.f : float(Now - LastHintTick);   // nieuwe kaart: opnieuw
+	LastHintTick = Now;
+	for (const FEWQuestDef& Q : Quests)
+	{
+		const float After = CVarEWQuestHintSeconds.GetValueOnGameThread() > 0.f ? CVarEWQuestHintSeconds.GetValueOnGameThread() : Q.HintAfterSeconds;
+		const int32 Step = GetStep(Q.Id);
+		if (After <= 0.f || Step < 1 || Step > Q.Steps.Num() || Q.Steps[Step - 1].Hint.IsEmpty())
+		{
+			continue;
+		}
+		float& T = TimeInStep.FindOrAdd(Q.Id);
+		T += Elapsed;
+		if (T >= After)
+		{
+			T = 0.f;   // na een hulpzin opnieuw wachten
+			const FEWQuestStep& S = Q.Steps[Step - 1];
+			if (UEWSubtitleSubsystem* Subs = UEWSubtitleSubsystem::Get(World))
+			{
+				Subs->ShowLine(FText::FromString(S.HintSpeaker), FText::FromString(S.Hint), 6.f, false);
+			}
+			UE_LOG(LogExoworld, Display, TEXT("[EW] quest %s: hulp bij stap %d: %s"), *Q.Id.ToString(), Step, *S.Hint);
+		}
+	}
+	return true;
 }
 
 void UEWQuestSubsystem::HandleFactChanged(FName Fact, int32 Value)
