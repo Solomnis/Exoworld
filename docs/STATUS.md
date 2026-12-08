@@ -11,14 +11,15 @@ Regel: alleen het punt met **▶ NU** wordt gedaan. Wat onderweg opvalt, komt al
 niet "even tussendoor". Een punt is af als het getest is, afgevinkt, gecommit en gepusht; dan schuift ▶ NU één punt op.
 
 1. [x] Muren v18 punt 4: verwering *(klaar 2026-12-08, v18d: regensporen stonden sinds v07 ~3 m te hoog, nu goed; kroonwas, spatzone, rafelige pleisterplekken)* — (uitgespoelde voet en hoeken, regensporen onder de kroon, rafelige pleisterplekken)
-2. [ ] **▶ NU** Muren v18 punt 5: kantelen in Rayen-vorm + figuur tegen de buitenmuur
-3. [ ] Muren v18 restpunten v18c: torenplint = kleur muurplint, keien minder als stippen verdeeld
+2. [x] Muren v18 punt 5: kantelen in Rayen-vorm + figuur tegen de buitenmuur *(klaar 2026-12-08, v18e: 16 brede ronde kongere, hoge borstwering met schietgaten; `v18e_maat.jpg`)*
+3. [ ] **▶ NU** Muren v18 restpunten v18c (ook de rechte hoek toren-muur cam 3): torenplint = kleur muurplint, keien minder als stippen verdeeld
 4. [ ] Muren v18: oordeel regisseur (+ status, logboek)
 5. [ ] Kerk-hint 1: versleten klokkentouw + zin koster
 6. [ ] Kerk-hint 4: zonnestreep naast pijler + zin koster
 7. [ ] Paarden v19: open lijst (`docs/lookdev/paard_versies/README.md`)
 8. [ ] Bewoners v15: open lijst (bewoners-README)
 9. [ ] Badhuis: vormen zoals de serai (uitgesleten hoeken, reliëf op de muren; regisseur v17 M7 "hoek extra cam 1 mesrecht"). Toegevoegd 2026-12-08 tijdens punt 1
+10. [ ] Muurhoogte: gemeten ~6,7 m (figuur, `v18e_maat.jpg`), moodboard M11 ~8 m. Hoger maken raakt muurpad, trap en poort; eerst oordeel regisseur v18, dan kiezen. Toegevoegd 2026-12-08 tijdens punt 2
 
 ## Nieuw 2026-12-08 — muren v17 (oordeel) en v18 (bezig)
 - **Muren v17** bij de regisseur: niet af, 3× een 2 / 9× een 1 / geen 0 (v16: 2× een 2). `docs/moodboards/muren/OORDEEL_v17.md`.

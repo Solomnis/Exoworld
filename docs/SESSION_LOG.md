@@ -14,6 +14,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   (3) een instantie-override (Strepen 0 voor een test) blijft staan na het opnieuw maken van M_EW_Muur: altijd terugzetten;
   (4) commentaar na een dict-regel slokt de rest van de regel op (KeyError MI_K_Rollaag).
 - Unreal headless: `UnrealEditor-Cmd ... -run=pythonscript -script=<windows-pad>` (POSIX-pad laadt niet).
+- **Muren v18e:** torentop naar Rayen (#11): 16 brede ronde kongere, borstwering 0,95 m met schietgaten. Nieuwe
+  bewijsset `muur_foto3.sh` (figuur tegen de buitenmuur): muur ~6,7 m, moodboard ~8 m → werklijst punt 10.
 
 ## 2026-12-07 — Lichtstudie karavaanland v06-v13: af
 - Elf beoordelingen door de regisseur; v13 af (9×2/11, 29 munten). Per ronde de grootste zwakte, vaste fotoset van 20

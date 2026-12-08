@@ -1036,13 +1036,37 @@ def toren():
         a.add(BRICK, bm)
     a.add(BRICK, pr.lathe([(1.98, H - 0.16), (2.07, H - 0.16), (2.07, H - 0.10), (1.98, H - 0.10)], seg=SEG,
                           cap_bottom=False))
-    a.add(LEEM, pr.lathe([(2.02, H - 0.1), (2.02, H + 0.35), (1.65, H + 0.35), (1.65, H - 0.1)], seg=SEG, cap_bottom=False))
-    a.add(VOEG, pr.lathe([(2.07, H + 0.33), (2.07, H + 0.38), (2.05, H + 0.41), (1.63, H + 0.41), (1.61, H + 0.38),
-                          (1.61, H + 0.33)], seg=SEG, cap_bottom=False))
-    # v14 (M11, #11 Rayen/Bam): 18 smalle ronde lemen kongere i.p.v. 8 vierkante blokken met kapje
-    for k in range(22):                                          # v16: 22 getrapte kongere, dicht op elkaar (Rayen)
-        kongere(a, 2 * math.pi * (k + 0.5) / 22 + rnd.uniform(-0.012, 0.012), 1.68, 2.0, H + 0.38, rnd)
-    a.ucx(box(-2.3, 2.3, -2.3, 2.3, 0.0, H + 0.85))
+    # muren v18e (regisseur v17 M11: "kleine hoekige blokjes met brede tussenruimte"; foto Rayen #11 lokaal): hoge
+    # borstwering (~1 m) die licht naar buiten loopt boven de tandlijst, met 8 smalle schietgaten; geen uitstekende
+    # afdekplaat meer (las als richel); 16 brede kongere (62 x 85 cm) met rechte flanken en volle ronde kop, tussenruimte
+    # ~1/3 van de breedte. Was: borstwering 45 cm + plaat, 22 getrapte kongere van 40 x 60 cm.
+    PB = 0.95                                                    # hoogte borstwering boven H
+    prof = [(2.02 + 0.06 * ss((z + 0.1) / (PB + 0.1)), H + z) for z in (-0.1, 0.1, 0.3, 0.5, 0.7, PB)]
+    borst = pr.lathe(prof + [(1.96, H + PB + 0.03), (1.70, H + PB + 0.03), (1.70, H - 0.1), prof[0]], seg=SEG * 2,
+                     cap_bottom=False)
+    bmesh.ops.remove_doubles(borst, verts=borst.verts, dist=1e-4)   # dicht (boolean met de schietgaten)
+    for v in borst.verts:                                        # handwerk: kleine golving, rondom naadloos
+        ang = math.atan2(v.co.y, v.co.x)
+        rv = math.hypot(v.co.x, v.co.y)
+        if rv > 1.9:
+            f = 1.0 + 0.006 * nz(math.cos(ang) * 3.0 + v.co.z, math.sin(ang) * 3.0, 81) / rv
+            v.co.x *= f
+            v.co.y *= f
+    gat = bmesh.new()
+    for k in range(8):                                           # schietgaten, tussen twee kongere
+        g = box(1.5, 2.4, -0.045, 0.045, H + 0.34, H + 0.66)
+        bmesh.ops.rotate(g, verts=g.verts, cent=(0, 0, 0),
+                         matrix=Matrix.Rotation(2 * math.pi * (2 * k + 1) / 16 + math.pi / 16, 3, "Z"))
+        me_g = bpy.data.meshes.new("gat_tmp")
+        g.to_mesh(me_g)
+        gat.from_mesh(me_g)
+        bpy.data.meshes.remove(me_g)
+        g.free()
+    a.add(LEEM, zacht(cut(borst, gat)))
+    for k in range(16):
+        kongere(a, 2 * math.pi * (k + 0.5) / 16 + rnd.uniform(-0.01, 0.01), 1.72, 2.07, H + PB, rnd,
+                w=0.62, h=0.85, trap=0.0)
+    a.ucx(box(-2.3, 2.3, -2.3, 2.3, 0.0, H + PB + 0.9))
     a.done()
 
 
