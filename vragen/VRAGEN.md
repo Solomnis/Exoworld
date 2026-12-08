@@ -151,3 +151,12 @@ bewoners zijn nu goed herkenbaar en historisch; de rest is detail dat bij elke r
 (C) De regels voor "af" aanpassen (bijv. 60 % een 2).
 Zonder antwoord doe ik (B).
 Antwoord:
+
+**V20. Muurhoogte van de karavanserai: 8 m bouwen of de rubric naar ~6,5 m?** (2026-12-08, order 001) De buitenmuur is
+~6,7 m; moodboardpunt M11/M12 vraagt ~8 m. 8 m maken raakt muurpad, trap, poort en torens (veel werk, kan). Een rubric
+aanpassen mag alleen met jouw akkoord, en dan met een echte bron voor ~6,5 m (gevonden: Mian Katal "rampart ~5 m, toren
+~6 m", alleen via een samenvattingssite).
+(A) **8 m bouwen** *(advies: past bij het moodboard en de bronnen voor grote Safavidische serais)*.
+(B) Rubric naar ~6,5 m, met de bron hierboven.
+Zonder antwoord doe ik (A).
+Antwoord:
