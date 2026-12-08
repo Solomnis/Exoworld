@@ -19,7 +19,10 @@ MATERIALS = {"MI_Altaarlinnen": ("MI_Linnen", None, LINNEN, (0.72, 0.69, 0.60), 
              "MI_Messing": ("MI_IJzer", "Kalk_Binnen/T_Kalk_Binnen_D", KALK, (0.78, 0.56, 0.26), 0.75),
              # 2026-12-02 (blok 1.5): schrift van de koster
              "MI_Leer": ("MI_Linnen", None, LINNEN, (0.10, 0.055, 0.03), 0.6),
-             "MI_Papier": ("MI_Linnen", None, LINNEN, (0.66, 0.60, 0.46), 0.9)}
+             "MI_Papier": ("MI_Linnen", None, LINNEN, (0.66, 0.60, 0.46), 0.9),
+             # 2026-12-08 (blok 1.5, hint 1): klokkentouw van hennep; waar de handen trekken donker en gladder
+             "MI_Hennep": ("MI_Linnen", None, LINNEN, (0.30, 0.24, 0.15), 1.0),
+             "MI_Hennep_Vuil": ("MI_Linnen", None, LINNEN, (0.19, 0.15, 0.10), 0.6)}
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 
 

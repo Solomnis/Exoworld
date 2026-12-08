@@ -22,6 +22,9 @@ mist, mist niets wat nodig is. De hints gaan over **vasthouden en loslaten, klei
 8. **Terugdraaien staat uit tijdens de mis** ❓. De mis gaat gewoon door; de speler krijgt een korte, neutrale uitleg.
 
 ## De hints
+*Gebouwd: hint 1 (2026-12-08: touw `SM_Kerk_Klokkentouw` in het schip, zin bij de koster, nog zonder HQ02-voorwaarde)
+en hint 2 (schrift, 2026-12-02).*
+
 | # | Wat je ziet of hoort | Vanaf | Wat het later betekent |
 |---|---|---|---|
 | **1. Het klokkentouw** | Versleten touw. Koster: *"Rustig meegeven. Laat je te vroeg los, dan slaat het touw door."* Geen magie | HQ02 | Hamani hield het meertouw vast; het uiteinde dat doorschoot; aan het einde moet hij loslaten |

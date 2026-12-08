@@ -235,6 +235,10 @@
     },
     {
      "text": "Sinds Münster kijkt iedereen achterom bij de kerkdeur."
+    },
+    {
+     "_opmerking": "KERK_HINTS.md hint 1 (2026-12-08): bij het versleten klokkentouw (setup_church_koster.py). Hoort vanaf HQ02; nog zonder voorwaarde, koppelen in roadmap 5.5.",
+     "text": "Het klokkentouw? Rustig meegeven. Laat je te vroeg los, dan slaat het touw door."
     }
    ]
   },

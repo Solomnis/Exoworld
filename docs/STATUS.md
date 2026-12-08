@@ -14,8 +14,8 @@ niet "even tussendoor". Een punt is af als het getest is, afgevinkt, gecommit en
 2. [x] Muren v18 punt 5: kantelen in Rayen-vorm + figuur tegen de buitenmuur *(klaar 2026-12-08, v18e: 16 brede ronde kongere, hoge borstwering met schietgaten; `v18e_maat.jpg`)*
 3. [x] Muren v18 restpunten v18c (ook de rechte hoek toren-muur cam 3) *(klaar 2026-12-08, v18f: plintkleur gelijk gemeten, keien in groepjes, schuine waterlijst muurplint, leemvulling toren-muur)*: torenplint = kleur muurplint, keien minder als stippen verdeeld
 4. [x] Muren v18: oordeel regisseur (+ status, logboek) *(2026-12-08: niet af, 2× een 2; `OORDEEL_v18.md`; v19-lijst → punt 11)*
-5. [ ] **▶ NU** Kerk-hint 1: versleten klokkentouw + zin koster
-6. [ ] Kerk-hint 4: zonnestreep naast pijler + zin koster
+5. [x] Kerk-hint 1: versleten klokkentouw + zin koster *(2026-12-08: touw met knopen/rafels in de kerk, zin bij de koster; `kerk_hints/touw_b.jpg`)*
+6. [ ] **▶ NU** Kerk-hint 4: zonnestreep naast pijler + zin koster
 7. [ ] Paarden v19: open lijst (`docs/lookdev/paard_versies/README.md`)
 8. [ ] Bewoners v15: open lijst (bewoners-README)
 9. [ ] Badhuis: vormen zoals de serai (uitgesleten hoeken, reliëf op de muren; regisseur v17 M7 "hoek extra cam 1 mesrecht"). Toegevoegd 2026-12-08 tijdens punt 1

@@ -515,6 +515,10 @@ Per punt: (nr) opmerking -> wat Claude op de screenshot zag. Camera terugzetten 
       daar als onderdeel toegevoegd. Dit punt blijft open tot het harnas er is.
 
 ### Verfijnen — doorlopend *(toegevoegd door de gebruiker 2026-11-23)*
+- [ ] **S** *(2026-12-08, kerk-hint 1)* **Klokkentouw:** 1) touwgat in het gewelf en het gesplitste stuk nog niet op
+      foto bekeken (`kerk_hints/touw_b.jpg` toont alleen tot ~2 m); 2) touw hangt doodstil: licht zwaaien als de speler
+      het aanraakt, of de koster die luidt (animatie); 3) koster staat buiten de kerk: zin pas vindbaar als hij binnen
+      bij zijn tafel staat (dagritme).
 - [ ] **S** *(2026-12-07, licht v13 af)* **Open lijst licht (regisseur):** 1) bergvoet cam 12: beige was met verticale
       strepen (y 450-680), eerst aan/uit-proef nevel; 2) L5: cam 06 (0,99) en kamer 18.36 (0,98) boven 1,0 zonder L3/kamer 08
       te laten zakken; 3) linker kloofflank cam 12 rond, laatste diagonalen duin cam 16. Ook: gevel rotsgraf is een plat bord

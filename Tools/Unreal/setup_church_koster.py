@@ -1,6 +1,11 @@
-"""Hoek van de koster in de kerk van Hattem (2026-12-02, roadmap blok 1.5): tafel met zijn schrift om te lezen.
+"""Hoek van de koster in de kerk van Hattem (2026-12-02, roadmap blok 1.5): tafel met zijn schrift om te lezen, en
+(2026-12-08, hint 1) het versleten klokkentouw door het gewelf aan de westkant van het middenschip.
 
   py "<repo>/Tools/Unreal/setup_church_koster.py" [--check] [--weg]
+
+Niet headless (-run=pythonscript): daar heeft de kerk geen botsing en faalt de botsingstest. Wel in de editor, na het laden:
+  UnrealEditor.exe <uproject> /Game/Exoworld/Maps/Era1500/L_Hattem_1535 -ExecCmds="ew.After 60 py <wrapper.py>"
+met in de wrapper exec() van dit script en daarna unreal.SystemLibrary.quit_editor() (2026-12-08).
 
 Eerst: setup_church_furniture_materials.py (MI_Leer, MI_Papier), church_furniture.py, export en
 import_assets.py --filter SM_Kerk_. Het schrift is een AEWReadable met tekst "Schrift_Koster" uit Config/EWGesprekken.json
@@ -24,6 +29,10 @@ HALF = (0.275, 0.50)                                # m: halve maten van de tafe
 DOOR = (-9.25, -7.06, 2.6)
 # kandidaten (u, v): zuidwesthoek van het schip, bij de toren (klokkentouw) en ver van de kerkgangers; de eerste die past
 SPOTS = [(-21.7, -5.4), (-21.4, -5.4), (-21.0, -5.4), (-21.7, -4.6), (-20.6, -5.8)]
+# 2026-12-08 (hint 1): klokkentouw door het gewelf aan de westkant van het middenschip, voor de torenmuur (u -22,5),
+# (muur staat tot u ~-21,4), dicht bij de hoek van de koster; onderkant touw 0,9 m boven de vloer. Kandidaten (u, v), de eerste die vrij is.
+ROPE_SPOTS = [(-20.8, -0.6), (-20.5, -0.6), (-20.8, 0.4), (-20.2, -1.2), (-19.8, -0.6)]
+ROPE_Z = 0.9
 PEOPLE = [(7.0, -0.1), (2.2, 4.1)] + [(0.3 - 1.9 * i, v) for i in range(5) for v in (0.1, 2.3, -1.7, 4.1)]
 eal = unreal.EditorAssetLibrary
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -34,7 +43,8 @@ def log(m):
 
 
 def main():
-    meshes = {n: eal.load_asset(PROPS + n) for n in ("SM_Kerk_Kostertafel", "SM_Kerk_Schrift")}
+    meshes = {n: eal.load_asset(PROPS + n) for n in ("SM_Kerk_Kostertafel", "SM_Kerk_Schrift", "SM_Kerk_Klokkentouw",
+                                                      "SM_Kerk_Klokkentouw_Lang", "SM_Kerk_Touwgat")}
     if not all(meshes.values()) or not hasattr(unreal, "EWReadable"):
         raise RuntimeError(f"ontbreekt: {[n for n, m in meshes.items() if not m]} of klasse EWReadable; niets veranderd")
     ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -114,6 +124,23 @@ def main():
         if spot is None:
             raise RuntimeError("geen enkele plek past: niets veranderd")
         log(f"gekozen: u {spot[0]} v {spot[1]}")
+        rope = None
+        for u, v in ROPE_SPOTS:
+            fz = floor_at(u, v)
+            up = unreal.SystemLibrary.line_trace_single(world, place(u, v, 2.0), place(u, v, 30.0),
+                                                        unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, others + mine,
+                                                        unreal.DrawDebugTrace.NONE, True)
+            d = up.to_dict() if up else None
+            ceil = d["impact_point"].z - tf.translation.z - FLOOR if d and d["blocking_hit"] else None
+            hits = blockers(u, v, 0.15, 0.15, 0.3, 3.0)
+            near = min(math.hypot(u - p[0], v - p[1]) for p in PEOPLE)
+            ok = fz is not None and abs(fz) < 3.0 and ceil is not None and ceil > 6.0 and not hits and near > 1.0
+            log(f"touw u {u} v {v}: vloer {None if fz is None else round(fz, 1)} cm, gewelf {None if ceil is None else round(ceil / 100.0, 2)} m, raakt {hits}, "
+                f"{near:.1f} m van een kerkganger -> {'goed' if ok else 'niet'}")
+            if ok and rope is None:
+                rope = (u, v, ceil / 100.0)
+        if rope is None:
+            raise RuntimeError("geen plek voor het klokkentouw: niets veranderd")
     if CHECK:
         log("controle: niets veranderd")
         return
@@ -135,7 +162,27 @@ def main():
         b.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(meshes["SM_Kerk_Schrift"])
         b.set_editor_property("text_key", "Schrift_Koster")
         b.set_actor_label(PREFIX + "Schrift")
-        for a in (t, b):
+        # klokkentouw: onderstuk (3 m) + gladde stukken van 2 m tot het gewelf (licht geschaald) + eiken touwgat
+        ru, rv, rc = rope
+        stuk = [("Touw", "SM_Kerk_Klokkentouw", ROPE_Z, 1.0)]
+        rest = rc - (ROPE_Z + 3.0) + 0.05
+        n = max(1, math.ceil(rest / 2.0))
+        stuk += [(f"Touw_Lang{k}", "SM_Kerk_Klokkentouw_Lang", ROPE_Z + 3.0 + k * rest / n, rest / n / 2.0) for k in range(n)]
+        touw = []
+        for naam, mesh, z, sz in stuk:
+            r_ = eas.spawn_actor_from_class(unreal.StaticMeshActor, place(ru, rv, z),
+                                            unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw0 + 37.0))
+            r_.static_mesh_component.set_static_mesh(meshes[mesh])
+            r_.set_actor_scale3d(unreal.Vector(1.0, 1.0, sz))
+            r_.static_mesh_component.set_collision_profile_name("NoCollision")   # niet tegen een touw vastlopen
+            r_.set_actor_label(PREFIX + naam)
+            touw.append(r_)
+        g = eas.spawn_actor_from_class(unreal.StaticMeshActor, place(ru, rv, rc - 0.05),
+                                       unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw0))
+        g.static_mesh_component.set_static_mesh(meshes["SM_Kerk_Touwgat"])
+        g.set_actor_label(PREFIX + "Touwgat")
+        log(f"klokkentouw op u {ru} v {rv}: gewelf {rc:.2f} m, {n} gladde stukken (schaal {rest / n / 2.0:.2f})")
+        for a in [t, b, g] + touw:
             a.set_folder_path(FOLDER)
             a.set_editor_property("tags", [unreal.Name(TAG)])
             made.append(a)

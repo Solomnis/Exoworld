@@ -16,12 +16,14 @@ Het schrift is het enige voorwerp met een verhaalhint (de tekst, Config/EWGespre
 Bladhoogte, vlamhoogte en dergelijke staan in SIZES; setup_church_furniture.py gebruikt dezelfde getallen.
 """
 import math
+import random
 import sys
 from pathlib import Path
 
 import bmesh
 import bpy
 import mathutils
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import props_1535 as pr  # noqa: E402
@@ -33,7 +35,8 @@ OUT = ROOT / "Art/Blender/Era1500/Props/Kerk_1535.blend"
 STEEN, LINNEN, WAS, KOPER, IJZER = "MI_Zandsteen_Binnen", "MI_Altaarlinnen", "MI_Kaarswas", "MI_Messing", "MI_IJzer"
 COLORS = {STEEN: (0.62, 0.55, 0.42), LINNEN: (0.8, 0.77, 0.69), WAS: (0.78, 0.68, 0.45), KOPER: (0.62, 0.45, 0.2), IJZER: (0.12, 0.12, 0.13),
           "MI_Eiken": (0.3, 0.22, 0.15), "MI_EikenProp": (0.3, 0.22, 0.15), "MI_Vlam": (1.0, 0.5, 0.1),
-          "MI_Pekel": (0.03, 0.04, 0.04), "MI_Leer": (0.12, 0.07, 0.04), "MI_Papier": (0.7, 0.64, 0.5)}
+          "MI_Pekel": (0.03, 0.04, 0.04), "MI_Leer": (0.12, 0.07, 0.04), "MI_Papier": (0.7, 0.64, 0.5),
+          "MI_Hennep": (0.45, 0.38, 0.27), "MI_Hennep_Vuil": (0.25, 0.20, 0.14)}
 # meters; top = bovenkant van de bovenste doek, flame = midden van de vlam
 SIZES = {"SM_Kerk_Altaar_Hoofd": {"top": 1.20}, "SM_Kerk_Altaar_Zij": {"top": 1.02},
          "SM_Kerk_Kandelaar": {"flame": 0.55}, "SM_Kerk_Kandelaar_Groot": {"flame": 1.78},
@@ -240,6 +243,113 @@ def koster_book():
     a.done()
 
 
+# --- klokkentouw (2026-12-08, KERK_HINTS.md hint 1, werklijst punt 5) ------------------------------------------------
+# Schrift van de koster: "Klokkentouw nagekeken. Rafelt boven de tweede knoop. Gesplitst en opnieuw gevlochten."
+# Drie strengen hennep (~3 cm), twee knopen onderaan, rafels boven de tweede knoop, een dikker gesplitst stuk, een
+# uitgeplozen staart; waar de handen trekken donker en glad (MI_Hennep_Vuil). Eigen ontwerp, geen bron. ❓ kenners
+TOUW_R, STRENG_R, SLAG = 0.0085, 0.0078, 0.095     # hart van een streng tot de as, dikte streng, slaglengte (m)
+KNOPEN = (0.34, 0.74)                               # hoogte van de knopen boven het eind (m)
+SPLITS = (1.02, 1.42)                               # gesplitst en opnieuw gevlochten
+
+
+def _touw_vorm(z, onder):
+    """(straalfactor, extra draai) langs het touw; alleen het onderstuk heeft knopen, splits en staart."""
+    if not onder:
+        return 1.0, 0.0
+    f, d = 1.0, 0.0
+    for k in KNOPEN:
+        t = max(0.0, 1.0 - abs(z - k) / 0.045)
+        f += 1.5 * t * t * (3 - 2 * t)
+        d += 2.2 * t
+    if SPLITS[0] < z < SPLITS[1]:
+        t = min(z - SPLITS[0], SPLITS[1] - z) / 0.06
+        f += 0.32 * min(1.0, t) * (0.8 + 0.2 * math.sin(z * 70.0))
+    if z < 0.07:                                    # staart: strengen wijken uit elkaar
+        f += 1.6 * (1 - z / 0.07) ** 2
+    return f, d
+
+
+def _streng(bm, k, z0, z1, onder, seg=8, stap=0.008):
+    """Eén streng als buis langs een schroeflijn, van z0 tot z1."""
+    n = max(2, int((z1 - z0) / stap))
+    rings = []
+    for i in range(n + 1):
+        z = z0 + (z1 - z0) * i / n
+        f, d = _touw_vorm(z, onder)
+        a = 2 * math.pi * (z / SLAG + k / 3) + d
+        c = Vector((TOUW_R * f * math.cos(a), TOUW_R * f * math.sin(a), z))
+        tan = Vector((-TOUW_R * f * math.sin(a) * 2 * math.pi / SLAG, TOUW_R * f * math.cos(a) * 2 * math.pi / SLAG, 1)).normalized()
+        u = Vector((math.cos(a), math.sin(a), 0.0))
+        w = tan.cross(u).normalized()
+        # strengen groeien mee met de knoop, anders wijken ze uiteen als kettingschakels (touw_a, 2026-12-08)
+        r = STRENG_R * f ** 0.85 * (0.92 + 0.08 * math.sin(z * 210.0 + k))
+        rings.append([bm.verts.new(c + r * (math.cos(2 * math.pi * j / seg) * u + math.sin(2 * math.pi * j / seg) * w))
+                      for j in range(seg)])
+    for ra, rb in zip(rings, rings[1:]):
+        for j in range(seg):
+            bm.faces.new((ra[j], ra[(j + 1) % seg], rb[(j + 1) % seg], rb[j]))
+    for ring, rev in ((rings[0], True), (rings[-1], False)):
+        bm.faces.new(ring[::-1] if rev else ring)
+
+
+def _vezels(bm, rnd, z0, z1, n, lmin, lmax):
+    """Losse, gebroken vezels die uit het touw steken (rafels)."""
+    for _ in range(n):
+        z = rnd.uniform(z0, z1)
+        a = rnd.uniform(0, 2 * math.pi)
+        ln = rnd.uniform(lmin, lmax)
+        pts = []
+        for i in range(5):
+            t = i / 4
+            r = TOUW_R + STRENG_R * 0.6 + ln * t * 0.8
+            pts.append(Vector((r * math.cos(a + 0.4 * t), r * math.sin(a + 0.4 * t), z - ln * t * rnd.uniform(0.2, 0.6))))
+        prev = None
+        for p_ in pts:
+            ring = [bm.verts.new(p_ + 0.0018 * Vector((math.cos(j * 2.1), math.sin(j * 2.1), 0))) for j in range(3)]
+            if prev:
+                for j in range(3):
+                    bm.faces.new((prev[j], prev[(j + 1) % 3], ring[(j + 1) % 3], ring[j]))
+            prev = ring
+
+
+def klokkentouw():
+    """SM_Kerk_Klokkentouw (onderste 3 m, z 0 = eind van de staart) en SM_Kerk_Klokkentouw_Lang (2 m glad, wordt in
+    setup_church_koster.py gestapeld tot het gewelf) en SM_Kerk_Touwgat (eiken ring in het gewelf)."""
+    rnd = random.Random(15)
+    a = pr.Asset("SM_Kerk_Klokkentouw")
+    for mat, z0, z1 in (("MI_Hennep", 0.0, 0.26), ("MI_Hennep_Vuil", 0.26, 1.30), ("MI_Hennep", 1.30, 3.0)):
+        bm = bmesh.new()
+        for k in range(3):
+            _streng(bm, k, z0, z1, True)
+        if mat == "MI_Hennep_Vuil":
+            _vezels(bm, rnd, KNOPEN[1] + 0.05, KNOPEN[1] + 0.24, 26, 0.015, 0.05)   # rafelt boven de tweede knoop
+        if z0 == 0.0:
+            _vezels(bm, rnd, 0.0, 0.05, 22, 0.02, 0.06)                            # uitgeplozen staart
+        for f in bm.faces:
+            f.smooth = True
+        for v in bm.verts:                          # staart en vezels niet onder de oorsprong (vloercheck)
+            v.co.z = min(max(v.co.z, 0.0), 3.0)
+        a.add(mat, bm)
+    a.ucx(pr.bm_box(-0.02, 0.02, -0.02, 0.02, 0.0, 3.0))
+    a.done()
+    a = pr.Asset("SM_Kerk_Klokkentouw_Lang")
+    bm = bmesh.new()
+    for k in range(3):
+        _streng(bm, k, 0.0, 2.0, False, seg=6, stap=0.016)     # hangt hoog: grover (7 stukken)
+    for f in bm.faces:
+        f.smooth = True
+    for v in bm.verts:
+        v.co.z = min(max(v.co.z, 0.0), 2.0)
+    a.add("MI_Hennep", bm)
+    a.ucx(pr.bm_box(-0.02, 0.02, -0.02, 0.02, 0.0, 2.0))
+    a.done()
+    a = pr.Asset("SM_Kerk_Touwgat")
+    ring = pr.lathe([(0.03, 0.0), (0.16, 0.0), (0.17, 0.025), (0.15, 0.05), (0.03, 0.05)], seg=24, cap_bottom=False)
+    a.add("MI_EikenProp", ring)
+    a.ucx(pr.bm_box(-0.17, 0.17, -0.17, 0.17, 0.0, 0.05))
+    a.done()
+
+
 def bounds(objs):
     pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
     return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
@@ -288,7 +398,9 @@ def check():
     """Maten, vloer, botsvormen (convex) en vlammen nameten. Geeft het aantal fouten terug."""
     limits = {"SM_Kerk_Altaar_Hoofd": (2.8, 4.0, 2.2), "SM_Kerk_Altaar_Zij": (1.1, 2.0, 1.8), "SM_Kerk_Doopvont": (1.75, 1.75, 1.2),
               "SM_Kerk_Kandelaar": (0.2, 0.2, 0.6), "SM_Kerk_Kandelaar_Groot": (0.6, 0.6, 1.9),
-              "SM_Kerk_Kostertafel": (1.05, 0.6, 0.8), "SM_Kerk_Schrift": (0.25, 0.37, 0.04)}
+              "SM_Kerk_Kostertafel": (1.05, 0.6, 0.8), "SM_Kerk_Schrift": (0.25, 0.37, 0.04),
+              "SM_Kerk_Klokkentouw": (0.2, 0.2, 3.05), "SM_Kerk_Klokkentouw_Lang": (0.05, 0.05, 2.05),
+              "SM_Kerk_Touwgat": (0.36, 0.36, 0.06)}
     bad = 0
     for name, lim in limits.items():
         objs = [o for o in bpy.data.collections[name].objects if o.type == "MESH"]
@@ -343,11 +455,12 @@ def main():
     floor_candlestick()
     koster_table()
     koster_book()
+    klokkentouw()
     bpy.context.view_layer.update()
     bad = check()
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
-    print(f"[EW] kerkinrichting: 7 assets, {bad} fouten -> {out}")
+    print(f"[EW] kerkinrichting: 10 assets, {bad} fouten -> {out}")
     if bad:
         sys.exit(1)
 

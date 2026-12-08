@@ -18,6 +18,14 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
   bewijsset `muur_foto3.sh` (figuur tegen de buitenmuur): muur ~6,7 m, moodboard ~8 m → werklijst punt 10.
 - **Muren v18f:** keien in groepjes, schuine waterlijst muurplint, leemvulling toren-muur (torens gedraaid). Les:
   `world()` in setup_karavaan_map spiegelt plan-y; eerste poging zette de vullingen als vinnen in de lucht.
+- **Regisseur muren v18:** niet af (2× een 2); regensporen als dunne draden, keienvoet bijna weg → werklijst 11 (v19).
+- **Kerk-hint 1 (klokkentouw):** `church_furniture.klokkentouw()` (3 strengen hennep, 2 knopen, rafels boven de tweede
+  knoop, gesplitst stuk, uitgeplozen staart, donker waar de handen trekken) + gladde stukken tot het gewelf (16,4 m) +
+  touwgat; geplaatst door `setup_church_koster.py` (u -20,8 v -0,6). Koster: "Het klokkentouw? Rustig meegeven...".
+  Foto's `docs/lookdev/kerk_hints/touw_a/b.jpg` (a: hoekig en zwart, strengen als kettingschakels bij de knoop).
+- Geleerd: **headless (`-run=pythonscript`) heeft de kerk geen botsing** (sporen gaan door muren; ook `-ExecutePythonScript`
+  te vroeg en sluit dan af). Wel goed: `UnrealEditor.exe <map> -ExecCmds="ew.After 60 py <wrapper.py>"` met
+  `quit_editor()` in de wrapper (zie docstring setup_church_koster.py). Één run hing op "Waiting for ZenServer": opnieuw.
 
 ## 2026-12-07 — Lichtstudie karavaanland v06-v13: af
 - Elf beoordelingen door de regisseur; v13 af (9×2/11, 29 munten). Per ronde de grootste zwakte, vaste fotoset van 20
