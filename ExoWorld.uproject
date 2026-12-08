@@ -69,6 +69,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "LiveCodingToolset",
+			"Enabled": true
+		},
+		{
 			"Name": "GameplayAbilities",
 			"Enabled": true
 		},
