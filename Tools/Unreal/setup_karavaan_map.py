@@ -312,7 +312,11 @@ TOREN_IN = 0.9   # muren v17: hart van de hoektoren 0,9 m binnen de hoek (was 2,
 def serai_torens():
     cx, cy = SERAI_C
     h = 20.0
-    return [kit(f"Serai_Toren{i}", "SM_Serai_Toren", cx + sx * (h - TOREN_IN), cy + sy * (h - TOREN_IN), 0.0)
+    # muren v18f: elke toren gedraaid naar zijn hoek (de holle leemvulling naar de muren zit in de mesh, kanoniek voor
+    # de Unreal-hoek (+x, +y)): (1,1) 0, (-1,1) 90, (-1,-1) 180, (1,-1) 270 graden. Let op: world() spiegelt plan-y
+    # (plan +y = Unreal -y), dus de Unreal-hoek van plan (sx, sy) is (sx, -sy)
+    yaw = {(1, 1): 0.0, (-1, 1): 90.0, (-1, -1): 180.0, (1, -1): 270.0}
+    return [kit(f"Serai_Toren{i}", "SM_Serai_Toren", cx + sx * (h - TOREN_IN), cy + sy * (h - TOREN_IN), yaw[sx, -sy])
             for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1)))]
 
 

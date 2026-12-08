@@ -12,8 +12,8 @@ niet "even tussendoor". Een punt is af als het getest is, afgevinkt, gecommit en
 
 1. [x] Muren v18 punt 4: verwering *(klaar 2026-12-08, v18d: regensporen stonden sinds v07 ~3 m te hoog, nu goed; kroonwas, spatzone, rafelige pleisterplekken)* — (uitgespoelde voet en hoeken, regensporen onder de kroon, rafelige pleisterplekken)
 2. [x] Muren v18 punt 5: kantelen in Rayen-vorm + figuur tegen de buitenmuur *(klaar 2026-12-08, v18e: 16 brede ronde kongere, hoge borstwering met schietgaten; `v18e_maat.jpg`)*
-3. [ ] **▶ NU** Muren v18 restpunten v18c (ook de rechte hoek toren-muur cam 3): torenplint = kleur muurplint, keien minder als stippen verdeeld
-4. [ ] Muren v18: oordeel regisseur (+ status, logboek)
+3. [x] Muren v18 restpunten v18c (ook de rechte hoek toren-muur cam 3) *(klaar 2026-12-08, v18f: plintkleur gelijk gemeten, keien in groepjes, schuine waterlijst muurplint, leemvulling toren-muur)*: torenplint = kleur muurplint, keien minder als stippen verdeeld
+4. [ ] **▶ NU** Muren v18: oordeel regisseur (+ status, logboek)
 5. [ ] Kerk-hint 1: versleten klokkentouw + zin koster
 6. [ ] Kerk-hint 4: zonnestreep naast pijler + zin koster
 7. [ ] Paarden v19: open lijst (`docs/lookdev/paard_versies/README.md`)

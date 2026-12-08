@@ -16,6 +16,8 @@ Nieuwste bovenaan. Per sessie: wat er gedaan is, wat er geleerd is en waar we ge
 - Unreal headless: `UnrealEditor-Cmd ... -run=pythonscript -script=<windows-pad>` (POSIX-pad laadt niet).
 - **Muren v18e:** torentop naar Rayen (#11): 16 brede ronde kongere, borstwering 0,95 m met schietgaten. Nieuwe
   bewijsset `muur_foto3.sh` (figuur tegen de buitenmuur): muur ~6,7 m, moodboard ~8 m → werklijst punt 10.
+- **Muren v18f:** keien in groepjes, schuine waterlijst muurplint, leemvulling toren-muur (torens gedraaid). Les:
+  `world()` in setup_karavaan_map spiegelt plan-y; eerste poging zette de vullingen als vinnen in de lucht.
 
 ## 2026-12-07 — Lichtstudie karavaanland v06-v13: af
 - Elf beoordelingen door de regisseur; v13 af (9×2/11, 29 munten). Per ronde de grootste zwakte, vaste fotoset van 20

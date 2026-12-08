@@ -548,6 +548,8 @@ def veldsteen(bm, M, rnd, ln, ht):
     rot = rnd.uniform(-0.45, 0.45)
     prot = rnd.uniform(-0.001, 0.005)   # muren v18 (regisseur v17: keien liggen bovenop de leem; was 3-10 mm)
     zak = rnd.uniform(0.004, 0.009)     # v18: leem loopt verder over de rand (was 2-5 mm)
+    if rnd.random() < 0.3:              # v18f: een deel bijna onder de leem (alleen een bultje en een rand)
+        prot, zak = rnd.uniform(-0.006, -0.002), rnd.uniform(0.010, 0.016)
     breuk = rnd.uniform(0, 2 * math.pi) if rnd.random() < 0.5 else None
     cr, sr = math.cos(rot), math.sin(rot)
 
@@ -584,15 +586,19 @@ def keien(bm_k, u0, u1, ztop, frame, rnd, vrij=lambda u: False, z0=0.05):
     n = int((u1 - u0) * 900)
     for k in range(n):                                  # eerst de grote stenen, dan kleinere in de gaten
         u, z = rnd.uniform(u0 + 0.05, u1 - 0.05), rnd.uniform(z0, 1.25)
-        ln = rnd.uniform(0.15, 0.20) if k < n * 0.45 else rnd.uniform(0.11, 0.16)
-        ht = ln * rnd.uniform(0.45, 0.8)
-        if z + ht / 2 > ztop(u) - 0.09 or z - ht / 2 < z0 - 0.03:
+        # muren v18f (regisseur v17 M10: "netjes verdeeld als stippen"): meer spreiding in maat, en een sterke
+        # dichtheidsruis op twee schalen: lege leemvlakken naast dicht gepakte groepjes (was 60-100 % kans overal,
+        # waarna de darts alles gelijkmatig vulden)
+        ln = rnd.uniform(0.16, 0.24) if k < n * 0.3 else rnd.uniform(0.08, 0.17)
+        ht = ln * rnd.uniform(0.4, 0.8)
+        if z + ht / 2 > ztop(u) - 0.30 or z - ht / 2 < z0 - 0.03:   # v18f: onder de schuine waterlijst (was 0,09)
             continue
         if vrij(u) or vrij(u - ln / 2) or vrij(u + ln / 2):
             continue
-        if rnd.random() > 0.6 + 0.4 * (0.5 + 0.5 * nz(u / 0.9, z / 0.5, sd)):
+        dicht = 0.5 + 0.35 * nz(u / 0.75, z / 0.45, sd) + 0.2 * nz(u / 0.25, z / 0.2, sd + 3)
+        if rnd.random() > ss((dicht - 0.38) / 0.35):
             continue
-        gap = rnd.uniform(0.015, 0.05)
+        gap = rnd.uniform(0.008, 0.06)
         ci, cj = int(u // cel), int(z // cel)
         botst = False
         for i in (ci - 1, ci, ci + 1):
@@ -632,15 +638,21 @@ def voet_blok(x0, x1, y0, y1, seed, zt_fn=None, ys_step=0.12):
     uiteinden)."""
     zt_fn = zt_fn or (lambda y: voet_top(y, seed, y0, y1))
     vb = box(x0, x1, y0, y1, -0.12, 1.0)
-    bmesh.ops.bevel(vb, geom=[e for e in vb.edges if all(abs(v.co.z - 1.0) < 1e-4 and (abs(v.co.x - x0) < 1e-4 or abs(v.co.x - x1) < 1e-4)
-                                                    for v in e.verts)], offset=0.07, segments=2, affect="EDGES")
-    raster(vb, ys=stap(y0, y1, ys_step), zs=(0.04, 0.14, 0.26, 0.4, 0.55, 0.75, 0.9))
+    # muren v18f (regisseur v17 M1/M10, cam 3: "rechte lichte lijn op de muurplint"): geen afgeronde vlakke bovenkant meer
+    # (ving het hemellicht) maar een schuine, afgesleten waterlijst zoals de toren (v18c): de laatste ~0,32 m loopt
+    # 6 cm terug, tot net achter het muurvlak (voet steekt 5 cm uit)
+    raster(vb, ys=stap(y0, y1, ys_step), zs=(0.04, 0.14, 0.26, 0.4, 0.55, 0.66, 0.74, 0.82, 0.9, 0.96))
     for v in vb.verts:
         if v.co.z > 0.9 and min(v.co.x - x0, x1 - v.co.x) < 0.08:
             out = -1 if v.co.x - x0 < x1 - v.co.x else 1
             e = 0.015 * max(0.0, nz(v.co.y / 0.35, out * 5.0, seed + 9)) * ss(min(v.co.y - y0, y1 - v.co.y) / 0.4)
             v.co.x -= out * e * ss((v.co.z - 0.9) / 0.1)
         v.co.z = -0.12 + (v.co.z + 0.12) * (zt_fn(v.co.y) + 0.12) / 1.12
+        zt = zt_fn(v.co.y)
+        d = min(v.co.x - x0, x1 - v.co.x)
+        if d < 0.03:                                              # buitenvlak: schuine waterlijst
+            out = -1 if v.co.x - x0 < x1 - v.co.x else 1
+            v.co.x -= out * 0.06 * ss((v.co.z - (zt - 0.32)) / 0.32) ** 1.3
     return vb
 
 
@@ -1066,6 +1078,52 @@ def toren():
     for k in range(16):
         kongere(a, 2 * math.pi * (k + 0.5) / 16 + rnd.uniform(-0.01, 0.01), 1.72, 2.07, H + PB, rnd,
                 w=0.62, h=0.85, trap=0.0)
+    # muren v18f (regisseur v17 M1/M7: "hoek cam 3 mesrecht"): holle leemvulling (cove) waar de ronde toren de twee muren
+    # raakt, buiten en binnen. Kanoniek voor de hoek Unreal (+x, +y) (Blender (+x, -y), FBX spiegelt Y);
+    # setup_karavaan_map.serai_torens draait elke toren naar zijn hoek (yaw 0/90/180/270). Muurvlakken t.o.v. het hart:
+    # buiten 0,9 m, binnen -0,3 m (TOREN_IN 0,9, muur 1,2 m dik). Muur langs Y loopt naar +Y (Blender), langs X naar -X.
+    def r_t(z):                                                  # straal torengevel op hoogte z (voet, dan romp)
+        rz = 2.3 - 0.28 * max(0.0, (z - 0.9) / 7.1) ** 1.6       # = rr(z) van de romp (rr wordt verderop een getal)
+        return 2.42 + (rz - 2.42) * ss((z - 0.8) / 0.3)
+
+    def cove(c, as_y, ext, zmax, seed):
+        """c = vlak (x = c, of y = c als as_y), ext = +1/-1 kant van de buitenruimte t.o.v. het vlak."""
+        R, NB = 0.17, 8
+        zs = [-0.1 + 0.1 * k for k in range(int((zmax + 0.1) / 0.1) + 1)]
+        bm, rows = bmesh.new(), []
+        for z in zs:
+            r = r_t(z) - 0.035
+            t = math.sqrt(max(r * r - c * c, 0.0))
+            if not as_y:                                          # vlak x = c, muur naar +y
+                J, Aw = Vector((c, t)), Vector((c - 0.012 * ext, t + R))
+                th = math.atan2(t, c) - ext * R / r
+            else:                                                 # vlak y = c, muur naar -x
+                J, Aw = Vector((-t, c)), Vector((-t - R, c - 0.012 * ext))
+                th = math.atan2(c, -t) - ext * R / r
+            Bt = Vector((r * math.cos(th), r * math.sin(th)))
+            w = 1.0 + 0.25 * nz(z / 0.6, seed, seed + 1)          # handwerk: breedte wisselt met de hoogte
+            row = []
+            for i in range(NB + 1):
+                u = i / NB
+                P = (1 - u) ** 2 * Aw + 2 * u * (1 - u) * J + u * u * Bt
+                P = J + (P - J) * w
+                row.append(bm.verts.new((P.x, P.y, z)))
+            Jv = J + (J - (Aw + Bt) / 2).normalized() * 0.03       # rug in de muur/toren
+            row.append(bm.verts.new((Jv.x, Jv.y, z)))
+            rows.append(row)
+        for a_, b_ in zip(rows, rows[1:]):
+            n = len(a_)
+            for i in range(n):
+                j = (i + 1) % n
+                bm.faces.new((a_[i], a_[j], b_[j], b_[i]))
+        bm.faces.new(rows[0][::-1])
+        bm.faces.new(rows[-1])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        return bm
+
+    for c, as_y, ext, zmax, sd in ((0.9, False, 1, 6.1, 91), (-0.3, False, -1, 5.5, 92),
+                                   (-0.9, True, -1, 6.1, 93), (0.3, True, 1, 5.5, 94)):
+        a.add(LEEM, zacht(cove(c, as_y, ext, zmax, sd)))
     a.ucx(box(-2.3, 2.3, -2.3, 2.3, 0.0, H + PB + 0.9))
     a.done()
 
