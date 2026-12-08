@@ -13,8 +13,9 @@ Licentie: alleen modellen waarvan je een AFGELEIDE mag maken voor een spel dat m
   - nooit:    by-nd / by-nc-nd (niet aanpassen), by-nc / by-nc-sa (niet commercieel), ed (alleen redactioneel)
 Zoeken zonder --alle toont alleen 'goed'. 'haal' weigert alles behalve goed en by-sa.
 
-Token (alleen voor 'haal'): sketchfab.com -> Settings -> Password & API -> API token. Zet hem in de
-omgevingsvariabele SKETCHFAB_TOKEN (Windows: setx SKETCHFAB_TOKEN "..."), nooit in een bestand in de repo.
+Token (alleen voor 'haal'): sketchfab.com -> Settings -> Password & API -> API token. Zet hem in
+C:/Users/<naam>/Exoworld_geheim/sketchfab_token.txt (alleen het token; buiten OneDrive en de repo) of in de
+omgevingsvariabele SKETCHFAB_TOKEN. Nooit in een bestand in de repo.
 
 Downloads: Art/Reference/Basis/Sketchfab/<naam>_<uid>/ (staat niet in git) met bron.json; elke download komt ook in
 het register in docs/ASSETS.md (sectie "Basismodellen").
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "Art/Reference/Basis/Sketchfab"
 REGISTER = ROOT / "docs/ASSETS.md"
 API = "https://api.sketchfab.com/v3"
+TOKEN_FILE = Path.home() / "Exoworld_geheim" / "sketchfab_token.txt"     # buiten OneDrive en git
 GOED, LET_OP = {"cc0", "by"}, {"by-sa"}
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -93,6 +95,8 @@ def info(uid):
 
 def haal(uid):
     token = os.environ.get("SKETCHFAB_TOKEN")
+    if not token and TOKEN_FILE.exists():
+        token = TOKEN_FILE.read_text(encoding="utf-8").strip()
     if not token:
         sys.exit("SKETCHFAB_TOKEN ontbreekt (zie de uitleg bovenin dit script)")
     m = info(uid)

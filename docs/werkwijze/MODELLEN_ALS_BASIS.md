@@ -36,5 +36,6 @@ Bij twijfel niet gebruiken, of alleen als **referentie** (bekijken en meten, nie
 
 ## Token voor Sketchfab
 Alleen nodig om te downloaden (zoeken werkt zonder). Op sketchfab.com: inloggen → Settings → Password & API →
-API token kopiëren. In een terminal: `setx SKETCHFAB_TOKEN "<token>"` en daarna de terminal of Claude Code opnieuw
-starten. Nooit in een bestand in de repo zetten.
+API token kopiëren. Zet het in `C:\Users\<naam>\Exoworld_geheim\sketchfab_token.txt` (alleen het token; die map
+staat buiten OneDrive en de repo), of als omgevingsvariabele: `setx SKETCHFAB_TOKEN "<token>"` en daarna Claude Code
+opnieuw starten. Nooit in een bestand in de repo zetten.
