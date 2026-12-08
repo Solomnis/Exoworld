@@ -159,6 +159,13 @@ void UEWQuestSubsystem::Refresh()
 			UE_LOG(LogExoworld, Display, TEXT("[EW] quest %s: stap %d/%d %s"), *Q.Id.ToString(), Step, Q.Steps.Num(),
 				Step > Q.Steps.Num() ? TEXT("(klaar)") : *GetCurrentGoal(Q.Id));
 			OnQuestStep.Broadcast(Q.Id, Step);
+			// quest klaar: meteen opslaan (QUESTS/HQ01 S6 "stand niet kwijt na laden"); alleen in een speelwereld
+			const UWorld* World = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
+			if (Step > Q.Steps.Num() && World && World->IsGameWorld())
+			{
+				Saves->SaveToSlot(UEWSaveSubsystem::QuickSlot);
+				UE_LOG(LogExoworld, Display, TEXT("[EW] quest %s klaar: opgeslagen in '%s'"), *Q.Id.ToString(), *UEWSaveSubsystem::QuickSlot);
+			}
 		}
 	}
 }

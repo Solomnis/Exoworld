@@ -71,9 +71,12 @@ for i in range(5):
 # meerpaal + oud touw (dunne cilinder) aan het eind
 box("Meerpaal", CYL, x0 + 140, y0 - 700, dek + 40, 0.3, 0.3, 1.6)
 # schuit: platte bak 7 x 2,4 m naast de stoep, op het water
-sch = box("Schuit", CUBE, x0 + 280, y0 - 600, zw + 10, 2.4, 7.0, 0.5)
-box("SchuitBoord_L", CUBE, x0 + 160, y0 - 600, zw + 45, 0.1, 7.0, 0.5)
-box("SchuitBoord_R", CUBE, x0 + 400, y0 - 600, zw + 45, 0.1, 7.0, 0.5)
+# schuit = AEWFerryCrossing (C++: instappen, Berend roeit, golf + touw vasthouden); +X van de actor = de rivier op (west)
+ferry = actors.spawn_actor_from_class(unreal.EWFerryCrossing, unreal.Vector(x0 + 280, y0 - 600, zw + 10),
+                                      unreal.Rotator(0, 0, -90))
+ferry.set_actor_label(LABEL + "Schuit")
+ferry.set_folder_path("HQ01")
+ferry.set_editor_property("is_spatially_loaded", False)
 # veerhuisje op de oever (3 x 3 x 2,6 m) en de paal waar Hamani op zit
 box("Veerhuis", CUBE, x0 - 600, y0 + 900, zb + 130, 3.0, 3.0, 2.6)
 box("Zitpaal", CYL, x0 - 200, y0 + 450, zb + 30, 0.35, 0.35, 0.6)
@@ -86,6 +89,7 @@ npc = actors.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x0, y0 +
 npc.set_actor_label(LABEL + "Berend")
 npc.set_folder_path("HQ01")
 npc.set_editor_property("is_spatially_loaded", False)
+npc.set_editor_property("tags", [unreal.Name("Berend")])      # EWFerryCrossing laat hem meevaren
 talk = npc.get_component_by_class(unreal.EWTalkComponent)
 if talk:
     talk.set_editor_property("talk_profile", "Berend_Veer")
@@ -143,6 +147,16 @@ if f2:
     f2.set_editor_property("speaker_name", unreal.Text("Touwslager"))
 lz, _ = ground(lx, ly)
 box("RolTouw", CYL, lx, ly, (lz or 300) + 95, 0.45, 0.45, 0.15)
+# --- S6: slaapplek = voor de deur van het veerhuis (rivierkant); zet Verhaal.HQ = 1 na het vasthouden van het touw
+sx, sy = x0 - 600, y0 + 650
+sz, _ = ground(sx, sy)
+slaap = actors.spawn_actor_from_class(unreal.EWFactTrigger, unreal.Vector(sx, sy, (sz or zb) + 150))
+slaap.set_actor_label(LABEL + "Slaapplek")
+slaap.set_folder_path("HQ01")
+slaap.set_editor_property("fact", "Verhaal.HQ")
+slaap.set_editor_property("if_fact", "HQ01.TouwVastgehouden")
+slaap.get_component_by_class(unreal.BoxComponent).set_box_extent(unreal.Vector(150, 150, 200))
+slaap.set_editor_property("is_spatially_loaded", False)
 log(f"feit-zone PoortDoor op ({tx:.0f}, {ty:.0f}); touwslager op ({vx:.0f}, {vy:.0f}) kijkt {yaw:.0f} gr")
 log(f"klaar: stoep op z={dek:.0f}, Berend op ({x0:.0f}, {y0 + 150:.0f}), talk={'ja' if talk else 'NEE'}")
 unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)   # ook de externe actor-pakketten (World Partition)

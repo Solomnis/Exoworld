@@ -693,7 +693,7 @@
      "if_value": 0
     },
     {
-     "text": "Goed touw. Leg het in de schuit, dan steken wij over.",
+     "text": "Goed touw. Stap in de schuit, dan steken wij over.",
      "if_fact": "HQ01.Overgestoken",
      "if_value": 0
     },
