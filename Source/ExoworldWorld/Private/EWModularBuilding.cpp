@@ -122,6 +122,12 @@ void AEWModularBuilding::Rebuild()
 		// gevelonderdelen botsen niet (20.000 stuks, zitten tegen de muur); deurbladen alleen met ew.KitDoorCollision 1
 		Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Comp->SetCanEverAffectNavigation(false);
+		// vlekken/roet/reparaties op de gevel (mesh-decals): plat tegen de muur, schaduw zinloos maar kostte per stuk een
+		// draw call in elke schaduwpass (2026-12-09, T10: ~190 van de niet-Nanite secties in de stad)
+		if (Mesh->GetName().StartsWith(TEXT("SM_Kit_Decal_")))
+		{
+			Comp->SetCastShadow(false);
+		}
 		// eerst vullen, dan registreren (zoals AEWScatterCell)
 		Comp->AddInstances(Batch.Transforms, /*bShouldReturnIndices=*/false, /*bWorldSpace=*/false, /*bUpdateNavigation=*/false);
 		Comp->RegisterComponent();
