@@ -371,19 +371,42 @@ static FAutoConsoleCommandWithWorldAndArgs GEWApproachCommand(
 			}
 			const FVector Npc = It->GetActorLocation();
 			const FVector From = Player->GetActorLocation();
-			// voor de NPC, in zijn kijkrichting (een NPC kijkt naar zijn bezoekers: poortwachter naar de doorgang, kramer naar
-			// de klantkant); vanaf de kant van de speler kwam je soms achter een muur uit (Gerlach, speeltest 2026-12-09)
-			FVector Dir = It->GetActorForwardVector().GetSafeNormal2D();
-			if (Dir.IsNearlyZero())
+			// voor de NPC: eerst in zijn kijkrichting (een NPC kijkt naar zijn bezoekers), dan vanaf de speler, dan opzij en
+			// achter; de eerste plek met vrij zicht op zijn prompt en zonder muur ertussen (zoals een speler een stap opzij
+			// doet). Speeltest 2026-12-09: vanaf de kant van de speler of recht voor Gerlach stond je achter een muurhoek.
+			const FVector Fwd = It->GetActorForwardVector().GetSafeNormal2D();
+			const FVector ToPlayer = (From - Npc).GetSafeNormal2D();
+			const FVector Right = FVector::CrossProduct(FVector::UpVector, Fwd);
+			const FVector Tries[] = { Fwd, ToPlayer, Right, -Right, -Fwd };
+			const FVector Prompt = Npc + FVector(0.f, 0.f, 60.f);
+			FCollisionQueryParams Q(SCENE_QUERY_STAT(EWApproach), false, Player);
+			Q.AddIgnoredActor(*It);
+			FVector Dir = Fwd.IsNearlyZero() ? ToPlayer : Fwd;
+			int32 Choice = -1;
+			for (int32 i = 0; i < UE_ARRAY_COUNT(Tries); ++i)
 			{
-				Dir = (From - Npc).GetSafeNormal2D();
+				if (Tries[i].IsNearlyZero())
+				{
+					continue;
+				}
+				const FVector Eye(Npc.X + Tries[i].X * Dist, Npc.Y + Tries[i].Y * Dist, Npc.Z + 60.f);
+				FHitResult Hit;
+				// vrij zicht van de plek (ooghoogte) en van iets erachter (de camera staat achter de speler)
+				if (!World->LineTraceSingleByChannel(Hit, Eye, Prompt, ECC_Visibility, Q) &&
+				    !World->LineTraceSingleByChannel(Hit, Eye + Tries[i] * 200.f + FVector(0.f, 0.f, 60.f), Prompt, ECC_Visibility, Q))
+				{
+					Dir = Tries[i];
+					Choice = i;
+					break;
+				}
 			}
 			const FVector Spot(Npc.X + Dir.X * Dist, Npc.Y + Dir.Y * Dist, FMath::Max(From.Z, Npc.Z));
 			const FRotator Face(0.f, (-Dir).Rotation().Yaw, 0.f);
 			Player->TeleportTo(Spot, Face);
 			PC->SetControlRotation(FRotator(-8.f, Face.Yaw, 0.f));
-			UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Approach %s: speler %.1f m verplaatst (van %.0f %.0f), staat %.1f m voor %s op %.0f %.0f"),
-				*Args[0], FVector::Dist2D(From, Spot) / 100.f, From.X, From.Y, Dist / 100.f, *It->GetActorNameOrLabel(), Npc.X, Npc.Y);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Approach %s: speler %.1f m verplaatst (van %.0f %.0f), staat %.1f m voor %s op %.0f %.0f (kant %d%s)"),
+				*Args[0], FVector::Dist2D(From, Spot) / 100.f, From.X, From.Y, Dist / 100.f, *It->GetActorNameOrLabel(), Npc.X, Npc.Y,
+				Choice, Choice < 0 ? TEXT(", GEEN vrij zicht") : TEXT(""));
 			return;
 		}
 		UE_LOG(LogExoworld, Warning, TEXT("ew.Approach: geen NPC met profiel '%s'"), *Args[0]);

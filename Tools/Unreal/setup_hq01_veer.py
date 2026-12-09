@@ -91,8 +91,10 @@ box("Zitpaal", CYL, x0 - 200, y0 + 450, zb + 30, 0.35, 0.35, 0.6)
 
 # Berend: NPC met gespreksprofiel Berend_Veer, staat op de stoep bij de oever
 bp = unreal.load_asset(NPC_BP)
-zb2, _ = ground(x0, y0 + 150)
-npc = actors.spawn_actor_from_class(bp.generated_class(), unreal.Vector(x0, y0 + 150, (zb2 or dek) + 100),
+# naast de looplijn oever -> stoep -> schuit (stond midden op de stoep: spelers liepen tegen hem aan, speeltest 2026-12-09)
+BEREND = (x0 - 270, y0 + 450)
+zb2, _ = ground(*BEREND)
+npc = actors.spawn_actor_from_class(bp.generated_class(), unreal.Vector(BEREND[0], BEREND[1], (zb2 or dek) + 100),
                                     unreal.Rotator(0, 0, 90))
 npc.set_actor_label(LABEL + "Berend")
 npc.set_folder_path("HQ01")
@@ -187,5 +189,5 @@ for (ax, ay), (bx, by) in zip(VEERPAD_HQ01[:-1], VEERPAD_HQ01[1:]):
     rest = seg - (d - 35.0)
 log(f"{n_paal} paaltjes langs het veerpad")
 log(f"feit-zone PoortDoor op ({tx:.0f}, {ty:.0f}); touwslager op ({vx:.0f}, {vy:.0f}) kijkt {yaw:.0f} gr")
-log(f"klaar: stoep op z={dek:.0f}, Berend op ({x0:.0f}, {y0 + 150:.0f}), talk={'ja' if talk else 'NEE'}")
+log(f"klaar: stoep op z={dek:.0f}, Berend op ({BEREND[0]:.0f}, {BEREND[1]:.0f}), talk={'ja' if talk else 'NEE'}")
 unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)   # ook de externe actor-pakketten (World Partition)
