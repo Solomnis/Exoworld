@@ -371,10 +371,12 @@ static FAutoConsoleCommandWithWorldAndArgs GEWApproachCommand(
 			}
 			const FVector Npc = It->GetActorLocation();
 			const FVector From = Player->GetActorLocation();
-			FVector Dir = (From - Npc).GetSafeNormal2D();
+			// voor de NPC, in zijn kijkrichting (een NPC kijkt naar zijn bezoekers: poortwachter naar de doorgang, kramer naar
+			// de klantkant); vanaf de kant van de speler kwam je soms achter een muur uit (Gerlach, speeltest 2026-12-09)
+			FVector Dir = It->GetActorForwardVector().GetSafeNormal2D();
 			if (Dir.IsNearlyZero())
 			{
-				Dir = It->GetActorForwardVector().GetSafeNormal2D();
+				Dir = (From - Npc).GetSafeNormal2D();
 			}
 			const FVector Spot(Npc.X + Dir.X * Dist, Npc.Y + Dir.Y * Dist, FMath::Max(From.Z, Npc.Z));
 			const FRotator Face(0.f, (-Dir).Rotation().Yaw, 0.f);

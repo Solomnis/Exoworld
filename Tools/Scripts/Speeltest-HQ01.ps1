@@ -24,6 +24,8 @@ $Repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $Kaart = '/Game/Exoworld/Maps/Era1500/L_Hattem_1535'
 $Log = if ($AlleenLog) { $AlleenLog } else { Join-Path $env:TEMP ("ew_speeltest_hq01_{0}_{1}.log" -f $Variant, (Get-Date -Format yyyyMMdd_HHmmss)) }
 $Snelheid = 450.0
+# 3 s stil na elk loopstuk: ew.After telt echte tijd en met 0,5 s liepen stukken na een trage frame door elkaar (speler in het water, 2026-12-09)
+$Pauze = 3.0
 
 # routes (zelfde punten als Test-Route-HQ01.ps1)
 $rd = @(@(201750, 499325), @(201740, 499260), @(201710, 499220), @(201680, 499155), @(201650, 499125), @(201590, 499155),
@@ -42,7 +44,7 @@ function Add-Walk($pts, [string]$naam) {
         $a = $pts[$i]; $b = $pts[$i + 1]
         $dx = $b[0] - $a[0]; $dy = $b[1] - $a[1]; $len = [Math]::Sqrt($dx * $dx + $dy * $dy)
         $dur = [Math]::Round($len / $Snelheid, 1)
-        Add-Do ('ew.WalkTest {0} {1} 900 {2:0.0} {3} {4}{5}' -f $a[0], $a[1], ([Math]::Atan2($dy, $dx) * 180 / [Math]::PI), $dur, $naam, $i) ($dur + 0.5)
+        Add-Do ('ew.WalkTest {0} {1} 900 {2:0.0} {3} {4}{5}' -f $a[0], $a[1], ([Math]::Atan2($dy, $dx) * 180 / [Math]::PI), $dur, $naam, $i) ($dur + $Pauze)
         $script:lopen += $dur
     }
 }
@@ -124,8 +126,14 @@ $punten = @(@('start', 'quest HQ01: stap 1/6'), @('S1', 'quest HQ01: stap 2/6'),
 $stamps = @($punten | ForEach-Object { Get-Stamp $_[1] })
 Write-Host ("Speeltest HQ01 {0}{1}: script {2:N1} min, waarvan {3:N1} min lopen. Log: {4}" -f $Variant, $(if ($Editor) { ' (editor)' } else { '' }), ($script:t / 60), ($script:lopen / 60), $Log)
 for ($i = 1; $i -lt $punten.Count; $i++) {
-    $d = if ($stamps[$i] -and $stamps[$i - 1]) { '{0:N1} min' -f ($stamps[$i] - $stamps[$i - 1]).TotalMinutes } else { 'NIET GEHAALD' }
-    Write-Host ("  {0}: {1}" -f $punten[$i][0], $d)
+    if ($stamps[$i] -and $stamps[$i - 1]) {
+        # loopstukken in dit stuk tellen: elk had $Pauze s testpauze die een speler niet heeft
+        $n = @(Select-String -Path $Log -Pattern '\[EW\] WalkTest ' | Where-Object {
+            $_.Line -match '^\[(\d{4})\.(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d):(\d{3})\]' -and
+            ($ts = [datetime]::new([int]$Matches[1], [int]$Matches[2], [int]$Matches[3], [int]$Matches[4], [int]$Matches[5], [int]$Matches[6], [int]$Matches[7])) -gt $stamps[$i - 1] -and $ts -le $stamps[$i] }).Count
+        $raw = ($stamps[$i] - $stamps[$i - 1]).TotalMinutes
+        Write-Host ("  {0}: {1:N1} min (zonder {2} testpauzes: {3:N1} min)" -f $punten[$i][0], $raw, $n, [Math]::Max(0.0, $raw - $n * $Pauze / 60.0))
+    } else { Write-Host ("  {0}: NIET GEHAALD" -f $punten[$i][0]) }
 }
 if ($stamps[0] -and $stamps[-1]) { Write-Host ("  totaal: {0:N1} min" -f ($stamps[-1] - $stamps[0]).TotalMinutes) }
 foreach ($p in 'ew.Approach', 'ophalen bij stap', 'veer: ', 'Ondertitel:', 'Verhaal.HQ =|HQ01.Eerlijk|TolBetaald') {
