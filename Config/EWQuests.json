@@ -19,6 +19,7 @@
             -90
           ],
           "ophalen_spreker": "Berend",
+          "ophalen_npc": "Berend",
           "ophalen_zin": "Daar ben je. Kom eens hier, ik heb je nodig."
         },
         {
@@ -34,6 +35,7 @@
             90
           ],
           "ophalen_spreker": "Berend",
+          "ophalen_npc": "Berend",
           "ophalen_zin": "Daar ben je! Ik zocht je al. Daar is de poort. Kun je niet betalen, vraag Gerlach om uitstel."
         },
         {
@@ -49,6 +51,7 @@
             0
           ],
           "ophalen_spreker": "Berend",
+          "ophalen_npc": "Berend",
           "ophalen_zin": "Hier staat de touwslager. Zeg maar dat het op mijn rekening gaat."
         },
         {
@@ -64,6 +67,7 @@
             -90
           ],
           "ophalen_spreker": "Berend",
+          "ophalen_npc": "Berend",
           "ophalen_zin": "Daar ben je eindelijk. Kom, stap in. Het wordt donker."
         },
         {
@@ -85,6 +89,7 @@
             90
           ],
           "ophalen_spreker": "Berend",
+          "ophalen_npc": "Berend",
           "ophalen_zin": "Naar binnen jij. Je bent doornat."
         }
       ],

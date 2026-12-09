@@ -24,6 +24,8 @@ struct FEWQuestStep
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") float FetchYaw = 0.f;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString FetchLine;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString FetchSpeaker;
+	/** Actortag van wie je ophaalt ("ophalen_npc", REGISSEUR v0.9 T7): hij staat in beeld als het scherm weer opengaat. */
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") FName FetchNpc;
 };
 
 USTRUCT(BlueprintType)
@@ -98,6 +100,12 @@ private:
 	/** Speeltijd zonder voortgang voor het ophalen (los van TimeInStep: die gaat na elke hulpzin terug naar 0). */
 	TMap<FName, float> TimeAway;
 	void FetchPlayer(UWorld* World, const FEWQuestDef& Quest, int32 Step);
+	/** Zet de ophaler neer voor de speler (of draait de speler naar hem toe als hij er al staat). */
+	void PlaceFetcher(UWorld* World, APawn* Player, FName Tag, const FVector& Where, float Yaw);
+	/** Ophaler die van zijn plek is gehaald, en die plek: terug zodra de speler hem niet meer ziet. */
+	TWeakObjectPtr<AActor> FetchedNpc;
+	FTransform FetchedNpcHome;
+	void TickFetchedNpc(UWorld* World);
 	FTSTicker::FDelegateHandle HintTicker;
 	/** Speeltijd (World->GetTimeSeconds) bij de vorige tik: de ticker geeft alleen de frametijd door. */
 	double LastHintTick = -1.0;

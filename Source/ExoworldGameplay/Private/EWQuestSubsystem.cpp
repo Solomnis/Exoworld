@@ -8,6 +8,9 @@
 #include "GameFramework/PlayerController.h"
 #include "Camera/PlayerCameraManager.h"
 #include "TimerManager.h"
+#include "EngineUtils.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/Character.h"
 #include "EWSaveSubsystem.h"
 #include "EWSubtitleSubsystem.h"
 #include "ExoworldCore.h"
@@ -109,6 +112,8 @@ bool UEWQuestSubsystem::ParseQuests(const FString& Json, TArray<FEWQuestDef>& Ou
 			}
 			S->TryGetStringField(TEXT("ophalen_zin"), Step.FetchLine);
 			S->TryGetStringField(TEXT("ophalen_spreker"), Step.FetchSpeaker);
+			FString FetchNpc;
+			if (S->TryGetStringField(TEXT("ophalen_npc"), FetchNpc)) { Step.FetchNpc = FName(*FetchNpc); }
 			Def.Steps.Add(Step);
 		}
 		Out.Add(MoveTemp(Def));
@@ -209,6 +214,7 @@ bool UEWQuestSubsystem::TickHints(float DeltaSeconds)
 	const double Now = World->GetTimeSeconds();
 	const float Elapsed = (LastHintTick < 0.0 || Now < LastHintTick) ? 0.f : float(Now - LastHintTick);   // nieuwe kaart: opnieuw
 	LastHintTick = Now;
+	TickFetchedNpc(const_cast<UWorld*>(World));
 	for (const FEWQuestDef& Q : Quests)
 	{
 		const float After = CVarEWQuestHintSeconds.GetValueOnGameThread() > 0.f ? CVarEWQuestHintSeconds.GetValueOnGameThread() : Q.HintAfterSeconds;
@@ -272,8 +278,10 @@ void UEWQuestSubsystem::FetchPlayer(UWorld* World, const FEWQuestDef& Quest, int
 	const float Yaw = S.FetchYaw;
 	const FString Speaker = S.FetchSpeaker.IsEmpty() ? S.HintSpeaker : S.FetchSpeaker;
 	const FString Line = S.FetchLine;
+	const FName Npc = S.FetchNpc;
+	TWeakObjectPtr<UEWQuestSubsystem> WeakThis(this);
 	FTimerHandle Handle;
-	World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(PC, [WeakPC, Where, Yaw, Speaker, Line]()
+	World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(PC, [WeakPC, WeakThis, Where, Yaw, Speaker, Line, Npc]()
 	{
 		APlayerController* P = WeakPC.Get();
 		APawn* Pn = P ? P->GetPawn() : nullptr;
@@ -283,6 +291,10 @@ void UEWQuestSubsystem::FetchPlayer(UWorld* World, const FEWQuestDef& Quest, int
 		}
 		Pn->TeleportTo(Where, FRotator(0.f, Yaw, 0.f));
 		P->SetControlRotation(FRotator(-10.f, Yaw, 0.f));
+		if (!Npc.IsNone() && WeakThis.IsValid())
+		{
+			WeakThis->PlaceFetcher(P->GetWorld(), Pn, Npc, Where, Yaw);
+		}
 		P->SetIgnoreMoveInput(false);
 		if (P->PlayerCameraManager)
 		{
@@ -297,6 +309,67 @@ void UEWQuestSubsystem::FetchPlayer(UWorld* World, const FEWQuestDef& Quest, int
 		}
 		UE_LOG(LogExoworld, Display, TEXT("[EW] ophalen: speler neergezet op %s"), *Pn->GetActorLocation().ToCompactString());
 	}), 1.0f, false);
+}
+
+void UEWQuestSubsystem::PlaceFetcher(UWorld* World, APawn* Player, FName Tag, const FVector& Where, float Yaw)
+{
+	AActor* Npc = nullptr;
+	for (TActorIterator<AActor> It(World); It; ++It)
+	{
+		if (It->ActorHasTag(Tag)) { Npc = *It; break; }
+	}
+	if (!Npc)
+	{
+		UE_LOG(LogExoworld, Warning, TEXT("[EW] ophalen: geen actor met tag %s"), *Tag.ToString());
+		return;
+	}
+	APlayerController* PC = Cast<APlayerController>(Player->GetController());
+	if (FVector::Dist2D(Npc->GetActorLocation(), Where) < 1500.f)
+	{
+		// hij staat er al (stoep): speler kijkt hem aan
+		const FVector To = Npc->GetActorLocation() - Player->GetActorLocation();
+		if (PC) { PC->SetControlRotation(FRotator(-8.f, To.Rotation().Yaw, 0.f)); }
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ophalen: %s staat al bij de plek (%.0f m), speler kijkt hem aan"), *Tag.ToString(),
+			FVector::Dist2D(Npc->GetActorLocation(), Where) / 100.f);
+		return;
+	}
+	if (!FetchedNpc.IsValid())
+	{
+		FetchedNpc = Npc;
+		FetchedNpcHome = Npc->GetActorTransform();
+	}
+	// 2,5 m voor de speler, op de grond, kijkt de speler aan
+	const FVector Fwd = FRotator(0.f, Yaw, 0.f).Vector();
+	FVector Spot = Where + Fwd * 250.f;
+	float Half = 90.f;
+	if (const ACharacter* C = Cast<ACharacter>(Npc)) { Half = C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight(); }
+	FHitResult Hit;
+	FCollisionQueryParams Params(TEXT("EWFetchGround"), false, Npc);
+	Params.AddIgnoredActor(Player);
+	if (World->LineTraceSingleByChannel(Hit, Spot + FVector(0.f, 0.f, 400.f), Spot - FVector(0.f, 0.f, 1500.f), ECC_Visibility, Params))
+	{
+		Spot.Z = Hit.ImpactPoint.Z + Half + 2.f;
+	}
+	Npc->TeleportTo(Spot, FRotator(0.f, Yaw + 180.f, 0.f));
+	UE_LOG(LogExoworld, Display, TEXT("[EW] ophalen: %s staat voor de speler op %s"), *Tag.ToString(), *Npc->GetActorLocation().ToCompactString());
+}
+
+void UEWQuestSubsystem::TickFetchedNpc(UWorld* World)
+{
+	AActor* Npc = FetchedNpc.Get();
+	if (!Npc) { return; }
+	const APlayerController* PC = World->GetFirstPlayerController();
+	const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	if (!Pawn) { return; }
+	const float D = FVector::Dist(Pawn->GetActorLocation(), Npc->GetActorLocation());
+	// terug naar zijn plek zodra de speler hem niet meer ziet (of ver weg is)
+	if ((D > 2500.f && !Npc->WasRecentlyRendered(1.f)) || D > 8000.f)
+	{
+		Npc->TeleportTo(FetchedNpcHome.GetLocation(), FetchedNpcHome.Rotator());
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ophalen: %s terug op zijn plek %s (speler %.0f m weg)"), *Npc->GetName(),
+			*Npc->GetActorLocation().ToCompactString(), D / 100.f);
+		FetchedNpc.Reset();
+	}
 }
 
 void UEWQuestSubsystem::HandleFactChanged(FName Fact, int32 Value)
