@@ -14,7 +14,10 @@ class UStaticMeshComponent;
  *   rivier op (+X van deze actor), dan komt de golf: `HQ01.Overgestoken` = 1 en "Vasthouden Touw" staat GripWindow s open.
  *   Gemist = opnieuw vanaf het vastgrijpen (geen verlies van voortgang). Gelukt = `HQ01.TouwVastgehouden` = 1, terug.
  * - Speler en Berend (eerste actor met tag `Berend`) varen mee; de speler kan niet lopen tijdens de vaart.
- * Console: ew.Ferry start | grip (headless tests).
+ * - Roeiproef (v0.9, 2026-12-09, QUESTS "roei een rustig stukje", rustige stand): bij de schuit kies je "Zelf roeien"
+ *   (achterin) of "Laten roeien" (bij Berend). Zelf: elke "Roeien" is een slag van StrokeDistance; niet falen; na 12 s
+ *   zonder slag biedt Berend aan over te nemen, na 25 s doet hij het. Feit `HQ01.ZelfGeroeid` = 1 als je zelf roeide.
+ * Console: ew.Ferry start [zelf|berend] | row | grip (headless tests; start zonder keuze = Berend roeit).
  */
 UCLASS(ClassGroup = (Exoworld))
 class EXOWORLDGAMEPLAY_API AEWFerryCrossing : public AActor
@@ -33,6 +36,17 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Veer")
 	TObjectPtr<UEWInteractableComponent> Grip;
 
+	/** Instappen en Berend laten roeien (bij zijn plek voorin). */
+	UPROPERTY(VisibleAnywhere, Category = "Veer")
+	TObjectPtr<UEWInteractableComponent> BoardBerend;
+
+	/** Een roeislag (alleen open tijdens de roeiproef). */
+	UPROPERTY(VisibleAnywhere, Category = "Veer")
+	TObjectPtr<UEWInteractableComponent> Row;
+
+	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "cm"))
+	float StrokeDistance = 600.f;
+
 	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "cm"))
 	float OutDistance = 6000.f;
 
@@ -42,7 +56,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "s"))
 	float GripWindow = 5.f;
 
-	void StartCrossing(AActor* Player);
+	void StartCrossing(AActor* Player, bool bPlayerRows = false);
+	void RowStroke();
+	/** Tijdens het zelf roeien: Berend neemt het over. */
+	void HandOver() { if (Phase == EPhase::Out && bPlayerRowing) { TakeOverRowing(); } }
 	void TryGrip();
 	bool IsBusy() const { return Phase != EPhase::Idle; }
 
@@ -53,6 +70,16 @@ protected:
 
 private:
 	enum class EPhase : uint8 { Idle, Out, Wave, Back };
+	UFUNCTION()
+	void HandleBoardBerend(UEWInteractableComponent* Interactable, AActor* ByActor);
+	UFUNCTION()
+	void HandleRow(UEWInteractableComponent* Interactable, AActor* ByActor);
+	void TakeOverRowing();
+	bool bPlayerRowing = false;
+	bool bOffered = false;
+	float RowTarget = 0.f;      // tot hier glijdt de schuit na de laatste slag
+	float SinceStroke = 0.f;
+	int32 Strokes = 0;
 
 	UFUNCTION()
 	void HandleBoard(UEWInteractableComponent* Interactable, AActor* ByActor);

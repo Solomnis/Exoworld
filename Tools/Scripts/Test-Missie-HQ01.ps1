@@ -97,6 +97,33 @@ foreach ($c in $checks3) {
     Write-Host ("{0} {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
 }
 
+# --- deel 4: roeiproef (T4/S4, 2026-12-09): A zelf 10 slagen, B 3 slagen en dan niets (Berend biedt aan, neemt over),
+#     C overgeven met de knop. Geen variant kan mislukken; de golf komt altijd.
+[System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture
+$Log4 = $Log -replace '\.log$', '_roeien.log'
+$c4 = @('ew.Fact HQ01.Gestart 1', 'ew.Fact HQ01.BerendGesproken 1', 'ew.Fact HQ01.PoortDoor 1', 'ew.Fact HQ01.Touw 1', 'ew.After 12 ew.Ferry start zelf')
+$t4 = 14; for ($i = 0; $i -lt 11; $i++) { $c4 += "ew.After $t4 ew.Ferry row"; $t4 += 1.5 }
+$c4 += 'ew.After 34 ew.Ferry grip', 'ew.After 55 ew.Fact HQ01.Overgestoken 0', 'ew.After 55 ew.Fact HQ01.TouwVastgehouden 0',
+       'ew.After 56 ew.Ferry start zelf', 'ew.After 57 ew.Ferry row', 'ew.After 58.5 ew.Ferry row', 'ew.After 60 ew.Ferry row', 'ew.After 105 ew.Ferry grip',
+       'ew.After 125 ew.Fact HQ01.Overgestoken 0', 'ew.After 125 ew.Fact HQ01.TouwVastgehouden 0', 'ew.After 126 ew.Ferry start zelf',
+       'ew.After 127 ew.Ferry row', 'ew.After 129 ew.Ferry overgeven', 'ew.After 150 ew.Ferry grip', 'ew.After 172 quit'
+Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList @(
+    "`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+    "`"-ExecCmds=$($c4 -join ',')`"", "-abslog=`"$Log4`"") | Out-Null
+$checks4 = @(
+    @('roeislag 10 \(60 m van 60\)', 'roeien A: zelf de hele vaart geroeid'),
+    @('Moe\? Zeg het maar', 'roeien B: Berend biedt aan na stilstaan'),
+    @('Berend neemt het roeien over \(na 3 slagen\)', 'roeien B: Berend neemt over (niet vast)'),
+    @('Berend neemt het roeien over \(na 1 slagen\)', 'roeien C: overgeven met de knop'))
+foreach ($c in $checks4) {
+    $hit = Select-String -Path $Log4 -Pattern $c[0] -Quiet
+    if (-not $hit) { $fout++ }
+    Write-Host ("{0} {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
+}
+$golven = @(Select-String -Path $Log4 -Pattern 'veer: terug aan de stoep').Count
+if ($golven -lt 3) { $fout++ }
+Write-Host ("{0} roeien: alle drie de vaarten terug aan de stoep ({1}/3)" -f $(if ($golven -ge 3) { 'OK  ' } else { 'FOUT' }), $golven)
+
 $geladen = Select-String -Path $Log -Pattern 'quests: \d+ geladen' -Quiet
 if (-not $geladen) { $fout++; Write-Host 'FOUT questsysteem niet geladen (Config/EWQuests.json)' }
 Write-Host ("Missietest HQ01: {0} ({1} fouten). Logs: {2} en {3}" -f $(if ($fout) { 'ROOD' } else { 'GROEN' }), $fout, $Log, $Log2)
