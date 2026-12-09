@@ -41,9 +41,9 @@ void AEWTollCheck::HandleOverlap(UPrimitiveComponent* OverlappedComp, AActor* Ot
 		return;
 	}
 	const UEWSaveSubsystem* Save = UEWSaveSubsystem::Get(this);
-	if (Save && Save->GetFact(Fact) != 0)
+	if (Save && MayPass(Save->GetFact(Fact)))
 	{
-		return;                                        // betaald
+		return;                                        // betaald of uitstel
 	}
 	// staat de wacht er? (anders glipt de speler erdoor)
 	APawn* GuardPawn = nullptr;

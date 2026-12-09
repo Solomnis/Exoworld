@@ -93,6 +93,8 @@ public:
 	 * de regels zonder voorwaarde. INDEX_NONE als er niets past.
 	 */
 	static int32 PickLine(const TArray<FEWTalkLine>& Lines, const UObject* WorldContext, int32& RotateCounter);
+	/** Zelfde keuze met feiten uit een functie (automatische tests zonder spelwereld, order 002 T8). */
+	static int32 PickLine(const TArray<FEWTalkLine>& Lines, TFunctionRef<int32(FName)> GetFact, int32& RotateCounter);
 
 	/** Zet het set_fact van een regel (als die er is). */
 	static void ApplyLineFact(const FEWTalkLine& Line, const UObject* WorldContext);

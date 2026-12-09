@@ -21,6 +21,9 @@ class EXOWORLDGAMEPLAY_API AEWTollCheck : public AActor
 public:
 	AEWTollCheck();
 
+	/** Mag de speler door? Elke waarde behalve 0: 1 = betaald, 2 = uitstel van de poortwachter (HQ01). */
+	static bool MayPass(int32 FactValue) { return FactValue != 0; }
+
 	UPROPERTY(EditAnywhere, Category = "Tol")
 	FName Fact = TEXT("TolBetaald_Dijkpoort");
 

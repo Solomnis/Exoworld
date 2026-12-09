@@ -176,13 +176,18 @@ void FEWConversationData::Load()
 int32 FEWConversationData::PickLine(const TArray<FEWTalkLine>& Lines, const UObject* WorldContext, int32& RotateCounter)
 {
 	const UEWSaveSubsystem* Save = UEWSaveSubsystem::Get(WorldContext);
+	return PickLine(Lines, [Save](FName Fact) { return Save ? Save->GetFact(Fact, 0) : 0; }, RotateCounter);
+}
+
+int32 FEWConversationData::PickLine(const TArray<FEWTalkLine>& Lines, TFunctionRef<int32(FName)> GetFact, int32& RotateCounter)
+{
 	for (int32 Index = 0; Index < Lines.Num(); ++Index)
 	{
 		const FEWTalkLine& Line = Lines[Index];
 		if (Line.HasCondition())
 		{
-			const bool bFirst = Line.IfFact.IsNone() || (Save ? Save->GetFact(Line.IfFact, 0) : 0) == Line.IfValue;
-			const bool bSecond = Line.IfFact2.IsNone() || (Save ? Save->GetFact(Line.IfFact2, 0) : 0) == Line.IfValue2;
+			const bool bFirst = Line.IfFact.IsNone() || GetFact(Line.IfFact) == Line.IfValue;
+			const bool bSecond = Line.IfFact2.IsNone() || GetFact(Line.IfFact2) == Line.IfValue2;
 			if (bFirst && bSecond)
 			{
 				return Index;
