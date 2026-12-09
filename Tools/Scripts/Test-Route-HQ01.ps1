@@ -81,8 +81,10 @@ if ($Perf) {
            Sort-Object LastWriteTime | Select-Object -Last 1
     if (-not $csv) { Write-Host "FOUT geen CSV-profiel gevonden in $($csvDirs -join ', ')"; exit 1 }
     $vram = Join-Path $env:TEMP 'ew_vram_leeg.csv'; 'time,vram_mib' | Set-Content $vram -Encoding utf8
-    $out = Join-Path $Repo ("docs\perf\{0}_route_hq01_{1}_{2}.md" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'), $(if ($Terug) { 'terug' } else { 'heen' }), $Profile)
-    python -I (Join-Path $PSScriptRoot 'analyze_perf_csv.py') $csv.FullName $vram $out --warmup 0 --profile $Profile --map "$Kaart (route HQ01)" --res 2560x1440
+    $naam = $(if ($Kade) { 'kade_' } else { '' }) + $(if ($Terug) { 'terug' } else { 'heen' })
+    $out = Join-Path $Repo ("docs\perf\{0}_route_hq01_{1}_{2}.md" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'), $naam, $Profile)
+    $bouw = if ($Exe) { "verpakte build ``$Exe`` (Development, gekookt)" } else { 'editor-build met `-game` (Development, niet gecookt)' }
+    python -I (Join-Path $PSScriptRoot 'analyze_perf_csv.py') $csv.FullName $vram $out --warmup 0 --profile $Profile --map "$Kaart (route HQ01)" --res 2560x1440 --build $bouw
     Write-Host "Prestatie: $out (CSV $($csv.FullName))"
 }
 exit [int]($fout -gt 0)

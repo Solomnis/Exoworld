@@ -1,7 +1,7 @@
 # Prestatiemeting 2026-12-09 — L_Hattem_1535 (route HQ01) · DoelPC
 
 - Kaart: `/Game/Exoworld/Maps/Era1500/L_Hattem_1535 (route HQ01)` · profiel **DoelPC** · 2560x1440 volledig scherm · VSync uit
-- Build: editor-build met `-game` (Development, niet gecookt) — een gecookte build is meestal iets sneller
+- Build: verpakte build `E:Buildsxoworld_2026-12-09` (Development, gekookt, met gebundelde PSO-cache)
 - Frames: 9573 gemeten (eerste 0 overgeslagen als warm-up)
 - Hardware: NVIDIA GeForce RTX 2070 SUPER (driver 610.88) · Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz
 

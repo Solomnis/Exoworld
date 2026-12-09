@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--profile", default="?")
     ap.add_argument("--map", default="?")
     ap.add_argument("--res", default="?")
+    ap.add_argument("--build", default="editor-build met `-game` (Development, niet gecookt) — een gecookte build is meestal iets sneller")
     a = ap.parse_args()
 
     header, frames, meta = read_profile(a.profile_csv)
@@ -84,7 +85,7 @@ def main():
         f"# Prestatiemeting {date.today().isoformat()} — {a.map.split('/')[-1]} · {a.profile}",
         "",
         f"- Kaart: `{a.map}` · profiel **{a.profile}** · {a.res} volledig scherm · VSync uit",
-        f"- Build: editor-build met `-game` (Development, niet gecookt) — een gecookte build is meestal iets sneller",
+        f"- Build: {a.build}",
         f"- Frames: {len(measured)} gemeten (eerste {a.warmup} overgeslagen als warm-up)",
         f"- Hardware: {meta.get('gpu', '?')} (driver {meta.get('gpudriver', '?')}) · {meta.get('cpu', '?').split('|')[-1]}",
         "",
