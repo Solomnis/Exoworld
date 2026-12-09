@@ -161,6 +161,7 @@ void AEWCharacter::ApplyControllerRole(bool bPlayer)
 		// (weer) een speler: volledig animatiedetail (de NPC-LOD in UpdateNPCDetail geldt alleen voor AI)
 		NPCDetail = -1;
 		Appearance->SetAnimDetail(0);
+		Appearance->SetFarCulled(false);
 	}
 }
 
@@ -1032,6 +1033,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTestRouteCommand(
 		}), Step, true);
 	}));
 
+static TAutoConsoleVariable<float> CVarEWNPCCullDist(TEXT("ew.NPCCullDist"), 15000.f,
+	TEXT("NPC's verder dan dit (cm) van de camera: uiterlijk verborgen, geen pose (0 = nooit). Terug onder 90 %. T10, 2026-12-09."));
+
 void AEWCharacter::UpdateNPCDetail()
 {
 	// Goedkoop (een afstand en een tijdstempel), daarom elke frame: een NPC die in beeld komt, krijgt meteen weer volledige
@@ -1044,7 +1048,10 @@ void AEWCharacter::UpdateNPCDetail()
 		const double DistSq = FVector::DistSquared(Camera, GetActorLocation());
 		const double Near = CVarEWNPCLODNear.GetValueOnGameThread();
 		const double Far = CVarEWNPCLODFar.GetValueOnGameThread();
-		if (!Appearance->WasRecentlyRendered(0.25f))
+		const double Cull = CVarEWNPCCullDist.GetValueOnGameThread();
+		const bool bCull = Cull > 0.0 && DistSq > FMath::Square(Appearance->IsFarCulled() ? Cull * 0.9 : Cull);
+		Appearance->SetFarCulled(bCull);
+		if (bCull || !Appearance->WasRecentlyRendered(0.25f))
 		{
 			Wanted = 3;
 		}

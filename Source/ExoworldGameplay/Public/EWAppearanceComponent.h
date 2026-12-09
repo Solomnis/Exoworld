@@ -95,6 +95,9 @@ public:
 	 * verouderde pose toont.
 	 */
 	void SetAnimDetail(int32 Level);
+	/** Ver weg (order 002 T10, 2026-12-09): uiterlijk verbergen en geen pose meer rekenen; terug = zoals het was. */
+	void SetFarCulled(bool bCulled);
+	bool IsFarCulled() const { return bFarCulled; }
 	/** Detail opnieuw toepassen (na het wisselen van ew.NPCBodyLOD / ew.NPCAnimInterp). */
 	void ReapplyAnimDetail() { ApplyAnimDetail(); }
 	int32 GetAnimDetail() const { return AnimDetail; }
@@ -167,6 +170,7 @@ private:
 
 	int32 Current = -1;
 	int32 AnimDetail = 0;
+	bool bFarCulled = false;
 	/** Externe animatie-aansturing: één update per InterpFrames frames (1 = uit), fase en opgetelde tijd. */
 	int32 InterpFrames = 1;
 	int32 InterpPhase = 0;

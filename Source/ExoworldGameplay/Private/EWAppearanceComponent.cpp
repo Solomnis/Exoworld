@@ -334,6 +334,7 @@ void UEWAppearanceComponent::CaptureOriginals(USkeletalMeshComponent* Mesh)
 
 void UEWAppearanceComponent::DestroySpawned()
 {
+	bFarCulled = false;
 	ExtraMeshes.Reset();
 	Grooms.Reset();
 	bGroomsReduced = bGroomsHidden = false;
@@ -515,6 +516,29 @@ void UEWAppearanceComponent::SetAnimDetail(int32 Level)
 	{
 		AnimDetail = Clamped;
 		ApplyAnimDetail();
+	}
+}
+
+void UEWAppearanceComponent::SetFarCulled(bool bCulled)
+{
+	if (bCulled == bFarCulled || !SpawnedActor)
+	{
+		bFarCulled = bCulled && SpawnedActor;
+		return;
+	}
+	bFarCulled = bCulled;
+	// Meting stoep HQ01 (weekbuild 2026-12-09): de stad op ~500 m met al haar NPC's kostte game thread ~9 ms en de helft
+	// van de draw calls (skeletal uit: 30 -> 47 fps). Op die afstand ziet niemand een mens: niet tekenen, geen pose.
+	SpawnedActor->SetActorHiddenInGame(bCulled);
+	if (USkeletalMeshComponent* Mesh = GetOwnerMesh())
+	{
+		Mesh->VisibilityBasedAnimTickOption = bCulled ? EVisibilityBasedAnimTickOption::OnlyTickMontagesWhenNotRendered
+		                                              : EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	}
+	TInlineComponentArray<USkeletalMeshComponent*> Meshes(SpawnedActor);
+	for (USkeletalMeshComponent* SK : Meshes)
+	{
+		SK->SetComponentTickEnabled(!bCulled);
 	}
 }
 
