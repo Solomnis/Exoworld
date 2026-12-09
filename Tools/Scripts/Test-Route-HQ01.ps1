@@ -5,10 +5,12 @@
   Elk stuk begint op zijn eigen beginpunt (teleport), dus een fout in één stuk verbergt de rest niet.
   Waarom geen ew.TestRoute: die bewoog de speler headless niet (2026-12-08, 0 cm in 4 s; WalkTest wel 18 m) -> verfijnpunt.
   Punten: VEERPAD_HQ01 uit Tools/Terrain/build_hattem_landmask.py (RD -> UE: x=(rd_x-201330)*100, y=(498760-rd_y)*100).
-  Gebruik: .\Test-Route-HQ01.ps1 [-Terug] [-Exe <verpakte ExoWorld.exe>]   (stad en botsing alleen betrouwbaar met -Exe:
+  Met -Perf (T10, 2026-12-09): CSV-profiel van de hele wandeling (CsvProfile Start/Stop), renderprofiel -Profile,
+  2560x1440 in een venster, vsync uit; samenvatting via analyze_perf_csv.py naar docs/perf/.
+  Gebruik: .\Test-Route-HQ01.ps1 [-Terug] [-Exe <verpakte ExoWorld.exe>] [-Perf]   (stad en botsing alleen betrouwbaar met -Exe:
   ongekookt -game bouwt meshes bij het laden, dan staat de stad er nog niet en loop je door huizen, VERFIJNEN 2026-12-09)
 #>
-param([switch]$Terug, [string]$Exe = '')
+param([switch]$Terug, [string]$Exe = '', [switch]$Perf, [string]$Profile = 'DoelPC')
 $ErrorActionPreference = 'Stop'
 [System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture   # decimaalpunt: een komma splitst ExecCmds
 $Repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
@@ -29,6 +31,7 @@ $pts += , @(5725.0, -1875.0)     # touwslager
 if ($Terug) { [array]::Reverse($pts) }
 
 $t = 12.0; $cmds = @("ew.Fact TolBetaald_Dijkpoort 2", "ew.After 10 ew.Fact HQ01.BerendGesproken 1"); $stukken = @()
+if ($Perf) { $cmds = @("ew.RenderProfile $Profile", 'r.VSync 0', 't.MaxFPS 0') + $cmds + @('ew.After 11.5 CsvProfile Start') }
 for ($i = 0; $i -lt $pts.Count - 1; $i++) {
     $a = $pts[$i]; $b = $pts[$i + 1]
     $dx = $b[0] - $a[0]; $dy = $b[1] - $a[1]; $len = [Math]::Sqrt($dx * $dx + $dy * $dy)
@@ -38,9 +41,14 @@ for ($i = 0; $i -lt $pts.Count - 1; $i++) {
     $stukken += [pscustomobject]@{ Nr = $i; Lengte = $len; Duur = $dur }
     $t += $dur + 3
 }
+if ($Perf) { $cmds += "ew.After $([int]$t) CsvProfile Stop" }
 $cmds += "ew.After $([int]$t + 3) quit"
+$res = if ($Perf) { @('-ResX=2560', '-ResY=1440') } else { @('-ResX=1280', '-ResY=720') }
+$csvDirs = @((Join-Path $Repo 'Saved\Profiling\CSV'), (Join-Path $env:LOCALAPPDATA 'UnrealEngine\5.8\Saved\Profiling\CSV'))
+if ($Exe) { $csvDirs += Join-Path (Split-Path $Exe) 'ExoWorld\Saved\Profiling\CSV' }
+$csvVoor = @(Get-ChildItem $csvDirs -Filter *.csv -Recurse -ErrorAction SilentlyContinue | ForEach-Object FullName)
 if ($Exe) {
-    $argList = @($Kaart, '-windowed', '-ResX=1280', '-ResY=720', '-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
+    $argList = @($Kaart, '-windowed') + $res + @('-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
     Start-Process -Wait -FilePath $Exe -ArgumentList $argList | Out-Null
 } else {
     $argList = @("`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
@@ -62,4 +70,13 @@ foreach ($s in $stukken) {
 }
 Write-Host ("Looptest HQ01 {0}: {1:0} m, ~{2:0.0} min lopen; {3}. Log: {4}" -f $(if ($Terug) { 'terug' } else { 'heen' }),
     ($totaal / 100), ($tijd / 60), $(if ($fout) { "$fout FOUT" } else { 'GEHAALD' }), $Log)
+if ($Perf) {
+    $csv = Get-ChildItem $csvDirs -Filter *.csv -Recurse -ErrorAction SilentlyContinue | Where-Object { $csvVoor -notcontains $_.FullName } |
+           Sort-Object LastWriteTime | Select-Object -Last 1
+    if (-not $csv) { Write-Host "FOUT geen CSV-profiel gevonden in $($csvDirs -join ', ')"; exit 1 }
+    $vram = Join-Path $env:TEMP 'ew_vram_leeg.csv'; 'time,vram_mib' | Set-Content $vram -Encoding utf8
+    $out = Join-Path $Repo ("docs\perf\{0}_route_hq01_{1}_{2}.md" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'), $(if ($Terug) { 'terug' } else { 'heen' }), $Profile)
+    python -I (Join-Path $PSScriptRoot 'analyze_perf_csv.py') $csv.FullName $vram $out --warmup 0 --profile $Profile --map "$Kaart (route HQ01)" --res 2560x1440
+    Write-Host "Prestatie: $out (CSV $($csv.FullName))"
+}
 exit [int]($fout -gt 0)
