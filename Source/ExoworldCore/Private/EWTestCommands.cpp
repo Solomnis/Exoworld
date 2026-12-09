@@ -428,7 +428,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWDrawStatsCommand(
 			{
 				// bomen met wind (InstancedSkinnedMesh) en Nanite-skeletal: telden eerst als "niet Nanite"
 				const USkeletalMesh* Asset = Cast<USkeletalMesh>(SK->GetSkinnedAsset());
-				bNanite = Asset && Asset->IsNaniteEnabled();
+				bNanite = SK->HasValidNaniteData() && !SK->bDisallowNanite;   // component-API: werkt ook buiten de editor
 				Mesh = Asset ? Asset->GetName() + TEXT(" (skinned)") : Mesh;
 				if (const UInstancedStaticMeshComponent* ISM = Cast<UInstancedStaticMeshComponent>(C))
 				{
