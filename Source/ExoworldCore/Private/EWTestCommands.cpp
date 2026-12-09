@@ -341,6 +341,30 @@ static FAutoConsoleCommandWithWorldAndArgs GEWKeyCommand(
 	}));
 
 /**
+ * ew.LookAt <x> <y> <z> (2026-12-09, speeltest met echte invoer): draait de camera van de speler naar een punt, zoals
+ * de muis (alleen de kijkrichting; lopen doet WalkTest). Nodig vóór een E op iets dat niet in de looprichting ligt.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWLookAtCommand(
+	TEXT("ew.LookAt"),
+	TEXT("ew.LookAt <x> <y> <z> - draai de camera van de speler naar dit punt (als met de muis)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		if (!PC || Args.Num() < 3)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.LookAt: geen speler of geen punt (x y z)"));
+			return;
+		}
+		FVector Cam;
+		FRotator CamRot;
+		PC->GetPlayerViewPoint(Cam, CamRot);
+		const FVector Target(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), FCString::Atof(*Args[2]));
+		const FRotator Look = (Target - Cam).Rotation();
+		PC->SetControlRotation(FRotator(Look.Pitch, Look.Yaw, 0.f));
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ew.LookAt: yaw %.0f pitch %.0f (%.1f m)"), Look.Yaw, Look.Pitch, FVector::Dist(Cam, Target) / 100.f);
+	}));
+
+/**
  * ew.ShotUI <naam> (2026-12-09, OORDEEL_v09: knop-hints en ondertitels stonden niet op de bewijsfoto's, want HighResShot
  * en ew.Shot nemen het beeld zonder interface): screenshot MET interface naar Saved/Screenshots/UI/<naam>.png.
  */

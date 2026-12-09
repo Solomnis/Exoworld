@@ -79,7 +79,7 @@ Add-Do 'ew.Inventory' 0.5
 Add-Walk $uitStad 'uitstad'
 Add-Walk $terug 'terug'
 Add-Walk $naarSchuit 'stoep'
-Add-Do 'ew.WalkTest 42790 -57900 900 0 0.2 draai' 1   # naar de schuit kijken (+X)
+Add-Do 'ew.LookAt 42980 -57920 250' 1.5              # naar het instappunt van de schuit kijken (muis); WalkTest draait alleen het lichaam
 Add-Shot 'instappen'
 Add-Do 'ew.Key E' 2.5                                  # "Zelf roeien"
 if ($Variant -eq 'A') {
