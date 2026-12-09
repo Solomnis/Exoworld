@@ -154,6 +154,28 @@ $okL = ($hq -ge 2) -and ($touw -ge 3)
 if (-not $okL) { $fout++ }
 Write-Host ("{0} laden: Verhaal.HQ = 1 voor en na laden ({1}/2), touw in de tas na touwslager/klaar/laden ({2}/3)" -f $(if ($okL) { 'OK  ' } else { 'FOUT' }), $hq, $touw)
 
+# --- deel 6: "eerlijk praten of wegkijken" op de schuit (QUESTS HQ01 keuze 2, 2026-12-09) ---
+# vaart 1: eerlijk kiezen -> HQ01.Eerlijk = 1; vaart 2: niets kiezen -> na 8 s wegkijken = 2
+$Log6 = $Log -replace '\.log$', '_eerlijk.log'
+$exec6 = 'ew.Fact HQ01.Gestart 1,ew.Fact HQ01.BerendGesproken 1,ew.Fact HQ01.PoortDoor 1,ew.Fact HQ01.Touw 1,ew.After 12 ew.Ferry start,' +
+         'ew.After 20.5 ew.Ferry eerlijk,ew.After 21 ew.Fact HQ01.Eerlijk,ew.After 30 ew.Ferry grip,' +
+         'ew.After 50 ew.Fact HQ01.Overgestoken 0,ew.After 50 ew.Fact HQ01.TouwVastgehouden 0,ew.After 50 ew.Fact HQ01.Eerlijk 0,' +
+         'ew.After 51 ew.Ferry start,ew.After 75 ew.Fact HQ01.Eerlijk,ew.After 76 ew.Ferry grip,ew.After 98 quit'
+Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList @(
+    "`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+    "`"-ExecCmds=$exec6`"", "-abslog=`"$Log6`"") | Out-Null
+$checks6 = @(
+    @('Berend begint over het veer \(keuze open\)', 'gesprek: Berend begint over het veer'),
+    @('gesprek gekozen: eerlijk praten', 'gesprek: eerlijk praten gekozen'),
+    @('Feit HQ01\.Eerlijk = 1', 'gesprek: HQ01.Eerlijk = 1'),
+    @('gesprek gekozen: wegkijken', 'gesprek: niets gekozen -> wegkijken'),
+    @('Feit HQ01\.Eerlijk = 2', 'gesprek: HQ01.Eerlijk = 2'))
+foreach ($c in $checks6) {
+    $hit = Select-String -Path $Log6 -Pattern $c[0] -Quiet
+    if (-not $hit) { $fout++ }
+    Write-Host ("{0} {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
+}
+
 $geladen = Select-String -Path $Log -Pattern 'quests: \d+ geladen' -Quiet
 if (-not $geladen) { $fout++; Write-Host 'FOUT questsysteem niet geladen (Config/EWQuests.json)' }
 Write-Host ("Missietest HQ01: {0} ({1} fouten). Logs: {2} en {3}" -f $(if ($fout) { 'ROOD' } else { 'GROEN' }), $fout, $Log, $Log2)

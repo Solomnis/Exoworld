@@ -17,7 +17,10 @@ class UStaticMeshComponent;
  * - Roeiproef (v0.9, 2026-12-09, QUESTS "roei een rustig stukje", rustige stand): bij de schuit kies je "Zelf roeien"
  *   (achterin) of "Laten roeien" (bij Berend). Zelf: elke "Roeien" is een slag van StrokeDistance; niet falen; na 12 s
  *   zonder slag biedt Berend aan over te nemen, na 25 s doet hij het. Feit `HQ01.ZelfGeroeid` = 1 als je zelf roeide.
- * Console: ew.Ferry start [zelf|berend] | row | grip (headless tests; start zonder keuze = Berend roeit).
+ * - Gesprek (v0.9, QUESTS "eerlijk praten of wegkijken als Berend over het veer begint", SCRIPT S-HQ01-3): halverwege
+ *   begint Berend; TalkWindow s lang "Eerlijk praten" (bij Berend) of "Wegkijken" (bij het water). Niets kiezen =
+ *   wegkijken. Feit `HQ01.Eerlijk` = 1 (eerlijk) of 2 (weggekeken). De vaart gaat gewoon door.
+ * Console: ew.Ferry start [zelf|berend] | row | grip | eerlijk | wegkijken (headless tests; start zonder keuze = Berend roeit).
  */
 UCLASS(ClassGroup = (Exoworld))
 class EXOWORLDGAMEPLAY_API AEWFerryCrossing : public AActor
@@ -47,6 +50,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "cm"))
 	float StrokeDistance = 600.f;
 
+	UPROPERTY(VisibleAnywhere, Category = "Veer")
+	TObjectPtr<UEWInteractableComponent> Honest;
+
+	UPROPERTY(VisibleAnywhere, Category = "Veer")
+	TObjectPtr<UEWInteractableComponent> LookAway;
+
+	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "s"))
+	float TalkWindow = 8.f;
+
 	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "cm"))
 	float OutDistance = 6000.f;
 
@@ -58,6 +70,8 @@ public:
 
 	void StartCrossing(AActor* Player, bool bPlayerRows = false);
 	void RowStroke();
+	/** Keuze in het gesprek op de schuit (alleen tijdens het gesprek). */
+	void ChooseTalk(bool bHonest);
 	/** Tijdens het zelf roeien: Berend neemt het over. */
 	void HandOver() { if (Phase == EPhase::Out && bPlayerRowing) { TakeOverRowing(); } }
 	void TryGrip();
@@ -75,6 +89,14 @@ private:
 	UFUNCTION()
 	void HandleRow(UEWInteractableComponent* Interactable, AActor* ByActor);
 	void TakeOverRowing();
+	UFUNCTION()
+	void HandleHonest(UEWInteractableComponent* Interactable, AActor* ByActor);
+	UFUNCTION()
+	void HandleLookAway(UEWInteractableComponent* Interactable, AActor* ByActor);
+	void SetTalkOpen(bool bOpen);
+	enum class ETalk : uint8 { NotYet, Open, Done };
+	ETalk TalkState = ETalk::NotYet;
+	float TalkTime = 0.f;
 	bool bPlayerRowing = false;
 	bool bOffered = false;
 	float RowTarget = 0.f;      // tot hier glijdt de schuit na de laatste slag
@@ -86,7 +108,7 @@ private:
 	UFUNCTION()
 	void HandleGrip(UEWInteractableComponent* Interactable, AActor* ByActor);
 
-	void Say(const TCHAR* Speaker, const TCHAR* Line, float Duration = 4.f);
+	void Say(const TCHAR* Speaker, const TCHAR* Line, float Duration = 4.f, bool bInterrupt = true);
 	void SetPhase(EPhase NewPhase);
 	void Finish();
 	void UpdateBoardPrompt() const;

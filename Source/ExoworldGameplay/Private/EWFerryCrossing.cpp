@@ -21,6 +21,7 @@ namespace
 	const FName FactOver(TEXT("HQ01.Overgestoken"));
 	const FName FactGrip(TEXT("HQ01.TouwVastgehouden"));
 	const FName FactZelf(TEXT("HQ01.ZelfGeroeid"));
+	const FName FactEerlijk(TEXT("HQ01.Eerlijk"));      // 1 = eerlijk gepraat, 2 = weggekeken
 	constexpr float OfferAfter = 12.f;      // geen slag: Berend biedt aan
 	constexpr float TakeOverAfter = 25.f;   // geen slag: Berend neemt over (nooit vast)
 	const FVector RiderOffset(-120.f, 40.f, 120.f);    // achterin, naast het touw
@@ -79,6 +80,26 @@ AEWFerryCrossing::AEWFerryCrossing()
 	Row->InteractionRange = 400.f;
 	Row->bEnabled = false;
 	Row->SetRelativeLocation(FVector(10.f, 0.f, 150.f));
+
+	Honest = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Honest"));
+	Honest->SetupAttachment(Boat);
+	Honest->SetAbsolute(false, false, true);
+	Honest->InteractionType = EWTags::Interaction_Use;
+	Honest->ActionText = LOCTEXT("Honest", "Eerlijk praten");
+	Honest->ObjectName = LOCTEXT("BerendTalk", "Berend");
+	Honest->InteractionRange = 400.f;
+	Honest->bEnabled = false;
+	Honest->SetRelativeLocation(FVector(30.f, -15.f, 170.f));
+
+	LookAway = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("LookAway"));
+	LookAway->SetupAttachment(Boat);
+	LookAway->SetAbsolute(false, false, true);
+	LookAway->InteractionType = EWTags::Interaction_Use;
+	LookAway->ActionText = LOCTEXT("LookAway", "Wegkijken");
+	LookAway->ObjectName = LOCTEXT("Water", "Water");
+	LookAway->InteractionRange = 400.f;
+	LookAway->bEnabled = false;
+	LookAway->SetRelativeLocation(FVector(-20.f, 60.f, 90.f));   // over de rand, naar het water
 }
 
 void AEWFerryCrossing::BeginPlay()
@@ -89,6 +110,8 @@ void AEWFerryCrossing::BeginPlay()
 	Grip->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleGrip);
 	BoardBerend->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleBoardBerend);
 	Row->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleRow);
+	Honest->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleHonest);
+	LookAway->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleLookAway);
 	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
 	{
 		if (It->ActorHasTag(TEXT("Berend")))
@@ -114,11 +137,11 @@ void AEWFerryCrossing::UpdateBoardPrompt() const
 	BoardBerend->ActionText = bHandOver ? LOCTEXT("HandOver", "Overgeven") : LOCTEXT("BoardBerend", "Laten roeien");
 }
 
-void AEWFerryCrossing::Say(const TCHAR* Speaker, const TCHAR* Line, float Duration)
+void AEWFerryCrossing::Say(const TCHAR* Speaker, const TCHAR* Line, float Duration, bool bInterrupt)
 {
 	if (UEWSubtitleSubsystem* Subs = UEWSubtitleSubsystem::Get(this))
 	{
-		Subs->ShowLine(FText::FromString(Speaker), FText::FromString(Line), Duration, true);
+		Subs->ShowLine(FText::FromString(Speaker), FText::FromString(Line), Duration, bInterrupt);
 	}
 }
 
@@ -140,6 +163,46 @@ void AEWFerryCrossing::HandleBoardBerend(UEWInteractableComponent*, AActor* ByAc
 void AEWFerryCrossing::HandleRow(UEWInteractableComponent*, AActor*)
 {
 	RowStroke();
+}
+
+void AEWFerryCrossing::HandleHonest(UEWInteractableComponent*, AActor*)
+{
+	ChooseTalk(true);
+}
+
+void AEWFerryCrossing::HandleLookAway(UEWInteractableComponent*, AActor*)
+{
+	ChooseTalk(false);
+}
+
+void AEWFerryCrossing::SetTalkOpen(bool bOpen)
+{
+	Honest->bEnabled = bOpen;
+	LookAway->bEnabled = bOpen;
+}
+
+void AEWFerryCrossing::ChooseTalk(bool bHonest)
+{
+	if (TalkState != ETalk::Open)
+	{
+		return;
+	}
+	TalkState = ETalk::Done;
+	SetTalkOpen(false);
+	if (UEWSaveSubsystem* Save = UEWSaveSubsystem::Get(this))
+	{
+		Save->SetFact(FactEerlijk, bHonest ? 1 : 2);
+	}
+	// SCRIPT S-HQ01-3 (zinnen ❓, kort gehouden): eerlijk = Hamani zegt het; wegkijken = hij kijkt naar het water
+	Say(bHonest ? TEXT("Hamani") : TEXT("Berend"),
+	    bHonest ? TEXT("De kramer zegt dat ik het veer overneem. Ik ben geen veerman, Berend. Ik weet niet of ik blijf.")
+	            : TEXT("... Kijk maar naar het water. Het water zegt ook niks."), 5.f);
+	if (bHonest)
+	{
+		// Berend antwoordt na Hamani (zelfde ondertitelrij)
+		Say(TEXT("Berend"), TEXT("Dat was ik ook niet. Eerst het touw. Daarna praten wij verder."), 5.f, false);
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] veer: gesprek gekozen: %s"), bHonest ? TEXT("eerlijk praten") : TEXT("wegkijken"));
 }
 
 void AEWFerryCrossing::RowStroke()
@@ -198,6 +261,8 @@ void AEWFerryCrossing::StartCrossing(AActor* Player, bool bPlayerRows)
 	SinceStroke = 0.f;
 	bOffered = false;
 	bPlayerRowing = bPlayerRows;
+	TalkState = ETalk::NotYet;
+	TalkTime = 0.f;
 	if (UEWSaveSubsystem* SaveW = UEWSaveSubsystem::Get(this))
 	{
 		SaveW->SetFact(FactZelf, bPlayerRows ? 1 : 0);
@@ -262,8 +327,24 @@ void AEWFerryCrossing::Tick(float DeltaSeconds)
 		{
 			Travelled = FMath::Min(Travelled + Speed * DeltaSeconds, OutDistance);
 		}
+		if (TalkState == ETalk::NotYet && Travelled >= OutDistance * 0.5f)
+		{
+			TalkState = ETalk::Open;
+			TalkTime = 0.f;
+			SetTalkOpen(true);
+			Say(TEXT("Berend"), TEXT("Je ademt alsof je kwaad bent. Zeg het maar."), TalkWindow);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] veer: Berend begint over het veer (keuze open)"));
+		}
+		else if (TalkState == ETalk::Open && (TalkTime += DeltaSeconds) > TalkWindow)
+		{
+			ChooseTalk(false);   // niets gezegd = weggekeken
+		}
 		if (Travelled >= OutDistance)
 		{
+			if (TalkState == ETalk::Open)
+			{
+				ChooseTalk(false);
+			}
 			if (UEWSaveSubsystem* Save = UEWSaveSubsystem::Get(this))
 			{
 				Save->SetFact(FactOver, 1);
@@ -346,6 +427,10 @@ static FAutoConsoleCommandWithWorldAndArgs GEWFerryCommand(
 			else if (Args[0] == TEXT("row"))
 			{
 				It->RowStroke();
+			}
+			else if (Args[0] == TEXT("eerlijk") || Args[0] == TEXT("wegkijken"))
+			{
+				It->ChooseTalk(Args[0] == TEXT("eerlijk"));
 			}
 			else if (Args[0] == TEXT("overgeven"))
 			{
