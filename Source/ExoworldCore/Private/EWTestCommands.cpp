@@ -16,6 +16,8 @@
 #include "Components/PrimitiveComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/SkeletalMesh.h"
+#include "Components/SkinnedMeshComponent.h"
 #include "Engine/Texture.h"
 #include "Engine/TextureStreamingTypes.h"
 #include "ContentStreaming.h"
@@ -421,6 +423,13 @@ static FAutoConsoleCommandWithWorldAndArgs GEWDrawStatsCommand(
 			{
 				Mesh = GetNameSafe(SM->GetStaticMesh());
 				bNanite = SM->GetStaticMesh() && SM->GetStaticMesh()->HasValidNaniteData() && !SM->bDisallowNanite;
+			}
+			else if (const USkinnedMeshComponent* SK = Cast<USkinnedMeshComponent>(C))
+			{
+				// bomen met wind (InstancedSkinnedMesh) en Nanite-skeletal: telden eerst als "niet Nanite"
+				const USkeletalMesh* Asset = Cast<USkeletalMesh>(SK->GetSkinnedAsset());
+				bNanite = Asset && Asset->IsNaniteEnabled();
+				Mesh = Asset ? Asset->GetName() + TEXT(" (skinned)") : Mesh;
 				if (const UInstancedStaticMeshComponent* ISM = Cast<UInstancedStaticMeshComponent>(C))
 				{
 					Inst = ISM->GetInstanceCount();
