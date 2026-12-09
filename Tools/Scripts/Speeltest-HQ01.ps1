@@ -54,9 +54,10 @@ Add-Do 'ew.Quest' 3
 Add-Shot 'start_stoep'
 Add-Do 'ew.Talk Berend_Veer' 3; Add-Shot 'berend'; Add-Do 'ew.Quest' 6
 if ($Variant -eq 'B') {
-    # fout: de verkeerde kant op (de brug bij de stad, zonder de poort door te gaan) en wachten tot Berend je ophaalt
+    # fout: de verkeerde kant op (landinwaarts, weg van de stad: +X) en blijven treuzelen tot Berend je ophaalt.
+    # (Niet naar de brug: daar is de ophaalplek van stap 2 zelf -> "overgeslagen, 9 m van de plek", eerste run B 2026-12-09.)
     Add-Do 'ew.QuestFetchSeconds 20' 0.5
-    Add-Do 'ew.WalkTest 5200 -17000 650 90 2 weg' 30
+    Add-Do 'ew.WalkTest 42600 -57000 900 0 8 weg' 32
     Add-Shot 'opgehaald'; Add-Do 'ew.QuestFetchSeconds 0' 0.5; Add-Do 'ew.Quest' 1
 }
 Add-Walk $heen 'heen'
