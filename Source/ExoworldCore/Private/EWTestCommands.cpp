@@ -13,6 +13,7 @@
 #include "HAL/IConsoleManager.h"
 #include "EngineUtils.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PrimitiveComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture.h"
@@ -386,6 +387,69 @@ static FAutoConsoleCommandWithWorldAndArgs GEWStreamDebugCommand(
 			}
 		}
 		UE_LOG(LogExoworld, Display, TEXT("ew.StreamDebug: %d componenten%s"), Count, bRefresh ? TEXT(", opnieuw aangemeld") : TEXT(""));
+	}));
+
+// ew.DrawStats [seconden=0.25] (2026-12-09, T10 stad 700-800 draw calls): telt de componenten die net getekend zijn
+// (WasRecentlyRendered), gegroepeerd per actorklasse en per mesh: aantal componenten, materiaalsecties (~ draw calls per
+// pass) en hoeveel daarvan schaduw werpen. Zo is te zien wat in de stad het meeste tekent.
+static FAutoConsoleCommandWithWorldAndArgs GEWDrawStatsCommand(
+	TEXT("ew.DrawStats"),
+	TEXT("ew.DrawStats [s=0.25] - wat er net getekend is, per actorklasse en per mesh (componenten, secties, schaduw)."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		if (!World)
+		{
+			return;
+		}
+		const float Recent = Args.Num() > 0 ? FCString::Atof(*Args[0]) : 0.25f;
+		struct FRow { int32 Comps = 0; int32 Sections = 0; int32 Shadow = 0; int32 Instances = 0; int32 Nanite = 0; };
+		TMap<FString, FRow> ByOwner, ByMesh;
+		FRow Total;
+		for (TObjectIterator<UPrimitiveComponent> It; It; ++It)
+		{
+			UPrimitiveComponent* C = *It;
+			if (C->GetWorld() != World || !C->IsRegistered() || !C->IsVisible() || !C->WasRecentlyRendered(Recent))
+			{
+				continue;
+			}
+			const int32 Sec = FMath::Max(1, C->GetNumMaterials());
+			const bool bShadow = C->CastShadow && C->bCastDynamicShadow;
+			int32 Inst = 1;
+			bool bNanite = false;
+			FString Mesh = C->GetClass()->GetName();
+			if (const UStaticMeshComponent* SM = Cast<UStaticMeshComponent>(C))
+			{
+				Mesh = GetNameSafe(SM->GetStaticMesh());
+				bNanite = SM->GetStaticMesh() && SM->GetStaticMesh()->HasValidNaniteData() && !SM->bDisallowNanite;
+				if (const UInstancedStaticMeshComponent* ISM = Cast<UInstancedStaticMeshComponent>(C))
+				{
+					Inst = ISM->GetInstanceCount();
+					Mesh += TEXT(" (ISM)");
+				}
+			}
+			const FString Owner = C->GetOwner() ? C->GetOwner()->GetClass()->GetName() : TEXT("-");
+			for (FRow* R : { &ByOwner.FindOrAdd(Owner), &ByMesh.FindOrAdd(Mesh), &Total })
+			{
+				R->Comps++; R->Sections += Sec; R->Shadow += bShadow ? Sec : 0; R->Instances += Inst; R->Nanite += bNanite ? Sec : 0;
+			}
+		}
+		auto Dump = [](const TCHAR* Title, TMap<FString, FRow>& Map, int32 Max)
+		{
+			// gesorteerd op secties zonder Nanite: die kosten elk een draw call (plus schaduw)
+			Map.ValueSort([](const FRow& A, const FRow& B) { return A.Sections - A.Nanite > B.Sections - B.Nanite; });
+			int32 N = 0;
+			for (const TPair<FString, FRow>& P : Map)
+			{
+				if (N++ >= Max) break;
+				UE_LOG(LogExoworld, Display, TEXT("ew.DrawStats %s %-40s comp %5d  secties %5d  nanite %5d  schaduw %5d  inst %6d"), Title, *P.Key,
+					P.Value.Comps, P.Value.Sections, P.Value.Nanite, P.Value.Shadow, P.Value.Instances);
+			}
+		};
+		const APawn* Pawn = World->GetFirstPlayerController() ? World->GetFirstPlayerController()->GetPawn() : nullptr;
+		UE_LOG(LogExoworld, Display, TEXT("ew.DrawStats bij %s: %d componenten, %d secties (%d Nanite), %d met schaduw, %d instanties"),
+			Pawn ? *Pawn->GetActorLocation().ToCompactString() : TEXT("-"), Total.Comps, Total.Sections, Total.Nanite, Total.Shadow, Total.Instances);
+		Dump(TEXT("actor"), ByOwner, 20);
+		Dump(TEXT("mesh "), ByMesh, 25);
 	}));
 
 // ew.Trace <x> <y> [z0=2000] [z1=-2000]: lijn van boven naar beneden; logt elke treffer (actor, component, z) - om

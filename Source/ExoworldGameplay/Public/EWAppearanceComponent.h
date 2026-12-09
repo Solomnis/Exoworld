@@ -165,6 +165,11 @@ private:
 	TArray<TWeakObjectPtr<class UGroomComponent>> Grooms;
 	bool bGroomsReduced = false;
 	bool bGroomsHidden = false;
+	// vanaf detail 2 (> ew.NPCLODFar): kleding/gezicht/haar werpen geen schaduw, kleine grooms (wenkbrauwen, wimpers,
+	// dons) weg (2026-12-09, T10: NPC's waren ~40% van de draw calls in de stad, alles met schaduw)
+	bool bFarSimple = false;
+	TArray<TPair<TWeakObjectPtr<class UPrimitiveComponent>, bool>> FarShadowOrig;
+	TArray<TWeakObjectPtr<class UPrimitiveComponent>> FarHidden;
 	void CollectExtras();
 	void ApplyBodyDetail(bool bInterp, float Wanted);
 

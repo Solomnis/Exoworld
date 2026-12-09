@@ -45,6 +45,10 @@ namespace
 		TEXT("NPC's vanaf animatiedetail 1 (> ew.NPCLODNear): gezicht in het ritme van het lichaam zonder nabewerking, kleding ")
 		TEXT("volgt het lichaam, geen haarsimulatie; uit beeld ook geen haar. 0 = alles elke frame (oud). Geldt bij de volgende detailwissel."));
 
+	TAutoConsoleVariable<bool> CVarEWNPCFarSimple(TEXT("ew.NPCFarSimple"), true,
+		TEXT("NPC's voorbij ew.NPCLODFar: alleen het lichaam werpt schaduw (kleding, gezicht en haar niet) en wenkbrauwen, ")
+		TEXT("wimpers en dons zijn weg. Geldt bij de volgende detailwissel."));
+
 	TAutoConsoleVariable<bool> CVarEWNPCAnimInterp(TEXT("ew.NPCAnimInterp"), true,
 		TEXT("NPC-animatiedetail 1-2: 1 = elke N frames een update en daartussen interpoleren (voeten glijden niet mee), ")
 		TEXT("0 = oude manier (tick-interval, pose staat stil tussen updates). Geldt bij de volgende detailwissel."));
@@ -338,6 +342,9 @@ void UEWAppearanceComponent::DestroySpawned()
 	ExtraMeshes.Reset();
 	Grooms.Reset();
 	bGroomsReduced = bGroomsHidden = false;
+	bFarSimple = false;
+	FarShadowOrig.Reset();
+	FarHidden.Reset();
 	// het gezicht hoort bij het oude uiterlijk: niets meenemen naar het volgende
 	FaceMesh = nullptr;
 	FaceMode = EFaceMode::None;
@@ -574,6 +581,9 @@ void UEWAppearanceComponent::CollectExtras()
 	ExtraMeshes.Reset();
 	Grooms.Reset();
 	bGroomsReduced = bGroomsHidden = false;
+	bFarSimple = false;
+	FarShadowOrig.Reset();
+	FarHidden.Reset();
 	// alleen NPC's (met dagritme): de speler houdt altijd alles
 	if (!SpawnedActor || !BodyComponent || !GetOwner()->FindComponentByClass<UEWDailyRoutineComponent>())
 	{
@@ -669,6 +679,56 @@ void UEWAppearanceComponent::ApplyBodyDetail(bool bInterp, float Wanted)
 		}
 		bGroomsReduced = bReduce;
 		bGroomsHidden = bHide;
+	}
+	const bool bFar = Level >= 2 && CVarEWNPCFarSimple.GetValueOnGameThread();
+	if (bFar != bFarSimple)
+	{
+		bFarSimple = bFar;
+		if (bFar)
+		{
+			FarShadowOrig.Reset();
+			FarHidden.Reset();
+			auto Simplify = [this](UPrimitiveComponent* P, bool bHideSmall)
+			{
+				if (!P) return;
+				FarShadowOrig.Emplace(P, (bool)P->CastShadow);
+				P->SetCastShadow(false);
+				if (bHideSmall && !P->bHiddenInGame)
+				{
+					FarHidden.Add(P);
+					P->SetHiddenInGame(true);
+				}
+			};
+			for (const FEWExtraMesh& E : ExtraMeshes)
+			{
+				Simplify(E.Mesh.Get(), false);
+			}
+			for (const TWeakObjectPtr<UGroomComponent>& W : Grooms)
+			{
+				UGroomComponent* G = W.Get();
+				const FString N = G ? G->GetName() : FString();
+				Simplify(G, N.Contains(TEXT("Eyebrow")) || N.Contains(TEXT("Eyelash")) || N.Contains(TEXT("Fuzz")));
+			}
+		}
+		else
+		{
+			for (const TPair<TWeakObjectPtr<UPrimitiveComponent>, bool>& P : FarShadowOrig)
+			{
+				if (UPrimitiveComponent* C = P.Key.Get())
+				{
+					C->SetCastShadow(P.Value);
+				}
+			}
+			for (const TWeakObjectPtr<UPrimitiveComponent>& W : FarHidden)
+			{
+				if (UPrimitiveComponent* C = W.Get())
+				{
+					C->SetHiddenInGame(false);
+				}
+			}
+			FarShadowOrig.Reset();
+			FarHidden.Reset();
+		}
 	}
 }
 

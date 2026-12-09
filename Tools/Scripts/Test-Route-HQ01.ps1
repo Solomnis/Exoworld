@@ -41,7 +41,7 @@ for ($i = 0; $i -lt $pts.Count - 1; $i++) {
     $stukken += [pscustomobject]@{ Nr = $i; Lengte = $len; Duur = $dur }
     $t += $dur + 3
 }
-if ($Perf) { $cmds += "ew.After $([int]$t) CsvProfile Stop" }
+if ($Perf) { $cmds += "ew.After $([int]$t - 1) ew.DrawStats"; $cmds += "ew.After $([int]$t) CsvProfile Stop" }   # DrawStats: wat tekent er bij de touwslager (T10)
 $cmds += "ew.After $([int]$t + 3) quit"
 $res = if ($Perf) { @('-ResX=2560', '-ResY=1440') } else { @('-ResX=1280', '-ResY=720') }
 $csvDirs = @((Join-Path $Repo 'Saved\Profiling\CSV'), (Join-Path $env:LOCALAPPDATA 'UnrealEngine\5.8\Saved\Profiling\CSV'))
