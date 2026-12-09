@@ -138,7 +138,7 @@ trig.set_editor_property("if_fact", "HQ01.BerendGesproken")
 trig.get_component_by_class(unreal.BoxComponent).set_box_extent(unreal.Vector(450, 450, 300))
 trig.set_editor_property("is_spatially_loaded", False)
 
-# --- S3: touwslager achter de lege haken-kraam (stal 7) op de markt, met een rol touw op de tafel
+# --- S3: touwslager achter de touwkraam (stal 7) op de markt
 import market_layout as ml  # noqa: E402
 _, cx, cy, ang, _ = ml.STALLS[7]
 vx, vy = rd(*ml.rel(cx, cy, ang, 0.0, 0.9))
@@ -158,8 +158,8 @@ if t2:
 f2 = ts.get_component_by_class(unreal.EWFeelingsComponent)
 if f2:
     f2.set_editor_property("speaker_name", unreal.Text("Touwslager"))
-lz, _ = ground(lx, ly)
-box("RolTouw", CYL, lx, ly, (lz or 300) + 95, 0.45, 0.45, 0.15)
+# rol touw: niet meer als grijze cilinder hier; de kraam zelf is nu een touwkraam (SM_Markt_Kraam_Touw met strengen aan
+# de haken, SM_Prop_TouwRol op de tafel; market_layout TOUWSLAGER, setup_hattem_market.py), REGISSEUR v0.9 punt 5
 # --- S6: slaapplek = voor de deur van het veerhuis (rivierkant); zet Verhaal.HQ = 1 na het vasthouden van het touw
 sx, sy = x0 - 600, y0 + 650
 sz, _ = ground(sx, sy)

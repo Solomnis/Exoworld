@@ -270,6 +270,7 @@ MAT_DEFS = {
     "MI_Glazuur": ((0.62, 0.45, 0.14), (0.50, 0.50, 0.20), (0.12, 0.3), 0.0, 6.0, 0.05),
     "MI_Kleed": ((0.45, 0.40, 0.34), (0.38, 0.33, 0.28), (0.85, 0.95), 0.0, 6.0, 0.15),
     "MI_Linnen": ((0.70, 0.66, 0.57), (0.58, 0.54, 0.46), (0.8, 0.95), 0.0, 6.0, 0.15),
+    "MI_Hennep": ((0.30, 0.24, 0.15), (0.42, 0.34, 0.22), (0.8, 0.95), 0.0, 6.0, 0.2),
     "MI_Zeildoek": ((0.76, 0.62, 0.40), (0.68, 0.54, 0.34), (0.8, 0.95), 0.0, 5.0, 0.15),
     "MI_Laken_Rood": ((0.62, 0.20, 0.15), (0.52, 0.15, 0.12), (0.8, 0.95), 0.0, 8.0, 0.1),
     "MI_Laken_Blauw": ((0.25, 0.35, 0.55), (0.20, 0.30, 0.48), (0.8, 0.95), 0.0, 8.0, 0.1),
@@ -1414,13 +1415,46 @@ def handkar():
     a.done()
 
 
+def kraam_touw():
+    """Kraam van de touwslager (order 002 HQ01 S3, REGISSEUR v0.9: "herkenbare rol touw op de kraam"): zelfde kraam als
+    kraam_haken, maar aan de lat strengen hennep touw aan ijzeren haken (opgeschoten lussen, in het midden omwonden),
+    afgewisseld met een opgerold eind. Op de tafel komen rollen (SM_Prop_TouwRol, market_layout TOUWSLAGER)."""
+    a = Asset("SM_Markt_Kraam_Touw")
+    rng = random.Random(71)
+    L, D, H = 2.0, 0.8, 0.85
+    tafel(a, L, D, H, mat="MI_HoutGrijs", seed=72)
+    for x in (-L / 2 + 0.05, L / 2 - 0.05):
+        paal(a, x, D / 2 + 0.08, 2.05, foot=True)
+    stok(a, (-L / 2 - 0.05, D / 2 + 0.08, 1.95), (L / 2 + 0.05, D / 2 + 0.06, 1.96), 0.03)
+    y0 = D / 2 + 0.07
+    x = -L / 2 + 0.22
+    k = 0
+    while x < L / 2 - 0.15:
+        a.add("MI_IJzer", rod((x, y0, 1.97), (x, y0, 1.86), 0.006, 4), "zacht")            # haak
+        drop = rng.uniform(0.5, 0.65)
+        for n in range(9):                                         # streng: 9 lussen dicht op elkaar = een bos touw
+            w = 0.028 + 0.004 * (n % 3) + rng.uniform(-0.004, 0.004)
+            dy = 0.011 * (n - 4)
+            pts = [Vector((x + w * math.sin(TAU * i / 40) + 0.006 * math.sin(n * 1.7),
+                           y0 + dy + 0.006 * math.sin(2 * TAU * i / 40 + n),
+                           1.86 - drop / 2 + drop / 2 * math.cos(TAU * i / 40))) for i in range(40)]
+            a.add("MI_Hennep", og.rope(pts, 0.011, strands=3, twist=110.0, sides=6, closed=True), "zacht", uv="keep")
+        for wz in (1.86 - drop * 0.3, 1.86 - drop * 0.72):          # twee keer omwonden: bundel dicht
+            pts = [Vector((x + 0.05 * math.sin(TAU * i / 20), y0 + 0.062 * math.cos(TAU * i / 20), wz - 0.045 * i / 60))
+                   for i in range(61)]
+            a.add("MI_Hennep", og.rope(pts, 0.008, strands=3, twist=120.0, sides=6), "zacht", uv="keep")
+        x += rng.uniform(0.3, 0.38)
+        k += 1
+    a.done()
+
+
 def build():
     reset_scene()
     for name, d in MAT_DEFS.items():
         MATS[name] = pbr(name, *d)
     for fn in (kraam_a, kraam_b, kraam_c, kraam_open, schragentafel, waterput, waagbalk, mand_leeg, mand_groente,
                mand_brood, haringvat, visplank, kist_laken, aardewerk_stapel, kaas_stapel, kleed_groente, kleed_leeg,
-               mand_appels, mand_eieren, kippenkooi, klompen, touw_rollen, manden_stapel, kraam_haken, handkar):
+               mand_appels, mand_eieren, kippenkooi, klompen, touw_rollen, manden_stapel, kraam_haken, kraam_touw, handkar):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

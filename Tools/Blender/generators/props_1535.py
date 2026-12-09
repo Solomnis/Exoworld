@@ -23,6 +23,7 @@ Assets (draaipunt midden onderaan; maten op ware grootte, aannames ❓ uit gangb
   SM_Prop_Fakkel_Hand  fakkel om te dragen: greep in de oorsprong, steel langs +Z, vlam ~36-60 cm (licht op 44 cm)
   SM_Prop_Schouw, SM_Prop_Bedstee, SM_Prop_Kist, SM_Prop_Kruk   inboedel huizen van binnen (oorsprong tegen de muur, +X de kamer in)
   SM_Prop_Voetstoof    voetstoof (kistje met kolentestje), SM_Prop_Vuurkorf ijzeren vuurkorf op drie poten (warmtebronnen)
+  SM_Prop_TouwRol, SM_Prop_TouwStreng   hennep touw van de touwslager (HQ01): rol op de tafel, streng aan een haak
   SM_Prop_Lantaarn     lantaarnpaal met arm en ijzeren lantaarn met kaarsvlam (licht op x 0,5 m, z 2,62 m)
 Materiaalslots: MI_Eiken, MI_IJzer, MI_Aardewerk, MI_Linnen, MI_Vlam (gloeiend, setup_building_materials.py), MI_Eikenbalk.
 v3 (2026-11-16, rekwisieten "organischer"): ton en kuip uit losse duigen met scheve hoepels en planken bodems
@@ -840,17 +841,107 @@ def warmte():
     a.done(nanite=False)
 
 
+def rope_tube(path, r, seg=8, twist=3.0, groove=0.16, cap=True):
+    """Touw als buis langs een lijn van punten (m): drie strengen = straal golft 3x rond, schroef langs de lengte
+    (twist = slagen per 10 cm). UV: u rond, v langs de lengte (1 per meter)."""
+    import mathutils
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    rings = []
+    L = 0.0
+    prev_n = None
+    for i, p in enumerate(path):
+        p = mathutils.Vector(p)
+        t = (mathutils.Vector(path[min(i + 1, len(path) - 1)]) - mathutils.Vector(path[max(i - 1, 0)])).normalized()
+        if i:
+            L += (p - mathutils.Vector(path[i - 1])).length
+        n = prev_n if prev_n is not None else (mathutils.Vector((0, 0, 1)) if abs(t.z) < 0.9 else mathutils.Vector((1, 0, 0)))
+        n = (n - t * n.dot(t)).normalized()          # parallel transport: geen knik in de buis
+        prev_n = n
+        b = t.cross(n)
+        ring = []
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            rr = r * (1.0 - groove * 0.5 + groove * 0.5 * math.cos(3 * a + 2 * math.pi * twist * L / 0.1))
+            ring.append((bm.verts.new(p + (n * math.cos(a) + b * math.sin(a)) * rr), L))
+        rings.append(ring)
+    for i in range(len(rings) - 1):
+        for k in range(seg):
+            k2 = (k + 1) % seg
+            vs = [rings[i][k][0], rings[i][k2][0], rings[i + 1][k2][0], rings[i + 1][k][0]]
+            f = bm.faces.new(vs)
+            f.smooth = True
+            for lp, (uu, vv) in zip(f.loops, ((k / seg, rings[i][k][1]), ((k + 1) / seg, rings[i][k][1]),
+                                              ((k + 1) / seg, rings[i + 1][k][1]), (k / seg, rings[i + 1][k][1]))):
+                lp[uvl].uv = (uu, vv)
+    if cap:
+        for ring, rev in ((rings[0], True), (rings[-1], False)):
+            vs = [v for v, _ in ring]
+            f = bm.faces.new(list(reversed(vs)) if rev else vs)
+            for lp in f.loops:
+                lp[uvl].uv = (0.5, 0.0)
+    bm.normal_update()
+    return bm
+
+
+def touw():
+    """Hennep touw voor de touwslager (order 002 HQ01 S3, REGISSEUR v0.9: "herkenbare rol touw op de kraam").
+    SM_Prop_TouwRol: opgeschoten rol (~48 cm breed, 18 cm hoog), touw 2,4 cm dik, drie strengen, los eind over de
+    tafelrand. SM_Prop_TouwStreng: streng om aan een haak te hangen (oorsprong = haak), ~70 cm lang, in het midden
+    omwonden."""
+    a = Asset("SM_Prop_TouwRol")
+    r = 0.016                                          # 3,2 cm dik
+    turns, per = 6, 48
+    rise = 2 * r * 0.93                                # slagen liggen tegen elkaar
+    for col, R0 in enumerate((0.17, 0.17 + 2 * r * 0.95)):   # twee lagen naast elkaar: een dikke bos, geen veer
+        pts = []
+        for i in range(turns * per + 1):
+            t = i / per
+            ang = 2 * math.pi * t + col * 0.7
+            R = R0 + 0.004 * math.sin(3.1 * t + col)
+            pts.append((R * math.cos(ang), R * math.sin(ang), r + rise * t - (0.0 if col else 0.003)))
+        if col:
+            end = pts[-1]                              # los eind: van de bovenste slag naar buiten en omlaag
+            for j in range(1, 26):
+                u = j / 25
+                pts.append((end[0] + 0.34 * u, end[1] - 0.05 * u, end[2] * (1 - u) ** 1.6 + r * 0.9))
+        a.add("MI_Hennep", rope_tube(pts, r, seg=12, groove=0.22), "keep")
+    a.ucx(bm_box(-0.24, 0.6, -0.24, 0.24, 0, 0.22))
+    a.done()
+
+    a = Asset("SM_Prop_TouwStreng")
+    loops = []
+    for n, (w, dz) in enumerate(((0.07, 0.0), (0.08, 0.01), (0.065, -0.01), (0.075, 0.005), (0.06, 0.0))):
+        pts = []
+        for i in range(49):
+            ang = 2 * math.pi * i / 48
+            x = (w + 0.004 * n) * math.sin(ang) + 0.006 * n
+            z = -0.35 - 0.35 * math.cos(ang) + dz
+            y = 0.012 * (n - 2) + 0.01 * math.sin(2 * ang)
+            pts.append((x, y, z))
+        loops.append(rope_tube(pts, 0.009, seg=6, cap=False))
+    for bm in loops:
+        a.add("MI_Hennep", bm, "keep")
+    wrap = []                                         # omwonden midden
+    for i in range(5 * 24 + 1):
+        ang = 2 * math.pi * i / 24
+        wrap.append((0.095 * math.sin(ang) + 0.012, 0.045 * math.cos(ang), -0.33 - 0.06 * i / 120))
+    a.add("MI_Hennep", rope_tube(wrap, 0.008, seg=6), "keep")
+    a.ucx(bm_box(-0.1, 0.12, -0.06, 0.06, -0.72, 0.0))
+    a.done()
+
+
 def build():
     reset_scene()
     for nm, rgb in (("MI_Eiken", (0.3, 0.22, 0.15)), ("MI_IJzer", (0.15, 0.15, 0.16)), ("MI_Aardewerk", (0.55, 0.3, 0.18)),
                     ("MI_Linnen", (0.75, 0.7, 0.6)), ("MI_Vlam", (1.0, 0.5, 0.1)), ("MI_Eikenbalk", (0.36, 0.30, 0.23)),
                     ("MI_Schors", (0.1, 0.08, 0.05)), ("MI_Kopshout", (0.6, 0.45, 0.3)),
                     ("MI_EikenProp", (0.3, 0.22, 0.15)), ("MI_EikenbalkProp", (0.36, 0.30, 0.23)),
-                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Baksteen_Klein", (0.45, 0.2, 0.15)), ("MI_Leem", (0.6, 0.5, 0.35)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03)), ("MI_Brood", (0.66, 0.45, 0.24))):
+                    ("MI_Graan", (0.72, 0.58, 0.32)), ("MI_Baksteen_Klein", (0.45, 0.2, 0.15)), ("MI_Leem", (0.6, 0.5, 0.35)), ("MI_Glazuur", (0.62, 0.45, 0.14)), ("MI_Stro", (0.78, 0.66, 0.40)), ("MI_Pekel", (0.03, 0.03, 0.03)), ("MI_Brood", (0.66, 0.45, 0.24)), ("MI_Hennep", (0.62, 0.52, 0.36))):
         hc.MATS[nm] = material(nm, rgb)
     for fn in (ton, kuip, lambda: kuip("SM_Prop_KuipWater", water=True), kar, lambda: kar("SM_Prop_KarHooi", hooi=True),
                marktkraam, pottery_items, zak, zak_open, gereedschap, kaars, fakkel, fakkel_hand, binnenhuis, lantaarn, bank, aambeeld,
-               handwerk, hellebaard, warmte):
+               handwerk, hellebaard, warmte, touw):
         fn()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)

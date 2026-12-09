@@ -6,7 +6,7 @@ import math
 # Kramen: (asset, RD x, RD y, RD-hoek). Klantkant = lokale -Y van het model; RD-hoek 90 = klant aan de oostkant
 # (west-rij, rug naar de huizen), -90 = klant aan de westkant (oost-rij). Lengte van de kraam ligt dan noord-zuid.
 # Tafelhoogte per model (market_1535.py): A 0,88, B 0,86, C 0,87, Open 0,86, Schragentafel 0,85.
-TABLE_H = {"Kraam_A": 0.88, "Kraam_B": 0.86, "Kraam_C": 0.87, "Kraam_Open": 0.86, "Schragentafel": 0.85, "Kraam_Haken": 0.85}
+TABLE_H = {"Kraam_A": 0.88, "Kraam_B": 0.86, "Kraam_C": 0.87, "Kraam_Open": 0.86, "Schragentafel": 0.85, "Kraam_Haken": 0.85, "Kraam_Touw": 0.85}
 
 # Waren per kraam: (asset, lokaal x, lokaal y, lokale draaiing, "tafel" | "grond" | hoogte in m)
 # lokaal: +X langs de tafel, -Y = klantkant. Assets zonder pad-voorvoegsel zijn SM_Markt_*, "Prop_*" = SM_Prop_*.
@@ -36,6 +36,8 @@ KLOMPEN = [("Klompen", -0.45, 0.0, 0, "tafel"), ("Klompen", 0.55, 0.0, 0, "tafel
 MANDEN = [("Manden_Stapel", -0.6, 0.0, 0, "tafel"), ("Mand_Leeg", 0.5, 0.0, 0, "tafel"), ("Manden_Stapel", -0.3, -1.0, 90, "grond"),
           ("Mand_Leeg", 0.7, -1.0, 0, "grond")]
 KRUIDEN = [("Mand_Groente", -0.5, 0.05, 0, "tafel"), ("Prop_Kom", 0.1, -0.1, 0, "tafel"), ("Prop_Kruik", 0.45, 0.1, 0, "tafel")]
+# touwslager (order 002 HQ01 S3): rollen hennep op de tafel, strengen aan de haken (SM_Markt_Kraam_Touw)
+TOUWSLAGER = [("Prop_TouwRol", -0.5, -0.02, 0, "tafel"), ("Prop_TouwRol", 0.3, 0.02, 150, "tafel")]
 TOUW = [("Touw", -0.45, 0.0, 0, "tafel"), ("Touw", 0.5, 0.0, 70, "tafel"), ("Prop_Ton", 0.9, 0.95, 0, "grond")]
 
 STALLS = [
@@ -48,7 +50,7 @@ STALLS = [
     # oost-rij (x 201 389,5), klant aan de westkant; middenpad ~15 m met de put erin
     ("Kraam_B", 201389.5, 498787.5, -90.0, FRUIT),
     ("Kraam_A", 201389.5, 498782.7, -90.0, BROOD),
-    ("Kraam_Haken", 201389.5, 498778.6, -90.0, KRUIDEN),
+    ("Kraam_Touw", 201389.5, 498778.6, -90.0, TOUWSLAGER),   # was Kraam_Haken met kruiden; touwslager HQ01
     # stap 7a (2026-11-20): oost-rij naar het zuiden verlengd en een derde rij aan de oostkant (klant aan de westkant,
     # ~4,5 m vrij tot de gevels); het plein was een kale keienvlakte (opnames sessie 36)
     ("Schragentafel", 201389.5, 498774.4, -90.0, KAAS),
@@ -68,7 +70,7 @@ STALLS = [
 # --- mensen op de Markt (roadmap "Markt mooier", 2026-11-23) -----------------------------------------------------
 # Afmetingen per model (lengte L langs lokaal X, diepte D langs lokaal Y), market_1535.py.
 SIZE = {"Kraam_A": (2.6, 0.95), "Kraam_B": (3.0, 1.0), "Kraam_C": (2.0, 0.85), "Kraam_Open": (2.2, 0.9),
-        "Schragentafel": (2.0, 0.8), "Kraam_Haken": (2.0, 0.8)}
+        "Schragentafel": (2.0, 0.8), "Kraam_Haken": (2.0, 0.8), "Kraam_Touw": (2.0, 0.8)}
 
 # Kramers: (naam, uiterlijk, index in STALLS, lokale plek (x, y)). Achter de tafel (y > 0) waar dat kan: A en C hebben
 # achterpalen op y = D/2 + 0,14..0,16 en een achterbord, de kramer staat daarachter op ~0,9 m, tussen de grondwaren door.
