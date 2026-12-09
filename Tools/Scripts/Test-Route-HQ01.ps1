@@ -12,7 +12,7 @@
   Gebruik: .\Test-Route-HQ01.ps1 [-Terug] [-Kade] [-Exe <verpakte ExoWorld.exe>] [-Perf]   (stad en botsing alleen betrouwbaar met -Exe:
   ongekookt -game bouwt meshes bij het laden, dan staat de stad er nog niet en loop je door huizen, VERFIJNEN 2026-12-09)
 #>
-param([switch]$Terug, [string]$Exe = '', [switch]$Perf, [string]$Profile = 'DoelPC', [switch]$Kade)
+param([switch]$Terug, [string]$Exe = '', [switch]$Perf, [string]$Profile = 'DoelPC', [switch]$Kade, [string[]]$ExtraArgs = @())
 $ErrorActionPreference = 'Stop'
 [System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture   # decimaalpunt: een komma splitst ExecCmds
 $Repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
@@ -51,7 +51,7 @@ $csvDirs = @((Join-Path $Repo 'Saved\Profiling\CSV'), (Join-Path $env:LOCALAPPDA
 if ($Exe) { $csvDirs += Join-Path (Split-Path $Exe) 'ExoWorld\Saved\Profiling\CSV' }
 $csvVoor = @(Get-ChildItem $csvDirs -Filter *.csv -Recurse -ErrorAction SilentlyContinue | ForEach-Object FullName)
 if ($Exe) {
-    $argList = @($Kaart, '-windowed', '-dpcvars=g.TimeoutForBlockOnRenderFence=600000') + $res + @('-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
+    $argList = @($Kaart, '-windowed', '-dpcvars=g.TimeoutForBlockOnRenderFence=600000') + $res + @('-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"") + $ExtraArgs
     Start-Process -Wait -FilePath $Exe -ArgumentList $argList | Out-Null
 } else {
     $argList = @("`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
