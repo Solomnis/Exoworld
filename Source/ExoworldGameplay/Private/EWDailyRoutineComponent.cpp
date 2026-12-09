@@ -1,4 +1,6 @@
 #include "EWDailyRoutineComponent.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
 #include "EWHearth.h"
 #include "Navigation/NavLinkProxy.h"
 #include "Camera/PlayerCameraManager.h"
@@ -1219,13 +1221,15 @@ void UEWDailyRoutineComponent::MaybeKneel(float Hour, int32 Day)
 	}), FMath::FRandRange(0.1f, 2.5f), false);   // niet iedereen precies tegelijk
 }
 
+static UAnimSequenceBase* EWFindOrRequestAnim(const FString& Path);   // hieronder, bij PlayGesture
+
 bool UEWDailyRoutineComponent::PlayKneel(int32 Loops)
 {
 	static const TCHAR* Names[] = { TEXT("kniel_neer_00"), TEXT("kniel_lus_00"), TEXT("kniel_op_02") };
 	UAnimSequenceBase* Seq[3] = {};
 	for (int32 i = 0; i < 3; ++i)
 	{
-		Seq[i] = LoadObject<UAnimSequenceBase>(nullptr, *FString::Printf(TEXT("/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_%s.AS_KM_%s"), Names[i], Names[i]));
+		Seq[i] = EWFindOrRequestAnim(FString::Printf(TEXT("/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_%s.AS_KM_%s"), Names[i], Names[i]));
 	}
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
 	if (!GetWorld() || !Seq[0] || !Seq[1] || !Seq[2] || !Character || !Character->GetMesh())
@@ -1308,12 +1312,30 @@ void UEWDailyRoutineComponent::ChatGesture(bool bSpeaker, float Delay)
 	}), FMath::Max(Delay, 0.01f), false);
 }
 
+// 2026-12-09 (route HQ01): gebaren nooit synchroon laden tijdens het spelen. LoadObject op een pakket dat nog niet (of
+// niet in de build) geladen is = FlushAsyncLoading = de hele wereld wacht op het streamen (haperingen van 0,5-4 s bij het
+// binnenkomen van de stad). Nu: in het geheugen? gebruiken; anders asynchroon aanvragen en deze keer overslaan.
+static UAnimSequenceBase* EWFindOrRequestAnim(const FString& Path)
+{
+	if (UAnimSequenceBase* Found = FindObject<UAnimSequenceBase>(nullptr, *Path))
+	{
+		return Found;
+	}
+	static TSet<FString> Requested;       // één aanvraag per animatie (ontbreekt hij in de build, dan niet steeds opnieuw)
+	if (!Requested.Contains(Path))
+	{
+		Requested.Add(Path);
+		UAssetManager::GetStreamableManager().RequestAsyncLoad(FSoftObjectPath(Path), FStreamableDelegate(), FStreamableManager::AsyncLoadHighPriority, true);
+	}
+	return nullptr;
+}
+
 bool UEWDailyRoutineComponent::PlayGesture(const FString& Name, int32 Var)
 {
 	UWorld* World = GetWorld();
 	const FString Asset = FString::Printf(TEXT("/Game/Exoworld/Shared/Animations/Kimodo/AS_KM_gebaar_%s_%02d.AS_KM_gebaar_%s_%02d"),
 		*Name, Var, *Name, Var);
-	UAnimSequenceBase* Gesture = LoadObject<UAnimSequenceBase>(nullptr, *Asset);
+	UAnimSequenceBase* Gesture = EWFindOrRequestAnim(Asset);
 	const ACharacter* Character = Cast<ACharacter>(GetOwner());
 	UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
 	if (!World || !Gesture || !Anim)

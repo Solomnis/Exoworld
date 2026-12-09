@@ -30,3 +30,4 @@ VOORBEREIDING.
 | 2026-12-09 | `E:\Builds\Exoworld_2026-12-09` | Development Win64 | 5,5 GB | 8 min | `f447168a` | start: `Speel Exoworld.bat` in de buildmap |
 | 2026-12-09 | `E:\Builds\Exoworld_2026-12-09` | Development Win64 | 5,5 GB | 11 min | `10bb5781` | start: `Speel Exoworld.bat` in de buildmap |
 | 2026-12-09 | `E:\Builds\Exoworld_2026-12-09` | Development Win64 | 5,5 GB | 11 min | `10bb5781` | start: `Speel Exoworld.bat` in de buildmap |
+| 2026-12-09 | `E:\Builds\Exoworld_2026-12-09` | Development Win64 | 5,5 GB | 13 min | `200e3407` | start: `Speel Exoworld.bat` in de buildmap |

@@ -1,5 +1,7 @@
 #include "EWCannon.h"
 
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "EWFeelingsComponent.h"
@@ -63,8 +65,14 @@ void AEWCannon::OnConstruction(const FTransform& Transform)
 void AEWCannon::BeginPlay()
 {
 	Super::BeginPlay();
-	ShotSound = LoadObject<USoundBase>(nullptr, EWCannonAssets::Sound, nullptr, LOAD_Quiet | LOAD_NoWarn);
-	SmokeMaterial = LoadObject<UMaterialInterface>(nullptr, EWCannonAssets::Smoke, nullptr, LOAD_Quiet | LOAD_NoWarn);
+	// 2026-12-09 (route HQ01): niet synchroon laden in BeginPlay. Elk kanon op de muur deed LoadObject bij het binnenstromen
+	// van de stad = FlushAsyncLoading = hapering bij de poort (en de rook zat niet eens in de build). Nu asynchroon.
+	TArray<FSoftObjectPath> Paths = { FSoftObjectPath(EWCannonAssets::Sound), FSoftObjectPath(EWCannonAssets::Smoke) };
+	UAssetManager::GetStreamableManager().RequestAsyncLoad(Paths, FStreamableDelegate::CreateWeakLambda(this, [this]()
+	{
+		ShotSound = FindObject<USoundBase>(nullptr, EWCannonAssets::Sound);
+		SmokeMaterial = FindObject<UMaterialInterface>(nullptr, EWCannonAssets::Smoke);
+	}));
 	Interactable->OnInteracted.AddUniqueDynamic(this, &AEWCannon::HandleInteracted);
 	UpdatePrompt();
 }
