@@ -7,10 +7,12 @@
   Punten: VEERPAD_HQ01 uit Tools/Terrain/build_hattem_landmask.py (RD -> UE: x=(rd_x-201330)*100, y=(498760-rd_y)*100).
   Met -Perf (T10, 2026-12-09): CSV-profiel van de hele wandeling (CsvProfile Start/Stop), renderprofiel -Profile,
   2560x1440 in een venster, vsync uit; samenvatting via analyze_perf_csv.py naar docs/perf/.
-  Gebruik: .\Test-Route-HQ01.ps1 [-Terug] [-Exe <verpakte ExoWorld.exe>] [-Perf]   (stad en botsing alleen betrouwbaar met -Exe:
+  Met -Kade (punt 1e, 2026-12-09): stoep -> Dijkpoortbrug langs de westoever van de oude arm in plaats van het veerpad
+  (punten uit Tools/Scripts/route_hq01_kade.py, stoep eerst); de stad daarna is gelijk.
+  Gebruik: .\Test-Route-HQ01.ps1 [-Terug] [-Kade] [-Exe <verpakte ExoWorld.exe>] [-Perf]   (stad en botsing alleen betrouwbaar met -Exe:
   ongekookt -game bouwt meshes bij het laden, dan staat de stad er nog niet en loop je door huizen, VERFIJNEN 2026-12-09)
 #>
-param([switch]$Terug, [string]$Exe = '', [switch]$Perf, [string]$Profile = 'DoelPC')
+param([switch]$Terug, [string]$Exe = '', [switch]$Perf, [string]$Profile = 'DoelPC', [switch]$Kade)
 $ErrorActionPreference = 'Stop'
 [System.Threading.Thread]::CurrentThread.CurrentCulture = [cultureinfo]::InvariantCulture   # decimaalpunt: een komma splitst ExecCmds
 $Repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
@@ -22,6 +24,7 @@ $Snelheid = 450.0     # cm/s, gemeten looppas (WalkTest 2026-12-08: 427-457)
 $rd = @(@(201750, 499325), @(201740, 499260), @(201710, 499220), @(201680, 499155), @(201650, 499125), @(201590, 499155),
         @(201520, 499140), @(201485, 499080), @(201450, 498990), @(201382, 498930))
 $pts = @($rd | ForEach-Object { , @((($_[0] - 201330) * 100.0), ((498760 - $_[1]) * 100.0)) })
+if ($Kade) { $pts = @(@(42000.0, -56500.0), @(42200.0, -52600.0), @(43100.0, -50700.0), @(43100.0, -47300.0), @(41400.0, -44400.0), @(36000.0, -38700.0), @(35800.0, -35900.0), @(30900.0, -35200.0), @(27400.0, -37000.0), @(23900.0, -37000.0), @(23100.0, -36900.0), @(22600.0, -36700.0), @(21800.0, -36100.0), @(18400.0, -32700.0), @(17200.0, -29100.0), @(16800.0, -23800.0), @(15000.0, -22000.0), @(12000.0, -23000.0), @(5200.0, -17000.0)) }   # route_hq01_kade.py + laatste stuk veerpad naar de brug
 # binnen de muren langs de straat naar de klantkant van de touwslagerskraam (Tools/Scripts/route_hq01_straten.py; de oude
 # rechte lijn poort -> markt liep in de weekbuild tegen een huis, 2026-12-09)
 $pts += , @(5140.0, -13400.0)    # buiten de Dijkpoort
@@ -38,7 +41,7 @@ for ($i = 0; $i -lt $pts.Count - 1; $i++) {
     $yaw = [Math]::Atan2($dy, $dx) * 180 / [Math]::PI
     $dur = [Math]::Round($len / $Snelheid, 1)
     $cmds += ('ew.After {0} ew.WalkTest {1} {2} 900 {3:0.0} {4} s{5}' -f $t, $a[0], $a[1], $yaw, $dur, $i)
-    $stukken += [pscustomobject]@{ Nr = $i; Lengte = $len; Duur = $dur }
+    $stukken += [pscustomobject]@{ Nr = $i; Lengte = $len; Duur = $dur; DoelX = $b[0]; DoelY = $b[1] }
     $t += $dur + 3
 }
 if ($Perf) { $cmds += "ew.After $([int]$t - 1) ew.DrawStats"; $cmds += "ew.After $([int]$t) CsvProfile Stop" }   # DrawStats: wat tekent er bij de touwslager (T10)
@@ -62,14 +65,17 @@ foreach ($s in $stukken) {
     if (-not $m) { $fout++; Write-Host ("FOUT stuk {0}: geen meting" -f $s.Nr); continue }
     $along = [double]$m.Matches[0].Groups[1].Value; $z = [double]$m.Matches[0].Groups[4].Value
     $deel = $along / $s.Lengte; $nat = $z -lt 150    # z = midden van de capsule (~90 cm boven de voeten); zwemmen ~ waterspiegel 50
-    $ok = ($deel -ge 0.9) -and -not $nat
+    # elk stuk begint stil: optrekken kost ~1-2 m, dus een kort stuk (bochten langs de kade) mag 2,5 m tekort komen
+    $ex = [double]$m.Matches[0].Groups[2].Value; $ey = [double]$m.Matches[0].Groups[3].Value
+    $bijDoel = [Math]::Sqrt([Math]::Pow($ex - $s.DoelX, 2) + [Math]::Pow($ey - $s.DoelY, 2)) -le 300   # al op het eindpunt (vorig stuk schoot door)
+    $ok = (($deel -ge 0.9) -or ($along -ge $s.Lengte - 250) -or $bijDoel) -and -not $nat
     if (-not $ok) { $fout++ }
     $totaal += $s.Lengte; $tijd += $s.Duur
     Write-Host ("{0} stuk {1,2}: {2,5:0} m, gelopen {3,4:0} % in {4,4:0.0} s, eind z {5,4:0} cm{6}" -f $(if ($ok) { 'OK  ' } else { 'FOUT' }),
         $s.Nr, ($s.Lengte / 100), ($deel * 100), $s.Duur, $z, $(if ($nat) { '  (IN HET WATER)' } else { '' }))
 }
-Write-Host ("Looptest HQ01 {0}: {1:0} m, ~{2:0.0} min lopen; {3}. Log: {4}" -f $(if ($Terug) { 'terug' } else { 'heen' }),
-    ($totaal / 100), ($tijd / 60), $(if ($fout) { "$fout FOUT" } else { 'GEHAALD' }), $Log)
+Write-Host ("Looptest HQ01 {0}{5}: {1:0} m, ~{2:0.0} min lopen; {3}. Log: {4}" -f $(if ($Terug) { 'terug' } else { 'heen' }),
+    ($totaal / 100), ($tijd / 60), $(if ($fout) { "$fout FOUT" } else { 'GEHAALD' }), $Log, $(if ($Kade) { ' (kade)' } else { '' }))
 if ($Perf) {
     $csv = Get-ChildItem $csvDirs -Filter *.csv -Recurse -ErrorAction SilentlyContinue | Where-Object { $csvVoor -notcontains $_.FullName } |
            Sort-Object LastWriteTime | Select-Object -Last 1
