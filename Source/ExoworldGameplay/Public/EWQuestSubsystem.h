@@ -19,6 +19,11 @@ struct FEWQuestStep
 	/** Hulpzin als de speler te lang in deze stap blijft (QUESTS: "Berend haalt je op"). Leeg = geen. */
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString Hint;
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString HintSpeaker;
+	/** "Berend haalt je op" (T7, 2026-12-09): plek waar de speler na lang wegblijven neergezet wordt (UE-cm; nul = niet). */
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") FVector FetchLocation = FVector::ZeroVector;
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") float FetchYaw = 0.f;
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString FetchLine;
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") FString FetchSpeaker;
 };
 
 USTRUCT(BlueprintType)
@@ -34,6 +39,8 @@ struct FEWQuestDef
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") TArray<FEWQuestStep> Steps;
 	/** Na zoveel seconden speeltijd zonder voortgang in een stap komt de hulpzin (0 = nooit). */
 	UPROPERTY(BlueprintReadOnly, Category = "Quest") float HintAfterSeconds = 0.f;
+	/** Na zoveel seconden speeltijd zonder voortgang haalt iemand je op (FetchLocation van de stap; 0 = nooit). */
+	UPROPERTY(BlueprintReadOnly, Category = "Quest") float FetchAfterSeconds = 0.f;
 };
 
 /**
@@ -88,6 +95,9 @@ private:
 
 	/** Speeltijd sinds de laatste stapwissel, per quest. */
 	TMap<FName, float> TimeInStep;
+	/** Speeltijd zonder voortgang voor het ophalen (los van TimeInStep: die gaat na elke hulpzin terug naar 0). */
+	TMap<FName, float> TimeAway;
+	void FetchPlayer(UWorld* World, const FEWQuestDef& Quest, int32 Step);
 	FTSTicker::FDelegateHandle HintTicker;
 	/** Speeltijd (World->GetTimeSeconds) bij de vorige tik: de ticker geeft alleen de frametijd door. */
 	double LastHintTick = -1.0;

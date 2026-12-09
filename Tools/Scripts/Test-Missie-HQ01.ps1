@@ -79,6 +79,24 @@ foreach ($c in $checks) {
     Write-Host ("{0} gameplay: {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
 }
 
+# --- deel 3: "Berend haalt je op" (T7, 2026-12-09): stil blijven staan ver van de stap -> neergezet bij de plek van de stap
+$Log3 = $Log -replace '\.log$', '_ophalen.log'
+$exec3 = 'ew.Fact HQ01.Gestart 0,ew.After 12 ew.Talk Berend_Veer,ew.After 14 ew.QuestFetchSeconds 15,' +
+         'ew.After 45 ew.WalkTest 5200 -17000 650 90 2 brug,ew.After 50 ew.Fact HQ01.PoortDoor 1,ew.After 51 ew.Fact HQ01.Touw 1,ew.After 75 quit'
+Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList @(
+    "`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+    "`"-ExecCmds=$exec3`"", "-abslog=`"$Log3`"") | Out-Null
+$checks3 = @(
+    @('ophalen bij stap 2: speler \d+ m weg', 'ophalen: stap 2, ver weg -> opgehaald'),
+    @('Ondertitel: Berend: Daar ben je! Ik zocht je al', 'ophalen: Berend zegt het'),
+    @('ophalen bij stap 2 overgeslagen', 'ophalen: niet als je al bij de plek bent'),
+    @('ophalen bij stap 4: speler \d+ m weg', 'ophalen: stap 4 -> terug naar de stoep'))
+foreach ($c in $checks3) {
+    $hit = Select-String -Path $Log3 -Pattern $c[0] -Quiet
+    if (-not $hit) { $fout++ }
+    Write-Host ("{0} {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
+}
+
 $geladen = Select-String -Path $Log -Pattern 'quests: \d+ geladen' -Quiet
 if (-not $geladen) { $fout++; Write-Host 'FOUT questsysteem niet geladen (Config/EWQuests.json)' }
 Write-Host ("Missietest HQ01: {0} ({1} fouten). Logs: {2} en {3}" -f $(if ($fout) { 'ROOD' } else { 'GROEN' }), $fout, $Log, $Log2)

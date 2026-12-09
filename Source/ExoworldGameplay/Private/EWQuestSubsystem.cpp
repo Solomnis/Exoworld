@@ -4,6 +4,10 @@
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Camera/PlayerCameraManager.h"
+#include "TimerManager.h"
 #include "EWSaveSubsystem.h"
 #include "EWSubtitleSubsystem.h"
 #include "ExoworldCore.h"
@@ -73,6 +77,7 @@ bool UEWQuestSubsystem::ParseQuests(const FString& Json, TArray<FEWQuestDef>& Ou
 		if (Q->TryGetStringField(TEXT("start_feit"), StartFact)) { Def.StartFact = FName(StartFact); }
 		Q->TryGetNumberField(TEXT("start_waarde"), Def.StartValue);
 		Q->TryGetNumberField(TEXT("hulp_na_s"), Def.HintAfterSeconds);
+		Q->TryGetNumberField(TEXT("ophalen_na_s"), Def.FetchAfterSeconds);
 		const TArray<TSharedPtr<FJsonValue>>* StepValues = nullptr;
 		if (Def.Id.IsNone() || !Q->TryGetArrayField(TEXT("stappen"), StepValues) || StepValues->Num() == 0)
 		{
@@ -96,6 +101,14 @@ bool UEWQuestSubsystem::ParseQuests(const FString& Json, TArray<FEWQuestDef>& Ou
 			S->TryGetNumberField(TEXT("waarde"), Step.Value);
 			S->TryGetStringField(TEXT("hulp"), Step.Hint);
 			S->TryGetStringField(TEXT("hulp_spreker"), Step.HintSpeaker);
+			const TArray<TSharedPtr<FJsonValue>>* Where = nullptr;
+			if (S->TryGetArrayField(TEXT("ophalen"), Where) && Where->Num() >= 3)
+			{
+				Step.FetchLocation = FVector((*Where)[0]->AsNumber(), (*Where)[1]->AsNumber(), (*Where)[2]->AsNumber());
+				Step.FetchYaw = Where->Num() > 3 ? float((*Where)[3]->AsNumber()) : 0.f;
+			}
+			S->TryGetStringField(TEXT("ophalen_zin"), Step.FetchLine);
+			S->TryGetStringField(TEXT("ophalen_spreker"), Step.FetchSpeaker);
 			Def.Steps.Add(Step);
 		}
 		Out.Add(MoveTemp(Def));
@@ -166,6 +179,7 @@ void UEWQuestSubsystem::Refresh()
 				Step > Q.Steps.Num() ? TEXT("(klaar)") : *GetCurrentGoal(Q.Id));
 			OnQuestStep.Broadcast(Q.Id, Step);
 			TimeInStep.Add(Q.Id, 0.f);
+			TimeAway.Add(Q.Id, 0.f);
 			// quest klaar: meteen opslaan (QUESTS/HQ01 S6 "stand niet kwijt na laden"); alleen in een speelwereld
 			const UWorld* World = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
 			if (Step > Q.Steps.Num() && World && World->IsGameWorld())
@@ -176,6 +190,11 @@ void UEWQuestSubsystem::Refresh()
 		}
 	}
 }
+
+static TAutoConsoleVariable<float> CVarEWQuestFetchSeconds(TEXT("ew.QuestFetchSeconds"), 0.f,
+	TEXT("Overschrijft ophalen_na_s van alle quests (0 = waarde uit Config/EWQuests.json). Voor tests."));
+// binnen deze afstand van de ophaalplek is de speler niet "weg" (hij treuzelt alleen: de hulpzin is genoeg)
+static constexpr float FetchMinDistance = 4000.f;
 
 static TAutoConsoleVariable<float> CVarEWQuestHintSeconds(TEXT("ew.QuestHintSeconds"), 0.f,
 	TEXT("Overschrijft hulp_na_s van alle quests (0 = waarde uit Config/EWQuests.json). Voor tests."));
@@ -194,6 +213,18 @@ bool UEWQuestSubsystem::TickHints(float DeltaSeconds)
 	{
 		const float After = CVarEWQuestHintSeconds.GetValueOnGameThread() > 0.f ? CVarEWQuestHintSeconds.GetValueOnGameThread() : Q.HintAfterSeconds;
 		const int32 Step = GetStep(Q.Id);
+		// "Berend haalt je op" (QUESTS HQ01 Falen, T7): lang geen voortgang en ver van de plek van de stap
+		const float FetchAfter = CVarEWQuestFetchSeconds.GetValueOnGameThread() > 0.f ? CVarEWQuestFetchSeconds.GetValueOnGameThread() : Q.FetchAfterSeconds;
+		if (FetchAfter > 0.f && Step >= 1 && Step <= Q.Steps.Num() && !Q.Steps[Step - 1].FetchLocation.IsZero())
+		{
+			float& Away = TimeAway.FindOrAdd(Q.Id);
+			Away += Elapsed;
+			if (Away >= FetchAfter)
+			{
+				Away = 0.f;
+				FetchPlayer(const_cast<UWorld*>(World), Q, Step);
+			}
+		}
 		if (After <= 0.f || Step < 1 || Step > Q.Steps.Num() || Q.Steps[Step - 1].Hint.IsEmpty())
 		{
 			continue;
@@ -212,6 +243,60 @@ bool UEWQuestSubsystem::TickHints(float DeltaSeconds)
 		}
 	}
 	return true;
+}
+
+void UEWQuestSubsystem::FetchPlayer(UWorld* World, const FEWQuestDef& Quest, int32 Step)
+{
+	APlayerController* PC = World->GetFirstPlayerController();
+	APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+	const FEWQuestStep& S = Quest.Steps[Step - 1];
+	if (!Pawn || PC->IsMoveInputIgnored())        // in gesprek, op de schuit, zittend: niet nu
+	{
+		return;
+	}
+	const float Dist = FVector::Dist2D(Pawn->GetActorLocation(), S.FetchLocation);
+	if (Dist < FetchMinDistance)
+	{
+		UE_LOG(LogExoworld, Display, TEXT("[EW] quest %s: ophalen bij stap %d overgeslagen (%.0f m van de plek)"), *Quest.Id.ToString(), Step, Dist / 100.f);
+		return;
+	}
+	UE_LOG(LogExoworld, Display, TEXT("[EW] quest %s: ophalen bij stap %d: speler %.0f m weg, naar %s"), *Quest.Id.ToString(), Step,
+		Dist / 100.f, *S.FetchLocation.ToCompactString());
+	if (PC->PlayerCameraManager)
+	{
+		PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 0.8f, FLinearColor::Black, false, true);
+	}
+	PC->SetIgnoreMoveInput(true);
+	TWeakObjectPtr<APlayerController> WeakPC(PC);
+	const FVector Where = S.FetchLocation;
+	const float Yaw = S.FetchYaw;
+	const FString Speaker = S.FetchSpeaker.IsEmpty() ? S.HintSpeaker : S.FetchSpeaker;
+	const FString Line = S.FetchLine;
+	FTimerHandle Handle;
+	World->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(PC, [WeakPC, Where, Yaw, Speaker, Line]()
+	{
+		APlayerController* P = WeakPC.Get();
+		APawn* Pn = P ? P->GetPawn() : nullptr;
+		if (!Pn)
+		{
+			return;
+		}
+		Pn->TeleportTo(Where, FRotator(0.f, Yaw, 0.f));
+		P->SetControlRotation(FRotator(-10.f, Yaw, 0.f));
+		P->SetIgnoreMoveInput(false);
+		if (P->PlayerCameraManager)
+		{
+			P->PlayerCameraManager->StartCameraFade(1.f, 0.f, 1.2f, FLinearColor::Black, false, false);
+		}
+		if (!Line.IsEmpty())
+		{
+			if (UEWSubtitleSubsystem* Subs = UEWSubtitleSubsystem::Get(P))
+			{
+				Subs->ShowLine(FText::FromString(Speaker), FText::FromString(Line), 7.f, false);
+			}
+		}
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ophalen: speler neergezet op %s"), *Pn->GetActorLocation().ToCompactString());
+	}), 1.0f, false);
 }
 
 void UEWQuestSubsystem::HandleFactChanged(FName Fact, int32 Value)

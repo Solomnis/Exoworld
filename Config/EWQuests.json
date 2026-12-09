@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Questsysteem (order 002). Stap klaar zodra feit >= waarde; huidige stap = eerste niet-klare stap, bewaard als feit '<id>.Stap' (0 = niet gestart, N+1 = klaar). Gameplay zet alleen feiten. hulp_na_s: na zoveel s speeltijd zonder voortgang zegt hulp_spreker de 'hulp' van de huidige stap (QUESTS: Berend haalt je op).",
+  "_uitleg": "Questsysteem (order 002). Stap klaar zodra feit >= waarde; huidige stap = eerste niet-klare stap, bewaard als feit '<id>.Stap' (0 = niet gestart, N+1 = klaar). Gameplay zet alleen feiten. hulp_na_s: na zoveel s speeltijd zonder voortgang zegt hulp_spreker de 'hulp' van de huidige stap (QUESTS: Berend haalt je op). ophalen_na_s (2026-12-09, T7): na zoveel s speeltijd zonder voortgang en >40 m van 'ophalen' [x,y,z,yaw] (UE-cm) haalt ophalen_spreker je op: zwart, neerzetten, ophalen_zin.",
   "quests": [
     {
       "id": "HQ01",
@@ -11,28 +11,60 @@
           "doel": "Praat met Berend bij de veerstoep",
           "feit": "HQ01.BerendGesproken",
           "hulp_spreker": "Berend",
-          "hulp": "Hé, jij daar! Kom eens hier, bij de stoep."
+          "hulp": "Hé, jij daar! Kom eens hier, bij de stoep.",
+          "ophalen": [
+            42500,
+            -56950,
+            330,
+            -90
+          ],
+          "ophalen_spreker": "Berend",
+          "ophalen_zin": "Daar ben je. Kom eens hier, ik heb je nodig."
         },
         {
           "id": "S2",
           "doel": "Kom door de Dijkpoort: betaal tol of vraag Gerlach om uitstel",
           "feit": "HQ01.PoortDoor",
           "hulp_spreker": "Een jongen van het veer",
-          "hulp": "Berend vraagt waar je blijft. De Dijkpoort is daar, langs de oude arm naar de stad."
+          "hulp": "Berend vraagt waar je blijft. De Dijkpoort is daar, langs de oude arm naar de stad.",
+          "ophalen": [
+            5200,
+            -17000,
+            620,
+            90
+          ],
+          "ophalen_spreker": "Berend",
+          "ophalen_zin": "Daar ben je! Ik zocht je al. Daar is de poort. Kun je niet betalen, vraag Gerlach om uitstel."
         },
         {
           "id": "S3",
           "doel": "Haal touw op de markt",
           "feit": "HQ01.Touw",
           "hulp_spreker": "Een jongen van het veer",
-          "hulp": "Berend zegt: de touwslager staat op de markt, bij de kraam met de haken."
+          "hulp": "Berend zegt: de touwslager staat op de markt, bij de kraam met de haken.",
+          "ophalen": [
+            5725,
+            -1875,
+            720,
+            0
+          ],
+          "ophalen_spreker": "Berend",
+          "ophalen_zin": "Hier staat de touwslager. Zeg maar dat het op mijn rekening gaat."
         },
         {
           "id": "S4",
           "doel": "Breng het touw naar Berend en steek over",
           "feit": "HQ01.Overgestoken",
           "hulp_spreker": "Een jongen van het veer",
-          "hulp": "Berend wacht bij de schuit. Het wordt al donker."
+          "hulp": "Berend wacht bij de schuit. Het wordt al donker.",
+          "ophalen": [
+            42500,
+            -56950,
+            330,
+            -90
+          ],
+          "ophalen_spreker": "Berend",
+          "ophalen_zin": "Daar ben je eindelijk. Kom, stap in. Het wordt donker."
         },
         {
           "id": "S5",
@@ -45,10 +77,19 @@
           "feit": "Verhaal.HQ",
           "waarde": 1,
           "hulp_spreker": "Berend",
-          "hulp": "Kom binnen, jongen. De deur van het veerhuis staat open."
+          "hulp": "Kom binnen, jongen. De deur van het veerhuis staat open.",
+          "ophalen": [
+            42100,
+            -57450,
+            400,
+            90
+          ],
+          "ophalen_spreker": "Berend",
+          "ophalen_zin": "Naar binnen jij. Je bent doornat."
         }
       ],
-      "hulp_na_s": 240
+      "hulp_na_s": 240,
+      "ophalen_na_s": 360
     }
   ]
 }
