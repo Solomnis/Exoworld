@@ -26,6 +26,9 @@ else:
     b = found[0]
     old = b.get_actor_location()
     new = unreal.Vector(BEREND[0], BEREND[1], (z if z is not None else old.z - 100) + 100)
+    b.modify()   # zonder modify() blijft het externe actor-pakket "schoon" en wordt niets opgeslagen (2026-12-09)
     b.set_actor_location(new, False, False)
     unreal.log_warning(f"[EW] move_hq01_berend: van ({old.x:.0f}, {old.y:.0f}, {old.z:.0f}) naar ({new.x:.0f}, {new.y:.0f}, {new.z:.0f}), grond {z}")
-    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    pkg = b.get_outermost()
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages([pkg], False)
+    unreal.log_warning(f"[EW] move_hq01_berend: pakket {pkg.get_name()} opgeslagen: {ok}")
