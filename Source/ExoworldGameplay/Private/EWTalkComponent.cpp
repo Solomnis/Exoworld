@@ -342,3 +342,47 @@ static FAutoConsoleCommandWithWorldAndArgs GEWTalkCommand(
 		}
 		UE_LOG(LogExoworld, Warning, TEXT("ew.Talk: geen NPC met profiel '%s'"), *Args[0]);
 	}));
+
+/**
+ * ew.Approach <profiel> [afstand_cm] (2026-12-09, speeltest met echte invoer): zet de speler afstand_cm (standaard 150)
+ * voor de NPC met dit gespreksprofiel, met lichaam en camera naar hem toe, zodat `ew.Key E` het gesprek via focus en
+ * prompt start zoals bij een speler. Logt hoe ver de speler verplaatst werd (het lopen zelf doet de looproute).
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWApproachCommand(
+	TEXT("ew.Approach"),
+	TEXT("ew.Approach <profiel> [afstand_cm] - zet de speler voor de NPC met dit gespreksprofiel, naar hem kijkend."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		APawn* Player = PC ? PC->GetPawn() : nullptr;
+		if (!Player || Args.Num() == 0)
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.Approach: geen speler of geen profiel"));
+			return;
+		}
+		const FName Profile(*Args[0]);
+		const float Dist = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 150.f;
+		for (TActorIterator<AActor> It(World); It; ++It)
+		{
+			const UEWTalkComponent* Talk = It->FindComponentByClass<UEWTalkComponent>();
+			if (!Talk || Talk->TalkProfile != Profile)
+			{
+				continue;
+			}
+			const FVector Npc = It->GetActorLocation();
+			const FVector From = Player->GetActorLocation();
+			FVector Dir = (From - Npc).GetSafeNormal2D();
+			if (Dir.IsNearlyZero())
+			{
+				Dir = It->GetActorForwardVector().GetSafeNormal2D();
+			}
+			const FVector Spot(Npc.X + Dir.X * Dist, Npc.Y + Dir.Y * Dist, FMath::Max(From.Z, Npc.Z));
+			const FRotator Face(0.f, (-Dir).Rotation().Yaw, 0.f);
+			Player->TeleportTo(Spot, Face);
+			PC->SetControlRotation(FRotator(-8.f, Face.Yaw, 0.f));
+			UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Approach %s: speler %.1f m verplaatst (van %.0f %.0f), staat %.1f m voor %s op %.0f %.0f"),
+				*Args[0], FVector::Dist2D(From, Spot) / 100.f, From.X, From.Y, Dist / 100.f, *It->GetActorNameOrLabel(), Npc.X, Npc.Y);
+			return;
+		}
+		UE_LOG(LogExoworld, Warning, TEXT("ew.Approach: geen NPC met profiel '%s'"), *Args[0]);
+	}));
