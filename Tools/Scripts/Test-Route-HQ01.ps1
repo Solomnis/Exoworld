@@ -48,7 +48,7 @@ $csvDirs = @((Join-Path $Repo 'Saved\Profiling\CSV'), (Join-Path $env:LOCALAPPDA
 if ($Exe) { $csvDirs += Join-Path (Split-Path $Exe) 'ExoWorld\Saved\Profiling\CSV' }
 $csvVoor = @(Get-ChildItem $csvDirs -Filter *.csv -Recurse -ErrorAction SilentlyContinue | ForEach-Object FullName)
 if ($Exe) {
-    $argList = @($Kaart, '-windowed') + $res + @('-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
+    $argList = @($Kaart, '-windowed', '-dpcvars=g.TimeoutForBlockOnRenderFence=600000') + $res + @('-unattended', '-nosound', "`"-ExecCmds=$($cmds -join ',')`"", "-abslog=`"$Log`"")
     Start-Process -Wait -FilePath $Exe -ArgumentList $argList | Out-Null
 } else {
     $argList = @("`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',

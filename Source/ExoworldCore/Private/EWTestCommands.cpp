@@ -235,6 +235,9 @@ static FAutoConsoleCommandWithWorldAndArgs GEWRecordCommand(
  * ew.WalkTest <x> <y> <z> <yaw> [seconden] [label] (2026-11-27, afspraak "testen als speler"): zet de speler op (x, y, z),
  * kijkrichting yaw, en laat hem zoveel seconden (standaard 3) rechtuit lopen. Logt hoe ver hij kwam; botst hij ergens
  * tegen, dan is de afstand veel kleiner dan loopsnelheid x tijd. Zo is "kan ik hier doorheen lopen?" te meten.
+ * 2026-12-09 (route HQ01): staat de speler al binnen 6 m van het begin, dan geen teleport (een teleport naar nog niet
+ * geladen cellen laat World Partition seconden blokkeren = nep-haperingen in de meting); en een frame telt hooguit 0,1 s
+ * looptijd (anders "loopt" hij tijdens een hapering van 4 s en lijkt hij vast te zitten).
  */
 static FAutoConsoleCommandWithWorldAndArgs GEWWalkTestCommand(
 	TEXT("ew.WalkTest"),
@@ -251,7 +254,10 @@ static FAutoConsoleCommandWithWorldAndArgs GEWWalkTestCommand(
 		const float Yaw = FCString::Atof(*Args[3]);
 		const float Dur = Args.Num() > 4 ? FCString::Atof(*Args[4]) : 3.f;
 		const FString Label = Args.Num() > 5 ? Args[5] : TEXT("");
-		Pawn->TeleportTo(Start, FRotator(0.f, Yaw, 0.f));
+		if (FVector::Dist2D(Pawn->GetActorLocation(), Start) > 600.f)
+		{
+			Pawn->TeleportTo(Start, FRotator(0.f, Yaw, 0.f));
+		}
 		PC->SetControlRotation(FRotator(0.f, Yaw, 0.f));
 		TWeakObjectPtr<APawn> WeakPawn(Pawn);
 		TSharedRef<float> T = MakeShared<float>(0.f);
@@ -263,7 +269,7 @@ static FAutoConsoleCommandWithWorldAndArgs GEWWalkTestCommand(
 			{
 				return false;
 			}
-			*T += Dt;
+			*T += FMath::Min(Dt, 0.1f);
 			if (*T < 0.5f)                                  // eerst landen
 			{
 				return true;

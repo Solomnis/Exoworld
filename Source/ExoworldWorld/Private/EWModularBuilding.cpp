@@ -21,6 +21,11 @@ void AEWModularBuilding::OnConstruction(const FTransform& Transform)
 // Standaard uit (2026-11-27): alle bereikbare voordeuren staan open (elk huis heeft een binnenkant) en het blad zit niet in
 // de navmesh -> met botsing liepen NPC's 5-11x vast tegen 1x zonder (avondtest 17-19.30 uur). Aan als deuren open/dicht
 // kunnen (roadmap); dan alleen dichte deuren laten botsen.
+// 2026-12-09: de verpakte build van vandaag hangt op frame 0; om te halveren is het asynchroon laden uit te zetten
+// (-dpcvars=ew.KitAsyncLoad=0 = oude manier: LoadSynchronous in Rebuild). Geldt ook voor AEWScatterCell.
+TAutoConsoleVariable<int32> CVarEWKitAsyncLoad(TEXT("ew.KitAsyncLoad"), 1,
+	TEXT("1 = huizen en begroeiing laden hun meshes asynchroon (order 002), 0 = synchroon zoals voor 2026-12-09."));
+
 static TAutoConsoleVariable<int32> CVarEWKitDoorCollision(TEXT("ew.KitDoorCollision"), 0,
 	TEXT("1 = deurbladen van de huizen-bouwset botsen, 0 = niet (standaard; NPC's lopen anders vast). Zet voor het laden."));
 
@@ -50,7 +55,7 @@ void AEWModularBuilding::RequestBuild()
 			Missing.AddUnique(Batch.Mesh.ToSoftObjectPath());
 		}
 	}
-	if (Missing.Num() == 0)
+	if (Missing.Num() == 0 || CVarEWKitAsyncLoad.GetValueOnGameThread() == 0)
 	{
 		Rebuild();
 		ApplyDoorCollision();

@@ -49,7 +49,7 @@ Copy-Item (Join-Path $Repo 'Config\EW*.json') $cfg -Force
 Write-Host ("Speldata gekopieerd: {0} bestanden naar {1}" -f @(Get-ChildItem (Join-Path $Repo 'Config\EW*.json')).Count, $cfg)
 # startbestand: het spel opent standaard de template-kaart; dit start in Hadem 1535
 $bat = Join-Path $exe.DirectoryName 'Speel Exoworld.bat'
-"@echo off`r`nstart `"`" `"%~dp0ExoWorld.exe`" $StartKaart -windowed -ResX=1920 -ResY=1080`r`n" | Set-Content -Encoding ascii $bat
+"@echo off`r`nstart `"`" `"%~dp0ExoWorld.exe`" $StartKaart -windowed -ResX=1920 -ResY=1080 -dpcvars=g.TimeoutForBlockOnRenderFence=600000`r`n" | Set-Content -Encoding ascii $bat
 $gb = (Get-ChildItem -LiteralPath $doel -Recurse -File | Measure-Object Length -Sum).Sum / 1GB
 
 $regel = "| $datum | ``$doel`` | Development Win64 | {0:N1} GB | {1:N0} min | ``$(git -C $Repo rev-parse --short HEAD)`` | start: ``Speel Exoworld.bat`` in de buildmap |" -f $gb, $duur.TotalMinutes

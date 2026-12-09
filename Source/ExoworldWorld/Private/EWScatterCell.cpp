@@ -8,6 +8,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "HAL/IConsoleManager.h"
 #include "RenderingThread.h"
 #include "SceneInterface.h"
 
@@ -61,7 +62,8 @@ void AEWScatterCell::RequestBuild()
 	{
 		Missing.AddUnique(FSoftObjectPath(DefaultWindProviders[0]));
 	}
-	if (Missing.Num() == 0)
+	extern TAutoConsoleVariable<int32> CVarEWKitAsyncLoad;
+	if (Missing.Num() == 0 || CVarEWKitAsyncLoad.GetValueOnGameThread() == 0)
 	{
 		Rebuild();
 		return;
