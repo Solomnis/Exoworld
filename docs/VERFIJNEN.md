@@ -809,3 +809,5 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       dat ook op zondag geldt, blijft op zondag het oude bezoek aan de open plek. Getest om 10 uur: zondag 0 koopstops /
       5 Markt, maandag 6 koopstops.)*
 - **L (2026-12-09, HQ01):** het touw blijft na de oversteek in de tas; Berend zou het bij het instappen moeten overnemen (en aan de schuit zichtbaar maken).
+- **M (2026-12-09, tooling):** `ExoWorld.exe` in de buildmap is een starter (171 KB); `Process.Kill()` op die PID laat het echte spel (`ExoWorld\Binaries\Win64\ExoWorld.exe`) doorlopen. Drie achtergebleven spellen (4 GB + geheugencompressie) maakten elke volgende meting trager tot ze "hingen". Altijd `taskkill /F /T /PID` of `Stop-Process -Name ExoWorld`; en geen compile tegelijk met een meting (16 GB RAM).
+- **M (2026-12-09, build):** in de verpakte build ontbreken `Config/EWGesprekken.json` en `Config/EWQuests.json` ("niet gevonden"): gesprekken en quests werken daar niet. Build-Week moet ze meenemen (DirectoriesToAlwaysStageAsNonUFS of +AdditionalNonUSFDirectories).

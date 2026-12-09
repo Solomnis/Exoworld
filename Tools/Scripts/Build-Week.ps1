@@ -41,6 +41,12 @@ if ($code -ne 0 -or -not $exe) {
     Write-Host "Weekbuild MISLUKT (code $code). Zie $log" -ForegroundColor Red
     exit 1
 }
+# speldata in Config/EW*.json (gesprekken, quests, winkels...) leest het spel los van de pak: meenemen, anders werken
+# gesprekken en quests niet in de build (gemeten 2026-12-09: "EWQuests.json niet gevonden")
+$cfg = Join-Path $exe.DirectoryName 'ExoWorld\Config'
+New-Item -ItemType Directory -Force $cfg | Out-Null
+Copy-Item (Join-Path $Repo 'Config\EW*.json') $cfg -Force
+Write-Host ("Speldata gekopieerd: {0} bestanden naar {1}" -f @(Get-ChildItem (Join-Path $Repo 'Config\EW*.json')).Count, $cfg)
 # startbestand: het spel opent standaard de template-kaart; dit start in Hadem 1535
 $bat = Join-Path $exe.DirectoryName 'Speel Exoworld.bat'
 "@echo off`r`nstart `"`" `"%~dp0ExoWorld.exe`" $StartKaart -windowed -ResX=1920 -ResY=1080`r`n" | Set-Content -Encoding ascii $bat
