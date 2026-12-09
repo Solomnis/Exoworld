@@ -29,7 +29,7 @@
 
 static TAutoConsoleVariable<int32> CVarInteractDebug(
 	TEXT("ew.InteractDebug"), 0,
-	TEXT("1 = op het contactmoment de afstand hand-doel loggen en een screenshot maken."));
+	TEXT("1 = op het contactmoment de afstand hand-doel loggen en een screenshot maken; 2 = ook elke focuswissel loggen."));
 
 UEWInteractorComponent::UEWInteractorComponent()
 {
@@ -423,6 +423,11 @@ void UEWInteractorComponent::SetFocus(UEWInteractableComponent* NewFocus)
 {
 	if (Focus.Get() != NewFocus)
 	{
+		if (CVarInteractDebug.GetValueOnGameThread() >= 2)
+		{
+			UE_LOG(LogExoworld, Display, TEXT("[EW] focus: %s"), NewFocus ? *FString::Printf(TEXT("%s.%s (%s)"),
+				*GetNameSafe(NewFocus->GetOwner()), *NewFocus->GetName(), *NewFocus->GetPromptText().ToString()) : TEXT("geen"));
+		}
 		Focus = NewFocus;
 		OnFocusChanged.Broadcast(NewFocus);
 	}

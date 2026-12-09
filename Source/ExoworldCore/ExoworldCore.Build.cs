@@ -14,5 +14,6 @@ public class ExoworldCore : ModuleRules
 			"Engine",
 			"DeveloperSettings"
 		});
+		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "ApplicationCore" });   // ew.Key (2026-12-09)
 	}
 }

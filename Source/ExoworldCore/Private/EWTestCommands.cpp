@@ -1,5 +1,10 @@
 #include "Camera/CameraActor.h"
 #include "Misc/App.h"
+#include "InputKeyEventArgs.h"
+#include "InputCoreTypes.h"
+#include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
+#include "Misc/Paths.h"
+#include "Misc/DateTime.h"
 #include "UnrealClient.h"
 #include "Camera/CameraComponent.h"
 #include "Containers/Ticker.h"
@@ -294,6 +299,60 @@ static FAutoConsoleCommandWithWorldAndArgs GEWWalkTestCommand(
 				Along / FMath::Max(Dur, 0.1f), *B.ToString());
 			return false;
 		}));
+	}));
+
+/**
+ * ew.Key <toets> [houd_s] (2026-12-09, OORDEEL_v09: "speeltest met echte invoer"): drukt een toets via de
+ * PlayerController in (zoals het toetsenbord: Enhanced Input, toetsbinding, focus en prompt doen mee) en laat hem na
+ * houd_s (standaard 0,15 s) weer los. Voorbeeld: ew.Key E, ew.Key W 3 (3 s vooruit lopen).
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWKeyCommand(
+	TEXT("ew.Key"),
+	TEXT("ew.Key <toets> [houd_s] - druk een toets in als de speler (E, W, SpaceBar ...) en laat na houd_s los."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+		const FKey Key = Args.Num() > 0 ? FKey(*Args[0]) : EKeys::Invalid;
+		if (!PC || !Key.IsValid())
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("ew.Key: geen speler of onbekende toets '%s'"), Args.Num() ? *Args[0] : TEXT(""));
+			return;
+		}
+		const float Hold = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 0.15f;
+		const FInputDeviceId Device = IPlatformInputDeviceMapper::Get().GetDefaultInputDevice();
+		FViewport* Viewport = GEngine && GEngine->GameViewport ? GEngine->GameViewport->Viewport : nullptr;
+		PC->InputKey(FInputKeyEventArgs(Viewport, Device, Key, IE_Pressed, FPlatformTime::Cycles64()));
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ew.Key %s ingedrukt (%.2f s)"), *Key.ToString(), Hold);
+		TWeakObjectPtr<APlayerController> WeakPC(PC);
+		TSharedRef<float> Left = MakeShared<float>(Hold);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([WeakPC, Key, Device, Left](float Dt)
+		{
+			if ((*Left -= Dt) > 0.f)
+			{
+				return true;
+			}
+			if (APlayerController* P = WeakPC.Get())
+			{
+				FViewport* V = GEngine && GEngine->GameViewport ? GEngine->GameViewport->Viewport : nullptr;
+				P->InputKey(FInputKeyEventArgs(V, Device, Key, IE_Released, FPlatformTime::Cycles64()));
+			}
+			return false;
+		}));
+	}));
+
+/**
+ * ew.ShotUI <naam> (2026-12-09, OORDEEL_v09: knop-hints en ondertitels stonden niet op de bewijsfoto's, want HighResShot
+ * en ew.Shot nemen het beeld zonder interface): screenshot MET interface naar Saved/Screenshots/UI/<naam>.png.
+ */
+static FAutoConsoleCommandWithWorldAndArgs GEWShotUICommand(
+	TEXT("ew.ShotUI"),
+	TEXT("ew.ShotUI <naam> - screenshot met interface (prompts, ondertitels) naar Saved/Screenshots/UI/<naam>.png."),
+	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+	{
+		const FString Name = Args.Num() > 0 ? Args[0] : FDateTime::Now().ToString(TEXT("%H%M%S"));
+		const FString File = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Screenshots") / TEXT("UI") / (Name + TEXT(".png")));
+		FScreenshotRequest::RequestScreenshot(File, true, false);
+		UE_LOG(LogExoworld, Display, TEXT("[EW] ShotUI: %s"), *File);
 	}));
 
 /**

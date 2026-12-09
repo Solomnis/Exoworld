@@ -263,7 +263,8 @@ void AEWFerryCrossing::UpdateBoardPrompt() const
 	const UEWSaveSubsystem* Save = UEWSaveSubsystem::Get(this);
 	Board->bEnabled = Phase == EPhase::Idle && Save && Save->GetFact(FactTouw) == 1 && Save->GetFact(FactOver) == 0;
 	// tijdens het zelf roeien: dezelfde knop bij Berend = het roeien aan hem overgeven
-	const bool bHandOver = Phase == EPhase::Out && bPlayerRowing;
+	// (niet tijdens het gesprek: dan is E bij Berend "Eerlijk praten", speeltest 2026-12-09)
+	const bool bHandOver = Phase == EPhase::Out && bPlayerRowing && TalkState != ETalk::Open;
 	BoardBerend->bEnabled = Board->bEnabled || bHandOver;
 	BoardBerend->ActionText = bHandOver ? LOCTEXT("HandOver", "Overgeven") : LOCTEXT("BoardBerend", "Laten roeien");
 }
@@ -310,6 +311,14 @@ void AEWFerryCrossing::SetTalkOpen(bool bOpen)
 {
 	Honest->bEnabled = bOpen;
 	LookAway->bEnabled = bOpen;
+	// zolang Berend praat rust het roeien: anders pakt E altijd "Roeien" en ziet de speler de keuze niet (speeltest
+	// met echte toetsen 2026-12-09); de schuit glijdt uit naar het doel van de laatste slag
+	Row->bEnabled = !bOpen && Phase == EPhase::Out && bPlayerRowing;
+	UpdateBoardPrompt();
+	if (!bOpen)
+	{
+		SinceStroke = 0.f;
+	}
 }
 
 void AEWFerryCrossing::ChooseTalk(bool bHonest)
@@ -383,8 +392,12 @@ void AEWFerryCrossing::StartCrossing(AActor* Player, bool bPlayerRows)
 		if (APlayerController* PC = Cast<APlayerController>(Pawn->GetController()))
 		{
 			PC->SetIgnoreMoveInput(true);
+			// instappen = gaan zitten met de blik de vaarrichting op: riemen, Berend en touw in beeld (speeltest met echte
+			// toetsen 2026-12-09: de camera bleef dwars kijken en "Roeien" kreeg nooit focus, 0 slagen met 14 x E)
+			PC->SetControlRotation(FRotator(-12.f, GetActorRotation().Yaw, 0.f));
 		}
 	}
+	Player->SetActorRotation(FRotator(0.f, GetActorRotation().Yaw, 0.f));
 	Travelled = 0.f;
 	Misses = 0;
 	Strokes = 0;
@@ -443,7 +456,10 @@ void AEWFerryCrossing::Tick(float DeltaSeconds)
 			// rustige stand: de schuit glijdt naar het doel van de laatste slag; niets kan mislukken
 			Travelled = FMath::Min(Travelled + FMath::Min(Speed * DeltaSeconds, RowTarget - Travelled), OutDistance);
 			Travelled = FMath::Max(Travelled, 0.f);
-			SinceStroke += DeltaSeconds;
+			if (TalkState != ETalk::Open)
+			{
+				SinceStroke += DeltaSeconds;   // tijdens het gesprek telt stilzitten niet
+			}
 			if (!bOffered && SinceStroke > OfferAfter)
 			{
 				bOffered = true;
