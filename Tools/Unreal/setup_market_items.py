@@ -19,6 +19,8 @@ ITEMS = {
     "Eieren": ("Eieren", "Een paar eieren in stro.", 0.3, 6, "SM_Erf_Fruitmand", 0.3),
     # munitie voor de bus (2026-11-28; AEWCannon verbruikt 1 kogel + 1 kruitzak per lading)
     "Kogel": ("IJzeren kogel", "Een ijzeren kogel voor de bus.", 0.9, 6, "SM_Prop_Kogel", 1.0),
+    # HQ01 (2026-12-09): het touw van de touwslager voor Berends veer (give_item in EWGesprekken.json)
+    "Touw": ("Touw", "Twaalf vadem hennep voor Berends veer. Niet laten slepen.", 3.0, 1, "SM_Markt_Touw", 0.5),
     "Kruit": ("Kruitzak", "Een linnen zak met buskruit, genoeg voor één schot.", 0.4, 6, "SM_Prop_Kruitzak", 1.0),
 }
 

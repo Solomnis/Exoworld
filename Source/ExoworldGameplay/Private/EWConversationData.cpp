@@ -77,6 +77,8 @@ namespace
 			(*LineObject)->TryGetNumberField(TEXT("set_value"), Line.SetValue);
 			(*LineObject)->TryGetNumberField(TEXT("cost"), Line.Cost);
 			Line.NoMoney = ReadTextField(**LineObject, TEXT("no_money"));
+			Line.GiveItem = ReadNameField(**LineObject, TEXT("give_item"));
+			(*LineObject)->TryGetNumberField(TEXT("give_count"), Line.GiveCount);
 			Out.Add(MoveTemp(Line));
 		}
 	}

@@ -5,10 +5,12 @@
 .EXAMPLE
   .\Tools\Scripts\Run-Tests.ps1                 # alle tests onder "Exoworld"
   .\Tools\Scripts\Run-Tests.ps1 -Filter Exoworld.Inventory
+  .\Tools\Scripts\Run-Tests.ps1 -Missie         # daarna ook de missietests (HQ01, ~15 min; niet in de pre-push hook)
 #>
 param(
     [string]$Filter = "Exoworld",
-    [string]$Engine = "C:\Program Files (x86)\UE_5.8"
+    [string]$Engine = "C:\Program Files (x86)\UE_5.8",
+    [switch]$Missie
 )
 
 $Repo = (Resolve-Path "$PSScriptRoot\..\..").Path
@@ -28,4 +30,9 @@ foreach ($r in $results) {
     Write-Host ("{0,-8} {1}" -f $state, $path)
 }
 Write-Host "$($results.Count) tests, $failed mislukt. Log: $Log"
+if ($Missie) {
+    # missietests (order 002 T8): hele quest headless via gameplay, keuzes, faalpaden, opslaan/laden
+    & (Join-Path $PSScriptRoot 'Test-Missie-HQ01.ps1') -Engine $Engine
+    if ($LASTEXITCODE) { $failed++; Write-Host 'Missietest HQ01 ROOD' }
+}
 exit [int]($failed -gt 0)

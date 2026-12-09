@@ -808,3 +808,4 @@ punten krijgen een korte notitie. Teller sinds de laatste ronde: **1** (verfijnr
       *(2026-11-24, verfijnronde 2: `market_people()` in setup_npcs.py geeft koopstops alleen werkdagen; een marktbezoek
       dat ook op zondag geldt, blijft op zondag het oude bezoek aan de open plek. Getest om 10 uur: zondag 0 koopstops /
       5 Markt, maandag 6 koopstops.)*
+- **L (2026-12-09, HQ01):** het touw blijft na de oversteek in de tas; Berend zou het bij het instappen moeten overnemen (en aan de schuit zichtbaar maken).

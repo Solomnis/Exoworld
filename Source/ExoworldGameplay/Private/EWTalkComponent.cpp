@@ -143,6 +143,24 @@ bool UEWTalkComponent::SayFrom(const TArray<FEWTalkLine>& Lines, int32& RotateCo
 	}
 	FEWConversationData::ApplyLineFact(Line, this);
 
+	// voorwerp geven (2026-12-09, HQ01: het touw zit echt in je tas, T6)
+	if (!Line.GiveItem.IsNone() && Line.GiveCount > 0)
+	{
+		const AEWCharacter* Receiver = Cast<AEWCharacter>(Listener);
+		UEWInventoryComponent* Inv = Receiver ? Receiver->GetInventory() : nullptr;
+		const FString ItemPath = FString::Printf(TEXT("/Game/Exoworld/Shared/Data/Items/DA_Item_%s.DA_Item_%s"), *Line.GiveItem.ToString(), *Line.GiveItem.ToString());
+		UEWItemDefinition* Item = LoadObject<UEWItemDefinition>(nullptr, *ItemPath);
+		if (Inv && Item)
+		{
+			Inv->AddItem(Item, Line.GiveCount);
+			UE_LOG(LogExoworld, Display, TEXT("[EW] %s geeft %d x %s"), *Speaker.ToString(), Line.GiveCount, *Item->DisplayName.ToString());
+		}
+		else
+		{
+			UE_LOG(LogExoworld, Warning, TEXT("[EW] %s: kan %s niet geven (%s)"), *Speaker.ToString(), *Line.GiveItem.ToString(), Item ? TEXT("geen tas") : TEXT("voorwerp ontbreekt"));
+		}
+	}
+
 	if (Listener)
 	{
 		StartFacing(Listener, FMath::Clamp(UEWSubtitleSubsystem::ComputeDuration(Line.Text), 2.f, 4.f));

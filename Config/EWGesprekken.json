@@ -713,7 +713,8 @@
      "if_value": 0,
      "if_fact2": "HQ01.BerendGesproken",
      "if_value2": 1,
-     "set_fact": "HQ01.Touw"
+     "set_fact": "HQ01.Touw",
+     "give_item": "Touw"
     },
     {
      "text": "Goed touw, hè? Breng het droog bij Berend.",

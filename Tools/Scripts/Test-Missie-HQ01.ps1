@@ -124,6 +124,36 @@ $golven = @(Select-String -Path $Log4 -Pattern 'veer: terug aan de stoep').Count
 if ($golven -lt 3) { $fout++ }
 Write-Host ("{0} roeien: alle drie de vaarten terug aan de stoep ({1}/3)" -f $(if ($golven -ge 3) { 'OK  ' } else { 'FOUT' }), $golven)
 
+# --- deel 5: tol BETALEN (T2/T8) + touw in de tas + feiten voor/na laden (T6), 2026-12-09 ---
+# deel 2 nam het uitstel bij Gerlach; hier de andere keuze: de tolgaarder krijgt een stuiver (10 -> 9), vlag = 1.
+$Log5 = $Log -replace '\.log$', '_tol.log'
+$exec5 = 'ew.Fact HQ01.Gestart 0,ew.After 14 ew.Talk Berend_Veer,ew.After 16 ew.Talk Tolgaarder_Dijkpoort,' +
+         'ew.After 17 ew.Fact TolBetaald_Dijkpoort,ew.After 18 ew.WalkTest 5140 -13400 800 90 9 poort,' +
+         'ew.After 34 ew.Talk Touwslager_Markt,ew.After 35 ew.Inventory,ew.After 36 ew.Ferry start,ew.After 59 ew.Ferry grip,' +
+         'ew.After 80 ew.WalkTest 42100 -57450 400 90 3 deur,ew.After 85 ew.Fact Verhaal.HQ,ew.After 85.5 ew.Inventory,' +
+         'ew.After 86 ew.Load Quick,ew.After 108 ew.Fact Verhaal.HQ,ew.After 108.5 ew.Fact TolBetaald_Dijkpoort,ew.After 109 ew.Inventory,ew.After 111 quit'
+Start-Process -Wait -FilePath (Join-Path $Engine 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList @(
+    "`"$(Join-Path $Repo 'ExoWorld.uproject')`"", $Kaart, '-game', '-nullrhi', '-unattended', '-nosound', '-nosplash',
+    "`"-ExecCmds=$exec5`"", "-abslog=`"$Log5`"") | Out-Null
+$checks5 = @(
+    @('Tolgaarder: 1 stuiver betaald \(over: 9\)', 'tol: een stuiver betaald'),
+    @('Feit TolBetaald_Dijkpoort = 1', 'tol: vlag TolBetaald_Dijkpoort = 1'),
+    @('Touwslager geeft 1 x Touw', 'touw: de touwslager geeft het touw'),
+    @('^\s+1 x Touw', 'touw: in de tas (inventaris)'),
+    @('veer: touw gemist \(1\), opnieuw vastgrijpen', 'golf: gemist -> opnieuw bij vastgrijpen'),
+    @('veer: touw vastgehouden \(na 1 keer missen\)', 'golf: daarna wel vastgehouden'))
+foreach ($c in $checks5) {
+    $hit = Select-String -Path $Log5 -Pattern $c[0] -Quiet
+    if (-not $hit) { $fout++ }
+    Write-Host ("{0} {1}" -f $(if ($hit) { 'OK  ' } else { 'FOUT' }), $c[1])
+}
+# voor en na laden: Verhaal.HQ = 1 (2x), tolvlag en touw blijven
+$hq = @(Select-String -Path $Log5 -Pattern 'Feit Verhaal\.HQ = 1').Count
+$touw = @(Select-String -Path $Log5 -Pattern '^\s+1 x Touw').Count
+$okL = ($hq -ge 2) -and ($touw -ge 3)
+if (-not $okL) { $fout++ }
+Write-Host ("{0} laden: Verhaal.HQ = 1 voor en na laden ({1}/2), touw in de tas na touwslager/klaar/laden ({2}/3)" -f $(if ($okL) { 'OK  ' } else { 'FOUT' }), $hq, $touw)
+
 $geladen = Select-String -Path $Log -Pattern 'quests: \d+ geladen' -Quiet
 if (-not $geladen) { $fout++; Write-Host 'FOUT questsysteem niet geladen (Config/EWQuests.json)' }
 Write-Host ("Missietest HQ01: {0} ({1} fouten). Logs: {2} en {3}" -f $(if ($fout) { 'ROOD' } else { 'GROEN' }), $fout, $Log, $Log2)

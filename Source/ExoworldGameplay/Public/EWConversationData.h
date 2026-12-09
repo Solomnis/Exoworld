@@ -27,6 +27,7 @@
  * - if_fact/if_value: voorwaarde op een wereldfeit (UEWSaveSubsystem); if_value 0 = "niet gezet". Zonder if_value: 1.
  * - if_fact2/if_value2: tweede voorwaarde, beide moeten kloppen (bijv. tol 0 en HQ01 bezig).
  * - set_fact/set_value: na het zeggen het feit zetten (standaard 1).
+ * - give_item/give_count: de luisteraar krijgt een voorwerp (DA_Item_<give_item>), bijv. het touw van de touwslager.
  * Keuze: de eerste regel (in volgorde) waarvan de voorwaarde klopt. Is dat een regel zonder voorwaarde, dan gaan
  * alle regels zonder voorwaarde om de beurt.
  *
@@ -50,6 +51,9 @@ struct FEWTalkLine
 	 *  wordt het feit niet gezet. */
 	int32 Cost = 0;
 	FText NoMoney;
+	/** Geeft de luisteraar een voorwerp (2026-12-09, HQ01 touw): naam na "DA_Item_" in /Game/Exoworld/Shared/Data/Items. */
+	FName GiveItem;
+	int32 GiveCount = 1;
 
 	bool HasCondition() const { return !IfFact.IsNone() || !IfFact2.IsNone(); }
 };
