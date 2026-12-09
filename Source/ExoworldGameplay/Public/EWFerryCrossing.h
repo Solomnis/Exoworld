@@ -6,6 +6,8 @@
 
 class UEWInteractableComponent;
 class UStaticMeshComponent;
+class UMaterialInterface;
+class UStaticMesh;
 
 /**
  * HQ01 S4 + S5 (order 002, 2026-12-08): de oversteek met Berend als korte scène.
@@ -20,6 +22,9 @@ class UStaticMeshComponent;
  * - Gesprek (v0.9, QUESTS "eerlijk praten of wegkijken als Berend over het veer begint", SCRIPT S-HQ01-3): halverwege
  *   begint Berend; TalkWindow s lang "Eerlijk praten" (bij Berend) of "Wegkijken" (bij het water). Niets kiezen =
  *   wegkijken. Feit `HQ01.Eerlijk` = 1 (eerlijk) of 2 (weggekeken). De vaart gaat gewoon door.
+ * Beeld (v1.0, 2026-12-09, OORDEEL_v09 punt 1): de schuit is simpele vormen maar herkenbaar: houten romp, boorden, boeg en
+ *   spiegel, een bank, twee riemen die meeslaan als er geroeid wordt, een rol touw met een lijn naar de boegpaal; bij de golf
+ *   rijst een golf naast de schuit op en rolt eronderdoor (opnieuw bij elke nieuwe kans om vast te grijpen).
  * Console: ew.Ferry start [zelf|berend] | row | grip | eerlijk | wegkijken (headless tests; start zonder keuze = Berend roeit).
  */
 UCLASS(ClassGroup = (Exoworld))
@@ -68,6 +73,23 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Veer", meta = (Units = "s"))
 	float GripWindow = 5.f;
 
+	/** Vaste onderdelen van de schuit (boorden, bank, touw ...), elk met een eigen kleur. */
+	UPROPERTY(VisibleAnywhere, Category = "Veer|Beeld")
+	TArray<TObjectPtr<UStaticMeshComponent>> Parts;
+
+	UPROPERTY(VisibleAnywhere, Category = "Veer|Beeld")
+	TObjectPtr<USceneComponent> OarPivotL;
+
+	UPROPERTY(VisibleAnywhere, Category = "Veer|Beeld")
+	TObjectPtr<USceneComponent> OarPivotR;
+
+	/** De golf: los van de schuit in de wereld, alleen zichtbaar tijdens de golf. */
+	UPROPERTY(VisibleAnywhere, Category = "Veer|Beeld")
+	TObjectPtr<UStaticMeshComponent> WaveMesh;
+
+	UPROPERTY()
+	TObjectPtr<UMaterialInterface> ShapeMaterial;
+
 	void StartCrossing(AActor* Player, bool bPlayerRows = false);
 	void RowStroke();
 	/** Keuze in het gesprek op de schuit (alleen tijdens het gesprek). */
@@ -94,6 +116,12 @@ private:
 	UFUNCTION()
 	void HandleLookAway(UEWInteractableComponent* Interactable, AActor* ByActor);
 	void SetTalkOpen(bool bOpen);
+	UStaticMeshComponent* AddPart(const TCHAR* Name, UStaticMesh* Mesh, USceneComponent* Parent, const FVector& OffsetCm,
+	                              const FVector& SizeM, const FRotator& Rot, const FLinearColor& Color);
+	void AnimateVisuals(float DeltaSeconds);
+	TArray<FLinearColor> PartColors;
+	float OarTime = 0.f;
+	float Heave = 0.f;   // golf tilt de schuit op (cm)
 	enum class ETalk : uint8 { NotYet, Open, Done };
 	ETalk TalkState = ETalk::NotYet;
 	float TalkTime = 0.f;

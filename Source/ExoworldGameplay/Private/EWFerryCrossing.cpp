@@ -11,6 +11,7 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
 
 #define LOCTEXT_NAMESPACE "EWFerry"
@@ -42,6 +43,49 @@ AEWFerryCrossing::AEWFerryCrossing()
 	}
 	Boat->SetRelativeScale3D(FVector(7.f, 2.4f, 0.5f));   // blokvorm 7 x 2,4 m; lengte langs +X (vaarrichting)
 	Boat->SetCollisionProfileName(TEXT("BlockAll"));
+
+	// --- beeld (v1.0): herkenbare schuit van simpele vormen; romp = Boat (bovenkant op +25 cm) ---
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cyl(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> ShapeMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	ShapeMaterial = ShapeMat.Succeeded() ? ShapeMat.Object : nullptr;
+	UStaticMesh* CubeM = Cube.Succeeded() ? Cube.Object : nullptr;
+	UStaticMesh* CylM = Cyl.Succeeded() ? Cyl.Object : nullptr;
+	const FLinearColor Hout(0.20f, 0.11f, 0.05f), Rand(0.12f, 0.07f, 0.03f), Licht(0.45f, 0.30f, 0.15f), Hennep(0.55f, 0.45f, 0.25f);
+	AddPart(TEXT("BoordL"), CubeM, Boat, FVector(0.f, -118.f, 45.f), FVector(7.f, 0.08f, 0.4f), FRotator::ZeroRotator, Rand);
+	AddPart(TEXT("BoordR"), CubeM, Boat, FVector(0.f, 118.f, 45.f), FVector(7.f, 0.08f, 0.4f), FRotator::ZeroRotator, Rand);
+	AddPart(TEXT("Boeg"), CubeM, Boat, FVector(348.f, 0.f, 50.f), FVector(0.1f, 2.4f, 0.5f), FRotator::ZeroRotator, Rand);
+	AddPart(TEXT("Spiegel"), CubeM, Boat, FVector(-348.f, 0.f, 45.f), FVector(0.1f, 2.4f, 0.4f), FRotator::ZeroRotator, Rand);
+	AddPart(TEXT("Bank"), CubeM, Boat, FVector(60.f, 0.f, 50.f), FVector(0.35f, 2.3f, 0.08f), FRotator::ZeroRotator, Licht);
+	AddPart(TEXT("Boegpaal"), CubeM, Boat, FVector(320.f, 0.f, 70.f), FVector(0.14f, 0.14f, 0.7f), FRotator::ZeroRotator, Rand);
+	AddPart(TEXT("RolTouw"), CylM, Boat, FVector(-170.f, 45.f, 34.f), FVector(0.6f, 0.6f, 0.16f), FRotator::ZeroRotator, Hennep);
+	AddPart(TEXT("TouwLijn"), CylM, Boat, FVector(75.f, 22.f, 52.f), FVector(0.04f, 0.04f, 4.9f), FRotator(90.f, 0.f, 0.f), Hennep);
+	OarPivotL = CreateDefaultSubobject<USceneComponent>(TEXT("OarPivotL"));
+	OarPivotR = CreateDefaultSubobject<USceneComponent>(TEXT("OarPivotR"));
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		USceneComponent* Pivot = Side == 0 ? OarPivotL.Get() : OarPivotR.Get();
+		const float Sgn = Side == 0 ? -1.f : 1.f;
+		Pivot->SetupAttachment(Boat);
+		Pivot->SetUsingAbsoluteScale(true);
+		Pivot->SetUsingAbsoluteRotation(true);   // richting zet AnimateVisuals in wereldruimte
+		Pivot->SetRelativeLocation(FVector(20.f / 7.f, Sgn * 125.f / 2.4f, 62.f / 0.5f));   // dol op het boord
+		AddPart(Side == 0 ? TEXT("RiemL") : TEXT("RiemR"), CylM, Pivot, FVector(0.f, Sgn * 90.f, 0.f), FVector(0.07f, 0.07f, 3.2f), FRotator(0.f, 0.f, 90.f), Licht);
+		AddPart(Side == 0 ? TEXT("BladL") : TEXT("BladR"), CubeM, Pivot, FVector(0.f, Sgn * 230.f, 0.f), FVector(0.22f, 0.6f, 0.03f), FRotator::ZeroRotator, Licht);
+	}
+	WaveMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Golf"));
+	WaveMesh->SetupAttachment(Boat);
+	WaveMesh->SetUsingAbsoluteLocation(true);
+	WaveMesh->SetUsingAbsoluteRotation(true);
+	WaveMesh->SetUsingAbsoluteScale(true);
+	if (Sphere.Succeeded())
+	{
+		WaveMesh->SetStaticMesh(Sphere.Object);
+	}
+	WaveMesh->SetRelativeScale3D(FVector(28.f, 9.f, 2.6f));   // langgerekte rug van water, 28 x 9 m, 1,3 m boven het water
+	WaveMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	WaveMesh->SetCastShadow(false);
+	WaveMesh->SetHiddenInGame(true);
 
 	Board = CreateDefaultSubobject<UEWInteractableComponent>(TEXT("Board"));
 	Board->SetupAttachment(Boat);
@@ -102,10 +146,97 @@ AEWFerryCrossing::AEWFerryCrossing()
 	LookAway->SetRelativeLocation(FVector(-20.f, 60.f, 90.f));   // over de rand, naar het water
 }
 
+UStaticMeshComponent* AEWFerryCrossing::AddPart(const TCHAR* Name, UStaticMesh* Mesh, USceneComponent* Parent, const FVector& OffsetCm,
+                                                const FVector& SizeM, const FRotator& Rot, const FLinearColor& Color)
+{
+	UStaticMeshComponent* C = CreateDefaultSubobject<UStaticMeshComponent>(Name);
+	C->SetupAttachment(Parent);
+	if (Mesh)
+	{
+		C->SetStaticMesh(Mesh);
+	}
+	// maat in meters ongeacht de (niet-uniforme) schaal van de romp; plaats in cm vanaf het midden van de ouder
+	const FVector PS = Parent == Boat ? Boat->GetRelativeScale3D() : FVector::OneVector;
+	C->SetUsingAbsoluteScale(true);
+	C->SetRelativeScale3D(SizeM);
+	C->SetRelativeLocation(OffsetCm / PS);
+	C->SetRelativeRotation(Rot);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Parts.Add(C);
+	PartColors.Add(Color);
+	return C;
+}
+
+void AEWFerryCrossing::AnimateVisuals(float DeltaSeconds)
+{
+	// riemen: Berend roeit gelijkmatig; de speler per slag (een haal van 1,4 s na elke "Roeien")
+	const bool bRowing = Phase == EPhase::Out || Phase == EPhase::Back;
+	float Swing = 0.f, Lift = 0.f;
+	if (bRowing && !bPlayerRowing)
+	{
+		OarTime += DeltaSeconds;
+		Swing = 28.f * FMath::Sin(OarTime * 2.4f);
+		Lift = 10.f * FMath::Cos(OarTime * 2.4f);
+	}
+	else if (bRowing && SinceStroke < 1.4f)
+	{
+		const float A = SinceStroke / 1.4f * UE_TWO_PI;
+		Swing = 30.f * FMath::Sin(A);
+		Lift = 10.f * FMath::Cos(A);
+	}
+	// richting van elke riem expliciet (lokaal: zwaai om Z, blad schuin omlaag); de pivot-Y wijst langs de riem
+	const FRotator BoatRot(0.f, GetActorRotation().Yaw, 0.f);
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		const float Sgn = Side == 0 ? -1.f : 1.f;
+		const float Tilt = FMath::DegreesToRadians(18.f + Lift);
+		const float Sw = FMath::DegreesToRadians(Swing);
+		const FVector Local(FMath::Sin(Sw) * FMath::Cos(Tilt), Sgn * FMath::Cos(Sw) * FMath::Cos(Tilt), -FMath::Sin(Tilt));
+		const FVector AlongY = BoatRot.RotateVector(Local) * Sgn;   // onderdelen liggen langs Sgn*Y van de pivot
+		(Side == 0 ? OarPivotL : OarPivotR)->SetWorldRotation(FRotationMatrix::MakeFromYZ(AlongY, FVector::UpVector).Rotator());
+	}
+
+	// de golf: een rug van water rolt in GripWindow s van rechts onder de schuit door en tilt hem op (de kam blijft onder
+	// de romp); elke nieuwe kans opnieuw
+	const bool bWave = Phase == EPhase::Wave;
+	WaveMesh->SetHiddenInGame(!bWave);
+	Heave = 0.f;
+	if (bWave)
+	{
+		const float T = FMath::Clamp(PhaseTime / GripWindow, 0.f, 1.f);
+		const float Crest = 110.f * FMath::Sin(FMath::Min(T * 2.f, 1.f) * UE_HALF_PI);   // kam tot 1,1 m boven het water
+		const float Dy = FMath::Lerp(2200.f, -1600.f, T);                                 // dwars op de vaarrichting
+		Heave = Crest * FMath::Exp(-FMath::Square(Dy / 450.f));
+		const float WaterZ = Home.Z - 15.f;
+		const FVector P = Home + GetActorForwardVector() * Travelled + GetActorRightVector() * Dy
+		                + FVector(0.f, 0.f, WaterZ - Home.Z + Crest - 130.f);               // bol 2,6 m hoog: top = water + kam
+		WaveMesh->SetWorldLocationAndRotation(P, FRotator(0.f, GetActorRotation().Yaw, 0.f));
+	}
+}
+
 void AEWFerryCrossing::BeginPlay()
 {
 	Super::BeginPlay();
 	Home = GetActorLocation();
+	if (ShapeMaterial)
+	{
+		const FLinearColor Water(0.05f, 0.08f, 0.07f);
+		auto Paint = [this](UStaticMeshComponent* C, const FLinearColor& Col)
+		{
+			if (UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(ShapeMaterial, this))
+			{
+				M->SetVectorParameterValue(TEXT("Color"), Col);
+				C->SetMaterial(0, M);
+			}
+		};
+		Paint(Boat, FLinearColor(0.20f, 0.11f, 0.05f));
+		for (int32 i = 0; i < Parts.Num() && i < PartColors.Num(); ++i)
+		{
+			Paint(Parts[i], PartColors[i]);
+		}
+		Paint(WaveMesh, Water);
+	}
+	AnimateVisuals(0.f);   // riemen in rust langs de schuit leggen
 	Board->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleBoard);
 	Grip->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleGrip);
 	BoardBerend->OnInteracted.AddDynamic(this, &AEWFerryCrossing::HandleBoardBerend);
@@ -375,9 +506,12 @@ void AEWFerryCrossing::Tick(float DeltaSeconds)
 		break;
 	}
 
-	// schommelen bij de golf (alleen beeld)
-	const float Roll = Phase == EPhase::Wave ? 8.f * FMath::Sin(PhaseTime * 5.f) : 0.f;
-	SetActorLocationAndRotation(Home + Dir * Travelled, FRotator(0.f, GetActorRotation().Yaw, Roll));
+	AnimateVisuals(DeltaSeconds);
+
+	// schommelen bij de golf (alleen beeld); harder als de golf onder de schuit door gaat
+	const float WaveT = FMath::Clamp(PhaseTime / GripWindow, 0.f, 1.f);
+	const float Roll = Phase == EPhase::Wave ? (6.f + 10.f * FMath::Sin(WaveT * PI)) * FMath::Sin(PhaseTime * 5.f) : 0.f;
+	SetActorLocationAndRotation(Home + Dir * Travelled + FVector(0.f, 0.f, Heave), FRotator(0.f, GetActorRotation().Yaw, Roll));
 	const FTransform T = GetActorTransform();
 	if (AActor* R = Rider.Get())
 	{
